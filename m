@@ -1,84 +1,45 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Sumner Evans" <me@sumnerevans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] tinygltf: add patch for CVE-2022-3008
-Date: Wed, 05 Oct 2022 04:11:00 +0000
-Message-ID: <194536.patch.0dd5b1983c62@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] intel-ocl: add web archive link since other links 404
+Date: Wed, 05 Oct 2022 04:11:01 +0000
+Message-ID: <194536.patch.4a5d9dab513a@nixpkgs.nixlore.dev>
 In-Reply-To: <194536@nixpkgs.nixlore.dev>
 References: <194536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194536/commits/0dd5b1983c62166d9ccd43cb0d478f8c1761aa40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194536/commits/4a5d9dab513a353ec71c3cf5aaed2773703abe34
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Sumner Evans <me@sumnerevans.com>
+(cherry picked from commit 00fe47bc0eda6aab90758e0808a6ea2fb1562763)
 ---
- .../libraries/tinygltf/CVE-2022-3008.patch    | 43 +++++++++++++++++++
- .../libraries/tinygltf/default.nix            |  4 ++
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/libraries/tinygltf/CVE-2022-3008.patch
+ pkgs/os-specific/linux/intel-ocl/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/tinygltf/CVE-2022-3008.patch b/pkgs/development/libraries/tinygltf/CVE-2022-3008.patch
-new file mode 100644
-index 000000000000..8b83ce388f2d
---- /dev/null
-+++ b/pkgs/development/libraries/tinygltf/CVE-2022-3008.patch
-@@ -0,0 +1,43 @@
-+Simple backport of upstream 52ff00a38447f06a17eab1caa2cf0730a119c751
-+to apply to 2.5.0. Most of the hunks in that commit are irrelevant
-+reformatting. The fix simply needs to make ExpandFilePath return
-+its first argument unchanged.
-+
-+--- a/tiny_gltf.h
-++++ b/tiny_gltf.h
-+@@ -1602,7 +1612,7 @@ class TinyGLTF {
-+ #endif
-+ 
-+ #elif !defined(__ANDROID__)
-+-#include <wordexp.h>
-++//#include <wordexp.h>
-+ #endif
-+ 
-+ #if defined(__sparcv9)
-+@@ -2610,6 +2618,18 @@ bool FileExists(const std::string &abs_filename, void *) {
-+ }
-+ 
-+ std::string ExpandFilePath(const std::string &filepath, void *) {
-++  // https://github.com/syoyo/tinygltf/issues/368
-++  //
-++  // No file path expansion in built-in FS function anymore, since glTF URI
-++  // should not contain tilde('~') and environment variables, and for security
-++  // reason(`wordexp`).
-++  //
-++  // Users need to supply `base_dir`(in `LoadASCIIFromString`,
-++  // `LoadBinaryFromMemory`) in expanded absolute path.
-++
-++  return filepath;
-++
-++#if 0
-+ #ifdef _WIN32
-+   // Assume input `filepath` is encoded in UTF-8
-+   std::wstring wfilepath = UTF8ToWchar(filepath);
-+@@ -2657,6 +2677,7 @@ std::string ExpandFilePath(const std::string &filepath, void *) {
-+ 
-+   return s;
-+ #endif
-++#endif
-+ }
-+ 
-+ bool ReadWholeFile(std::vector<unsigned char> *out, std::string *err,
-diff --git a/pkgs/development/libraries/tinygltf/default.nix b/pkgs/development/libraries/tinygltf/default.nix
-index af9938e3b8a6..cdd6fb91a913 100644
---- a/pkgs/development/libraries/tinygltf/default.nix
-+++ b/pkgs/development/libraries/tinygltf/default.nix
-@@ -16,6 +16,10 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-Pw4iNJs0bKALVPFBYUJe5/WjHxdffungCKfJFJEpDas=";
+diff --git a/pkgs/os-specific/linux/intel-ocl/default.nix b/pkgs/os-specific/linux/intel-ocl/default.nix
+index 026ce80c645a..b1451421d69b 100644
+--- a/pkgs/os-specific/linux/intel-ocl/default.nix
++++ b/pkgs/os-specific/linux/intel-ocl/default.nix
+@@ -9,6 +9,7 @@ stdenv.mkDerivation rec {
+     urls = [
+       "https://registrationcenter-download.intel.com/akdlm/irc_nas/11396/SRB5.0_linux64.zip"
+       "http://registrationcenter-download.intel.com/akdlm/irc_nas/11396/SRB5.0_linux64.zip"
++      "https://web.archive.org/web/20190526190814/http://registrationcenter-download.intel.com/akdlm/irc_nas/11396/SRB5.0_linux64.zip"
+     ];
+     sha256 = "0qbp63l74s0i80ysh9ya8x7r79xkddbbz4378nms9i7a0kprg9p2";
+     stripRoot = false;
+@@ -69,9 +70,9 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     description = "Official OpenCL runtime for Intel CPUs";
+-    homepage    = "https://software.intel.com/en-us/articles/opencl-drivers";
+-    license     = lib.licenses.unfree;
+-    platforms   = [ "x86_64-linux" ];
++    homepage = "https://software.intel.com/en-us/articles/opencl-drivers";
++    license = lib.licenses.unfree;
++    platforms = [ "x86_64-linux" ];
+     maintainers = [ lib.maintainers.kierdavis ];
    };
- 
-+  patches = [
-+    ./CVE-2022-3008.patch
-+  ];
-+
-   nativeBuildInputs = [ cmake ];
- 
-   passthru.updateScript = nix-update-script {
+ }
