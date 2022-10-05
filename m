@@ -1,40 +1,47 @@
 From: "Rahul Butani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/30] llvmPackages_15.openmp: add a missing darwin check dependency
-Date: Wed, 05 Oct 2022 18:33:57 +0000
-Message-ID: <194634.patch.8f16b4be50ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/30] llvmPackages_15: misc fixes, notes
+Date: Wed, 05 Oct 2022 18:33:58 +0000
+Message-ID: <194634.patch.f8cbbdd05b16@nixpkgs.nixlore.dev>
 In-Reply-To: <194634@nixpkgs.nixlore.dev>
 References: <194634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194634/commits/8f16b4be50aed6d9497f0bfa1f4456f869b4994d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194634/commits/f8cbbdd05b167185fdcabd5f494daa02215667b3
 X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the tests still don't all pass so `doCheck` is still disabled
 ---
- pkgs/development/compilers/llvm/15/openmp/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/compilers/llvm/15/clang/default.nix | 3 ---
+ pkgs/development/compilers/llvm/15/lldb/default.nix  | 3 +++
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/llvm/15/openmp/default.nix b/pkgs/development/compilers/llvm/15/openmp/default.nix
-index 52aeb4bd9800..d51335436ad2 100644
---- a/pkgs/development/compilers/llvm/15/openmp/default.nix
-+++ b/pkgs/development/compilers/llvm/15/openmp/default.nix
-@@ -11,6 +11,7 @@
- , clang-unwrapped
- , perl
- , pkg-config
-+, xcbuild
- , version
+diff --git a/pkgs/development/compilers/llvm/15/clang/default.nix b/pkgs/development/compilers/llvm/15/clang/default.nix
+index faf3452c6a4e..b0671150a7bd 100644
+--- a/pkgs/development/compilers/llvm/15/clang/default.nix
++++ b/pkgs/development/compilers/llvm/15/clang/default.nix
+@@ -57,9 +57,6 @@ let
+       sed -i -e 's/DriverArgs.hasArg(options::OPT_nostdlibinc)/true/' \
+              -e 's/Args.hasArg(options::OPT_nostdlibinc)/true/' \
+              lib/Driver/ToolChains/*.cpp
+-
+-      # Patch for standalone doc building
+-      sed -i '1s,^,find_package(Sphinx REQUIRED)\n,' docs/CMakeLists.txt
+     '' + lib.optionalString stdenv.hostPlatform.isMusl ''
+       sed -i -e 's/lgcc_s/lgcc_eh/' lib/Driver/ToolChains/*.cpp
+     '';
+diff --git a/pkgs/development/compilers/llvm/15/lldb/default.nix b/pkgs/development/compilers/llvm/15/lldb/default.nix
+index 15bcb40c3b43..4b50b79cf613 100644
+--- a/pkgs/development/compilers/llvm/15/lldb/default.nix
++++ b/pkgs/development/compilers/llvm/15/lldb/default.nix
+@@ -26,6 +26,9 @@
+ , lua5_3
  }:
  
-@@ -39,6 +40,8 @@ stdenv.mkDerivation rec {
-     (if stdenv.buildPlatform == stdenv.hostPlatform then llvm else targetLlvm)
-   ];
- 
-+  nativeCheckInputs = lib.optional stdenv.hostPlatform.isDarwin xcbuild.xcrun;
++# TODO: we build the python bindings but don't expose them as a python package
++# TODO: expose the vscode extension?
 +
-   # Unsup:Pass:XFail:Fail
-   # 26:267:16:8
-   doCheck = false;
+ stdenv.mkDerivation (rec {
+   pname = "lldb";
+   inherit version;
