@@ -2,14 +2,14 @@ From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Vulnerability roundup 85: cflow-1.6: 2 advisories [6.5]
 Date: Wed, 05 Oct 2022 11:02:07 +0000
-Message-ID: <90756.c1268280371@nixpkgs.nixlore.dev>
+Message-ID: <90756.closed.1664967727@nixpkgs.nixlore.dev>
 In-Reply-To: <90756@nixpkgs.nixlore.dev>
 References: <90756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90756#issuecomment-1268280371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90756
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed by https://github.com/NixOS/nixpkgs/pull/159072
+Closed.
