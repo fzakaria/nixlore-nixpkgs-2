@@ -1,15 +1,15 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.category-theory:_20211213_=E2=86=92?= =?utf-8?q?_1.0.0?=
-Date: Wed, 05 Oct 2022 15:11:03 +0000
-Message-ID: <194539.merged.1664982663@nixpkgs.nixlore.dev>
-In-Reply-To: <194539@nixpkgs.nixlore.dev>
-References: <194539@nixpkgs.nixlore.dev>
+Subject: Re: `nixopsUnstable` does not build on `x86_64-darwin` because of `zfs-user-2.1.5`
+Date: Wed, 05 Oct 2022 15:39:54 +0000
+Message-ID: <194333.c1268608143@nixpkgs.nixlore.dev>
+In-Reply-To: <194333@nixpkgs.nixlore.dev>
+References: <194333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194539
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194333#issuecomment-1268608143
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3d3f80c5aa4743c471fd87d3b563864a8940913.
+They're already aware of the problem (in https://github.com/nix-community/poetry2nix/pull/736). I don't know how far along they are. Maybe they could use some help with identifying new overrides that `nixops_unstable` happens to need for its deps.
