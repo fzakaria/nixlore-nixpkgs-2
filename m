@@ -1,17 +1,27 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Upgrade default golang to 1.19
-Date: Wed, 05 Oct 2022 06:10:11 +0000
-Message-ID: <192333.c1267986274@nixpkgs.nixlore.dev>
-In-Reply-To: <192333@nixpkgs.nixlore.dev>
-References: <192333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/tmate-ssh-server: init module
+Date: Wed, 05 Oct 2022 08:46:46 +0000
+Message-ID: <192270.rc987681550@nixpkgs.nixlore.dev>
+In-Reply-To: <192270.rc987435556@nixpkgs.nixlore.dev>
+References: <192270@nixpkgs.nixlore.dev> <192270.rc987435556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192333#issuecomment-1267986274
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192270#discussion_r987681550
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would we accept a PR that pins every existing user of `buildGoModule` to `buildGo118Module` and switching the default to `buildGo119Module` on master. This would change the default for new modules and allow piecemeal work on migrating  all existing modules.
+> diff --git a/nixos/modules/services/networking/tmate-ssh-server.nix b/nixos/modules/services/networking/tmate-ssh-server.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +      description = mdDoc "Directory containing ssh keys, defaulting to auto-generation";
+> +      default = null;
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +
+> +    networking.firewall.allowedTCPPorts = if cfg.openFirewall then [ cfg.port ] else [ ];
 
-I'm not against a single effort like https://github.com/NixOS/nixpkgs/pull/179622, but I don't think I could set aside the time to manage something like that, and I'm interested in helping out.
+Thanks for the suggestion, I find it more readable.
