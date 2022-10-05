@@ -1,23 +1,19 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] configure widevine for qutebrowser
-Date: Wed, 05 Oct 2022 11:19:38 +0000
-Message-ID: <194479.rc987809847@nixpkgs.nixlore.dev>
-In-Reply-To: <194479.rc987437501@nixpkgs.nixlore.dev>
-References: <194479@nixpkgs.nixlore.dev> <194479.rc987437501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.weconnect: 0.48.1 -> 0.48.2
+Date: Wed, 05 Oct 2022 11:20:21 +0000
+Message-ID: <194480.r1131269087@nixpkgs.nixlore.dev>
+In-Reply-To: <194480@nixpkgs.nixlore.dev>
+References: <194480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194479#discussion_r987809847
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194480#pullrequestreview-1131269087
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-> @@ -7,6 +7,8 @@
->  , backend            ? "webengine"
->  , pipewireSupport    ? stdenv.isLinux
->  , pipewire_0_2
-> +, enableWideVine     ? false
-> +, widevine-cdm
+Approved.
 
-You're right, my bad. Since `widevine-cdm` exists as a package, Nixpkgs will automatically provide it to the qutebrowser package. You'd have to update the qutebrowser definition in all-packages.nix to set `widevine-cdm` to null by default. It's probably not worth doing all of that.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
