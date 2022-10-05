@@ -1,48 +1,37 @@
 From: "maralorn" <mail@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/37] haskell.packages.ghc942.haskell-language-server: Disable unsupported plugins to fix build
-Date: Wed, 05 Oct 2022 15:18:34 +0000
-Message-ID: <194600.patch.dcda00d4ac91@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/37] haskell.packages.ghc942.haskell-language-server: Enable hydra job
+Date: Wed, 05 Oct 2022 15:18:35 +0000
+Message-ID: <194600.patch.193ffabf5589@nixpkgs.nixlore.dev>
 In-Reply-To: <194600@nixpkgs.nixlore.dev>
 References: <194600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194600/commits/dcda00d4ac91823f7dd7ae96ba71f26ec188fbfb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194600/commits/193ffabf5589d87ff35c32f0d90be11b8c5fd179
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../configuration-ghc-9.4.x.nix               | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ pkgs/top-level/release-haskell.nix | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-index 6d2335fefe73..ea4bea38cee6 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-@@ -224,4 +224,25 @@ in {
-   # 2022-08-01: Tests are broken on ghc 9.2.4: https://github.com/wz1000/HieDb/issues/46
-   hiedb = dontCheck super.hiedb;
- 
-+  # 2022-10-06: https://gitlab.haskell.org/ghc/ghc/-/issues/22260
-+  ghc-check = dontHaddock super.ghc-check;
-+
-+  # 2022-10-06: plugins disabled for hls 1.8.0.0 based on
-+  # https://haskell-language-server.readthedocs.io/en/latest/support/plugin-support.html#current-plugin-support-tiers
-+  haskell-language-server = super.haskell-language-server.override {
-+    hls-refactor-plugin = null;
-+    hls-class-plugin = null;
-+    hls-eval-plugin = null;
-+    hls-floskell-plugin = null;
-+    hls-fourmolu-plugin = null;
-+    hls-gadt-plugin = null;
-+    hls-hlint-plugin = null;
-+    hls-ormolu-plugin = null;
-+    hls-rename-plugin = null;
-+    hls-stylish-haskell-plugin = null;
-+    hls-tactics-plugin = null;
-+    hls-haddock-comments-plugin = null;
-+    hls-retrie-plugin = null;
-+    hls-splice-plugin = null;
-+  };
- }
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index 0f9c461539e6..ef66710b7510 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -359,13 +359,7 @@ let
+       cabal2nix = released;
+       cabal2nix-unstable = released;
+       funcmp = released;
+-      haskell-language-server = [
+-        compilerNames.ghc884
+-        compilerNames.ghc8107
+-        compilerNames.ghc902
+-        compilerNames.ghc924
+-        # https://github.com/haskell/haskell-language-server/issues/3190
+-      ];
++      haskell-language-server = released;
+       hoogle = released;
+       hlint = [
+         compilerNames.ghc884
