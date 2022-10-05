@@ -1,15 +1,15 @@
 From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 85: phantomjs-2.1.1: 1 advisory [7.5]
-Date: Wed, 05 Oct 2022 10:29:56 +0000
-Message-ID: <90934.closed.1664965796@nixpkgs.nixlore.dev>
-In-Reply-To: <90934@nixpkgs.nixlore.dev>
-References: <90934@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 85: recutils-1.8: 10 advisories [8.8]
+Date: Wed, 05 Oct 2022 10:31:59 +0000
+Message-ID: <90966.c1268251136@nixpkgs.nixlore.dev>
+In-Reply-To: <90966@nixpkgs.nixlore.dev>
+References: <90966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90966#issuecomment-1268251136
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Fixed in #172123
