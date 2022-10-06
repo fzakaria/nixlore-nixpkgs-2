@@ -1,38 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.slither-analyzer: update disabled
-Date: Thu, 06 Oct 2022 13:08:43 +0000
-Message-ID: <194750.patch.9523480edb5e@nixpkgs.nixlore.dev>
-In-Reply-To: <194750@nixpkgs.nixlore.dev>
-References: <194750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinnamon.cinnamon-common: Fix locking from menu
+Date: Thu, 06 Oct 2022 13:09:05 +0000
+Message-ID: <194687.rc989028411@nixpkgs.nixlore.dev>
+In-Reply-To: <194687.rc988901466@nixpkgs.nixlore.dev>
+References: <194687@nixpkgs.nixlore.dev> <194687.rc988901466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194750/commits/9523480edb5e8aedce5ac4c6c942d309df385bd5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194687#discussion_r989028411
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/slither-analyzer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
+> @@ -153,6 +153,10 @@ stdenv.mkDerivation rec {
+>      sed "s|\"upload-system-info\"|\"${xapp}/bin/upload-system-info\"|g" -i ./files/usr/share/cinnamon/cinnamon-settings/modules/cs_info.py
+>  
+>      sed "s|/usr/bin/cinnamon-control-center|${cinnamon-control-center}/bin/cinnamon-control-center|g" -i ./files/usr/bin/cinnamon-settings
+> +
+> +    sed "s|/usr/bin/cinnamon-screensaver-command|/run/current-system/sw/bin/cinnamon-screensaver-command|g" \
 
-diff --git a/pkgs/development/python-modules/slither-analyzer/default.nix b/pkgs/development/python-modules/slither-analyzer/default.nix
-index 87e40ec23f1d..bb6ffcad0005 100644
---- a/pkgs/development/python-modules/slither-analyzer/default.nix
-+++ b/pkgs/development/python-modules/slither-analyzer/default.nix
-@@ -16,13 +16,13 @@ buildPythonPackage rec {
-   version = "0.9.0";
-   format = "setuptools";
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "crytic";
-     repo = "slither";
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-Td7WBPpc+ZYlFroZNzvUqQZJag0lbkCgj8TVOPrAAPY=";
-+    hash = "sha256-Td7WBPpc+ZYlFroZNzvUqQZJag0lbkCgj8TVOPrAAPY=";
-   };
- 
-   nativeBuildInputs = [
+Okay it looks like we cannot use the package, otherwise it will result in an infinite recursion. :disappointed:
