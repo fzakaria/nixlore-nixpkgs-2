@@ -1,17 +1,15 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "uvNikita" <uvNikita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbpf: disable auto updates for 0.8 branch
-Date: Thu, 06 Oct 2022 05:43:13 +0000
-Message-ID: <194658.r1132334881@nixpkgs.nixlore.dev>
-In-Reply-To: <194658@nixpkgs.nixlore.dev>
-References: <194658@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_dogdns:_unstable-2021-10-07_=E2=86=92_0.1.0?=
+Date: Thu, 06 Oct 2022 05:51:23 +0000
+Message-ID: <194564.c1269361786@nixpkgs.nixlore.dev>
+In-Reply-To: <194564@nixpkgs.nixlore.dev>
+References: <194564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194658#pullrequestreview-1132334881
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194564#issuecomment-1269361786
+X-GitHub-Login: uvNikita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+Good point, I didn't notice that. Sorry for the noise!
