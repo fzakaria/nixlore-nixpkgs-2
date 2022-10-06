@@ -1,27 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heptagon: init at 1.05.00
-Date: Thu, 06 Oct 2022 06:31:59 +0000
-Message-ID: <194417.rc988599608@nixpkgs.nixlore.dev>
-In-Reply-To: <194417.rc988537117@nixpkgs.nixlore.dev>
-References: <194417@nixpkgs.nixlore.dev> <194417.rc988537117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build2: fix build with gcc11
+Date: Thu, 06 Oct 2022 06:43:00 +0000
+Message-ID: <194461.r1132382785@nixpkgs.nixlore.dev>
+In-Reply-To: <194461@nixpkgs.nixlore.dev>
+References: <194461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194417#discussion_r988599608
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194461#pullrequestreview-1132382785
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/heptagon/default.nix b/pkgs/development/compilers/heptagon/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    camlp4
-> +    ocamlbuild
-> +  ];
-> +
-> +  propagatedBuildInputs = with ocamlPackages; [
-> +    lablgtk
-> +    ocamlgraph
-> +  ];
+Approved.
 
-Indeed. Moved to buildInputs.
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>
