@@ -1,15 +1,17 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phosh: 0.21.0 -> 0.21.1
-Date: Thu, 06 Oct 2022 21:37:06 +0000
-Message-ID: <193700.closed.1665092226@nixpkgs.nixlore.dev>
-In-Reply-To: <193700@nixpkgs.nixlore.dev>
-References: <193700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stellarium: 0.22.2 -> 1.0
+Date: Thu, 06 Oct 2022 22:17:49 +0000
+Message-ID: <194031.r1133696760@nixpkgs.nixlore.dev>
+In-Reply-To: <194031@nixpkgs.nixlore.dev>
+References: <194031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193700
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194031#pullrequestreview-1133696760
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: rapenne-s <rapenne-s@users.noreply.github.com>
