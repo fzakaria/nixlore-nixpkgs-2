@@ -1,15 +1,18 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python Updates 2022-09-15
-Date: Thu, 06 Oct 2022 17:53:52 +0000
-Message-ID: <191333.c1270471339@nixpkgs.nixlore.dev>
-In-Reply-To: <191333@nixpkgs.nixlore.dev>
-References: <191333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] pkgsMusl.firefox: fix build
+Date: Thu, 06 Oct 2022 18:40:14 +0000
+Message-ID: <191060.c1270526994@nixpkgs.nixlore.dev>
+In-Reply-To: <191060@nixpkgs.nixlore.dev>
+References: <191060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191333#issuecomment-1270471339
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191060#issuecomment-1270526994
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have roughly 670 python package maintainers, this is going to be rough and needs some discussion.
+I will mark this as ready once 
+
+- the pkgsMusl.cargo fix has been merged
+- and mimalloc upstream has either pushed a new release or stated that we should downgrade to 2.0.5 to work around the bugs in 2.0.6
