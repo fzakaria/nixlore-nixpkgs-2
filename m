@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME_42_=E2=86=92_43?=
-Date: Mon, 03 Oct 2022 15:32:07 +0000
-Message-ID: <182618.c1265647890@nixpkgs.nixlore.dev>
-In-Reply-To: <182618@nixpkgs.nixlore.dev>
-References: <182618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/restic: add 'backups.package' option to override the restic package
+Date: Thu, 06 Oct 2022 14:04:05 +0000
+Message-ID: <183028.c1270112467@nixpkgs.nixlore.dev>
+In-Reply-To: <183028@nixpkgs.nixlore.dev>
+References: <183028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182618#issuecomment-1265647890
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183028#issuecomment-1270112467
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build glib
+Successfully created backport PR #194755 for `release-22.05`.
