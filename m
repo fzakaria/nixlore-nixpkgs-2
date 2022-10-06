@@ -1,61 +1,34 @@
 From: "David Guibert" <david.guibert@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] cuddn: 8.5.0
-Date: Thu, 06 Oct 2022 05:57:19 +0000
-Message-ID: <194705.patch.6d0f92f82ae3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] cuda-samples: 11.8 throw the non-existing tag
+Date: Thu, 06 Oct 2022 05:57:20 +0000
+Message-ID: <194705.patch.8a63fb0236bf@nixpkgs.nixlore.dev>
 In-Reply-To: <194705@nixpkgs.nixlore.dev>
 References: <194705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194705/commits/6d0f92f82ae3d0886fd1cf3a13e312cf015cd6b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194705/commits/8a63fb0236bfc25a27168a55d2a64377c7fc1b96
 X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/science/math/cudnn/extension.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ pkgs/test/cuda/cuda-samples/extension.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/math/cudnn/extension.nix b/pkgs/development/libraries/science/math/cudnn/extension.nix
-index bd7935783b73..8226f4bc7ee9 100644
---- a/pkgs/development/libraries/science/math/cudnn/extension.nix
-+++ b/pkgs/development/libraries/science/math/cudnn/extension.nix
-@@ -2,6 +2,7 @@ final: prev: let
+diff --git a/pkgs/test/cuda/cuda-samples/extension.nix b/pkgs/test/cuda/cuda-samples/extension.nix
+index 9ffca188cb25..352f58397c6b 100644
+--- a/pkgs/test/cuda/cuda-samples/extension.nix
++++ b/pkgs/test/cuda/cuda-samples/extension.nix
+@@ -11,9 +11,9 @@ final: prev: let
+     "11.4" = "082dkk5y34wyvjgj2p5j1d00rk8xaxb9z0mhvz16bd469r1bw2qk";
+     "11.5" = "sha256-AKRZbke0K59lakhTi8dX2cR2aBuWPZkiQxyKaZTvHrI=";
+     "11.6" = "sha256-AsLNmAplfuQbXg9zt09tXAuFJ524EtTYsQuUlV1tPkE=";
+-    # the tag 11.7 does not exists: see https://github.com/NVIDIA/cuda-samples/issues/128
+     # maybe fixed by https://github.com/NVIDIA/cuda-samples/pull/133
+-    "11.7" = throw "The tag 11.7 of cuda-samples does not exists (see see https://github.com/NVIDIA/cuda-samples/issues/128)";
++    "11.7" = throw "The tag 11.7 of cuda-samples does not exist";
++    "11.8" = throw "The tag 11.8 of cuda-samples does not exist";
+   }.${prev.cudaVersion};
  
-   inherit (final) callPackage;
-   inherit (prev) cudatoolkit cudaVersion lib pkgs;
-+  inherit (prev.lib.versions) major;
- 
-   ### CuDNN
- 
-@@ -113,6 +114,22 @@ final: prev: let
-         supportedCudaVersions = [ "11.0" "11.1" "11.2" "11.3" "11.4" "11.5" "11.6" "11.7" ];
-       }
-     ];
-+    "8.5.0" = [
-+      rec {
-+        fileVersion = "10.2";
-+        fullVersion = "8.5.0.96";
-+        hash = "sha256-1mzhbbzR40WKkHnQLtJHhg0vYgf7G8a0OBcCwIOkJjM=";
-+        url = "${urlPrefix}/v${majorMinorPatch fullVersion}/local_installers/${fileVersion}/cudnn-linux-x86_64-${fullVersion}_cuda${major fileVersion}-archive.tar.xz";
-+        supportedCudaVersions = [ "10.2" ];
-+      }
-+      rec {
-+        fileVersion = "11.7";
-+        fullVersion = "8.5.0.96";
-+        hash = "sha256-VFSm/ZTwCHKMqumtrZk8ToXvNjAuJrzkO+p9RYpee20=";
-+        url = "${urlPrefix}/v${majorMinorPatch fullVersion}/local_installers/${fileVersion}/cudnn-linux-x86_64-${fullVersion}_cuda${major fileVersion}-archive.tar.xz";
-+        supportedCudaVersions = [ "11.0" "11.1" "11.2" "11.3" "11.4" "11.5" "11.6" "11.7" "11.8" ];
-+      }
-+    ];
-   };
- 
-   # Default attributes
-@@ -128,6 +145,7 @@ final: prev: let
-     "11.5" = "8.3.2";
-     "11.6" = "8.3.2";
-     "11.7" = "8.4.0";
-+    "11.8" = "8.5.0";
-   }.${cudaVersion} or "8.3.2";
- 
- in cuDnnPackages
+ in {
