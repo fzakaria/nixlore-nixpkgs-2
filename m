@@ -1,12 +1,12 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildNpmPackage: init
-Date: Thu, 06 Oct 2022 12:35:58 +0000
-Message-ID: <189539.rc988993862@nixpkgs.nixlore.dev>
-In-Reply-To: <189539.rc988739207@nixpkgs.nixlore.dev>
-References: <189539@nixpkgs.nixlore.dev> <189539.rc988739207@nixpkgs.nixlore.dev>
+Date: Thu, 06 Oct 2022 12:37:34 +0000
+Message-ID: <189539.rc988995340@nixpkgs.nixlore.dev>
+In-Reply-To: <189539.rc988741364@nixpkgs.nixlore.dev>
+References: <189539@nixpkgs.nixlore.dev> <189539.rc988741364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189539#discussion_r988993862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189539#discussion_r988995340
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,7 +20,7 @@ Content-Transfer-Encoding: 8bit
 > +### buildNpmPackage {#javascript-buildNpmPackage}
 > +
 > +`buildNpmPackage` allows you to package npm-based projects in Nixpkgs without the use of an auto-generated dependencies file ([node2nix](#javascript-node2nix)):
+> +
+> +```nix
 
-> So it should be clearer than just "this doesn't use an auto-generated dependency file"? Should I give reasons that this would be preferred over doing that?
-
-The reference manual should be purely factual, but also constructive. What *does* it do? What are the trade-offs? Recommendations can be made in different types of documentation, i.e. somewhere else.
+`NODE_OPTIONS` primarily. What stirred me up were the `mkDerivation` default ones, but maybe I'm overreacting and we just have to assume people know what this is about.
