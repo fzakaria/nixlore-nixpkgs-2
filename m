@@ -1,45 +1,42 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [22.05] strongswan: add patch for CVE-2022-40617
-Date: Thu, 06 Oct 2022 23:52:06 +0000
-Message-ID: <194836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] strongswan: add patch for CVE-2022-40617
+Date: Thu, 06 Oct 2022 23:52:07 +0000
+Message-ID: <194836.patch.2f516fbf27d3@nixpkgs.nixlore.dev>
+In-Reply-To: <194836@nixpkgs.nixlore.dev>
+References: <194836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194836/commits/2f516fbf27d3670da84a31ba2278b3a7ac014174
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://www.strongswan.org/blog/2022/10/03/strongswan-vulnerability-(cve-2022-40617).html
-
-Patching is explicitly mentioned as an option, and there are numerous small changes between 0.9.5 and 0.9.8 that could result in altered behaviour.
-
-See #194342 for unstable.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194836
-base-commit: ca025d52b5b4e14f6d927250536c718d2e7ad308
+ pkgs/tools/networking/strongswan/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/tools/networking/strongswan/default.nix b/pkgs/tools/networking/strongswan/default.nix
+index 560457bdaa5d..a148db0ddaf6 100644
+--- a/pkgs/tools/networking/strongswan/default.nix
++++ b/pkgs/tools/networking/strongswan/default.nix
+@@ -8,6 +8,7 @@
+ , enableNetworkManager ? false, networkmanager
+ , darwin
+ , nixosTests
++, fetchpatch
+ }:
+ 
+ # Note on curl support: If curl is built with gnutls as its backend, the
+@@ -41,6 +42,11 @@ stdenv.mkDerivation rec {
+     ./ext_auth-path.patch
+     ./firewall_defaults.patch
+     ./updown-path.patch
++    (fetchpatch {
++      name = "CVE-2022-40617.patch";
++      url = "https://download.strongswan.org/security/CVE-2022-40617/strongswan-5.1.0-5.9.7_cert_online_validate.patch";
++      sha256 = "sha256-xjKK1vsHmBLAnyXF5FTdb0LE6wPzSovLWcaApuox92s=";
++    })
+   ];
+ 
+   postPatch = optionalString stdenv.isLinux ''
