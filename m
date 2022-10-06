@@ -1,19 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "BenediktSeidl" <BenediktSeidl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/debug: throw functions that have been deprecated since 2018
-Date: Thu, 06 Oct 2022 18:56:38 +0000
-Message-ID: <194780.r1133497888@nixpkgs.nixlore.dev>
-In-Reply-To: <194780@nixpkgs.nixlore.dev>
-References: <194780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio: 28.0.3 (additional to 27.x)
+Date: Thu, 06 Oct 2022 18:59:07 +0000
+Message-ID: <194578.c1270550052@nixpkgs.nixlore.dev>
+In-Reply-To: <194578@nixpkgs.nixlore.dev>
+References: <194578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194780#pullrequestreview-1133497888
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194578#issuecomment-1270550052
+X-GitHub-Login: BenediktSeidl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-To deprecate something, it first needs an explanatory warning in one release, an explanatory error in another, and then it can be removed in a further release down the line.
-
-This means for functions without a warning you should add one and for ones with a warning you should make it an error instead.
+i also wanted to share my latest success: i got obs working with an external plugin: https://github.com/BenediktSeidl/nixpkgs/commit/b4c7471f3825e27e9960298e6a5ced0b5de80f2e but the non wrapped version of obs will exit with an error, you described above. also `obs-backgroundremoval` can only be compiled from master.
