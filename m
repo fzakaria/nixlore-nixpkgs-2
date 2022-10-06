@@ -1,30 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "kilimnik" <kilimnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add GXml package
-Date: Thu, 06 Oct 2022 20:22:42 +0000
-Message-ID: <194803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-connect-go: 0.1.1 -> 1.0.0
+Date: Thu, 06 Oct 2022 20:24:33 +0000
+Message-ID: <194646.r1133595156@nixpkgs.nixlore.dev>
+In-Reply-To: <194646@nixpkgs.nixlore.dev>
+References: <194646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194803
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194646#pullrequestreview-1133595156
+X-GitHub-Login: kilimnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-> GXml provides a GObject API for manipulating XML and a Serializable
-framework from GObject to XML.
-
-From [`README.md`](https://gitlab.gnome.org/GNOME/gxml/-/blob/master/README)
-
-This is essentially an XML reader/writer library based on libxml2 written in Vala and uses GObjects.
-
-**Metadata**
-
-* homepage URL: https://gitlab.gnome.org/GNOME/gxml
-* source URL: https://gitlab.gnome.org/GNOME/gxml
-* license: lgpl2.1
-* platforms: unix, linux, darwin, ...
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/194803
+Reviewed-by: kilimnik <kilimnik@users.noreply.github.com>
