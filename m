@@ -1,39 +1,73 @@
-From: "mgttlinger" <mgttlinger@users.noreply.github.com>
+From: "Merlin Humml" <megoettlinger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] factplusplus: init at 1.6.5
-Date: Thu, 06 Oct 2022 07:03:02 +0000
-Message-ID: <194714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] factplusplus: init at 1.6.5
+Date: Thu, 06 Oct 2022 07:03:03 +0000
+Message-ID: <194714.patch.48f5a950388c@nixpkgs.nixlore.dev>
+In-Reply-To: <194714@nixpkgs.nixlore.dev>
+References: <194714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194714/commits/48f5a950388c714ce7249b186278013ffdc14164
 X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-Packaged the FaCT++ reasoner as a widespread OWL reasoner.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194714
-base-commit: 1518039f12eef9565d75f1c2c86852983c74aa20
+ pkgs/by-name/fa/factplusplus/package.nix | 48 ++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 pkgs/by-name/fa/factplusplus/package.nix
+
+diff --git a/pkgs/by-name/fa/factplusplus/package.nix b/pkgs/by-name/fa/factplusplus/package.nix
+new file mode 100644
+index 000000000000..b37bdf00d55a
+--- /dev/null
++++ b/pkgs/by-name/fa/factplusplus/package.nix
+@@ -0,0 +1,48 @@
++{
++  stdenv,
++  lib,
++  fetchFromBitbucket,
++  jdk,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "factplusplus";
++  version = "1.6.5";
++
++  src = fetchFromBitbucket {
++    owner = "dtsarkov";
++    repo = "factplusplus";
++    rev = "Release-${version}";
++    sha256 = "wzK1QJsNN0Q73NM+vjaE/vLuGf8J1Zu5ZPAkZNiKnME=";
++  };
++
++  buildInputs = [ jdk ];
++
++  configurePhase = ''
++    runHook preConfigure
++
++    sed -i 's/OS = MACOSX/OS = LINUX/g' Makefile.include
++    printf '%s\n%s\n' '#include <iostream>' "$(cat Kernel/AtomicDecomposer.cpp)" > Kernel/AtomicDecomposer.cpp
++
++    runHook postConfigure
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 FaCT++.{C,JNI,KE,Kernel}/obj/*.{so,o} -t $out/lib/
++    install -Dm755 FaCT++/obj/FaCT++ -t $out/bin
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Tableaux-based reasoner for expressive Description Logics (DL)";
++    homepage = "http://owl.cs.manchester.ac.uk/tools/fact/";
++    maintainers = [ maintainers.mgttlinger ];
++    license = licenses.gpl2Plus;
++    platforms = with platforms; linux ++ darwin ++ windows;
++    broken = !stdenv.hostPlatform.isLinux;
++    mainProgram = "FaCT++";
++  };
++}
