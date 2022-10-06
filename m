@@ -1,13 +1,13 @@
-From: "olafklingt" <olafklingt@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Introduce `dockerTools.buildNixShellImage`
-Date: Thu, 06 Oct 2022 09:25:32 +0000
-Message-ID: <172736.rc988797277@nixpkgs.nixlore.dev>
+Date: Thu, 06 Oct 2022 09:42:33 +0000
+Message-ID: <172736.rc988821371@nixpkgs.nixlore.dev>
 In-Reply-To: <172736.rc988748021@nixpkgs.nixlore.dev>
 References: <172736@nixpkgs.nixlore.dev> <172736.rc988748021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172736#discussion_r988797277
-X-GitHub-Login: olafklingt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172736#discussion_r988821371
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +Check the build result:
 > +```console
 
-The answer is: small screens. I started to clean that up. iknowsomepeoplethingwhitespacesandlinebreaksimprovereadability.
+I also use small screens most of the time, but the solution should be to have *less information*.
