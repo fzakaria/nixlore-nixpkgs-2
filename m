@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepmenu: init at 1.2.2
-Date: Mon, 03 Oct 2022 19:25:15 +0000
-Message-ID: <163667.rc986144044@nixpkgs.nixlore.dev>
-In-Reply-To: <163667.patch.0c5624ceb1f3@nixpkgs.nixlore.dev>
-References: <163667@nixpkgs.nixlore.dev> <163667.patch.0c5624ceb1f3@nixpkgs.nixlore.dev>
+Subject: Re: Slack fails to install on Mac OS Monterey
+Date: Thu, 06 Oct 2022 07:39:36 +0000
+Message-ID: <163643.closed.1665041976@nixpkgs.nixlore.dev>
+In-Reply-To: <163643@nixpkgs.nixlore.dev>
+References: <163643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163667#discussion_r986144044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163643
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/keepmenu/default.nix b/pkgs/applications/misc/keepmenu/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  '';
-> +
-> +  propagatedBuildInputs = with python3Packages; [
-> +    pykeepass
-> +    pynput
-> +  ];
-> +
-> +  doCheck = false; # needs XServer
-
-Can we use xvfb-run?
+Closed.
