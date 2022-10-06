@@ -1,17 +1,36 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add TensorRT packages
-Date: Wed, 05 Oct 2022 16:04:12 +0000
-Message-ID: <178397.c1268632537@nixpkgs.nixlore.dev>
-In-Reply-To: <178397@nixpkgs.nixlore.dev>
-References: <178397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.dendrite: change ExecStartPre to a list
+Date: Thu, 06 Oct 2022 07:32:07 +0000
+Message-ID: <178447.rc988649836@nixpkgs.nixlore.dev>
+In-Reply-To: <178447.patch.7cee18eef353@nixpkgs.nixlore.dev>
+References: <178447@nixpkgs.nixlore.dev> <178447.patch.7cee18eef353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178397#issuecomment-1268632537
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178447#discussion_r988649836
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/matrix/dendrite.nix b/nixos/modules/services/matrix/dendrite.nix
+> @@ -271,11 +276,6 @@ in
+>          LimitNOFILE = 65535;
+>          EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
+>          LoadCredential = cfg.loadCredential;
+> -        ExecStartPre = ''
+> -          ${pkgs.envsubst}/bin/envsubst \
+> -            -i ${configurationYaml} \
+> -            -o /run/dendrite/dendrite.yaml
+> -        '';
 
-https://discourse.nixos.org/t/how-to-install-a-specific-version-of-cuda-and-cudnn/21725/4
+If you make this a list instead of a string, than its possible to expand the list by defining your own lists in your own config:
+
+```
+ExecStartPre = [''
+  ${pkgs.envsubst}/bin/envsubst \
+    -i ${configurationYaml} \
+    -o /run/dendrite/dendrite.yaml
+''];
+```
+
+I would prefer this approach because it saves one additional nix build (with expensive sandbox setup) and it makes the unit file more readable by not having additional scripts to look at.
