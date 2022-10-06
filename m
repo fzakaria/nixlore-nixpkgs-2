@@ -1,27 +1,15 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/filesystems: add automatic nilfs2 detection
-Date: Thu, 06 Oct 2022 07:26:11 +0000
-Message-ID: <193773.rc988644422@nixpkgs.nixlore.dev>
-In-Reply-To: <193773.rc988494462@nixpkgs.nixlore.dev>
-References: <193773@nixpkgs.nixlore.dev> <193773.rc988494462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dendrite: 0.9.9 -> 0.10.1
+Date: Thu, 06 Oct 2022 07:28:32 +0000
+Message-ID: <193767.merged.1665041312@nixpkgs.nixlore.dev>
+In-Reply-To: <193767@nixpkgs.nixlore.dev>
+References: <193767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193773#discussion_r988644422
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193767
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/nilfs2.nix b/nixos/modules/tasks/filesystems/nilfs2.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    };
-> +
-> +  };
-> +
-> +  options = {
-> +    boot.nilfs2 = {
-> +      cleanerd_conf = mkOption {
-> +        type = types.lines;
-
-This would be better indeed
+Merged into master as 988c9130e1e892de005127f160c3a70514352074.
