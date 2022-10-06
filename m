@@ -1,31 +1,29 @@
 From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] akkoma: init at 3.5.0
-Date: Thu, 06 Oct 2022 11:04:23 +0000
-Message-ID: <192285.rc988895062@nixpkgs.nixlore.dev>
-In-Reply-To: <192285.rc988456586@nixpkgs.nixlore.dev>
-References: <192285@nixpkgs.nixlore.dev> <192285.rc988456586@nixpkgs.nixlore.dev>
+Date: Thu, 06 Oct 2022 11:13:06 +0000
+Message-ID: <192285.c1269833854@nixpkgs.nixlore.dev>
+In-Reply-To: <192285@nixpkgs.nixlore.dev>
+References: <192285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#discussion_r988895062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#issuecomment-1269833854
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/akkoma.nix b/nixos/modules/services/web-apps/akkoma.nix
-> @@ -0,0 +1,615 @@
-> [...]
-> +    };
-> +
-> +
-> +    systemd.services.akkoma = {
-> +      confinement = {
-> +        enable = true;
-> +        packages = with pkgs; [ gnused imagemagick ffmpeg exiftool ];
-> +      };
+> * Tests pass
+> 
+>     * Sandboxing of the unit looks thorough
+> 
+>     * Configuration options -- looks extremely comprehensive
+> 
+>     * The test also seems to be a somewhat decent example of a minimal configuration, though I am not sure how much is required to make it production-ready
+> 
+>     * Frontends are packaged separately -- from what I remember, ability to replace frontends was one of the major features for Pleroma. It's cool that frontends are packaged separately, making it easier to package unofficial frontends.
 
-Would it be sufficient to just disable it by default?
+A lot of people using Akkoma on NixOS appear to modify and extend upstream frontends through their own derivations.
+ 
+> This makes me want to try deploying it, once it is merged. One small thing -- maybe it is a good idea to write a small piece for the [NixOS Manual's Configuration section](https://nixos.org/manual/nixos/unstable/index.html#ch-configuration)? Pleroma is in there, and it might be worth it to also mention Akkoma as a fork of Pleroma and a viable alternative.
 
-Properly configuring confinement requires a deeper understanding of Akkoma and the module, and I am fine with maintaining a module that works well both with and without confinement.
-
-The primary difference from a “vanilla” module are the addition of the `confinement.packages` list and conditional disabling of `serviceConfig.ProtectSystem`.
+I’ll consider it. Although the configuration option descriptions provide all the information required to set up the service itself, the database preparation and integration with a HTTP proxy might be interesting.
