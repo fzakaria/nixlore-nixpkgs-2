@@ -1,27 +1,17 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] akkoma: init at 3.5.0
-Date: Thu, 06 Oct 2022 00:36:09 +0000
-Message-ID: <192285.rc988456586@nixpkgs.nixlore.dev>
-In-Reply-To: <192285.patch.2490ee906edf@nixpkgs.nixlore.dev>
-References: <192285@nixpkgs.nixlore.dev> <192285.patch.2490ee906edf@nixpkgs.nixlore.dev>
+Date: Thu, 06 Oct 2022 00:36:33 +0000
+Message-ID: <192285.r1132184101@nixpkgs.nixlore.dev>
+In-Reply-To: <192285@nixpkgs.nixlore.dev>
+References: <192285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#discussion_r988456586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#pullrequestreview-1132184101
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/akkoma.nix b/nixos/modules/services/web-apps/akkoma.nix
-> @@ -0,0 +1,615 @@
-> [...]
-> +    };
-> +
-> +
-> +    systemd.services.akkoma = {
-> +      confinement = {
-> +        enable = true;
-> +        packages = with pkgs; [ gnused imagemagick ffmpeg exiftool ];
-> +      };
+Changes requested.
 
-We don't use `confinement` in NixOS modules. There has never been consensus to use this and it is a very large shift that would require agreement to start pushing out in our modules. Please remove.
+I haven't had time to give this module a real review, but I noticed one thing that needs to be removed.
