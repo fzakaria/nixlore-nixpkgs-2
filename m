@@ -1,15 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] detect-secrets: 1.3.0 -> 1.4.0
-Date: Thu, 06 Oct 2022 13:37:54 +0000
-Message-ID: <194732.merged.1665063474@nixpkgs.nixlore.dev>
-In-Reply-To: <194732@nixpkgs.nixlore.dev>
-References: <194732@nixpkgs.nixlore.dev>
+Subject: Mockoon and Mockoon CLI
+Date: Thu, 06 Oct 2022 13:41:52 +0000
+Message-ID: <194752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194732
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194752
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c053a8a99b1a1ac49cafc1bafb2afaf4429f306f.
+**Project description**
+_describe the project a little_
+
+Create mock APIs in seconds
+
+Mockoon is the easiest and quickest way to design and run mock REST APIs.
+No remote deployment, no account required, free and open-source.
+
+**Metadata**
+
+* homepage URL:https://mockoon.com/
+* source URL: https://github.com/mockoon/mockoon
+* license: mit
+* platforms: all
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/194752
