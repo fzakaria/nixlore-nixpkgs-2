@@ -1,70 +1,54 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] cudaPackages.tensorrt: handle unsupported cuda versions
-Date: Thu, 06 Oct 2022 19:27:09 +0000
-Message-ID: <194791.patch.8b9c61d5b8f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] cudaPackages_11_8: aarch64-linux support
+Date: Thu, 06 Oct 2022 19:27:10 +0000
+Message-ID: <194791.patch.408f9eeced61@nixpkgs.nixlore.dev>
 In-Reply-To: <194791@nixpkgs.nixlore.dev>
 References: <194791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194791/commits/8b9c61d5b8f1b0a028b6795f99bd9e2cef969b13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194791/commits/408f9eeced6152b93bb64ebc1722cec0a6eb74c6
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/math/tensorrt/extension.nix       | 22 +++++++++++++------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+ .../redist/build-cuda-redist-package.nix      | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/science/math/tensorrt/extension.nix b/pkgs/development/libraries/science/math/tensorrt/extension.nix
-index 2c4503272785..5d80e895bd1a 100644
---- a/pkgs/development/libraries/science/math/tensorrt/extension.nix
-+++ b/pkgs/development/libraries/science/math/tensorrt/extension.nix
-@@ -1,4 +1,5 @@
--final: prev: let
-+final: prev:
-+let
+diff --git a/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix b/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix
+index 9bbd7ea1da11..f736f56eed8e 100644
+--- a/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix
++++ b/pkgs/development/compilers/cudatoolkit/redist/build-cuda-redist-package.nix
+@@ -9,8 +9,21 @@ pname:
+ attrs:
  
-   inherit (final) callPackage;
-   inherit (prev) cudatoolkit cudaVersion lib pkgs;
-@@ -8,7 +9,7 @@ final: prev: let
-   buildTensorRTPackage = args:
-     callPackage ./generic.nix { } args;
- 
--  toUnderscore = str: lib.replaceStrings ["."] ["_"] str;
-+  toUnderscore = str: lib.replaceStrings [ "." ] [ "_" ] str;
- 
-   majorMinorPatch = str: lib.concatStringsSep "." (lib.take 3 (lib.splitVersion str));
- 
-@@ -18,14 +19,20 @@ final: prev: let
-     # Return the first file that is supported. In practice there should only ever be one anyway.
-     supportedFile = files: findFirst isSupported null files;
-     # Supported versions with versions as keys and file as value
--    supportedVersions = filterAttrs (version: file: file !=null ) (mapAttrs (version: files: supportedFile files) tensorRTVersions);
-+    supportedVersions = filterAttrs (version: file: file != null) (mapAttrs (version: files: supportedFile files) tensorRTVersions);
-     # Compute versioned attribute name to be used in this package set
-     computeName = version: "tensorrt_${toUnderscore version}";
-     # Add all supported builds as attributes
--    allBuilds = mapAttrs' (version: file: nameValuePair (computeName version) (buildTensorRTPackage (removeAttrs file ["fileVersionCuda"]))) supportedVersions;
-+    allBuilds = mapAttrs' (version: file: nameValuePair (computeName version) (buildTensorRTPackage (removeAttrs file [ "fileVersionCuda" ]))) supportedVersions;
-     # Set the default attributes, e.g. tensorrt = tensorrt_8_4;
--    defaultBuild = { "tensorrt" = allBuilds.${computeName tensorRTDefaultVersion}; };
--  in allBuilds // defaultBuild;
-+    defaultBuildName = computeName tensorRTDefaultVersion;
-+    defaultBuild =
-+      if
-+        builtins.hasAttr defaultBuildName allBuilds then
-+        { "tensorrt" = allBuilds.${defaultBuildName}; }
-+      else { };
-+  in
-+  allBuilds // defaultBuild;
- 
-   tensorRTVersions = {
-     "8.4.0" = [
-@@ -61,4 +68,5 @@ final: prev: let
-     "11.7" = "8.4.0";
-   }.${cudaVersion} or "8.4.0";
- 
--in tensorRTPackages
+ let
+-  arch = "linux-x86_64";
+-in stdenv.mkDerivation {
++  # (concatStringsSep "-") after reverseList after (split "-")
++  nixToNvidia = {
++    "x86_64-linux" = "linux-x86_64";
++    "aarch64-linux" = "linux-aarch64";
++  };
++
++  # Intersection of nixToNvidia and the manifest
++  distributedPlatforms = lib.filterAttrs
++    (nixArch: nvArch: builtins.hasAttr nvArch attrs)
++    nixToNvidia;
++
++  # Not evaluated unless hostPlatform is in the meta.platforms list
++  arch = nixToNvidia.${stdenv.hostPlatform.system};
 +in
-+tensorRTPackages
++stdenv.mkDerivation {
+   inherit pname;
+   inherit (attrs) version;
+ 
+@@ -46,6 +59,6 @@ in stdenv.mkDerivation {
+   meta = {
+     description = attrs.name;
+     license = lib.licenses.unfree;
+-    platforms = lib.optionals (lib.hasAttr arch attrs) [ "x86_64-linux" ];
++    platforms = lib.attrNames distributedPlatforms;
+   };
+ }
