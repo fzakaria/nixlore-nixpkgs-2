@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doppler: 3.42.0 -> 3.44.0
-Date: Thu, 06 Oct 2022 23:57:04 +0000
-Message-ID: <194733.merged.1665100624@nixpkgs.nixlore.dev>
-In-Reply-To: <194733@nixpkgs.nixlore.dev>
-References: <194733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tauon: 7.4.1 -> 7.4.2
+Date: Thu, 06 Oct 2022 23:57:35 +0000
+Message-ID: <194828.merged.1665100655@nixpkgs.nixlore.dev>
+In-Reply-To: <194828@nixpkgs.nixlore.dev>
+References: <194828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194733
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194828
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69a11eb7aa06726262f7562b08e5e75b41aba3e5.
+Merged into master as 7a88aae07585ba18dbcbcc882bc08c863199e203.
