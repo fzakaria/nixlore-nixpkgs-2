@@ -1,31 +1,41 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "somasis" <somasis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/data/fonts/linja-sike/default.nix
-Date: Thu, 06 Oct 2022 22:16:43 +0000
-Message-ID: <194819.patch.fa25dcb6d815@nixpkgs.nixlore.dev>
-In-Reply-To: <194819@nixpkgs.nixlore.dev>
-References: <194819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linja-pi-pu-lukin: init at unstable-2021-10-29
+Date: Thu, 06 Oct 2022 22:16:55 +0000
+Message-ID: <194820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194819/commits/fa25dcb6d815754cd3d5cbf62250526a2981e050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194820
 X-GitHub-Login: somasis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/linja-sike/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/data/fonts/linja-sike/default.nix b/pkgs/data/fonts/linja-sike/default.nix
-index f2b2e0da23a0..88c723bff22b 100644
---- a/pkgs/data/fonts/linja-sike/default.nix
-+++ b/pkgs/data/fonts/linja-sike/default.nix
-@@ -12,7 +12,7 @@ fetchurl {
-     install -D $downloadedFile $out/share/fonts/opentype/linja-sike.otf
-   '';
- 
--  sha256 = "sha256-TJcKIK6byBb9/zyoKHTmhMpOGwHYG/ZPmm72huSO/Yo=";
-+  sha256 = "sha256-LkjG1Oao/LqKwI+eRZPzShTh7lz5DkooltXm7vxZC9w=";
- 
-   meta = with lib; {
-     description = "An extensive sitelen pona font by lipamanka";
+A font for sitelen pona, a hieroglyphic writing system for the constructed language Toki Pona.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194820
+base-commit: aa7afd8d40d6beab71b90f77f7e73cf2fcd5616f
