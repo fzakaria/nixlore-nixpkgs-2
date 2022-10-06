@@ -1,65 +1,44 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "fabius" <fabius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] .github/workflows/update-terraform-providers.yml: re-enable
-Date: Thu, 06 Oct 2022 22:38:00 +0000
-Message-ID: <194825.patch.a8d8d9fee56c@nixpkgs.nixlore.dev>
-In-Reply-To: <194825@nixpkgs.nixlore.dev>
-References: <194825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] add ory-cli
+Date: Thu, 06 Oct 2022 22:50:13 +0000
+Message-ID: <194826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194825/commits/a8d8d9fee56c5c5632744f5c973301e6eebdd92e
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194826
+X-GitHub-Login: fabius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- run daily with updateScript, will create a commit for each provider update
-- drop wip label and failure comment
----
- .../workflows/update-terraform-providers.yml  | 21 +++++++------------
- 1 file changed, 7 insertions(+), 14 deletions(-)
+###### Description of changes
 
-diff --git a/.github/workflows/update-terraform-providers.yml b/.github/workflows/update-terraform-providers.yml
-index 593ddf14f3ec..f996e86376e1 100644
---- a/.github/workflows/update-terraform-providers.yml
-+++ b/.github/workflows/update-terraform-providers.yml
-@@ -1,8 +1,8 @@
- name: "Update terraform-providers"
- 
- on:
--  #schedule:
--  #  - cron: "14 3 * * 0"
-+  schedule:
-+    - cron: "0 3 * * *"
-   workflow_dispatch:
- 
- permissions:
-@@ -28,10 +28,11 @@ jobs:
-         run: |
-           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-           git config user.name "github-actions[bot]"
--          pushd pkgs/applications/networking/cluster/terraform-providers
--          ./update-all-providers --no-build
--          git commit -m "${{ steps.setup.outputs.title }}" providers.json
--          popd
-+          nix-shell \
-+            maintainers/scripts/update.nix \
-+            --argstr commit true \
-+            --argstr keep-going true \
-+            --argstr path terraform-providers
-       - name: create PR
-         uses: peter-evans/create-pull-request@v4
-         with:
-@@ -44,13 +45,5 @@ jobs:
-             ```
-           branch: terraform-providers-update
-           delete-branch: false
--          labels: "2.status: work-in-progress"
-           title: ${{ steps.setup.outputs.title }}
-           token: ${{ secrets.GITHUB_TOKEN }}
--      - name: comment on failure
--        uses: peter-evans/create-or-update-comment@v2
--        if: ${{ failure() }}
--        with:
--          issue-number: 153416
--          body: |
--            Automatic update of terraform providers [failed](https://github.com/NixOS/nixpkgs/actions/runs/${{ github.run_id }}).
+This PR adds Ory's CLI.
+
+- [Ory Homepage](https://ory.sh)
+- [Ory CLI Repo](https://github.com/ory/cli)
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194826
+base-commit: 4fb9aeae230dab04d951a2f380b82f1e0584e6e6
