@@ -1,13 +1,13 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "olafklingt" <olafklingt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Introduce `dockerTools.buildNixShellImage`
-Date: Thu, 06 Oct 2022 09:00:54 +0000
-Message-ID: <172736.rc988748021@nixpkgs.nixlore.dev>
-In-Reply-To: <172736.patch.8ec0837a72b5@nixpkgs.nixlore.dev>
-References: <172736@nixpkgs.nixlore.dev> <172736.patch.8ec0837a72b5@nixpkgs.nixlore.dev>
+Date: Thu, 06 Oct 2022 09:25:32 +0000
+Message-ID: <172736.rc988797277@nixpkgs.nixlore.dev>
+In-Reply-To: <172736.rc988748021@nixpkgs.nixlore.dev>
+References: <172736@nixpkgs.nixlore.dev> <172736.rc988748021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172736#discussion_r988748021
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172736#discussion_r988797277
+X-GitHub-Login: olafklingt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +Check the build result:
 > +```console
 
-I wonder why people don't keep an empty line between paragraphs and code blocks. @olafklingt I also see this in your PRs. My mental markdown parser trips over this. I won't annoy people about this (yet), but maybe someone can explain what that's about. IMHO block-level elements should be separated by empty lines. I know this is not how all the Markdowns out there see things, but we write this stuff for people to read and only very rarely for machines to process.
+The answer is: small screens. I started to clean that up. iknowsomepeoplethingwhitespacesandlinebreaksimprovereadability.
