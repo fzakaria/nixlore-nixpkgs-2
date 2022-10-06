@@ -1,19 +1,26 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.jakebecker.elixir-ls: alias
-Date: Thu, 06 Oct 2022 15:43:13 +0000
-Message-ID: <194742.c1270295692@nixpkgs.nixlore.dev>
-In-Reply-To: <194742@nixpkgs.nixlore.dev>
-References: <194742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] netbsd: Adapt to BSD-common infra changes for FreeBSD
+Date: Thu, 06 Oct 2022 15:49:41 +0000
+Message-ID: <194698.rc989218301@nixpkgs.nixlore.dev>
+In-Reply-To: <194698.patch.044163d6ef47@nixpkgs.nixlore.dev>
+References: <194698@nixpkgs.nixlore.dev> <194698.patch.044163d6ef47@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194742#issuecomment-1270295692
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194698#discussion_r989218301
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> there is another place where you can issue a warning when a particular package is used to signify that its deprecated. If you search for the word deprecated, you should find it. Just in case you are interested.
+> diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
+> @@ -281,11 +281,12 @@ in lib.makeScopeWithSplicing
+>  
+>    # HACK: to ensure parent directories exist. This emulates GNU
+>    # install’s -D option. No alternative seems to exist in BSD install.
+> -  install = let binstall = writeText "binstall" ''
+> -    #!${stdenv.shell}
+> -    for last in $@; do true; done
+> +  install = let binstall = writeScript "binstall" ''
+> +    #!${runtimeShell}
 
-Yes, I am interested to this cleanly.
-
-I tried to check before and after your message but with 700 occurrences of "deprecated", I could not find how to do it. A tip would be welcome.
+Could just change to `writeShellScript` and make the shebang automatic if you want.
