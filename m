@@ -1,17 +1,30 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Podman API Service fails to start
-Date: Thu, 06 Oct 2022 07:45:23 +0000
-Message-ID: <194155.c1269509643@nixpkgs.nixlore.dev>
-In-Reply-To: <194155@nixpkgs.nixlore.dev>
-References: <194155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librist: init at v0.2.7
+Date: Thu, 06 Oct 2022 07:49:34 +0000
+Message-ID: <194518.rc988665942@nixpkgs.nixlore.dev>
+In-Reply-To: <194518.patch.2e4667552573@nixpkgs.nixlore.dev>
+References: <194518@nixpkgs.nixlore.dev> <194518.patch.2e4667552573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194155#issuecomment-1269509643
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194518#discussion_r988665942
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Perhaps the systemd unit needs to be patched to contain the nix store path to podman?
+> diff --git a/pkgs/development/libraries/librist/default.nix b/pkgs/development/libraries/librist/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    cmocka
+> +    mbedtls
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "A library that can be used to easily add the RIST protocol to your application.";
+> +    homepage = "https://code.videolan.org/rist/librist";
+> +    license = licenses.bsd3;
 
-This was done in https://github.com/NixOS/nixpkgs/commit/f063970e50f9c8460398988c0fe3b3e96082c8eb
+```suggestion
+    license = with licenses; [ bsd2 mit isc ];
+```
+This mirrors what [Debian uses](https://metadata.ftp-master.debian.org/changelogs//main/libr/librist/librist_0.2.7+dfsg-1_copyright) and looks reasonable
