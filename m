@@ -1,31 +1,25 @@
-From: "mdarocha" <git@mdarocha.pl>
+From: "dguibert" <dguibert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dotnet-sdk: properly copy license files. After changing license files to be in /share/doc, the combining script required fixes.
-Date: Thu, 06 Oct 2022 20:01:41 +0000
-Message-ID: <194797.patch.2c3a2ac7e2ce@nixpkgs.nixlore.dev>
-In-Reply-To: <194797@nixpkgs.nixlore.dev>
-References: <194797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cudatoolkit: introduce 11.8.0
+Date: Thu, 06 Oct 2022 20:03:55 +0000
+Message-ID: <194705.rc989436961@nixpkgs.nixlore.dev>
+In-Reply-To: <194705.rc989416198@nixpkgs.nixlore.dev>
+References: <194705@nixpkgs.nixlore.dev> <194705.rc989416198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194797/commits/2c3a2ac7e2ce9bc4bc830e5ce53d27ae5059aae2
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194705#discussion_r989436961
+X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/dotnet/combine-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -5555,6 +5555,7 @@ with pkgs;
+>    cudaPackages_11_5 = callPackage ./cuda-packages.nix { cudaVersion = "11.5"; };
+>    cudaPackages_11_6 = callPackage ./cuda-packages.nix { cudaVersion = "11.6"; };
+>    cudaPackages_11_7 = callPackage ./cuda-packages.nix { cudaVersion = "11.7"; };
+> +  cudaPackages_11_8 = callPackage ./cuda-packages.nix { cudaVersion = "11.8"; };
+>    cudaPackages_11 = cudaPackages_11_7;
 
-diff --git a/pkgs/development/compilers/dotnet/combine-packages.nix b/pkgs/development/compilers/dotnet/combine-packages.nix
-index 62461dbf32e2..7ca28e2fdc43 100644
---- a/pkgs/development/compilers/dotnet/combine-packages.nix
-+++ b/pkgs/development/compilers/dotnet/combine-packages.nix
-@@ -21,7 +21,7 @@ assert lib.assertMsg ((builtins.length packages) > 0)
-       makeWrapper
-     ];
-     postBuild = ''
--      cp -R ${cli}/{dotnet,LICENSE.txt,nix-support,ThirdPartyNotices.txt} $out/
-+      cp -R ${cli}/{dotnet,share,nix-support} $out/
- 
-       mkdir $out/bin
-       ln -s $out/dotnet $out/bin/dotnet
+Yes, but as the current version of cudnn is not compatible with version 11.8 of cuda, I've not updated the alias.
+
+If there is a consensus, no problem to update it
