@@ -1,29 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinx-basic-ng: 0.0.1.a12 -> 1.0.0.beta1
-Date: Thu, 06 Oct 2022 08:02:13 +0000
-Message-ID: <194092.c1269534793@nixpkgs.nixlore.dev>
-In-Reply-To: <194092@nixpkgs.nixlore.dev>
-References: <194092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [staging-next] python3Packages.protobuf: fix drv version
+Date: Thu, 06 Oct 2022 08:11:54 +0000
+Message-ID: <194111.c1269549046@nixpkgs.nixlore.dev>
+In-Reply-To: <194111@nixpkgs.nixlore.dev>
+References: <194111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194092#issuecomment-1269534793
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194111#issuecomment-1269549046
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 194092` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I'm still running nixpkgs-review to see how it goes.
 
-  11 packages built:
-
-- kitty
-- pgcli (python310Packages.pgcli)
-- python310Packages.furo
-- python310Packages.pgspecial
-- python310Packages.psycopg
-- python310Packages.sphinx-basic-ng
-- python39Packages.furo
-- python39Packages.pgcli
-- python39Packages.pgspecial
-- python39Packages.psycopg
-- python39Packages.sphinx-basic-ng
+Any update?
