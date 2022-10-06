@@ -1,19 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] add srapenne as maintainer
-Date: Thu, 06 Oct 2022 16:18:01 +0000
-Message-ID: <194484.r1133298636@nixpkgs.nixlore.dev>
-In-Reply-To: <194484@nixpkgs.nixlore.dev>
-References: <194484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librist: init at v0.2.7
+Date: Thu, 06 Oct 2022 16:20:02 +0000
+Message-ID: <194518.r1133303866@nixpkgs.nixlore.dev>
+In-Reply-To: <194518@nixpkgs.nixlore.dev>
+References: <194518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194484#pullrequestreview-1133298636
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194518#pullrequestreview-1133303866
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks alot for picking up unmaintained packages!
-
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+Reviewed-by: raphaelr <raphaelr@users.noreply.github.com>
