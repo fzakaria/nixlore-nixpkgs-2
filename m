@@ -1,30 +1,41 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rectangle: add meta.sourceProvenance
-Date: Thu, 06 Oct 2022 01:24:10 +0000
-Message-ID: <194681.patch.678fff861674@nixpkgs.nixlore.dev>
-In-Reply-To: <194681@nixpkgs.nixlore.dev>
-References: <194681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wxformbuilder: unstable-2020-08-18 -> unstable-2022-09-26
+Date: Thu, 06 Oct 2022 01:24:14 +0000
+Message-ID: <194682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194681/commits/678fff8616745c5054c801cd83a59584cd224470
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194682
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/rectangle/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Description of changes
 
-diff --git a/pkgs/os-specific/darwin/rectangle/default.nix b/pkgs/os-specific/darwin/rectangle/default.nix
-index 832d1667ce37..8261c4198c1c 100644
---- a/pkgs/os-specific/darwin/rectangle/default.nix
-+++ b/pkgs/os-specific/darwin/rectangle/default.nix
-@@ -21,6 +21,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Move and resize windows in macOS using keyboard shortcuts or snap areas";
-     homepage = "https://rectangleapp.com/";
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     platforms = platforms.darwin;
-     maintainers = with maintainers; [ Enzime ];
-     license = licenses.mit;
+Also added myself as a maintainer.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194682
+base-commit: 8f0c7e38cbd47df68fa560a0c9ea5f42fb5f82e9
