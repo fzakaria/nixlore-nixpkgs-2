@@ -1,43 +1,64 @@
-From: "colemickens" <colemickens@users.noreply.github.com>
+From: "Cole Mickens" <cole.mickens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos: tailscale: option to disable path warning
-Date: Thu, 06 Oct 2022 15:57:31 +0000
-Message-ID: <194768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: tailscale: option to disable path warning
+Date: Thu, 06 Oct 2022 15:57:32 +0000
+Message-ID: <194768.patch.00111980f1d9@nixpkgs.nixlore.dev>
+In-Reply-To: <194768@nixpkgs.nixlore.dev>
+References: <194768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194768/commits/00111980f1d92765014615557c9b3c63d3b0f0fb
 X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-fixed #194623 by adding an option `services.tailscale.ignoreReversePathFilter` to quiet a warning that is relevant to only some tailscale clients/users.
-
-cc: @LunNova @danderson
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194768
-base-commit: d618530963a0e1d112c2584e2fc1ae9743cf7b08
+ nixos/modules/services/networking/tailscale.nix | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
+index eb3afe118c64..1da80ba4b923 100644
+--- a/nixos/modules/services/networking/tailscale.nix
++++ b/nixos/modules/services/networking/tailscale.nix
+@@ -8,7 +8,8 @@ let
+   rpfMode = config.networking.firewall.checkReversePath;
+   isNetworkd = config.networking.useNetworkd;
+   rpfIsStrict = rpfMode == true || rpfMode == "strict";
+-in {
++in
++{
+   meta.maintainers = with maintainers; [ danderson mbaillie twitchyliquid64 ];
+ 
+   options.services.tailscale = {
+@@ -32,6 +33,12 @@ in {
+       description = lib.mdDoc "Username or user ID of the user allowed to to fetch Tailscale TLS certificates for the node.";
+     };
+ 
++    ignoreReversePathFilter = mkOption {
++      type = types.bool;
++      default = false;
++      description = lib.mdDoc "Do not warn about strict reverse path filtering.";
++    };
++
+     package = mkOption {
+       type = types.package;
+       default = pkgs.tailscale;
+@@ -41,15 +48,15 @@ in {
+   };
+ 
+   config = mkIf cfg.enable {
+-    warnings = optional (firewallOn && rpfIsStrict) "Strict reverse path filtering breaks Tailscale exit node use and some subnet routing setups. Consider setting `networking.firewall.checkReversePath` = 'loose'";
++    warnings = optional (firewallOn && rpfIsStrict && !cfg.ignoreReversePathFilter) "Strict reverse path filtering breaks Tailscale exit node use and some subnet routing setups. Consider setting `networking.firewall.checkReversePath` = 'loose', or silence this warning with `services.tailscale.ignoreReversePathFilter = true;`";
+     environment.systemPackages = [ cfg.package ]; # for the CLI
+     systemd.packages = [ cfg.package ];
+     systemd.services.tailscaled = {
+       wantedBy = [ "multi-user.target" ];
+       path = [
+         config.networking.resolvconf.package # for configuring DNS in some configs
+-        pkgs.procps     # for collecting running services (opt-in feature)
+-        pkgs.glibc      # for `getent` to look up user shells
++        pkgs.procps # for collecting running services (opt-in feature)
++        pkgs.glibc # for `getent` to look up user shells
+       ];
+       serviceConfig.Environment = [
+         "PORT=${toString cfg.port}"
