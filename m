@@ -1,19 +1,23 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/debug: throw functions that have been deprecated since 2018
-Date: Thu, 06 Oct 2022 22:01:58 +0000
-Message-ID: <194780.c1270743609@nixpkgs.nixlore.dev>
-In-Reply-To: <194780@nixpkgs.nixlore.dev>
-References: <194780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cudatoolkit: introduce 11.8.0
+Date: Thu, 06 Oct 2022 22:07:04 +0000
+Message-ID: <194705.rc989519152@nixpkgs.nixlore.dev>
+In-Reply-To: <194705.rc989416198@nixpkgs.nixlore.dev>
+References: <194705@nixpkgs.nixlore.dev> <194705.rc989416198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194780#issuecomment-1270743609
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194705#discussion_r989519152
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> To deprecate something, it first needs an explanatory warning in one release, an explanatory error in another, and then it can be removed in a further release down the line.
-> 
-> This means for functions without a warning you should add one and for ones with a warning you should make it an error instead.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -5555,6 +5555,7 @@ with pkgs;
+>    cudaPackages_11_5 = callPackage ./cuda-packages.nix { cudaVersion = "11.5"; };
+>    cudaPackages_11_6 = callPackage ./cuda-packages.nix { cudaVersion = "11.6"; };
+>    cudaPackages_11_7 = callPackage ./cuda-packages.nix { cudaVersion = "11.7"; };
+> +  cudaPackages_11_8 = callPackage ./cuda-packages.nix { cudaVersion = "11.8"; };
+>    cudaPackages_11 = cudaPackages_11_7;
 
-i've added throws and `FILL IN`'s for functions which i don't know how they were used and don't know the replacement
+(I'd do the bump in a separate commit, because everything else we can backport to 22.05)
