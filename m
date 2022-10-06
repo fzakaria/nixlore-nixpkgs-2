@@ -1,63 +1,39 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubectl-doctor: fix build with go 1.18
-Date: Thu, 06 Oct 2022 03:25:09 +0000
-Message-ID: <194693.patch.f95042fb8723@nixpkgs.nixlore.dev>
-In-Reply-To: <194693@nixpkgs.nixlore.dev>
-References: <194693@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] docker, podman, etc: enable nixosTests on aarch64-linux
+Date: Thu, 06 Oct 2022 03:25:31 +0000
+Message-ID: <194694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194693/commits/f95042fb87234bd7c2fd29bb044d3cb00781afc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194694
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/kubectl-doctor/default.nix   | 13 +++++++++++--
- pkgs/top-level/all-packages.nix                     |  5 +----
- 2 files changed, 12 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/cluster/kubectl-doctor/default.nix b/pkgs/applications/networking/cluster/kubectl-doctor/default.nix
-index 5e78cc9b72bd..8e504294053b 100644
---- a/pkgs/applications/networking/cluster/kubectl-doctor/default.nix
-+++ b/pkgs/applications/networking/cluster/kubectl-doctor/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{ lib, buildGoModule, fetchFromGitHub, fetchpatch }:
- 
- buildGoModule rec {
-   pname = "kubectl-doctor";
-@@ -11,7 +11,16 @@ buildGoModule rec {
-     sha256 = "sha256-yp5OfSDxIASiCgISUVNxfe3dsLukgIoHARVPALIaQfY=";
-   };
- 
--  vendorSha256 = "sha256-pdg65q7iMkcpFvSVUTa07m5URLQNNEfWQ4mdGu4suBM=";
-+  patches = [
-+    (fetchpatch {
-+      # https://github.com/emirozer/kubectl-doctor/pull/21
-+      name = "go-1.19-client-go-0.25.patch";
-+      url = "https://github.com/emirozer/kubectl-doctor/commit/a987ef58063e305409034af280d688a11682dbb9.patch";
-+      sha256 = "sha256-NQd/WxUfYwBDowhnoUWaOV8k7msiOhff3Bjux+a9R9E=";
-+    })
-+  ];
-+
-+  vendorSha256 = "sha256-qhffg/s1RZFNW0nHLbJ89yqLzdC72ARXdbSfMLJK2pQ=";
- 
-   postInstall = ''
-     mv $out/bin/{cmd,kubectl-doctor}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0da2d62627be..1ffc9d00333c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29320,10 +29320,7 @@ with pkgs;
- 
-   kuttl = callPackage ../applications/networking/cluster/kuttl { };
- 
--  kubectl-doctor = callPackage ../applications/networking/cluster/kubectl-doctor {
--    # pinned due to build failure or vendoring problems. When unpinning double check with: nix-build -A $name.go-modules --rebuild
--    buildGoModule = buildGo117Module;
--  };
-+  kubectl-doctor = callPackage ../applications/networking/cluster/kubectl-doctor { };
- 
-   kubectl-example = callPackage ../applications/networking/cluster/kubectl-example { };
- 
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194694
+base-commit: eb49b683f36e26f19f0d043ca94470a4ed02c235
