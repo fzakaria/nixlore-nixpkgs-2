@@ -1,27 +1,17 @@
-From: "CaptainJawZ" <CaptainJawZ@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] furtherhance: init at 1.6.0
-Date: Sun, 02 Oct 2022 18:00:44 +0000
-Message-ID: <182405.rc985274574@nixpkgs.nixlore.dev>
-In-Reply-To: <182405.rc985242931@nixpkgs.nixlore.dev>
-References: <182405@nixpkgs.nixlore.dev> <182405.rc985242931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] unfs3: 0.9.22 -> 0.10.0
+Date: Thu, 06 Oct 2022 03:41:49 +0000
+Message-ID: <182309.c1269268196@nixpkgs.nixlore.dev>
+In-Reply-To: <182309@nixpkgs.nixlore.dev>
+References: <182309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182405#discussion_r985274574
-X-GitHub-Login: CaptainJawZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182309#issuecomment-1269268196
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/furtherance/default.nix b/pkgs/applications/misc/furtherance/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    libadwaita
-> +    sqlite
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Track your time without being tracked";
-> +    homepage = "https://github.com/lakoliu/Furtherance";
-> +    license = licenses.gpl3Only;
+I've been using this for almost three months and haven't encountered any issues.
 
-Your requests should be present on the latest commit!
+I've [asked upstream to tag a release](https://github.com/unfs3/unfs3/issues/23#issuecomment-1269265375); when they do that I will revise and undraftify this.  Hopefully that happens before the 22.11 release.
