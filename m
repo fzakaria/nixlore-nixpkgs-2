@@ -1,23 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] treewide: *Flags convert to list from str
-Date: Thu, 06 Oct 2022 23:20:42 +0000
-Message-ID: <194256.rc989552764@nixpkgs.nixlore.dev>
-In-Reply-To: <194256.rc989489838@nixpkgs.nixlore.dev>
-References: <194256@nixpkgs.nixlore.dev> <194256.rc989489838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openapi-core: 0.14.2 -> 0.15.0
+Date: Thu, 06 Oct 2022 23:23:58 +0000
+Message-ID: <194236.r1133736340@nixpkgs.nixlore.dev>
+In-Reply-To: <194236@nixpkgs.nixlore.dev>
+References: <194236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194256#discussion_r989552764
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194236#pullrequestreview-1133736340
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/installed-tests/default.nix b/nixos/tests/installed-tests/default.nix
-> @@ -67,7 +67,7 @@ let
->              '' +
->              ''
->                machine.succeed(
-> -                  "gnome-desktop-testing-runner ${testRunnerFlags} -d '${tested.installedTests}/share'"
-> +                  "gnome-desktop-testing-runner ${toString testRunnerFlags} -d '${tested.installedTests}/share'"
+Approved.
 
-switched
+Reviewed-by: wegank <wegank@users.noreply.github.com>
