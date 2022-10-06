@@ -1,29 +1,24 @@
-From: "fabius" <fabius@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] add ory-cli
-Date: Thu, 06 Oct 2022 22:50:13 +0000
-Message-ID: <194826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] cbqn: 0.pre+date=2022-05-06 -> 0.pre+date=2022-10-04
+Date: Thu, 06 Oct 2022 22:52:04 +0000
+Message-ID: <194827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194826
-X-GitHub-Login: fabius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194827
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ###### Description of changes
 
-This PR adds Ory's CLI.
-
-- [Ory Homepage](https://ory.sh)
-- [Ory CLI Repo](https://github.com/ory/cli)
-
 ###### Things done
 
 - Built on platform(s)
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
 - [ ] Tested, as applicable:
   - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
@@ -31,7 +26,7 @@ This PR adds Ory's CLI.
   - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
   - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
 - [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
 - [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
@@ -40,5 +35,5 @@ This PR adds Ory's CLI.
 - [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194826
-base-commit: 4fb9aeae230dab04d951a2f380b82f1e0584e6e6
+GitHub: https://github.com/NixOS/nixpkgs/pull/194827
+base-commit: 91d1eb9f2a9c4e3c9d68a59f6c0cada8c63d5340
