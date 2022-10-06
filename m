@@ -1,41 +1,17 @@
-From: "kilianar" <mail@kilianar.de>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 5.61.1 -> 5.62.0
-Date: Thu, 06 Oct 2022 08:24:51 +0000
-Message-ID: <194722.patch.5ccd68f9c013@nixpkgs.nixlore.dev>
-In-Reply-To: <194722@nixpkgs.nixlore.dev>
-References: <194722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prl-tools: add patch against 6.0
+Date: Thu, 06 Oct 2022 08:27:56 +0000
+Message-ID: <194588.c1269576445@nixpkgs.nixlore.dev>
+In-Reply-To: <194588@nixpkgs.nixlore.dev>
+References: <194588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194722/commits/5ccd68f9c013cbd3b72f2d90ed19b271e88249f0
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194588#issuecomment-1269576445
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/signalapp/Signal-Desktop/releases/tag/v5.62.0
----
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index a42ffc6ed864..97a8d7d074e1 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -9,7 +9,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "5.61.1"; # Please backport all updates to the stable channel.
-+  version = "5.62.0"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "sha256-iEWJ0/rzQMZaZKwume+akMgRg71tVwhlovIGC129B/8=";
-+    sha256 = "sha256-ehRwGZM4lj+pgxUnBlBfcYt2JypuZ5PX3S5ymZriRWA=";
-   };
- 
-   nativeBuildInputs = [
+https://discourse.nixos.org/t/prs-already-reviewed/2617/630
