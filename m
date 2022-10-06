@@ -1,22 +1,17 @@
-From: "Garmelon" <Garmelon@users.noreply.github.com>
+From: "NukaDuka" <NukaDuka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/acme: Various fixes
-Date: Thu, 06 Oct 2022 10:16:29 +0000
-Message-ID: <191861.rc988853710@nixpkgs.nixlore.dev>
-In-Reply-To: <191861.rc987490587@nixpkgs.nixlore.dev>
-References: <191861@nixpkgs.nixlore.dev> <191861.rc987490587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] karma: init at 0.108
+Date: Thu, 06 Oct 2022 10:31:26 +0000
+Message-ID: <191922.c1269772403@nixpkgs.nixlore.dev>
+In-Reply-To: <191922@nixpkgs.nixlore.dev>
+References: <191922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191861#discussion_r988853710
-X-GitHub-Login: Garmelon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191922#issuecomment-1269772403
+X-GitHub-Login: NukaDuka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
-> @@ -325,6 +325,7 @@ let
->          '');
->        } // optionalAttrs (data.listenHTTP != null && toInt (elemAt (splitString ":" data.listenHTTP) 1) < 1024) {
->          CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
-> +        AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
+@aanderse I refactored the `settings` option according to RFC42. This should help ease the effort needed to update the module if the upstream author decides to change some of the config parameters. Thanks for the recommendation! 
 
-AmbientCapabilities was added because of #191794
+Along with this, I made the changes you suggested. Please review.
