@@ -1,17 +1,23 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librist: init at v0.2.7
-Date: Thu, 06 Oct 2022 16:20:02 +0000
-Message-ID: <194518.r1133303866@nixpkgs.nixlore.dev>
-In-Reply-To: <194518@nixpkgs.nixlore.dev>
-References: <194518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: *Flags convert to list from str
+Date: Thu, 06 Oct 2022 16:48:28 +0000
+Message-ID: <194256.rc989277257@nixpkgs.nixlore.dev>
+In-Reply-To: <194256.rc986080798@nixpkgs.nixlore.dev>
+References: <194256@nixpkgs.nixlore.dev> <194256.rc986080798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194518#pullrequestreview-1133303866
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194256#discussion_r989277257
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/science/biology/megahit/default.nix b/pkgs/applications/science/biology/megahit/default.nix
+> @@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+>    nativeBuildInputs = [ cmake ];
+>    buildInputs = [ zlib ];
+>  
+> -  cmakeFlags = lib.optional stdenv.hostPlatform.isStatic [
+> +  cmakeFlags = lib.optionals stdenv.hostPlatform.isStatic [
 
-Reviewed-by: raphaelr <raphaelr@users.noreply.github.com>
+did it in this pr
