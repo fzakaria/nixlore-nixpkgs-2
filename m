@@ -1,30 +1,42 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio: 28.0.3 (additional to 27.x)
-Date: Thu, 06 Oct 2022 17:03:40 +0000
-Message-ID: <194578.c1270416847@nixpkgs.nixlore.dev>
-In-Reply-To: <194578@nixpkgs.nixlore.dev>
-References: <194578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [backport staging-22.05] mesa: Install radv override configs into $out
+Date: Thu, 06 Oct 2022 17:13:40 +0000
+Message-ID: <194777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194578#issuecomment-1270416847
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194777
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-obs doesn't pick up its built-in plugins, setting OBS_PLUGINS_PATH to ./result/lib/obs-plugins (same with OBS_PLUGINS_DATA_PATH and share) makes startup succeed. Trying to figure out how to properly fix that.
 
-Also we should consider building it with [Qt 6](https://github.com/obsproject/obs-studio/discussions/6481), which may cause plugin incompatibilities however.
+###### Description of changes
 
-Edit v2: Found it:
+Backport of #194025 to 22.05.
 
-1. [obs-nix.c](https://github.com/obsproject/obs-studio/blob/master/libobs/obs-nix.c#L57) (referring to unix, not us) sets the default plugin path to `OBS_INSTALL_PREFIX "/" OBS_PLUGIN_DESTINATION`.
-2. OBS_INSTALL_PREFIX is [`$out`](https://github.com/obsproject/obs-studio/blob/8db359d060881221771b15967e9638dafb1b7809/cmake/Modules/ObsDefaults_Linux.cmake#L76) (so an absolute store path)
-3. OBS_PLUGINS_DATA_PATH is [`${OBS_LIBRARY_DESTINATION}/obs-plugins`](https://github.com/obsproject/obs-studio/blob/ef2b0a0f52302e3c22b64feccfdbe096043ba1c5/cmake/external/ObsPluginHelpers.cmake#L526)
-4. OBS_LIBRARY_DESTINATION is [`CMAKE_INSTALL_LIBDIR`](https://github.com/obsproject/obs-studio/blob/8db359d060881221771b15967e9638dafb1b7809/cmake/Modules/ObsDefaults_Linux.cmake#L69)
-5. CMAKE_INSTALL_LIBDIR is [`$out/lib`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/build-managers/cmake/setup-hook.sh#L101), so again an absolute store path
-6. Therefore, the builtin plugin path is "/nix/store/bla/" + "/" + "/nix/store/bla/lib", which is wrong
+###### Things done
 
-The issue is that obs assumes that CMAKE_INSTALL_LIBDIR is a relative directory (usually, just `lib`). Compare with [Alpine Linux](https://git.alpinelinux.org/aports/tree/community/obs-studio/APKBUILD#n68).
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Thinking of a solution
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194777
+base-commit: 519a6f1ffc8b71fa2a3e5ba1b3017410aa44493f
