@@ -1,20 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "dmadisetti" <dmadisetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix: updating all-cabal-hashes do not invalidate callHackage
-Date: Thu, 06 Oct 2022 19:07:19 +0000
-Message-ID: <194753.r1133510676@nixpkgs.nixlore.dev>
-In-Reply-To: <194753@nixpkgs.nixlore.dev>
-References: <194753@nixpkgs.nixlore.dev>
+Subject: Support for singularity-tools definition files
+Date: Thu, 06 Oct 2022 19:14:40 +0000
+Message-ID: <194789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194753#pullrequestreview-1133510676
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194789
+X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In favor, but needs
+**Project description**
+Currently singularity-tools (https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/singularity-tools/default.nix) supports a bare container with a script to run. It'd be nice if we could extend to the full definition file spec: https://docs.sylabs.io/guides/3.5/user-guide/definition_files.html
 
-1. changelog entry
-2. conformant commit messages (see CONTRIBUTING.md)
+pinging relevant people: @jbedo, @cfhammill
 
-Rationale: gcrooting IFD derivations is not a solved problem, hacks like this one are possible, but as shown behave unexpectedly; so it seems better to stay with the bad, but understood status quo, rather than a hacky, unclear improvement
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/194789
