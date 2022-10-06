@@ -1,25 +1,15 @@
 From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: tailscale: option to disable path warning
-Date: Thu, 06 Oct 2022 16:03:40 +0000
-Message-ID: <194768.rc989232982@nixpkgs.nixlore.dev>
-In-Reply-To: <194768.patch.00111980f1d9@nixpkgs.nixlore.dev>
-References: <194768@nixpkgs.nixlore.dev> <194768.patch.00111980f1d9@nixpkgs.nixlore.dev>
+Date: Thu, 06 Oct 2022 16:03:51 +0000
+Message-ID: <194768.r1133277450@nixpkgs.nixlore.dev>
+In-Reply-To: <194768@nixpkgs.nixlore.dev>
+References: <194768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194768#discussion_r989232982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194768#pullrequestreview-1133277450
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
-> @@ -32,6 +33,12 @@ in {
->        description = lib.mdDoc "Username or user ID of the user allowed to to fetch Tailscale TLS certificates for the node.";
->      };
->  
-> +    ignoreReversePathFilter = mkOption {
-> +      types = types.bool;
-
-```suggestion
-      type = types.bool;
-```
+Changes requested.
