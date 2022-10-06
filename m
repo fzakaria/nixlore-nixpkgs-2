@@ -1,23 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cudatoolkit: introduce 11.8.0
-Date: Thu, 06 Oct 2022 21:55:38 +0000
-Message-ID: <194705.rc989512905@nixpkgs.nixlore.dev>
-In-Reply-To: <194705.rc989416198@nixpkgs.nixlore.dev>
-References: <194705@nixpkgs.nixlore.dev> <194705.rc989416198@nixpkgs.nixlore.dev>
+Subject: Re: Support for singularity-tools definition files
+Date: Thu, 06 Oct 2022 21:57:20 +0000
+Message-ID: <194789.c1270740127@nixpkgs.nixlore.dev>
+In-Reply-To: <194789@nixpkgs.nixlore.dev>
+References: <194789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194705#discussion_r989512905
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194789#issuecomment-1270740127
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5555,6 +5555,7 @@ with pkgs;
->    cudaPackages_11_5 = callPackage ./cuda-packages.nix { cudaVersion = "11.5"; };
->    cudaPackages_11_6 = callPackage ./cuda-packages.nix { cudaVersion = "11.6"; };
->    cudaPackages_11_7 = callPackage ./cuda-packages.nix { cudaVersion = "11.7"; };
-> +  cudaPackages_11_8 = callPackage ./cuda-packages.nix { cudaVersion = "11.8"; };
->    cudaPackages_11 = cudaPackages_11_7;
-
-Latest cudnn is 8.6.0, compatible with cuda 11.8
+Do you have a particular motivation or use case we could think about? Definition files aren't useful for the way singularity-tools works as we build the container directly rather than having singularity do so. Most of what the definition files allow you to do is achievable with the root script.
