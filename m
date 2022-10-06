@@ -1,34 +1,20 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flake.nix: Improve nixosModules.notDetected error location reporting
-Date: Thu, 06 Oct 2022 15:04:11 +0000
-Message-ID: <194763.patch.33c8c0fb00c5@nixpkgs.nixlore.dev>
-In-Reply-To: <194763@nixpkgs.nixlore.dev>
-References: <194763@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] dhcp: 4.4.3 -> 4.4.3-P1
+Date: Thu, 06 Oct 2022 15:04:21 +0000
+Message-ID: <194764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194763/commits/33c8c0fb00c5a5ca6a13cd0e61c43175ad73d21d
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194764
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is mostly equivalent, but `import` was hiding the location
-from the module system, breaking error location reporting and
-breaking `disabledModules` support for this module (unlikely).
----
- flake.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-22.05`, triggered by a label in #194660.
 
-diff --git a/flake.nix b/flake.nix
-index 67ecfc6eb084..3cac2798d35f 100644
---- a/flake.nix
-+++ b/flake.nix
-@@ -48,7 +48,7 @@
-       legacyPackages = forAllSystems (system: import ./. { inherit system; });
- 
-       nixosModules = {
--        notDetected = import ./nixos/modules/installer/scan/not-detected.nix;
-+        notDetected = ./nixos/modules/installer/scan/not-detected.nix;
-       };
-     };
- }
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194764
+base-commit: ed9b904c5eba055a6d6f5c1ccb89ba8f0a056dc6
