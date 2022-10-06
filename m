@@ -1,12 +1,12 @@
 From: "NukaDuka" <NukaDuka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] karma: init at 0.108
-Date: Thu, 06 Oct 2022 06:37:36 +0000
-Message-ID: <191922.rc988603396@nixpkgs.nixlore.dev>
-In-Reply-To: <191922.rc988457628@nixpkgs.nixlore.dev>
-References: <191922@nixpkgs.nixlore.dev> <191922.rc988457628@nixpkgs.nixlore.dev>
+Date: Thu, 06 Oct 2022 06:42:10 +0000
+Message-ID: <191922.rc988606554@nixpkgs.nixlore.dev>
+In-Reply-To: <191922.rc988458661@nixpkgs.nixlore.dev>
+References: <191922@nixpkgs.nixlore.dev> <191922.rc988458661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191922#discussion_r988603396
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191922#discussion_r988606554
 X-GitHub-Login: NukaDuka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/monitoring/karma.nix b/nixos/modules/services/monitoring/karma.nix
 > @@ -0,0 +1,179 @@
 > [...]
-> +        type = types.str;
-> +        default = "/";
-> +        description = mdDoc ''
-> +          URL root for karma, you can use this to serve from a location other than `/`.
 > +
-> +          This option is mostly useful when using karma behind a reverse proxy with other services on the same IP but different URL root.
-> +        '';
-> +        example = "/dashboard";
+> +    config = mkOption {
+> +      type = types.attrs;
+> +      default = {};
+> +      description = mdDoc ''
+> +        Karma dashboard configuration as nix attributes.
+> +
+> +        Reference: https://github.com/prymitive/karma/blob/main/docs/CONFIGURATION.md
 
-Whoops, that's an artifact from before I first refactored it. Fixed.
+Oh. I thought that it would render as a clickable link. I'll change that.
