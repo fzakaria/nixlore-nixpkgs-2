@@ -1,15 +1,27 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix: updating all-cabal-hashes do not invalidate callHackage
-Date: Thu, 06 Oct 2022 16:44:28 +0000
-Message-ID: <194753.c1270394469@nixpkgs.nixlore.dev>
-In-Reply-To: <194753@nixpkgs.nixlore.dev>
-References: <194753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] netbsd: Adapt to BSD-common infra changes for FreeBSD
+Date: Thu, 06 Oct 2022 16:46:33 +0000
+Message-ID: <194698.rc989275573@nixpkgs.nixlore.dev>
+In-Reply-To: <194698.rc989224323@nixpkgs.nixlore.dev>
+References: <194698@nixpkgs.nixlore.dev> <194698.rc989224323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194753#issuecomment-1270394469
-X-GitHub-Login: guibou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194698#discussion_r989275573
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'v.e updated documentation and also introduced a new tool in `haskell.lib` which generates a link farm pointing to all cabal2nix outputs. This will be a manual process, but it is still convenient for user who really care about keeping the references.
+> diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
+> @@ -281,11 +281,12 @@ in lib.makeScopeWithSplicing
+> [...]
+> -    for last in $@; do true; done
+> +  install = let binstall = writeScript "binstall" ''
+> +    #!${runtimeShell}
+> +    set -eu
+> +    for last in "$@"; do true; done
+>      mkdir -p $(dirname $last)
+> -    xinstall "$@"
+> +    @out@/bin/xinstall "$@"
+
+@alyssais just more correct for NetBSD, but when I went to build FreeBSD Make with NetBSD Make or something like that it *did* break.
