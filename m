@@ -1,19 +1,19 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio: 28.0.3 (additional to 27.x)
-Date: Thu, 06 Oct 2022 18:47:17 +0000
-Message-ID: <194578.c1270537081@nixpkgs.nixlore.dev>
-In-Reply-To: <194578@nixpkgs.nixlore.dev>
-References: <194578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/debug: throw functions that have been deprecated since 2018
+Date: Thu, 06 Oct 2022 18:56:38 +0000
+Message-ID: <194780.r1133497888@nixpkgs.nixlore.dev>
+In-Reply-To: <194780@nixpkgs.nixlore.dev>
+References: <194780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194578#issuecomment-1270537081
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194780#pullrequestreview-1133497888
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also we should consider building it with [Qt 6](https://github.com/obsproject/obs-studio/discussions/6481), which may cause plugin incompatibilities however.
+Changes requested.
 
-Checked the used dependencies, we missing `qtx11extras` for Qt6. As I didn't found libsForQt6 I would have imported qt6 and use `qt6.qtbase` and `qt6.qtsvg`? Or do we have to move the obs-studio package to `qt6-packages.nix`?
+To deprecate something, it first needs an explanatory warning in one release, an explanatory error in another, and then it can be removed in a further release down the line.
 
-@raphaelr Thanks for looking into and helping out 🥇
+This means for functions without a warning you should add one and for ones with a warning you should make it an error instead.
