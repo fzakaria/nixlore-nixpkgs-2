@@ -1,34 +1,39 @@
 From: "David Guibert" <david.guibert@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] cuda-samples: 11.8 throw the non-existing tag
-Date: Thu, 06 Oct 2022 05:57:20 +0000
-Message-ID: <194705.patch.8a63fb0236bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] tensorrt: fix false fallback to tensorRTDefaultVersion
+Date: Thu, 06 Oct 2022 05:57:21 +0000
+Message-ID: <194705.patch.ad6aeedf56c6@nixpkgs.nixlore.dev>
 In-Reply-To: <194705@nixpkgs.nixlore.dev>
 References: <194705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194705/commits/8a63fb0236bfc25a27168a55d2a64377c7fc1b96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194705/commits/ad6aeedf56c6a802a5ddab445811be820824a82b
 X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/test/cuda/cuda-samples/extension.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Throw an error if the default version of tensorrt does not support the
+cuda version.
 
-diff --git a/pkgs/test/cuda/cuda-samples/extension.nix b/pkgs/test/cuda/cuda-samples/extension.nix
-index 9ffca188cb25..352f58397c6b 100644
---- a/pkgs/test/cuda/cuda-samples/extension.nix
-+++ b/pkgs/test/cuda/cuda-samples/extension.nix
-@@ -11,9 +11,9 @@ final: prev: let
-     "11.4" = "082dkk5y34wyvjgj2p5j1d00rk8xaxb9z0mhvz16bd469r1bw2qk";
-     "11.5" = "sha256-AKRZbke0K59lakhTi8dX2cR2aBuWPZkiQxyKaZTvHrI=";
-     "11.6" = "sha256-AsLNmAplfuQbXg9zt09tXAuFJ524EtTYsQuUlV1tPkE=";
--    # the tag 11.7 does not exists: see https://github.com/NVIDIA/cuda-samples/issues/128
-     # maybe fixed by https://github.com/NVIDIA/cuda-samples/pull/133
--    "11.7" = throw "The tag 11.7 of cuda-samples does not exists (see see https://github.com/NVIDIA/cuda-samples/issues/128)";
-+    "11.7" = throw "The tag 11.7 of cuda-samples does not exist";
-+    "11.8" = throw "The tag 11.8 of cuda-samples does not exist";
-   }.${prev.cudaVersion};
+Adding cudatoolkit 11.8 fails to evaluate
+tensorrt.{tensorRTDefaultVersion} as "11.8" is not listed on any
+supportedCudaVersions of any tensorRTVersions attributes.
+---
+ .../development/libraries/science/math/tensorrt/extension.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/science/math/tensorrt/extension.nix b/pkgs/development/libraries/science/math/tensorrt/extension.nix
+index 2c4503272785..b4f47a8969c1 100644
+--- a/pkgs/development/libraries/science/math/tensorrt/extension.nix
++++ b/pkgs/development/libraries/science/math/tensorrt/extension.nix
+@@ -24,7 +24,9 @@ final: prev: let
+     # Add all supported builds as attributes
+     allBuilds = mapAttrs' (version: file: nameValuePair (computeName version) (buildTensorRTPackage (removeAttrs file ["fileVersionCuda"]))) supportedVersions;
+     # Set the default attributes, e.g. tensorrt = tensorrt_8_4;
+-    defaultBuild = { "tensorrt" = allBuilds.${computeName tensorRTDefaultVersion}; };
++    defaultBuild = { "tensorrt" = if allBuilds ? ${computeName tensorRTDefaultVersion}
++      then allBuilds.${computeName tensorRTDefaultVersion}
++      else throw "tensorrt-${tensorRTDefaultVersion} does not support your cuda version ${cudaVersion}"; };
+   in allBuilds // defaultBuild;
  
- in {
+   tensorRTVersions = {
