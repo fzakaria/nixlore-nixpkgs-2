@@ -1,15 +1,20 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: Fix aarch64 source hash
-Date: Thu, 06 Oct 2022 08:49:32 +0000
-Message-ID: <194611.merged.1665046172@nixpkgs.nixlore.dev>
-In-Reply-To: <194611@nixpkgs.nixlore.dev>
-References: <194611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] vscode-extensions.jakebecker.elixir-ls: 0.9.0 -> 0.11.0
+Date: Thu, 06 Oct 2022 08:53:56 +0000
+Message-ID: <194728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194611
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194728
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 376b2161e1163574a3e8f99a3eca251b7d647821.
+Bot-based backport to `release-22.05`, triggered by a label in #188428.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194728
+base-commit: 102eac52124ea4ff2e1d2dc7f416dcd4be8683e0
