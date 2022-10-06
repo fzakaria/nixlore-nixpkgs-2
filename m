@@ -1,40 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.crytic-compile: 0.2.3 -> 0.2.4
-Date: Thu, 06 Oct 2022 06:01:33 +0000
-Message-ID: <194707.patch.18a3d28d36be@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.crytic-compile: add format
+Date: Thu, 06 Oct 2022 06:01:34 +0000
+Message-ID: <194707.patch.a483acbdd52d@nixpkgs.nixlore.dev>
 In-Reply-To: <194707@nixpkgs.nixlore.dev>
 References: <194707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194707/commits/18a3d28d36be7d712fecb8656ea09c8b8e639998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194707/commits/a483acbdd52d0917892ba7e40a4bcde5add1e867
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/crytic-compile/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/crytic-compile/default.nix | 21 +++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/crytic-compile/default.nix b/pkgs/development/python-modules/crytic-compile/default.nix
-index 393dcd5e9d83..daf2942fe06a 100644
+index daf2942fe06a..d09fccfe5e10 100644
 --- a/pkgs/development/python-modules/crytic-compile/default.nix
 +++ b/pkgs/development/python-modules/crytic-compile/default.nix
-@@ -2,7 +2,7 @@
+@@ -1,8 +1,15 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, pythonOlder, pysha3, setuptools }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, pysha3
++, setuptools
++}:
  
  buildPythonPackage rec {
    pname = "crytic-compile";
--  version = "0.2.3";
-+  version = "0.2.4";
+   version = "0.2.4";
++  format = "setuptools";
  
    disabled = pythonOlder "3.6";
  
-@@ -10,7 +10,7 @@ buildPythonPackage rec {
+@@ -10,13 +17,19 @@ buildPythonPackage rec {
      owner = "crytic";
      repo = "crytic-compile";
      rev = "refs/tags/${version}";
--    sha256 = "sha256-l8a9QXERpkVrx7zHluMlb3zBvJSODsviNtJPzvL3hDo=";
-+    sha256 = "sha256-phb4Y8CUxuHsNt43oKsgDAZTraNauPkcYQtzcsiWyy8=";
+-    sha256 = "sha256-phb4Y8CUxuHsNt43oKsgDAZTraNauPkcYQtzcsiWyy8=";
++    hash = "sha256-phb4Y8CUxuHsNt43oKsgDAZTraNauPkcYQtzcsiWyy8=";
    };
  
-   propagatedBuildInputs = [ pysha3 setuptools ];
+-  propagatedBuildInputs = [ pysha3 setuptools ];
++  propagatedBuildInputs = [
++    pysha3
++    setuptools
++  ];
+ 
+   doCheck = false;
+-  pythonImportsCheck = [ "crytic_compile" ];
++
++  pythonImportsCheck = [
++    "crytic_compile"
++  ];
+ 
+   meta = with lib; {
+     description = "Abstraction layer for smart contract build systems";
