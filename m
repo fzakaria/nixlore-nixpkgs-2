@@ -1,15 +1,30 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "alienzj" <alienzj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mu: enable AOT native-comp for emacs lisp
-Date: Thu, 06 Oct 2022 01:39:45 +0000
-Message-ID: <194281.c1269196228@nixpkgs.nixlore.dev>
-In-Reply-To: <194281@nixpkgs.nixlore.dev>
-References: <194281@nixpkgs.nixlore.dev>
+Subject: Re: RStudio quarto support version problem
+Date: Thu, 06 Oct 2022 01:57:05 +0000
+Message-ID: <194071.c1269206185@nixpkgs.nixlore.dev>
+In-Reply-To: <194071@nixpkgs.nixlore.dev>
+References: <194071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194281#issuecomment-1269196228
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194071#issuecomment-1269206185
+X-GitHub-Login: alienzj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even our regular emacs packages (under `emacsPackages`) require nativecomp so they should simply use the same hook/helper.
+I don't know why I can't install quarto.
+
+```
+❯ nix run home-manager --no-write-lock-file -- switch --flake "./#yoga"
+warning: Git tree '/home/alienzj/projects/configuration/dotfiles' is dirty
+warning: input 'nur' has an override for a non-existent input 'nixpkgs'
+error: undefined variable 'quarto'
+
+       at /nix/store/bxw7lblqams3ld3rc6xmnalwy533hd4k-source/home/modules/development/library/default.nix:89:5:
+
+           88|
+           89|     quarto
+             |     ^
+           90|
+(use '--show-trace' to show detailed location information)
+```
