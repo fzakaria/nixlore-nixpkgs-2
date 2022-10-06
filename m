@@ -1,38 +1,26 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] minetestPackages: expose in packages.json
-Date: Thu, 06 Oct 2022 12:36:39 +0000
-Message-ID: <194749.patch.ec036a7f6286@nixpkgs.nixlore.dev>
-In-Reply-To: <194749@nixpkgs.nixlore.dev>
-References: <194749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] minetestWithPackages,minetestPackages: init (minetest bundled with mods and games, package set generated from ContentDB)
+Date: Thu, 06 Oct 2022 12:37:30 +0000
+Message-ID: <194749.rc988995294@nixpkgs.nixlore.dev>
+In-Reply-To: <194749.patch.b5fe77f55911@nixpkgs.nixlore.dev>
+References: <194749@nixpkgs.nixlore.dev> <194749.patch.b5fe77f55911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194749/commits/ec036a7f628669f42d2174c0e2b7e2e7c91747ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194749#discussion_r988995294
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/packages-config.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
+> @@ -288,3 +288,8 @@
+>  # Dotnet
+>  /pkgs/build-support/dotnet          @IvarWithoutBones
+>  /pkgs/development/compilers/dotnet  @IvarWithoutBones
+> +
+> +# Minetest
+> +# TODO I don't have commit access though... should I just remove this?
+> +/pkgs/games/minetest                                       @fgaz
+> +/maintainers/scripts/update-minetest-packages.tcl          @fgaz
 
-diff --git a/pkgs/top-level/packages-config.nix b/pkgs/top-level/packages-config.nix
-index fa99c0eead85..9c6534773a19 100644
---- a/pkgs/top-level/packages-config.nix
-+++ b/pkgs/top-level/packages-config.nix
-@@ -48,5 +48,15 @@
- 
-     # This is an alias which we disallow by default; explicitly allow it
-     emacs28Packages = emacs28.pkgs;
-+
-+    # FIXME: if minetestPackages uses callPackage anywhere, this will not work. Why?
-+    minetestPackages = {
-+      # ContentDB packages are scoped by author
-+      contentDB = recurseIntoAttrs
-+        (lib.mapAttrs
-+          (_: set: recurseIntoAttrs set)
-+          super.minetestPackages.contentDB);
-+      extraPackages = recurseIntoAttrs super.minetestPackages.extraPackages;
-+    };
-   };
- }
+I'd like to have this, but it looks like this _needs_ commit access... is there no way around this? Should I remove this change?
