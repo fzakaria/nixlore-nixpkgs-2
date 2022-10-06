@@ -1,27 +1,15 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ntfy-sh: build and package web UI and docs
-Date: Thu, 06 Oct 2022 09:57:04 +0000
-Message-ID: <194238.rc988835732@nixpkgs.nixlore.dev>
-In-Reply-To: <194238.rc988260104@nixpkgs.nixlore.dev>
-References: <194238@nixpkgs.nixlore.dev> <194238.rc988260104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: luksroot: toString-ify keyFileSize usage
+Date: Thu, 06 Oct 2022 10:01:36 +0000
+Message-ID: <194530.c1269728915@nixpkgs.nixlore.dev>
+In-Reply-To: <194530@nixpkgs.nixlore.dev>
+References: <194530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194238#discussion_r988835732
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194530#issuecomment-1269728915
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ntfy-sh/default.nix b/pkgs/tools/misc/ntfy-sh/default.nix
-> @@ -15,8 +21,22 @@ buildGoModule rec {
-> [...]
-> +  postPatch = ''
-> +    sed -i 's# /bin/echo# echo#' Makefile
-> +  '';
-> +
->    preBuild = ''
-> -    make cli-deps-static-sites
-> +    ln -s ${nodeDependencies}/lib/node_modules web/node_modules
-> +    DISABLE_ESLINT_PLUGIN=true make web-build docs-build
-
-It did 👍
+Seems like the same would apply to the offset.
