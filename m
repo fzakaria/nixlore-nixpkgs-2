@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kevinmehall" <kevinmehall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whatip: init at 1.1
-Date: Thu, 06 Oct 2022 07:42:20 +0000
-Message-ID: <190733.merged.1665042140@nixpkgs.nixlore.dev>
-In-Reply-To: <190733@nixpkgs.nixlore.dev>
-References: <190733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatbuffers: 2.0.7 -> unstable-2022-09-11
+Date: Thu, 06 Oct 2022 19:57:20 +0000
+Message-ID: <190727.c1270609062@nixpkgs.nixlore.dev>
+In-Reply-To: <190727@nixpkgs.nixlore.dev>
+References: <190727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190733
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190727#issuecomment-1270609062
+X-GitHub-Login: kevinmehall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cba026e8598bce927d484dd4d79b56a7efa2a8f8.
+The cmake fix is included in v22.9.24 (https://github.com/NixOS/nixpkgs/pull/188951)
