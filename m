@@ -1,23 +1,15 @@
-From: "aidalgol" <aidalgol@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cudatoolkit: introduce 11.8.0
-Date: Thu, 06 Oct 2022 19:36:08 +0000
-Message-ID: <194705.rc989416198@nixpkgs.nixlore.dev>
-In-Reply-To: <194705.patch.3eae0cc0722b@nixpkgs.nixlore.dev>
-References: <194705@nixpkgs.nixlore.dev> <194705.patch.3eae0cc0722b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] numix-icon-theme-circle: 22.09.24 -> 22.10.05
+Date: Thu, 06 Oct 2022 19:37:11 +0000
+Message-ID: <194775.merged.1665085031@nixpkgs.nixlore.dev>
+In-Reply-To: <194775@nixpkgs.nixlore.dev>
+References: <194775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194705#discussion_r989416198
-X-GitHub-Login: aidalgol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194775
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5555,6 +5555,7 @@ with pkgs;
->    cudaPackages_11_5 = callPackage ./cuda-packages.nix { cudaVersion = "11.5"; };
->    cudaPackages_11_6 = callPackage ./cuda-packages.nix { cudaVersion = "11.6"; };
->    cudaPackages_11_7 = callPackage ./cuda-packages.nix { cudaVersion = "11.7"; };
-> +  cudaPackages_11_8 = callPackage ./cuda-packages.nix { cudaVersion = "11.8"; };
->    cudaPackages_11 = cudaPackages_11_7;
-
-Don't we want `cudaPackages_11` to be an alias for the latest available version?
+Merged into master as ccea1cc2d9c532f616f9d337203450ea8b1fa2ec.
