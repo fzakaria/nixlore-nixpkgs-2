@@ -1,19 +1,19 @@
-From: "dmadisetti" <dmadisetti@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Support for singularity-tools definition files
-Date: Thu, 06 Oct 2022 19:14:40 +0000
-Message-ID: <194789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio: 28.0.3 (additional to 27.x)
+Date: Thu, 06 Oct 2022 19:14:43 +0000
+Message-ID: <194578.c1270566489@nixpkgs.nixlore.dev>
+In-Reply-To: <194578@nixpkgs.nixlore.dev>
+References: <194578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194789
-X-GitHub-Login: dmadisetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194578#issuecomment-1270566489
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Currently singularity-tools (https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/singularity-tools/default.nix) supports a bare container with a script to run. It'd be nice if we could extend to the full definition file spec: https://docs.sylabs.io/guides/3.5/user-guide/definition_files.html
+> we missing `qtx11extras` for Qt6
 
-pinging relevant people: @jbedo, @cfhammill
+It's fine, doesn't exist/not needed in Qt6
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/194789
+For Qt6, in all-packages.nix you need to replace `libsForQt5.callPackage` with `qt6Packages.callPackage`, and in obs-studio/default.nix remove the `mkDerivation` import and use the usual `stdenv.mkDerivation` instead, and add `wrapQtAppsHook` to nativeBuildInputs
