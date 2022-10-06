@@ -1,49 +1,150 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "David Lahm" <david@klinger-lahm.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] minetestWithPackages,minetestPackages: init (minetest bundled with mods and games, package set generated from ContentDB)
-Date: Thu, 06 Oct 2022 12:36:24 +0000
-Message-ID: <194749@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] minetest-mods: introduced mod-bundling packaged
+Date: Thu, 06 Oct 2022 12:36:25 +0000
+Message-ID: <194749.patch.124f7e5d8506@nixpkgs.nixlore.dev>
+In-Reply-To: <194749@nixpkgs.nixlore.dev>
+References: <194749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194749/commits/124f7e5d8506b9aade53f2e87ab634ee9f7a41a0
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Based on #189724 cc @hllizi
-Closes #189724
-Fixes #82680
-
-This iteration addresses my comments on the previous PR and adds a `minetestPackages.contentDB` package set generated from https://content.minetest.net
-
-Here's a screenshot obtained by building `nixosTests.minetest-with-packages`, which runs the package `minetestWithPackages (mtps: [ mtps.contentDB.Wuzzy.mineclone2 ])`
-
-![screen](https://user-images.githubusercontent.com/8182846/194321897-a886e1c8-d7ea-4b34-ade7-bed83ff6fef0.png)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194749
-base-commit: 3c740223194c2a4b74a66583ec00420f8511ff34
+ .../minetest/mods/build-minetest-mod.nix      | 33 +++++++++
+ pkgs/games/minetest/mods/default.nix          | 70 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 105 insertions(+)
+ create mode 100644 pkgs/games/minetest/mods/build-minetest-mod.nix
+ create mode 100644 pkgs/games/minetest/mods/default.nix
+
+diff --git a/pkgs/games/minetest/mods/build-minetest-mod.nix b/pkgs/games/minetest/mods/build-minetest-mod.nix
+new file mode 100644
+index 000000000000..691b93e6bde1
+--- /dev/null
++++ b/pkgs/games/minetest/mods/build-minetest-mod.nix
+@@ -0,0 +1,33 @@
++{stdenv}:
++
++rec {
++  buildMinetestMod =
++    attrs@{
++      name ? "${attrs.pname}", 
++      namePrefix ? "",
++      src,
++      unpackPhase ? "",
++      configurePhase ? "",
++      buildPhase ? "",
++      preInstall ? "",
++      postInstall ? "",
++      path ? ".",
++      addonInfo ? null,
++      ...
++    }:
++    stdenv.mkDerivation (attrs // {
++        name = namePrefix + name;
++        nativeBuildInputs = [];
++        inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
++        installPhase = ''
++          runHook preInstall
++
++          target=$out/share/minetest/mods/${name}
++          mkdir -p $target
++          cp -r ${src}/* $target/
++
++          runHook postInstall
++          '';
++
++        });
++      }
+diff --git a/pkgs/games/minetest/mods/default.nix b/pkgs/games/minetest/mods/default.nix
+new file mode 100644
+index 000000000000..1150133fcc4e
+--- /dev/null
++++ b/pkgs/games/minetest/mods/default.nix
+@@ -0,0 +1,70 @@
++{ pkgs ? import <nixpkgs> { } }:
++with pkgs;
++let buildMod = (import ./build-minetest-mod.nix { inherit stdenv; }).buildMinetestMod;
++in
++{
++
++  creaturaMod = buildMod {
++    pname = "creatura";
++    src = fetchTarball {
++      url = "https://github.com/ElCeejo/creatura/tarball/ce14c859249fa62d52fe54fcec297150ef159000";
++      sha256 = "1hxhgh5m0b0v2fv89z63ajgc48i41fv10p5il5zg43qjsqcbjlf6";
++    };
++  };
++
++  animaliaMod = buildMod {
++    pname = "animalia";
++    src = fetchFromGitHub {
++      owner = "ElCeejo";
++      repo = "animalia";
++      rev = "325dc1609ac2dc3b6d07dd4a2344380f9667c199";
++      sha256 = "0hpxws26bzx2d3vdi9555yv48lvbvyanq76jxpzrc6k5jvvhzqgp";
++    };
++  };
++
++  creaturesMod = buildMod {
++    pname = "creatures";
++    src = fetchGit {
++      url = "https://github.com/MirceaKitsune/minetest_mods_creatures.git";
++      rev = "adca784b964f28f7393669b3da71c99750099e7b";
++    };
++  };
++
++  zombiesMod = buildMod {
++    pname = "zombies";
++    src = fetchGit {
++      url = "https://github.com/minetest-mods/zombies.git";
++      rev = "0e633a5b1c7174e73c57cb2cdd676470eab9d627";
++    };
++  };
++  cityscapeMod = buildMod {
++    pname = "cityscape";
++    src = fetchGit {
++      url = "https://github.com/duane-r/cityscape.git";
++      rev = "06009a08044bc93798ed388b44d65d1ce96a8e2f";
++    };
++  };
++  whitelistMod = buildMod {
++    pname = "whitelist";
++    src = fetchGit {
++      url = "https://github.com/ShadowNinja/whitelist.git";
++      rev = "041737f01989ccdfa200e5eaa78547fd4bf12f2d";
++    };
++  };
++
++  draconisMod = buildMod {
++    pname = "draconis";
++    src = fetchTarball {
++      url = "https://github.com/ElCeejo/draconis/tarball/dca26827e70171eb7a0e7c59058b52768daa0ef6";
++      sha256 = "0mlx0qib6qyana272wn43mwhgdgyakn1n7xjqbnm1gizzf8i101i";
++    };
++  };
++
++  wieldedLightMod = buildMod {
++    pname = "wielded_light";
++    src = fetchGit {
++      url = "https://github.com/minetest-mods/wielded_light.git";
++      rev = "b5236562af9772dff8522fe2bda5b5f738e81b88";
++    };
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dce53cf1e09d..e4592da29730 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34027,6 +34027,8 @@ with pkgs;
+   minetestclient = minetestclient_5;
+   minetestserver = minetestserver_5;
+ 
++  minetest-mods = callPackage ../games/minetest/mods { };
++
+   mnemosyne = callPackage ../games/mnemosyne {
+     python = python3;
+   };
