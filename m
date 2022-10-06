@@ -1,40 +1,15 @@
-From: "yurkobb" <yurkobb@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Podman API Service fails to start
-Date: Thu, 06 Oct 2022 07:25:04 +0000
-Message-ID: <194155.c1269480282@nixpkgs.nixlore.dev>
-In-Reply-To: <194155@nixpkgs.nixlore.dev>
-References: <194155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heptagon: init at 1.05.00
+Date: Thu, 06 Oct 2022 07:31:41 +0000
+Message-ID: <194417.merged.1665041501@nixpkgs.nixlore.dev>
+In-Reply-To: <194417@nixpkgs.nixlore.dev>
+References: <194417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194155#issuecomment-1269480282
-X-GitHub-Login: yurkobb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194417
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested with `podman` from unstable (`4.2.1`) by adding this to my otherwise 22.05 `configuration.nix`:
-
-```nix
-nixpkgs.config.packageOverrides = pkgs: {
-  podman = unstable.podman;
-};
-```
-
-Getting the same error.
-
-I'm guessing the problem is that the systemd unit (`/etc/systemd/user/podman.service`) doesn't contain the absolute path to the podman executable:
-
-```
-ExecStart=podman $LOGGING system service
-```
-
-As a workaround, I added the following to `/home/$USER/.config/systemd/user/podman.service.d/override.conf`:
-```ini
-[Service]
-ExecStart=
-ExecStart=/run/current-system/sw/bin/podman $LOGGING system service
-```
-
-After running `systemctl --user daemon-reload` and `systemctl --user restart podman.socket` the service starts.
-
-Perhaps the systemd unit needs to be patched to contain the nix store path to podman?
+Merged into master as 17f64e0a42a68d51fdd1863a672e573134715a79.
