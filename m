@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: Install radv override configs into $out
-Date: Thu, 06 Oct 2022 11:19:48 +0000
-Message-ID: <194025.c1269844517@nixpkgs.nixlore.dev>
-In-Reply-To: <194025@nixpkgs.nixlore.dev>
-References: <194025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsMusl.texinfoInteractive: fix build
+Date: Thu, 06 Oct 2022 11:43:43 +0000
+Message-ID: <193919.merged.1665056623@nixpkgs.nixlore.dev>
+In-Reply-To: <193919@nixpkgs.nixlore.dev>
+References: <193919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194025#issuecomment-1269844517
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193919
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm affected by this, and have been looking into a game flickering issue for a few evenings now, which I'm pretty sure this will fix. Thanks!
+Merged into staging as 75ffef8f2e49dc61ec664f5474f1023964ef52d1.
