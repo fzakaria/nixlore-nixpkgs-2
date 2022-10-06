@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] terminus_font: make possible to use variants
-Date: Thu, 06 Oct 2022 04:24:02 +0000
-Message-ID: <190593.c1269291988@nixpkgs.nixlore.dev>
-In-Reply-To: <190593@nixpkgs.nixlore.dev>
-References: <190593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eartag: init at 0.2.1
+Date: Thu, 06 Oct 2022 09:26:09 +0000
+Message-ID: <190693.r1132646135@nixpkgs.nixlore.dev>
+In-Reply-To: <190693@nixpkgs.nixlore.dev>
+References: <190693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190593#issuecomment-1269291988
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190693#pullrequestreview-1132646135
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1241
+Reviewed-by: viraptor <viraptor@users.noreply.github.com>
