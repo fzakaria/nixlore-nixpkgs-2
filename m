@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] reaper: Add update script
-Date: Fri, 07 Oct 2022 01:28:27 +0000
-Message-ID: <180080.rc989598034@nixpkgs.nixlore.dev>
-In-Reply-To: <180080.patch.f38a04a4ab5b@nixpkgs.nixlore.dev>
-References: <180080@nixpkgs.nixlore.dev> <180080.patch.f38a04a4ab5b@nixpkgs.nixlore.dev>
+Date: Fri, 07 Oct 2022 10:17:46 +0000
+Message-ID: <180080.rc989931639@nixpkgs.nixlore.dev>
+In-Reply-To: <180080.rc989598034@nixpkgs.nixlore.dev>
+References: <180080@nixpkgs.nixlore.dev> <180080.rc989598034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180080#discussion_r989598034
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180080#discussion_r989931639
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # reset the version so the second architecture update doesn't get ignored
 > +  update-source-version reaper 0 "sha256:0000000000000000000000000000000000000000000000000000000000000000" --system=$arch-linux
 
-It does not work with `sha256-AAAAAAAAA...AAAA`?
+Changed to sha256- :scream: :scream: :scream: :scream:
