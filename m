@@ -1,41 +1,26 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "miangraham" <miangraham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libxml2: enable strictDeps and enable pythonSupport when cross
-Date: Fri, 07 Oct 2022 19:16:20 +0000
-Message-ID: <194941.c1272009217@nixpkgs.nixlore.dev>
-In-Reply-To: <194941@nixpkgs.nixlore.dev>
-References: <194941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio: 28.0.3 (additional to 27.x)
+Date: Fri, 07 Oct 2022 19:21:49 +0000
+Message-ID: <194578.c1272012943@nixpkgs.nixlore.dev>
+In-Reply-To: <194578@nixpkgs.nixlore.dev>
+References: <194578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194941#issuecomment-1272009217
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194578#issuecomment-1272012943
+X-GitHub-Login: miangraham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Will this still work with [v2.10.2](https://gitlab.gnome.org/GNOME/libxml2/-/tags/v2.10.2)? The Python detection is a bit in flux.
+Re: obs-plugins, Raphael has the problem right. obs-nix.c expects a relative OBS_PLUGIN_DESTINATION at runtime, but we need it to be absolute at build time.
 
-no python changes in configure.ac so it should still work 
+I'd consider something like this: https://github.com/miangraham/nixpkgs/commit/286080568c51f5f3d3e3a06a1c8322bf15c98cd5
 
-```diff
-diff --git a/configure.ac b/configure.ac
-index 3b273654..9dedb3af 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -3,7 +3,7 @@ AC_PREREQ([2.63])
- 
- m4_define([MAJOR_VERSION], 2)
- m4_define([MINOR_VERSION], 10)
--m4_define([MICRO_VERSION], 0)
-+m4_define([MICRO_VERSION], 2)
- 
- AC_INIT([libxml2],[MAJOR_VERSION.MINOR_VERSION.MICRO_VERSION])
- AC_CONFIG_SRCDIR([entities.c])
-@@ -39,7 +39,7 @@ AC_SUBST(LIBXML_VERSION_EXTRA)
- 
- VERSION=${LIBXML_VERSION}
- 
--AM_INIT_AUTOMAKE([1.15 foreign no-dist-gzip dist-xz])
-+AM_INIT_AUTOMAKE([1.16.3 foreign no-dist-gzip dist-xz])
- AM_MAINTAINER_MODE([enable])
- AM_SILENT_RULES([yes])
- ```
+Leave OBS_PLUGIN_DESTINATION unchanged on the build side, but give the runtime side what it expects by pulling the prefix out of the string passed from cmake into obsconfig.h's #define. Slightly bigger change than one-line patching obs-nix.c, but future-proofs against other C code additions with similar expectations.
+
+New variable used just for this at build time, as seen from cmake:
+```
+-- OBS_PLUGIN_DESTINATION_RELATIVE="lib/obs-plugins"
+```
+
+I've built but not runtime tested the above because my wayland system dumps core from Qt before reaching the affected areas, which will be another bug to fix at some point. Should be testable from X.
