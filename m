@@ -1,15 +1,23 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] outline: 0.65.2 -> 0.66.1, pin nodejs to 16_x
-Date: Thu, 06 Oct 2022 20:34:11 +0000
-Message-ID: <189868.merged.1665088451@nixpkgs.nixlore.dev>
-In-Reply-To: <189868@nixpkgs.nixlore.dev>
-References: <189868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pcscd: allow use without polkit
+Date: Fri, 07 Oct 2022 07:05:59 +0000
+Message-ID: <189718.rc989747881@nixpkgs.nixlore.dev>
+In-Reply-To: <189718.rc976539998@nixpkgs.nixlore.dev>
+References: <189718@nixpkgs.nixlore.dev> <189718.rc976539998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189868
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189718#discussion_r989747881
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61c4c5a83cfd0c1efba43f96a645e9d0e6d53d2f.
+> diff --git a/nixos/modules/services/hardware/pcscd.nix b/nixos/modules/services/hardware/pcscd.nix
+> @@ -5,6 +5,10 @@ with lib;
+>  let
+>    cfgFile = pkgs.writeText "reader.conf" config.services.pcscd.readerConfig;
+>  
+> +  package = if config.security.polkit.enable
+> +              then pkgs.pcscliteWithPolkit
+
+The [answer](https://matrix.to/#/%23dev%3Anixos.org/%24FZSSO-Q7LyfhpxF1kJR6eQBm5ZOog9_I2cmZRYM8PI4) is no.
