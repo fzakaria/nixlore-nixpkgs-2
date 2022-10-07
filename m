@@ -1,43 +1,51 @@
-From: "gshipunov" <gshipunov@users.noreply.github.com>
+From: "Grigory Shipunov" <blame@oxapentane.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] sigdigger: init at 0.3.0
-Date: Fri, 07 Oct 2022 22:38:58 +0000
-Message-ID: <195000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] maintainers: add oxapentane
+Date: Fri, 07 Oct 2022 22:38:59 +0000
+Message-ID: <195000.patch.eb5258213edb@nixpkgs.nixlore.dev>
+In-Reply-To: <195000@nixpkgs.nixlore.dev>
+References: <195000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195000/commits/eb5258213edb874d9f31ee1b5a8069d94dc0bfcf
 X-GitHub-Login: gshipunov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-SigDigger is a free digital signal analyzer. This pull request packages latest version with required dependencies.
-
-@polygon
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195000
-base-commit: 083b0d545702074faba40a8f5e3336bca43c94cf
+ maintainers/maintainer-list.nix | 9 +++++++++
+ maintainers/team-list.nix       | 1 +
+ 2 files changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 697cb475dc1b..d9d7970c751c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10181,6 +10181,15 @@
+       fingerprint = "F90F FD6D 585C 2BA1 F13D  E8A9 7571 654C F88E 31C2";
+     }];
+   };
++  oxapentane = {
++    email = "blame@oxapentane.com";
++    github = "oxapentane";
++    githubId = 1297357;
++    name = "Grigory Shipunov";
++    keys = [{
++      fingerprint = "DD09 98E6 CDF2 9453 7FC6  04F9 91FA 5E5B F9AA 901C";
++    }];
++  };
+   oxij = {
+     email = "oxij@oxij.org";
+     github = "oxij";
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index a8e66897a683..35e184b43991 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -110,6 +110,7 @@ with lib.maintainers; {
+       astro
+       SuperSandro2000
+       revol-xut
++      oxapentane
+     ];
+     scope = "Maintain packages used in the C3D2 hackspace";
+     shortName = "c3d2";
