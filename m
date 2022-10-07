@@ -1,13 +1,13 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Introduce `dockerTools.buildNixShellImage`
-Date: Thu, 06 Oct 2022 09:42:33 +0000
-Message-ID: <172736.rc988821371@nixpkgs.nixlore.dev>
+Date: Fri, 07 Oct 2022 20:03:21 +0000
+Message-ID: <172736.rc990463163@nixpkgs.nixlore.dev>
 In-Reply-To: <172736.rc988748021@nixpkgs.nixlore.dev>
 References: <172736@nixpkgs.nixlore.dev> <172736.rc988748021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172736#discussion_r988821371
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172736#discussion_r990463163
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +Check the build result:
 > +```console
 
-I also use small screens most of the time, but the solution should be to have *less information*.
+I didn't think about this a lot, but a small part of my brain said to not put what is not needed, and there's no spacing needed here. Contrary to text paragraphs where you do need an extra newline. But I really don't care, I might as well add another newline for consistency :)
