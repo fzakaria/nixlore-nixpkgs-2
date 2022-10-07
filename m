@@ -1,17 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] curl-impersonate: init at 0.5.4 and replace curl-impersonate-bin
-Date: Fri, 07 Oct 2022 01:18:17 +0000
-Message-ID: <194310.c1270987076@nixpkgs.nixlore.dev>
-In-Reply-To: <194310@nixpkgs.nixlore.dev>
-References: <194310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icewm: 2.9.9 -> 3.0.1
+Date: Fri, 07 Oct 2022 01:21:49 +0000
+Message-ID: <194394.merged.1665105709@nixpkgs.nixlore.dev>
+In-Reply-To: <194394@nixpkgs.nixlore.dev>
+References: <194394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194310#issuecomment-1270987076
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194394
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I decided on the latter option (hoisting `curl-impersonate-{chrome,ff}` to top-level attrset) and fixed a few other things for macOS
-
-I've successfully tested this on macOS now, but `curl-impersonate-ff` won't find the CA store by default until #194844 lands in master. That PR is not a blocker though, and this PR can be merged now independently of that one
+Merged into master as 76d36a9d65a1a7e9ad8b90387f3f6d9febe702aa.
