@@ -1,15 +1,15 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: 2.297.0 -> 2.298.2
-Date: Fri, 07 Oct 2022 03:10:34 +0000
-Message-ID: <194515.c1271062315@nixpkgs.nixlore.dev>
-In-Reply-To: <194515@nixpkgs.nixlore.dev>
-References: <194515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shotman: init at 0.2.0
+Date: Fri, 07 Oct 2022 03:33:29 +0000
+Message-ID: <194378.c1271072061@nixpkgs.nixlore.dev>
+In-Reply-To: <194378@nixpkgs.nixlore.dev>
+References: <194378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194515#issuecomment-1271062315
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194378#issuecomment-1271072061
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just tested on x86_64-linux, works.
+As a sway user, this work without issue (tested basic feature like taking screenshot to a file or to the clipboard)
