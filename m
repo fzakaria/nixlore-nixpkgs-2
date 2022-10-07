@@ -1,90 +1,40 @@
-From: "Silvan Mosberger" <contact@infinisil.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib: Add functionInfo
-Date: Fri, 07 Oct 2022 21:24:05 +0000
-Message-ID: <194992.patch.5f70c5095287@nixpkgs.nixlore.dev>
-In-Reply-To: <194992@nixpkgs.nixlore.dev>
-References: <194992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pyupgrade: 2.38.1 -> 3.0.0
+Date: Fri, 07 Oct 2022 21:24:31 +0000
+Message-ID: <194993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194992/commits/5f70c5095287119c5a0e982fee355305ae4c4ccb
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194993
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/trivial.nix | 61 +++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 61 insertions(+)
+###### Description of changes
+Update to latest upstream release 3.0.0
 
-diff --git a/lib/trivial.nix b/lib/trivial.nix
-index 5d4fad8266bc..46cd35f883f3 100644
---- a/lib/trivial.nix
-+++ b/lib/trivial.nix
-@@ -442,6 +442,67 @@ rec {
-     then f.__functionArgs or (lib.functionArgs (f.__functor f))
-     else builtins.functionArgs f;
- 
-+  getFunction = f:
-+    if builtins.isFunction f then f
-+    else if f ? __functor
-+    then getFunction (f.__functor f)
-+    else throw "getFunction: Not a function";
-+
-+  /*
-+    functionInfo builtins.add ->
-+      {
-+        type = "builtin";
-+      }
-+
-+    functionInfo (arg: arg + 1) ->
-+      {
-+        type = "argument";
-+        argumentName = "arg";
-+      }
-+
-+    functionInfo (arg@{ a }: a + 1) ->
-+      {
-+        type = "attributes";
-+        argumentName = "arg";
-+        attributes = { a = false; };
-+        ellipsis = false;
-+      }
-+    functionInfo ({ a ? 0, ...}: a + 1) ->
-+      {
-+        type = "attributes";
-+        argumentName = null;
-+        attributes = { a = true; };
-+        ellipsis = true;
-+      }
-+  */
-+  functionInfo = f:
-+    let
-+      function = getFunction f;
-+      xmlString = builtins.toXML function;
-+      builtinString = "<?xml version='1.0' encoding='utf-8'?>\n<expr>\n  <unevaluated />\n</expr>\n";
-+      argumentRegex = "<\\?xml version='1.0' encoding='utf-8'\\?>\n<expr>\n  <function>\n    <varpat name=\"(.*)\" />\n  </function>\n</expr>\n";
-+      argumentMatch = builtins.match argumentRegex xmlString;
-+      attributesRegex = "<\\?xml version='1.0' encoding='utf-8'\\?>\n<expr>\n  <function>\n    <attrspat( ellipsis=\"1\")?( name=\"(.*)\")?>.*\n    </attrspat>\n  </function>\n</expr>\n";
-+      attributesMatch = builtins.match attributesRegex xmlString;
-+    in
-+    if builtinString == xmlString then {
-+      type = "builtin";
-+    }
-+    else if argumentMatch != null then {
-+      type = "argument";
-+      argumentName = builtins.elemAt argumentMatch 0;
-+    }
-+    else if attributesMatch != null then {
-+      type = "attributes";
-+      argumentName =
-+        if builtins.elemAt attributesMatch 1 != null
-+        then builtins.elemAt attributesMatch 2
-+        else null;
-+      ellipsis = builtins.elemAt attributesMatch 0 != null;
-+      attributes = builtins.functionArgs function;
-+    }
-+    else throw "functionInfo: Cannot parse builtins.toXML output (this is a bug): ${xmlString}";
-+
-   /* Check whether something is a function or something
-      annotated with function args.
-   */
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194993
+base-commit: 5e1fb1c3ad2efb36a718b03dca2669b41909adc4
