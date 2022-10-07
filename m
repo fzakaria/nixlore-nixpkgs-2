@@ -1,108 +1,153 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python310Packages.pyreadstat: enable tests
-Date: Fri, 07 Oct 2022 11:34:25 +0000
-Message-ID: <194919.patch.dbbb1e5ee438@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python310Packages.pandas-stubs: 1.2.0.39 -> 1.5.0.221003
+Date: Fri, 07 Oct 2022 11:34:26 +0000
+Message-ID: <194919.patch.7e3eb4a0f938@nixpkgs.nixlore.dev>
 In-Reply-To: <194919@nixpkgs.nixlore.dev>
 References: <194919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194919/commits/dbbb1e5ee438cabbbc8f76beb2dc0928956394eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194919/commits/7e3eb4a0f93864b3dc5bbc48a45c1d1b3ece422a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add pythonImportsCheck
-- use module name
 ---
- .../python-modules/pyreadstat/default.nix     | 41 +++++++++++++++----
- pkgs/top-level/python-packages.nix            |  4 +-
- 2 files changed, 36 insertions(+), 9 deletions(-)
+ .../python-modules/pandas-stubs/default.nix   | 105 +++++++++++++++---
+ 1 file changed, 91 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyreadstat/default.nix b/pkgs/development/python-modules/pyreadstat/default.nix
-index 499aa97db8c7..4992d260471c 100644
---- a/pkgs/development/python-modules/pyreadstat/default.nix
-+++ b/pkgs/development/python-modules/pyreadstat/default.nix
-@@ -1,14 +1,26 @@
--{ lib, buildPythonPackage, fetchFromGitHub, cython, zlib, pandas, readstat }:
-+{ lib
-+, buildPythonPackage
-+, cython
-+, fetchFromGitHub
+diff --git a/pkgs/development/python-modules/pandas-stubs/default.nix b/pkgs/development/python-modules/pandas-stubs/default.nix
+index c56847697769..a719f98e9d1d 100644
+--- a/pkgs/development/python-modules/pandas-stubs/default.nix
++++ b/pkgs/development/python-modules/pandas-stubs/default.nix
+@@ -1,39 +1,116 @@
+ { lib
+ , buildPythonPackage
+-, isPy27
+ , fetchFromGitHub
++, jinja2
++, matplotlib
++, openpyxl
 +, pandas
-+, python
++, poetry-core
++, scipy
++, sqlalchemy
++, tabulate
++, pyarrow
++, pyreadstat
++, tables
++, pytestCheckHook
 +, pythonOlder
-+, readstat
-+, zlib
-+}:
++, types-pytz
+ , typing-extensions
+-, mypy
++, xarray
+ }:
  
  buildPythonPackage rec {
-   pname = "pyreadstat";
-   version = "1.1.9";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
+   pname = "pandas-stubs";
+-  version = "1.2.0.39";
++  version = "1.5.0.221003";
++  format = "pyproject";
  
+-  disabled = isPy27;
++  disabled = pythonOlder "3.8";
+ 
+-  # Use GitHub source since PyPi source does not include tests
    src = fetchFromGitHub {
-     owner = "Roche";
-     repo = "pyreadstat";
-     rev = "v${version}";
--    sha256 = "16aa16ybh3ikmlxsg8zm19x9k6r4gpd0sxqagv318w76jjyw1nrs";
-+    hash = "sha256-OtvAvZTmcBTGfgp3Ddp9JJuZegr1o6c7rTMOuLwJSpk=";
+-    owner = "VirtusLab";
++    owner = "pandas-dev";
+     repo = pname;
+-    rev = "2bd932777d1050ea8f86c527266a4cd205aa15b1";
+-    sha256 = "m2McU53NNvRwnWKN9GL8dW1eCGKbTi0471szRQwZu1Q=";
++    rev = "v${version}";
++    sha256 = "sha256-RV0pOTPtlwBmYs3nu8+lNwVpl/VC/VzcXKOQMg9C3qk=";
    };
  
-   nativeBuildInputs = [
-@@ -24,11 +36,26 @@ buildPythonPackage rec {
-     pandas
-   ];
- 
--  meta = {
--    homepage = "https://github.com/Roche/pyreadstat";
-+  pythonImportsCheck = [
-+    "pyreadstat"
++  nativeBuildInputs = [
++    poetry-core
 +  ];
 +
-+  preCheck = ''
-+    export HOME=$(mktemp -d);
-+  '';
+   propagatedBuildInputs = [
++    pandas
++    types-pytz
++  ];
 +
-+  checkPhase = ''
-+    runHook preCheck
++  checkInputs = [
++    jinja2
++    matplotlib
++    openpyxl
++    scipy
++    sqlalchemy
++    tabulate
++    pyarrow
++    tables
++    pyreadstat
++    pytestCheckHook
+     typing-extensions
++    xarray
+   ];
+ 
+-  pythonImportsCheck = [ "pandas" ];
+-  checkInputs = [ mypy ];
+-  checkPhase = ''
+-    mypy --config-file mypy.ini third_party/3/pandas tests/snippets
+-  '';
++  disabledTests = [
++    # AttributeErrors, missing dependencies, error and warning checks
++    "test_data_error"
++    "test_specification_error"
++    "test_setting_with_copy_error"
++    "test_setting_with_copy_warning"
++    "test_numexpr_clobbering_error"
++    "test_undefined_variable_error"
++    "test_indexing_error"
++    "test_pyperclip_exception"
++    "test_css_warning"
++    "test_possible_data_loss_error"
++    "test_closed_file_error"
++    "test_incompatibility_warning"
++    "test_attribute_conflict_warning"
++    "test_database_error"
++    "test_possible_precision_loss"
++    "test_value_label_type_mismatch"
++    "test_invalid_column_name"
++    "test_categorical_conversion_warning"
++    "test_join"
++    "test_isetframe"
++    "test_reset_index_150_changes"
++    "test_compare_150_changes"
++    "test_quantile_150_changes"
++    "test_resample_150_changes"
++    "test_index_astype"
++    "test_orc"
++    "test_orc_path"
++    "test_orc_buffer"
++    "test_orc_columns"
++    "test_orc_bytes"
++    "test_clipboard"
++    "test_clipboard_iterator"
++    "test_arrow_dtype"
++    "test_aggregate_series_combinations"
++    "test_aggregate_frame_combinations"
++    "test_types_rank"
++    "test_reset_index"
++    "test_types_assert_series_equal"
++    "test_show_version"
++    "test_dummies"
++    "test_from_dummies_args"
++    "test_rolling_step_method"
++  ];
 +
-+    ${python.interpreter} tests/test_basic.py
-+
-+    runHook postCheck
-+  '';
-+
-+  meta = with lib; {
-     description = "Python package to read SAS, SPSS and Stata files into pandas data frames using the readstat C library";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ swflint ];
-+    homepage = "https://github.com/Roche/pyreadstat";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ swflint ];
++  pythonImportsCheck = [
++    "pandas"
++  ];
+ 
+   meta = with lib; {
+     description = "Type annotations for Pandas";
+     homepage = "https://github.com/VirtusLab/pandas-stubs";
+     license = licenses.mit;
+-    maintainers = [ maintainers.malo ];
++    maintainers = with maintainers; [ malo ];
    };
--
  }
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 75cbf33b249e..f964503b7196 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8413,6 +8413,8 @@ in {
- 
-   pyramid_multiauth = callPackage ../development/python-modules/pyramid_multiauth { };
- 
-+  pyreadstat = callPackage ../development/python-modules/pyreadstat { };
-+
-   pyrealsense2 = toPythonModule (pkgs.librealsense.override {
-     enablePython = true;
-     pythonPackages = self;
-@@ -9564,8 +9566,6 @@ in {
- 
-   readme_renderer = callPackage ../development/python-modules/readme_renderer { };
- 
--  readstats = callPackage ../development/python-modules/pyreadstat { };
--
-   readthedocs-sphinx-ext = callPackage ../development/python-modules/readthedocs-sphinx-ext { };
- 
-   rebulk = callPackage ../development/python-modules/rebulk { };
