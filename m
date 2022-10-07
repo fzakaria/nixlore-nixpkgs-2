@@ -1,41 +1,42 @@
-From: "stig" <stig@users.noreply.github.com>
+From: "Stig Brautaset" <stig@circleci.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] leiningen: 2.9.8 -> 2.9.10
-Date: Fri, 07 Oct 2022 09:17:16 +0000
-Message-ID: <194902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] leiningen: 2.9.8 -> 2.9.10
+Date: Fri, 07 Oct 2022 09:17:17 +0000
+Message-ID: <194902.patch.7100410d999e@nixpkgs.nixlore.dev>
+In-Reply-To: <194902@nixpkgs.nixlore.dev>
+References: <194902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194902/commits/7100410d999e34f4a7c4854d52080f09db3c3d94
 X-GitHub-Login: stig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Release notes: https://github.com/technomancy/leiningen/releases
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194902
-base-commit: bcfd4d2c8de72c9d72c6b06fee68921e07946af3
+ pkgs/development/tools/build-managers/leiningen/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/leiningen/default.nix b/pkgs/development/tools/build-managers/leiningen/default.nix
+index f2cf2694e577..191a77d1d2c3 100644
+--- a/pkgs/development/tools/build-managers/leiningen/default.nix
++++ b/pkgs/development/tools/build-managers/leiningen/default.nix
+@@ -3,16 +3,16 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "leiningen";
+-  version = "2.9.8";
++  version = "2.9.10";
+ 
+   src = fetchurl {
+     url = "https://raw.github.com/technomancy/leiningen/${version}/bin/lein-pkg";
+-    sha256 = "1sgnxw58srjxqnskl700p7r7n23pfpjvqpiqnz1m8r6c76jwnllr";
++    sha256 = "0ckzivinbgg6gw1nss544hy160yixvd3k6pqyyxqanyzsq9lvf6v";
+   };
+ 
+   jarsrc = fetchurl {
+     url = "https://github.com/technomancy/leiningen/releases/download/${version}/${pname}-${version}-standalone.jar";
+-    sha256 = "13f4n15i0gsk9jq52gxivnsk32qjahmxgrddm54cf8ynw0a923ia";
++    sha256 = "1ja9q8lav83h5qhayjgc39f6yyvk1n5f6gfwznn561xm007m6a52";
+   };
+ 
+   JARNAME = "${pname}-${version}-standalone.jar";
