@@ -1,29 +1,29 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/27] python310Packages.dissect-ole: init at 3.1
-Date: Fri, 07 Oct 2022 21:04:17 +0000
-Message-ID: <194986.patch.62f245f18e47@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/27] python310Packages.dissect-regf: init at 3.1
+Date: Fri, 07 Oct 2022 21:04:18 +0000
+Message-ID: <194986.patch.113ee1205f75@nixpkgs.nixlore.dev>
 In-Reply-To: <194986@nixpkgs.nixlore.dev>
 References: <194986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194986/commits/62f245f18e47c1c9e244832588c3c07761d82b21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194986/commits/113ee1205f755ffa15591f8c26fc617bab4b0bd8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dissect-ole/default.nix    | 50 +++++++++++++++++++
+ .../python-modules/dissect-regf/default.nix   | 52 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/dissect-ole/default.nix
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dissect-regf/default.nix
 
-diff --git a/pkgs/development/python-modules/dissect-ole/default.nix b/pkgs/development/python-modules/dissect-ole/default.nix
+diff --git a/pkgs/development/python-modules/dissect-regf/default.nix b/pkgs/development/python-modules/dissect-regf/default.nix
 new file mode 100644
-index 000000000000..60f39dde8bda
+index 000000000000..8c5ecc583daf
 --- /dev/null
-+++ b/pkgs/development/python-modules/dissect-ole/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/dissect-regf/default.nix
+@@ -0,0 +1,52 @@
 +{ lib
 +, buildPythonPackage
 +, dissect-cstruct
@@ -31,11 +31,12 @@ index 000000000000..60f39dde8bda
 +, fetchFromGitHub
 +, setuptools
 +, setuptools-scm
++, pytestCheckHook
 +, pythonOlder
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "dissect-ole";
++  pname = "dissect-regf";
 +  version = "3.1";
 +  format = "pyproject";
 +
@@ -43,9 +44,9 @@ index 000000000000..60f39dde8bda
 +
 +  src = fetchFromGitHub {
 +    owner = "fox-it";
-+    repo = "dissect.ole";
++    repo = "dissect.regf";
 +    rev = version;
-+    hash = "sha256-qnrbS+gdzBV/mQ08fQzpvevkDtrJ1qXpteW0lxJ+ZUI=";
++    hash = "sha256-88qG90jza0EVP5dgz09ZA8Z+zFwqanOODlUgsvkMxGo=";
 +  };
 +
 +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
@@ -60,29 +61,30 @@ index 000000000000..60f39dde8bda
 +    dissect-util
 +  ];
 +
-+  # Module has no tests
-+  doCheck = false;
++  checkInputs = [
++    pytestCheckHook
++  ];
 +
 +  pythonImportsCheck = [
-+    "dissect.ole"
++    "dissect.regf"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Dissect module implementing a parser for the Object Linking & Embedding (OLE) format";
-+    homepage = "https://github.com/fox-it/dissect.ole";
++    description = "Dissect module implementing a parser for Windows registry file format";
++    homepage = "https://github.com/fox-it/dissect.regf";
 +    license = licenses.agpl3Only;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7ac4fc5d7648..da0796756ddc 100644
+index da0796756ddc..2c34bf05254a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2501,6 +2501,8 @@ in {
+@@ -2503,6 +2503,8 @@ in {
  
-   dissect-ntfs = callPackage ../development/python-modules/dissect-ntfs { };
+   dissect-ole = callPackage ../development/python-modules/dissect-ole { };
  
-+  dissect-ole = callPackage ../development/python-modules/dissect-ole { };
++  dissect-regf = callPackage ../development/python-modules/dissect-regf { };
 +
    dissect-util = callPackage ../development/python-modules/dissect-util { };
  
