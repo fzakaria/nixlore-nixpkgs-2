@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.asyauth: 0.0.4 -> 0.0.5
-Date: Fri, 07 Oct 2022 21:07:15 +0000
-Message-ID: <194877.merged.1665176835@nixpkgs.nixlore.dev>
-In-Reply-To: <194877@nixpkgs.nixlore.dev>
-References: <194877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mypy-boto3-builder: 7.5.5 -> 7.11.10
+Date: Fri, 07 Oct 2022 21:08:12 +0000
+Message-ID: <194894.merged.1665176892@nixpkgs.nixlore.dev>
+In-Reply-To: <194894@nixpkgs.nixlore.dev>
+References: <194894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194894
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c426320817c6cc28de9c281b219f1555ec064314.
+Merged into master as b80e4e61c90fdbb045a7183f387e123c5d39c153.
