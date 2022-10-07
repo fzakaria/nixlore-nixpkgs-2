@@ -1,37 +1,61 @@
-From: "Lin Jian" <me@linj.tech>
+From: "poliorcetics" <poliorcetics@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/systemd-boot: fix entry match condition in remove_old_entries
-Date: Fri, 07 Oct 2022 12:47:45 +0000
-Message-ID: <194928.patch.437f73dd546e@nixpkgs.nixlore.dev>
-In-Reply-To: <194928@nixpkgs.nixlore.dev>
-References: <194928@nixpkgs.nixlore.dev>
+Subject: Check for "$ENV{NIX_CC}", with quotes, not without
+Date: Fri, 07 Oct 2022 12:49:52 +0000
+Message-ID: <194929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194928/commits/437f73dd546e1cbaaa9de576608bdfa0281659e3
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194929
+X-GitHub-Login: poliorcetics
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before this patch, the entry match condition always fails, causing all
-entries being removed. The error is not noticed because later they are
-re-generated.
----
- .../system/boot/loader/systemd-boot/systemd-boot-builder.py   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+In this commit: https://github.com/NixOS/nixpkgs/commit/871cf9f7b3e5a54b6cc1f08487846ff79c26db83#diff-ff2a2145cf58008275b3e5299c8bdcd31a88541c74f23127aa4f5468de69b80eR25, the code `IS_DIRECTORY ${ENV(NIX_CC}` checks the env var without quotes, which means an unset or empty variables can cause build errors, eg this one for the `boring-sys` Rust crate in a nix shell:
 
-diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-index 09e5e88ee022..0ad967526ba5 100644
---- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-+++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-@@ -185,9 +185,9 @@ def remove_old_entries(gens: List[SystemIdentifier]) -> None:
-             if rex_profile.match(path):
-                 prof = rex_profile.sub(r"\1", path)
-             else:
--                prof = "system"
-+                prof = None
-             gen_number = int(rex_generation.sub(r"\1", path))
--            if not (prof, gen_number) in gens:
-+            if not (prof, gen_number, None) in gens:
-                 os.unlink(path)
-         except ValueError:
-             pass
+```
+      "IS_DIRECTORY" "AND" "EXISTS" "/nix-support/orig-libc" "AND" "EXISTS" "/nix-support/orig-libc-dev"
+                    ^
+                    Nothing here, should have at least an empty string
+```
+
+I'm not sure it's missing quotes though, I don't know how CMake works in this situation, but since that looks like a bash-inspired syntax, I suppose it has bash-inspired bugs too
+
+------
+
+Full error:
+
+```
+  running: "cmake" "[CARGO_HOME]/registry/src/github.com-1ecc6299db9ec823/boring-sys-2.1.0/deps/boringssl" "-G" "Ninja" "-DCMAKE_TOOLCHAIN_FILE=/nix/store/x25lgahqpdygym97i6kqcy82bif2f89n-macos.arm64.cmake" "-DCMAKE_INSTALL_PREFIX=[CWD]/target/aarch64-apple-darwin/debug/build/boring-sys-400f6fa962fd5ab3/out" "-DCMAKE_C_FLAGS= -ffunction-sections -fdata-sections -fPIC --target=arm64-apple-darwin" "-DCMAKE_CXX_FLAGS= -ffunction-sections -fdata-sections -fPIC --target=arm64-apple-darwin" "-DCMAKE_ASM_FLAGS= -ffunction-sections -fdata-sections -fPIC --target=arm64-apple-darwin" "-DCMAKE_BUILD_TYPE=Debug"
+  -- The C compiler identification is Clang 14.0.6
+  -- The CXX compiler identification is Clang 14.0.6
+  -- Configuring incomplete, errors occurred!
+  See also "[CWD]/target/aarch64-apple-darwin/debug/build/boring-sys-400f6fa962fd5ab3/out/build/CMakeFiles/CMakeOutput.log".
+
+  --- stderr
+  CMake Error at /nix/store/dz5jcmsfmi4hi6lkajvdfcv8g9dcnvds-cmake-3.24.1/share/cmake-3.24/Modules/Platform/UnixPaths.cmake:51 (if):
+    if given arguments:
+
+      "IS_DIRECTORY" "AND" "EXISTS" "/nix-support/orig-libc" "AND" "EXISTS" "/nix-support/orig-libc-dev"
+
+    Unknown arguments specified
+  Call Stack (most recent call first):
+    /nix/store/dz5jcmsfmi4hi6lkajvdfcv8g9dcnvds-cmake-3.24.1/share/cmake-3.24/Modules/Platform/Darwin.cmake:241 (include)
+    /nix/store/dz5jcmsfmi4hi6lkajvdfcv8g9dcnvds-cmake-3.24.1/share/cmake-3.24/Modules/CMakeSystemSpecificInformation.cmake:37 (include)
+    CMakeLists.txt:9 (project)
+
+
+  thread 'main' panicked at '
+  command did not execute successfully, got: exit status: 1
+
+  build script failed, must exit now', [CARGO_HOME]/registry/src/github.com-1ecc6299db9ec823/cmake-0.1.48/src/lib.rs:975:5
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+```
+
+-----
+
+Temporary workaround:
+
+Set `NIX_CC` to garbage, like `/does-not-exists`, and it will build and run correctly
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/194929
