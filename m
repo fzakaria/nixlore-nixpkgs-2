@@ -1,15 +1,17 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 107: libtpms-0.8.2: 1 advisory [6.5]
-Date: Thu, 06 Oct 2022 16:07:22 +0000
-Message-ID: <142991.c1270336533@nixpkgs.nixlore.dev>
-In-Reply-To: <142991@nixpkgs.nixlore.dev>
-References: <142991@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 107: wasmtime-0.21.0: 2 advisories [6.3]
+Date: Fri, 07 Oct 2022 15:27:00 +0000
+Message-ID: <143013.c1271740904@nixpkgs.nixlore.dev>
+In-Reply-To: <143013@nixpkgs.nixlore.dev>
+References: <143013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/142991#issuecomment-1270336533
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/143013#issuecomment-1271740904
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, thank you!
+We no longer support nixos-21.05, but this has been fixed in the currently supported NixOS versions:
+- nixos-22.05: wasmtime-0.39.1
+- nixos-unstable: wasmtime-1.0.1
