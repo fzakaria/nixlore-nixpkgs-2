@@ -1,15 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] peertube: enable building on Darwin and aarch64-linux
-Date: Fri, 07 Oct 2022 16:33:00 +0000
-Message-ID: <194544.c1271807430@nixpkgs.nixlore.dev>
+Date: Fri, 07 Oct 2022 16:35:55 +0000
+Message-ID: <194544.c1271810107@nixpkgs.nixlore.dev>
 In-Reply-To: <194544@nixpkgs.nixlore.dev>
 References: <194544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194544#issuecomment-1271807430
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194544#issuecomment-1271810107
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test includes configuration for NixOS, so I don't see how it can work on a Darwin machine.
+Then I'm probably wrong on this point.
