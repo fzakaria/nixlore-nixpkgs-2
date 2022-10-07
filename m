@@ -1,40 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.nomadnet: 0.2.3 -> 0.2.4
-Date: Fri, 07 Oct 2022 07:50:01 +0000
-Message-ID: <194880.patch.e2e5613108ce@nixpkgs.nixlore.dev>
-In-Reply-To: <194880@nixpkgs.nixlore.dev>
-References: <194880@nixpkgs.nixlore.dev>
+Subject: writeShellApplication should also accept path
+Date: Fri, 07 Oct 2022 07:52:37 +0000
+Message-ID: <194881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194880/commits/e2e5613108ce9c7d5151ac0417678a4ac4a1e67e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194881
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nomadnet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/nomadnet/default.nix b/pkgs/development/python-modules/nomadnet/default.nix
-index 0ae8cc995c1b..28e6da843daf 100644
---- a/pkgs/development/python-modules/nomadnet/default.nix
-+++ b/pkgs/development/python-modules/nomadnet/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "nomadnet";
--  version = "0.2.3";
-+  version = "0.2.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "markqvist";
-     repo = "NomadNet";
-     rev = version;
--    hash = "sha256-yArRhJ8NOv/RbjHthnwbz9ieIirq9t5cX9gYcDgEwCw=";
-+    hash = "sha256-SfKIbgt+F4CPA5r5NHjgPXOiq3+3UtvzEQfXkmN1VR0=";
-   };
- 
-   propagatedBuildInputs = [
+To quickly package a bash script without the need to write a full derivation+wrappers, one can use `writeShellApplication` with the great `runtimeInputs` option to provide runtime dependencies. This works great except if the input to `text` is a path:
+```
+{ lib, stdenv, cowsay, writeShellApplication }:
+writeShellApplication {
+  name = "mycowsay";
+  runtimeInputs = [ cowsay ];
+  text = ./myshellscript.sh;
+}
+
+```
+`myshellscript.sh`:
+```
+#!/bin/bash
+cowsay "My first wrapper!"
+```
+In that case the shell script is called, but the interpreter is not patched, leading to an error at runtime.
+
+A first solution is to use `text = builtins.readFile ./myshellscript.sh;` instead of `text = ./myshellscript.sh` (this works because the shebang is interpreted as a normal comment), but it could maybe be handy to also accept path and patch them automatically/making them executable (using the same procedure as the one in `mkDerivation`). This way we could even quickly package others scripts (python…) this way.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/194881
