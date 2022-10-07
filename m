@@ -1,15 +1,17 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: add option failDelay
-Date: Fri, 07 Oct 2022 08:31:20 +0000
-Message-ID: <186628.c1271287783@nixpkgs.nixlore.dev>
-In-Reply-To: <186628@nixpkgs.nixlore.dev>
-References: <186628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bossa-arduino: init at 1.9.1-arduino2
+Date: Fri, 07 Oct 2022 09:14:31 +0000
+Message-ID: <186759.c1271334205@nixpkgs.nixlore.dev>
+In-Reply-To: <186759@nixpkgs.nixlore.dev>
+References: <186759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186628#issuecomment-1271287783
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186759#issuecomment-1271334205
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the advice. I think so.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1244
