@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib.lazyFunction: init
-Date: Fri, 07 Oct 2022 21:49:25 +0000
-Message-ID: <194514.rc990518384@nixpkgs.nixlore.dev>
-In-Reply-To: <194514.rc990470969@nixpkgs.nixlore.dev>
-References: <194514@nixpkgs.nixlore.dev> <194514.rc990470969@nixpkgs.nixlore.dev>
+Date: Fri, 07 Oct 2022 21:50:20 +0000
+Message-ID: <194514.rc990518764@nixpkgs.nixlore.dev>
+In-Reply-To: <194514.rc990477041@nixpkgs.nixlore.dev>
+References: <194514@nixpkgs.nixlore.dev> <194514.rc990477041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194514#discussion_r990518384
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194514#discussion_r990518764
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/lib/trivial.nix b/lib/trivial.nix
 > @@ -467,6 +471,41 @@ rec {
 > [...]
-> +    the attribute names of the argument must be evaluated before the evaluator
-> +    can return a the (partially evaluated) function body (`{ r = ...; }`).
-> +
-> +    `lazyFunction` uses reflection on the passed in function and it only works
-> +    for functions defined with a "set pattern".
-> +
-> +    It makes a function like `{ a, b }: { r = foo a b; }` behave like
 > +    `args: { r = foo args.a args.b; }`.
+> +
+> +    It is not compatible with ellipsis patterns, `{ ... }:`, because only the
+> +    explicitly declared parameters are passed through. For example, the
+> +    following will not work: `lazyFunction(args@{ a, ... }: args.b)`;
+> +    even if the caller provides `b`.
+> +
+> +    It also removes the checks against unexpected arguments.
 
-I've changed this to show the "generated wrapper" instead. I think that helps more with understanding.
+An author of the Nix manual uses this term.
