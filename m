@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goresym: 1.4 -> 1.5
-Date: Fri, 07 Oct 2022 18:49:28 +0000
-Message-ID: <194963.patch.64c0c52df48a@nixpkgs.nixlore.dev>
-In-Reply-To: <194963@nixpkgs.nixlore.dev>
-References: <194963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.invisible-watermark: init at 0.1.5
+Date: Fri, 07 Oct 2022 18:49:49 +0000
+Message-ID: <194961.c1271967940@nixpkgs.nixlore.dev>
+In-Reply-To: <194961@nixpkgs.nixlore.dev>
+References: <194961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194963/commits/64c0c52df48ac133f4bcb9522b63789df2906ce2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194961#issuecomment-1271967940
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/goresym/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/goresym/default.nix b/pkgs/development/tools/goresym/default.nix
-index 1cd154fe0f7c..ac804f6d11c5 100644
---- a/pkgs/development/tools/goresym/default.nix
-+++ b/pkgs/development/tools/goresym/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "goresym";
--  version = "1.4";
-+  version = "1.5";
- 
-   src = fetchFromGitHub {
-     owner = "mandiant";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-wb/qyMLhqNLpgOl9YFuByTxkUBK4GdhdWzAMcWjOG/U=";
-+    sha256 = "sha256-j548FzbxrtJz2N5y9ItO6F+52vQ+2RVCFPUW1cqeJUA=";
-   };
- 
-   subPackages = [ "." ];
+@thiagokokada I'm trying to use `pythonRelaxDepsHook` for the first time but when I add it to the list of `nativeBuildInputs`, the file permissions of the binary in `$out/bin` no longer have an executable bit and the binary is no longer automatically wrapped. This also happens when I don't add `pythonRelaxDeps = true;`. Is this a known problem? Could this be happening because the wheel is unpacked and then repacked? Maybe that is a lossy operation. Any ideas on how to fix it other than not using `pythonRelaxDepsHook`?
