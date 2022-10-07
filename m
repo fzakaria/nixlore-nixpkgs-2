@@ -1,55 +1,120 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neovide: fixup, remove skia from store
-Date: Fri, 07 Oct 2022 20:39:31 +0000
-Message-ID: <194982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neovide: fixup, remove skia from store
+Date: Fri, 07 Oct 2022 20:39:32 +0000
+Message-ID: <194982.patch.aedbfd519407@nixpkgs.nixlore.dev>
+In-Reply-To: <194982@nixpkgs.nixlore.dev>
+References: <194982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194982/commits/aedbfd519407dd72a8cb6a71166c8d385d6e5ba6
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-currently the way neovide is packaged, puts skia source code in store, which is about 561Mb,
-
-I am trying to allow skia source to be GC'ed once neovide is built.
-
-If anyone can explain to me why something like this, still doesnt allow skia_source_dir derivation from being GC'ed ?
-```
-   buildPhase = ''
-    export SKIA_SOURCE_DIR=${skia_source_dir}
-    cargo build --release
-  '';
-''
-```
-cc @ck3d
-
-also happy to hear how we can improve on implementation
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194982
-base-commit: 41173fb24d73742f80a49309468135ee946cc070
+ .../editors/neovim/neovide/default.nix        | 76 +++++++++++--------
+ 1 file changed, 46 insertions(+), 30 deletions(-)
+
+diff --git a/pkgs/applications/editors/neovim/neovide/default.nix b/pkgs/applications/editors/neovim/neovide/default.nix
+index 77f0735ec989..387800e31cdc 100644
+--- a/pkgs/applications/editors/neovim/neovide/default.nix
++++ b/pkgs/applications/editors/neovim/neovide/default.nix
+@@ -28,6 +28,28 @@
+ , AppKit
+ , Carbon
+ }:
++let
++  skia_source_dir =
++    runCommand "source" { } (
++      ''
++        cp -R ${repo} $out
++        chmod -R +w $out
++
++        mkdir -p $out/third_party/externals
++        cd $out/third_party/externals
++      '' + (builtins.concatStringsSep "\n" (lib.mapAttrsToList (name: value: "cp -ra ${value} ${name}") externals))
++    );
++  repo = fetchFromGitHub {
++    owner = "rust-skia";
++    repo = "skia";
++    # see rust-skia:skia-bindings/Cargo.toml#package.metadata skia
++    rev = "m103-0.51.1";
++    sha256 = "sha256-w5dw/lGm40gKkHPR1ji/L82Oa808Kuh8qaCeiqBLkLw=";
++  };
++  # The externals for skia are taken from skia/DEPS
++  externals = lib.mapAttrs (n: fetchgit) (lib.importJSON ./skia-externals.json);
++
++in
+ rustPlatform.buildRustPackage rec {
+   pname = "neovide";
+   version = "0.10.1";
+@@ -41,27 +63,19 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoSha256 = "sha256-GvueDUY4Hzfih/MyEfhdz/QNVd9atTC8SCF+PyuJJic=";
+ 
+-  SKIA_SOURCE_DIR =
+-    let
+-      repo = fetchFromGitHub {
+-        owner = "rust-skia";
+-        repo = "skia";
+-        # see rust-skia:skia-bindings/Cargo.toml#package.metadata skia
+-        rev = "m103-0.51.1";
+-        sha256 = "sha256-w5dw/lGm40gKkHPR1ji/L82Oa808Kuh8qaCeiqBLkLw=";
+-      };
+-      # The externals for skia are taken from skia/DEPS
+-      externals = lib.mapAttrs (n: fetchgit) (lib.importJSON ./skia-externals.json);
+-    in
+-      runCommand "source" {} (
+-        ''
+-          cp -R ${repo} $out
+-          chmod -R +w $out
++  buildPhase = ''
++    # this copy of skia_source_dir allows it to be GC'ed
++    cp -a ${skia_source_dir} skia_src
++    export SKIA_SOURCE_DIR=$(pwd)/skia_src
++    cargo build --release
++  '';
+ 
+-          mkdir -p $out/third_party/externals
+-          cd $out/third_party/externals
+-        '' + (builtins.concatStringsSep "\n" (lib.mapAttrsToList (name: value: "cp -ra ${value} ${name}") externals))
+-      );
++  installPhase = ''
++    mkdir -p $out/bin
++    cp target/release/neovide $out/bin
++    runHook postInstall
++    runHook postFixup
++  '';
+ 
+   SKIA_NINJA_COMMAND = "${ninja}/bin/ninja";
+   SKIA_GN_COMMAND = "${gn}/bin/gn";
+@@ -105,16 +119,18 @@ rustPlatform.buildRustPackage rec {
+     }))
+   ] ++ lib.optionals stdenv.isDarwin [ Security ApplicationServices Carbon AppKit ];
+ 
+-  postFixup = let
+-    libPath = lib.makeLibraryPath ([
+-      libglvnd
+-      libxkbcommon
+-      xorg.libXcursor
+-      xorg.libXext
+-      xorg.libXrandr
+-      xorg.libXi
+-    ] ++ lib.optionals enableWayland [ wayland ]);
+-  in ''
++  postFixup =
++    let
++      libPath = lib.makeLibraryPath ([
++        libglvnd
++        libxkbcommon
++        xorg.libXcursor
++        xorg.libXext
++        xorg.libXrandr
++        xorg.libXi
++      ] ++ lib.optionals enableWayland [ wayland ]);
++    in
++    ''
+       wrapProgram $out/bin/neovide \
+         --prefix LD_LIBRARY_PATH : ${libPath}
+     '';
