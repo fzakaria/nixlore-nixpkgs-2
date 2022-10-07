@@ -1,15 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust-motd: 0.2.1 -> 1.0.0
-Date: Fri, 07 Oct 2022 21:14:38 +0000
-Message-ID: <194805.c1272091944@nixpkgs.nixlore.dev>
-In-Reply-To: <194805@nixpkgs.nixlore.dev>
-References: <194805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/debug: throw functions that have been deprecated since 2018
+Date: Fri, 07 Oct 2022 21:28:13 +0000
+Message-ID: <194780.rc990509305@nixpkgs.nixlore.dev>
+In-Reply-To: <194780.rc990454356@nixpkgs.nixlore.dev>
+References: <194780@nixpkgs.nixlore.dev> <194780.rc990454356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194805#issuecomment-1272091944
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194780#discussion_r990509305
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ma27 `cat /var/lib/rust-motd/motd` worked, didn't test ssh though
+> diff --git a/lib/debug.nix b/lib/debug.nix
+> @@ -206,86 +206,63 @@ rec {
+> [...]
+>    # -- DEPRECATED --
+>  
+> -  traceShowVal = x: trace (showVal x) x;
+> -  traceShowValMarked = str: x: trace (str + showVal x) x;
+> +  traceShowVal =
+> +    throw ( "`traceShowVal` is deprecated "
+> +          + "and will be removed in release 23.05. "
+> +          + "Please use `FILL IN`." );
+
+Ahhh! Sorry for that then, makes sense
