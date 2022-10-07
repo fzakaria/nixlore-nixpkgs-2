@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/virtualisation/linode-image: init
-Date: Wed, 28 Sep 2022 22:25:03 +0000
-Message-ID: <155426.merged.1664403903@nixpkgs.nixlore.dev>
-In-Reply-To: <155426@nixpkgs.nixlore.dev>
-References: <155426@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 110: ghostscript-9.53.3: 2 advisories [5.5]
+Date: Fri, 07 Oct 2022 15:45:36 +0000
+Message-ID: <155319.c1271760700@nixpkgs.nixlore.dev>
+In-Reply-To: <155319@nixpkgs.nixlore.dev>
+References: <155319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155426
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155319#issuecomment-1271760700
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28e90d37098e41c9104ac30fb0ca5f348595a8b0.
+Fixed
+- 21.11: patched
+- 22.05: 9.56.1
+- unstable: 9.56.1
