@@ -1,12 +1,12 @@
 From: "rrbutani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/30] llvmPackages_15: init at `15.0.7`
-Date: Fri, 07 Oct 2022 16:47:35 +0000
-Message-ID: <194634.rc990296263@nixpkgs.nixlore.dev>
+Date: Fri, 07 Oct 2022 16:51:12 +0000
+Message-ID: <194634.rc990300128@nixpkgs.nixlore.dev>
 In-Reply-To: <194634.rc990265244@nixpkgs.nixlore.dev>
 References: <194634@nixpkgs.nixlore.dev> <194634.rc990265244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194634#discussion_r990296263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194634#discussion_r990300128
 X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,10 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    ] ++ lib.optional (!enableShared) "-DLIBCXX_ENABLE_SHARED=OFF"
 > +    ++ lib.optional headersOnly "-DLIBCXX_ENABLE_ABI_LINKER_SCRIPT=OFF";
 
-@lovesegfault thanks for the feedback!
-
-> Also, I think my change here is a cleaner way of doing the headersOnly build?
-
-Agreed; setting `LIBCXX_CXX_ABI` to `none` seems less brittle than strategically setting `libc++` build options.
-
-I was concerned about what else `LIBCXX_CXX_ABI` influences but looking through the libcxx build defs again this seems fine.
+Right now I'm trying to fix `libcxxabi` which appears to be broken on non-`x86_64-linux` in both our PRs (`libc++` seems to have switched to using attribute `using_if_exists` to gate imports in libc++ on platforms with "incomplete" libc impls; this requires us to use a newer compiler to build `libcxx` and `libcxxabi`); I'll revise the PR with your suggestions afterwards.
