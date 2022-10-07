@@ -1,25 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] dotnet: improve rid handling
-Date: Fri, 07 Oct 2022 10:48:40 +0000
-Message-ID: <194276.rc989955067@nixpkgs.nixlore.dev>
-In-Reply-To: <194276.rc986152844@nixpkgs.nixlore.dev>
-References: <194276@nixpkgs.nixlore.dev> <194276.rc986152844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guestfs-tools: init at 1.48.2
+Date: Fri, 07 Oct 2022 11:01:12 +0000
+Message-ID: <194457.rc989964336@nixpkgs.nixlore.dev>
+In-Reply-To: <194457.patch.023d57eae762@nixpkgs.nixlore.dev>
+References: <194457@nixpkgs.nixlore.dev> <194457.patch.023d57eae762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194276#discussion_r989955067
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194457#discussion_r989964336
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
-> @@ -163,11 +158,10 @@ stdenvNoCC.mkDerivation (args // {
->          # That causes conflicts. To circumvent it we remove all occurances of the flag.
->          flags =
->            let
-> -            hasRid = flag: lib.any (v: v) (map (rid: lib.hasInfix rid flag) (lib.attrValues dotnet-sdk.runtimeIdentifierMap));
-> +            isRuntime = flag: lib.hasPrefix "--runtime" flag;
+> diff --git a/pkgs/tools/virtualization/guestfs-tools/default.nix b/pkgs/tools/virtualization/guestfs-tools/default.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "guestfs-tools";
+> +  version = "1.48.2";
+> +
+> +  src = fetchurl {
+> +    url = "https://download.libguestfs.org/${pname}/${lib.versions.majorMinor version}-stable/${pname}-${version}.tar.gz";
 
-Without thinking about it, I wrote a derivation that used `[ "--runtime" "linux-x64" ]` (which IMO is more natural than a single string), and it worked fine except for fetch-deps.  That doesn't work with either the new or old method here...
-
-There must be a less fragile way of doing this. :thinking:
+We don't need to substitute pname here
