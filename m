@@ -1,39 +1,54 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-extras: 6.4.0 -> 6.5.0
-Date: Fri, 07 Oct 2022 10:45:31 +0000
-Message-ID: <194913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-extras: 6.4.0 -> 6.5.0
+Date: Fri, 07 Oct 2022 10:45:32 +0000
+Message-ID: <194913.patch.6ea2906e492d@nixpkgs.nixlore.dev>
+In-Reply-To: <194913@nixpkgs.nixlore.dev>
+References: <194913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194913/commits/6ea2906e492da4fd69ded2b41ca080170bcc598f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194913
-base-commit: d9cd0f0eeabcf7a85f04c60def91033768eb4f05
+ .../git-and-tools/git-extras/default.nix             | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/git-extras/default.nix b/pkgs/applications/version-management/git-and-tools/git-extras/default.nix
+index 6e2377bbec4b..937a771b1e42 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-extras/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-extras/default.nix
+@@ -1,29 +1,21 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , unixtools
+ , which
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "git-extras";
+-  version = "6.4.0";
++  version = "6.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tj";
+     repo = "git-extras";
+     rev = version;
+-    sha256 = "sha256-Cn7IXMzgg0QIsNIHz+X14Gkmop0UbsSBlGlGkmg71ek=";
++    sha256 = "sha256-7VNkIFjz4stRT48a9uXks84W7/tP3p7esMJKnIe1O+8=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/tj/git-extras/commit/66961ad4911cd0f1a908530f2b725bacc7d198e1.patch";
+-      sha256 = "sha256-iC1lUf/NmuAPADxDWZ2JScHIMgYjIaR0edlGpq0qCOc=";
+-    })
+-  ];
+-
+   postPatch = ''
+     patchShebangs check_dependencies.sh
+   '';
