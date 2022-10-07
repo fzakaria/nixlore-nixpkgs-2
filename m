@@ -1,30 +1,27 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Codequestion - Semantic search for developers
-Date: Fri, 07 Oct 2022 15:23:32 +0000
-Message-ID: <194938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Update socket2 in (some) packages for Rust 1.64 compatibility
+Date: Fri, 07 Oct 2022 15:32:21 +0000
+Message-ID: <194845.rc990215785@nixpkgs.nixlore.dev>
+In-Reply-To: <194845.rc989883313@nixpkgs.nixlore.dev>
+References: <194845@nixpkgs.nixlore.dev> <194845.rc989883313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194938
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194845#discussion_r990215785
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-_describe the project a little_
+> diff --git a/pkgs/misc/cliscord/default.nix b/pkgs/misc/cliscord/default.nix
+> @@ -1,21 +1,29 @@
+> [...]
+> +, fetchpatch
+> +, Security
+> +}:
+>  
+>  rustPlatform.buildRustPackage rec {
+>    pname = "cliscord";
+> -  version = "unstable-2020-12-08";
+> +  version = "0.0.2";
 
-https://github.com/neuml/codequestion
-
-Developers typically have a web browser window open while they work and run web searches as questions arise. With codequestion, this can be done from a local context. This application executes similarity queries to find similar questions to the input query.
-
-The default model for codequestion is built off the Stack Exchange Dumps on archive.org. Once a model is installed, codequestion runs locally, no network connection is required.
-
-**Metadata**
-
-* homepage URL: https://github.com/neuml/codequestion
-* source URL: https://github.com/neuml/codequestion
-* license: asl20
-* platforms: all?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/194938
+Done! This also helped me realize that I think I forgot to update the hash for the fixed-output vendor derivation, so that should be fixed also.
