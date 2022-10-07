@@ -1,50 +1,32 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libxslt: enable strictDeps and enable pythonSupport when cross
-Date: Fri, 07 Oct 2022 16:05:16 +0000
-Message-ID: <194941.patch.8e43dec8bae3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixosOptionsDoc: buildInputs -> nativeBuildInputs
+Date: Fri, 07 Oct 2022 16:05:17 +0000
+Message-ID: <194941.patch.09226fffcf07@nixpkgs.nixlore.dev>
 In-Reply-To: <194941@nixpkgs.nixlore.dev>
 References: <194941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194941/commits/8e43dec8bae3ab15f6214a9b6261a925ee1880e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194941/commits/09226fffcf076f976a9915ec7b9db12f5b2594a3
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+to make strictDepsByDefault work
 ---
- pkgs/development/libraries/libxslt/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ nixos/lib/make-options-doc/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libxslt/default.nix b/pkgs/development/libraries/libxslt/default.nix
-index 29c693891162..fda00f676664 100644
---- a/pkgs/development/libraries/libxslt/default.nix
-+++ b/pkgs/development/libraries/libxslt/default.nix
-@@ -10,7 +10,7 @@
- , ncurses
- , libgcrypt
- , cryptoSupport ? false
--, pythonSupport ? stdenv.buildPlatform == stdenv.hostPlatform
-+, pythonSupport ? true
- , gnome
- }:
+diff --git a/nixos/lib/make-options-doc/default.nix b/nixos/lib/make-options-doc/default.nix
+index 6a1bb868c20d..9a75956b0d69 100644
+--- a/nixos/lib/make-options-doc/default.nix
++++ b/nixos/lib/make-options-doc/default.nix
+@@ -122,7 +122,7 @@ in rec {
  
-@@ -26,6 +26,8 @@ stdenv.mkDerivation rec {
-     sha256 = "EoSPCkQI9ltTDTlizZ/2cLaueWGRz+/zdSK1dy3o3I4=";
-   };
- 
-+  strictDeps = true;
-+
-   nativeBuildInputs = [
-     pkg-config
-     autoreconfHook
-@@ -51,7 +53,8 @@ stdenv.mkDerivation rec {
-     "--without-debug"
-     "--without-mem-debug"
-     "--without-debugger"
--    (lib.withFeatureAs pythonSupport "python" python)
-+    (lib.withFeature pythonSupport "python")
-+    (lib.optionalString pythonSupport "PYTHON=${python.pythonForBuild.interpreter}")
-   ] ++ lib.optionals (!cryptoSupport) [
-     "--without-crypto"
-   ];
+   optionsJSON = pkgs.runCommand "options.json"
+     { meta.description = "List of NixOS options in JSON format";
+-      buildInputs = [
++      nativeBuildInputs = [
+         pkgs.brotli
+         (let
+           self = (pkgs.python3Minimal.override {
