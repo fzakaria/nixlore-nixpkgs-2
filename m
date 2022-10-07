@@ -1,15 +1,19 @@
-From: "swflint" <swflint@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.sentry-sdk: 1.9.9 -> 1.9.10
-Date: Fri, 07 Oct 2022 15:51:42 +0000
-Message-ID: <194919.r1134757800@nixpkgs.nixlore.dev>
-In-Reply-To: <194919@nixpkgs.nixlore.dev>
-References: <194919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 5.44.0 -> 6.6.1
+Date: Fri, 07 Oct 2022 15:53:12 +0000
+Message-ID: <194912.c1271768337@nixpkgs.nixlore.dev>
+In-Reply-To: <194912@nixpkgs.nixlore.dev>
+References: <194912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194919#pullrequestreview-1134757800
-X-GitHub-Login: swflint
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194912#issuecomment-1271768337
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the updates to `pyreadstat`!
+Result of `nixpkgs-review pr 194912` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- calibre
