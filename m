@@ -1,92 +1,147 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python310Packages.web3: 5.30.0 -> 5.31.1
-Date: Fri, 07 Oct 2022 07:47:52 +0000
-Message-ID: <194878.patch.6c2364b16041@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python310Packages.cairo-lang: use pythonRelaxDepsHook
+Date: Fri, 07 Oct 2022 07:47:53 +0000
+Message-ID: <194878.patch.43d10b6690b8@nixpkgs.nixlore.dev>
 In-Reply-To: <194878@nixpkgs.nixlore.dev>
 References: <194878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194878/commits/6c2364b16041edc71dc64a38b4318ed28229a55f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194878/commits/43d10b6690b80eb1aa900398513191b7e5fbafdd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/web3/default.nix           | 32 ++++++++++---------
- 1 file changed, 17 insertions(+), 15 deletions(-)
+ .../python-modules/cairo-lang/default.nix     | 69 ++++++++++++-------
+ 1 file changed, 43 insertions(+), 26 deletions(-)
 
-diff --git a/pkgs/development/python-modules/web3/default.nix b/pkgs/development/python-modules/web3/default.nix
-index a8b5f077b9ed..b07bc9cee9d7 100644
---- a/pkgs/development/python-modules/web3/default.nix
-+++ b/pkgs/development/python-modules/web3/default.nix
-@@ -20,36 +20,32 @@
- # , py-geth
+diff --git a/pkgs/development/python-modules/cairo-lang/default.nix b/pkgs/development/python-modules/cairo-lang/default.nix
+index 00a9361c27f8..ec11772fb50f 100644
+--- a/pkgs/development/python-modules/cairo-lang/default.nix
++++ b/pkgs/development/python-modules/cairo-lang/default.nix
+@@ -1,35 +1,40 @@
+ { lib
+-, fetchzip
++, aiohttp
+ , buildPythonPackage
+-, setuptools
++, cachetools
+ , ecdsa
++, eth-hash
+ , fastecdsa
+-, sympy
++, fetchzip
+ , frozendict
++, gmp
++, lark
+ , marshmallow
+-, marshmallow-enum
+ , marshmallow-dataclass
++, marshmallow-enum
+ , marshmallow-oneofschema
+-, pipdeptree
+-, eth-hash
+-, web3
+-, aiohttp
+-, cachetools
+ , mpmath
+ , numpy
++, pipdeptree
+ , prometheus-client
+-, typeguard
+-, lark
+-, pyyaml
+-, pytest-asyncio
+ , pytest
++, pytest-asyncio
  , pytestCheckHook
- , pythonOlder
+-, gmp
++, pythonOlder
 +, pythonRelaxDepsHook
++, pyyaml
++, setuptools
++, sympy
++, typeguard
++, web3
  }:
  
  buildPythonPackage rec {
-   pname = "web3";
--  version = "5.30.0";
--  disabled = pythonOlder "3.6";
-+  version = "5.31.1";
+   pname = "cairo-lang";
+   version = "0.10.0";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
  
-   src = fetchFromGitHub {
-     owner = "ethereum";
-     repo = "web3.py";
-     rev = "v${version}";
--    sha256 = "sha256-HajumvOG18r7TslkmCfI0iiLsEddevGrRZQFWICGeYE=";
-+    hash = "sha256-YsAbPI9Y6z+snKZ9NsA0YSpB38n+ra4+Ei6COYFe8v4=";
+   src = fetchzip {
+     url = "https://github.com/starkware-libs/cairo-lang/releases/download/v${version}/cairo-lang-${version}.zip";
+@@ -37,13 +42,9 @@ buildPythonPackage rec {
    };
  
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "eth-account>=0.5.7,<0.6.0" "eth-account>=0.5.7,<0.7" \
--      --replace "eth-utils>=1.9.5,<2.0.0" "eth-utils>=1.9.5,<3" \
--      --replace "eth-rlp<0.3" "eth-rlp<0.4" \
--      --replace "websockets>=9.1,<10" "websockets>=9.1,<11" \
--      --replace "eth-abi>=2.0.0b6,<3.0.0" "eth-abi>=2.0.0b6,<4" \
--      --replace "eth-typing>=2.0.0,<3.0.0" "eth-typing>=2.0.0,<4"
--  '';
+   # TODO: remove a substantial part when https://github.com/starkware-libs/cairo-lang/pull/88/files is merged.
+-  # TODO: pytest and pytest-asyncio must be removed as they are check inputs in fact.
+   postPatch = ''
+     substituteInPlace requirements.txt \
+-      --replace 'frozendict==1.2' 'frozendict>=1.2' \
+-      --replace 'lark-parser' 'lark' \
+-      --replace 'pytest-asyncio' ''' \
+-      --replace "pytest" '''
++      --replace "lark-parser" "lark"
+ 
+     substituteInPlace starkware/cairo/lang/compiler/parser_transformer.py \
+       --replace 'value, meta' 'meta, value' \
+@@ -52,7 +53,13 @@ buildPythonPackage rec {
+       --replace 'standard' 'basic'
+   '';
+ 
+-  buildInputs = [ gmp ];
 +  nativeBuildInputs = [
 +    pythonRelaxDepsHook
++  ];
++
++  buildInputs = [
++    gmp
 +  ];
  
    propagatedBuildInputs = [
      aiohttp
-     eth-abi
-     eth-account
+@@ -74,23 +81,33 @@ buildPythonPackage rec {
+     lark
+     web3
      eth-hash
 -    eth-hash.optional-dependencies.pycryptodome
-     eth-rlp
-     eth-typing
-     eth-utils
-@@ -60,7 +56,11 @@ buildPythonPackage rec {
-     protobuf
-     requests
-     websockets
--  ] ++ lib.optional (pythonOlder "3.8") [ typing-extensions ];
-+  ] ++ lib.optional (pythonOlder "3.8") [
-+    typing-extensions
+     pyyaml
+-  ];
 +  ] ++ eth-hash.optional-dependencies.pycryptodome;
+ 
+   checkInputs = [
++    pytest-asyncio
+     pytestCheckHook
+   ];
+ 
++  pythonRelaxDeps = [
++    "frozendict"
++  ];
 +
-+  pythonRelaxDeps = true;
- 
-   # TODO: package eth-tester
-   #checkInputs = [
-@@ -72,7 +72,9 @@ buildPythonPackage rec {
- 
++  pythonRemoveDeps = [
++    # TODO: pytest and pytest-asyncio must be removed as they are check inputs
++    "pytest"
++    "pytest-asyncio"
++  ];
++
+   # There seems to be no test included in the ZIP release…
+   # Cloning from GitHub is harder because they use a custom CMake setup
+   # TODO(raitobezarius): upstream was pinged out of band about it.
    doCheck = false;
  
--  pythonImportsCheck = [ "web3" ];
-+  pythonImportsCheck = [
-+    "web3"
-+  ];
- 
-   meta = with lib; {
-     description = "Web3 library for interactions";
+-  meta = {
+-    homepage = "https://github.com/starkware/cairo-lang";
++  meta = with lib; {
+     description = "Tooling for Cairo language";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ raitobezarius ];
++    homepage = "https://github.com/starkware/cairo-lang";
++    license = licenses.mit;
++    maintainers = with maintainers; [ raitobezarius ];
+   };
+ }
