@@ -1,15 +1,23 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.oci: 2.84.0 -> 2.85.0
-Date: Fri, 07 Oct 2022 00:03:19 +0000
-Message-ID: <194667.merged.1665100999@nixpkgs.nixlore.dev>
-In-Reply-To: <194667@nixpkgs.nixlore.dev>
-References: <194667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] minetestWithPackages,minetestPackages: init (minetest bundled with mods and games, package set generated from ContentDB)
+Date: Fri, 07 Oct 2022 00:05:07 +0000
+Message-ID: <194749.rc989569900@nixpkgs.nixlore.dev>
+In-Reply-To: <194749@nixpkgs.nixlore.dev>
+References: <194749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194667
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194749#discussion_r989569900
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ada517962ea8174e1516390e28d244a4b976861d.
+> diff --git a/.editorconfig b/.editorconfig
+> @@ -92,3 +92,6 @@ trim_trailing_whitespace = unset
+>  
+>  [pkgs/tools/misc/timidity/timidity.cfg]
+>  trim_trailing_whitespace = unset
+> +
+> +[pkgs/games/minetest/packages/contentdb/default.nix]
+
+The script that generates this file should be fixed so that it doesn't include any whitespace.
