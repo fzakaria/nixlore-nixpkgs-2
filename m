@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_04/24]_terraform-providers.cloudamqp:_1.19.2_=E2=86=92_1?= =?utf-8?q?.19.3?=
-Date: Fri, 07 Oct 2022 20:49:49 +0000
-Message-ID: <194984.patch.1055b00a72ee@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_05/24]_terraform-providers.cloudflare:_3.24.0_=E2=86=92_?= =?utf-8?q?3.25.0?=
+Date: Fri, 07 Oct 2022 20:49:50 +0000
+Message-ID: <194984.patch.c2700b46f5df@nixpkgs.nixlore.dev>
 In-Reply-To: <194984@nixpkgs.nixlore.dev>
 References: <194984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194984/commits/1055b00a72ee3a70b0a6eb19b5a706928993d5a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194984/commits/c2700b46f5df56e2543cc37d8b1741b44d5fe6c8
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +17,24 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index e87e8a6e4f2a..18eed7f43d20 100644
+index 18eed7f43d20..bb1067d7cfaf 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -214,13 +214,13 @@
-     "version": "1.3.0"
-   },
-   "cloudamqp": {
--    "hash": "sha256-z0tCNZTc7Lc8zw3ueRz3JR+rTNQifEH8RW7zgKe5xhs=",
-+    "hash": "sha256-RllW85iootELA7iz+UPD0s4KKP7gGRNHVwHd/CCUv0c=",
-     "owner": "cloudamqp",
-     "provider-source-address": "registry.terraform.io/cloudamqp/cloudamqp",
-     "repo": "terraform-provider-cloudamqp",
--    "rev": "v1.19.2",
--    "vendorHash": "sha256-228hxOsa4CmJcp/AJYR5SACbcCfuO0y4Z9VzqzZ5iJQ=",
--    "version": "1.19.2"
-+    "rev": "v1.19.3",
-+    "vendorHash": "sha256-S8xlMpsHeJePYyydUpBSuOxW0APZw8qxcm+Ou9u1rWc=",
-+    "version": "1.19.3"
+@@ -223,13 +223,13 @@
+     "version": "1.19.3"
    },
    "cloudflare": {
-     "hash": "sha256-J7hKWt7aHhT9lNbbz73YljcpdfDTcwNsbNE60CHflw0=",
+-    "hash": "sha256-J7hKWt7aHhT9lNbbz73YljcpdfDTcwNsbNE60CHflw0=",
++    "hash": "sha256-nHA9z7IziBpMgR9ooCt6pGjE1CaxjNHQMpUdxl0l3ns=",
+     "owner": "cloudflare",
+     "provider-source-address": "registry.terraform.io/cloudflare/cloudflare",
+     "repo": "terraform-provider-cloudflare",
+-    "rev": "v3.24.0",
+-    "vendorHash": "sha256-s7VdZAQdXLGiA3q2+X4sQPIrI9f55sdd7HxbLQ8SdBk=",
+-    "version": "3.24.0"
++    "rev": "v3.25.0",
++    "vendorHash": "sha256-9LZ8KjobPSSyZ02oYUrn1gftNYtui/zezfIYD9mkhQc=",
++    "version": "3.25.0"
+   },
+   "cloudfoundry": {
+     "hash": "sha256-VfGB0NkT36oYT5F1fh1N/2rlZdfhk+K76AXNh0NkO50=",
