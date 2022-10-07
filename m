@@ -1,28 +1,28 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/27] python310Packages.dissect-cim: init at 3.2
-Date: Fri, 07 Oct 2022 21:04:05 +0000
-Message-ID: <194986.patch.126ab80f3051@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/27] python310Packages.dissect-etl: init at 3.1
+Date: Fri, 07 Oct 2022 21:04:06 +0000
+Message-ID: <194986.patch.6cd6aede87a6@nixpkgs.nixlore.dev>
 In-Reply-To: <194986@nixpkgs.nixlore.dev>
 References: <194986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194986/commits/126ab80f3051ec509959dd75c0ee7de26cfad023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194986/commits/6cd6aede87a6f96bea90f004a846d50163c30e18
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dissect-cim/default.nix    | 52 +++++++++++++++++++
+ .../python-modules/dissect-etl/default.nix    | 52 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/dissect-cim/default.nix
+ create mode 100644 pkgs/development/python-modules/dissect-etl/default.nix
 
-diff --git a/pkgs/development/python-modules/dissect-cim/default.nix b/pkgs/development/python-modules/dissect-cim/default.nix
+diff --git a/pkgs/development/python-modules/dissect-etl/default.nix b/pkgs/development/python-modules/dissect-etl/default.nix
 new file mode 100644
-index 000000000000..a7b815242275
+index 000000000000..fba8a126d1a2
 --- /dev/null
-+++ b/pkgs/development/python-modules/dissect-cim/default.nix
++++ b/pkgs/development/python-modules/dissect-etl/default.nix
 @@ -0,0 +1,52 @@
 +{ lib
 +, buildPythonPackage
@@ -36,17 +36,17 @@ index 000000000000..a7b815242275
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "dissect-cim";
-+  version = "3.2";
++  pname = "dissect-etl";
++  version = "3.1";
 +  format = "pyproject";
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
 +    owner = "fox-it";
-+    repo = "dissect.cim";
++    repo = "dissect.etl";
 +    rev = version;
-+    hash = "sha256-rWlAYndqqZ6l/iwk1u2gG0mtQHvAMYUUEWo23hLykXI=";
++    hash = "sha256-EqEYw2MpNjdw8nXkxe76R5y99Y+rsK42qfTpT/kxtZ0=";
 +  };
 +
 +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
@@ -66,26 +66,26 @@ index 000000000000..a7b815242275
 +  ];
 +
 +  pythonImportsCheck = [
-+    "dissect.cim"
++    "dissect.etl"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Dissect module implementing a parser for the Windows Common Information Model (CIM) database";
-+    homepage = "https://github.com/fox-it/dissect.cim";
++    description = "Dissect module implementing a parser for Event Trace Log (ETL) files";
++    homepage = "https://github.com/fox-it/dissect.etl";
 +    license = licenses.agpl3Only;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 527e42913f01..0ab7b8a58ebf 100644
+index 0ab7b8a58ebf..0c61c01b253c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2477,6 +2477,8 @@ in {
- 
-   diskcache = callPackage ../development/python-modules/diskcache { };
- 
-+  dissect-cim = callPackage ../development/python-modules/dissect-cim { };
-+
-   dissect-clfs = callPackage ../development/python-modules/dissect-clfs { };
+@@ -2483,6 +2483,8 @@ in {
  
    dissect-cstruct = callPackage ../development/python-modules/dissect-cstruct { };
+ 
++  dissect-etl = callPackage ../development/python-modules/dissect-etl { };
++
+   dissect-util = callPackage ../development/python-modules/dissect-util { };
+ 
+   dissect-volume = callPackage ../development/python-modules/dissect-volume { };
