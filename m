@@ -1,15 +1,24 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.ppx_variants_conv: 0.14.2 -> 0.15.0
-Date: Fri, 07 Oct 2022 01:03:22 +0000
-Message-ID: <165047.c1270957911@nixpkgs.nixlore.dev>
-In-Reply-To: <165047@nixpkgs.nixlore.dev>
-References: <165047@nixpkgs.nixlore.dev>
+Date: Fri, 07 Oct 2022 10:19:23 +0000
+Message-ID: <165047.rc989932863@nixpkgs.nixlore.dev>
+In-Reply-To: <165047.patch.2de1cc699123@nixpkgs.nixlore.dev>
+References: <165047@nixpkgs.nixlore.dev> <165047.patch.2de1cc699123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165047#issuecomment-1270957911
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165047#discussion_r989932863
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Which change need human intervention ? I don't see failure
+> diff --git a/pkgs/development/ocaml-modules/janestreet/0.14.nix b/pkgs/development/ocaml-modules/janestreet/0.14.nix
+> @@ -465,7 +465,7 @@ with self;
+>  
+>    ppx_fields_conv = janePackage {
+>      pname = "ppx_fields_conv";
+> -    version = "0.14.2";
+> +    version = "0.15.0";
+>      hash = "1zwirwqry24b48bg7d4yc845hvcirxyymzbw95aaxdcck84d30n8";
+
+This hashes are not updated
