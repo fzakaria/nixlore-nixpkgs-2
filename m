@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.jupyter_server: fix build on aarch64-darwin
-Date: Fri, 07 Oct 2022 17:47:20 +0000
-Message-ID: <194832.merged.1665164840@nixpkgs.nixlore.dev>
-In-Reply-To: <194832@nixpkgs.nixlore.dev>
-References: <194832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Update socket2 in (some) packages for Rust 1.64 compatibility
+Date: Fri, 07 Oct 2022 17:51:29 +0000
+Message-ID: <194845.rc990364959@nixpkgs.nixlore.dev>
+In-Reply-To: <194845.rc989883928@nixpkgs.nixlore.dev>
+References: <194845@nixpkgs.nixlore.dev> <194845.rc989883928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194845#discussion_r990364959
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8798a443f7a4bdb090af0678be213fd4074ace3.
+> diff --git a/pkgs/servers/geospatial/martin/default.nix b/pkgs/servers/geospatial/martin/default.nix
+> @@ -8,12 +8,17 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> -    sha256 = "1i9zhmjkgid4s90n52wqmrl3lwswcaxd6d47ssycgjl1nv0jla4k";
+> +    hash = "sha256-kygqwbaByse81oc007piXHM6aK6Yi2JB0qTFN2WFP8U=";
+>    };
+>  
+> -  cargoSha256 = "1jgl8s6h4pqhn189swrhn896kw1rkmqpf7dq52ry2rdci80g02nq";
+> +  cargoPatches = [
+> +    # Remove after a new release, tracked by https://github.com/maplibre/martin/issues/410.
+> +    ./update-socket2-for-rust-1.64.patch
+
+Then we do it like this.
