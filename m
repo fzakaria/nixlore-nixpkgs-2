@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flow: 0.188.1 -> 0.188.2
-Date: Fri, 07 Oct 2022 09:10:47 +0000
-Message-ID: <194900.patch.aae18a7a5554@nixpkgs.nixlore.dev>
-In-Reply-To: <194900@nixpkgs.nixlore.dev>
-References: <194900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hy: 1.0a4 -> 0.24.0
+Date: Fri, 07 Oct 2022 09:14:28 +0000
+Message-ID: <194558.c1271334150@nixpkgs.nixlore.dev>
+In-Reply-To: <194558@nixpkgs.nixlore.dev>
+References: <194558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194900/commits/aae18a7a5554ea9038af2be1849daa90a397a602
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194558#issuecomment-1271334150
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/flow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Thanks so much! I've been trying to get `withPackages` to work with my upgraded overlay, but if I tried to run the `hy` repl through a flake with a `hy` package, it would tell me it can't find the binary; I was hoping I'd have more luck with the official version!
 
-diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
-index 147d3503e941..edc57ab10b13 100644
---- a/pkgs/development/tools/analysis/flow/default.nix
-+++ b/pkgs/development/tools/analysis/flow/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "flow";
--  version = "0.188.1";
-+  version = "0.188.2";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "flow";
-     rev = "v${version}";
--    sha256 = "sha256-6VHqjLG11JB1WmXZ6+i5H3ovSGd7hA/oZ+AN5Sw++4I=";
-+    sha256 = "sha256-oMiq4NMerhyLWtx4NhvTbK5yt7LhqnGTkFPRb+vwuug=";
-   };
- 
-   makeFlags = [ "FLOW_RELEASE=1" ];
+It seems that there was an issue on how `hy.withPackages` was defined before. I rewrote the function and it should work now.
+
+Can you try again?
