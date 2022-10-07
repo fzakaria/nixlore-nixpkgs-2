@@ -1,643 +1,148 @@
 From: "Michael Hoang" <enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] firefox-bin: support macOS
-Date: Fri, 07 Oct 2022 09:44:17 +0000
-Message-ID: <194908.patch.a165bb948013@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] maintainers/scripts/update.nix: avoid deadlock
+Date: Fri, 07 Oct 2022 09:44:18 +0000
+Message-ID: <194908.patch.b00b083f3256@nixpkgs.nixlore.dev>
 In-Reply-To: <194908@nixpkgs.nixlore.dev>
 References: <194908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194908/commits/a165bb9480135827d31a15ee5f045e596b4065b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194908/commits/b00b083f3256c72f1dc4efbc835a41d7093509b6
 X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Use `Process.communicate()` instead of `Process.wait()` to ensure the
+`stdin` and `stdout` OS pipe buffers don't get full and cause a deadlock
+waiting for the buffers to get emptied.
 ---
- .../browsers/firefox-bin/darwin.nix           |  74 ++++++
- .../browsers/firefox-bin/default.nix          | 217 ------------------
- .../networking/browsers/firefox-bin/linux.nix | 217 ++++++++++++++++++
- .../networking/browsers/firefox/wrapper.nix   |   1 +
- pkgs/top-level/all-packages.nix               |  54 +++--
- 5 files changed, 327 insertions(+), 236 deletions(-)
- create mode 100644 pkgs/applications/networking/browsers/firefox-bin/darwin.nix
- delete mode 100644 pkgs/applications/networking/browsers/firefox-bin/default.nix
- create mode 100644 pkgs/applications/networking/browsers/firefox-bin/linux.nix
+ maintainers/scripts/update.py | 43 ++++++++++++++++++-----------------
+ 1 file changed, 22 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox-bin/darwin.nix b/pkgs/applications/networking/browsers/firefox-bin/darwin.nix
-new file mode 100644
-index 000000000000..e0e1dadf91f0
---- /dev/null
-+++ b/pkgs/applications/networking/browsers/firefox-bin/darwin.nix
-@@ -0,0 +1,74 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, config
-+, curl
-+, channel
-+, generated
-+, writeScript
-+, xidel
-+, coreutils
-+, gnused
-+, gnugrep
-+, gnupg
-+, undmg
-+, runtimeShell
-+, systemLocale ? config.i18n.defaultLocale or "en_US"
-+}:
-+
-+let
-+  inherit (generated) version sources;
-+
-+  isPrefixOf = prefix: string:
-+    builtins.substring 0 (builtins.stringLength prefix) string == prefix;
-+
-+  sourceMatches = locale: source:
-+      (isPrefixOf source.locale locale) && source.arch == "mac";
-+
-+  defaultSource = lib.findFirst (sourceMatches "en-US") {} sources;
-+
-+  mozLocale =
-+    if systemLocale == "ca_ES@valencia"
-+    then "ca-valencia"
-+    else lib.replaceStrings ["_"] ["-"] systemLocale;
-+
-+  source = lib.findFirst (sourceMatches mozLocale) defaultSource sources;
-+
-+  src = fetchurl { inherit (source) url sha256; };
-+
-+  pname = "firefox-${channel}-bin-unwrapped";
-+
-+  # update with:
-+  # $ nix-shell maintainers/scripts/update.nix --argstr package firefox-bin-unwrapped
-+  updateScript = import ./update.nix {
-+    inherit pname channel lib writeScript xidel coreutils gnused gnugrep gnupg curl runtimeShell;
-+    baseUrl =
-+      if channel == "devedition"
-+        then "https://archive.mozilla.org/pub/devedition/releases/"
-+        else "https://archive.mozilla.org/pub/firefox/releases/";
-+  };
-+in stdenv.mkDerivation {
-+  inherit pname version src;
-+
-+  nativeBuildInputs = [ undmg ];
-+
-+  sourceRoot = ".";
-+
-+  installPhase = ''
-+    mkdir -p $out/Applications
-+    cp -r *.app $out/Applications
-+  '';
-+
-+  passthru.updateScript = updateScript;
-+
-+  meta = with lib; {
-+    changelog = "https://www.mozilla.org/en-US/firefox/${version}/releasenotes/";
-+    description = "Mozilla Firefox, free web browser (binary package)";
-+    homepage = "https://www.mozilla.org/firefox/";
-+    license = licenses.mpl20;
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    platforms = [ "x86_64-darwin" "aarch64-darwin" ];
-+    hydraPlatforms = [ ];
-+    maintainers = with maintainers; [ taku0 lovesegfault ];
-+  };
-+}
-diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
-deleted file mode 100644
-index 31d1ef692065..000000000000
---- a/pkgs/applications/networking/browsers/firefox-bin/default.nix
-+++ /dev/null
-@@ -1,217 +0,0 @@
--{ lib, stdenv, fetchurl, config, wrapGAppsHook
--, alsa-lib
--, atk
--, cairo
--, curl
--, cups
--, dbus-glib
--, dbus
--, fontconfig
--, freetype
--, gdk-pixbuf
--, glib
--, glibc
--, gtk3
--, libkrb5
--, libX11
--, libXScrnSaver
--, libxcb
--, libXcomposite
--, libXcursor
--, libXdamage
--, libXext
--, libXfixes
--, libXi
--, libXinerama
--, libXrender
--, libXrandr
--, libXt
--, libXtst
--, libcanberra
--, libnotify
--, adwaita-icon-theme
--, libGLU, libGL
--, nspr
--, nss
--, pango
--, pipewire
--, pciutils
--, heimdal
--, libpulseaudio
--, systemd
--, channel
--, generated
--, writeScript
--, writeText
--, xidel
--, coreutils
--, gnused
--, gnugrep
--, gnupg
--, ffmpeg
--, runtimeShell
--, mesa # firefox wants gbm for drm+dmabuf
--, systemLocale ? config.i18n.defaultLocale or "en_US"
--}:
--
--let
--
--  inherit (generated) version sources;
--
--  mozillaPlatforms = {
--    i686-linux = "linux-i686";
--    x86_64-linux = "linux-x86_64";
--  };
--
--  arch = mozillaPlatforms.${stdenv.hostPlatform.system};
--
--  isPrefixOf = prefix: string:
--    builtins.substring 0 (builtins.stringLength prefix) string == prefix;
--
--  sourceMatches = locale: source:
--      (isPrefixOf source.locale locale) && source.arch == arch;
--
--  policies = {
--    DisableAppUpdate = true;
--  } // config.firefox.policies or {};
--
--  policiesJson = writeText "firefox-policies.json" (builtins.toJSON { inherit policies; });
--
--  defaultSource = lib.findFirst (sourceMatches "en-US") {} sources;
--
--  mozLocale =
--    if systemLocale == "ca_ES@valencia"
--    then "ca-valencia"
--    else lib.replaceStrings ["_"] ["-"] systemLocale;
--
--  source = lib.findFirst (sourceMatches mozLocale) defaultSource sources;
--
--  pname = "firefox-${channel}-bin-unwrapped";
--
--in
--
--stdenv.mkDerivation {
--  inherit pname version;
--
--  src = fetchurl { inherit (source) url sha256; };
--
--  libPath = lib.makeLibraryPath
--    [ stdenv.cc.cc
--      alsa-lib
--      atk
--      cairo
--      curl
--      cups
--      dbus-glib
--      dbus
--      fontconfig
--      freetype
--      gdk-pixbuf
--      glib
--      glibc
--      gtk3
--      libkrb5
--      mesa
--      libX11
--      libXScrnSaver
--      libXcomposite
--      libXcursor
--      libxcb
--      libXdamage
--      libXext
--      libXfixes
--      libXi
--      libXinerama
--      libXrender
--      libXrandr
--      libXt
--      libXtst
--      libcanberra
--      libnotify
--      libGLU libGL
--      nspr
--      nss
--      pango
--      pipewire
--      pciutils
--      heimdal
--      libpulseaudio
--      systemd
--      ffmpeg
--    ] + ":" + lib.makeSearchPathOutput "lib" "lib64" [
--      stdenv.cc.cc
--    ];
--
--  inherit gtk3;
--
--  nativeBuildInputs = [ wrapGAppsHook ];
--  buildInputs = [ gtk3 adwaita-icon-theme ];
--
--  # "strip" after "patchelf" may break binaries.
--  # See: https://github.com/NixOS/patchelf/issues/10
--  dontStrip = true;
--  dontPatchELF = true;
--
--  postPatch = ''
--    # Don't download updates from Mozilla directly
--    echo 'pref("app.update.auto", "false");' >> defaults/pref/channel-prefs.js
--  '';
--
--  installPhase =
--    ''
--      mkdir -p "$prefix/usr/lib/firefox-bin-${version}"
--      cp -r * "$prefix/usr/lib/firefox-bin-${version}"
--
--      mkdir -p "$out/bin"
--      ln -s "$prefix/usr/lib/firefox-bin-${version}/firefox" "$out/bin/"
--
--      for executable in \
--        firefox firefox-bin plugin-container \
--        updater crashreporter webapprt-stub \
--        glxtest vaapitest
--      do
--        if [ -e "$out/usr/lib/firefox-bin-${version}/$executable" ]; then
--          patchelf --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
--            "$out/usr/lib/firefox-bin-${version}/$executable"
--        fi
--      done
--
--      find . -executable -type f -exec \
--        patchelf --set-rpath "$libPath" \
--          "$out/usr/lib/firefox-bin-${version}/{}" \;
--
--      # wrapFirefox expects "$out/lib" instead of "$out/usr/lib"
--      ln -s "$out/usr/lib" "$out/lib"
--
--      gappsWrapperArgs+=(--argv0 "$out/bin/.firefox-wrapped")
--
--      # See: https://github.com/mozilla/policy-templates/blob/master/README.md
--      mkdir -p "$out/lib/firefox-bin-${version}/distribution";
--      ln -s ${policiesJson} "$out/lib/firefox-bin-${version}/distribution/policies.json";
--    '';
--
--  passthru.binaryName = "firefox";
--  passthru.libName = "firefox-bin-${version}";
--  passthru.execdir = "/bin";
--  passthru.ffmpegSupport = true;
--  passthru.gssSupport = true;
--  # update with:
--  # $ nix-shell maintainers/scripts/update.nix --argstr package firefox-bin-unwrapped
--  passthru.updateScript = import ./update.nix {
--    inherit pname channel lib writeScript xidel coreutils gnused gnugrep gnupg curl runtimeShell;
--    baseUrl =
--      if channel == "devedition"
--        then "https://archive.mozilla.org/pub/devedition/releases/"
--        else "https://archive.mozilla.org/pub/firefox/releases/";
--  };
--  meta = with lib; {
--    changelog = "https://www.mozilla.org/en-US/firefox/${version}/releasenotes/";
--    description = "Mozilla Firefox, free web browser (binary package)";
--    homepage = "https://www.mozilla.org/firefox/";
--    license = licenses.mpl20;
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    platforms = builtins.attrNames mozillaPlatforms;
--    hydraPlatforms = [];
--    maintainers = with maintainers; [ taku0 lovesegfault ];
--  };
--}
-diff --git a/pkgs/applications/networking/browsers/firefox-bin/linux.nix b/pkgs/applications/networking/browsers/firefox-bin/linux.nix
-new file mode 100644
-index 000000000000..31d1ef692065
---- /dev/null
-+++ b/pkgs/applications/networking/browsers/firefox-bin/linux.nix
-@@ -0,0 +1,217 @@
-+{ lib, stdenv, fetchurl, config, wrapGAppsHook
-+, alsa-lib
-+, atk
-+, cairo
-+, curl
-+, cups
-+, dbus-glib
-+, dbus
-+, fontconfig
-+, freetype
-+, gdk-pixbuf
-+, glib
-+, glibc
-+, gtk3
-+, libkrb5
-+, libX11
-+, libXScrnSaver
-+, libxcb
-+, libXcomposite
-+, libXcursor
-+, libXdamage
-+, libXext
-+, libXfixes
-+, libXi
-+, libXinerama
-+, libXrender
-+, libXrandr
-+, libXt
-+, libXtst
-+, libcanberra
-+, libnotify
-+, adwaita-icon-theme
-+, libGLU, libGL
-+, nspr
-+, nss
-+, pango
-+, pipewire
-+, pciutils
-+, heimdal
-+, libpulseaudio
-+, systemd
-+, channel
-+, generated
-+, writeScript
-+, writeText
-+, xidel
-+, coreutils
-+, gnused
-+, gnugrep
-+, gnupg
-+, ffmpeg
-+, runtimeShell
-+, mesa # firefox wants gbm for drm+dmabuf
-+, systemLocale ? config.i18n.defaultLocale or "en_US"
-+}:
-+
-+let
-+
-+  inherit (generated) version sources;
-+
-+  mozillaPlatforms = {
-+    i686-linux = "linux-i686";
-+    x86_64-linux = "linux-x86_64";
-+  };
-+
-+  arch = mozillaPlatforms.${stdenv.hostPlatform.system};
-+
-+  isPrefixOf = prefix: string:
-+    builtins.substring 0 (builtins.stringLength prefix) string == prefix;
-+
-+  sourceMatches = locale: source:
-+      (isPrefixOf source.locale locale) && source.arch == arch;
-+
-+  policies = {
-+    DisableAppUpdate = true;
-+  } // config.firefox.policies or {};
-+
-+  policiesJson = writeText "firefox-policies.json" (builtins.toJSON { inherit policies; });
-+
-+  defaultSource = lib.findFirst (sourceMatches "en-US") {} sources;
-+
-+  mozLocale =
-+    if systemLocale == "ca_ES@valencia"
-+    then "ca-valencia"
-+    else lib.replaceStrings ["_"] ["-"] systemLocale;
-+
-+  source = lib.findFirst (sourceMatches mozLocale) defaultSource sources;
-+
-+  pname = "firefox-${channel}-bin-unwrapped";
-+
-+in
-+
-+stdenv.mkDerivation {
-+  inherit pname version;
-+
-+  src = fetchurl { inherit (source) url sha256; };
-+
-+  libPath = lib.makeLibraryPath
-+    [ stdenv.cc.cc
-+      alsa-lib
-+      atk
-+      cairo
-+      curl
-+      cups
-+      dbus-glib
-+      dbus
-+      fontconfig
-+      freetype
-+      gdk-pixbuf
-+      glib
-+      glibc
-+      gtk3
-+      libkrb5
-+      mesa
-+      libX11
-+      libXScrnSaver
-+      libXcomposite
-+      libXcursor
-+      libxcb
-+      libXdamage
-+      libXext
-+      libXfixes
-+      libXi
-+      libXinerama
-+      libXrender
-+      libXrandr
-+      libXt
-+      libXtst
-+      libcanberra
-+      libnotify
-+      libGLU libGL
-+      nspr
-+      nss
-+      pango
-+      pipewire
-+      pciutils
-+      heimdal
-+      libpulseaudio
-+      systemd
-+      ffmpeg
-+    ] + ":" + lib.makeSearchPathOutput "lib" "lib64" [
-+      stdenv.cc.cc
-+    ];
-+
-+  inherit gtk3;
-+
-+  nativeBuildInputs = [ wrapGAppsHook ];
-+  buildInputs = [ gtk3 adwaita-icon-theme ];
-+
-+  # "strip" after "patchelf" may break binaries.
-+  # See: https://github.com/NixOS/patchelf/issues/10
-+  dontStrip = true;
-+  dontPatchELF = true;
-+
-+  postPatch = ''
-+    # Don't download updates from Mozilla directly
-+    echo 'pref("app.update.auto", "false");' >> defaults/pref/channel-prefs.js
-+  '';
-+
-+  installPhase =
-+    ''
-+      mkdir -p "$prefix/usr/lib/firefox-bin-${version}"
-+      cp -r * "$prefix/usr/lib/firefox-bin-${version}"
-+
-+      mkdir -p "$out/bin"
-+      ln -s "$prefix/usr/lib/firefox-bin-${version}/firefox" "$out/bin/"
-+
-+      for executable in \
-+        firefox firefox-bin plugin-container \
-+        updater crashreporter webapprt-stub \
-+        glxtest vaapitest
-+      do
-+        if [ -e "$out/usr/lib/firefox-bin-${version}/$executable" ]; then
-+          patchelf --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-+            "$out/usr/lib/firefox-bin-${version}/$executable"
-+        fi
-+      done
-+
-+      find . -executable -type f -exec \
-+        patchelf --set-rpath "$libPath" \
-+          "$out/usr/lib/firefox-bin-${version}/{}" \;
-+
-+      # wrapFirefox expects "$out/lib" instead of "$out/usr/lib"
-+      ln -s "$out/usr/lib" "$out/lib"
-+
-+      gappsWrapperArgs+=(--argv0 "$out/bin/.firefox-wrapped")
-+
-+      # See: https://github.com/mozilla/policy-templates/blob/master/README.md
-+      mkdir -p "$out/lib/firefox-bin-${version}/distribution";
-+      ln -s ${policiesJson} "$out/lib/firefox-bin-${version}/distribution/policies.json";
-+    '';
-+
-+  passthru.binaryName = "firefox";
-+  passthru.libName = "firefox-bin-${version}";
-+  passthru.execdir = "/bin";
-+  passthru.ffmpegSupport = true;
-+  passthru.gssSupport = true;
-+  # update with:
-+  # $ nix-shell maintainers/scripts/update.nix --argstr package firefox-bin-unwrapped
-+  passthru.updateScript = import ./update.nix {
-+    inherit pname channel lib writeScript xidel coreutils gnused gnugrep gnupg curl runtimeShell;
-+    baseUrl =
-+      if channel == "devedition"
-+        then "https://archive.mozilla.org/pub/devedition/releases/"
-+        else "https://archive.mozilla.org/pub/firefox/releases/";
-+  };
-+  meta = with lib; {
-+    changelog = "https://www.mozilla.org/en-US/firefox/${version}/releasenotes/";
-+    description = "Mozilla Firefox, free web browser (binary package)";
-+    homepage = "https://www.mozilla.org/firefox/";
-+    license = licenses.mpl20;
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    platforms = builtins.attrNames mozillaPlatforms;
-+    hydraPlatforms = [];
-+    maintainers = with maintainers; [ taku0 lovesegfault ];
-+  };
-+}
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index e909b15f77ae..44fb3a8467e4 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -406,6 +406,7 @@ let
-       meta = browser.meta // {
-         inherit (browser.meta) description;
-         hydraPlatforms = [];
-+        broken = stdenv.isDarwin;
-         priority = (browser.meta.priority or 0) - 1; # prefer wrapper over the package
-       };
-     };
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bb0227923c81..2172f105666c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31595,40 +31595,56 @@ with pkgs;
-   firefox-esr-102 = wrapFirefox firefox-esr-102-unwrapped { };
-   firefox-esr-115 = wrapFirefox firefox-esr-115-unwrapped { };
+diff --git a/maintainers/scripts/update.py b/maintainers/scripts/update.py
+index bbed2bda5e03..5bb4c874d340 100644
+--- a/maintainers/scripts/update.py
++++ b/maintainers/scripts/update.py
+@@ -12,6 +12,7 @@ import tempfile
  
--  firefox-bin-unwrapped = callPackage ../applications/networking/browsers/firefox-bin {
--    inherit (gnome) adwaita-icon-theme;
-+  firefox-bin-unwrapped = callPackage ../applications/networking/browsers/firefox-bin/linux.nix {
-     channel = "release";
-     generated = import ../applications/networking/browsers/firefox-bin/release_sources.nix;
-+    inherit (gnome) adwaita-icon-theme;
-   };
+ class CalledProcessError(Exception):
+     process: asyncio.subprocess.Process
++    stderr: Optional[bytes]
  
--  firefox-bin = wrapFirefox firefox-bin-unwrapped {
--    pname = "firefox-bin";
--  };
-+  firefox-bin = if stdenv.isDarwin then
-+    callPackage ../applications/networking/browsers/firefox-bin/darwin.nix {
-+      channel = "release";
-+      generated = import ../applications/networking/browsers/firefox-bin/release_sources.nix;
-+    }
-+  else
-+    wrapFirefox firefox-bin-unwrapped {
-+      pname = "firefox-bin";
-+    };
+ class UpdateFailedException(Exception):
+     pass
+@@ -19,20 +20,23 @@ class UpdateFailedException(Exception):
+ def eprint(*args, **kwargs):
+     print(*args, file=sys.stderr, **kwargs)
  
-   firefox-beta-bin-unwrapped = firefox-bin-unwrapped.override {
--    inherit (gnome) adwaita-icon-theme;
-     channel = "beta";
-     generated = import ../applications/networking/browsers/firefox-bin/beta_sources.nix;
-   };
+-async def check_subprocess(*args, **kwargs):
++async def check_subprocess_output(*args, **kwargs):
+     """
+-    Emulate check argument of subprocess.run function.
++    Emulate check and capture_output arguments of subprocess.run function.
+     """
+     process = await asyncio.create_subprocess_exec(*args, **kwargs)
+-    returncode = await process.wait()
++    # We need to use communicate() instead of wait(), as the OS pipe buffers
++    # can fill up and cause a deadlock.
++    stdout, stderr = await process.communicate()
  
--  firefox-beta-bin = res.wrapFirefox firefox-beta-bin-unwrapped {
--    pname = "firefox-beta-bin";
--    desktopName = "Firefox Beta";
--    wmClass = "firefox-beta";
--  };
-+  firefox-beta-bin = if stdenv.isDarwin then
-+    firefox-bin.override {
-+      channel = "beta";
-+      generated = import ../applications/networking/browsers/firefox-bin/beta_sources.nix;
-+    }
-+  else
-+    res.wrapFirefox firefox-beta-bin-unwrapped {
-+      pname = "firefox-beta-bin";
-+      desktopName = "Firefox Beta";
-+      wmClass = "firefox-beta";
-+    };
+-    if returncode != 0:
++    if process.returncode != 0:
+         error = CalledProcessError()
+         error.process = process
++        error.stderr = stderr
  
--  firefox-devedition-bin-unwrapped = callPackage ../applications/networking/browsers/firefox-bin {
--    inherit (gnome) adwaita-icon-theme;
-+  firefox-devedition-bin-unwrapped = firefox-bin-unwrapped.override {
-     channel = "devedition";
-     generated = import ../applications/networking/browsers/firefox-bin/devedition_sources.nix;
-   };
+         raise error
  
--  firefox-devedition-bin = res.wrapFirefox firefox-devedition-bin-unwrapped {
--    nameSuffix = "-devedition";
--    pname = "firefox-devedition-bin";
--    desktopName = "Firefox DevEdition";
--    wmClass = "firefox-devedition";
--  };
-+  firefox-devedition-bin = if stdenv.isDarwin then
-+    firefox-bin.override {
-+      channel = "devedition";
-+      generated = import ../applications/networking/browsers/firefox-bin/devedition_sources.nix;
-+    }
-+  else
-+    res.wrapFirefox firefox-devedition-bin-unwrapped {
-+      nameSuffix = "-devedition";
-+      pname = "firefox-devedition-bin";
-+      desktopName = "Firefox DevEdition";
-+      wmClass = "firefox-devedition";
-+    };
+-    return process
++    return stdout
  
-   librewolf-unwrapped = callPackage ../applications/networking/browsers/librewolf { };
+ async def run_update_script(nixpkgs_root: str, merge_lock: asyncio.Lock, temp_dir: Optional[Tuple[str, str]], package: Dict, keep_going: bool):
+     worktree: Optional[str] = None
+@@ -43,7 +47,7 @@ async def run_update_script(nixpkgs_root: str, merge_lock: asyncio.Lock, temp_di
+         worktree, _branch = temp_dir
  
+         # Ensure the worktree is clean before update.
+-        await check_subprocess('git', 'reset', '--hard', '--quiet', 'HEAD', cwd=worktree)
++        await check_subprocess_output('git', 'reset', '--hard', '--quiet', 'HEAD', cwd=worktree)
+ 
+         # Update scripts can use $(dirname $0) to get their location but we want to run
+         # their clones in the git worktree, not in the main nixpkgs repo.
+@@ -52,7 +56,7 @@ async def run_update_script(nixpkgs_root: str, merge_lock: asyncio.Lock, temp_di
+     eprint(f" - {package['name']}: UPDATING ...")
+ 
+     try:
+-        update_process = await check_subprocess(
++        update_info = await check_subprocess_output(
+             'env',
+             f"UPDATE_NIX_NAME={package['name']}",
+             f"UPDATE_NIX_PNAME={package['pname']}",
+@@ -63,8 +67,6 @@ async def run_update_script(nixpkgs_root: str, merge_lock: asyncio.Lock, temp_di
+             stderr=asyncio.subprocess.PIPE,
+             cwd=worktree,
+         )
+-        update_info = await update_process.stdout.read()
+-
+         await merge_changes(merge_lock, package, update_info, temp_dir)
+     except KeyboardInterrupt as e:
+         eprint('Cancelling…')
+@@ -74,10 +76,9 @@ async def run_update_script(nixpkgs_root: str, merge_lock: asyncio.Lock, temp_di
+         eprint()
+         eprint(f"--- SHOWING ERROR LOG FOR {package['name']} ----------------------")
+         eprint()
+-        stderr = await e.process.stderr.read()
+-        eprint(stderr.decode('utf-8'))
++        eprint(e.stderr.decode('utf-8'))
+         with open(f"{package['pname']}.log", 'wb') as logfile:
+-            logfile.write(stderr)
++            logfile.write(e.stderr)
+         eprint()
+         eprint(f"--- SHOWING ERROR LOG FOR {package['name']} ----------------------")
+ 
+@@ -99,14 +100,14 @@ async def commit_changes(name: str, merge_lock: asyncio.Lock, worktree: str, bra
+     for change in changes:
+         # Git can only handle a single index operation at a time
+         async with merge_lock:
+-            await check_subprocess('git', 'add', *change['files'], cwd=worktree)
++            await check_subprocess_output('git', 'add', *change['files'], cwd=worktree)
+             commit_message = '{attrPath}: {oldVersion} -> {newVersion}'.format(**change)
+             if 'commitMessage' in change:
+                 commit_message = change['commitMessage']
+             elif 'commitBody' in change:
+                 commit_message = commit_message + '\n\n' + change['commitBody']
+-            await check_subprocess('git', 'commit', '--quiet', '-m', commit_message, cwd=worktree)
+-            await check_subprocess('git', 'cherry-pick', branch)
++            await check_subprocess_output('git', 'commit', '--quiet', '-m', commit_message, cwd=worktree)
++            await check_subprocess_output('git', 'cherry-pick', branch)
+ 
+ async def check_changes(package: Dict, worktree: str, update_info: str):
+     if 'commit' in package['supportedFeatures']:
+@@ -127,12 +128,12 @@ async def check_changes(package: Dict, worktree: str, update_info: str):
+ 
+         if 'newVersion' not in changes[0]:
+             attr_path = changes[0]['attrPath']
+-            obtain_new_version_process = await check_subprocess('nix-instantiate', '--expr', f'with import ./. {{}}; lib.getVersion {attr_path}', '--eval', '--strict', '--json', stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE, cwd=worktree)
+-            changes[0]['newVersion'] = json.loads((await obtain_new_version_process.stdout.read()).decode('utf-8'))
++            obtain_new_version_output = await check_subprocess_output('nix-instantiate', '--expr', f'with import ./. {{}}; lib.getVersion {attr_path}', '--eval', '--strict', '--json', stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE, cwd=worktree)
++            changes[0]['newVersion'] = json.loads(obtain_new_version_output.decode('utf-8'))
+ 
+         if 'files' not in changes[0]:
+-            changed_files_process = await check_subprocess('git', 'diff', '--name-only', 'HEAD', stdout=asyncio.subprocess.PIPE, cwd=worktree)
+-            changed_files = (await changed_files_process.stdout.read()).splitlines()
++            changed_files_output = await check_subprocess_output('git', 'diff', '--name-only', 'HEAD', stdout=asyncio.subprocess.PIPE, cwd=worktree)
++            changed_files = changed_files_output.splitlines()
+             changes[0]['files'] = changed_files
+ 
+             if len(changed_files) == 0:
+@@ -174,8 +175,8 @@ async def start_updates(max_workers: int, keep_going: bool, commit: bool, packag
+         # Do not create more workers than there are packages.
+         num_workers = min(max_workers, len(packages))
+ 
+-        nixpkgs_root_process = await check_subprocess('git', 'rev-parse', '--show-toplevel', stdout=asyncio.subprocess.PIPE)
+-        nixpkgs_root = (await nixpkgs_root_process.stdout.read()).decode('utf-8').strip()
++        nixpkgs_root_output = await check_subprocess_output('git', 'rev-parse', '--show-toplevel', stdout=asyncio.subprocess.PIPE)
++        nixpkgs_root = nixpkgs_root_output.decode('utf-8').strip()
+ 
+         # Set up temporary directories when using auto-commit.
+         for i in range(num_workers):
