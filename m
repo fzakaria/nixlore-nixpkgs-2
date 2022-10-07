@@ -1,45 +1,73 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [22.05] go_1_18: Use apple_sdk_11_0.callPackage
-Date: Fri, 07 Oct 2022 22:38:56 +0000
-Message-ID: <194999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go_1_18: Use apple_sdk_11_0.callPackage
+Date: Fri, 07 Oct 2022 22:38:57 +0000
+Message-ID: <194999.patch.4af479b298c2@nixpkgs.nixlore.dev>
+In-Reply-To: <194999@nixpkgs.nixlore.dev>
+References: <194999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194999/commits/4af479b298c2b4bbaa924fc39469ebab512548a3
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Go 1.18 requires a newer SDK than the one we build from sources. As a
+workaround we're making use of the SDK we're using for aarch64-darwin.
+This means Go 1.18 will not work on any Darwin systems that don't have
+forwards-compatible SDK versions with the particular package in
+question. We might need to mark Go packages broken based on the macOS
+version rather than just the platform and architecture.
 
-This is a cherry-pick of a commit from #179622 to allow us to merge #191885 without breaking `cosign` on darwin x86_64.
+Until we find a better solution, Go packages will need to make sure to
+get all their (Darwin) system dependencies from the `apple_sdk_11_0`,
+this includes dependencies of build tools like `xcbuild`.
 
-In short, go 1.18 doesn't really work properly with the old sdk we use for darwin x86_64. `go_1_18` is not the default golang version for 22.05, so the ramifications of this should hopefully be limited.
+For convenience `darwin.apple_sdk_11_0` has a `callPackage` attribute
+which provides the correct `stdenv` and `xcbuild` attributes as
+arguments. This function can be expanded to substitute other necessary
+arguments when they come up.
 
-The only packages that fail to build on my machine with this patch are `clash` and `python3Packages.jupyter-repo2docker`, which both fail for me without the patch too (machine too slow?)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 00336e25bd4dc552208bda65da776b72b4b10fd0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194999
-base-commit: 00120309a384eed9b636c65acf2dcc170468e9e9
+ pkgs/top-level/all-packages.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e14ad9b10765..871d739c0841 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13200,8 +13200,9 @@ with pkgs;
+     buildPackages = buildPackages // { stdenv = buildPackages.gcc8Stdenv; };
+   });
+ 
+-  go_1_18 = callPackage ../development/compilers/go/1.18.nix {
+-    inherit (darwin.apple_sdk.frameworks) Security Foundation;
++  # go 1.18 requires a newer Apple SDK to be build. See commit message for more details.
++  go_1_18 = darwin.apple_sdk_11_0.callPackage ../development/compilers/go/1.18.nix {
++    inherit (darwin.apple_sdk_11_0.frameworks) Security Foundation;
+   };
+ 
+   go = go_1_17;
+@@ -21484,7 +21485,9 @@ with pkgs;
+   buildGo117Package = callPackage ../development/go-packages/generic {
+     go = buildPackages.go_1_17;
+   };
+-  buildGo118Package = callPackage ../development/go-packages/generic {
++
++  # go 1.18 requires a newer Apple SDK to be build. See commit message for more details.
++  buildGo118Package = darwin.apple_sdk_11_0.callPackage ../development/go-packages/generic {
+     go = buildPackages.go_1_18;
+   };
+ 
+@@ -21493,7 +21496,9 @@ with pkgs;
+   buildGo117Module = callPackage ../development/go-modules/generic {
+     go = buildPackages.go_1_17;
+   };
+-  buildGo118Module = callPackage ../development/go-modules/generic {
++
++  # go 1.18 requires a newer Apple SDK to be build. See commit message for more details.
++  buildGo118Module = darwin.apple_sdk_11_0.callPackage ../development/go-modules/generic {
+     go = buildPackages.go_1_18;
+   };
+ 
