@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] azure-functions-core-tools: 3.0.3785 -> 4.0.4829
-Date: Tue, 20 Sep 2022 04:58:13 +0000
-Message-ID: <148835.c1251841878@nixpkgs.nixlore.dev>
+Date: Fri, 07 Oct 2022 05:14:01 +0000
+Message-ID: <148835.c1271118232@nixpkgs.nixlore.dev>
 In-Reply-To: <148835@nixpkgs.nixlore.dev>
 References: <148835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148835#issuecomment-1251841878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/148835#issuecomment-1271118232
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,9 +25,9 @@ meta.changelog for azure-functions-core-tools is: ""
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/Azure/azure-functions-core-tools/releases/tag/4.0.4785)
+- [Release on GitHub](https://github.com/Azure/azure-functions-core-tools/releases/tag/4.0.4829)
 
-- [Compare changes on GitHub](https://github.com/Azure/azure-functions-core-tools/compare/3.0.3785...4.0.4785)
+- [Compare changes on GitHub](https://github.com/Azure/azure-functions-core-tools/compare/3.0.3785...4.0.4829)
 
 ###### Impact
 
@@ -36,8 +36,8 @@ meta.changelog for azure-functions-core-tools is: ""
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 4.0.4785 with grep in /nix/store/sv7q1llwl0hil53cf813sb5kkbs5n23v-azure-functions-core-tools-4.0.4785
-- found 4.0.4785 in filename of file in /nix/store/sv7q1llwl0hil53cf813sb5kkbs5n23v-azure-functions-core-tools-4.0.4785
+- found 4.0.4829 with grep in /nix/store/jwjhzif548823p5qvp2kyj160lqj0kzs-azure-functions-core-tools-4.0.4829
+- found 4.0.4829 in filename of file in /nix/store/jwjhzif548823p5qvp2kyj160lqj0kzs-azure-functions-core-tools-4.0.4829
 
 ---
 
@@ -55,7 +55,7 @@ azure-functions-core-tools
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/sv7q1llwl0hil53cf813sb5kkbs5n23v-azure-functions-core-tools-4.0.4785 \
+nix-store -r /nix/store/jwjhzif548823p5qvp2kyj160lqj0kzs-azure-functions-core-tools-4.0.4829 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -67,12 +67,12 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A azure-functions-core-tools https://github.com/r-ryantm/nixpkgs/archive/56fd4257f3cb198ba5df93f77416f0d7ec9257ef.tar.gz
+nix-build -A azure-functions-core-tools https://github.com/r-ryantm/nixpkgs/archive/9e3ae3f6add6aa160b4986439f13ac8e0b4aa5e2.tar.gz
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/sv7q1llwl0hil53cf813sb5kkbs5n23v-azure-functions-core-tools-4.0.4785
-ls -la /nix/store/sv7q1llwl0hil53cf813sb5kkbs5n23v-azure-functions-core-tools-4.0.4785/bin
+ls -la /nix/store/jwjhzif548823p5qvp2kyj160lqj0kzs-azure-functions-core-tools-4.0.4829
+ls -la /nix/store/jwjhzif548823p5qvp2kyj160lqj0kzs-azure-functions-core-tools-4.0.4829/bin
 ```
 ---
 
