@@ -1,8 +1,8 @@
 From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Vulnerability roundup 104: kimageformats-5.81.0: 1 advisory [5.5]
-Date: Fri, 07 Oct 2022 14:57:17 +0000
-Message-ID: <132135.closed.1665154637@nixpkgs.nixlore.dev>
+Date: Fri, 07 Oct 2022 14:57:21 +0000
+Message-ID: <132135.closed.1665154641@nixpkgs.nixlore.dev>
 In-Reply-To: <132135@nixpkgs.nixlore.dev>
 References: <132135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
