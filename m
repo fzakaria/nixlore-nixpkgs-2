@@ -1,42 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/27] python310Packages.dissect-shellitem: init at 3.1
-Date: Fri, 07 Oct 2022 21:04:19 +0000
-Message-ID: <194986.patch.8dd36fad3023@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/27] python310Packages.dissect-sql: init at 3.1
+Date: Fri, 07 Oct 2022 21:04:20 +0000
+Message-ID: <194986.patch.e899352e76fa@nixpkgs.nixlore.dev>
 In-Reply-To: <194986@nixpkgs.nixlore.dev>
 References: <194986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194986/commits/8dd36fad3023a3db3ecae6b017b77beeccb0cab5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194986/commits/e899352e76fa93d3acf69f2e305d6f8f320478f2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../dissect-shellitem/default.nix             | 52 +++++++++++++++++++
+ .../python-modules/dissect-sql/default.nix    | 52 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/dissect-shellitem/default.nix
+ create mode 100644 pkgs/development/python-modules/dissect-sql/default.nix
 
-diff --git a/pkgs/development/python-modules/dissect-shellitem/default.nix b/pkgs/development/python-modules/dissect-shellitem/default.nix
+diff --git a/pkgs/development/python-modules/dissect-sql/default.nix b/pkgs/development/python-modules/dissect-sql/default.nix
 new file mode 100644
-index 000000000000..3fd88649ae23
+index 000000000000..816fe7e612f2
 --- /dev/null
-+++ b/pkgs/development/python-modules/dissect-shellitem/default.nix
++++ b/pkgs/development/python-modules/dissect-sql/default.nix
 @@ -0,0 +1,52 @@
 +{ lib
 +, buildPythonPackage
 +, dissect-cstruct
 +, dissect-util
 +, fetchFromGitHub
-+, setuptools
-+, setuptools-scm
 +, pytestCheckHook
 +, pythonOlder
++, setuptools
++, setuptools-scm
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "dissect-shellitem";
++  pname = "dissect-sql";
 +  version = "3.1";
 +  format = "pyproject";
 +
@@ -44,9 +44,9 @@ index 000000000000..3fd88649ae23
 +
 +  src = fetchFromGitHub {
 +    owner = "fox-it";
-+    repo = "dissect.shellitem";
++    repo = "dissect.sql";
 +    rev = version;
-+    hash = "sha256-HVnfHsD1V+4kWt9qOClsKuIZMpX4VKrr/5eD7KRq5ww=";
++    hash = "sha256-uKCCwTFLQSos+L0qc1pFlF3O4FV13up0qFqDYdTZJBk=";
 +  };
 +
 +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
@@ -66,25 +66,25 @@ index 000000000000..3fd88649ae23
 +  ];
 +
 +  pythonImportsCheck = [
-+    "dissect.shellitem"
++    "dissect.sql"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Dissect module implementing a parser for the Shellitem structures";
-+    homepage = "https://github.com/fox-it/dissect.shellitem";
++    description = "Dissect module implementing a parsers for the SQLite database file format";
++    homepage = "https://github.com/fox-it/dissect.sql";
 +    license = licenses.agpl3Only;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2c34bf05254a..385582313901 100644
+index 385582313901..e049ef7bcc33 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2505,6 +2505,8 @@ in {
+@@ -2507,6 +2507,8 @@ in {
  
-   dissect-regf = callPackage ../development/python-modules/dissect-regf { };
+   dissect-shellitem = callPackage ../development/python-modules/dissect-shellitem { };
  
-+  dissect-shellitem = callPackage ../development/python-modules/dissect-shellitem { };
++  dissect-sql = callPackage ../development/python-modules/dissect-sql { };
 +
    dissect-util = callPackage ../development/python-modules/dissect-util { };
  
