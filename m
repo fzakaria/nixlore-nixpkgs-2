@@ -1,31 +1,17 @@
-From: "shnarazk" <shnarazk@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cbqn: 0.pre+date=2022-05-06 -> 0.pre+date=2022-10-04
-Date: Fri, 07 Oct 2022 06:27:57 +0000
-Message-ID: <194827.c1271165686@nixpkgs.nixlore.dev>
-In-Reply-To: <194827@nixpkgs.nixlore.dev>
-References: <194827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] p11-kit: add darwin tls ca store path
+Date: Fri, 07 Oct 2022 06:42:40 +0000
+Message-ID: <194844.r1133970998@nixpkgs.nixlore.dev>
+In-Reply-To: <194844@nixpkgs.nixlore.dev>
+References: <194844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194827#issuecomment-1271165686
-X-GitHub-Login: shnarazk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194844#pullrequestreview-1133970998
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann 
-On x86_64-darwin, we got an error, https://github.com/NixOS/nixpkgs/pull/194827/checks?check_run_id=8754909160 .
-I think we need the following to fix it:
-```diff
-@@ -36,7 +37,7 @@ stdenv.mkDerivation rec {
- 
-   makeFlags = [
-     "CC=${stdenv.cc.targetPrefix}cc"
--  ];
-+  ] ++ lib.optionals stdenv.isDarwin [ "LD_LIBS=-ldl" "LD_LIBS=-lffi" ];
- 
-   preBuild = ''
-     # Purity: avoids git downloading bytecode files
+Approved.
 
-```
-
-Please check https://github.com/dzaima/CBQN/issues/26.
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
