@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] millet: 0.3.12 -> 0.3.14
-Date: Fri, 07 Oct 2022 03:55:29 +0000
-Message-ID: <194861.merged.1665114929@nixpkgs.nixlore.dev>
-In-Reply-To: <194861@nixpkgs.nixlore.dev>
-References: <194861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-appservice-slack: 1.11.0 -> 2.0.1
+Date: Fri, 07 Oct 2022 04:24:09 +0000
+Message-ID: <194726.c1271094144@nixpkgs.nixlore.dev>
+In-Reply-To: <194726@nixpkgs.nixlore.dev>
+References: <194726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194861
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194726#issuecomment-1271094144
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2be1cacb60a19a80ed8ca2f1d71a0673345de86a.
+Please rebase, as the matrix-sdk-crypto-nodejs PR has been merged.
