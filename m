@@ -1,23 +1,25 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] minetestWithPackages,minetestPackages: init (minetest bundled with mods and games, package set generated from ContentDB)
-Date: Fri, 07 Oct 2022 13:45:30 +0000
-Message-ID: <194749.rc990108947@nixpkgs.nixlore.dev>
-In-Reply-To: <194749.rc989569900@nixpkgs.nixlore.dev>
-References: <194749@nixpkgs.nixlore.dev> <194749.rc989569900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.spectral-cube: fix dependencies
+Date: Fri, 07 Oct 2022 13:47:58 +0000
+Message-ID: <194642.rc990111501@nixpkgs.nixlore.dev>
+In-Reply-To: <194642.patch.acc3247db8a2@nixpkgs.nixlore.dev>
+References: <194642@nixpkgs.nixlore.dev> <194642.patch.acc3247db8a2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194749#discussion_r990108947
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194642#discussion_r990111501
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.editorconfig b/.editorconfig
-> @@ -92,3 +92,6 @@ trim_trailing_whitespace = unset
->  
->  [pkgs/tools/misc/timidity/timidity.cfg]
->  trim_trailing_whitespace = unset
-> +
-> +[pkgs/games/minetest/packages/contentdb/default.nix]
+> diff --git a/pkgs/development/python-modules/pyregion/default.nix b/pkgs/development/python-modules/pyregion/default.nix
+> @@ -33,9 +33,8 @@ buildPythonPackage rec {
+>    # Upstream patch needed for the test to pass
+>    patches = [
+>      (fetchpatch {
+> -      name = "conftest-astropy-3-fix.patch";
+> -      url = "https://github.com/astropy/pyregion/pull/136.patch";
+> -      sha256 = "13yxjxiqnhjy9gh24hvv6pnwx7qic2mcx3ccr1igjrc3f881d59m";
+> +      url = "https://github.com/astropy/pyregion/pull/157.patch";
 
-Why? Other generated files get the exception, the trailing whitespace does no harm since the file is always regenerated in the same way, and removing it would make the generator script less readable.
+Since the PR is not merged yet, we must fetch each commit individually https://github.com/astropy/pyregion/pull/157/commits
