@@ -1,15 +1,21 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-appservice-slack: 1.11.0 -> 2.0.1
-Date: Fri, 07 Oct 2022 09:29:47 +0000
-Message-ID: <194726.c1271350556@nixpkgs.nixlore.dev>
-In-Reply-To: <194726@nixpkgs.nixlore.dev>
-References: <194726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leiningen: 2.9.8 -> 2.9.10
+Date: Fri, 07 Oct 2022 09:32:01 +0000
+Message-ID: <194902.r1134191528@nixpkgs.nixlore.dev>
+In-Reply-To: <194902@nixpkgs.nixlore.dev>
+References: <194902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194726#issuecomment-1271350556
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194902#pullrequestreview-1134191528
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Deployed the rebase to my server, still works as expected.
+Changes requested.
+
+Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) commit messages guidelines:
+
+```
+leiningen: 2.9.8 -> 2.9.10
+```
