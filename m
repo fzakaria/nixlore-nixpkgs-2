@@ -1,31 +1,19 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "dpausp" <dpausp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peertube: enable building on Darwin and aarch64-linux
-Date: Fri, 07 Oct 2022 09:40:32 +0000
-Message-ID: <194544.c1271361803@nixpkgs.nixlore.dev>
-In-Reply-To: <194544@nixpkgs.nixlore.dev>
-References: <194544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] elk6: remove
+Date: Fri, 07 Oct 2022 09:43:32 +0000
+Message-ID: <194420.c1271364784@nixpkgs.nixlore.dev>
+In-Reply-To: <194420@nixpkgs.nixlore.dev>
+References: <194420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194544#issuecomment-1271361803
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194420#issuecomment-1271364784
+X-GitHub-Login: dpausp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed replace:
-```
-platforms = [ "x86_64-linux" ] ++ platforms.darwin;
-```
-to
-```
-platforms = [ "x86_64-linux" "darwin" ];
-```
+The Graylog package is still at 3.3 and their docs say that it only works with Elasticsearch 6. Upgrading to Graylog 4.0 wouldn't help because it supports ES 7 up to 7.10.x which is already gone. 
 
-And in file `nixos/tests/all-tests.nix` replace:
-```
-  peertube = handleTestOn ["x86_64-linux"] ./web-apps/peertube.nix {}
-```
-to
-```
-  peertube = handleTestOn [ "x86_64-linux" "darwin" ] ./web-apps/peertube.nix {}
-```
+We still use Graylog at the Flying Circus and we would prefer keeping Graylog 3.3 and ES 6 in for 22.11. We will have to maintain it anyway and can do that also in nixpkgs, if needed. We don't want to upgrade to Graylog 4 and will probably get rid of Graylog altogether next year, their change to SSPL being one of the reasons.
+
+Another solution for the future would be to upgrade to Graylog 4.3 and use OpenSearch. I already have an experimental OpenSearch module running and want to work on it next week.
