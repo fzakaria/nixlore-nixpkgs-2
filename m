@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mypy-boto3-builder: 7.5.5 -> 7.11.10
-Date: Fri, 07 Oct 2022 08:57:13 +0000
-Message-ID: <194894.c1271315121@nixpkgs.nixlore.dev>
-In-Reply-To: <194894@nixpkgs.nixlore.dev>
-References: <194894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Update socket2 in (some) packages for Rust 1.64 compatibility
+Date: Fri, 07 Oct 2022 08:58:56 +0000
+Message-ID: <194845.c1271316816@nixpkgs.nixlore.dev>
+In-Reply-To: <194845@nixpkgs.nixlore.dev>
+References: <194845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194894#issuecomment-1271315121
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194845#issuecomment-1271316816
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 194894` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- python310Packages.mypy-boto3-builder
+If you need to run some one-off linux builds, you can ping me.  Though OfBorg can do a lot, too.
