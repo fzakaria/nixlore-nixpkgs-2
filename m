@@ -1,28 +1,28 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/27] python310Packages.dissect-ffs: init at 3.1
-Date: Fri, 07 Oct 2022 21:04:09 +0000
-Message-ID: <194986.patch.c79d57a94bff@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/27] python310Packages.dissect-xfs: init at 3.1
+Date: Fri, 07 Oct 2022 21:04:10 +0000
+Message-ID: <194986.patch.f02656d900b3@nixpkgs.nixlore.dev>
 In-Reply-To: <194986@nixpkgs.nixlore.dev>
 References: <194986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194986/commits/c79d57a94bffa2289f3cb1e7deba65b28374d1c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194986/commits/f02656d900b3a1815a0d07395612cd14c9769d1b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dissect-ffs/default.nix    | 52 +++++++++++++++++++
+ .../python-modules/dissect-xfs/default.nix    | 52 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/dissect-ffs/default.nix
+ create mode 100644 pkgs/development/python-modules/dissect-xfs/default.nix
 
-diff --git a/pkgs/development/python-modules/dissect-ffs/default.nix b/pkgs/development/python-modules/dissect-ffs/default.nix
+diff --git a/pkgs/development/python-modules/dissect-xfs/default.nix b/pkgs/development/python-modules/dissect-xfs/default.nix
 new file mode 100644
-index 000000000000..a4898bfce98b
+index 000000000000..97eb2ed157a3
 --- /dev/null
-+++ b/pkgs/development/python-modules/dissect-ffs/default.nix
++++ b/pkgs/development/python-modules/dissect-xfs/default.nix
 @@ -0,0 +1,52 @@
 +{ lib
 +, buildPythonPackage
@@ -36,7 +36,7 @@ index 000000000000..a4898bfce98b
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "dissect-ffs";
++  pname = "dissect-xfs";
 +  version = "3.1";
 +  format = "pyproject";
 +
@@ -44,9 +44,9 @@ index 000000000000..a4898bfce98b
 +
 +  src = fetchFromGitHub {
 +    owner = "fox-it";
-+    repo = "dissect.ffs";
++    repo = "dissect.xfs";
 +    rev = version;
-+    hash = "sha256-JI0i0pvOOChWCDB8rynDuf0txvPQT7z2JJ1EsE4VNLw=";
++    hash = "sha256-Tg4su78Na6IAQhi7aOY8QNs3tnYOYvdnNQV6rn8QpSE=";
 +  };
 +
 +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
@@ -66,26 +66,26 @@ index 000000000000..a4898bfce98b
 +  ];
 +
 +  pythonImportsCheck = [
-+    "dissect.ffs"
++    "dissect.xfs"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Dissect module implementing a parser for the FFS file system";
-+    homepage = "https://github.com/fox-it/dissect.ffs";
++    description = "Dissect module implementing a parser for the XFS file system";
++    homepage = "https://github.com/fox-it/dissect.xfs";
 +    license = licenses.agpl3Only;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 76ade98801a3..01f900b01fa5 100644
+index 01f900b01fa5..678a5d852fa4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2483,6 +2483,8 @@ in {
+@@ -2495,6 +2495,8 @@ in {
  
-   dissect-cstruct = callPackage ../development/python-modules/dissect-cstruct { };
+   dissect-volume = callPackage ../development/python-modules/dissect-volume { };
  
-+  dissect-ffs = callPackage ../development/python-modules/dissect-ffs { };
++  dissect-xfs = callPackage ../development/python-modules/dissect-xfs { };
 +
-   dissect-etl = callPackage ../development/python-modules/dissect-etl { };
+   dissononce = callPackage ../development/python-modules/dissononce { };
  
-   dissect-eventlog = callPackage ../development/python-modules/dissect-eventlog { };
+   distlib = callPackage ../development/python-modules/distlib { };
