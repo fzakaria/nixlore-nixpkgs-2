@@ -1,39 +1,88 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hecate: 0.0.1 -> unstable-2022-05-03
-Date: Fri, 07 Oct 2022 02:27:30 +0000
-Message-ID: <194852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hecate: 0.0.1 -> unstable-2022-05-03
+Date: Fri, 07 Oct 2022 02:27:31 +0000
+Message-ID: <194852.patch.3bcc1359b247@nixpkgs.nixlore.dev>
+In-Reply-To: <194852@nixpkgs.nixlore.dev>
+References: <194852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194852/commits/3bcc1359b247fdbe94adf6e72633f91288d329d3
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194852
-base-commit: 7e5b689f69fa15e3ed3aa355d1751c9b6e4cea78
+ pkgs/applications/editors/hecate/default.nix | 18 ++++++------
+ pkgs/applications/editors/hecate/deps.nix    | 29 --------------------
+ 2 files changed, 9 insertions(+), 38 deletions(-)
+ delete mode 100644 pkgs/applications/editors/hecate/deps.nix
+
+diff --git a/pkgs/applications/editors/hecate/default.nix b/pkgs/applications/editors/hecate/default.nix
+index 29a3e1ff1caa..dd266c0babca 100644
+--- a/pkgs/applications/editors/hecate/default.nix
++++ b/pkgs/applications/editors/hecate/default.nix
+@@ -1,19 +1,19 @@
+-{ lib, buildGoPackage, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub }:
+ 
+-buildGoPackage rec {
+-  version = "0.0.1";
++buildGoModule rec {
+   pname = "hecate";
++  version = "unstable-2022-05-03";
+ 
+   src = fetchFromGitHub {
+-    owner  = "evanmiller";
+-    repo   = "hecate";
+-    rev    = "v${version}";
+-    sha256 = "0ymirsd06z3qa9wi59k696mg8f4mhscw8gc5c5zkd0n3n8s0k0z8";
++    owner = "evanmiller";
++    repo = "hecate";
++    rev = "7637250f4b2c5b777418b35fa11276d11d5128b0";
++    sha256 = "sha256-8L0ukzPF7aECCeZfwZYKcJAJLpPgotkVJ+OSdwQUjhw=";
+   };
+ 
+-  goPackagePath = "hecate";
++  vendorSha256 = "sha256-eyMrTrNarNCB3w8EOeJBmCbVxpMZy25sQ19icVARU1M=";
+ 
+-  goDeps = ./deps.nix;
++  ldflags = [ "-s" "-w" ];
+ 
+   meta = with lib; {
+     inherit (src.meta) homepage;
+diff --git a/pkgs/applications/editors/hecate/deps.nix b/pkgs/applications/editors/hecate/deps.nix
+deleted file mode 100644
+index c9d94934a444..000000000000
+--- a/pkgs/applications/editors/hecate/deps.nix
++++ /dev/null
+@@ -1,29 +0,0 @@
+-[
+-  {
+-    goPackagePath = "github.com/nsf/termbox-go";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/nsf/termbox-go";
+-      rev = "b6acae516ace002cb8105a89024544a1480655a5";
+-      sha256 = "0zf95qdd5bif9rw03hqk87x7d905p373bvsj0bl4gi16spqjbdil";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/edsrzf/mmap-go";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/edsrzf/mmap-go";
+-      rev = "935e0e8a636ca4ba70b713f3e38a19e1b77739e8";
+-      sha256 = "11a63wrjwfnchjhwqjp6yd5j0370ysppjgv31l5bmvvwps7whq9d";
+-    };
+-  }
+-  {
+-    goPackagePath = "github.com/mattn/go-runewidth";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/mattn/go-runewidth";
+-      rev = "737072b4e32b7a5018b4a7125da8d12de90e8045";
+-      sha256 = "09ni8bmj6p2b774bdh6mfcxl03bh5sqk860z03xpb6hv6yfxqkjm";
+-    };
+-  }
+-]
