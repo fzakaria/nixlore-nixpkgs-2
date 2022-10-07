@@ -1,31 +1,17 @@
-From: "Dennis Felsing" <dennis@felsin9.de>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] DDNet homepage moved to ddnet.org
-Date: Fri, 07 Oct 2022 08:09:39 +0000
-Message-ID: <194886.patch.8c071a1a186f@nixpkgs.nixlore.dev>
-In-Reply-To: <194886@nixpkgs.nixlore.dev>
-References: <194886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] .github/workflows/update-terraform-providers.yml: re-enable
+Date: Fri, 07 Oct 2022 08:12:49 +0000
+Message-ID: <194825.r1134086454@nixpkgs.nixlore.dev>
+In-Reply-To: <194825@nixpkgs.nixlore.dev>
+References: <194825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194886/commits/8c071a1a186f1837af50d084105579c0e5500953
-X-GitHub-Login: def-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194825#pullrequestreview-1134086454
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/ddnet/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/games/ddnet/default.nix b/pkgs/games/ddnet/default.nix
-index 543d79e429be..eed383a3ab1e 100644
---- a/pkgs/games/ddnet/default.nix
-+++ b/pkgs/games/ddnet/default.nix
-@@ -82,7 +82,7 @@ stdenv.mkDerivation rec {
-       compete against the best in international tournaments,
-       design your own maps, or run your own server.
-     '';
--    homepage = "https://ddnet.tw";
-+    homepage = "https://ddnet.org";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ sirseruju lom ];
-     mainProgram = "DDNet";
+Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
