@@ -1,27 +1,43 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add derivation for firefox-bin on macOS
-Date: Fri, 07 Oct 2022 14:57:23 +0000
-Message-ID: <194908.rc990182802@nixpkgs.nixlore.dev>
-In-Reply-To: <194908.rc989915161@nixpkgs.nixlore.dev>
-References: <194908@nixpkgs.nixlore.dev> <194908.rc989915161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] audacity: 3.1.3 -> 3.2.1, add aarch64-darwin support
+Date: Fri, 07 Oct 2022 14:57:36 +0000
+Message-ID: <194937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194908#discussion_r990182802
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194937
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/update.py b/maintainers/scripts/update.py
-> @@ -21,12 +21,14 @@ def eprint(*args, **kwargs):
-> [...]
-> -    Emulate check argument of subprocess.run function.
-> +    Emulate check and capture_output arguments of subprocess.run function.
->      """
->      process = await asyncio.create_subprocess_exec(*args, **kwargs)
-> -    returncode = await process.wait()
-> +    # We need to use communicate() instead of wait(), as the OS pipe buffers
-> +    # can fill up and cause a deadlock.
-> +    process.stdout, process.stderr = await process.communicate()
+###### Description of changes
 
-Updated :+1:
+As the title says. Also added myself as a maintainer.
+
+https://github.com/audacity/audacity/releases/tag/Audacity-3.2.1
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/194937
+base-commit: 17b9d61957bcd2bfb26d86f65121b63d955afaaf
