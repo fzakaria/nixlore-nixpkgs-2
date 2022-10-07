@@ -1,15 +1,20 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.curtsies: 0.4.0 -> 0.4.1
-Date: Fri, 07 Oct 2022 07:26:09 +0000
-Message-ID: <194835.merged.1665127569@nixpkgs.nixlore.dev>
-In-Reply-To: <194835@nixpkgs.nixlore.dev>
-References: <194835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.tcxreader: 0.4.1 -> 0.4.2
+Date: Fri, 07 Oct 2022 07:28:06 +0000
+Message-ID: <194757.c1271216689@nixpkgs.nixlore.dev>
+In-Reply-To: <194757@nixpkgs.nixlore.dev>
+References: <194757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194757#issuecomment-1271216689
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46fbee91fc6fe51edeab8922ca09f92907119261.
+Result of `nixpkgs-review pr 194757` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.tcxreader
+- python39Packages.tcxreader
