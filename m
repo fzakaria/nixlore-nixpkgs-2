@@ -1,15 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] r-modules: update misleading checkPhase
-Date: Thu, 06 Oct 2022 22:00:31 +0000
-Message-ID: <188522.c1270742585@nixpkgs.nixlore.dev>
+Date: Fri, 07 Oct 2022 02:01:58 +0000
+Message-ID: <188522.c1271009611@nixpkgs.nixlore.dev>
 In-Reply-To: <188522@nixpkgs.nixlore.dev>
 References: <188522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188522#issuecomment-1270742585
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188522#issuecomment-1271009611
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shall we try and get this working? We are due for a package bump, and we might be able to make the release if it goes smoothly.
+Seems doable. I won't have time to look into this until next week, though.
