@@ -1,27 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ners" <ners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] apache-directory-server: init at 2.0.0.AM26
-Date: Fri, 07 Oct 2022 11:42:22 +0000
-Message-ID: <192649.rc989994452@nixpkgs.nixlore.dev>
-In-Reply-To: <192649@nixpkgs.nixlore.dev>
-References: <192649@nixpkgs.nixlore.dev>
+Date: Fri, 07 Oct 2022 12:09:48 +0000
+Message-ID: <192649.rc990018047@nixpkgs.nixlore.dev>
+In-Reply-To: <192649.rc989990371@nixpkgs.nixlore.dev>
+References: <192649@nixpkgs.nixlore.dev> <192649.rc989990371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192649#discussion_r989994452
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192649#discussion_r990018047
+X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/janusgraph/default.nix b/pkgs/servers/janusgraph/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    # Add the jars in $JANUSGRAPH_HOME/lib that start with "janusgraph"
-> +    CP="$CP":$(find -L $JANUSGRAPH_LIB -name 'janusgraph*.jar' | sort | tr '\n' ':')
-> +    # Add the remaining jars in $JANUSGRAPH_HOME/lib.
-> +    CP="$CP":$(find -L $JANUSGRAPH_LIB -name '*.jar' \
-> +                    \! -name 'janusgraph*' \
-> +                    \! -name 'slf4j-log4j12*.jar' | sort | tr '\n' ':')
+> diff --git a/pkgs/servers/apache-directory-server/default.nix b/pkgs/servers/apache-directory-server/default.nix
+> @@ -0,0 +1,30 @@
+> +{ lib, stdenv, fetchzip, adoptopenjdk-jre-openj9-bin-11, makeWrapper }:
 > +
-> +    makeWrapper ${adoptopenjdk-jre-openj9-bin-11}/bin/java $out/bin/janusgraph-server \
+> +stdenv.mkDerivation rec {
+> +  name = "apache-directory-server";
 
-Can we use a java higher up in the wrapper chain?
+Thank you for the suggestion. From my understanding, `pname` will ignore the version field in the full package name. Why is this desired in this case?
