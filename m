@@ -1,50 +1,51 @@
 From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] fundoc: patch to work with rust 1.64
-Date: Fri, 07 Oct 2022 01:19:02 +0000
-Message-ID: <194845.patch.e907f7662270@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] mozwire: 0.7.0 -> 0.8.0
+Date: Fri, 07 Oct 2022 01:19:03 +0000
+Message-ID: <194845.patch.052dca32e2cb@nixpkgs.nixlore.dev>
 In-Reply-To: <194845@nixpkgs.nixlore.dev>
 References: <194845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194845/commits/e907f76622709cf366059f16af3e6966da787398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194845/commits/052dca32e2cb8d06fbb4db11c708f7b8a3711831
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/fundoc/default.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/mozwire/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/fundoc/default.nix b/pkgs/development/tools/fundoc/default.nix
-index f7a81a27701f..dfeab3a6efd7 100644
---- a/pkgs/development/tools/fundoc/default.nix
-+++ b/pkgs/development/tools/fundoc/default.nix
-@@ -1,4 +1,4 @@
--{ lib, rustPlatform, fetchFromGitHub }:
-+{ lib, rustPlatform, fetchFromGitHub, fetchpatch }:
+diff --git a/pkgs/tools/networking/mozwire/default.nix b/pkgs/tools/networking/mozwire/default.nix
+index afccd8376d8f..f8d615b525ef 100644
+--- a/pkgs/tools/networking/mozwire/default.nix
++++ b/pkgs/tools/networking/mozwire/default.nix
+@@ -1,19 +1,24 @@
+-{ rustPlatform, lib, stdenv, fetchFromGitHub, Security }:
++{ rustPlatform
++, lib
++, stdenv
++, fetchFromGitHub
++, Security
++}:
  
  rustPlatform.buildRustPackage rec {
-   pname = "fundoc";
-@@ -8,10 +8,19 @@ rustPlatform.buildRustPackage rec {
-     owner = "csssr";
+   pname = "MozWire";
+-  version = "0.7.0";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "NilsIrl";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-qmsr4bhErpMzS71NhLep0EWimZb/S3aEhMbeBNa5y8E=";
-+    hash = "sha256-qmsr4bhErpMzS71NhLep0EWimZb/S3aEhMbeBNa5y8E=";
+-    sha256 = "01bj3c34x9ywxygsz4rdyw5gc9cz8x6zzl5fd7db8qy8bx2lhlr9";
++    hash = "sha256-vC8HmwJCHMKQUsYBwRmr88tmZxPKNvI6hxlcjG2AV3Q=";
    };
  
--  cargoSha256 = "sha256-G2KRjkccS/rfrb7BtotbG6L4WaVnfwY1UEXLnVBLSzM=";
-+  cargoPatches = [
-+    # https://github.com/CSSSR/fundoc/pull/36
-+    (fetchpatch {
-+      name = "update-dependencies-for-rust-1.64.patch";
-+      url = "https://github.com/CSSSR/fundoc/commit/9e0c5f747088467b70bd385fcb8888950351143f.patch";
-+      hash = "sha256-JUTwMdxxt+2jst9DyqgkblZodBSYJzaDtjiLRQ8mJFU=";
-+    })
-+  ];
-+
-+  cargoHash = "sha256-1gKxFznoGYGme0UicP73FQt8CnI9IeyHJxLgRcLffm0=";
+   buildInputs = lib.optionals stdenv.isDarwin [ Security ];
+ 
+-  cargoSha256 = "0q27p2hyw6c1fh5x8kwsrw8a1hk6z90z0z3w86ga8ryz53xg4vdi";
++  cargoHash = "sha256-9qXoMugmL6B9vC/yrMJxZ5p792ZJmrTzk/khRVTkHf4=";
  
    meta = with lib; {
-     description = "Language agnostic documentation generator";
+     description = "MozillaVPN configuration manager giving Linux, macOS users (among others), access to MozillaVPN";
