@@ -1,38 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hy: 1.0a4 -> 0.24.0
-Date: Fri, 07 Oct 2022 18:32:03 +0000
-Message-ID: <194558.c1271935838@nixpkgs.nixlore.dev>
-In-Reply-To: <194558@nixpkgs.nixlore.dev>
-References: <194558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libxml2: enable strictDeps and enable pythonSupport when cross
+Date: Fri, 07 Oct 2022 18:32:35 +0000
+Message-ID: <194941.c1271936643@nixpkgs.nixlore.dev>
+In-Reply-To: <194941@nixpkgs.nixlore.dev>
+References: <194941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194558#issuecomment-1271935838
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194941#issuecomment-1271936643
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There's a slight issue with this, in that it runs the _Python_ repl, not `hy`, though still with the packages.
-
-What do you mean? `hy` binary should be available since I explicitly inject it to the environment:
-
-```nix
-{ pkgs ? import /home/thiagoko/Projects/nixpkgs { } }:
-
-with pkgs;
-mkShell {
-  buildInputs = [
-    (python39Packages.hy.withPackages (ps: with ps; [ hyrule requests ]))
-  ];
-}
-```
-
-```
-✦ ~/tmp 6s
-❯ nix-shell
-
-~/tmp
-nix-shell ❯ hy                                                                                                                                                                                                                             nix-shell
-Hy 0.24.0 using CPython(main) 3.9.14 on Linux
-=>
-```
+Will this still work with [v2.10.2](https://gitlab.gnome.org/GNOME/libxml2/-/tags/v2.10.2)? The Python detection is a bit in flux.
