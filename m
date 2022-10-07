@@ -1,26 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sigdigger: init at 0.3.0
-Date: Fri, 07 Oct 2022 22:43:38 +0000
-Message-ID: <195000.rc990537465@nixpkgs.nixlore.dev>
-In-Reply-To: <195000.patch.b9e2097a7431@nixpkgs.nixlore.dev>
-References: <195000@nixpkgs.nixlore.dev> <195000.patch.b9e2097a7431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.hahomematic: 2022.10.0 -> 2022.10.1
+Date: Fri, 07 Oct 2022 22:45:53 +0000
+Message-ID: <194997.merged.1665182753@nixpkgs.nixlore.dev>
+In-Reply-To: <194997@nixpkgs.nixlore.dev>
+References: <194997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195000#discussion_r990537465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194997
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -21819,6 +21819,12 @@ with pkgs;
->      inherit (darwin.apple_sdk.frameworks) AppKit;
->    };
->  
-> +  sigdigger = callPackage ../applications/radio/sigdigger {
-> +    inherit (libsForQt5) qmake qtbase wrapQtAppsHook;
-> +  };
-
-```suggestion
-  sigdigger = libsForQt5.callPackage ../applications/radio/sigdigger { };
-```
+Merged into master as 5d741a07ff84d123464d4b2f9d5c9c917af2f79d.
