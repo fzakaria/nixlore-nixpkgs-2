@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "shadowrylander" <shadowrylander@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Update socket2 in (some) packages for Rust 1.64 compatibility
-Date: Fri, 07 Oct 2022 17:51:29 +0000
-Message-ID: <194845.rc990364959@nixpkgs.nixlore.dev>
-In-Reply-To: <194845.rc989883928@nixpkgs.nixlore.dev>
-References: <194845@nixpkgs.nixlore.dev> <194845.rc989883928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hy: 1.0a4 -> 0.24.0
+Date: Fri, 07 Oct 2022 18:00:28 +0000
+Message-ID: <194558.c1271886745@nixpkgs.nixlore.dev>
+In-Reply-To: <194558@nixpkgs.nixlore.dev>
+References: <194558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194845#discussion_r990364959
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194558#issuecomment-1271886745
+X-GitHub-Login: shadowrylander
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/geospatial/martin/default.nix b/pkgs/servers/geospatial/martin/default.nix
-> @@ -8,12 +8,17 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> -    sha256 = "1i9zhmjkgid4s90n52wqmrl3lwswcaxd6d47ssycgjl1nv0jla4k";
-> +    hash = "sha256-kygqwbaByse81oc007piXHM6aK6Yi2JB0qTFN2WFP8U=";
->    };
->  
-> -  cargoSha256 = "1jgl8s6h4pqhn189swrhn896kw1rkmqpf7dq52ry2rdci80g02nq";
-> +  cargoPatches = [
-> +    # Remove after a new release, tracked by https://github.com/maplibre/martin/issues/410.
-> +    ./update-socket2-for-rust-1.64.patch
-
-Then we do it like this.
+There's a slight issue with this, in that it runs the _Python_ repl, not `hy`, though still with the packages.
