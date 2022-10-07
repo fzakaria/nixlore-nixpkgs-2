@@ -1,28 +1,28 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/27] python310Packages.dissect-evidence: init at 3.1
-Date: Fri, 07 Oct 2022 21:04:07 +0000
-Message-ID: <194986.patch.d4fecc383e00@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/27] python310Packages.dissect-eventlog: init at 3.1
+Date: Fri, 07 Oct 2022 21:04:08 +0000
+Message-ID: <194986.patch.0b49fc77333c@nixpkgs.nixlore.dev>
 In-Reply-To: <194986@nixpkgs.nixlore.dev>
 References: <194986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194986/commits/d4fecc383e009bfc62ecfa17bbb7843ff623b19b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194986/commits/0b49fc77333cd4f69dc0e25a3b41caab2f08c892
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../dissect-evidence/default.nix              | 52 +++++++++++++++++++
+ .../dissect-eventlog/default.nix              | 52 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/dissect-evidence/default.nix
+ create mode 100644 pkgs/development/python-modules/dissect-eventlog/default.nix
 
-diff --git a/pkgs/development/python-modules/dissect-evidence/default.nix b/pkgs/development/python-modules/dissect-evidence/default.nix
+diff --git a/pkgs/development/python-modules/dissect-eventlog/default.nix b/pkgs/development/python-modules/dissect-eventlog/default.nix
 new file mode 100644
-index 000000000000..4548ecd6d902
+index 000000000000..d5b8b87a2271
 --- /dev/null
-+++ b/pkgs/development/python-modules/dissect-evidence/default.nix
++++ b/pkgs/development/python-modules/dissect-eventlog/default.nix
 @@ -0,0 +1,52 @@
 +{ lib
 +, buildPythonPackage
@@ -36,7 +36,7 @@ index 000000000000..4548ecd6d902
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "dissect-evidence";
++  pname = "dissect-eventlog";
 +  version = "3.1";
 +  format = "pyproject";
 +
@@ -44,9 +44,9 @@ index 000000000000..4548ecd6d902
 +
 +  src = fetchFromGitHub {
 +    owner = "fox-it";
-+    repo = "dissect.evidence";
++    repo = "dissect.eventlog";
 +    rev = version;
-+    hash = "sha256-X0WMv96Wo3vDZ6HYGdWfn7OKhFuT5Qjzkyj4HzMqCiM=";
++    hash = "sha256-cLIsK2/pL9nNOitoTZprqAio1BOo3/Uqfbl8uL/1tG4=";
 +  };
 +
 +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
@@ -66,26 +66,26 @@ index 000000000000..4548ecd6d902
 +  ];
 +
 +  pythonImportsCheck = [
-+    "dissect.evidence"
++    "dissect.eventlog"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Dissect module implementing a parsers for various forensic evidence file containers";
-+    homepage = "https://github.com/fox-it/dissect.evidence";
++    description = "Dissect module implementing parsers for the Windows EVT, EVTX and WEVT log file formats";
++    homepage = "https://github.com/fox-it/dissect.eventlog";
 +    license = licenses.agpl3Only;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0c61c01b253c..2c98dbd3dcd9 100644
+index 2c98dbd3dcd9..76ade98801a3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -2485,6 +2485,8 @@ in {
  
    dissect-etl = callPackage ../development/python-modules/dissect-etl { };
  
-+  dissect-evidence = callPackage ../development/python-modules/dissect-evidence { };
++  dissect-eventlog = callPackage ../development/python-modules/dissect-eventlog { };
 +
-   dissect-util = callPackage ../development/python-modules/dissect-util { };
+   dissect-evidence = callPackage ../development/python-modules/dissect-evidence { };
  
-   dissect-volume = callPackage ../development/python-modules/dissect-volume { };
+   dissect-util = callPackage ../development/python-modules/dissect-util { };
