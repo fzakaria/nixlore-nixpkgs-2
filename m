@@ -1,15 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] libreswan: 4.7 -> 4.8
-Date: Fri, 07 Oct 2022 06:45:22 +0000
-Message-ID: <194787.merged.1665125122@nixpkgs.nixlore.dev>
-In-Reply-To: <194787@nixpkgs.nixlore.dev>
-References: <194787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-speech: 2.16.0 -> 2.16.1
+Date: Fri, 07 Oct 2022 07:01:08 +0000
+Message-ID: <194863.r1133988470@nixpkgs.nixlore.dev>
+In-Reply-To: <194863@nixpkgs.nixlore.dev>
+References: <194863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194787
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194863#pullrequestreview-1133988470
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as a4f6ec1cf086894566889bfb5ed06f951a34d9f4.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
