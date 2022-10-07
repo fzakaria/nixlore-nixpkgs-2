@@ -1,17 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peertube: enable building on Darwin and aarch64-linux
-Date: Fri, 07 Oct 2022 16:11:49 +0000
-Message-ID: <194544.c1271787314@nixpkgs.nixlore.dev>
-In-Reply-To: <194544@nixpkgs.nixlore.dev>
-References: <194544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-devedition-bin-unwrapped: 106.0b7 -> 106.0b9
+Date: Fri, 07 Oct 2022 16:15:30 +0000
+Message-ID: <194532.merged.1665159330@nixpkgs.nixlore.dev>
+In-Reply-To: <194532@nixpkgs.nixlore.dev>
+References: <194532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194544#issuecomment-1271787314
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194532
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure it makes sense to update the platforms list for the NixOS tests, since they don't (can't (?)) run on Darwin.
-
-Test should show if peertube will work on darwin platform.
+Merged into master as 86db5c0b6890b42c5f6585d0061ceef73a36dbd6.
