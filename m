@@ -1,42 +1,59 @@
-From: "Stig Brautaset" <stig@circleci.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] leiningen: 2.9.8 -> 2.9.10
-Date: Fri, 07 Oct 2022 09:17:17 +0000
-Message-ID: <194902.patch.7100410d999e@nixpkgs.nixlore.dev>
-In-Reply-To: <194902@nixpkgs.nixlore.dev>
-References: <194902@nixpkgs.nixlore.dev>
+Subject: broadcom_sta fails to build on kernel 6.0.0
+Date: Fri, 07 Oct 2022 09:17:49 +0000
+Message-ID: <194903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194902/commits/7100410d999e34f4a7c4854d52080f09db3c3d94
-X-GitHub-Login: stig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194903
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/build-managers/leiningen/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+```
+boot.extraModulePackages = [ config.boot.kernelPackages.broadcom_sta ];
+```
+```
+kernelPackages = pkgs.linuxPackages_latest;
+```
 
-diff --git a/pkgs/development/tools/build-managers/leiningen/default.nix b/pkgs/development/tools/build-managers/leiningen/default.nix
-index f2cf2694e577..191a77d1d2c3 100644
---- a/pkgs/development/tools/build-managers/leiningen/default.nix
-+++ b/pkgs/development/tools/build-managers/leiningen/default.nix
-@@ -3,16 +3,16 @@
- 
- stdenv.mkDerivation rec {
-   pname = "leiningen";
--  version = "2.9.8";
-+  version = "2.9.10";
- 
-   src = fetchurl {
-     url = "https://raw.github.com/technomancy/leiningen/${version}/bin/lein-pkg";
--    sha256 = "1sgnxw58srjxqnskl700p7r7n23pfpjvqpiqnz1m8r6c76jwnllr";
-+    sha256 = "0ckzivinbgg6gw1nss544hy160yixvd3k6pqyyxqanyzsq9lvf6v";
-   };
- 
-   jarsrc = fetchurl {
-     url = "https://github.com/technomancy/leiningen/releases/download/${version}/${pname}-${version}-standalone.jar";
--    sha256 = "13f4n15i0gsk9jq52gxivnsk32qjahmxgrddm54cf8ynw0a923ia";
-+    sha256 = "1ja9q8lav83h5qhayjgc39f6yyvk1n5f6gfwznn561xm007m6a52";
-   };
- 
-   JARNAME = "${pname}-${version}-standalone.jar";
+### Build log
+```
+[...]
+error: builder for '/nix/store/703dpjfimaxcn9kkqj1kc9y44bqxvpha-broadcom-sta-6.30.223.271-6.0.drv' failed with exit code 2;
+       last 10 log lines:
+       >   CC [M]  /build/broadcom-sta/src/wl/sys/wl_iw.o
+       >   CC [M]  /build/broadcom-sta/src/wl/sys/wl_cfg80211_hybrid.o
+       > /build/broadcom-sta/src/wl/sys/wl_cfg80211_hybrid.c: In function 'wl_bss_roaming_done':
+       > /build/broadcom-sta/src/wl/sys/wl_cfg80211_hybrid.c:2359:18: error: 'struct cfg80211_roam_info' has no member named 'bss'
+       >  2359 |         roam_info.bss = bss;
+       >       |                  ^
+       > make[2]: *** [/nix/store/kc88pxfi83v5j71i22m86kqf8bp0s0x6-linux-6.0-dev/lib/modules/6.0.0/source/scripts/Makefile.build:249: /build/broadcom-sta/src/wl/sys/wl_cfg80211_hybrid.o] Error 1
+       > make[1]: *** [/nix/store/kc88pxfi83v5j71i22m86kqf8bp0s0x6-linux-6.0-dev/lib/modules/6.0.0/source/Makefile:1852: /build/broadcom-sta] Error 2
+       > make[1]: Leaving directory '/nix/store/kc88pxfi83v5j71i22m86kqf8bp0s0x6-linux-6.0-dev/lib/modules/6.0.0/build'
+       > make: *** [Makefile:161: all] Error 2
+       For full logs, run 'nix log /nix/store/703dpjfimaxcn9kkqj1kc9y44bqxvpha-broadcom-sta-6.30.223.271-6.0.drv'.
+error: 1 dependencies of derivation '/nix/store/z92ic6dzfcd8kjr995p1sipv56bfqr50-kernel-modules.drv' failed to build
+```
+
+
+### Notify maintainers
+
+
+### Metadata
+
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: "x86_64-linux"
+ - host os: Linux 5.19.5, NixOS, 22.11 (Raccoon), 22.11.20220901.2da64a8
+ - multi-user?: yes
+ - sandbox: yes
+ - version: nix-env (Nix) 2.11.0
+ - nixpkgs: /nix/var/nix/profiles/per-user/root/channels/nixos
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/194903
