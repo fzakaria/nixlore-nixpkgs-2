@@ -1,15 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python3Packages.debugpy build error under aarch64-darwin
-Date: Wed, 05 Oct 2022 14:50:41 +0000
-Message-ID: <185289.closed.1664981441@nixpkgs.nixlore.dev>
-In-Reply-To: <185289@nixpkgs.nixlore.dev>
-References: <185289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql-shell: resolve locale-setting error
+Date: Fri, 07 Oct 2022 03:35:04 +0000
+Message-ID: <185123.c1271072698@nixpkgs.nixlore.dev>
+In-Reply-To: <185123@nixpkgs.nixlore.dev>
+References: <185123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185289
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185123#issuecomment-1271072698
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+The following packages use the same approach:
+* mixxx
+* sublimetext3-bin
+* sublimetext4-bin
+* cplex
+* sublime-merge
+* guake
+* fluxboxlauncher
+
+@SuperSandro2000
