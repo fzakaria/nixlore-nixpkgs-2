@@ -1,31 +1,23 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github/workflows/update-terraform-providers.yml: bypass interactive prompt
-Date: Fri, 07 Oct 2022 09:40:35 +0000
-Message-ID: <194907.patch.98390bef9ef7@nixpkgs.nixlore.dev>
-In-Reply-To: <194907@nixpkgs.nixlore.dev>
-References: <194907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] .github/workflows/update-terraform-providers.yml: re-enable
+Date: Fri, 07 Oct 2022 09:41:10 +0000
+Message-ID: <194825.c1271362405@nixpkgs.nixlore.dev>
+In-Reply-To: <194825@nixpkgs.nixlore.dev>
+References: <194825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194907/commits/98390bef9ef739c4cb7393c500e7fd7703ba9f30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194825#issuecomment-1271362405
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/workflows/update-terraform-providers.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Looks like there isn't a nice way of avoiding the prompt.
 
-diff --git a/.github/workflows/update-terraform-providers.yml b/.github/workflows/update-terraform-providers.yml
-index f996e86376e1..9ea13b676d71 100644
---- a/.github/workflows/update-terraform-providers.yml
-+++ b/.github/workflows/update-terraform-providers.yml
-@@ -28,7 +28,7 @@ jobs:
-         run: |
-           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-           git config user.name "github-actions[bot]"
--          nix-shell \
-+          echo | nix-shell \
-             maintainers/scripts/update.nix \
-             --argstr commit true \
-             --argstr keep-going true \
+https://github.com/ryantm/nixpkgs-update/blob/ec0092589a8cf9ac040a1420696c93d0a2bb063f/src/Nix.hs#L355
+```
+    TP.setStdin (TP.byteStringInput "\n") $
+    proc "timeout" [T.unpack timeout, "nix-shell", "maintainers/scripts/update.nix", "--argstr", "package", T.unpack attrPath ]
+```
+
+https://github.com/NixOS/nixpkgs/pull/194907
