@@ -1,15 +1,15 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "razielgn" <razielgn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: add option failDelay
-Date: Fri, 07 Oct 2022 07:41:52 +0000
-Message-ID: <186628.c1271230706@nixpkgs.nixlore.dev>
-In-Reply-To: <186628@nixpkgs.nixlore.dev>
-References: <186628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs_exporter: init
+Date: Fri, 07 Oct 2022 08:17:09 +0000
+Message-ID: <186777.c1271271989@nixpkgs.nixlore.dev>
+In-Reply-To: <186777@nixpkgs.nixlore.dev>
+References: <186777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186628#issuecomment-1271230706
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186777#issuecomment-1271271989
+X-GitHub-Login: razielgn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not familiar with these part, but will it be better for `failDelay.delay` to use `int` type instead of `str`, since it represents microseconds ?
+Rebased to remove conflicts.
