@@ -1,15 +1,19 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin.cctools: 949.0.1 -> 973.0.1
-Date: Thu, 06 Oct 2022 08:23:52 +0000
-Message-ID: <185656.merged.1665044632@nixpkgs.nixlore.dev>
-In-Reply-To: <185656@nixpkgs.nixlore.dev>
-References: <185656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubyPackages: set meta.mainProgram
+Date: Fri, 07 Oct 2022 03:13:36 +0000
+Message-ID: <185702.r1133855622@nixpkgs.nixlore.dev>
+In-Reply-To: <185702@nixpkgs.nixlore.dev>
+References: <185702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185656
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185702#pullrequestreview-1133855622
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ee71ac613ca3a6b6f4f1c67e792b9cf2ec9cbf8d.
+Approved.
+
+LGTM. Thank you!
+
+Reviewed-by: marsam <marsam@users.noreply.github.com>
