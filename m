@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `perlPackages.XMLLibXSLT` fails on M1 Mac
-Date: Wed, 05 Oct 2022 17:18:14 +0000
-Message-ID: <162390.closed.1664990294@nixpkgs.nixlore.dev>
-In-Reply-To: <162390@nixpkgs.nixlore.dev>
-References: <162390@nixpkgs.nixlore.dev>
+Subject: Re: `rustc.x86_64-darwin` presumably failing on M1 machines
+Date: Fri, 07 Oct 2022 11:23:33 +0000
+Message-ID: <162137.c1271465746@nixpkgs.nixlore.dev>
+In-Reply-To: <162137@nixpkgs.nixlore.dev>
+References: <162137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162390
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162137#issuecomment-1271465746
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+FYI, I backported both to `staging-next-22.05` as well, as these packages wouldn't build on Hydra otherwise.
