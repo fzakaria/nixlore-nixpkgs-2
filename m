@@ -1,15 +1,21 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "b12f" <b12f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Plasma 5.26.0, KDE Frameworks 5.99
-Date: Fri, 07 Oct 2022 10:46:24 +0000
-Message-ID: <191357.c1271430106@nixpkgs.nixlore.dev>
-In-Reply-To: <191357@nixpkgs.nixlore.dev>
-References: <191357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio: 1.1.65 -> 1.1.69
+Date: Fri, 07 Oct 2022 11:24:46 +0000
+Message-ID: <191471.c1271466971@nixpkgs.nixlore.dev>
+In-Reply-To: <191471@nixpkgs.nixlore.dev>
+References: <191471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191357#issuecomment-1271430106
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191471#issuecomment-1271466971
+X-GitHub-Login: b12f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There should be RC tarballs later today, too.
+Result of `nixpkgs-review pr 191471` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- factorio (factorio-experimental)
+- factorio-demo
+- factorio-headless (factorio-headless-experimental)
