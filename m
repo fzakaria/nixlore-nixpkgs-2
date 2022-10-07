@@ -1,34 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Update socket2 in (some) packages for Rust 1.64 compatibility
-Date: Fri, 07 Oct 2022 09:25:32 +0000
-Message-ID: <194845.rc989884837@nixpkgs.nixlore.dev>
-In-Reply-To: <194845.patch.052dca32e2cb@nixpkgs.nixlore.dev>
-References: <194845@nixpkgs.nixlore.dev> <194845.patch.052dca32e2cb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.26.0 -> 1.26.1
+Date: Fri, 07 Oct 2022 09:25:35 +0000
+Message-ID: <194889.r1134183035@nixpkgs.nixlore.dev>
+In-Reply-To: <194889@nixpkgs.nixlore.dev>
+References: <194889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194845#discussion_r989884837
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194889#pullrequestreview-1134183035
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/mozwire/default.nix b/pkgs/tools/networking/mozwire/default.nix
-> @@ -8,12 +14,28 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> +    # Rust 1.64.
-> +    (fetchpatch {
-> +      name = "1-update-clap-and-fix-for-rust-1.64.patch";
-> +      url = "https://github.com/NilsIrl/MozWire/commit/ebf05d2667e92e85a3d94eb3eb08520b6e7c416b.patch";
-> +      hash = "sha256-CMSUlu4cskcxsy8PAipSev86o9nK/N3LyMRg8e9h6tc=";
-> +    })
-> +    (fetchpatch {
-> +      name = "2-update-clap-and-fix-for-rust-1.64.patch";
+Approved.
 
-```suggestion
-      name = "update-clap-and-fix-for-rust-1.64-part-1.patch";
-      url = "https://github.com/NilsIrl/MozWire/commit/ebf05d2667e92e85a3d94eb3eb08520b6e7c416b.patch";
-      hash = "sha256-CMSUlu4cskcxsy8PAipSev86o9nK/N3LyMRg8e9h6tc=";
-    })
-    (fetchpatch {
-      name = "update-clap-and-fix-for-rust-1.64-part-2.patch";
-```
+LGTM
+
+---
+
+cc: @MrTarantoga
+
+Might want to double check that `quarto` continues to work. I know I've had breaking changes when updating deno on some of my small projects
+
+I can either CC you whenever I review/post a PR updating deno, or not, whatever you prefer
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
