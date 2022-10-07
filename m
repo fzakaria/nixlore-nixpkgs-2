@@ -1,86 +1,40 @@
-From: "mmport80" <mmport80@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add a Second Gateway - Networking Configuration
-Date: Fri, 07 Oct 2022 08:37:54 +0000
-Message-ID: <194893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.mypy-boto3-builder: 7.5.5 -> 7.11.10
+Date: Fri, 07 Oct 2022 08:38:43 +0000
+Message-ID: <194894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194893
-X-GitHub-Login: mmport80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194894
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Description of changes
+https://github.com/youtype/mypy_boto3_builder/releases/tag/7.11.10
 
-// [NixOS Discourse](https://discourse.nixos.org/t/second-default-gateway/22220) sent me here.
+###### Things done
 
-I am following this: https://www.thomas-krenn.com/en/wiki/Two_Default_Gateways_on_One_System
-
-Hope someone can point me in the right direction - either the correct configuration or an imperative working 'hack'.
-
-
-
-### Steps to reproduce
-
-If I manually enter the commands, everything works as advertised,
-
-```
-# /bin/ip route add  default via 10.101.1.254 dev eno3 table rt2
-# /bin/ip route add 10.101.1.0/24 dev eno3 src 10.101.1.3 table rt2
-# /bin/ip rule add to 10.10.190.32/18 table rt2
-# /bin/ip rule add from 10.10.190.32/18 table rt2
-```
-
-The desired configuration:
-
-![image](https://user-images.githubusercontent.com/7381367/194576760-2f0b4744-55ab-428e-8525-8de386ce9a65.png)
-
-However I don't know how to write this in a configuration, this is one (of many) example try:
-
-```
-   iproute2 = {
-      enable = true;
-      rttablesExtraConfig =
-        ''1 rt2'';
-    };
-
-    interfaces = {
-      eno3 = {
-        useDHCP = false;
-        ipv4.addresses = [{
-          address = "10.101.1.3";
-          prefixLength = 24;
-        }];
-        ipv4.routes = [
-          {
-            address = "10.101.1.0";
-            prefixLength = 24;
-            options = { table = "rt2"; src = "10.101.1.3"; };
-          }
-        ];
-      };
-```
-
-Summary:
-
-- route table rt2 is good
-- the second route command above looks good
-
-but..
-
-- the default route is not so good
-- and the rules don't seem to work 
-
-
-## Technical details
-
-nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.112-hardened1, NixOS, 21.11 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/194893
+GitHub: https://github.com/NixOS/nixpkgs/pull/194894
+base-commit: 4e385bec15402eab76edd1c6e40a2a0638faa31a
