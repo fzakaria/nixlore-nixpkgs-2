@@ -1,32 +1,27 @@
-From: "Daniel Poelzleithner" <poelzleithner@b1-systems.de>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] FHSEnv: export /etc/shells
-Date: Fri, 07 Oct 2022 10:26:45 +0000
-Message-ID: <194911.patch.95ff2c5b623d@nixpkgs.nixlore.dev>
-In-Reply-To: <194911@nixpkgs.nixlore.dev>
-References: <194911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dm-sans: init at 1.002
+Date: Fri, 07 Oct 2022 10:27:08 +0000
+Message-ID: <194771.rc989939044@nixpkgs.nixlore.dev>
+In-Reply-To: <194771.patch.6054e49c0228@nixpkgs.nixlore.dev>
+References: <194771@nixpkgs.nixlore.dev> <194771.patch.6054e49c0228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194911/commits/95ff2c5b623d22f2b7a73395a68629ba4f1f0670
-X-GitHub-Login: poelzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194771#discussion_r989939044
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/etc/shells is often read by programs to determine which shells should be
-provided. Fixes problems with extensions in vscode-fhs
----
- pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -4885,6 +4885,11 @@
+>      githubId = 15957973;
+>      name = "Jeffry Molanus";
+>    };
+> +  gilice = {
+> +    email = "gilice@proton.me";
+> +    github = "gilice";
 
-diff --git a/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix b/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
-index f66ad38f7b86..7c1c00eae771 100644
---- a/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
-+++ b/pkgs/build-support/build-fhs-userenv-bubblewrap/default.nix
-@@ -34,6 +34,7 @@ let
-       "static"
-       "nix" # mainly for nixUnstable users, but also for access to nix/netrc
-       # Shells
-+      "shells"
-       "bashrc"
-       "zshenv"
-       "zshrc"
+```suggestion
+    github = "gilice";
+    githubId = 104317939;
+```
