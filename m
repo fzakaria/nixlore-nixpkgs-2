@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] freefilesync: init at 11.25
-Date: Fri, 07 Oct 2022 10:35:21 +0000
-Message-ID: <192078.rc989945408@nixpkgs.nixlore.dev>
+Date: Fri, 07 Oct 2022 11:05:36 +0000
+Message-ID: <192078.rc989968013@nixpkgs.nixlore.dev>
 In-Reply-To: <192078.rc988658472@nixpkgs.nixlore.dev>
 References: <192078@nixpkgs.nixlore.dev> <192078.rc988658472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192078#discussion_r989945408
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192078#discussion_r989968013
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  patches = [
 > +    # Patches from ROSA Linux
 
-Can you add two short comments with that?
-
-Also those issues are old...
+Done.
