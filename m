@@ -1,52 +1,54 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/27] python310Packages.dissect-sql: init at 3.1
-Date: Fri, 07 Oct 2022 21:04:20 +0000
-Message-ID: <194986.patch.e899352e76fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/27] python310Packages.flow-record: init at 3.5
+Date: Fri, 07 Oct 2022 21:04:21 +0000
+Message-ID: <194986.patch.ffcb18c2edc0@nixpkgs.nixlore.dev>
 In-Reply-To: <194986@nixpkgs.nixlore.dev>
 References: <194986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194986/commits/e899352e76fa93d3acf69f2e305d6f8f320478f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194986/commits/ffcb18c2edc0024b479dd4972067553b49bf1d62
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dissect-sql/default.nix    | 52 +++++++++++++++++++
+ .../python-modules/flow-record/default.nix    | 68 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/dissect-sql/default.nix
+ 2 files changed, 70 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flow-record/default.nix
 
-diff --git a/pkgs/development/python-modules/dissect-sql/default.nix b/pkgs/development/python-modules/dissect-sql/default.nix
+diff --git a/pkgs/development/python-modules/flow-record/default.nix b/pkgs/development/python-modules/flow-record/default.nix
 new file mode 100644
-index 000000000000..816fe7e612f2
+index 000000000000..cf75588e20bd
 --- /dev/null
-+++ b/pkgs/development/python-modules/dissect-sql/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/flow-record/default.nix
+@@ -0,0 +1,68 @@
 +{ lib
 +, buildPythonPackage
-+, dissect-cstruct
-+, dissect-util
++, elasticsearch
 +, fetchFromGitHub
++, lz4
++, msgpack
 +, pytestCheckHook
 +, pythonOlder
 +, setuptools
 +, setuptools-scm
++, zstandard
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "dissect-sql";
-+  version = "3.1";
++  pname = "flow-record";
++  version = "3.5";
 +  format = "pyproject";
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
 +    owner = "fox-it";
-+    repo = "dissect.sql";
++    repo = "flow.record";
 +    rev = version;
-+    hash = "sha256-uKCCwTFLQSos+L0qc1pFlF3O4FV13up0qFqDYdTZJBk=";
++    hash = "sha256-hULz5pIqCKujVH3SpzFgzNM9R7WTtqAmuNOxG7VlUd0=";
 +  };
 +
 +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
@@ -57,35 +59,49 @@ index 000000000000..816fe7e612f2
 +  ];
 +
 +  propagatedBuildInputs = [
-+    dissect-cstruct
-+    dissect-util
++    msgpack
 +  ];
++
++  passthru.optional-dependencies = {
++    compression = [
++      lz4
++      zstandard
++    ];
++    elastic = [
++      elasticsearch
++    ];
++  };
 +
 +  checkInputs = [
 +    pytestCheckHook
 +  ];
 +
 +  pythonImportsCheck = [
-+    "dissect.sql"
++    "flow.record"
++  ];
++
++  disabledTestPaths = [
++    # Test requires rdump
++    "tests/test_rdump.py"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Dissect module implementing a parsers for the SQLite database file format";
-+    homepage = "https://github.com/fox-it/dissect.sql";
++    description = "Library for defining and creating structured data";
++    homepage = "https://github.com/fox-it/flow.record";
 +    license = licenses.agpl3Only;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 385582313901..e049ef7bcc33 100644
+index e049ef7bcc33..70a01777552b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2507,6 +2507,8 @@ in {
+@@ -3510,6 +3510,8 @@ in {
  
-   dissect-shellitem = callPackage ../development/python-modules/dissect-shellitem { };
+   flit-core = callPackage ../development/python-modules/flit-core { };
  
-+  dissect-sql = callPackage ../development/python-modules/dissect-sql { };
++  flow-record = callPackage ../development/python-modules/flow-record { };
 +
-   dissect-util = callPackage ../development/python-modules/dissect-util { };
+   flower = callPackage ../development/python-modules/flower { };
  
-   dissect-vmfs = callPackage ../development/python-modules/dissect-vmfs { };
+   flowlogs_reader = callPackage ../development/python-modules/flowlogs_reader { };
