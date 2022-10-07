@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "shadowrylander" <shadowrylander@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libxml2: enable strictDeps and enable pythonSupport when cross
-Date: Fri, 07 Oct 2022 19:22:19 +0000
-Message-ID: <194941.c1272013329@nixpkgs.nixlore.dev>
-In-Reply-To: <194941@nixpkgs.nixlore.dev>
-References: <194941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hy: 1.0a4 -> 0.24.0
+Date: Fri, 07 Oct 2022 19:29:08 +0000
+Message-ID: <194558.c1272018276@nixpkgs.nixlore.dev>
+In-Reply-To: <194558@nixpkgs.nixlore.dev>
+References: <194558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194941#issuecomment-1272013329
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194558#issuecomment-1272018276
+X-GitHub-Login: shadowrylander
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe I misremembered and it was actually libxslt that had the Python issues.
+Yes, it's in the environment, but not available using `nix run` when using packages with `hy` as a dependency. Is there any way to fix that?
