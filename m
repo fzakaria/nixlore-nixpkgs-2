@@ -1,21 +1,17 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio: 28.0.3 (additional to 27.x)
-Date: Fri, 07 Oct 2022 20:25:03 +0000
-Message-ID: <194578.c1272059649@nixpkgs.nixlore.dev>
-In-Reply-To: <194578@nixpkgs.nixlore.dev>
-References: <194578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spark_3_2: 3.2.1 -> 3.2.2
+Date: Fri, 07 Oct 2022 20:34:32 +0000
+Message-ID: <194748.c1272066234@nixpkgs.nixlore.dev>
+In-Reply-To: <194748@nixpkgs.nixlore.dev>
+References: <194748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194578#issuecomment-1272059649
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194748#issuecomment-1272066234
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd consider something like this: [miangraham@2860805](https://github.com/miangraham/nixpkgs/commit/286080568c51f5f3d3e3a06a1c8322bf15c98cd5)
+@ofborg test spark
 
-Thanks!
-
-> Re: qt6, unrelated to obs-plugins, here's my wayland error for reference
-
-adding `qtwayland` to `buildInputs` fixes that - I guess that's not included by default in qt6 anymore?
+Would be nice to have this as `passthru.tests` but I can see how it's tricky with the multiple versions and the test not being designed for it.
