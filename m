@@ -1,39 +1,41 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] terraform-providers.kubernetes: 2.13.1 -> 2.14.0
-Date: Fri, 07 Oct 2022 01:37:40 +0000
-Message-ID: <194847.patch.1af719d0b6e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] terraform-providers.vault: 3.8.2 -> 3.9.1
+Date: Fri, 07 Oct 2022 01:37:41 +0000
+Message-ID: <194847.patch.475654dafdb6@nixpkgs.nixlore.dev>
 In-Reply-To: <194847@nixpkgs.nixlore.dev>
 References: <194847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194847/commits/1af719d0b6e17db54c35f771f7ff118600de25c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194847/commits/475654dafdb6bbaa0d7fa137ebc1f8d44e098275
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../cluster/terraform-providers/providers.json           | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index b463facccbf6..82e3bf958894 100644
+index 82e3bf958894..8951d86eb43f 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -643,13 +643,13 @@
-     "version": "1.14.0"
+@@ -1195,13 +1195,14 @@
+     "version": "1.2.0"
    },
-   "kubernetes": {
--    "hash": "sha256-2/7sSgLt/t5e9YWi9D5hOfirHDrfHnuK3w684KjKIWI=",
-+    "hash": "sha256-E8ew1MwQa1DVYZH//ePjZXLQdyRN7Q0yomH0ma0neks=",
+   "vault": {
+-    "hash": "sha256-fEITfA3XXyUiILPse7fOmBW8M6dzEIUMg+7b3l4z2vo=",
++    "hash": "sha256-v+WhEJ9HsTdOqSVpbV/qVCEICsgY3nEqcIutYHi3aQ8=",
      "owner": "hashicorp",
-     "provider-source-address": "registry.terraform.io/hashicorp/kubernetes",
-     "repo": "terraform-provider-kubernetes",
--    "rev": "v2.13.1",
-+    "rev": "v2.14.0",
-     "vendorHash": null,
--    "version": "2.13.1"
-+    "version": "2.14.0"
+     "provider-source-address": "registry.terraform.io/hashicorp/vault",
++    "proxyVendor": true,
+     "repo": "terraform-provider-vault",
+-    "rev": "v3.8.2",
+-    "vendorHash": "sha256-x7uz6VFotS+/eLEeMfaTloKQe/zp47d8e5I63BsGvhM=",
+-    "version": "3.8.2"
++    "rev": "v3.9.1",
++    "vendorHash": "sha256-l0uKS8ZIXq0LgSLtYBwtiWuPLeYA62rCt6eDxrnTZfA=",
++    "version": "3.9.1"
    },
-   "launchdarkly": {
-     "hash": "sha256-XseHo/PVNGV+TKR+DBOmNlwYozFPWDolQR6/mE/XwVQ=",
+   "vcd": {
+     "hash": "sha256-qEElcMl6tCBfOTTTpTFjVYg6E6K9iTXfgmDDozrgNVg=",
