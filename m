@@ -1,25 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "swflint" <swflint@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] audacity: 3.1.3 -> 3.2.1, add aarch64-darwin support
-Date: Fri, 07 Oct 2022 15:49:13 +0000
-Message-ID: <194937.rc990231408@nixpkgs.nixlore.dev>
-In-Reply-To: <194937.rc990218675@nixpkgs.nixlore.dev>
-References: <194937@nixpkgs.nixlore.dev> <194937.rc990218675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.sentry-sdk: 1.9.9 -> 1.9.10
+Date: Fri, 07 Oct 2022 15:51:42 +0000
+Message-ID: <194919.r1134757800@nixpkgs.nixlore.dev>
+In-Reply-To: <194919@nixpkgs.nixlore.dev>
+References: <194919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194937#discussion_r990231408
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194919#pullrequestreview-1134757800
+X-GitHub-Login: swflint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
-> @@ -149,10 +151,7 @@ in stdenv.mkDerivation rec {
->      libsepol
->      libuuid
->      util-linux
-> -    wxGTK'
-> -    wxGTK'.gtk
->    ] ++ optionals stdenv.isDarwin [
-> -    wxmac'
-
-Indeed. Removed Cocoa.
+Thanks for the updates to `pyreadstat`!
