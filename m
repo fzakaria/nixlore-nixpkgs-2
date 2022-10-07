@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cpuid: 20220927 -> 20221003
-Date: Fri, 07 Oct 2022 08:23:32 +0000
-Message-ID: <194879.r1134100585@nixpkgs.nixlore.dev>
+Date: Fri, 07 Oct 2022 08:23:38 +0000
+Message-ID: <194879.merged.1665131018@nixpkgs.nixlore.dev>
 In-Reply-To: <194879@nixpkgs.nixlore.dev>
 References: <194879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194879#pullrequestreview-1134100585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194879
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as eb8ff5d89d5f4a2fe1e3d7a2dd8f4d63422ba8ec.
