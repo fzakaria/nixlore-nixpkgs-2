@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bossa-arduino: init at 1.9.1-arduino2
-Date: Fri, 07 Oct 2022 09:14:31 +0000
-Message-ID: <186759.c1271334205@nixpkgs.nixlore.dev>
-In-Reply-To: <186759@nixpkgs.nixlore.dev>
-References: <186759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] quarto: init at 1.1.189
+Date: Fri, 07 Oct 2022 09:31:03 +0000
+Message-ID: <186697.c1271351812@nixpkgs.nixlore.dev>
+In-Reply-To: <186697@nixpkgs.nixlore.dev>
+References: <186697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186759#issuecomment-1271334205
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186697#issuecomment-1271351812
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+FYI share is full of stuff, should probably be in a subdir
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1244
+```
+ls ./result/share/
+ build   capabilities   conf   COPYING.md ... etc ...
+```
