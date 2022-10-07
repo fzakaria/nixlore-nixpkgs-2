@@ -1,50 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Misterio77" <Misterio77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python310Packages.sentry-sdk: 1.9.9 -> 1.9.10
-Date: Fri, 07 Oct 2022 13:02:23 +0000
-Message-ID: <194919.c1271564159@nixpkgs.nixlore.dev>
-In-Reply-To: <194919@nixpkgs.nixlore.dev>
-References: <194919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: tailscale: option to disable path warning
+Date: Fri, 07 Oct 2022 13:11:46 +0000
+Message-ID: <194768.r1134464692@nixpkgs.nixlore.dev>
+In-Reply-To: <194768@nixpkgs.nixlore.dev>
+References: <194768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194919#issuecomment-1271564159
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194768#pullrequestreview-1134464692
+X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 194919` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  10 packages failed to build:
-
-- openai (python310Packages.openai)
-- python310Packages.dalle-mini
-- python310Packages.spacy
-- python310Packages.spacy-transformers
-- python310Packages.textacy
-- python39Packages.dalle-mini
-- python39Packages.openai
-- python39Packages.spacy
-- python39Packages.spacy-transformers
-- python39Packages.textacy
-
-  19 packages built:
-
-- alerta-server
-- cura
-- gns3-gui
-- gns3-server
-- home-assistant-component-tests.sentry
-- moodle-dl
-- mozphab
-- netbox
-- octoprint
-- python310Packages.django-rq
-- python310Packages.sentry-sdk
-- python310Packages.spacy-loggers
-- python310Packages.wandb
-- python39Packages.django-rq
-- python39Packages.sentry-sdk
-- python39Packages.spacy-loggers
-- python39Packages.wandb
-- skytemple
-- tribler
+Reviewed-by: Misterio77 <Misterio77@users.noreply.github.com>
