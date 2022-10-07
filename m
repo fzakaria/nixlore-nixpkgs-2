@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] apache-directory-server: init at 2.0.0.AM26
-Date: Fri, 07 Oct 2022 11:40:39 +0000
-Message-ID: <192649.rc989993130@nixpkgs.nixlore.dev>
+Date: Fri, 07 Oct 2022 11:42:22 +0000
+Message-ID: <192649.rc989994452@nixpkgs.nixlore.dev>
 In-Reply-To: <192649@nixpkgs.nixlore.dev>
 References: <192649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192649#discussion_r989993130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192649#discussion_r989994452
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/servers/janusgraph/default.nix b/pkgs/servers/janusgraph/default.nix
 > @@ -0,0 +1,44 @@
 > [...]
-> +  installPhase = ''
-> +    mkdir -p $out/bin $out/share/java
-> +    install -D $src/lib/*.jar $out/share/java
-> +    cd $src
-> +    find conf scripts -type f -exec install -D {} $out/share/{} \;
+> +    # Add the jars in $JANUSGRAPH_HOME/lib that start with "janusgraph"
+> +    CP="$CP":$(find -L $JANUSGRAPH_LIB -name 'janusgraph*.jar' | sort | tr '\n' ':')
+> +    # Add the remaining jars in $JANUSGRAPH_HOME/lib.
+> +    CP="$CP":$(find -L $JANUSGRAPH_LIB -name '*.jar' \
+> +                    \! -name 'janusgraph*' \
+> +                    \! -name 'slf4j-log4j12*.jar' | sort | tr '\n' ':')
 > +
-> +    JANUSGRAPH_LIB=$out/share/java
-> +    CP=""
+> +    makeWrapper ${adoptopenjdk-jre-openj9-bin-11}/bin/java $out/bin/janusgraph-server \
 
-Normally we use lowercase variables to not confuse them with envs.
+Can we use a java higher up in the wrapper chain?
