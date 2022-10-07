@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] xfce.xfce4-time-out-plugin: init at 1.1.2
-Date: Fri, 07 Oct 2022 10:33:41 +0000
-Message-ID: <193477.c1271419165@nixpkgs.nixlore.dev>
-In-Reply-To: <193477@nixpkgs.nixlore.dev>
-References: <193477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slint-lsp: init 0.3.0
+Date: Fri, 07 Oct 2022 10:38:54 +0000
+Message-ID: <193187.rc989947937@nixpkgs.nixlore.dev>
+In-Reply-To: <193187.patch.43d8a46d853a@nixpkgs.nixlore.dev>
+References: <193187@nixpkgs.nixlore.dev> <193187.patch.43d8a46d853a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193477#issuecomment-1271419165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193187#discussion_r989947937
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build xfce.xfce4-time-out-plugin
+> diff --git a/pkgs/development/tools/misc/slint-lsp/default.nix b/pkgs/development/tools/misc/slint-lsp/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +    CoreText
+> +    Foundation
+> +    libiconv
+> +    OpenGL
+> +  ];
+> +
+> +  postInstall = ''
+> +    patchelf --set-rpath ${lib.makeLibraryPath rpathLibs} $out/bin/slint-lsp
+
+patchelf only exists on linux.
