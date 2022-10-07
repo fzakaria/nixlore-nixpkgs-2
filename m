@@ -1,42 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/27] python310Packages.dissect-ntfs: init at 3.1
-Date: Fri, 07 Oct 2022 21:04:14 +0000
-Message-ID: <194986.patch.6ff6cd4dab19@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/27] python310Packages.dissect-esedb: init at 3.1
+Date: Fri, 07 Oct 2022 21:04:15 +0000
+Message-ID: <194986.patch.f9e1399e8d30@nixpkgs.nixlore.dev>
 In-Reply-To: <194986@nixpkgs.nixlore.dev>
 References: <194986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194986/commits/6ff6cd4dab1921506e89729c31cc7bf6f43baf92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194986/commits/f9e1399e8d30814bec512362931e4881ed8197ce
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dissect-ntfs/default.nix   | 57 +++++++++++++++++++
+ .../python-modules/dissect-esedb/default.nix  | 52 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/dissect-ntfs/default.nix
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dissect-esedb/default.nix
 
-diff --git a/pkgs/development/python-modules/dissect-ntfs/default.nix b/pkgs/development/python-modules/dissect-ntfs/default.nix
+diff --git a/pkgs/development/python-modules/dissect-esedb/default.nix b/pkgs/development/python-modules/dissect-esedb/default.nix
 new file mode 100644
-index 000000000000..b8abeb1313ab
+index 000000000000..04fe7abdbcbf
 --- /dev/null
-+++ b/pkgs/development/python-modules/dissect-ntfs/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/dissect-esedb/default.nix
+@@ -0,0 +1,52 @@
 +{ lib
 +, buildPythonPackage
 +, dissect-cstruct
 +, dissect-util
 +, fetchFromGitHub
-+, setuptools
-+, setuptools-scm
 +, pytestCheckHook
 +, pythonOlder
++, setuptools
++, setuptools-scm
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "dissect-ntfs";
++  pname = "dissect-esedb";
 +  version = "3.1";
 +  format = "pyproject";
 +
@@ -44,9 +44,9 @@ index 000000000000..b8abeb1313ab
 +
 +  src = fetchFromGitHub {
 +    owner = "fox-it";
-+    repo = "dissect.ntfs";
++    repo = "dissect.esedb";
 +    rev = version;
-+    hash = "sha256-hZz/v6qLZnbsZkS/cBU/to4XmZNgUJQwCaPkY2ebl4Q=";
++    hash = "sha256-I9YVDlHJGSMdVw6ZkUQ35rBcVjcBkE+XEwloHV0ltSA=";
 +  };
 +
 +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
@@ -66,31 +66,26 @@ index 000000000000..b8abeb1313ab
 +  ];
 +
 +  pythonImportsCheck = [
-+    "dissect.ntfs"
-+  ];
-+
-+  disabledTestPaths = [
-+    # Test is very time consuming
-+    "tests/test_index.py"
++    "dissect.esedb"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Dissect module implementing a parser for the NTFS file system";
-+    homepage = "https://github.com/fox-it/dissect.ntfs";
++    description = "Dissect module implementing a parser for Microsofts Extensible Storage Engine Database (ESEDB)";
++    homepage = "https://github.com/fox-it/dissect.esedb";
 +    license = licenses.agpl3Only;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c793d3f8844a..e9dc1f60b733 100644
+index e9dc1f60b733..9b897e762c91 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2495,6 +2495,8 @@ in {
+@@ -2487,6 +2487,8 @@ in {
  
-   dissect-extfs = callPackage ../development/python-modules/dissect-extfs { };
+   dissect-ffs = callPackage ../development/python-modules/dissect-ffs { };
  
-+  dissect-ntfs = callPackage ../development/python-modules/dissect-ntfs { };
++  dissect-esedb = callPackage ../development/python-modules/dissect-esedb { };
 +
-   dissect-util = callPackage ../development/python-modules/dissect-util { };
+   dissect-etl = callPackage ../development/python-modules/dissect-etl { };
  
-   dissect-vmfs = callPackage ../development/python-modules/dissect-vmfs { };
+   dissect-eventlog = callPackage ../development/python-modules/dissect-eventlog { };
