@@ -1,19 +1,25 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] curl-impersonate: init at 0.5.4 and replace curl-impersonate-bin
-Date: Fri, 07 Oct 2022 10:44:43 +0000
-Message-ID: <194310.c1271428645@nixpkgs.nixlore.dev>
-In-Reply-To: <194310@nixpkgs.nixlore.dev>
-References: <194310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] dotnet: improve rid handling
+Date: Fri, 07 Oct 2022 10:48:40 +0000
+Message-ID: <194276.rc989955067@nixpkgs.nixlore.dev>
+In-Reply-To: <194276.rc986152844@nixpkgs.nixlore.dev>
+References: <194276@nixpkgs.nixlore.dev> <194276.rc986152844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194310#issuecomment-1271428645
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194276#discussion_r989955067
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The update script is still failing when run from outside the root, but other than that, everything seems to be working and I think it's a `+1` from me.
+> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+> @@ -163,11 +158,10 @@ stdenvNoCC.mkDerivation (args // {
+>          # That causes conflicts. To circumvent it we remove all occurances of the flag.
+>          flags =
+>            let
+> -            hasRid = flag: lib.any (v: v) (map (rid: lib.hasInfix rid flag) (lib.attrValues dotnet-sdk.runtimeIdentifierMap));
+> +            isRuntime = flag: lib.hasPrefix "--runtime" flag;
 
-Give it a try now! I forgot to set the working directory of the `update-source-version` command which also expects to be run from repo root (this was the only change in that last force-push -- also I tested that it works outside of root in a more robust way so I'm fairly confident it works now)
+Without thinking about it, I wrote a derivation that used `[ "--runtime" "linux-x64" ]` (which IMO is more natural than a single string), and it worked fine except for fetch-deps.  That doesn't work with either the new or old method here...
 
-Thank you again for catching all of the little mistakes and unportable bits with that update script, it does help to make it robust to however it is run (like by r-ryantm, `maintainers/scripts/update.nix`, manually in package directory, etc.)
+There must be a less fragile way of doing this. :thinking:
