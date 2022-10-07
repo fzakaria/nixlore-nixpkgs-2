@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Support external bootloader backends (RFC-0125)
-Date: Thu, 06 Oct 2022 14:32:14 +0000
-Message-ID: <172237.c1270164800@nixpkgs.nixlore.dev>
-In-Reply-To: <172237@nixpkgs.nixlore.dev>
-References: <172237@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 114: asterisk-18.5.1: 6 advisories [9.8]
+Date: Fri, 07 Oct 2022 16:29:37 +0000
+Message-ID: <172475.c1271804184@nixpkgs.nixlore.dev>
+In-Reply-To: <172475@nixpkgs.nixlore.dev>
+References: <172475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172237#issuecomment-1270164800
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172475#issuecomment-1271804184
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are the kernel commits supposed to be here? They conflict with master: https://github.com/NixOS/nixpkgs/commit/23bda1f2db161501a68e119c402df166c35c9545
+We no longer support nixos-21.11, but this has been fixed in the currently supported NixOS versions:
+- nixos-22.05: asterisk-16.26.1, asterisk-19.4.1, asterisk-18.12.1
+- nixos-unstable: asterisk-16.26.1, asterisk-19.4.1, asterisk-18.12.1
