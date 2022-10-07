@@ -1,15 +1,66 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deadd-notification-center: 2021-03-10 -> 2022-04-20
-Date: Fri, 07 Oct 2022 15:27:13 +0000
-Message-ID: <194476.merged.1665156433@nixpkgs.nixlore.dev>
-In-Reply-To: <194476@nixpkgs.nixlore.dev>
-References: <194476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mercurial: 6.2.2 -> 6.2.3
+Date: Fri, 07 Oct 2022 15:41:18 +0000
+Message-ID: <194381.c1271755760@nixpkgs.nixlore.dev>
+In-Reply-To: <194381@nixpkgs.nixlore.dev>
+References: <194381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194476
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194381#issuecomment-1271755760
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e43b16917b2d699ffd329bd7a4b5def0681062b.
+Result of `nixpkgs-review pr 194381` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- mozphab
+
+  6 packages failed to build:
+
+- git-cinnabar
+- haskell-language-server
+- haskellPackages.haskell-language-server
+- python310Packages.python-hglib
+- python39Packages.python-hglib
+- sourcehut.hgsrht
+
+  35 packages built:
+
+- bumpver
+- cabal2nix
+- dep2nix
+- devpi-client
+- dune-release
+- git-fast-export
+- git-remote-hg
+- haskellPackages.cabal2nix-unstable
+- haskellPackages.hls-gadt-plugin
+- haskellPackages.hls-haddock-comments-plugin
+- haskellPackages.hls-refactor-plugin
+- haskellPackages.hls-rename-plugin
+- haskellPackages.hls-retrie-plugin
+- haskellPackages.hls-splice-plugin
+- haskellPackages.hls-tactics-plugin
+- haskellPackages.retrie
+- hound
+- mbed-cli
+- mercurial (python310Packages.mercurial)
+- mercurialFull
+- nbstripout
+- nix-prefetch-hg
+- nix-prefetch-scripts
+- nix-update-source
+- powerline (python310Packages.powerline)
+- python310Packages.hg-evolve
+- python310Packages.hg-git
+- python310Packages.hglib
+- ydiff (python310Packages.ydiff)
+- python39Packages.hg-evolve
+- python39Packages.hg-git
+- python39Packages.hglib
+- python39Packages.mercurial
+- python39Packages.powerline
+- python39Packages.ydiff
