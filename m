@@ -1,42 +1,88 @@
-From: "StarGate01" <StarGate01@users.noreply.github.com>
+From: "Christoph Honal" <christoph.honal@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vsmartcard-vpcd, vsmartcard-pcsc-relay: init at 0.9-unstable-2025-01-25, nixos/vsmartcard-vpcd: init
-Date: Fri, 07 Oct 2022 18:22:28 +0000
-Message-ID: <194957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vsmartcard-vpcd: init at 0.9-unstable-2025-01-25
+Date: Fri, 07 Oct 2022 18:22:29 +0000
+Message-ID: <194957.patch.affd28f5393b@nixpkgs.nixlore.dev>
+In-Reply-To: <194957@nixpkgs.nixlore.dev>
+References: <194957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194957/commits/affd28f5393be36499d86221851fe136cec3323e
 X-GitHub-Login: StarGate01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR adds the virtual smart card reader and relay: https://frankmorgner.github.io/vsmartcard/ . It can be used to e.g. emulate a smartcard when combined with e.g. https://jcardsim.org/ , or to debug smartcard communications via an Android phone bridge.
-
-The service module `service.services.vsmartcard-vpcd` is used to enable and configure the virtual smart card driver. It appends a configuration to the `pcscd` `readers.conf`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194957
-base-commit: ecb069f249a801e824612a47645003b73a09a83a
+ pkgs/by-name/vs/vsmartcard-vpcd/package.nix | 63 +++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 pkgs/by-name/vs/vsmartcard-vpcd/package.nix
+
+diff --git a/pkgs/by-name/vs/vsmartcard-vpcd/package.nix b/pkgs/by-name/vs/vsmartcard-vpcd/package.nix
+new file mode 100644
+index 000000000000..d4fcf0d63f18
+--- /dev/null
++++ b/pkgs/by-name/vs/vsmartcard-vpcd/package.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  pkg-config,
++  libtool,
++  autoreconfHook,
++  pcsclite,
++  qrencode,
++  python3,
++  help2man,
++  darwin,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "vsmartcard-vpcd";
++  version = "0.9-unstable-2025-01-25";
++
++  src = fetchFromGitHub {
++    owner = "frankmorgner";
++    repo = "vsmartcard";
++    rev = "7369dae26bcb709845003ae2128b8db9df7031ae";
++    hash = "sha256-mfw/Yv12ceBVZIyAKJqBh+w4otj3rYYZbJUjKRLcsr4=";
++  };
++
++  sourceRoot = "${finalAttrs.src.name}/virtualsmartcard";
++
++  nativeBuildInputs = [
++    autoreconfHook
++    libtool
++    pkg-config
++    help2man
++  ];
++
++  buildInputs =
++    [
++      pcsclite
++      qrencode
++      (python3.withPackages (
++        pp: with pp; [
++          pyscard
++          pycrypto
++          pbkdf2
++          pillow
++          gnureadline
++        ]
++      ))
++    ]
++    ++ lib.optionals stdenv.isDarwin [
++      darwin.apple_sdk.frameworks.PCSC
++    ];
++
++  configureFlags = lib.optional stdenv.isDarwin "--enable-infoplist";
++
++  meta = {
++    description = "Emulates a smart card and makes it accessible through PC/SC";
++    homepage = "http://frankmorgner.github.io/vsmartcard/virtualsmartcard/README.html";
++    license = lib.licenses.gpl3Only;
++    platforms = lib.platforms.all;
++    broken = stdenv.isDarwin;
++    maintainers = with lib.maintainers; [ stargate01 ];
++  };
++})
