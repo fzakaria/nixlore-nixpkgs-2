@@ -1,21 +1,40 @@
-From: "stig" <stig@users.noreply.github.com>
+From: "kristofferkoch" <kristofferkoch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leiningen: 2.9.8 -> 2.9.10
-Date: Fri, 07 Oct 2022 10:47:04 +0000
-Message-ID: <194902.c1271430622@nixpkgs.nixlore.dev>
-In-Reply-To: <194902@nixpkgs.nixlore.dev>
-References: <194902@nixpkgs.nixlore.dev>
+Subject: dvc: Won't build with enableGoogle=true
+Date: Fri, 07 Oct 2022 10:48:43 +0000
+Message-ID: <194914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194902#issuecomment-1271430622
-X-GitHub-Login: stig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194914
+X-GitHub-Login: kristofferkoch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md?rgh-link-date=2022-10-07T09%3A32%3A01Z) commit messages guidelines:
-> 
-> ```
-> leiningen: 2.9.8 -> 2.9.10
-> ```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. build `dvc.override { enableGoogle = true; }`
 
-Mea culpa. Fixed!
+### Build log
+```
+...
+ERROR: Could not find a version that satisfies the requirement pathspec<0.10.0,>=0.9.0 (from dvc) (from versions: none)
+ERROR: No matching distribution found for pathspec<0.10.0,>=0.9.0
+```
+### Notify maintainers
+@CMCDragonkai @fabaff
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.19.11-200.fc36.x86_64, Fedora Linux, 36 (Workstation Edition), nobuild`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.10.3`
+ - channels(kek): `"home-manager, nixpkgs"`
+ - nixpkgs: `/home/kek/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/194914
