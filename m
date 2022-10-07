@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libxml2: enable strictDeps and enable pythonSupport when cross
-Date: Fri, 07 Oct 2022 18:32:35 +0000
-Message-ID: <194941.c1271936643@nixpkgs.nixlore.dev>
-In-Reply-To: <194941@nixpkgs.nixlore.dev>
-References: <194941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bemenu: 0.6.10 -> 0.6.11
+Date: Fri, 07 Oct 2022 18:36:06 +0000
+Message-ID: <194925.merged.1665167766@nixpkgs.nixlore.dev>
+In-Reply-To: <194925@nixpkgs.nixlore.dev>
+References: <194925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194941#issuecomment-1271936643
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194925
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will this still work with [v2.10.2](https://gitlab.gnome.org/GNOME/libxml2/-/tags/v2.10.2)? The Python detection is a bit in flux.
+Merged into master as 2b3e41fd03bac0638931e3c97ef92daa63191d4e.
