@@ -1,40 +1,88 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.invisible-watermark: init at 0.1.5
-Date: Fri, 07 Oct 2022 18:40:18 +0000
-Message-ID: <194961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.invisible-watermark: init at 0.1.5
+Date: Fri, 07 Oct 2022 18:40:19 +0000
+Message-ID: <194961.patch.152d645ec654@nixpkgs.nixlore.dev>
+In-Reply-To: <194961@nixpkgs.nixlore.dev>
+References: <194961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194961/commits/152d645ec6549e6f23f0fd2b3ce5873a9d98f1db
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Add invisible-watermark, a program to create and decode invisible image watermarks.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/194961
-base-commit: 4b14567454aa524f6393ba2810930f54e47e3b33
+ .../invisible-watermark/default.nix           | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/invisible-watermark/default.nix
+
+diff --git a/pkgs/development/python-modules/invisible-watermark/default.nix b/pkgs/development/python-modules/invisible-watermark/default.nix
+new file mode 100644
+index 000000000000..82357741bab5
+--- /dev/null
++++ b/pkgs/development/python-modules/invisible-watermark/default.nix
+@@ -0,0 +1,49 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, opencv4
++, pytorch
++, onnx
++, onnxruntime
++, pillow
++, pywavelets
++, numpy
++}:
++
++buildPythonPackage rec {
++  pname = "invisible-watermark";
++  version = "0.1.5";
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "ShieldMnt";
++    repo = "invisible-watermark";
++    rev = version;
++    sha256 = "sha256-NGDPEETuM7rYbo8kXYoRWLJWpa/lWLKEvaaiDzSWYZ4=";
++  };
++
++  propagatedBuildInputs = [
++    opencv4
++    pytorch
++    onnx
++    onnxruntime
++    pillow
++    pywavelets
++    numpy
++  ];
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace 'opencv-python>=4.1.0.25' 'opencv'
++  '';
++
++  pythonImportsCheck = [ "imwatermark" ];
++
++  meta = with lib; {
++    description = "A library for creating and decoding invisible image watermarks";
++    homepage = "https://github.com/ShieldMnt/invisible-watermark";
++    license = licenses.mit;
++    maintainers = with maintainers; [ Luflosi ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 86e5938f5bab..bc75b52b1e6d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4551,6 +4551,8 @@ self: super: with self; {
+ 
+   intreehooks = callPackage ../development/python-modules/intreehooks { };
+ 
++  invisible-watermark = callPackage ../development/python-modules/invisible-watermark { };
++
+   invocations = callPackage ../development/python-modules/invocations { };
+ 
+   invoke = callPackage ../development/python-modules/invoke { };
