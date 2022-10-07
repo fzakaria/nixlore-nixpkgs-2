@@ -1,29 +1,29 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/27] python310Packages.dissect-extfs: init at 3.1
-Date: Fri, 07 Oct 2022 21:04:12 +0000
-Message-ID: <194986.patch.3e2353ce2e79@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/27] python310Packages.dissect-fat: init at 3.1
+Date: Fri, 07 Oct 2022 21:04:13 +0000
+Message-ID: <194986.patch.2d0a7da09713@nixpkgs.nixlore.dev>
 In-Reply-To: <194986@nixpkgs.nixlore.dev>
 References: <194986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194986/commits/3e2353ce2e79dbbc3bd38afaec35614e14a8f57b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194986/commits/2d0a7da097131b9c0cbb80ea610d83052a0c734a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dissect-extfs/default.nix  | 52 +++++++++++++++++++
+ .../python-modules/dissect-fat/default.nix    | 50 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/dissect-extfs/default.nix
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dissect-fat/default.nix
 
-diff --git a/pkgs/development/python-modules/dissect-extfs/default.nix b/pkgs/development/python-modules/dissect-extfs/default.nix
+diff --git a/pkgs/development/python-modules/dissect-fat/default.nix b/pkgs/development/python-modules/dissect-fat/default.nix
 new file mode 100644
-index 000000000000..54ac3280bf50
+index 000000000000..91958b8c71c2
 --- /dev/null
-+++ b/pkgs/development/python-modules/dissect-extfs/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/dissect-fat/default.nix
+@@ -0,0 +1,50 @@
 +{ lib
 +, buildPythonPackage
 +, dissect-cstruct
@@ -31,12 +31,11 @@ index 000000000000..54ac3280bf50
 +, fetchFromGitHub
 +, setuptools
 +, setuptools-scm
-+, pytestCheckHook
 +, pythonOlder
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "dissect-extfs";
++  pname = "dissect-fat";
 +  version = "3.1";
 +  format = "pyproject";
 +
@@ -44,9 +43,9 @@ index 000000000000..54ac3280bf50
 +
 +  src = fetchFromGitHub {
 +    owner = "fox-it";
-+    repo = "dissect.extfs";
++    repo = "dissect.fat";
 +    rev = version;
-+    hash = "sha256-i52hlTh0uJJcprA6oVlFQ3v6BpOtSnQAQ0p6BHt56Ac=";
++    hash = "sha256-GBeacQtNA1onh67Svqo5R43gap/Lzpm+20TXcUMmU5k=";
 +  };
 +
 +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
@@ -61,31 +60,30 @@ index 000000000000..54ac3280bf50
 +    dissect-util
 +  ];
 +
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
++  # dissect.fat.exceptions.InvalidBPB: Invalid BS_jmpBoot
++  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "dissect.extfs"
++    "dissect.fat"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Dissect module implementing a parser for the ExtFS file system";
-+    homepage = "https://github.com/fox-it/dissect.extfs";
++    description = "Dissect module implementing a parser for the FAT file system";
++    homepage = "https://github.com/fox-it/dissect.fat";
 +    license = licenses.agpl3Only;
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7b79641ef625..b8f2009e5681 100644
+index b8f2009e5681..c793d3f8844a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2491,6 +2491,8 @@ in {
+@@ -2483,6 +2483,8 @@ in {
  
-   dissect-evidence = callPackage ../development/python-modules/dissect-evidence { };
+   dissect-cstruct = callPackage ../development/python-modules/dissect-cstruct { };
  
-+  dissect-extfs = callPackage ../development/python-modules/dissect-extfs { };
++  dissect-fat = callPackage ../development/python-modules/dissect-fat { };
 +
-   dissect-util = callPackage ../development/python-modules/dissect-util { };
+   dissect-ffs = callPackage ../development/python-modules/dissect-ffs { };
  
-   dissect-vmfs = callPackage ../development/python-modules/dissect-vmfs { };
+   dissect-etl = callPackage ../development/python-modules/dissect-etl { };
