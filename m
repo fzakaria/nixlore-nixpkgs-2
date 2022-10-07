@@ -1,15 +1,15 @@
-From: "dguibert" <dguibert@users.noreply.github.com>
+From: "prtzl" <prtzl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cudatoolkit: introduce 11.8.0
-Date: Fri, 07 Oct 2022 11:44:40 +0000
-Message-ID: <194705.c1271485696@nixpkgs.nixlore.dev>
-In-Reply-To: <194705@nixpkgs.nixlore.dev>
-References: <194705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add prtzl
+Date: Fri, 07 Oct 2022 11:46:28 +0000
+Message-ID: <194812.c1271487359@nixpkgs.nixlore.dev>
+In-Reply-To: <194812@nixpkgs.nixlore.dev>
+References: <194812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194705#issuecomment-1271485696
-X-GitHub-Login: dguibert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194812#issuecomment-1271487359
+X-GitHub-Login: prtzl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SomeoneSerge, I just saw your PR https://github.com/NixOS/nixpkgs/pull/194791. This one should be OK now to poke the jetson support.
+I've merged this commit into https://github.com/NixOS/nixpkgs/pull/194815, since that is my first package contribution. Should this PR be closed?
