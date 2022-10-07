@@ -1,15 +1,17 @@
 From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 106: libarchive-3.5.2: 1 advisory [6.5]
-Date: Fri, 07 Oct 2022 15:19:14 +0000
-Message-ID: <138679.closed.1665155954@nixpkgs.nixlore.dev>
-In-Reply-To: <138679@nixpkgs.nixlore.dev>
-References: <138679@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 106: pure-ftpd-1.0.49: 1 advisory [7.5]
+Date: Fri, 07 Oct 2022 15:21:53 +0000
+Message-ID: <138693.c1271735620@nixpkgs.nixlore.dev>
+In-Reply-To: <138693@nixpkgs.nixlore.dev>
+References: <138693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138693#issuecomment-1271735620
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+We no longer support nixos-21.05, but this has been fixed in the currently supported NixOS versions:
+- nixos-22.05: pure-ftpd-1.0.50
+- nixos-unstable: pure-ftpd-1.0.51
