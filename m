@@ -1,25 +1,42 @@
-From: "gdamjan" <gdamjan@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add documentation for the pkgs.portableService tool
-Date: Sat, 08 Oct 2022 19:12:10 +0000
-Message-ID: <193081.c1272381148@nixpkgs.nixlore.dev>
-In-Reply-To: <193081@nixpkgs.nixlore.dev>
-References: <193081@nixpkgs.nixlore.dev>
+Subject: Re: nixos: "infinite recursion encountered" if config.checkMetaRecursively
+Date: Sat, 08 Oct 2022 19:17:29 +0000
+Message-ID: <193296.c1272381925@nixpkgs.nixlore.dev>
+In-Reply-To: <193296@nixpkgs.nixlore.dev>
+References: <193296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193081#issuecomment-1272381148
-X-GitHub-Login: gdamjan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193296#issuecomment-1272381925
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> A bit late, but something I'm missing in the documentation is how to enable portabled, since by default it's disable:
-> 
-> https://github.com/NixOS/nixpkgs/blob/889c3a8cbc91c0d10b34ab7825fa1f6d1d31668a/pkgs/os-specific/linux/systemd/default.nix#L95
-> 
-> I was confused by the fact that `portableclt` is mentioned, but it took me a bit to figure how to install it.
-> 
-> Anyways, thanks a lot @gdamjan for adding portable services to nixos
+> Due to the default values, both have almost never been tested together, and thus never worked. When enabling both, it produces some infinitive recursion error on some packages.
 
-my general idea is to use `pkgs.portableService` as a way to deploy nix built services on non-nixos linuxen, and I didn't want bother the documentation with how to get portablectl on all the rest of Linux distros (Debian/Ubuntu need systemd-container installed, Arch, Fedora should have it by default etc).
+For now, the quickest fix might be to make the two options mutually exclusive; it could disable `checkMeta` if recursive is on, or assert/throw if they're both on?
 
-nix built portable services don't make much sense on nix itself (except for testing maybe?) since you can just use nix natively to build your service.
+> My tolerance of undocumented options is limited. If we want to keep it in, it must be properly documented.
+
+I'd be happy to see it documented, regardless of whether it becomes enabled by default or not!
+
+> There is no good way to forbid such recursive trickeries in nixpkgs, therefore checkMeta and checkMetaRecursively are mutually incompatible.
+
+This sounds wrong, I don't see why this can't be fixed. There can't be a true recursive dependency here between the two derivations. A simple fix to this seems like it would just be to ignore `attrs.meta.available`, so it can't be set via `mkDerivation { meta.available = x; }` (it already can't be; if that's **really** what you wanted, you need to use `addPassthru` or something) - it doesn't even really need to be type-checked if it's only set by `mkDerivation`.
+
+> There are packages like libsysprof-capture which have the following line `meta = sysprof.meta // {`.
+
+You could even consider this to be poor form, and encourage the following instead:
+
+```nix
+mkDerivation {
+  meta = {
+    inherit (sysprof.meta) license platforms etc;
+  };
+```
+
+> However, it is possible to build a custom check that does the same recursive decent externally:
+
+While it can be done, it feels like a bit of a hack? Efficiency also seems a bit complicated compared to the free thunks you get from having `meta.available`
+
+also the concerns stated in #194058 seem relevant to mention here.
