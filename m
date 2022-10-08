@@ -1,32 +1,18 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: systemd confinement does not work well with UMask=0077 + non-root user
-Date: Sat, 08 Oct 2022 10:16:31 +0000
-Message-ID: <147599.c1272285935@nixpkgs.nixlore.dev>
+Date: Sat, 08 Oct 2022 10:19:50 +0000
+Message-ID: <147599.c1272286471@nixpkgs.nixlore.dev>
 In-Reply-To: <147599@nixpkgs.nixlore.dev>
 References: <147599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147599#issuecomment-1272285935
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147599#issuecomment-1272286471
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hit this error without using specifying a user nor a umask. I've got:
-```
-    confinement = {
-      enable = true;
-      packages = [ pkgs.git ];
-      mode = "chroot-only"; # (no effect).
-    };
-```
-and a `script` field only.
+> systemd[60366]: Failed to create directory at /var/empty/usr: Operation not permitted
 
-I see in the journalctl:
-```
-systemd[1]: Started <my service>
-systemd[60366]: Failed to create directory at /var/empty/usr: Operation not permitted
-```
-`nixos-version: 22.05.20220819.00e376e (Quokka)`.
-
-`/var/empty` appears to have no write permission bit. Which makes some sense if it is to remain empty...
+That error message is unrelated, it's always there iirc but systemd continues anyway.
+If your service doesn't run and you don't have more logs you'll need to log further, I generally just go full logs and `strace -f -p 1 -o /tmp/systemd-strace` then restart the service and look at that.
