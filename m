@@ -1,58 +1,39 @@
-From: "tartavull" <tartavull@users.noreply.github.com>
+From: "spencerpogo" <spencerpogo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pre-commit: PATH prepending shadows "system" hook binaries
-Date: Sat, 08 Oct 2022 15:29:07 +0000
-Message-ID: <185892.c1272342752@nixpkgs.nixlore.dev>
-In-Reply-To: <185892@nixpkgs.nixlore.dev>
-References: <185892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.lsqlite3complete: init at 0.9.5-1
+Date: Sat, 08 Oct 2022 18:15:09 +0000
+Message-ID: <185719.c1272371905@nixpkgs.nixlore.dev>
+In-Reply-To: <185719@nixpkgs.nixlore.dev>
+References: <185719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185892#issuecomment-1272342752
-X-GitHub-Login: tartavull
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185719#issuecomment-1272371905
+X-GitHub-Login: spencerpogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @iwanb 
-
-I was able to clone your repo and reproduced your problem.
-
-If you look at "pre-commit"
-`cat /nix/store/vbjb7f4782pyc64pqg9fx880hq0wj53g-python3.10-pre-commit-2.20.0/bin/pre-commit`
-you will see that it is including all the runtime dependencies, which are necessary for pre-commit to run. These needs to be preprended to guarantee that the pre-commit uses what the person who packaged pre-commit intended to.
-
-
+It doesn't seem to be a regression, checked https://github.com/nix-community/luarocks-nix/commit/a42c46075118680d425b85f7b3551c22efa41e8d
 ```
-#! /nix/store/2ispfz80kmwrsvwndxkxs56irn86h43p-bash-5.1-p16/bin/bash -e
-PATH=${PATH:+':'$PATH':'}
-PATH=${PATH/':''/nix/store/0q1cnb8m8454mj91hjjr42s0jznszy8z-python3.10-virtualenv-20.16.5/bin'':'/':'}
-PATH='/nix/store/0q1cnb8m8454mj91hjjr42s0jznszy8z-python3.10-virtualenv-20.16.5/bin'$PATH
-PATH=${PATH#':'}
-PATH=${PATH%':'}
-export PATH
-PATH=${PATH:+':'$PATH':'}
-PATH=${PATH/':''/nix/store/6scjy9g9gi1dklh6qyf1pzwpqp3s1j70-python3.10-nodeenv-1.7.0/bin'':'/':'}
-PATH='/nix/store/6scjy9g9gi1dklh6qyf1pzwpqp3s1j70-python3.10-nodeenv-1.7.0/bin'$PATH
-PATH=${PATH#':'}
-PATH=${PATH%':'}
-export PATH
-PATH=${PATH:+':'$PATH':'}
-PATH=${PATH/':''/nix/store/0102sd2mn3l1byc5p5a84f7f9xrizv95-python3.10-identify-2.5.5/bin'':'/':'}
-PATH='/nix/store/0102sd2mn3l1byc5p5a84f7f9xrizv95-python3.10-identify-2.5.5/bin'$PATH
-PATH=${PATH#':'}
-PATH=${PATH%':'}
-export PATH
-PATH=${PATH:+':'$PATH':'}
-PATH=${PATH/':''/nix/store/vbjb7f4782pyc64pqg9fx880hq0wj53g-python3.10-pre-commit-2.20.0/bin'':'/':'}
-PATH='/nix/store/vbjb7f4782pyc64pqg9fx880hq0wj53g-python3.10-pre-commit-2.20.0/bin'$PATH
-PATH=${PATH#':'}
-PATH=${PATH%':'}
-export PATH
-PATH=${PATH:+':'$PATH':'}
-PATH=${PATH/':''/nix/store/wyhbl43ycqn43d08v5fqj1j6ynf7nz73-python3-3.10.7/bin'':'/':'}
-PATH='/nix/store/wyhbl43ycqn43d08v5fqj1j6ynf7nz73-python3-3.10.7/bin'$PATH
-PATH=${PATH#':'}
-PATH=${PATH%':'}
-export PATH
-export PYTHONNOUSERSITE='true'
-exec -a "$0" "/nix/store/vbjb7f4782pyc64pqg9fx880hq0wj53g-python3.10-pre-commit-2.20.0/bin/.pre-commit-wrapped"  "$@"
+❯ git status
+HEAD detached at a42c460
+nothing to commit, working tree clean
+❯ nix develop . -c luarocks nix 'http://lua.sqlite.org/index.cgi/zip/lsqlite3_fsl09y.zip'
+Initialized empty Git repository in /run/user/1000/nix-shell.int8Ew/git-checkout-tmp-4KGRwATX/lsqlite3_fsl09y.zip/.git/
+fatal: http://lua.sqlite.org/index.cgi/zip/lsqlite3_fsl09y.zip/info/refs not valid: could not determine hash algorithm; is this a git repository?
+fatal: http://lua.sqlite.org/index.cgi/zip/lsqlite3_fsl09y.zip/info/refs not valid: could not determine hash algorithm; is this a git repository?
+fatal: http://lua.sqlite.org/index.cgi/zip/lsqlite3_fsl09y.zip/info/refs not valid: could not determine hash algorithm; is this a git repository?
+fatal: http://lua.sqlite.org/index.cgi/zip/lsqlite3_fsl09y.zip/info/refs not valid: could not determine hash algorithm; is this a git repository?
+Unable to checkout HEAD from http://lua.sqlite.org/index.cgi/zip/lsqlite3_fsl09y.zip.
+Call to nix-prefetch-git --fetch-submodules --quiet http://lua.sqlite.org/index.cgi/zip/lsqlite3_fsl09y.zip failed
+
+Error: LuaRocks 3.9.1 bug (please report at https://github.com/luarocks/luarocks/issues).
+Arch.: linux-x86_64
+src/luarocks/cmd/nix.lua:442: attempt to concatenate local 'storePath' (a nil value)
+stack traceback:
+        src/luarocks/cmd/nix.lua:442: in function <src/luarocks/cmd/nix.lua:377>
+        (tail call): ?
+        [C]: in function 'xpcall'
+        src/luarocks/cmd.lua:672: in function 'run_command'
+        /home/spencer/github/luarocks-nix/src/bin/luarocks:36: in main chunk
+        [C]: ?
 ```
