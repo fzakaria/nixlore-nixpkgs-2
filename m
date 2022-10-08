@@ -1,47 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cosign: 1.12.1 -> 1.13.0
-Date: Sat, 08 Oct 2022 07:22:17 +0000
-Message-ID: <195046.patch.fcb223e308b0@nixpkgs.nixlore.dev>
-In-Reply-To: <195046@nixpkgs.nixlore.dev>
-References: <195046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: 0.28.0 -> 0.29.0
+Date: Sat, 08 Oct 2022 07:23:29 +0000
+Message-ID: <194956.merged.1665213809@nixpkgs.nixlore.dev>
+In-Reply-To: <194956@nixpkgs.nixlore.dev>
+References: <194956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195046/commits/fcb223e308b0cce5bfadb24f2c922f8fde816668
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194956
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/cosign/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/security/cosign/default.nix b/pkgs/tools/security/cosign/default.nix
-index 6cb20d65471c..f64237b82540 100644
---- a/pkgs/tools/security/cosign/default.nix
-+++ b/pkgs/tools/security/cosign/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "cosign";
--  version = "1.12.1";
-+  version = "1.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "sigstore";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-IM0lCgPx3Hy8ZlTRmuLv0CGwLiVqjNTnwfiemahIJyM=";
-+    sha256 = "sha256-EZHT6Ut7fI9Sx7U664r4ZvzZCH1hu9acnGvUyn8XgSw=";
-   };
- 
-   buildInputs = lib.optional (stdenv.isLinux && pivKeySupport) (lib.getDev pcsclite)
-@@ -16,7 +16,7 @@ buildGoModule rec {
- 
-   nativeBuildInputs = [ pkg-config installShellFiles ];
- 
--  vendorSha256 = "sha256-B6KHT6RII6cUWBCC9w0yQTGwD4GEnU27UFet7J70C64=";
-+  vendorSha256 = "sha256-9XRORuHx4bZn9odMD+prg/dPBkUmVqBNQYjQGCQVqiw=";
- 
-   subPackages = [
-     "cmd/cosign"
+Merged into master as 088051bf65bae0d55692bd9c12163a7e3b698eda.
