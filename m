@@ -1,41 +1,81 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wxhexeditor: add darwin support
-Date: Sat, 08 Oct 2022 19:45:11 +0000
-Message-ID: <195125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wxhexeditor: add darwin support
+Date: Sat, 08 Oct 2022 19:45:12 +0000
+Message-ID: <195125.patch.4a4300eae496@nixpkgs.nixlore.dev>
+In-Reply-To: <195125@nixpkgs.nixlore.dev>
+References: <195125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195125/commits/4a4300eae49622868868999f773b72d3e4598d59
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-As the title says. Also added myself as a maintainer.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195125
-base-commit: dfe4cc1d918ca6526eb21e9f2ce9fde50af68ff6
+ pkgs/applications/editors/wxhexeditor/default.nix | 13 +++++++++----
+ pkgs/top-level/all-packages.nix                   |  4 +++-
+ 2 files changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/editors/wxhexeditor/default.nix b/pkgs/applications/editors/wxhexeditor/default.nix
+index f310fb85a26c..efcbe32f78d7 100644
+--- a/pkgs/applications/editors/wxhexeditor/default.nix
++++ b/pkgs/applications/editors/wxhexeditor/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, wxGTK, autoconf, automake, libtool, python2, gettext }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, wxGTK, autoconf, automake, libtool, python2, gettext, openmp, Cocoa }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "wxHexEditor";
+@@ -12,13 +12,17 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ autoconf automake ];
+-  buildInputs = [ wxGTK libtool python2 gettext ];
++  buildInputs = [ wxGTK libtool python2 gettext ]
++    ++ lib.optionals stdenv.cc.isClang [ openmp ]
++    ++ lib.optionals stdenv.isDarwin [ Cocoa ];
+ 
+   preConfigure = "patchShebangs .";
+ 
+   prePatch = ''
+     substituteInPlace Makefile --replace "/usr" "$out"
+     substituteInPlace Makefile --replace "mhash; ./configure" "mhash; ./configure --prefix=$out"
++  '' + lib.optionalString stdenv.cc.isClang ''
++    substituteInPlace Makefile --replace "-lgomp" "-lomp"
+   '';
+ 
+   patches = [
+@@ -30,7 +34,7 @@ stdenv.mkDerivation rec {
+     ./missing-semicolon.patch
+   ];
+ 
+-  makeFlags = [ "OPTFLAGS=-fopenmp" ];
++  makeFlags = lib.optionals stdenv.cc.isGNU [ "OPTFLAGS=-fopenmp" ];
+ 
+   meta = {
+     description = "Hex Editor / Disk Editor for Huge Files or Devices";
+@@ -46,6 +50,7 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = "http://www.wxhexeditor.org/";
+     license = lib.licenses.gpl2;
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ wegank ];
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9cfdc1f70e02..1e2bb347978f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32423,7 +32423,9 @@ with pkgs;
+   wsjtx = qt5.callPackage ../applications/radio/wsjtx { };
+ 
+   wxhexeditor = callPackage ../applications/editors/wxhexeditor {
+-    wxGTK = wxGTK31;
++    inherit (darwin.apple_sdk.frameworks) Cocoa;
++    inherit (llvmPackages) openmp;
++    wxGTK = wxGTK32;
+   };
+ 
+   xa = callPackage ../development/compilers/xa/xa.nix { };
