@@ -1,43 +1,52 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/wordpress: Webserver Caddy default SSL support
-Date: Sat, 08 Oct 2022 13:22:47 +0000
-Message-ID: <195097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/wordpress: Webserver Caddy default SSL support
+Date: Sat, 08 Oct 2022 13:22:48 +0000
+Message-ID: <195097.patch.e553dbf4995c@nixpkgs.nixlore.dev>
+In-Reply-To: <195097@nixpkgs.nixlore.dev>
+References: <195097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195097/commits/e553dbf4995c7355e743278374b91c12f40e91f1
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Related
- - https://github.com/NixOS/nixpkgs/pull/327743
- - https://github.com/NixOS/nixpkgs/pull/300304
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195097
-base-commit: ea71ebd1c31ca3a08b0c57ea4dda64a15cd9f5ae
+ nixos/modules/services/web-apps/wordpress.nix | 2 +-
+ nixos/tests/wordpress.nix                     | 9 ++++++++-
+ 2 files changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/wordpress.nix b/nixos/modules/services/web-apps/wordpress.nix
+index d3dda27c3d69..5912aa8f92dd 100644
+--- a/nixos/modules/services/web-apps/wordpress.nix
++++ b/nixos/modules/services/web-apps/wordpress.nix
+@@ -486,7 +486,7 @@ in
+     services.caddy = {
+       enable = true;
+       virtualHosts = mapAttrs' (hostName: cfg: (
+-        nameValuePair "http://${hostName}" {
++        nameValuePair "${hostName}" {
+           extraConfig = ''
+             root    * /${pkg hostName cfg}/share/wordpress
+             file_server
+diff --git a/nixos/tests/wordpress.nix b/nixos/tests/wordpress.nix
+index 416a20aa7fe8..e251005d9574 100644
+--- a/nixos/tests/wordpress.nix
++++ b/nixos/tests/wordpress.nix
+@@ -54,7 +54,14 @@ import ./make-test-python.nix ({ pkgs, ... }:
+         };
+       };
+ 
+-      networking.firewall.allowedTCPPorts = [ 80 ];
++      services.caddy.virtualHosts."site1.local".extraConfig = ''
++        tls internal
++      '';
++      services.caddy.virtualHosts."site2.local".extraConfig = ''
++        tls internal
++      '';
++
++      networking.firewall.allowedTCPPorts = [ 80 443 ];
+       networking.hosts."127.0.0.1" = [ "site1.local" "site2.local" ];
+     };
+   };
