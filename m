@@ -1,82 +1,41 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] survex: 1.4.1 -> 1.4.3
-Date: Sat, 08 Oct 2022 01:09:53 +0000
-Message-ID: <195010.patch.804100e6e198@nixpkgs.nixlore.dev>
-In-Reply-To: <195010@nixpkgs.nixlore.dev>
-References: <195010@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wxsqlite3: 4.8.2 -> 4.9.0
+Date: Sat, 08 Oct 2022 01:15:12 +0000
+Message-ID: <195011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195010/commits/804100e6e198136b8f993e0148e23cbc42420ebb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195011
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/survex/default.nix | 27 ++++++++++++++---------
- 1 file changed, 17 insertions(+), 10 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/survex/default.nix b/pkgs/applications/misc/survex/default.nix
-index 17888cc8041f..0dd5afd3edb4 100644
---- a/pkgs/applications/misc/survex/default.nix
-+++ b/pkgs/applications/misc/survex/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchurl
-+, fetchpatch
- , Carbon
- , Cocoa
- , ffmpeg
-@@ -12,14 +13,26 @@
- , proj
- , python3
- , wrapGAppsHook
--, wxGTK30-gtk3
--, wxmac
-+, wxGTK32
- , xlibsWrapper
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "survex";
--  version = "1.4.1";
-+  version = "1.4.3";
-+
-+  src = fetchurl {
-+    url = "https://survex.com/software/${version}/${pname}-${version}.tar.gz";
-+    hash = "sha256-7NtGTe9xNRPEvG9fQ2fC6htQLEMHfqGmBM2ezhi6oNM=";
-+  };
-+
-+  patches = [
-+    # Fix cavern.tst to work with SOURCE_DATE_EPOCH set
-+    (fetchpatch {
-+      url = "https://github.com/ojwb/survex/commit/b1200a60be7bdea20ffebbd8bb15386041727fa6.patch";
-+      hash = "sha256-OtFjqpU+u8XGy+PAHg2iea++b681p/Kl8YslisBs4sA=";
-+    })
-+  ];
- 
-   nativeBuildInputs = [
-     perl
-@@ -34,20 +47,14 @@ stdenv.mkDerivation rec {
-     libGLU
-     mesa
-     proj
-+    wxGTK32
-   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     Carbon
-     Cocoa
--    wxmac
-   ] ++ lib.optionals stdenv.hostPlatform.isLinux [
--    wxGTK30-gtk3
-     xlibsWrapper
-   ];
- 
--  src = fetchurl {
--    url = "https://survex.com/software/${version}/${pname}-${version}.tar.gz";
--    hash = "sha256-69X1jGjBTQIQzkD1mTZTzE8L/GXnnf5SI52l7eIiLz4=";
--  };
--
-   postPatch = ''
-     patchShebangs .
-   '';
+Supersedes #190432.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195011
+base-commit: 1093861d3dc799f890fb1492ebaba21ac4f9d61f
