@@ -1,17 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "dixslyf" <dixslyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 1password-gui: add macOS builds and unify beta
-Date: Sat, 08 Oct 2022 13:59:05 +0000
-Message-ID: <195037.c1272326713@nixpkgs.nixlore.dev>
-In-Reply-To: <195037@nixpkgs.nixlore.dev>
-References: <195037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] material-design-icons: 6.6.96 -> 7.0.96
+Date: Sat, 08 Oct 2022 14:05:21 +0000
+Message-ID: <195031.c1272327991@nixpkgs.nixlore.dev>
+In-Reply-To: <195031@nixpkgs.nixlore.dev>
+References: <195031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195037#issuecomment-1272326713
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195031#issuecomment-1272327991
+X-GitHub-Login: dixslyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That seems subpar for Darwin users, especially as that workaround wouldn't be obviously surfaced. Are you planning on working on the macOS equivalent of the 1password module in a follow up PR?
-
-Thank you for simplifying the Linux derivation.
+Package was broken by #173430, along with many other font packages (see #193478). I've fixed the build for now by following #175381 as an example, but I'm not sure if its approach will be good for the long-term. Seems like a much bigger issue that needs to be addressed, what with the large number of font packages that are broken.
