@@ -1,27 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] apache-directory-server: init at 2.0.0.AM26
-Date: Sat, 08 Oct 2022 11:42:51 +0000
-Message-ID: <192649.rc990631553@nixpkgs.nixlore.dev>
-In-Reply-To: <192649.rc989994452@nixpkgs.nixlore.dev>
-References: <192649@nixpkgs.nixlore.dev> <192649.rc989994452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] espeak-ng: 1.50 -> 1.51
+Date: Sat, 08 Oct 2022 11:59:48 +0000
+Message-ID: <193050.r1135217601@nixpkgs.nixlore.dev>
+In-Reply-To: <193050@nixpkgs.nixlore.dev>
+References: <193050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192649#discussion_r990631553
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193050#pullrequestreview-1135217601
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/janusgraph/default.nix b/pkgs/servers/janusgraph/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    # Add the jars in $JANUSGRAPH_HOME/lib that start with "janusgraph"
-> +    CP="$CP":$(find -L $JANUSGRAPH_LIB -name 'janusgraph*.jar' | sort | tr '\n' ':')
-> +    # Add the remaining jars in $JANUSGRAPH_HOME/lib.
-> +    CP="$CP":$(find -L $JANUSGRAPH_LIB -name '*.jar' \
-> +                    \! -name 'janusgraph*' \
-> +                    \! -name 'slf4j-log4j12*.jar' | sort | tr '\n' ':')
-> +
-> +    makeWrapper ${adoptopenjdk-jre-openj9-bin-11}/bin/java $out/bin/janusgraph-server \
+Approved.
 
-thats good enough
+OK on linux-x86_64 :heavy_check_mark:
+
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
