@@ -1,17 +1,16 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "thyol" <thyol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/iwd: remove myself as maintainer
-Date: Sat, 08 Oct 2022 15:38:08 +0000
-Message-ID: <195101.r1135236674@nixpkgs.nixlore.dev>
-In-Reply-To: <195101@nixpkgs.nixlore.dev>
-References: <195101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird*: 102.3.1 -> 102.3.2
+Date: Sat, 08 Oct 2022 16:16:45 +0000
+Message-ID: <195056.c1272351284@nixpkgs.nixlore.dev>
+In-Reply-To: <195056@nixpkgs.nixlore.dev>
+References: <195056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195101#pullrequestreview-1135236674
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195056#issuecomment-1272351284
+X-GitHub-Login: thyol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: LunNova <LunNova@users.noreply.github.com>
+- [x] package build on x86
+- [x] executables tested on x86
