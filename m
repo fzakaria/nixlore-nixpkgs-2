@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] 389-ds-base: 2.0.7 -> 2.3.0
-Date: Sat, 08 Oct 2022 15:35:10 +0000
-Message-ID: <195096.rc990655435@nixpkgs.nixlore.dev>
+Date: Sat, 08 Oct 2022 15:36:07 +0000
+Message-ID: <195096.rc990655523@nixpkgs.nixlore.dev>
 In-Reply-To: <195096@nixpkgs.nixlore.dev>
 References: <195096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195096#discussion_r990655435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195096#discussion_r990655523
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,11 +17,11 @@ Content-Transfer-Encoding: 8bit
 > [...]
 > +  '';
 > +
-> +  preConfigure = ''
-> +    ./autogen.sh --prefix="$out"
-> +  '';
-> +
 > +  preBuild = ''
 > +    ln -s ${cargoDeps} /build/source/vendor
+> +  '';
+> +
+> +  configureFlags =
+> +    [
 
-Please use relative directories and never hardcode /build/
+We can drop the new line here to reduce indentation.
