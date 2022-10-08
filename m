@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sensu-go-backend: 6.8.1 -> 6.8.2
+Subject: [PATCH 1/1] sensu-go-cli: 6.8.1 -> 6.8.2
 Date: Sat, 08 Oct 2022 02:06:28 +0000
-Message-ID: <195019.patch.3b27f58473a2@nixpkgs.nixlore.dev>
-In-Reply-To: <195019@nixpkgs.nixlore.dev>
-References: <195019@nixpkgs.nixlore.dev>
+Message-ID: <195020.patch.55c08f7d963e@nixpkgs.nixlore.dev>
+In-Reply-To: <195020@nixpkgs.nixlore.dev>
+References: <195020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195019/commits/3b27f58473a2d091038a9f829cb539d74f928394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195020/commits/55c08f7d963e031311618299c241896513e89907
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
