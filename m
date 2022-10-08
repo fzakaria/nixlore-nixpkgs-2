@@ -1,42 +1,35 @@
-From: "miniBill" <miniBill@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vscode crashes on Aarch64/Apple Silicon
-Date: Sat, 08 Oct 2022 22:59:21 +0000
-Message-ID: <195153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oxker: init at v0.1.5
+Date: Sat, 08 Oct 2022 22:59:27 +0000
+Message-ID: <195111.rc990705820@nixpkgs.nixlore.dev>
+In-Reply-To: <195111.patch.61309fba90d7@nixpkgs.nixlore.dev>
+References: <195111@nixpkgs.nixlore.dev> <195111.patch.61309fba90d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195153
-X-GitHub-Login: miniBill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195111#discussion_r990705820
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Visual Studio Code crashes on startup
+> diff --git a/pkgs/applications/misc/oxker/default.nix b/pkgs/applications/misc/oxker/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    sha256 = "sha256-NcYJaAfQscuk1qic82SDtAWwX49ZEIiB2QK6p29owmw=";
+> +  };
+> +
+> +  cargoSha256 = "sha256-X5ldZntELBx1bFTsj1CRuUgVELyZlVfVnL981wn1s4E=";
+> +
+> +  cargoPatches = [
+> +    ./add-Cargo.lock.patch
+> +  ];
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. nix-shell -p vscode
-2. code
-3. `/nix/store/1vcp9adz3wmsgknfcigspn6ns2nlnax0-vscode-1.69.2/bin/.code-wrapped: line 63:  3056 Segmentation fault      ELECTRON_RUN_AS_NODE=1 "$ELECTRON" "$CLI" --ms-enable-electron-run-as-node "$@"`
+the crate version has a `Cargo.lock`, which we can use to omit the patch
+```suggestion
+  src = fetchCrate {
+    inherit pname version;
+    sha256 = "sha256-OhXU61F8XK5ts4GwDUkFv4+FGNFUmJJ9ooRS9/D0yvQ=";
+  };
 
-### Additional context
-I'm running this inside Asahi Linux. Not sure if the bug is related to aarch64 or to Apple Silicon in particular.
-
-### Notify maintainers
-@eadwu @Synthetica9 @maxeaubrey @bobby285271 
-
-### Metadata
-```console
-[minibill@samyazaz:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-linux"`
- - host os: `Linux 5.19.0-asahi-5-1-ARCH, Arch Linux ARM, noversion, rolling`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(root): `"nixpkgs-22.05"`
- - channels(minibill): `"home-manager-22.05.tar.gz"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+  cargoSha256 = "sha256-ldf0XYBhxLL2v0+yBX9Dqq8kYgJZ2f4Lor+rUA0/47E=";
 ```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/195153
