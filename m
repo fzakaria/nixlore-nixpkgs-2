@@ -1,27 +1,15 @@
-From: "brendanreis" <brendanreis@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exact-audio-copy: init at 1.6.0
-Date: Sat, 08 Oct 2022 03:17:35 +0000
-Message-ID: <194019.rc990580449@nixpkgs.nixlore.dev>
-In-Reply-To: <194019.rc989949084@nixpkgs.nixlore.dev>
-References: <194019@nixpkgs.nixlore.dev> <194019.rc989949084@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ppx=5Ftools:_6.5_=E2=86=92_6.6?=
+Date: Sat, 08 Oct 2022 05:59:55 +0000
+Message-ID: <193906.merged.1665208795@nixpkgs.nixlore.dev>
+In-Reply-To: <193906@nixpkgs.nixlore.dev>
+References: <193906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194019#discussion_r990580449
-X-GitHub-Login: brendanreis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193906
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/exact-audio-copy/default.nix b/pkgs/applications/audio/exact-audio-copy/default.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +    categories = [ "Audio" "AudioVideo" ];
-> +    icon = "${patched_eac}/eac.ico.128.png";
-> +  };
-> +in
-> +symlinkJoin {
-> +  inherit pname;
-> +  name = pname;
-> +  inherit version;
-
-Is there any tooling available for nix to more easily detect these kinds of mistakes that you're aware of? Or can you only be vigilant?
+Merged into master as a070b3c46b348e3c68e33ea233c18dd5582f3e29.
