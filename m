@@ -1,22 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "tartavull" <tartavull@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spatialite_gui: migrate to wxGTK32
-Date: Sat, 08 Oct 2022 14:11:09 +0000
-Message-ID: <195007.rc990646821@nixpkgs.nixlore.dev>
-In-Reply-To: <195007.rc990630204@nixpkgs.nixlore.dev>
-References: <195007@nixpkgs.nixlore.dev> <195007.rc990630204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pre-commit: use absolute path for binary in hook
+Date: Sat, 08 Oct 2022 15:12:24 +0000
+Message-ID: <194950.r1135234546@nixpkgs.nixlore.dev>
+In-Reply-To: <194950@nixpkgs.nixlore.dev>
+References: <194950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195007#discussion_r990646821
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194950#pullrequestreview-1135234546
+X-GitHub-Login: tartavull
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/gis/spatialite-gui/default.nix b/pkgs/applications/gis/spatialite-gui/default.nix
-> @@ -56,9 +55,9 @@ stdenv.mkDerivation rec {
->      proj
->      sqlite
->      virtualpg
-> +    wxGTK32
+Approved.
 
-Done. Thanks!
+Reviewed-by: tartavull <tartavull@users.noreply.github.com>
