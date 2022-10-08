@@ -1,17 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg-full: don't disable rav1e
-Date: Sat, 08 Oct 2022 21:13:19 +0000
-Message-ID: <194547.c1272398425@nixpkgs.nixlore.dev>
-In-Reply-To: <194547@nixpkgs.nixlore.dev>
-References: <194547@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_=F0=9F=A6=9D_NixOS_22.11_-_Feature_Freeze_&_Release_Blocker?= =?utf-8?q?s?=
+Date: Sat, 08 Oct 2022 22:24:48 +0000
+Message-ID: <194208.c1272406697@nixpkgs.nixlore.dev>
+In-Reply-To: <194208@nixpkgs.nixlore.dev>
+References: <194208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194547#issuecomment-1272398425
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194208#issuecomment-1272406697
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64. Package builds, nixos aarch64. `pkgsCross.aarch64-multiplatform.ravle` builds, so it shouldn't cause any problems for cross builds.
+For GNOME, we want to merge the 43 upgrade https://github.com/NixOS/nixpkgs/pull/182618, which is ready on the GNOME side but may bring a lot of breakage to other package sets (as can be seen on Pantheon).
 
-Though note comments of the commit which disabled it: https://github.com/NixOS/nixpkgs/commit/6cdbde2f0d0cc6b22b1fff9e6d3f3c63aecab171
+But we will also want to get in fixes from 43.1, which is [due on Oct 22](https://wiki.gnome.org/FortyThree).
