@@ -1,19 +1,19 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duckstation: 0.pre+date=2022-01-18 -> unstable-2022-08-22
-Date: Fri, 07 Oct 2022 09:37:11 +0000
-Message-ID: <188024.c1271358320@nixpkgs.nixlore.dev>
-In-Reply-To: <188024@nixpkgs.nixlore.dev>
-References: <188024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libbpf: 0.8.1 -> 1.0.0
+Date: Sat, 08 Oct 2022 12:45:28 +0000
+Message-ID: <187978.c1272311226@nixpkgs.nixlore.dev>
+In-Reply-To: <187978@nixpkgs.nixlore.dev>
+References: <187978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188024#issuecomment-1271358320
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187978#issuecomment-1272311226
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I left it as draft because I didn't want it to be merged.
+Update for the dependencies above: https://github.com/NixOS/nixpkgs/pull/187978#issuecomment-1227122103
+- suricatta got merged in another PR a couple of weeks ago, but only in their master branch so that'll require a backport to their 6.x branch if we want an update; I don't think there's any hurry though so won't bother asking
+- systemd merged my PR and it's in v252-rc1; they plan on backporting it to stable after it's had some testing on master (probably after release?) so we'll get it sooner or later as well now
 
-> This version is labelled as a "Preview Build", so maybe it'd be better to wait for the next stable build instead, or alternatively use the current one (Jul 08).
-
-I'll make a PR to revert it to the current stable.
+I don't think there's any hurry for these; but I'd like to get pahole in ( https://github.com/NixOS/nixpkgs/pull/194551 ) as it's had some nice performance improvement through parallelism of the BTF encoder if one of you could take a look :)
