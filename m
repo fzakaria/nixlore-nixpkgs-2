@@ -1,49 +1,55 @@
-From: "Pierce Bartine" <piercebartine@gmail.com>
+From: "pikajude" <pikajude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tree-sitter-grammars: Add jsonnet
-Date: Sat, 08 Oct 2022 18:44:37 +0000
-Message-ID: <195116.patch.932a99b4b286@nixpkgs.nixlore.dev>
-In-Reply-To: <195116@nixpkgs.nixlore.dev>
-References: <195116@nixpkgs.nixlore.dev>
+Subject: When using pkgs.fetchgit with an SSH URL: "error: cannot run ssh: No such file or directory"
+Date: Sat, 08 Oct 2022 18:57:42 +0000
+Message-ID: <195117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195116/commits/932a99b4b28688c008bee2e48d82b618879b03ef
-X-GitHub-Login: pbar1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195117
+X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/parsing/tree-sitter/grammars/default.nix    |  1 +
- .../tree-sitter/grammars/tree-sitter-jsonnet.json     | 11 +++++++++++
- 2 files changed, 12 insertions(+)
- create mode 100644 pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-jsonnet.json
+### Describe the bug
+See title.
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
-index 9786412e9192..5b3862082d8f 100644
---- a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
-@@ -46,6 +46,7 @@
-   tree-sitter-jsdoc = lib.importJSON ./tree-sitter-jsdoc.json;
-   tree-sitter-json = lib.importJSON ./tree-sitter-json.json;
-   tree-sitter-json5 = lib.importJSON ./tree-sitter-json5.json;
-+  tree-sitter-jsonnet = lib.importJSON ./tree-sitter-jsonnet.json;
-   tree-sitter-julia = lib.importJSON ./tree-sitter-julia.json;
-   tree-sitter-kotlin = lib.importJSON ./tree-sitter-kotlin.json;
-   tree-sitter-latex = lib.importJSON ./tree-sitter-latex.json;
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-jsonnet.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-jsonnet.json
-new file mode 100644
-index 000000000000..11ef27c05e92
---- /dev/null
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-jsonnet.json
-@@ -0,0 +1,11 @@
-+{
-+  "url": "https://github.com/sourcegraph/tree-sitter-jsonnet",
-+  "rev": "0475a5017ad7dc84845d1d33187f2321abcb261d",
-+  "date": "2022-05-27T01:23:53-04:00",
-+  "path": "/nix/store/n4yijz5b0bky4zd8kvh632a5zlxc3rfv-tree-sitter-jsonnet",
-+  "sha256": "1dh8wqi8mnsapzicrdjg6cj6skj9f2ia4ijg08pl45bcxc1lidzc",
-+  "fetchLFS": false,
-+  "fetchSubmodules": false,
-+  "deepClone": false,
-+  "leaveDotGit": false
-+}
+### Steps To Reproduce
+```
+$ nix-build -E 'with import <nixpkgs> {}; pkgs.fetchgit { url = "git@github.com:nixos/nix.git"; }'       
+these derivations will be built:
+  /nix/store/z5bp1jslnim2a54hhixw5fdy86wkc745-nix.drv
+building '/nix/store/z5bp1jslnim2a54hhixw5fdy86wkc745-nix.drv'...
+exporting git@github.com:nixos/nix.git (rev HEAD) into /nix/store/4i4cgg10d8g6nfvm56j7av37g8363k4b-nix
+Initialized empty Git repository in /nix/store/4i4cgg10d8g6nfvm56j7av37g8363k4b-nix/.git/
+error: cannot run ssh: No such file or directory
+fatal: unable to fork
+error: cannot run ssh: No such file or directory
+fatal: unable to fork
+error: cannot run ssh: No such file or directory
+fatal: unable to fork
+error: cannot run ssh: No such file or directory
+fatal: unable to fork
+Unable to checkout HEAD from git@github.com:nixos/nix.git.
+builder for '/nix/store/z5bp1jslnim2a54hhixw5fdy86wkc745-nix.drv' failed with exit code 1
+error: build of '/nix/store/z5bp1jslnim2a54hhixw5fdy86wkc745-nix.drv' failed
+```
+### Expected behavior
+Nix should be able to fetch the repo.
+
+### Additional context
+I'm using an SSH url because the repo I'm trying to fetch is private, but this error appears to be reproducible with any SSH url pointing anywhere.
+
+### Metadata
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.0-47-generic, Ubuntu, 22.04.1 LTS (Jammy Jellyfish), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.15`
+ - channels(root): `"nixpkgs-22.11pre415372.7b06206fa24"`
+ - channels(jude): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/195117
