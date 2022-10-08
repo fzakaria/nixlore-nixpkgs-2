@@ -1,41 +1,86 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treesheets: add darwin support
-Date: Sat, 08 Oct 2022 18:25:34 +0000
-Message-ID: <195114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treesheets: add darwin support
+Date: Sat, 08 Oct 2022 18:25:35 +0000
+Message-ID: <195114.patch.3d675948c56b@nixpkgs.nixlore.dev>
+In-Reply-To: <195114@nixpkgs.nixlore.dev>
+References: <195114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195114/commits/3d675948c56b4557885be70ec3d00e4200809759
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Also migrated to wxGTK32.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195114
-base-commit: bf887f0df831550ad9f0f8e916b02432bd3776bd
+ pkgs/applications/office/treesheets/default.nix | 17 +++++++++++++++--
+ pkgs/top-level/all-packages.nix                 |  3 ++-
+ 2 files changed, 17 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/office/treesheets/default.nix b/pkgs/applications/office/treesheets/default.nix
+index e39d7b5954c2..7b1fd1ae73a8 100644
+--- a/pkgs/applications/office/treesheets/default.nix
++++ b/pkgs/applications/office/treesheets/default.nix
+@@ -1,10 +1,12 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, wxGTK
+ , cmake
+ , ninja
+ , wrapGAppsHook
++, makeWrapper
++, wxGTK
++, Cocoa
+ , unstableGitUpdater
+ }:
+ 
+@@ -23,14 +25,25 @@ stdenv.mkDerivation rec {
+     cmake
+     ninja
+     wrapGAppsHook
++    makeWrapper
+   ];
+ 
+   buildInputs = [
+     wxGTK
++  ] ++ lib.optionals stdenv.isDarwin [
++    Cocoa
+   ];
+ 
+   NIX_CFLAGS_COMPILE = "-DPACKAGE_VERSION=\"${builtins.replaceStrings [ "unstable-" ] [ "" ] version}\"";
+ 
++  postInstall = lib.optionalString stdenv.isDarwin ''
++    shopt -s extglob
++    mkdir -p $out/{share/treesheets,bin}
++    mv $out/!(share) $out/share/treesheets
++    makeWrapper $out/{share/treesheets,bin}/treesheets \
++      --chdir $out/share/treesheets
++  '';
++
+   passthru = {
+     updateScript = unstableGitUpdater { };
+   };
+@@ -49,7 +62,7 @@ stdenv.mkDerivation rec {
+ 
+     homepage = "https://strlen.com/treesheets/";
+     maintainers = with maintainers; [ obadz avery ];
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     license = licenses.zlib;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9cfdc1f70e02..8caf01a6f2da 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31892,7 +31892,8 @@ with pkgs;
+   tree = callPackage ../tools/system/tree {};
+ 
+   treesheets = callPackage ../applications/office/treesheets {
+-    wxGTK = wxGTK31-gtk3;
++    wxGTK = wxGTK32;
++    inherit (darwin.apple_sdk.frameworks) Cocoa;
+   };
+ 
+   tremc = callPackage ../applications/networking/p2p/tremc { };
