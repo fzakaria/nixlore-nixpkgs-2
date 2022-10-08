@@ -1,19 +1,15 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] llvmPackages_15: init at `15.0.7`
-Date: Sat, 08 Oct 2022 03:54:58 +0000
-Message-ID: <194634.c1272217159@nixpkgs.nixlore.dev>
-In-Reply-To: <194634@nixpkgs.nixlore.dev>
-References: <194634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adguardhome: 0.107.14 -> 0.107.16
+Date: Sat, 08 Oct 2022 06:11:10 +0000
+Message-ID: <194935.merged.1665209470@nixpkgs.nixlore.dev>
+In-Reply-To: <194935@nixpkgs.nixlore.dev>
+References: <194935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194634#issuecomment-1272217159
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194935
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As of now, the `llvmPackages_15` set seems to build fully on `x86_64-linux`, `x86-64-darwin`, `aarch64-linux`, and `aarch64-darwin`.
-
-Getting `lit` to discover `psutil` so it doesn't skip tests is the last item on my TODO list for this PR but given that this isn't a regression, this probably isn't worth blocking merging this PR over.
-
-I'm marking this PR as ready to review and I'll take a look at `psutil` (and spin off the mechanical monorepo source changes) tomorrow.
+Merged into master as 383cd0d6d31ddd0795302d57776141acf54a962e.
