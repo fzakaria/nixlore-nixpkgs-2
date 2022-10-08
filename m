@@ -1,127 +1,88 @@
 From: "Vincent Haupert" <mail@vincent-haupert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/networkd: add new options
-Date: Sat, 08 Oct 2022 23:05:16 +0000
-Message-ID: <195154.patch.4f442dde0ec8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] release-notes: mention breaking changes w/r/t `systemd-networkd` 250
+Date: Sat, 08 Oct 2022 23:05:17 +0000
+Message-ID: <195154.patch.bfed63047d0e@nixpkgs.nixlore.dev>
 In-Reply-To: <195154@nixpkgs.nixlore.dev>
 References: <195154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195154/commits/4f442dde0ec8412d7eeb024dcb568620787901b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195154/commits/bfed63047d0ec304c61a3f44197494aad23cb6c2
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Systemd 250:
-
-> DHCPv4 client support in systemd-networkd learnt a new Label= option
-> for configuring the address label to apply to configure IPv4
-> addresses.
-
-> The [IPv6AcceptRA] section of .network files gained support for a new
-> UseMTU= setting that may be used to control whether to apply the
-> announced MTU settings to the local interface.
-
-> The [DHCPv4] section in .network file gained a new Use6RD= boolean
-> setting to control whether the DHCPv4 client request and process the
-> DHCP 6RD option.
-
-> The [DHCPv6] section in .network file gained a new setting
-> UseDelegatedPrefix= to control whether the delegated prefixes will be
-> propagated to the downstream interfaces.
-
-> The [IPv6AcceptRA] section of .network files now understands two new
-> settings UseGateway=/UseRoutePrefix= for explicitly configuring
-> whether to use the relevant fields from the IPv6 Router Advertisement
-> records.
-
-> The [RoutingPolicyRule] section of .network file gained a new
-> SuppressInterfaceGroup= setting.
-
-> The IgnoreCarrierLoss= setting in the [Network] section of .network
-> files now allows a duration to be specified, controlling how long to
-> wait before reacting to carrier loss.
-
-Systemd 246:
-
-> systemd-networkd's [DHCPv4] section gained a new setting UseGateway=
-> which may be used to turn off use of the gateway information provided
-> by the DHCP lease. A new FallbackLeaseLifetimeSec= setting may be
-> used to configure how to process leases that lack a lifetime option.
 ---
- nixos/modules/system/boot/networkd.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ .../from_md/release-notes/rl-2211.section.xml | 41 +++++++++++++++++++
+ .../manual/release-notes/rl-2211.section.md   |  6 +++
+ 2 files changed, 47 insertions(+)
 
-diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index 2ec238d9275f..a9b81dd116bb 100644
---- a/nixos/modules/system/boot/networkd.nix
-+++ b/nixos/modules/system/boot/networkd.nix
-@@ -573,7 +573,6 @@ let
-         (assertValueOneOf "ActiveSlave" boolValues)
-         (assertValueOneOf "PrimarySlave" boolValues)
-         (assertValueOneOf "ConfigureWithoutCarrier" boolValues)
--        (assertValueOneOf "IgnoreCarrierLoss" boolValues)
-         (assertValueOneOf "KeepConfiguration" (boolValues ++ ["static" "dhcp-on-stop" "dhcp"]))
-       ];
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+index 78bd6c6a22d8..aa79083d1065 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+@@ -578,6 +578,47 @@
+           instead.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <literal>systemd-networkd</literal> v250 deprecated, renamed,
++          and moved some sections and settings which leads to the
++          following breaking module changes:
++        </para>
++        <itemizedlist spacing="compact">
++          <listitem>
++            <para>
++              <literal>systemd.network.networks.&lt;name&gt;.dhcpV6PrefixDelegationConfig</literal>
++              is renamed to
++              <literal>systemd.network.networks.&lt;name&gt;.dhcpPrefixDelegationConfig</literal>.
++            </para>
++          </listitem>
++          <listitem>
++            <para>
++              <literal>systemd.network.networks.&lt;name&gt;.dhcpV6Config</literal>
++              no longer accepts the
++              <literal>ForceDHCPv6PDOtherInformation=</literal> setting.
++              Please use the <literal>WithoutRA=</literal> and
++              <literal>UseDelegatedPrefix=</literal> settings in your
++              <literal>systemd.network.networks.&lt;name&gt;.dhcpV6Config</literal>
++              and the <literal>DHCPv6Client=</literal> setting in your
++              <literal>systemd.network.networks.&lt;name&gt;.ipv6AcceptRAConfig</literal>
++              to control when the DHCPv6 client is started and how the
++              delegated prefixes are handled by the DHCPv6 client.
++            </para>
++          </listitem>
++          <listitem>
++            <para>
++              <literal>systemd.network.networks.&lt;name&gt;.networkConfig</literal>
++              no longer accepts the <literal>IPv6Token=</literal>
++              setting. Use the <literal>Token=</literal> setting in your
++              <literal>systemd.network.networks.&lt;name&gt;.ipv6AcceptRAConfig</literal>
++              instead. The
++              <literal>systemd.network.networks.&lt;name&gt;.ipv6Prefixes.*.ipv6PrefixConfig</literal>
++              now also accepts the <literal>Token=</literal> setting.
++            </para>
++          </listitem>
++        </itemizedlist>
++      </listitem>
+       <listitem>
+         <para>
+           The <literal>meta.mainProgram</literal> attribute of packages
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+index 37b0db8a8ce1..3c2560df713f 100644
+--- a/nixos/doc/manual/release-notes/rl-2211.section.md
++++ b/nixos/doc/manual/release-notes/rl-2211.section.md
+@@ -194,6 +194,12 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
  
-@@ -618,6 +617,7 @@ let
-           "User"
-           "SuppressPrefixLength"
-           "Type"
-+          "SuppressInterfaceGroup"
-         ])
-         (assertInt "TypeOfService")
-         (assertRange "TypeOfService" 0 255)
-@@ -631,6 +631,7 @@ let
-         (assertInt "SuppressPrefixLength")
-         (assertRange "SuppressPrefixLength" 0 128)
-         (assertValueOneOf "Type" ["blackhole" "unreachable" "prohibit"])
-+        (assertRange "SuppressInterfaceGroup" 0 2147483647)
-       ];
+ - The `aws` package has been removed due to being abandoned by the upstream. It is recommended to use `awscli` or `awscli2` instead.
  
-       sectionRoute = checkUnitConfig "Route" [
-@@ -710,6 +711,9 @@ let
-           "BlackList"
-           "RequestOptions"
-           "SendOption"
-+          "FallbackLeaseLifetimeSec"
-+          "Label"
-+          "Use6RD"
-         ])
-         (assertValueOneOf "UseDNS" boolValues)
-         (assertValueOneOf "RoutesToDNS" boolValues)
-@@ -732,6 +736,8 @@ let
-         (assertPort "ListenPort")
-         (assertValueOneOf "SendRelease" boolValues)
-         (assertValueOneOf "SendDecline" boolValues)
-+        (assertValueOneOf "FallbackLeaseLifetimeSec" ["forever" "infinity"])
-+        (assertValueOneOf "Use6RD" boolValues)
-       ];
++- `systemd-networkd` v250 deprecated, renamed, and moved some sections and settings which leads to the following breaking module changes:
++
++   * `systemd.network.networks.<name>.dhcpV6PrefixDelegationConfig` is renamed to `systemd.network.networks.<name>.dhcpPrefixDelegationConfig`.
++   * `systemd.network.networks.<name>.dhcpV6Config` no longer accepts the `ForceDHCPv6PDOtherInformation=` setting. Please use the `WithoutRA=` and `UseDelegatedPrefix=` settings in your `systemd.network.networks.<name>.dhcpV6Config` and the `DHCPv6Client=` setting in your `systemd.network.networks.<name>.ipv6AcceptRAConfig` to control when the DHCPv6 client is started and how the delegated prefixes are handled by the DHCPv6 client.
++   * `systemd.network.networks.<name>.networkConfig` no longer accepts the `IPv6Token=` setting. Use the `Token=` setting in your `systemd.network.networks.<name>.ipv6AcceptRAConfig` instead. The `systemd.network.networks.<name>.ipv6Prefixes.*.ipv6PrefixConfig` now also accepts the `Token=` setting.
++
+ - The `meta.mainProgram` attribute of packages in `wineWowPackages` now defaults to `"wine64"`.
  
-       sectionDHCPv6 = checkUnitConfig "DHCPv6" [
-@@ -752,6 +758,7 @@ let
-           "DUIDType"
-           "DUIDRawData"
-           "IAID"
-+          "UseDelegatedPrefix"
-         ])
-         (assertValueOneOf "UseAddress" boolValues)
-         (assertValueOneOf "UseDNS" boolValues)
-@@ -761,6 +768,7 @@ let
-         (assertValueOneOf "WithoutRA" ["no" "solicit" "information-request"])
-         (assertRange "SendOption" 1 65536)
-         (assertInt "IAID")
-+        (assertValueOneOf "UseDelegatedPrefix" boolValues)
-       ];
- 
-       sectionDHCPPrefixDelegation = checkUnitConfig "DHCPPrefixDelegation" [
-@@ -805,6 +813,9 @@ let
-         (assertValueOneOf "UseAutonomousPrefix" boolValues)
-         (assertValueOneOf "UseOnLinkPrefix" boolValues)
-         (assertValueOneOf "DHCPv6Client" (boolValues ++ ["always"]))
-+        (assertValueOneOf "UseMTU" boolValues)
-+        (assertValueOneOf "UseGateway" boolValues)
-+        (assertValueOneOf "UseRoutePrefix" boolValues)
-       ];
- 
-       sectionDHCPServer = checkUnitConfig "DHCPServer" [
+ - The `paperless` module now defaults `PAPERLESS_TIME_ZONE` to your configured system timezone.
