@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-branchless: 0.5.0 -> 0.5.1
-Date: Sat, 08 Oct 2022 07:20:02 +0000
-Message-ID: <194380.merged.1665213602@nixpkgs.nixlore.dev>
-In-Reply-To: <194380@nixpkgs.nixlore.dev>
-References: <194380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing: 1.21.0 -> 1.22.0
+Date: Sat, 08 Oct 2022 08:09:57 +0000
+Message-ID: <194406.r1135197029@nixpkgs.nixlore.dev>
+In-Reply-To: <194406@nixpkgs.nixlore.dev>
+References: <194406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194380
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194406#pullrequestreview-1135197029
+X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dfb27d69925bd8c865753e34be19eb12f3b476bb.
+Approved.
+
+Reviewed-by: jokogr <jokogr@users.noreply.github.com>
