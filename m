@@ -1,20 +1,19 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] akkoma: init at 3.5.0
-Date: Fri, 07 Oct 2022 23:22:58 +0000
-Message-ID: <192285.c1272156064@nixpkgs.nixlore.dev>
-In-Reply-To: <192285@nixpkgs.nixlore.dev>
-References: <192285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qFlipper: 1.1.3 -> 1.2.1
+Date: Sat, 08 Oct 2022 09:16:11 +0000
+Message-ID: <192353.r1135203388@nixpkgs.nixlore.dev>
+In-Reply-To: <192353@nixpkgs.nixlore.dev>
+References: <192353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#issuecomment-1272156064
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192353#pullrequestreview-1135203388
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made the following changes to the module:
+Approved.
 
-- Connection to PostgreSQL uses a Unix socket by default, enabling (password‐less) peer authentication.
-- The database is initialised on startup – this should work both for local databases (out of the box) and dedicated database servers (with explicit configuration). 
-- Some secrets are initialised automatically if the referenced files do not exist, enabling use of the module without explicitly configuring any secrets.
-- An nginx virtual host is configured.
+Yup, tested execution — works, Flöp connects and sends data.
+
+Reviewed-by: cab404 <cab404@users.noreply.github.com>
