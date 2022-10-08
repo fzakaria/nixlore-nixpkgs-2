@@ -1,35 +1,19 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oxker: init at v0.1.5
-Date: Sat, 08 Oct 2022 22:59:27 +0000
-Message-ID: <195111.rc990705820@nixpkgs.nixlore.dev>
-In-Reply-To: <195111.patch.61309fba90d7@nixpkgs.nixlore.dev>
-References: <195111@nixpkgs.nixlore.dev> <195111.patch.61309fba90d7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/keycloak: fix missing quotes for admin password
+Date: Sat, 08 Oct 2022 22:59:35 +0000
+Message-ID: <195142.r1135280159@nixpkgs.nixlore.dev>
+In-Reply-To: <195142@nixpkgs.nixlore.dev>
+References: <195142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195111#discussion_r990705820
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195142#pullrequestreview-1135280159
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/oxker/default.nix b/pkgs/applications/misc/oxker/default.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    sha256 = "sha256-NcYJaAfQscuk1qic82SDtAWwX49ZEIiB2QK6p29owmw=";
-> +  };
-> +
-> +  cargoSha256 = "sha256-X5ldZntELBx1bFTsj1CRuUgVELyZlVfVnL981wn1s4E=";
-> +
-> +  cargoPatches = [
-> +    ./add-Cargo.lock.patch
-> +  ];
+Approved.
 
-the crate version has a `Cargo.lock`, which we can use to omit the patch
-```suggestion
-  src = fetchCrate {
-    inherit pname version;
-    sha256 = "sha256-OhXU61F8XK5ts4GwDUkFv4+FGNFUmJJ9ooRS9/D0yvQ=";
-  };
+Thanks for the catch!
 
-  cargoSha256 = "sha256-ldf0XYBhxLL2v0+yBX9Dqq8kYgJZ2f4Lor+rUA0/47E=";
-```
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
