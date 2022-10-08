@@ -1,88 +1,43 @@
-From: "Vincent Haupert" <mail@vincent-haupert.de>
+From: "GovanifY" <GovanifY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] release-notes: mention breaking changes w/r/t `systemd-networkd` 250
-Date: Sat, 08 Oct 2022 23:05:17 +0000
-Message-ID: <195154.patch.bfed63047d0e@nixpkgs.nixlore.dev>
-In-Reply-To: <195154@nixpkgs.nixlore.dev>
-References: <195154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] p4c: correct native/buildInputs mistake
+Date: Sat, 08 Oct 2022 23:08:01 +0000
+Message-ID: <195155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195154/commits/bfed63047d0ec304c61a3f44197494aad23cb6c2
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195155
+X-GitHub-Login: GovanifY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../from_md/release-notes/rl-2211.section.xml | 41 +++++++++++++++++++
- .../manual/release-notes/rl-2211.section.md   |  6 +++
- 2 files changed, 47 insertions(+)
+###### Description of changes
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-index 78bd6c6a22d8..aa79083d1065 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-@@ -578,6 +578,47 @@
-           instead.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          <literal>systemd-networkd</literal> v250 deprecated, renamed,
-+          and moved some sections and settings which leads to the
-+          following breaking module changes:
-+        </para>
-+        <itemizedlist spacing="compact">
-+          <listitem>
-+            <para>
-+              <literal>systemd.network.networks.&lt;name&gt;.dhcpV6PrefixDelegationConfig</literal>
-+              is renamed to
-+              <literal>systemd.network.networks.&lt;name&gt;.dhcpPrefixDelegationConfig</literal>.
-+            </para>
-+          </listitem>
-+          <listitem>
-+            <para>
-+              <literal>systemd.network.networks.&lt;name&gt;.dhcpV6Config</literal>
-+              no longer accepts the
-+              <literal>ForceDHCPv6PDOtherInformation=</literal> setting.
-+              Please use the <literal>WithoutRA=</literal> and
-+              <literal>UseDelegatedPrefix=</literal> settings in your
-+              <literal>systemd.network.networks.&lt;name&gt;.dhcpV6Config</literal>
-+              and the <literal>DHCPv6Client=</literal> setting in your
-+              <literal>systemd.network.networks.&lt;name&gt;.ipv6AcceptRAConfig</literal>
-+              to control when the DHCPv6 client is started and how the
-+              delegated prefixes are handled by the DHCPv6 client.
-+            </para>
-+          </listitem>
-+          <listitem>
-+            <para>
-+              <literal>systemd.network.networks.&lt;name&gt;.networkConfig</literal>
-+              no longer accepts the <literal>IPv6Token=</literal>
-+              setting. Use the <literal>Token=</literal> setting in your
-+              <literal>systemd.network.networks.&lt;name&gt;.ipv6AcceptRAConfig</literal>
-+              instead. The
-+              <literal>systemd.network.networks.&lt;name&gt;.ipv6Prefixes.*.ipv6PrefixConfig</literal>
-+              now also accepts the <literal>Token=</literal> setting.
-+            </para>
-+          </listitem>
-+        </itemizedlist>
-+      </listitem>
-       <listitem>
-         <para>
-           The <literal>meta.mainProgram</literal> attribute of packages
-diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-index 37b0db8a8ce1..3c2560df713f 100644
---- a/nixos/doc/manual/release-notes/rl-2211.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2211.section.md
-@@ -194,6 +194,12 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
- 
- - The `aws` package has been removed due to being abandoned by the upstream. It is recommended to use `awscli` or `awscli2` instead.
- 
-+- `systemd-networkd` v250 deprecated, renamed, and moved some sections and settings which leads to the following breaking module changes:
-+
-+   * `systemd.network.networks.<name>.dhcpV6PrefixDelegationConfig` is renamed to `systemd.network.networks.<name>.dhcpPrefixDelegationConfig`.
-+   * `systemd.network.networks.<name>.dhcpV6Config` no longer accepts the `ForceDHCPv6PDOtherInformation=` setting. Please use the `WithoutRA=` and `UseDelegatedPrefix=` settings in your `systemd.network.networks.<name>.dhcpV6Config` and the `DHCPv6Client=` setting in your `systemd.network.networks.<name>.ipv6AcceptRAConfig` to control when the DHCPv6 client is started and how the delegated prefixes are handled by the DHCPv6 client.
-+   * `systemd.network.networks.<name>.networkConfig` no longer accepts the `IPv6Token=` setting. Use the `Token=` setting in your `systemd.network.networks.<name>.ipv6AcceptRAConfig` instead. The `systemd.network.networks.<name>.ipv6Prefixes.*.ipv6PrefixConfig` now also accepts the `Token=` setting.
-+
- - The `meta.mainProgram` attribute of packages in `wineWowPackages` now defaults to `"wine64"`.
- 
- - The `paperless` module now defaults `PAPERLESS_TIME_ZONE` to your configured system timezone.
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+This was causing a particularly annoying to find bug which made patchShebang not work on a binary.
+This slipped through the cracks as it was a `/usr/bin/env` wrapper, which is available by default on NixOS systems.
+Unfortunately, this is not the case in the sandbox, as I discovered today.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195155
+base-commit: a04a1332783aa0c39df3368cc0fb2447026b070b
