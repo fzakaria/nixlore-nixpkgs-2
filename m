@@ -1,15 +1,15 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yacreader: 9.9.1 -> 9.9.2
-Date: Sat, 08 Oct 2022 10:29:33 +0000
-Message-ID: <194161.merged.1665224973@nixpkgs.nixlore.dev>
-In-Reply-To: <194161@nixpkgs.nixlore.dev>
-References: <194161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tytools: 0.9.7 -> 0.9.8
+Date: Sat, 08 Oct 2022 10:31:41 +0000
+Message-ID: <194154.merged.1665225101@nixpkgs.nixlore.dev>
+In-Reply-To: <194154@nixpkgs.nixlore.dev>
+References: <194154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194154
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ffe9266e521f0b540cbb1b69a4d00ee8d6e87b3.
+Merged into master as 8d05bf52e08b3f9bd937df302d159fb5d6914199.
