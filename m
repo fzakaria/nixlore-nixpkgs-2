@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] nixosTests.spark: give `worker` node 2G of memory
-Date: Sat, 08 Oct 2022 22:00:04 +0000
-Message-ID: <195139.merged.1665266404@nixpkgs.nixlore.dev>
-In-Reply-To: <195139@nixpkgs.nixlore.dev>
-References: <195139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.types-tabulate: 0.8.11 -> 0.9.0.0
+Date: Sat, 08 Oct 2022 22:00:10 +0000
+Message-ID: <195137.merged.1665266410@nixpkgs.nixlore.dev>
+In-Reply-To: <195137@nixpkgs.nixlore.dev>
+References: <195137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195139
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195137
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 8e799ffd2cbd1f986a242cb52a2eb40c6d71a682.
+Merged into master as 9c9fa445e209f180355b61a76497609075b14590.
