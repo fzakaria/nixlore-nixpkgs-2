@@ -1,37 +1,59 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildNpmPackage: init
-Date: Sat, 08 Oct 2022 09:59:14 +0000
-Message-ID: <189539.rc990620823@nixpkgs.nixlore.dev>
-In-Reply-To: <189539.rc988727459@nixpkgs.nixlore.dev>
-References: <189539@nixpkgs.nixlore.dev> <189539.rc988727459@nixpkgs.nixlore.dev>
+Date: Sat, 08 Oct 2022 17:01:15 +0000
+Message-ID: <189539.rc990664423@nixpkgs.nixlore.dev>
+In-Reply-To: <189539.rc990435692@nixpkgs.nixlore.dev>
+References: <189539@nixpkgs.nixlore.dev> <189539.rc990435692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189539#discussion_r990620823
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189539#discussion_r990664423
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-> @@ -275,6 +275,51 @@ mkYarnPackage rec {
+> diff --git a/pkgs/build-support/node/build-npm-package/default.nix b/pkgs/build-support/node/build-npm-package/default.nix
+> @@ -0,0 +1,52 @@
 > [...]
+> +    inherit src srcs sourceRoot patches;
+> +    name = "${name}-npm-deps";
+> +    hash = npmDepsHash;
 > +  };
-> +}
-> +```
 > +
-> +#### Arguments {#javascript-buildNpmPackage-arguments}
-> +
-> +* `npmDepsHash`: The output hash of the dependencies for this project. Can be calculated in advance with `prefetch-npm-deps`.
-> +* `makeCacheWritable`: Whether to make the cache writable prior to installing dependencies. Don't set this unless npm tries to write to the cache directory, as it can slow down the build.
+> +  inherit (npmHooks.override { inherit nodejs; }) npmConfigHook npmBuildHook npmInstallHook;
+> +in
+> +stdenv.mkDerivation (args // {
 
-So okay, my reviews are often opinionated, but experience shows that less words are better, and less logic is also better, where "better" means "transferring ideas from one head to another such that they are likely to stick".
+Sure:
+```nix
+buildGoModule rec {
+  pname = "evcc";
+  version = "0.104.2";
 
-"Whether to" does describe an option, which is technically correct, but also introduces moving parts into the mental process reading the documentation. It invokes two ideas - something's true or not true.
+  src = fetchFromGitHub {
+    owner = "evcc-io";
+    repo = pname;
+    rev = version;
+    hash = "sha256-iTU0E8cWDUmTUxWMXW6zsbA0p+F9oyF3RLei73A6BrI=";
+  };
 
-That the parameter is a Boolean value is already encoded in the name "make X" - one can read that the value is an an assertion about the doc string. Make X = true/false -> (the docstring statement is true/false) [docstring statement].
+  vendorHash = "sha256-tkGKKtPUTGlUpq5V9QzqON9LotAlUeeV2EwmdZ++VNk=";
 
-I think this is different, as it is only one assertion instead of two possibilities, and therefore a bit more straightforward. And the goal should be, in my opinion, to minimize cognitive load for readers while conveying all the necessary information.
+  npmDeps = fetchNpmDeps {
+    inherit src;
+    hash = "sha256-qBzj+SfAf41Ew5jUBRrNWVIwTkMpl39UOJ20zjVGaDg=";
+  };
 
-That reads consistently with other parameter types when you give them values. E.g. someFlags = [ a b c ] -> flags passed to tool Y.
+  nativeBuildInputs = [ nodejs npmHooks.npmConfigHook ];
 
-But all in all I'm not religious about this. Feel free to be not convinced and ignore this one.
+  npmInstallFlags = [ "--legacy-peer-deps" ];
+
+  preBuild = ''
+    make ui
+  '';
+
+  doCheck = !stdenv.isDarwin; # tries to bind to local network, doesn't work in darwin sandbox
+}
+```
+
+How would the user know to `lib.escapeShellArgs` the value of `npmInstallFlags`, other than us documenting it?
