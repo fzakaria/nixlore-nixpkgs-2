@@ -1,21 +1,19 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bottles: 2022.5.28-trento-3 -> 2022.7.28-brescia-2
-Date: Thu, 06 Oct 2022 18:25:34 +0000
-Message-ID: <181819.c1270506523@nixpkgs.nixlore.dev>
-In-Reply-To: <181819@nixpkgs.nixlore.dev>
-References: <181819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Migrate from glibc's libcrypt to libxcrypt
+Date: Sat, 08 Oct 2022 22:33:13 +0000
+Message-ID: <181764.c1272407639@nixpkgs.nixlore.dev>
+In-Reply-To: <181764@nixpkgs.nixlore.dev>
+References: <181764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181819#issuecomment-1270506523
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181764#issuecomment-1272407639
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gave it an update on [my branch](https://github.com/SuperSamus/nixpkgs/tree/bottles).
-I didn't fix any of the issues above (so I'm not making a PR), aside from not overriding libadwaita anymore.
+The comparison with trunk-combined looks pretty good. Most failed jobs are unrelated to this effort and most were fixed since the latest evaluation.
 
-New things:
-- Removed Wine as a dependency: if someone wants to use Wine from the system, they can simply add it through `environment.systemPackages` and it works fine. No point having it here.
-- Included the workaround for Vulkan of https://github.com/NixOS/nixpkgs/issues/182539#issuecomment-1270484695
-- Added the mandatory `blueprint-compiler` dependency, and the optional `vkBasalt` dependency (to do the same workaround).
+https://hydra.nixos.org/eval/1783145?compare=trunk-combined&full=0
+
+I aim to rebase and merge into staging after 2022/10/09 16:00 UTC (in ~17.5 hours) unless anything comes up.
