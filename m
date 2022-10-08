@@ -1,50 +1,40 @@
-From: "Ruud van Asseldonk" <dev@veniogames.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginx-config-formatter: 2019-02-13 -> 1.2.2
-Date: Sat, 08 Oct 2022 17:13:35 +0000
-Message-ID: <195109.patch.7280f5b4994f@nixpkgs.nixlore.dev>
-In-Reply-To: <195109@nixpkgs.nixlore.dev>
-References: <195109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exploitdb: 2022-09-24 -> 2022-10-07
+Date: Sat, 08 Oct 2022 17:34:02 +0000
+Message-ID: <195110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195109/commits/7280f5b4994f73dc2a6686060e4310202a219714
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195110
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/nginx-config-formatter/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Description of changes
+UPdate to latest upstream release 2022-10-07
 
-diff --git a/pkgs/tools/misc/nginx-config-formatter/default.nix b/pkgs/tools/misc/nginx-config-formatter/default.nix
-index fb5412a5866b..9d5f9c445b49 100644
---- a/pkgs/tools/misc/nginx-config-formatter/default.nix
-+++ b/pkgs/tools/misc/nginx-config-formatter/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchFromGitHub, python3 }:
- 
--stdenv.mkDerivation {
--  version = "2019-02-13";
-+stdenv.mkDerivation rec {
-+  version = "1.2.2";
-   pname = "nginx-config-formatter";
- 
-   src = fetchFromGitHub {
--    owner = "1connect";
-+    owner = "slomkowski";
-     repo = "nginx-config-formatter";
--    rev = "4ea6bbc1bdeb1d28419548aeca90f323e64e0e05";
--    sha256 = "0h6pj9i0wim9pzkafi92l1nhlnl2a530vnm7qqi3n2ra8iwfyw4f";
-+    rev = "v${version}";
-+    sha256 = "sha256-EUoOfkoVsNpIAwDaQ4NH8MkRIJZI8qeuuHUDE6LuLiI=";
-   };
- 
-   buildInputs = [ python3 ];
-@@ -27,6 +27,6 @@ stdenv.mkDerivation {
-     description = "nginx config file formatter";
-     maintainers = with maintainers; [ Baughn ];
-     license = licenses.asl20;
--    homepage = "https://github.com/1connect/nginx-config-formatter";
-+    homepage = "https://github.com/slomkowski/nginx-config-formatter";
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195110
+base-commit: efda63c6103bced8beb6af7bb080228d6db78ee1
