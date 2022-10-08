@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goresym: 1.4 -> 1.5
-Date: Sat, 08 Oct 2022 19:07:31 +0000
-Message-ID: <194963.merged.1665256051@nixpkgs.nixlore.dev>
-In-Reply-To: <194963@nixpkgs.nixlore.dev>
-References: <194963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovide: fixup, remove skia from store
+Date: Sat, 08 Oct 2022 19:47:31 +0000
+Message-ID: <194982.c1272385958@nixpkgs.nixlore.dev>
+In-Reply-To: <194982@nixpkgs.nixlore.dev>
+References: <194982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194963
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194982#issuecomment-1272385958
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4ff3f4e318fe214b5b7bcda94030a85ab1604ed.
+I had a look how skia is built. Skia adds the paths to its sources, which prevents Nix to remove the dependency.
+Your solution works as expected. Putting skia source from nix store to the build directory removes the dependency to the store path.
+I developed a second way to solve this issue, please have a look at https://github.com/NixOS/nixpkgs/pull/195123
