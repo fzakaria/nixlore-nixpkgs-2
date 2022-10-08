@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] exact-audio-copy: init at 1.6.0
-Date: Sat, 08 Oct 2022 11:46:48 +0000
-Message-ID: <194019.rc990631922@nixpkgs.nixlore.dev>
-In-Reply-To: <194019.rc989949084@nixpkgs.nixlore.dev>
-References: <194019@nixpkgs.nixlore.dev> <194019.rc989949084@nixpkgs.nixlore.dev>
+Date: Sat, 08 Oct 2022 11:46:55 +0000
+Message-ID: <194019.merged.1665229615@nixpkgs.nixlore.dev>
+In-Reply-To: <194019@nixpkgs.nixlore.dev>
+References: <194019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194019#discussion_r990631922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194019
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/exact-audio-copy/default.nix b/pkgs/applications/audio/exact-audio-copy/default.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +    categories = [ "Audio" "AudioVideo" ];
-> +    icon = "${patched_eac}/eac.ico.128.png";
-> +  };
-> +in
-> +symlinkJoin {
-> +  inherit pname;
-> +  name = pname;
-> +  inherit version;
-
-You need to know that 🙃
+Merged into master as bdcdd675da8c819aaa081e569a8b20ccf3ee596c.
