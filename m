@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] audacity: 3.1.3 -> 3.2.1, add aarch64-darwin support
-Date: Fri, 07 Oct 2022 23:36:17 +0000
-Message-ID: <194937.rc990551358@nixpkgs.nixlore.dev>
-In-Reply-To: <194937.rc990217581@nixpkgs.nixlore.dev>
-References: <194937@nixpkgs.nixlore.dev> <194937.rc990217581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prl-tools: add patch against 6.0
+Date: Sat, 08 Oct 2022 00:17:28 +0000
+Message-ID: <194588.merged.1665188248@nixpkgs.nixlore.dev>
+In-Reply-To: <194588@nixpkgs.nixlore.dev>
+References: <194588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194937#discussion_r990551358
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194588
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
-> @@ -167,18 +166,20 @@ in stdenv.mkDerivation rec {
-> [...]
->      "-Daudacity_use_ffmpeg=loaded"
-> +    "-Daudacity_has_vst3=Off"
->  
->      # RPATH of binary /nix/store/.../bin/... contains a forbidden reference to /build/
->      "-DCMAKE_SKIP_BUILD_RPATH=ON"
->    ];
->  
-> +  LD_LIBRARY_PATH = "/build/source/build/utils/";
-
-Done.
+Merged into master as e6cf6a32d95c0982fa9e282119e703c4a74c9adf.
