@@ -1,15 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 108: uclibc-ng-1.0.38: 1 advisory [9.6]
-Date: Fri, 07 Oct 2022 15:43:45 +0000
-Message-ID: <147909.closed.1665157425@nixpkgs.nixlore.dev>
-In-Reply-To: <147909@nixpkgs.nixlore.dev>
-References: <147909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] nixos/syncoid: enable N:N dataset mappings
+Date: Sat, 08 Oct 2022 01:02:27 +0000
+Message-ID: <147559.c1272184285@nixpkgs.nixlore.dev>
+In-Reply-To: <147559@nixpkgs.nixlore.dev>
+References: <147559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147909
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/147559#issuecomment-1272184285
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+- [X] Add support for [LoadCredentialEncrypted=](https://www.freedesktop.org/software/systemd/man/systemd.exec.html#LoadCredential=ID:PATH).
