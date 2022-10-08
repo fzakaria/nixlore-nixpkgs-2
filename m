@@ -1,64 +1,42 @@
-From: "hmih" <hmih@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Racket 8.6 broken on aarch64-darwin
-Date: Sat, 08 Oct 2022 12:15:59 +0000
-Message-ID: <195086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fakeroot: 1.27 -> 1.29
+Date: Sat, 08 Oct 2022 12:16:31 +0000
+Message-ID: <195087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195086
-X-GitHub-Login: hmih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195087
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix-env -iA nixpkgs.racket-minimal`
+###### Description of changes
 
-### Build log
-```
-compiler/cm:   start-compile: /private/tmp/nix-build-racket-minimal-8.6.drv-0/racket-8.6/src/mac/codesign.rkt
-compiler/cm:   finish-compile: /private/tmp/nix-build-racket-minimal-8.6.drv-0/racket-8.6/src/mac/codesign.rkt
-cs/c/racketcs -O info'@'compiler/cm -l- setup --boot ../setup-go.rkt cs/c/compiled ignored cs/c/ignored.d ../cs/known.rkt ../cs/
-failed
- in build-one
- in loop
- in module->hash
-make: *** [Makefile:13: all] Error 1
-error: builder for '/nix/store/ilywy5nllnmjq0lz9xlbd1v7rzrg7axj-racket-minimal-8.6.drv' failed with exit code 2;
-       last 10 log lines:
-       > compiler/cm:   finish-compile: /private/tmp/nix-build-racket-minimal-8.6.drv-0/racket-8.6/src/cs/c/embed-boot.rkt
-       > cs/c/raw_racketcs -O info'@'compiler/cm -l- setup --boot ../setup-go.rkt cs/c/compiled ignored cs/c/ignored.d ../mac/codesign.rkt -s - --entitlements ../mac/entitlements.plist cs/c/racketcs
-       > compiler/cm:   start-compile: /private/tmp/nix-build-racket-minimal-8.6.drv-0/racket-8.6/src/mac/codesign.rkt
-       > compiler/cm:   finish-compile: /private/tmp/nix-build-racket-minimal-8.6.drv-0/racket-8.6/src/mac/codesign.rkt
-       > cs/c/racketcs -O info'@'compiler/cm -l- setup --boot ../setup-go.rkt cs/c/compiled ignored cs/c/ignored.d ../cs/known.rkt ../cs/
-       > failed
-       >  in build-one
-       >  in loop
-       >  in module->hash
-       > make: *** [Makefile:13: all] Error 1
-       For full logs, run 'nix log /nix/store/ilywy5nllnmjq0lz9xlbd1v7rzrg7axj-racket-minimal-8.6.drv'.
-```
+* fakeroot: 1.27 -> 1.29
+  * See https://salsa.debian.org/clint/fakeroot/-/blob/master/debian/changelog#L1
 
-### Notify maintainers
-@henrytill @vrthra
+###### Things done
 
-### Metadata
-```
-~ $ nix-shell -p nix-info --run "nix-info -m"
-these 2 paths will be fetched (0.01 MiB download, 0.14 MiB unpacked):
-  /nix/store/0gfg84zy171sgpwfbgwji3ybbjh38rh4-nix-info
-  /nix/store/yarklbql3fs5b3r38h3w25nax2s8rnd3-DarwinTools-1
-copying path '/nix/store/yarklbql3fs5b3r38h3w25nax2s8rnd3-DarwinTools-1' from 'https://cache.nixos.org'...
-copying path '/nix/store/0gfg84zy171sgpwfbgwji3ybbjh38rh4-nix-info' from 'https://cache.nixos.org'...
- - system: `"aarch64-darwin"`
- - host os: `Darwin 21.6.0, macOS 12.6`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.8.0`
- - channels(hmih): `""`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/195086
+GitHub: https://github.com/NixOS/nixpkgs/pull/195087
+base-commit: 043641f58a167759dfb9e21f1871b9ea5b21d7b8
