@@ -1,33 +1,27 @@
 From: "impl" <impl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] p4v: 2021.3.2186916 -> 2022.2.2336701, fix ELF patching, add macOS support
-Date: Sat, 08 Oct 2022 04:35:51 +0000
-Message-ID: <190073.rc990588070@nixpkgs.nixlore.dev>
-In-Reply-To: <190073.rc990560433@nixpkgs.nixlore.dev>
-References: <190073@nixpkgs.nixlore.dev> <190073.rc990560433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] p4: 2021.2.2201121 -> 2022.1.2305383, build from source and remove unfree binaries
+Date: Sat, 08 Oct 2022 04:48:22 +0000
+Message-ID: <190105.rc990589227@nixpkgs.nixlore.dev>
+In-Reply-To: <190105.rc990560183@nixpkgs.nixlore.dev>
+References: <190105@nixpkgs.nixlore.dev> <190105.rc990560183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190073#discussion_r990588070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190105#discussion_r990589227
 X-GitHub-Login: impl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/p4v/default.nix b/pkgs/applications/version-management/p4v/default.nix
-> @@ -1,84 +1,40 @@
+> diff --git a/pkgs/applications/version-management/p4/default.nix b/pkgs/applications/version-management/p4/default.nix
+> @@ -1,31 +1,108 @@
 > [...]
-> +in mkDerivation {
-> +  pname = "p4v";
-> +  version = "2022.2.2336701";
-> 
-> -  dontFixup = true;
-> +  src =
-> +    assert lib.assertMsg (builtins.hasAttr stdenv.hostPlatform.system srcs) "p4v is not available for ${stdenv.hostPlatform.system}";
-> +    srcs.${stdenv.hostPlatform.system};
+> +      { name = "contrib"; path = "${src}/contrib"; }
+> +    ];
+> +  libcxxUnified = symlinkJoin {
+> +    inherit (libcxx) name;
+> +    paths = [ libcxx libcxxabi ];
+> +  };
+> +
+> +  version = "2022.1.2305383";
 
-I use the `srcs` to produce the list of valid platforms in the `meta` block, but I could change it to:
-
-```nix
-src = srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-```
-
-If that makes more sense? Or I suppose I could hardcode the platforms to match the list in srcs if that's more desirable.
+It's used further down to determine the path of the `p4api` directory, so I can call `mkDerivation` without using `rec`. If using `rec` is OK with you I can of course just put it directly in there.
