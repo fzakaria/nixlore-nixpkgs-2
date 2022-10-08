@@ -1,15 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Uncoded-Jargon" <Uncoded-Jargon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 85: cereal-1.3.0: 2 advisories [9.8]
-Date: Fri, 07 Oct 2022 14:16:49 +0000
-Message-ID: <90735.c1271656806@nixpkgs.nixlore.dev>
-In-Reply-To: <90735@nixpkgs.nixlore.dev>
-References: <90735@nixpkgs.nixlore.dev>
+Subject: Re: Graphic Tablet VEIKK Linux Driver
+Date: Sat, 08 Oct 2022 10:27:48 +0000
+Message-ID: <90581.c1272287857@nixpkgs.nixlore.dev>
+In-Reply-To: <90581@nixpkgs.nixlore.dev>
+References: <90581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90735#issuecomment-1271656806
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90581#issuecomment-1272287857
+X-GitHub-Login: Uncoded-Jargon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.3.2 was released a while ago, we could update this.
+Hi there, does this method still work or should I just use the ones on the Nix repos? Sorry quite new on Nix and I am still learning how to use it, thanks!
