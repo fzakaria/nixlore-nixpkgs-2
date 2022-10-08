@@ -1,17 +1,21 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grim: patch for 32bit platforms
-Date: Sat, 08 Oct 2022 13:44:50 +0000
-Message-ID: <195080.c1272323974@nixpkgs.nixlore.dev>
-In-Reply-To: <195080@nixpkgs.nixlore.dev>
-References: <195080@nixpkgs.nixlore.dev>
+Subject: Re: systemd-oomd has failed start conditions on recent nixos-unstable
+Date: Sat, 08 Oct 2022 13:54:40 +0000
+Message-ID: <195085.c1272325902@nixpkgs.nixlore.dev>
+In-Reply-To: <195085@nixpkgs.nixlore.dev>
+References: <195085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195080#issuecomment-1272323974
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195085#issuecomment-1272325902
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think we should also pass `NIX_CFLAGS_COMPILE = "-Wno-error";` so that future gcc versions won't break the build here. Reason: -Werror is helpful for developers, useless for a 3rd party.
+I did a check, `whitby` does run with `cgroupsv1`:
 
-We can actually just use the intended meson flag for this. No clue why upstream defaults to true and doesn't tie this to meson's release/debug build dichotomy.
+`systemctl status` says "Tainted: unmerged-usr:cgroupsv1"
+
+`unmerged-usr` can be ignored, see https://github.com/NixOS/nixpkgs/pull/194331 for details.
+
+I also looked at your system closure, it should work with cgroupsv2, if rebooted. (last reboot 2 years 3 months ago).
