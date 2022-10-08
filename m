@@ -1,78 +1,94 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] python3.pkgs.pytest-plt: init at 1.1.0
-Date: Sat, 08 Oct 2022 21:52:07 +0000
-Message-ID: <195144.patch.f4b5549ca460@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] python3.pkgs.pyrp3: init at unstable-2022-05-09
+Date: Sat, 08 Oct 2022 21:52:08 +0000
+Message-ID: <195144.patch.6268b73b793b@nixpkgs.nixlore.dev>
 In-Reply-To: <195144@nixpkgs.nixlore.dev>
 References: <195144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195144/commits/f4b5549ca46082fa08e99d14916b3eaec408297d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195144/commits/6268b73b793b5c3ad80c2194a67872fa30aa3280
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-plt/default.nix     | 39 +++++++++++++++++++
+ .../python-modules/pyrp3/default.nix          | 55 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-plt/default.nix
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyrp3/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-plt/default.nix b/pkgs/development/python-modules/pytest-plt/default.nix
+diff --git a/pkgs/development/python-modules/pyrp3/default.nix b/pkgs/development/python-modules/pyrp3/default.nix
 new file mode 100644
-index 000000000000..11fd80e4f823
+index 000000000000..7c674686256a
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-plt/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/pyrp3/default.nix
+@@ -0,0 +1,55 @@
 +{ lib
++, fetchFromGitHub
++, fetchpatch
 +, buildPythonPackage
-+, fetchPypi
-+, pytest
-+, matplotlib
-+, pytestCheckHook
++, myhdl
++, rpyc
++, cached-property
++, numpy
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "pytest-plt";
-+  version = "1.1.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-IkTNlierFXIG9WSVUfVoirfQ6z7JOYlCaa5NhnBSuxc=";
++buildPythonPackage {
++  pname = "pyrp3";
++  version = "unstable-2022-05-09";
++  # There's no pypi source
++  src = fetchFromGitHub {
++    owner = "linien-org";
++    repo = "pyrp3";
++    rev = "f13da68d825ede3091a082edf99339c5ed736bd2";
++    hash = "sha256-hmPG7jBPUSVnsLZOS0pf2c5gibWx0al0rAso1OTAZ1E=";
 +  };
 +
-+  buildInputs = [
-+    pytest
++  patches = [
++    # https://github.com/linien-org/pyrp3/pull/2
++    (fetchpatch {
++      name = "fix-libmonitor.so-lookup.patch";
++      url = "https://github.com/doronbehar/pyrp3/commit/87e8df4be676ee52661757e11c0d2bdc3fefa82c.patch";
++      hash = "sha256-1lgfQvKa/5wakjDgfp/CY2Kne36vqK6wnFXGCDKFxzc=";
++    })
 +  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
++  # Install libmonitor.so
++  preInstall = ''
++    python setup.py lib_install --prefix=$out
++  '';
++  # No tests and these try to load libmonitor.so from /
++  doCheck = false;
++  pythonImportsCheck = [
++    "PyRedPitaya"
++    # Imported in ../linien-server/
++    "PyRedPitaya.board"
 +  ];
 +
 +  propagatedBuildInputs = [
-+    matplotlib
++    myhdl
++    rpyc
++    cached-property
++    numpy
 +  ];
 +
-+  doCheck = true;
-+
 +  meta = with lib; {
-+    description = "provides fixtures for quickly creating Matplotlib plots in your tests";
-+    homepage = "https://www.nengo.ai/pytest-plt/";
-+    changelog = "https://github.com/nengo/pytest-plt/blob/master/CHANGES.rst";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.doronbehar ];
++    description = "Python 3 port of PyRedPitaya library providing access to Red Pitaya registers";
++    homepage = "https://github.com/linien-org/pyrp3";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ doronbehar ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 08d3224be8d3..cb5fcc12c15b 100644
+index cb5fcc12c15b..813dbf55f4ff 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8821,6 +8821,8 @@ self: super: with self; {
+@@ -8384,6 +8384,8 @@ self: super: with self; {
  
-   pytest-param-files = callPackage ../development/python-modules/pytest-param-files { };
+   pyradios = callPackage ../development/python-modules/pyradios { };
  
-+  pytest-plt = callPackage ../development/python-modules/pytest-plt { };
++  pyrp3 = callPackage ../development/python-modules/pyrp3 { };
 +
-   pytest-pylint = callPackage ../development/python-modules/pytest-pylint { };
+   py-radix = callPackage ../development/python-modules/py-radix { };
  
-   pytest-qt = callPackage ../development/python-modules/pytest-qt { };
+   pyrainbird = callPackage ../development/python-modules/pyrainbird { };
