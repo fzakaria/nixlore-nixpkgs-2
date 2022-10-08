@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add documentation for the pkgs.portableService tool
-Date: Sat, 08 Oct 2022 10:16:35 +0000
-Message-ID: <193081.c1272285944@nixpkgs.nixlore.dev>
-In-Reply-To: <193081@nixpkgs.nixlore.dev>
-References: <193081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: Fix default component arches
+Date: Sat, 08 Oct 2022 10:16:50 +0000
+Message-ID: <193554.merged.1665224210@nixpkgs.nixlore.dev>
+In-Reply-To: <193554@nixpkgs.nixlore.dev>
+References: <193554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193081#issuecomment-1272285944
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193554
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, i forgot about that PR :-D so once staging gets merged back into master, the docs should work out of the box :+1:
+Merged into master as a822e3f20438e8edabb634fbed85c3afec44ce93.
