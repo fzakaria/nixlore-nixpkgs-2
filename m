@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flexget: 3.3.30 -> 3.3.31
-Date: Sat, 08 Oct 2022 09:22:28 +0000
-Message-ID: <195065.patch.b5e07bd34ead@nixpkgs.nixlore.dev>
-In-Reply-To: <195065@nixpkgs.nixlore.dev>
-References: <195065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flex-ndax: 0.2-20220427 -> 0.2-20221007.1
+Date: Sat, 08 Oct 2022 09:27:43 +0000
+Message-ID: <195064.c1272276550@nixpkgs.nixlore.dev>
+In-Reply-To: <195064@nixpkgs.nixlore.dev>
+References: <195064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195065/commits/b5e07bd34ead5453f1efae3f035f3ab97be732a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195064#issuecomment-1272276550
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/flexget/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Looks good to me.
 
-diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-index 79ed104def08..cc3ab2c01acc 100644
---- a/pkgs/applications/networking/flexget/default.nix
-+++ b/pkgs/applications/networking/flexget/default.nix
-@@ -5,14 +5,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "flexget";
--  version = "3.3.30";
-+  version = "3.3.31";
- 
-   # Fetch from GitHub in order to use `requirements.in`
-   src = fetchFromGitHub {
-     owner = "flexget";
-     repo = "flexget";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-LwMbqweRtH0l+89pRns6VbQgWOy3j34i76IwYdOUW0M=";
-+    hash = "sha256-JUeH62y2Y73N843ADvvK91PpHAwn1QApnz5Qusm64mI=";
-   };
- 
-   postPatch = ''
+Related: https://github.com/kc2g-flex-tools/nCAT/issues/12
