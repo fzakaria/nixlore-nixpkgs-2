@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pydata-sphinx-theme: 0.10.1 -> 0.11.0
-Date: Sat, 08 Oct 2022 14:18:29 +0000
-Message-ID: <195083.merged.1665238709@nixpkgs.nixlore.dev>
-In-Reply-To: <195083@nixpkgs.nixlore.dev>
-References: <195083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pysigma: 0.8.8 -> 0.8.9
+Date: Sat, 08 Oct 2022 14:18:38 +0000
+Message-ID: <195098.r1135229813@nixpkgs.nixlore.dev>
+In-Reply-To: <195098@nixpkgs.nixlore.dev>
+References: <195098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195083
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195098#pullrequestreview-1135229813
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c03504e2daf742f8937a81232ce99be8a35c982.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
