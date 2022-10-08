@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exact-audio-copy: init at 1.6.0
-Date: Sat, 08 Oct 2022 11:46:55 +0000
-Message-ID: <194019.merged.1665229615@nixpkgs.nixlore.dev>
-In-Reply-To: <194019@nixpkgs.nixlore.dev>
-References: <194019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] retroarch: 1.10.3 -> 1.11.0; libretro: unstable-2022-04-21 -> unstable-2022-10-01
+Date: Sat, 08 Oct 2022 11:53:10 +0000
+Message-ID: <193939.c1272301689@nixpkgs.nixlore.dev>
+In-Reply-To: <193939@nixpkgs.nixlore.dev>
+References: <193939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194019
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193939#issuecomment-1272301689
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdcdd675da8c819aaa081e569a8b20ccf3ee596c.
+FYI this PR apparently broke previously working build on aarch64-darwin: https://hydra.nixos.org/job/nixpkgs/nixpkgs-unstable-aarch64-darwin/retroarchBare.aarch64-darwin
