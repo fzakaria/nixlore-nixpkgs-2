@@ -1,44 +1,41 @@
-From: "gbtb" <goodbetterthebeast3@gmail.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocketchat-desktop: 3.8.9->3.8.11
-Date: Sat, 08 Oct 2022 10:57:25 +0000
-Message-ID: <195071.patch.d58e5abc33ef@nixpkgs.nixlore.dev>
-In-Reply-To: <195071@nixpkgs.nixlore.dev>
-References: <195071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mkvtoolnix-gui: set `meta.mainProgram`
+Date: Sat, 08 Oct 2022 11:05:06 +0000
+Message-ID: <195072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195071/commits/d58e5abc33efdc135af32dc6caaed95223634058
-X-GitHub-Login: gbtb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195072
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/rocketchat-desktop/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/rocketchat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/rocketchat-desktop/default.nix
-index 9dffd2f366b5..95bd9de69ee3 100644
---- a/pkgs/applications/networking/instant-messengers/rocketchat-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/rocketchat-desktop/default.nix
-@@ -4,11 +4,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "rocketchat-desktop";
--  version = "3.8.9";
-+  version = "3.8.11";
- 
-   src = fetchurl {
-     url = "https://github.com/RocketChat/Rocket.Chat.Electron/releases/download/${version}/rocketchat-${version}-linux-amd64.deb";
--    sha256 = "sha256-IapGlEUUl+iyW1rTCZugN2YOJUpNwd5NP2QPD3FHd0s=";
-+    sha256 = "sha256-gRMoLzCAXByLVtzYAZnhmbgbfsav6CkbP3ZE0NDdlMw=";
-   };
- 
-   nativeBuildInputs = [
-@@ -92,6 +92,6 @@ stdenv.mkDerivation rec {
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     license = licenses.mit;
-     maintainers = with maintainers; [ gbtb ];
--    platforms = platforms.x86_64;
-+    platforms = [ "x86_64-linux" ];
-   };
- }
+`mkvtoolnix` only provides one binary: `mkvtoolnix-gui`, however `mkvtoolnix-cli` provides 4 binaries (`mkvextract`, `mkvinfo`, `mkvmerge` and `mkvpropedit`), I didn't know which one should be the main program, so I left it as `mkvtoolnix`.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195072
+base-commit: f730dc599596553b5c83ca20a89929e4798f4c89
