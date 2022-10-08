@@ -1,12 +1,12 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] vimPlugins.live-command-nvim: init at 2022-10-06
-Date: Sat, 08 Oct 2022 22:08:42 +0000
-Message-ID: <195145.patch.232f8d1ea0ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] vimPlugins.dial-nvim: init at 2022-08-29
+Date: Sat, 08 Oct 2022 22:08:43 +0000
+Message-ID: <195145.patch.804fb8e11b22@nixpkgs.nixlore.dev>
 In-Reply-To: <195145@nixpkgs.nixlore.dev>
 References: <195145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195145/commits/232f8d1ea0ca8234822de3e18e47de91d626661b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195145/commits/804fb8e11b221e9a16fa82aa160b6be0f7db8604
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index e534d68ce49f..250f28226084 100644
+index 250f28226084..628656202621 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -4161,6 +4161,18 @@ final: prev:
-     meta.homepage = "https://github.com/ldelossa/litee.nvim/";
+@@ -2562,6 +2562,18 @@ final: prev:
+     meta.homepage = "https://github.com/nvim-lua/diagnostic-nvim/";
    };
  
-+  live-command-nvim = buildVimPluginFrom2Nix {
-+    pname = "live-command.nvim";
-+    version = "2022-10-06";
++  dial-nvim = buildVimPluginFrom2Nix {
++    pname = "dial.nvim";
++    version = "2022-08-29";
 +    src = fetchFromGitHub {
-+      owner = "smjonas";
-+      repo = "live-command.nvim";
-+      rev = "76abef7bcf40afd8db381c8d95a0f3143aa28e68";
-+      sha256 = "0swz1pvzl5fr57y7vzxzb9gqfmw5d3zh0751hgj7jqdy4hn00a6z";
++      owner = "monaqa";
++      repo = "dial.nvim";
++      rev = "d2d7a57fb030c82b8b0d6712d9c35dfb49d9aa3c";
++      sha256 = "1zm116xd7b79piaiia9fn56h7ivnmy0dip02q3n61fmn1sqijggr";
 +    };
-+    meta.homepage = "https://github.com/smjonas/live-command.nvim/";
++    meta.homepage = "https://github.com/monaqa/dial.nvim/";
 +  };
 +
-   lsp-colors-nvim = buildVimPluginFrom2Nix {
-     pname = "lsp-colors.nvim";
-     version = "2022-09-05";
+   diffview-nvim = buildVimPluginFrom2Nix {
+     pname = "diffview.nvim";
+     version = "2022-10-08";
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 746a46a0bd20..68d3bfe55f92 100644
+index 68d3bfe55f92..9202d62245ce 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -348,6 +348,7 @@ https://github.com/ldelossa/litee-calltree.nvim/,,
- https://github.com/ldelossa/litee-filetree.nvim/,,
- https://github.com/ldelossa/litee-symboltree.nvim/,,
- https://github.com/ldelossa/litee.nvim/,,
-+https://github.com/smjonas/live-command.nvim/,HEAD,
- https://github.com/folke/lsp-colors.nvim/,,
- https://github.com/lukas-reineke/lsp-format.nvim/,HEAD,
- https://github.com/lvimuser/lsp-inlayhints.nvim/,HEAD,
+@@ -214,6 +214,7 @@ https://github.com/rhysd/devdocs.vim/,,
+ https://github.com/vmchale/dhall-vim/,,
+ https://github.com/onsails/diaglist.nvim/,,
+ https://github.com/nvim-lua/diagnostic-nvim/,,
++https://github.com/monaqa/dial.nvim/,HEAD,
+ https://github.com/sindrets/diffview.nvim/,,
+ https://github.com/direnv/direnv.vim/,,
+ https://github.com/doki-theme/doki-theme-vim/,,
