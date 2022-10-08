@@ -1,24 +1,27 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] haskellPackages: update stackage and hackage
-Date: Sat, 08 Oct 2022 17:08:40 +0000
-Message-ID: <194600.c1272360234@nixpkgs.nixlore.dev>
-In-Reply-To: <194600@nixpkgs.nixlore.dev>
-References: <194600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] audacity: 3.1.3 -> 3.2.1, add aarch64-darwin support
+Date: Sat, 08 Oct 2022 17:10:00 +0000
+Message-ID: <194937.rc990665294@nixpkgs.nixlore.dev>
+In-Reply-To: <194937.rc990660277@nixpkgs.nixlore.dev>
+References: <194937@nixpkgs.nixlore.dev> <194937.rc990660277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194600#issuecomment-1272360234
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194937#discussion_r990665294
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lf- @9999years @ttuegel 
-It looks like cabal2nix is broken on aarch64 with ghc942 because `foundation` isn't building:
+> diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
+> @@ -167,22 +164,33 @@ in stdenv.mkDerivation rec {
+> [...]
+>  
+>      # RPATH of binary /nix/store/.../bin/... contains a forbidden reference to /build/
+>      "-DCMAKE_SKIP_BUILD_RPATH=ON"
+>    ];
+>  
+> +  # [ 57%] Generating LightThemeAsCeeCode.h...
+> +  # ../../utils/image-compiler: error while loading shared libraries:
+> +  # lib-theme.so: cannot open shared object file: No such file or directory
 
-https://hydra.nixos.org/build/193180160
-
-Any interest in either looking into this, or reporting upstream?
-
-_edit_: Oh whoops, just saw @sternenseemann's comment.
-
-@sternenseemann I guess I'll just go ahead and disable cabal2nix on ghc942 on aarch64-linux in `release-haskell.nix` for now.
+The `image-compiler` is only compiled and run [at build time](https://github.com/audacity/audacity/blob/master/libraries/image-compiler/CMakeLists.txt#L2-L4), it is not deployed as part of Audacity.
