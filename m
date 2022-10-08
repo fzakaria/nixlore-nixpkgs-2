@@ -1,53 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildPythonPackage: better error message if no setuptools is used.
-Date: Sat, 08 Oct 2022 08:19:29 +0000
-Message-ID: <195055.patch.12f9d8e7303a@nixpkgs.nixlore.dev>
-In-Reply-To: <195055@nixpkgs.nixlore.dev>
-References: <195055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-policy-agent: 0.44.0 -> 0.45.0
+Date: Sat, 08 Oct 2022 08:20:49 +0000
+Message-ID: <195001.merged.1665217249@nixpkgs.nixlore.dev>
+In-Reply-To: <195001@nixpkgs.nixlore.dev>
+References: <195001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195055/commits/12f9d8e7303af57ed2d462c17b772c36fd05d0ea
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195001
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before packages did not had to set `format = "other";` if had a custom
-installPhase and would not produce a dist folder.
-The current error message is hard to understand by new users:
-
-> Executing pythonOutputDistPhase
-> mv: cannot stat 'dist': No such file or directory
-
-This commit improves the error message.
----
- .../python/hooks/python-output-dist-hook.sh      | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/interpreters/python/hooks/python-output-dist-hook.sh b/pkgs/development/interpreters/python/hooks/python-output-dist-hook.sh
-index e73e45cd597a..83b79d01fa40 100644
---- a/pkgs/development/interpreters/python/hooks/python-output-dist-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/python-output-dist-hook.sh
-@@ -3,7 +3,21 @@ echo "Sourcing python-catch-conflicts-hook.sh"
- 
- pythonOutputDistPhase() {
-     echo "Executing pythonOutputDistPhase"
--    mv "dist" "$dist"
-+    if [[ -d dist ]]; then
-+        mv "dist" "$dist"
-+    else
-+        cat >&2 <<EOF
-+The build contains no ./dist directory.
-+If this project is not setuptools-based, pass
-+
-+  format = "other";
-+
-+to buildPythonApplication/buildPythonPackage or another appropriate value as described here:
-+
-+  https://nixos.org/manual/nixpkgs/stable/#buildpythonpackage-function
-+EOF
-+        false
-+    fi
-     echo "Finished executing pythonOutputDistPhase"
- }
- 
+Merged into master as 9421db951d304d523be8576f2a20d6cadd4c49b2.
