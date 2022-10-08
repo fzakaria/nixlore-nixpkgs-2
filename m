@@ -1,19 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcem: migrate to wxGTK32
-Date: Sat, 08 Oct 2022 21:42:25 +0000
-Message-ID: <195136.r1135268506@nixpkgs.nixlore.dev>
-In-Reply-To: <195136@nixpkgs.nixlore.dev>
-References: <195136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] nixosTests.spark: give `worker` node 2G of memory
+Date: Sat, 08 Oct 2022 21:43:08 +0000
+Message-ID: <195139.c1272401969@nixpkgs.nixlore.dev>
+In-Reply-To: <195139@nixpkgs.nixlore.dev>
+References: <195139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195136#pullrequestreview-1135268506
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195139#issuecomment-1272401969
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, waiting ofborg
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+@ofborg test spark
