@@ -1,15 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "brendanreis" <brendanreis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 5.61.0 -> 5.61.1
-Date: Sat, 08 Oct 2022 02:34:57 +0000
-Message-ID: <193599.c1272203273@nixpkgs.nixlore.dev>
-In-Reply-To: <193599@nixpkgs.nixlore.dev>
-References: <193599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] exact-audio-copy: init at 1.6.0
+Date: Sat, 08 Oct 2022 03:15:42 +0000
+Message-ID: <194019.rc990580238@nixpkgs.nixlore.dev>
+In-Reply-To: <194019.rc989949084@nixpkgs.nixlore.dev>
+References: <194019@nixpkgs.nixlore.dev> <194019.rc989949084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193599#issuecomment-1272203273
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194019#discussion_r990580238
+X-GitHub-Login: brendanreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #195025 for `release-22.05`.
+> diff --git a/pkgs/applications/audio/exact-audio-copy/default.nix b/pkgs/applications/audio/exact-audio-copy/default.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +    categories = [ "Audio" "AudioVideo" ];
+> +    icon = "${patched_eac}/eac.ico.128.png";
+> +  };
+> +in
+> +symlinkJoin {
+> +  inherit pname;
+> +  name = pname;
+> +  inherit version;
+
+fixed
