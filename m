@@ -1,41 +1,70 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] far2l: 2.4.0 -> 2.4.1
-Date: Sat, 08 Oct 2022 01:31:49 +0000
-Message-ID: <195016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] far2l: 2.4.0 -> 2.4.1
+Date: Sat, 08 Oct 2022 01:31:50 +0000
+Message-ID: <195016.patch.e7c5b43452da@nixpkgs.nixlore.dev>
+In-Reply-To: <195016@nixpkgs.nixlore.dev>
+References: <195016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195016/commits/e7c5b43452dabb841c54332b1125394a236444a1
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Supersedes #193044.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195016
-base-commit: aee04b1bed64cd205f4d24072750b878fe7d8e71
+ pkgs/applications/misc/far2l/default.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/misc/far2l/default.nix b/pkgs/applications/misc/far2l/default.nix
+index aafc332f6b9c..2a23aac79f82 100644
+--- a/pkgs/applications/misc/far2l/default.nix
++++ b/pkgs/applications/misc/far2l/default.nix
+@@ -2,7 +2,7 @@
+ , xdg-utils, zip, unzip, gzip, bzip2, gnutar, p7zip, xz
+ , IOKit, Carbon, Cocoa, AudioToolbox, OpenGL
+ , withTTYX ? true, libX11
+-, withGUI ? true, wxGTK30, wxmac
++, withGUI ? true, wxGTK32
+ , withUCD ? true, libuchardet
+ 
+ # Plugins
+@@ -12,18 +12,15 @@
+ , withPython ? false, python3Packages
+ }:
+ 
+-let
+-  wxWidgets = (if stdenv.isDarwin then wxmac else wxGTK30);
+-in
+ stdenv.mkDerivation rec {
+   pname = "far2l";
+-  version = "2.4.0";
++  version = "2.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "elfmz";
+     repo = "far2l";
+     rev = "v_${version}";
+-    sha256 = "sha256-nfoAElPLQ97lj65MBX4JMEdgTFbkdEbR1BazYZgV/lg=";
++    sha256 = "sha256-0t1ND6LmDcivfrZ8RaEr1vjeS5JtaeWkoHkl2e7Xr5s=";
+   };
+ 
+   patches = [ ./python_prebuild.patch ];
+@@ -31,7 +28,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake ninja pkg-config m4 makeWrapper ];
+ 
+   buildInputs = lib.optional withTTYX libX11
+-    ++ lib.optional withGUI wxWidgets
++    ++ lib.optional withGUI wxGTK32
+     ++ lib.optional withUCD libuchardet
+     ++ lib.optionals withColorer [ spdlog xercesc ]
+     ++ lib.optionals withMultiArc [ libarchive pcre ]
+@@ -73,7 +70,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Linux port of FAR Manager v2, a program for managing files and archives in Windows operating systems";
+     homepage = "https://github.com/elfmz/far2l";
+-    license = licenses.gpl2Plus; # NOTE: might change in far2l repo soon, check next time
++    license = licenses.gpl2Only;
+     maintainers = with maintainers; [ hypersw ];
+     platforms = platforms.unix;
+   };
