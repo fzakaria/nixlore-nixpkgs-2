@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] p4: 2021.2.2201121 -> 2022.1.2305383, build from source and remove unfree binaries
-Date: Sat, 08 Oct 2022 00:21:28 +0000
-Message-ID: <190105.rc990560183@nixpkgs.nixlore.dev>
-In-Reply-To: <190105.patch.2576bb2c1831@nixpkgs.nixlore.dev>
-References: <190105@nixpkgs.nixlore.dev> <190105.patch.2576bb2c1831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] p4v: 2021.3.2186916 -> 2022.2.2336701, fix ELF patching, add macOS support
+Date: Sat, 08 Oct 2022 00:22:48 +0000
+Message-ID: <190073.rc990560433@nixpkgs.nixlore.dev>
+In-Reply-To: <190073.patch.a289e7feb19e@nixpkgs.nixlore.dev>
+References: <190073@nixpkgs.nixlore.dev> <190073.patch.a289e7feb19e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190105#discussion_r990560183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190073#discussion_r990560433
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/p4/default.nix b/pkgs/applications/version-management/p4/default.nix
-> @@ -1,31 +1,108 @@
+> diff --git a/pkgs/applications/version-management/p4v/default.nix b/pkgs/applications/version-management/p4v/default.nix
+> @@ -1,84 +1,40 @@
 > [...]
-> +      { name = "contrib"; path = "${src}/contrib"; }
-> +    ];
-> +  libcxxUnified = symlinkJoin {
-> +    inherit (libcxx) name;
-> +    paths = [ libcxx libcxxabi ];
-> +  };
-> +
-> +  version = "2022.1.2305383";
+> +in mkDerivation {
+> +  pname = "p4v";
+> +  version = "2022.2.2336701";
+> 
+> -  dontFixup = true;
+> +  src =
+> +    assert lib.assertMsg (builtins.hasAttr stdenv.hostPlatform.system srcs) "p4v is not available for ${stdenv.hostPlatform.system}";
+> +    srcs.${stdenv.hostPlatform.system};
 
-Why is that moved here? It is unused.
+This should be moved to above.
