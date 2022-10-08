@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_=F0=9F=A6=9D_NixOS_22.11_-_Feature_Freeze_&_Release_Blocker?= =?utf-8?q?s?=
-Date: Sat, 08 Oct 2022 22:24:48 +0000
-Message-ID: <194208.c1272406697@nixpkgs.nixlore.dev>
-In-Reply-To: <194208@nixpkgs.nixlore.dev>
-References: <194208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipewire: 0.3.58 -> 0.3.59
+Date: Sat, 08 Oct 2022 23:25:33 +0000
+Message-ID: <194496.c1272412703@nixpkgs.nixlore.dev>
+In-Reply-To: <194496@nixpkgs.nixlore.dev>
+References: <194496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194208#issuecomment-1272406697
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194496#issuecomment-1272412703
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For GNOME, we want to merge the 43 upgrade https://github.com/NixOS/nixpkgs/pull/182618, which is ready on the GNOME side but may bring a lot of breakage to other package sets (as can be seen on Pantheon).
-
-But we will also want to get in fixes from 43.1, which is [due on Oct 22](https://wiki.gnome.org/FortyThree).
+Upstream recommended backport: https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/94a64268613adac8ef6f3e6c1f04468220540d00
