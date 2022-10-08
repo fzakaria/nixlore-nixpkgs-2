@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 389-ds-base: 2.0.7 -> 2.3.0
-Date: Sat, 08 Oct 2022 13:23:18 +0000
-Message-ID: <195096.c1272318960@nixpkgs.nixlore.dev>
-In-Reply-To: <195096@nixpkgs.nixlore.dev>
-References: <195096@nixpkgs.nixlore.dev>
+Subject: Re: SSH host key changing on every boot
+Date: Sat, 08 Oct 2022 13:26:16 +0000
+Message-ID: <195073.c1272319641@nixpkgs.nixlore.dev>
+In-Reply-To: <195073@nixpkgs.nixlore.dev>
+References: <195073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195096#issuecomment-1272318960
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195073#issuecomment-1272319641
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Is your root filesystem a tmpfs?
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1251
+This.
+
+https://github.com/Baitinq/nixos-server/blob/587e04cb3a48d3e99f5ee15e225b1b5e831d99a1/hardware/pi/disks.nix#L53-L57
+
+You don't have a persistent storage for the generated ssh keypair below /etc/ssh, so they vanish when you reboot.
