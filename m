@@ -1,17 +1,29 @@
-From: "shnarazk" <shnarazk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cbqn: 0.pre+date=2022-05-06 -> 0.pre+date=2022-10-04
-Date: Sat, 08 Oct 2022 08:48:46 +0000
-Message-ID: <194827.r1135200802@nixpkgs.nixlore.dev>
-In-Reply-To: <194827@nixpkgs.nixlore.dev>
-References: <194827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.marshmallow-dataclass: 8.5.8 -> 8.5.9
+Date: Sat, 08 Oct 2022 09:01:27 +0000
+Message-ID: <194878.c1272271646@nixpkgs.nixlore.dev>
+In-Reply-To: <194878@nixpkgs.nixlore.dev>
+References: <194878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194827#pullrequestreview-1135200802
-X-GitHub-Login: shnarazk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194878#issuecomment-1272271646
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 194878` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please fix the build error on Darwin.
+  11 packages built:
+
+- home-assistant-component-tests.renault
+- python310Packages.cairo-lang
+- python310Packages.lektor
+- python310Packages.marshmallow-dataclass
+- python310Packages.renault-api
+- python310Packages.web3
+- python39Packages.cairo-lang
+- python39Packages.lektor
+- python39Packages.marshmallow-dataclass
+- python39Packages.renault-api
+- python39Packages.web3
