@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] retroarch: 1.10.3 -> 1.11.0; libretro: unstable-2022-04-21 -> unstable-2022-10-01
-Date: Sat, 08 Oct 2022 11:53:10 +0000
-Message-ID: <193939.c1272301689@nixpkgs.nixlore.dev>
-In-Reply-To: <193939@nixpkgs.nixlore.dev>
-References: <193939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phrase-cli: 2.5.1 -> 2.5.2
+Date: Sat, 08 Oct 2022 12:20:41 +0000
+Message-ID: <193762.merged.1665231641@nixpkgs.nixlore.dev>
+In-Reply-To: <193762@nixpkgs.nixlore.dev>
+References: <193762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193939#issuecomment-1272301689
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193762
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI this PR apparently broke previously working build on aarch64-darwin: https://hydra.nixos.org/job/nixpkgs/nixpkgs-unstable-aarch64-darwin/retroarchBare.aarch64-darwin
+Merged into master as a07f22f26fcd3c0087f06a7a91b402c894b6486f.
