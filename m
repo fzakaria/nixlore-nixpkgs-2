@@ -1,72 +1,86 @@
 From: "mingchuan" <ming@culpring.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.rectangle-packer: init at 2.0.1
-Date: Sun, 09 Oct 2022 23:33:40 +0000
-Message-ID: <195301.patch.d032789d26c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] beeref: init at 0.2.0
+Date: Sun, 09 Oct 2022 23:33:41 +0000
+Message-ID: <195301.patch.d14405d54358@nixpkgs.nixlore.dev>
 In-Reply-To: <195301@nixpkgs.nixlore.dev>
 References: <195301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195301/commits/d032789d26c598cc4ef362f42d64a8df6f70091c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195301/commits/d14405d54358df166f4812616bf64b5f89185347
 X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../rectangle-packer/default.nix              | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/rectangle-packer/default.nix
+ pkgs/applications/graphics/beeref/default.nix | 47 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/applications/graphics/beeref/default.nix
 
-diff --git a/pkgs/development/python-modules/rectangle-packer/default.nix b/pkgs/development/python-modules/rectangle-packer/default.nix
+diff --git a/pkgs/applications/graphics/beeref/default.nix b/pkgs/applications/graphics/beeref/default.nix
 new file mode 100644
-index 000000000000..09f0fe18bb51
+index 000000000000..85fc448affb7
 --- /dev/null
-+++ b/pkgs/development/python-modules/rectangle-packer/default.nix
-@@ -0,0 +1,33 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, cython
-+, pytestCheckHook
++++ b/pkgs/applications/graphics/beeref/default.nix
+@@ -0,0 +1,47 @@
++{ python39Packages
++, fetchFromGitHub
++, lib
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "rectangle-packer";
-+  version = "2.0.1";
++# Doesn't work with python 3.10 due to behavior change of extension interface.
++# https://github.com/rbreu/beeref/issues/54
++with python39Packages;
++buildPythonApplication rec {
++  pname = "beeref";
++  version = "0.2.0";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-3Y5wGE0q+KGV1WjgwsPMGX8MlMKkd0dUEeXql4xnsn0=";
++  src = fetchFromGitHub {
++    owner = "rbreu";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-zlb+ukPMoahwQTCWq2sq5dQveqLQLtn3pKuq+0AIqho=";
 +  };
 +
++  prePatch = ''
++    # Relax install dependency requirements
++    substituteInPlace setup.py \
++      --replace "pyQt6>=6.1,<=6.1.1" "pyQt6" \
++      --replace "pyQt6-Qt6>=6.1,<=6.1.1" ""
++  '';
++
++  preCheck = ''
++    export HOME=$TMPDIR
++  '';
++
++  checkInputs = [ httpretty pytest ];
++
 +  propagatedBuildInputs = [
-+    cython
++    setuptools
++    pyqt6
++    exif
++    rectangle-packer
 +  ];
 +
-+  # TODO: The test doesn't work out of the box.
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "rpack" ];
-+
 +  meta = with lib; {
-+    homepage = "https://github.com/orkohunter/keep";
-+    description = "Rectangle packing program";
-+    platforms = platforms.all;
-+    license = licenses.mit;
++    homepage = "https://beeref.org/";
++    description = "A Simple Reference Image Viewer";
++    license = licenses.gpl3Only;
++    platforms = platforms.linux;
 +    maintainers = with maintainers; [ sifmelcara ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a0780fa249d1..f2df7b1237b5 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9632,6 +9632,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 383eba56b826..4124a7226acb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4980,6 +4980,8 @@ with pkgs;
+   beetsPackages = lib.recurseIntoAttrs (callPackage ../tools/audio/beets { });
+   inherit (beetsPackages) beets beets-unstable;
  
-   recordlinkage = callPackage ../development/python-modules/recordlinkage { };
- 
-+  rectangle-packer = callPackage ../development/python-modules/rectangle-packer { };
++  beeref = qt6Packages.callPackage ../applications/graphics/beeref { };
 +
-   redbaron = callPackage ../development/python-modules/redbaron { };
+   bento4 = callPackage ../tools/video/bento4 { };
  
-   redis = callPackage ../development/python-modules/redis { };
+   bepasty = callPackage ../tools/misc/bepasty { };
