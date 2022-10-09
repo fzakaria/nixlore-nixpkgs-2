@@ -1,76 +1,41 @@
-From: =?utf-8?q?Merlin_G=C3=B6ttlinger?= <megoettlinger@gmail.com>
+From: "daneov" <daneov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nusmv: init at 2.6.0
-Date: Sun, 09 Oct 2022 12:33:50 +0000
-Message-ID: <195226.patch.9310061a5bfb@nixpkgs.nixlore.dev>
-In-Reply-To: <195226@nixpkgs.nixlore.dev>
-References: <195226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add leap.nvim
+Date: Sun, 09 Oct 2022 12:34:08 +0000
+Message-ID: <195227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195226/commits/9310061a5bfb9f8c7fbbffb246c087f73b03fe3f
-X-GitHub-Login: mgttlinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195227
+X-GitHub-Login: daneov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/logic/nusmv/default.nix           | 37 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/applications/science/logic/nusmv/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/science/logic/nusmv/default.nix b/pkgs/applications/science/logic/nusmv/default.nix
-new file mode 100644
-index 000000000000..d3e3dc998cc0
---- /dev/null
-+++ b/pkgs/applications/science/logic/nusmv/default.nix
-@@ -0,0 +1,37 @@
-+{ stdenv
-+, lib
-+, fetchurl
-+, autoPatchelfHook
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "NuSMV";
-+  version = "2.6.0";
-+
-+  src = with stdenv; fetchurl (
-+    if isx86_64 && isLinux then {
-+      url = "https://nusmv.fbk.eu/distrib/NuSMV-${version}-linux64.tar.gz";
-+      sha256 = "1370x2vwjndv9ham5q399nn84hvhm1gj1k7pq576qmh4pi12xc8i";
-+    } else if isx86_32 && isLinux then {
-+      url = "https://nusmv.fbk.eu/distrib/NuSMV-${version}-linux32.tar.gz";
-+      sha256 = "1qf41czwbqxlrmv0rv2daxgz2hljza5xks85sx3dhwpjy2iav9jb";
-+    } else throw "only linux x86_64 and x86_32 are currently supported") ;
-+
-+
-+  nativeBuildInputs = [ autoPatchelfHook ];
-+
-+  installPhase = ''
-+    install -m755 -D bin/NuSMV $out/bin/NuSMV
-+    install -m755 -D bin/ltl2smv $out/bin/ltl2smv
-+    cp -r include $out/include
-+    cp -r share $out/share
-+  '';
-+
-+  meta = with lib; {
-+    description = "A new symbolic model checker for the analysis of synchronous finite-state and infinite-state systems";
-+    homepage = "https://nuxmv.fbk.eu/pmwiki.php";
-+    maintainers = with maintainers; [ mgttlinger ];
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0da2d62627be..dad8e1b18100 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -35254,6 +35254,8 @@ with pkgs;
- 
-   monosat = callPackage ../applications/science/logic/monosat {};
- 
-+  nusmv = callPackage ../applications/science/logic/nusmv { };
-+
-   nuXmv = callPackage ../applications/science/logic/nuXmv {};
- 
-   opensmt = callPackage ../applications/science/logic/opensmt { };
+This PR would add the neovim package https://github.com/ggandor/leap.nvim to the available packages.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195227
+base-commit: 64b7da8ef32b43be9894b61b4ca3bdbcedbc92ad
