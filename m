@@ -1,23 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt515: update qtscript version
-Date: Sun, 09 Oct 2022 04:59:37 +0000
-Message-ID: <195166.rc990733505@nixpkgs.nixlore.dev>
-In-Reply-To: <195166.rc990731608@nixpkgs.nixlore.dev>
-References: <195166@nixpkgs.nixlore.dev> <195166.rc990731608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] terraform-providers: drop workarounds
+Date: Sun, 09 Oct 2022 05:05:49 +0000
+Message-ID: <195181.merged.1665291949@nixpkgs.nixlore.dev>
+In-Reply-To: <195181@nixpkgs.nixlore.dev>
+References: <195181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195166#discussion_r990733505
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195181
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.15/srcs.nix b/pkgs/development/libraries/qt-5/5.15/srcs.nix
-> @@ -3,7 +3,7 @@
->  let
->    version = "5.15.6";
->    overrides = {
-> -    qtscript.version = "5.15.4";
-> +    qtscript.version = "5.15.6";
-
-Good catch, thanks!
+Merged into master as bd97c7ab87994a268a3096af14c53a16efdd8eea.
