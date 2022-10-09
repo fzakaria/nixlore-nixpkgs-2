@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python310Packages.zigpy-znp: 0.9.0 -> 0.9.1
-Date: Sun, 09 Oct 2022 20:14:51 +0000
-Message-ID: <195148.merged.1665346491@nixpkgs.nixlore.dev>
-In-Reply-To: <195148@nixpkgs.nixlore.dev>
-References: <195148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] weechat: 3.6 -> 3.7 and other stuff
+Date: Sun, 09 Oct 2022 20:19:21 +0000
+Message-ID: <195239.c1272620412@nixpkgs.nixlore.dev>
+In-Reply-To: <195239@nixpkgs.nixlore.dev>
+References: <195239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195148
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195239#issuecomment-1272620412
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as .
+All green!
