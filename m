@@ -1,15 +1,19 @@
-From: "lizelive" <lizelive@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: starsector
-Date: Sat, 08 Oct 2022 22:48:39 +0000
-Message-ID: <193852.c1272409118@nixpkgs.nixlore.dev>
-In-Reply-To: <193852@nixpkgs.nixlore.dev>
-References: <193852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-slicer: use non-EGL version of wxWidgets.
+Date: Sun, 09 Oct 2022 05:38:05 +0000
+Message-ID: <194021.r1135301771@nixpkgs.nixlore.dev>
+In-Reply-To: <194021@nixpkgs.nixlore.dev>
+References: <194021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193852#issuecomment-1272409118
-X-GitHub-Login: lizelive
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194021#pullrequestreview-1135301771
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-keepalive
+Approved.
+
+Checked if the bug is fixed. Everything looks good!
+
+Reviewed-by: Moredread <Moredread@users.noreply.github.com>
