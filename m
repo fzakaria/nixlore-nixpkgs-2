@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mediathekview: 13.8.0 -> 13.9.1
-Date: Sun, 09 Oct 2022 05:36:46 +0000
-Message-ID: <194125.c1272460976@nixpkgs.nixlore.dev>
-In-Reply-To: <194125@nixpkgs.nixlore.dev>
-References: <194125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/gitlab: Multiple smaller updates and fixes
+Date: Sun, 09 Oct 2022 06:12:19 +0000
+Message-ID: <194440.merged.1665295939@nixpkgs.nixlore.dev>
+In-Reply-To: <194440@nixpkgs.nixlore.dev>
+References: <194440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194125#issuecomment-1272460976
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194440
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/632
+Merged into master as fae653deb4af085526163467e73f2d26b2220b52.
