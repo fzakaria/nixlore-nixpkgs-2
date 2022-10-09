@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] balena-cli: init at 15.1.1
-Date: Sun, 09 Oct 2022 21:55:29 +0000
-Message-ID: <194942.rc990845401@nixpkgs.nixlore.dev>
+Date: Sun, 09 Oct 2022 21:58:09 +0000
+Message-ID: <194942.rc990845744@nixpkgs.nixlore.dev>
 In-Reply-To: <194942.patch.0c8d67f641b1@nixpkgs.nixlore.dev>
 References: <194942@nixpkgs.nixlore.dev> <194942.patch.0c8d67f641b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194942#discussion_r990845401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194942#discussion_r990845744
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,20 +14,14 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/admin/balena-cli/default.nix b/pkgs/tools/admin/balena-cli/default.nix
 > @@ -0,0 +1,66 @@
+> [...]
 > +
-> +{
-> + stdenv
-> +, lib
-> +, fetchurl
-> +, unzip
-> +, installShellFiles
-> +}:
+> +    installPhase = ''
+> +      runHook preInstall
+> +
+> +      mkdir -p $out/bin
+> +      cp -r ./* $out/
+> +
+> +      ln -s $out/balena $out/bin/balena
 
-```suggestion
-{ lib
-, stdenv
-, fetchurl
-, unzip
-, installShellFiles
-}:
-```
+Why don't you move that file instead?
