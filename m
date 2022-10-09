@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] licenses: add libssh2 license
-Date: Sun, 09 Oct 2022 14:50:38 +0000
-Message-ID: <193476.rc990798530@nixpkgs.nixlore.dev>
-In-Reply-To: <193476.patch.ef72b5f86e3a@nixpkgs.nixlore.dev>
-References: <193476@nixpkgs.nixlore.dev> <193476.patch.ef72b5f86e3a@nixpkgs.nixlore.dev>
+Date: Sun, 09 Oct 2022 14:52:42 +0000
+Message-ID: <193476.rc990798790@nixpkgs.nixlore.dev>
+In-Reply-To: <193476.rc990798530@nixpkgs.nixlore.dev>
+References: <193476@nixpkgs.nixlore.dev> <193476.rc990798530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193476#discussion_r990798530
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193476#discussion_r990798790
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    license = licenses.gpl3Only;
 > +    license = [ licenses.gpl3Only licenses.openssl licenses.curl licenses.libssh2 ];
 
-```suggestion
-    license = with licenses; [ gpl3Only openssl curl libssh2 ];
-```
+I'm afraid it won't work, since the license names collide with the package names.
