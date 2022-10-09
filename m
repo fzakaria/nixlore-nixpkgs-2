@@ -1,44 +1,47 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] gotop: switch to go 1.19
-Date: Sun, 09 Oct 2022 03:45:06 +0000
-Message-ID: <195176.patch.b4665d335008@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] argocd-autopilot: switch to go 1.19
+Date: Sun, 09 Oct 2022 03:45:07 +0000
+Message-ID: <195176.patch.b73c0c2fe9db@nixpkgs.nixlore.dev>
 In-Reply-To: <195176@nixpkgs.nixlore.dev>
 References: <195176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195176/commits/b4665d3350084e5f023943640c5e6bab34b338a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195176/commits/b73c0c2fe9db9db223bf4e42ed76f787bac15ac5
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/gotop/default.nix | 2 +-
- pkgs/top-level/all-packages.nix     | 1 +
- 2 files changed, 2 insertions(+), 1 deletion(-)
+ .../networking/cluster/argocd-autopilot/default.nix           | 2 +-
+ pkgs/top-level/all-packages.nix                               | 4 +++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/system/gotop/default.nix b/pkgs/tools/system/gotop/default.nix
-index a39e2788a570..93cf8ea6b5ae 100644
---- a/pkgs/tools/system/gotop/default.nix
-+++ b/pkgs/tools/system/gotop/default.nix
-@@ -23,7 +23,7 @@ buildGoModule rec {
+diff --git a/pkgs/applications/networking/cluster/argocd-autopilot/default.nix b/pkgs/applications/networking/cluster/argocd-autopilot/default.nix
+index ca4c7139adba..8aef3f81af51 100644
+--- a/pkgs/applications/networking/cluster/argocd-autopilot/default.nix
++++ b/pkgs/applications/networking/cluster/argocd-autopilot/default.nix
+@@ -11,7 +11,7 @@ buildGoModule rec {
+     sha256 = "sha256-aC3U9Qeahji3xSuJWuMlf2TzKEqPDAOuB52A4Om/fRU=";
    };
+ 
+-  vendorSha256 = "sha256-ujDtfDL1VWe4XjTHD+pXMmMFp0AiuZcE+CKRkMsiv9Q=";
++  vendorSha256 = "sha256-waEvrIEXQMyzSyHpPo7H0OwfD5Zo/rwWTpeWvipZXv8=";
  
    proxyVendor = true;
--  vendorSha256 = "sha256-gpgduZbFCMMg/mXefhwMHvs4omml3RZ0h5XexO5vslM=";
-+  vendorSha256 = "sha256-KLeVSrPDS1lKsKFemRmgxT6Pxack3X3B/btSCOUSUFY=";
- 
-   ldflags = [ "-s" "-w" "-X main.Version=v${version}" ];
  
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4ebfce04b212..e851f5828e64 100644
+index e851f5828e64..d517995b3e9f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -25069,6 +25069,7 @@ with pkgs;
+@@ -26861,7 +26861,9 @@ with pkgs;
  
-   gotop = callPackage ../tools/system/gotop {
-     inherit (darwin.apple_sdk.frameworks) IOKit;
+   argocd = callPackage ../applications/networking/cluster/argocd { };
+ 
+-  argocd-autopilot = callPackage ../applications/networking/cluster/argocd-autopilot { };
++  argocd-autopilot = callPackage ../applications/networking/cluster/argocd-autopilot {
 +    buildGoModule = buildGo119Module;
-   };
++  };
  
-   go-migrate = callPackage ../development/tools/go-migrate { };
+   argo-rollouts = callPackage ../applications/networking/cluster/argo-rollouts { };
+ 
