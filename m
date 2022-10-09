@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fteqw: init at unstable-2022-08-09
-Date: Sun, 09 Oct 2022 10:13:20 +0000
-Message-ID: <185825.rc990768073@nixpkgs.nixlore.dev>
-In-Reply-To: <185825.rc990370303@nixpkgs.nixlore.dev>
-References: <185825@nixpkgs.nixlore.dev> <185825.rc990370303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deploy-rs: 2022-05-26 -> 2022-08-05
+Date: Sun, 09 Oct 2022 21:04:43 +0000
+Message-ID: <185661.c1272627907@nixpkgs.nixlore.dev>
+In-Reply-To: <185661@nixpkgs.nixlore.dev>
+References: <185661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185825#discussion_r990768073
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185661#issuecomment-1272627907
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/fteqw/default.nix b/pkgs/games/fteqw/default.nix
-> @@ -0,0 +1,137 @@
-> [...]
-> +    version = "unstable-2022-08-09";
-> +    src = fetchsvn {
-> +      url = "https://svn.code.sf.net/p/fteqw/code/trunk";
-> +      rev = "6303";
-> +      sha256 = "sha256-tSTFX59iVUvndPRdREayKpkQ+YCYKCMQe2PXZfnTgPQ=";
-> +    };
-> +    makeFlags = [
-> +      "PKGCONFIG=pkg-config"
-
-This is more for pkgsCross.aarch64-multiplatform.fteqw
+@teutat3s how do you use deploy-rs to deploy, without it still building itself from the flake definition?
