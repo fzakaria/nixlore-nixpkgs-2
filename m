@@ -1,47 +1,47 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] mangal: switch to go 1.19
-Date: Sun, 09 Oct 2022 03:45:04 +0000
-Message-ID: <195176.patch.78ade722a294@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] hysteria: switch to go 1.19
+Date: Sun, 09 Oct 2022 03:45:05 +0000
+Message-ID: <195176.patch.a0965eb13fe4@nixpkgs.nixlore.dev>
 In-Reply-To: <195176@nixpkgs.nixlore.dev>
 References: <195176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195176/commits/78ade722a294d507096fc268f876e33535b00e61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195176/commits/a0965eb13fe41b130837e59517273702aa8ee8f9
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/mangal/default.nix | 2 +-
- pkgs/top-level/all-packages.nix           | 4 +++-
+ pkgs/tools/networking/hysteria/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix            | 4 +++-
  2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/mangal/default.nix b/pkgs/applications/misc/mangal/default.nix
-index 4e229c59fab4..bd27a60e7443 100644
---- a/pkgs/applications/misc/mangal/default.nix
-+++ b/pkgs/applications/misc/mangal/default.nix
-@@ -12,7 +12,7 @@ buildGoModule rec {
+diff --git a/pkgs/tools/networking/hysteria/default.nix b/pkgs/tools/networking/hysteria/default.nix
+index 695c580917c4..f37c0aa04bab 100644
+--- a/pkgs/tools/networking/hysteria/default.nix
++++ b/pkgs/tools/networking/hysteria/default.nix
+@@ -13,7 +13,7 @@ buildGoModule rec {
+     sha256 = "sha256-xL8xRVJdCyaP39TO+cJLAPbdc7WHxgBQMEyxkyhWlA8=";
    };
  
+-  vendorSha256 = "sha256-DxbH0vtNnuOycvUp2TBN2TS9sF6RYVqwfUbVH11HDN8=";
++  vendorSha256 = "sha256-VCQHkkYmGU0ZPmTuYu2XFa5ezDJ3x7dZGN+Usmq4sOY=";
    proxyVendor = true;
--  vendorSha256 = "sha256-Faz/cujnbK83vrIM1KUWXbUzNIB9eYAWCqWs+oJ1sYk=";
-+  vendorSha256 = "sha256-dHwookjeF8U/2i0Totho0HY7FdOr/jABmqlQelthc6E=";
  
-   ldflags = [ "-s" "-w" ];
- 
+   ldflags = [
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 255ac2778f02..c4922c6cc02e 100644
+index c4922c6cc02e..4ebfce04b212 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -731,7 +731,9 @@ with pkgs;
+@@ -4201,7 +4201,9 @@ with pkgs;
+     });
+   };
  
-   graph-easy = callPackage ../tools/graphics/graph-easy { };
- 
--  mangal = callPackage ../applications/misc/mangal { };
-+  mangal = callPackage ../applications/misc/mangal {
+-  hysteria = callPackage ../tools/networking/hysteria { };
++  hysteria = callPackage ../tools/networking/hysteria {
 +    buildGoModule = buildGo119Module;
 +  };
  
-   graphw00f = callPackage ../tools/security/graphw00f { };
+   hyx = callPackage ../tools/text/hyx { };
  
