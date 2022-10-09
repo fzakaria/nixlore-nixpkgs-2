@@ -1,47 +1,91 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "Jade Lovelace" <software@lfcode.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages.callCabal2nix: allow setting source filter
-Date: Sun, 09 Oct 2022 21:32:03 +0000
-Message-ID: <195285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.callCabal2nixWithOptions: allow setting source filter
+Date: Sun, 09 Oct 2022 21:32:04 +0000
+Message-ID: <195285.patch.cc25dabfe5f1@nixpkgs.nixlore.dev>
+In-Reply-To: <195285@nixpkgs.nixlore.dev>
+References: <195285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195285/commits/cc25dabfe5f170fa85a4b2cbde354f1d930a8570
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+This is useful if you use hpack's ability to include files: previously
+callCabal2nix did not allow you to include those extra yaml files.
 
-    This is useful if you use hpack's ability to include files: previously
-    callCabal2nix did not allow you to include those extra yaml files.
-
-    This change is backward compatible: it introduces a
-    callCabal2nixWithOptions' that has the new features as an attribute set,
-    then changes callCabal2nixWithOptions to work as previously, but as a
-    wrapper of callCabal2nixWithOptions'.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This change is backward compatible: it introduces a
+callCabal2nixWithOptions' that has the new features as an attribute set,
+then changes callCabal2nixWithOptions to work as previously, but as a
+wrapper of callCabal2nixWithOptions'.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195285
-base-commit: 27b4d7a8956e5044624a1f53b4c1ea0efc42b646
+ .../haskell-modules/make-package-set.nix      | 46 ++++++++++++-------
+ 1 file changed, 29 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+index 843d1a9694c3..d43e01d24911 100644
+--- a/pkgs/development/haskell-modules/make-package-set.nix
++++ b/pkgs/development/haskell-modules/make-package-set.nix
+@@ -181,9 +181,37 @@ let
+       };
+     }) (self.callPackage src args);
+ 
++    # Creates a Haskell package from a source package by calling cabal2nix on the source.
++    callCabal2nixWithOptions' =
++      { name
++      , src
++      , extraCabal2nixOptions ? ""
++      , pathFilter ? path: type:
++          pkgs.lib.hasSuffix ".cabal" path || baseNameOf path == "package.yaml"
++      }: args:
++        let
++          expr = self.haskellSrc2nix {
++            inherit name extraCabal2nixOptions;
++            src = if pkgs.lib.canCleanSource src
++            then pkgs.lib.cleanSourceWith { inherit src; filter = pathFilter; }
++            else src;
++          };
++        in
++          overrideCabal (
++            orig: {
++              inherit src;
++            }
++          ) (callPackageKeepDeriver expr args);
++
++    callCabal2nixWithOptions = name: src: extraCabal2nixOptions: args:
++      callCabal2nixWithOptions' {
++        inherit name src extraCabal2nixOptions;
++      } args;
++
+ in package-set { inherit pkgs lib callPackage; } self // {
+ 
+-    inherit mkDerivation callPackage haskellSrc2nix hackage2nix buildHaskellPackages;
++    inherit mkDerivation callPackage haskellSrc2nix hackage2nix buildHaskellPackages
++      callCabal2nixWithOptions callCabal2nixWithOptions';
+ 
+     inherit (haskellLib) packageSourceOverrides;
+ 
+@@ -209,22 +237,6 @@ in package-set { inherit pkgs lib callPackage; } self // {
+            inherit sha256;
+          });
+ 
+-    # Creates a Haskell package from a source package by calling cabal2nix on the source.
+-    callCabal2nixWithOptions = name: src: extraCabal2nixOptions: args:
+-      let
+-        filter = path: type:
+-                   pkgs.lib.hasSuffix ".cabal" path ||
+-                   baseNameOf path == "package.yaml";
+-        expr = self.haskellSrc2nix {
+-          inherit name extraCabal2nixOptions;
+-          src = if pkgs.lib.canCleanSource src
+-                  then pkgs.lib.cleanSourceWith { inherit src filter; }
+-                else src;
+-        };
+-      in overrideCabal (orig: {
+-           inherit src;
+-         }) (callPackageKeepDeriver expr args);
+-
+     callCabal2nix = name: src: args: self.callCabal2nixWithOptions name src "" args;
+ 
+     # : { root : Path
