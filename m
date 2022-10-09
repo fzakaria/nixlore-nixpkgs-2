@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua: add back Darwin makeBinaryWrapper fix
-Date: Sun, 09 Oct 2022 10:15:14 +0000
-Message-ID: <194389.merged.1665310514@nixpkgs.nixlore.dev>
-In-Reply-To: <194389@nixpkgs.nixlore.dev>
-References: <194389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] [staging-next] Various python fixes
+Date: Sun, 09 Oct 2022 10:31:09 +0000
+Message-ID: <194512.c1272510950@nixpkgs.nixlore.dev>
+In-Reply-To: <194512@nixpkgs.nixlore.dev>
+References: <194512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194389
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194512#issuecomment-1272510950
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2623fc4a78b76cbf4253cb765c80c6d3be8cc03a.
+> While it actualy [introduce](https://github.com/NixOS/nixpkgs/pull/194512/files#diff-53e43da1647394ab9f4927045761c5a3e7d61d916188ebae708f117ace2cef6e)
+
+It does not. It is just an unused input.
