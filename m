@@ -1,40 +1,92 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yamlpath: 3.6.3 -> 3.6.7
-Date: Sun, 09 Oct 2022 17:08:35 +0000
-Message-ID: <195258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yamlpath: 3.6.3 -> 3.6.7
+Date: Sun, 09 Oct 2022 17:08:36 +0000
+Message-ID: <195258.patch.b60d756a713d@nixpkgs.nixlore.dev>
+In-Reply-To: <195258@nixpkgs.nixlore.dev>
+References: <195258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195258/commits/b60d756a713d80673b2a6f4716e94d040bb59870
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/wwkimball/yamlpath/releases/tag/v3.6.7
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195258
-base-commit: cac8961bee5219a76f5dcbf140c0010121c2b451
+ pkgs/development/tools/yamlpath/default.nix | 45 +++++++++++----------
+ 1 file changed, 23 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/development/tools/yamlpath/default.nix b/pkgs/development/tools/yamlpath/default.nix
+index b769c33d2317..1197f7ce5c3e 100644
+--- a/pkgs/development/tools/yamlpath/default.nix
++++ b/pkgs/development/tools/yamlpath/default.nix
+@@ -1,46 +1,47 @@
+ { lib
+-, python3Packages
+ , fetchFromGitHub
+ , hiera-eyaml
+ , python3
+ }:
+-let
+-  py = python3.override {
+-    packageOverrides = self: super: {
+-      ruamel-yaml = super.ruamel-yaml.overridePythonAttrs(old: rec {
+-        pname = "ruamel.yaml";
+-        version = "0.17.10";
+-        src = python3Packages.fetchPypi {
+-          inherit pname version;
+-          sha256 = "EGvI1txqD/fJGWpHVwQyA29B1Va3eca05hgIX1fjnmc=";
+-        };
+-      });
+-    };
+-  };
+-in
+-py.pkgs.buildPythonPackage rec {
++
++python3.pkgs.buildPythonApplication rec {
+   pname = "yamlpath";
+-  version = "3.6.3";
++  version = "3.6.7";
++  format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "wwkimball";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "4lLKMMsjVWbnfiaOzdBePOtOwPN8nui3Ux6e55YdGoo=";
++    sha256 = "sha256-lz8n3c+NohZnkbAoF/9rHsGzXW5PWPOsJKUFqqenIRg=";
+   };
+ 
+-  propagatedBuildInputs = with py.pkgs; [ ruamel-yaml ];
+-  checkInputs = with py.pkgs; [ hiera-eyaml mock pytest-console-scripts pytestCheckHook ];
++  propagatedBuildInputs = with python3.pkgs; [
++    python-dateutil
++    ruamel-yaml
++  ];
++
++  checkInputs = with python3.pkgs; [
++    hiera-eyaml
++    mock
++    pytest-console-scripts
++    pytestCheckHook
++  ];
+ 
+   preCheck = ''
+     export PATH=$PATH:$out/bin
+   '';
+ 
++  pythonImportsCheck = [
++    "yamlpath"
++  ];
++
+   meta = with lib; {
+-    homepage = "https://github.com/wwkimball/yamlpath";
+     description = "Command-line processors for YAML/JSON/Compatible data";
++    homepage = "https://github.com/wwkimball/yamlpath";
+     longDescription = ''
+-      Command-line get/set/merge/validate/scan/convert/diff processors for YAML/JSON/Compatible data using powerful, intuitive, command-line friendly syntax
++      Command-line get/set/merge/validate/scan/convert/diff processors for YAML/JSON/Compatible data
++      using powerful, intuitive, command-line friendly syntax
+      '';
+     license = licenses.isc;
+     maintainers = with maintainers; [ Flakebi ];
