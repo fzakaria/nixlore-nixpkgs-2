@@ -1,15 +1,15 @@
-From: "padhia" <padhia@users.noreply.github.com>
+From: "ehllie" <ehllie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update python310Packages.snowflake-connector-python to 2.7.12
-Date: Sun, 09 Oct 2022 14:57:12 +0000
-Message-ID: <190703.c1272560249@nixpkgs.nixlore.dev>
-In-Reply-To: <190703@nixpkgs.nixlore.dev>
-References: <190703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.volar: init at 1.6.3
+Date: Sun, 09 Oct 2022 17:24:21 +0000
+Message-ID: <190921.c1272589291@nixpkgs.nixlore.dev>
+In-Reply-To: <190921@nixpkgs.nixlore.dev>
+References: <190921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190703#issuecomment-1272560249
-X-GitHub-Login: padhia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190921#issuecomment-1272589291
+X-GitHub-Login: ehllie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Rebased, re-ran `pkgs/development/node-packages/generate.sh` again and updated commit and PR name
