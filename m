@@ -1,47 +1,47 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] hugo: switch to go 1.19
-Date: Sun, 09 Oct 2022 03:45:03 +0000
-Message-ID: <195176.patch.e7984f0b30b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] mangal: switch to go 1.19
+Date: Sun, 09 Oct 2022 03:45:04 +0000
+Message-ID: <195176.patch.78ade722a294@nixpkgs.nixlore.dev>
 In-Reply-To: <195176@nixpkgs.nixlore.dev>
 References: <195176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195176/commits/e7984f0b30b6f45d55c652aa4088663c6232721f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195176/commits/78ade722a294d507096fc268f876e33535b00e61
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/hugo/default.nix | 2 +-
- pkgs/top-level/all-packages.nix         | 4 +++-
+ pkgs/applications/misc/mangal/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix           | 4 +++-
  2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
-index 6ef5400d8acc..d57f2270daf1 100644
---- a/pkgs/applications/misc/hugo/default.nix
-+++ b/pkgs/applications/misc/hugo/default.nix
-@@ -11,7 +11,7 @@ buildGoModule rec {
-     sha256 = "sha256-bGyU0i/wwFprAoLENrmBY2IxLjwyX4pQ9z4LFIUguI4=";
+diff --git a/pkgs/applications/misc/mangal/default.nix b/pkgs/applications/misc/mangal/default.nix
+index 4e229c59fab4..bd27a60e7443 100644
+--- a/pkgs/applications/misc/mangal/default.nix
++++ b/pkgs/applications/misc/mangal/default.nix
+@@ -12,7 +12,7 @@ buildGoModule rec {
    };
  
--  vendorSha256 = "sha256-K7rQSs4PqFGV4gZ6UevS7S0w0OQykAkHntklKz5vPrU=";
-+  vendorSha256 = "sha256-is1dQJwvhygn95rbeHeGI97vDXo8ftnNqug4eERN3gI=";
+   proxyVendor = true;
+-  vendorSha256 = "sha256-Faz/cujnbK83vrIM1KUWXbUzNIB9eYAWCqWs+oJ1sYk=";
++  vendorSha256 = "sha256-dHwookjeF8U/2i0Totho0HY7FdOr/jABmqlQelthc6E=";
  
-   doCheck = false;
+   ldflags = [ "-s" "-w" ];
  
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e099e9cba66b..255ac2778f02 100644
+index 255ac2778f02..c4922c6cc02e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -28750,7 +28750,9 @@ with pkgs;
+@@ -731,7 +731,9 @@ with pkgs;
  
-   haunt = callPackage ../applications/misc/haunt { };
+   graph-easy = callPackage ../tools/graphics/graph-easy { };
  
--  hugo = callPackage ../applications/misc/hugo { };
-+  hugo = callPackage ../applications/misc/hugo {
+-  mangal = callPackage ../applications/misc/mangal { };
++  mangal = callPackage ../applications/misc/mangal {
 +    buildGoModule = buildGo119Module;
 +  };
  
-   gatekeeper = callPackage ../applications/networking/cluster/gatekeeper { };
+   graphw00f = callPackage ../tools/security/graphw00f { };
  
