@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-unwrapped: 102.3.1 -> 102.3.2
-Date: Sun, 09 Oct 2022 06:07:21 +0000
-Message-ID: <195163.c1272464846@nixpkgs.nixlore.dev>
-In-Reply-To: <195163@nixpkgs.nixlore.dev>
-References: <195163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] promtail: move alongside grafana-loki
+Date: Sun, 09 Oct 2022 06:09:17 +0000
+Message-ID: <195184.merged.1665295757@nixpkgs.nixlore.dev>
+In-Reply-To: <195184@nixpkgs.nixlore.dev>
+References: <195184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195163#issuecomment-1272464846
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195184
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/pull/195056
+Merged into master as de25676c9f0954c9fdbb703cdb9326af9301ad50.
