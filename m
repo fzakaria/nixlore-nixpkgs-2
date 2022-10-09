@@ -1,72 +1,41 @@
-From: "victor" <victor@xirion.net>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] catppuccin-cursors: init at 0.2.0
+Subject: [PATCH 0/1] elinks: use xorg.* packages directly instead of xlibsWrapper indirection
 Date: Sun, 09 Oct 2022 11:24:26 +0000
-Message-ID: <195221.patch.58a998cfd547@nixpkgs.nixlore.dev>
-In-Reply-To: <195221@nixpkgs.nixlore.dev>
-References: <195221@nixpkgs.nixlore.dev>
+Message-ID: <195222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195221/commits/58a998cfd5472e0bfa340e998b2b49d28848eccb
-X-GitHub-Login: NULLx76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195222
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../data/icons/catppuccin-cursors/default.nix | 33 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/data/icons/catppuccin-cursors/default.nix
+Validated as no change in `out` output with `diffoscope`.
 
-diff --git a/pkgs/data/icons/catppuccin-cursors/default.nix b/pkgs/data/icons/catppuccin-cursors/default.nix
-new file mode 100644
-index 000000000000..f7feb235c30a
---- /dev/null
-+++ b/pkgs/data/icons/catppuccin-cursors/default.nix
-@@ -0,0 +1,33 @@
-+{ stdenvNoCC, lib, fetchFromGitHub, xcursorgen, inkscape, makeFontsConf }:
-+
-+stdenvNoCC.mkDerivation {
-+  pname = "catppuccin-cursors";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "catppuccin";
-+    repo = "cursors";
-+    rev = "3d3023606939471c45cff7b643bffc5d5d4ff29c";
-+    sha256 = "sha256-0wb84q1VtD1myIRxrfQMn9n6w1gFzMA1rHkPqXuXLP0=";
-+  };
-+
-+  nativeBuildInputs = [ xcursorgen inkscape ];
-+
-+  FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
-+
-+  buildPhase = ''
-+    HOME="$NIX_BUILD_ROOT" PREFIX="/" DESTDIR=$out make build
-+  '';
-+
-+  installPhase = ''
-+    HOME="$NIX_BUILD_ROOT" PREFIX="/" DESTDIR=$out make install
-+  '';
-+
-+  meta = with lib; {
-+    description = "Soothing pastel mouse cursors";
-+    homepage = "https://github.com/catppuccin/cursors";
-+    license = licenses.gpl2;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ nullx76 ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b51c0bbbe3d0..058a5cbdf0f2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25685,6 +25685,8 @@ with pkgs;
- 
-   cascadia-code = callPackage ../data/fonts/cascadia-code { };
- 
-+  catppuccin-cursors = callPackage ../data/icons/catppuccin-cursors { };
-+
-   ccsymbols = callPackage ../data/fonts/ccsymbols { };
- 
-   charis-sil = callPackage ../data/fonts/charis-sil { };
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195222
+base-commit: 5317b0c57135d67bfd4a3409f7ee41c7360240a7
