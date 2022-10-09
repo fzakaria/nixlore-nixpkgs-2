@@ -1,27 +1,17 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pipewire: 0.3.58 -> 0.3.59
-Date: Sun, 09 Oct 2022 00:57:44 +0000
-Message-ID: <194496.rc990714225@nixpkgs.nixlore.dev>
-In-Reply-To: <194496.patch.9b734d1239f6@nixpkgs.nixlore.dev>
-References: <194496@nixpkgs.nixlore.dev> <194496.patch.9b734d1239f6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] curl-impersonate: init at 0.5.4 and replace curl-impersonate-bin
+Date: Sun, 09 Oct 2022 01:57:06 +0000
+Message-ID: <194310.c1272431044@nixpkgs.nixlore.dev>
+In-Reply-To: <194310@nixpkgs.nixlore.dev>
+References: <194310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194496#discussion_r990714225
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194310#issuecomment-1272431044
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/liblc3/default.nix b/pkgs/development/libraries/liblc3/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +, fetchFromGitHub
-> +, meson
-> +, ninja
-> +}:
-> +
-> +let
-> +  name = "liblc3";
-> +  version = "1.0.0";
+I've changed the alias to a throw so anyone who still has `curl-impersonate-bin` in their config will be instructed to use `curl-impersonate` after this is merged
 
-`1.0.1` was released: https://github.com/google/liblc3/releases/tag/v1.0.1
+@deliciouslytyped, do you think that's sufficient?
