@@ -1,47 +1,47 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] telegraf: switch to go 1.19
-Date: Sun, 09 Oct 2022 03:45:09 +0000
-Message-ID: <195176.patch.68858b3a68bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] trivy: switch to go 1.19
+Date: Sun, 09 Oct 2022 03:45:10 +0000
+Message-ID: <195176.patch.a32d1e3089cc@nixpkgs.nixlore.dev>
 In-Reply-To: <195176@nixpkgs.nixlore.dev>
 References: <195176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195176/commits/68858b3a68bb6101d6445e1317874c0ed9801586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195176/commits/a32d1e3089cce36d109a5f5638d1a58bcaa0f074
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/telegraf/default.nix | 2 +-
- pkgs/top-level/all-packages.nix              | 4 +++-
+ pkgs/tools/admin/trivy/default.nix | 2 +-
+ pkgs/top-level/all-packages.nix    | 4 +++-
  2 files changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/telegraf/default.nix b/pkgs/servers/monitoring/telegraf/default.nix
-index 5450853c8e8f..ba0f779e4e17 100644
---- a/pkgs/servers/monitoring/telegraf/default.nix
-+++ b/pkgs/servers/monitoring/telegraf/default.nix
+diff --git a/pkgs/tools/admin/trivy/default.nix b/pkgs/tools/admin/trivy/default.nix
+index 32dacb1ec172..c6676a89d949 100644
+--- a/pkgs/tools/admin/trivy/default.nix
++++ b/pkgs/tools/admin/trivy/default.nix
 @@ -15,7 +15,7 @@ buildGoModule rec {
-     sha256 = "sha256-2DUP3g7k0DLXlmhCZH0IUgWpYbdUnRjtsc7uEioYzrE=";
    };
- 
--  vendorSha256 = "sha256-RsNsjDUAqNtNDqCC+UjKTw4ue4Yd0A7k8tU+wYiQIbc=";
-+  vendorSha256 = "sha256-q6NMzfXoUYpv/BF6ddiQTPq6Xf3oKuUWrEF6fTDvkZI=";
+   # hash missmatch on across linux and darwin
    proxyVendor = true;
+-  vendorSha256 = "sha256-iXc70QOZZjnFuvRDm9e1uWqjkJNqV/1uAu1EdZNjL70=";
++  vendorSha256 = "sha256-h9GydAVW2mIFNMlz9aEW6hUioD9noQwnueatkoQDkpY=";
  
-   ldflags = [
+   excludedPackages = "misc";
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ab177e839fa8..153a97824be4 100644
+index 153a97824be4..8eeff3074038 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11688,7 +11688,9 @@ with pkgs;
+@@ -6088,7 +6088,9 @@ with pkgs;
  
-   teip = callPackage ../tools/text/teip { };
+   tridactyl-native = callPackage ../tools/networking/tridactyl-native { };
  
--  telegraf = callPackage ../servers/monitoring/telegraf { };
-+  telegraf = callPackage ../servers/monitoring/telegraf {
+-  trivy = callPackage ../tools/admin/trivy { };
++  trivy = callPackage ../tools/admin/trivy {
 +    buildGoModule = buildGo119Module;
 +  };
  
-   teleport = callPackage ../servers/teleport {
-     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
+   trompeloeil = callPackage ../development/libraries/trompeloeil { };
+ 
