@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] audacity: 3.1.3 -> 3.2.1, add aarch64-darwin support
-Date: Sun, 09 Oct 2022 10:39:01 +0000
-Message-ID: <194937.r1135332155@nixpkgs.nixlore.dev>
-In-Reply-To: <194937@nixpkgs.nixlore.dev>
-References: <194937@nixpkgs.nixlore.dev>
+Date: Sun, 09 Oct 2022 10:47:53 +0000
+Message-ID: <194937.rc990771820@nixpkgs.nixlore.dev>
+In-Reply-To: <194937.rc990770890@nixpkgs.nixlore.dev>
+References: <194937@nixpkgs.nixlore.dev> <194937.rc990770890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194937#pullrequestreview-1135332155
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194937#discussion_r990771820
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -26845,16 +26845,11 @@ with pkgs;
+> [...]
+> -    if stdenv.isDarwin then
+> -      callPackage ../applications/audio/audacity {
+> -        inherit (darwin.apple_sdk.frameworks) AppKit AudioToolbox AudioUnit Carbon Cocoa CoreAudio CoreAudioKit CoreServices;
+> -        suil = suil-qt5;
+> -      }
+> -    else
+> -      audacity-gtk2;
+> +  audacity-gtk3 = audacity;
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Removed.
