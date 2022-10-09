@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.gspread: 5.5.0 -> 5.6.0
-Date: Sun, 09 Oct 2022 16:53:31 +0000
-Message-ID: <195256.patch.609c856084e2@nixpkgs.nixlore.dev>
-In-Reply-To: <195256@nixpkgs.nixlore.dev>
-References: <195256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Xorg.libXaw3d removal
+Date: Sun, 09 Oct 2022 16:53:32 +0000
+Message-ID: <195254.rc990812335@nixpkgs.nixlore.dev>
+In-Reply-To: <195254.rc990810708@nixpkgs.nixlore.dev>
+References: <195254@nixpkgs.nixlore.dev> <195254.rc990810708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195256/commits/609c856084e22604a8613c5012ea79c8dc15b91b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195254#discussion_r990812335
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gspread/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1151,6 +1151,7 @@ mapAliases ({
+>    tex-gyre-termes-math = throw "'tex-gyre-termes-math' has been renamed to/replaced by 'tex-gyre-math.termes'"; # Converted to throw 2022-02-22
+>    textadept11 = textadept; # Added 2022-06-07
+>    tftp_hpa = throw "'tftp_hpa' has been renamed to/replaced by 'tftp-hpa'"; # Converted to throw 2022-02-22
+> +  timedoctor = throw "'timedoctor' has been removed from nixpkgs"; # Added 2021-06-20
 
-diff --git a/pkgs/development/python-modules/gspread/default.nix b/pkgs/development/python-modules/gspread/default.nix
-index 6bbc951ec9f9..c8ab772fe4e8 100644
---- a/pkgs/development/python-modules/gspread/default.nix
-+++ b/pkgs/development/python-modules/gspread/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "gspread";
--  version = "5.5.0";
-+  version = "5.6.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-hiDph+U0AxXyuNjSbPl+RzaoSzMloXx9m8/3BSXcMAM=";
-+    hash = "sha256-n8qFUXP9suZIs9qee7/7g2Ab/XxxMdRPp4HfhMaJ5/w=";
-   };
- 
-   propagatedBuildInputs = [
+Ah, TIL. Changed to today's date.
