@@ -1,67 +1,40 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] showmethekey: switch to wrapGAppsHook4
-Date: Sun, 09 Oct 2022 18:34:17 +0000
-Message-ID: <195267.patch.20e594d00505@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] iwgtk: switch to wrapGAppsHook4
+Date: Sun, 09 Oct 2022 18:34:18 +0000
+Message-ID: <195267.patch.9f723885c698@nixpkgs.nixlore.dev>
 In-Reply-To: <195267@nixpkgs.nixlore.dev>
 References: <195267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195267/commits/20e594d00505c561cddec4f08a849e6b43b86b9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195267/commits/9f723885c698e9f82065a8b0e83a8b7ebf286318
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/showmethekey/default.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/iwgtk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/showmethekey/default.nix b/pkgs/applications/video/showmethekey/default.nix
-index 219010eeb393..d50b7ababfa7 100644
---- a/pkgs/applications/video/showmethekey/default.nix
-+++ b/pkgs/applications/video/showmethekey/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, fetchpatch
- , glib
- , meson
+diff --git a/pkgs/tools/networking/iwgtk/default.nix b/pkgs/tools/networking/iwgtk/default.nix
+index ef220a8c28e2..c2781fbaf797 100644
+--- a/pkgs/tools/networking/iwgtk/default.nix
++++ b/pkgs/tools/networking/iwgtk/default.nix
+@@ -5,7 +5,7 @@
  , ninja
-@@ -10,10 +11,11 @@
- , pango
- , libinput
- , gtk4
+ , pkg-config
+ , scdoc
 -, wrapGAppsHook
 +, wrapGAppsHook4
- , libxkbcommon
- , pkg-config
+ , gtk4
+ , qrencode
  }:
-+
- stdenv.mkDerivation rec {
-   pname = "showmethekey";
-   version = "1.7.3";
-@@ -25,6 +27,14 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-hq4X4dG25YauMjsNXC6Flco9pEpVj3EM2JiFWbRrPaA=";
-   };
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+   # patch systemd service to pass necessary environments and use absolute paths
+   patches = [ ./systemd-service.patch ];
  
-+  patches = [
-+    (fetchpatch {
-+      name = "use-gtk4-update-icon-cache.patch";
-+      url = "https://github.com/alynxzhou/showmethekey/commit/c73102dc2825d00cbaf323fcfc96736381dc67ae.patch";
-+      sha256 = "sha256-6QDY5eQ9A8q3LZeD7v6WI/4vYXc/XXVY/WENA1nvIKo=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     glib
-     meson
-@@ -36,7 +46,7 @@ stdenv.mkDerivation rec {
-     libevdev
-     libinput
-     libxkbcommon
--    wrapGAppsHook
-+    wrapGAppsHook4
-   ];
+-  nativeBuildInputs = [ meson ninja pkg-config scdoc wrapGAppsHook ];
++  nativeBuildInputs = [ meson ninja pkg-config scdoc wrapGAppsHook4 ];
  
-   buildInputs = [
+   buildInputs = [ gtk4 qrencode ];
+ 
