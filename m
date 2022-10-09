@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib/options/showOption: fix quoting of attr-names that are not identifiers
-Date: Sun, 09 Oct 2022 11:17:46 +0000
-Message-ID: <194035.rc990775076@nixpkgs.nixlore.dev>
-In-Reply-To: <194035.patch.2480532bd11d@nixpkgs.nixlore.dev>
-References: <194035@nixpkgs.nixlore.dev> <194035.patch.2480532bd11d@nixpkgs.nixlore.dev>
+Date: Sun, 09 Oct 2022 11:19:43 +0000
+Message-ID: <194035.rc990775327@nixpkgs.nixlore.dev>
+In-Reply-To: <194035.rc990775076@nixpkgs.nixlore.dev>
+References: <194035@nixpkgs.nixlore.dev> <194035.rc990775076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194035#discussion_r990775076
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194035#discussion_r990775327
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +                '*&lt; >[]:&quot;',
 > +                '________'
 
-This changes the identifiers, breaking inbound links. Could you remove the quotes instead of replacing them with underscores?
+Shouldn't that throw an error if `<xref linkend="" />` points to an unknown location?
