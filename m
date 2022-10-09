@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] audacity: 3.1.3 -> 3.2.1, add aarch64-darwin support
-Date: Sun, 09 Oct 2022 10:47:53 +0000
-Message-ID: <194937.rc990771820@nixpkgs.nixlore.dev>
-In-Reply-To: <194937.rc990770890@nixpkgs.nixlore.dev>
-References: <194937@nixpkgs.nixlore.dev> <194937.rc990770890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.spectral-cube: fix dependencies
+Date: Sun, 09 Oct 2022 10:47:59 +0000
+Message-ID: <194642.c1272513952@nixpkgs.nixlore.dev>
+In-Reply-To: <194642@nixpkgs.nixlore.dev>
+References: <194642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194937#discussion_r990771820
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194642#issuecomment-1272513952
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -26845,16 +26845,11 @@ with pkgs;
-> [...]
-> -    if stdenv.isDarwin then
-> -      callPackage ../applications/audio/audacity {
-> -        inherit (darwin.apple_sdk.frameworks) AppKit AudioToolbox AudioUnit Carbon Cocoa CoreAudio CoreAudioKit CoreServices;
-> -        suil = suil-qt5;
-> -      }
-> -    else
-> -      audacity-gtk2;
-> +  audacity-gtk3 = audacity;
-
-Removed.
+@ofborg build python310Packages.reproject python310Packages.spectral-cube
