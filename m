@@ -1,15 +1,27 @@
-From: "spencerpogo" <spencerpogo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.lsqlite3complete: init at 0.9.5-1
-Date: Sat, 08 Oct 2022 18:30:58 +0000
-Message-ID: <185719.c1272374529@nixpkgs.nixlore.dev>
-In-Reply-To: <185719@nixpkgs.nixlore.dev>
-References: <185719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fteqw: init at unstable-2022-08-09
+Date: Sun, 09 Oct 2022 10:13:20 +0000
+Message-ID: <185825.rc990768073@nixpkgs.nixlore.dev>
+In-Reply-To: <185825.rc990370303@nixpkgs.nixlore.dev>
+References: <185825@nixpkgs.nixlore.dev> <185825.rc990370303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185719#issuecomment-1272374529
-X-GitHub-Login: spencerpogo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185825#discussion_r990768073
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting thing, trying to fetch from any `git://github.com` URL just hangs indefinitely for me so I can't even test `nix-prefetch-git`, and I can't seem to find any info about it online.
+> diff --git a/pkgs/games/fteqw/default.nix b/pkgs/games/fteqw/default.nix
+> @@ -0,0 +1,137 @@
+> [...]
+> +    version = "unstable-2022-08-09";
+> +    src = fetchsvn {
+> +      url = "https://svn.code.sf.net/p/fteqw/code/trunk";
+> +      rev = "6303";
+> +      sha256 = "sha256-tSTFX59iVUvndPRdREayKpkQ+YCYKCMQe2PXZfnTgPQ=";
+> +    };
+> +    makeFlags = [
+> +      "PKGCONFIG=pkg-config"
+
+This is more for pkgsCross.aarch64-multiplatform.fteqw
