@@ -1,41 +1,90 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "Luka Blaskovic" <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.sumneko.lua: init at 3.5.6
-Date: Sun, 09 Oct 2022 06:46:11 +0000
-Message-ID: <195186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.sumneko.lua: init at 3.5.6
+Date: Sun, 09 Oct 2022 06:46:12 +0000
+Message-ID: <195186.patch.614c3e5dc4f5@nixpkgs.nixlore.dev>
+In-Reply-To: <195186@nixpkgs.nixlore.dev>
+References: <195186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195186/commits/614c3e5dc4f50ced1996137132205b7c8baeb387
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Most popular lua vscode extension.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195186
-base-commit: 683bd80353995aba406cc91245fc0bfe899d03cd
+ .../editors/vscode/extensions/default.nix     |  2 ++
+ .../editors/vscode/extensions/lua/default.nix | 27 +++++++++++++++++++
+ .../vscode/extensions/lua/remove-chmod.patch  | 16 +++++++++++
+ 3 files changed, 45 insertions(+)
+ create mode 100644 pkgs/applications/editors/vscode/extensions/lua/default.nix
+ create mode 100644 pkgs/applications/editors/vscode/extensions/lua/remove-chmod.patch
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 082504d41a76..facf86539db5 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -2375,6 +2375,8 @@ let
+         };
+       };
+ 
++      sumneko.lua = callPackage ./lua { };
++
+       svelte.svelte-vscode = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "svelte-vscode";
+diff --git a/pkgs/applications/editors/vscode/extensions/lua/default.nix b/pkgs/applications/editors/vscode/extensions/lua/default.nix
+new file mode 100644
+index 000000000000..529428de6702
+--- /dev/null
++++ b/pkgs/applications/editors/vscode/extensions/lua/default.nix
+@@ -0,0 +1,27 @@
++{ lib
++, vscode-utils
++, sumneko-lua-language-server
++}:
++
++vscode-utils.buildVscodeMarketplaceExtension {
++  mktplcRef = {
++    name = "lua";
++    publisher = "sumneko";
++    version = "3.5.6";
++    sha256 = "sha256-Unzs9rX/0MlQprSvScdBCCFMeLCaGzWsMbcFqSKY2XY=";
++  };
++
++  patches = [ ./remove-chmod.patch ];
++
++  postInstall = ''
++    ln -sf ${sumneko-lua-language-server}/bin/lua-language-server \
++      $out/$installPrefix/server/bin/lua-language-server
++  '';
++
++  meta = with lib; {
++    description = "The Lua language server provides various language features for Lua to make development easier and faster.";
++    homepage = "https://marketplace.visualstudio.com/items?itemName=sumneko.lua";
++    license = licenses.mit;
++    maintainers = with maintainers; [ lblasc ];
++  };
++}
+diff --git a/pkgs/applications/editors/vscode/extensions/lua/remove-chmod.patch b/pkgs/applications/editors/vscode/extensions/lua/remove-chmod.patch
+new file mode 100644
+index 000000000000..8b9028625aa8
+--- /dev/null
++++ b/pkgs/applications/editors/vscode/extensions/lua/remove-chmod.patch
+@@ -0,0 +1,16 @@
++diff --git a/client/out/languageserver.js b/client/out/languageserver.js
++index 6c7429c..6f53aa4 100644
++--- a/client/out/languageserver.js
+++++ b/client/out/languageserver.js
++@@ -79,11 +79,9 @@ class LuaClient {
++                     break;
++                 case "linux":
++                     command = this.context.asAbsolutePath(path.join('server', binDir ? binDir : 'bin-Linux', 'lua-language-server'));
++-                    yield fs.promises.chmod(command, '777');
++                     break;
++                 case "darwin":
++                     command = this.context.asAbsolutePath(path.join('server', binDir ? binDir : 'bin-macOS', 'lua-language-server'));
++-                    yield fs.promises.chmod(command, '777');
++                     break;
++             }
++             let serverOptions = {
