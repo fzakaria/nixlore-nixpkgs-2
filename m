@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sssd: 2.7.4 -> 2.8.0
-Date: Sun, 09 Oct 2022 21:47:44 +0000
-Message-ID: <195026.merged.1665352064@nixpkgs.nixlore.dev>
-In-Reply-To: <195026@nixpkgs.nixlore.dev>
-References: <195026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] csv2parquet: init at 0.6.0
+Date: Sun, 09 Oct 2022 21:53:54 +0000
+Message-ID: <194952.merged.1665352434@nixpkgs.nixlore.dev>
+In-Reply-To: <194952@nixpkgs.nixlore.dev>
+References: <194952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195026
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194952
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 794343c816c0d0052d436fe1d027063db5316ed7.
+Merged into master as c30848bad1b0f065e14b81af2413579e7ba19618.
