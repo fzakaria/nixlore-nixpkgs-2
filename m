@@ -1,92 +1,52 @@
-From: "Rahul Butani" <rrbutani@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] utm: init at 3.2.4
-Date: Sun, 09 Oct 2022 19:52:52 +0000
-Message-ID: <195274.patch.1fbfdb6bdfe8@nixpkgs.nixlore.dev>
-In-Reply-To: <195274@nixpkgs.nixlore.dev>
-References: <195274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] armTrustedFirmware: Fix bintools 2.39 regression (LOAD segment with RWX)
+Date: Sun, 09 Oct 2022 19:54:09 +0000
+Message-ID: <195275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195274/commits/1fbfdb6bdfe8e0639e8874ee8d1144d08c1c9712
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195275
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/utm/default.nix | 53 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/os-specific/darwin/utm/default.nix
+###### Description of changes
 
-diff --git a/pkgs/os-specific/darwin/utm/default.nix b/pkgs/os-specific/darwin/utm/default.nix
-new file mode 100644
-index 000000000000..7eae819a9736
---- /dev/null
-+++ b/pkgs/os-specific/darwin/utm/default.nix
-@@ -0,0 +1,53 @@
-+{ lib
-+, undmg
-+, fetchurl
-+, stdenvNoCC
-+}:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "utm";
-+  version = "3.2.4";
-+
-+  src = fetchurl {
-+    url = "https://github.com/utmapp/UTM/releases/download/v${version}/UTM.dmg";
-+    sha256 = "sha256-ejUfL6UHqMusVfaglGlODKtFfKbNwzZ1LmRkcSzieso=";
-+  };
-+
-+  nativeBuildInputs = [ undmg ];
-+
-+  sourceRoot = ".";
-+  installPhase = ''
-+    mkdir -p $out/Applications
-+    cp -r *.app $out/Applications
-+  '';
-+
-+  meta = with lib; {
-+    description = "Full featured system emulator and virtual machine host for iOS and macOS";
-+    longDescription = ''
-+      UTM is a full featured system emulator and virtual machine host for iOS
-+      and macOS. It is based off of QEMU. In short, it allows you to run
-+      Windows, Linux, and more on your Mac, iPhone, and iPad.
-+
-+      Features:
-+        - Full system emulation (MMU, devices, etc) using QEMU
-+        - 30+ processors supported including x86_64, ARM64, and RISC-V
-+        - VGA graphics mode using SPICE and QXL
-+        - Text terminal mode
-+        - USB devices
-+        - JIT based acceleration using QEMU TCG
-+        - Frontend designed from scratch for macOS 11 and iOS 11+ using the
-+          latest and greatest APIs
-+        - Create, manage, run VMs directly from your device
-+        - Hardware accelerated virtualization using Hypervisor.framework and
-+          QEMU
-+        - Boot macOS guests with Virtualization.framework on macOS 12+
-+    '';
-+    homepage = "https://mac.getutm.app/";
-+    changelog = "https://github.com/utmapp/${pname}/releases/tag/v${version}";
-+    mainProgram = "UTM";
-+    license = licenses.apsl20;
-+    platforms = platforms.darwin;
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    maintainers = with maintainers; [ rrbutani ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8854ce1aa705..a18919dffab0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32053,6 +32053,8 @@ with pkgs;
- 
-   uwimap = callPackage ../tools/networking/uwimap { };
- 
-+  utm = callPackage ../os-specific/darwin/utm { };
-+
-   utox = callPackage ../applications/networking/instant-messengers/utox { };
- 
-   valentina = libsForQt5.callPackage ../applications/misc/valentina { };
+Fixes:
+```
+.../aarch64-unknown-linux-gnu-ld.bfd: warning: /build/source/build/rk3399/release/bl31/bl31.elf has a LOAD segment with RWX permissions
+.../aarch64-unknown-linux-gnu-ld.bfd: warning: /build/source/build/rk3399/release/bl31/bl31.elf has a LOAD segment with RWX permissions
+.../aarch64-unknown-linux-gnu-ld.bfd: warning: /build/source/build/rk3399/release/bl31/bl31.elf has a LOAD segment with RWX permissions
+make: *** [Makefile:1306: /build/source/build/rk3399/release/bl31/bl31.elf] Error 1
+```
+See: https://developer.trustedfirmware.org/T996
+
+###### Things done
+
+Tested all of aarch64 and armv7l U-Boot builds.
+
+Only ODROID-C2 fails, due to unrelated-to-this-fix problems, and is not a regression.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195275
+base-commit: 1a615dc4ac20953d9f98e5e7101fe00bc71e9dae
