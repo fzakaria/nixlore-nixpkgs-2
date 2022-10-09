@@ -1,27 +1,21 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mediathekview: 13.8.0 -> 13.9.1
-Date: Sun, 09 Oct 2022 08:54:10 +0000
-Message-ID: <194125.rc990758013@nixpkgs.nixlore.dev>
-In-Reply-To: <194125.rc990743678@nixpkgs.nixlore.dev>
-References: <194125@nixpkgs.nixlore.dev> <194125.rc990743678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nixpkgs: make `nixpkgs.config` mergeable
+Date: Sun, 09 Oct 2022 10:09:21 +0000
+Message-ID: <194207.c1272506549@nixpkgs.nixlore.dev>
+In-Reply-To: <194207@nixpkgs.nixlore.dev>
+References: <194207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194125#discussion_r990758013
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194207#issuecomment-1272506549
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mediathekview/default.nix b/pkgs/applications/video/mediathekview/default.nix
-> @@ -1,33 +1,35 @@
-> [...]
->    pname = "mediathekview";
->    src = fetchurl {
->      url = "https://download.mediathekview.de/stabil/MediathekView-${version}-linux.tar.gz";
-> -    sha256 = "0zfkwz5psv7m0881ykgqrxwjhadg39c55aj2wpy7m1jdara86c5q";
-> +    sha256 = "4BYKkYhl1YjiAZyfNRdV5KQL+dVkL058uhTG892mXUM=";
->    };
->  
-> +  buildInputs = [ libglvnd libnotify ];
+> I agree raw is a bit excessive, but I'd rather have something unsupported than something that's subtly broken by default. We can't just assume that any attrset can be merged, because we have no idea what it is supposed to mean.
 
-Good point, I've removed it.
+So, your suggestion is to just use `raw` to have some **basic** merging capabilities (e.g. for `allowUnfree` and freeform options that are not an attr-set)?
+
+> We should have a type for overlays
+
+Is that related to this change? Overlays are IIRC not passed into `config`, but directly to `<nixpkgs>`.
