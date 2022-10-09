@@ -1,27 +1,17 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/please: init module
-Date: Sun, 09 Oct 2022 15:17:28 +0000
-Message-ID: <192671.rc990801492@nixpkgs.nixlore.dev>
-In-Reply-To: <192671.rc990789273@nixpkgs.nixlore.dev>
-References: <192671@nixpkgs.nixlore.dev> <192671.rc990789273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] cc-wrapper: generating compile_commands.json using cc-wrapper
+Date: Sun, 09 Oct 2022 15:31:06 +0000
+Message-ID: <192694.c1272566926@nixpkgs.nixlore.dev>
+In-Reply-To: <192694@nixpkgs.nixlore.dev>
+References: <192694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192671#discussion_r990801492
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192694#issuecomment-1272566926
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/please.nix b/nixos/modules/security/please.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +let
-> +  cfg = config.security.please;
-> +  ini = pkgs.formats.ini { };
-> +in
-> +{
-> +  options.security.please = {
-> +    enable = mkEnableOption (mdDoc ''
-> +      please, a tool which allows non-root users to execute commands as root
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Clarified that part.
+https://discourse.nixos.org/t/using-nix-infrastructure-to-reliably-generate-compile-commands-json/21961/14
