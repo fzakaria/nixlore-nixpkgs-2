@@ -1,26 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib/options/showOption: fix quoting of attr-names that are not identifiers
-Date: Sun, 09 Oct 2022 11:49:54 +0000
-Message-ID: <194035.rc990778361@nixpkgs.nixlore.dev>
-In-Reply-To: <194035.rc990775076@nixpkgs.nixlore.dev>
-References: <194035@nixpkgs.nixlore.dev> <194035.rc990775076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] retroarch: 1.10.3 -> 1.11.0; libretro: unstable-2022-04-21 -> unstable-2022-10-01
+Date: Sun, 09 Oct 2022 13:05:55 +0000
+Message-ID: <193939.c1272538593@nixpkgs.nixlore.dev>
+In-Reply-To: <193939@nixpkgs.nixlore.dev>
+References: <193939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194035#discussion_r990778361
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193939#issuecomment-1272538593
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-options-doc/options-to-docbook.xsl b/nixos/lib/make-options-doc/options-to-docbook.xsl
-> @@ -39,8 +39,8 @@
->              concat('opt-',
->                translate(
->                  attr[@name = 'name']/string/@value,
-> -                '*&lt; >[]:',
-> -                '_______'
-> +                '*&lt; >[]:&quot;',
-> +                '________'
+> FYI this PR apparently broke previously working build on aarch64-darwin: https://hydra.nixos.org/job/nixpkgs/nixpkgs-unstable-aarch64-darwin/retroarchBare.aarch64-darwin
 
-Then that would have been a problem before.
-You'd have to define `options."" = mkOption ...` at the top level, which I don't think is something we have to worry about.
+MacOS builds are not working correctly anyway for a bunch of other issues. Maybe I should just mark it as broken.
