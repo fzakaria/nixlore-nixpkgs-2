@@ -1,59 +1,51 @@
 From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] guake: 3.6.3 -> 3.9.0
-Date: Sun, 09 Oct 2022 09:45:56 +0000
-Message-ID: <195210.patch.5819054b6790@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] guake: update release notes
+Date: Sun, 09 Oct 2022 09:45:57 +0000
+Message-ID: <195210.patch.d34cf47881fe@nixpkgs.nixlore.dev>
 In-Reply-To: <195210@nixpkgs.nixlore.dev>
 References: <195210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195210/commits/5819054b67906123fbf2dfceb1d2b8c7c2189da8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195210/commits/d34cf47881fe1d1cd46b96df1f73e991332b2973
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2021-23556
 ---
- .../applications/terminal-emulators/guake/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ .../doc/manual/from_md/release-notes/rl-2211.section.xml  | 8 ++++++++
+ nixos/doc/manual/release-notes/rl-2211.section.md         | 2 ++
+ 2 files changed, 10 insertions(+)
 
-diff --git a/pkgs/applications/terminal-emulators/guake/default.nix b/pkgs/applications/terminal-emulators/guake/default.nix
-index cc2dc5c55d61..84674881a73a 100644
---- a/pkgs/applications/terminal-emulators/guake/default.nix
-+++ b/pkgs/applications/terminal-emulators/guake/default.nix
-@@ -15,15 +15,15 @@
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+index 78bd6c6a22d8..44c820411baa 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+@@ -703,6 +703,14 @@
+           release notes</link> for more details.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          The <literal>guake</literal> package has been updated from
++          3.6.3 to 3.9.0, see the
++          <link xlink:href="https://github.com/Guake/guake/releases">changelog</link>
++          for more details.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           <literal>dockerTools.buildImage</literal> deprecates the
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+index 37b0db8a8ce1..a65877f359f9 100644
+--- a/nixos/doc/manual/release-notes/rl-2211.section.md
++++ b/nixos/doc/manual/release-notes/rl-2211.section.md
+@@ -230,6 +230,8 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "guake";
--  version = "3.6.3";
-+  version = "3.9.0";
+ - The `diamond` package has been update from 0.8.36 to 2.0.15. See the [upstream release notes](https://github.com/bbuchfink/diamond/releases) for more details.
  
-   format = "other";
++- The `guake` package has been updated from 3.6.3 to 3.9.0, see the [changelog](https://github.com/Guake/guake/releases) for more details.
++
+ - `dockerTools.buildImage` deprecates the misunderstood `contents` parameter, in favor of `copyToRoot`.
+   Use `copyToRoot = buildEnv { ... };` or similar if you intend to add packages to `/bin`.
  
-   src = fetchFromGitHub {
-     owner = "Guake";
-     repo = "guake";
--    rev = version;
--    sha256 = "13ipnmqcyixpa6qv83m0f91za4kar14s5jpib68b32z65x1h0j3b";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-BW13fBH26UqMPMjV8JC4QkpgzyoPfCpAfSkJD68uOZU=";
-   };
- 
-   # Strict deps breaks guake
-@@ -55,12 +55,15 @@ python3.pkgs.buildPythonApplication rec {
-     pycairo
-     pygobject3
-     setuptools
-+    setuptools-scm
-+    pyyaml
-   ];
- 
-   PBR_VERSION = version; # pbr needs either .git directory, sdist, or env var
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
- 
-   makeFlags = [
--    "prefix=${placeholder "out"}"
-+    "PREFIX=${placeholder "out"}"
-   ];
- 
-   preFixup = ''
