@@ -1,26 +1,29 @@
-From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: 404.0.0 -> 405.0.0
-Date: Sun, 09 Oct 2022 15:21:31 +0000
-Message-ID: <195229.c1272564917@nixpkgs.nixlore.dev>
-In-Reply-To: <195229@nixpkgs.nixlore.dev>
-References: <195229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] weechat: 3.6 -> 3.7 and other stuff
+Date: Sun, 09 Oct 2022 15:22:35 +0000
+Message-ID: <195239.rc990802080@nixpkgs.nixlore.dev>
+In-Reply-To: <195239.patch.cea0c62688fb@nixpkgs.nixlore.dev>
+References: <195239@nixpkgs.nixlore.dev> <195239.patch.cea0c62688fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195229#issuecomment-1272564917
-X-GitHub-Login: iAmMrinal0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195239#discussion_r990802080
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pborzenkov spun up a test instance to verify. it seems to work
+> diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
+> @@ -1,56 +1,63 @@
+> [...]
+>        pname = "weechat";
+>  
+>        hardeningEnable = [ "pie" ];
+>  
+>        src = fetchurl {
+>          url = "https://weechat.org/files/src/weechat-${version}.tar.bz2";
+> -        sha256 = "sha256-GkYN/Y4LQQr7GdSDu0ucXXM9wWPAqKD1txJXkOhJMDc=";
+> +        sha256 = "sha256-n5kvC//h85c4IvkrCVTz+F0DcCC5rdRkvj8W3fUPXI8=";
 
-```
-$ results/google-cloud-sdk/bin/gcloud sql connect test-google-cloud-sdk
-Allowlisting your IP for incoming connection for 5 minutes...done.
-Connecting to database with SQL user [postgres].Password:
-psql (12.12 (Ubuntu 12.12-0ubuntu0.20.04.1), server 14.4)
-WARNING: psql major version 12, server major version 14.
-         Some psql features might not work.
-SSL connection (protocol: TLSv1.3, cipher: TLS_AES_256_GCM_SHA384, bits: 256, compression: off)
-Type "help" for help.
+```suggestion
+        hash = "sha256-n5kvC//h85c4IvkrCVTz+F0DcCC5rdRkvj8W3fUPXI8=";
 ```
