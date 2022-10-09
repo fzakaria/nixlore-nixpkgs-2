@@ -1,15 +1,22 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.05] linux_6_0: init at 6.0
-Date: Sun, 09 Oct 2022 18:28:51 +0000
-Message-ID: <195069.merged.1665340131@nixpkgs.nixlore.dev>
-In-Reply-To: <195069@nixpkgs.nixlore.dev>
-References: <195069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] exiftool: 12.39 -> 12.49
+Date: Sun, 09 Oct 2022 20:40:16 +0000
+Message-ID: <195084.c1272623773@nixpkgs.nixlore.dev>
+In-Reply-To: <195084@nixpkgs.nixlore.dev>
+References: <195084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195069
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195084#issuecomment-1272623773
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 98fc76182b92b7ad4281db58ec8b8c787f2eb7b5.
+> > @ofborg build mat2
+> > Fails for me, macos 10.15 & nixos x86_64
+> 
+> Indeed, looks like it is related to https://0xacab.org/jvoisin/mat2/-/issues/178
+
+Fixed with https://0xacab.org/jvoisin/mat2/-/commit/618e0a8e3984fd534b95ef3dbdcb8a76502c90b5 on master
+
+And patched the faulty test in mat2 package.
