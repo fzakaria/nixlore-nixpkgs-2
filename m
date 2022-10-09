@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exiv2: drop a test on darwin
-Date: Sun, 09 Oct 2022 16:17:20 +0000
-Message-ID: <195191.c1272576340@nixpkgs.nixlore.dev>
-In-Reply-To: <195191@nixpkgs.nixlore.dev>
-References: <195191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exiv2: drop a test on darwin, really now
+Date: Sun, 09 Oct 2022 16:18:17 +0000
+Message-ID: <195249.r1135362812@nixpkgs.nixlore.dev>
+In-Reply-To: <195249@nixpkgs.nixlore.dev>
+References: <195249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195191#issuecomment-1272576340
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195249#pullrequestreview-1135362812
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uh, I did this PR wrong.  Retry: https://github.com/NixOS/nixpkgs/pull/195249
+Approved.
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>
