@@ -1,51 +1,22 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "circular17" <circular17@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No GSettings schemas are installed on the system (pkgs.onlykey)
-Date: Sat, 08 Oct 2022 15:19:34 +0000
-Message-ID: <181500.c1272341222@nixpkgs.nixlore.dev>
-In-Reply-To: <181500@nixpkgs.nixlore.dev>
-References: <181500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazpaint: Mark as broken
+Date: Sun, 09 Oct 2022 08:33:40 +0000
+Message-ID: <181093.c1272488923@nixpkgs.nixlore.dev>
+In-Reply-To: <181093@nixpkgs.nixlore.dev>
+References: <181093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181500#issuecomment-1272341222
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181093#issuecomment-1272488923
+X-GitHub-Login: circular17
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the important parts of default.nix are
+I've tried reproducing the error without success.
 
-```nix
-{
-  script = writeShellScript "${onlykey.packageName}-starter-${onlykey.version}" ''
-    ${node_webkit}/bin/nw ${onlykey}/lib/node_modules/${onlykey.packageName}/build
-  '';
-}
-```
+I notice that the version indicated in the nix file is 7.2 whereas latest version is 7.2.2. Maybe the bug is fixed already?
 
-and
+If you still get the error, you can try building in Debug mode instead of Release to get more information.
+That would be using ``--build-mode=Debug`` option in ``lazbuild`` command.
 
-
-```nix
-runCommand "${onlykey.packageName}-${onlykey.version}" { } ''
-  mkdir -p $out/bin
-  ln -s ${script} $out/bin/onlykey
-''
-```
-
-runCommand
-https://ryantm.github.io/nixpkgs/builders/trivial-builders/#trivial-builder-runCommand
-
-so you could replace the `runCommand` call with the usual
-
-```nix
-stdenv.mkDerivation {
-  pname = "...";
-  version = "...";
-  nativeBuildInputs = [ wrapGAppsHook ];
-  dontUnpack = true;
-  buildPhase = ''
-    mkdir -p $out/bin
-    ln -s ${script} $out/bin/onlykey
-  '';
-}
-```
+Note that the binary would end up in a different directory, namely ``lazpaint/debug/x86_64*.nosync/``
