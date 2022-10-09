@@ -1,68 +1,41 @@
-From: "Konstantin Alekseev" <mail@kalekseev.com>
+From: "NULLx76" <NULLx76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromedriver: fix darwin aarch64
-Date: Sun, 09 Oct 2022 11:18:09 +0000
-Message-ID: <195220.patch.d5ade8400e95@nixpkgs.nixlore.dev>
-In-Reply-To: <195220@nixpkgs.nixlore.dev>
-References: <195220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] catppuccin-cursors: init at 0.2.0
+Date: Sun, 09 Oct 2022 11:24:25 +0000
+Message-ID: <195221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195220/commits/d5ade8400e9569ec70c05eecad1d47b9a533d52f
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195221
+X-GitHub-Login: NULLx76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c02b06d612c164d4915675080516a4c43068f2a4)
----
- pkgs/applications/networking/browsers/chromium/update.py  | 4 +---
- .../networking/browsers/chromium/upstream-info.json       | 2 +-
- pkgs/development/tools/selenium/chromedriver/default.nix  | 8 ++++----
- 3 files changed, 6 insertions(+), 8 deletions(-)
+###### Description of changes
+adds the catppuccin styled cursors. the gtk theme is already in nixpkgs and this adds the cursors as well.
+[Here](https://github.com/catppuccin/cursors) is the home page.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/update.py b/pkgs/applications/networking/browsers/chromium/update.py
-index 32e2dd010bec..2a370a1a33b8 100755
---- a/pkgs/applications/networking/browsers/chromium/update.py
-+++ b/pkgs/applications/networking/browsers/chromium/update.py
-@@ -70,9 +70,7 @@ def get_matching_chromedriver(version):
-             'version': chromedriver_version,
-             'sha256_linux': nix_prefetch_url(get_chromedriver_url('linux64')),
-             'sha256_darwin': nix_prefetch_url(get_chromedriver_url('mac64')),
--            # TODO: No such object: chromedriver/106.0.5249.61/chromedriver_mac64_m1.zip:
--            # 'sha256_darwin_aarch64': nix_prefetch_url(get_chromedriver_url('mac64_m1'))
--            'sha256_darwin_aarch64': "0000000000000000000000000000000000000000000000000000000000000000"
-+            'sha256_darwin_aarch64': nix_prefetch_url(get_chromedriver_url('mac_arm64'))
-         }
- 
- 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 1cf024a4d6b8..890804559094 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -15,7 +15,7 @@
-       "version": "106.0.5249.61",
-       "sha256_linux": "0l2270d5az46pc6icpn3zx7yr8ilkszsrfy3qmwrx3cyc4xnmznj",
-       "sha256_darwin": "07k76i9m3j34h6ybn1wafy39d2ngf06bhp24qzwvv45rks714hqa",
--      "sha256_darwin_aarch64": "0000000000000000000000000000000000000000000000000000000000000000"
-+      "sha256_darwin_aarch64": "1nvid0s44nlzy46cgxzsyyb3jfpyl3xy7aqafwskmbxdczx7bdap"
-     }
-   },
-   "beta": {
-diff --git a/pkgs/development/tools/selenium/chromedriver/default.nix b/pkgs/development/tools/selenium/chromedriver/default.nix
-index 1e06a06e55f1..4628fe04ac4a 100644
---- a/pkgs/development/tools/selenium/chromedriver/default.nix
-+++ b/pkgs/development/tools/selenium/chromedriver/default.nix
-@@ -18,10 +18,10 @@ let
-       sha256 = upstream-info.sha256_darwin;
-     };
- 
--    # aarch64-darwin = {
--    #   system = "mac64_m1";
--    #   sha256 = upstream-info.sha256_darwin_aarch64;
--    # };
-+    aarch64-darwin = {
-+      system = "mac_arm64";
-+      sha256 = upstream-info.sha256_darwin_aarch64;
-+    };
-   };
- 
-   spec = allSpecs.${stdenv.hostPlatform.system}
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195221
+base-commit: 74fc4924fb2d678ff4fdf49b38040e635ebee5c2
