@@ -1,48 +1,42 @@
 From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] libmicrohttpd_0_9_69: init at 0.9.69
-Date: Sun, 09 Oct 2022 10:54:23 +0000
-Message-ID: <195217.patch.fe2d699e4131@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] proxysql: switch libmicrohttpd from 0.9.70 to 0.9.69
+Date: Sun, 09 Oct 2022 10:54:24 +0000
+Message-ID: <195217.patch.a9cd13546b0b@nixpkgs.nixlore.dev>
 In-Reply-To: <195217@nixpkgs.nixlore.dev>
 References: <195217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195217/commits/fe2d699e41317beadb4b075f8d1bb40309fe1a0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195217/commits/a9cd13546b0bfea319ce71f359a12710946b84a1
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+0.9.70 is vulnerable to CVE-2021-3466, but 0.9.69 is fine.
+proxysql is not yet compatible with 0.9.71
 ---
- pkgs/development/libraries/libmicrohttpd/0.9.69.nix | 10 ++++++++++
- pkgs/top-level/all-packages.nix                     |  1 +
- 2 files changed, 11 insertions(+)
- create mode 100644 pkgs/development/libraries/libmicrohttpd/0.9.69.nix
+ pkgs/servers/sql/proxysql/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libmicrohttpd/0.9.69.nix b/pkgs/development/libraries/libmicrohttpd/0.9.69.nix
-new file mode 100644
-index 000000000000..866658c224f3
---- /dev/null
-+++ b/pkgs/development/libraries/libmicrohttpd/0.9.69.nix
-@@ -0,0 +1,10 @@
-+{ callPackage, fetchurl }:
-+
-+callPackage ./generic.nix ( rec {
-+  version = "0.9.69";
-+
-+  src = fetchurl {
-+    url = "mirror://gnu/libmicrohttpd/libmicrohttpd-${version}.tar.gz";
-+    sha256 = "sha256-+5trFIt4dJPmN9MINYhxHmXLy3JvoCzuLNVDxd4n434=";
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f3cdbf696c65..01d5af044c91 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20216,6 +20216,7 @@ with pkgs;
- 
-   libmemcached = callPackage ../development/libraries/libmemcached { };
- 
-+  libmicrohttpd_0_9_69 = callPackage ../development/libraries/libmicrohttpd/0.9.69.nix { };
-   libmicrohttpd_0_9_70 = callPackage ../development/libraries/libmicrohttpd/0.9.70.nix { };
-   libmicrohttpd_0_9_71 = callPackage ../development/libraries/libmicrohttpd/0.9.71.nix { };
-   libmicrohttpd_0_9_72 = callPackage ../development/libraries/libmicrohttpd/0.9.72.nix { };
+diff --git a/pkgs/servers/sql/proxysql/default.nix b/pkgs/servers/sql/proxysql/default.nix
+index b8748368c50d..97b0591cbff7 100644
+--- a/pkgs/servers/sql/proxysql/default.nix
++++ b/pkgs/servers/sql/proxysql/default.nix
+@@ -16,7 +16,7 @@
+ , libev
+ , libgcrypt
+ , libinjection
+-, libmicrohttpd_0_9_70
++, libmicrohttpd_0_9_69
+ , libuuid
+ , lz4
+ , nlohmann_json
+@@ -100,7 +100,7 @@ stdenv.mkDerivation rec {
+         { f = "libdaemon"; p = libdaemon; }
+         { f = "libev"; p = libev; }
+         { f = "libinjection"; p = libinjection; }
+-        { f = "libmicrohttpd"; p = libmicrohttpd_0_9_70; }
++        { f = "libmicrohttpd"; p = libmicrohttpd_0_9_69; }
+         { f = "libssl"; p = openssl; }
+         { f = "lz4"; p = lz4; }
+         { f = "pcre"; p = pcre; }
