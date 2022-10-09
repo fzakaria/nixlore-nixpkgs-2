@@ -1,86 +1,41 @@
-From: "mingchuan" <ming@culpring.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] beeref: init at 0.2.0
+Subject: [PATCH 0/1] flutter: enable aarch64-linux support
 Date: Sun, 09 Oct 2022 23:33:41 +0000
-Message-ID: <195301.patch.d14405d54358@nixpkgs.nixlore.dev>
-In-Reply-To: <195301@nixpkgs.nixlore.dev>
-References: <195301@nixpkgs.nixlore.dev>
+Message-ID: <195302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195301/commits/d14405d54358df166f4812616bf64b5f89185347
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195302
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/beeref/default.nix | 47 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/applications/graphics/beeref/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/graphics/beeref/default.nix b/pkgs/applications/graphics/beeref/default.nix
-new file mode 100644
-index 000000000000..85fc448affb7
---- /dev/null
-+++ b/pkgs/applications/graphics/beeref/default.nix
-@@ -0,0 +1,47 @@
-+{ python39Packages
-+, fetchFromGitHub
-+, lib
-+}:
-+
-+# Doesn't work with python 3.10 due to behavior change of extension interface.
-+# https://github.com/rbreu/beeref/issues/54
-+with python39Packages;
-+buildPythonApplication rec {
-+  pname = "beeref";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "rbreu";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-zlb+ukPMoahwQTCWq2sq5dQveqLQLtn3pKuq+0AIqho=";
-+  };
-+
-+  prePatch = ''
-+    # Relax install dependency requirements
-+    substituteInPlace setup.py \
-+      --replace "pyQt6>=6.1,<=6.1.1" "pyQt6" \
-+      --replace "pyQt6-Qt6>=6.1,<=6.1.1" ""
-+  '';
-+
-+  preCheck = ''
-+    export HOME=$TMPDIR
-+  '';
-+
-+  checkInputs = [ httpretty pytest ];
-+
-+  propagatedBuildInputs = [
-+    setuptools
-+    pyqt6
-+    exif
-+    rectangle-packer
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://beeref.org/";
-+    description = "A Simple Reference Image Viewer";
-+    license = licenses.gpl3Only;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ sifmelcara ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 383eba56b826..4124a7226acb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4980,6 +4980,8 @@ with pkgs;
-   beetsPackages = lib.recurseIntoAttrs (callPackage ../tools/audio/beets { });
-   inherit (beetsPackages) beets beets-unstable;
- 
-+  beeref = qt6Packages.callPackage ../applications/graphics/beeref { };
-+
-   bento4 = callPackage ../tools/video/bento4 { };
- 
-   bepasty = callPackage ../tools/misc/bepasty { };
+i've used this patch to build and run the existing fluffychat package (flutter2) on an aarch64 Pinephone, and the kaiteki package (flutter 3) packaged [here](https://github.com/NixOS/nixpkgs/pull/193169).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195302
+base-commit: a57742dc2862f6d59109e23b4c9b2c0b41450b44
