@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] libmicrohttpd_0_9_70: drop
-Date: Sun, 09 Oct 2022 12:20:32 +0000
-Message-ID: <195217.c1272530587@nixpkgs.nixlore.dev>
-In-Reply-To: <195217@nixpkgs.nixlore.dev>
-References: <195217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-watcom-v2-unwrapped: opt-out of nixpkgs-update
+Date: Sun, 09 Oct 2022 12:22:34 +0000
+Message-ID: <195225.merged.1665318154@nixpkgs.nixlore.dev>
+In-Reply-To: <195225@nixpkgs.nixlore.dev>
+References: <195225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195217#issuecomment-1272530587
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195225
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can't backport a package drop to stable, but we _can_ mark it with `knownVulnerabilities`
+Merged into master as 64b7da8ef32b43be9894b61b4ca3bdbcedbc92ad.
