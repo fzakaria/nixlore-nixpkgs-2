@@ -1,136 +1,46 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] weechat: add PHP support
-Date: Sun, 09 Oct 2022 14:49:53 +0000
-Message-ID: <195239.patch.cea0c62688fb@nixpkgs.nixlore.dev>
-In-Reply-To: <195239@nixpkgs.nixlore.dev>
-References: <195239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uboot: 2022.07 -> 2022.10
+Date: Sun, 09 Oct 2022 14:50:14 +0000
+Message-ID: <195240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195239/commits/cea0c62688fba15ecbe4b94541e30c0773320e9b
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195240
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add PHP support, but do not include it in the wrapper by default, because
-- it doesn't build on Darwin,
-- it doubles the closure size,
-- there are no official scripts written in PHP,
-- it's probably broken: the [example PHP
-  script](https://weechat.org/files/doc/stable/weechat_scripting.en.html#register_function)
-  from the manual fails to load.
+###### Description of changes
 
-Enable build-time tests (except on Darwin as they don't build).
+Update to latest uboot release.
+I run this uboot version on my raspberry pi 3b without problems.
+For more tests, I built following packages successfully:
+- ubootTools
+- pkgsCross.armv7l-hf-multiplatform.ubootClearfog
+- pkgsCross.aarch64-multiplatform.ubootRaspberryPi4_64bit
 
-Remove `-DENABLE_JAVASCRIPT=OFF`, which was made the default upstream [a long time
-ago](https://github.com/weechat/weechat/commit/340d6646a6371e2f224d392c9b1b44c8a20b5074).
+###### Things done
 
-Add myself as a maintainer.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../networking/irc/weechat/default.nix        | 21 ++++++++++++-------
- .../networking/irc/weechat/wrapper.nix        |  8 ++++++-
- 2 files changed, 21 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
-index c84262d3db36..132504a20e16 100644
---- a/pkgs/applications/networking/irc/weechat/default.nix
-+++ b/pkgs/applications/networking/irc/weechat/default.nix
-@@ -1,20 +1,25 @@
- { stdenv, fetchurl, lib
- , ncurses, openssl, aspell, gnutls, gettext
- , zlib, curl, pkg-config, libgcrypt
--, cmake, makeWrapper, libobjc, libresolv, libiconv
-+, cmake, libobjc, libresolv, libiconv
- , asciidoctor # manpages
-+, enableTests ? !stdenv.isDarwin, cpputest
- , guileSupport ? true, guile
- , luaSupport ? true, lua5
- , perlSupport ? true, perl
- , pythonSupport ? true, python3Packages
- , rubySupport ? true, ruby
- , tclSupport ? true, tcl
-+, phpSupport ? !stdenv.isDarwin, php, systemd, libxml2, pcre2, libargon2
- , extraBuildInputs ? []
--, fetchpatch
- }:
- 
- let
-   inherit (python3Packages) python;
-+  php-embed = php.override {
-+    embedSupport = true;
-+    apxs2Support = false;
-+  };
-   plugins = [
-     { name = "perl"; enabled = perlSupport; cmakeFlag = "ENABLE_PERL"; buildInputs = [ perl ]; }
-     { name = "tcl"; enabled = tclSupport; cmakeFlag = "ENABLE_TCL"; buildInputs = [ tcl ]; }
-@@ -22,6 +27,9 @@ let
-     { name = "guile"; enabled = guileSupport; cmakeFlag = "ENABLE_GUILE"; buildInputs = [ guile ]; }
-     { name = "lua"; enabled = luaSupport; cmakeFlag = "ENABLE_LUA"; buildInputs = [ lua5 ]; }
-     { name = "python"; enabled = pythonSupport; cmakeFlag = "ENABLE_PYTHON3"; buildInputs = [ python ]; }
-+    { name = "php"; enabled = phpSupport; cmakeFlag = "ENABLE_PHP"; buildInputs = [
-+      php-embed.unwrapped.dev libxml2 pcre2 libargon2
-+    ] ++ lib.optional stdenv.isLinux systemd; }
-   ];
-   enabledPlugins = builtins.filter (p: p.enabled) plugins;
- 
-@@ -42,15 +50,14 @@ let
- 
-       cmakeFlags = with lib; [
-         "-DENABLE_MAN=ON"
--        "-DENABLE_DOC=OFF"         # TODO: Documentation fails to build, was deactivated to push through security update
--        "-DENABLE_JAVASCRIPT=OFF"  # Requires v8 <= 3.24.3, https://github.com/weechat/weechat/issues/360
--        "-DENABLE_PHP=OFF"
-+        "-DENABLE_DOC=OFF"         # TODO(@ncfavier): Documentation fails to build, was deactivated to push through security update
-+        "-DENABLE_TESTS=${if enableTests then "ON" else "OFF"}"
-       ]
-         ++ optionals stdenv.isDarwin ["-DICONV_LIBRARY=${libiconv}/lib/libiconv.dylib"]
-         ++ map (p: "-D${p.cmakeFlag}=" + (if p.enabled then "ON" else "OFF")) plugins
-         ;
- 
--      nativeBuildInputs = [ cmake pkg-config makeWrapper asciidoctor ];
-+      nativeBuildInputs = [ cmake pkg-config asciidoctor ] ++ lib.optional enableTests cpputest;
-       buildInputs = with lib; [
-           ncurses openssl aspell gnutls gettext zlib curl
-           libgcrypt ]
-@@ -85,7 +92,7 @@ let
-           on https://nixos.org/nixpkgs/manual/#sec-weechat .
-         '';
-         license = lib.licenses.gpl3;
--        maintainers = with lib.maintainers; [ lovek323 ];
-+        maintainers = with lib.maintainers; [ ncfavier ];
-         platforms = lib.platforms.unix;
-       };
-     }
-diff --git a/pkgs/applications/networking/irc/weechat/wrapper.nix b/pkgs/applications/networking/irc/weechat/wrapper.nix
-index 5c06bb8517a2..353b7ffd6fda 100644
---- a/pkgs/applications/networking/irc/weechat/wrapper.nix
-+++ b/pkgs/applications/networking/irc/weechat/wrapper.nix
-@@ -7,7 +7,11 @@ weechat:
- let
-   wrapper = {
-     installManPages ? true
--  , configure ? { availablePlugins, ... }: { plugins = builtins.attrValues availablePlugins; }
-+  , configure ? { availablePlugins, ... }: {
-+      # Do not include PHP by default, because it bloats the closure, doesn't
-+      # build on Darwin, and there are no official PHP scripts.
-+      plugins = builtins.attrValues (builtins.removeAttrs availablePlugins [ "php" ]);
-+    }
-   }:
- 
-   let
-@@ -21,6 +25,7 @@ let
-           '';
-           withPackages = pkgsFun: (python // {
-             extraEnv = ''
-+              ${python.extraEnv}
-               export PYTHONHOME="${python3Packages.python.withPackages pkgsFun}"
-             '';
-           });
-@@ -40,6 +45,7 @@ let
-         ruby = simplePlugin "ruby";
-         guile = simplePlugin "guile";
-         lua = simplePlugin "lua";
-+        php = simplePlugin "php";
-       };
- 
-     config = configure { inherit availablePlugins; };
+GitHub: https://github.com/NixOS/nixpkgs/pull/195240
+base-commit: f5802f496da7fb8bc2a2bb61f6506d3217151257
