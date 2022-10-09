@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfsbackup: unstable-2021-05-26 -> unstable-2022-09-23
-Date: Sun, 09 Oct 2022 21:49:21 +0000
-Message-ID: <194162.merged.1665352161@nixpkgs.nixlore.dev>
-In-Reply-To: <194162@nixpkgs.nixlore.dev>
-References: <194162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgmodeler: 0.9.4 -> 1.0.0-beta
+Date: Sun, 09 Oct 2022 21:55:16 +0000
+Message-ID: <194511.merged.1665352516@nixpkgs.nixlore.dev>
+In-Reply-To: <194511@nixpkgs.nixlore.dev>
+References: <194511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194162
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194511
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aba36f2ce19199a832007de04bcba15e2fcde023.
+Merged into master as 7cac0eabc241b005bc29c119c947b486651e0ed4.
