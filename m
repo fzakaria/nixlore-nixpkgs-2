@@ -1,39 +1,62 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] python310Packages.bellows: 0.34.1 -> 0.34.2
-Date: Sun, 09 Oct 2022 20:31:50 +0000
-Message-ID: <195278.patch.9ddb8eead167@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] python310Packages.pydaikin: 2.7.0 -> 2.7.2
+Date: Sun, 09 Oct 2022 20:31:51 +0000
+Message-ID: <195278.patch.ffee5992374d@nixpkgs.nixlore.dev>
 In-Reply-To: <195278@nixpkgs.nixlore.dev>
 References: <195278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195278/commits/9ddb8eead167fc3d06d0bdd1c0e380a256995179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195278/commits/ffee5992374d3df89775f24f378a7f38af8d79cc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bellows/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pydaikin/default.nix            | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
-index 8197b415c3bd..4e509e1b3c27 100644
---- a/pkgs/development/python-modules/bellows/default.nix
-+++ b/pkgs/development/python-modules/bellows/default.nix
-@@ -17,14 +17,14 @@
+diff --git a/pkgs/development/python-modules/pydaikin/default.nix b/pkgs/development/python-modules/pydaikin/default.nix
+index adbb0d21a8c3..66608d7783cc 100644
+--- a/pkgs/development/python-modules/pydaikin/default.nix
++++ b/pkgs/development/python-modules/pydaikin/default.nix
+@@ -12,14 +12,16 @@
  
  buildPythonPackage rec {
-   pname = "bellows";
--  version = "0.34.1";
-+  version = "0.34.2";
-   format = "setuptools";
+   pname = "pydaikin";
+-  version = "2.7.0";
++  version = "2.7.2";
++  format = "setuptools";
++
+   disabled = pythonOlder "3.6";
  
-   src = fetchFromGitHub {
-     owner = "zigpy";
-     repo = "bellows";
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-a2skDJVqbct1+Ky2D8LXv8VMqFwqznUzXh+o+M6GtvQ=";
-+    sha256 = "sha256-78LUQBFV4TFPDLiSHBG+RLnQLaCPX4LZpow9aszQAQA=";
+   src = fetchFromBitbucket {
+     owner = "mustang51";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-k6NAQvt79Qo7sAXQwOjq4Coz2iTZAUImasc/oMSpmmg=";
++    hash = "sha256-IONmzrCW/5nAEa7GlWMZsnweQWTSUwV4HwhXww6/9ig=";
    };
  
    propagatedBuildInputs = [
+@@ -28,17 +30,15 @@ buildPythonPackage rec {
+     urllib3
+   ];
+ 
+-  # while they have tests, they do not run them in their CI and they fail as of 2.7.0
+-  # AttributeError: 'DaikinBRP069' object has no attribute 'last_hour_cool_energy_consumption'
+-  doCheck = false;
+-
+   checkInputs = [
+     freezegun
+     pytest-aiohttp
+     pytestCheckHook
+   ];
+ 
+-  pythonImportsCheck = [ "pydaikin" ];
++  pythonImportsCheck = [
++    "pydaikin"
++  ];
+ 
+   meta = with lib; {
+     description = "Python Daikin HVAC appliances interface";
