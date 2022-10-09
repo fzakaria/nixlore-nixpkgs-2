@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] apache-directory-server: init at 2.0.0.AM26
-Date: Sun, 09 Oct 2022 10:49:14 +0000
-Message-ID: <192649.merged.1665312554@nixpkgs.nixlore.dev>
-In-Reply-To: <192649@nixpkgs.nixlore.dev>
-References: <192649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/please: init module
+Date: Sun, 09 Oct 2022 13:30:39 +0000
+Message-ID: <192671.rc990789273@nixpkgs.nixlore.dev>
+In-Reply-To: <192671.patch.159d64a73ab5@nixpkgs.nixlore.dev>
+References: <192671@nixpkgs.nixlore.dev> <192671.patch.159d64a73ab5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192649
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192671#discussion_r990789273
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3720503cdf7197c304cf66b2f241631365c324db.
+> diff --git a/nixos/modules/security/please.nix b/nixos/modules/security/please.nix
+> @@ -0,0 +1,105 @@
+> [...]
+> +let
+> +  cfg = config.security.please;
+> +  ini = pkgs.formats.ini { };
+> +in
+> +{
+> +  options.security.please = {
+> +    enable = mkEnableOption (mdDoc ''
+> +      please, a tool which allows non-root users to execute commands as root
+
+Just as `root`? If so, not really a `sudo` clone.
