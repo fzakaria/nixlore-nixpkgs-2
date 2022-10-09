@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dritter" <dritter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] licenses: add libssh2 license
-Date: Sun, 09 Oct 2022 16:24:56 +0000
-Message-ID: <193476.merged.1665332696@nixpkgs.nixlore.dev>
-In-Reply-To: <193476@nixpkgs.nixlore.dev>
-References: <193476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PhpStorm: 2022.2.1 -> 2022.2.2
+Date: Sun, 09 Oct 2022 21:37:13 +0000
+Message-ID: <193227.c1272633124@nixpkgs.nixlore.dev>
+In-Reply-To: <193227@nixpkgs.nixlore.dev>
+References: <193227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193476
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193227#issuecomment-1272633124
+X-GitHub-Login: dritter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50334593225d6c91723f55f31931d5e22e5068a4.
+@edwtjo Is there anything I can do to get this merged?
