@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaws: 2.0.6 -> 2.1.1
-Date: Sun, 09 Oct 2022 14:38:49 +0000
-Message-ID: <195203.merged.1665326329@nixpkgs.nixlore.dev>
-In-Reply-To: <195203@nixpkgs.nixlore.dev>
-References: <195203@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_gajim:_1.5.1_=E2=86=92_1.5.2?=
+Date: Sun, 09 Oct 2022 14:39:08 +0000
+Message-ID: <195209.merged.1665326348@nixpkgs.nixlore.dev>
+In-Reply-To: <195209@nixpkgs.nixlore.dev>
+References: <195209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195203
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195209
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 561f0905e5c6e261a4a97ded17b0502d30308e83.
+Merged into master as edfbb674c0242fb808fcf61148b4ee997702c45e.
