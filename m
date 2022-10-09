@@ -1,39 +1,50 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] weechat: re-enable docs
-Date: Sun, 09 Oct 2022 15:42:54 +0000
-Message-ID: <195245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] weechat: re-enable docs
+Date: Sun, 09 Oct 2022 15:42:55 +0000
+Message-ID: <195245.patch.d26276e72563@nixpkgs.nixlore.dev>
+In-Reply-To: <195245@nixpkgs.nixlore.dev>
+References: <195245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195245/commits/d26276e72563786fed06206897f05bf8ff088767
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The doc build was failing because of an unpatched `/usr/bin/env` shebang in the `pygments.rb` gem, and weechat uses asciidoctor with the pygments highlighter. Adding `python3` to `pygments.rb`'s `buildInputs` fixes it.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The doc build was failing because of an unpatched `/usr/bin/env` shebang
+in the `pygments.rb` gem, and weechat uses asciidoctor with the pygments
+highlighter. Adding `python3` to `pygments.rb`'s `buildInputs` fixes it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195245
-base-commit: aabca3ed54b53b5b797032801983dafeed0f5ebb
+ pkgs/applications/networking/irc/weechat/default.nix | 2 +-
+ pkgs/development/ruby-modules/gem-config/default.nix | 4 ++++
+ 2 files changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
+index 132504a20e16..7234d92840dc 100644
+--- a/pkgs/applications/networking/irc/weechat/default.nix
++++ b/pkgs/applications/networking/irc/weechat/default.nix
+@@ -50,7 +50,7 @@ let
+ 
+       cmakeFlags = with lib; [
+         "-DENABLE_MAN=ON"
+-        "-DENABLE_DOC=OFF"         # TODO(@ncfavier): Documentation fails to build, was deactivated to push through security update
++        "-DENABLE_DOC=ON"
+         "-DENABLE_TESTS=${if enableTests then "ON" else "OFF"}"
+       ]
+         ++ optionals stdenv.isDarwin ["-DICONV_LIBRARY=${libiconv}/lib/libiconv.dylib"]
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index 12c24cd99a92..04602329ba61 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -545,6 +545,10 @@ in
+     buildInputs = [ openssl ];
+   };
+ 
++  "pygments.rb" = attrs: {
++    buildInputs = [ python3 ];
++  };
++
+   rack = attrs: {
+     meta.mainProgram = "rackup";
+   };
