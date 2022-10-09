@@ -1,23 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elinks: use xorg.* packages directly instead of xlibsWrapper indirection
-Date: Sun, 09 Oct 2022 15:19:04 +0000
-Message-ID: <195222.rc990801688@nixpkgs.nixlore.dev>
-In-Reply-To: <195222.rc990781798@nixpkgs.nixlore.dev>
-References: <195222@nixpkgs.nixlore.dev> <195222.rc990781798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: 0.0.404 -> 0.0.406
+Date: Sun, 09 Oct 2022 15:20:39 +0000
+Message-ID: <195223.merged.1665328839@nixpkgs.nixlore.dev>
+In-Reply-To: <195223@nixpkgs.nixlore.dev>
+References: <195223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195222#discussion_r990801688
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195223
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/elinks/default.nix b/pkgs/applications/networking/browsers/elinks/default.nix
-> @@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
->    };
->  
->    buildInputs = [
-> -    ncurses xlibsWrapper bzip2 zlib brotli zstd xz
-> +    ncurses xorg.libX11 bzip2 zlib brotli zstd xz
-
-I had no idea it was an option. Switched to `libX11`.
+Merged into master as e95998a0bc0c4f978aae0a19983ce915f05866ed.
