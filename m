@@ -1,15 +1,15 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sget: init at unstable-2022-10-04
-Date: Sun, 09 Oct 2022 11:40:44 +0000
-Message-ID: <195057.merged.1665315644@nixpkgs.nixlore.dev>
-In-Reply-To: <195057@nixpkgs.nixlore.dev>
-References: <195057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vdpauinfo: 1.3 -> 1.5
+Date: Sun, 09 Oct 2022 11:43:38 +0000
+Message-ID: <195093.merged.1665315818@nixpkgs.nixlore.dev>
+In-Reply-To: <195093@nixpkgs.nixlore.dev>
+References: <195093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195093
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff92a56f77a0433d20d6e54e307acebdc82c58ca.
+Merged into master as 377db224c1aa6b25780051a440174e98fc07e6c8.
