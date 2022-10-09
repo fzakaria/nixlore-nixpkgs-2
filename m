@@ -1,17 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pyqt6-webengine: init
-Date: Sun, 09 Oct 2022 04:30:08 +0000
-Message-ID: <194833.r1135297863@nixpkgs.nixlore.dev>
-In-Reply-To: <194833@nixpkgs.nixlore.dev>
-References: <194833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.jakebecker.elixir-ls: alias
+Date: Sun, 09 Oct 2022 05:56:43 +0000
+Message-ID: <194742.c1272463293@nixpkgs.nixlore.dev>
+In-Reply-To: <194742@nixpkgs.nixlore.dev>
+References: <194742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194833#pullrequestreview-1135297863
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194742#issuecomment-1272463293
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: LunNova <LunNova@users.noreply.github.com>
+look into pkgs/top-level/aliases.nix this is where the deprecation notice are.
