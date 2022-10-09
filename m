@@ -1,27 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] akkoma: init at 3.5.0
-Date: Sun, 09 Oct 2022 14:11:03 +0000
-Message-ID: <192285.rc990794087@nixpkgs.nixlore.dev>
-In-Reply-To: <192285.rc988456586@nixpkgs.nixlore.dev>
-References: <192285@nixpkgs.nixlore.dev> <192285.rc988456586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gap: 4.11.1 -> 4.12.1
+Date: Sun, 09 Oct 2022 18:15:05 +0000
+Message-ID: <192548.rc990821139@nixpkgs.nixlore.dev>
+In-Reply-To: <192548.rc990201233@nixpkgs.nixlore.dev>
+References: <192548@nixpkgs.nixlore.dev> <192548.rc990201233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#discussion_r990794087
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192548#discussion_r990821139
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/akkoma.nix b/nixos/modules/services/web-apps/akkoma.nix
-> @@ -0,0 +1,615 @@
+> diff --git a/pkgs/applications/science/math/gap/default.nix b/pkgs/applications/science/math/gap/default.nix
+> @@ -23,27 +24,28 @@ let
 > [...]
-> +    };
-> +
-> +
-> +    systemd.services.akkoma = {
-> +      confinement = {
-> +        enable = true;
-> +        packages = with pkgs; [ gnused imagemagick ffmpeg exiftool ];
-> +      };
+>      "atlasrep"
+> -    "autpgrp-*"
+> -    "alnuth-*"
+> -    "crisp-*"
+> -    "ctbllib-*"
+> -    "FactInt-*"
+> +    "autpgrp"
+> +    "alnuth"
 
-That sounds like a very reasonable solution 👍
+I was not, thanks for mentioning it! I will add pari as a dependency.
