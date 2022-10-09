@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] theme-obsidian2: 2.20 -> 2.21
-Date: Sun, 09 Oct 2022 21:44:25 +0000
-Message-ID: <195289.patch.006d6768ec0a@nixpkgs.nixlore.dev>
-In-Reply-To: <195289@nixpkgs.nixlore.dev>
-References: <195289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.rst2pdf: init at 0.99
+Date: Sun, 09 Oct 2022 21:44:53 +0000
+Message-ID: <195244.rc990844224@nixpkgs.nixlore.dev>
+In-Reply-To: <195244.patch.83c8c240298b@nixpkgs.nixlore.dev>
+References: <195244@nixpkgs.nixlore.dev> <195244.patch.83c8c240298b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195289/commits/006d6768ec0a5b6cc271e625e1d4397242205780
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195244#discussion_r990844224
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/obsidian2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/rst2pdf/default.nix b/pkgs/development/python-modules/rst2pdf/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +
+> +  # The tests fail with Sphinx>=5
+> +  doCheck = false;
+> +
+> +  postInstall = ''
+> +    mkdir -p $out/share/man/man1/
+> +    ${docutils}/bin/rst2man.py doc/rst2pdf.rst $out/share/man/man1/rst2pdf.1
+> +  '';
 
-diff --git a/pkgs/data/themes/obsidian2/default.nix b/pkgs/data/themes/obsidian2/default.nix
-index 251dde481fd2..6e5dc5f35a18 100644
---- a/pkgs/data/themes/obsidian2/default.nix
-+++ b/pkgs/data/themes/obsidian2/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "theme-obsidian2";
--  version = "2.20";
-+  version = "2.21";
- 
-   src = fetchurl {
-     url = "https://github.com/madmaxms/theme-obsidian-2/releases/download/v${version}/obsidian-2-theme.tar.xz";
--    sha256 = "0bbw8far4fjz7fiy205wnzp9ibnvqspfcjkinhjj8l0s272h7wjp";
-+    sha256 = "sha256-ptiJeb4ebfnH6HpTN1NsPAYbkLlPcZtn2aBKO0zW2Tw=";
-   };
- 
-   sourceRoot = ".";
+Add a dedicated `man` output to divert this output.
