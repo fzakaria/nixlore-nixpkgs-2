@@ -1,15 +1,17 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p4c: correct native/buildInputs mistake
-Date: Sun, 09 Oct 2022 01:31:26 +0000
-Message-ID: <195155.merged.1665279086@nixpkgs.nixlore.dev>
-In-Reply-To: <195155@nixpkgs.nixlore.dev>
-References: <195155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] spark_3_2: 3.2.1 -> 3.2.2
+Date: Sun, 09 Oct 2022 01:32:33 +0000
+Message-ID: <195121.r1135287173@nixpkgs.nixlore.dev>
+In-Reply-To: <195121@nixpkgs.nixlore.dev>
+References: <195121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195121#pullrequestreview-1135287173
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 990828dcfdbf76b36edb4c7df921a3bdf0c291e7.
+Approved.
+
+Reviewed-by: winterqt <winterqt@users.noreply.github.com>
