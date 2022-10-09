@@ -1,15 +1,33 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] csv2parquet: init at 0.6.0
-Date: Sun, 09 Oct 2022 21:53:54 +0000
-Message-ID: <194952.merged.1665352434@nixpkgs.nixlore.dev>
-In-Reply-To: <194952@nixpkgs.nixlore.dev>
-References: <194952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] balena-cli: init at 15.1.1
+Date: Sun, 09 Oct 2022 21:55:29 +0000
+Message-ID: <194942.rc990845401@nixpkgs.nixlore.dev>
+In-Reply-To: <194942.patch.0c8d67f641b1@nixpkgs.nixlore.dev>
+References: <194942@nixpkgs.nixlore.dev> <194942.patch.0c8d67f641b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194942#discussion_r990845401
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c30848bad1b0f065e14b81af2413579e7ba19618.
+> diff --git a/pkgs/tools/admin/balena-cli/default.nix b/pkgs/tools/admin/balena-cli/default.nix
+> @@ -0,0 +1,66 @@
+> +
+> +{
+> + stdenv
+> +, lib
+> +, fetchurl
+> +, unzip
+> +, installShellFiles
+> +}:
+
+```suggestion
+{ lib
+, stdenv
+, fetchurl
+, unzip
+, installShellFiles
+}:
+```
