@@ -1,30 +1,15 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] firefly-iii: init at 5.7.18, nixos/firefly-iii: init
-Date: Fri, 07 Oct 2022 07:09:26 +0000
-Message-ID: <184362.rc989750370@nixpkgs.nixlore.dev>
-In-Reply-To: <184362.rc989749836@nixpkgs.nixlore.dev>
-References: <184362@nixpkgs.nixlore.dev> <184362.rc989749836@nixpkgs.nixlore.dev>
+Date: Sun, 09 Oct 2022 14:19:13 +0000
+Message-ID: <184362.c1272552544@nixpkgs.nixlore.dev>
+In-Reply-To: <184362@nixpkgs.nixlore.dev>
+References: <184362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184362#discussion_r989750370
-X-GitHub-Login: savyajha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184362#issuecomment-1272552544
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/firefly-iii.nix b/nixos/modules/services/web-apps/firefly-iii.nix
-> @@ -0,0 +1,438 @@
-> [...]
-> +      example = "/run/keys/firefly-iii-appkey";
-> +      type = types.path;
-> +    };
-> +
-> +    # PHP
-> +    poolConfig = mkOption {
-> +      type = with types; attrsOf (oneOf [ str int bool ]);
-> +      default = {
-
-This should ideally clear up the issue @timhae has pointed out, I think. Either that or (since I just noticed it) either one of:
-
-- Change socket permissions at line 291 to `0666` instead.
-- Change `listen.group` to `nginx`
+Very similar to `bookstack` and both are `laravel` applications so it should be pretty easy to accept this PR, right? I didn't take a deep look but quickly glancing over looks good. Any chance we can get the author of the `bookstack` module to review this? If they approve that would be enough to merge.
