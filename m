@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.05] go_1_18: Use apple_sdk_11_0.callPackage
-Date: Sun, 09 Oct 2022 14:01:53 +0000
-Message-ID: <194999.merged.1665324113@nixpkgs.nixlore.dev>
-In-Reply-To: <194999@nixpkgs.nixlore.dev>
-References: <194999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tektoncd-cli: 0.24.0 -> 0.24.1
+Date: Sun, 09 Oct 2022 15:23:36 +0000
+Message-ID: <195028.merged.1665329016@nixpkgs.nixlore.dev>
+In-Reply-To: <195028@nixpkgs.nixlore.dev>
+References: <195028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194999
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195028
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 6a5a3bbf4a0a7b8e7a9d07c79f76cd6c2d255f84.
+Merged into master as 0944060834f92ffbd0f06c986a970733bbb66ba2.
