@@ -1,61 +1,63 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] python3Packages.pyoverkiz: 1.5.4 -> 1.5.5
-Date: Sun, 09 Oct 2022 20:31:57 +0000
-Message-ID: <195278.patch.6992b0d15ec0@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] home-assistant: 2022.10.1 -> 2022.10.2
+Date: Sun, 09 Oct 2022 20:31:58 +0000
+Message-ID: <195278.patch.4ad043f5f19d@nixpkgs.nixlore.dev>
 In-Reply-To: <195278@nixpkgs.nixlore.dev>
 References: <195278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195278/commits/6992b0d15ec072518fdeb0e752b7aeea59667385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195278/commits/4ad043f5f19d4ed913cee4980947984a01be031d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can unpin pyhumps, because the offending behaviour is patched in our
-package.
+https://github.com/home-assistant/core/releases/tag/2022.10.2
 ---
- .../python-modules/pyoverkiz/default.nix           | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ pkgs/servers/home-assistant/default.nix            | 5 +++--
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyoverkiz/default.nix b/pkgs/development/python-modules/pyoverkiz/default.nix
-index 78f864ef30bc..3eff84363102 100644
---- a/pkgs/development/python-modules/pyoverkiz/default.nix
-+++ b/pkgs/development/python-modules/pyoverkiz/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 88d7a0ea3e02..70fe396b8381 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
- buildPythonPackage rec {
-   pname = "pyoverkiz";
--  version = "1.5.4";
-+  version = "1.5.5";
-   format = "pyproject";
+ {
+-  version = "2022.10.1";
++  version = "2022.10.2";
+   components = {
+     "abode" = ps: with ps; [
+       abodepy
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index e2301323fc9f..4e7574744574 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -261,7 +261,7 @@ let
+   extraPackagesFile = writeText "home-assistant-packages" (lib.concatMapStringsSep "\n" (pkg: pkg.pname) extraBuildInputs);
  
-   disabled = pythonOlder "3.7";
-@@ -24,9 +24,14 @@ buildPythonPackage rec {
-     owner = "iMicknl";
-     repo = "python-overkiz-api";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-+2L62GG9amP+0RROk9GzJqcaXsXCv+BMmMyUMH7VxYI=";
-+    hash = "sha256-5HoCoVgq1pg+VxD324Fijosk2ln4sGE0oWpemFVAsfc=";
+   # Don't forget to run parse-requirements.py after updating
+-  hassVersion = "2022.10.1";
++  hassVersion = "2022.10.2";
+ 
+ in python.pkgs.buildPythonApplication rec {
+   pname = "homeassistant";
+@@ -279,7 +279,7 @@ in python.pkgs.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     rev = version;
+-    hash = "sha256-+hf+Qjj/UrEJ8gHsaXZonKkANVJpjEsb5HoaSbsCFJ8=";
++    hash = "sha256-bx4bixTWeOho8MG5yPBmVp07a7k8xfCli8OhQovG7Qw=";
    };
  
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace 'pyhumps = "^3.0.2,!=3.7.3"' 'pyhumps = "^3.0.2"'
-+  '';
-+
-   nativeBuildInputs = [
-     poetry-core
-   ];
-@@ -45,11 +50,6 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace 'backoff = "^1.10.0"' 'backoff = "*"'
--  '';
--
-   pythonImportsCheck = [
-     "pyoverkiz"
-   ];
+   # leave this in, so users don't have to constantly update their downstream patch handling
+@@ -302,6 +302,7 @@ in python.pkgs.buildPythonApplication rec {
+       "orjson"
+       "PyJWT"
+       "requests"
++      "typing-extensions"
+       "yarl"
+     ];
+   in ''
