@@ -1,82 +1,26 @@
-From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yaws: 2.0.6 -> 2.1.1
-Date: Sun, 09 Oct 2022 14:44:19 +0000
-Message-ID: <195238.patch.35336a0635cd@nixpkgs.nixlore.dev>
-In-Reply-To: <195238@nixpkgs.nixlore.dev>
-References: <195238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pypolicyd-spf 2.0.2 -> spf-engine 2.9.3
+Date: Sun, 09 Oct 2022 14:45:18 +0000
+Message-ID: <195197.rc990797909@nixpkgs.nixlore.dev>
+In-Reply-To: <195197.patch.3d8ffea12c29@nixpkgs.nixlore.dev>
+References: <195197@nixpkgs.nixlore.dev> <195197.patch.3d8ffea12c29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195238/commits/35336a0635cd1fec7df6f0736d0efd477be42db6
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195197#discussion_r990797909
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cc1dbce261847370fb8a787972a22693b233c72e)
----
- pkgs/servers/http/yaws/default.nix | 24 ++++++++++--------------
- pkgs/top-level/all-packages.nix    |  4 +---
- 2 files changed, 11 insertions(+), 17 deletions(-)
+> diff --git a/pkgs/servers/mail/spf-engine/default.nix b/pkgs/servers/mail/spf-engine/default.nix
+> @@ -1,12 +1,12 @@
+>  { lib, buildPythonApplication, fetchurl, pyspf }:
+>  
+>  buildPythonApplication rec {
+> -  pname = "pypolicyd-spf";
+> -  majorVersion = "2.0";
+> -  version = "${majorVersion}.2";
+> +  pname = "spf-engine";
+> +  majorVersion = builtins.head (builtins.match "([0-9]+\.[0-9]+)\..*" version);
 
-diff --git a/pkgs/servers/http/yaws/default.nix b/pkgs/servers/http/yaws/default.nix
-index be22ebdd36c9..7609c6ea5454 100644
---- a/pkgs/servers/http/yaws/default.nix
-+++ b/pkgs/servers/http/yaws/default.nix
-@@ -1,23 +1,19 @@
--{lib, stdenv, fetchurl, erlang, pam, perl }:
-+{lib, stdenv, fetchFromGitHub, erlang, pam, perl, autoreconfHook }:
- 
- stdenv.mkDerivation rec {
-   pname = "yaws";
--  version = "2.0.6";
-+  version = "2.1.1";
- 
--  src = fetchurl {
--    url = "http://yaws.hyber.org/download/${pname}-${version}.tar.gz";
--    sha256 = "03nh97g7smsgm6sw5asssmlq7zgx6y2gnn7jn0lv2x5mkf5nzyb9";
-+  src = fetchFromGitHub {
-+    owner = "erlyaws";
-+    repo = pname;
-+    rev = "${pname}-${version}";
-+    hash = "sha256-F1qhq0SEChWw/EBodXKWTqMNmGoTwP2JgkmfANUFD9I=";
-   };
- 
--  # The tarball includes a symlink yaws -> yaws-1.95, which seems to be
--  # necessary for importing erlang files
--  unpackPhase = ''
--    tar xzf $src
--    cd $name
--  '';
--
-   configureFlags = [ "--with-extrainclude=${pam}/include/security" ];
- 
-+  nativeBuildInputs = [ autoreconfHook ];
-   buildInputs = [ erlang pam perl ];
- 
-   postInstall = ''
-@@ -25,8 +21,8 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
--    description = "A high performance HTTP 1.1 server in Erlang";
--    homepage = "http://yaws.hyber.org";
-+    description = "A webserver for dynamic content written in Erlang.";
-+    homepage = "https://github.com/erlyaws/yaws";
-     license = licenses.bsd2;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ goibhniu ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 871d739c0841..3d65b5bfeb12 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22841,9 +22841,7 @@ with pkgs;
- 
-   xwayland = callPackage ../servers/x11/xorg/xwayland.nix { };
- 
--  yaws = callPackage ../servers/http/yaws {
--    erlang = erlangR21;
--  };
-+  yaws = callPackage ../servers/http/yaws { };
- 
-   youtrack = callPackage ../servers/jetbrains/youtrack.nix { };
- 
+We have version handling functions in `lib/versions.nix`
