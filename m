@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] promtail: move alongside grafana-loki
-Date: Sun, 09 Oct 2022 06:09:17 +0000
-Message-ID: <195184.merged.1665295757@nixpkgs.nixlore.dev>
-In-Reply-To: <195184@nixpkgs.nixlore.dev>
-References: <195184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt515: update qtscript version
+Date: Sun, 09 Oct 2022 06:21:40 +0000
+Message-ID: <195166.c1272466894@nixpkgs.nixlore.dev>
+In-Reply-To: <195166@nixpkgs.nixlore.dev>
+References: <195166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195184
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195166#issuecomment-1272466894
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de25676c9f0954c9fdbb703cdb9326af9301ad50.
+Ah, I'm sorry, I wasn't looking at PRs.  I didn't expect you'd be so quick, so I just pushed the same as 7cce28d59.
