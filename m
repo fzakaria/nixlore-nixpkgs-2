@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nusmv: init at 2.6.0
-Date: Sun, 09 Oct 2022 21:52:09 +0000
-Message-ID: <195226.r1135391411@nixpkgs.nixlore.dev>
-In-Reply-To: <195226@nixpkgs.nixlore.dev>
-References: <195226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoneminder: 1.36.15 -> 1.36.28
+Date: Sun, 09 Oct 2022 21:53:25 +0000
+Message-ID: <195232.c1272635683@nixpkgs.nixlore.dev>
+In-Reply-To: <195232@nixpkgs.nixlore.dev>
+References: <195232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195226#pullrequestreview-1135391411
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195232#issuecomment-1272635683
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+The last time I tried zoneminder our module was barely usable. Maybe it's time to mark it as broken and remove it, if we have no maintainer.
+
+cc @peterhoeg
