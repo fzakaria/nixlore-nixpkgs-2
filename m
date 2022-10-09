@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Migrate from glibc's libcrypt to libxcrypt
-Date: Sat, 08 Oct 2022 23:13:43 +0000
-Message-ID: <181764.rc990706894@nixpkgs.nixlore.dev>
+Date: Sun, 09 Oct 2022 06:48:29 +0000
+Message-ID: <181764.rc990743666@nixpkgs.nixlore.dev>
 In-Reply-To: <181764.rc990704423@nixpkgs.nixlore.dev>
 References: <181764@nixpkgs.nixlore.dev> <181764.rc990704423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181764#discussion_r990706894
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181764#discussion_r990743666
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  }) super.xmonad-utils;
 > +
 
-Honestly no idea.
+I don't think it would conflict.  `ldd path/to/binary` should tell you if libxcrypt is used.
