@@ -1,39 +1,44 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] b4: 0.8.0 -> 0.10.1
-Date: Sun, 09 Oct 2022 17:26:57 +0000
-Message-ID: <195263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] patatt: 0.5.0 -> 0.6.2; adopt
+Date: Sun, 09 Oct 2022 17:26:58 +0000
+Message-ID: <195263.patch.bd9cdb02de6a@nixpkgs.nixlore.dev>
+In-Reply-To: <195263@nixpkgs.nixlore.dev>
+References: <195263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195263/commits/bd9cdb02de6a4a409ada1bd40e5a09e7482bb7d0
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195263
-base-commit: f4aa32330098a5108aace65ffea283a757deaa07
+ pkgs/development/tools/patatt/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/patatt/default.nix b/pkgs/development/tools/patatt/default.nix
+index d4925778aaba..d819e4f35cfa 100644
+--- a/pkgs/development/tools/patatt/default.nix
++++ b/pkgs/development/tools/patatt/default.nix
+@@ -2,11 +2,11 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "patatt";
+-  version = "0.5.0";
++  version = "0.6.2";
+ 
+   src = python3Packages.fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-OUDu98f3CPI/hezdcIA2ndSOfCscVthuhkqq2jr9jXo=";
++    sha256 = "sha256-WaEq4qWL6xAZ3cJJ/lkJ5XTIrXcOMIESbytvWbsYx2s=";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
+@@ -23,6 +23,6 @@ python3Packages.buildPythonApplication rec {
+       DKIM email signature standard to include cryptographic
+       signatures via the X-Developer-Signature email header.
+     '';
+-    maintainers = with maintainers; [ yoctocell ];
++    maintainers = with maintainers; [ qyliss yoctocell ];
+   };
+ }
