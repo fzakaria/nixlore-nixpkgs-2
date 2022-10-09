@@ -1,22 +1,15 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-appservice-discord: 1.0.0 -> 3.1.0
-Date: Sat, 08 Oct 2022 21:33:18 +0000
-Message-ID: <186316.c1272400780@nixpkgs.nixlore.dev>
-In-Reply-To: <186316@nixpkgs.nixlore.dev>
-References: <186316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update-python-libraries: add missing dependency nix
+Date: Sun, 09 Oct 2022 16:06:59 +0000
+Message-ID: <186480.merged.1665331619@nixpkgs.nixlore.dev>
+In-Reply-To: <186480@nixpkgs.nixlore.dev>
+References: <186480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186316#issuecomment-1272400780
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186480
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quoting Sandro (2022-10-06 11:52:23)
-> The update script should handle that, too.
-
-That's now handled by the update script :+1:
-
-I also rebased the branch and included the changes from #192266.
-
-All feedbacks should have been taken into account now.
+Merged into master as c0972c16dcbdce1b7505751e1ce537142071bb15.
