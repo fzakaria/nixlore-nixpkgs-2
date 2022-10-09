@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbus: 1.14.0 -> 1.14.4
-Date: Sun, 09 Oct 2022 17:37:47 +0000
-Message-ID: <195264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbus: 1.14.0 -> 1.14.4
+Date: Sun, 09 Oct 2022 17:37:48 +0000
+Message-ID: <195264.patch.bdb347b42cf5@nixpkgs.nixlore.dev>
+In-Reply-To: <195264@nixpkgs.nixlore.dev>
+References: <195264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195264/commits/bdb347b42cf507871d5b0c0a3bd632ba0cec8018
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,31 +15,49 @@ Content-Transfer-Encoding: 8bit
 https://gitlab.freedesktop.org/dbus/dbus/-/blob/dbus-1.14.4/NEWS
 
 Fixes: CVE-2022-42010, CVE-2022-42011, CVE-2022-42012
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195264
-base-commit: 3e675d06f5f236e84a90ccd4d993d1784d043b4f
+ pkgs/development/libraries/dbus/default.nix | 18 +++---------------
+ 1 file changed, 3 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
+index 075f2a67b70e..2cd6463d5c21 100644
+--- a/pkgs/development/libraries/dbus/default.nix
++++ b/pkgs/development/libraries/dbus/default.nix
+@@ -1,6 +1,5 @@
+ { stdenv
+ , lib
+-, fetchpatch
+ , fetchurl
+ , pkg-config
+ , expat
+@@ -20,27 +19,16 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dbus";
+-  version = "1.14.0";
++  version = "1.14.4";
+ 
+   src = fetchurl {
+     url = "https://dbus.freedesktop.org/releases/dbus/dbus-${version}.tar.xz";
+-    sha256 = "sha256-zNfM43WW4KGVWP1mSNEnKrQ/AR2AyGNa6o/QutWK69Q=";
++    sha256 = "sha256-fA+bjl7A/yR5OD5iwAhKOimvme3xUU6fZZuBsw1ONT4=";
+   };
+ 
+-  patches = [
+-    # Fix dbus-daemon crashing when running tests due to long XDG_DATA_DIRS.
+-    # https://gitlab.freedesktop.org/dbus/dbus/-/merge_requests/302
+-    (fetchpatch {
+-      url = "https://gitlab.freedesktop.org/dbus/dbus/-/commit/b551b3e9737958216a1a9d359150a4110a9d0549.patch";
+-      sha256 = "kOVjlklZzKvBZXmmrE1UiO4XWRoBLViGwdn6/eDH+DY=";
+-    })
+-  ] ++ (lib.optional stdenv.isSunOS ./implement-getgrouplist.patch);
++  patches = lib.optional stdenv.isSunOS ./implement-getgrouplist.patch;
+ 
+   postPatch = ''
+-    # We need to generate the file ourselves.
+-    # https://gitlab.freedesktop.org/dbus/dbus/-/merge_requests/317
+-    rm doc/catalog.xml
+-
+     substituteInPlace bus/Makefile.am \
+       --replace 'install-data-hook:' 'disabled:' \
+       --replace '$(mkinstalldirs) $(DESTDIR)$(localstatedir)/run/dbus' ':'
