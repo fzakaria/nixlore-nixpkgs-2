@@ -1,23 +1,15 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions: auto-update
-Date: Sun, 09 Oct 2022 16:49:59 +0000
-Message-ID: <195255.patch.7162290393e1@nixpkgs.nixlore.dev>
-In-Reply-To: <195255@nixpkgs.nixlore.dev>
-References: <195255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] weechat: 3.6 -> 3.7 and other stuff
+Date: Sun, 09 Oct 2022 16:50:43 +0000
+Message-ID: <195239.c1272582563@nixpkgs.nixlore.dev>
+In-Reply-To: <195239@nixpkgs.nixlore.dev>
+References: <195239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195255/commits/7162290393e11245b2f42f6b14dd104cbb17748d
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195239#issuecomment-1272582563
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../desktops/gnome/extensions/extensions.json | 118 +++++++++---------
- 1 file changed, 61 insertions(+), 57 deletions(-)
-
-[nixlore: this patch is 1142695 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/desktops/gnome/extensions/extensions.json b/pkgs/desktops/gnome/extensions/extensions.json
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/7162290393e11245b2f42f6b14dd104cbb17748d.patch
+Failure on Darwin seems due to https://github.com/php/php-src/issues/8533. Let's just disable PHP on Darwin.
