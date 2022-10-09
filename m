@@ -1,43 +1,64 @@
-From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
+From: "Mrinal Purohit" <github@mrinalpurohit.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waydroid: 1.3.0 -> 1.3.3
-Date: Sun, 09 Oct 2022 13:34:36 +0000
-Message-ID: <195234@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waydroid: 1.3.0 -> 1.3.3
+Date: Sun, 09 Oct 2022 13:34:37 +0000
+Message-ID: <195234.patch.a152b034a554@nixpkgs.nixlore.dev>
+In-Reply-To: <195234@nixpkgs.nixlore.dev>
+References: <195234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195234/commits/a152b034a554cccf4f2949e6ee5e65eaa3ed4225
 X-GitHub-Login: iAmMrinal0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Waydroid update: [1.3.3](https://github.com/waydroid/waydroid/releases/tag/1.3.3)
-
-Closes #195062
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195234
-base-commit: 91d1eb9f2a9c4e3c9d68a59f6c0cada8c63d5340
+ pkgs/os-specific/linux/waydroid/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/waydroid/default.nix b/pkgs/os-specific/linux/waydroid/default.nix
+index 74f32cd85991..55630f2fad3b 100644
+--- a/pkgs/os-specific/linux/waydroid/default.nix
++++ b/pkgs/os-specific/linux/waydroid/default.nix
+@@ -3,6 +3,7 @@
+ , fetchFromGitHub
+ , python3Packages
+ , dnsmasq
++, gawk
+ , getent
+ , kmod
+ , lxc
+@@ -16,14 +17,14 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "waydroid";
+-  version = "1.3.0";
++  version = "1.3.3";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-6osDGYyFuyPDeK1QFowh414j3laD8i4bqPgCeJmsszE=";
++    sha256 = "sha256-av1kcOSViUV2jsFiTE21N6sAJIL6K+zKkpPHjx6iYVk=";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
+@@ -38,7 +39,7 @@ python3Packages.buildPythonApplication rec {
+   dontWrapPythonPrograms = true;
+ 
+   installPhase = ''
+-    make install DESTDIR=$out PREFIX= USE_SYSTEMD=0 USE_NFTABLES=1
++    make install PREFIX=$out USE_SYSTEMD=0 USE_NFTABLES=1
+ 
+     wrapProgram $out/lib/waydroid/data/scripts/waydroid-net.sh \
+        --prefix PATH ":" ${lib.makeBinPath [ dnsmasq getent iproute2 nftables ]}
+@@ -48,6 +49,7 @@ python3Packages.buildPythonApplication rec {
+       python3Packages.gbinder-python
+       python3Packages.pygobject3
+       python3Packages.pyclip
++      gawk
+       kmod
+       lxc
+       util-linux
