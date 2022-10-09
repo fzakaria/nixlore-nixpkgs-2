@@ -1,23 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] weechat: 3.6 -> 3.7 and other stuff
-Date: Sun, 09 Oct 2022 16:21:40 +0000
-Message-ID: <195239.rc990808791@nixpkgs.nixlore.dev>
-In-Reply-To: <195239.rc990808168@nixpkgs.nixlore.dev>
-References: <195239@nixpkgs.nixlore.dev> <195239.rc990808168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exiv2: drop a test on darwin, really now
+Date: Sun, 09 Oct 2022 16:21:48 +0000
+Message-ID: <195249.c1272577139@nixpkgs.nixlore.dev>
+In-Reply-To: <195249@nixpkgs.nixlore.dev>
+References: <195249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195239#discussion_r990808791
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195249#issuecomment-1272577139
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
-> @@ -85,7 +92,7 @@ let
->            on https://nixos.org/nixpkgs/manual/#sec-weechat .
->          '';
->          license = lib.licenses.gpl3;
-> -        maintainers = with lib.maintainers; [ lovek323 ];
-> +        maintainers = with lib.maintainers; [ lovek323 ncfavier ];
-
-Well I guess retired committer ≠ retired contributor necessarily.
+I'm actually interested in
+@OfBorg build gimp
+due to that one blocking nixpkgs-22.05-darwin and would do the same with 22.11.
