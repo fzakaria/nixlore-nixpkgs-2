@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] modules-closure.sh: rewrite to use modinfo + small rust program
-Date: Tue, 03 May 2022 10:10:52 +0000
-Message-ID: <109094.c1115937447@nixpkgs.nixlore.dev>
-In-Reply-To: <109094@nixpkgs.nixlore.dev>
-References: <109094@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 98: lua-5.3.6: 3 advisories [8.8]
+Date: Mon, 10 Oct 2022 06:24:47 +0000
+Message-ID: <109190.c1272835222@nixpkgs.nixlore.dev>
+In-Reply-To: <109190@nixpkgs.nixlore.dev>
+References: <109190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109094#issuecomment-1115937447
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109190#issuecomment-1272835222
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There already is a short description in `pkgs/build-support/kernel/modules-closure.nix`. The split between the two is a bit weird, should I make the rust program call `depmod` as well, or is it good to separate the two steps?
+CVE data for CVE-2020-15888 is wrong, only 5.4.0 is vulnerable (according to https://ubuntu.com/security/CVE-2020-15888)
