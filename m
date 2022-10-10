@@ -1,43 +1,94 @@
-From: "Anderssorby" <Anderssorby@users.noreply.github.com>
+From: =?utf-8?q?Anders_Christiansen_S=C3=B8rby?= <anders@sorby.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tikv: init at 6.3.0
-Date: Mon, 10 Oct 2022 06:37:23 +0000
-Message-ID: <195328@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tikv: init at 6.3.0
+Date: Mon, 10 Oct 2022 06:37:24 +0000
+Message-ID: <195328.patch.20466aa80c43@nixpkgs.nixlore.dev>
+In-Reply-To: <195328@nixpkgs.nixlore.dev>
+References: <195328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195328/commits/20466aa80c43f82838c9a70547ae6acf82b2647c
 X-GitHub-Login: Anderssorby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-WIP #193784 any help is appreciated
-
-[Release notes](https://github.com/tikv/tikv/releases/tag/v6.3.0)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195328
-base-commit: 5e48b0da20eccfe76dd27dc7d9f0a51f04da2c40
+ .../tools/database/tikv/default.nix           | 53 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/tools/database/tikv/default.nix
+
+diff --git a/pkgs/development/tools/database/tikv/default.nix b/pkgs/development/tools/database/tikv/default.nix
+new file mode 100644
+index 000000000000..b1a901841d41
+--- /dev/null
++++ b/pkgs/development/tools/database/tikv/default.nix
+@@ -0,0 +1,53 @@
++{ stdenv
++, fetchFromGitHub
++, lib
++, rustPlatform
++, rustfmt
++, protobuf
++}:
++let
++  version = "6.3.0";
++  src = fetchFromGitHub {
++    owner = "tikv";
++    repo = "tikv";
++    rev = "f9ae84f772c522dea7d57dceedba801db3a2103c";
++    sha256 = "sha256-zDcvnblPOq+WK3d7UnA4id/3DriFAj+3sh3zjqFercw=";
++  };
++
++  meta = with lib; {
++    description = "Distributed transactional key-value database, originally created to complement TiDB";
++    homepage = "https://github.com/tikv/tikv";
++    license = licenses.asl20;
++    maintainers = with maintainers; [  ];
++    platforms = platforms.unix;
++  };
++in
++{
++  tikv-server = rustPlatform.buildRustPackage {
++    pname = "tikv-server";
++    inherit version src;
++
++    cargoSha256 = "sha256-HqaYcbGfPiUwbCaGB6+388NZr/aBr0QIXiO0oRz/Dlg=";
++
++    buildAndTestSubdir = "server";
++
++    PROTOC = "${protobuf}/bin/protoc";
++
++    nativeBuildInputs = [ rustfmt rustPlatform.bindgenHook ];
++    
++    doCheck = false;
++  };
++  tikv-client = rustPlatform.buildRustPackage {
++    pname = "tikv-ctl";
++      
++    inherit version src;
++
++    cargoSha256 = "sha256-pxan6W/CEsOxv8DbbytEBuIqxWn/C4qT4ze/RnvESOM=";
++
++    PROTOC = "${protobuf}/bin/protoc";
++
++    nativeBuildInputs = [ rustfmt rustPlatform.bindgenHook ];
++
++    # buildAndTestSubdir = "client";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 422aee796215..b86f539441a9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22201,6 +22201,10 @@ with pkgs;
+   tk-8_6 = callPackage ../development/libraries/tk/8.6.nix { };
+   tk-8_5 = callPackage ../development/libraries/tk/8.5.nix { tcl = tcl-8_5; };
+ 
++  inherit (callPackage ../development/tools/database/tikv { })
++    tikv-server
++    tikv-client;
++
+   tkrzw = callPackage ../development/libraries/tkrzw { };
+ 
+   tl-expected = callPackage ../development/libraries/tl-expected { };
