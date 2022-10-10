@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.xfce4-datetime-plugin: 0.8.1 -> 0.8.2
-Date: Mon, 10 Oct 2022 02:19:20 +0000
-Message-ID: <194792.c1272714623@nixpkgs.nixlore.dev>
-In-Reply-To: <194792@nixpkgs.nixlore.dev>
-References: <194792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.mate-tweak: 22.04.8 -> 22.10.0
+Date: Mon, 10 Oct 2022 02:19:21 +0000
+Message-ID: <194794.c1272714628@nixpkgs.nixlore.dev>
+In-Reply-To: <194794@nixpkgs.nixlore.dev>
+References: <194794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194792#issuecomment-1272714623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194794#issuecomment-1272714628
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
