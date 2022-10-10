@@ -1,47 +1,71 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postfix: add support for linux-6
-Date: Mon, 10 Oct 2022 17:45:54 +0000
-Message-ID: <195394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postfix: add support for linux-6
+Date: Mon, 10 Oct 2022 17:45:55 +0000
+Message-ID: <195394.patch.c20aed5e61e3@nixpkgs.nixlore.dev>
+In-Reply-To: <195394@nixpkgs.nixlore.dev>
+References: <195394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195394/commits/c20aed5e61e3d7eba6b19d7794e674f350a5f894
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this change `postfix` fails to build on `staging` as:
+Without this change `postfix` fails to build on `linux-6` as:
 
     postfix> ATTENTION:
     postfix> ATTENTION: Unknown system type: Linux 6.0.0
     postfix> ATTENTION:
-
-This came up after linuxHeaders update to `6.0.0` version.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195394
-base-commit: ef859e282251e878f3d71ca4917e213253ad6cbf
+ pkgs/servers/mail/postfix/default.nix   |  3 +++
+ pkgs/servers/mail/postfix/linux-6.patch | 26 +++++++++++++++++++++++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/servers/mail/postfix/linux-6.patch
+
+diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
+index 65e0041a01eb..2f60ce540702 100644
+--- a/pkgs/servers/mail/postfix/default.nix
++++ b/pkgs/servers/mail/postfix/default.nix
+@@ -53,6 +53,9 @@ in stdenv.mkDerivation rec {
+       url = "https://src.fedoraproject.org/rpms/postfix/raw/2f9d42453e67ebc43f786d98262a249037f80a77/f/postfix-3.6.2-glibc-234-build-fix.patch";
+       sha256 = "sha256-xRUL5gaoIt6HagGlhsGwvwrAfYvzMgydsltYMWvl9BI=";
+     })
++
++    # linux-6 compatibility
++    ./linux-6.patch
+   ];
+ 
+   postPatch = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
+diff --git a/pkgs/servers/mail/postfix/linux-6.patch b/pkgs/servers/mail/postfix/linux-6.patch
+new file mode 100644
+index 000000000000..ee9a3be740a7
+--- /dev/null
++++ b/pkgs/servers/mail/postfix/linux-6.patch
+@@ -0,0 +1,26 @@
++Extracted fix from postfix-3.8-20221006 snapshot:
++    https://github.com/vdukhovni/postfix/commit/b65530350fa4a7eee40946160fd80c3e1e0b63e5
++--- a/makedefs
+++++ b/makedefs
++@@ -627,7 +627,8 @@ EOF
++ 		: ${SHLIB_ENV="LD_LIBRARY_PATH=`pwd`/lib"}
++ 		: ${PLUGIN_LD="${CC-gcc} -shared"}
++ 		;;
++- Linux.[345].*)	SYSTYPE=LINUX$RELEASE_MAJOR
+++    Linux.[3456].*)
+++		SYSTYPE=LINUX$RELEASE_MAJOR
++ 		case "$CCARGS" in
++ 		 *-DNO_DB*) ;;
++ 		 *-DHAS_DB*) ;;
++--- a/src/util/sys_defs.h
+++++ b/src/util/sys_defs.h
++@@ -751,7 +751,8 @@ extern int initgroups(const char *, int);
++  /*
++   * LINUX.
++   */
++-#if defined(LINUX2) || defined(LINUX3) || defined(LINUX4) || defined(LINUX5)
+++#if defined(LINUX2) || defined(LINUX3) || defined(LINUX4) || defined(LINUX5) \
+++	|| defined(LINUX6)
++ #define SUPPORTED
++ #define UINT32_TYPE	unsigned int
++ #define UINT16_TYPE	unsigned short
