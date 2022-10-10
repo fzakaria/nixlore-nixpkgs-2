@@ -1,43 +1,40 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "squalus" <squalus@squalus.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] lnd: 0.14.3-beta -> 0.15.0-beta
-Date: Mon, 10 Oct 2022 10:55:15 +0000
-Message-ID: <195358.patch.3e35027ae6f2@nixpkgs.nixlore.dev>
-In-Reply-To: <195358@nixpkgs.nixlore.dev>
-References: <195358@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] librewolf: 105.0-1 -> 105.0.1-1
+Date: Mon, 10 Oct 2022 10:55:16 +0000
+Message-ID: <195357.patch.beef6dd6e93a@nixpkgs.nixlore.dev>
+In-Reply-To: <195357@nixpkgs.nixlore.dev>
+References: <195357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195358/commits/3e35027ae6f27f2f81f77768f989ba1641d8fc12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195357/commits/beef6dd6e93a32920589804cd6ac492406f774f8
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 54c19e24083aa577132716873ba26c723cc3eb2c)
+(cherry picked from commit 2fa99053a66633484622dc84548d3566fee92645)
 ---
- pkgs/applications/blockchains/lnd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/browsers/librewolf/src.json             | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/blockchains/lnd/default.nix b/pkgs/applications/blockchains/lnd/default.nix
-index baf2e20aae79..aa8673351c34 100644
---- a/pkgs/applications/blockchains/lnd/default.nix
-+++ b/pkgs/applications/blockchains/lnd/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "lnd";
--  version = "0.14.3-beta";
-+  version = "0.15.0-beta";
- 
-   src = fetchFromGitHub {
-     owner = "lightningnetwork";
-     repo = "lnd";
-     rev = "v${version}";
--    sha256 = "sha256-ZTvGFmjhQBIWqMGatMAlX59uVyl1oUKo7L5jiz571Gc";
-+    sha256 = "sha256-v8nLsnd6dus+og75U9VIO1K5IuyNh+VYdQfbfbYeox0=";
-   };
- 
--  vendorSha256 = "sha256-shDmJcEyobY7Ih1MHMEY2GQnzAffsH/y4J1bme/bT7I=";
-+  vendorSha256 = "sha256-fx3WsyLyES+ezJGDe3SjFTeGlPMmqKEtWlYGkWpxODc=";
- 
-   subPackages = [ "cmd/lncli" "cmd/lnd" ];
- 
+diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
+index f88da4fb48a5..22b6b9620299 100644
+--- a/pkgs/applications/networking/browsers/librewolf/src.json
++++ b/pkgs/applications/networking/browsers/librewolf/src.json
+@@ -1,11 +1,11 @@
+ {
+-  "packageVersion": "105.0-1",
++  "packageVersion": "105.0.1-1",
+   "source": {
+-    "rev": "105.0-1",
+-    "sha256": "0p3bcyyap8yjxha064klpjkhca6hdis3qgx15c4dh8wc3gr581f6"
++    "rev": "105.0.1-1",
++    "sha256": "0a6vvf62xqxnqn0f87971nsnrr0xzakgjl4d655qhq9xn0apj8wg"
+   },
+   "firefox": {
+-    "version": "105.0",
+-    "sha512": "a48f323f874b538402630a9094daa83189b3ca319feddc80fd66d087eca13f21c8b2d85be9c29e948c18cb7c524adac44e135adcde4d4592738e104ae9c1a734"
++    "version": "105.0.1",
++    "sha512": "66ef7cd5028953e7da9d55e127135739c9d85be68ec633b71c52d6c9427edb0bd8a38504148484cd322adcefb57bfefe6e57cb15855f195508fe438864f4322b"
+   }
+ }
