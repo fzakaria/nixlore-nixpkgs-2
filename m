@@ -1,21 +1,16 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: p7zip fails to cross-compile to mingw
-Date: Mon, 10 Oct 2022 14:15:58 +0000
-Message-ID: <195366.c1273384824@nixpkgs.nixlore.dev>
-In-Reply-To: <195366@nixpkgs.nixlore.dev>
-References: <195366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libxcrypt: Remaining changes
+Date: Mon, 10 Oct 2022 14:16:43 +0000
+Message-ID: <195271.c1273385854@nixpkgs.nixlore.dev>
+In-Reply-To: <195271@nixpkgs.nixlore.dev>
+References: <195271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195366#issuecomment-1273384824
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195271#issuecomment-1273385854
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mingw isn't a marked as a supported target within nixpkgs so we wouldn't expect this to work & this is a request to support it.
-
-As a note does https://github.com/jinfeihan57/p7zip actually support cross compiling to mingw? I'm not seeing many mentions there
-The only mention I've found is a closed PR that says it adds "Can build mingw edition on Linux"
-https://github.com/jinfeihan57/p7zip/pull/172
-
-I'm thinking this requires upstream changes first
+We should also warn earlier at eval-time if users set `users.users.<name>.hashedPassword`, in,
+https://github.com/NixOS/nixpkgs/blob/9771e3bce8f57bbca0b20a38deb23a1b7bcb3e20/nixos/modules/config/users-groups.nix#L690-L719
