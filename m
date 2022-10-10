@@ -1,8 +1,8 @@
 From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Vulnerability roundup 103: samurai-1.2: 2 advisories [5.5]
-Date: Mon, 10 Oct 2022 06:58:58 +0000
-Message-ID: <128428.closed.1665385138@nixpkgs.nixlore.dev>
+Date: Mon, 10 Oct 2022 06:59:02 +0000
+Message-ID: <128428.closed.1665385142@nixpkgs.nixlore.dev>
 In-Reply-To: <128428@nixpkgs.nixlore.dev>
 References: <128428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
