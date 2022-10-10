@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: 9.0.0244 -> 9.0.0609
-Date: Mon, 10 Oct 2022 13:28:10 +0000
-Message-ID: <193210.c1273313750@nixpkgs.nixlore.dev>
-In-Reply-To: <193210@nixpkgs.nixlore.dev>
-References: <193210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tanka: 0.22.1 -> 0.23.1
+Date: Mon, 10 Oct 2022 14:48:59 +0000
+Message-ID: <193245.merged.1665413339@nixpkgs.nixlore.dev>
+In-Reply-To: <193245@nixpkgs.nixlore.dev>
+References: <193245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193210#issuecomment-1273313750
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193245
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure when I'll get to it, but feel free to file a PR against release-22.05 in the meantime, the merge conflict shouldn't be too hard to resolve.
+Merged into master as c553988dfe76825dcab8a93800f2394ab691ed29.
