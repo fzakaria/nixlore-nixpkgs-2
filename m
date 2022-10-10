@@ -1,25 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/polkit: Add debug option
-Date: Mon, 10 Oct 2022 18:50:28 +0000
-Message-ID: <194036.rc991562972@nixpkgs.nixlore.dev>
-In-Reply-To: <194036.rc985206257@nixpkgs.nixlore.dev>
-References: <194036@nixpkgs.nixlore.dev> <194036.rc985206257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsMusl.vte: fix build
+Date: Mon, 10 Oct 2022 21:07:47 +0000
+Message-ID: <193930.merged.1665436067@nixpkgs.nixlore.dev>
+In-Reply-To: <193930@nixpkgs.nixlore.dev>
+References: <193930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194036#discussion_r991562972
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193930
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/polkit.nix b/nixos/modules/security/polkit.nix
-> @@ -58,6 +61,11 @@ in
->  
->      systemd.packages = [ pkgs.polkit.out ];
->  
-> +    systemd.services.polkit.serviceConfig.ExecStart = [
-> +      ""
-> +      "${pkgs.polkit.out}/lib/polkit-1/polkitd ${optionalString (!cfg.debug) "--no-debug"}"
-> +    ];
-
-I'm confused by the current PR code. Isn't the flag inverted?
+Merged into master as bb49ddebc9d706d122a63fb16b5f6867feb11570.
