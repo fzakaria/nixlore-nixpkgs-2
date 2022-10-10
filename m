@@ -1,23 +1,17 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] arduino-language-server: init at 0.7.1
-Date: Mon, 10 Oct 2022 02:36:50 +0000
-Message-ID: <194520.rc990883364@nixpkgs.nixlore.dev>
-In-Reply-To: <194520.patch.85fa4ac03e9b@nixpkgs.nixlore.dev>
-References: <194520@nixpkgs.nixlore.dev> <194520.patch.85fa4ac03e9b@nixpkgs.nixlore.dev>
+Date: Mon, 10 Oct 2022 02:38:28 +0000
+Message-ID: <194520.r1135437060@nixpkgs.nixlore.dev>
+In-Reply-To: <194520@nixpkgs.nixlore.dev>
+References: <194520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194520#discussion_r990883364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194520#pullrequestreview-1135437060
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/embedded/arduino/arduino-language-server/default.nix b/pkgs/development/embedded/arduino/arduino-language-server/default.nix
-> @@ -0,0 +1,33 @@
-> +{ lib, stdenv, buildGoModule, fetchFromGitHub }:
-> +buildGoModule rec {
+Changes requested.
 
-```suggestion
-
-buildGoModule rec {
-```
+Also, squash all the commits (except the `maintainers` file) into one.
