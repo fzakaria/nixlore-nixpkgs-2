@@ -1,39 +1,39 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lorri: 1.5.0 -> 1.6.0
-Date: Mon, 10 Oct 2022 10:05:27 +0000
-Message-ID: <195347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lorri: 1.5.0 -> 1.6.0
+Date: Mon, 10 Oct 2022 10:05:28 +0000
+Message-ID: <195347.patch.f391ad138256@nixpkgs.nixlore.dev>
+In-Reply-To: <195347@nixpkgs.nixlore.dev>
+References: <195347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195347/commits/f391ad138256ee2475dee43e4bb7aa505a4c6896
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195347
-base-commit: 91d1eb9f2a9c4e3c9d68a59f6c0cada8c63d5340
+ pkgs/tools/misc/lorri/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/lorri/default.nix b/pkgs/tools/misc/lorri/default.nix
+index 94720f119377..aabc9d0e773f 100644
+--- a/pkgs/tools/misc/lorri/default.nix
++++ b/pkgs/tools/misc/lorri/default.nix
+@@ -12,10 +12,12 @@
+ 
+ let
+   # Run `eval $(nix-build -A lorri.updater)` after updating the revision!
+-  version = "1.5.0";
+-  gitRev = "f4b6a135e2efb18b3a679e3946d4d070a1c45a2c";
+-  sha256 = "0irgzw7vwhvm97nmylj44x2dnd8pwf47gvlgw7fj58fj67a0l8fr";
+-  cargoSha256 = "18l7yxciqcvagsg9lykilfhr104a4qqdydjkjysxgd197xalxgzr";
++  # It will copy some required files if necessary.
++  # Also don’t forget to run `nix-build -A lorri.tests`
++  version = "1.6.0";
++  gitRev = "1.6.0";
++  sha256 = "sha256-peelMKv9GOTPdyb1iifzlFikeayTchqaYCgeXyR5EgM=";
++  cargoSha256 = "sha256-UFAmTYnCqsQxBnCm1zMu+BcWIZMuuxvpF7poLlzC6Kg=";
+ 
+ in (rustPlatform.buildRustPackage rec {
+   pname = "lorri";
