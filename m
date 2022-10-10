@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ethminer: 0.19.0 -> 0.20.0
-Date: Sun, 09 Oct 2022 22:22:23 +0000
-Message-ID: <152191.closed.1665354143@nixpkgs.nixlore.dev>
-In-Reply-To: <152191@nixpkgs.nixlore.dev>
-References: <152191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediathekview: 13.8.0 -> 13.9.1
+Date: Mon, 10 Oct 2022 11:10:48 +0000
+Message-ID: <152116.c1273151999@nixpkgs.nixlore.dev>
+In-Reply-To: <152116@nixpkgs.nixlore.dev>
+References: <152116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152191
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152116#issuecomment-1273151999
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This PR can be closed :)
