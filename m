@@ -1,27 +1,15 @@
 From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] kns: init @ 86502949c31432bd95895cfb26d1c5893c533d5c
-Date: Mon, 10 Oct 2022 06:25:56 +0000
-Message-ID: <193995.rc990942824@nixpkgs.nixlore.dev>
-In-Reply-To: <193995.rc990942307@nixpkgs.nixlore.dev>
-References: <193995@nixpkgs.nixlore.dev> <193995.rc990942307@nixpkgs.nixlore.dev>
+Date: Mon, 10 Oct 2022 06:26:02 +0000
+Message-ID: <193995.r1135519032@nixpkgs.nixlore.dev>
+In-Reply-To: <193995@nixpkgs.nixlore.dev>
+References: <193995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193995#discussion_r990942824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193995#pullrequestreview-1135519032
 X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/kns/default.nix b/pkgs/applications/networking/cluster/kns/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    owner = "blendle";
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "1y7m6ln3xricmrwf8638hqbmnbipfag1c1c04apfd4vcj7sqzm6b";
-> +  };
-> +
-> +  strictDeps = true;
-> +  buildInputs = [ bash ];
-
-Please also take a look at whether you actually need to `installPhase` below.
+Changes requested.
