@@ -1,19 +1,19 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2022-10-03 -> 2022-10-10
-Date: Mon, 10 Oct 2022 13:31:33 +0000
-Message-ID: <195367.r1136026406@nixpkgs.nixlore.dev>
-In-Reply-To: <195367@nixpkgs.nixlore.dev>
-References: <195367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proxychains{,-ng}: swap priority 4 and 5 in get_config_path
+Date: Mon, 10 Oct 2022 13:36:53 +0000
+Message-ID: <195368.r1136034442@nixpkgs.nixlore.dev>
+In-Reply-To: <195368@nixpkgs.nixlore.dev>
+References: <195368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195367#pullrequestreview-1136026406
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195368#pullrequestreview-1136034442
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Test `rust-analyzer-unwrapped.tests.neovim-lsp` passed.
+LGTM. Thank you, would be cool to propose the patch upstream as well.
 
-Reviewed-by: oxalica <oxalica@users.noreply.github.com>
+Reviewed-by: sorki <sorki@users.noreply.github.com>
