@@ -1,83 +1,84 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] python3Packages.onnxconverter-common: init at 1.12.2
-Date: Mon, 10 Oct 2022 10:54:23 +0000
-Message-ID: <195357.patch.ee8ed3ea1116@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] python3Packages.skl2onnx: init at 1.13
+Date: Mon, 10 Oct 2022 10:54:24 +0000
+Message-ID: <195357.patch.9bcd37245f6f@nixpkgs.nixlore.dev>
 In-Reply-To: <195357@nixpkgs.nixlore.dev>
 References: <195357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195357/commits/ee8ed3ea11161cf1fa256a8967c3a76b8c446749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195357/commits/9bcd37245f6f993d8eebd7971bedb9645ff59f4a
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../onnxconverter-common/default.nix          | 44 +++++++++++++++++++
+ .../python-modules/skl2onnx/default.nix       | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/onnxconverter-common/default.nix
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/skl2onnx/default.nix
 
-diff --git a/pkgs/development/python-modules/onnxconverter-common/default.nix b/pkgs/development/python-modules/onnxconverter-common/default.nix
+diff --git a/pkgs/development/python-modules/skl2onnx/default.nix b/pkgs/development/python-modules/skl2onnx/default.nix
 new file mode 100644
-index 000000000000..58c0a85bb480
+index 000000000000..3293719b68b7
 --- /dev/null
-+++ b/pkgs/development/python-modules/onnxconverter-common/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/skl2onnx/default.nix
+@@ -0,0 +1,45 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
++, fetchPypi
 +, numpy
-+, packaging
++, scipy
 +, protobuf
 +, onnx
++, scikit-learn
++, onnxconverter-common
 +, onnxruntime
++, pandas
 +}:
 +
-+buildPythonPackage {
-+  pname = "onnxconverter-common";
-+  version = "1.12.2"; # Upstream no longer seems to push tags
++buildPythonPackage rec {
++  pname = "skl2onnx";
++  version = "1.13";
 +
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "microsoft";
-+    repo = "onnxconverter-common";
-+    rev = "814cdf494d987900d30b16971c0e8334aaca9ae6";
-+    hash = "sha256-XA/kl8aT1wLthl1bMihtv/1ELOW1sGO/It5XfJtD+sY=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-XzUva5uFX/rGMFpwfwLH1Db0Nok47pBJCSqVo1ZcJz0=";
 +  };
 +
 +  propagatedBuildInputs = [
 +    numpy
-+    packaging # undeclared dependency
++    scipy
 +    protobuf
 +    onnx
++    scikit-learn
++    onnxconverter-common
 +  ];
 +
 +  checkInputs = [
 +    onnxruntime
++    pandas
 +  ];
 +
-+  # Failing tests
-+  # https://github.com/microsoft/onnxconverter-common/issues/242
++  # Core dump
 +  doCheck = false;
 +
 +  meta = {
-+    description = "ONNX Converter and Optimization Tools";
++    description = "Convert scikit-learn models to ONNX";
 +    maintainers = with lib.maintainers; [ fridh ];
-+    license = with lib.licenses; [ mit ];
++    license = with lib.licenses; [ asl20 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dfb1ea1a4aa3..35438f132cbb 100644
+index 35438f132cbb..18907c1ec982 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5955,6 +5955,8 @@ in {
+@@ -9597,6 +9597,8 @@ in {
  
-   onnx = callPackage ../development/python-modules/onnx { };
+   skidl = callPackage ../development/python-modules/skidl { };
  
-+  onnxconverter-common = callPackage ../development/python-modules/onnxconverter-common { };
++  skl2onnx = callPackage ../development/python-modules/skl2onnx { };
 +
-   onnxruntime = (toPythonModule (pkgs.onnxruntime.override {
-     python3Packages = self;
-     pythonSupport = true;
+   sklearn-deap = callPackage ../development/python-modules/sklearn-deap { };
+ 
+   skodaconnect = callPackage ../development/python-modules/skodaconnect { };
