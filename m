@@ -1,43 +1,122 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/fwupd: Make daemon.conf structured
-Date: Mon, 10 Oct 2022 09:29:55 +0000
-Message-ID: <195341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/fwupd: Make daemon.conf structured
+Date: Mon, 10 Oct 2022 09:29:56 +0000
+Message-ID: <195341.patch.c4ae704be63c@nixpkgs.nixlore.dev>
+In-Reply-To: <195341@nixpkgs.nixlore.dev>
+References: <195341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195341/commits/c4ae704be63c52069e97df7adc8b1183005e16a8
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This enables users to add extra configurations to [/etc/fwupd/daemon.conf](https://github.com/fwupd/fwupd/blob/main/data/daemon.conf) (e.g., `DisabledDevices`, `IgnorePower`).
-
-The local usecase is to allow installing custom unsigned updates (the Steam Deck BIOS repackaged for fwupd).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195341
-base-commit: d26912d7feae36cfe27e00ab4de09b0088dff495
+ nixos/modules/services/hardware/fwupd.nix | 68 ++++++++++++++---------
+ 1 file changed, 42 insertions(+), 26 deletions(-)
+
+diff --git a/nixos/modules/services/hardware/fwupd.nix b/nixos/modules/services/hardware/fwupd.nix
+index 98f837bd7824..8d7651f97c39 100644
+--- a/nixos/modules/services/hardware/fwupd.nix
++++ b/nixos/modules/services/hardware/fwupd.nix
+@@ -7,13 +7,16 @@ with lib;
+ let
+   cfg = config.services.fwupd;
+ 
++  format = pkgs.formats.ini {
++    listToValue = l: lib.concatStringsSep ";" (map (s: generators.mkValueStringDefault {} s) l);
++    mkKeyValue = generators.mkKeyValueDefault {} "=";
++  };
++
+   customEtc = {
+     "fwupd/daemon.conf" = {
+-      source = pkgs.writeText "daemon.conf" ''
+-        [fwupd]
+-        DisabledDevices=${lib.concatStringsSep ";" cfg.disabledDevices}
+-        DisabledPlugins=${lib.concatStringsSep ";" cfg.disabledPlugins}
+-      '';
++      source = format.generate "daemon.conf" {
++        fwupd = cfg.daemonSettings;
++      };
+     };
+     "fwupd/uefi_capsule.conf" = {
+       source = pkgs.writeText "uefi_capsule.conf" ''
+@@ -67,24 +70,6 @@ in {
+         '';
+       };
+ 
+-      disabledDevices = mkOption {
+-        type = types.listOf types.str;
+-        default = [];
+-        example = [ "2082b5e0-7a64-478a-b1b2-e3404fab6dad" ];
+-        description = lib.mdDoc ''
+-          Allow disabling specific devices by their GUID
+-        '';
+-      };
+-
+-      disabledPlugins = mkOption {
+-        type = types.listOf types.str;
+-        default = [];
+-        example = [ "udev" ];
+-        description = lib.mdDoc ''
+-          Allow disabling specific plugins
+-        '';
+-      };
+-
+       extraTrustedKeys = mkOption {
+         type = types.listOf types.path;
+         default = [];
+@@ -120,18 +105,49 @@ in {
+           Which fwupd package to use.
+         '';
+       };
++
++      daemonSettings = mkOption {
++        type = types.submodule {
++          freeformType = format.type.nestedTypes.elemType;
++          options = {
++            DisabledDevices = mkOption {
++              type = types.listOf types.str;
++              default = [];
++              example = [ "2082b5e0-7a64-478a-b1b2-e3404fab6dad" ];
++              description = lib.mdDoc ''
++                List of device GUIDs to be disabled.
++              '';
++            };
++
++            DisabledPlugins = mkOption {
++              type = types.listOf types.str;
++              default = [];
++              example = [ "udev" ];
++              description = lib.mdDoc ''
++                List of plugins to be disabled.
++              '';
++            };
++          };
++        };
++        default = {};
++        description = lib.mdDoc ''
++          Configurations for the fwupd daemon.
++        '';
++      };
+     };
+   };
+ 
+   imports = [
+-    (mkRenamedOptionModule [ "services" "fwupd" "blacklistDevices"] [ "services" "fwupd" "disabledDevices" ])
+-    (mkRenamedOptionModule [ "services" "fwupd" "blacklistPlugins"] [ "services" "fwupd" "disabledPlugins" ])
++    (mkRenamedOptionModule [ "services" "fwupd" "blacklistDevices"] [ "services" "fwupd" "daemonSettings" "DisabledDevices" ])
++    (mkRenamedOptionModule [ "services" "fwupd" "blacklistPlugins"] [ "services" "fwupd" "daemonSettings" "DisabledPlugins" ])
++    (mkRenamedOptionModule [ "services" "fwupd" "disabledDevices" ] [ "services" "fwupd" "daemonSettings" "DisabledDevices" ])
++    (mkRenamedOptionModule [ "services" "fwupd" "disabledPlugins" ] [ "services" "fwupd" "daemonSettings" "DisabledPlugins" ])
+   ];
+ 
+   ###### implementation
+   config = mkIf cfg.enable {
+     # Disable test related plug-ins implicitly so that users do not have to care about them.
+-    services.fwupd.disabledPlugins = cfg.package.defaultDisabledPlugins;
++    services.fwupd.daemonSettings.DisabledPlugins = cfg.package.defaultDisabledPlugins;
+ 
+     environment.systemPackages = [ cfg.package ];
+ 
