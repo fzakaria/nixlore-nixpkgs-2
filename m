@@ -1,25 +1,31 @@
 From: "abhillman" <abhillman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: VMware guest additions support for aarch64
-Date: Mon, 10 Oct 2022 04:59:10 +0000
-Message-ID: <147650.c1272787783@nixpkgs.nixlore.dev>
+Date: Mon, 10 Oct 2022 05:06:28 +0000
+Message-ID: <147650.c1272791413@nixpkgs.nixlore.dev>
 In-Reply-To: <147650@nixpkgs.nixlore.dev>
 References: <147650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147650#issuecomment-1272787783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147650#issuecomment-1272791413
 X-GitHub-Login: abhillman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AFAICT this is also a blocker for creating a graphical ISO for `aarch64`:
+Seems to work on aarch64 for me:
 
 ```
-bash-4.4# nix-build -A config.system.build.isoImage -I nixos-config=modules/installer/cd-dvd/installation-cd-graphical-gnome.nix default.nix
-error:
-       Failed assertions:
-       - VMWare guest is not currently supported on aarch64-linux
-(use '--show-trace' to show detailed location information)
-bash-4.4# uname -a
-Linux 14c6bb46a97a 5.10.124-linuxkit #1 SMP PREEMPT Thu Jun 30 08:18:26 UTC 2022 aarch64 GNU/Linux
+[nix-shell:/nixpkgs/nixos]# git diff
+diff --git a/nixos/modules/virtualisation/vmware-guest.nix b/nixos/modules/virtualisation/vmware-guest.nix
+index 3b4d484f..c6ee7a40 100644
+--- a/nixos/modules/virtualisation/vmware-guest.nix
++++ b/nixos/modules/virtualisation/vmware-guest.nix
+@@ -23,7 +23,7 @@ in
+ 
+   config = mkIf cfg.enable {
+     assertions = [ {
+-      assertion = pkgs.stdenv.hostPlatform.isx86;
++      assertion = pkgs.stdenv.hostPlatform.isx86 || pkgs.stdenv.hostPlatform.isAarch64;
+       message = "VMWare guest is not currently supported on ${pkgs.stdenv.hostPlatform.system}";
+     } ];
 ```
