@@ -1,15 +1,24 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "siph" <siph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoneminder: 1.36.15 -> 1.36.28
-Date: Mon, 10 Oct 2022 21:34:06 +0000
-Message-ID: <195232.c1273839679@nixpkgs.nixlore.dev>
-In-Reply-To: <195232@nixpkgs.nixlore.dev>
-References: <195232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] guake: 3.6.3 -> 3.9.0
+Date: Mon, 10 Oct 2022 21:35:09 +0000
+Message-ID: <195210.c1273840387@nixpkgs.nixlore.dev>
+In-Reply-To: <195210@nixpkgs.nixlore.dev>
+References: <195210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195232#issuecomment-1273839679
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195210#issuecomment-1273840387
+X-GitHub-Login: siph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe, but we still need a solution for 22.05.
+Result of `nixpkgs-review pr 195210` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  1 package built:
+
+- guake
