@@ -1,15 +1,15 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "KenMacD" <KenMacD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] GitHub runners: configurable user, environment, and service overrides + multiple runners
-Date: Fri, 07 Oct 2022 23:56:43 +0000
-Message-ID: <176691.c1272167569@nixpkgs.nixlore.dev>
-In-Reply-To: <176691@nixpkgs.nixlore.dev>
-References: <176691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fish: fix completion generation for non-derivation packages
+Date: Mon, 10 Oct 2022 22:28:42 +0000
+Message-ID: <176886.c1273873548@nixpkgs.nixlore.dev>
+In-Reply-To: <176886@nixpkgs.nixlore.dev>
+References: <176886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176691#issuecomment-1272167569
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176886#issuecomment-1273873548
+X-GitHub-Login: KenMacD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry that this takes a while but I ran into a bug while testing your PR: #195003
+PR fixed my setup as well. Thanks!
