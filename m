@@ -1,15 +1,15 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] Merge pull request #193916 from NixOS/backport-193897-to-release-22.05
-Date: Mon, 10 Oct 2022 10:55:32 +0000
-Message-ID: <195357.patch.ff6543e3e284@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_089/100]_Merge_pull_request_#193721_from_helsinki-system?= =?utf-8?q?s/backport-193653-to-r=E2=80=A6?=
+Date: Mon, 10 Oct 2022 10:55:33 +0000
+Message-ID: <195357.patch.8595fb1d7a40@nixpkgs.nixlore.dev>
 In-Reply-To: <195357@nixpkgs.nixlore.dev>
 References: <195357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195357/commits/ff6543e3e2846c960b6b9258689b3ee0b92507bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195357/commits/8595fb1d7a40192cc5fd0b66d306cc5d32bcc950
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ff6543e3e2846c960b6b9258689b3ee0b92507bf is a merge and has no patch of its own.]
+[nixlore: commit 8595fb1d7a40192cc5fd0b66d306cc5d32bcc950 is a merge and has no patch of its own.]
