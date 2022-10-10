@@ -1,94 +1,38 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] matrix-synapse: 1.67.0 -> 1.68.0
-Date: Mon, 10 Oct 2022 10:54:05 +0000
-Message-ID: <195357.patch.653a8e02ddba@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] python310Packages.matrix-common: 1.2.1 -> 1.3.0
+Date: Mon, 10 Oct 2022 10:54:06 +0000
+Message-ID: <195357.patch.e008387065ea@nixpkgs.nixlore.dev>
 In-Reply-To: <195357@nixpkgs.nixlore.dev>
 References: <195357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195357/commits/653a8e02ddba69cd9f3854bdd85d268acfb13c55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195357/commits/e008387065ea29619ba1898bf0ffb9f358cbd52e
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/matrix-org/synapse/releases/tag/v1.68.0
-
-Uses poetry-core to build the package. Drops setuptools-rust from
-runtime dependencies, because they are checked at startup, which breaks
-because we do a clear separation of concerns.
-
-Fixes a misconception about the tests, that were until now always run
-against the source module. This breaks with the introduction of the rust
-components, because they're not available in the source module.
-
-Adds missing pre and post hooks to checkPhase.
-
-(cherry picked from commit 326b8f7d8f0619cf48b5a5db18270e10b91b623c)
+(cherry picked from commit 5acccf3677b9f3df5ccb27b80399915c838d41ed)
 ---
- pkgs/servers/matrix-synapse/default.nix | 35 ++++++++++++++++++++++---
- 1 file changed, 32 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/matrix-common/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 699c2e083b28..bb970bb959f4 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, python3, openssl
-+{ lib, stdenv, python3, openssl, rustPlatform
- , enableSystemd ? stdenv.isLinux, nixosTests
- , enableRedis ? true
- , callPackage
-@@ -11,13 +11,35 @@ in
- with python3.pkgs;
- buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.67.0";
-+  version = "1.68.0";
-+  format = "pyproject";
+diff --git a/pkgs/development/python-modules/matrix-common/default.nix b/pkgs/development/python-modules/matrix-common/default.nix
+index 324b3a2df06c..0637ad549e92 100644
+--- a/pkgs/development/python-modules/matrix-common/default.nix
++++ b/pkgs/development/python-modules/matrix-common/default.nix
+@@ -7,12 +7,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "matrix_common";
+-  version = "1.2.1";
++  version = "1.3.0";
+   format = "pyproject";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-86KVu1wUkVy1/mONVbDM1g+Y+Kh90y1rpf58Kc2VtBY=";
-+    hash = "sha256-jQcprvKEbLuLWth0aWeh5mi/v8z83GIrjCsm3JdJcUM=";
+-    sha256 = "sha256-qZ3PAqa9lbJKWmGzVIiKKskr8rS4OccnuN2dos36OFM=";
++    sha256 = "sha256-YuEhzM2fJDQXtX7DenbcRK6xmKelxnr9a4J1mS/yq9E=";
    };
  
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    inherit src;
-+    name = "${pname}-${version}";
-+    hash = "sha256-k8iAYRgFCuv6QYAUW5kSEwFSEXVNAEGpPya7biS1Vlo=";
-+  };
-+
-+  postPatch = ''
-+    # Remove setuptools_rust from runtime dependencies
-+    # https://github.com/matrix-org/synapse/blob/v1.68.0/pyproject.toml#L177-L185
-+    sed -i '/^setuptools_rust =/d' pyproject.toml
-+  '';
-+
-+  nativeBuildInputs = [
-+    poetry-core
-+    rustPlatform.cargoSetupHook
-+    setuptools-rust
-+  ] ++ (with rustPlatform.rust; [
-+    cargo
-+    rustc
-+  ]);
-+
-   buildInputs = [ openssl ];
- 
-   propagatedBuildInputs = [
-@@ -63,7 +85,14 @@ buildPythonApplication rec {
-   doCheck = !stdenv.isDarwin;
- 
-   checkPhase = ''
-+    runHook preCheck
-+
-+    # remove src module, so tests use the installed module instead
-+    rm -rf ./synapse
-+
-     PYTHONPATH=".:$PYTHONPATH" ${python3.interpreter} -m twisted.trial -j $NIX_BUILD_CORES tests
-+
-+    runHook postCheck
-   '';
- 
-   passthru.tests = { inherit (nixosTests) matrix-synapse; };
+   propagatedBuildInputs = [ attrs ];
