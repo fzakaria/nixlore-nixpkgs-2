@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/portals: point $XDG_DESKTOP_PORTAL_DIR at the current system
-Date: Mon, 10 Oct 2022 14:30:03 +0000
-Message-ID: <186857.rc991353432@nixpkgs.nixlore.dev>
+Date: Mon, 10 Oct 2022 17:20:39 +0000
+Message-ID: <186857.rc991506388@nixpkgs.nixlore.dev>
 In-Reply-To: <186857.rc991335301@nixpkgs.nixlore.dev>
 References: <186857@nixpkgs.nixlore.dev> <186857.rc991335301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186857#discussion_r991353432
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186857#discussion_r991506388
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > -          XDG_DESKTOP_PORTAL_DIR = "${joinedPortals}/share/xdg-desktop-portal/portals";
 > +          XDG_DESKTOP_PORTAL_DIR = "/run/current-system/sw/share/xdg-desktop-portal/portals";
 
-Restarting the service is a good idea but I think we should still keep the environment variable around globally to account for people's custom setups.
+I also think the environment variable is only used for dispatch by x-d-p.
+
+I like the self-contained approach more. The possibility of breaking custom setups is unfortunate but reliance on a global variable is breaking custom configs as well, requiring hacks like this:
+
+https://github.com/lilyinstarlight/foosteros/blob/78110a51c9066020cb21b662fbd48768ea5a7501/modules/nixos/programs/sway.nix#L13
+
+I have seen several people on Matrix confused by x-d-p not receiving the variable.
