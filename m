@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: github-actions executable updated itself
-Date: Sun, 09 Oct 2022 16:39:49 +0000
-Message-ID: <187009.c1272580549@nixpkgs.nixlore.dev>
-In-Reply-To: <187009@nixpkgs.nixlore.dev>
-References: <187009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waydroid: 1.2.1 -> 1.3.0
+Date: Mon, 10 Oct 2022 00:42:22 +0000
+Message-ID: <186565.c1272669582@nixpkgs.nixlore.dev>
+In-Reply-To: <186565@nixpkgs.nixlore.dev>
+References: <186565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187009#issuecomment-1272580549
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186565#issuecomment-1272669582
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does someone want to open an issue, or should I?
+@CajuM Did you mean to drop `iptables` here? I get some odd warnings since.
