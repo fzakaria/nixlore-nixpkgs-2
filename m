@@ -1,39 +1,41 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: liquidsoap: no gstreamer packages are available
-Date: Mon, 10 Oct 2022 23:42:37 +0000
-Message-ID: <195411.c1273916296@nixpkgs.nixlore.dev>
-In-Reply-To: <195411@nixpkgs.nixlore.dev>
-References: <195411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gtk4: fix build on darwin
+Date: Mon, 10 Oct 2022 23:51:33 +0000
+Message-ID: <195435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195411#issuecomment-1273916296
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195435
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What would you expect to come out if that liquidsoap script? I'm working on a script but get:
+###### Description of changes
 
-```
-2022/10/11 01:40:58 >>> LOG START
-2022/10/11 01:40:55 [main:3] Liquidsoap 2.1.2
-2022/10/11 01:40:55 [main:3] Using: graphics=5.1.2 bytes=[distributed with OCaml 4.02 or above] posix-time2=2.0.0 pcre=7.5.0 sedlex=2.5 menhirLib=20220210 curl=0.9.2 uri=4.2.0 dtools=0.4.4 duppy=0.9.2 cry=0.6.7 mm=0.8.1 xmlplaylist=0.1.5 lastfm=0.3.3 ogg=0.7.3 ogg.decoder=0.7.3 vorbis=0.8.0 vorbis.decoder=0.8.0 opus=0.2.2 opus.decoder=0.2.2 speex=0.4.1 speex.decoder=0.4.1 mad=0.5.2 flac=0.3.0 flac.ogg=0.3.0 flac.decoder=0.3.0 dynlink=[distributed with Ocaml] lame=0.3.6 shine=0.2.2 gstreamer=0.3.1 frei0r=0.1.2 fdkaac=0.3.2 theora=0.4.0 theora.decoder=0.4.0 ffmpeg=1.1.6 bjack=0.1.6 alsa=0.3.0 ao=0.2.4 samplerate=0.1.6 taglib=0.3.10 ssl=0.5.11 magic=0.7.3 camomile=1.0.2 inotify=2.3 faad=0.5.1 soundtouch=0.1.9 portaudio=0.2.3 pulseaudio=0.1.5 ladspa=0.2.2 dssi=0.1.5 lilv=0.1.0 tsdl=v0.9.8 tsdl-ttf=0.3.2 tsdl-image=0.3.2 camlimages=4.2.6 camlimages.freetype=5.0.4 cohttp-lwt-unix=5.0.0 srt.constants=0.2.1 srt.types=0.2.1 srt.stubs=0.2.1 srt.stubs.locked=0.2.1 srt=0.2.1 lo=0.2.0 gd=1.0a5
-2022/10/11 01:40:57 [gstreamer.loader:3] Loaded GStreamer 1.20.3 0
-2022/10/11 01:40:57 [clock:3] Using native (high-precision) implementation for latency control
-2022/10/11 01:40:58 [frame:3] Using 44100Hz audio, 25Hz video, 44100Hz main.
-2022/10/11 01:40:58 [frame:3] Video frame size set to: 1280x720
-2022/10/11 01:40:58 [frame:3] Frame size must be a multiple of 1764 ticks = 1764 audio samples = 1 video samples.
-2022/10/11 01:40:58 [frame:3] Targeting 'frame.duration': 0.04s = 1764 audio samples = 1764 ticks.
-2022/10/11 01:40:58 [frame:3] Frames last 0.04s = 1764 audio samples = 1 video samples = 1764 ticks.
-2022/10/11 01:40:58 [sandbox:3] Could not find binary bwrap, disabling sandboxing.
-2022/10/11 01:40:58 [video.converter:3] Using preferred video converter: ffmpeg.
-2022/10/11 01:40:58 [audio.converter:3] Using samplerate converter: libsamplerate.
-2022/10/11 01:40:58 [harbor:3] Adding handler for 'GET /test' on port 8000
-2022/10/11 01:40:58 [video.text:3] Using camlimages implementation
-2022/10/11 01:40:58 [clock.main:3] Streaming loop starts in auto-sync mode
-2022/10/11 01:40:58 [clock.main:3] Delegating synchronisation to CPU clock
-2022/10/11 01:40:58 [encoder.gstreamer:2] [audio_src] Error: Internal data stream error.
-2022/10/11 01:40:58 [encoder.gstreamer:2] [queue0] Error: Internal data stream error.
-```
+Closes #195426.
 
-Would be nice to see a test case of it working properly
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195435
+base-commit: 4b02f74d3c217ed2438b070d49c78b97593a0ede
