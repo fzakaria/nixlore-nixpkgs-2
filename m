@@ -1,42 +1,43 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] wasm3: add many knownVulnerabilities
-Date: Mon, 10 Oct 2022 10:55:34 +0000
-Message-ID: <195357.patch.115e5c9f9655@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] mysql57: 5.7.37 -> 5.7.39
+Date: Mon, 10 Oct 2022 10:55:35 +0000
+Message-ID: <195357.patch.ddc10d4318d3@nixpkgs.nixlore.dev>
 In-Reply-To: <195357@nixpkgs.nixlore.dev>
 References: <195357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195357/commits/115e5c9f9655c358b38b40567fa74ec56fdf6059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195357/commits/ddc10d4318d3168fb2d1da3a0c120882c733cb58
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 25dbfa36fd9c32fee1d15386cc358dfc3885bfd9)
----
- pkgs/development/interpreters/wasm3/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+Fixes CVE-2022-21417, CVE-2022-21427, CVE-2022-21451, CVE-2022-21444 and CVE-2022-21460
+See https://www.oracle.com/security-alerts/cpuapr2022.html#AppendixMSQL
 
-diff --git a/pkgs/development/interpreters/wasm3/default.nix b/pkgs/development/interpreters/wasm3/default.nix
-index b16dc78ac08e..036010e1356a 100644
---- a/pkgs/development/interpreters/wasm3/default.nix
-+++ b/pkgs/development/interpreters/wasm3/default.nix
-@@ -29,5 +29,18 @@ stdenv.mkDerivation rec {
-     platforms = platforms.all;
-     maintainers = with maintainers; [ malbarbo ];
-     license = licenses.mit;
-+    knownVulnerabilities = [
-+      # wasm3 expects all wasm code to be pre-validated, any users
-+      # should be aware that running unvalidated wasm will potentially
-+      # lead to RCE until upstream have added a builtin validator
-+      "CVE-2022-39974"
-+      "CVE-2022-34529"
-+      "CVE-2022-28990"
-+      "CVE-2022-28966"
-+      "CVE-2021-45947"
-+      "CVE-2021-45946"
-+      "CVE-2021-45929"
-+      "CVE-2021-38592"
-+    ];
+Changelogs:
+https://dev.mysql.com/doc/relnotes/mysql/5.7/en/news-5-7-39.html
+https://dev.mysql.com/doc/relnotes/mysql/5.7/en/news-5-7-38.html
+(cherry picked from commit 06c9198cbf48559191bf6c9b76c0f370f96b8c33)
+---
+ pkgs/servers/sql/mysql/5.7.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/mysql/5.7.x.nix b/pkgs/servers/sql/mysql/5.7.x.nix
+index 1c8b21f399eb..ab26ae5cfc44 100644
+--- a/pkgs/servers/sql/mysql/5.7.x.nix
++++ b/pkgs/servers/sql/mysql/5.7.x.nix
+@@ -9,11 +9,11 @@
+ let
+ self = stdenv.mkDerivation rec {
+   pname = "mysql";
+-  version = "5.7.37";
++  version = "5.7.39";
+ 
+   src = fetchurl {
+     url = "mirror://mysql/MySQL-5.7/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-qZqaqGNdJWbat2Sy3la+0XMDZdNg4guyf1Y5LOVOGL0=";
++    sha256 = "sha256-ERw6ypGJfkUwOds5GkdSZeAg/ZIcuXMHwACEqI5NYQQ=";
    };
- }
+ 
+   preConfigure = lib.optionalString stdenv.isDarwin ''
