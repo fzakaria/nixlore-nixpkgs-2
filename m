@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bio-bigfile: init 1.07
-Date: Mon, 10 Oct 2022 23:03:13 +0000
-Message-ID: <186462.rc991691080@nixpkgs.nixlore.dev>
+Date: Mon, 10 Oct 2022 23:03:36 +0000
+Message-ID: <186462.rc991691203@nixpkgs.nixlore.dev>
 In-Reply-To: <186462.patch.75fc8ae0f438@nixpkgs.nixlore.dev>
 References: <186462@nixpkgs.nixlore.dev> <186462.patch.75fc8ae0f438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186462#discussion_r991691080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186462#discussion_r991691203
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/perl-modules/Bio-BigFile/default.nix b/pkgs/development/perl-modules/Bio-BigFile/default.nix
 > @@ -0,0 +1,75 @@
 > [...]
+> +      mkdir -p $NIX_BUILD_TOP/lib
 > +
-> +      cd ./src/lib
-> +      echo 'CFLAGS="-fPIC"' > ../inc/localEnvironment.mk
+> +      cp ../lib/x86_64/jkOwnLib.a $NIX_BUILD_TOP/lib
+> +      cp ../lib/x86_64/jkweb.a $NIX_BUILD_TOP/lib
 > +
-> +      # Build kent source
-> +      make clean && make
-> +      cd ../jkOwnLib
-> +      make clean && make
+> +      # Modified: add include files
+> +      cp -r ../inc $NIX_BUILD_TOP/
+> +      '';
 
 ```suggestion
-      make clean && make -j$NIX_BUILD_CORES
+      cp -r ../inc $NIX_BUILD_TOP/
+    '';
 ```
