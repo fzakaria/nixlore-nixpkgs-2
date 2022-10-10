@@ -2,16 +2,14 @@ From: "jakehamilton" <jakehamilton@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: `linuxPackages_latest` fails to load `amdgpu` module on boot
 Date: Mon, 10 Oct 2022 04:44:40 +0000
-Message-ID: <177581.c1272781864@nixpkgs.nixlore.dev>
+Message-ID: <177581.closed.1665377080@nixpkgs.nixlore.dev>
 In-Reply-To: <177581@nixpkgs.nixlore.dev>
 References: <177581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177581#issuecomment-1272781864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177581
 X-GitHub-Login: jakehamilton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have since updated my version of `nixos-22.05` to `72783a2d0dbbf030bff1537873dd5b85b3fb332f`. My version of `linuxPackages_latest.kernel` is now `5.19.9` and the problem seems to have been resolved!
-
-Closing this issue as it's no longer a problem.
+Closed.
