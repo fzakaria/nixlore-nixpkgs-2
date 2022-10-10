@@ -1,115 +1,20 @@
-From: "Alexander Shpilkin" <ashpilkin@gmail.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] parlatype: sort dependencies and reformat
-Date: Mon, 10 Oct 2022 15:32:03 +0000
-Message-ID: <195379.patch.16ead09b5e3a@nixpkgs.nixlore.dev>
-In-Reply-To: <195379@nixpkgs.nixlore.dev>
-References: <195379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/neovim: add note about not loading init.vim
+Date: Mon, 10 Oct 2022 15:32:46 +0000
+Message-ID: <195380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195379/commits/16ead09b5e3ab9b1c7a5dc43bb6ad497ccba8f4d
-X-GitHub-Login: alexshpilkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195380
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/parlatype/default.nix | 59 +++++++++++++------
- 1 file changed, 41 insertions(+), 18 deletions(-)
+Neovim does not load the user configuration when enabled through the
+module, unlike when the package is added to the home or system packages
+directly. I think this difference is worth mentioning in the module's
+documentation, because it was confusing to some friends.
 
-diff --git a/pkgs/applications/audio/parlatype/default.nix b/pkgs/applications/audio/parlatype/default.nix
-index 71cfe338c62b..6aa92a3a99fa 100644
---- a/pkgs/applications/audio/parlatype/default.nix
-+++ b/pkgs/applications/audio/parlatype/default.nix
-@@ -1,41 +1,62 @@
--{ lib, stdenv, fetchFromGitHub, pkg-config, meson, gtk3, dbus, gst_all_1, ninja, gettext, appstream-glib, python3, desktop-file-utils, glib, gobject-introspection, gsettings-desktop-schemas, isocodes, itstool, libxml2, wrapGAppsHook, hicolor-icon-theme }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, appstream-glib
-+, dbus
-+, desktop-file-utils
-+, gettext
-+, glib
-+, gobject-introspection
-+, gsettings-desktop-schemas
-+, gst_all_1
-+, gtk3
-+, hicolor-icon-theme
-+, isocodes
-+, itstool
-+, libxml2
-+, meson
-+, ninja
-+, pkg-config
-+, python3
-+, wrapGAppsHook
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "parlatype";
-   version = "3.1";
- 
-   src = fetchFromGitHub {
--    owner  = "gkarsay";
--    repo   = pname;
--    rev    = "v${version}";
-+    owner = "gkarsay";
-+    repo = pname;
-+    rev = "v${version}";
-     sha256 = "1a4xlsbszb50vnz1g7kf7hl7aywp7s7xaravkcx13csn0a7l3x45";
-   };
- 
-   nativeBuildInputs = [
--    pkg-config
--    meson
--    ninja
--    gettext
-     appstream-glib
--    python3
-     desktop-file-utils
-+    gettext
-     gobject-introspection
-     itstool
-     libxml2
-+    meson
-+    ninja
-+    pkg-config
-+    python3
-     wrapGAppsHook
-   ];
- 
-   buildInputs = [
--    gtk3
-     dbus
--    gst_all_1.gstreamer
-+    glib
-+    gsettings-desktop-schemas
-+    gst_all_1.gst-libav
-+    gst_all_1.gst-plugins-bad
-     gst_all_1.gst-plugins-base
-     gst_all_1.gst-plugins-good
--    gst_all_1.gst-plugins-bad
-     gst_all_1.gst-plugins-ugly
--    gst_all_1.gst-libav
--    glib
--    gsettings-desktop-schemas
-+    gst_all_1.gstreamer
-+    gtk3
-     hicolor-icon-theme
-     isocodes
-   ];
-@@ -50,9 +71,11 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "GNOME audio player for transcription";
-     longDescription = ''
--      Parlatype is a minimal audio player for manual speech transcription, written for the GNOME desktop environment.
--      It plays audio sources to transcribe them in your favourite text application.
--      It’s intended to be useful for journalists, students, scientists and whoever needs to transcribe audio files.
-+      Parlatype is a minimal audio player for manual speech transcription,
-+      written for the GNOME desktop environment. It plays audio sources to
-+      transcribe them in your favourite text application. It’s intended to be
-+      useful for journalists, students, scientists and whoever needs to
-+      transcribe audio files.
-     '';
-     homepage = "https://www.parlatype.org/";
-     license = licenses.gpl3Plus;
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195380
+base-commit: ad5671030d17289b758570956136631bf72a44dd
