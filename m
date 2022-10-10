@@ -1,15 +1,15 @@
-From: "muscaln" <muscaln@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinygo: include files from gen-device
-Date: Thu, 15 Sep 2022 18:17:18 +0000
-Message-ID: <94794.closed.1663265838@nixpkgs.nixlore.dev>
-In-Reply-To: <94794@nixpkgs.nixlore.dev>
-References: <94794@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 91: lua-5.1.5: 1 advisory [7.5]
+Date: Mon, 10 Oct 2022 06:26:36 +0000
+Message-ID: <94743.c1272836463@nixpkgs.nixlore.dev>
+In-Reply-To: <94743@nixpkgs.nixlore.dev>
+References: <94743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94794
-X-GitHub-Login: muscaln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94743#issuecomment-1272836463
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Only applies to lua 5.4 https://ubuntu.com/security/CVE-2020-15945
