@@ -1,40 +1,41 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/4]_terraform-providers.libvirt:_0.6.14_=E2=86=92_0.7.0?=
-Date: Mon, 10 Oct 2022 03:59:31 +0000
-Message-ID: <195317.patch.93ae6ad122aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] terraform-providers.acme: 2.10.0 -> 2.11.1
+Date: Mon, 10 Oct 2022 03:59:32 +0000
+Message-ID: <195317.patch.751332a6f6f4@nixpkgs.nixlore.dev>
 In-Reply-To: <195317@nixpkgs.nixlore.dev>
 References: <195317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195317/commits/93ae6ad122aae08b816afb42692d245b48bb077c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195317/commits/751332a6f6f418432a25c6b706bc8879e5186edb
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../cluster/terraform-providers/providers.json           | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index d4a48e1f8766..72e4895f001d 100644
+index 72e4895f001d..76815b45dbab 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -659,13 +659,13 @@
-     "version": "2.9.3"
+@@ -11,13 +11,14 @@
+     "version": "2.5.2"
    },
-   "libvirt": {
--    "hash": "sha256-PmaGBKAaOInLId6r6D29YOedqEA1EreVvI1oRtegPfQ=",
-+    "hash": "sha256-j5EcxmkCyHwbXzvJ9lfQBRBYa3SbrKc3kbt1KZTm0gY=",
-     "owner": "dmacvicar",
-     "provider-source-address": "registry.terraform.io/dmacvicar/libvirt",
-     "repo": "terraform-provider-libvirt",
--    "rev": "v0.6.14",
--    "vendorHash": "sha256-yrz6o2iEAVtc8+dn+KNAGaGy5TtfFMrL4I9sff7SAM8=",
--    "version": "0.6.14"
-+    "rev": "v0.7.0",
-+    "vendorHash": "sha256-4jAJf2FC83NdH4t1l7EA26yQ0pqteWmTIyrZDJdi7fg=",
-+    "version": "0.7.0"
+   "acme": {
+-    "hash": "sha256-nafJJ2Gr2jA09mjh8hozdDgl67h+10D35KtqjTUPgBE=",
++    "hash": "sha256-H+1/Au/jCxNxrV+kk6tylUF85taZcs44uWed1QH1aRo=",
+     "owner": "vancluever",
+     "provider-source-address": "registry.terraform.io/vancluever/acme",
++    "proxyVendor": true,
+     "repo": "terraform-provider-acme",
+-    "rev": "v2.10.0",
+-    "vendorHash": "sha256-lNI0u8DCBl4mGVecRfAqieCooyJlqK+Z4eixPFFyBuU=",
+-    "version": "2.10.0"
++    "rev": "v2.11.1",
++    "vendorHash": "sha256-QGZKoxiSiT78gk2vc8uE6k1LAi/S1o5W9TZN7T/1XfA=",
++    "version": "2.11.1"
    },
-   "linode": {
-     "hash": "sha256-gysdJOGUmhwFoRpR0Yp2p/Vjb69k+fDzcWatOgA+/AQ=",
+   "age": {
+     "hash": "sha256-bJrzjvkrCX93bNqCA+FdRibHnAw6cb61StqtwUY5ok4=",
