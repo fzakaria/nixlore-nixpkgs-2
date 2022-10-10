@@ -1,15 +1,27 @@
-From: "impl" <impl@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] p4: 2021.2.2201121 -> 2022.1.2305383, build from source and remove unfree binaries
-Date: Sun, 09 Oct 2022 22:52:33 +0000
-Message-ID: <190105.c1272645460@nixpkgs.nixlore.dev>
-In-Reply-To: <190105@nixpkgs.nixlore.dev>
-References: <190105@nixpkgs.nixlore.dev>
+Date: Mon, 10 Oct 2022 01:39:14 +0000
+Message-ID: <190105.rc990874139@nixpkgs.nixlore.dev>
+In-Reply-To: <190105.patch.2576bb2c1831@nixpkgs.nixlore.dev>
+References: <190105@nixpkgs.nixlore.dev> <190105.patch.2576bb2c1831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190105#issuecomment-1272645460
-X-GitHub-Login: impl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190105#discussion_r990874139
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Thank you for the detailed review! I think I addressed everything, but please let me know if there are any other changes you'd like to see.
+> diff --git a/pkgs/applications/version-management/p4/default.nix b/pkgs/applications/version-management/p4/default.nix
+> @@ -1,31 +1,115 @@
+> [...]
+> +  version = "2022.1.2305383";
+>  
+>    src = fetchurl {
+> -    # actually  https://cdist2.perforce.com/perforce/r21.2/bin.linux26x86_64/helix-core-server.tgz but upstream deletes releases
+> -    url = "https://web.archive.org/web/20211118024943/https://cdist2.perforce.com/perforce/r21.2/bin.linux26x86_64/helix-core-server.tgz";
+> -    sha256 = "sha256-SrfI2ZD7KDyttCd8+fo8g4UZKljYYO/SbzqrS9tAcC8=";
+> +    # Upstream replaces minor versions, so use archived URL.
+> +    url = "https://web.archive.org/web/20220901184735id_/https://ftp.perforce.com/perforce/r22.1/bin.tools/p4source.tgz";
+
+Was this abandoned somehow?
