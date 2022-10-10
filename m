@@ -1,56 +1,169 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Sebastian Neubauer" <Sebastian.Neubauer@amd.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_00/11]_rocm:_5.2.3_=E2=86=92_5.3.0?=
-Date: Mon, 10 Oct 2022 19:48:23 +0000
-Message-ID: <195403@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_01/11]_rocm-smi:_5.2.3_=E2=86=92_5.3.0?=
+Date: Mon, 10 Oct 2022 19:48:24 +0000
+Message-ID: <195403.patch.dee4fee1c7be@nixpkgs.nixlore.dev>
+In-Reply-To: <195403@nixpkgs.nixlore.dev>
+References: <195403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195403/commits/dee4fee1c7beeeaea4a27a3c88bf5cf0eed761ff
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-rocm 5.3.0 was published: https://docs.amd.com/bundle/ROCm-Release-Notes-v5.3/page/What%E2%80%99s_New_in_This_Release.html
-
-I tested some OpenCL and hip examples and rocm-smi.
-
-Builds are on the flakebi cachix, so you can use
-```
-cachix use flakebi
-nix-build -A hip
-nix-build -A rocm-opencl-icd
-nix-build -A blender-hip
-```
-As I did the last few updates, I added me as a maintainer to the packages.
-
-For reference to my future self, the command to update is `for f in rocm-smi rocm-cmake rocm-thunk rocm-runtime rocm-opencl-runtime rocm-device-libs rocm-comgr rocclr rocminfo llvmPackages_rocm.llvm hip; nix-shell maintainers/scripts/update.nix --argstr commit true --argstr package $f; end`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @InternetUnexplorer
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195403
-base-commit: c606d772abab3612fadad3a067f65fb1846ad26b
+ pkgs/tools/system/rocm-smi/cmake.patch | 89 ++++++++++++++++++++++++++
+ pkgs/tools/system/rocm-smi/default.nix | 27 ++------
+ 2 files changed, 93 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/tools/system/rocm-smi/cmake.patch
+
+diff --git a/pkgs/tools/system/rocm-smi/cmake.patch b/pkgs/tools/system/rocm-smi/cmake.patch
+new file mode 100644
+index 000000000000..2634ea46a1f8
+--- /dev/null
++++ b/pkgs/tools/system/rocm-smi/cmake.patch
+@@ -0,0 +1,89 @@
++diff --git a/rocm_smi-backward-compat.cmake b/rocm_smi-backward-compat.cmake
++index aa8fd9c..59afce5 100644
++--- a/rocm_smi-backward-compat.cmake
+++++ b/rocm_smi-backward-compat.cmake
++@@ -72,7 +72,12 @@ function(generate_wrapper_header)
++     set(include_guard "${include_guard}COMGR_WRAPPER_INCLUDE_${INC_GAURD_NAME}_H")
++     #set #include statement
++     get_filename_component(file_name ${header_file} NAME)
++-    set(include_statements "${include_statements}#include \"../../../${CMAKE_INSTALL_INCLUDEDIR}/${ROCM_SMI}/${file_name}\"\n")
+++    if(IS_ABSOLUTE ${CMAKE_INSTALL_INCLUDEDIR})
+++      set(include_dir "${CMAKE_INSTALL_INCLUDEDIR}")
+++    else()
+++      set(include_dir "../../../${CMAKE_INSTALL_INCLUDEDIR}")
+++    endif()
+++    set(include_statements "${include_statements}#include \"${include_dir}/${ROCM_SMI}/${file_name}\"\n")
++     configure_file(${RSMI_WRAPPER_DIR}/header.hpp.in ${RSMI_WRAPPER_INC_DIR}/${file_name})
++     unset(include_guard)
++     unset(include_statements)
++@@ -90,7 +95,12 @@ function(generate_wrapper_header)
++     set(include_guard "${include_guard}COMGR_WRAPPER_INCLUDE_${INC_GAURD_NAME}_H")
++     #set #include statement
++     get_filename_component(file_name ${header_file} NAME)
++-    set(include_statements "${include_statements}#include \"../../../${CMAKE_INSTALL_INCLUDEDIR}/${OAM_TARGET_NAME}/${file_name}\"\n")
+++    if(IS_ABSOLUTE ${CMAKE_INSTALL_INCLUDEDIR})
+++      set(include_dir "${CMAKE_INSTALL_INCLUDEDIR}")
+++    else()
+++      set(include_dir "../../../${CMAKE_INSTALL_INCLUDEDIR}")
+++    endif()
+++    set(include_statements "${include_statements}#include \"${include_dir}/${OAM_TARGET_NAME}/${file_name}\"\n")
++     configure_file(${RSMI_WRAPPER_DIR}/header.hpp.in ${OAM_WRAPPER_INC_DIR}/${file_name})
++     unset(include_guard)
++     unset(include_statements)
++@@ -123,11 +133,16 @@ function(create_library_symlink)
++     set(library_files "${LIB_RSMI}")
++   endif()
++ 
+++  if(IS_ABSOLUTE ${CMAKE_INSTALL_LIBDIR})
+++    set(install_libdir "${CMAKE_INSTALL_LIBDIR}")
+++  else()
+++    set(install_libdir "../../${CMAKE_INSTALL_LIBDIR}")
+++  endif()
++   foreach(file_name ${library_files})
++      add_custom_target(link_${file_name} ALL
++                   WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
++                   COMMAND ${CMAKE_COMMAND} -E create_symlink
++-                  ../../${CMAKE_INSTALL_LIBDIR}/${file_name} ${RSMI_WRAPPER_LIB_DIR}/${file_name})
+++                  ${install_libdir}/${file_name} ${RSMI_WRAPPER_LIB_DIR}/${file_name})
++   endforeach()
++ 
++   file(MAKE_DIRECTORY ${OAM_WRAPPER_LIB_DIR})
++@@ -151,11 +166,16 @@ function(create_library_symlink)
++     set(library_files "${LIB_OAM}")
++   endif()
++ 
+++  if(IS_ABSOLUTE ${CMAKE_INSTALL_LIBDIR})
+++    set(install_libdir "${CMAKE_INSTALL_LIBDIR}")
+++  else()
+++    set(install_libdir "../../${CMAKE_INSTALL_LIBDIR}")
+++  endif()
++   foreach(file_name ${library_files})
++      add_custom_target(link_${file_name} ALL
++                   WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
++                   COMMAND ${CMAKE_COMMAND} -E create_symlink
++-                  ../../${CMAKE_INSTALL_LIBDIR}/${file_name} ${OAM_WRAPPER_LIB_DIR}/${file_name})
+++                  ${install_libdir}/${file_name} ${OAM_WRAPPER_LIB_DIR}/${file_name})
++   endforeach()
++ 
++ endfunction()
++diff --git a/rocm_smi/CMakeLists.txt b/rocm_smi/CMakeLists.txt
++index c594eeb..d3ed39d 100755
++--- a/rocm_smi/CMakeLists.txt
+++++ b/rocm_smi/CMakeLists.txt
++@@ -105,10 +105,15 @@ endif ()
++ #file reorganization changes
++ #rocm_smi.py moved to libexec/rocm_smi. so creating rocm-smi symlink
++ file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/bin)
+++if(IS_ABSOLUTE ${CMAKE_INSTALL_LIBEXECDIR})
+++  set(install_libexecdir "${CMAKE_INSTALL_LIBEXECDIR}")
+++else()
+++  set(install_libexecdir "../${CMAKE_INSTALL_LIBEXECDIR}")
+++endif()
++ add_custom_target(link-rocm-smi ALL
++                   WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
++                   COMMAND ${CMAKE_COMMAND} -E create_symlink
++-                  ../${CMAKE_INSTALL_LIBEXECDIR}/${ROCM_SMI}/rocm_smi.py ${CMAKE_CURRENT_BINARY_DIR}/bin/rocm-smi)
+++                  ${install_libexecdir}/${ROCM_SMI}/rocm_smi.py ${CMAKE_CURRENT_BINARY_DIR}/bin/rocm-smi)
++ 
++ ## Add the install directives for the runtime library.
++ install(TARGETS ${ROCM_SMI_TARGET}
+diff --git a/pkgs/tools/system/rocm-smi/default.nix b/pkgs/tools/system/rocm-smi/default.nix
+index 8f7859be7dcb..7f3f1ef03531 100644
+--- a/pkgs/tools/system/rocm-smi/default.nix
++++ b/pkgs/tools/system/rocm-smi/default.nix
+@@ -2,37 +2,18 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "rocm-smi";
+-  version = "5.2.3";
++  version = "5.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "RadeonOpenCompute";
+     repo = "rocm_smi_lib";
+     rev = "rocm-${version}";
+-    hash = "sha256-D3ZH6xJe2C9rUCsJPOf9QlStecU90/iYi4wrXVvPff0=";
++    hash = "sha256-UbGbkH2vhQ9gv3sSoG+mXap+MdcrP61TN5DcP5F/5nQ=";
+   };
+ 
+   nativeBuildInputs = [ cmake wrapPython ];
+ 
+-  postPatch = ''
+-    # Upstream ROCm is installed in an /opt directory. For this reason,
+-    # it does not completely follow FHS layout, creating top-level
+-    # rocm_smi, oam, and bindings top-level directories. Since rocm-smi
+-    # is a package that is typically installed, we change the paths to
+-    # follow FHS more closely.
+-
+-    # rocm_smi libraries and headers go into lib and include. Bindings
+-    # go into lib/rocm_smi/bindings.
+-    substituteInPlace rocm_smi/CMakeLists.txt \
+-      --replace "DESTINATION rocm_smi/" "DESTINATION " \
+-      --replace "DESTINATION bindings" "DESTINATION lib/rocm_smi/bindings" \
+-      --replace "../rocm_smi/bindings/rsmiBindings.py" "../lib/rocm_smi/bindings/rsmiBindings.py" \
+-      --replace 'DESTINATION ''${ROCM_SMI}/' "DESTINATION "
+-
+-    # oam libraries and headers go into lib and include.
+-    substituteInPlace oam/CMakeLists.txt \
+-      --replace "DESTINATION oam/" "DESTINATION " \
+-      --replace 'DESTINATION ''${OAM_NAME}/' "DESTINATION "
+-  '';
++  patches = [ ./cmake.patch ];
+ 
+   postInstall = ''
+     wrapPythonProgramsIn $out
+@@ -49,7 +30,7 @@ stdenv.mkDerivation rec {
+     description = "System management interface for AMD GPUs supported by ROCm";
+     homepage = "https://github.com/RadeonOpenCompute/rocm_smi_lib";
+     license = with licenses; [ mit ];
+-    maintainers = with maintainers; [ lovesegfault ];
++    maintainers = with maintainers; [ lovesegfault Flakebi ];
+     platforms = [ "x86_64-linux" ];
+   };
+ }
