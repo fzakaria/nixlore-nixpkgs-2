@@ -1,23 +1,27 @@
-From: "abhillman" <abhillman@users.noreply.github.com>
+From: "mgttlinger" <mgttlinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Enable VMWare Guest Support for aarch64
-Date: Mon, 10 Oct 2022 05:15:31 +0000
-Message-ID: <195321.rc990918117@nixpkgs.nixlore.dev>
-In-Reply-To: <195321.patch.23e5dd69abe2@nixpkgs.nixlore.dev>
-References: <195321@nixpkgs.nixlore.dev> <195321.patch.23e5dd69abe2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nusmv: init at 2.6.0
+Date: Mon, 10 Oct 2022 05:15:52 +0000
+Message-ID: <195226.rc990918215@nixpkgs.nixlore.dev>
+In-Reply-To: <195226.rc990844551@nixpkgs.nixlore.dev>
+References: <195226@nixpkgs.nixlore.dev> <195226.rc990844551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195321#discussion_r990918117
-X-GitHub-Login: abhillman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195226#discussion_r990918215
+X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/vmware-guest.nix b/nixos/modules/virtualisation/vmware-guest.nix
-> @@ -23,7 +23,7 @@ in
->  
->    config = mkIf cfg.enable {
->      assertions = [ {
-> -      assertion = pkgs.stdenv.hostPlatform.isx86;
-> +      assertion = pkgs.stdenv.hostPlatform.isx86 || pkgs.stdenv.hostPlatform.isAarch64;
+> diff --git a/pkgs/applications/science/logic/nusmv/default.nix b/pkgs/applications/science/logic/nusmv/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  };
+> +
+> +
+> +  nativeBuildInputs = [ autoPatchelfHook ];
+> +
+> +  installPhase = ''
+> +    mkdir $out
+> +    ls bin
 
-via https://github.com/NixOS/nixpkgs/blob/b2190a3cce35008d2573c75b97ccb20a000637b7/lib/systems/inspect.nix#L25
+Sorry I had forgotten to remove that from debugging the build
