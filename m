@@ -1,23 +1,44 @@
-From: "ZenithalHourlyRate" <ZenithalHourlyRate@users.noreply.github.com>
+From: "djanatyn" <djanatyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proxychains{,-ng}: swap priority 4 and 5 in get_config_path
-Date: Mon, 10 Oct 2022 14:24:34 +0000
-Message-ID: <195368.r1136110390@nixpkgs.nixlore.dev>
-In-Reply-To: <195368@nixpkgs.nixlore.dev>
-References: <195368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fend: install man page
+Date: Mon, 10 Oct 2022 14:31:42 +0000
+Message-ID: <195365.r1136121346@nixpkgs.nixlore.dev>
+In-Reply-To: <195365@nixpkgs.nixlore.dev>
+References: <195365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195368#pullrequestreview-1136110390
-X-GitHub-Login: ZenithalHourlyRate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195365#pullrequestreview-1136121346
+X-GitHub-Login: djanatyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM. This can build on my x86_64-linux machine.
+```
+❯ man fend
+No manual entry for fend
+❯ nix shell github:rhysmdnz/nixpkgs/fend-man#fend
+❯ man fend | head
+fend(1)                                                                                                                                                                                                                                                                                                                                fend(1)
 
-> would be cool to propose the patch upstream as well.
+NAME
+       fend - arbitrary-precision unit-aware calculator
 
-Agreed.
+SYNOPSIS
+       fend [OPTION | FILE | EXPRESSION]...  [--] [EXPRESSION]...
 
-Reviewed-by: ZenithalHourlyRate <ZenithalHourlyRate@users.noreply.github.com>
+OPTIONS
+       -h, --help
+```
+
+Looks good! I see that `pandoc` is required for building the manpages from markdown, when running `documentation/build.sh`:
+* https://github.com/printfn/fend/blob/a46ea97923ad15cf0e12f9547e92c0859a11b048/documentation/build.sh#L5
+```sh
+pandoc --standalone \
+    --output=fend.1 \
+    --lua-filter=include-code-files.lua \
+    --lua-filter=include-files.lua \
+    manpage.md
+```
+
+Reviewed-by: djanatyn <djanatyn@users.noreply.github.com>
