@@ -1,43 +1,43 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sylpheed: apply patch for CVE-2021-37746
-Date: Mon, 10 Oct 2022 08:21:00 +0000
-Message-ID: <195335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sylpheed: apply patch for CVE-2021-37746
+Date: Mon, 10 Oct 2022 08:21:01 +0000
+Message-ID: <195335.patch.fc7ca788a3ff@nixpkgs.nixlore.dev>
+In-Reply-To: <195335@nixpkgs.nixlore.dev>
+References: <195335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195335/commits/fc7ca788a3ff6f044972dcaedd3d1d33f867ca7a
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Patches CVE-2021-37746
-
- #133977
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195335
-base-commit: 91d1eb9f2a9c4e3c9d68a59f6c0cada8c63d5340
+ .../networking/mailreaders/sylpheed/default.nix        | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/sylpheed/default.nix b/pkgs/applications/networking/mailreaders/sylpheed/default.nix
+index 9a65bec21c20..32350bb5cfa7 100644
+--- a/pkgs/applications/networking/mailreaders/sylpheed/default.nix
++++ b/pkgs/applications/networking/mailreaders/sylpheed/default.nix
+@@ -19,13 +19,17 @@ stdenv.mkDerivation rec {
+     (fetchpatch {
+       # patch upstream bug https://sylpheed.sraoss.jp/redmine/issues/306
+       name = "patch-libsylph_ssl_c.patch";
++      extraPrefix = "";
+       url = "https://cvsweb.openbsd.org/cgi-bin/cvsweb/~checkout~/ports/mail/sylpheed/patches/patch-libsylph_ssl_c?rev=1.4&content-type=text/plain";
+-      sha256 = "sha256-k9OwPtHrEjaxXdH0trNqXgJMhR8kjgtei9pi6OFvILk=";
++      sha256 = "sha256-+FetU5vrfvE78nYAjKK/QFZnFw+Zr2PvoUGRWCuZczs=";
++    })
++    (fetchpatch {
++      name = "CVE-2021-37746.patch";
++      url = "https://git.claws-mail.org/?p=claws.git;a=patch;h=ac286a71ed78429e16c612161251b9ea90ccd431";
++      sha256 = "sha256-oLmUShtvO6io3jibKT67eO0O58vEDZEeaB51QTd3UkU=";
+     })
+   ];
+ 
+-  patchFlags = [ "-p0" ];
+-
+   nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [ gtk2 ]
