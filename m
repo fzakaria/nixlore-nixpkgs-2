@@ -1,39 +1,41 @@
-From: "Philipp" <philipp+dev@xndr.de>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] nheko: 0.9.3 -> 0.10.0
-Date: Mon, 10 Oct 2022 10:54:44 +0000
-Message-ID: <195357.patch.1d023a08f442@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] nheko: 0.10.0 -> 0.10.1-1
+Date: Mon, 10 Oct 2022 10:54:45 +0000
+Message-ID: <195357.patch.5614fb780ba4@nixpkgs.nixlore.dev>
 In-Reply-To: <195357@nixpkgs.nixlore.dev>
 References: <195357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195357/commits/1d023a08f44202b4e4a85cdf7718bd05a1f019f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195357/commits/5614fb780ba44e35a7fff27c58d4e001a9ebd0a2
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a3aef504aa0b66eeae2bad25aa32b8046d207f19)
+Fixes a build failure https://hydra.nixos.org/build/190031815
+
+(cherry picked from commit 8676f60f1f301981bb9a7cd347ea2e592c6f6494)
 ---
  .../networking/instant-messengers/nheko/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
-index 750511ebf152..d3a7abae8205 100644
+index d3a7abae8205..f3714b4fee97 100644
 --- a/pkgs/applications/networking/instant-messengers/nheko/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/nheko/default.nix
 @@ -33,13 +33,13 @@
  
  mkDerivation rec {
    pname = "nheko";
--  version = "0.9.3";
-+  version = "0.10.0";
+-  version = "0.10.0";
++  version = "0.10.1-1";
  
    src = fetchFromGitHub {
      owner = "Nheko-Reborn";
      repo = "nheko";
      rev = "v${version}";
--    sha256 = "sha256-h1Yahz7Rt7+r55RFTSVj6E14nWnjCs0CecljceaWgaQ=";
-+    sha256 = "sha256-JNAI1+GmRgee7bqeJi8JadV3W7vXMpEvvKqqinb97Ng=";
+-    sha256 = "sha256-JNAI1+GmRgee7bqeJi8JadV3W7vXMpEvvKqqinb97Ng=";
++    sha256 = "sha256-Bpf38BAGfvmVyrAptIsQ9HaRUopqvytko6unlWLooUo=";
    };
  
    nativeBuildInputs = [
