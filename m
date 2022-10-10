@@ -1,15 +1,17 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "abhillman" <abhillman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] libmicrohttpd_0_9_70: drop
-Date: Mon, 10 Oct 2022 06:14:48 +0000
-Message-ID: <195217.c1272828231@nixpkgs.nixlore.dev>
-In-Reply-To: <195217@nixpkgs.nixlore.dev>
-References: <195217@nixpkgs.nixlore.dev>
+Subject: Re: Can't Build Graphical Image for aarch64
+Date: Mon, 10 Oct 2022 06:20:27 +0000
+Message-ID: <195325.c1272832003@nixpkgs.nixlore.dev>
+In-Reply-To: <195325@nixpkgs.nixlore.dev>
+References: <195325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195217#issuecomment-1272828231
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195325#issuecomment-1272832003
+X-GitHub-Login: abhillman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can backport manually without 32f1678683e05e82b454ab3234c10bd01bf0ce6e.
+Possible remediation https://gist.github.com/mitchellh/3f8f4ff793c02f59d4c9576954f2632b
+
+cc/ @meeech
