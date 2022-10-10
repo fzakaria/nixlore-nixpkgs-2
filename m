@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] iosevka-bin: 16.0.0 -> 16.3.6
-Date: Mon, 10 Oct 2022 04:56:42 +0000
-Message-ID: <190232.c1272786825@nixpkgs.nixlore.dev>
+Date: Mon, 10 Oct 2022 20:25:39 +0000
+Message-ID: <190232.c1273784919@nixpkgs.nixlore.dev>
 In-Reply-To: <190232@nixpkgs.nixlore.dev>
 References: <190232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190232#issuecomment-1272786825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190232#issuecomment-1273784919
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,9 +25,9 @@ meta.changelog for iosevka-bin is: ""
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/be5invis/Iosevka/releases/tag/v16.3.2)
+- [Release on GitHub](https://github.com/be5invis/Iosevka/releases/tag/v16.3.3)
 
-- [Compare changes on GitHub](https://github.com/be5invis/Iosevka/compare/v16.0.0...v16.3.2)
+- [Compare changes on GitHub](https://github.com/be5invis/Iosevka/compare/v16.0.0...v16.3.3)
 
 ###### Impact
 
@@ -36,8 +36,8 @@ meta.changelog for iosevka-bin is: ""
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 16.3.2 with grep in /nix/store/w9jv4hwcxkqjjb6m7l1nlmf17cx51g81-iosevka-bin-16.3.2
-- found 16.3.2 in filename of file in /nix/store/w9jv4hwcxkqjjb6m7l1nlmf17cx51g81-iosevka-bin-16.3.2
+- found 16.3.3 with grep in /nix/store/pmj5ldkf47gb7yavr89jg4h6sjw59i96-iosevka-bin-16.3.3
+- found 16.3.3 in filename of file in /nix/store/pmj5ldkf47gb7yavr89jg4h6sjw59i96-iosevka-bin-16.3.3
 
 ---
 
@@ -55,7 +55,7 @@ iosevka-bin
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/w9jv4hwcxkqjjb6m7l1nlmf17cx51g81-iosevka-bin-16.3.2 \
+nix-store -r /nix/store/pmj5ldkf47gb7yavr89jg4h6sjw59i96-iosevka-bin-16.3.3 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -67,12 +67,12 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A iosevka-bin https://github.com/r-ryantm/nixpkgs/archive/4aadd4784f2b252d40f46ccdd329c1d94a9378ba.tar.gz
+nix-build -A iosevka-bin https://github.com/r-ryantm/nixpkgs/archive/a0713ef812dbe180419c2e391d97cbdccbf1d5fb.tar.gz
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/w9jv4hwcxkqjjb6m7l1nlmf17cx51g81-iosevka-bin-16.3.2
-ls -la /nix/store/w9jv4hwcxkqjjb6m7l1nlmf17cx51g81-iosevka-bin-16.3.2/bin
+ls -la /nix/store/pmj5ldkf47gb7yavr89jg4h6sjw59i96-iosevka-bin-16.3.3
+ls -la /nix/store/pmj5ldkf47gb7yavr89jg4h6sjw59i96-iosevka-bin-16.3.3/bin
 ```
 ---
 
