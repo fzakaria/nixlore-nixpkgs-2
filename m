@@ -1,15 +1,27 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qFlipper: 1.1.3 -> 1.2.1
-Date: Mon, 10 Oct 2022 17:06:46 +0000
-Message-ID: <192353.merged.1665421606@nixpkgs.nixlore.dev>
-In-Reply-To: <192353@nixpkgs.nixlore.dev>
-References: <192353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] akkoma: init at 3.5.0
+Date: Mon, 10 Oct 2022 23:19:31 +0000
+Message-ID: <192285.rc991696872@nixpkgs.nixlore.dev>
+In-Reply-To: <192285.rc991281207@nixpkgs.nixlore.dev>
+References: <192285@nixpkgs.nixlore.dev> <192285.rc991281207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192353
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#discussion_r991696872
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d56b83773bf44bc011f99b8e8dc996c9d509ddd0.
+> diff --git a/nixos/modules/services/web-apps/akkoma.md b/nixos/modules/services/web-apps/akkoma.md
+> @@ -0,0 +1,136 @@
+> [...]
+> +$ sudo -u akkoma RELEASE_COOKIE=/run/akkoma/COOKIE \
+> +pleroma_ctl user new <nickname> <email> --admin --moderator --password <password>
+> +```
+> +
+> +## Proxy configuration {#modules-services-akkoma-proxy-configuration}
+> +
+> +Although it is possible to expose Akkoma directly, it is common practice to operate it behind an
+> +HTTP reverse proxy such as HAProxy or nginx.
+
+I noticed. Maybe that’s something I may have a look at once I am through with this.
