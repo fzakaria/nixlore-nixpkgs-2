@@ -1,44 +1,20 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumDev: 108.0.5327.0 -> 108.0.5343.2
-Date: Mon, 10 Oct 2022 19:58:43 +0000
-Message-ID: <195407.patch.6ea106f4d83a@nixpkgs.nixlore.dev>
-In-Reply-To: <195407@nixpkgs.nixlore.dev>
-References: <195407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] ungoogled-chromium: 106.0.5249.91 -> 106.0.5249.103
+Date: Mon, 10 Oct 2022 20:03:14 +0000
+Message-ID: <195408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195407/commits/6ea106f4d83a5545638c00ff1cdb7b5daf6b8297
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195408
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Bot-based backport to `release-22.05`, triggered by a label in #195326.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index f63db845d583..d8a8a9f6df01 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -32,15 +32,15 @@
-     }
-   },
-   "dev": {
--    "version": "108.0.5327.0",
--    "sha256": "14g164khca0k5q0b5hgy790s5krfs5xxm08gqvs3jg5dn8w4pzvd",
--    "sha256bin64": "08nmikr06qlmfr0jx4jclid1wlb0iqy467c5jn67z033ym7ff1dy",
-+    "version": "108.0.5343.2",
-+    "sha256": "1xg982z01zrv2lfr5qygn4391906m1z3ksi7k1l0i86g777f0ahg",
-+    "sha256bin64": "0pgk3hsw1dxd6z63gpgx5ivjq49lyk608rkidp8i0acmwrvf0fqm",
-     "deps": {
-       "gn": {
--        "version": "2022-09-16",
-+        "version": "2022-10-05",
-         "url": "https://gn.googlesource.com/gn",
--        "rev": "cc28efe62ef0c2fb32455f414a29c4a55bb7fbc4",
--        "sha256": "0vibz1v6p88mr7is2nz6ir9x3zlx4vphciwv2awjrb5nhwabz9dg"
-+        "rev": "b9c6c19be95a3863e02f00f1fe403b2502e345b6",
-+        "sha256": "1rhadb6qk867jafr85x2m3asis3jv7x06blhmad2d296p26d5w6x"
-       }
-     }
-   },
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195408
+base-commit: e179d1e57ad07f1294dcc29ad5283b214a6ae21e
