@@ -1,43 +1,34 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lua: 5.4.3 -> 5.4.4
-Date: Mon, 10 Oct 2022 06:46:41 +0000
-Message-ID: <195329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lua: 5.4.3 -> 5.4.4
+Date: Mon, 10 Oct 2022 06:46:42 +0000
+Message-ID: <195329.patch.5af1ad13f626@nixpkgs.nixlore.dev>
+In-Reply-To: <195329@nixpkgs.nixlore.dev>
+References: <195329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195329/commits/5af1ad13f6263c9927917df64400c2888f10a78d
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes CVE-2021-44647, CVE-2021-44964, CVE-2021-43519
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @risicle
-
+CVE-2021-44647, CVE-2021-44964, CVE-2021-43519
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195329
-base-commit: e0ed589d7422c1d7a1bdd1e81289e2428c6ec2a3
+ pkgs/development/interpreters/lua-5/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/lua-5/default.nix b/pkgs/development/interpreters/lua-5/default.nix
+index 39de72785437..d236252e5bc7 100644
+--- a/pkgs/development/interpreters/lua-5/default.nix
++++ b/pkgs/development/interpreters/lua-5/default.nix
+@@ -77,8 +77,8 @@ in
+ rec {
+   lua5_4 = callPackage ./interpreter.nix {
+     self = lua5_4;
+-    sourceVersion = { major = "5"; minor = "4"; patch = "3"; };
+-    hash = "1yxvjvnbg4nyrdv10bq42gz6dr66pyan28lgzfygqfwy2rv24qgq";
++    sourceVersion = { major = "5"; minor = "4"; patch = "4"; };
++    hash = "sha256-Fkx4SWU7gK5nvsS3RzuIS/XMjS3KBWU0dewu0nuev2E=";
+     makeWrapper = makeBinaryWrapper;
+     inherit passthruFun;
+ 
