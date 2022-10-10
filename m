@@ -1,40 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] linux: 5.19.11 -> 5.19.12
-Date: Mon, 10 Oct 2022 10:55:44 +0000
-Message-ID: <195357.patch.ff8b4aaf30b3@nixpkgs.nixlore.dev>
-In-Reply-To: <195357@nixpkgs.nixlore.dev>
-References: <195357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lnd: 0.14.3-beta -> 0.15.2-beta
+Date: Mon, 10 Oct 2022 10:56:24 +0000
+Message-ID: <195358.c1273135574@nixpkgs.nixlore.dev>
+In-Reply-To: <195358@nixpkgs.nixlore.dev>
+References: <195358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195357/commits/ff8b4aaf30b30266cd4912f07bf827ee662c2c2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195358#issuecomment-1273135574
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 66b26bf7a48b88fea4da95b44cc2fcf80294166a)
----
- pkgs/os-specific/linux/kernel/linux-5.19.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.19.nix b/pkgs/os-specific/linux/kernel/linux-5.19.nix
-index 23bd91d0a2bb..897758c93ef5 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.19.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.19.nix
-@@ -3,7 +3,7 @@
- with lib;
- 
- buildLinux (args // rec {
--  version = "5.19.11";
-+  version = "5.19.12";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "0wyrwdqm4dypx2jbb7d8c3b7fl7q5j434d6g9x2v6sw01gwx4m2m";
-+    sha256 = "1fmhwbgqpr6q3z3ygys153szivlmv3mcnwilbbyfcb1iqx4aadn4";
-   };
- } // (args.argsOverride or { }))
+@GrahamcOfBorg build lnd
