@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bio-bigfile: init 1.07
-Date: Mon, 10 Oct 2022 21:13:21 +0000
-Message-ID: <186462.c1273826318@nixpkgs.nixlore.dev>
-In-Reply-To: <186462@nixpkgs.nixlore.dev>
-References: <186462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] BioDBHTS : init 3.01
+Date: Mon, 10 Oct 2022 21:15:41 +0000
+Message-ID: <186459.c1273828017@nixpkgs.nixlore.dev>
+In-Reply-To: <186459@nixpkgs.nixlore.dev>
+References: <186459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186462#issuecomment-1273826318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186459#issuecomment-1273828017
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
