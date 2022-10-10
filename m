@@ -1,43 +1,35 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] mysql57: 5.7.37 -> 5.7.39
-Date: Mon, 10 Oct 2022 10:55:35 +0000
-Message-ID: <195357.patch.ddc10d4318d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] apacheKafka: 2.8.1 -> 2.8.2
+Date: Mon, 10 Oct 2022 10:55:36 +0000
+Message-ID: <195357.patch.7c37be6567f3@nixpkgs.nixlore.dev>
 In-Reply-To: <195357@nixpkgs.nixlore.dev>
 References: <195357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195357/commits/ddc10d4318d3168fb2d1da3a0c120882c733cb58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195357/commits/7c37be6567f3bd9e1d526acc675b737072634f47
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-21417, CVE-2022-21427, CVE-2022-21451, CVE-2022-21444 and CVE-2022-21460
-See https://www.oracle.com/security-alerts/cpuapr2022.html#AppendixMSQL
-
-Changelogs:
-https://dev.mysql.com/doc/relnotes/mysql/5.7/en/news-5-7-39.html
-https://dev.mysql.com/doc/relnotes/mysql/5.7/en/news-5-7-38.html
-(cherry picked from commit 06c9198cbf48559191bf6c9b76c0f370f96b8c33)
+(cherry picked from commit 2226cca1edd2915f245ffa4942fcb55f2e6a2ebd)
 ---
- pkgs/servers/sql/mysql/5.7.x.nix | 4 ++--
+ pkgs/servers/apache-kafka/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/mysql/5.7.x.nix b/pkgs/servers/sql/mysql/5.7.x.nix
-index 1c8b21f399eb..ab26ae5cfc44 100644
---- a/pkgs/servers/sql/mysql/5.7.x.nix
-+++ b/pkgs/servers/sql/mysql/5.7.x.nix
-@@ -9,11 +9,11 @@
- let
- self = stdenv.mkDerivation rec {
-   pname = "mysql";
--  version = "5.7.37";
-+  version = "5.7.39";
- 
-   src = fetchurl {
-     url = "mirror://mysql/MySQL-5.7/${pname}-${version}.tar.gz";
--    sha256 = "sha256-qZqaqGNdJWbat2Sy3la+0XMDZdNg4guyf1Y5LOVOGL0=";
-+    sha256 = "sha256-ERw6ypGJfkUwOds5GkdSZeAg/ZIcuXMHwACEqI5NYQQ=";
+diff --git a/pkgs/servers/apache-kafka/default.nix b/pkgs/servers/apache-kafka/default.nix
+index d086c2b922c3..1dd04b37e423 100644
+--- a/pkgs/servers/apache-kafka/default.nix
++++ b/pkgs/servers/apache-kafka/default.nix
+@@ -12,9 +12,9 @@ let
+       jre = jre11;
+     };
+     "2.8" = {
+-      kafkaVersion = "2.8.1";
++      kafkaVersion = "2.8.2";
+       scalaVersion = "2.13";
+-      sha256 = "0fgil47hxdnc374k0p9sxv6b163xknp3pkihv3r99p977czb1228";
++      sha256 = "sha256-inZXZJSs8ivtEqF6E/ApoyUHn8vg38wUG3KhowP8mfQ=";
+       jre = jre11;
+     };
    };
- 
-   preConfigure = lib.optionalString stdenv.isDarwin ''
