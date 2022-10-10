@@ -1,17 +1,23 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BUG: KDE: Fix osd dialog position
-Date: Mon, 10 Oct 2022 05:04:46 +0000
-Message-ID: <194962.c1272790500@nixpkgs.nixlore.dev>
-In-Reply-To: <194962@nixpkgs.nixlore.dev>
-References: <194962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdwarf: use latest version by default
+Date: Mon, 10 Oct 2022 06:38:04 +0000
+Message-ID: <195052.rc990948832@nixpkgs.nixlore.dev>
+In-Reply-To: <195052.rc990846253@nixpkgs.nixlore.dev>
+References: <195052@nixpkgs.nixlore.dev> <195052.rc990846253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194962#issuecomment-1272790500
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195052#discussion_r990948832
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do realize that “live with it and wait for the next release” doesn’t feel particularly helpful.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -19690,7 +19690,7 @@ with pkgs;
+>  
+>    libdwarf = callPackage ../development/libraries/libdwarf { };
+>    dwarfdump = libdwarf.bin;
+> -  libdwarf_0_4 = callPackage ../development/libraries/libdwarf/0.4.nix { };
+> +  libdwarf_20210528 = callPackage ../development/libraries/libdwarf/20210528.nix { };
 
-Do you by chance feel adventurous enough to try out this change on your own? Feel free to ping me on the PR.
+Duly noted for next time, in this case it is unlikely to be an issue. This is a legacy version (so it will not be updated) that we only need for a (broken) package.
