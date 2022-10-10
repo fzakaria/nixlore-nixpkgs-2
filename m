@@ -1,29 +1,46 @@
 From: "miangraham" <miangraham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] obs-studio: 28.0.3 (additional to 27.x)
-Date: Mon, 10 Oct 2022 21:32:28 +0000
-Message-ID: <194578.rc991653192@nixpkgs.nixlore.dev>
-In-Reply-To: <194578.rc990998474@nixpkgs.nixlore.dev>
-References: <194578@nixpkgs.nixlore.dev> <194578.rc990998474@nixpkgs.nixlore.dev>
+Date: Mon, 10 Oct 2022 21:58:27 +0000
+Message-ID: <194578.c1273853970@nixpkgs.nixlore.dev>
+In-Reply-To: <194578@nixpkgs.nixlore.dev>
+References: <194578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194578#discussion_r991653192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194578#issuecomment-1273853970
 X-GitHub-Login: miangraham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
-> @@ -46,19 +51,20 @@ let
-> [...]
-> +    sha256 = "sha256-+4H1BjEgxqkAEvRyr2Tg3wXutnMvlYQEdT5jz644fMA=";
->      fetchSubmodules = true;
->    };
->  
->    patches = [
->      # Lets obs-browser build against CEF 90.1.0+
->      ./Enable-file-access-and-universal-access-for-file-URL.patch
-> +    ./Provide-runtime-plugin-destination-as-relative-path.patch
+> Updated PR to add `-DENABLE_JACK=ON`
 
-It would be much cleaner if we could set it there but I don't think it'll work. If I understand qtWrapperArgs properly that set just gets turned into an envvar, but OBS_PLUGIN_DESTINATION isn't a runtime envvar, it's just a cmake variable built into a #define.
+Tested on https://github.com/NixOS/nixpkgs/commit/31b147d1613df86466bc5bf0cca86e0fd990df5f:
 
-See: [Insertion from cmake into C](https://github.com/obsproject/obs-studio/blob/277dafab98c087c71deb005cbfaf9ea05be2efc8/libobs/obsconfig.h.in#L16), [Usage from C](https://github.com/obsproject/obs-studio/blob/277dafab98c087c71deb005cbfaf9ea05be2efc8/libobs/obs-nix.c#L57)
+```console
+info: ---------------------------------
+info:   Loaded Modules:
+...
+info:     linux-jack.so
+...
+info: ---------------------------------
+
+info: ------------------------------------------------
+info: Loaded scenes:
+info: - scene 'Main':
+info:     - source: 'obs music in' (jack_output_capture)
+info:         - monitoring: monitor and output
+info:     - source: 'obs mic in' (jack_output_capture)
+info:         - monitoring: monitor and output
+...
+info: ------------------------------------------------
+```
+
+It works! 🎉 
+
+Qt is still sad:
+
+```console
+info: Qt Version: 5.15.5 (runtime), 5.15.5 (compiled)
+```
+
+Current PR is missing at least the `qt6Packages.callPackage` change from a [previously working commit](https://github.com/NixOS/nixpkgs/commit/f975db709dffadd1bb4ad6b8e3a0a5d3325188c2#diff-ab5748dc9567516fefba8344056b51ec1866adeace380f46e58a7af3d619ea22R30423).
