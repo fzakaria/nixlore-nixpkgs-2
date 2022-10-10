@@ -1,52 +1,41 @@
-From: "Baitinq" <manuelpalenzuelamerino@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gitolite: add 'description' module option
-Date: Mon, 10 Oct 2022 21:13:45 +0000
-Message-ID: <195418.patch.01faaeb4bdb9@nixpkgs.nixlore.dev>
-In-Reply-To: <195418@nixpkgs.nixlore.dev>
-References: <195418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruff: 0.0.67 -> 0.0.68
+Date: Mon, 10 Oct 2022 21:14:24 +0000
+Message-ID: <195419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195418/commits/01faaeb4bdb9e7952093f3699f2f4b1b36a811cd
-X-GitHub-Login: Baitinq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195419
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This option allows for the customization of the description of the
-created gitolite user.
+###### Description of changes
 
-An example of this being useful is for the integration of gitolite with
-cgit, which itself uses the gitolite user's description as the author of
-the git repo displayed in its generated site.
+https://github.com/charliermarsh/ruff/compare/v0.0.67...v0.0.68
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/misc/gitolite.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/misc/gitolite.nix b/nixos/modules/services/misc/gitolite.nix
-index 88b9ac4a0a33..012abda2d76f 100644
---- a/nixos/modules/services/misc/gitolite.nix
-+++ b/nixos/modules/services/misc/gitolite.nix
-@@ -101,6 +101,14 @@ in
-         '';
-       };
- 
-+      description = mkOption {
-+        type = types.str;
-+        default = "Gitolite user";
-+        description = lib.mdDoc ''
-+          Gitolite user account's description.
-+        '';
-+      };
-+
-       group = mkOption {
-         type = types.str;
-         default = "gitolite";
-@@ -145,7 +153,7 @@ in
-     '';
- 
-     users.users.${cfg.user} = {
--      description     = "Gitolite user";
-+      description     = cfg.description;
-       home            = cfg.dataDir;
-       uid             = config.ids.uids.gitolite;
-       group           = cfg.group;
+GitHub: https://github.com/NixOS/nixpkgs/pull/195419
+base-commit: bb49ddebc9d706d122a63fb16b5f6867feb11570
