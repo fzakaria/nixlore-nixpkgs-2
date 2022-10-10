@@ -1,50 +1,39 @@
-From: "Rhys Davies" <rhys@memes.nz>
+From: "Thesola10" <Thesola10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fend: install man page
-Date: Mon, 10 Oct 2022 12:35:10 +0000
-Message-ID: <195365.patch.852bf558eb90@nixpkgs.nixlore.dev>
-In-Reply-To: <195365@nixpkgs.nixlore.dev>
-References: <195365@nixpkgs.nixlore.dev>
+Subject: p7zip fails to cross-compile to mingw
+Date: Mon, 10 Oct 2022 12:50:55 +0000
+Message-ID: <195366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195365/commits/852bf558eb909143aacb7d40262746468be4a3d7
-X-GitHub-Login: rhysmdnz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195366
+X-GitHub-Login: Thesola10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fend/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix-shell -p pkgsCross.mingwW64.p7zip`
 
-diff --git a/pkgs/tools/misc/fend/default.nix b/pkgs/tools/misc/fend/default.nix
-index 7bb3cb200d3a..453697e8a5cc 100644
---- a/pkgs/tools/misc/fend/default.nix
-+++ b/pkgs/tools/misc/fend/default.nix
-@@ -3,6 +3,8 @@
- , fetchFromGitHub
- , rustPlatform
- , darwin
-+, pandoc
-+, installShellFiles
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -18,8 +20,18 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "sha256-jGPS9x4DKQCXZkaJu9qIEqoxIu+1WraqfqxGFRV5z7A=";
- 
-+  nativeBuildInputs = [ pandoc installShellFiles ];
-   buildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
- 
-+  postBuild = ''
-+    patchShebangs --build ./documentation/build.sh
-+    ./documentation/build.sh
-+  '';
-+
-+  preFixup = ''
-+    installManPage documentation/fend.1
-+  '';
-+
-   doInstallCheck = true;
- 
-   installCheckPhase = ''
+### Build log
+[gist](https://gist.github.com/Thesola10/dd1039c2212b1dbdb6627a0adf330a80)
+
+### Additional context
+This can be useful to bundle cross-compiled executables into self-extracting archives, entirely within the Nix environment.
+
+### Notify maintainers
+
+@7c6f434c @06kellyjac
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.19.10-arch1-1, Arch Atomic, noversion, rolling`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.10.3`
+ - channels(karim): `"git-goodies, nixgl, nixos-22.05, nixpkgs, sops"`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/home/karim/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/195366
