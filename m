@@ -1,15 +1,15 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pantheon: can't login after suspend/resume
-Date: Thu, 01 Sep 2022 09:22:04 +0000
-Message-ID: <99668.closed.1662024124@nixpkgs.nixlore.dev>
-In-Reply-To: <99668@nixpkgs.nixlore.dev>
-References: <99668@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 93: bitmap-1.0.9: 1 advisory [7.5]
+Date: Mon, 10 Oct 2022 06:54:32 +0000
+Message-ID: <99736.c1272855693@nixpkgs.nixlore.dev>
+In-Reply-To: <99736@nixpkgs.nixlore.dev>
+References: <99736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99668
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99736#issuecomment-1272855693
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+False positive, this is about [wernsey/bitmap](https://github.com/wernsey/bitmap), not the xorg package
