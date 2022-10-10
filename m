@@ -1,17 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] services.openssh: support freeform settings
-Date: Sun, 09 Oct 2022 21:00:58 +0000
-Message-ID: <193757.c1272627218@nixpkgs.nixlore.dev>
-In-Reply-To: <193757@nixpkgs.nixlore.dev>
-References: <193757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] RFC: nixos/release: Make aarch64-linux a supported system again
+Date: Mon, 10 Oct 2022 06:03:09 +0000
+Message-ID: <193600.c1272820696@nixpkgs.nixlore.dev>
+In-Reply-To: <193600@nixpkgs.nixlore.dev>
+References: <193600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193757#issuecomment-1272627218
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193600#issuecomment-1272820696
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For example if this adds settings different in relation from extraConfig then we can't merge it.
-
-This could be "fixed" by appending setting to extraConfig ? users also have a way out, they could only use `extraConfig` and make `settings` empty.
+I assume that the jobset is just for evaluation checks, so I cancelled the builds.
