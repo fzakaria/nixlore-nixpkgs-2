@@ -1,50 +1,29 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: liquidsoap: no gstreamer packages are available
-Date: Mon, 10 Oct 2022 20:32:58 +0000
-Message-ID: <195411@nixpkgs.nixlore.dev>
+Subject: Invoke AI - Featureful Stable Diffusion distribution
+Date: Mon, 10 Oct 2022 20:38:23 +0000
+Message-ID: <195412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195411
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195412
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+**Project description**
+_describe the project a little_
 
-```
-liquidsoap 'output.harbor(mount="test", format="foo/bar", %gstreamer, sine())'
-```
 
-reports 
+This version of Stable Diffusion features a slick WebGUI, an interactive command-line script that combines text2img and img2img functionality in a "dream bot" style interface, and multiple features and other enhancements.
 
-```
-2022/10/10 23:30:43 [clock.main:2] Error when starting test: Gstreamer.Error("no element \"appsrc\"")!
-```
+**Metadata**
 
-and quits.
 
-### Expected behavior
 
-We probably should make sure a variety of gst-plugins-base/good/bad/ugly are available to liq scripts.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@dali99 @ehmry
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
+* homepage URL: https://github.com/invoke-ai/InvokeAI
+* source URL: https://github.com/invoke-ai/InvokeAI
+* license: unfree mostly
+* platforms: unix, linux, darwin, windows
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/195411
+GitHub: https://github.com/NixOS/nixpkgs/issues/195412
