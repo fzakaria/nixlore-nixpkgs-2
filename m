@@ -1,34 +1,15 @@
-From: "ajs124" <git@ajs124.de>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] php74: 7.4.30 -> 7.4.32
-Date: Mon, 10 Oct 2022 10:55:13 +0000
-Message-ID: <195357.patch.7598627dc616@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] Merge #193557: thunderbird*: 102.3.0 -> 102.3.1
+Date: Mon, 10 Oct 2022 10:55:14 +0000
+Message-ID: <195357.patch.3c549a8eb4d7@nixpkgs.nixlore.dev>
 In-Reply-To: <195357@nixpkgs.nixlore.dev>
 References: <195357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195357/commits/7598627dc616b1f2eb47866dce34c156f18c343e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195357/commits/3c549a8eb4d7c20af0a57465162b249ed536ee2a
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not a backport because master does not have php74 anymore
----
- pkgs/development/interpreters/php/7.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/interpreters/php/7.4.nix b/pkgs/development/interpreters/php/7.4.nix
-index e352422ed941..e47e287e5685 100644
---- a/pkgs/development/interpreters/php/7.4.nix
-+++ b/pkgs/development/interpreters/php/7.4.nix
-@@ -2,8 +2,8 @@
- 
- let
-   base = callPackage ./generic.nix (_args // {
--    version = "7.4.30";
--    hash = "sha256-tgG7EuU3IEabYOqBZ3bKwcBpawmIihGtI3my7ug1OG4=";
-+    version = "7.4.32";
-+    hash = "sha256-m0w8If+7TzXXuGXb+IU4u6F0IzUkiuHMKvwwPUVuOqY=";
-   });
- 
- in
+[nixlore: commit 3c549a8eb4d7c20af0a57465162b249ed536ee2a is a merge and has no patch of its own.]
