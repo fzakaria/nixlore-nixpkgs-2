@@ -1,34 +1,34 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] php80: 8.0.23 -> 8.0.24
-Date: Mon, 10 Oct 2022 10:55:11 +0000
-Message-ID: <195357.patch.92ebcfc7a670@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] php81: 8.1.10 -> 8.1.11
+Date: Mon, 10 Oct 2022 10:55:12 +0000
+Message-ID: <195357.patch.1ef3169437bb@nixpkgs.nixlore.dev>
 In-Reply-To: <195357@nixpkgs.nixlore.dev>
 References: <195357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195357/commits/92ebcfc7a670b73ba670ed6f9e6c79da3f32c7c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195357/commits/1ef3169437bb4a98a15522162a5e2573a882927f
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0d87d2232ab3403cd055c3abb1d8069790dbc36c)
+(cherry picked from commit 51ada90c64bc5133588abe5a8f399f9bd042f72c)
 ---
- pkgs/development/interpreters/php/8.0.nix | 4 ++--
+ pkgs/development/interpreters/php/8.1.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/8.0.nix b/pkgs/development/interpreters/php/8.0.nix
-index 5e346788ee48..877bc17298ee 100644
---- a/pkgs/development/interpreters/php/8.0.nix
-+++ b/pkgs/development/interpreters/php/8.0.nix
+diff --git a/pkgs/development/interpreters/php/8.1.nix b/pkgs/development/interpreters/php/8.1.nix
+index 37e471601ddb..233706a436f0 100644
+--- a/pkgs/development/interpreters/php/8.1.nix
++++ b/pkgs/development/interpreters/php/8.1.nix
 @@ -2,8 +2,8 @@
  
  let
    base = callPackage ./generic.nix (_args // {
--    version = "8.0.22";
--    hash = "sha256-40KRjT7NQi8QAy3wrD/7Dhf1aPrWz44jK296ah/cPJw=";
-+    version = "8.0.24";
-+    hash = "sha256-kI4XzqMx1au4UGtKicY5K5YuEnw5Eyd3fHSF60tBXUM=";
+-    version = "8.1.9";
+-    hash = "sha256-nrsOLlcdtv1ZMEKNyy0Z7T4FAzjsHxNHwoLK6S/Ahv8=";
++    version = "8.1.11";
++    hash = "sha256-r2JQsYtEA7bu/5tKAnhqyGoSoggUH29lR495JW9H8kY=";
    });
  
  in
