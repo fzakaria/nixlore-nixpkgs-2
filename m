@@ -1,15 +1,40 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] Merge #193118: libbpf 0.7.0 -> 0.8.1, bpftrace: 0.14.1 -> 0.15.0
-Date: Mon, 10 Oct 2022 10:55:29 +0000
-Message-ID: <195357.patch.79caff621414@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python3Packages.matrix-nio: 0.19.0 -> 0.20.0
+Date: Mon, 10 Oct 2022 10:55:30 +0000
+Message-ID: <195357.patch.9c9c1b35544d@nixpkgs.nixlore.dev>
 In-Reply-To: <195357@nixpkgs.nixlore.dev>
 References: <195357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195357/commits/79caff621414d6ac25a5050d0d027f21ed80a407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195357/commits/9c9c1b35544d8eea5d8d7866c8ce7011a6c45479
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 79caff621414d6ac25a5050d0d027f21ed80a407 is a merge and has no patch of its own.]
+(cherry picked from commit f3cf5a091205708247ebf1c4b84bc8ade508664a)
+---
+ pkgs/development/python-modules/matrix-nio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/matrix-nio/default.nix b/pkgs/development/python-modules/matrix-nio/default.nix
+index 724a1459b779..b04748ce16f8 100644
+--- a/pkgs/development/python-modules/matrix-nio/default.nix
++++ b/pkgs/development/python-modules/matrix-nio/default.nix
+@@ -28,14 +28,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "matrix-nio";
+-  version = "0.19.0";
++  version = "0.20.0";
+   format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "poljar";
+     repo = "matrix-nio";
+     rev = version;
+-    hash = "sha256-+WZk2m05y/bYj8zSuWTzm+rnCC0L9H9WNQ2RLXv7hDk=";
++    hash = "sha256-7bYGMbNLAN48kfckCcNtnymvQHm9CSNsgy/soe14SII=";
+   };
+ 
+   postPatch = ''
