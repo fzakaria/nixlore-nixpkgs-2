@@ -1,20 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.meshtastic: 1.3.37 -> 1.3.39
-Date: Mon, 10 Oct 2022 16:04:42 +0000
-Message-ID: <195384.c1273533083@nixpkgs.nixlore.dev>
-In-Reply-To: <195384@nixpkgs.nixlore.dev>
-References: <195384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/systemd-networkd-ipv6-prefix-delegation: Migrate ISP to kea
+Date: Mon, 10 Oct 2022 16:08:26 +0000
+Message-ID: <195295.rc991450503@nixpkgs.nixlore.dev>
+In-Reply-To: <195295.rc990871295@nixpkgs.nixlore.dev>
+References: <195295@nixpkgs.nixlore.dev> <195295.rc990871295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195384#issuecomment-1273533083
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195295#discussion_r991450503
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 195384` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/tests/systemd-networkd-ipv6-prefix-delegation.nix b/nixos/tests/systemd-networkd-ipv6-prefix-delegation.nix
+> @@ -22,58 +22,104 @@ import ./make-test-python.nix ({pkgs, ...}: {
+> [...]
+> +                name = pkgs.writeShellScript "kea-run-hooks" ''
+> +                  export PATH="${lib.makeBinPath (with pkgs; [ coreutils iproute2 ])}"
+> +
+> +                  set -euxo pipefail
+> +
+> +                  leases6_committed() {
+> +                    ip -6 route replace $LEASES6_AT0_ADDRESS/$LEASES6_AT0_PREFIX_LEN via $QUERY6_REMOTE_ADDR dev $QUERY6_IFACE_NAME
+> +                    ip -6 route replace $LEASES6_AT1_ADDRESS/$LEASES6_AT1_PREFIX_LEN via $QUERY6_REMOTE_ADDR dev $QUERY6_IFACE_NAME
 
-  2 packages built:
-
-- python310Packages.meshtastic
-- python39Packages.meshtastic
+Yeah, totally up for that kind of thing. Just wasn't in the mood to template variable names.
