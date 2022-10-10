@@ -1,49 +1,71 @@
 From: =?utf-8?q?Elizabeth_Pa=C5=BA?= <me@ehllie.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] fixup! python3Packages.hnswlib: init at 0.6.2
-Date: Mon, 10 Oct 2022 19:43:41 +0000
-Message-ID: <195402.patch.ec73dc4cfe34@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] python3Packages.pymagnitude-lite: init at 0.1.143
+Date: Mon, 10 Oct 2022 19:43:42 +0000
+Message-ID: <195402.patch.6c49556c3675@nixpkgs.nixlore.dev>
 In-Reply-To: <195402@nixpkgs.nixlore.dev>
 References: <195402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195402/commits/ec73dc4cfe3466e6d31ef6e101659596eee6acfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195402/commits/6c49556c36752301b5d672c18414f7a38ff9c4fd
 X-GitHub-Login: ehllie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hnswlib/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../pymagnitude-lite/default.nix              | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pymagnitude-lite/default.nix
 
-diff --git a/pkgs/development/python-modules/hnswlib/default.nix b/pkgs/development/python-modules/hnswlib/default.nix
-index eb525b6e0665..0f1a46657969 100644
---- a/pkgs/development/python-modules/hnswlib/default.nix
-+++ b/pkgs/development/python-modules/hnswlib/default.nix
-@@ -1,6 +1,7 @@
- { buildPythonPackage
- , fetchFromGitHub
- , unittestCheckHook
+diff --git a/pkgs/development/python-modules/pymagnitude-lite/default.nix b/pkgs/development/python-modules/pymagnitude-lite/default.nix
+new file mode 100644
+index 000000000000..956cea2bf339
+--- /dev/null
++++ b/pkgs/development/python-modules/pymagnitude-lite/default.nix
+@@ -0,0 +1,32 @@
++{ buildPythonPackage
++, fetchFromGitHub
++, unittestCheckHook
 +, pybind11
- , lib
- , numpy
- }: buildPythonPackage rec {
-@@ -10,14 +11,16 @@
-     owner = "nmslib";
-     repo = pname;
-     rev = "v${version}";
--    hash = "";
-+    hash = "sha256-j6olj6I5rzLvUCaMU5UCjJlSzHOZipIISKM+NsJcQM0=";
-   };
- 
-   propagatedBuildInputs = [ numpy ];
- 
-+  nativeBuildInputs = [ pybind11 ];
++, lib
++, numpy
++, lz4
++, fasteners
++, xxhash
++}: buildPythonPackage rec {
++  pname = "pymagnitude-lite";
++  version = "0.1.143";
++  src = fetchFromGitHub {
++    owner = "neumi";
++    repo = "magnitude";
++    rev = "${version}";
++    hash = "";
++  };
 +
-   checkInputs = [ unittestCheckHook ];
++  propagatedBuildInputs = [ numpy lz4 xxhash fasteners ];
++
++  checkInputs = [ unittestCheckHook ];
++
++  unittestFlags = [ "-v" "-s" "tests" ];
++
++  meta = with lib; {
++    description = "Magnitude fork that only supports Word2Vec, GloVe and fastText embeddings";
++    homepage = "https://github.com/neuml/magnitude";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ehllie ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9dc15c7b886e..107b260e9cc0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8137,6 +8137,8 @@ in {
  
--  unittestFlags = [ "--start-directory" "python_bindings/tests" "--pattern" "*_test*.py" ];
-+  unittestFlags = [ "-v" "-s" "python_bindings/tests" ];
+   pymaging_png = callPackage ../development/python-modules/pymaging_png { };
  
-   meta = with lib; {
-     description = "Header-only C++/python library for fast approximate nearest neighbors";
++  pymagnitude-lite = callPackage ../development/python-modules/pymagnitude-lite { };
++
+   pymailgunner = callPackage ../development/python-modules/pymailgunner { };
+ 
+   pymanopt = callPackage ../development/python-modules/pymanopt { };
