@@ -1,20 +1,44 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] steam: Add extraArgs to prepend arguments to Steam
-Date: Mon, 10 Oct 2022 23:41:15 +0000
-Message-ID: <195433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] steam: Add extraArgs to prepend arguments to Steam
+Date: Mon, 10 Oct 2022 23:41:16 +0000
+Message-ID: <195433.patch.468ca86f317f@nixpkgs.nixlore.dev>
+In-Reply-To: <195433@nixpkgs.nixlore.dev>
+References: <195433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195433/commits/468ca86f317f86fedafc82e830a00841620c8f6a
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #182641.
+The steam launcher script in SteamOS 3 always prepends `-steamdeck`
+to ensure the correct client version is used. This argument enables
+us to replicate the setup in NixOS.
 
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 39ead096544fe7faa202a66b5a6041a872e8f505)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195433
-base-commit: e179d1e57ad07f1294dcc29ad5283b214a6ae21e
+ pkgs/games/steam/fhsenv.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+index c5a4d3cbfe40..ec43a79b7460 100644
+--- a/pkgs/games/steam/fhsenv.nix
++++ b/pkgs/games/steam/fhsenv.nix
+@@ -3,6 +3,7 @@
+ , extraPkgs ? pkgs: [ ] # extra packages to add to targetPkgs
+ , extraLibraries ? pkgs: [ ] # extra packages to add to multiPkgs
+ , extraProfile ? "" # string to append to profile
++, extraArgs ? "" # arguments to always pass to steam
+ , runtimeOnly ? false
+ , runtimeShell
+ , stdenv
+@@ -255,7 +256,7 @@ in buildFHSUserEnv rec {
+ 
+     ${exportLDPath}
+     ${fixBootstrap}
+-    exec steam "$@"
++    exec steam ${extraArgs} "$@"
+   '';
+ 
+   inherit (steam) meta;
