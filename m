@@ -1,15 +1,15 @@
 From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lnd: 0.15.1-beta -> 0.15.2-beta
+Subject: [PATCH 094/100] Merge pull request #193950 from NixOS/backport-192915-to-release-22.05
 Date: Mon, 10 Oct 2022 10:55:38 +0000
-Message-ID: <195337.c1273134899@nixpkgs.nixlore.dev>
-In-Reply-To: <195337@nixpkgs.nixlore.dev>
-References: <195337@nixpkgs.nixlore.dev>
+Message-ID: <195357.patch.7204b6d3ada1@nixpkgs.nixlore.dev>
+In-Reply-To: <195357@nixpkgs.nixlore.dev>
+References: <195357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195337#issuecomment-1273134899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195357/commits/7204b6d3ada190b3ae5de71ac781f70eacf29a05
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport to stable in https://github.com/NixOS/nixpkgs/pull/195358
+[nixlore: commit 7204b6d3ada190b3ae5de71ac781f70eacf29a05 is a merge and has no patch of its own.]
