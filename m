@@ -1,23 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdwarf: use latest version by default
-Date: Sun, 09 Oct 2022 22:02:47 +0000
-Message-ID: <195052.rc990846253@nixpkgs.nixlore.dev>
-In-Reply-To: <195052.patch.82e9715be8b9@nixpkgs.nixlore.dev>
-References: <195052@nixpkgs.nixlore.dev> <195052.patch.82e9715be8b9@nixpkgs.nixlore.dev>
+Subject: Re: BUG: KDE: Fix osd dialog position
+Date: Mon, 10 Oct 2022 02:55:50 +0000
+Message-ID: <194962.c1272729003@nixpkgs.nixlore.dev>
+In-Reply-To: <194962@nixpkgs.nixlore.dev>
+References: <194962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195052#discussion_r990846253
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194962#issuecomment-1272729003
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -19690,7 +19690,7 @@ with pkgs;
->  
->    libdwarf = callPackage ../development/libraries/libdwarf { };
->    dwarfdump = libdwarf.bin;
-> -  libdwarf_0_4 = callPackage ../development/libraries/libdwarf/0.4.nix { };
-> +  libdwarf_20210528 = callPackage ../development/libraries/libdwarf/20210528.nix { };
+Unstable has (obviously) already moved way past this and we don’t carry a patched version of 5.93 as we moved straight to 5.94 back in May.
 
-The filename should not contain the exact version otherwise we need to update it with every update. Using something like unstable.nix prevents this.
+The version you mentioned “5.93.0-4” doesn’t seem to be an official version but simply a vendor version that presumably cherry-picks the commit.
+
+We obviously could also do that, but I will suggest to wait for 22.11 considering this is purely a cosmetic issue.
+
+Unless of course someone with the extra time jumps on it.
