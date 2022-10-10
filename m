@@ -1,15 +1,22 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "BattleCh1cken" <BattleCh1cken@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] albert: 0.17.3 -> 0.17.6
-Date: Mon, 10 Oct 2022 01:58:44 +0000
-Message-ID: <194529.merged.1665367124@nixpkgs.nixlore.dev>
-In-Reply-To: <194529@nixpkgs.nixlore.dev>
-References: <194529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arduino-language-server: init at 0.7.1
+Date: Mon, 10 Oct 2022 02:14:14 +0000
+Message-ID: <194520.rc990879471@nixpkgs.nixlore.dev>
+In-Reply-To: <194520.rc990873747@nixpkgs.nixlore.dev>
+References: <194520@nixpkgs.nixlore.dev> <194520.rc990873747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194529
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194520#discussion_r990879471
+X-GitHub-Login: BattleCh1cken
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f049e907971fc6e75a8169f390ec0d1e72019b5f.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -1541,6 +1541,12 @@
+>      githubId = 576355;
+>      name = "Bas van Dijk";
+>    };
+> +  BattleCh1cken = {
+
+Alrighty. All done.
