@@ -1,22 +1,19 @@
-From: "BattleCh1cken" <BattleCh1cken@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arduino-language-server: init at 0.7.1
-Date: Mon, 10 Oct 2022 01:38:52 +0000
-Message-ID: <194520.rc990874079@nixpkgs.nixlore.dev>
-In-Reply-To: <194520.rc990873747@nixpkgs.nixlore.dev>
-References: <194520@nixpkgs.nixlore.dev> <194520.rc990873747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] albert: 0.17.3 -> 0.17.6
+Date: Mon, 10 Oct 2022 01:51:38 +0000
+Message-ID: <194529.r1135426259@nixpkgs.nixlore.dev>
+In-Reply-To: <194529@nixpkgs.nixlore.dev>
+References: <194529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194520#discussion_r990874079
-X-GitHub-Login: BattleCh1cken
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194529#pullrequestreview-1135426259
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -1541,6 +1541,12 @@
->      githubId = 576355;
->      name = "Bas van Dijk";
->    };
-> +  BattleCh1cken = {
+Approved.
 
-Alright. Thanks for helping me!
+LGTM. Tested locally.
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>
