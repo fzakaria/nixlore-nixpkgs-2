@@ -1,15 +1,17 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] augustus: 3.1.0 -> 3.2.0
-Date: Mon, 10 Oct 2022 15:34:18 +0000
-Message-ID: <192594.merged.1665416058@nixpkgs.nixlore.dev>
-In-Reply-To: <192594@nixpkgs.nixlore.dev>
-References: <192594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qcdnum: 17-01-15 -> 18-00-00
+Date: Mon, 10 Oct 2022 16:39:18 +0000
+Message-ID: <192581.c1273571657@nixpkgs.nixlore.dev>
+In-Reply-To: <192581@nixpkgs.nixlore.dev>
+References: <192581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192594
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192581#issuecomment-1273571657
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ffc3274131c9733543570a79ae5573e06ed4ddd.
+> seems like we have no users of ROOT on aarch64.
+
+I personally do use ROOT on aarch64-linux (NixOnDroid) for quick tests. Hope it would come back someday.
