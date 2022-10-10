@@ -1,39 +1,50 @@
-From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
+From: "Rhys Davies" <rhys@memes.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fend: install man page
-Date: Mon, 10 Oct 2022 12:35:09 +0000
-Message-ID: <195365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fend: install man page
+Date: Mon, 10 Oct 2022 12:35:10 +0000
+Message-ID: <195365.patch.852bf558eb90@nixpkgs.nixlore.dev>
+In-Reply-To: <195365@nixpkgs.nixlore.dev>
+References: <195365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195365/commits/852bf558eb909143aacb7d40262746468be4a3d7
 X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195365
-base-commit: 40d1ee5bb40f9cf934afd43692c23161fb71d5a4
+ pkgs/tools/misc/fend/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/tools/misc/fend/default.nix b/pkgs/tools/misc/fend/default.nix
+index 7bb3cb200d3a..453697e8a5cc 100644
+--- a/pkgs/tools/misc/fend/default.nix
++++ b/pkgs/tools/misc/fend/default.nix
+@@ -3,6 +3,8 @@
+ , fetchFromGitHub
+ , rustPlatform
+ , darwin
++, pandoc
++, installShellFiles
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -18,8 +20,18 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoSha256 = "sha256-jGPS9x4DKQCXZkaJu9qIEqoxIu+1WraqfqxGFRV5z7A=";
+ 
++  nativeBuildInputs = [ pandoc installShellFiles ];
+   buildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
+ 
++  postBuild = ''
++    patchShebangs --build ./documentation/build.sh
++    ./documentation/build.sh
++  '';
++
++  preFixup = ''
++    installManPage documentation/fend.1
++  '';
++
+   doInstallCheck = true;
+ 
+   installCheckPhase = ''
