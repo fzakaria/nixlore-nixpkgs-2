@@ -1,56 +1,83 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] onnxruntime: remove oneDNN support and change maintainer
-Date: Mon, 10 Oct 2022 10:54:22 +0000
-Message-ID: <195357.patch.209c8a2a0a88@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python3Packages.onnxconverter-common: init at 1.12.2
+Date: Mon, 10 Oct 2022 10:54:23 +0000
+Message-ID: <195357.patch.ee8ed3ea1116@nixpkgs.nixlore.dev>
 In-Reply-To: <195357@nixpkgs.nixlore.dev>
 References: <195357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195357/commits/209c8a2a0a8856894da71a11f0590594affb6a49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195357/commits/ee8ed3ea11161cf1fa256a8967c3a76b8c446749
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oneDNN version in 22.05 is too old I think.
 ---
- pkgs/development/libraries/onnxruntime/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ .../onnxconverter-common/default.nix          | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/onnxconverter-common/default.nix
 
-diff --git a/pkgs/development/libraries/onnxruntime/default.nix b/pkgs/development/libraries/onnxruntime/default.nix
-index 6431630daab1..3d22da2ee01b 100644
---- a/pkgs/development/libraries/onnxruntime/default.nix
-+++ b/pkgs/development/libraries/onnxruntime/default.nix
-@@ -13,7 +13,6 @@
- , howard-hinnant-date
- , nlohmann_json
- , boost
--, oneDNN
- , gtest
- , pythonSupport ? true
- , nsync
-@@ -67,7 +66,6 @@ stdenv.mkDerivation rec {
-     howard-hinnant-date
-     nlohmann_json
-     boost
--    oneDNN
-   ] ++ lib.optionals pythonSupport ([
-     flatbuffers
-     nsync
-@@ -91,7 +89,7 @@ stdenv.mkDerivation rec {
-     "-Donnxruntime_USE_PREINSTALLED_EIGEN=ON"
-     "-Donnxruntime_USE_MPI=ON"
-     "-Deigen_SOURCE_PATH=${eigen.src}"
--    "-Donnxruntime_USE_DNNL=YES"
-+    "-Donnxruntime_USE_DNNL=NO"
-   ] ++ lib.optionals pythonSupport [
-     "-Donnxruntime_ENABLE_PYTHON=ON"
-   ];
-@@ -133,6 +131,6 @@ stdenv.mkDerivation rec {
-     # https://github.com/microsoft/onnxruntime/blob/master/BUILD.md#architectures
-     platforms = platforms.unix;
-     license = licenses.mit;
--    maintainers = with maintainers; [ jonringer puffnfresh ck3d ];
-+    maintainers = with maintainers; [ fridh ];
-   };
- }
+diff --git a/pkgs/development/python-modules/onnxconverter-common/default.nix b/pkgs/development/python-modules/onnxconverter-common/default.nix
+new file mode 100644
+index 000000000000..58c0a85bb480
+--- /dev/null
++++ b/pkgs/development/python-modules/onnxconverter-common/default.nix
+@@ -0,0 +1,44 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, numpy
++, packaging
++, protobuf
++, onnx
++, onnxruntime
++}:
++
++buildPythonPackage {
++  pname = "onnxconverter-common";
++  version = "1.12.2"; # Upstream no longer seems to push tags
++
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "microsoft";
++    repo = "onnxconverter-common";
++    rev = "814cdf494d987900d30b16971c0e8334aaca9ae6";
++    hash = "sha256-XA/kl8aT1wLthl1bMihtv/1ELOW1sGO/It5XfJtD+sY=";
++  };
++
++  propagatedBuildInputs = [
++    numpy
++    packaging # undeclared dependency
++    protobuf
++    onnx
++  ];
++
++  checkInputs = [
++    onnxruntime
++  ];
++
++  # Failing tests
++  # https://github.com/microsoft/onnxconverter-common/issues/242
++  doCheck = false;
++
++  meta = {
++    description = "ONNX Converter and Optimization Tools";
++    maintainers = with lib.maintainers; [ fridh ];
++    license = with lib.licenses; [ mit ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index dfb1ea1a4aa3..35438f132cbb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5955,6 +5955,8 @@ in {
+ 
+   onnx = callPackage ../development/python-modules/onnx { };
+ 
++  onnxconverter-common = callPackage ../development/python-modules/onnxconverter-common { };
++
+   onnxruntime = (toPythonModule (pkgs.onnxruntime.override {
+     python3Packages = self;
+     pythonSupport = true;
