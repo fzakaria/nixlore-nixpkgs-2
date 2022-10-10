@@ -1,15 +1,25 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "abhillman" <abhillman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd confinement does not work well with UMask=0077 + non-root user
-Date: Sat, 08 Oct 2022 13:48:26 +0000
-Message-ID: <147599.c1272324651@nixpkgs.nixlore.dev>
-In-Reply-To: <147599@nixpkgs.nixlore.dev>
-References: <147599@nixpkgs.nixlore.dev>
+Subject: Re: VMware guest additions support for aarch64
+Date: Mon, 10 Oct 2022 04:59:10 +0000
+Message-ID: <147650.c1272787783@nixpkgs.nixlore.dev>
+In-Reply-To: <147650@nixpkgs.nixlore.dev>
+References: <147650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147599#issuecomment-1272324651
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/147650#issuecomment-1272787783
+X-GitHub-Login: abhillman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ju1m: Can you please either create a separate issue or a pull request for this, since I believe this is off-topic here?
+AFAICT this is also a blocker for creating a graphical ISO for `aarch64`:
+
+```
+bash-4.4# nix-build -A config.system.build.isoImage -I nixos-config=modules/installer/cd-dvd/installation-cd-graphical-gnome.nix default.nix
+error:
+       Failed assertions:
+       - VMWare guest is not currently supported on aarch64-linux
+(use '--show-trace' to show detailed location information)
+bash-4.4# uname -a
+Linux 14c6bb46a97a 5.10.124-linuxkit #1 SMP PREEMPT Thu Jun 30 08:18:26 UTC 2022 aarch64 GNU/Linux
+```
