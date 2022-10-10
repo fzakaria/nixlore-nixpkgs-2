@@ -1,32 +1,32 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] erlangR24: 24.2 -> 24.3.4.5
-Date: Mon, 10 Oct 2022 10:55:20 +0000
-Message-ID: <195357.patch.9e1287b51028@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] erlangR23: 23.3.4.10 -> 23.3.4.17
+Date: Mon, 10 Oct 2022 10:55:21 +0000
+Message-ID: <195357.patch.38644f709fd6@nixpkgs.nixlore.dev>
 In-Reply-To: <195357@nixpkgs.nixlore.dev>
 References: <195357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195357/commits/9e1287b5102899d18f677b8f8c8ea0939b3d63b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195357/commits/38644f709fd6ab0dcf13ed143a35aae7971a423a
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4afe51e57155cd49d2fc6d988ac7ebad0cad0172)
+(cherry picked from commit 6d7fb709aa8ebad45578d48ac2a86f7308cb7e1d)
 ---
- pkgs/development/interpreters/erlang/R24.nix | 4 ++--
+ pkgs/development/interpreters/erlang/R23.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/erlang/R24.nix b/pkgs/development/interpreters/erlang/R24.nix
-index b86667ec1e76..c6fe3b56e084 100644
---- a/pkgs/development/interpreters/erlang/R24.nix
-+++ b/pkgs/development/interpreters/erlang/R24.nix
+diff --git a/pkgs/development/interpreters/erlang/R23.nix b/pkgs/development/interpreters/erlang/R23.nix
+index a0d831d631f4..c52cdead995e 100644
+--- a/pkgs/development/interpreters/erlang/R23.nix
++++ b/pkgs/development/interpreters/erlang/R23.nix
 @@ -3,6 +3,6 @@
  # How to obtain `sha256`:
  # nix-prefetch-url --unpack https://github.com/erlang/otp/archive/OTP-${version}.tar.gz
  mkDerivation {
--  version = "24.2";
--  sha256 = "10s57v2i2qqyg3gddm85n3crzrkikl4zfwgzqmxjzdynsyb4xg68";
-+  version = "24.3.4.5";
-+  sha256 = "sha256-MGmuge79Dh/HXF+tkvubM979K0At5v1B1RhM5Koy8oY=";
+-  version = "23.3.4.10";
+-  sha256 = "0sfz7n748hvhmcygnvb6h31ag35p59aaa9h8gdpqsh6p4hnjh1mf";
++  version = "23.3.4.17";
++  sha256 = "sha256-GJicQqQbtD/eG/1t9C/l3hVsRV8fJOgaSCU0/kSHZLY=";
  }
