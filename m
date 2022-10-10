@@ -1,41 +1,94 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cosmocc: init at 2.2
-Date: Mon, 10 Oct 2022 11:00:55 +0000
-Message-ID: <195361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cosmoc: drop
+Date: Mon, 10 Oct 2022 11:00:56 +0000
+Message-ID: <195361.patch.063db13b2dfd@nixpkgs.nixlore.dev>
+In-Reply-To: <195361@nixpkgs.nixlore.dev>
+References: <195361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195361/commits/063db13b2dfdf20127d46a7480564a6aba27f2be
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-#195127
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195361
-base-commit: be0b34847b6d14711361bae4e3f2bfe87ff917e6
+ .../manual/release-notes/rl-2305.section.md   |  2 +
+ pkgs/development/tools/cosmoc/default.nix     | 41 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 2 insertions(+), 43 deletions(-)
+ delete mode 100644 pkgs/development/tools/cosmoc/default.nix
+
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index abaefac66e3c..22b1fe885cc3 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -99,6 +99,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - Calling `makeSetupHook` without passing a `name` argument is deprecated.
+ 
++- The `cosmoc` package has been removed. The upstream scripts in `cosmocc` should be used instead.
++
+ - Qt 5.12 and 5.14 have been removed, as the corresponding branches have been EOL upstream for a long time. This affected under 10 packages in nixpkgs, largely unmaintained upstream as well, however, out-of-tree package expressions may need to be updated manually.
+ 
+ - The [services.wordpress.sites.&lt;name&gt;.plugins](#opt-services.wordpress.sites._name_.plugins) and [services.wordpress.sites.&lt;name&gt;.themes](#opt-services.wordpress.sites._name_.themes) options have been converted from sets to attribute sets to allow for consumers to specify explicit install paths via attribute name.
+diff --git a/pkgs/development/tools/cosmoc/default.nix b/pkgs/development/tools/cosmoc/default.nix
+deleted file mode 100644
+index e64cf02e9f7e..000000000000
+--- a/pkgs/development/tools/cosmoc/default.nix
++++ /dev/null
+@@ -1,41 +0,0 @@
+-{ stdenv, lib, cosmopolitan }:
+-
+-stdenv.mkDerivation {
+-  pname = "cosmoc";
+-  inherit (cosmopolitan) version;
+-
+-  doInstallCheck = true;
+-  dontUnpack = true;
+-  dontBuild = true;
+-
+-  # compiler arguments based on upstream README.md
+-  installPhase = ''
+-    runHook preInstall
+-    mkdir -p $out/bin
+-    cat <<EOF >$out/bin/cosmoc
+-    #!${stdenv.shell}
+-    exec ${stdenv.cc}/bin/${stdenv.cc.targetPrefix}gcc \
+-      -Os -static -nostdlib -nostdinc -fno-pie -no-pie -mno-red-zone \
+-      -fno-omit-frame-pointer -pg -mnop-mcount -mno-tls-direct-seg-refs \
+-      "\$@" \
+-      -fuse-ld=bfd -Wl,-T,${cosmopolitan}/lib/ape.lds -Wl,--gc-sections \
+-      -include ${cosmopolitan}/include/cosmopolitan.h \
+-      ${cosmopolitan}/lib/{crt.o,ape-no-modify-self.o,cosmopolitan.a}
+-    EOF
+-    chmod +x $out/bin/cosmoc
+-    runHook postInstall
+-  '';
+-
+-  installCheckPhase = ''
+-    printf 'main() { printf("hello world\\n"); }\n' >hello.c
+-    $out/bin/cosmoc hello.c
+-    ./a.out
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://justine.lol/cosmopolitan/";
+-    description = "compiler for Cosmopolitan C programs";
+-    license = licenses.mit;
+-    maintainers = teams.cosmopolitan.members;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 91450b149754..9bf74f533f8b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19293,8 +19293,6 @@ with pkgs;
+ 
+   cog = callPackage ../development/web/cog { };
+ 
+-  cosmoc = callPackage ../development/tools/cosmoc { };
+-
+   cosmopolitan = callPackage ../development/libraries/cosmopolitan { };
+ 
+   python-cosmopolitan = callPackage ../development/interpreters/python-cosmopolitan { };
