@@ -1,25 +1,42 @@
-From: "seberm" <seberm@users.noreply.github.com>
+From: "Otto Sabart" <seberm@seberm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lnd: 0.15.1-beta -> 0.15.2-beta
-Date: Mon, 10 Oct 2022 08:50:01 +0000
-Message-ID: <195337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lnd: 0.15.1-beta -> 0.15.2-beta
+Date: Mon, 10 Oct 2022 08:50:02 +0000
+Message-ID: <195337.patch.d74b3668e7bf@nixpkgs.nixlore.dev>
+In-Reply-To: <195337@nixpkgs.nixlore.dev>
+References: <195337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195337/commits/d74b3668e7bf0eb2e765fdfcb6665b6d4b751edf
 X-GitHub-Login: seberm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Update LND to v0.15.2-beta due to a bug which is causing nodes to be unable to parse certain large blocks.
-
-More info:
-- https://github.com/lightningnetwork/lnd/releases/tag/v0.15.2-beta
-- https://github.com/lightningnetwork/lnd/issues/7002
-- https://twitter.com/brqgoo/status/1579216353780957185?s=20&t=uK08N1jtlLzRzlAHIGzaXw
-
-@prusnak Could you please review? Thanks a lot!
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195337
-base-commit: 91d1eb9f2a9c4e3c9d68a59f6c0cada8c63d5340
+ pkgs/applications/blockchains/lnd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/lnd/default.nix b/pkgs/applications/blockchains/lnd/default.nix
+index 28813ae6b0dc..bb91e141f44e 100644
+--- a/pkgs/applications/blockchains/lnd/default.nix
++++ b/pkgs/applications/blockchains/lnd/default.nix
+@@ -6,16 +6,16 @@
+ 
+ buildGoModule rec {
+   pname = "lnd";
+-  version = "0.15.1-beta";
++  version = "0.15.2-beta";
+ 
+   src = fetchFromGitHub {
+     owner = "lightningnetwork";
+     repo = "lnd";
+     rev = "v${version}";
+-    sha256 = "sha256-E1RxFy7eRCTnzTg2B0llRt+r41K6V4VQH7Edh1As4cY=";
++    sha256 = "sha256-C7BZ6awY2v5Uvvh12YEosoEQyJoetWzH/1wIQSVjtEk=";
+   };
+ 
+-  vendorSha256 = "sha256-e72HIsS1fftJEOvjr1RQMo3+gjlBxXPHq2olGWfurJk=";
++  vendorSha256 = "sha256-rCdcPkgrFcDfLfF8wipFws7YTKEgotuVqVIJYLMOxbs=";
+ 
+   subPackages = [ "cmd/lncli" "cmd/lnd" ];
+ 
