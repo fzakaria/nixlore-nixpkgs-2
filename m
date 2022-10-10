@@ -1,49 +1,41 @@
-From: "Zhaofeng Li" <hello@zhaofeng.li>
+From: "cmm" <cmm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rl-2305: Mention services.fwupd.daemonSettings
-Date: Mon, 10 Oct 2022 09:29:57 +0000
-Message-ID: <195341.patch.48bc7784ab34@nixpkgs.nixlore.dev>
-In-Reply-To: <195341@nixpkgs.nixlore.dev>
-References: <195341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] system76-power: 1.1.20 -> 1.1.23
+Date: Mon, 10 Oct 2022 09:33:09 +0000
+Message-ID: <195342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195341/commits/48bc7784ab34a517a597dcbee0dec4d0a23a4a7d
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195342
+X-GitHub-Login: cmm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../doc/manual/from_md/release-notes/rl-2305.section.xml  | 8 ++++++++
- nixos/doc/manual/release-notes/rl-2305.section.md         | 2 ++
- 2 files changed, 10 insertions(+)
+###### Description of changes
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
-index 0fd0382998c2..66ad48fba507 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
-@@ -148,6 +148,14 @@
-           the Nix store.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          The <literal>services.fwupd</literal> module now allows
-+          arbitrary daemon settings to be configured in a structured
-+          manner
-+          (<link linkend="opt-services.fwupd.daemonSettings"><literal>services.fwupd.daemonSettings</literal></link>).
-+        </para>
-+      </listitem>
-       <listitem>
-         <para>
-           The <literal>unifi-poller</literal> package and corresponding
-diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-index 39550d44733a..4b19fb4dc990 100644
---- a/nixos/doc/manual/release-notes/rl-2305.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2305.section.md
-@@ -47,4 +47,6 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- - Resilio sync secret keys can now be provided using a secrets file at runtime, preventing these secrets from ending up in the Nix store.
- 
-+- The `services.fwupd` module now allows arbitrary daemon settings to be configured in a structured manner ([`services.fwupd.daemonSettings`](#opt-services.fwupd.daemonSettings)).
-+
- - The `unifi-poller` package and corresponding NixOS module have been renamed to `unpoller` to match upstream.
+Bump version, fix https://github.com/pop-os/system76-power/issues/349 .
+
+###### Things done
+
+- Built on platform(s)
+  - [v] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [v] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195342
+base-commit: 91d1eb9f2a9c4e3c9d68a59f6c0cada8c63d5340
