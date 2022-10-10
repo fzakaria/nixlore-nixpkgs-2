@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freqtweak: migrate to wxGTK32
-Date: Mon, 10 Oct 2022 23:29:33 +0000
-Message-ID: <195112.c1273909845@nixpkgs.nixlore.dev>
-In-Reply-To: <195112@nixpkgs.nixlore.dev>
-References: <195112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wxPython_4_1: fix build on darwin
+Date: Mon, 10 Oct 2022 23:29:34 +0000
+Message-ID: <195162.c1273909849@nixpkgs.nixlore.dev>
+In-Reply-To: <195162@nixpkgs.nixlore.dev>
+References: <195162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195112#issuecomment-1273909845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195162#issuecomment-1273909849
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
