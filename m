@@ -1,22 +1,28 @@
-From: "BattleCh1cken" <BattleCh1cken@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] arduino-language-server: init at 0.7.1
-Date: Mon, 10 Oct 2022 02:14:14 +0000
-Message-ID: <194520.rc990879471@nixpkgs.nixlore.dev>
-In-Reply-To: <194520.rc990873747@nixpkgs.nixlore.dev>
-References: <194520@nixpkgs.nixlore.dev> <194520.rc990873747@nixpkgs.nixlore.dev>
+Date: Mon, 10 Oct 2022 02:36:43 +0000
+Message-ID: <194520.rc990883332@nixpkgs.nixlore.dev>
+In-Reply-To: <194520.patch.85fa4ac03e9b@nixpkgs.nixlore.dev>
+References: <194520@nixpkgs.nixlore.dev> <194520.patch.85fa4ac03e9b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194520#discussion_r990879471
-X-GitHub-Login: BattleCh1cken
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194520#discussion_r990883332
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -1541,6 +1541,12 @@
->      githubId = 576355;
->      name = "Bas van Dijk";
->    };
-> +  BattleCh1cken = {
+> diff --git a/pkgs/development/embedded/arduino/arduino-language-server/default.nix b/pkgs/development/embedded/arduino/arduino-language-server/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    inherit (src.meta) homepage;
+> +    description = "An Arduino Language Server based on Clangd to Arduino code autocompletion";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ BattleCh1cken ];
+> +  };
+> +
 
-Alrighty. All done.
+```suggestion
+```
