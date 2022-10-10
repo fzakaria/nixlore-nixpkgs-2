@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: module request: usb-modeswitch module
-Date: Mon, 25 Apr 2022 09:15:58 +0000
-Message-ID: <116979.c1108304578@nixpkgs.nixlore.dev>
-In-Reply-To: <116979@nixpkgs.nixlore.dev>
-References: <116979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add new Google Cloud image for the current release
+Date: Mon, 10 Oct 2022 20:52:13 +0000
+Message-ID: <117021.c1273809400@nixpkgs.nixlore.dev>
+In-Reply-To: <117021@nixpkgs.nixlore.dev>
+References: <117021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116979#issuecomment-1108304578
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117021#issuecomment-1273809400
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nixops-flake-gce/22355/3
