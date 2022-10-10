@@ -1,15 +1,15 @@
-From: "Tomahna" <Tomahna@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy-mpd: 3.2.0 -> 3.3.0
-Date: Mon, 10 Oct 2022 10:07:44 +0000
-Message-ID: <191907.c1273078979@nixpkgs.nixlore.dev>
-In-Reply-To: <191907@nixpkgs.nixlore.dev>
-References: <191907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bats: 1.7.0 -> 1.8.0
+Date: Mon, 10 Oct 2022 16:53:20 +0000
+Message-ID: <191828.merged.1665420800@nixpkgs.nixlore.dev>
+In-Reply-To: <191828@nixpkgs.nixlore.dev>
+References: <191828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191907#issuecomment-1273078979
-X-GitHub-Login: Tomahna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191828
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the big delay. I'm not using mpd at the moment but I'll try to give this PR a try during the week.
+Merged into master as fdcb3008ca497666006312834b3d9ade3a3a8be4.
