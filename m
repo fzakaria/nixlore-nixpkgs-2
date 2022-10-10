@@ -1,34 +1,27 @@
-From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] RestSharp: 105.2.3 -> 106.12.0
-Date: Mon, 10 Oct 2022 07:45:51 +0000
-Message-ID: <195333.patch.eb9f3bd1b08c@nixpkgs.nixlore.dev>
-In-Reply-To: <195333@nixpkgs.nixlore.dev>
-References: <195333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libxcrypt: Remaining changes
+Date: Mon, 10 Oct 2022 08:04:28 +0000
+Message-ID: <195271.rc991008604@nixpkgs.nixlore.dev>
+In-Reply-To: <195271.r1135615635@nixpkgs.nixlore.dev>
+References: <195271@nixpkgs.nixlore.dev> <195271.r1135615635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195333/commits/eb9f3bd1b08c38135c239f465a9cd5433ab9a6bf
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195271#discussion_r991008604
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2021-27293
----
- pkgs/top-level/dotnet-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/config/supported-hashes.py b/nixos/modules/config/supported-hashes.py
+> @@ -0,0 +1,60 @@
+> +#!/usr/bin/env python3
 
-diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
-index 7d20bcbde9e5..cd064113599a 100644
---- a/pkgs/top-level/dotnet-packages.nix
-+++ b/pkgs/top-level/dotnet-packages.nix
-@@ -75,8 +75,8 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
- 
-   RestSharp = fetchNuGet {
-     pname = "RestSharp";
--    version = "105.2.3";
--    sha256 = "1br48124ppz80x92m84sfyil1gn23hxg2ml9i9hsd0lp86vlaa1m";
-+    version = "106.12.0";
-+    sha256 = "sha256-NGzveByJvCRtHlI2C8d/mLs3akyMm77NER8TUG6HiD4=";
-     outputFiles = [ "lib/*" ];
-   };
- 
+This script could be simpler with a `bash` script using regex. It can also avoid pulling `python` dependency to the activation script.
+```bash
+users=()
+while IFS=: read -r user hash tail; do
+    if [[ "$hash" != '!' && ! "$hash" =~ ^\$(y|gy|7|2b|2y|2a|6)\$ ]]; then
+        users+=("$user")
+    fi
+done </etc/shadow
+```
