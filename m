@@ -1,34 +1,20 @@
-From: "patflynn" <patflynn@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update Jetbrains to 2022.2.3
-Date: Mon, 10 Oct 2022 17:20:05 +0000
-Message-ID: <195390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] qbittorrent: 4.4.3.1 -> 4.4.5
+Date: Mon, 10 Oct 2022 17:20:58 +0000
+Message-ID: <195391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195390
-X-GitHub-Login: patflynn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195391
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+Bot-based backport to `release-22.05`, triggered by a label in #189406.
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: Jetbrains versions
-
-current version: 2022.2.1
-desired version: 2022.2.3
-
-###### Notify maintainers
-
-maintainers: @Olliroxx @fabianhjr
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/195390
+GitHub: https://github.com/NixOS/nixpkgs/pull/195391
+base-commit: e179d1e57ad07f1294dcc29ad5283b214a6ae21e
