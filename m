@@ -1,41 +1,94 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] lnd: 0.14.3-beta -> 0.15.2-beta
-Date: Mon, 10 Oct 2022 10:54:04 +0000
-Message-ID: <195357@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] matrix-synapse: 1.67.0 -> 1.68.0
+Date: Mon, 10 Oct 2022 10:54:05 +0000
+Message-ID: <195357.patch.653a8e02ddba@nixpkgs.nixlore.dev>
+In-Reply-To: <195357@nixpkgs.nixlore.dev>
+References: <195357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195357/commits/653a8e02ddba69cd9f3854bdd85d268acfb13c55
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+https://github.com/matrix-org/synapse/releases/tag/v1.68.0
 
-- essentially a backport of https://github.com/NixOS/nixpkgs/pull/195337
+Uses poetry-core to build the package. Drops setuptools-rust from
+runtime dependencies, because they are checked at startup, which breaks
+because we do a clear separation of concerns.
 
-###### Things done
+Fixes a misconception about the tests, that were until now always run
+against the source module. This breaks with the introduction of the rust
+components, because they're not available in the source module.
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Adds missing pre and post hooks to checkPhase.
 
+(cherry picked from commit 326b8f7d8f0619cf48b5a5db18270e10b91b623c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195357
-base-commit: e0d476da339bf13eec41bdd468587a3964f3342a
+ pkgs/servers/matrix-synapse/default.nix | 35 ++++++++++++++++++++++---
+ 1 file changed, 32 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index 699c2e083b28..bb970bb959f4 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, python3, openssl
++{ lib, stdenv, python3, openssl, rustPlatform
+ , enableSystemd ? stdenv.isLinux, nixosTests
+ , enableRedis ? true
+ , callPackage
+@@ -11,13 +11,35 @@ in
+ with python3.pkgs;
+ buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "1.67.0";
++  version = "1.68.0";
++  format = "pyproject";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-86KVu1wUkVy1/mONVbDM1g+Y+Kh90y1rpf58Kc2VtBY=";
++    hash = "sha256-jQcprvKEbLuLWth0aWeh5mi/v8z83GIrjCsm3JdJcUM=";
+   };
+ 
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}";
++    hash = "sha256-k8iAYRgFCuv6QYAUW5kSEwFSEXVNAEGpPya7biS1Vlo=";
++  };
++
++  postPatch = ''
++    # Remove setuptools_rust from runtime dependencies
++    # https://github.com/matrix-org/synapse/blob/v1.68.0/pyproject.toml#L177-L185
++    sed -i '/^setuptools_rust =/d' pyproject.toml
++  '';
++
++  nativeBuildInputs = [
++    poetry-core
++    rustPlatform.cargoSetupHook
++    setuptools-rust
++  ] ++ (with rustPlatform.rust; [
++    cargo
++    rustc
++  ]);
++
+   buildInputs = [ openssl ];
+ 
+   propagatedBuildInputs = [
+@@ -63,7 +85,14 @@ buildPythonApplication rec {
+   doCheck = !stdenv.isDarwin;
+ 
+   checkPhase = ''
++    runHook preCheck
++
++    # remove src module, so tests use the installed module instead
++    rm -rf ./synapse
++
+     PYTHONPATH=".:$PYTHONPATH" ${python3.interpreter} -m twisted.trial -j $NIX_BUILD_CORES tests
++
++    runHook postCheck
+   '';
+ 
+   passthru.tests = { inherit (nixosTests) matrix-synapse; };
