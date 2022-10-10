@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pylsp-mypy: 0.6.2 -> 0.6.3
-Date: Mon, 10 Oct 2022 04:32:19 +0000
-Message-ID: <195314.merged.1665376339@nixpkgs.nixlore.dev>
-In-Reply-To: <195314@nixpkgs.nixlore.dev>
-References: <195314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] terraform-providers: update 2022-10-10
+Date: Mon, 10 Oct 2022 04:32:38 +0000
+Message-ID: <195317.merged.1665376358@nixpkgs.nixlore.dev>
+In-Reply-To: <195317@nixpkgs.nixlore.dev>
+References: <195317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195314
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195317
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdde5da09f7593e44fc39df28014088d239ecd3a.
+Merged into master as ff1119646e0de51824958c4882753acd2a93fc41.
