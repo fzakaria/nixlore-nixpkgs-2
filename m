@@ -1,43 +1,38 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eclair: 0.6.2 -> 0.7.0-patch-disconnect
-Date: Mon, 10 Oct 2022 09:06:39 +0000
-Message-ID: <195339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eclair: 0.6.2 -> 0.7.0-patch-disconnect
+Date: Mon, 10 Oct 2022 09:06:40 +0000
+Message-ID: <195339.patch.e622de224ea1@nixpkgs.nixlore.dev>
+In-Reply-To: <195339@nixpkgs.nixlore.dev>
+References: <195339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195339/commits/e622de224ea183380c4b13636b0182ab289074bd
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fixes CVE-2021-41591
-
-#147868
-cc @prusnak
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195339
-base-commit: 91d1eb9f2a9c4e3c9d68a59f6c0cada8c63d5340
+ pkgs/applications/blockchains/eclair/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/eclair/default.nix b/pkgs/applications/blockchains/eclair/default.nix
+index dcddef619312..7c5d71f35f53 100644
+--- a/pkgs/applications/blockchains/eclair/default.nix
++++ b/pkgs/applications/blockchains/eclair/default.nix
+@@ -7,12 +7,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "eclair";
+-  version = "0.6.2";
+-  revision = "6817d6f";
++  version = "0.7.0-patch-disconnect";
++  revision = "cad88bf";
+ 
+   src = fetchzip {
+     url = "https://github.com/ACINQ/eclair/releases/download/v${version}/eclair-node-${version}-${revision}-bin.zip";
+-    sha256 = "038r9mblm2r8mkxnv65k29r7xj22dff5gmvzv9xiy5zf9i45mmk8";
++    hash = "sha256-agOxflCXfoeSeGliB/PAMMyCdqYYajciHMfLrSiZx1Q=";
+   };
+ 
+   propagatedBuildInputs = [ jq openjdk11 ];
