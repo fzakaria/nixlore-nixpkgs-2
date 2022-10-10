@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lnd: 0.15.1-beta -> 0.15.2-beta
-Date: Mon, 10 Oct 2022 09:00:14 +0000
-Message-ID: <195338.closed.1665392414@nixpkgs.nixlore.dev>
-In-Reply-To: <195338@nixpkgs.nixlore.dev>
-References: <195338@nixpkgs.nixlore.dev>
+Date: Mon, 10 Oct 2022 09:02:53 +0000
+Message-ID: <195337.r1135687622@nixpkgs.nixlore.dev>
+In-Reply-To: <195337@nixpkgs.nixlore.dev>
+References: <195337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195338
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195337#pullrequestreview-1135687622
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: mmilata <mmilata@users.noreply.github.com>
