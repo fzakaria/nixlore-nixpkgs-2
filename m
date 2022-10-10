@@ -1,15 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bioextalign: init 1.5.1
-Date: Mon, 10 Oct 2022 22:50:04 +0000
-Message-ID: <186464.r1136590103@nixpkgs.nixlore.dev>
-In-Reply-To: <186464@nixpkgs.nixlore.dev>
-References: <186464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bio-bigfile: init 1.07
+Date: Mon, 10 Oct 2022 22:59:41 +0000
+Message-ID: <186462.rc991689710@nixpkgs.nixlore.dev>
+In-Reply-To: <186462.patch.75fc8ae0f438@nixpkgs.nixlore.dev>
+References: <186462@nixpkgs.nixlore.dev> <186462.patch.75fc8ae0f438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186464#pullrequestreview-1136590103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186462#discussion_r991689710
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-some whitespace won't hurt and the longDescription does not usually contain such informations
+> diff --git a/pkgs/development/perl-modules/Bio-BigFile/default.nix b/pkgs/development/perl-modules/Bio-BigFile/default.nix
+> @@ -0,0 +1,75 @@
+> +{ lib, perl, buildPerlModule, perlPackages, fetchurl, fetchFromGitHub, pkgs }:
+> +# This version of bio::DB::bigfile is suited for ENSEMBL VEP
+> +# See https://www.ensembl.org/info/docs/tools/vep/script/vep_download.html#bigfile
+> +
+> +# Even though there is a kent package on nix, we have to override it to an older version
+
+The most important part is missing: why?
