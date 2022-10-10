@@ -1,41 +1,43 @@
-From: "lboklin" <lboklin@users.noreply.github.com>
+From: "Anderssorby" <Anderssorby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libfive
-Date: Mon, 10 Oct 2022 06:34:53 +0000
-Message-ID: <195327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tikv: init at 6.3.0
+Date: Mon, 10 Oct 2022 06:37:23 +0000
+Message-ID: <195328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195327
-X-GitHub-Login: lboklin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195328
+X-GitHub-Login: Anderssorby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current version is broken and outdated. I managed to get the most recent version working and I submitted a pull request to the repo with a flake that has the changes (https://github.com/libfive/libfive/pull/506) (but the author isn't willing to take on the burden of maintaining a flake).
+###### Description of changes
 
-I'm not looking to be a maintainer, so I would appreciate if someone would update the [nixpkgs derivation](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/libfive/default.nix) using (or based on) the [default.nix](https://github.com/lboklin/libfive/blob/4823444ee852231a114e835156c9f9bb48690fcf/default.nix) I made.
+WIP #193784 any help is appreciated
 
-###### Checklist
+[Release notes](https://github.com/tikv/tikv/releases/tag/v6.3.0)
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+###### Things done
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: libfive
-
-current version: 2020-02-15
-desired version: 2022-05-19
-
-###### Notify maintainers
-
-maintainers:
-
-Hopefully these are the accounts of the derivation's maintainers:
-@Hodapp87 @KoviRobi
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/195327
+GitHub: https://github.com/NixOS/nixpkgs/pull/195328
+base-commit: 5e48b0da20eccfe76dd27dc7d9f0a51f04da2c40
