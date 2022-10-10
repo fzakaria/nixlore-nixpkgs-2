@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diff-pdf: migrate to wxGTK32
-Date: Mon, 10 Oct 2022 23:29:30 +0000
-Message-ID: <194944.c1273909813@nixpkgs.nixlore.dev>
-In-Reply-To: <194944@nixpkgs.nixlore.dev>
-References: <194944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnudatalanguage: fix build on aarch64-darwin
+Date: Mon, 10 Oct 2022 23:29:31 +0000
+Message-ID: <194964.c1273909819@nixpkgs.nixlore.dev>
+In-Reply-To: <194964@nixpkgs.nixlore.dev>
+References: <194964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194944#issuecomment-1273909813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194964#issuecomment-1273909819
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
