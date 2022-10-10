@@ -1,50 +1,40 @@
-From: "Lux" <lux@lux.name>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smartgithg: 21.2.2 -> 21.2.4 and fix it
-Date: Mon, 10 Oct 2022 10:50:03 +0000
-Message-ID: <195354.patch.6be35d5ad45e@nixpkgs.nixlore.dev>
-In-Reply-To: <195354@nixpkgs.nixlore.dev>
-References: <195354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] onionshare: 2.5 -> 2.6
+Date: Mon, 10 Oct 2022 10:50:10 +0000
+Message-ID: <195355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195354/commits/6be35d5ad45ebdc84e97a007d1f9dc2c6233ccc7
-X-GitHub-Login: luxzeitlos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195355
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/smartgithg/default.nix            | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+###### Description of changes
+https://github.com/onionshare/onionshare/releases/tag/v2.6
 
-diff --git a/pkgs/applications/version-management/smartgithg/default.nix b/pkgs/applications/version-management/smartgithg/default.nix
-index 932f4847c281..32c3025822b6 100644
---- a/pkgs/applications/version-management/smartgithg/default.nix
-+++ b/pkgs/applications/version-management/smartgithg/default.nix
-@@ -12,11 +12,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "smartgithg";
--  version = "21.2.2";
-+  version = "21.2.4";
- 
-   src = fetchurl {
-     url = "https://www.syntevo.com/downloads/smartgit/smartgit-linux-${builtins.replaceStrings [ "." ] [ "_" ] version}.tar.gz";
--    sha256 = "10v6sg0lmjby3v8g3sk2rzzvdx5p69ia4zz2c0hbf30rk0p6gqn3";
-+    sha256 = "sha256-lDCtQCVXEBQFIpBBo1lmb7tBu4OGBZDn31mLq0vYxTM=";
-   };
- 
-   nativeBuildInputs = [ wrapGAppsHook ];
-@@ -43,9 +43,12 @@ stdenv.mkDerivation rec {
-     sed -i '/ --login/d' bin/smartgit.sh
-     mkdir -pv $out/{bin,share/applications,share/icons/hicolor/scalable/apps/}
-     cp -av ./{dictionaries,lib} $out/
--    cp -av bin/smartgit.sh $out/bin/smartgit
-     ln -sfv $out/bin/smartgit $out/bin/smartgithg
- 
-+    echo "#!/usr/bin/env bash" > $out/bin/smartgithg
-+    cat bin/smartgit.sh >> $out/bin/smartgit
-+    chmod +x $out/bin/smartgit
-+
-     cp -av $desktopItem/share/applications/* $out/share/applications/
-     for icon_size in 32 48 64 128 256; do
-         path=$icon_size'x'$icon_size
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195355
+base-commit: f3ef575175292b774369fce964ff09801eca34b6
