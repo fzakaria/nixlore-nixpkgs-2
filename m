@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exiv2: fix build on aarch64-darwin
-Date: Sat, 08 Oct 2022 20:05:26 +0000
-Message-ID: <184891.c1272389251@nixpkgs.nixlore.dev>
-In-Reply-To: <184891@nixpkgs.nixlore.dev>
-References: <184891@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_nvidia=5Fx11:_390.151_=E2=86=92_390.154,_470.12?= =?utf-8?q?9.06_=E2=86=92_470.141.03,_515.57_=E2=86=92_515.65.01?=
+Date: Mon, 10 Oct 2022 12:17:37 +0000
+Message-ID: <184980.c1273227272@nixpkgs.nixlore.dev>
+In-Reply-To: <184980@nixpkgs.nixlore.dev>
+References: <184980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184891#issuecomment-1272389251
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184980#issuecomment-1273227272
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, a test in exiv2 fails build on x86_64-darwin.  I expect that's happening since we only use rosetta on Hydra now.
-https://hydra.nixos.org/job/nixpkgs/trunk/exiv2.x86_64-darwin
-https://hydra.nixos.org/job/nixpkgs/staging-next-22.05/exiv2.x86_64-darwin
+Looks like `nixpkgs/nixos-22.05#linuxKernels.packages.linux_5_19.nvidia_x11_legacy470` is indeed broken. @thiagokokada triggered a backport on the previous PR so maybe he can have a look?
