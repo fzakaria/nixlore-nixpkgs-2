@@ -1,27 +1,32 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bio-bigfile: init 1.07
-Date: Mon, 10 Oct 2022 23:06:18 +0000
-Message-ID: <186462.rc991692294@nixpkgs.nixlore.dev>
-In-Reply-To: <186462.patch.75fc8ae0f438@nixpkgs.nixlore.dev>
-References: <186462@nixpkgs.nixlore.dev> <186462.patch.75fc8ae0f438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] BioDBHTS : init 3.01
+Date: Mon, 10 Oct 2022 23:06:57 +0000
+Message-ID: <186459.rc991692532@nixpkgs.nixlore.dev>
+In-Reply-To: <186459.patch.5a7558f2b034@nixpkgs.nixlore.dev>
+References: <186459@nixpkgs.nixlore.dev> <186459.patch.5a7558f2b034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186462#discussion_r991692294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186459#discussion_r991692532
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/perl-modules/Bio-BigFile/default.nix b/pkgs/development/perl-modules/Bio-BigFile/default.nix
-> @@ -0,0 +1,75 @@
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -1521,6 +1521,28 @@ let
 > [...]
-> +  perlPreHook = ''
-> +  export KENT_SRC=$kentPath ;
-> +  export MACHTYPE=$(uname -m) ;
-> +  export CFLAGS=-Wno-format-security ;
-> +  '';
-> +  meta = with lib; {
-> +    description = "Manipulate Jim Kent's BigWig and BigBed index files for genomic features";
-> +    license = licenses.unfree;
+> +    pname = "Bio-DB-HTS";
+> +    version = "3.01";
+> +    src = fetchurl {
+> +      url = "mirror://cpan/authors/id/A/AV/AVULLO/Bio-DB-HTS-3.01.tar.gz";
+> +      sha256 = "12a6bc1f579513cac8b9167cce4e363655cc8eba26b7d9fe1170dfe95e044f42";
+> +    };
+> +    propagatedBuildInputs = [ BioPerl ];
+> +    buildInputs = with pkgs; [ htslib zlib ];
 
-Missing maintainer and homepage
+```suggestion
+
+    buildInputs = [ htslib zlib ];
+
+    propagatedBuildInputs = [ BioPerl ];
+```
