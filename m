@@ -1,15 +1,17 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fwupd: Fix configuration file merging
-Date: Mon, 10 Oct 2022 10:11:53 +0000
-Message-ID: <195324.merged.1665396713@nixpkgs.nixlore.dev>
-In-Reply-To: <195324@nixpkgs.nixlore.dev>
-References: <195324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timedoctor: remove broken uninstallable package
+Date: Mon, 10 Oct 2022 10:13:19 +0000
+Message-ID: <195251.r1135781061@nixpkgs.nixlore.dev>
+In-Reply-To: <195251@nixpkgs.nixlore.dev>
+References: <195251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195324
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195251#pullrequestreview-1135781061
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9e1ec215bba3ba544c4840dfda983dc12a4fb06.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
