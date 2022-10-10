@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] genact: remove patch
-Date: Mon, 10 Oct 2022 02:32:57 +0000
-Message-ID: <195261.merged.1665369177@nixpkgs.nixlore.dev>
-In-Reply-To: <195261@nixpkgs.nixlore.dev>
-References: <195261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thrift,rubyPackages.thrift: 0.16.0 -> 0.17.0
+Date: Mon, 10 Oct 2022 02:33:40 +0000
+Message-ID: <195194.merged.1665369220@nixpkgs.nixlore.dev>
+In-Reply-To: <195194@nixpkgs.nixlore.dev>
+References: <195194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195261
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195194
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fdb5a6228252441ecb40431313326f5996fe8bf.
+Merged into master as 94716867c3ab5b0ec58f3de2f5722ea221bfdd14.
