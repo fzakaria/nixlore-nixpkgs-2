@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.aiounifi: 38 -> 39
-Date: Tue, 11 Oct 2022 00:11:39 +0000
-Message-ID: <195438.patch.941c1451d277@nixpkgs.nixlore.dev>
-In-Reply-To: <195438@nixpkgs.nixlore.dev>
-References: <195438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grass: fix build on aarch64-darwin
+Date: Tue, 11 Oct 2022 00:11:48 +0000
+Message-ID: <195173.rc991714734@nixpkgs.nixlore.dev>
+In-Reply-To: <195173.patch.6f46852c6f40@nixpkgs.nixlore.dev>
+References: <195173@nixpkgs.nixlore.dev> <195173.patch.6f46852c6f40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195438/commits/941c1451d277eaa35c9baa0c3a91e6c194bd445a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195173#discussion_r991714734
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiounifi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/gis/grass/default.nix b/pkgs/applications/gis/grass/default.nix
+> @@ -17,13 +17,11 @@ stdenv.mkDerivation rec {
+> [...]
+> -  readline ffmpeg netcdf geos postgresql libmysqlclient blas
+> -  libLAS proj-datumgrid zstd wrapGAppsHook ]
+> -    ++ lib.optionals stdenv.isLinux [ cairo pdal wxGTK31 ]
+> -    ++ lib.optional stdenv.isDarwin wxmac
+> -    ++ (with python3Packages; [ python python-dateutil numpy ]
+> -      ++ lib.optional stdenv.isDarwin wxPython_4_0
+> -      ++ lib.optional stdenv.isLinux wxPython_4_1);
+> +  readline ffmpeg netcdf geos postgresql libmysqlclient blas wxGTK32
 
-diff --git a/pkgs/development/python-modules/aiounifi/default.nix b/pkgs/development/python-modules/aiounifi/default.nix
-index c8f312b21d6b..3cf08ad6ab89 100644
---- a/pkgs/development/python-modules/aiounifi/default.nix
-+++ b/pkgs/development/python-modules/aiounifi/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiounifi";
--  version = "38";
-+  version = "39";
- 
-   disabled = pythonOlder "3.9";
- 
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "Kane610";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-NKraMxpP9O22NzO4UDl6zYBeJldTRdf4U43WVQYcPyQ=";
-+    hash = "sha256-FZ8Pu0PHSBC7azzVoSN+UM4UsVG/HRSS01Ys+DTfxRU=";
-   };
- 
-   propagatedBuildInputs = [
+Formatting is of here
