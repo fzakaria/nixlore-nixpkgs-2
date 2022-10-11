@@ -1,27 +1,19 @@
-From: "beezow" <beezow@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ifcfg: init at 0.23
-Date: Wed, 05 Oct 2022 03:22:05 +0000
-Message-ID: <164515.rc987505196@nixpkgs.nixlore.dev>
-In-Reply-To: <164515.rc962718859@nixpkgs.nixlore.dev>
-References: <164515@nixpkgs.nixlore.dev> <164515.rc962718859@nixpkgs.nixlore.dev>
+Subject: Re: `julia_17-bin` build failure on x86_64-linux as of `e517a35b`
+Date: Tue, 11 Oct 2022 08:13:57 +0000
+Message-ID: <164424.c1274280608@nixpkgs.nixlore.dev>
+In-Reply-To: <164424@nixpkgs.nixlore.dev>
+References: <164424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/164515#discussion_r987505196
-X-GitHub-Login: beezow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/164424#issuecomment-1274280608
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ifcfg/default.nix b/pkgs/development/python-modules/ifcfg/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    sha256 = "2960e94e197092877309905dbe18a297c48585f88007be265e0593adae640cd1";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-> +    iproute2
-> +  ];
-> +
-> +  doCheck = false;
+On Wed 16 Mar 2022, Samuel Ainsworth wrote:
+> 
+> Sorry for the spam, @ninjin. If we keep this open it won't create another one. I'll investigate why it keeps failing. I suspect it's intermittent failures of the GH Actions runners.
 
-Sounds good.
+Got it. I will just unsubscribe from the issue for now as I am currently a bit bogged down with other work, etc. That way you can debug in peace and you can of course always call on my attention be mentioning me explicitly.
