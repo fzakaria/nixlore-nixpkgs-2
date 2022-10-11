@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] curl-impersonate: init at 0.5.4 and replace curl-impersonate-bin
-Date: Tue, 11 Oct 2022 18:40:45 +0000
-Message-ID: <194310.rc992665928@nixpkgs.nixlore.dev>
+Date: Tue, 11 Oct 2022 18:43:52 +0000
+Message-ID: <194310.rc992668667@nixpkgs.nixlore.dev>
 In-Reply-To: <194310.rc990771548@nixpkgs.nixlore.dev>
 References: <194310@nixpkgs.nixlore.dev> <194310.rc990771548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194310#discussion_r992665928
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194310#discussion_r992668667
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  name = "${pname}-${version}";
 
-Yes, symlinkJoin does not use pname https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/trivial-builders.nix#L440-L461 and this creates it as an env variable in the builder.
+I added that in case any downstream code expects `pname` or `version` attrs (and still had to add the `name` attr because `symlinkJoin` requires it)
+
+I'll move them to passthru unless you would rather something else
