@@ -1,15 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 100: avahi-0.8: 1 advisory [7.8]
-Date: Mon, 10 Oct 2022 07:11:51 +0000
-Message-ID: <116860.closed.1665385911@nixpkgs.nixlore.dev>
-In-Reply-To: <116860@nixpkgs.nixlore.dev>
-References: <116860@nixpkgs.nixlore.dev>
+Subject: Re: k3s: package wg-add.sh script
+Date: Tue, 11 Oct 2022 08:48:39 +0000
+Message-ID: <116679.c1274333150@nixpkgs.nixlore.dev>
+In-Reply-To: <116679@nixpkgs.nixlore.dev>
+References: <116679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116860
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116679#issuecomment-1274333150
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+SGTM 👍
