@@ -1,15 +1,15 @@
-From: "KoviRobi" <KoviRobi@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libfive
-Date: Tue, 11 Oct 2022 15:11:37 +0000
-Message-ID: <195327.c1274855594@nixpkgs.nixlore.dev>
-In-Reply-To: <195327@nixpkgs.nixlore.dev>
-References: <195327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] purescript: 0.15.4 -> 0.15.5
+Date: Tue, 11 Oct 2022 15:18:52 +0000
+Message-ID: <195427.merged.1665501532@nixpkgs.nixlore.dev>
+In-Reply-To: <195427@nixpkgs.nixlore.dev>
+References: <195427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195327#issuecomment-1274855594
-X-GitHub-Login: KoviRobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195427
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good, hopefully I can have a look at it, though sadly my mental health hasn't been good enough these past two years for me to do that much for Nix (and I'm impressed and grateful for the auto-updates that nixpkgs do). But I'll try to look at it one evening or maybe the weekend.
+Merged into master as bb386e27ca8d2468c5a956823c336d9f176b1f01.
