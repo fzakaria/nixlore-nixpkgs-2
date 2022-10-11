@@ -1,23 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freqtweak: migrate to wxGTK32
-Date: Tue, 11 Oct 2022 00:10:02 +0000
-Message-ID: <195112.rc991714112@nixpkgs.nixlore.dev>
-In-Reply-To: <195112.patch.96df86a00143@nixpkgs.nixlore.dev>
-References: <195112@nixpkgs.nixlore.dev> <195112.patch.96df86a00143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wxPython_4_1: fix build on darwin
+Date: Tue, 11 Oct 2022 00:11:21 +0000
+Message-ID: <195162.merged.1665447081@nixpkgs.nixlore.dev>
+In-Reply-To: <195162@nixpkgs.nixlore.dev>
+References: <195162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195112#discussion_r991714112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195162
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6635,7 +6635,7 @@ with pkgs;
->    freetube = callPackage ../applications/video/freetube { };
->  
->    freqtweak = callPackage ../applications/audio/freqtweak {
-> -    wxGTK = wxGTK31-gtk2;
-> +    wxGTK = wxGTK32;
-
-Is there any gtk2 stuff we could clean up?
+Merged into master as c6680c06dfd373cf9189abf7236e93771bf6efb0.
