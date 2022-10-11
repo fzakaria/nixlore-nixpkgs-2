@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] check-meta.nix: Add package warnings
-Date: Tue, 11 Oct 2022 12:48:53 +0000
-Message-ID: <177272.rc992283235@nixpkgs.nixlore.dev>
-In-Reply-To: <177272.patch.08d0536146a9@nixpkgs.nixlore.dev>
-References: <177272@nixpkgs.nixlore.dev> <177272.patch.08d0536146a9@nixpkgs.nixlore.dev>
+Date: Tue, 11 Oct 2022 12:58:45 +0000
+Message-ID: <177272.rc992294079@nixpkgs.nixlore.dev>
+In-Reply-To: <177272.rc992283235@nixpkgs.nixlore.dev>
+References: <177272@nixpkgs.nixlore.dev> <177272.rc992283235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177272#discussion_r992283235
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177272#discussion_r992294079
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      patternMatchesThisWarningBasic = pattern:
 > +        pattern == "*.*" ||
 
-```suggestion
-        pattern == "*" ||
-        pattern == "*.*" ||
-```
+https://github.com/NixOS/nixpkgs/pull/177272#discussion_r981358796 @maralorn and I had a short discussion about this, and decided that it would be simpler to keep it out for now. Can always be added later on if needed though.
 
-Is this covered? Because I expect people to try it.
+The current type description – which will show up in the error message when trying "*" – is `list of ("packageName.warningKind" or "packageName.*" or "*.warningKind" or "*.*")`, so it should be clear to users.
