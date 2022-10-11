@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gatk: add java and python to PATH
-Date: Mon, 10 Oct 2022 22:50:53 +0000
-Message-ID: <191548.merged.1665442253@nixpkgs.nixlore.dev>
-In-Reply-To: <191548@nixpkgs.nixlore.dev>
-References: <191548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: 0.0.24-14141-d686b48f6 -> 0.0.24-14241-92b08a4fa
+Date: Tue, 11 Oct 2022 00:16:47 +0000
+Message-ID: <191236.merged.1665447407@nixpkgs.nixlore.dev>
+In-Reply-To: <191236@nixpkgs.nixlore.dev>
+References: <191236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191548
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191236
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4f7d38602dabf1ec12b034d6eae5f13b3c5cda0.
+Merged into master as c948154885264dfb33f091ee1f09fa52bb69fa4e.
