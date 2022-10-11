@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] far2l: 2.4.0 -> 2.4.1
-Date: Tue, 11 Oct 2022 19:32:12 +0000
-Message-ID: <195570.patch.73b7471e3cf8@nixpkgs.nixlore.dev>
-In-Reply-To: <195570@nixpkgs.nixlore.dev>
-References: <195570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vita3k: init at 2022-10-09
+Date: Tue, 11 Oct 2022 19:43:12 +0000
+Message-ID: <195556.c1275188587@nixpkgs.nixlore.dev>
+In-Reply-To: <195556@nixpkgs.nixlore.dev>
+References: <195556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195570/commits/73b7471e3cf8c86f18a1a8d3f486d4ea539a7b33
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195556#issuecomment-1275188587
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/far2l/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> For example, why does this occur:
 
-diff --git a/pkgs/applications/misc/far2l/default.nix b/pkgs/applications/misc/far2l/default.nix
-index aafc332f6b9c..6b02d4d00a04 100644
---- a/pkgs/applications/misc/far2l/default.nix
-+++ b/pkgs/applications/misc/far2l/default.nix
-@@ -17,13 +17,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "far2l";
--  version = "2.4.0";
-+  version = "2.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "elfmz";
-     repo = "far2l";
-     rev = "v_${version}";
--    sha256 = "sha256-nfoAElPLQ97lj65MBX4JMEdgTFbkdEbR1BazYZgV/lg=";
-+    sha256 = "sha256-0t1ND6LmDcivfrZ8RaEr1vjeS5JtaeWkoHkl2e7Xr5s=";
-   };
- 
-   patches = [ ./python_prebuild.patch ];
+The CMake script looks for the submodules' `.git/` directory to detect if they have been fetched. `fetchFromGitHub` / `fetchgit` remove the `.git/` directories by default, you can tell them to keep them with `leaveDotGit = true`, but [the results from that are non-deterministic and may cause hash mismatches](https://github.com/NixOS/nixpkgs/issues/8567). You might be better off just commenting out this line in `postPatch` to disable the check: https://github.com/Vita3K/Vita3K/blob/45bdd66556b6c6c49411c58c0aeb8f12973cf40c/external/CMakeLists.txt#L22
+
+Edit: I didn't notice that you were using `deepClone = true`. AFAICT that should already enable `leaveDotGit`, hmm…
