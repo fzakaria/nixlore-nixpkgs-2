@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnudatalanguage: fix build on aarch64-darwin
-Date: Tue, 11 Oct 2022 00:07:56 +0000
-Message-ID: <194964.rc991713439@nixpkgs.nixlore.dev>
-In-Reply-To: <194964.patch.25491b5dc305@nixpkgs.nixlore.dev>
-References: <194964@nixpkgs.nixlore.dev> <194964.patch.25491b5dc305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxsqlite3: 4.8.2 -> 4.9.0
+Date: Tue, 11 Oct 2022 00:08:32 +0000
+Message-ID: <195011.rc991713620@nixpkgs.nixlore.dev>
+In-Reply-To: <195011.patch.f1f98cc18fd0@nixpkgs.nixlore.dev>
+References: <195011@nixpkgs.nixlore.dev> <195011.patch.f1f98cc18fd0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194964#discussion_r991713439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195011#discussion_r991713620
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/plplot/default.nix b/pkgs/development/libraries/plplot/default.nix
-> @@ -3,13 +3,14 @@
+> diff --git a/pkgs/development/libraries/wxsqlite3/default.nix b/pkgs/development/libraries/wxsqlite3/default.nix
+> @@ -8,25 +8,23 @@
 > [...]
-> +, Cocoa
->  , enableXWin ? false
->  , libX11
->  }:
 >  
->  let
-> -  wxWidgets = (if stdenv.isDarwin then wxmac else wxGTK31);
-> +  wxWidgets = wxGTK32;
+>    nativeBuildInputs = [ autoreconfHook ];
+>  
+> -  buildInputs = [ sqlite ]
+> -    ++ lib.optionals (!stdenv.isDarwin) [ wxGTK ]
+> -    ++ lib.optionals (stdenv.isDarwin) [ Cocoa setfile rez derez wxmac ];
+> +  buildInputs = [ sqlite wxGTK ]
+> +    ++ lib.optionals (stdenv.isDarwin) [ Cocoa setfile rez derez ];
 
-Now we can drop the entire let in
+```suggestion
+    ++ lib.optionals stdenv.isDarwin [ Cocoa setfile rez derez ];
+```
