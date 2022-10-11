@@ -1,41 +1,24 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.cudnn: fix source fetching
-Date: Tue, 11 Oct 2022 07:27:49 +0000
-Message-ID: <172786.c1274212565@nixpkgs.nixlore.dev>
-In-Reply-To: <172786@nixpkgs.nixlore.dev>
-References: <172786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Don't allow user paths in `linkFarm`
+Date: Tue, 11 Oct 2022 07:39:21 +0000
+Message-ID: <172569.c1274228558@nixpkgs.nixlore.dev>
+In-Reply-To: <172569@nixpkgs.nixlore.dev>
+References: <172569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172786#issuecomment-1274212565
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172569#issuecomment-1274228558
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm open to other suggested fixes. This package is currently broken.
+>This works, if that's your question:
+>```nix
+>let pkgs = import ./. {}; in
+>pkgs.linkFarm "test" [
+>  { name = "foo"; path = builtins.path { path = ./README.md; }; }
+>]
+>```
 
-On May 13, 2022 11:59:03 AM PDT, Sandro ***@***.***> wrote:
-***@***.*** commented on this pull request.
->
->
->
->> @@ -21,8 +21,8 @@
-> 
-> { fullVersion
-> , url
->-, hash ? null
->-, sha256 ? null
->+, hash ? ""
->+, sha256 ? ""
-> , supportedCudaVersions ? [ ]
-> }:
-> 
->
->but now you can't input an empty hash to calculate the hash for the first time.
->
->-- 
->Reply to this email directly or view it on GitHub:
->https://github.com/NixOS/nixpkgs/pull/172786#discussion_r872698554
->You are receiving this because you authored the thread.
->
->Message ID: ***@***.***>
+That looks like copying the path to store; I meant
+`runCommand "test" {} ''ln -s /etc/resolv.conf "$out"''`
