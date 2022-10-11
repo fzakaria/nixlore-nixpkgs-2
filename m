@@ -1,15 +1,15 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minetest: fix build on darwin
-Date: Tue, 11 Oct 2022 11:51:06 +0000
-Message-ID: <195486.merged.1665489066@nixpkgs.nixlore.dev>
-In-Reply-To: <195486@nixpkgs.nixlore.dev>
-References: <195486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuspell: 5.0.1 -> 5.1.2
+Date: Tue, 11 Oct 2022 11:55:10 +0000
+Message-ID: <195212.merged.1665489310@nixpkgs.nixlore.dev>
+In-Reply-To: <195212@nixpkgs.nixlore.dev>
+References: <195212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195212
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50d21e56fae89a99c84606ad0598ab8e4de90c83.
+Merged into master as 2c874bf57973973b052c8add298dd06065ebdffa.
