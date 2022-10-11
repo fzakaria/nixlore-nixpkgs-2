@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "KFearsoff" <KFearsoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kops: 1.24.3 -> 1.25.1
-Date: Tue, 11 Oct 2022 18:56:45 +0000
-Message-ID: <191977.merged.1665514605@nixpkgs.nixlore.dev>
-In-Reply-To: <191977@nixpkgs.nixlore.dev>
-References: <191977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/grafana: refactor for RFC42
+Date: Tue, 11 Oct 2022 23:27:30 +0000
+Message-ID: <191768.c1275398556@nixpkgs.nixlore.dev>
+In-Reply-To: <191768@nixpkgs.nixlore.dev>
+References: <191768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191977
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191768#issuecomment-1275398556
+X-GitHub-Login: KFearsoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9278ee48fc3d453572248080f2cde7f5bc3976b4.
+The Grafana `settings` part is done, so I consider the PR ready for initial review.
+
+Some things still left to do:
+- <del>[ ] Add `services.grafana.path` analogous to other `path` options to provision Grafana config with a INI file (should we make the `path` thingie an RFC, actually?)</del>
+- [x] The warning about plaintext passwords is removed for the time being while I'm figuring out how to use it with new syntax. It should also be modified to pop up at correct times (namely: when a password isn't specified with file)
+- [x] Fix NixOS doc build
