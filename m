@@ -1,15 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] weechatScripts.wee-slack: 2.8.0 -> 2.9.0
-Date: Tue, 11 Oct 2022 01:20:55 +0000
-Message-ID: <192203.merged.1665451255@nixpkgs.nixlore.dev>
-In-Reply-To: <192203@nixpkgs.nixlore.dev>
-References: <192203@nixpkgs.nixlore.dev>
+Subject: Re: nix-shell -p julia doesnt work on osx
+Date: Tue, 11 Oct 2022 07:04:08 +0000
+Message-ID: <192218.c1274182040@nixpkgs.nixlore.dev>
+In-Reply-To: <192218@nixpkgs.nixlore.dev>
+References: <192218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192203
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192218#issuecomment-1274182040
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as d4c3f3ce092090ff48a4b480d2fbb022e203ead8.
+Yes, these are definitely missing. Can you try adding these to the derivation?
+
+I don't use Macs at all, but `xcode-select` seems to be provided by `xcbuild` and other derivations add it to `nativeBuildInputs` with:
+
+      ++ optionals stdenv.isDarwin [ xcbuild ];
+
+Unzip should probably be added just next to xcbuild:
+
+      ++ optionals stdenv.isDarwin [ unzip xcbuild ];
