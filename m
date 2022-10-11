@@ -1,23 +1,27 @@
-From: "karolchmist" <karolchmist@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fheroes2: 0.9.19 -> 0.9.20
-Date: Tue, 11 Oct 2022 19:49:10 +0000
-Message-ID: <195399.c1275195272@nixpkgs.nixlore.dev>
-In-Reply-To: <195399@nixpkgs.nixlore.dev>
-References: <195399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-appengine-logging: 1.1.5 -> 1.1.6
+Date: Tue, 11 Oct 2022 19:49:26 +0000
+Message-ID: <195472.c1275195541@nixpkgs.nixlore.dev>
+In-Reply-To: <195472@nixpkgs.nixlore.dev>
+References: <195472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195399#issuecomment-1275195272
-X-GitHub-Login: karolchmist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195472#issuecomment-1275195541
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The game builds, but I can't run it :
-```
+Result of `nixpkgs-review pr 195472` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-[nix-shell:~/.cache/nixpkgs-review/pr-195399-1]$ fheroes2
-fheroes2 engine, version: 0.9.20
-11.10.2022 21:45:00: [ERROR]	main:  Exception 'No AGG data files found.' occurred during application runtime.
-```
+  4 packages failed to build:
 
-I had a similar problem with a [previous PR](https://github.com/NixOS/nixpkgs/pull/190937), but it was later [fixed](https://github.com/NixOS/nixpkgs/pull/186343) by @trofi. @trofi, can you reproduce my problem?
+- python310Packages.google-cloud-error-reporting
+- python310Packages.google-cloud-logging
+- python39Packages.google-cloud-error-reporting
+- python39Packages.google-cloud-logging
+
+  2 packages built:
+
+- python310Packages.google-cloud-appengine-logging
+- python39Packages.google-cloud-appengine-logging
