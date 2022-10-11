@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "KFearsoff" <KFearsoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-watcom-v2: Fix bindir name for Darwin
-Date: Tue, 11 Oct 2022 22:49:48 +0000
-Message-ID: <191537.c1275368724@nixpkgs.nixlore.dev>
-In-Reply-To: <191537@nixpkgs.nixlore.dev>
-References: <191537@nixpkgs.nixlore.dev>
+Subject: Re: Grafana: provision data in YAML
+Date: Tue, 11 Oct 2022 23:34:33 +0000
+Message-ID: <191464.c1275402531@nixpkgs.nixlore.dev>
+In-Reply-To: <191464@nixpkgs.nixlore.dev>
+References: <191464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191537#issuecomment-1275368724
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191464#issuecomment-1275402531
+X-GitHub-Login: KFearsoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1265
+@Ma27 The #191768  PR is out of the drafting phase, since all essential features I wanted to add are there. I would be very interested in what results you could arrive at if you tried the updated module, since I am very sure there are a lot of edge cases that you could probably spot very soon.
