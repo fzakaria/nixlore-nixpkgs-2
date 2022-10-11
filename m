@@ -1,15 +1,17 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cloudflare-warp: 2022.02.24 -> 2022.7.421
-Date: Sat, 08 Oct 2022 18:10:49 +0000
-Message-ID: <185542.closed.1665252649@nixpkgs.nixlore.dev>
-In-Reply-To: <185542@nixpkgs.nixlore.dev>
-References: <185542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] dafny: 2.3.0 -> 3.7.3
+Date: Tue, 11 Oct 2022 09:14:48 +0000
+Message-ID: <185327.c1274375530@nixpkgs.nixlore.dev>
+In-Reply-To: <185327@nixpkgs.nixlore.dev>
+References: <185327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185542
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185327#issuecomment-1274375530
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+GM> So you do need dafny after all :-).
+
+Haha, yes. My main target is Boogie, but a friend who works on Dafny suggested I use it to draft what I intend to convert, and crib from the generated Boogie rather than figuring out how to do everything from scratch. Working well so far!
