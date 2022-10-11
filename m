@@ -1,43 +1,40 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] BioDBHTS : init 3.01
-Date: Mon, 10 Oct 2022 23:07:59 +0000
-Message-ID: <186459.rc991692933@nixpkgs.nixlore.dev>
-In-Reply-To: <186459.patch.5a7558f2b034@nixpkgs.nixlore.dev>
-References: <186459@nixpkgs.nixlore.dev> <186459.patch.5a7558f2b034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-appservice-discord: 1.0.0 -> 3.1.0
+Date: Tue, 11 Oct 2022 07:28:14 +0000
+Message-ID: <186316.c1274213075@nixpkgs.nixlore.dev>
+In-Reply-To: <186316@nixpkgs.nixlore.dev>
+References: <186316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186459#discussion_r991692933
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186316#issuecomment-1274213075
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -1521,6 +1521,28 @@ let
-> [...]
-> +      ''
-> +  sed -i 's/Wl,-rpath,/rpath=/' Build.PL
-> +  export HTSLIB_DIR=$htslibStore
-> +  '';
-> +    meta = {
-> +      description = "Perl interface to HTS library for DNA sequencing";
-> +      license = lib.licenses.asl20;
-> +    };
+Quoting Sandro (2022-09-17 22:19:04)
+> > +assert lib.versionAtLeast nodejs.version "16.0.0";
+> 
+> nodejs points to 18 already
 
-```suggestion
-    htslibStore = toString pkgs.;
+Outdated check removed :+1:
 
-    postPatch = ''
-      # -Wl,-rpath not recognized : replaced by -rpath=
-      sed -i 's/Wl,-rpath,/rpath=/' Build.PL
-    '';
-      
-    preBuild = ''
-      export HTSLIB_DIR=${htslib}
-    '';
+> > +      makeWrapper \
+> +        '${nodejs}/bin/node' \
+> +        "$out/bin/${pname}-$(basename $toolPath .js)" \
+> 
+> Please revert
 
-    meta = {
-      description = "Perl interface to HTS library for DNA sequencing";
-      license = lib.licenses.asl20;
-    };
-```
+Revert the long lines wrapping? I find it clearer and easier to work
+with once wrapped, for both diffing and reading.
+
+> > -#!/usr/bin/env nix-shell
+> > -#!nix-shell -I nixpkgs=../../../ -i bash -p wget yarn2nix
+> > [...]
+> 
+> Please keep that
+
+> Please add an update script instead
+
+Update script restored (and simplified due to not needing to run
+`yarn2nix` manually anymore).
