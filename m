@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] arduino-language-server: init at 0.7.1
-Date: Tue, 11 Oct 2022 03:05:08 +0000
-Message-ID: <194520.c1274027649@nixpkgs.nixlore.dev>
-In-Reply-To: <194520@nixpkgs.nixlore.dev>
-References: <194520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coqPackages.{compcert,VST}: enable for Coq 8.16
+Date: Tue, 11 Oct 2022 05:49:52 +0000
+Message-ID: <194362.merged.1665467392@nixpkgs.nixlore.dev>
+In-Reply-To: <194362@nixpkgs.nixlore.dev>
+References: <194362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194520#issuecomment-1274027649
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194362
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now remove all the useless text you left on the second commit, leaving only the title `arduino-language-server: init at 0.7.1`
-
-Also do not use ending period on the commit title.
+Merged into master as 49126873434bc675a937c4aa35a7e9a638c524bf.
