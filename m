@@ -1,80 +1,41 @@
-From: "Michael Hoang" <enzime@users.noreply.github.com>
+From: "nepet" <nepet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] spotify: add myself as a macOS maintainer
-Date: Tue, 11 Oct 2022 08:34:24 +0000
-Message-ID: <195473.patch.3a483aee0ee3@nixpkgs.nixlore.dev>
-In-Reply-To: <195473@nixpkgs.nixlore.dev>
-References: <195473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clightning: 0.12.0 -> 0.12.1
+Date: Tue, 11 Oct 2022 08:34:30 +0000
+Message-ID: <195474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195473/commits/3a483aee0ee304e4563dd38af9fa22f1bd0fdb4d
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195474
+X-GitHub-Login: nepet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/spotify/darwin.nix  | 7 ++++++-
- pkgs/applications/audio/spotify/default.nix | 1 -
- pkgs/applications/audio/spotify/linux.nix   | 6 +++++-
- 3 files changed, 11 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/audio/spotify/darwin.nix b/pkgs/applications/audio/spotify/darwin.nix
-index cf512d252b11..7fcb3aad7167 100644
---- a/pkgs/applications/audio/spotify/darwin.nix
-+++ b/pkgs/applications/audio/spotify/darwin.nix
-@@ -3,10 +3,11 @@
- , meta
- , fetchurl
- , undmg
-+, lib
- }:
- 
- stdenv.mkDerivation {
--  inherit pname meta;
-+  inherit pname;
- 
-   version = "1.1.97.962.g24733a46";
- 
-@@ -29,4 +30,8 @@ stdenv.mkDerivation {
-     mkdir -p $out/Applications
-     cp -r *.app $out/Applications
-   '';
-+
-+  meta = meta // {
-+    maintainers = with lib.maintainers; [ Enzime ];
-+  };
- }
-diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
-index 5e91707576dd..cc12846a93f5 100644
---- a/pkgs/applications/audio/spotify/default.nix
-+++ b/pkgs/applications/audio/spotify/default.nix
-@@ -8,7 +8,6 @@ let
-     description = "Play music from the Spotify music service";
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     license = licenses.unfree;
--    maintainers = with maintainers; [ eelco ftrvxmtrx sheenobu timokau ma27 ];
-     platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" ];
-   };
- 
-diff --git a/pkgs/applications/audio/spotify/linux.nix b/pkgs/applications/audio/spotify/linux.nix
-index 72e72f8bc2d5..0784bbfe1e16 100644
---- a/pkgs/applications/audio/spotify/linux.nix
-+++ b/pkgs/applications/audio/spotify/linux.nix
-@@ -71,7 +71,7 @@ let
- in
- 
- stdenv.mkDerivation {
--  inherit pname version meta;
-+  inherit pname version;
- 
-   # fetch from snapcraft instead of the debian repository most repos fetch from.
-   # That is a bit more cumbersome. But the debian repository only keeps the last
-@@ -170,4 +170,8 @@ stdenv.mkDerivation {
- 
-       runHook postInstall
-     '';
-+
-+  meta = meta // {
-+    maintainers = with lib.maintainers; [ eelco ftrvxmtrx sheenobu timokau ma27 ];
-+  };
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Removed the prebuilt manpages and added lowdown for building `v0.12.1`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195474
+base-commit: 010f1b2138083df969a1f0e4eafe3cd1dd0d71e9
