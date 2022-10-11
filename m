@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "WhyNotHugo" <WhyNotHugo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubo: rename from ipfs
-Date: Mon, 03 Oct 2022 19:34:15 +0000
-Message-ID: <183349.merged.1664825655@nixpkgs.nixlore.dev>
-In-Reply-To: <183349@nixpkgs.nixlore.dev>
-References: <183349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssm-session-manager-plugin: add "aarch64-linux" support
+Date: Tue, 11 Oct 2022 08:45:32 +0000
+Message-ID: <183260.c1274327963@nixpkgs.nixlore.dev>
+In-Reply-To: <183260@nixpkgs.nixlore.dev>
+References: <183260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183349
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183260#issuecomment-1274327963
+X-GitHub-Login: WhyNotHugo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b70049a4632dd4f3349f7cf9dd7c6eda8d5ea64c.
+Thanks!
