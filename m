@@ -1,27 +1,18 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "dritter" <dritter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/chisel-server: add module
-Date: Tue, 11 Oct 2022 20:24:52 +0000
-Message-ID: <193553.rc992746672@nixpkgs.nixlore.dev>
-In-Reply-To: <193553.patch.02c199b70f6f@nixpkgs.nixlore.dev>
-References: <193553@nixpkgs.nixlore.dev> <193553.patch.02c199b70f6f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PhpStorm: 2022.2.1 -> 2022.2.2
+Date: Tue, 11 Oct 2022 20:46:44 +0000
+Message-ID: <193227.c1275257397@nixpkgs.nixlore.dev>
+In-Reply-To: <193227@nixpkgs.nixlore.dev>
+References: <193227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193553#discussion_r992746672
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193227#issuecomment-1275257397
+X-GitHub-Login: dritter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/chisel-server.nix b/nixos/modules/services/networking/chisel-server.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +        type = types.bool;
-> +        default = false;
-> +      };
-> +    };
-> +  };
-> +
-> +  config = {
-> +    systemd.services.chisel-server = mkIf cfg.enable {
+Hi @drupol ,
+thanks for your reply. Sure, I can provide an update for all jetbrains products. Is this is preferred way? I thought it should be one commit (or even PR?) per product (even if the products are all from the same vendor, like in this case). I am asking, because I currently write a bot to do this updates..
 
-I would prefer it if the `mkIf cfg.enable` was one line above, after `config =`
+Btw. closing this PR, as #195409 already updates PhpStorm as well.
