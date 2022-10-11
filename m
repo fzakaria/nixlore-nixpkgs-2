@@ -1,51 +1,49 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dendrite: only include binaries meant for public use (exclude demos)
-Date: Tue, 11 Oct 2022 07:36:35 +0000
-Message-ID: <195464@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dendrite: only include binaries meant for public use (exclude demos)
+Date: Tue, 11 Oct 2022 07:36:36 +0000
+Message-ID: <195464.patch.fac8273a4a29@nixpkgs.nixlore.dev>
+In-Reply-To: <195464@nixpkgs.nixlore.dev>
+References: <195464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195464/commits/fac8273a4a295a2a2f7d4087b235b374b33010f8
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Reduces closure size significantly:
-
-Before:
-```
-$ nix path-info -Sh /nix/store/wpn8yn28mv5x8cd7k6wwk0f5lnw7gms5-matrix-dendrite-0.10.1
-/nix/store/wpn8yn28mv5x8cd7k6wwk0f5lnw7gms5-matrix-dendrite-0.10.1       246.3M
-```
-After:
-```
-$ nix path-info -Sh /nix/store/1fnn94rnlka7bj7lm2ysbg7ygmarq8z9-matrix-dendrite-0.10.1
-/nix/store/1fnn94rnlka7bj7lm2ysbg7ygmarq8z9-matrix-dendrite-0.10.1       157.3M
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195464
-base-commit: 6010f325b60da259f630e500bc433978dc7ebc79
+ pkgs/servers/dendrite/default.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+
+diff --git a/pkgs/servers/dendrite/default.nix b/pkgs/servers/dendrite/default.nix
+index 38626c52c9ef..b65bdf15bdbf 100644
+--- a/pkgs/servers/dendrite/default.nix
++++ b/pkgs/servers/dendrite/default.nix
+@@ -14,6 +14,26 @@ buildGoModule rec {
+ 
+   vendorSha256 = "sha256-p1UmHIM4h6oe5PRSPD8rtEJpwypTxN1IHzge0Me/9mQ=";
+ 
++  subPackages = [
++    # The server as a monolith: https://matrix-org.github.io/dendrite/installation/install/monolith
++    "cmd/dendrite-monolith-server"
++    # The server as a polylith: https://matrix-org.github.io/dendrite/installation/install/polylith
++    "cmd/dendrite-polylith-multi"
++    # admin tools
++    "cmd/create-account"
++    "cmd/generate-config"
++    "cmd/generate-keys"
++    "cmd/resolve-state"
++    ## curl, but for federation requests, only useful for developers
++    # "cmd/furl"
++    ## an internal tool for upgrading ci tests, only relevant for developers
++    # "cmd/dendrite-upgrade-tests"
++    ## tech demos
++    # "cmd/dendrite-demo-pinecone"
++    # "cmd/dendrite-demo-yggdrasil"
++    # "cmd/dendritejs-pinecone"
++  ];
++
+   checkInputs = [
+     postgresqlTestHook
+     postgresql
