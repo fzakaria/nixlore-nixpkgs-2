@@ -1,36 +1,35 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "brendon-boldt" <brendon-boldt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: 106.0.5249.91 -> 106.0.5249.103
-Date: Tue, 11 Oct 2022 18:56:21 +0000
-Message-ID: <195561.patch.3c8c4ca82acc@nixpkgs.nixlore.dev>
-In-Reply-To: <195561@nixpkgs.nixlore.dev>
-References: <195561@nixpkgs.nixlore.dev>
+Subject: Examples in NixOS options manual do not escape attribute names
+Date: Tue, 11 Oct 2022 19:06:00 +0000
+Message-ID: <195562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195561/commits/3c8c4ca82acc7d2b4c4e1d214b88294f33a630f0
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195562
+X-GitHub-Login: brendon-boldt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2022/10/stable-channel-update-for-desktop.html
-(cherry picked from commit 420363e3ce35ad5c1ae19e3d46e88f3265ed840b)
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Problem
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index ed11ac6f1c01..0e4ad042288e 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,8 +1,8 @@
- {
-   "stable": {
--    "version": "106.0.5249.91",
--    "sha256": "16jlwzlfqdhhyajsxxrdfcqmh76ds8g1w4xd5mz3bdbd81mljh2p",
--    "sha256bin64": "1cfhsar79f319417cx4blcg5hk7b7ix45r7vhrbbwla18p0jij5y",
-+    "version": "106.0.5249.103",
-+    "sha256": "0k2f3hc6mdmwzw9zzwcv6pnpibdz47a3xxkhfcvdki5gbag6cpr2",
-+    "sha256bin64": "0bg6d9fv3ha7iql17nj8h22klbs3ls2nlvabczhh067mh3fpzf5x",
-     "deps": {
-       "gn": {
-         "version": "2022-08-11",
+Attribute sets in the manual's examples do not properly escape keys when are, for example, paths.  For the "Example" for an option, we see `{ /home/user = "foo"; }` which is invalid Nix code instead of `{ "/home/user" = "foo"; }` which is valid Nix code.  This happens when the Nix options get `builtins.toJSON` run on them during the manual generation.  In the wild, look at `/mnt/btr_pool` in the example of [this option](https://nixos.org/manual/nixos/stable/options.html#opt-services.btrbk.instances._name_.settings).  Maybe the general opinion on this is, "obviously attrset keys can't be paths", but it tripped me up for a few minutes as a newcomer, and I think it could be a nice quality of life improvement.
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+## Proposal
+
+Changing `toJSON` in Nix seems inappropriate, so maybe I could open a PR with a Nix function which escapes the problem attributes, but that might have performance issues.  I am open to suggestions (or just marking it as "won't fix").
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/195562
