@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "revuwa" <revuwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] baresip: 2.8.1 -> 2.8.2
-Date: Tue, 11 Oct 2022 16:50:13 +0000
-Message-ID: <195546.patch.cd81115e20de@nixpkgs.nixlore.dev>
-In-Reply-To: <195546@nixpkgs.nixlore.dev>
-References: <195546@nixpkgs.nixlore.dev>
+Subject: zandronum update available & licensing question
+Date: Tue, 11 Oct 2022 16:50:54 +0000
+Message-ID: <195547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195546/commits/cd81115e20defb47a56e75974f927aef42b8e110
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195547
+X-GitHub-Login: revuwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/baresip/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Checklist
 
-diff --git a/pkgs/applications/networking/instant-messengers/baresip/default.nix b/pkgs/applications/networking/instant-messengers/baresip/default.nix
-index b032cc2faa87..fd4e214cb030 100644
---- a/pkgs/applications/networking/instant-messengers/baresip/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/baresip/default.nix
-@@ -25,13 +25,13 @@
- , libvpx
- }:
- stdenv.mkDerivation rec {
--  version = "2.8.1";
-+  version = "2.8.2";
-   pname = "baresip";
-   src = fetchFromGitHub {
-     owner = "baresip";
-     repo = "baresip";
-     rev = "v${version}";
--    sha256 = "sha256-qtdwFAJLsHqhYVmD1YRUw0NMqX+Vq5BHR5mMvZISnuY=";
-+    sha256 = "sha256-+hkV9s4ORm4Kqu9zBmxtFZJFG3gh70OOxpjix052bM0=";
-   };
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: zandronum
+
+current version: 3.0.1
+desired version: [3.1](https://zandronum.com/tracker/changelog_page.php?project_id=1)
+
+###### Notify maintainers
+
+maintainers:
+@Lassulus @MP2E
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+###### Other notes
+
+I wonder if the license ([unfree](https://github.com/NixOS/nixpkgs/commit/e5154f2ab2a2668f7441cd07abb86302d3d2fc16)) is really still correct? Because:
+
+1. gzdoom has [changed it's license](https://github.com/NixOS/nixpkgs/commit/6c7b2081a793b2d988a609a478752bc40e477c93#diff-87058619d0e878c7f8629590e850efb05c3adafddc94a3bc7caa80f73f7f620eL46) away from unfree, and this refers to
+2. the [zdoom license](https://zdoom.org/wiki/License) page, which has changed on April 17, 2017, and
+3. zandronum itself has a closed issue: "[Non-free files and copyright issues in source archive](https://zandronum.com/tracker/view.php?id=3237)" which is tagged as "fixed in [Doomseeker] version 1.2".
+
+It would be great if we could move away from unfree in zandronum, too; what do you think?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/195547
