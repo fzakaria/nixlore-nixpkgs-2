@@ -1,15 +1,17 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wavpack: 5.4.0 -> 5.5.0
-Date: Tue, 11 Oct 2022 10:37:26 +0000
-Message-ID: <195208.c1274482464@nixpkgs.nixlore.dev>
-In-Reply-To: <195208@nixpkgs.nixlore.dev>
-References: <195208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/fwupd: Make daemon.conf structured
+Date: Tue, 11 Oct 2022 10:37:46 +0000
+Message-ID: <195341.c1274482783@nixpkgs.nixlore.dev>
+In-Reply-To: <195341@nixpkgs.nixlore.dev>
+References: <195341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195208#issuecomment-1274482464
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195341#issuecomment-1274482783
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to get the config.rpath from gettext, like [wavpack's autogen.sh](https://github.com/dbry/WavPack/blob/master/autogen.sh) does
+> That’s what we are heading towards with [RFC 42](https://github.com/NixOS/rfcs/blob/fd559bdb8276901711e8813cbbf45a1f02578833/rfcs/0042-config-option.md). And it’s INI, or rather XDG/desktop/sytstemd keyfile type, not TOML.
+
+I found some references to toml library in fwupd, thought it is) Strings without quoting should've been a dead giveaway)
