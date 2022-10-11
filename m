@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] dotnet: improve rid handling
-Date: Tue, 11 Oct 2022 02:27:51 +0000
-Message-ID: <194276.c1274008134@nixpkgs.nixlore.dev>
-In-Reply-To: <194276@nixpkgs.nixlore.dev>
-References: <194276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] influxdb: build with Go 1.18 instead of 1.17
+Date: Tue, 11 Oct 2022 02:43:41 +0000
+Message-ID: <194495.merged.1665456221@nixpkgs.nixlore.dev>
+In-Reply-To: <194495@nixpkgs.nixlore.dev>
+References: <194495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194276#issuecomment-1274008134
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194495
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This now includes an update to all dotnet lockfiles (and a script to reproduce this).  Everything fetches without changes and builds on the last two commits.
+Merged into master as d8b936c37273933fac66a402aed28311f16c1c16.
