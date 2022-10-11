@@ -1,41 +1,44 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minetest: fix build on darwin
-Date: Tue, 11 Oct 2022 08:59:54 +0000
-Message-ID: <195486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minetest: fix build on darwin
+Date: Tue, 11 Oct 2022 08:59:55 +0000
+Message-ID: <195486.patch.1ae824346234@nixpkgs.nixlore.dev>
+In-Reply-To: <195486@nixpkgs.nixlore.dev>
+References: <195486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195486/commits/1ae824346234773e3bf0ecd278f92f0caee31ba3
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Closes #166742.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195486
-base-commit: ef0ed284ea6ce8d14de9575d1962e70590c29bfe
+ pkgs/games/minetest/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/games/minetest/default.nix b/pkgs/games/minetest/default.nix
+index 6191ba832630..57515685a760 100644
+--- a/pkgs/games/minetest/default.nix
++++ b/pkgs/games/minetest/default.nix
+@@ -105,9 +105,11 @@ let
+ 
+     postPatch = ''
+       substituteInPlace src/filesys.cpp --replace "/bin/rm" "${coreutils}/bin/rm"
++    '' + lib.optionalString stdenv.isDarwin ''
++      sed -i '/pagezero_size/d;/fixup_bundle/d' src/CMakeLists.txt
+     '';
+ 
+-    postInstall = ''
++    postInstall = lib.optionalString stdenv.isLinux ''
+       mkdir -pv $out/share/minetest/games/minetest_game/
+       cp -rv ${sources.data}/* $out/share/minetest/games/minetest_game/
+       patchShebangs $out
+@@ -119,8 +121,6 @@ let
+       license = licenses.lgpl21Plus;
+       platforms = platforms.linux ++ platforms.darwin;
+       maintainers = with maintainers; [ pyrolagus fpletz fgaz ];
+-      # https://github.com/NixOS/nixpkgs/pull/186160#issuecomment-1212635918
+-      broken = stdenv.isDarwin;
+     };
+   };
+ 
