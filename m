@@ -1,51 +1,22 @@
-From: "Eliot00" <Eliot00@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Feature request: support config vim runtime files
-Date: Tue, 11 Oct 2022 08:43:43 +0000
-Message-ID: <195478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clightning: 0.12.0 -> 0.12.1
+Date: Tue, 11 Oct 2022 08:46:54 +0000
+Message-ID: <195474.rc992025457@nixpkgs.nixlore.dev>
+In-Reply-To: <195474.patch.41ec0886c3cb@nixpkgs.nixlore.dev>
+References: <195474@nixpkgs.nixlore.dev> <195474.patch.41ec0886c3cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195478
-X-GitHub-Login: Eliot00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195474#discussion_r992025457
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/applications/blockchains/clightning/default.nix b/pkgs/applications/blockchains/clightning/default.nix
+> @@ -7,6 +7,7 @@
+>  , automake
+>  , gettext
+>  , libtool
+> +, lowdown
 
-Currently I can custome vimrc and plugins:
-
-```nix
-{ pkgs, ... }:
-{
-  environment.variables = { EDITOR = "vim"; };
-
-  environment.systemPackages = with pkgs; [
-    ((vim_configurable.override {  }).customize{
-      name = "vim";
-      # Install plugins for example for syntax highlighting of nix files
-      vimrcConfig.packages.myplugins = with pkgs.vimPlugins; {
-        start = [ vim-nix vim-lastplace ];
-        opt = [];
-      };
-      vimrcConfig.customRC = ''
-        " your custom vimrc
-        set nocompatible
-        set backspace=indent,eol,start
-        " Turn on syntax highlighting by default
-        syntax on
-        " ...
-      '';
-    }
-  )];
-}
-```
-
-but I also has some `autoload`, `plugins` files in my `VIM_RUNTIME`, I hope package them all like:
-
-```nix
-vimAutoload.file = ./some-autoload.vim
-vimPlugins.file = ./some-plugins.vim
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/195478
+You are adding `lowdown` here, but not to the `buildInputs`
