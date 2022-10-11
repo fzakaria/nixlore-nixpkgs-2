@@ -1,34 +1,35 @@
-From: "dnaq" <dnaq@users.noreply.github.com>
+From: "alex-ameen" <alex-ameen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki-bin: 2.1.49 -> 2.1.51
-Date: Tue, 11 Oct 2022 07:17:01 +0000
-Message-ID: <168300.c1274198118@nixpkgs.nixlore.dev>
-In-Reply-To: <168300@nixpkgs.nixlore.dev>
-References: <168300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fixLibtool(): replace /usr/bin/file in ./configure, add file to common-path.nix
+Date: Tue, 11 Oct 2022 08:02:22 +0000
+Message-ID: <168413.c1274260740@nixpkgs.nixlore.dev>
+In-Reply-To: <168413@nixpkgs.nixlore.dev>
+References: <168413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168300#issuecomment-1274198118
-X-GitHub-Login: dnaq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168413#issuecomment-1274260740
+X-GitHub-Login: alex-ameen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anki hasn’t been working at all in unstable for a while now. If you merge
-this pull request Anki will work for most people, then new issues can be
-made for whatever reason needed.
+I wrote it so that you can either autoreconf or `export FILECMD="$( command
+command -v file:)"` IIRC. Let me know if that's not the case.
 
-On Sun, 1 May 2022 at 19:20, Atemu ***@***.***> wrote:
+On Thu, May 26, 2022, 1:37 AM Rick van Schijndel ***@***.***>
+wrote:
 
-> ***@***.**** requested changes on this pull request.
+> I'm okay with the workaround for now, autoreconf-ing is probably a pain to
+> do for all packages.
 >
-> I don't use any but if add-on compatibility is a concern, we should either
-> allow the choice of both QT versions or only offer QT5 (where available).
+> In general it's good to have this to improve exotic platform support and
+> to have better cross-compilation support from more rare platforms.
 >
 > —
 > Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/168300#pullrequestreview-958613137>,
+> <https://github.com/NixOS/nixpkgs/pull/168413#issuecomment-1138209967>,
 > or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAJ5KBL6Y5COHF6NN3MZ62LVH24OJANCNFSM5TEBDV5A>
+> <https://github.com/notifications/unsubscribe-auth/AA3ORYQ3UMM2UNKVBL3QS5DVL4L2VANCNFSM5TIUO2GQ>
 > .
-> You are receiving this because you authored the thread.Message ID:
+> You are receiving this because you were mentioned.Message ID:
 > ***@***.***>
 >
