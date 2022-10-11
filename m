@@ -1,47 +1,41 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "siph" <siph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] influxdb2: fix build with rust 1.54
-Date: Tue, 11 Oct 2022 14:51:28 +0000
-Message-ID: <195534.patch.36ce1c6d29c0@nixpkgs.nixlore.dev>
-In-Reply-To: <195534@nixpkgs.nixlore.dev>
-References: <195534@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] devilspie2: 0.43 -> 0.44
+Date: Tue, 11 Oct 2022 14:54:30 +0000
+Message-ID: <195535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195534/commits/36ce1c6d29c0dfd5e96ed9439bfddf57af2d9807
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195535
+X-GitHub-Login: siph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/influxdb2/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+###### Description of changes
+`devilspie2` changed their archive naming and compression format.
+@ebzzry
 
-diff --git a/pkgs/servers/nosql/influxdb2/default.nix b/pkgs/servers/nosql/influxdb2/default.nix
-index 8fbe6768a5a6..cca0ab5153e2 100644
---- a/pkgs/servers/nosql/influxdb2/default.nix
-+++ b/pkgs/servers/nosql/influxdb2/default.nix
-@@ -1,6 +1,7 @@
- { buildGoModule
- , fetchFromGitHub
- , fetchurl
-+, fetchpatch
- , go-bindata
- , lib
- , llvmPackages
-@@ -40,6 +41,16 @@ let
-       rev = "v${libflux_version}";
-       sha256 = "sha256-xcsmvT8Ve1WbfwrdVPnJcj7RAvrk795N3C95ubbGig0=";
-     };
-+    patches = [
-+      # https://github.com/influxdata/flux/pull/5273
-+      # fix compile error with Rust 1.64
-+      (fetchpatch {
-+        url = "https://github.com/influxdata/flux/commit/20ca62138a0669f2760dd469ca41fc333e04b8f2.patch";
-+        stripLen = 2;
-+        extraPrefix = "";
-+        sha256 = "sha256-Fb4CuH9ZvrPha249dmLLI8MqSNQRKqKPxPbw2pjqwfY=";
-+      })
-+    ];
-     sourceRoot = "source/libflux";
-     cargoSha256 = "sha256-+hJQFV0tWeTQDN560DzROUNpdkcZ5h2sc13akHCgqPc=";
-     nativeBuildInputs = [ llvmPackages.libclang ];
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195535
+base-commit: e32a01b9226da663106ceee40594443fef24dfda
