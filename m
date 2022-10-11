@@ -1,32 +1,16 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: fix -qt build
-Date: Tue, 11 Oct 2022 09:10:13 +0000
-Message-ID: <172451.c1274367062@nixpkgs.nixlore.dev>
-In-Reply-To: <172451@nixpkgs.nixlore.dev>
-References: <172451@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 114: mysql-5.7.37: 7 advisories [6.5]
+Date: Tue, 11 Oct 2022 11:38:40 +0000
+Message-ID: <172509.c1274546194@nixpkgs.nixlore.dev>
+In-Reply-To: <172509@nixpkgs.nixlore.dev>
+References: <172509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172451#issuecomment-1274367062
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/172509#issuecomment-1274546194
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->> Built locally including libreoffice-still and libreoffice-fresh?
->
->-qt builds (and runs) locally. -fresh and -still are currently building (which takes *forever* on my hardware).
-
-So it does on mine, but I am also on the go now…
-
->> I am not exactly happy with the fact that nixpkgs-fmt makes the argument list a few screens long, but apparently someone tries to run nixpkgs-fmt from time
->> to time anyway, so eventually this ladder will sneak in, and it can as well be now.
->
->I don’t particularly like the “one argument per line” aspect of nixpkgs-fmt, but I definitely dislike it less than having style discussions based on preference. IMHO, an ugly standard formatter is still better than not having one.
-
-I am indifferent to ugly and I think that the proper policy for many places is written code style, and whatever is allowed goes if the submitter can say honestly they find this the most readable option. But this approach is apparently «in the wrong direction» to be adopted by Nixpkgs.
-
-I think that splitting the argument list like that goes from ugly to bad usability around 25-line cutoff, but well, navigating LibreOffice expressions is complicated either way, so it doesn't really make things much worse, things are bad on their own.
-
->Will wait for the builds to finish here and then merge if otherwise OK. Thank you for reviewing!
-
-Thanks for the fixes!
+21.11: EOL
+unstable: https://github.com/NixOS/nixpkgs/pull/192740
