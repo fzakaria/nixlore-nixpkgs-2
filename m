@@ -1,90 +1,109 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.botorch: init at 0.8.5
-Date: Tue, 11 Oct 2022 13:52:43 +0000
-Message-ID: <195526.patch.33be98c31de9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.ax: init at 0.3.2
+Date: Tue, 11 Oct 2022 13:52:44 +0000
+Message-ID: <195526.patch.56206e7b9d5b@nixpkgs.nixlore.dev>
 In-Reply-To: <195526@nixpkgs.nixlore.dev>
 References: <195526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195526/commits/33be98c31de9e1a2c65cc839ccedffe722cb9aeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195526/commits/56206e7b9d5b6d52f2e2943621a818ca41e66901
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/botorch/default.nix        | 51 +++++++++++++++++++
+ .../development/python-modules/ax/default.nix | 70 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/botorch/default.nix
+ 2 files changed, 72 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ax/default.nix
 
-diff --git a/pkgs/development/python-modules/botorch/default.nix b/pkgs/development/python-modules/botorch/default.nix
+diff --git a/pkgs/development/python-modules/ax/default.nix b/pkgs/development/python-modules/ax/default.nix
 new file mode 100644
-index 000000000000..ac31c7fdd9a1
+index 000000000000..5f87602064bf
 --- /dev/null
-+++ b/pkgs/development/python-modules/botorch/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/ax/default.nix
+@@ -0,0 +1,70 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, gpytorch
-+, linear_operator
-+, multipledispatch
-+, pyro-ppl
++, botorch
++, ipywidgets
++, jinja2
++, pandas
++, plotly
 +, setuptools-scm
-+, torch
-+, scipy
++, typeguard
++, hypothesis
++, mercurial
++, pyfakefs
 +, pytestCheckHook
++, yappi
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "botorch";
-+  version = "0.8.5";
++  pname = "ax";
++  version = "0.3.2";
 +  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "pytorch";
++    owner = "facebook";
 +    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-VcNHgfk8OfLJseQxHksycWuCPCudCtOdcRV0XnxHSfU=";
++    rev = version;
++    hash = "sha256-1KLLjeUktXvIDOlTQzMmpbL/On8PTxZQ44Qi4BT3nPk=";
 +  };
 +
-+  buildInputs = [
-+    setuptools-scm
-+  ];
 +  propagatedBuildInputs = [
-+    gpytorch
-+    linear_operator
-+    multipledispatch
-+    pyro-ppl
-+    scipy
-+    torch
++    botorch
++    ipywidgets
++    jinja2
++    pandas
++    plotly
++    setuptools-scm
++    typeguard
 +  ];
 +
 +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
 +
 +  checkInputs = [
++    hypothesis
++    mercurial
++    pyfakefs
 +    pytestCheckHook
++    yappi
 +  ];
-+  pythonImportsCheck = [ "botorch" ];
++  pytestFlagsArray = [
++    "--ignore=ax/benchmark"
++    "--ignore=ax/runners/tests/test_torchx.py"
++    # requires pyre_extensions
++    "--ignore=ax/telemetry/tests"
++    "--ignore=ax/core/tests/test_utils.py"
++    "--ignore=ax/early_stopping/tests/test_strategies.py"
++    # broken with sqlalchemy 2
++    "--ignore=ax/service/tests/test_ax_client.py"
++    "--ignore=ax/service/tests/test_scheduler.py"
++    "--ignore=ax/service/tests/test_with_db_settings_base.py"
++    "--ignore=ax/storage"
++  ];
++  pythonImportsCheck = [ "ax" ];
 +
 +  meta = with lib; {
-+    description = "Bayesian Optimization in PyTorch";
-+    homepage = "https://botorch.org";
++    description = "Ax is an accessible, general-purpose platform for understanding, managing, deploying, and automating adaptive experiments";
++    homepage = "https://ax.dev/";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ veprbl ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0ce85ba52563..2a26bafde61b 100644
+index 2a26bafde61b..2bbcdfede289 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1435,6 +1435,8 @@ self: super: with self; {
+@@ -877,6 +877,8 @@ self: super: with self; {
  
-   botocore = callPackage ../development/python-modules/botocore { };
+   awswrangler = callPackage ../development/python-modules/awswrangler { };
  
-+  botorch = callPackage ../development/python-modules/botorch { };
++  ax = callPackage ../development/python-modules/ax { };
 +
-   bottle = callPackage ../development/python-modules/bottle { };
+   axis = callPackage ../development/python-modules/axis { };
  
-   bottleneck = callPackage ../development/python-modules/bottleneck { };
+   azure-appconfiguration = callPackage ../development/python-modules/azure-appconfiguration { };
