@@ -1,40 +1,15 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-appservice-discord: 1.0.0 -> 3.1.0
-Date: Tue, 11 Oct 2022 07:28:14 +0000
-Message-ID: <186316.c1274213075@nixpkgs.nixlore.dev>
-In-Reply-To: <186316@nixpkgs.nixlore.dev>
-References: <186316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] BioDBHTS : init 3.01
+Date: Tue, 11 Oct 2022 10:07:52 +0000
+Message-ID: <186459.c1274450902@nixpkgs.nixlore.dev>
+In-Reply-To: <186459@nixpkgs.nixlore.dev>
+References: <186459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186316#issuecomment-1274213075
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186459#issuecomment-1274450902
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quoting Sandro (2022-09-17 22:19:04)
-> > +assert lib.versionAtLeast nodejs.version "16.0.0";
-> 
-> nodejs points to 18 already
-
-Outdated check removed :+1:
-
-> > +      makeWrapper \
-> +        '${nodejs}/bin/node' \
-> +        "$out/bin/${pname}-$(basename $toolPath .js)" \
-> 
-> Please revert
-
-Revert the long lines wrapping? I find it clearer and easier to work
-with once wrapped, for both diffing and reading.
-
-> > -#!/usr/bin/env nix-shell
-> > -#!nix-shell -I nixpkgs=../../../ -i bash -p wget yarn2nix
-> > [...]
-> 
-> Please keep that
-
-> Please add an update script instead
-
-Update script restored (and simplified due to not needing to run
-`yarn2nix` manually anymore).
+Thanks a lot for your review. I could not make your changes to compile as `pkgs` is required for htslib so I corrected that (unless I'm missing something ?).
