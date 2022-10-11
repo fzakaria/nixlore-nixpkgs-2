@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] far2l: 2.4.0 -> 2.4.1
-Date: Mon, 10 Oct 2022 23:29:32 +0000
-Message-ID: <195016.c1273909837@nixpkgs.nixlore.dev>
-In-Reply-To: <195016@nixpkgs.nixlore.dev>
-References: <195016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diff-pdf: migrate to wxGTK32
+Date: Tue, 11 Oct 2022 00:06:48 +0000
+Message-ID: <194944.merged.1665446808@nixpkgs.nixlore.dev>
+In-Reply-To: <194944@nixpkgs.nixlore.dev>
+References: <194944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195016#issuecomment-1273909837
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194944
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1262
+Merged into master as d62fc69707fac2e898a8fb65b3fe767acb50f435.
