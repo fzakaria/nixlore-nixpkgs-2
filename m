@@ -1,76 +1,93 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/top-level: add includeBuildDependencies option
-Date: Tue, 11 Oct 2022 10:26:41 +0000
-Message-ID: <195511.patch.eb45cd51087f@nixpkgs.nixlore.dev>
-In-Reply-To: <195511@nixpkgs.nixlore.dev>
-References: <195511@nixpkgs.nixlore.dev>
+Subject: discord: krisp module doesn't load
+Date: Tue, 11 Oct 2022 10:29:43 +0000
+Message-ID: <195512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195511/commits/eb45cd51087fda5301612795e03f136a756e598e
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195512
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This option allows adding the build closure of the system to its
-runtime closure, enabling fully-offline rebuilds (as long as no new
-packages are added).
----
- nixos/modules/system/activation/top-level.nix | 30 ++++++++++++++++++-
- 1 file changed, 29 insertions(+), 1 deletion(-)
+### Describe the bug
+Discord has supported Krisp audio filtering for about 2 months now on GNU/Linux. The problem is that Krisp module simply doesn't load if we're using Discord from nixpkgs. It works on all my machines when I install Discord from Flatpak.
 
-diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-index 240e20959175..896f8c0a6935 100644
---- a/nixos/modules/system/activation/top-level.nix
-+++ b/nixos/modules/system/activation/top-level.nix
-@@ -130,6 +130,13 @@ let
-       pkgs.replaceDependency { inherit oldDependency newDependency drv; }
-     ) baseSystemAssertWarn config.system.replaceRuntimeDependencies;
- 
-+  systemWithBuildDeps = system.overrideAttrs (o: {
-+    systemBuildClosure = pkgs.closureInfo { rootPaths = [ system.drvPath ]; };
-+    buildCommand = o.buildCommand + ''
-+      ln -sn $systemBuildClosure $out/build-closure
-+    '';
-+  });
-+
- in
- 
- {
-@@ -306,6 +313,27 @@ in
-       '';
-     };
- 
-+    system.includeBuildDependencies = mkOption {
-+      type = types.bool;
-+      default = false;
-+      description = lib.mdDoc ''
-+        Whether to include the build closure of the whole system in
-+        its runtime closure.  This can be useful for making changes
-+        fully offline, as it includes all sources, patches, and
-+        intermediate outputs required to build all the derivations
-+        that the system depends on.
-+
-+        Note that this includes _all_ the derivations, down from the
-+        included applications to their sources, the compilers used to
-+        build them, and even the bootstrap compiler used to compile
-+        the compilers. This increases the size of the system and the
-+        time needed to download its dependencies drastically: a
-+        minimal configuration with no extra services enabled grows
-+        from ~670MiB in size to 13.5GiB, and takes proportionally
-+        longer to download.
-+      '';
-+    };
-+
-   };
- 
- 
-@@ -336,7 +364,7 @@ in
-       ]; };
-     };
- 
--    system.build.toplevel = system;
-+    system.build.toplevel = if config.system.includeBuildDependencies then systemWithBuildDeps else system;
- 
-   };
- 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. nix-env --install discord
+2. discord
+3. Check voice settings or stdout
+
+### Expected behavior
+Krisp should be available
+
+### Screenshots
+On the left - discord from nixpkgs
+On the right - discord-canary from flathub
+![image](https://user-images.githubusercontent.com/44725111/195065381-4d74beee-7c2a-4ac6-a370-7e1d8a3548eb.png)
+
+### Additional context
+I have OpenAsar installed but I tried without it and it's still not loading. Friend has also suggested that probably Discord expects some more standard paths but Krisp is being loaded from home directory. eg. `./.config/discord/0.0.20/modules/discord_krisp` so it shouldn't be a problem.
+
+**nixpkgs discord log**:
+```
+[OpenAsar > Init] OpenAsar unstable-2022-10-02
+[OpenAsar > Settings] /home/nat/.config/discord/settings.json {
+  DANGEROUS_ENABLE_DEVTOOLS_ONLY_ENABLE_IF_YOU_KNOW_WHAT_YOURE_DOING: true,
+  IS_MAXIMIZED: false,
+  IS_MINIMIZED: true,
+  WINDOW_BOUNDS: { x: 661, y: 271, width: 1280, height: 720 },
+  openasar: { setup: true, cmdPreset: 'perf' },
+  trayBalloonShown: true
+}
+[OpenAsar > BuildInfo] { releaseChannel: 'stable', version: '0.0.20' }
+[OpenAsar > Modules] Checking
+Optional module ./ElectronTestRpc was not included.
+[OpenAsar > Modules] Checking
+[OpenAsar > AsarUpdate] Removed
+[OpenAsar > Settings] Saved
+```
+
+**flathub discord log**:
+```
+[OpenAsar > Init] OpenAsar nightly-c72f1a3
+[OpenAsar > Settings] /home/nat/.var/app/com.discordapp.DiscordCanary/config/discordcanary/settings.json {
+  openasar: { setup: true, noTyping: true },
+  SKIP_HOST_UPDATE: true,
+  IS_MAXIMIZED: false,
+  IS_MINIMIZED: false,
+  WINDOW_BOUNDS: { x: 720, y: 389, width: 1617, height: 885 },
+  trayBalloonShown: true
+}
+[OpenAsar > BuildInfo] { releaseChannel: 'canary', version: '0.0.139' }
+[OpenAsar > Modules] Checking
+Optional module ./ElectronTestRpc was not included.
+WEIGHT /home/nat/.var/app/com.discordapp.DiscordCanary/config/discordcanary/0.0.139/modules/discord_krisp/NC_small_8k.thw
+WEIGHT /home/nat/.var/app/com.discordapp.DiscordCanary/config/discordcanary/0.0.139/modules/discord_krisp/NC_small_16k.thw
+WEIGHT /home/nat/.var/app/com.discordapp.DiscordCanary/config/discordcanary/0.0.139/modules/discord_krisp/c6.s.f.27f1a3.thw
+WEIGHT /home/nat/.var/app/com.discordapp.DiscordCanary/config/discordcanary/0.0.139/modules/discord_krisp/VAD_weight.thw
+[OpenAsar > Modules] Checking
+[OpenAsar > AsarUpdate] Updating...
+[OpenAsar > Settings] Saved
+```
+
+### Notify maintainers
+@devins2518 @artturin @infinidoge
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.71-hardened1, NixOS, 22.11 (Raccoon), 22.11.20221008.c592415`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/195512
