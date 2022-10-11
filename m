@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "takeda" <takeda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] curl-impersonate: init at 0.5.4 and replace curl-impersonate-bin
-Date: Tue, 11 Oct 2022 18:37:31 +0000
-Message-ID: <194310.rc992663274@nixpkgs.nixlore.dev>
-In-Reply-To: <194310.rc986876309@nixpkgs.nixlore.dev>
-References: <194310@nixpkgs.nixlore.dev> <194310.rc986876309@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_teleport:_9.1.2_=E2=86=92_10.3.1,_enable_libfid?= =?utf-8?q?o2_support?=
+Date: Tue, 11 Oct 2022 18:39:32 +0000
+Message-ID: <194271.c1275118425@nixpkgs.nixlore.dev>
+In-Reply-To: <194271@nixpkgs.nixlore.dev>
+References: <194271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194310#discussion_r992663274
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194271#issuecomment-1275118425
+X-GitHub-Login: takeda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/curl-impersonate/update.py b/pkgs/tools/networking/curl-impersonate/update.py
-> @@ -0,0 +1,104 @@
-> +#!/usr/bin/env nix-shell
-
-We want to use as little vendored libraries as possible because over time they are usually neglected and they never have nix specific patches which might be very important.
+Thank you, I'll try to use discourse in the future.
