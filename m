@@ -1,17 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document Import From Derivation
-Date: Tue, 11 Oct 2022 12:08:56 +0000
-Message-ID: <195350.c1274581353@nixpkgs.nixlore.dev>
-In-Reply-To: <195350@nixpkgs.nixlore.dev>
-References: <195350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waydroid: 1.3.0 -> 1.3.3
+Date: Tue, 11 Oct 2022 12:10:43 +0000
+Message-ID: <195234.c1274583478@nixpkgs.nixlore.dev>
+In-Reply-To: <195234@nixpkgs.nixlore.dev>
+References: <195234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195350#issuecomment-1274581353
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195234#issuecomment-1274583478
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Even the [manual refers to the Wiki](https://nixos.org/manual/nixpkgs/unstable/#javascript-outside-nixpkgs).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This should then refer to the Nix manual instead as IFD is a Nix concept. The Nixpkgs policy regarding IFD should indeed be in the Nixpkgs manual.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1263
