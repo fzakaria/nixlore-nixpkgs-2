@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level/aliases: make mpv-with-scripts migration easier to understand
-Date: Tue, 11 Oct 2022 18:25:06 +0000
-Message-ID: <193042.r1137974306@nixpkgs.nixlore.dev>
-In-Reply-To: <193042@nixpkgs.nixlore.dev>
-References: <193042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: Enable & honour parallel building
+Date: Tue, 11 Oct 2022 22:49:49 +0000
+Message-ID: <192906.c1275368741@nixpkgs.nixlore.dev>
+In-Reply-To: <192906@nixpkgs.nixlore.dev>
+References: <192906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193042#pullrequestreview-1137974306
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192906#issuecomment-1275368741
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-just some small wording otherwise LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1265
