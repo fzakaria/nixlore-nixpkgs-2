@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waydroid: 1.3.0 -> 1.3.3
-Date: Tue, 11 Oct 2022 12:10:43 +0000
-Message-ID: <195234.c1274583478@nixpkgs.nixlore.dev>
-In-Reply-To: <195234@nixpkgs.nixlore.dev>
-References: <195234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: 404.0.0 -> 405.0.0
+Date: Tue, 11 Oct 2022 12:10:44 +0000
+Message-ID: <195229.c1274583495@nixpkgs.nixlore.dev>
+In-Reply-To: <195229@nixpkgs.nixlore.dev>
+References: <195229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195234#issuecomment-1274583478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195229#issuecomment-1274583495
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
