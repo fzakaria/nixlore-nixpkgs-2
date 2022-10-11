@@ -1,33 +1,31 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] nixosTests.wine.wineWowPackages-wayland: drop
-Date: Tue, 11 Oct 2022 09:43:28 +0000
-Message-ID: <195505.patch.00220b424588@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] nixosTests.mjolnir: broken = true;
+Date: Tue, 11 Oct 2022 09:43:29 +0000
+Message-ID: <195505.patch.ad2f58729a4e@nixpkgs.nixlore.dev>
 In-Reply-To: <195505@nixpkgs.nixlore.dev>
 References: <195505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195505/commits/00220b4245882c6f6cda9f5111b98a1b363e55c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195505/commits/ad2f58729a4ec50f20162e6fa3e864156a137e9d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.wine.wineWowPackages-wayland.x86_64-linux/all
+https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.mjolnir.x86_64-linux/all
 ---
- nixos/tests/wine.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ nixos/tests/matrix/mjolnir.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/tests/wine.nix b/nixos/tests/wine.nix
-index 8a64c3179c51..7cbe7ac94f1e 100644
---- a/nixos/tests/wine.nix
-+++ b/nixos/tests/wine.nix
-@@ -44,5 +44,8 @@ in
- listToAttrs (
-   map (makeWineTest "winePackages" [ hello32 ]) variants
-   ++ optionals pkgs.stdenv.is64bit
--    (map (makeWineTest "wineWowPackages" [ hello32 hello64 ]) variants)
-+    (map (makeWineTest "wineWowPackages" [ hello32 hello64 ])
-+         # This wayland combination times out after spending many hours.
-+         # https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.wine.wineWowPackages-wayland.x86_64-linux
-+         (pkgs.lib.remove "wayland" variants))
- )
+diff --git a/nixos/tests/matrix/mjolnir.nix b/nixos/tests/matrix/mjolnir.nix
+index cb843e2e9e3e..b1ac55d951ce 100644
+--- a/nixos/tests/matrix/mjolnir.nix
++++ b/nixos/tests/matrix/mjolnir.nix
+@@ -32,6 +32,7 @@ import ../make-test-python.nix (
+     name = "mjolnir";
+     meta = with pkgs.lib; {
+       maintainers = teams.matrix.members;
++      broken = true; # times out after spending many hours
+     };
+ 
+     nodes = {
