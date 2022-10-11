@@ -1,19 +1,15 @@
-From: "arnarg" <arnarg@users.noreply.github.com>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] operator-sdk: 1.23.0 -> 1.24.0
-Date: Tue, 11 Oct 2022 15:09:15 +0000
-Message-ID: <195463.r1137692419@nixpkgs.nixlore.dev>
-In-Reply-To: <195463@nixpkgs.nixlore.dev>
-References: <195463@nixpkgs.nixlore.dev>
+Subject: Re: libfive
+Date: Tue, 11 Oct 2022 15:11:37 +0000
+Message-ID: <195327.c1274855594@nixpkgs.nixlore.dev>
+In-Reply-To: <195327@nixpkgs.nixlore.dev>
+References: <195327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195463#pullrequestreview-1137692419
-X-GitHub-Login: arnarg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195327#issuecomment-1274855594
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: arnarg <arnarg@users.noreply.github.com>
+Sounds good, hopefully I can have a look at it, though sadly my mental health hasn't been good enough these past two years for me to do that much for Nix (and I'm impressed and grateful for the auto-updates that nixpkgs do). But I'll try to look at it one evening or maybe the weekend.
