@@ -1,25 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssl: 1.1.1q -> 1.1.1r
-Date: Tue, 11 Oct 2022 21:42:33 +0000
-Message-ID: <195539.c1275306166@nixpkgs.nixlore.dev>
-In-Reply-To: <195539@nixpkgs.nixlore.dev>
-References: <195539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libxcrypt: Documentation & Warnings
+Date: Tue, 11 Oct 2022 21:52:06 +0000
+Message-ID: <195497.rc992807951@nixpkgs.nixlore.dev>
+In-Reply-To: <195497.patch.78155df21dbd@nixpkgs.nixlore.dev>
+References: <195497@nixpkgs.nixlore.dev> <195497.patch.78155df21dbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195539#issuecomment-1275306166
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195497#discussion_r992807951
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-22.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+> @@ -592,6 +592,26 @@ in {
+> [...]
+> +            users+=("$user")
+> +          fi
+> +        done </etc/shadow
+> +
+> +        if (( "''${#users[@]}" )); then
+> +          echo "
+> +        WARNING: The following user accounts rely on password hashes that will
+> +        removed in NixOS 23.05. They should be renewed as soon as possible.";
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin staging-22.05
-git worktree add -d .worktree/backport-195539-to-staging-22.05 origin/staging-22.05
-cd .worktree/backport-195539-to-staging-22.05
-git checkout -b backport-195539-to-staging-22.05
-ancref=$(git merge-base c3ddd95cf24639a6115c7756d78d9946e609e554 9247a6667c5e44bcd98f2f4415f0579bd0b1467a)
-git cherry-pick -x $ancref..9247a6667c5e44bcd98f2f4415f0579bd0b1467a
-```
+Can't the semicolon be dropped here since the following command is on its own line?
