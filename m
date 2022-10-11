@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkip: 0.40.3 -> 0.40.4
-Date: Tue, 11 Oct 2022 17:49:14 +0000
-Message-ID: <195555.patch.7510a656be18@nixpkgs.nixlore.dev>
-In-Reply-To: <195555@nixpkgs.nixlore.dev>
-References: <195555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gtk4: fix build on darwin
+Date: Tue, 11 Oct 2022 18:36:53 +0000
+Message-ID: <195435.merged.1665513413@nixpkgs.nixlore.dev>
+In-Reply-To: <195435@nixpkgs.nixlore.dev>
+References: <195435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195555/commits/7510a656be18d164490757752fc3c6f5c418c562
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195435
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/checkip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/checkip/default.nix b/pkgs/tools/networking/checkip/default.nix
-index 15854de5403b..d1f42cb6e373 100644
---- a/pkgs/tools/networking/checkip/default.nix
-+++ b/pkgs/tools/networking/checkip/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "checkip";
--  version = "0.40.3";
-+  version = "0.40.4";
- 
-   src = fetchFromGitHub {
-     owner = "jreisinger";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-XUSEmRd7wUN9b3QaVZtIfugw4hXpB4Nc9qk3m1NQS0o=";
-+    sha256 = "sha256-KGRcHtrmgUN7yi6SmJuckFOUec0Bhgz0iL6AUgdCWVw=";
-   };
- 
-   vendorSha256 = "sha256-bFhSMjm9rqUUbCV9keeXm+yhzQMKrYKs1DbCt53J8aM=";
+Merged into master as ee9aa033c5dca149d2ffa32c87cd90adb5dcf067.
