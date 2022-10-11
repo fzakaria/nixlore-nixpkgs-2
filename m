@@ -1,35 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] WIP: stdenv.mkDerivation: topologically sorted phases
-Date: Tue, 11 Oct 2022 09:18:52 +0000
-Message-ID: <189714.c1274383790@nixpkgs.nixlore.dev>
+Date: Tue, 11 Oct 2022 12:51:23 +0000
+Message-ID: <189714.c1274640138@nixpkgs.nixlore.dev>
 In-Reply-To: <189714@nixpkgs.nixlore.dev>
 References: <189714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189714#issuecomment-1274383790
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189714#issuecomment-1274640138
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suppose we could explcitly add the pre/post for the default phases. But
-then we need to remove runHook in existing code. Or somehow detect that it
-already ran?
+> I suppose we could explcitly add the pre/post for the default phases. But then we need to remove runHook in existing code. Or somehow detect that it already ran?
 
-On Wed, 7 Sept 2022, 17:30 Robert Hensing, ***@***.***> wrote:
+By implementing #175605 simultaneously, we get new identifiers like `installCommands` for derivations that are aware of the new convention. Those could be integrated nicely into the new phases.
 
-> This functionality overlaps with runHook. Could this be integrated?
->
-> Maybe improve and generalize them before integrating them?
->
->    - #175605 <https://github.com/NixOS/nixpkgs/issues/175605>
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/189714#issuecomment-1239544080>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAQHZ3YJVMTFFUBDMUZ2QTTV5CYIRANCNFSM6AAAAAAQEJN6IA>
-> .
-> You are receiving this because you authored the thread.Message ID:
-> ***@***.***>
->
+Derivations that redefine old style phases can get a special treatment: if an old name like `installPhase` is detected, we can short-circuit the implementation of the new phase-based constructs, or not register the new equivalents.
+
+So yes, some compatibility logic will be needed to avoid breakage, while moving to a conceptually simpler control flow and later soft-deprecating the mostly unnecessary concepts like the `installPhase` (etc) behavior and `runHook`.
+
+I'm hesitant to approve of a less ambitious goal like _only_ topologically sorted phases, by itself, because inevitable dependencies on new implementation details will be taken into account in the next step, resulting either in breaking changes or even more compatibility code.
