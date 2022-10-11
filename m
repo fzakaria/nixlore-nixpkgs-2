@@ -1,10 +1,12 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python-setup-hook: use buildPackages.callPackage to not change hashes
-Date: Tue, 11 Oct 2022 18:36:22 +0000
-Message-ID: <195558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python-setup-hook: use buildPackages.callPackage to not change hashes
+Date: Tue, 11 Oct 2022 18:36:23 +0000
+Message-ID: <195558.patch.b614115ebb55@nixpkgs.nixlore.dev>
+In-Reply-To: <195558@nixpkgs.nixlore.dev>
+References: <195558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195558/commits/b614115ebb55eb8b793e52519fbce2119bc69ad6
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,7 +16,9 @@ this is just a hook so its safe
 
 without this change:
 
-we build a python3 for buildHost twice instead of only once while the result of the build is the same
+we build a python3 for buildHost twice instead of only once while the result
+of the build is the same
+
 ```
 nix-repl> pkgsCross.aarch64-multiplatform.python3.pythonForBuild
 «derivation /nix/store/5sx1ng86lxzggi33rchvq0z16ywkg11b-python3-3.10.7.drv»
@@ -22,6 +26,7 @@ nix-repl> pkgsCross.aarch64-multiplatform.python3.pythonForBuild
 nix-repl> pkgsCross.aarch64-multiplatform.buildPackages.python3
 «derivation /nix/store/c5rlaqdfymd3j5v41rh98pjcv3dx3sh7-python3-3.10.7.drv»
 ```
+
 ```
 $ nix-diff $(getOutForDrv "/nix/store/5sx1ng86lxzggi33rchvq0z16ywkg11b-python3-3.10.7.drv") $(getOutForDrv "/nix/store/c5rlaqdfymd3j5v41rh98pjcv3dx3sh7-python3-3.10.7.drv") --environment
 - /nix/store/3fkwg2pypsxhydgwb9m7f1v5pcgfns6p-python3-3.10.7:{out}
@@ -76,30 +81,20 @@ $ nix-diff $(getOutForDrv "/nix/store/5sx1ng86lxzggi33rchvq0z16ywkg11b-python3-3
     /nix/store/x6rrxsai11kl9gq29ipv0jn455admav3-python-setup-hook.sh/nix/store/h7z4wvlf7n23ir86nngjn9rpk1ygc7di-python-setup-hook.sh
 ''
 ```
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195558
-base-commit: 723a0b42d748c12b369577d8496fccd86d90596b
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b96f28b1f74b..9ac124dcc0d2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15544,7 +15544,7 @@ with pkgs;
+   update-python-libraries = callPackage ../development/interpreters/python/update-python-libraries { };
+ 
+   # Should eventually be moved inside Python interpreters.
+-  python-setup-hook = callPackage ../development/interpreters/python/setup-hook.nix { };
++  python-setup-hook = buildPackages.callPackage ../development/interpreters/python/setup-hook.nix { };
+ 
+   pythonDocs = recurseIntoAttrs (callPackage ../development/interpreters/python/cpython/docs {});
+ 
