@@ -1,17 +1,22 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "AmandaCameron" <AmandaCameron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taoup: 1.1.18 -> 1.1.19
-Date: Tue, 11 Oct 2022 15:46:40 +0000
-Message-ID: <195528.r1137760969@nixpkgs.nixlore.dev>
-In-Reply-To: <195528@nixpkgs.nixlore.dev>
-References: <195528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/steam: Add fonts to /usr/share/fonts in the FHS
+Date: Tue, 11 Oct 2022 15:58:02 +0000
+Message-ID: <195521.rc992515821@nixpkgs.nixlore.dev>
+In-Reply-To: <195521.rc992364463@nixpkgs.nixlore.dev>
+References: <195521@nixpkgs.nixlore.dev> <195521.rc992364463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195528#pullrequestreview-1137760969
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195521#discussion_r992515821
+X-GitHub-Login: AmandaCameron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
+> @@ -6,6 +6,14 @@ let
+>    cfg = config.programs.steam;
+>  
+>    steam = pkgs.steam.override {
+> +    extraPackages = pkgs: [
 
-Reviewed-by: figsoda <figsoda@users.noreply.github.com>
+Whoops, that's absolutely correct, fixed.
