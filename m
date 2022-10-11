@@ -1,31 +1,45 @@
-From: "Mrinal" <mrinal1892005@gmail.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/tools/system/ddrescueview/default.nix
-Date: Tue, 11 Oct 2022 20:21:22 +0000
-Message-ID: <195580.patch.1355d822b4be@nixpkgs.nixlore.dev>
-In-Reply-To: <195580@nixpkgs.nixlore.dev>
-References: <195580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] outline: fix not using legacy provider during build
+Date: Tue, 11 Oct 2022 20:25:57 +0000
+Message-ID: <195581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195580/commits/1355d822b4bee037c92555bf715d46b3c3222f18
-X-GitHub-Login: iAmMrinal0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195581
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/tools/system/ddrescueview/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/system/ddrescueview/default.nix b/pkgs/tools/system/ddrescueview/default.nix
-index 0583b87cef1d..c22c74cd4a84 100644
---- a/pkgs/tools/system/ddrescueview/default.nix
-+++ b/pkgs/tools/system/ddrescueview/default.nix
-@@ -5,7 +5,6 @@ stdenv.mkDerivation rec {
-   version = "0.4.5";
- 
-   src = fetchurl {
--    name = "ddrescueview-${version}.tar.xz";
-     url = "mirror://sourceforge/ddrescueview/ddrescueview-source-${version}.tar.xz";
-     sha256 = "sha256-Vzg8OU5iYSzip5lDiwDG48Rlwx+bqUDgd/Yk4ucChGU=";
-   };
+Upstream openssl apparently removes algos webpack uses from being available by default. Thus building node with openssl 3.0.0 actually broke the build for all the webpack users :D
+
+This adds openssl flag to use "legacy" provider: see the tables here https://wiki.openssl.org/index.php/OpenSSL_3.0#Features
+
+TY @NULLx76
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195581
+base-commit: 91d2b41ee7ba398cbe03dda807585977ec20112e
