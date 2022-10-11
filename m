@@ -1,19 +1,29 @@
-From: "addict3d" <addict3d@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vmware-guest: refactor platform restriction
-Date: Tue, 11 Oct 2022 13:12:22 +0000
-Message-ID: <194621.c1274666819@nixpkgs.nixlore.dev>
-In-Reply-To: <194621@nixpkgs.nixlore.dev>
-References: <194621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio: 28.0.3 (additional to 27.x)
+Date: Tue, 11 Oct 2022 14:46:02 +0000
+Message-ID: <194578.rc992426041@nixpkgs.nixlore.dev>
+In-Reply-To: <194578.rc990998474@nixpkgs.nixlore.dev>
+References: <194578@nixpkgs.nixlore.dev> <194578.rc990998474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194621#issuecomment-1274666819
-X-GitHub-Login: addict3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194578#discussion_r992426041
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does it make more sense to disable the mouse if headless?
+> diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
+> @@ -46,19 +51,20 @@ let
+> [...]
+> +    sha256 = "sha256-+4H1BjEgxqkAEvRyr2Tg3wXutnMvlYQEdT5jz644fMA=";
+>      fetchSubmodules = true;
+>    };
+>  
+>    patches = [
+>      # Lets obs-browser build against CEF 90.1.0+
+>      ./Enable-file-access-and-universal-access-for-file-URL.patch
+> +    ./Provide-runtime-plugin-destination-as-relative-path.patch
 
-I'm not sure if I understand what your proposing. Is there another implied change, in addition to changing the logic for the mouse configuration?
+> OBS_PLUGIN_DESTINATION isn't a runtime envvar
 
-Currently, the module enables the mouse when not headless: [[see lines 66-81](https://github.com/NixOS/nixpkgs/blob/5b1af4a24015387e0013ec4539d976e2b6b4ee9a/nixos/modules/virtualisation/vmware-guest.nix#L66-L81)]
+Tried it out and didn't worked for me so this explains it 👍🏻
