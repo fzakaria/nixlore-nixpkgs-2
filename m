@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] far2l: 2.4.0 -> 2.4.1
-Date: Tue, 11 Oct 2022 00:09:30 +0000
-Message-ID: <195016.rc991713951@nixpkgs.nixlore.dev>
-In-Reply-To: <195016.patch.e7c5b43452da@nixpkgs.nixlore.dev>
-References: <195016@nixpkgs.nixlore.dev> <195016.patch.e7c5b43452da@nixpkgs.nixlore.dev>
+Date: Tue, 11 Oct 2022 07:07:17 +0000
+Message-ID: <195016.rc991891440@nixpkgs.nixlore.dev>
+In-Reply-To: <195016.rc991713951@nixpkgs.nixlore.dev>
+References: <195016@nixpkgs.nixlore.dev> <195016.rc991713951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195016#discussion_r991713951
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195016#discussion_r991891440
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    license = licenses.gpl2Plus; # NOTE: might change in far2l repo soon, check next time
 > +    license = licenses.gpl2Only; # NOTE: might change in far2l repo soon, check next time
 
-Can the comment be dropped?
+Seems OK according to elfmz/far2l#692; dropped
