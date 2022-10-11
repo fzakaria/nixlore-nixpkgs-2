@@ -1,15 +1,23 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Pantheon 7 updates 2022-10-10
-Date: Tue, 11 Oct 2022 02:10:50 +0000
-Message-ID: <195447.c1273994470@nixpkgs.nixlore.dev>
-In-Reply-To: <195447@nixpkgs.nixlore.dev>
-References: <195447@nixpkgs.nixlore.dev>
+Subject: Remove end-of-life mongodb versions
+Date: Tue, 11 Oct 2022 02:13:04 +0000
+Message-ID: <195448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195447#issuecomment-1273994470
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195448
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test pantheon
+https://endoflife.date/mongodb
+
+- 3.4, 3.6 and 4.0 are EOL
+- 4.0 will go EOL during the 22.11 release
+
+all of the above should be remove before branch-off.
+
+@bluescreen303 @offlinehacker @cstrahan @pacien
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/195448
