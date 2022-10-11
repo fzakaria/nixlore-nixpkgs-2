@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] RFC: nixos/release: Make aarch64-linux a supported system again
-Date: Tue, 11 Oct 2022 13:36:13 +0000
-Message-ID: <193600.merged.1665495373@nixpkgs.nixlore.dev>
-In-Reply-To: <193600@nixpkgs.nixlore.dev>
-References: <193600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dale: 20181024 -> unstable-2022-04-11
+Date: Tue, 11 Oct 2022 15:58:21 +0000
+Message-ID: <193664.closed.1665503901@nixpkgs.nixlore.dev>
+In-Reply-To: <193664@nixpkgs.nixlore.dev>
+References: <193664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193600
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193664
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fc385283d447226bdcce9a71af67bcf14eef6cd.
+Closed without merging.
