@@ -1,17 +1,15 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nix-shell -p julia doesnt work on osx
-Date: Tue, 11 Oct 2022 13:50:01 +0000
-Message-ID: <192218.c1274718010@nixpkgs.nixlore.dev>
+Date: Tue, 11 Oct 2022 14:02:46 +0000
+Message-ID: <192218.c1274740794@nixpkgs.nixlore.dev>
 In-Reply-To: <192218@nixpkgs.nixlore.dev>
 References: <192218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192218#issuecomment-1274718010
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192218#issuecomment-1274740794
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I see. The build process on MacOS is probably quite different from Linux. Moreover, it seems that MacOS build tries to [download libraries at build time](https://github.com/JuliaLang/julia/blob/master/doc/src/devdocs/build/macos.md), which will probably not work in Nix.
-
-Anyway, I'm pinging @nickcao so that he is aware of your attempts. I'm not sure whether he will be able to help, though.
+Julia does something unusual in it's building process, namely symlinking the dynamic libraries to it's private folder under `/lib/julia`, to ensure dlopening the exact same copy of libraries at runtime. However the tool it uses to locate the path of the shared libraries, `libwhich`, is not that reliable, thus I patched that part out and let it find libraries in `RPATH` in stead. If there is an equivalent of `RPATH` on darwin, you may use that instead, or you can drop that one patch on darwin and hope it works.
