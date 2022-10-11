@@ -1,48 +1,15 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] ocamlPackages.ppx_sexp_conv: 0.15.0 -> 0.15.1
-Date: Tue, 11 Oct 2022 11:33:40 +0000
-Message-ID: <195515.patch.9413e94226fc@nixpkgs.nixlore.dev>
-In-Reply-To: <195515@nixpkgs.nixlore.dev>
-References: <195515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: 6.0.7 -> 6.0.8
+Date: Tue, 11 Oct 2022 11:33:41 +0000
+Message-ID: <195453.merged.1665488021@nixpkgs.nixlore.dev>
+In-Reply-To: <195453@nixpkgs.nixlore.dev>
+References: <195453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195515/commits/9413e94226fc2568f189b7a717d2b3abf735a430
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195453
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/janestreet/0.14.nix | 2 +-
- pkgs/development/ocaml-modules/janestreet/0.15.nix | 5 +++--
- 2 files changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/ocaml-modules/janestreet/0.14.nix b/pkgs/development/ocaml-modules/janestreet/0.14.nix
-index 68c633b800a6..67d0e6c7896e 100644
---- a/pkgs/development/ocaml-modules/janestreet/0.14.nix
-+++ b/pkgs/development/ocaml-modules/janestreet/0.14.nix
-@@ -613,7 +613,7 @@ with self;
-     minimumOCamlVersion = "4.04.2";
-     hash = "0dbri9d00ydi0dw1cavswnqdmhjaaz80vap29ns2lr6mhhlvyjmj";
-     meta.description = "[@@deriving] plugin to generate S-expression conversion functions";
--    propagatedBuildInputs = [ ppxlib sexplib0 base ];
-+    propagatedBuildInputs = [ (ppxlib.override { version = "0.24.0"; }) sexplib0 base ];
-   };
- 
-   ppx_sexp_message = janePackage {
-diff --git a/pkgs/development/ocaml-modules/janestreet/0.15.nix b/pkgs/development/ocaml-modules/janestreet/0.15.nix
-index dcb5d62c362d..8bcccc075646 100644
---- a/pkgs/development/ocaml-modules/janestreet/0.15.nix
-+++ b/pkgs/development/ocaml-modules/janestreet/0.15.nix
-@@ -704,8 +704,9 @@ with self;
- 
-   ppx_sexp_conv = janePackage {
-     pname = "ppx_sexp_conv";
--    minimumOCamlVersion = "4.04.2";
--    hash = "1fyf7hgxprn7pj58rmmrfpv938a0avpzvvk6wzihpmfm6whgbdm8";
-+    version = "0.15.1";
-+    minimalOCamlVersion = "4.08.0";
-+    hash = "sha256-NYknZHyDklr71hihM2pPFQ7uAKkuKO2DJkjtsF+xc5g=";
-     meta.description = "[@@deriving] plugin to generate S-expression conversion functions";
-     propagatedBuildInputs = [ ppxlib sexplib0 base ];
-   };
+Merged into master as f0e9e476bd5f0cf7ff9bb99d001e737b1b15410c.
