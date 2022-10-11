@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/s3fs-fuse: init
-Date: Mon, 10 Oct 2022 22:56:43 +0000
-Message-ID: <194034.rc991688621@nixpkgs.nixlore.dev>
-In-Reply-To: <194034.patch.add472cb4e9f@nixpkgs.nixlore.dev>
-References: <194034@nixpkgs.nixlore.dev> <194034.patch.add472cb4e9f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] harfbuzz: 5.1.0 -> 5.2.0
+Date: Tue, 11 Oct 2022 00:53:44 +0000
+Message-ID: <194038.c1273953886@nixpkgs.nixlore.dev>
+In-Reply-To: <194038@nixpkgs.nixlore.dev>
+References: <194038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194034#discussion_r991688621
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194038#issuecomment-1273953886
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/s3fs-fuse.nix b/nixos/modules/services/network-filesystems/s3fs-fuse.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +
-> +let
-> +  cfg = config.services.s3fs-fuse;
-> +
-> +  mountModule = types.submodule {
-> +    options = {
-> +      mountPoint = mkOption {
-> +        type = types.str;
-
-```suggestion
-        type = types.path;
-```
+Cherry-picked to master for testing, this successfully builds all relevant `passthru.tests` for macos 10.15.
