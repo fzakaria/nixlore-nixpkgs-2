@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-tasks: 2.10.3 -> 2.10.4
-Date: Tue, 11 Oct 2022 09:52:12 +0000
-Message-ID: <195509.patch.0d8434957a03@nixpkgs.nixlore.dev>
-In-Reply-To: <195509@nixpkgs.nixlore.dev>
-References: <195509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libxcrypt: Documentation & Warnings
+Date: Tue, 11 Oct 2022 10:08:15 +0000
+Message-ID: <195497.rc992123414@nixpkgs.nixlore.dev>
+In-Reply-To: <195497.patch.78155df21dbd@nixpkgs.nixlore.dev>
+References: <195497@nixpkgs.nixlore.dev> <195497.patch.78155df21dbd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195509/commits/0d8434957a0325dc542a8303d4f287d8a00f2646
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195497#discussion_r992123414
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/google-cloud-tasks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+> @@ -592,6 +592,26 @@ in {
+> [...]
+> +        users=()
+> +        while IFS=: read -r user hash tail; do
+> +          if [[ "$hash" != '!' && ! "$hash" =~ ^\$(y|gy|7|2b|2y|2a|6)\$ ]]; then
+> +            users+=("$user")
+> +          fi
+> +        done </etc/shadow
+> +
+> +        if [[ -n "''${users[@]}" ]]; then
 
-diff --git a/pkgs/development/python-modules/google-cloud-tasks/default.nix b/pkgs/development/python-modules/google-cloud-tasks/default.nix
-index f784a412d788..8bbaa96f51ce 100644
---- a/pkgs/development/python-modules/google-cloud-tasks/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-tasks/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-tasks";
--  version = "2.10.3";
-+  version = "2.10.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-iICX2Na3FQgOMzx5R66sKgTPrVeZEk5ofPBPKQWRRv0=";
-+    hash = "sha256-ZQ9PQ75yWEEQNyfqO8EyJ66euqL5na2q1TiIgxz8HXA=";
-   };
- 
-   propagatedBuildInputs = [
+It's technically valid to use empty usernames or usernames with spaces.
+```suggestion
+        if (( "''${#users[@]}" != 0 )); then
+```
