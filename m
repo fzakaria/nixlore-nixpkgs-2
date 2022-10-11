@@ -1,32 +1,17 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/installer: fix eval with missing config arg
-Date: Tue, 11 Oct 2022 00:01:05 +0000
-Message-ID: <195437.patch.d165f7a5136f@nixpkgs.nixlore.dev>
-In-Reply-To: <195437@nixpkgs.nixlore.dev>
-References: <195437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua: 5.4.3 -> 5.4.4
+Date: Tue, 11 Oct 2022 00:03:45 +0000
+Message-ID: <195329.c1273926177@nixpkgs.nixlore.dev>
+In-Reply-To: <195329@nixpkgs.nixlore.dev>
+References: <195329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195437/commits/d165f7a5136f48745d8e113838c9fac4d4d1b9c0
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195329#issuecomment-1273926177
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: 4cdda329f06 ("nixos/modules/profiles/base.nix: omit zfs if unavailable")
----
- nixos/modules/profiles/base.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64. `pkgsMusl`, `pkgsStatic` & `pkgsCross.aarch64-multiplatform` variants build. Builds, nixos aarch64.
 
-diff --git a/nixos/modules/profiles/base.nix b/nixos/modules/profiles/base.nix
-index 685008b09b04..c415ca857437 100644
---- a/nixos/modules/profiles/base.nix
-+++ b/nixos/modules/profiles/base.nix
-@@ -1,7 +1,7 @@
- # This module defines the software packages included in the "minimal"
- # installation CD.  It might be useful elsewhere.
- 
--{ lib, pkgs, ... }:
-+{ config, lib, pkgs, ... }:
- 
- {
-   # Include some utilities that are useful for installing or repairing
+But should be retargeted at master.
