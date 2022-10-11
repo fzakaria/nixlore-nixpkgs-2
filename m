@@ -1,29 +1,15 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wordnet: set meta.mainProgram
-Date: Tue, 11 Oct 2022 14:29:15 +0000
-Message-ID: <195531.patch.ecfbf2b820d3@nixpkgs.nixlore.dev>
-In-Reply-To: <195531@nixpkgs.nixlore.dev>
-References: <195531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uxplay: 1.55 -> 1.57
+Date: Tue, 11 Oct 2022 14:30:47 +0000
+Message-ID: <195374.merged.1665498647@nixpkgs.nixlore.dev>
+In-Reply-To: <195374@nixpkgs.nixlore.dev>
+References: <195374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195531/commits/ecfbf2b820d3ed5019b3e0c32bf5b4e559d34f62
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195374
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/wordnet/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/misc/wordnet/default.nix b/pkgs/applications/misc/wordnet/default.nix
-index 27694174d703..5b52caeaf1ad 100644
---- a/pkgs/applications/misc/wordnet/default.nix
-+++ b/pkgs/applications/misc/wordnet/default.nix
-@@ -50,5 +50,6 @@ stdenv.mkDerivation rec {
-     };
-     maintainers = [ ];
-     platforms = with lib.platforms; linux ++ darwin;
-+    mainProgram = "wn";
-   };
- }
+Merged into master as e32a01b9226da663106ceee40594443fef24dfda.
