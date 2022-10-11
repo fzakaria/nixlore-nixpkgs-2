@@ -1,90 +1,90 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.gpytorch: init at 1.10.0
-Date: Tue, 11 Oct 2022 13:52:42 +0000
-Message-ID: <195526.patch.23de81b0b3e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.botorch: init at 0.8.5
+Date: Tue, 11 Oct 2022 13:52:43 +0000
+Message-ID: <195526.patch.33be98c31de9@nixpkgs.nixlore.dev>
 In-Reply-To: <195526@nixpkgs.nixlore.dev>
 References: <195526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195526/commits/23de81b0b3e2804549e1b9d6d599c7250f0a964a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195526/commits/33be98c31de9e1a2c65cc839ccedffe722cb9aeb
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gpytorch/default.nix       | 51 +++++++++++++++++++
+ .../python-modules/botorch/default.nix        | 51 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/gpytorch/default.nix
+ create mode 100644 pkgs/development/python-modules/botorch/default.nix
 
-diff --git a/pkgs/development/python-modules/gpytorch/default.nix b/pkgs/development/python-modules/gpytorch/default.nix
+diff --git a/pkgs/development/python-modules/botorch/default.nix b/pkgs/development/python-modules/botorch/default.nix
 new file mode 100644
-index 000000000000..f914bc326ba9
+index 000000000000..ac31c7fdd9a1
 --- /dev/null
-+++ b/pkgs/development/python-modules/gpytorch/default.nix
++++ b/pkgs/development/python-modules/botorch/default.nix
 @@ -0,0 +1,51 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
++, gpytorch
 +, linear_operator
-+, scikit-learn
++, multipledispatch
++, pyro-ppl
++, setuptools-scm
 +, torch
++, scipy
 +, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "gpytorch";
-+  version = "1.10";
++  pname = "botorch";
++  version = "0.8.5";
 +  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "cornellius-gp";
++    owner = "pytorch";
 +    repo = pname;
 +    rev = "v${version}";
-+    hash = "sha256-KY3ItkVjBfIYMkZAmD56EBGR9YN/MRN7b2K3zrK6Qmk=";
++    hash = "sha256-VcNHgfk8OfLJseQxHksycWuCPCudCtOdcRV0XnxHSfU=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace 'find_version("gpytorch", "version.py")' \"$version\"
-+  '';
-+
++  buildInputs = [
++    setuptools-scm
++  ];
 +  propagatedBuildInputs = [
++    gpytorch
 +    linear_operator
-+    scikit-learn
++    multipledispatch
++    pyro-ppl
++    scipy
 +    torch
 +  ];
++
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
 +
 +  checkInputs = [
 +    pytestCheckHook
 +  ];
-+  pythonImportsCheck = [ "gpytorch" ];
-+  disabledTests = [
-+    # AssertionError on number of warnings emitted
-+    "test_deprecated_methods"
-+    # flaky numerical tests
-+    "test_classification_error"
-+    "test_matmul_matrix_broadcast"
-+  ];
++  pythonImportsCheck = [ "botorch" ];
 +
 +  meta = with lib; {
-+    description = "A highly efficient and modular implementation of Gaussian Processes, with GPU acceleration";
-+    homepage = "https://gpytorch.ai";
++    description = "Bayesian Optimization in PyTorch";
++    homepage = "https://botorch.org";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ veprbl ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e62258be3240..0ce85ba52563 100644
+index 0ce85ba52563..2a26bafde61b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4197,6 +4197,8 @@ self: super: with self; {
+@@ -1435,6 +1435,8 @@ self: super: with self; {
  
-   gpy = callPackage ../development/python-modules/gpy { };
+   botocore = callPackage ../development/python-modules/botocore { };
  
-+  gpytorch = callPackage ../development/python-modules/gpytorch { };
++  botorch = callPackage ../development/python-modules/botorch { };
 +
-   gpt-2-simple = callPackage ../development/python-modules/gpt-2-simple { };
+   bottle = callPackage ../development/python-modules/bottle { };
  
-   gpyopt = callPackage ../development/python-modules/gpyopt { };
+   bottleneck = callPackage ../development/python-modules/bottleneck { };
