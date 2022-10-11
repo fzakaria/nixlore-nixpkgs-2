@@ -1,45 +1,34 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Revert "ibm-sw-tpm2: Fix build on RISC-V"
-Date: Tue, 11 Oct 2022 20:32:14 +0000
-Message-ID: <195584.patch.c4849d44d409@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Revert "ibm-sw-tpm2: Pin OpenSSL 1.1.1"
+Date: Tue, 11 Oct 2022 20:32:15 +0000
+Message-ID: <195584.patch.3b9c30a8d624@nixpkgs.nixlore.dev>
 In-Reply-To: <195584@nixpkgs.nixlore.dev>
 References: <195584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195584/commits/c4849d44d40910624f28303b3bb5aa5240500595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195584/commits/3b9c30a8d624b1ecc6d16115a2b8110f96f17e7e
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 8524b11d557f17e66cd629b1f77527facd7abdf4.
+This reverts commit af91144ef52a2ccb929b7af29cd16a4cf689c5ea.
 ---
- pkgs/tools/security/ibm-sw-tpm2/default.nix | 11 +----------
- 1 file changed, 1 insertion(+), 10 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/ibm-sw-tpm2/default.nix b/pkgs/tools/security/ibm-sw-tpm2/default.nix
-index 92136ba92d57..012d492aacad 100644
---- a/pkgs/tools/security/ibm-sw-tpm2/default.nix
-+++ b/pkgs/tools/security/ibm-sw-tpm2/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, fetchpatch, lib, openssl }:
-+{ stdenv, fetchurl, lib, openssl }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 10cd802c2294..9d991b7578a2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7761,9 +7761,7 @@ with pkgs;
  
- stdenv.mkDerivation rec {
-   pname = "ibm-sw-tpm2";
-@@ -9,15 +9,6 @@ stdenv.mkDerivation rec {
-     hash = "sha256-PLZC+HGheyPVCwRuX5X0ScIodBX8HnrrS9u4kg28s48=";
-   };
+   jamulus = libsForQt5.callPackage ../applications/audio/jamulus { };
  
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/kgoldman/ibmswtpm2/commit/e6684009aff9c1bad38875e3319c2e02ef791424.patch";
--      sha256 = "1flzlri807c88agmpb0w8xvh5f16mmqv86xw4ic4z272iynzd40j";
--    })
--  ];
--
--  patchFlags = [ "-p2" ];
--
-   buildInputs = [ openssl ];
+-  ibm-sw-tpm2 = callPackage ../tools/security/ibm-sw-tpm2 {
+-    openssl = openssl_1_1;
+-  };
++  ibm-sw-tpm2 = callPackage ../tools/security/ibm-sw-tpm2 { };
  
-   sourceRoot = "src";
+   ibniz = callPackage ../tools/graphics/ibniz { };
+ 
