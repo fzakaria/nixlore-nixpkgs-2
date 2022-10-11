@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.hahomematic: 2022.10.2 -> 2022.10.4
-Date: Tue, 11 Oct 2022 10:17:52 +0000
-Message-ID: <195510.patch.1353c271e6c5@nixpkgs.nixlore.dev>
-In-Reply-To: <195510@nixpkgs.nixlore.dev>
-References: <195510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libxcrypt: Documentation & Warnings
+Date: Tue, 11 Oct 2022 10:21:23 +0000
+Message-ID: <195497.c1274465677@nixpkgs.nixlore.dev>
+In-Reply-To: <195497@nixpkgs.nixlore.dev>
+References: <195497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195510/commits/1353c271e6c5e5779652f8a7394b34526ac5b2a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195497#issuecomment-1274465677
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hahomematic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+TODO: Add deprecation warning for `hashedPassword`.
 
-diff --git a/pkgs/development/python-modules/hahomematic/default.nix b/pkgs/development/python-modules/hahomematic/default.nix
-index 593b9004b825..cc2d1b857113 100644
---- a/pkgs/development/python-modules/hahomematic/default.nix
-+++ b/pkgs/development/python-modules/hahomematic/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "hahomematic";
--  version = "2022.10.2";
-+  version = "2022.10.4";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "danielperna84";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-WQbTs29cbCm8i7cAlCkyBaBjwOKFawY9Xyj0fPhZQUk=";
-+    sha256 = "sha256-/cJL0DFBook1PjmLTW5H4/sUpwcfoRHvyH8mdAczS4o=";
-   };
- 
-   nativeBuildInputs = [
+https://github.com/NixOS/nixpkgs/blob/6b8a9279e236378db11d00c6a0a7c3a83f78e6b9/nixos/modules/config/users-groups.nix#L702-L731
