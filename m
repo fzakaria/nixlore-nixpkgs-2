@@ -1,44 +1,99 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging] luarocks{,-nix}: add necessary programs to PATH
-Date: Tue, 11 Oct 2022 14:48:28 +0000
-Message-ID: <195533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] luarocks{,-nix}: add necessary programs to PATH
+Date: Tue, 11 Oct 2022 14:48:29 +0000
+Message-ID: <195533.patch.1c37236fe4c9@nixpkgs.nixlore.dev>
+In-Reply-To: <195533@nixpkgs.nixlore.dev>
+References: <195533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195533/commits/1c37236fe4c9d92850428e2ad1fc8f36d64905f7
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-switched to `self:` from `rec` since `luarocks-nix` uses `overrideAttrs` and it wouldn't pick up it's `pname` otherwise
-also adds fish completion
-
-tested on master and then cherry-picked onto staging since it was trying to build too many stuff
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195533
-base-commit: 4144e4b31d3a27b32d7af5b758047e703ff2f087
+ .../tools/misc/luarocks/default.nix           | 37 ++++++++++++-------
+ 1 file changed, 24 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/luarocks/default.nix b/pkgs/development/tools/misc/luarocks/default.nix
+index 01b0f39567eb..da61e1f8a41d 100644
+--- a/pkgs/development/tools/misc/luarocks/default.nix
++++ b/pkgs/development/tools/misc/luarocks/default.nix
+@@ -1,23 +1,30 @@
+-{lib, stdenv, fetchFromGitHub, buildPackages
++{ lib
++, stdenv
++, fetchFromGitHub
+ , fetchpatch
+-, curl, makeWrapper, which, unzip
++, curl
++, makeWrapper
++, which
++, unzip
+ , lua
+-# for 'luarocks pack'
++, file
++, nix-prefetch-git
++  # for 'luarocks pack'
+ , zip
+ , nix-update-script
+-# some packages need to be compiled with cmake
++  # some packages need to be compiled with cmake
+ , cmake
+ , installShellFiles
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (self: {
+   pname = "luarocks";
+   version = "3.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "luarocks";
+     repo = "luarocks";
+-    rev = "v${version}";
++    rev = "v${self.version}";
+     sha256 = "sha256-G6HDap3pspeQtGDBq+ukN7kftDaT/CozMVdYM60F6HI=";
+   };
+ 
+@@ -67,12 +74,16 @@ stdenv.mkDerivation rec {
+               --suffix LUA_PATH ";" "$(echo "$out"/share/lua/*/)?.lua" \
+               --suffix LUA_PATH ";" "$(echo "$out"/share/lua/*/)?/init.lua" \
+               --suffix LUA_CPATH ";" "$(echo "$out"/lib/lua/*/)?.so" \
+-              --suffix LUA_CPATH ";" "$(echo "$out"/share/lua/*/)?/init.lua"
++              --suffix LUA_CPATH ";" "$(echo "$out"/share/lua/*/)?/init.lua" \
++              --suffix PATH : ${lib.makeBinPath ([ unzip ] ++
++                lib.optionals (self.pname == "luarocks-nix") [ file nix-prefetch-git ])}
+         }
+     done
+   '' + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+-    installShellCompletion --cmd luarocks --bash <($out/bin/luarocks completion bash)
+-    installShellCompletion --cmd luarocks --zsh <($out/bin/luarocks completion zsh)
++    installShellCompletion --cmd luarocks \
++      --bash <($out/bin/luarocks completion bash) \
++      --fish <($out/bin/luarocks completion fish) \
++      --zsh <($out/bin/luarocks completion zsh)
+   '';
+ 
+   propagatedBuildInputs = [ zip unzip cmake ];
+@@ -94,15 +105,15 @@ stdenv.mkDerivation rec {
+ 
+   passthru = {
+     updateScript = nix-update-script {
+-      attrPath = pname;
++      attrPath = self.pname;
+     };
+   };
+ 
+   meta = with lib; {
+     description = "A package manager for Lua";
+-    license = licenses.mit ;
+-    maintainers = with maintainers; [raskin teto];
++    license = licenses.mit;
++    maintainers = with maintainers; [ raskin teto ];
+     platforms = platforms.linux ++ platforms.darwin;
+     downloadPage = "http://luarocks.org/releases/";
+   };
+-}
++})
