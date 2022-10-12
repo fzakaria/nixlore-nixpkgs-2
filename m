@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Plasma 5.26.0, KDE Frameworks 5.99
-Date: Wed, 12 Oct 2022 17:29:59 +0000
-Message-ID: <191357.c1276513029@nixpkgs.nixlore.dev>
-In-Reply-To: <191357@nixpkgs.nixlore.dev>
-References: <191357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pkgsMusl.jdk: fix build
+Date: Wed, 12 Oct 2022 18:29:00 +0000
+Message-ID: <191062.merged.1665599340@nixpkgs.nixlore.dev>
+In-Reply-To: <191062@nixpkgs.nixlore.dev>
+References: <191062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191357#issuecomment-1276513029
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191062
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@YorikSar I think I have it mostly figured out, try the latest commit + adding your user to the `uinput` group.
+Merged into master as 50ecf779c9804b34332f7ea5fcdc55f85fe1a9d6.
