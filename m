@@ -1,29 +1,23 @@
-From: "fingolfin" <fingolfin@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gap: 4.11.1 -> 4.12.1
-Date: Wed, 12 Oct 2022 17:06:04 +0000
-Message-ID: <192548.rc993710844@nixpkgs.nixlore.dev>
-In-Reply-To: <192548.rc992824942@nixpkgs.nixlore.dev>
-References: <192548@nixpkgs.nixlore.dev> <192548.rc992824942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] akkoma: init at 3.5.0
+Date: Wed, 12 Oct 2022 23:07:07 +0000
+Message-ID: <192285.c1276821171@nixpkgs.nixlore.dev>
+In-Reply-To: <192285@nixpkgs.nixlore.dev>
+References: <192285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192548#discussion_r993710844
-X-GitHub-Login: fingolfin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#issuecomment-1276821171
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/gap/default.nix b/pkgs/applications/science/math/gap/default.nix
-> @@ -104,34 +123,25 @@ stdenv.mkDerivation rec {
-> [...]
-> -    # Install config.h, which is not currently handled by `make install-headers`
-> -    cp gen/config.h "$out/include/gap"
-> -
-> -    mkdir -p "$out/bin" "$out/share/gap/"
-> -
-> -    echo "Copying files to target directory"
-> -    cp -ar . "$out/share/gap/build-dir"
-> +    # make install creates an empty pkg dir. make check requires a tst dir.
+After a quick review by @Kloenk I made the following changes:
 
-Note that instead of a wrapper script you could also add `-DSYS_DEFAULT_PATHS="prefix"` to `CFLAGS` (Fedora does it this way).
+- Package
+  - Static frontend files are digested and compressed (cf. <https://hexdocs.pm/phoenix/Mix.Tasks.Phx.Digest.html>)
+- Module
+  - The `RELEASE_COOKIE` variable is set to the cookie itself instead of its path.
+  - The HTTP listener can be bound to a Unix socket.
 
-(See also https://github.com/gap-system/gap/issues/5096 for a plan to do this "automatically " in the future
+@Kloenk, do you think that adjusting the socket permissions in `ExecStartPost` (see `socketScript`) is reasonable or would you rather patch Akkoma to set them?
