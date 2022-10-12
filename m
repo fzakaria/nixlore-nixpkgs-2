@@ -1,177 +1,74 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wxGTK30: refactor
-Date: Wed, 12 Oct 2022 14:36:15 +0000
-Message-ID: <195670.patch.75b49c1fcada@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.wxPython_4_0: fix build on aarch64-darwin
+Date: Wed, 12 Oct 2022 14:36:16 +0000
+Message-ID: <195670.patch.5fb1244dcf7c@nixpkgs.nixlore.dev>
 In-Reply-To: <195670@nixpkgs.nixlore.dev>
 References: <195670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195670/commits/75b49c1fcadab17c2bcbae03c81b775b389586a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195670/commits/5fb1244dcf7cbbac02fbf6b0bd8b2365f53622ed
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/wxwidgets/wxGTK30.nix           | 67 +++++++++++--------
- pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 41 insertions(+), 28 deletions(-)
+ pkgs/development/python-modules/wxPython/4.0.nix | 9 +++++----
+ pkgs/top-level/python-packages.nix               | 3 +--
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/wxwidgets/wxGTK30.nix b/pkgs/development/libraries/wxwidgets/wxGTK30.nix
-index 82005a12dd2f..89b7ae1f94c4 100644
---- a/pkgs/development/libraries/wxwidgets/wxGTK30.nix
-+++ b/pkgs/development/libraries/wxwidgets/wxGTK30.nix
-@@ -1,7 +1,9 @@
- { lib
- , stdenv
-+, expat
- , fetchFromGitHub
- , gst_all_1
-+, withGtk2 ? true
- , gtk2
- , gtk3
- , libGL
-@@ -9,21 +11,27 @@
- , libSM
- , libXinerama
- , libXxf86vm
-+, libpng
-+, libtiff
-+, libjpeg_turbo
-+, zlib
- , pkg-config
- , xorgproto
--, withMesa ? lib.elem stdenv.hostPlatform.system lib.platforms.mesaPlatforms
- , compat26 ? false
- , compat28 ? true
- , unicode ? true
--, withGtk2 ? true
--, withWebKit ? false, webkitgtk
-+, withMesa ? lib.elem stdenv.hostPlatform.system lib.platforms.mesaPlatforms
-+, withWebKit ? false
-+, webkitgtk
-+, setfile
- , AGL
--, AVFoundation
+diff --git a/pkgs/development/python-modules/wxPython/4.0.nix b/pkgs/development/python-modules/wxPython/4.0.nix
+index 9b4dcd5e6b48..a910358f4382 100644
+--- a/pkgs/development/python-modules/wxPython/4.0.nix
++++ b/pkgs/development/python-modules/wxPython/4.0.nix
+@@ -12,7 +12,6 @@
+ , ncurses
+ , libintl
+ , wxGTK
+-, wxmac
+ , IOKit
  , Carbon
  , Cocoa
- , Kernel
- , QTKit
--, setfile
-+, AVFoundation
-+, AVKit
-+, WebKit
- }:
+@@ -35,8 +34,7 @@ buildPythonPackage rec {
  
- assert withGtk2 -> (!withWebKit);
-@@ -42,13 +50,16 @@ stdenv.mkDerivation rec {
-     hash = "sha256-p69nNCg552j+nldGY0oL65uFRVu4xXCkoE10F5MwY9A=";
-   };
+   doCheck = false;
  
--  nativeBuildInputs = [
--    pkg-config
--  ];
-+  nativeBuildInputs = [ pkg-config ];
+-  nativeBuildInputs = [ pkg-config which doxygen setuptools ]
+-  ++ (if stdenv.isDarwin then [ wxmac ] else [ wxGTK ]);
++  nativeBuildInputs = [ pkg-config which doxygen setuptools wxGTK ];
  
-   buildInputs = [
--    gst_all_1.gstreamer
-     gst_all_1.gst-plugins-base
-+    gst_all_1.gstreamer
-+    libpng
-+    libtiff
-+    libjpeg_turbo
-+    zlib
-+  ] ++ lib.optionals stdenv.isLinux [
-     gtk
-     libSM
-     libXinerama
-@@ -56,14 +67,17 @@ stdenv.mkDerivation rec {
-     xorgproto
-   ]
-   ++ lib.optional withMesa libGLU
--  ++ lib.optional withWebKit webkitgtk
-+  ++ lib.optional (withWebKit && stdenv.isLinux) webkitgtk
-+  ++ lib.optional (withWebKit && stdenv.isDarwin) WebKit
-   ++ lib.optionals stdenv.isDarwin [
--    AVFoundation
-+    expat
-+    setfile
-     Carbon
-     Cocoa
-     Kernel
-     QTKit
--    setfile
-+    AVFoundation
-+    AVKit
-   ];
- 
-   propagatedBuildInputs = lib.optional stdenv.isDarwin AGL;
-@@ -78,20 +92,20 @@ stdenv.mkDerivation rec {
-     "--enable-mediactrl"
-     (if compat26 then "--enable-compat26" else "--disable-compat26")
-     (if compat28 then "--enable-compat28" else "--disable-compat28")
--  ]
--  ++ lib.optional unicode "--enable-unicode"
-+  ] ++ lib.optional unicode "--enable-unicode"
-   ++ lib.optional withMesa "--with-opengl"
--  ++ lib.optionals stdenv.isDarwin [ # allow building on 64-bit
-+  ++ lib.optionals stdenv.isDarwin [
-+    # allow building on 64-bit
-     "--enable-universal-binaries"
--    "--with-cocoa"
-     "--with-macosx-version-min=10.7"
--  ]
--  ++ lib.optionals withWebKit [
-+    "--with-osx_cocoa"
-+    "--with-libiconv"
-+  ] ++ lib.optionals withWebKit [
-     "--enable-webview"
--    "--enable-webview-webkit"
-+    "--enable-webviewwebkit"
-   ];
- 
--  SEARCH_LIB = "${libGLU.out}/lib ${libGL.out}/lib ";
-+  SEARCH_LIB = "${libGLU.out}/lib ${libGL.out}/lib";
- 
-   preConfigure = ''
-     substituteInPlace configure --replace \
-@@ -101,11 +115,10 @@ stdenv.mkDerivation rec {
-     substituteInPlace configure --replace \
-       /usr /no-such-path
-   '' + lib.optionalString stdenv.isDarwin ''
--    substituteInPlace configure --replace \
--      'ac_cv_prog_SETFILE="/Developer/Tools/SetFile"' \
--      'ac_cv_prog_SETFILE="${setfile}/bin/SetFile"'
--    substituteInPlace configure --replace \
--      "-framework System" "-lSystem"
-+    substituteInPlace configure \
-+      --replace 'ac_cv_prog_SETFILE="/Developer/Tools/SetFile"' 'ac_cv_prog_SETFILE="${setfile}/bin/SetFile"'
-+    substituteInPlace configure \
-+      --replace "-framework System" "-lSystem"
+   buildInputs = [ ncurses libintl ]
+   ++ (if stdenv.isDarwin
+@@ -59,6 +57,9 @@ buildPythonPackage rec {
+         ("pangocairo", "${pango.out}/lib/libpangocairo-1.0.so"),
+         ("appsvc",     None)
+       ]}'
++  '' + lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) ''
++    # Remove the OSX-Only wx.webkit module
++    sed -i "s/makeETGRule(.*'WXWEBKIT')/pass/" wscript
    '';
  
-   postInstall = ''
-@@ -130,8 +143,8 @@ stdenv.mkDerivation rec {
-       database support, HTML viewing and printing, and much more.
-     '';
-     license = licenses.wxWindows;
--    maintainers = with maintainers; [ ];
--    platforms = platforms.linux ++ platforms.darwin;
-+    maintainers = with maintainers; [ wegank ];
-+    platforms = platforms.unix;
-   };
+   buildPhase = ''
+@@ -69,7 +70,7 @@ buildPythonPackage rec {
+     ${python.interpreter} setup.py install --skip-build --prefix=$out
+   '';
  
-   passthru = {
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6e7546d684a7..0c61e8347741 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22540,7 +22540,7 @@ with pkgs;
-   wxGTK30 = callPackage ../development/libraries/wxwidgets/wxGTK30.nix {
-     withGtk2 = true;
-     inherit (darwin.stubs) setfile;
--    inherit (darwin.apple_sdk.frameworks) AGL AVFoundation Carbon Cocoa Kernel QTKit;
-+    inherit (darwin.apple_sdk.frameworks) AGL Carbon Cocoa Kernel QTKit AVFoundation AVKit WebKit;
+-  passthru = { wxWidgets = if stdenv.isDarwin then wxmac else wxGTK; };
++  passthru = { wxWidgets = wxGTK; };
+ 
+ 
+   meta = {
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 077d3fda6796..3bfe6e7cb5f0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11999,8 +11999,7 @@ in {
+ 
+   wxPython_4_0 = callPackage ../development/python-modules/wxPython/4.0.nix {
+     inherit (pkgs.darwin.apple_sdk.frameworks) AudioToolbox Carbon Cocoa CoreFoundation IOKit OpenGL;
+-    wxGTK = pkgs.wxGTK30.override {
+-      withGtk2 = false;
++    wxGTK = pkgs.wxGTK30-gtk3.override {
+       withWebKit = true;
+     };
    };
-   wxGTK30-gtk2 = wxGTK30.override { withGtk2 = true; };
-   wxGTK30-gtk3 = wxGTK30.override { withGtk2 = false; };
