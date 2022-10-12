@@ -1,74 +1,43 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.wxPython_4_0: fix build on aarch64-darwin
-Date: Wed, 12 Oct 2022 14:36:16 +0000
-Message-ID: <195670.patch.5fb1244dcf7c@nixpkgs.nixlore.dev>
-In-Reply-To: <195670@nixpkgs.nixlore.dev>
-References: <195670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: nix.readOnlyStore -> boot.readOnlyNixStore
+Date: Wed, 12 Oct 2022 14:38:27 +0000
+Message-ID: <195671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195670/commits/5fb1244dcf7cbbac02fbf6b0bd8b2365f53622ed
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195671
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wxPython/4.0.nix | 9 +++++----
- pkgs/top-level/python-packages.nix               | 3 +--
- 2 files changed, 6 insertions(+), 6 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/wxPython/4.0.nix b/pkgs/development/python-modules/wxPython/4.0.nix
-index 9b4dcd5e6b48..a910358f4382 100644
---- a/pkgs/development/python-modules/wxPython/4.0.nix
-+++ b/pkgs/development/python-modules/wxPython/4.0.nix
-@@ -12,7 +12,6 @@
- , ncurses
- , libintl
- , wxGTK
--, wxmac
- , IOKit
- , Carbon
- , Cocoa
-@@ -35,8 +34,7 @@ buildPythonPackage rec {
- 
-   doCheck = false;
- 
--  nativeBuildInputs = [ pkg-config which doxygen setuptools ]
--  ++ (if stdenv.isDarwin then [ wxmac ] else [ wxGTK ]);
-+  nativeBuildInputs = [ pkg-config which doxygen setuptools wxGTK ];
- 
-   buildInputs = [ ncurses libintl ]
-   ++ (if stdenv.isDarwin
-@@ -59,6 +57,9 @@ buildPythonPackage rec {
-         ("pangocairo", "${pango.out}/lib/libpangocairo-1.0.so"),
-         ("appsvc",     None)
-       ]}'
-+  '' + lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) ''
-+    # Remove the OSX-Only wx.webkit module
-+    sed -i "s/makeETGRule(.*'WXWEBKIT')/pass/" wscript
-   '';
- 
-   buildPhase = ''
-@@ -69,7 +70,7 @@ buildPythonPackage rec {
-     ${python.interpreter} setup.py install --skip-build --prefix=$out
-   '';
- 
--  passthru = { wxWidgets = if stdenv.isDarwin then wxmac else wxGTK; };
-+  passthru = { wxWidgets = wxGTK; };
- 
- 
-   meta = {
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 077d3fda6796..3bfe6e7cb5f0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11999,8 +11999,7 @@ in {
- 
-   wxPython_4_0 = callPackage ../development/python-modules/wxPython/4.0.nix {
-     inherit (pkgs.darwin.apple_sdk.frameworks) AudioToolbox Carbon Cocoa CoreFoundation IOKit OpenGL;
--    wxGTK = pkgs.wxGTK30.override {
--      withGtk2 = false;
-+    wxGTK = pkgs.wxGTK30-gtk3.override {
-       withWebKit = true;
-     };
-   };
+The placement of this option under `nix` was misleading, as it is not configuration of the Nix daemon, but rather configuration of the NixOS boot process and how it mounts the Nix store. As such, make it an option of `boot` to clarify what it actually affects, and imply that it will only take effect on a reboot.
+
+Since it no longer has the context of nix, adjust the name to include it.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195671
+base-commit: c49f0b22e178f2ad18b4e16e16fb623b341f8179
