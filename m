@@ -1,19 +1,17 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: nix.readOnlyStore -> boot.readOnlyNixStore
-Date: Wed, 12 Oct 2022 16:15:52 +0000
-Message-ID: <195671.r1139385783@nixpkgs.nixlore.dev>
-In-Reply-To: <195671@nixpkgs.nixlore.dev>
-References: <195671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liferea: 1.13.9 -> 1.14-RC1
+Date: Wed, 12 Oct 2022 16:18:12 +0000
+Message-ID: <195674.r1139389107@nixpkgs.nixlore.dev>
+In-Reply-To: <195674@nixpkgs.nixlore.dev>
+References: <195674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195671#pullrequestreview-1139385783
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195674#pullrequestreview-1139389107
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
-
-Reviewed-by: ck3d <ck3d@users.noreply.github.com>
+Reviewed-by: romildo <romildo@users.noreply.github.com>
