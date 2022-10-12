@@ -1,19 +1,17 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "vyorkin" <vyorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] offpunk: 1.5 -> 1.6
-Date: Wed, 12 Oct 2022 18:27:46 +0000
-Message-ID: <195700.c1276571277@nixpkgs.nixlore.dev>
-In-Reply-To: <195700@nixpkgs.nixlore.dev>
-References: <195700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tdlib, tdlib-purple: fix build on aarch64-darwin
+Date: Wed, 12 Oct 2022 18:34:53 +0000
+Message-ID: <195689.r1139554103@nixpkgs.nixlore.dev>
+In-Reply-To: <195689@nixpkgs.nixlore.dev>
+References: <195689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195700#issuecomment-1276571277
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195689#pullrequestreview-1139554103
+X-GitHub-Login: vyorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 195700` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- offpunk
+Reviewed-by: vyorkin <vyorkin@users.noreply.github.com>
