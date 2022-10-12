@@ -1,25 +1,41 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: btrbk: settings option (in NixOS module) mishandles non-volume sections
-Date: Wed, 12 Oct 2022 12:51:13 +0000
-Message-ID: <195660.c1276124560@nixpkgs.nixlore.dev>
-In-Reply-To: <195660@nixpkgs.nixlore.dev>
-References: <195660@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_selfoss:_2.18_=E2=86=92_2.19?=
+Date: Wed, 12 Oct 2022 12:52:06 +0000
+Message-ID: <195662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195660#issuecomment-1276124560
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195662
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [servcies.btrbk.instances.<name>.settings](https://nixos.org/manual/nixos/unstable/options.html#opt-services.btrbk.instances._name_.settings) is a nested attribute set, implying that the configuration should be order independent and hierarchical (like JSON).
+###### Description of changes
 
-`instances.<name>.settings` are always generated under a `volume <name>` section. So any settings inside will actually belong to that volume, according to btrbk's "applying to last volume" behavior.
-This makes the setting generation is truely order independent, and prevent the footgun of btrbk's handling of configurations.
-The current impl should prevent but not cause the cross-interaction.
+https://github.com/fossar/selfoss/releases/tag/2.19
 
-Is there any *practical bug* you have met with the current config generation?
+###### Things done
 
-> like extraConfigs elsewhere would be most appropriate.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-No. In module system, options are merged by some implicit order when there is no explicit `mkBefore` or `mkAfter`. This makes `extraConfig` approach have a surprising interaction with other definitions of the same option, contradicting your intention.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195662
+base-commit: 9ff71f97c885dd46c25dd5927ea24f3bcfd9e9bb
