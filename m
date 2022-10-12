@@ -1,15 +1,19 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "jceb" <jceb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] dotnet: improve rid handling
-Date: Wed, 12 Oct 2022 05:29:41 +0000
-Message-ID: <194276.c1275609401@nixpkgs.nixlore.dev>
-In-Reply-To: <194276@nixpkgs.nixlore.dev>
-References: <194276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datree: 1.6.33 -> 1.6.37
+Date: Wed, 12 Oct 2022 08:51:21 +0000
+Message-ID: <194183.r1138700851@nixpkgs.nixlore.dev>
+In-Reply-To: <194183@nixpkgs.nixlore.dev>
+References: <194183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194276#issuecomment-1275609401
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194183#pullrequestreview-1138700851
+X-GitHub-Login: jceb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, you should name the PR and commit messages better, to indicate a tree wide change
+Approved.
+
+I built and tested the changes. All works well.
+
+Reviewed-by: jceb <jceb@users.noreply.github.com>
