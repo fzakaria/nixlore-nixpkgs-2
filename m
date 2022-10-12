@@ -1,50 +1,37 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] splice.nix: start to remove xorg special casing
-Date: Wed, 12 Oct 2022 20:55:39 +0000
-Message-ID: <195721.patch.5e8f934c974c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] example fix
+Date: Wed, 12 Oct 2022 20:55:40 +0000
+Message-ID: <195721.patch.6f3574f6f734@nixpkgs.nixlore.dev>
 In-Reply-To: <195721@nixpkgs.nixlore.dev>
 References: <195721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195721/commits/5e8f934c974cd6311a492aacad96505030122d4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195721/commits/6f3574f6f73468ba15527d011561ab8a22d5267f
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the special casing of xorg is confusing
 ---
- pkgs/top-level/splice.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/tk/generic.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
-index 459baaca2e63..f79909e91b63 100644
---- a/pkgs/top-level/splice.nix
-+++ b/pkgs/top-level/splice.nix
-@@ -113,23 +113,19 @@ let
-     inherit (pkgs.stdenv) buildPlatform targetPlatform hostPlatform;
-   };
+diff --git a/pkgs/development/libraries/tk/generic.nix b/pkgs/development/libraries/tk/generic.nix
+index fd4f3dea3750..d710f76d5cd7 100644
+--- a/pkgs/development/libraries/tk/generic.nix
++++ b/pkgs/development/libraries/tk/generic.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, src, pkg-config, tcl, libXft, patches ? []
++{ stdenv, lib, src, pkg-config, tcl, xorg, patches ? []
+ , enableAqua ? stdenv.isDarwin, darwin
+ , ... }:
  
--  splicedPackagesWithXorg = splicedPackages // builtins.removeAttrs splicedPackages.xorg [
--    "callPackage" "newScope" "overrideScope" "packages"
--  ];
--
- in
+@@ -40,7 +40,7 @@ tcl.mkTclDerivation {
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = lib.optional enableAqua (with darwin.apple_sdk.frameworks; [ Cocoa ]);
  
- {
-   inherit splicePackages;
+-  propagatedBuildInputs = [ libXft ];
++  propagatedBuildInputs = [ xorg.libXft ];
  
-   # We use `callPackage' to be able to omit function arguments that can be
--  # obtained `pkgs` or `buildPackages` and their `xorg` package sets. Use
-+  # obtained `pkgs` or `buildPackages`. Use
-   # `newScope' for sets of packages in `pkgs' (see e.g. `gnome' below).
-   callPackage = pkgs.newScope {};
+   enableParallelBuilding = true;
  
--  callPackages = lib.callPackagesWith splicedPackagesWithXorg;
-+  callPackages = lib.callPackagesWith splicedPackages;
- 
--  newScope = extra: lib.callPackageWith (splicedPackagesWithXorg // extra);
-+  newScope = extra: lib.callPackageWith (splicedPackages // extra);
- 
-   # Haskell package sets need this because they reimplement their own
-   # `newScope`.
