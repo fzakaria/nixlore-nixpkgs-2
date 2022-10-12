@@ -1,37 +1,29 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/grafana: ensure that declarative prometheus data-sources don't use direct access
-Date: Wed, 12 Oct 2022 18:48:13 +0000
-Message-ID: <195703.patch.0df6c52026a2@nixpkgs.nixlore.dev>
-In-Reply-To: <195703@nixpkgs.nixlore.dev>
-References: <195703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ddrescueview: 0.4alpha4 -> 0.4.5
+Date: Wed, 12 Oct 2022 18:48:37 +0000
+Message-ID: <195580.rc993793878@nixpkgs.nixlore.dev>
+In-Reply-To: <195580.patch.1355d822b4be@nixpkgs.nixlore.dev>
+References: <195580@nixpkgs.nixlore.dev> <195580.patch.1355d822b4be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195703/commits/0df6c52026a2adc58e1adff0baedbfc35c818f2b
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195580#discussion_r993793878
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Support for that was permanently dropped in Grafana 9.2.0, see also
-https://github.com/grafana/grafana/commit/f30795b0884dd3485423a12d7d7d0860453967a7
----
- nixos/modules/services/monitoring/grafana.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/tools/system/ddrescueview/default.nix b/pkgs/tools/system/ddrescueview/default.nix
+> @@ -1,18 +1,16 @@
+> [...]
+>  
+>    src = fetchurl {
+> -    name = "ddrescueview-${versionBase}${versionSuffix}.tar.xz";
+> -    url = "mirror://sourceforge/ddrescueview/ddrescueview-source-${versionBase}~${versionSuffix}.tar.xz";
+> -    sha256 = "0v159nlc0lrqznbbwi7zda619is5h2rjk55gz6cl807j0kd19ycc";
+> +    name = "ddrescueview-${version}.tar.xz";
+> +    url =
+> +      "mirror://sourceforge/ddrescueview/ddrescueview-source-${version}.tar.xz";
 
-diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
-index fd3418b8f6bd..15ca11a2e164 100644
---- a/nixos/modules/services/monitoring/grafana.nix
-+++ b/nixos/modules/services/monitoring/grafana.nix
-@@ -720,6 +720,12 @@ in {
-         assertion = cfg.smtp.password != opt.smtp.password.default -> cfg.smtp.passwordFile == null;
-         message = "Cannot set both password and passwordFile";
-       }
-+      {
-+        assertion = all
-+          ({ type, access, ... }: type == "prometheus" -> access != "direct")
-+          cfg.provision.datasources;
-+        message = "For datasources of type `prometheus`, the `direct` access mode is not supported anymore (since Grafana 9.2.0)";
-+      }
-     ];
- 
-     systemd.services.grafana = {
+```suggestion
+    url = "mirror://sourceforge/ddrescueview/ddrescueview-source-${version}.tar.xz";
+```
