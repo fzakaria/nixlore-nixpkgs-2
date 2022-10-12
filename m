@@ -1,17 +1,22 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] patchRcPath hooks: init and apply to package `root`
-Date: Wed, 12 Oct 2022 07:32:40 +0000
-Message-ID: <195359.r1138554320@nixpkgs.nixlore.dev>
-In-Reply-To: <195359@nixpkgs.nixlore.dev>
-References: <195359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bemenu: 0.6.12 -> 0.6.13
+Date: Wed, 12 Oct 2022 07:34:20 +0000
+Message-ID: <195548.c1275719790@nixpkgs.nixlore.dev>
+In-Reply-To: <195548@nixpkgs.nixlore.dev>
+References: <195548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195359#pullrequestreview-1138554320
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195548#issuecomment-1275719790
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reviewed documentation, superficially.
+Result of `nixpkgs-review pr 195548` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@infinisil is this even worthwhile to pursue given that the duct-tape-and-bubble-gum nature of hooks makes them prone to replacement by the Nixpkgs architecture team at some point?
+  4 packages built:
+
+- bemenu
+- mepo
+- pinentry-bemenu
+- tessen
