@@ -1,27 +1,31 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minetest: fix build on darwin
-Date: Wed, 12 Oct 2022 06:40:14 +0000
-Message-ID: <195486.rc993052550@nixpkgs.nixlore.dev>
-In-Reply-To: <195486.patch.1ae824346234@nixpkgs.nixlore.dev>
-References: <195486@nixpkgs.nixlore.dev> <195486.patch.1ae824346234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] patchRcPath hooks: init and apply to package `root`
+Date: Wed, 12 Oct 2022 07:13:21 +0000
+Message-ID: <195359.rc993077415@nixpkgs.nixlore.dev>
+In-Reply-To: <195359.r1138554320@nixpkgs.nixlore.dev>
+References: <195359@nixpkgs.nixlore.dev> <195359.r1138554320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195486#discussion_r993052550
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195359#discussion_r993077415
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/minetest/default.nix b/pkgs/games/minetest/default.nix
-> @@ -105,9 +105,11 @@ let
-> [...]
->      postPatch = ''
->        substituteInPlace src/filesys.cpp --replace "/bin/rm" "${coreutils}/bin/rm"
-> +    '' + lib.optionalString stdenv.isDarwin ''
-> +      sed -i '/pagezero_size/d;/fixup_bundle/d' src/CMakeLists.txt
->      '';
->  
-> -    postInstall = ''
-> +    postInstall = lib.optionalString stdenv.isLinux ''
+> diff --git a/doc/hooks/patch-activation-hooks.section.md b/doc/hooks/patch-activation-hooks.section.md
+> @@ -0,0 +1,51 @@
+> +
+> +# `patchActivationBash`, `patchActivationCsh`, `patchActivationFish`, `patchActivationPosix` {#sec-patchActivationHooks}
+> +
+> +These hooks provide utilities to patch
+> +shell scripts meant to be sourced (e.g. the "activate" scripts).
 
-Shouldn't this be `!stdenv.isDarwin`? It's effectively the same, but the postInstall is not there because of linux, but because there isn't a darwin bundle
+Sourced where, by whom? I think this needs a more precise description of context. Please check if this is called "activate" scripts everywhere, use the canonical name, and link to the respective section in the docs. Isn't this primarily about build hooks?
+
+```suggestion
+# `patchActivation` hooks {#sec-patchActivationHooks}
+
+These hooks provide utilities to patch shell scripts meant to be sourced (e.g. the "activate" scripts):
+```
+
+This should be followed by the list of hooks.
