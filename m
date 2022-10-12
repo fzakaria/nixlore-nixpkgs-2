@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: create a libretro maintainers team?
-Date: Wed, 05 Oct 2022 19:05:39 +0000
-Message-ID: <146402.closed.1664996739@nixpkgs.nixlore.dev>
-In-Reply-To: <146402@nixpkgs.nixlore.dev>
-References: <146402@nixpkgs.nixlore.dev>
+Subject: Re: `cargo-watch` build failure on aarch64-darwin
+Date: Wed, 12 Oct 2022 00:19:44 +0000
+Message-ID: <146349.c1275427236@nixpkgs.nixlore.dev>
+In-Reply-To: <146349@nixpkgs.nixlore.dev>
+References: <146349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146402
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146349#issuecomment-1275427236
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Fix for this is now in `master`, so I'm going to close this issue. It should be on `nixpkgs-unstable` soon if not already.
