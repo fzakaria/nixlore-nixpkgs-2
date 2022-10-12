@@ -1,23 +1,29 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mc: help with discoverability
-Date: Wed, 12 Oct 2022 10:42:30 +0000
-Message-ID: <189474.rc993294473@nixpkgs.nixlore.dev>
-In-Reply-To: <189474.rc962122037@nixpkgs.nixlore.dev>
-References: <189474@nixpkgs.nixlore.dev> <189474.rc962122037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildNpmPackage: init
+Date: Wed, 12 Oct 2022 17:29:20 +0000
+Message-ID: <189539.rc993730510@nixpkgs.nixlore.dev>
+In-Reply-To: <189539.rc990435692@nixpkgs.nixlore.dev>
+References: <189539@nixpkgs.nixlore.dev> <189539.rc990435692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189474#discussion_r993294473
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189539#discussion_r993730510
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/file-managers/mc/default.nix b/pkgs/applications/file-managers/mc/default.nix
-> @@ -100,7 +100,7 @@ stdenv.mkDerivation rec {
->   '';
->  
->    meta = with lib; {
-> -    description = "File Manager and User Shell for the GNU Project";
-> +    description = "File Manager and User Shell for the GNU Project - midnight-commander";
+> diff --git a/pkgs/build-support/node/build-npm-package/default.nix b/pkgs/build-support/node/build-npm-package/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    inherit src srcs sourceRoot patches;
+> +    name = "${name}-npm-deps";
+> +    hash = npmDepsHash;
+> +  };
+> +
+> +  inherit (npmHooks.override { inherit nodejs; }) npmConfigHook npmBuildHook npmInstallHook;
+> +in
+> +stdenv.mkDerivation (args // {
 
-Could you include this @06kellyjac ? It's ready to merge otherwise.
+Ahh I see, so in cases where the `buildNpmPackage` function isn't used, but only the `npmConfigHook`.
+
+How about this: Change `nmpConfigHook` to take the `npmInstallFlags` argument instead, then it can properly handle escaping itself.
