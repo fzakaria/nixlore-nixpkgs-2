@@ -1,15 +1,19 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wordpressPackages.plugins.worker: init at 4.9.14
-Date: Wed, 12 Oct 2022 16:59:51 +0000
-Message-ID: <195683.merged.1665593991@nixpkgs.nixlore.dev>
-In-Reply-To: <195683@nixpkgs.nixlore.dev>
-References: <195683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-22.05] parlatype: restore, 2.1 -> 3.1
+Date: Wed, 12 Oct 2022 17:03:59 +0000
+Message-ID: <195672.r1139449379@nixpkgs.nixlore.dev>
+In-Reply-To: <195672@nixpkgs.nixlore.dev>
+References: <195672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195683
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195672#pullrequestreview-1139449379
+X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96fa2023535f2768db28622b056140ee1e8d9d58.
+Approved.
+
+Trivial merge, builds, seems to work.
+
+Reviewed-by: alexshpilkin <alexshpilkin@users.noreply.github.com>
