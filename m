@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_oh-my-zsh:_2022-10-07_=E2=86=92_2022-10-12?=
-Date: Wed, 12 Oct 2022 13:49:10 +0000
-Message-ID: <195666.merged.1665582550@nixpkgs.nixlore.dev>
-In-Reply-To: <195666@nixpkgs.nixlore.dev>
-References: <195666@nixpkgs.nixlore.dev>
+Subject: Re: Nvidia-X11 build fails on 22.05 with kernel 6.0
+Date: Wed, 12 Oct 2022 14:09:27 +0000
+Message-ID: <195654.c1276245734@nixpkgs.nixlore.dev>
+In-Reply-To: <195654@nixpkgs.nixlore.dev>
+References: <195654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195666
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195654#issuecomment-1276245734
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9673ea736af82a37bd40243eb10c9557237ea5a6.
+updating the drivers is probably the best route
