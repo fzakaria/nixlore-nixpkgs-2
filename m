@@ -2,14 +2,16 @@ From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ghorg: 1.8.7 -> 1.8.8
 Date: Wed, 12 Oct 2022 00:04:56 +0000
-Message-ID: <195576.merged.1665533096@nixpkgs.nixlore.dev>
+Message-ID: <195576.r1138280191@nixpkgs.nixlore.dev>
 In-Reply-To: <195576@nixpkgs.nixlore.dev>
 References: <195576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195576#pullrequestreview-1138280191
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cbb1dc26dd659dc42522c2a598e7905b2f096211.
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
