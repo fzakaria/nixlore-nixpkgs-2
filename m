@@ -1,21 +1,19 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixosTests: avoid some broken ones, fix some others
-Date: Wed, 12 Oct 2022 08:59:49 +0000
-Message-ID: <195505.rc993193873@nixpkgs.nixlore.dev>
-In-Reply-To: <195505.rc993141707@nixpkgs.nixlore.dev>
-References: <195505@nixpkgs.nixlore.dev> <195505.rc993141707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncstorage-rs: 0.12.3 -> 0.12.4
+Date: Wed, 12 Oct 2022 09:04:45 +0000
+Message-ID: <195527.c1275834981@nixpkgs.nixlore.dev>
+In-Reply-To: <195527@nixpkgs.nixlore.dev>
+References: <195527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195505#discussion_r993193873
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195527#issuecomment-1275834981
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/vscodium.nix b/nixos/tests/vscodium.nix
-> @@ -1,5 +1,6 @@
->  let
->    tests = {
-> +    /*# times out after a couple hours
+Result of `nixpkgs-review pr 195527` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yeah, turns out it was OCR failing to recognize text properly. Makes me wonder if we can somehow plug into the API that screen readers use instead, would be a lot more reliable methinks
+  1 package built:
+
+- syncstorage-rs
