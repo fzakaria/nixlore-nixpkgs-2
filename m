@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdal: fix build on darwin
+Subject: Re: [PATCH 0/1] freefilesync: 11.25 -> 11.26
 Date: Wed, 12 Oct 2022 02:50:25 +0000
-Message-ID: <195216.c1275513069@nixpkgs.nixlore.dev>
-In-Reply-To: <195216@nixpkgs.nixlore.dev>
-References: <195216@nixpkgs.nixlore.dev>
+Message-ID: <195272.c1275513074@nixpkgs.nixlore.dev>
+In-Reply-To: <195272@nixpkgs.nixlore.dev>
+References: <195272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195216#issuecomment-1275513069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195272#issuecomment-1275513074
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
