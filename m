@@ -1,24 +1,19 @@
-From: "evanjs" <evanjs@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polychromatic: cleanup dependencies
-Date: Wed, 12 Oct 2022 15:09:18 +0000
-Message-ID: <194470.r1139277084@nixpkgs.nixlore.dev>
-In-Reply-To: <194470@nixpkgs.nixlore.dev>
-References: <194470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] payload_dumper: init at unstable-2022-04-11
+Date: Wed, 12 Oct 2022 18:18:11 +0000
+Message-ID: <194548.c1276561950@nixpkgs.nixlore.dev>
+In-Reply-To: <194548@nixpkgs.nixlore.dev>
+References: <194548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194470#pullrequestreview-1139277084
-X-GitHub-Login: evanjs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194548#issuecomment-1276561950
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 194548` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-❯ ./result/bin/polychromatic-cli --list-devices
-No devices connected.
-```
-Can't fully verify functionality atm, but it seems to build succesfully and runs the CLI without dying :+1:
-Thank you!
+  1 package built:
 
-Reviewed-by: evanjs <evanjs@users.noreply.github.com>
+- payload_dumper
