@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-nuke: 2.19.0 -> 2.20.0
-Date: Wed, 12 Oct 2022 07:45:10 +0000
-Message-ID: <195545.merged.1665560710@nixpkgs.nixlore.dev>
-In-Reply-To: <195545@nixpkgs.nixlore.dev>
-References: <195545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitsign: 0.3.1 -> 0.3.2
+Date: Wed, 12 Oct 2022 07:49:41 +0000
+Message-ID: <195551.c1275738699@nixpkgs.nixlore.dev>
+In-Reply-To: <195551@nixpkgs.nixlore.dev>
+References: <195551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195545
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195551#issuecomment-1275738699
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b50ceb9877d397b4b96d6ef91c1701413bdd6022.
+Yeah I hesitated between the two but you are right `wrapProgram` is less likely to break in the future. I'm going to update the PR.
