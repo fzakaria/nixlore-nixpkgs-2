@@ -1,16 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] guake: 3.6.3 -> 3.9.0
-Date: Wed, 12 Oct 2022 09:16:01 +0000
-Message-ID: <195210.c1275849793@nixpkgs.nixlore.dev>
-In-Reply-To: <195210@nixpkgs.nixlore.dev>
-References: <195210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pypolicyd-spf 2.0.2 -> spf-engine 2.9.3
+Date: Wed, 12 Oct 2022 09:17:06 +0000
+Message-ID: <195197.c1275851146@nixpkgs.nixlore.dev>
+In-Reply-To: <195197@nixpkgs.nixlore.dev>
+References: <195197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195210#issuecomment-1275849793
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195197#issuecomment-1275851146
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I understand it correctly, the schema will be loaded anyway after the failure, so I'd be happy to merge anyway.
-Could someone confirm the hotkey issue is just on my side and not a general problem to solve?
+Not sure what to do about that error. I've asked for backup and disabled the darwin pymilter build for now.
