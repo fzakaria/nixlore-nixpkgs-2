@@ -1,40 +1,80 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] certbot: 1.29.0 -> 1.31.0
-Date: Wed, 12 Oct 2022 09:09:12 +0000
-Message-ID: <195646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] certbot: nixpkgs-fmt
+Date: Wed, 12 Oct 2022 09:09:13 +0000
+Message-ID: <195646.patch.9017c2b775df@nixpkgs.nixlore.dev>
+In-Reply-To: <195646@nixpkgs.nixlore.dev>
+References: <195646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195646/commits/9017c2b775dfbd894d1a248511749b5ad06a2ac0
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes `(pkgs.certbot.withPlugins (p: [ p.certbot-dns-route53 ]))` and
-`certbot-full` build.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195646
-base-commit: 0d0c03fb0bb3b7407243bde95c482831ed9bfa9c
+ .../python-modules/certbot/default.nix        | 43 +++++++++++++------
+ 1 file changed, 31 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/certbot/default.nix b/pkgs/development/python-modules/certbot/default.nix
+index 8bef6cf2148e..498dcf23b11a 100644
+--- a/pkgs/development/python-modules/certbot/default.nix
++++ b/pkgs/development/python-modules/certbot/default.nix
+@@ -1,10 +1,27 @@
+ { lib
+ , buildPythonPackage
+-, python, runCommand
++, python
++, runCommand
+ , fetchFromGitHub
+-, configargparse, acme, configobj, cryptography, distro, josepy, parsedatetime, pyRFC3339, pyopenssl, pytz, requests, six, zope_component, zope_interface
+-, dialog, gnureadline
+-, pytest-xdist, pytestCheckHook, python-dateutil
++, configargparse
++, acme
++, configobj
++, cryptography
++, distro
++, josepy
++, parsedatetime
++, pyRFC3339
++, pyopenssl
++, pytz
++, requests
++, six
++, zope_component
++, zope_interface
++, dialog
++, gnureadline
++, pytest-xdist
++, pytestCheckHook
++, python-dateutil
+ }:
+ 
+ buildPythonPackage rec {
+@@ -59,15 +76,17 @@ buildPythonPackage rec {
+   # certbot.withPlugins has a similar calling convention as python*.withPackages
+   # it gets invoked with a lambda, and invokes that lambda with the python package set matching certbot's:
+   # certbot.withPlugins (cp: [ cp.certbot-dns-foo ])
+-  passthru.withPlugins = f: let
+-    pythonEnv = python.withPackages f;
++  passthru.withPlugins = f:
++    let
++      pythonEnv = python.withPackages f;
+ 
+-  in runCommand "certbot-with-plugins" {
+-  } ''
+-    mkdir -p $out/bin
+-    cd $out/bin
+-    ln -s ${pythonEnv}/bin/certbot
+-  '';
++    in
++    runCommand "certbot-with-plugins"
++      { } ''
++      mkdir -p $out/bin
++      cd $out/bin
++      ln -s ${pythonEnv}/bin/certbot
++    '';
+ 
+   meta = with lib; {
+     homepage = src.meta.homepage;
