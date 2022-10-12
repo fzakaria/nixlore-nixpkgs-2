@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Update vim.section.md
-Date: Tue, 11 Oct 2022 03:08:55 +0000
-Message-ID: <182043.c1274029431@nixpkgs.nixlore.dev>
-In-Reply-To: <182043@nixpkgs.nixlore.dev>
-References: <182043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bottles: 2022.5.28-trento-3 -> 2022.7.28-brescia-2
+Date: Wed, 12 Oct 2022 11:55:43 +0000
+Message-ID: <181819.c1276039126@nixpkgs.nixlore.dev>
+In-Reply-To: <181819@nixpkgs.nixlore.dev>
+References: <181819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182043#issuecomment-1274029431
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181819#issuecomment-1276039126
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebasing is where things often go wrong in nixpkgs. It is recommended to set the PR to draft status before rebasing, so codeowners aren't inadvertently requested for review.
-
-Please open a new PR with your changes and make sure to target the master branch.
+I am down to PR the changes, what else needs to be fixed?
