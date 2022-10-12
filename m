@@ -1,15 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitsign: 0.3.1 -> 0.3.2
-Date: Wed, 12 Oct 2022 07:49:41 +0000
-Message-ID: <195551.c1275738699@nixpkgs.nixlore.dev>
-In-Reply-To: <195551@nixpkgs.nixlore.dev>
-References: <195551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aliyun-cli: 3.0.127 -> 3.0.128
+Date: Wed, 12 Oct 2022 07:50:04 +0000
+Message-ID: <195544.c1275739134@nixpkgs.nixlore.dev>
+In-Reply-To: <195544@nixpkgs.nixlore.dev>
+References: <195544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195551#issuecomment-1275738699
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195544#issuecomment-1275739134
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I hesitated between the two but you are right `wrapProgram` is less likely to break in the future. I'm going to update the PR.
+Result of `nixpkgs-review pr 195544` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- aliyun-cli
