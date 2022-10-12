@@ -1,38 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cathaysia" <cathaysia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sickgear: 0.25.44 -> 0.25.46
-Date: Wed, 12 Oct 2022 03:51:34 +0000
-Message-ID: <195614.patch.218dfe8eae41@nixpkgs.nixlore.dev>
-In-Reply-To: <195614@nixpkgs.nixlore.dev>
-References: <195614@nixpkgs.nixlore.dev>
+Subject: qtcreator cannot start in rhel9 by nix
+Date: Wed, 12 Oct 2022 03:52:40 +0000
+Message-ID: <195615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195614/commits/218dfe8eae410c250967fc0fd8671d5f2b111583
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195615
+X-GitHub-Login: cathaysia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sickbeard/sickgear.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/servers/sickbeard/sickgear.nix b/pkgs/servers/sickbeard/sickgear.nix
-index 94f471dd53fe..2f22cf390386 100644
---- a/pkgs/servers/sickbeard/sickgear.nix
-+++ b/pkgs/servers/sickbeard/sickgear.nix
-@@ -4,13 +4,13 @@ let
-   pythonEnv = python3.withPackages(ps: with ps; [ cheetah3 lxml ]);
- in stdenv.mkDerivation rec {
-   pname = "sickgear";
--  version = "0.25.44";
-+  version = "0.25.46";
- 
-   src = fetchFromGitHub {
-     owner = "SickGear";
-     repo = "SickGear";
-     rev = "release_${version}";
--    sha256 = "sha256-j9sLIxUru2rjKaL4uV03yQfEdbXpKo1xGunrNZc/t7E=";
-+    sha256 = "sha256-oXWnrzi10DrVb8aAn27kDAJzhZ+VTFsmpLGt7AB55jU=";
-   };
- 
-   patches = [
+I install nix on rhel9, and run qtcreator by:
+
+> nix-shell -p qt5Full qtcreator --run qtcreator --pure
+
+then qtcreator core dumped:
+```
+qt.glx: qglx_findConfig: Failed to finding matching FBConfig for QSurfaceFormat(version 2.0, options QFlags<QSurfaceFormat::FormatOption>(), depthBufferSize -1, redBufferSize 1, greenBufferSize 1, blueBufferSize 1, alphaBufferSize -1, stencilBufferSize -1, samples -1, swapBehavior QSurfaceFormat::SingleBuffer, swapInterval 1, colorSpace QSurfaceFormat::DefaultColorSpace, profile  QSurfaceFormat::NoProfile)
+qt.glx: qglx_findConfig: Failed to finding matching FBConfig for QSurfaceFormat(version 2.0, options QFlags<QSurfaceFormat::FormatOption>(), depthBufferSize -1, redBufferSize 1, greenBufferSize 1, blueBufferSize 1, alphaBufferSize -1, stencilBufferSize -1, samples -1, swapBehavior QSurfaceFormat::SingleBuffer, swapInterval 1, colorSpace QSurfaceFormat::DefaultColorSpace, profile  QSurfaceFormat::NoProfile)
+Could not initialize GLX
+/tmp/nix-shell-25019-0/rc: line 3: 27562 Aborted                 (core dumped) qtcreator
+```
+I know I can make it work by set QT_XCB_GL_INTEGRATION=none, but in this way, QmlDesign and QmlProfiler plugin cannot work. Did there has a better way?
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.14.0-70.26.1.el9_0.x86_64, Red Hat Enterprise Linux, 9.0 (Plow), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(tea): `"nixpkgs-22.05"`
+ - nixpkgs: `/home/tea/.nix-defexpr/channels/nixpkgs`
+```
+notes:
+
+- Dell Inc. Dell G15 5511
+- 11th Gen Intel® Core™ i7-11800H @ 2.30GHz × 16
+- NVIDIA Corporation GA106M [GeForce RTX 3060 Mobile / Max-Q] / Mesa Intel® UHD Graphics (TGL GT1)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/195615
