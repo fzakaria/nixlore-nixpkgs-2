@@ -1,15 +1,27 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Jool402" <Jool402@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] zoom-us: 5.11.{9.10046,10.4400} -> 5.12.0.{11129,4682}
-Date: Wed, 12 Oct 2022 12:56:14 +0000
-Message-ID: <195648.merged.1665579374@nixpkgs.nixlore.dev>
-In-Reply-To: <195648@nixpkgs.nixlore.dev>
-References: <195648@nixpkgs.nixlore.dev>
+Subject: Komorebi Package Request
+Date: Wed, 12 Oct 2022 13:00:24 +0000
+Message-ID: <195664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195648
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195664
+X-GitHub-Login: Jool402
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 5575eda7ce8ccf595319e25bb90e031d3d1e93e4.
+**Project description**
+Animated wallpaper manager for Linux.
+
+**Purpose**
+I wanted to set live wallpapers, but I can't find a good program to set live wallpapers seamlessly.
+
+**Metadata**
+
+* homepage URL: https://github.com/cheesecakeufo/komorebi
+* source URL: https://github.com/cheesecakeufo/komorebi
+* license: gpl3
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/195664
