@@ -1,15 +1,16 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncstorage-rs: 0.12.3 -> 0.12.4
-Date: Wed, 12 Oct 2022 09:04:48 +0000
-Message-ID: <195527.merged.1665565488@nixpkgs.nixlore.dev>
-In-Reply-To: <195527@nixpkgs.nixlore.dev>
-References: <195527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] guake: 3.6.3 -> 3.9.0
+Date: Wed, 12 Oct 2022 09:16:01 +0000
+Message-ID: <195210.c1275849793@nixpkgs.nixlore.dev>
+In-Reply-To: <195210@nixpkgs.nixlore.dev>
+References: <195210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195527
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195210#issuecomment-1275849793
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56f970d3a5ff68a6fb8a22e541ed9430741cdf53.
+If I understand it correctly, the schema will be loaded anyway after the failure, so I'd be happy to merge anyway.
+Could someone confirm the hotkey issue is just on my side and not a general problem to solve?
