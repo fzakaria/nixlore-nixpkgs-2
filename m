@@ -1,53 +1,41 @@
-From: "Jacob Birkett" <jacob@birkett.dev>
+From: "tavi-vi" <tavi-vi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nushell: update to 0.69.1
-Date: Wed, 12 Oct 2022 09:50:39 +0000
-Message-ID: <195652.patch.73c9d660a919@nixpkgs.nixlore.dev>
-In-Reply-To: <195652@nixpkgs.nixlore.dev>
-References: <195652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emscriptenPackges.minisat: Add minisat to emscriptenPackages.
+Date: Wed, 12 Oct 2022 10:07:35 +0000
+Message-ID: <195653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195652/commits/73c9d660a9199bba79289b222e20b726557d6391
-X-GitHub-Login: spikespaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195653
+X-GitHub-Login: tavi-vi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/nushell/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
-index 676e1be3ec30..5c988c59f904 100644
---- a/pkgs/shells/nushell/default.nix
-+++ b/pkgs/shells/nushell/default.nix
-@@ -24,16 +24,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "nushell";
--  version = "0.68.1";
-+  version = "0.69.1";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-PE6UewAE7z0Ie5aFocDK3Qu0Y4ppuPtpD6tDnYfM11Y=";
-+    sha256 = "sha256-aEEuzl3HRWNk2zJq+Vh5ZLyT26Qk7oI3bQKUr4SlDr8=";
-   };
- 
--  cargoSha256 = "sha256-7guFkR/paL8jk5YwiRNMbWCyA6DqOaLGTmbWHAWDxRw=";
-+  cargoSha256 = "sha256-qaBiTZUe4RSYdXAEWPVv0ATWDN/+aOYiEpq+oztwNEc=";
- 
-   # enable pkg-config feature of zstd
-   cargoPatches = [ ./zstd-pkg-config.patch ];
-@@ -66,7 +66,9 @@ rustPlatform.buildRustPackage rec {
-   # TODO investigate why tests are broken on darwin
-   # failures show that tests try to write to paths
-   # outside of TMPDIR
--  doCheck = ! stdenv.isDarwin;
-+  # doCheck = ! stdenv.isDarwin;
-+  # TODO tests are not guaranteed while package is in beta
-+  doCheck = false;
- 
-   checkPhase = ''
-     runHook preCheck
+Created an emscripten package of the minisat library, not including the executable
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195653
+base-commit: bf43ec1b7866fccf7359117cdba5e1169a91fed4
