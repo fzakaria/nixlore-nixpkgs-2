@@ -1,15 +1,15 @@
-From: "sg2002" <sg2002@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_=F0=9F=A6=9D_NixOS_22.11_-_Feature_Freeze_&_Release_Blocker?= =?utf-8?q?s?=
-Date: Wed, 12 Oct 2022 19:31:01 +0000
-Message-ID: <194208.c1276644114@nixpkgs.nixlore.dev>
-In-Reply-To: <194208@nixpkgs.nixlore.dev>
-References: <194208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: *Flags convert to list from str
+Date: Wed, 12 Oct 2022 21:08:02 +0000
+Message-ID: <194256.merged.1665608882@nixpkgs.nixlore.dev>
+In-Reply-To: <194256@nixpkgs.nixlore.dev>
+References: <194256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194208#issuecomment-1276644114
-X-GitHub-Login: sg2002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194256
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can someone decide if #195710 can be considered a blocker?
+Merged into staging as e66d2fd89d40eb37979834c934413635d0841646.
