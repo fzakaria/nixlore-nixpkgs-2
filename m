@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jsoo1" <jsoo1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.skia-pathops: fix build on aarch64-darwin
-Date: Wed, 12 Oct 2022 18:53:28 +0000
-Message-ID: <194617.merged.1665600808@nixpkgs.nixlore.dev>
-In-Reply-To: <194617@nixpkgs.nixlore.dev>
-References: <194617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] arangodb: 3.4.8 -> 3.10.0
+Date: Wed, 12 Oct 2022 20:45:42 +0000
+Message-ID: <194670.rc993880860@nixpkgs.nixlore.dev>
+In-Reply-To: <194670.rc990655240@nixpkgs.nixlore.dev>
+References: <194670@nixpkgs.nixlore.dev> <194670.rc990655240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194617
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194670#discussion_r993880860
+X-GitHub-Login: jsoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 354f4db6c1f7ecbb33d45c8a9520da4c0822a762.
+> diff --git a/pkgs/servers/nosql/arangodb/default.nix b/pkgs/servers/nosql/arangodb/default.nix
+> @@ -1,68 +1,60 @@
+> [...]
+> +, python3
+> +, perl
+> +, snappy
+> +, lzo
+> +, which
+> +}:
+> +
+> +gcc10Stdenv.mkDerivation rec {
+
+You're right! Thank you! Added some commentary.
