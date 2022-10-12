@@ -1,23 +1,17 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/please: init module
-Date: Wed, 12 Oct 2022 18:30:35 +0000
-Message-ID: <192671.r1139549262@nixpkgs.nixlore.dev>
-In-Reply-To: <192671@nixpkgs.nixlore.dev>
-References: <192671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utillinux: drop alias, don't throw
+Date: Wed, 12 Oct 2022 18:36:17 +0000
+Message-ID: <192870.c1276579529@nixpkgs.nixlore.dev>
+In-Reply-To: <192870@nixpkgs.nixlore.dev>
+References: <192870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192671#pullrequestreview-1139549262
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192870#issuecomment-1276579529
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is not okay! With https://github.com/NixOS/nixpkgs/pull/192681 and this PR you're removing an attribute in a single release that didn't even give a warning beforehand!
 
-I don't know of a better way to specify these default settings for wheel and root, and only allow the wheel settings to be overridden, but I won't block on that.
-
-I think this looks good now. Thanks!
-
-EDIT: If there's no other comments, I'll merge this tomorrow around this time.
-
-Reviewed-by: cole-h <cole-h@users.noreply.github.com>
+This PR needs to be reverted, and tbh https://github.com/NixOS/nixpkgs/pull/192681 needs to be changed too. Deprecation first needs a warning before it can become an error.
