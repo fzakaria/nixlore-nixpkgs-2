@@ -1,17 +1,24 @@
-From: "mdarocha" <mdarocha@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] dotnet: improve rid handling
-Date: Wed, 12 Oct 2022 12:34:48 +0000
-Message-ID: <194276.r1139010361@nixpkgs.nixlore.dev>
-In-Reply-To: <194276@nixpkgs.nixlore.dev>
-References: <194276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polychromatic: cleanup dependencies
+Date: Wed, 12 Oct 2022 15:09:18 +0000
+Message-ID: <194470.r1139277084@nixpkgs.nixlore.dev>
+In-Reply-To: <194470@nixpkgs.nixlore.dev>
+References: <194470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194276#pullrequestreview-1139010361
-X-GitHub-Login: mdarocha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194470#pullrequestreview-1139277084
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
+```
+❯ ./result/bin/polychromatic-cli --list-devices
+No devices connected.
+```
+Can't fully verify functionality atm, but it seems to build succesfully and runs the CLI without dying :+1:
+Thank you!
+
+Reviewed-by: evanjs <evanjs@users.noreply.github.com>
