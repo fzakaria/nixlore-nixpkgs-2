@@ -1,45 +1,73 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "Vincent Demeester" <vincent@sbr.pm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ko: 0.11.2 -> 0.12.0
-Date: Wed, 12 Oct 2022 16:51:16 +0000
-Message-ID: <195688@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ko: 0.11.2 -> 0.12.0
+Date: Wed, 12 Oct 2022 16:51:17 +0000
+Message-ID: <195688.patch.94ac81e1fe36@nixpkgs.nixlore.dev>
+In-Reply-To: <195688@nixpkgs.nixlore.dev>
+References: <195688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195688/commits/94ac81e1fe366680562325fc29a4aa81f96032f9
 X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
 - updates the github repository (org moved from google to ko-build)
 - updates precheck to make sure tests passes
 
 Signed-off-by: Vincent Demeester <vincent@sbr.pm>
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195688
-base-commit: 349de7a4a9bc356e91302dbbeefd4a6dcc78abc7
+ pkgs/development/tools/ko/default.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/ko/default.nix b/pkgs/development/tools/ko/default.nix
+index f7add96fbad9..490ea3241049 100644
+--- a/pkgs/development/tools/ko/default.nix
++++ b/pkgs/development/tools/ko/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildGoModule rec {
+   pname = "ko";
+-  version = "0.11.2";
++  version = "0.12.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "google";
++    owner = "ko-build";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-BwK49dSt3D2BrYvluDOBYIH5qEt59HC1hssHl1D2Heg=";
++    sha256 = "sha256-hhPV40e5wB2/VcdigqgjffDW4X1ZDddXTZiCUBijtHQ=";
+   };
+   vendorSha256 = null;
+ 
+@@ -36,6 +36,10 @@ buildGoModule rec {
+     # resolves some complaints from ko
+     export GOROOT="$(go env GOROOT)"
+     git init
++
++    # ko tests will fail if any of those env are set, as ko tries
++    # to make sure it can build and target multiple GOOS/GOARCH
++    unset GOOS GOARCH GOARM
+   '';
+ 
+   postInstall = ''
+@@ -46,8 +50,8 @@ buildGoModule rec {
+   '';
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/google/ko";
+-    changelog = "https://github.com/google/ko/releases/tag/v${version}";
++    homepage = "https://github.com/ko-build/ko";
++    changelog = "https://github.com/ko-build/ko/releases/tag/v${version}";
+     description = "Build and deploy Go applications on Kubernetes";
+     longDescription = ''
+       ko is a simple, fast container image builder for Go applications.
+@@ -56,6 +60,6 @@ buildGoModule rec {
+       ko also includes support for simple YAML templating which makes it a powerful tool for Kubernetes applications.
+     '';
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ nickcao jk ];
++    maintainers = with maintainers; [ nickcao jk vdemeester ];
+   };
+ }
