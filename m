@@ -1,37 +1,58 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "niknetniko" <niknetniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gerrit: 3.5.1 -> 3.6.2
-Date: Wed, 12 Oct 2022 07:05:27 +0000
-Message-ID: <195630.patch.9ddd3c1b46fa@nixpkgs.nixlore.dev>
-In-Reply-To: <195630@nixpkgs.nixlore.dev>
-References: <195630@nixpkgs.nixlore.dev>
+Subject: Cannot build `chromiumDev`
+Date: Wed, 12 Oct 2022 07:06:04 +0000
+Message-ID: <195631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195630/commits/9ddd3c1b46faf1566adaee84149727b948b2f698
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195631
+X-GitHub-Login: niknetniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.gerritcodereview.com/3.6.html
----
- pkgs/applications/version-management/gerrit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. build `chromiumDev`
 
-diff --git a/pkgs/applications/version-management/gerrit/default.nix b/pkgs/applications/version-management/gerrit/default.nix
-index e1e1fe17547f..335a899b4da1 100644
---- a/pkgs/applications/version-management/gerrit/default.nix
-+++ b/pkgs/applications/version-management/gerrit/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gerrit";
--  version = "3.5.1";
-+  version = "3.6.2";
- 
-   src = fetchurl {
-     url = "https://gerrit-releases.storage.googleapis.com/gerrit-${version}.war";
--    sha256 = "3fb5de878b6470dc8ef65ce22f2709cb8baecb5f16d89497dfaa33a0f33f7920";
-+    sha256 = "sha256-/OckQD6r9WSMx9Vt44eFpzsacH6VMa6NJX6sj2HBQSs=";
-   };
- 
-   buildCommand = ''
+### Build log
+```console
+$ nix shell nixpkgs#chromiumDev
+error: builder for '/nix/store/qzgg6zbd54v14xqhvgm96zjrw0has4s1-chromium-unwrapped-108.0.5327.0.drv' failed with exit code 1;
+      last 10 log lines:
+      > Current dir: /build/chromium-108.0.5327.0/out/Release/
+      > Command: python3 /build/chromium-108.0.5327.0/tools/clang/scripts/update.py --print-revision --verify-version=16.0.0
+      > Returned 1 and printed out:
+      >
+      > The expected clang version is llvmorg-16-init-5189-gbfcd536a-1 but the actual version is
+      > Did you run "gclient sync"?
+      >
+      > See //build/config/BUILDCONFIG.gn:347:3: which caused the file to be included.
+      >   "//build/config/compiler:thinlto_optimize_default",
+      >   ^-------------------------------------------------
+      For full logs, run 'nix log /nix/store/qzgg6zbd54v14xqhvgm96zjrw0has4s1-chromium-unwrapped-108.0.5327.0.drv'.
+error: 1 dependencies of derivation '/nix/store/iv4szff695ksvg33zchs8s2vyn1fncbf-chromium-dev-108.0.5327.0.drv' failed to build
+```
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@primeos @thefloweringash
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.0.0, NixOS, 22.11 (Raccoon), 22.11.20221008.c592415`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(niko): `"android-nixpkgs"`
+ - channels(root): `"android, nix-ld, nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/195631
