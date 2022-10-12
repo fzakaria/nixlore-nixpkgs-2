@@ -1,29 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ddrescueview: 0.4alpha4 -> 0.4.5
-Date: Wed, 12 Oct 2022 18:48:37 +0000
-Message-ID: <195580.rc993793878@nixpkgs.nixlore.dev>
-In-Reply-To: <195580.patch.1355d822b4be@nixpkgs.nixlore.dev>
-References: <195580@nixpkgs.nixlore.dev> <195580.patch.1355d822b4be@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitleaks: 8.13.0 -> 8.14.1
+Date: Wed, 12 Oct 2022 18:49:07 +0000
+Message-ID: <195579.r1139569418@nixpkgs.nixlore.dev>
+In-Reply-To: <195579@nixpkgs.nixlore.dev>
+References: <195579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195580#discussion_r993793878
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195579#pullrequestreview-1139569418
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/ddrescueview/default.nix b/pkgs/tools/system/ddrescueview/default.nix
-> @@ -1,18 +1,16 @@
-> [...]
->  
->    src = fetchurl {
-> -    name = "ddrescueview-${versionBase}${versionSuffix}.tar.xz";
-> -    url = "mirror://sourceforge/ddrescueview/ddrescueview-source-${versionBase}~${versionSuffix}.tar.xz";
-> -    sha256 = "0v159nlc0lrqznbbwi7zda619is5h2rjk55gz6cl807j0kd19ycc";
-> +    name = "ddrescueview-${version}.tar.xz";
-> +    url =
-> +      "mirror://sourceforge/ddrescueview/ddrescueview-source-${version}.tar.xz";
+Approved.
 
-```suggestion
-    url = "mirror://sourceforge/ddrescueview/ddrescueview-source-${version}.tar.xz";
-```
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
