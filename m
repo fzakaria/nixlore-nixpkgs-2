@@ -1,47 +1,32 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ungoogled-chromium: 106.0.5249.103 -> 106.0.5249.119
-Date: Wed, 12 Oct 2022 19:38:19 +0000
-Message-ID: <195711.patch.2b2099cee21d@nixpkgs.nixlore.dev>
-In-Reply-To: <195711@nixpkgs.nixlore.dev>
-References: <195711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mesa: 22.1.7 -> 22.2.1
+Date: Wed, 12 Oct 2022 19:40:01 +0000
+Message-ID: <195687.rc993831721@nixpkgs.nixlore.dev>
+In-Reply-To: <195687.rc993696550@nixpkgs.nixlore.dev>
+References: <195687@nixpkgs.nixlore.dev> <195687.rc993696550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195711/commits/2b2099cee21dd97328c75f7a3b81e4233332203a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195687#discussion_r993831721
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 10e5fa68de2d259a371b450d9c362d518e9842f2)
----
- .../networking/browsers/chromium/upstream-info.json    | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -5,9 +5,10 @@
+>  , llvmPackages, libffi, libomxil-bellagio, libva-minimal
+>  , libelf, libvdpau
+>  , libglvnd, libunwind
+> -, vulkan-loader
+> +, vulkan-loader, glslang
+>  , galliumDrivers ? ["auto"]
+>  , vulkanDrivers ? ["auto"]
+> +, videoCodecs ? [ "h264dec" "h264enc" "h265dec" "h265enc" "vc1dec" ]
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index ed11ac6f1c01..954f5e52088a 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -45,9 +45,9 @@
-     }
-   },
-   "ungoogled-chromium": {
--    "version": "106.0.5249.103",
--    "sha256": "0k2f3hc6mdmwzw9zzwcv6pnpibdz47a3xxkhfcvdki5gbag6cpr2",
--    "sha256bin64": "0bg6d9fv3ha7iql17nj8h22klbs3ls2nlvabczhh067mh3fpzf5x",
-+    "version": "106.0.5249.119",
-+    "sha256": "14niglj8q6mfkmgbbjhaipmyhv6vryx93crswb1xa871a14in28g",
-+    "sha256bin64": "1kcf8l6ivqzx6qaiy7vx2l6mhfqn4lq93dkgcx1bdadikwcpq0dd",
-     "deps": {
-       "gn": {
-         "version": "2022-08-11",
-@@ -56,8 +56,8 @@
-         "sha256": "13zks2z65kg7fzzsysq4mswd4bhhy3h7ycdrpxfilcvixx2n2gac"
-       },
-       "ungoogled-patches": {
--        "rev": "106.0.5249.103-1",
--        "sha256": "00acfq9hsdjqqlxddr9lr45l4372mpqxj717qpf78z8iyrccjm23"
-+        "rev": "106.0.5249.119-1",
-+        "sha256": "0mgyakq0g3v24b1qn76zblhjf9zzbiv1fq95w7w42nv3fvxfrxr2"
-       }
-     }
-   }
+I would guess people would either want to disable or enable all encumbered codecs but I do not have a preference.
+
+More than that, I worry about this list getting desynchronized. Especially when I did not see any mention of this change in the release notes, and was only aware of it because someone on GNOME IRC posted a link about Fedora dealing with this.
+
+But I am not sure how to solve that other than asking upstream to add `do-not-care-about-stupid-american-laws' option to the [option](https://gitlab.freedesktop.org/mesa/mesa/-/blob/0c87909bcfeb2283d4326ef8a411598872802486/meson_options.txt#L541).
+
+Or adding a `passthru.tests` script checking that the value we are passing includes all the listed options similarly to what we do e.g. in [fwupd](https://github.com/NixOS/nixpkgs/blob/e6896c17ca6d7897683eff69290b4dc1eb58a8b5/pkgs/os-specific/linux/firmware/fwupd/default.nix#L363-L383).
