@@ -1,19 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] dotnet: improve rid handling
-Date: Wed, 12 Oct 2022 11:40:31 +0000
-Message-ID: <194276.c1276021586@nixpkgs.nixlore.dev>
-In-Reply-To: <194276@nixpkgs.nixlore.dev>
-References: <194276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs.meta.platforms: restrict to upstream-supported $TARGET_CPUs
+Date: Wed, 12 Oct 2022 11:43:00 +0000
+Message-ID: <194148.rc993348212@nixpkgs.nixlore.dev>
+In-Reply-To: <194148.rc987717125@nixpkgs.nixlore.dev>
+References: <194148@nixpkgs.nixlore.dev> <194148.rc987717125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194276#issuecomment-1276021586
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194148#discussion_r993348212
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mdarocha I removed the script for now.  I agree about it becoming out of date.  I'd love to find a way to do it based on package queries, but I haven't got to that yet.
+> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+> @@ -202,7 +202,21 @@ let
+> [...]
+> +        # It is important that `meta.availableOn` fails for platforms where zfs
+> +        # does not build, because this is the only way to produce a NixOS
+> +        # installer on those platforms (the `boot.zfs.enabled` property is
+> +        # `readOnly`).
+> +        #
+> +        platforms =
+> +          with lib.systems.inspect.patterns;
+> +          map (p: p // isLinux) [ isx86_32 isx86_64 isPower isAarch64 isSparc ];
 
-The intention wasn't to encourage changes to the lock files.  It was to test changes to fetch-deps, nuget-to-nix, etc.  Some recent changes would have likely broken the update scripts for these packages.
-
-I've updated the commit and PR messages.  I'm not particularly happy with the PR message, but I'm open to suggestions including splitting it up if that helps.
+Oh cool, I've never seen this before.
