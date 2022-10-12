@@ -1,15 +1,15 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/37] haskellPackages: update stackage and hackage
-Date: Wed, 12 Oct 2022 18:52:26 +0000
-Message-ID: <194600.c1276598313@nixpkgs.nixlore.dev>
-In-Reply-To: <194600@nixpkgs.nixlore.dev>
-References: <194600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.skia-pathops: fix build on aarch64-darwin
+Date: Wed, 12 Oct 2022 18:53:28 +0000
+Message-ID: <194617.merged.1665600808@nixpkgs.nixlore.dev>
+In-Reply-To: <194617@nixpkgs.nixlore.dev>
+References: <194617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194600#issuecomment-1276598313
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194617
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream bug report: [GHC 9.4.2 regresses being able to do math on aarch64](https://gitlab.haskell.org/ghc/ghc/-/issues/22282)
+Merged into master as 354f4db6c1f7ecbb33d45c8a9520da4c0822a762.
