@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] temporal-cli: 1.16.2 -> 1.16.3
-Date: Wed, 12 Oct 2022 11:45:28 +0000
-Message-ID: <194859.rc993350283@nixpkgs.nixlore.dev>
-In-Reply-To: <194859.patch.5f6c2f088e41@nixpkgs.nixlore.dev>
-References: <194859@nixpkgs.nixlore.dev> <194859.patch.5f6c2f088e41@nixpkgs.nixlore.dev>
+Date: Wed, 12 Oct 2022 11:55:32 +0000
+Message-ID: <194859.rc993360003@nixpkgs.nixlore.dev>
+In-Reply-To: <194859.rc993350283@nixpkgs.nixlore.dev>
+References: <194859@nixpkgs.nixlore.dev> <194859.rc993350283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194859#discussion_r993350283
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194859#discussion_r993360003
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    package = temporal-cli;
 > -  };
 
-Was this removed intentionally?
+Yes. Because of the `/homeless-shelter` writing error.
