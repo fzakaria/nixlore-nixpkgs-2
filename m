@@ -1,46 +1,61 @@
-From: "ento" <21108+ento@users.noreply.github.com>
+From: "M. Ian Graham" <704580+miangraham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/21] fix: supported platforms per version
-Date: Wed, 12 Oct 2022 01:08:54 +0000
-Message-ID: <195606.patch.b8ae9f94aa85@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/21] fix: downstreams
+Date: Wed, 12 Oct 2022 01:08:55 +0000
+Message-ID: <195606.patch.ce5ce4bfefca@nixpkgs.nixlore.dev>
 In-Reply-To: <195606@nixpkgs.nixlore.dev>
 References: <195606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195606/commits/b8ae9f94aa85b154963779cc5e75f1937525a8bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195606/commits/ce5ce4bfefca34ef220c242c21d4de1858bdf5da
 X-GitHub-Login: GeopJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/crystal/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/development/tools/ameba/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix          | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
-index db0ac01891d9..9423e9c7e4fc 100644
---- a/pkgs/development/compilers/crystal/default.nix
-+++ b/pkgs/development/compilers/crystal/default.nix
-@@ -67,7 +67,7 @@ let
-         patchShebangs $out/bin/crystal
-       '';
+diff --git a/pkgs/development/tools/ameba/default.nix b/pkgs/development/tools/ameba/default.nix
+index 4239f5c0056a..27068cbc4c49 100644
+--- a/pkgs/development/tools/ameba/default.nix
++++ b/pkgs/development/tools/ameba/default.nix
+@@ -2,13 +2,13 @@
  
--      meta.broken = (lib.versionOlder version "1.2.0" && isAarch64Darwin) || (lib.versionAtLeast version "1.3.0" && stdenv.system == "i686-linux") || (lib.versionAtLeast version "1.5.0" && stdenv.system == "aarch64-linux");
-+      meta.platforms = lib.attrNames sha256s;
-     };
+ crystal.buildCrystalPackage rec {
+   pname = "ameba";
+-  version = "1.0.1";
++  version = "1.3.1";
  
-   commonBuildInputs = extraBuildInputs: [
-@@ -243,13 +243,11 @@ let
-       };
+   src = fetchFromGitHub {
+     owner = "crystal-ameba";
+     repo = "ameba";
+     rev = "v${version}";
+-    hash = "sha256-dvhGk6IbSV3pxtoIV7+0+qf47hz2TooPhsSwFd2+xkw=";
++    hash = "sha256-SZ2sBQeZgtPOYioH9eK5MveFtWVGPvgKMrqsCfjoRGM=";
+   };
  
-       meta = with lib; {
--        broken = stdenv.isDarwin;
-+        inherit (binary.meta) platforms;
-         description = "A compiled language with Ruby like syntax and type inference";
-         homepage = "https://crystal-lang.org/";
-         license = licenses.asl20;
-         maintainers = with maintainers; [ david50407 manveru peterhoeg ];
--        platforms = let archNames = builtins.attrNames archs; in
--          if (lib.versionOlder version "1.2.0") then remove "aarch64-darwin" archNames else archNames;
-       };
-     })
-   );
+   format = "make";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 49d1abbf9d05..ed61424497ce 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13455,7 +13455,7 @@ with pkgs;
+ 
+   icr = callPackage ../development/tools/icr { };
+ 
+-  scry = callPackage ../development/tools/scry { };
++  scry = callPackage ../development/tools/scry { crystal = crystal_1_2; };
+ 
+   dasm = callPackage ../development/compilers/dasm { };
+ 
+@@ -14500,7 +14500,7 @@ with pkgs;
+ 
+   millet = callPackage ../development/tools/millet {};
+ 
+-  mint = callPackage ../development/compilers/mint { };
++  mint = callPackage ../development/compilers/mint { crystal = crystal_1_2; };
+ 
+   mitscheme = callPackage ../development/compilers/mit-scheme
+     { stdenv = gcc10StdenvCompat; texLive = texlive.combine { inherit (texlive) scheme-small epsf texinfo; }; };
