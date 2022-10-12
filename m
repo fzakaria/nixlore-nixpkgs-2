@@ -1,15 +1,17 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "autophagy" <autophagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] arangodb: 3.4.8 -> 3.10.0
-Date: Wed, 12 Oct 2022 07:24:35 +0000
-Message-ID: <194670.c1275708688@nixpkgs.nixlore.dev>
-In-Reply-To: <194670@nixpkgs.nixlore.dev>
-References: <194670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.black: 22.8.0 -> 22.10.0
+Date: Wed, 12 Oct 2022 08:15:58 +0000
+Message-ID: <194899.r1138639975@nixpkgs.nixlore.dev>
+In-Reply-To: <194899@nixpkgs.nixlore.dev>
+References: <194899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194670#issuecomment-1275708688
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194899#pullrequestreview-1138639975
+X-GitHub-Login: autophagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, this upgrade will fix those issues.
+Approved.
+
+Reviewed-by: autophagy <autophagy@users.noreply.github.com>
