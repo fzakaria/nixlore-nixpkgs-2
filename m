@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n8n: fix build on aarch64
-Date: Wed, 12 Oct 2022 15:53:23 +0000
-Message-ID: <195678.merged.1665590003@nixpkgs.nixlore.dev>
-In-Reply-To: <195678@nixpkgs.nixlore.dev>
-References: <195678@nixpkgs.nixlore.dev>
+Subject: Re: btrbk: settings option (in NixOS module) mishandles non-volume sections
+Date: Wed, 12 Oct 2022 16:06:14 +0000
+Message-ID: <195660.c1276416472@nixpkgs.nixlore.dev>
+In-Reply-To: <195660@nixpkgs.nixlore.dev>
+References: <195660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195678
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195660#issuecomment-1276416472
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0a9d65c79ea623d5a14460dd8dc234253cfea2f.
+https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/backup/btrbk.nix#L34-L38 there is sorting in place so the order is deterministic: for each nesting level, key value pairs go first and nested attributes go last. this makes the nix -> btrbk mapping deterministic and conforming to the note you linked: global values go first.
