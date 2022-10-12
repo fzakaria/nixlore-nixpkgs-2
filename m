@@ -1,15 +1,15 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zeroad: fix build on aarch64-linux
-Date: Wed, 12 Oct 2022 17:59:37 +0000
-Message-ID: <195610.r1139458949@nixpkgs.nixlore.dev>
-In-Reply-To: <195610@nixpkgs.nixlore.dev>
-References: <195610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-22.05] openssl: 1.1.1q -> 1.1.1r
+Date: Wed, 12 Oct 2022 18:00:51 +0000
+Message-ID: <195591.c1276544251@nixpkgs.nixlore.dev>
+In-Reply-To: <195591@nixpkgs.nixlore.dev>
+References: <195591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195610#pullrequestreview-1139458949
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195591#issuecomment-1276544251
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds and runs as expected on x86_64-linux
+https://mta.openssl.org/pipermail/openssl-announce/2022-October/000237.html "Withdrawal of OpenSSL 3.0.6 and 1.1.1r"
