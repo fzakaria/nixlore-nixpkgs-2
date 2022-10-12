@@ -1,15 +1,27 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "yrd" <yrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xgboost: 1.5.2 -> 1.7.1
-Date: Wed, 12 Oct 2022 05:51:14 +0000
-Message-ID: <184147.c1275624774@nixpkgs.nixlore.dev>
-In-Reply-To: <184147@nixpkgs.nixlore.dev>
-References: <184147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] playwright: init at 1.22.0
+Date: Wed, 12 Oct 2022 05:53:17 +0000
+Message-ID: <184511.rc993023646@nixpkgs.nixlore.dev>
+In-Reply-To: <184511.rc985148248@nixpkgs.nixlore.dev>
+References: <184511@nixpkgs.nixlore.dev> <184511.rc985148248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184147#issuecomment-1275624774
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184511#discussion_r993023646
+X-GitHub-Login: yrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nviets - the update in #184874 should be ready to go; I'd be happy with someone merging #187525 as well.
+> diff --git a/pkgs/development/python-modules/playwright/default.nix b/pkgs/development/python-modules/playwright/default.nix
+> @@ -0,0 +1,247 @@
+> [...]
+> +  disabled = pythonOlder "3.7";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "microsoft";
+> +    repo = "playwright-python";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-K9hVTGGqTx3tTjGrwcLQisp3gq/lLJ/Y0GLDZcikSzw=";
+> +    leaveDotGit = true;
+
+Yeah, `setuptools-scm` needs it
