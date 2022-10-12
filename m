@@ -1,15 +1,15 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qutebrowser-qt6: :help doesn't load
-Date: Wed, 12 Oct 2022 06:56:32 +0000
-Message-ID: <195626.c1275681316@nixpkgs.nixlore.dev>
-In-Reply-To: <195626@nixpkgs.nixlore.dev>
-References: <195626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redpanda: 22.2.5 -> 22.2.6
+Date: Wed, 12 Oct 2022 06:58:18 +0000
+Message-ID: <195607.merged.1665557898@nixpkgs.nixlore.dev>
+In-Reply-To: <195607@nixpkgs.nixlore.dev>
+References: <195607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195626#issuecomment-1275681316
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195607
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I probably should have added myself as a maintainer. Seems it is not all `qute://` urls since I can still load `qute://version`, the help index.html is gone. Perhaps it needs to be explicitly built like the man page.
+Merged into master as e1734cb2b4670d5e6bfeba9a6728fc76fddbb41f.
