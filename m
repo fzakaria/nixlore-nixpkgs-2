@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heroic: don't use the `kdialog` top-level alias
-Date: Wed, 12 Oct 2022 07:15:56 +0000
-Message-ID: <195628.merged.1665558956@nixpkgs.nixlore.dev>
-In-Reply-To: <195628@nixpkgs.nixlore.dev>
-References: <195628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsproxy: 0.45.2 -> 0.45.3
+Date: Wed, 12 Oct 2022 07:17:59 +0000
+Message-ID: <195560.c1275701776@nixpkgs.nixlore.dev>
+In-Reply-To: <195560@nixpkgs.nixlore.dev>
+References: <195560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195628
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195560#issuecomment-1275701776
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8ea57f2077cac87d2b498087167f06b1e12adab.
+Result of `nixpkgs-review pr 195560` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- dnsproxy
