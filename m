@@ -1,31 +1,15 @@
-From: "siph" <dawkins.chris.dev@gmail.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] devilspie2: update homepage in meta
-Date: Wed, 12 Oct 2022 09:17:19 +0000
-Message-ID: <195647.patch.ca03be9517b0@nixpkgs.nixlore.dev>
-In-Reply-To: <195647@nixpkgs.nixlore.dev>
-References: <195647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] werf: 1.2.177 -> 1.2.178
+Date: Wed, 12 Oct 2022 09:17:57 +0000
+Message-ID: <195629.merged.1665566277@nixpkgs.nixlore.dev>
+In-Reply-To: <195629@nixpkgs.nixlore.dev>
+References: <195629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195647/commits/ca03be9517b01f7fc2f974b3886efa24c2a9659c
-X-GitHub-Login: siph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195629
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/devilspie2/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/misc/devilspie2/default.nix b/pkgs/applications/misc/devilspie2/default.nix
-index 68bdb64b5bf8..581a8126cada 100644
---- a/pkgs/applications/misc/devilspie2/default.nix
-+++ b/pkgs/applications/misc/devilspie2/default.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-       positioned at a specific screen position, or position a window
-       on a specific workspace.
-     '';
--    homepage = "https://www.gusnan.se/devilspie2/";
-+    homepage = "https://www.nongnu.org/devilspie2/";
-     license = licenses.gpl3;
-     maintainers = [ maintainers.ebzzry ];
-     platforms = platforms.linux;
+Merged into master as 8b2e3785d4f12b7e7b714e189c613a828362517c.
