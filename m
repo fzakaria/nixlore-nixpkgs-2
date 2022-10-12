@@ -1,52 +1,41 @@
-From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] influxdb2-server: fix cross compilation
-Date: Wed, 12 Oct 2022 18:59:22 +0000
-Message-ID: <195706.patch.9b206e6e320a@nixpkgs.nixlore.dev>
-In-Reply-To: <195706@nixpkgs.nixlore.dev>
-References: <195706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wasmer: fix build on darwin
+Date: Wed, 12 Oct 2022 19:00:15 +0000
+Message-ID: <195707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195706/commits/9b206e6e320a46eb0774873966155974584a05f1
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195707
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/influxdb2/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/nosql/influxdb2/default.nix b/pkgs/servers/nosql/influxdb2/default.nix
-index cca0ab5153e2..ce010f306221 100644
---- a/pkgs/servers/nosql/influxdb2/default.nix
-+++ b/pkgs/servers/nosql/influxdb2/default.nix
-@@ -79,12 +79,19 @@ in buildGoModule {
-   version = version;
-   src = src;
- 
--  nativeBuildInputs = [ go-bindata pkg-config ];
-+  nativeBuildInputs = [ go-bindata pkg-config perl ];
- 
-   vendorSha256 = "sha256-DZsd6qPKfRbnvz0UAww+ubaeTEqQxLeil1S3SZAmmJk=";
-   subPackages = [ "cmd/influxd" "cmd/telemetryd" ];
- 
-   PKG_CONFIG_PATH = "${flux}/pkgconfig";
-+
-+  postPatch = ''
-+    # use go-bindata from environment
-+    substituteInPlace static/static.go \
-+      --replace 'go run github.com/kevinburke/go-bindata/' ""
-+  '';
-+
-   # Check that libflux and the UI are at the right version, and embed
-   # the UI assets into the Go source tree.
-   preBuild = ''
-@@ -95,7 +102,7 @@ in buildGoModule {
-         exit 1
-       fi
- 
--      ui_ver=$(egrep 'influxdata/ui/releases/.*/sha256.txt' scripts/fetch-ui-assets.sh | ${perl}/bin/perl -pe 's#.*/OSS-([^/]+)/.*#$1#')
-+      ui_ver=$(egrep 'influxdata/ui/releases/.*/sha256.txt' scripts/fetch-ui-assets.sh | perl -pe 's#.*/OSS-([^/]+)/.*#$1#')
-       if [ "$ui_ver" != "${ui_version}" ]; then
-         echo "scripts/fetch-ui-assets.sh wants UI $ui_ver, but nix derivation provides ${ui_version}"
-         exit 1
+Closes #138538.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195707
+base-commit: 9c7c300c8517ca17bf13d78c83a41a03ad2b4128
