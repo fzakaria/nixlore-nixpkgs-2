@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pex: 2.1.109 -> 2.1.110
-Date: Wed, 12 Oct 2022 07:30:52 +0000
-Message-ID: <195550.merged.1665559852@nixpkgs.nixlore.dev>
-In-Reply-To: <195550@nixpkgs.nixlore.dev>
-References: <195550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] patchRcPath hooks: init and apply to package `root`
+Date: Wed, 12 Oct 2022 07:32:40 +0000
+Message-ID: <195359.r1138554320@nixpkgs.nixlore.dev>
+In-Reply-To: <195359@nixpkgs.nixlore.dev>
+References: <195359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195550
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195359#pullrequestreview-1138554320
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4efb100eb850a2ee170065a7290bb486345b1164.
+Reviewed documentation, superficially.
+
+@infinisil is this even worthwhile to pursue given that the duct-tape-and-bubble-gum nature of hooks makes them prone to replacement by the Nixpkgs architecture team at some point?
