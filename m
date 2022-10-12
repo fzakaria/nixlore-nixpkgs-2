@@ -1,41 +1,50 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] splice.nix: start to remove xorg special casing
-Date: Wed, 12 Oct 2022 20:55:38 +0000
-Message-ID: <195721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] splice.nix: start to remove xorg special casing
+Date: Wed, 12 Oct 2022 20:55:39 +0000
+Message-ID: <195721.patch.5e8f934c974c@nixpkgs.nixlore.dev>
+In-Reply-To: <195721@nixpkgs.nixlore.dev>
+References: <195721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195721/commits/5e8f934c974cd6311a492aacad96505030122d4c
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 the special casing of xorg is confusing
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195721
-base-commit: e66d2fd89d40eb37979834c934413635d0841646
+ pkgs/top-level/splice.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
+index 459baaca2e63..f79909e91b63 100644
+--- a/pkgs/top-level/splice.nix
++++ b/pkgs/top-level/splice.nix
+@@ -113,23 +113,19 @@ let
+     inherit (pkgs.stdenv) buildPlatform targetPlatform hostPlatform;
+   };
+ 
+-  splicedPackagesWithXorg = splicedPackages // builtins.removeAttrs splicedPackages.xorg [
+-    "callPackage" "newScope" "overrideScope" "packages"
+-  ];
+-
+ in
+ 
+ {
+   inherit splicePackages;
+ 
+   # We use `callPackage' to be able to omit function arguments that can be
+-  # obtained `pkgs` or `buildPackages` and their `xorg` package sets. Use
++  # obtained `pkgs` or `buildPackages`. Use
+   # `newScope' for sets of packages in `pkgs' (see e.g. `gnome' below).
+   callPackage = pkgs.newScope {};
+ 
+-  callPackages = lib.callPackagesWith splicedPackagesWithXorg;
++  callPackages = lib.callPackagesWith splicedPackages;
+ 
+-  newScope = extra: lib.callPackageWith (splicedPackagesWithXorg // extra);
++  newScope = extra: lib.callPackageWith (splicedPackages // extra);
+ 
+   # Haskell package sets need this because they reimplement their own
+   # `newScope`.
