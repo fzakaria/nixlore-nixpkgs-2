@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Plasma 5.26.0, KDE Frameworks 5.99
-Date: Wed, 12 Oct 2022 08:10:00 +0000
-Message-ID: <191357.c1275763731@nixpkgs.nixlore.dev>
-In-Reply-To: <191357@nixpkgs.nixlore.dev>
-References: <191357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] coding-conventions.chapter.md: update to account for #89885
+Date: Wed, 12 Oct 2022 09:07:08 +0000
+Message-ID: <191378.r1138725393@nixpkgs.nixlore.dev>
+In-Reply-To: <191378@nixpkgs.nixlore.dev>
+References: <191378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191357#issuecomment-1275763731
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191378#pullrequestreview-1138725393
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some KF5 stuff doesn't build yet, looking into it...
+Approved.
+
+Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
