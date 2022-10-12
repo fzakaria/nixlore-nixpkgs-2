@@ -1,27 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfs.meta.platforms: restrict to upstream-supported $TARGET_CPUs
-Date: Wed, 12 Oct 2022 11:43:00 +0000
-Message-ID: <194148.rc993348212@nixpkgs.nixlore.dev>
-In-Reply-To: <194148.rc987717125@nixpkgs.nixlore.dev>
-References: <194148@nixpkgs.nixlore.dev> <194148.rc987717125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/udev: allow marking firmware as not compressible
+Date: Wed, 12 Oct 2022 11:47:09 +0000
+Message-ID: <194063.rc993351777@nixpkgs.nixlore.dev>
+In-Reply-To: <194063.patch.aaad94d36035@nixpkgs.nixlore.dev>
+References: <194063@nixpkgs.nixlore.dev> <194063.patch.aaad94d36035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194148#discussion_r993348212
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194063#discussion_r993351777
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-> @@ -202,7 +202,21 @@ let
+> diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
+> @@ -171,10 +171,10 @@ let
 > [...]
-> +        # It is important that `meta.availableOn` fails for platforms where zfs
-> +        # does not build, because this is the only way to produce a NixOS
-> +        # installer on those platforms (the `boot.zfs.enabled` property is
-> +        # `readOnly`).
-> +        #
-> +        platforms =
-> +          with lib.systems.inspect.patterns;
-> +          map (p: p // isLinux) [ isx86_32 isx86_64 isPower isAarch64 isSparc ];
+>  
+> -  compressFirmware = if config.boot.kernelPackages.kernelAtLeast "5.3" then
+> -    pkgs.compressFirmwareXz
+> +  compressFirmware = firmware: if (config.boot.kernelPackages.kernelAtLeast "5.3" && (firmware.compressFirmware or true)) then
+> +    pkgs.compressFirmwareXz firmware
+>    else
+> -    id;
+> +    id firmware;
 
-Oh cool, I've never seen this before.
+Don't need `id` here.
