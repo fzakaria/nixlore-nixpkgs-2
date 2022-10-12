@@ -1,41 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.click-option-group: 0.5.3 -> 0.5.5
-Date: Wed, 12 Oct 2022 22:19:46 +0000
-Message-ID: <195736.patch.2601e8bf883a@nixpkgs.nixlore.dev>
-In-Reply-To: <195736@nixpkgs.nixlore.dev>
-References: <195736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.neo4j: 5.0.1 -> 5.1.0
+Date: Wed, 12 Oct 2022 22:20:35 +0000
+Message-ID: <195727.c1276792362@nixpkgs.nixlore.dev>
+In-Reply-To: <195727@nixpkgs.nixlore.dev>
+References: <195727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195736/commits/2601e8bf883a1570c39132325c53efb2b9eb2c4a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195727#issuecomment-1276792362
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/click-option-group/default.nix           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 195727` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/click-option-group/default.nix b/pkgs/development/python-modules/click-option-group/default.nix
-index cf39ba808452..828b6a83be1f 100644
---- a/pkgs/development/python-modules/click-option-group/default.nix
-+++ b/pkgs/development/python-modules/click-option-group/default.nix
-@@ -8,15 +8,15 @@
- 
- buildPythonPackage rec {
-   pname = "click-option-group";
--  version = "0.5.3";
-+  version = "0.5.5";
-   format = "setuptools";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "click-contrib";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "1w0692s8fabncpggpwl2d4dfqjjlmcia271rrb8hcz0r6nvw98ak";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-ur7ycioZmgWMp4N+MURj1ggYMzs2eauteg1B5eLkSvc=";
-   };
- 
-   propagatedBuildInputs = [
+  3 packages built:
+
+- crackmapexec
+- python310Packages.neo4j
+- python39Packages.neo4j
