@@ -1,25 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Sean1708" <Sean1708@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11: 515.65.01 -> 515.76
-Date: Wed, 12 Oct 2022 14:19:51 +0000
-Message-ID: <192185.c1276260734@nixpkgs.nixlore.dev>
-In-Reply-To: <192185@nixpkgs.nixlore.dev>
-References: <192185@nixpkgs.nixlore.dev>
+Subject: Re: nix-shell -p julia doesnt work on osx
+Date: Wed, 12 Oct 2022 16:48:22 +0000
+Message-ID: <192218.c1276465819@nixpkgs.nixlore.dev>
+In-Reply-To: <192218@nixpkgs.nixlore.dev>
+References: <192218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192185#issuecomment-1276260734
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192218#issuecomment-1276465819
+X-GitHub-Login: Sean1708
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
+So dropping the patch did not work... It ends up failing when trying to call `flisp` at some point (I think) earlier in the build process.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.05
-git worktree add -d .worktree/backport-192185-to-release-22.05 origin/release-22.05
-cd .worktree/backport-192185-to-release-22.05
-git checkout -b backport-192185-to-release-22.05
-ancref=$(git merge-base d3270d6b32c6a5404c2429e20ab75969d8376d1d 60b61935ad6be949e4272429653299e1529b2e18)
-git cherry-pick -x $ancref..60b61935ad6be949e4272429653299e1529b2e18
-```
+Regarding an equivalent of `RPATH`: it seems that Darwin has something called an `install_name` that [needs to be set](https://stackoverflow.com/a/4514831) and it looks like [other packages](https://github.com/NixOS/nixpkgs/blob/349de7a4a9bc356e91302dbbeefd4a6dcc78abc7/pkgs/misc/ghostscript/default.nix#L101-L105) use `install_name_tool` to set this but I think Julia's build process might be a bit _too_ special for this to work... at least my attempts have thus far failed (I've only tried adding a snippet, like the one I linked to above, in the `postFixup` or `postInstall` phases but I think the problem occurs as part of the build phase).
+
+Maybe there's someone more knowledgable in the Darwin build process that we can pester?
