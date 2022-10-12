@@ -1,15 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "schickling" <schickling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: `cargo-watch` build failure on aarch64-darwin
-Date: Wed, 12 Oct 2022 00:19:44 +0000
-Message-ID: <146349.closed.1665533984@nixpkgs.nixlore.dev>
+Date: Wed, 12 Oct 2022 10:25:25 +0000
+Message-ID: <146349.c1275939667@nixpkgs.nixlore.dev>
 In-Reply-To: <146349@nixpkgs.nixlore.dev>
 References: <146349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146349
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146349#issuecomment-1275939667
+X-GitHub-Login: schickling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+🎉
