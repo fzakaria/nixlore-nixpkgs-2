@@ -1,15 +1,20 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ibm-sw-tpm2: 1661 -> 1682
-Date: Wed, 12 Oct 2022 09:36:47 +0000
-Message-ID: <195584.merged.1665567407@nixpkgs.nixlore.dev>
-In-Reply-To: <195584@nixpkgs.nixlore.dev>
-References: <195584@nixpkgs.nixlore.dev>
+Subject: dbus: should NixOS disable traditional activation?
+Date: Wed, 12 Oct 2022 09:37:59 +0000
+Message-ID: <195649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195584
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195649
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as cbea92c40d23e246f112b915d3cc3613fffe418d.
+Recent versions of D-Bus adds the `--disable-traditional-activation` configure flag: https://gitlab.freedesktop.org/dbus/dbus/-/merge_requests/107.
+
+This seems to allow hardening of D-Bus systemd unit.
+Should we add this configure option when `enableSystemd` is true?
+Does NixOS need traditional D-Bus services?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/195649
