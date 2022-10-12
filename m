@@ -1,15 +1,15 @@
-From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] parlatype: restore, 2.1 -> 3.1
-Date: Wed, 12 Oct 2022 11:32:09 +0000
-Message-ID: <195379.c1276012575@nixpkgs.nixlore.dev>
-In-Reply-To: <195379@nixpkgs.nixlore.dev>
-References: <195379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] update-python-libraries: enable nix command
+Date: Wed, 12 Oct 2022 11:38:55 +0000
+Message-ID: <195250.merged.1665574735@nixpkgs.nixlore.dev>
+In-Reply-To: <195250@nixpkgs.nixlore.dev>
+References: <195250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195379#issuecomment-1276012575
-X-GitHub-Login: alexshpilkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195250
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres Thank you for the review! This is not a new package, it's an update of a deleted one, so I tried to restrict myself to minimal changes to the preexisting packaging code. If you want me to sort and format things, though, sure, I can do that :)
+Merged into master as 3dae05bb9193f3910f1ac0251b1c1eb4f7f07872.
