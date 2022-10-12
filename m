@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.libcloud: 3.6.0 -> 3.6.1
-Date: Wed, 12 Oct 2022 20:38:27 +0000
-Message-ID: <195520.merged.1665607107@nixpkgs.nixlore.dev>
-In-Reply-To: <195520@nixpkgs.nixlore.dev>
-References: <195520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/installer: fix eval with missing config arg
+Date: Wed, 12 Oct 2022 21:28:28 +0000
+Message-ID: <195437.c1276755403@nixpkgs.nixlore.dev>
+In-Reply-To: <195437@nixpkgs.nixlore.dev>
+References: <195437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195520
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195437#issuecomment-1276755403
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c119e44bcce824647eff0229449374b1f0c9ad0e.
+Thank you for cleaning up the mess I made there.
