@@ -1,36 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.trimesh: 3.15.3 -> 3.15.4
-Date: Wed, 12 Oct 2022 05:59:23 +0000
-Message-ID: <195624.patch.31fa7802506d@nixpkgs.nixlore.dev>
-In-Reply-To: <195624@nixpkgs.nixlore.dev>
-References: <195624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: fix build
+Date: Wed, 12 Oct 2022 06:00:22 +0000
+Message-ID: <195621.r1138483250@nixpkgs.nixlore.dev>
+In-Reply-To: <195621@nixpkgs.nixlore.dev>
+References: <195621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195624/commits/31fa7802506dbb3fe23f43742767acafe016d647
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195621#pullrequestreview-1138483250
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/trimesh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/trimesh/default.nix b/pkgs/development/python-modules/trimesh/default.nix
-index 5bd24653f30d..9fd7048166c4 100644
---- a/pkgs/development/python-modules/trimesh/default.nix
-+++ b/pkgs/development/python-modules/trimesh/default.nix
-@@ -6,11 +6,11 @@
- 
- buildPythonPackage rec {
-   pname = "trimesh";
--  version = "3.15.3";
-+  version = "3.15.4";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-wvoxZXSlPWEifwP4Gdgg4wsVjDGm5NzhaZjAUZ886ZI=";
-+    sha256 = "sha256-D9hgnaX9YdYvYApIc5IB2hHyJSJFm9Tgia5KlwM56Rw=";
-   };
- 
-   propagatedBuildInputs = [ numpy ];
+Sorry about that, forgot to test the qt5 package when reviewing the last PR.
+
+nixpkgs-review:
+
+```
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/195621
+
+1 package built:
+qutebrowser
+```
+
+`qutebrowser-qt6` still builds (no change to this derivation so nixpkgs-review didn't build it, I think)
+
+Reviewed-by: LunNova <LunNova@users.noreply.github.com>
