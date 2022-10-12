@@ -1,30 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmm: init at 7.7.0
-Date: Tue, 11 Oct 2022 19:18:12 +0000
-Message-ID: <188970.rc992696107@nixpkgs.nixlore.dev>
-In-Reply-To: <188970.patch.334f2a858424@nixpkgs.nixlore.dev>
-References: <188970@nixpkgs.nixlore.dev> <188970.patch.334f2a858424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.nvidia-ml-py: init 11.515.48
+Date: Wed, 12 Oct 2022 08:38:59 +0000
+Message-ID: <189028.rc993161520@nixpkgs.nixlore.dev>
+In-Reply-To: <189028.patch.134802862ffa@nixpkgs.nixlore.dev>
+References: <189028@nixpkgs.nixlore.dev> <189028.patch.134802862ffa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188970#discussion_r992696107
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189028#discussion_r993161520
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/chemistry/openmm/default.nix b/pkgs/development/libraries/science/chemistry/openmm/default.nix
-> @@ -0,0 +1,90 @@
+> diff --git a/pkgs/development/python-modules/nvidia-ml-py/default.nix b/pkgs/development/python-modules/nvidia-ml-py/default.nix
+> @@ -0,0 +1,32 @@
 > [...]
-> +    hash = "sha256-2PYUGTMVQ5qVDeeABrwR45U3JIgo2xMXKlD6da7y3Dw=";
-> +  };
+> +    ./0001-locate-libnvidia-ml.so.1-on-NixOS.patch
+> +  ];
 > +
-> +  # "This test is stochastic and may occassionally fail". It does.
-> +  postPatch = ''
-> +    rm \
-> +      platforms/*/tests/Test*BrownianIntegrator.* \
-> +      serialization/tests/TestSerializeIntegrator.cpp
+> +  meta = {
+> +    description = "Python Bindings for the NVIDIA Management Library";
+> +    homepage = "https://pypi.org/project/nvidia-ml-py";
+> +    license = lib.licenses.bsd3;
+> +    maintainers = with lib.maintainers; [ GaetanLepage ];
 
-and another one...
-```
-exception: Assertion failure at TestLangevinIntegrator.h:123.  Expected 9.97736, found 10.6743 (This test is stochastic and may occasionally fail)
-```
+might want to set platforms as this package cannot work on darwin. Should probably be x86_64-linux only.
