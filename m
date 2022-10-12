@@ -1,25 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] guake: 3.6.3 -> 3.9.0
-Date: Wed, 12 Oct 2022 07:43:06 +0000
-Message-ID: <195210.c1275730493@nixpkgs.nixlore.dev>
-In-Reply-To: <195210@nixpkgs.nixlore.dev>
-References: <195210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-nuke: 2.19.0 -> 2.20.0
+Date: Wed, 12 Oct 2022 07:44:46 +0000
+Message-ID: <195545.c1275732567@nixpkgs.nixlore.dev>
+In-Reply-To: <195545@nixpkgs.nixlore.dev>
+References: <195545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195210#issuecomment-1275730493
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195545#issuecomment-1275732567
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We do.
+Result of `nixpkgs-review pr 195545` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-That looks like a bug in Guake – on first launch the `schema-version` setting will be an empty string:
+  1 package built:
 
-https://github.com/Guake/guake/blob/50c19446b5e6ffde10f0d4f849259d723054b9bd/guake/data/org.guake.gschema.xml#L10
-
-but Guake expects it to match the Guake version, or it will attempt to recompile the schema:
-
-https://github.com/Guake/guake/blob/50c19446b5e6ffde10f0d4f849259d723054b9bd/guake/guake_app.py#L121
-
-They should probably modify the default value in the `gschemas.xml` at build time and then compare the [default value](https://docs.gtk.org/gio/method.SettingsSchemaKey.get_default_value.html) at runtime.
+- aws-nuke
