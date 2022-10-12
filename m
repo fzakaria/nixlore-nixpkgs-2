@@ -1,42 +1,15 @@
-From: "Patrick Hilhorst" <git@hilhorst.be>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.vscodium: allow more expressions to satisfy save file dialog
-Date: Wed, 12 Oct 2022 09:39:16 +0000
-Message-ID: <195650.patch.1bb6ca7fe156@nixpkgs.nixlore.dev>
-In-Reply-To: <195650@nixpkgs.nixlore.dev>
-References: <195650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] openssl: 3.0.5 -> 3.0.6
+Date: Wed, 12 Oct 2022 09:39:52 +0000
+Message-ID: <195603.c1275879880@nixpkgs.nixlore.dev>
+In-Reply-To: <195603@nixpkgs.nixlore.dev>
+References: <195603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195650/commits/1bb6ca7fe1566aad6dd84b453aa3ac7cee1b9a87
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195603#issuecomment-1275879880
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously was not clearing due to OCR glitch, should be more robust now. Also commented out the 'quit', which was also failing.
----
- nixos/tests/vscodium.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/tests/vscodium.nix b/nixos/tests/vscodium.nix
-index 3bdb99947a40..ee884cc4295d 100644
---- a/nixos/tests/vscodium.nix
-+++ b/nixos/tests/vscodium.nix
-@@ -70,15 +70,15 @@ let
- 
-             # Save the file
-             machine.send_key('ctrl-s')
--            machine.wait_for_text('Save')
-+            machine.wait_for_text('(Save|Desktop|alice|Size)')
-             machine.screenshot('save_window')
-             machine.send_key('ret')
- 
-             # (the default filename is the first line of the file)
-             machine.wait_for_file(f'/home/alice/{test_string}')
- 
--        machine.send_key('ctrl-q')
--        machine.wait_until_fails('pgrep -x codium')
-+        # machine.send_key('ctrl-q')
-+        # machine.wait_until_fails('pgrep -x codium')
-       '';
-     });
- 
+Ah, the boot fetchurl didn't support `hash` in 22.05 yet, it seems.
