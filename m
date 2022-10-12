@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-22.05] go_1_18: 1.18.6 -> 1.18.7
-Date: Wed, 12 Oct 2022 01:37:57 +0000
-Message-ID: <194546.merged.1665538677@nixpkgs.nixlore.dev>
-In-Reply-To: <194546@nixpkgs.nixlore.dev>
-References: <194546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onedrive: 2.4.20 -> 2.4.21
+Date: Wed, 12 Oct 2022 02:35:43 +0000
+Message-ID: <194190.merged.1665542143@nixpkgs.nixlore.dev>
+In-Reply-To: <194190@nixpkgs.nixlore.dev>
+References: <194190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194546
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194190
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-22.05 as 145e0eeac7f75b570883b4211095bdfe88a4b014.
+Merged into master as ec70a388c55fb6e2378dff96d9a72839b77d3cc7.
