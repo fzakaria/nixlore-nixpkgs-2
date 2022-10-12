@@ -1,19 +1,17 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kyverno: 1.7.4 -> 1.8.0
-Date: Wed, 12 Oct 2022 01:25:44 +0000
-Message-ID: <195445.r1138319472@nixpkgs.nixlore.dev>
-In-Reply-To: <195445@nixpkgs.nixlore.dev>
-References: <195445@nixpkgs.nixlore.dev>
+Subject: Re: Deprecate carnix and cratesIO
+Date: Wed, 12 Oct 2022 02:20:34 +0000
+Message-ID: <195279.c1275498525@nixpkgs.nixlore.dev>
+In-Reply-To: <195279@nixpkgs.nixlore.dev>
+References: <195279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195445#pullrequestreview-1138319472
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195279#issuecomment-1275498525
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Did no tested but changelog, diff and ofborg LGTM.
-
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+https://discourse.nixos.org/t/opinions-on-deprecating-carnix-and-cratesio/22394/1
