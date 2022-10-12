@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Fix i686-linux tests
-Date: Wed, 12 Oct 2022 10:22:58 +0000
-Message-ID: <195656.c1275937103@nixpkgs.nixlore.dev>
+Date: Wed, 12 Oct 2022 10:26:57 +0000
+Message-ID: <195656.c1275941331@nixpkgs.nixlore.dev>
 In-Reply-To: <195656@nixpkgs.nixlore.dev>
 References: <195656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195656#issuecomment-1275937103
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195656#issuecomment-1275941331
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you add the motivation to the commit message?
+Done.
