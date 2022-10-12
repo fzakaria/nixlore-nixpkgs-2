@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "yrd" <yrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] systemd: Fix systemd-{cryptenroll,cryptsetup} TPM2 and FIDO2 support (attempt #3)
-Date: Tue, 11 Oct 2022 22:56:04 +0000
-Message-ID: <189676.merged.1665528964@nixpkgs.nixlore.dev>
-In-Reply-To: <189676@nixpkgs.nixlore.dev>
-References: <189676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outline: 0.65.2 -> 0.66.1, pin nodejs to 16_x
+Date: Wed, 12 Oct 2022 05:31:03 +0000
+Message-ID: <189868.c1275610368@nixpkgs.nixlore.dev>
+In-Reply-To: <189868@nixpkgs.nixlore.dev>
+References: <189868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189676
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189868#issuecomment-1275610368
+X-GitHub-Login: yrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3ff0a8f8404a6e6866f9aee560c0fc3d983c1d7a.
+> @yrd you would not believe what happened :D
+
+Oh wow, this is a bit weird... Thanks for fixing I guess ;)
