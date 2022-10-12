@@ -1,23 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixosTests: avoid some broken ones, fix some others
-Date: Wed, 12 Oct 2022 07:40:17 +0000
-Message-ID: <195505.c1275727109@nixpkgs.nixlore.dev>
-In-Reply-To: <195505@nixpkgs.nixlore.dev>
-References: <195505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] ocamlPackages.ppxlib: 0.24.0 -> 0.28.0
+Date: Wed, 12 Oct 2022 07:41:26 +0000
+Message-ID: <195515.c1275728450@nixpkgs.nixlore.dev>
+In-Reply-To: <195515@nixpkgs.nixlore.dev>
+References: <195515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195505#issuecomment-1275727109
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195515#issuecomment-1275728450
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maintainers:
- - [ ] wine: @chkno
- - [ ] mjolnir: @Ma27, @fadenb, @mguentner, @Ekleog, @Ralith, @dali99, @sumnerevans
- - [ ] terminal tests: @jjjollyjim
- - [x] custom-ca tests: @rnhmjoj
- - [ ] systemd-cryptenroll: @ymatsiuk
- - [ ] cloud-init: @nlewo
- - [x] vscodium: @Synthetica9, @turion
- - [x] domination: @fgaz
+I don’t know what’s “the good” way of dealing with this. Are you sure you want `0.28.0` to be the default version?
