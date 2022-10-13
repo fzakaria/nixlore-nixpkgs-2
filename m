@@ -1,41 +1,47 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/wordpress: make fonts directory writable
-Date: Thu, 13 Oct 2022 13:08:52 +0000
-Message-ID: <195808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/wordpress: make fonts directory writable
+Date: Thu, 13 Oct 2022 13:08:53 +0000
+Message-ID: <195808.patch.5afde0064ad5@nixpkgs.nixlore.dev>
+In-Reply-To: <195808@nixpkgs.nixlore.dev>
+References: <195808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195808/commits/5afde0064ad5d3d5ff668efc2a5c47a413edcc6e
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
 Needed to host e.g. google fonts locally.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195808
-base-commit: bb2fb1524795f2d720cd13a2eb4d35d3a7a0d888
+ nixos/modules/services/web-apps/wordpress.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/nixos/modules/services/web-apps/wordpress.nix b/nixos/modules/services/web-apps/wordpress.nix
+index d3dda27c3d69..660f1b2d7f86 100644
+--- a/nixos/modules/services/web-apps/wordpress.nix
++++ b/nixos/modules/services/web-apps/wordpress.nix
+@@ -22,6 +22,7 @@ let
+       ln -s ${wpConfig hostName cfg} $out/share/wordpress/wp-config.php
+       # symlink uploads directory
+       ln -s ${cfg.uploadsDir} $out/share/wordpress/wp-content/uploads
++      ln -s ${cfg.fontsDir} $out/share/wordpress/wp-content/fonts
+ 
+       # https://github.com/NixOS/nixpkgs/pull/53399
+       #
+@@ -95,6 +96,15 @@ let
+           '';
+         };
+ 
++        fontsDir = mkOption {
++          type = types.path;
++          default = "/var/lib/wordpress/${name}/fonts";
++          description = lib.mdDoc ''
++            This directory is used to download fonts from a remote location, e.g.
++            to host google fonts locally.
++          '';
++        };
++
+         plugins = mkOption {
+           type = types.listOf types.path;
+           default = [];
