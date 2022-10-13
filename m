@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "shyim" <shyim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ansible-lint: 6.8.1 -> 6.8.2
-Date: Thu, 13 Oct 2022 23:02:06 +0000
-Message-ID: <195866.merged.1665702126@nixpkgs.nixlore.dev>
-In-Reply-To: <195866@nixpkgs.nixlore.dev>
-References: <195866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] varnish: unmark as broken on darwin
+Date: Thu, 13 Oct 2022 23:03:07 +0000
+Message-ID: <195811.c1278265442@nixpkgs.nixlore.dev>
+In-Reply-To: <195811@nixpkgs.nixlore.dev>
+References: <195811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195866
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195811#issuecomment-1278265442
+X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8a25fb8e1050daa68f9934357266e43209f7e51.
+LOL seems like fixed with macOS 13 Beta. 😂
