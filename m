@@ -1,81 +1,70 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.mlgmp: remove at 20120224 (broken)
-Date: Thu, 13 Oct 2022 16:08:07 +0000
-Message-ID: <195827.patch.e4177314df9e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_ocamlPackages.findlib:_1.9.3_=E2=86=92_1.9.6?=
+Date: Thu, 13 Oct 2022 16:08:08 +0000
+Message-ID: <195827.patch.a7cbfc097d37@nixpkgs.nixlore.dev>
 In-Reply-To: <195827@nixpkgs.nixlore.dev>
 References: <195827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195827/commits/e4177314df9ebd06461c7ed76b98606b45cc0638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195827/commits/a7cbfc097d3725ffc97c8606f79fd3c3c38449cb
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/mlgmp/default.nix           | 42 -------------------
- pkgs/top-level/ocaml-packages.nix             |  2 -
- 2 files changed, 44 deletions(-)
- delete mode 100644 pkgs/development/ocaml-modules/mlgmp/default.nix
+ pkgs/development/tools/ocaml/findlib/default.nix    | 12 ++++++------
+ .../tools/ocaml/findlib/install_topfind.patch       | 13 +++++++------
+ 2 files changed, 13 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/mlgmp/default.nix b/pkgs/development/ocaml-modules/mlgmp/default.nix
-deleted file mode 100644
-index a396549d76f4..000000000000
---- a/pkgs/development/ocaml-modules/mlgmp/default.nix
-+++ /dev/null
-@@ -1,42 +0,0 @@
--{stdenv, lib, fetchurl, ocaml, findlib, gmp, mpfr, ncurses }:
--
--if lib.versionAtLeast ocaml.version "4.03"
--then throw "mlgmp is not available for OCaml ${ocaml.version}" else
--
--let
--  pname = "mlgmp";
--in
--
--stdenv.mkDerivation rec {
--  name = "${pname}-${version}";
--  version = "20120224";
--
--  src = fetchurl {
--    url = "http://www-verimag.imag.fr/~monniaux/download/${pname}_${version}.tar.gz";
--    sha256 = "3ce1a53fa452ff5a9ba618864d3bc46ef32190b57202d1e996ca7df837ad4f24";
--  };
--
--  makeFlags = [
--    "DESTDIR=$(out)/lib/ocaml/${ocaml.version}/site-lib/gmp"
--  ];
--
--  preConfigure = "make clean";
--  nativeBuildInputs = [ocaml findlib ];
--  buildInputs = [ gmp mpfr ncurses];
--
--  strictDeps = true;
--
--  createFindlibDestdir = true;
--
--  propagatedbuildInputs = [gmp mpfr ncurses];
--
--  postInstall  = ''
--     cp ${./META} $out/lib/ocaml/${ocaml.version}/site-lib/gmp/META
--  '';
--
--  meta = {
--    homepage = "http://opam.ocamlpro.com/pkg/mlgmp.20120224.html";
--    description = "OCaml bindings to GNU MP library";
--    license = "Free software ?";
--  };
--}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index cf5b4fcb5987..4b53bf3a0180 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -916,8 +916,6 @@ let
+diff --git a/pkgs/development/tools/ocaml/findlib/default.nix b/pkgs/development/tools/ocaml/findlib/default.nix
+index 5a9b08e20d0b..51df81cea5ef 100644
+--- a/pkgs/development/tools/ocaml/findlib/default.nix
++++ b/pkgs/development/tools/ocaml/findlib/default.nix
+@@ -1,16 +1,16 @@
+-{ lib, stdenv, fetchurl, fetchpatch, m4, ncurses, ocaml, writeText }:
++{ lib, stdenv, fetchurl, ncurses, ocaml, writeText }:
  
-     mldoc =  callPackage ../development/ocaml-modules/mldoc { };
+ stdenv.mkDerivation rec {
+-  pname = "ocaml-findlib";
+-  version = "1.9.3";
++  pname = "ocaml${ocaml.version}-findlib";
++  version = "1.9.6";
  
--    mlgmp =  callPackage ../development/ocaml-modules/mlgmp { };
+   src = fetchurl {
+     url = "http://download.camlcity.org/download/findlib-${version}.tar.gz";
+-    sha256 = "sha256:0hfcwamcvinmww59b5i4yxbf0kxyzkp5qv3d1c7ybn9q52vgq463";
++    sha256 = "sha256-LfmWJ5rha2Bttf9Yefk9v63giY258aPoL3+EX6opMKI=";
+   };
+ 
+-  nativeBuildInputs = [m4 ocaml];
+-  buildInputs = [ ncurses ];
++  nativeBuildInputs = [ ocaml ];
++  buildInputs = lib.optional (lib.versionOlder ocaml.version "4.07") ncurses;
+ 
+   patches = [ ./ldconf.patch ./install_topfind.patch ];
+ 
+diff --git a/pkgs/development/tools/ocaml/findlib/install_topfind.patch b/pkgs/development/tools/ocaml/findlib/install_topfind.patch
+index e961b3059065..c8bb6f8f7a33 100644
+--- a/pkgs/development/tools/ocaml/findlib/install_topfind.patch
++++ b/pkgs/development/tools/ocaml/findlib/install_topfind.patch
+@@ -1,12 +1,13 @@
+ --- a/src/findlib/Makefile
+ +++ b/src/findlib/Makefile
+-@@ -123,7 +123,7 @@ clean:
++@@ -123,8 +123,8 @@
+  install: all
+- 	mkdir -p "$(prefix)$(OCAML_SITELIB)/$(NAME)"
+- 	mkdir -p "$(prefix)$(OCAMLFIND_BIN)"
+--	test $(INSTALL_TOPFIND) -eq 0 || cp topfind "$(prefix)$(OCAML_CORE_STDLIB)"
+-+	test $(INSTALL_TOPFIND) -eq 0 || cp topfind "$(prefix)$(OCAML_SITELIB)"
++ 	$(INSTALLDIR) "$(DESTDIR)$(prefix)$(OCAML_SITELIB)/$(NAME)"
++ 	$(INSTALLDIR) "$(DESTDIR)$(prefix)$(OCAMLFIND_BIN)"
++-	test $(INSTALL_TOPFIND) -eq 0 || $(INSTALLDIR) "$(DESTDIR)$(prefix)$(OCAML_CORE_STDLIB)"
++-	test $(INSTALL_TOPFIND) -eq 0 || $(INSTALLFILE) topfind "$(DESTDIR)$(prefix)$(OCAML_CORE_STDLIB)/"
+++	test $(INSTALL_TOPFIND) -eq 0 || $(INSTALLDIR) "$(DESTDIR)$(prefix)$(OCAML_SITELIB)"
+++	test $(INSTALL_TOPFIND) -eq 0 || $(INSTALLFILE) topfind "$(DESTDIR)$(prefix)$(OCAML_SITELIB)/"
+  	files=`$(SH) $(TOP)/tools/collect_files $(TOP)/Makefile.config \
+  	findlib.cmi findlib.mli findlib.cma findlib.cmxa findlib$(LIB_SUFFIX) findlib.cmxs \
+  	findlib_config.cmi findlib_config.ml topfind.cmi topfind.mli \
 -
-     mlgmpidl =  callPackage ../development/ocaml-modules/mlgmpidl { };
- 
-     mm = callPackage ../development/ocaml-modules/mm { };
