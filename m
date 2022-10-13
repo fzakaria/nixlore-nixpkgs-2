@@ -1,56 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] wiringpi: fix build with libxcrypt
-Date: Thu, 13 Oct 2022 21:32:10 +0000
-Message-ID: <195862.patch.01f94c290d51@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] swift: fix build with libxcrypt
+Date: Thu, 13 Oct 2022 21:32:11 +0000
+Message-ID: <195862.patch.3cedef1b6ac0@nixpkgs.nixlore.dev>
 In-Reply-To: <195862@nixpkgs.nixlore.dev>
 References: <195862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/01f94c290d5112eec07b8df56a4b86bfa7ff1d22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/3cedef1b6ac07f55786c21bf65f0445720a94326
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/wiringpi/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/compilers/swift/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/wiringpi/default.nix b/pkgs/os-specific/linux/wiringpi/default.nix
-index a06e25b9eb8e..eed71188eb07 100644
---- a/pkgs/os-specific/linux/wiringpi/default.nix
-+++ b/pkgs/os-specific/linux/wiringpi/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , symlinkJoin
- , fetchFromGitHub
+diff --git a/pkgs/development/compilers/swift/default.nix b/pkgs/development/compilers/swift/default.nix
+index 4109d6ee6dac..0ea6e7b07596 100644
+--- a/pkgs/development/compilers/swift/default.nix
++++ b/pkgs/development/compilers/swift/default.nix
+@@ -14,6 +14,7 @@
+ , python3
+ , ncurses
+ , libuuid
 +, libxcrypt
- }:
- 
- let
-@@ -35,6 +36,9 @@ let
-     inherit mkSubProject;
-     wiringPi = mkSubProject {
-       subprj = "wiringPi";
-+      buildInputs = [
-+        libxcrypt
-+      ];
-     };
-     devLib = mkSubProject {
-       subprj = "devLib";
-@@ -45,6 +49,7 @@ let
-     wiringPiD = mkSubProject {
-       subprj = "wiringPiD";
-       buildInputs = [
-+        libxcrypt
-         passthru.wiringPi
-         passthru.devLib
-       ];
-@@ -52,6 +57,7 @@ let
-     gpio = mkSubProject {
-       subprj = "gpio";
-       buildInputs = [
-+        libxcrypt
-         passthru.wiringPi
-         passthru.devLib
-       ];
+ , icu
+ , libgcc
+ , libblocksruntime
+@@ -195,6 +196,7 @@ let
+     libedit
+     libgcc
+     libuuid
++    libxcrypt
+     libxml2
+     ncurses
+     sqlite
