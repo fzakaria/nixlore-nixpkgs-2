@@ -1,39 +1,59 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "Mostly Void" <7rat13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] immudb: 1.3.2 -> 1.4.0
-Date: Thu, 13 Oct 2022 15:29:46 +0000
-Message-ID: <195822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] immudb: 1.3.2 -> 1.4.0
+Date: Thu, 13 Oct 2022 15:29:47 +0000
+Message-ID: <195822.patch.fec2375d1ac0@nixpkgs.nixlore.dev>
+In-Reply-To: <195822@nixpkgs.nixlore.dev>
+References: <195822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195822/commits/fec2375d1ac0d9babaf47e458b6fbd2c7aeed58d
 X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195822
-base-commit: bb2fb1524795f2d720cd13a2eb4d35d3a7a0d888
+ pkgs/servers/nosql/immudb/default.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/servers/nosql/immudb/default.nix b/pkgs/servers/nosql/immudb/default.nix
+index a2f56f4f45c9..753697518f50 100644
+--- a/pkgs/servers/nosql/immudb/default.nix
++++ b/pkgs/servers/nosql/immudb/default.nix
+@@ -6,21 +6,21 @@
+ }:
+ 
+ let
+-  webconsoleVersion = "1.0.17";
++  webconsoleVersion = "1.0.18";
+   webconsoleDist = fetchzip {
+     url = "https://github.com/codenotary/immudb-webconsole/releases/download/v${webconsoleVersion}/immudb-webconsole.tar.gz";
+-    sha256 = "sha256-hFSvPwSRXyrSBYktTOwIRa1+aH+mX/scDYDokvZuW1s=";
++    sha256 = "sha256-4BhTK+gKO8HW1CelGa30THpfkqfqFthK+b7p9QWl4Pw=";
+   };
+ in
+ buildGoModule rec {
+   pname = "immudb";
+-  version = "1.3.2";
++  version = "1.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "codenotary";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-lcKjeqZeTQQMhVjnWNP3c+HanI/eenfUbpZJAo5FEkM=";
++    sha256 = "sha256-L8RvbMmq9DPJ2FvxlCE1KC8TRhmZA5CrzUPmr9JNy0Q=";
+   };
+ 
+   preBuild = ''
+@@ -29,9 +29,7 @@ buildGoModule rec {
+     go generate -tags webconsole ./webconsole
+   '';
+ 
+-  proxyVendor = true; # check if this is needed anymore when updating
+-
+-  vendorSha256 = "sha256-gMpkV0XqY6wh7s0lndIdCoYlvVBrMk7/lvyDVqnJ66c=";
++  vendorSha256 = "sha256-k2OwwGjuyfM3QIRz+/DgGD0xUYor4TDmfBmcQOkcA3A=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
