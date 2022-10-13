@@ -1,39 +1,37 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] partimage: fix build with libxcrypt
-Date: Thu, 13 Oct 2022 21:31:20 +0000
-Message-ID: <195862.patch.eee1cec722fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] otpw: fix build with libxcrypt
+Date: Thu, 13 Oct 2022 21:31:21 +0000
+Message-ID: <195862.patch.55a576305eb0@nixpkgs.nixlore.dev>
 In-Reply-To: <195862@nixpkgs.nixlore.dev>
 References: <195862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/eee1cec722fcb7f934a4e807a10238097f58de6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/55a576305eb0850048edced430bbb95192abd182
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/backup/partimage/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/otpw/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/backup/partimage/default.nix b/pkgs/tools/backup/partimage/default.nix
-index afb8489e1f42..d5a2863d968d 100644
---- a/pkgs/tools/backup/partimage/default.nix
-+++ b/pkgs/tools/backup/partimage/default.nix
-@@ -7,6 +7,7 @@
- , openssl
- , pkg-config
- , slang
-+, libxcrypt
- , autoreconfHook
- }:
+diff --git a/pkgs/os-specific/linux/otpw/default.nix b/pkgs/os-specific/linux/otpw/default.nix
+index 14381ac68c16..6c53bf16efc1 100644
+--- a/pkgs/os-specific/linux/otpw/default.nix
++++ b/pkgs/os-specific/linux/otpw/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, pam }:
++{ lib, stdenv, fetchurl, pam, libxcrypt }:
+ 
  stdenv.mkDerivation rec {
-@@ -23,7 +24,7 @@ stdenv.mkDerivation rec {
-   configureFlags = [ "--with-ssl-headers=${openssl.dev}/include/openssl" ];
+   pname = "otpw";
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+     cp *.8 $out/share/man/man8
+   '';
  
-   nativeBuildInputs = [ pkg-config autoreconfHook ];
--  buildInputs = [ bzip2 zlib newt newt openssl slang ];
-+  buildInputs = [ bzip2 zlib newt newt openssl slang libxcrypt ];
+-  buildInputs = [ pam ];
++  buildInputs = [ pam libxcrypt ];
  
-   patches = [
-     ./gentoos-zlib.patch
+   hardeningDisable = [ "stackprotector" ];
+ 
