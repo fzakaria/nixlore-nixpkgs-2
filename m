@@ -1,38 +1,37 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] libguestfs: fix build with libxcrypt
-Date: Thu, 13 Oct 2022 21:31:01 +0000
-Message-ID: <195862.patch.3575e575f87a@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] leafnode: fix build with libxcrypt
+Date: Thu, 13 Oct 2022 21:31:02 +0000
+Message-ID: <195862.patch.ec31b96900ed@nixpkgs.nixlore.dev>
 In-Reply-To: <195862@nixpkgs.nixlore.dev>
 References: <195862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/3575e575f87a744f81cf059eaf5111debb1cc3c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/ec31b96900ed4acfe41dec2f0ce04d12e4a5b18b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libguestfs/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/servers/news/leafnode/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libguestfs/default.nix b/pkgs/development/libraries/libguestfs/default.nix
-index e2da1a30ff14..745b1a180008 100644
---- a/pkgs/development/libraries/libguestfs/default.nix
-+++ b/pkgs/development/libraries/libguestfs/default.nix
-@@ -4,6 +4,7 @@
- , pkg-config
- , autoreconfHook
- , makeWrapper
-+, libxcrypt
- , ncurses
- , cpio
- , gperf
-@@ -65,6 +66,7 @@ stdenv.mkDerivation rec {
-   ] ++ (with perlPackages; [ perl libintl-perl GetoptLong ModuleBuild ])
-   ++ (with ocamlPackages; [ ocaml findlib ]);
-   buildInputs = [
-+    libxcrypt
-     ncurses
-     jansson
-     pcre2
+diff --git a/pkgs/servers/news/leafnode/default.nix b/pkgs/servers/news/leafnode/default.nix
+index 03aea95177a4..32c59aea2bd3 100644
+--- a/pkgs/servers/news/leafnode/default.nix
++++ b/pkgs/servers/news/leafnode/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, pcre }:
++{ lib, stdenv, fetchurl, pcre, libxcrypt }:
+ 
+ stdenv.mkDerivation {
+   pname = "leafnode";
+@@ -27,7 +27,7 @@ stdenv.mkDerivation {
+       sed -i validatefqdn.c -e 's/int is_validfqdn(const char \*f) {/int is_validfqdn(const char *f) { return 1;/;'
+   '';
+ 
+-  buildInputs = [ pcre];
++  buildInputs = [ pcre libxcrypt ];
+ 
+   meta = {
+     homepage = "http://leafnode.sourceforge.net/";
