@@ -1,37 +1,37 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] srelay: fix build with libxcrypt
-Date: Thu, 13 Oct 2022 21:31:42 +0000
-Message-ID: <195862.patch.cfc636c357a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] nntp-proxy: fix build with libxcrypt
+Date: Thu, 13 Oct 2022 21:31:43 +0000
+Message-ID: <195862.patch.58bbfeb6985c@nixpkgs.nixlore.dev>
 In-Reply-To: <195862@nixpkgs.nixlore.dev>
 References: <195862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/cfc636c357a07270223ec96c5be507faecada6e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/58bbfeb6985c406ef55ff3cd927bb723c612c023
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/srelay/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/nntp-proxy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/srelay/default.nix b/pkgs/tools/networking/srelay/default.nix
-index da09395fc7a8..709e4f9594a4 100644
---- a/pkgs/tools/networking/srelay/default.nix
-+++ b/pkgs/tools/networking/srelay/default.nix
+diff --git a/pkgs/applications/networking/nntp-proxy/default.nix b/pkgs/applications/networking/nntp-proxy/default.nix
+index 626913cd60a4..a3a136a32695 100644
+--- a/pkgs/applications/networking/nntp-proxy/default.nix
++++ b/pkgs/applications/networking/nntp-proxy/default.nix
 @@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl }:
-+{ lib, stdenv, fetchurl, libxcrypt }:
+-{ lib, stdenv, fetchFromGitHub, libconfig, pkg-config, libevent, openssl }:
++{ lib, stdenv, fetchFromGitHub, libconfig, pkg-config, libevent, openssl, libxcrypt }:
  
- stdenv.mkDerivation rec {
-   pname = "srelay";
-@@ -11,6 +11,8 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation {
+   pname = "nntp-proxy";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation {
+   };
  
-   patches = [ ./arm.patch ];
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ libconfig libevent openssl ];
++  buildInputs = [ libconfig libevent openssl libxcrypt ];
  
-+  buildInputs = [ libxcrypt ];
-+
-   installPhase = "install -D srelay $out/bin/srelay";
+   installFlags = [ "INSTALL_DIR=$(out)/bin/" ];
  
-   meta = {
