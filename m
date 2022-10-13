@@ -1,39 +1,37 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] kodi: fix build with libxcrypt
-Date: Thu, 13 Oct 2022 21:31:29 +0000
-Message-ID: <195862.patch.64e160c0b01a@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] pure-ftpd: fix build with libxcrypt
+Date: Thu, 13 Oct 2022 21:31:30 +0000
+Message-ID: <195862.patch.24bc4540bfd3@nixpkgs.nixlore.dev>
 In-Reply-To: <195862@nixpkgs.nixlore.dev>
 References: <195862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/64e160c0b01a4f30307defe42834d14d1f57233e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/24bc4540bfd314e90881bade8bed7557090cfa7b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/kodi/unwrapped.nix | 4 ++--
+ pkgs/servers/ftp/pure-ftpd/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
-index a37e5c92e241..a272f90bd333 100644
---- a/pkgs/applications/video/kodi/unwrapped.nix
-+++ b/pkgs/applications/video/kodi/unwrapped.nix
-@@ -1,6 +1,6 @@
- { stdenv, lib, fetchFromGitHub, autoconf, automake, libtool, makeWrapper
- , pkg-config, cmake, yasm, python3Packages
--, libgcrypt, libgpg-error, libunistring
-+, libxcrypt, libgcrypt, libgpg-error, libunistring
- , boost, avahi, lame
- , gettext, pcre-cpp, yajl, fribidi, which
- , openssl, gperf, tinyxml2, taglib, libssh, swig, jre_headless
-@@ -131,7 +131,7 @@ in stdenv.mkDerivation {
-       sqlite libmysqlclient avahi lame
-       curl bzip2 zip unzip glxinfo
-       libcec libcec_platform dcadec libuuid
--      libgcrypt libgpg-error libunistring
-+      libxcrypt libgcrypt libgpg-error libunistring
-       libcrossguid libplist
-       bluez giflib glib harfbuzz lcms2 libpthreadstubs
-       ffmpeg flatbuffers fstrcmp rapidjson
+diff --git a/pkgs/servers/ftp/pure-ftpd/default.nix b/pkgs/servers/ftp/pure-ftpd/default.nix
+index 15f1520b8070..fe82f1c4679d 100644
+--- a/pkgs/servers/ftp/pure-ftpd/default.nix
++++ b/pkgs/servers/ftp/pure-ftpd/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, openssl, pam, fetchpatch }:
++{ lib, stdenv, fetchurl, openssl, pam, libxcrypt }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "pure-ftpd";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-QWD2a3ZhXuojl+rE6j8KFGt5KCB7ebxMwvma17e9lRM=";
+   };
+ 
+-  buildInputs = [ openssl pam ];
++  buildInputs = [ openssl pam libxcrypt ];
+ 
+   configureFlags = [ "--with-tls" ];
+ 
