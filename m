@@ -1,41 +1,36 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] postgresql15Packages.wal2json: 2.4 -> 2.5
-Date: Thu, 13 Oct 2022 15:58:03 +0000
-Message-ID: <195825.patch.d45bce3fe612@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] postgresql15Packages.tsearch_extras: remove unneeded parameter
+Date: Thu, 13 Oct 2022 15:58:04 +0000
+Message-ID: <195825.patch.19a7affebe7e@nixpkgs.nixlore.dev>
 In-Reply-To: <195825@nixpkgs.nixlore.dev>
 References: <195825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195825/commits/d45bce3fe61248c130f6294df649a17db5cfd5bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195825/commits/19a7affebe7e31957fa1d20301de1d3ef37bebc3
 X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/eulerto/wal2json/releases/tag/wal2json_2_5
 ---
- pkgs/servers/sql/postgresql/ext/wal2json.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/sql/postgresql/ext/tsearch_extras.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/wal2json.nix b/pkgs/servers/sql/postgresql/ext/wal2json.nix
-index d00e3a175328..f9e01a7bd517 100644
---- a/pkgs/servers/sql/postgresql/ext/wal2json.nix
-+++ b/pkgs/servers/sql/postgresql/ext/wal2json.nix
-@@ -1,14 +1,14 @@
--{ lib, stdenv, fetchFromGitHub, bison, flex, postgresql }:
+diff --git a/pkgs/servers/sql/postgresql/ext/tsearch_extras.nix b/pkgs/servers/sql/postgresql/ext/tsearch_extras.nix
+index 3f3b2aa4f143..582451b3ba44 100644
+--- a/pkgs/servers/sql/postgresql/ext/tsearch_extras.nix
++++ b/pkgs/servers/sql/postgresql/ext/tsearch_extras.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, postgresql }:
 +{ lib, stdenv, fetchFromGitHub, postgresql }:
  
- stdenv.mkDerivation rec {
-   pname = "wal2json";
--  version = "2.4";
-+  version = "2.5";
- 
-   src = fetchFromGitHub {
-     owner = "eulerto";
-     repo = "wal2json";
-     rev = "wal2json_${builtins.replaceStrings ["."] ["_"] version}";
--    sha256 = "sha256-EB+tCaILWsU9fDhqosl6EyMoYBd6SHISFfyxiZ9pNOk=";
-+    sha256 = "sha256-Gpc9uDKrs/dmVSFgdgHM453+TaEnhRh9t0gDbSn8FUI=";
+ stdenv.mkDerivation {
+   pname = "tsearch-extras";
+@@ -11,7 +11,6 @@ stdenv.mkDerivation {
+     sha256 = "18j0saqblg3jhrz38splk173xjwdf32c67ymm18m8n5y94h8d2ba";
    };
  
+-  nativenativeBuildInputs = [ pkg-config ];
    buildInputs = [ postgresql ];
+ 
+   installPhase = ''
