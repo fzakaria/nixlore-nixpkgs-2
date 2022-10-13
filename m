@@ -1,17 +1,20 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-22.05] wavpack: 5.4.0 -> 5.5.0
-Date: Thu, 13 Oct 2022 08:59:57 +0000
-Message-ID: <195733.r1140365423@nixpkgs.nixlore.dev>
-In-Reply-To: <195733@nixpkgs.nixlore.dev>
-References: <195733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pysimplegui: 4.60.3 -> 4.60.4
+Date: Thu, 13 Oct 2022 09:00:11 +0000
+Message-ID: <195590.c1277274813@nixpkgs.nixlore.dev>
+In-Reply-To: <195590@nixpkgs.nixlore.dev>
+References: <195590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195733#pullrequestreview-1140365423
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195590#issuecomment-1277274813
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 195590` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: yorickvP <yorickvP@users.noreply.github.com>
+  2 packages built:
+
+- python310Packages.pysimplegui
+- python39Packages.pysimplegui
