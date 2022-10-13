@@ -1,38 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] swift: fix build with libxcrypt
-Date: Thu, 13 Oct 2022 21:32:11 +0000
-Message-ID: <195862.patch.3cedef1b6ac0@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] util-linux: pass libxcrypt, so sulogin gets built
+Date: Thu, 13 Oct 2022 21:32:12 +0000
+Message-ID: <195862.patch.73ffee897887@nixpkgs.nixlore.dev>
 In-Reply-To: <195862@nixpkgs.nixlore.dev>
 References: <195862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/3cedef1b6ac07f55786c21bf65f0445720a94326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/73ffee897887c5ae7d5077ad5255ecb818ea79eb
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Util-linux does not fail when crypt() isn't available. It just doesn't
+build sulogin, which in turn breaks the initrd-builder for the
+systemd-stage-1 tests.
 ---
- pkgs/development/compilers/swift/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/os-specific/linux/util-linux/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/swift/default.nix b/pkgs/development/compilers/swift/default.nix
-index 4109d6ee6dac..0ea6e7b07596 100644
---- a/pkgs/development/compilers/swift/default.nix
-+++ b/pkgs/development/compilers/swift/default.nix
-@@ -14,6 +14,7 @@
- , python3
- , ncurses
- , libuuid
+diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
+index d57fdba7310b..8df231c961e2 100644
+--- a/pkgs/os-specific/linux/util-linux/default.nix
++++ b/pkgs/os-specific/linux/util-linux/default.nix
+@@ -1,6 +1,7 @@
+ { lib, stdenv, fetchurl, pkg-config, zlib, shadow
+ , capabilitiesSupport ? true
+ , libcap_ng
 +, libxcrypt
- , icu
- , libgcc
- , libblocksruntime
-@@ -195,6 +196,7 @@ let
-     libedit
-     libgcc
-     libuuid
-+    libxcrypt
-     libxml2
-     ncurses
-     sqlite
+ , ncursesSupport ? true
+ , ncurses
+ , pamSupport ? true
+@@ -68,7 +69,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config ]
+     ++ lib.optionals translateManpages [ po4a ];
+ 
+-  buildInputs = [ zlib ]
++  buildInputs = [ zlib libxcrypt ]
+     ++ lib.optionals pamSupport [ pam ]
+     ++ lib.optionals capabilitiesSupport [ libcap_ng ]
+     ++ lib.optionals ncursesSupport [ ncurses ]
