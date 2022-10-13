@@ -1,44 +1,15 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresql_jdbc: 42.2.20 -> 42.5.0
-Date: Thu, 13 Oct 2022 21:05:01 +0000
-Message-ID: <195860.patch.6def56c5e748@nixpkgs.nixlore.dev>
-In-Reply-To: <195860@nixpkgs.nixlore.dev>
-References: <195860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mesa: 22.1.7 -> 22.2.1
+Date: Thu, 13 Oct 2022 21:08:09 +0000
+Message-ID: <195687.merged.1665695289@nixpkgs.nixlore.dev>
+In-Reply-To: <195687@nixpkgs.nixlore.dev>
+References: <195687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195860/commits/6def56c5e7483724f5ac12880c698f8ca03bb955
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195687
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-31197 and CVE-2022-21724.
-
-https://jdbc.postgresql.org/changelogs/2021-10-18-42.3.0-release/
-https://jdbc.postgresql.org/changelogs/2022-06-09-42.4.0-release/
-https://jdbc.postgresql.org/changelogs/2022-08-03-42.4.1-release/
-https://jdbc.postgresql.org/changelogs/2022-08-17-42.4.2-release/
-https://jdbc.postgresql.org/changelogs/2022-08-24-42.5.0-release/
----
- pkgs/development/java-modules/postgresql_jdbc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/java-modules/postgresql_jdbc/default.nix b/pkgs/development/java-modules/postgresql_jdbc/default.nix
-index f58441beedbf..7c20e42d4cc9 100644
---- a/pkgs/development/java-modules/postgresql_jdbc/default.nix
-+++ b/pkgs/development/java-modules/postgresql_jdbc/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "postgresql-jdbc";
--  version = "42.2.20";
-+  version = "42.5.0";
- 
-   src = fetchMavenArtifact {
-     artifactId = "postgresql";
-     groupId = "org.postgresql";
--    sha256 = "0kjilsrz9shymfki48kg1q84la1870ixlh2lnfw347x8mqw2k2vh";
-+    sha256 = "sha256-pNGLWrGuuShaixezZfQk8mhEUinKv45BIRXbYVK33uM=";
-     inherit version;
-   };
- 
+Merged into staging as 3e26c5e2a2f5f250ab2121fa664ee0be9dbb2511.
