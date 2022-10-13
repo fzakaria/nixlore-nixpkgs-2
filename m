@@ -1,37 +1,39 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] cernlib: fix build with libxcrypt
-Date: Thu, 13 Oct 2022 21:31:31 +0000
-Message-ID: <195862.patch.31f1f3627dbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] bozohttpd: fix build with libxcrypt
+Date: Thu, 13 Oct 2022 21:31:32 +0000
+Message-ID: <195862.patch.e33af60685cb@nixpkgs.nixlore.dev>
 In-Reply-To: <195862@nixpkgs.nixlore.dev>
 References: <195862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/31f1f3627dbd5ee02ae639fe146183401fa4c36f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/e33af60685cb9e8d3b3feed8ffe778d7e162af85
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/physics/cernlib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/http/bozohttpd/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/physics/cernlib/default.nix b/pkgs/development/libraries/physics/cernlib/default.nix
-index 77ad6e201a32..8eae6fcaad55 100644
---- a/pkgs/development/libraries/physics/cernlib/default.nix
-+++ b/pkgs/development/libraries/physics/cernlib/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, gfortran, imake, makedepend, motif, xorg }:
-+{ lib, stdenv, fetchurl, gfortran, imake, makedepend, motif, xorg, libxcrypt }:
+diff --git a/pkgs/servers/http/bozohttpd/default.nix b/pkgs/servers/http/bozohttpd/default.nix
+index 1574a953b174..b236e1f2621f 100644
+--- a/pkgs/servers/http/bozohttpd/default.nix
++++ b/pkgs/servers/http/bozohttpd/default.nix
+@@ -6,6 +6,7 @@
+ , inetutils
+ , wget
+ , openssl
++, libxcrypt
+ , minimal ? false
+ , userSupport ? !minimal
+ , cgiSupport ? !minimal
+@@ -42,7 +43,7 @@ stdenv.mkDerivation rec {
+   ];
+   patchFlags = [ "-p3" ];
  
- stdenv.mkDerivation rec {
-   version = "2006";
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0awla1rl96z82br7slcmg8ks1d2a7slk6dj79ywb871j2ksi3fky";
-   };
+-  buildInputs = [ openssl ] ++ optional (luaSupport) lua;
++  buildInputs = [ openssl libxcrypt ] ++ optional (luaSupport) lua;
+   nativeBuildInputs = [ bmake groff ];
  
--  buildInputs = with xorg; [ gfortran motif libX11 libXft libXt ];
-+  buildInputs = with xorg; [ gfortran motif libX11 libXft libXt libxcrypt ];
-   nativeBuildInputs = [ imake makedepend ];
-   sourceRoot = ".";
- 
+   COPTS = [
