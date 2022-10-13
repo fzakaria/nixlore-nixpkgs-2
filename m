@@ -1,27 +1,18 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/top-level: add includeBuildDependencies option
-Date: Thu, 13 Oct 2022 21:36:52 +0000
-Message-ID: <195511.r1141501949@nixpkgs.nixlore.dev>
-In-Reply-To: <195511@nixpkgs.nixlore.dev>
-References: <195511@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/11]_rocm:_5.2.3_=E2=86=92_5.3.0?=
+Date: Thu, 13 Oct 2022 21:42:08 +0000
+Message-ID: <195403.c1278208463@nixpkgs.nixlore.dev>
+In-Reply-To: <195403@nixpkgs.nixlore.dev>
+References: <195403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195511#pullrequestreview-1141501949
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195403#issuecomment-1278208463
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thanks for testing and for merging it!
 
-I like the idea.
-
-It's a problem I've also encountered and solved independently for `nixos/tests/nixops/default.nix`, but that solution required `virtualisation.additionalPaths`; so not immediately transferable to NixOS itself. I'm glad to see a more general and cleaner solution.
-If I'm not mistaken, the nixops test could be supported the following instead of my hacky solution:
-
-```
-  deployer.system.extraDependencies = nodes.server.config.system.build.toplevel;
-  server.system.includeBuildDependencies = true;
-```
-
-You might also be interested in what I've written down for a more efficient solution in https://github.com/NixOS/nixpkgs/issues/180529, but let's not work on that in this PR.
+I know, it would be really nice to reduce the patches again, I hope I find some time to do that. The rocm-comgr patch is already upstream, it just didn’t make it into this release.
+There were quite a few cmake changes this release. In general, the build system moved into the right direction of being more generic, it just doesn’t handle the nix qirks well (e.g. doesn’t expect the `CMAKE_INSTALL_LIBDIR` and others to be an absolute path).
