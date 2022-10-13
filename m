@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-websecurityscanner: 1.9.1 -> 1.9.2
-Date: Thu, 13 Oct 2022 03:55:48 +0000
-Message-ID: <195767.patch.03c8988a1f7c@nixpkgs.nixlore.dev>
-In-Reply-To: <195767@nixpkgs.nixlore.dev>
-References: <195767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] terraform-providers: update 2022-10-13
+Date: Thu, 13 Oct 2022 04:00:37 +0000
+Message-ID: <195768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195767/commits/03c8988a1f7c90d652a995b9242b1d7d82ef1c2a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195768
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../google-cloud-websecurityscanner/default.nix               | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-diff --git a/pkgs/development/python-modules/google-cloud-websecurityscanner/default.nix b/pkgs/development/python-modules/google-cloud-websecurityscanner/default.nix
-index 0e2cc1cac338..d35944777fbf 100644
---- a/pkgs/development/python-modules/google-cloud-websecurityscanner/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-websecurityscanner/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-websecurityscanner";
--  version = "1.9.1";
-+  version = "1.9.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-TBZI32KX1c5XPAV1AmjQvQVhE5UgGOGd5U/enLRV3IU=";
-+    hash = "sha256-fUnoV5I9kMwC9zUdsHit6MbIYFV+3E+GT76vwEmzNNs=";
-   };
- 
-   propagatedBuildInputs = [
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195768
+base-commit: c2dda2338be06567b3e397620653426b5dcd51d8
