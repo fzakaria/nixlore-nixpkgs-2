@@ -1,28 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "jlamur" <jlamur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] paho-mqtt-c: init at 1.3.11, paho-mqtt-cpp: init at 1.2.0
-Date: Thu, 13 Oct 2022 17:30:06 +0000
-Message-ID: <194375.rc994932367@nixpkgs.nixlore.dev>
-In-Reply-To: <194375.rc994666901@nixpkgs.nixlore.dev>
-References: <194375@nixpkgs.nixlore.dev> <194375.rc994666901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] configure widevine for qutebrowser
+Date: Thu, 13 Oct 2022 18:14:40 +0000
+Message-ID: <194479.rc994974792@nixpkgs.nixlore.dev>
+In-Reply-To: <194479.rc987421204@nixpkgs.nixlore.dev>
+References: <194479@nixpkgs.nixlore.dev> <194479.rc987421204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194375#discussion_r994932367
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194479#discussion_r994974792
+X-GitHub-Login: jlamur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/paho-mqtt-c/default.nix b/pkgs/development/libraries/paho-mqtt-c/default.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
+> @@ -123,14 +125,15 @@ in mkDerivationWith python3Packages.buildPythonApplication rec {
 > [...]
-> +
-> +  cmakeFlags = [ "-DPAHO_WITH_SSL=TRUE" ];
-> +
-> +  postFixup = ''
-> +    # for dlopen
-> +    wrapProgram $out/bin/MQTTVersion \
-> +      --prefix LD_LIBRARY_PATH : "$out/lib" \
-> +      --prefix DYLD_LIBRARY_PATH : "$out/lib"
+>      )
+>    '';
+>  
+>    meta = with lib; {
+>      homepage    = "https://github.com/The-Compiler/qutebrowser";
+>      description = "Keyboard-focused browser with a minimal GUI";
+> -    license     = licenses.gpl3Plus;
+> +    license     = if enableWideVine then licenses.unfree else licenses.gpl3Plus;
 
-It tries to dlopen 4 libraries:
-https://github.com/eclipse/paho.mqtt.c/blob/7c0735a5f02052c275baddb4f01f1f4dabdfed20/src/MQTTVersion.c#L57
+I left the GPL3+ license, as proposed.
