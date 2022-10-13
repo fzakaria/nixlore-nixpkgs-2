@@ -1,70 +1,41 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_ocamlPackages.findlib:_1.9.3_=E2=86=92_1.9.6?=
-Date: Thu, 13 Oct 2022 16:08:08 +0000
-Message-ID: <195827.patch.a7cbfc097d37@nixpkgs.nixlore.dev>
-In-Reply-To: <195827@nixpkgs.nixlore.dev>
-References: <195827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openssl: revert withdrawn releases
+Date: Thu, 13 Oct 2022 16:12:24 +0000
+Message-ID: <195828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195827/commits/a7cbfc097d3725ffc97c8606f79fd3c3c38449cb
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195828
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ocaml/findlib/default.nix    | 12 ++++++------
- .../tools/ocaml/findlib/install_topfind.patch       | 13 +++++++------
- 2 files changed, 13 insertions(+), 12 deletions(-)
+###### Description of changes
+https://mta.openssl.org/pipermail/openssl-announce/2022-October/000237.html
 
-diff --git a/pkgs/development/tools/ocaml/findlib/default.nix b/pkgs/development/tools/ocaml/findlib/default.nix
-index 5a9b08e20d0b..51df81cea5ef 100644
---- a/pkgs/development/tools/ocaml/findlib/default.nix
-+++ b/pkgs/development/tools/ocaml/findlib/default.nix
-@@ -1,16 +1,16 @@
--{ lib, stdenv, fetchurl, fetchpatch, m4, ncurses, ocaml, writeText }:
-+{ lib, stdenv, fetchurl, ncurses, ocaml, writeText }:
- 
- stdenv.mkDerivation rec {
--  pname = "ocaml-findlib";
--  version = "1.9.3";
-+  pname = "ocaml${ocaml.version}-findlib";
-+  version = "1.9.6";
- 
-   src = fetchurl {
-     url = "http://download.camlcity.org/download/findlib-${version}.tar.gz";
--    sha256 = "sha256:0hfcwamcvinmww59b5i4yxbf0kxyzkp5qv3d1c7ybn9q52vgq463";
-+    sha256 = "sha256-LfmWJ5rha2Bttf9Yefk9v63giY258aPoL3+EX6opMKI=";
-   };
- 
--  nativeBuildInputs = [m4 ocaml];
--  buildInputs = [ ncurses ];
-+  nativeBuildInputs = [ ocaml ];
-+  buildInputs = lib.optional (lib.versionOlder ocaml.version "4.07") ncurses;
- 
-   patches = [ ./ldconf.patch ./install_topfind.patch ];
- 
-diff --git a/pkgs/development/tools/ocaml/findlib/install_topfind.patch b/pkgs/development/tools/ocaml/findlib/install_topfind.patch
-index e961b3059065..c8bb6f8f7a33 100644
---- a/pkgs/development/tools/ocaml/findlib/install_topfind.patch
-+++ b/pkgs/development/tools/ocaml/findlib/install_topfind.patch
-@@ -1,12 +1,13 @@
- --- a/src/findlib/Makefile
- +++ b/src/findlib/Makefile
--@@ -123,7 +123,7 @@ clean:
-+@@ -123,8 +123,8 @@
-  install: all
-- 	mkdir -p "$(prefix)$(OCAML_SITELIB)/$(NAME)"
-- 	mkdir -p "$(prefix)$(OCAMLFIND_BIN)"
---	test $(INSTALL_TOPFIND) -eq 0 || cp topfind "$(prefix)$(OCAML_CORE_STDLIB)"
--+	test $(INSTALL_TOPFIND) -eq 0 || cp topfind "$(prefix)$(OCAML_SITELIB)"
-+ 	$(INSTALLDIR) "$(DESTDIR)$(prefix)$(OCAML_SITELIB)/$(NAME)"
-+ 	$(INSTALLDIR) "$(DESTDIR)$(prefix)$(OCAMLFIND_BIN)"
-+-	test $(INSTALL_TOPFIND) -eq 0 || $(INSTALLDIR) "$(DESTDIR)$(prefix)$(OCAML_CORE_STDLIB)"
-+-	test $(INSTALL_TOPFIND) -eq 0 || $(INSTALLFILE) topfind "$(DESTDIR)$(prefix)$(OCAML_CORE_STDLIB)/"
-++	test $(INSTALL_TOPFIND) -eq 0 || $(INSTALLDIR) "$(DESTDIR)$(prefix)$(OCAML_SITELIB)"
-++	test $(INSTALL_TOPFIND) -eq 0 || $(INSTALLFILE) topfind "$(DESTDIR)$(prefix)$(OCAML_SITELIB)/"
-  	files=`$(SH) $(TOP)/tools/collect_files $(TOP)/Makefile.config \
-  	findlib.cmi findlib.mli findlib.cma findlib.cmxa findlib$(LIB_SUFFIX) findlib.cmxs \
-  	findlib_config.cmi findlib_config.ml topfind.cmi topfind.mli \
--
+also https://www.openssl.org/source/openssl-1.1.1r.tar.gz 404s now
+
+###### Things done
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195828
+base-commit: 62bcf0ac6285e98583d42b41649bd3d1aaab6896
