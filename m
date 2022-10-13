@@ -1,15 +1,15 @@
-From: "Kid0h" <Kid0h@users.noreply.github.com>
+From: "soupglasses" <soupglasses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: lutris: overwatch 2 - Nvidia X Error: Overflow with BadValue (MIT-SHM).
-Date: Thu, 13 Oct 2022 20:12:42 +0000
-Message-ID: <195126.c1278127511@nixpkgs.nixlore.dev>
+Date: Thu, 13 Oct 2022 20:21:34 +0000
+Message-ID: <195126.c1278135518@nixpkgs.nixlore.dev>
 In-Reply-To: <195126@nixpkgs.nixlore.dev>
 References: <195126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195126#issuecomment-1278127511
-X-GitHub-Login: Kid0h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195126#issuecomment-1278135518
+X-GitHub-Login: soupglasses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-btw, the explorer.exe explosion isn't present just with OW2, you can't really launch anything with Caffe (or wine-tkg-staging, same thing).
+Yeah, no that is a Wine issue. Hence why this issue is now about the Overflow with Lutris and Wine-Staging Which is a issue of how the fhsenv is set up. Sadly hard to give a good statement for a PR about this still, seeing how the game does not launch due to Wine related issues :/
