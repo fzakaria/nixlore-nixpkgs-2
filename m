@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] terraform-providers: update 2022-10-13
-Date: Thu, 13 Oct 2022 04:23:04 +0000
-Message-ID: <195768.merged.1665634984@nixpkgs.nixlore.dev>
-In-Reply-To: <195768@nixpkgs.nixlore.dev>
-References: <195768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.fastapi-mail: 1.1.5 -> 1.2.0
+Date: Thu, 13 Oct 2022 04:56:01 +0000
+Message-ID: <195756.r1140050062@nixpkgs.nixlore.dev>
+In-Reply-To: <195756@nixpkgs.nixlore.dev>
+References: <195756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195768
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195756#pullrequestreview-1140050062
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfea568da97a2668ef3cb3fc42eaacfb0e706807.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 195756 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python310Packages.fastapi-mail
+- python39Packages.fastapi-mail
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
