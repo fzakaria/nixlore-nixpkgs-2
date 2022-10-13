@@ -1,38 +1,37 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] shellhub-agent: fix build with libxcrypt
-Date: Thu, 13 Oct 2022 21:31:44 +0000
-Message-ID: <195862.patch.7b33ea4752ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] pam_mysql: fix build with libxcrypt
+Date: Thu, 13 Oct 2022 21:31:45 +0000
+Message-ID: <195862.patch.9fb94a820df8@nixpkgs.nixlore.dev>
 In-Reply-To: <195862@nixpkgs.nixlore.dev>
 References: <195862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/7b33ea4752ea81e33faf8cba29b4e60252207ca6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/9fb94a820df8a469b2f0116540959691d96c4b26
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/shellhub-agent/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/os-specific/linux/pam_mysql/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/shellhub-agent/default.nix b/pkgs/applications/networking/shellhub-agent/default.nix
-index a04e9a82e8c4..86242b5641e9 100644
---- a/pkgs/applications/networking/shellhub-agent/default.nix
-+++ b/pkgs/applications/networking/shellhub-agent/default.nix
-@@ -4,6 +4,7 @@
- , gitUpdater
- , makeWrapper
- , openssh
-+, libxcrypt
- }:
+diff --git a/pkgs/os-specific/linux/pam_mysql/default.nix b/pkgs/os-specific/linux/pam_mysql/default.nix
+index 807899cf2b28..036d4b20cb4c 100644
+--- a/pkgs/os-specific/linux/pam_mysql/default.nix
++++ b/pkgs/os-specific/linux/pam_mysql/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, meson, ninja, pam, pkg-config, libmysqlclient, mariadb }:
++{ lib, stdenv, fetchFromGitHub, meson, ninja, pam, pkg-config, libmysqlclient, mariadb, libxcrypt }:
  
- buildGoModule rec {
-@@ -31,6 +32,7 @@ buildGoModule rec {
+ stdenv.mkDerivation rec {
+   pname = "pam_mysql";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
    };
  
-   nativeBuildInputs = [ makeWrapper ];
-+  buildInputs = [ libxcrypt ];
+   nativeBuildInputs = [ meson pkg-config ninja ];
+-  buildInputs = [ pam libmysqlclient mariadb ];
++  buildInputs = [ pam libmysqlclient mariadb libxcrypt ];
  
-   postInstall = ''
-     wrapProgram $out/bin/agent --prefix PATH : ${lib.makeBinPath [ openssh ]}
+   meta = with lib; {
+     description = "PAM authentication module against a MySQL database";
