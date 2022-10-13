@@ -1,19 +1,15 @@
-From: "karolchmist" <karolchmist@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fheroes2: 0.9.19 -> 0.9.20
-Date: Thu, 13 Oct 2022 10:56:19 +0000
-Message-ID: <195399.r1140560742@nixpkgs.nixlore.dev>
-In-Reply-To: <195399@nixpkgs.nixlore.dev>
-References: <195399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-unwrapped: 102.3.1 -> 102.3.2
+Date: Thu, 13 Oct 2022 11:28:12 +0000
+Message-ID: <195163.c1277458388@nixpkgs.nixlore.dev>
+In-Reply-To: <195163@nixpkgs.nixlore.dev>
+References: <195163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195399#pullrequestreview-1140560742
-X-GitHub-Login: karolchmist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195163#issuecomment-1277458388
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, it works
-
-Reviewed-by: karolchmist <karolchmist@users.noreply.github.com>
+I suppose it shouldn't reopen when I close it now.
