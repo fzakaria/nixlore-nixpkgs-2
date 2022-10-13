@@ -1,62 +1,39 @@
-From: "Raphael Robatsch" <raphael-git@tapesoftware.net>
+From: "ankhers" <ankhers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mgba: 0.9.3 -> 0.10.0
-Date: Thu, 13 Oct 2022 15:57:54 +0000
-Message-ID: <195824.patch.fff19b1128be@nixpkgs.nixlore.dev>
-In-Reply-To: <195824@nixpkgs.nixlore.dev>
-References: <195824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] postgresql_15: init at 15.0
+Date: Thu, 13 Oct 2022 15:57:57 +0000
+Message-ID: <195825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195824/commits/fff19b1128befc0cd335351eb813de61ca907852
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195825
+X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/mgba/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/emulators/mgba/default.nix b/pkgs/applications/emulators/mgba/default.nix
-index 4424bedc6f23..870d821ecd1b 100644
---- a/pkgs/applications/emulators/mgba/default.nix
-+++ b/pkgs/applications/emulators/mgba/default.nix
-@@ -9,6 +9,7 @@
- , libedit
- , libelf
- , libzip
-+, lua5_4
- , makeDesktopItem
- , minizip
- , pkg-config
-@@ -20,13 +21,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "mgba";
--  version = "0.9.3";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "mgba-emu";
-     repo = "mgba";
-     rev = version;
--    hash = "sha256-0ZtoyyoD+YjplJlPFpZgIg5119j/6X8ZaSZP+UpX5K0=";
-+    hash = "sha256-2thc2v3aD8t1PrREZIjzRuYfP7b3BA7uFb6R95zxsZI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -43,6 +44,7 @@ stdenv.mkDerivation rec {
-     libedit
-     libelf
-     libzip
-+    lua5_4
-     minizip
-     qtbase
-     qtmultimedia
-@@ -79,6 +81,7 @@ stdenv.mkDerivation rec {
-       runners, and a modern feature set for emulators that older emulators may
-       not support.
-     '';
-+    changelog = "https://github.com/mgba-emu/mgba/blob/${version}/CHANGES";
-     license = licenses.mpl20;
-     maintainers = with maintainers; [ MP2E AndersonTorres ];
-     platforms = platforms.linux;
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195825
+base-commit: 1a33c4f1ef6817460ba046b8fa0d8d5c5026c762
