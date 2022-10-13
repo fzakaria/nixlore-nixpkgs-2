@@ -1,15 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatty: unbreak by migrating to libsoup3
-Date: Thu, 13 Oct 2022 23:09:52 +0000
-Message-ID: <195872.c1278269890@nixpkgs.nixlore.dev>
-In-Reply-To: <195872@nixpkgs.nixlore.dev>
-References: <195872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentelemetry-collector-contrib: 0.61.0 -> 0.62.0
+Date: Thu, 13 Oct 2022 23:17:07 +0000
+Message-ID: <195857.merged.1665703027@nixpkgs.nixlore.dev>
+In-Reply-To: <195857@nixpkgs.nixlore.dev>
+References: <195857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195872#issuecomment-1278269890
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195857
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a way we can safely patch chatty to unbreak it? libsoup3 dependence comes via evolution-data-server, but I see https://source.puri.sm/Librem5/chatty/-/blob/8b888af985343bf3b21bcd7f2ee5d598dc62f95f/debian/control doesn't depend on evolution. Rather, that depends on https://packages.debian.org/sid/libebook-contacts1.2-dev . Perhaps we can split that out?
+Merged into master as 06204059f788dad2be2283c33ebe30fa606f4b18.
