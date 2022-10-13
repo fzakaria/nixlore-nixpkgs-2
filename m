@@ -1,24 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] doc/stdenv: Move non-stdenv hooks out of stdenv chapter
-Date: Thu, 13 Oct 2022 13:47:37 +0000
-Message-ID: <195796.rc994669749@nixpkgs.nixlore.dev>
-In-Reply-To: <195796.patch.2db8de920eeb@nixpkgs.nixlore.dev>
-References: <195796@nixpkgs.nixlore.dev> <195796.patch.2db8de920eeb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csound-manual: unstable-2019-02-22 -> 6.17.0
+Date: Thu, 13 Oct 2022 13:47:39 +0000
+Message-ID: <195806.r1140831027@nixpkgs.nixlore.dev>
+In-Reply-To: <195806@nixpkgs.nixlore.dev>
+References: <195806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195796#discussion_r994669749
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195806#pullrequestreview-1140831027
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/hooks/automake.section.md b/doc/hooks/automake.section.md
-> @@ -0,0 +1,4 @@
-> +
-> +### Automake {#setup-hook-automake}
-> +
-> +Adds the `share/aclocal` subdirectory of each build input to the `ACLOCAL_PATH` environment variable.
+Approved.
 
-Short files like this one are necessary for doc tooling reasons.
+it works on aarch64-darwin
+It came to my attention that the samples and csd's are missing in the final output. But that's an issue for another time.
 
-Instead of worrying about short files, we should be adding examples, explanations, etc, or move the content to other chapters and perhaps index them. That's for later though.
+Reviewed-by: hlolli <hlolli@users.noreply.github.com>
