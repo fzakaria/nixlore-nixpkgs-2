@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jd-cli: init at 1.2.1
-Date: Wed, 12 Oct 2022 23:07:56 +0000
-Message-ID: <187927.c1276821675@nixpkgs.nixlore.dev>
-In-Reply-To: <187927@nixpkgs.nixlore.dev>
-References: <187927@nixpkgs.nixlore.dev>
+Date: Thu, 13 Oct 2022 00:31:07 +0000
+Message-ID: <187927.rc994004548@nixpkgs.nixlore.dev>
+In-Reply-To: <187927.patch.437ae8dfd5f2@nixpkgs.nixlore.dev>
+References: <187927@nixpkgs.nixlore.dev> <187927.patch.437ae8dfd5f2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187927#issuecomment-1276821675
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187927#discussion_r994004548
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/tools/security/jd-cli/default.nix b/pkgs/tools/security/jd-cli/default.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    hash = "sha256-rRttA5H0A0c44loBzbKH7Waoted3IsOgxGCD2VM0U/Q=";
+> +  };
+> +
+> +  deps = stdenv.mkDerivation {
+> +    name = "${pname}-deps";
+> +    inherit src;
+> +
+> +    buildInputs = [ maven ];
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1269
+This should be nativeBuildInputs.
