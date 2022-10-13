@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: make usage of luaPackages less confusing
-Date: Thu, 13 Oct 2022 07:54:03 +0000
-Message-ID: <195732.c1277186218@nixpkgs.nixlore.dev>
-In-Reply-To: <195732@nixpkgs.nixlore.dev>
-References: <195732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sickgear: 0.25.44 -> 0.25.46
+Date: Thu, 13 Oct 2022 07:58:55 +0000
+Message-ID: <195614.c1277192294@nixpkgs.nixlore.dev>
+In-Reply-To: <195614@nixpkgs.nixlore.dev>
+References: <195614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195732#issuecomment-1277186218
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195614#issuecomment-1277192294
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 195614` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/how-do-i-get-nvim-cmp-working-in-neovim/22398/2
+  1 package built:
+
+- sickgear
