@@ -1,37 +1,39 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] kermit: fix build with libxcrypt
-Date: Thu, 13 Oct 2022 21:31:50 +0000
-Message-ID: <195862.patch.bcdde95c79c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] root5: fix build with libxcrypt
+Date: Thu, 13 Oct 2022 21:31:51 +0000
+Message-ID: <195862.patch.6264d9461670@nixpkgs.nixlore.dev>
 In-Reply-To: <195862@nixpkgs.nixlore.dev>
 References: <195862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/bcdde95c79c94906ab8693fdd601bb72394d9357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/6264d9461670ec4d8e43a3b9cd906c1d1da6d403
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/kermit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/science/misc/root/5.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/kermit/default.nix b/pkgs/tools/misc/kermit/default.nix
-index 33644e911c63..bccecde01cc7 100644
---- a/pkgs/tools/misc/kermit/default.nix
-+++ b/pkgs/tools/misc/kermit/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, ncurses, glibc }:
-+{ lib, stdenv, fetchurl, ncurses, libxcrypt }:
- 
- stdenv.mkDerivation {
-   pname = "kermit";
-@@ -9,7 +9,7 @@ stdenv.mkDerivation {
-     sha256 = "0487mh6s99ijqf1pfmbm302pa5i4pzmm8s439hdl1ffs5g8jqpqd";
+diff --git a/pkgs/applications/science/misc/root/5.nix b/pkgs/applications/science/misc/root/5.nix
+index 84443645865e..1b4d6bcd0486 100644
+--- a/pkgs/applications/science/misc/root/5.nix
++++ b/pkgs/applications/science/misc/root/5.nix
+@@ -14,6 +14,7 @@
+ , libGL
+ , zlib
+ , libxml2
++, libxcrypt
+ , lz4
+ , xz
+ , gsl_1
+@@ -33,7 +34,7 @@ stdenv.mkDerivation rec {
    };
  
--  buildInputs = [ ncurses glibc ];
-+  buildInputs = [ ncurses libxcrypt ];
- 
-   unpackPhase = ''
-     mkdir -p src
+   nativeBuildInputs = [ cmake pkg-config ];
+-  buildInputs = [ pcre python2 zlib libxml2 lz4 xz gsl_1 xxHash ]
++  buildInputs = [ pcre python2 zlib libxml2 lz4 xz gsl_1 xxHash libxcrypt ]
+     ++ lib.optionals (!stdenv.isDarwin) [ libX11 libXpm libXft libXext libGLU libGL ]
+     ++ lib.optionals (stdenv.isDarwin) [ Cocoa OpenGL ]
+   ;
