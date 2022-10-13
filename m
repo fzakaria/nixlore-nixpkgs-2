@@ -1,39 +1,87 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxkit: use buildGoModule
-Date: Thu, 13 Oct 2022 06:09:33 +0000
-Message-ID: <195769@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxkit: 0.8.0 -> 1.0.0
+Date: Thu, 13 Oct 2022 06:09:34 +0000
+Message-ID: <195769.patch.e76981c859e5@nixpkgs.nixlore.dev>
+In-Reply-To: <195769@nixpkgs.nixlore.dev>
+References: <195769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195769/commits/e76981c859e5da11df92406ad6e004a782ea3792
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195769
-base-commit: ae24d583aefba3220fe20f92adcf7b39bdacb5bb
+ .../tools/misc/linuxkit/default.nix           | 29 ++++++++++++++-----
+ pkgs/top-level/all-packages.nix               |  4 ++-
+ 2 files changed, 24 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/linuxkit/default.nix b/pkgs/development/tools/misc/linuxkit/default.nix
+index 94ae7f527125..bf02a6ad5569 100644
+--- a/pkgs/development/tools/misc/linuxkit/default.nix
++++ b/pkgs/development/tools/misc/linuxkit/default.nix
+@@ -1,11 +1,9 @@
+-{ lib, buildGoPackage, fetchFromGitHub }:
++{ lib, stdenv, buildGoModule, fetchFromGitHub, git, Virtualization, testers, linuxkit }:
+ 
+-buildGoPackage rec {
+-  pname   = "linuxkit";
++buildGoModule rec {
++  pname = "linuxkit";
+   version = "1.0.0";
+ 
+-  goPackagePath = "github.com/linuxkit/linuxkit";
+-
+   src = fetchFromGitHub {
+     owner = "linuxkit";
+     repo = "linuxkit";
+@@ -13,15 +11,30 @@ buildGoPackage rec {
+     sha256 = "sha256-y/jsMr7HmrHjVMn4fyQ3MPHION8hQO2G4udX1AMx8bk=";
+   };
+ 
+-  subPackages = [ "src/cmd/linuxkit" ];
++  vendorSha256 = null;
++
++  modRoot = "./src/cmd/linuxkit";
++
++  buildInputs = lib.optionals stdenv.isDarwin [ Virtualization ];
+ 
+-  ldflags = [ "-s" "-w" "-X ${goPackagePath}/src/cmd/linuxkit/version.GitCommit=${src.rev}" "-X ${goPackagePath}/src/cmd/linuxkit/version.Version=${version}" ];
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/linuxkit/linuxkit/src/cmd/linuxkit/version.Version=${version}"
++  ];
++
++  checkInputs = [ git ];
++
++  passthru.tests.version = testers.testVersion {
++    package = linuxkit;
++    command = "linuxkit version";
++  };
+ 
+   meta = with lib; {
+     description = "A toolkit for building secure, portable and lean operating systems for containers";
+     license = licenses.asl20;
+     homepage = "https://github.com/linuxkit/linuxkit";
+-    maintainers = [ maintainers.nicknovitski ];
++    maintainers = with maintainers; [ nicknovitski ];
+     platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8bf589bfa543..c94fbe001f20 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17029,7 +17029,9 @@ with pkgs;
+ 
+   libwhich = callPackage ../development/tools/misc/libwhich { };
+ 
+-  linuxkit = callPackage ../development/tools/misc/linuxkit { };
++  linuxkit = callPackage ../development/tools/misc/linuxkit {
++    inherit (darwin.apple_sdk_11_0.frameworks) Virtualization;
++  };
+ 
+   lit = callPackage ../development/tools/misc/lit { };
+ 
