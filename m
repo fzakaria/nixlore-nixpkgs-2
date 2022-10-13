@@ -1,76 +1,53 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] kea: build with openssl instead of botan2
-Date: Thu, 13 Oct 2022 03:43:09 +0000
-Message-ID: <195765.patch.707f2016aad8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] kea: build documentation and manpages
+Date: Thu, 13 Oct 2022 03:43:10 +0000
+Message-ID: <195765.patch.d2d5d5b22efe@nixpkgs.nixlore.dev>
 In-Reply-To: <195765@nixpkgs.nixlore.dev>
 References: <195765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195765/commits/707f2016aad8cd52a0814a57ba3e3d28bf06d62b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195765/commits/d2d5d5b22efe38b2d8b9595dcb95479863979305
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Botan is unfortunately lacking behind in TLSv1.3 support and other
-distros have also done this swap.
+Very easily due to the comforts of the sphinx hook <3
 ---
- pkgs/tools/networking/kea/default.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/kea/default.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/tools/networking/kea/default.nix b/pkgs/tools/networking/kea/default.nix
-index 88a0d0a180f0..1ad67e45f292 100644
+index 1ad67e45f292..13540b7e6247 100644
 --- a/pkgs/tools/networking/kea/default.nix
 +++ b/pkgs/tools/networking/kea/default.nix
-@@ -1,14 +1,20 @@
- { stdenv
- , lib
- , fetchurl
-+
-+# build time
- , autoreconfHook
- , pkg-config
-+
-+# runtime
- , boost
--, botan2
- , libmysqlclient
- , log4cplus
-+, openssl
- , postgresql
- , python3
-+
-+# tests
- , nixosTests
- }:
- 
-@@ -21,7 +27,9 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-2n2QymKncmAtrG535QcxkDhCKJWtaO6xQvFIfWfVMdI=";
-   };
- 
--  patches = [ ./dont-create-var.patch ];
-+  patches = [
-+    ./dont-create-var.patch
-+  ];
- 
-   postPatch = ''
+@@ -35,6 +35,12 @@ stdenv.mkDerivation rec {
      substituteInPlace ./src/bin/keactrl/Makefile.am --replace '@sysconfdir@' "$out/etc"
-@@ -31,6 +39,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
++  outputs = [
++    "out"
++    "doc"
++    "man"
++  ];
++
+   configureFlags = [
      "--enable-perfdhcp"
      "--enable-shell"
-     "--localstatedir=/var"
-+    "--with-openssl=${lib.getDev openssl}"
-     "--with-mysql=${lib.getDev libmysqlclient}/bin/mysql_config"
-     "--with-pgsql=${postgresql}/bin/pg_config"
+@@ -47,7 +53,16 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     autoreconfHook
+     pkg-config
++  ] ++ (with python3.pkgs; [
++    sphinxHook
++    sphinx-rtd-theme
++  ]);
++
++  sphinxBuilders = [
++    "html"
++    "man"
    ];
-@@ -42,9 +51,9 @@ stdenv.mkDerivation rec {
++  sphinxRoot = "doc/sphinx";
  
    buildInputs = [
      boost
--    botan2
-     libmysqlclient
-     log4cplus
-+    openssl
-     python3
-   ];
- 
