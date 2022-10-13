@@ -1,39 +1,38 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] snis: fix build with libxcrypt
-Date: Thu, 13 Oct 2022 21:31:37 +0000
-Message-ID: <195862.patch.8dde32e4147d@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] slock: fix build with libxcrypt
+Date: Thu, 13 Oct 2022 21:31:38 +0000
+Message-ID: <195862.patch.125ec340c876@nixpkgs.nixlore.dev>
 In-Reply-To: <195862@nixpkgs.nixlore.dev>
 References: <195862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/8dde32e4147d15e788ef2460e8672048bcf3c016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/125ec340c876d30806fe510c504c0093ac5f4130
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/snis/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/misc/screensavers/slock/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/snis/default.nix b/pkgs/games/snis/default.nix
-index ed09ed46eff5..b74fef451820 100644
---- a/pkgs/games/snis/default.nix
-+++ b/pkgs/games/snis/default.nix
-@@ -18,6 +18,7 @@
- , sox
- , libopus
- , openscad
-+, libxcrypt
- }:
+diff --git a/pkgs/misc/screensavers/slock/default.nix b/pkgs/misc/screensavers/slock/default.nix
+index 9f364ba520cd..c23b5fdc249b 100644
+--- a/pkgs/misc/screensavers/slock/default.nix
++++ b/pkgs/misc/screensavers/slock/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, writeText
+-, xorgproto, libX11, libXext, libXrandr
++, xorgproto, libX11, libXext, libXrandr, libxcrypt
+ # default header can be obtained from
+ # https://git.suckless.org/slock/tree/config.def.h
+ , conf ? null }:
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0sif752303dg33f14k6pgwq2jp1hjyhqv6x4sy3sj281qvdljf5m";
+   };
  
- stdenv.mkDerivation {
-@@ -46,7 +47,7 @@ stdenv.mkDerivation {
-   '';
+-  buildInputs = [ xorgproto libX11 libXext libXrandr ];
++  buildInputs = [ xorgproto libX11 libXext libXrandr libxcrypt ];
  
-   nativeBuildInputs = [ pkg-config openscad makeWrapper ];
--  buildInputs = [ coreutils portaudio libbsd libpng libvorbis SDL2 lua5_2 glew openssl picotts sox alsa-utils libopus ];
-+  buildInputs = [ coreutils portaudio libbsd libpng libvorbis SDL2 lua5_2 glew openssl picotts sox alsa-utils libopus libxcrypt ];
+   installFlags = [ "PREFIX=$(out)" ];
  
-   postBuild = ''
-     make models -j$NIX_BUILD_CORES
