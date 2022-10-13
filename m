@@ -1,15 +1,15 @@
-From: "colin-arnott-xero" <colin-arnott-xero@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin: qemu does not build with vmnet support
-Date: Thu, 13 Oct 2022 20:39:49 +0000
-Message-ID: <195459.c1278155277@nixpkgs.nixlore.dev>
-In-Reply-To: <195459@nixpkgs.nixlore.dev>
-References: <195459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go, buildGoModule, buildGoPackage: default to 1.19
+Date: Thu, 13 Oct 2022 20:48:27 +0000
+Message-ID: <195182.c1278163298@nixpkgs.nixlore.dev>
+In-Reply-To: <195182@nixpkgs.nixlore.dev>
+References: <195182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195459#issuecomment-1278155277
-X-GitHub-Login: colin-arnott-xero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195182#issuecomment-1278163298
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-are there any other features or flags we should be enabling to maintain compatibility with homebrew? (as that is how the qemu docs suggest installing on macos)
+Is this ready?
