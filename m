@@ -1,12 +1,12 @@
 From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: 3.0.5 -> 3.0.6
-Date: Thu, 13 Oct 2022 08:52:16 +0000
-Message-ID: <195537.c1277265507@nixpkgs.nixlore.dev>
-In-Reply-To: <195537@nixpkgs.nixlore.dev>
-References: <195537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openssl: 1.1.1q -> 1.1.1r
+Date: Thu, 13 Oct 2022 08:53:12 +0000
+Message-ID: <195539.c1277266632@nixpkgs.nixlore.dev>
+In-Reply-To: <195539@nixpkgs.nixlore.dev>
+References: <195539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195537#issuecomment-1277265507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195539#issuecomment-1277266632
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
