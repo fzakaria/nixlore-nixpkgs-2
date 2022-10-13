@@ -1,20 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "HunterThueson" <HunterThueson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] doc/stdenv: Move non-stdenv hooks out of stdenv chapter
-Date: Thu, 13 Oct 2022 18:49:34 +0000
-Message-ID: <195796.rc995004479@nixpkgs.nixlore.dev>
-In-Reply-To: <195796.patch.c1311d122372@nixpkgs.nixlore.dev>
-References: <195796@nixpkgs.nixlore.dev> <195796.patch.c1311d122372@nixpkgs.nixlore.dev>
+Subject: Re: Nvidia-X11 build fails on 22.05 with kernel 6.0
+Date: Thu, 13 Oct 2022 18:49:55 +0000
+Message-ID: <195654.c1278039695@nixpkgs.nixlore.dev>
+In-Reply-To: <195654@nixpkgs.nixlore.dev>
+References: <195654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195796#discussion_r995004479
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195654#issuecomment-1278039695
+X-GitHub-Login: HunterThueson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -1133,164 +1140,6 @@ Similarly, the CC Wrapper follows the Bintools Wrapper in defining standard envi
->  
->  Here are some more packages that provide a setup hook. Since the list of hooks is extensible, this is not an exhaustive list. The mechanism is only to be used as a last resort, so it might cover most uses.
+I can confirm that this is happening to me as well, same steps to reproduce as listed above. In case it helps, here's the output I get when I run `nix-store --read-log /nix/store/l40pbjvjyznhq5izaq801799qynnj2gq-nvidia-x11-515.48.07-6.0.drv` on the same derivation that fails to build for @ThoFrank (the one that fails for me as well):
 
-This should be replaced by the `### Other hooks` section.
+https://gist.github.com/HunterThueson/f932910081b6e6b8e6e4ae9b9610372c
