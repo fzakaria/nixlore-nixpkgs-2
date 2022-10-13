@@ -1,39 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] llvmPackages_rocm.llvm: fix build with libxcrypt
-Date: Thu, 13 Oct 2022 21:32:00 +0000
-Message-ID: <195862.patch.842a2c2399ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] haskellPackages.crypt-sha512: fix build with libxcrypt
+Date: Thu, 13 Oct 2022 21:32:01 +0000
+Message-ID: <195862.patch.284396cf0407@nixpkgs.nixlore.dev>
 In-Reply-To: <195862@nixpkgs.nixlore.dev>
 References: <195862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/842a2c2399ae1557d4543a76d65b900d9ffe8d52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/284396cf040776e401f309701f490d273c5c7d6b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/llvm/rocm/llvm.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+and disable tests due to different ehaviour exhibited compared to
+glibc when a low number of rounds is passed.
 
-diff --git a/pkgs/development/compilers/llvm/rocm/llvm.nix b/pkgs/development/compilers/llvm/rocm/llvm.nix
-index 557d19466860..c5ad96a6a189 100644
---- a/pkgs/development/compilers/llvm/rocm/llvm.nix
-+++ b/pkgs/development/compilers/llvm/rocm/llvm.nix
-@@ -9,6 +9,7 @@
- , libxml2
- , libffi
- , libbfd
-+, libxcrypt
- , ncurses
- , zlib
- , debugVersion ? false
-@@ -32,7 +33,7 @@ in stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake ninja python3 ];
- 
--  buildInputs = [ libxml2 ];
-+  buildInputs = [ libxml2 libxcrypt ];
- 
-   propagatedBuildInputs = [ ncurses zlib ];
- 
+https://github.com/phadej/crypt-sha512/issues/13
+---
+ .../haskell-modules/configuration-common.nix           | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 1f056ac25ef3..5b84de803766 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -2531,6 +2531,16 @@ self: super: {
+   # Restrictive upper bound on base.
+   # Remove once version 1.* is released
+   monad-bayes = doJailbreak super.monad-bayes;
++
++  crypt-sha512 = overrideCabal (drv: {
++    librarySystemDepends = [
++      pkgs.libxcrypt
++    ];
++    # Test failure after libxcrypt migration, reported upstrem at
++    # https://github.com/phadej/crypt-sha512/issues/13
++    doCheck = false;
++  }) super.crypt-sha512;
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super // (let
+   # We need to build purescript with these dependencies and thus also its reverse
+   # dependencies to avoid version mismatches in their dependency closure.
