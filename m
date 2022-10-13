@@ -1,47 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] immudb: 1.3.2 -> 1.4.0
-Date: Thu, 13 Oct 2022 11:57:35 +0000
-Message-ID: <195798.patch.514f584cfc8b@nixpkgs.nixlore.dev>
-In-Reply-To: <195798@nixpkgs.nixlore.dev>
-References: <195798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tor-browser-bundle-bin: 11.5.2 -> 11.5.4
+Date: Thu, 13 Oct 2022 12:08:10 +0000
+Message-ID: <195780.r1140661552@nixpkgs.nixlore.dev>
+In-Reply-To: <195780@nixpkgs.nixlore.dev>
+References: <195780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195798/commits/514f584cfc8b881178a7c699cfabab07f6a97556
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195780#pullrequestreview-1140661552
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/immudb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/servers/nosql/immudb/default.nix b/pkgs/servers/nosql/immudb/default.nix
-index a2f56f4f45c9..e5269ec0cb63 100644
---- a/pkgs/servers/nosql/immudb/default.nix
-+++ b/pkgs/servers/nosql/immudb/default.nix
-@@ -14,13 +14,13 @@ let
- in
- buildGoModule rec {
-   pname = "immudb";
--  version = "1.3.2";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "codenotary";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-lcKjeqZeTQQMhVjnWNP3c+HanI/eenfUbpZJAo5FEkM=";
-+    sha256 = "sha256-L8RvbMmq9DPJ2FvxlCE1KC8TRhmZA5CrzUPmr9JNy0Q=";
-   };
- 
-   preBuild = ''
-@@ -31,7 +31,7 @@ buildGoModule rec {
- 
-   proxyVendor = true; # check if this is needed anymore when updating
- 
--  vendorSha256 = "sha256-gMpkV0XqY6wh7s0lndIdCoYlvVBrMk7/lvyDVqnJ66c=";
-+  vendorSha256 = "sha256-+k2oH3qs9rLLh1rfxfTCAv3UyWnmaX6pVhYXV20F0lY=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Did not test the archive urls.
+
+Result of `nixpkgs-review pr 195780` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tor-browser-bundle-bin
+
+Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
