@@ -1,31 +1,45 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "ThoFrank" <ThoFrank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa: 22.1.7 -> 22.2.1
-Date: Thu, 13 Oct 2022 19:05:40 +0000
-Message-ID: <195687.rc995019220@nixpkgs.nixlore.dev>
-In-Reply-To: <195687.rc993696550@nixpkgs.nixlore.dev>
-References: <195687@nixpkgs.nixlore.dev> <195687.rc993696550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.nvidia_x11: 515.65.01 -> 515.76
+Date: Thu, 13 Oct 2022 19:14:01 +0000
+Message-ID: <195843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195687#discussion_r995019220
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195843
+X-GitHub-Login: ThoFrank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -5,9 +5,10 @@
->  , llvmPackages, libffi, libomxil-bellagio, libva-minimal
->  , libelf, libvdpau
->  , libglvnd, libunwind
-> -, vulkan-loader
-> +, vulkan-loader, glslang
->  , galliumDrivers ? ["auto"]
->  , vulkanDrivers ? ["auto"]
-> +, videoCodecs ? [ "h264dec" "h264enc" "h265dec" "h265enc" "vc1dec" ]
+(cherry picked from commit 60b61935ad6be949e4272429653299e1529b2e18)
 
-Ok, changed it and tested:
+###### Description of changes
 
-```console
-╰─λ nix show-derivation /nix/store/a8y7r8znql25ciggwnr36wfkr6s0npy7-mesa-22.2.1 | grep video-codecs
-      "mesonFlags": "--sysconfdir=/etc --datadir=/1p01gca5sbycqppj5miqcqkdbxmsxbyqz0kny70xb8f4w045gkkl/share -Db_ndebug=true -Ddisk-cache-key=/1p01gca5sbycqppj5miqcqkdbxmsxbyqz0kny70xb8f4w045gkkl -Ddri-search-path=/run/opengl-driver/lib/dri -Dplatforms=x11,wayland -Dgallium-drivers=auto -Dvulkan-drivers=auto -Ddri-drivers-path=/1p01gca5sbycqppj5miqcqkdbxmsxbyqz0kny70xb8f4w045gkkl/lib/dri -Dvdpau-libs-path=/1p01gca5sbycqppj5miqcqkdbxmsxbyqz0kny70xb8f4w045gkkl/lib/vdpau -Dxvmc-libs-path=/1p01gca5sbycqppj5miqcqkdbxmsxbyqz0kny70xb8f4w045gkkl/lib -Domx-libs-path=/1p01gca5sbycqppj5miqcqkdbxmsxbyqz0kny70xb8f4w045gkkl/lib/bellagio -Dva-libs-path=/1p01gca5sbycqppj5miqcqkdbxmsxbyqz0kny70xb8f4w045gkkl/lib/dri -Dd3d-drivers-path=/1p01gca5sbycqppj5miqcqkdbxmsxbyqz0kny70xb8f4w045gkkl/lib/d3d -Dgallium-nine=true -Dosmesa=true -Dmicrosoft-clc=disabled -Dgbm-backends-path=/run/opengl-driver/lib/gbm:/1rz4g4znpzjwh1xymhjpm42vipw92pr73vdgl6xs1hycac8kf2n9/lib/gbm -Dglvnd=true -Dgallium-opencl=icd -Dclang-libdir=/nix/store/h9j5vwgnar4w3ipyp3dcc5yhqq0nvj3a-clang-14.0.6-lib/lib -Dvideo-codecs=h264dec,h264enc,h265dec,h265enc,vc1dec",
-```
+manual backport of #192185 to 22.05 because automatic cherry pick failed
+
+###### Things done
+
+fixed up cherry pick. It builds. I didn't manage to add a boot entry to properly test it.
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195843
+base-commit: 5d3976195b04db1d33adf7528f7a3c8a66b9f818
