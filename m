@@ -1,27 +1,17 @@
 From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] GitHub runners: configurable user, environment, and service overrides + multiple runners
-Date: Thu, 13 Oct 2022 16:06:04 +0000
-Message-ID: <176691.rc994849690@nixpkgs.nixlore.dev>
-In-Reply-To: <176691.patch.5221e7af04db@nixpkgs.nixlore.dev>
-References: <176691@nixpkgs.nixlore.dev> <176691.patch.5221e7af04db@nixpkgs.nixlore.dev>
+Date: Thu, 13 Oct 2022 16:07:12 +0000
+Message-ID: <176691.r1141049576@nixpkgs.nixlore.dev>
+In-Reply-To: <176691@nixpkgs.nixlore.dev>
+References: <176691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176691#discussion_r994849690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176691#pullrequestreview-1141049576
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/github-runner.nix b/nixos/modules/services/continuous-integration/github-runner.nix
-> @@ -1,396 +1,28 @@
-> [...]
-> -      '';
-> -      default = false;
-> -    };
-> -  };
-> +{
-> +  options.services.github-runner = import ./github-runner/options.nix args;
->  
->    config = mkIf cfg.enable {
+Changes requested.
 
-Couldn't we just create a `services.github-runners.${cfg.name}` entry here?
+Works great for the most part, thanks! Just a few comments and suggestions.
