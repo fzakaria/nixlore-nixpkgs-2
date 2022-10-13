@@ -1,41 +1,99 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "Chuang Zhu" <git@chuang.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] karlender: init at 0.6.2
-Date: Thu, 13 Oct 2022 16:47:09 +0000
-Message-ID: <195834@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] karlender: init at 0.6.2
+Date: Thu, 13 Oct 2022 16:47:10 +0000
+Message-ID: <195834.patch.223829cffdbe@nixpkgs.nixlore.dev>
+In-Reply-To: <195834@nixpkgs.nixlore.dev>
+References: <195834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195834/commits/223829cffdbebf6baf4b1a951386599bee8853ce
 X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Mobile-friendly GTK calendar application.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195834
-base-commit: d0c935df26d69847ddca8f5feda9752a6ae29e52
+ .../applications/office/karlender/default.nix | 60 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/applications/office/karlender/default.nix
+
+diff --git a/pkgs/applications/office/karlender/default.nix b/pkgs/applications/office/karlender/default.nix
+new file mode 100644
+index 000000000000..44cd2ed0051f
+--- /dev/null
++++ b/pkgs/applications/office/karlender/default.nix
+@@ -0,0 +1,60 @@
++{ lib
++, rustPlatform
++, fetchFromGitLab
++, pkg-config
++, gtk4
++, libadwaita
++, wrapGAppsHook4
++, glib
++, tzdata
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "karlender";
++  version = "0.6.2";
++
++  src = fetchFromGitLab {
++    owner = "loers";
++    repo = "karlender";
++    rev = "v${version}";
++    sha256 = "sha256-YF46C+Vz7eGl4lqOQXqiQqaa6ieo1p8l6QCh4oNSJEg=";
++  };
++
++  cargoSha256 = "sha256-Kx5K2tp5PAQWac8LVrmOsk8Qf9m34SJ1vyfv7Ef2Wr0=";
++
++  nativeBuildInputs = [
++    pkg-config
++    wrapGAppsHook4
++    glib
++  ];
++  buildInputs = [
++    gtk4
++    libadwaita
++  ];
++
++  postPatch = ''
++    substituteInPlace src/domain/time.rs --replace "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo"
++  '';
++
++  postInstall = ''
++    substituteInPlace target/gra-gen/data/codes.loers.Karlender.desktop \
++      --replace "Exec=codes.loers.Karlender" "Exec=karlender"
++    substituteInPlace target/gra-gen/data/codes.loers.Karlender.appdata.xml \
++      --replace "<binary>codes.loers.Karlender</binary>" "<binary>karlender</binary>"
++    install -Dm444 target/gra-gen/codes.loers.Karlender.gschema.xml -t $out/share/gsettings-schemas/$name/glib-2.0/schemas/
++    glib-compile-schemas $out/share/gsettings-schemas/$name/glib-2.0/schemas/
++    install -Dm444 target/gra-gen/data/codes.loers.Karlender.svg -t $out/share/icons/hicolor/scalable/apps/
++    install -Dm444 target/gra-gen/data/codes.loers.Karlender.64.png -T $out/share/icons/hicolor/64x64/apps/codes.loers.Karlender.png
++    install -Dm444 target/gra-gen/data/codes.loers.Karlender.128.png -T $out/share/icons/hicolor/128x128/apps/codes.loers.Karlender.png
++    install -Dm444 target/gra-gen/data/codes.loers.Karlender.desktop -t $out/share/applications/
++    install -Dm444 target/gra-gen/data/codes.loers.Karlender.appdata.xml -t $out/share/metainfo/
++  '';
++
++  meta = with lib; {
++    description = "Mobile-friendly GTK calendar application";
++    homepage = "https://gitlab.com/loers/karlender";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ chuangzhu ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 55321d2458e8..ddec780c7044 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27891,6 +27891,8 @@ with pkgs;
+ 
+   icesl = callPackage ../applications/misc/icesl { };
+ 
++  karlender = callPackage ../applications/office/karlender { };
++
+   keepassx = callPackage ../applications/misc/keepassx { };
+   keepassx2 = callPackage ../applications/misc/keepassx/2.0.nix { };
+   keepassxc = libsForQt5.callPackage ../applications/misc/keepassx/community.nix { };
