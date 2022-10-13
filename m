@@ -1,41 +1,39 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] postgresql15Packages.pg_repack: 1.4.7 -> 1.4.8
-Date: Thu, 13 Oct 2022 15:58:01 +0000
-Message-ID: <195825.patch.9851053baaaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] postgresql15Packages.plpgsql_check: 2.2.1 -> 2.2.2
+Date: Thu, 13 Oct 2022 15:58:02 +0000
+Message-ID: <195825.patch.97845bb25279@nixpkgs.nixlore.dev>
 In-Reply-To: <195825@nixpkgs.nixlore.dev>
 References: <195825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195825/commits/9851053baaaf51acbfd092c42333f8792401ac7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195825/commits/97845bb25279046b60430de8784a2e9d75aeb721
 X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/okbob/plpgsql_check/releases/tag/v2.2.2
 ---
- pkgs/servers/sql/postgresql/ext/pg_repack.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/sql/postgresql/ext/plpgsql_check.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_repack.nix b/pkgs/servers/sql/postgresql/ext/pg_repack.nix
-index 626e4e0290b1..83c3ac0796a7 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_repack.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_repack.nix
-@@ -2,15 +2,15 @@
+diff --git a/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix b/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
+index a38b6a5ecba0..0650cf8a7b2a 100644
+--- a/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
++++ b/pkgs/servers/sql/postgresql/ext/plpgsql_check.nix
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "pg_repack";
--  version = "1.4.7";
-+  version = "1.4.8";
- 
-   buildInputs = [ postgresql openssl zlib readline ];
+   pname = "plpgsql_check";
+-  version = "2.2.1";
++  version = "2.2.2";
  
    src = fetchFromGitHub {
-     owner  = "reorg";
-     repo   = "pg_repack";
--    rev    = "refs/tags/ver_${version}";
--    sha256 = "12j8crgljvkm9dz790xcsr8l7sv8ydvb2imrb0jh1jvj0r9yg1v5";
-+    rev    = "f42c1bd707bd5d69a9eb33494133db2e47a2c05a"; # no release tag
-+    sha256 = "sha256-pZjspnmPTXS/SbyLAd7vcoF01cbC6PnxZjuto4lUuQA=";
+     owner = "okbob";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-0x7alz0EySMcqi4yZm5z6pZeL6glf8AYHG+dVBBtnIU=";
++    sha256 = "sha256-Nxq4wpOWYt4oyoLxERWPhlEwWmLiDEk27EFyDtW/BfI=";
    };
  
-   installPhase = ''
+   buildInputs = [ postgresql ];
