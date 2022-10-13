@@ -1,19 +1,17 @@
-From: "miangraham" <miangraham@users.noreply.github.com>
+From: "tartavull" <tartavull@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.wlrobs: unstable (6f51 -> f71f)
-Date: Wed, 12 Oct 2022 23:24:53 +0000
-Message-ID: <195029.r1139826684@nixpkgs.nixlore.dev>
-In-Reply-To: <195029@nixpkgs.nixlore.dev>
-References: <195029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pre-commit: use absolute path for binary in hook
+Date: Thu, 13 Oct 2022 02:35:26 +0000
+Message-ID: <194950.r1139939505@nixpkgs.nixlore.dev>
+In-Reply-To: <194950@nixpkgs.nixlore.dev>
+References: <194950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195029#pullrequestreview-1139826684
-X-GitHub-Login: miangraham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194950#pullrequestreview-1139939505
+X-GitHub-Login: tartavull
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Also confirmed built against master running on sway. dmabuf works. scpy works and also fixes an issue with the y-axis being wrong side up by default. Win-win.
-
-Reviewed-by: miangraham <miangraham@users.noreply.github.com>
+Reviewed-by: tartavull <tartavull@users.noreply.github.com>
