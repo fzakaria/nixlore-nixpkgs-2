@@ -1,15 +1,17 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-collector: 0.61.0 -> 0.62.0
-Date: Thu, 13 Oct 2022 23:17:14 +0000
-Message-ID: <195856.merged.1665703034@nixpkgs.nixlore.dev>
-In-Reply-To: <195856@nixpkgs.nixlore.dev>
-References: <195856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatty: unbreak by migrating to libsoup3
+Date: Thu, 13 Oct 2022 23:33:52 +0000
+Message-ID: <195872.c1278284857@nixpkgs.nixlore.dev>
+In-Reply-To: <195872@nixpkgs.nixlore.dev>
+References: <195872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195856
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195872#issuecomment-1278284857
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99e70d67b8c5b36154504e33f8492bdeec3c689b.
+> Is there a way we can safely patch chatty to unbreak it?
+
+I don't know, maybe we patch what [fedora](https://src.fedoraproject.org/rpms/chatty/c/d141265c646c36a412d614097161918f7dbc5488?branch=rawhide) patches? :thinking: (Btw the debian package is currently [broken](https://qa.debian.org/excuses.php?package=chatty))
