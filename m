@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unable to use non-glibc nss modules when setting services.nscd.package = pkgs.unscd;
-Date: Thu, 13 Oct 2022 20:22:13 +0000
-Message-ID: <193535.closed.1665692533@nixpkgs.nixlore.dev>
-In-Reply-To: <193535@nixpkgs.nixlore.dev>
-References: <193535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libopenmpt: 0.6.5 -> 0.6.6
+Date: Thu, 13 Oct 2022 20:56:10 +0000
+Message-ID: <193489.merged.1665694570@nixpkgs.nixlore.dev>
+In-Reply-To: <193489@nixpkgs.nixlore.dev>
+References: <193489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193535
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193489
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging as 46c3ebfb40f01e7e1c00871e6971d06c35212d73.
