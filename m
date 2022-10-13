@@ -1,21 +1,59 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] lua: 5.4.3 -> 5.4.4
-Date: Thu, 13 Oct 2022 22:53:42 +0000
-Message-ID: <195788.r1141599740@nixpkgs.nixlore.dev>
-In-Reply-To: <195788@nixpkgs.nixlore.dev>
-References: <195788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chatty: unbreak by migrating to libsoup3
+Date: Thu, 13 Oct 2022 22:53:51 +0000
+Message-ID: <195872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195788#pullrequestreview-1141599740
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195872
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Description of changes
 
-`nixpkgs-review` reveals no new failures, macos 10.15 & nixos x86_64.
+Motivation: Fix chatty.
 
-`pkgsMusl`, `pkgsStatic` & `pkgsCross.aarch64-multiplatform` variants build. Builds on nixos aarch64.
+Background: chatty 0.6.7 depends on libsoup2 and
+evolution-data-service. During the GNOME 42 -> 43 migration,
+evolution-data-service changed from using libsoup2 to
+libsoup3. chatty's use of libsoup2 and libsoup3 was
+conflicting, and thus chatty broke.
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+To fix this, let's use a recent unreleased commit, which migrates Chatty to libsoup3, as Alpine did:
+https://git.alpinelinux.org/aports/commit/community/chatty/APKBUILD?id=1184b834c74362df3f9963585311256ed2c6908a
+
+Longer term, we can use chatty 0.7 when it is released:
+https://source.puri.sm/Librem5/chatty/-/merge_requests/1134
+
+The Chatty maintainer [says](https://source.puri.sm/Librem5/chatty/-/merge_requests/1134#note_213824):
+
+> I would say it's stable enough to be uploaded to Debian though.
+
+Tested by running this on my Pinephone and receiving an SMS.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195872
+base-commit: 7d682ef84f2cf07f53fac2adacf8a1388d3337c4
