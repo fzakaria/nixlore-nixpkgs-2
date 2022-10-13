@@ -1,27 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] doc/stdenv: Move non-stdenv hooks out of stdenv chapter
-Date: Thu, 13 Oct 2022 19:03:29 +0000
-Message-ID: <195796.rc995017024@nixpkgs.nixlore.dev>
-In-Reply-To: <195796.rc995003098@nixpkgs.nixlore.dev>
-References: <195796@nixpkgs.nixlore.dev> <195796.rc995003098@nixpkgs.nixlore.dev>
+Subject: Re: btrbk: settings option (in NixOS module) mishandles non-volume sections
+Date: Thu, 13 Oct 2022 19:03:49 +0000
+Message-ID: <195660.c1278055057@nixpkgs.nixlore.dev>
+In-Reply-To: <195660@nixpkgs.nixlore.dev>
+References: <195660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195796#discussion_r995017024
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195660#issuecomment-1278055057
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -1109,10 +1109,17 @@ This setup hook moves any libraries installed in the `lib64/` subdirectory into
-> [...]
->  
->  This sets `SOURCE_DATE_EPOCH` to the modification time of the most recent file.
->  
-> +### Other hooks
-> +
-> +Many other packages provide hooks, that are not part of `stdenv`. You can find
-> +these in the [Hooks Reference](#chap-hooks).
-> +
-
-Oh, they are hooks. I'll fix it.
+we can have both with a free-form module https://nixos.org/manual/nixos/unstable/index.html#sec-freeform-modules
