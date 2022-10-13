@@ -1,25 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ambiguous choice of setup hooks document location
-Date: Thu, 13 Oct 2022 13:50:59 +0000
-Message-ID: <195759.c1277648361@nixpkgs.nixlore.dev>
-In-Reply-To: <195759@nixpkgs.nixlore.dev>
-References: <195759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add teos package (The Eye of Satoshi) with clightning watchtower plugin
+Date: Thu, 13 Oct 2022 13:55:49 +0000
+Message-ID: <195782.c1277655398@nixpkgs.nixlore.dev>
+In-Reply-To: <195782@nixpkgs.nixlore.dev>
+References: <195782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195759#issuecomment-1277648361
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195782#issuecomment-1277655398
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How should contributors choose between them?
-
-In the new setup:
-
-> 1. [6.7. Package setup hooks (ssec-setup-hooks)](https://nixos.org/manual/nixpkgs/unstable/#ssec-setup-hooks)
-
-`stdenv` built-in hooks
-
-> 2. [Chapter 16. Hooks reference (chap-hooks)](https://nixos.org/manual/nixpkgs/unstable/#chap-hooks)
-
-Hooks you can add yourself.
+Hm, Darwin still fails :-/ https://logs.nix.ci/?key=nixos/nixpkgs.195782&attempt_id=6274d55b-bc05-4147-bd1b-872de81c7dc7
