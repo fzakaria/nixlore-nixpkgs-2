@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dbus-python build missing python3 during build
-Date: Wed, 12 Oct 2022 22:16:19 +0000
-Message-ID: <148195.closed.1665612979@nixpkgs.nixlore.dev>
-In-Reply-To: <148195@nixpkgs.nixlore.dev>
-References: <148195@nixpkgs.nixlore.dev>
+Subject: Re: nscd.service fails after suspend
+Date: Thu, 13 Oct 2022 20:28:18 +0000
+Message-ID: <148306.c1278144601@nixpkgs.nixlore.dev>
+In-Reply-To: <148306@nixpkgs.nixlore.dev>
+References: <148306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148195
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/148306#issuecomment-1278144601
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+You might be interested in trying https://github.com/NixOS/nixpkgs/issues/135888#issuecomment-1278129060.
