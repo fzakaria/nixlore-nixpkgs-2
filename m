@@ -1,12 +1,12 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] build-support: Fix error when building images with many layers
-Date: Thu, 13 Oct 2022 14:10:22 +0000
-Message-ID: <141050.rc994697661@nixpkgs.nixlore.dev>
-In-Reply-To: <141050.patch.2f5fcda32975@nixpkgs.nixlore.dev>
-References: <141050@nixpkgs.nixlore.dev> <141050.patch.2f5fcda32975@nixpkgs.nixlore.dev>
+Date: Thu, 13 Oct 2022 14:11:01 +0000
+Message-ID: <141050.rc994698390@nixpkgs.nixlore.dev>
+In-Reply-To: <141050.rc994697661@nixpkgs.nixlore.dev>
+References: <141050@nixpkgs.nixlore.dev> <141050.rc994697661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141050#discussion_r994697661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/141050#discussion_r994698390
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                | map(select(length > 0))
 > +            ' \
 
-Maybe it has to be a new comment on a line that's from the latest state?
-
-```suggestion
-              ' \
-```
+Nope. Maybe you haven't given permission for maintainers to push to your branch?
