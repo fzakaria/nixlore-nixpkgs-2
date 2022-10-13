@@ -1,15 +1,19 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goda: 0.5.2 -> 0.5.3
-Date: Thu, 13 Oct 2022 06:37:00 +0000
-Message-ID: <195669.c1277100471@nixpkgs.nixlore.dev>
-In-Reply-To: <195669@nixpkgs.nixlore.dev>
-References: <195669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wwcd: init at unstable-2022-02-05r
+Date: Thu, 13 Oct 2022 06:38:30 +0000
+Message-ID: <195665.c1277101818@nixpkgs.nixlore.dev>
+In-Reply-To: <195665@nixpkgs.nixlore.dev>
+References: <195665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195669#issuecomment-1277100471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195665#issuecomment-1277101818
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build goda
+Result of `nixpkgs-review pr 195665` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- wwcd
