@@ -1,24 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidia-x11: 495.46 -> 520.56.06
-Date: Thu, 13 Oct 2022 13:41:28 +0000
-Message-ID: <195778.c1277635477@nixpkgs.nixlore.dev>
-In-Reply-To: <195778@nixpkgs.nixlore.dev>
-References: <195778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] doc/stdenv: Move non-stdenv hooks out of stdenv chapter
+Date: Thu, 13 Oct 2022 13:44:55 +0000
+Message-ID: <195796.c1277640124@nixpkgs.nixlore.dev>
+In-Reply-To: <195796@nixpkgs.nixlore.dev>
+References: <195796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195778#issuecomment-1277635477
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195796#issuecomment-1277640124
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ find /nix/store/yd8s4vjqjgmqf3lxfxh10ffl5x2f9kwk-nvidia-x11-520.56.06-6.0 -name 'libcuda*.so*'
-/nix/store/yd8s4vjqjgmqf3lxfxh10ffl5x2f9kwk-nvidia-x11-520.56.06-6.0/lib/libcuda.so.520.56.06
-/nix/store/yd8s4vjqjgmqf3lxfxh10ffl5x2f9kwk-nvidia-x11-520.56.06-6.0/lib/libcudadebugger.so.520.56.06
-/nix/store/yd8s4vjqjgmqf3lxfxh10ffl5x2f9kwk-nvidia-x11-520.56.06-6.0/lib/libcuda.so
-/nix/store/yd8s4vjqjgmqf3lxfxh10ffl5x2f9kwk-nvidia-x11-520.56.06-6.0/lib/libcuda.so.1
-/nix/store/yd8s4vjqjgmqf3lxfxh10ffl5x2f9kwk-nvidia-x11-520.56.06-6.0/lib/libcudadebugger.so
-/nix/store/yd8s4vjqjgmqf3lxfxh10ffl5x2f9kwk-nvidia-x11-520.56.06-6.0/lib/libcudadebugger.so.1
-```
-No worry, these links are also handled just fine.
+> It would be much easier (also on the eyes) to make a dedicated section.
+
+Good point.
+
+I've moved them around so that the stdenv built-in ones don't need qualification. I haven't moved them into a subsection because that leads to a nesting level that's hard to link because we apparently don't render clickable anchors for those.
+
+All the other ones are in the hooks reference now, because they're not _part of_ stdenv and that part was getting out of hand.
+
+Both places refer to one another, and I think it's ok to make the split because the built-in ones are just stdenv behaviors as far as stdenv users are concerned. Being hooks is just an implementation detail.
