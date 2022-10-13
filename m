@@ -1,15 +1,21 @@
-From: "Sciencentistguy" <Sciencentistguy@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rnnoise-plugin: 0.91 -> 1.03
-Date: Thu, 13 Oct 2022 13:09:09 +0000
-Message-ID: <195715.c1277583446@nixpkgs.nixlore.dev>
-In-Reply-To: <195715@nixpkgs.nixlore.dev>
-References: <195715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidia-x11: 495.46 -> 520.56.06
+Date: Thu, 13 Oct 2022 13:10:19 +0000
+Message-ID: <195778.rc994624341@nixpkgs.nixlore.dev>
+In-Reply-To: <195778.patch.e0dd41cde206@nixpkgs.nixlore.dev>
+References: <195778@nixpkgs.nixlore.dev> <195778.patch.e0dd41cde206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195715#issuecomment-1277583446
-X-GitHub-Login: Sciencentistguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195778#discussion_r994624341
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unsure why ofborg is failing to eval, this evals (and builds) for me  on both x86_64 nixos and aarch64-darwin
+> diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
+> @@ -27,11 +27,11 @@ rec {
+>    stable = if stdenv.hostPlatform.system == "i686-linux" then legacy_390 else latest;
+>  
+>    production = generic {
+
+This is a "new feature branch" release, so you need to update the `latest` package, not `production`
