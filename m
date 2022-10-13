@@ -1,15 +1,25 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pypolicyd-spf 2.0.2 -> spf-engine 2.9.3
-Date: Thu, 13 Oct 2022 09:10:31 +0000
-Message-ID: <195197.c1277287869@nixpkgs.nixlore.dev>
-In-Reply-To: <195197@nixpkgs.nixlore.dev>
-References: <195197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avahi: add patch for CVE-2021-3468
+Date: Thu, 13 Oct 2022 10:32:35 +0000
+Message-ID: <195331.c1277393011@nixpkgs.nixlore.dev>
+In-Reply-To: <195331@nixpkgs.nixlore.dev>
+References: <195331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195197#issuecomment-1277287869
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195331#issuecomment-1277393011
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding fixDarwinDylibNames seems to work. However, adding `libredirect` to `checkInputs` does nothing. Adding `DYLD_INSERT_LIBRARIES` makes all files fail with 'permission denied'. Doing nothing works since macos *has* `/etc/resolv.conf` (:
+Backport failed for `staging-22.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally.
+```bash
+git fetch origin staging-22.05
+git worktree add -d .worktree/backport-195331-to-staging-22.05 origin/staging-22.05
+cd .worktree/backport-195331-to-staging-22.05
+git checkout -b backport-195331-to-staging-22.05
+ancref=$(git merge-base 579766d1fda7fc2a52db4ed822f08bdbf3440cb5 039e1a05f5db32f5e9ff9dfe13501d631b7001bf)
+git cherry-pick -x $ancref..039e1a05f5db32f5e9ff9dfe13501d631b7001bf
+```
