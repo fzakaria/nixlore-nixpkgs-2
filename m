@@ -1,37 +1,37 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] pam_pgsql: fix build with libxcrypt
-Date: Thu, 13 Oct 2022 21:31:46 +0000
-Message-ID: <195862.patch.94e54c615279@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] sysvinit: fix build with libxcrypt
+Date: Thu, 13 Oct 2022 21:31:47 +0000
+Message-ID: <195862.patch.3edcff9eb2cd@nixpkgs.nixlore.dev>
 In-Reply-To: <195862@nixpkgs.nixlore.dev>
 References: <195862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/94e54c615279d156ef6e2c8d8f29ffffb3848714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/3edcff9eb2cd962860391099cb58f1faa18bcb9b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/pam_pgsql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/sysvinit/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/pam_pgsql/default.nix b/pkgs/os-specific/linux/pam_pgsql/default.nix
-index 3cfa6733efa8..2eabcefe584c 100644
---- a/pkgs/os-specific/linux/pam_pgsql/default.nix
-+++ b/pkgs/os-specific/linux/pam_pgsql/default.nix
+diff --git a/pkgs/os-specific/linux/sysvinit/default.nix b/pkgs/os-specific/linux/sysvinit/default.nix
+index 87b5b81066c2..c8ba3164ab09 100644
+--- a/pkgs/os-specific/linux/sysvinit/default.nix
++++ b/pkgs/os-specific/linux/sysvinit/default.nix
 @@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, postgresql, libgcrypt, pam }:
-+{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, postgresql, libgcrypt, pam, libxcrypt }:
+-{ lib, stdenv, fetchurl, withoutInitTools ? false }:
++{ lib, stdenv, fetchurl, libxcrypt, withoutInitTools ? false }:
  
  stdenv.mkDerivation rec {
-   pname = "pam_pgsql";
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
-   };
+   pname = if withoutInitTools then "sysvtools" else "sysvinit";
+@@ -14,6 +14,8 @@ stdenv.mkDerivation rec {
+     sed -i -e "s,/sbin/,$out/sbin/," src/halt.c src/init.c src/paths.h
+   '';
  
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
--  buildInputs = [ libgcrypt pam postgresql ];
-+  buildInputs = [ libgcrypt pam postgresql libxcrypt ];
++  buildInputs = [ libxcrypt ];
++
+   makeFlags = [ "SULOGINLIBS=-lcrypt" "ROOT=$(out)" "MANDIR=/share/man" ];
  
-   meta = with lib; {
-     description = "Support to authenticate against PostgreSQL for PAM-enabled appliations";
+   preInstall =
