@@ -1,15 +1,17 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "senges" <senges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gildas: 20211101_a -> 20221001_b
-Date: Thu, 13 Oct 2022 13:48:43 +0000
-Message-ID: <191498.c1277645315@nixpkgs.nixlore.dev>
-In-Reply-To: <191498@nixpkgs.nixlore.dev>
-References: <191498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dirsearch: init at 0.4.3
+Date: Thu, 13 Oct 2022 16:51:46 +0000
+Message-ID: <191097.c1277907767@nixpkgs.nixlore.dev>
+In-Reply-To: <191097@nixpkgs.nixlore.dev>
+References: <191097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191498#issuecomment-1277645315
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191097#issuecomment-1277907767
+X-GitHub-Login: senges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's still broken on `aarch64-darwin`. I will address this is in a separate PR.
+dirsearch `0.4.3` has just been released 8 days ago, maybe the new version could be included in this PR ?
+
+Can't wait to have dirsearch on Nix ! What's missing to merge ?
