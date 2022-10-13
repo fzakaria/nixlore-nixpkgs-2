@@ -1,44 +1,20 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.haskellish: unbreak
-Date: Thu, 13 Oct 2022 19:17:06 +0000
-Message-ID: <195846.patch.5b0a0774819b@nixpkgs.nixlore.dev>
-In-Reply-To: <195846@nixpkgs.nixlore.dev>
-References: <195846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] doc/stdenv: Move non-stdenv hooks out of stdenv chapter
+Date: Thu, 13 Oct 2022 19:24:15 +0000
+Message-ID: <195796.rc995037444@nixpkgs.nixlore.dev>
+In-Reply-To: <195796.rc995004479@nixpkgs.nixlore.dev>
+References: <195796@nixpkgs.nixlore.dev> <195796.rc995004479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195846/commits/5b0a0774819be007ce58eb8b25afe3d46e28a1ba
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195796#discussion_r995037444
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
- 2 files changed, 3 deletions(-)
+> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+> @@ -1133,164 +1140,6 @@ Similarly, the CC Wrapper follows the Bintools Wrapper in defining standard envi
+>  
+>  Here are some more packages that provide a setup hook. Since the list of hooks is extensible, this is not an exhaustive list. The mechanism is only to be used as a last resort, so it might cover most uses.
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 5c1c94fd2aea..0c7b69e99728 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -1999,7 +1999,6 @@ broken-packages:
-   - haskell-igraph
-   - haskell-import-graph
-   - haskell-in-space
--  - haskellish
-   - haskell-kubernetes
-   - HaskellLM
-   - haskell-lsp
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index a7bf833bad20..c90109c715f0 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -130622,8 +130622,6 @@ self: {
-        ];
-        description = "For parsing Haskell-ish languages";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "haskellscrabble" = callPackage
+I see. Thank you for explaining that.
