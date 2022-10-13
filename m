@@ -1,33 +1,48 @@
-From: "Arul Agrawal" <me@arul.io>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Update pkgs/tools/misc/renameutils/default.nix
-Date: Thu, 13 Oct 2022 12:59:51 +0000
-Message-ID: <195807.patch.0f5d55602d39@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Update pkgs/tools/misc/renameutils/default.nix
+Date: Thu, 13 Oct 2022 12:59:52 +0000
+Message-ID: <195807.patch.e94459bd94ca@nixpkgs.nixlore.dev>
 In-Reply-To: <195807@nixpkgs.nixlore.dev>
 References: <195807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195807/commits/0f5d55602d39a4fef9dd1443d39b53119c3a2751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195807/commits/e94459bd94ca89196c4ee4d67c215294ea7a247a
 X-GitHub-Login: arulagrawal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove unneeded coreutils buildinput
-
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/tools/misc/renameutils/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/tools/misc/renameutils/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/tools/misc/renameutils/default.nix b/pkgs/tools/misc/renameutils/default.nix
-index f59a79bf277c..077c8af3cbb4 100644
+index 077c8af3cbb4..1b6c70a2773d 100644
 --- a/pkgs/tools/misc/renameutils/default.nix
 +++ b/pkgs/tools/misc/renameutils/default.nix
-@@ -16,7 +16,6 @@ stdenv.mkDerivation rec {
-   '';
+@@ -11,12 +11,6 @@ stdenv.mkDerivation rec {
  
-   nativeBuildInputs = [ readline ];
--  buildInputs = lib.optionals stdenv.isDarwin [ coreutils ];
+   patches = [ ./install-exec.patch ];
  
+-  preConfigure = lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) ''
+-    export ac_cv_func_lstat64=no
+-  '';
+-
+-  nativeBuildInputs = [ readline ];
+-
    postPatch = lib.optionalString stdenv.isDarwin ''
      substituteInPlace src/apply.c \
+       --replace "command = \"mv\"" "command = \"${coreutils}/bin/mv\"" \
+@@ -28,6 +22,12 @@ stdenv.mkDerivation rec {
+       --replace "ls_program = xstrdup(\"ls\")" "ls_program = xstrdup(\"${coreutils}/bin/ls\")"
+   '';
+ 
++  nativeBuildInputs = [ readline ];
++
++  preConfigure = lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) ''
++    export ac_cv_func_lstat64=no
++  '';
++
+   meta = {
+     homepage = "https://www.nongnu.org/renameutils/";
+     description = "A set of programs to make renaming of files faster";
