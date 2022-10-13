@@ -1,25 +1,16 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] obsidian: 0.15.9 -> 1.0.0
-Date: Thu, 13 Oct 2022 21:56:50 +0000
-Message-ID: <195853.rc995157350@nixpkgs.nixlore.dev>
-In-Reply-To: <195853.patch.3a6b6ee5af47@nixpkgs.nixlore.dev>
-References: <195853@nixpkgs.nixlore.dev> <195853.patch.3a6b6ee5af47@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caddy: 2.6.1 -> 2.6.2
+Date: Thu, 13 Oct 2022 22:01:35 +0000
+Message-ID: <195845.c1278222134@nixpkgs.nixlore.dev>
+In-Reply-To: <195845@nixpkgs.nixlore.dev>
+References: <195845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195853#discussion_r995157350
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195845#issuecomment-1278222134
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
-> @@ -25,7 +25,7 @@ let
->    filename = if stdenv.isDarwin then "Obsidian-${version}-universal.dmg" else "obsidian-${version}.tar.gz";
->    src = fetchurl {
->      url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/${filename}";
-> -    sha256 = if stdenv.isDarwin then "1q9almr8k1i2wzksd09libgnvypj5k9j15y6cxg4rgnw32fa152n" else "sha256-Qz1Ic5FtxXIk8J/2spNZaqpPIgx3yNyXiAQllbVrGjw=";
-> +    sha256 = if stdenv.isDarwin then "1q9almr8k1i2wzksd09libgnvypj5k9j15y6cxg4rgnw32fa152n" else "sha256-H1Cl9SBz/mwN8gezFkcV4KxI7+xVjQV2AtyLKyjVpI8=";
-
-can you update the hash for darwin as well?
-
-Edit: lol, I just noticed I'm talking to @r-ryantm whoops. I'll resolve this myself.
+Thank you for maintaining caddy in nixpkgs :)
+Also, I totally missed the opportunity to upload that diff via GitHub's review feature - my bad^^
