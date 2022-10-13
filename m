@@ -1,32 +1,43 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: use upstream make install
-Date: Thu, 13 Oct 2022 16:19:04 +0000
-Message-ID: <195744.c1277871613@nixpkgs.nixlore.dev>
-In-Reply-To: <195744@nixpkgs.nixlore.dev>
-References: <195744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nss: 3.83 -> 3.84
+Date: Thu, 13 Oct 2022 16:22:06 +0000
+Message-ID: <195829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195744#issuecomment-1277871613
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195829
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you run them individually with nix run on the PR branch does it work? Think it's something to do with having both in the same env with the different QT versions.
+https://groups.google.com/a/mozilla.org/g/dev-tech-crypto/c/uV-FYp6SUr8/m/M5TvBj0eAQAJ
 
-```
-error: builder for '/nix/store/n1cg9zx2acv6w784xfd4jik8yx8qm77b-review-shell.drv' failed with exit code 1;
-       last 3 log lines:
-       > Error: detected mismatched Qt dependencies:
-       >     /nix/store/rzh41hv0w6vglydmx36ad22kqdd6fska-qtbase-6.4.0-dev
-       >     /nix/store/nlviw38mbi7hjwgxxs0nv844qpak78b1-qtbase-5.15.6-dev
-       For full logs, run 'nix log /nix/store/n1cg9zx2acv6w784xfd4jik8yx8qm77b-review-shell.drv'.
+###### Description of changes
 
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/195744
+nspr is uptodate on master and release-22.05
 
-2 packages built:
-qutebrowser qutebrowser-qt6
-```
+###### Things done
 
-^ it's failing after successfully building both
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195829
+base-commit: d0c935df26d69847ddca8f5feda9752a6ae29e52
