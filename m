@@ -1,17 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "soupglasses" <soupglasses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pypolicyd-spf 2.0.2 -> spf-engine 2.9.3
-Date: Thu, 13 Oct 2022 18:23:46 +0000
-Message-ID: <195197.c1278008568@nixpkgs.nixlore.dev>
-In-Reply-To: <195197@nixpkgs.nixlore.dev>
-References: <195197@nixpkgs.nixlore.dev>
+Subject: Re: lutris: overwatch 2 - Nvidia X Error: Overflow with BadValue (MIT-SHM).
+Date: Thu, 13 Oct 2022 18:37:10 +0000
+Message-ID: <195126.c1278026711@nixpkgs.nixlore.dev>
+In-Reply-To: <195126@nixpkgs.nixlore.dev>
+References: <195126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195197#issuecomment-1278008568
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195126#issuecomment-1278026711
+X-GitHub-Login: soupglasses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ohhh yes I was conflating it with `DYLD_LIBRARY_PATH` where the macos equivalent is indeed just prepending `DY`.
+So this seems to be an issue of `MIT-SHM`, similar to a Steam issue here: #109466
 
-Feels a little wrong to be deliberately allowing an impurity to creep in.
+I have a quick patch to test this out and it now starts with `wine-tkg-staging-fsync-git-7.18`. I want to do further testing to see if there are any other issues i can find before opening a PR.
+
+https://github.com/imsofi/nixpkgs/commit/f694266942b644aadb586240aab690a66672a01a
