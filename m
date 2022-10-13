@@ -1,20 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxPackages.nvidia-x11: 495.46 -> 520.56.06
-Date: Thu, 13 Oct 2022 13:33:01 +0000
-Message-ID: <195778.c1277622947@nixpkgs.nixlore.dev>
+Date: Thu, 13 Oct 2022 13:37:36 +0000
+Message-ID: <195778.c1277630426@nixpkgs.nixlore.dev>
 In-Reply-To: <195778@nixpkgs.nixlore.dev>
 References: <195778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195778#issuecomment-1277622947
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195778#issuecomment-1277630426
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ find /nix/store/yd8s4vjqjgmqf3lxfxh10ffl5x2f9kwk-nvidia-x11-520.56.06-6.0 -name 'libcuda*.so'
-/nix/store/yd8s4vjqjgmqf3lxfxh10ffl5x2f9kwk-nvidia-x11-520.56.06-6.0/lib/libcuda.so
-/nix/store/yd8s4vjqjgmqf3lxfxh10ffl5x2f9kwk-nvidia-x11-520.56.06-6.0/lib/libcudadebugger.so
-```
-looks like it's already there
+Didn't realize the builder just installs all the `*.so` files in the distribution.
+Although that might still not be enough because it looks like the soname is `libcudadebugger.so.1`, so applications that want to use it might not be able to locate it under that name.
