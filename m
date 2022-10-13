@@ -1,25 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avahi: add patch for CVE-2021-3468
-Date: Thu, 13 Oct 2022 10:32:35 +0000
-Message-ID: <195331.c1277393011@nixpkgs.nixlore.dev>
-In-Reply-To: <195331@nixpkgs.nixlore.dev>
-References: <195331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jetbrains.gateway: init at 223.6160.27
+Date: Thu, 13 Oct 2022 10:39:03 +0000
+Message-ID: <195132.merged.1665657543@nixpkgs.nixlore.dev>
+In-Reply-To: <195132@nixpkgs.nixlore.dev>
+References: <195132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195331#issuecomment-1277393011
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195132
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-22.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally.
-```bash
-git fetch origin staging-22.05
-git worktree add -d .worktree/backport-195331-to-staging-22.05 origin/staging-22.05
-cd .worktree/backport-195331-to-staging-22.05
-git checkout -b backport-195331-to-staging-22.05
-ancref=$(git merge-base 579766d1fda7fc2a52db4ed822f08bdbf3440cb5 039e1a05f5db32f5e9ff9dfe13501d631b7001bf)
-git cherry-pick -x $ancref..039e1a05f5db32f5e9ff9dfe13501d631b7001bf
-```
+Merged into master as a3073c49bc0163fea6a121c276f526837672b555.
