@@ -1,17 +1,23 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "jwoudenberg" <jwoudenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/11]_rocm:_5.2.3_=E2=86=92_5.3.0?=
-Date: Thu, 13 Oct 2022 17:57:22 +0000
-Message-ID: <195403.c1277978338@nixpkgs.nixlore.dev>
-In-Reply-To: <195403@nixpkgs.nixlore.dev>
-References: <195403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] system76-power: 1.1.20 -> 1.1.23
+Date: Thu, 13 Oct 2022 18:03:09 +0000
+Message-ID: <195342.r1141269323@nixpkgs.nixlore.dev>
+In-Reply-To: <195342@nixpkgs.nixlore.dev>
+References: <195342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195403#issuecomment-1277978338
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195342#pullrequestreview-1141269323
+X-GitHub-Login: jwoudenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My only concern is we have a lot of patches to the build system, we really ought to try and get the changes we need upstreamed.
+Approved.
 
-Merged regardless :)
+This is good to merge.
+
+- I compiled this on my system76 box as part of a nixos module and it is managing my fans fine. - - Didn't find any problems with the command line program either.
+- The dependant packages script succeeds.
+- This is a patch version update, could not find big news in this the releases since `1.1.20`.
+
+Reviewed-by: jwoudenberg <jwoudenberg@users.noreply.github.com>
