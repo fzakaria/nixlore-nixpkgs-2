@@ -1,57 +1,43 @@
-From: "Justin Wood" <me@ankhers.dev>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] postgresql_15: init at 15.0
-Date: Thu, 13 Oct 2022 15:57:58 +0000
-Message-ID: <195825.patch.fbe399529890@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] postgresql15Packages.pgvector: fix build for PostgreSQL 15
+Date: Thu, 13 Oct 2022 15:57:59 +0000
+Message-ID: <195825.patch.972f78b6fbf7@nixpkgs.nixlore.dev>
 In-Reply-To: <195825@nixpkgs.nixlore.dev>
 References: <195825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195825/commits/fbe399529890eb555dc547d0f38e4c9ffed22d23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195825/commits/972f78b6fbf75a17e192d19c20440fca24c8b01c
 X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.postgresql.org/docs/15/release-15.html
 ---
- pkgs/servers/sql/postgresql/default.nix | 9 +++++++++
- pkgs/top-level/all-packages.nix         | 2 ++
- 2 files changed, 11 insertions(+)
+ pkgs/servers/sql/postgresql/ext/pgvector.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index 942ede627069..a5bdbc97838b 100644
---- a/pkgs/servers/sql/postgresql/default.nix
-+++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -245,4 +245,13 @@ in self: {
-     thisAttr = "postgresql_14";
-     inherit self;
-   };
-+
-+  postgresql_15 = self.callPackage generic {
-+    version = "15.0";
-+    psqlSchema = "15";
-+    hash = "sha256-cux09KfBbmhPQ+pC4hVJf81MVdAopo+3LpnmH/QNpNY=";
-+    this = self.postgresql_15;
-+    thisAttr = "postgresql_15";
-+    inherit self;
-+  };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 64ee8bfe9696..8cbbb7966ae9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23926,12 +23926,14 @@ with pkgs;
-     postgresql_12
-     postgresql_13
-     postgresql_14
-+    postgresql_15
-   ;
-   postgresql = postgresql_14.override { this = postgresql; };
-   postgresqlPackages = recurseIntoAttrs postgresql.pkgs;
-   postgresql11Packages = recurseIntoAttrs postgresql_11.pkgs;
-   postgresql12Packages = recurseIntoAttrs postgresql_12.pkgs;
-   postgresql13Packages = recurseIntoAttrs postgresql_13.pkgs;
-+  postgresql15Packages = recurseIntoAttrs postgresql_15.pkgs;
-   postgresql14Packages = postgresqlPackages;
+diff --git a/pkgs/servers/sql/postgresql/ext/pgvector.nix b/pkgs/servers/sql/postgresql/ext/pgvector.nix
+index ddc51e8d2b73..c04cb0c3b159 100644
+--- a/pkgs/servers/sql/postgresql/ext/pgvector.nix
++++ b/pkgs/servers/sql/postgresql/ext/pgvector.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, postgresql }:
++{ lib, stdenv, fetchFromGitHub, fetchpatch, postgresql }:
  
-   postgresql_jdbc = callPackage ../development/java-modules/postgresql_jdbc { };
+ stdenv.mkDerivation rec {
+   pname = "pgvector";
+@@ -11,6 +11,14 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-kIgdr3+KC11Qxk1uBTmcN4dDaLIhfo/Fs898boESsBc=";
+   };
+ 
++  patches = [
++    # Added support for Postgres 15. Remove with the next release.
++    (fetchpatch {
++      url = "https://github.com/pgvector/pgvector/commit/c9c6b96eede7d78758ca7ca5db98bf8b24021d0f.patch";
++      sha256 = "sha256-hgCpGtuYmqo4Ttlpn4FBskbNdZmM1wJeMQBJZ7H923g=";
++    })
++  ];
++
+   buildInputs = [ postgresql ];
+ 
+   installPhase = ''
