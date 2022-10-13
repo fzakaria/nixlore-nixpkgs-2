@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "JohnTitor" <JohnTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] lua: 5.4.3 -> 5.4.4
-Date: Thu, 13 Oct 2022 22:53:54 +0000
-Message-ID: <195788.merged.1665701634@nixpkgs.nixlore.dev>
-In-Reply-To: <195788@nixpkgs.nixlore.dev>
-References: <195788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: update to 0.69.1
+Date: Thu, 13 Oct 2022 22:55:01 +0000
+Message-ID: <195652.r1141600501@nixpkgs.nixlore.dev>
+In-Reply-To: <195652@nixpkgs.nixlore.dev>
+References: <195652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195788
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195652#pullrequestreview-1141600501
+X-GitHub-Login: JohnTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 57e0d950611a5853f566edbe41cbf9246231e0f8.
+Approved.
+
+Reviewed-by: JohnTitor <JohnTitor@users.noreply.github.com>
