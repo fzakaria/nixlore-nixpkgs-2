@@ -1,15 +1,19 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcpuid: 0.5.1 -> 0.6.0
-Date: Wed, 12 Oct 2022 23:29:38 +0000
-Message-ID: <195312.r1139834061@nixpkgs.nixlore.dev>
-In-Reply-To: <195312@nixpkgs.nixlore.dev>
-References: <195312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wayqt, qtgreet: init
+Date: Thu, 13 Oct 2022 02:56:25 +0000
+Message-ID: <195371.rc994063546@nixpkgs.nixlore.dev>
+In-Reply-To: <195371.r1139950381@nixpkgs.nixlore.dev>
+References: <195371@nixpkgs.nixlore.dev> <195371.r1139950381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195312#pullrequestreview-1139834061
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195371#discussion_r994063546
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/os-specific/linux/qtgreet/default.nix b/pkgs/os-specific/linux/qtgreet/default.nix
+> @@ -0,0 +1,58 @@
+> +{
+
+Why those blank lines here and there?
