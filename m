@@ -1,15 +1,15 @@
-From: "bitonic" <bitonic@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mathematica 12 does not start
-Date: Sun, 02 Oct 2022 17:39:04 +0000
-Message-ID: <100861.c1264695741@nixpkgs.nixlore.dev>
-In-Reply-To: <100861@nixpkgs.nixlore.dev>
-References: <100861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildMaven: Update buildMaven to pure Nix
+Date: Thu, 13 Oct 2022 12:06:26 +0000
+Message-ID: <100634.merged.1665662786@nixpkgs.nixlore.dev>
+In-Reply-To: <100634@nixpkgs.nixlore.dev>
+References: <100634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100861#issuecomment-1264695741
-X-GitHub-Login: bitonic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100634
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've upgraded to Mathematica 13.1.0 (not yet in nixpkgs), and got this error again, fixed it by adding a couple of libraries: https://github.com/NixOS/nixpkgs/pull/194102 .
+Merged into master as ee7722a7de67cac55f5fbff2936fd29f5b759676.
