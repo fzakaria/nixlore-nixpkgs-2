@@ -1,41 +1,30 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "Shyim" <github@shyim.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] varnish: unmark as broken on darwin
-Date: Thu, 13 Oct 2022 13:10:50 +0000
-Message-ID: <195809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] varnish: unmark as broken on darwin
+Date: Thu, 13 Oct 2022 13:10:51 +0000
+Message-ID: <195809.patch.e822d7b434c8@nixpkgs.nixlore.dev>
+In-Reply-To: <195809@nixpkgs.nixlore.dev>
+References: <195809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195809/commits/e822d7b434c85412e5bb634a6bad2177e49ceed4
 X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I tested varnish on darwin and it works
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] x86_64-darwin
-  - [X] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195809
-base-commit: 9234f5a17e1a7820b5e91ecd4ff0de449e293383
+ pkgs/servers/varnish/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/servers/varnish/default.nix b/pkgs/servers/varnish/default.nix
+index 37705cc689de..b57a3a6b5ad7 100644
+--- a/pkgs/servers/varnish/default.nix
++++ b/pkgs/servers/varnish/default.nix
+@@ -38,7 +38,6 @@ let
+       outputs = [ "out" "dev" "man" ];
+ 
+       meta = with lib; {
+-        broken = stdenv.isDarwin;
+         description = "Web application accelerator also known as a caching HTTP reverse proxy";
+         homepage = "https://www.varnish-cache.org";
+         license = licenses.bsd2;
