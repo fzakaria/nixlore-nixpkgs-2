@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "danderson" <danderson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libXft: 2.3.4 -> 2.3.6
-Date: Thu, 13 Oct 2022 17:15:45 +0000
-Message-ID: <194802.merged.1665681345@nixpkgs.nixlore.dev>
-In-Reply-To: <194802@nixpkgs.nixlore.dev>
-References: <194802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: tailscale: option to disable path warning
+Date: Thu, 13 Oct 2022 18:10:58 +0000
+Message-ID: <194768.r1141279162@nixpkgs.nixlore.dev>
+In-Reply-To: <194768@nixpkgs.nixlore.dev>
+References: <194768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194802
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194768#pullrequestreview-1141279162
+X-GitHub-Login: danderson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8d7a17eaf007622ff346bbc75fa29cf54a871baf.
+Approved.
+
+Reviewed-by: danderson <danderson@users.noreply.github.com>
