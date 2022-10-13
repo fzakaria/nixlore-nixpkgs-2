@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.google-cloud-iam-logging: 1.0.5 -> 1.0.6
-Date: Thu, 13 Oct 2022 16:54:46 +0000
-Message-ID: <195764.r1141175471@nixpkgs.nixlore.dev>
-In-Reply-To: <195764@nixpkgs.nixlore.dev>
-References: <195764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-cloud-firestore: 2.7.1 -> 2.7.2
+Date: Thu, 13 Oct 2022 16:54:56 +0000
+Message-ID: <195763.r1141175699@nixpkgs.nixlore.dev>
+In-Reply-To: <195763@nixpkgs.nixlore.dev>
+References: <195763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195764#pullrequestreview-1141175471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195763#pullrequestreview-1141175699
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,9 +16,9 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 195764 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+Result of nixpkgs-review pr 195763 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
 
-- python310Packages.google-cloud-iam-logging
-- python39Packages.google-cloud-iam-logging
+- python310Packages.google-cloud-firestore
+- python39Packages.google-cloud-firestore
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
