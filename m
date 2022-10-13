@@ -1,40 +1,56 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] cdesktopenv: fix build with libxcrypt
-Date: Thu, 13 Oct 2022 21:32:09 +0000
-Message-ID: <195862.patch.0f7ef684887a@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] wiringpi: fix build with libxcrypt
+Date: Thu, 13 Oct 2022 21:32:10 +0000
+Message-ID: <195862.patch.01f94c290d51@nixpkgs.nixlore.dev>
 In-Reply-To: <195862@nixpkgs.nixlore.dev>
 References: <195862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/0f7ef684887a5d108166b5679b607864365ef559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/01f94c290d5112eec07b8df56a4b86bfa7ff1d22
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/cdesktopenv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/wiringpi/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/desktops/cdesktopenv/default.nix b/pkgs/desktops/cdesktopenv/default.nix
-index acb423f44bd3..2eb54d018bc6 100644
---- a/pkgs/desktops/cdesktopenv/default.nix
-+++ b/pkgs/desktops/cdesktopenv/default.nix
-@@ -3,7 +3,7 @@
- , xorgproto, libX11, bison, ksh, perl, gnum4
- , libXinerama, libXt, libXext, libtirpc, motif, libXft, xbitmaps
- , libjpeg, libXmu, libXdmcp, libXScrnSaver, symlinkJoin, bdftopcf
--, ncompress, mkfontdir, tcl, libXaw, gcc, glibcLocales
-+, ncompress, mkfontdir, tcl, libXaw, libxcrypt, gcc, glibcLocales
- , autoPatchelfHook, libredirect, makeWrapper, xset, xrdb, fakeroot
- , rpcsvc-proto }:
+diff --git a/pkgs/os-specific/linux/wiringpi/default.nix b/pkgs/os-specific/linux/wiringpi/default.nix
+index a06e25b9eb8e..eed71188eb07 100644
+--- a/pkgs/os-specific/linux/wiringpi/default.nix
++++ b/pkgs/os-specific/linux/wiringpi/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , symlinkJoin
+ , fetchFromGitHub
++, libxcrypt
+ }:
  
-@@ -40,7 +40,7 @@ in stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     libX11 libXinerama libXt libXext libtirpc motif libXft xbitmaps
--    libjpeg libXmu libXdmcp libXScrnSaver tcl libXaw ksh
-+    libjpeg libXmu libXdmcp libXScrnSaver tcl libXaw ksh libxcrypt
-   ];
-   nativeBuildInputs = [
-     bison ncompress autoPatchelfHook makeWrapper fakeroot
+ let
+@@ -35,6 +36,9 @@ let
+     inherit mkSubProject;
+     wiringPi = mkSubProject {
+       subprj = "wiringPi";
++      buildInputs = [
++        libxcrypt
++      ];
+     };
+     devLib = mkSubProject {
+       subprj = "devLib";
+@@ -45,6 +49,7 @@ let
+     wiringPiD = mkSubProject {
+       subprj = "wiringPiD";
+       buildInputs = [
++        libxcrypt
+         passthru.wiringPi
+         passthru.devLib
+       ];
+@@ -52,6 +57,7 @@ let
+     gpio = mkSubProject {
+       subprj = "gpio";
+       buildInputs = [
++        libxcrypt
+         passthru.wiringPi
+         passthru.devLib
+       ];
