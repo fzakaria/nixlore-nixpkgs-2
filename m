@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/openrgb: init module
-Date: Wed, 28 Sep 2022 00:57:06 +0000
-Message-ID: <152791.c1260256741@nixpkgs.nixlore.dev>
-In-Reply-To: <152791@nixpkgs.nixlore.dev>
-References: <152791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libreoffice: fix #152506 - add explicit dependencies on grep and coreutils to wrapper
+Date: Thu, 13 Oct 2022 12:09:43 +0000
+Message-ID: <152954.r1140663706@nixpkgs.nixlore.dev>
+In-Reply-To: <152954@nixpkgs.nixlore.dev>
+References: <152954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152791#issuecomment-1260256741
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152954#pullrequestreview-1140663706
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-10 months sure do go by fast :O
+Approved.
+
+Reviewed-by: andresilva <andresilva@users.noreply.github.com>
