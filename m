@@ -1,28 +1,15 @@
-From: "ento" <ento@users.noreply.github.com>
+From: "timhae" <timhae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] playwright: init at 1.22.0
-Date: Wed, 12 Oct 2022 19:27:57 +0000
-Message-ID: <184511.rc993823083@nixpkgs.nixlore.dev>
-In-Reply-To: <184511.rc985148248@nixpkgs.nixlore.dev>
-References: <184511@nixpkgs.nixlore.dev> <184511.rc985148248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefly-iii: init at 5.7.18, nixos/firefly-iii: init
+Date: Thu, 13 Oct 2022 19:00:45 +0000
+Message-ID: <184362.c1278051818@nixpkgs.nixlore.dev>
+In-Reply-To: <184362@nixpkgs.nixlore.dev>
+References: <184362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184511#discussion_r993823083
-X-GitHub-Login: ento
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184362#issuecomment-1278051818
+X-GitHub-Login: timhae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/playwright/default.nix b/pkgs/development/python-modules/playwright/default.nix
-> @@ -0,0 +1,247 @@
-> [...]
-> +  disabled = pythonOlder "3.7";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "microsoft";
-> +    repo = "playwright-python";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-K9hVTGGqTx3tTjGrwcLQisp3gq/lLJ/Y0GLDZcikSzw=";
-> +    leaveDotGit = true;
-
-It seems common enough to use `SETUPTOOLS_SCM_PRETEND_VERSION` 
-https://github.com/NixOS/nixpkgs/search?q=SETUPTOOLS_SCM_PRETEND_VERSION
+@eliandoran I also get a warning that firefly is not able to set the locale, this can probably resolved by passing [glibclocales](https://search.nixos.org/packages?channel=22.05&show=glibcLocales&from=0&size=50&sort=relevance&type=packages&query=glibclocal) to the php daemon or nginx, I did not manage to get it working though.
