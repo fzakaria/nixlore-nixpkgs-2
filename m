@@ -1,16 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: 2.6.1 -> 2.6.2
-Date: Thu, 13 Oct 2022 22:01:35 +0000
-Message-ID: <195845.c1278222134@nixpkgs.nixlore.dev>
-In-Reply-To: <195845@nixpkgs.nixlore.dev>
-References: <195845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua: test the interpreter
+Date: Thu, 13 Oct 2022 22:10:40 +0000
+Message-ID: <195869.merged.1665699040@nixpkgs.nixlore.dev>
+In-Reply-To: <195869@nixpkgs.nixlore.dev>
+References: <195869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195845#issuecomment-1278222134
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195869
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for maintaining caddy in nixpkgs :)
-Also, I totally missed the opportunity to upload that diff via GitHub's review feature - my bad^^
+Merged into master as c4b5c2574b6877d84a7bf5c2e57c85fc6cdd41bb.
