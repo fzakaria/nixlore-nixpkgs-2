@@ -1,38 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] tcsh: fix build with libxcrypt
-Date: Thu, 13 Oct 2022 21:31:08 +0000
-Message-ID: <195862.patch.870b0ebd1351@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] swiProlog: fix build with libxcrypt
+Date: Thu, 13 Oct 2022 21:31:09 +0000
+Message-ID: <195862.patch.c7b0317c909c@nixpkgs.nixlore.dev>
 In-Reply-To: <195862@nixpkgs.nixlore.dev>
 References: <195862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/870b0ebd13514e4629460d3742c563ef01996c37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/c7b0317c909c8c49cc0e1c8a44e7e48f355cc537
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/tcsh/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/compilers/swi-prolog/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/shells/tcsh/default.nix b/pkgs/shells/tcsh/default.nix
-index 4fac6eb13d64..8ca3eb5a9ee1 100644
---- a/pkgs/shells/tcsh/default.nix
-+++ b/pkgs/shells/tcsh/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , fetchurl
- , fetchpatch
-+, libxcrypt
- , ncurses
- }:
+diff --git a/pkgs/development/compilers/swi-prolog/default.nix b/pkgs/development/compilers/swi-prolog/default.nix
+index d53d1426a94b..a1eb060d6bab 100644
+--- a/pkgs/development/compilers/swi-prolog/default.nix
++++ b/pkgs/development/compilers/swi-prolog/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, jdk, gmp, readline, openssl, unixODBC, zlib
+-, libarchive, db, pcre, libedit, libossp_uuid, libXpm
++, libarchive, db, pcre, libedit, libossp_uuid, libxcrypt,libXpm
+ , libSM, libXt, freetype, pkg-config, fontconfig
+ , cmake, libyaml, Security
+ , libjpeg, libX11, libXext, libXft, libXinerama
+@@ -59,7 +59,7 @@ stdenv.mkDerivation {
+   nativeBuildInputs = [ cmake pkg-config ];
  
-@@ -16,6 +17,7 @@ stdenv.mkDerivation rec {
- 
-   strictDeps = true;
-   buildInputs = [
-+    libxcrypt
-     ncurses
-   ];
- 
+   buildInputs = [ gmp readline openssl
+-    libarchive libyaml db pcre libedit libossp_uuid
++    libarchive libyaml db pcre libedit libossp_uuid libxcrypt
+     zlib ]
+   ++ lib.optionals (withGui && !stdenv.isDarwin) [ libXpm libX11 libXext libXft libXinerama libjpeg ]
+   ++ extraLibraries
