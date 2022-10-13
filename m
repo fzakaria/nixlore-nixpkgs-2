@@ -1,19 +1,27 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "jlamur" <jlamur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] configure widevine for qutebrowser
-Date: Thu, 13 Oct 2022 19:47:48 +0000
-Message-ID: <194479.r1141406870@nixpkgs.nixlore.dev>
-In-Reply-To: <194479@nixpkgs.nixlore.dev>
-References: <194479@nixpkgs.nixlore.dev>
+Date: Thu, 13 Oct 2022 19:59:49 +0000
+Message-ID: <194479.rc995068643@nixpkgs.nixlore.dev>
+In-Reply-To: <194479.rc995055095@nixpkgs.nixlore.dev>
+References: <194479@nixpkgs.nixlore.dev> <194479.rc995055095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194479#pullrequestreview-1141406870
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194479#discussion_r995068643
+X-GitHub-Login: jlamur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/browsers/misc/widevine-cdm.nix b/pkgs/applications/networking/browsers/misc/widevine-cdm.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  src = fetchzip {
+> +    url = "https://dl.google.com/widevine-cdm/${version}-linux-x64.zip";
+> +    sha256 = "sha256-f2kAkP+s3fB+krEZsiujEoI4oznkzSyaIB/CRJZWlXE=";
+> +    stripRoot = false;
+> +  };
+> +
+> +  installPhase = ''
+> +    install -vD libwidevinecdm.so $out/libwidevinecdm.so
 
-Assuming the answer to the question about the patching is that you have already tested it and its working without it, then this looks like it is ready to go. Thank you :+1:
-
-Reviewed-by: nrdxp <nrdxp@users.noreply.github.com>
+Thank you for pointing that out. Yes I did test it and both Spotify and Prime Video worked on an Archlinux based install (without the AUR package `qt5-webengine-widevine` obviously) and a NixOS install, so I am pretty confident that it is not required.
