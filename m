@@ -1,39 +1,57 @@
-From: "sioodmy" <sioodmy@users.noreply.github.com>
+From: "sioodmy" <sioodmy@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] todo: 2.4 -> 2.5
-Date: Thu, 13 Oct 2022 13:14:13 +0000
-Message-ID: <195810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] todo: 2.4 -> 2.5
+Date: Thu, 13 Oct 2022 13:14:14 +0000
+Message-ID: <195810.patch.d531caf2b30e@nixpkgs.nixlore.dev>
+In-Reply-To: <195810@nixpkgs.nixlore.dev>
+References: <195810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195810/commits/d531caf2b30e2adf089e5c5dd011f5405786dff0
 X-GitHub-Login: sioodmy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195810
-base-commit: ba3860a10f7fd74227154aeb8625e267df312f8f
+ pkgs/tools/misc/todo/default.nix | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/tools/misc/todo/default.nix b/pkgs/tools/misc/todo/default.nix
+index c11961d0c429..dc63a1c04b6a 100644
+--- a/pkgs/tools/misc/todo/default.nix
++++ b/pkgs/tools/misc/todo/default.nix
+@@ -1,30 +1,21 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
+-, pkg-config
+-, stdenv
+-, openssl
+-}:
++{ lib, rustPlatform, fetchFromGitHub, pkg-config, stdenv, openssl }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "todo";
+-  version = "2.4";
++  version = "2.5";
+ 
+   src = fetchFromGitHub {
+     owner = "sioodmy";
+     repo = "todo";
+     rev = version;
+-    sha256 = "Z3kaCNZyknNHkZUsHARYh3iWWR+v//JhuYoMIrq54Wo=";
++    sha256 = "oyRdXvVnCfdFM8lI1eCDHHYNWcJc0Qg0TKxQXUqNo40=";
+   };
+ 
+-  cargoSha256 = "82xB+9kiLBwCE6yC3tlmgzJJgA1cMDq6Mjc48GBZ9B8=";
++  cargoSha256 = "B0tecuBx/FFQokhfI6+xpppyG5DD8WS2+MkmPaZfMhI=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [ openssl ];
+-  preFixup = ''
+-    mv $out/bin/todo-bin $out/bin/todo
+-  '';
+   meta = with lib; {
+     description = "Simple todo cli program written in rust";
+     homepage = "https://github.com/sioodmy/todo";
