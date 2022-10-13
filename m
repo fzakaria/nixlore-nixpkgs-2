@@ -1,168 +1,63 @@
-From: "Jan Solanti" <jhs@psonet.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] pipewire: 0.3.58 -> 0.3.59
-Date: Thu, 13 Oct 2022 21:32:18 +0000
-Message-ID: <195862.patch.96dd839e8f34@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] dbus: 1.14.0 -> 1.14.4
+Date: Thu, 13 Oct 2022 21:32:19 +0000
+Message-ID: <195862.patch.bdb347b42cf5@nixpkgs.nixlore.dev>
 In-Reply-To: <195862@nixpkgs.nixlore.dev>
 References: <195862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/96dd839e8f34eadbba1ab425eaa03bcbb72de8a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862/commits/bdb347b42cf507871d5b0c0a3bd632ba0cec8018
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pipewire/daemon/filter-chain.conf.json    | 28 ++++++++++++++
- .../pipewire/daemon/pipewire-avb.conf.json    | 38 +++++++++++++++++++
- .../libraries/pipewire/default.nix            | 15 ++++++--
- 3 files changed, 78 insertions(+), 3 deletions(-)
- create mode 100644 nixos/modules/services/desktops/pipewire/daemon/filter-chain.conf.json
- create mode 100644 nixos/modules/services/desktops/pipewire/daemon/pipewire-avb.conf.json
+https://gitlab.freedesktop.org/dbus/dbus/-/blob/dbus-1.14.4/NEWS
 
-diff --git a/nixos/modules/services/desktops/pipewire/daemon/filter-chain.conf.json b/nixos/modules/services/desktops/pipewire/daemon/filter-chain.conf.json
-new file mode 100644
-index 000000000000..689fca88359b
---- /dev/null
-+++ b/nixos/modules/services/desktops/pipewire/daemon/filter-chain.conf.json
-@@ -0,0 +1,28 @@
-+{
-+  "context.properties": {
-+    "log.level": 0
-+  },
-+  "context.spa-libs": {
-+    "audio.convert.*": "audioconvert/libspa-audioconvert",
-+    "support.*": "support/libspa-support"
-+  },
-+  "context.modules": [
-+    {
-+      "name": "libpipewire-module-rt",
-+      "args": {},
-+      "flags": [
-+        "ifexists",
-+        "nofail"
-+      ]
-+    },
-+    {
-+      "name": "libpipewire-module-protocol-native"
-+    },
-+    {
-+      "name": "libpipewire-module-client-node"
-+    },
-+    {
-+      "name": "libpipewire-module-adapter"
-+    }
-+  ]
-+}
-diff --git a/nixos/modules/services/desktops/pipewire/daemon/pipewire-avb.conf.json b/nixos/modules/services/desktops/pipewire/daemon/pipewire-avb.conf.json
-new file mode 100644
-index 000000000000..4f669895d87b
---- /dev/null
-+++ b/nixos/modules/services/desktops/pipewire/daemon/pipewire-avb.conf.json
-@@ -0,0 +1,38 @@
-+{
-+  "context.properties": {},
-+  "context.spa-libs": {
-+    "audio.convert.*": "audioconvert/libspa-audioconvert",
-+    "support.*": "support/libspa-support"
-+  },
-+  "context.modules": [
-+    {
-+      "name": "libpipewire-module-rt",
-+      "args": {
-+        "nice.level": -11
-+      },
-+      "flags": [
-+        "ifexists",
-+        "nofail"
-+      ]
-+    },
-+    {
-+      "name": "libpipewire-module-protocol-native"
-+    },
-+    {
-+      "name": "libpipewire-module-client-node"
-+    },
-+    {
-+      "name": "libpipewire-module-adapter"
-+    },
-+    {
-+      "name": "libpipewire-module-avb",
-+      "args": {}
-+    }
-+  ],
-+  "context.exec": [],
-+  "stream.properties": {},
-+  "avb.properties": {
-+    "ifname": "enp3s0",
-+    "vm.overrides": {}
-+  }
-+}
-diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index a02ecc1e9b74..f2907afab018 100644
---- a/pkgs/development/libraries/pipewire/default.nix
-+++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -2,6 +2,7 @@
+Fixes: CVE-2022-42010, CVE-2022-42011, CVE-2022-42012
+---
+ pkgs/development/libraries/dbus/default.nix | 18 +++---------------
+ 1 file changed, 3 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
+index 075f2a67b70e..2cd6463d5c21 100644
+--- a/pkgs/development/libraries/dbus/default.nix
++++ b/pkgs/development/libraries/dbus/default.nix
+@@ -1,6 +1,5 @@
+ { stdenv
  , lib
- , buildPackages
- , fetchFromGitLab
-+, fetchpatch
- , removeReferencesTo
- , python3
- , meson
-@@ -45,6 +46,7 @@
- , sbc
- , libfreeaptx
- , ldacbt
-+, liblc3
- , fdk_aac
- , libopus
- , nativeHspSupport ? true
-@@ -70,7 +72,7 @@ let
+-, fetchpatch
+ , fetchurl
+ , pkg-config
+ , expat
+@@ -20,27 +19,16 @@
  
-   self = stdenv.mkDerivation rec {
-     pname = "pipewire";
--    version = "0.3.58";
-+    version = "0.3.59";
+ stdenv.mkDerivation rec {
+   pname = "dbus";
+-  version = "1.14.0";
++  version = "1.14.4";
  
-     outputs = [
-       "out"
-@@ -88,7 +90,7 @@ let
-       owner = "pipewire";
-       repo = "pipewire";
-       rev = version;
--      sha256 = "sha256-r8sDXyXwtA2o2xqglOI8XflttSScrqJ57cj1//k2tZ8=";
-+      sha256 = "sha256-4wDtdgkjBRlthhwbI3cSQFnbr+gxPQP5j5YnrWiQVp4=";
-     };
+   src = fetchurl {
+     url = "https://dbus.freedesktop.org/releases/dbus/dbus-${version}.tar.xz";
+-    sha256 = "sha256-zNfM43WW4KGVWP1mSNEnKrQ/AR2AyGNa6o/QutWK69Q=";
++    sha256 = "sha256-fA+bjl7A/yR5OD5iwAhKOimvme3xUU6fZZuBsw1ONT4=";
+   };
  
-     patches = [
-@@ -104,6 +106,12 @@ let
-       ./0090-pipewire-config-template-paths.patch
-       # Place SPA data files in lib output to avoid dependency cycles
-       ./0095-spa-data-dir.patch
-+
-+      # remove when updating to 0.3.60
-+      (fetchpatch { # filter-chain: iterate the port correctly
-+        url = "https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/94a64268613adac8ef6f3e6c1f04468220540d00.patch";
-+        sha256 = "sha256-IDTB7NgadgR3vKv97Nvd9pBfnOnMi21YsvLdD1Ew7HE=";
-+      })
-     ];
+-  patches = [
+-    # Fix dbus-daemon crashing when running tests due to long XDG_DATA_DIRS.
+-    # https://gitlab.freedesktop.org/dbus/dbus/-/merge_requests/302
+-    (fetchpatch {
+-      url = "https://gitlab.freedesktop.org/dbus/dbus/-/commit/b551b3e9737958216a1a9d359150a4110a9d0549.patch";
+-      sha256 = "kOVjlklZzKvBZXmmrE1UiO4XWRoBLViGwdn6/eDH+DY=";
+-    })
+-  ] ++ (lib.optional stdenv.isSunOS ./implement-getgrouplist.patch);
++  patches = lib.optional stdenv.isSunOS ./implement-getgrouplist.patch;
  
-     nativeBuildInputs = [
-@@ -134,7 +142,7 @@ let
-     ++ lib.optionals gstreamerSupport [ gst_all_1.gst-plugins-base gst_all_1.gstreamer ]
-     ++ lib.optionals libcameraSupport [ libcamera libdrm ]
-     ++ lib.optional ffmpegSupport ffmpeg
--    ++ lib.optionals bluezSupport [ bluez libfreeaptx ldacbt sbc fdk_aac libopus ]
-+    ++ lib.optionals bluezSupport [ bluez libfreeaptx ldacbt liblc3 sbc fdk_aac libopus ]
-     ++ lib.optional pulseTunnelSupport libpulseaudio
-     ++ lib.optional zeroconfSupport avahi
-     ++ lib.optional raopSupport openssl
-@@ -167,6 +175,7 @@ let
-       "-Dbluez5-backend-ofono=${mesonEnableFeature ofonoSupport}"
-       "-Dbluez5-backend-hsphfpd=${mesonEnableFeature hsphfpdSupport}"
-       "-Dbluez5-codec-lc3plus=disabled"
-+      "-Dbluez5-codec-lc3=${mesonEnableFeature bluezSupport}"
-       "-Dsysconfdir=/etc"
-       "-Dpipewire_confdata_dir=${placeholder "lib"}/share/pipewire"
-       "-Draop=${mesonEnableFeature raopSupport}"
+   postPatch = ''
+-    # We need to generate the file ourselves.
+-    # https://gitlab.freedesktop.org/dbus/dbus/-/merge_requests/317
+-    rm doc/catalog.xml
+-
+     substituteInPlace bus/Makefile.am \
+       --replace 'install-data-hook:' 'disabled:' \
+       --replace '$(mkinstalldirs) $(DESTDIR)$(localstatedir)/run/dbus' ':'
