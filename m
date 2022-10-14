@@ -1,19 +1,22 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqldef: init at 0.12.7
-Date: Wed, 12 Oct 2022 07:41:05 +0000
-Message-ID: <158959.c1275728049@nixpkgs.nixlore.dev>
-In-Reply-To: <158959@nixpkgs.nixlore.dev>
-References: <158959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gd: enable AVIF support
+Date: Fri, 14 Oct 2022 16:07:25 +0000
+Message-ID: <158698.c1279196116@nixpkgs.nixlore.dev>
+In-Reply-To: <158698@nixpkgs.nixlore.dev>
+References: <158698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158959#issuecomment-1275728049
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158698#issuecomment-1279196116
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please split commits into
+There's some nulls in all-packages.nix
 ```
-sqldef: init at 0.12.7
-maintainers: add kgtkr
+gd = callPackage ../development/libraries/gd {
+  automake = automake115x;
+  libtiff = null;
+  libXpm = null;
+};
 ```
