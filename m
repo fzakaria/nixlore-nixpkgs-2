@@ -1,19 +1,19 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dendrite: 0.10.1 -> 0.10.3
-Date: Fri, 14 Oct 2022 16:29:42 +0000
-Message-ID: <196002.c1279220392@nixpkgs.nixlore.dev>
+Date: Fri, 14 Oct 2022 16:32:14 +0000
+Message-ID: <196002.r1142700399@nixpkgs.nixlore.dev>
 In-Reply-To: <196002@nixpkgs.nixlore.dev>
 References: <196002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196002#issuecomment-1279220392
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196002#pullrequestreview-1142700399
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't know if the race condition in tests still holds so let's find out.
+Approved.
 
-There's, of course, a chance that it could pass in OfBorg but fail in Hydra because of the flaky tests.
+Passing locally for me for three times in a row, if ofborg is also happy, I would consider it ok.
 
-Based on upstream's CI status, though, let's give it a shot.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
