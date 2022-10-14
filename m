@@ -1,19 +1,18 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "laalsaas" <laalsaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wayqt, qtgreet: init
-Date: Fri, 14 Oct 2022 07:51:47 +0000
-Message-ID: <195371.rc995456619@nixpkgs.nixlore.dev>
-In-Reply-To: <195371.rc994063546@nixpkgs.nixlore.dev>
-References: <195371@nixpkgs.nixlore.dev> <195371.rc994063546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mepo: 0.4.2 -> 1.0
+Date: Fri, 14 Oct 2022 08:40:56 +0000
+Message-ID: <195416.c1278683327@nixpkgs.nixlore.dev>
+In-Reply-To: <195416@nixpkgs.nixlore.dev>
+References: <195416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195371#discussion_r995456619
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195416#issuecomment-1278683327
+X-GitHub-Login: laalsaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/qtgreet/default.nix b/pkgs/os-specific/linux/qtgreet/default.nix
-> @@ -0,0 +1,58 @@
-> +{
-
-Formatting is subjective.
+Is overriding Mepos default script really a usecase many users have? In
+that case, should we maybe provide an additional env variable for
+overriding, something like MEPO_PATH or MEPO_SCRIPTS? maybe we could
+even ask upstream to support this kind of setup.
