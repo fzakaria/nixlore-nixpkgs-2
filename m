@@ -1,45 +1,41 @@
-From: "peperunas" <peperunas@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] SDL: Support pkg-config in sdl.m4
-Date: Fri, 14 Oct 2022 14:01:13 +0000
-Message-ID: <195981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] SDL: Support pkg-config in sdl.m4
+Date: Fri, 14 Oct 2022 14:01:14 +0000
+Message-ID: <195981.patch.3376290a7bf6@nixpkgs.nixlore.dev>
+In-Reply-To: <195981@nixpkgs.nixlore.dev>
+References: <195981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195981/commits/3376290a7bf6091f9422ed0fa2cda873f3923411
 X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Backport some commits
-
-###### Description of changes
-
-This issue is part of a series of bugfixes to improve the i686 cross-compilation pipeline.
-
-Tracking issue: https://github.com/NixOS/nixpkgs/issues/195967
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195981
-base-commit: 91fe9fa60fd83fb96b9763cbbde0aa11d7762e00
+ pkgs/development/libraries/SDL/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/development/libraries/SDL/default.nix b/pkgs/development/libraries/SDL/default.nix
+index 3a2a048a860e..073f4686c1ab 100644
+--- a/pkgs/development/libraries/SDL/default.nix
++++ b/pkgs/development/libraries/SDL/default.nix
+@@ -109,6 +109,17 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/libsdl-org/SDL-1.2/commit/d7e00208738a0bc6af302723fe64908ac35b777b.patch";
+       sha256 = "sha256-fuxXsqZW94/C8CKu9LakppCU4zHupj66O2MngQ4BO9o=";
+     })
++    # pkg-config support in in sdl.m4.
++	  # Using unofficial mirror because git import issue:
++	  # https://github.com/libsdl-org/SDL/issues/5220
++    (fetchpatch {
++	  url = "https://github.com/spurious/SDL-mirror/commit/b8e0d8078eef79701d0a03a2d6e244212a658b5e.patch";
++      sha256 = "1xqx7ib68c2qzrx5rv662hf3pqn2f57xzglgdgp4xdzx3qkv1b6l";
++    })
++    (fetchpatch {
++      url = "https://github.com/spurious/SDL-mirror/commit/c7ec74595965a872d077a0e20377cbdb0c0e694f.patch";
++      sha256 = "0mdf1zpk99qr8ksw6nmlqdv9px4szncpjdam3c702qlab979vlqq";
++    })
+   ];
+ 
+   postInstall = ''
