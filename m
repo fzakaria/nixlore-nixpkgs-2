@@ -1,17 +1,15 @@
-From: "j-brn" <j-brn@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] linuxPackages.kvmfr: fix for linux 5.18
-Date: Wed, 05 Oct 2022 10:17:36 +0000
-Message-ID: <175661.c1268236067@nixpkgs.nixlore.dev>
-In-Reply-To: <175661@nixpkgs.nixlore.dev>
-References: <175661@nixpkgs.nixlore.dev>
+Subject: Re: Update GDM 42.0 due to bug with multiple displays
+Date: Fri, 14 Oct 2022 03:34:08 +0000
+Message-ID: <175920.c1278433757@nixpkgs.nixlore.dev>
+In-Reply-To: <175920@nixpkgs.nixlore.dev>
+References: <175920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175661#issuecomment-1268236067
-X-GitHub-Login: j-brn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175920#issuecomment-1278433757
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there anything in particular blocking this from being merged?
-
-Looks good to me. I don't have write access to merge tho.
+[gdm 43.0](https://github.com/NixOS/nixpkgs/commit/0530435ac0ef6403edb0f1fdb0bf56c92bd5ed34) is in nixos-unstable, please re-open if this is still an issue on unstable.
