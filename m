@@ -1,153 +1,101 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] greetd: move from os-specific/linux to applications/display-managers
-Date: Fri, 14 Oct 2022 04:04:12 +0000
-Message-ID: <195904.patch.3f58c33b2436@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] dlm: move from os-specific/linux to applications/display-managers/greetd
+Date: Fri, 14 Oct 2022 04:04:13 +0000
+Message-ID: <195904.patch.1f162fbab775@nixpkgs.nixlore.dev>
 In-Reply-To: <195904@nixpkgs.nixlore.dev>
 References: <195904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195904/commits/3f58c33b2436b02d202d35413b294aa9324b5d71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195904/commits/1f162fbab7751ab3f22b408072da4d5a850bf7a5
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../display-managers/greetd/default.nix       | 51 +++++++++++++++++++
- pkgs/os-specific/linux/greetd/default.nix     | 51 -------------------
+ .../display-managers/greetd/dlm.nix           | 26 +++++++++++++++++++
+ pkgs/os-specific/linux/dlm/default.nix        | 26 -------------------
  pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 52 insertions(+), 52 deletions(-)
- create mode 100644 pkgs/applications/display-managers/greetd/default.nix
- delete mode 100644 pkgs/os-specific/linux/greetd/default.nix
+ 3 files changed, 27 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/applications/display-managers/greetd/dlm.nix
+ delete mode 100644 pkgs/os-specific/linux/dlm/default.nix
 
-diff --git a/pkgs/applications/display-managers/greetd/default.nix b/pkgs/applications/display-managers/greetd/default.nix
+diff --git a/pkgs/applications/display-managers/greetd/dlm.nix b/pkgs/applications/display-managers/greetd/dlm.nix
 new file mode 100644
-index 000000000000..744b43f6f8aa
+index 000000000000..3b6f4773a29c
 --- /dev/null
-+++ b/pkgs/applications/display-managers/greetd/default.nix
-@@ -0,0 +1,51 @@
-+{ rustPlatform
-+, lib
++++ b/pkgs/applications/display-managers/greetd/dlm.nix
+@@ -0,0 +1,26 @@
++{ lib
++, rustPlatform
 +, fetchFromSourcehut
-+, pam
-+, scdoc
-+, installShellFiles
 +}:
 +
 +rustPlatform.buildRustPackage rec {
-+  pname = "greetd";
-+  version = "0.8.0";
++  pname = "dlm";
++  version = "2020-01-07";
 +
 +  src = fetchFromSourcehut {
 +    owner = "~kennylevinsen";
 +    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-20D6HanUeAc0S9czkNJFmhsrfEqodpafkHsmwKccrHQ=";
++    rev = "6b0e11c4f453b1a4d7a32019227539a980b7ce66";
++    sha256 = "1r3w7my0g3v2ya317qnvjx8wnagjahpj7yx72a65hf2pjbf5x42p";
 +  };
 +
-+  cargoHash = "sha256-8nMQ81Y0DnPs9WmxNASlcjTEVw5lh+nZtZ7vmmBCu2g=";
-+
-+  nativeBuildInputs = [
-+    scdoc
-+    installShellFiles
-+  ];
-+
-+  buildInputs = [
-+    pam
-+  ];
-+
-+  postInstall = ''
-+    for f in man/*; do
-+      scdoc < "$f" > "$(sed 's/-\([0-9]\)\.scd$/.\1/' <<< "$f")"
-+      rm "$f"
-+    done
-+    installManPage man/*
-+  '';
++  cargoSha256 = "01a8k60qnx2pgxb2adgw30c2hjb60w6230khm5hyqgmp7z4rm8k8";
 +
 +  meta = with lib; {
-+    description = "Minimal and flexible login manager daemon";
-+    longDescription = ''
-+      greetd is a minimal and flexible login manager daemon
-+      that makes no assumptions about what you want to launch.
-+      Comes with agreety, a simple, text-based greeter.
-+    '';
-+    homepage = "https://sr.ht/~kennylevinsen/greetd/";
++    description = "A stupid simple graphical login manager";
++    homepage = "https://git.sr.ht/~kennylevinsen/dlm";
 +    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ luc65r ];
 +    platforms = platforms.linux;
 +  };
 +}
-diff --git a/pkgs/os-specific/linux/greetd/default.nix b/pkgs/os-specific/linux/greetd/default.nix
+diff --git a/pkgs/os-specific/linux/dlm/default.nix b/pkgs/os-specific/linux/dlm/default.nix
 deleted file mode 100644
-index 744b43f6f8aa..000000000000
---- a/pkgs/os-specific/linux/greetd/default.nix
+index 3b6f4773a29c..000000000000
+--- a/pkgs/os-specific/linux/dlm/default.nix
 +++ /dev/null
-@@ -1,51 +0,0 @@
--{ rustPlatform
--, lib
+@@ -1,26 +0,0 @@
+-{ lib
+-, rustPlatform
 -, fetchFromSourcehut
--, pam
--, scdoc
--, installShellFiles
 -}:
 -
 -rustPlatform.buildRustPackage rec {
--  pname = "greetd";
--  version = "0.8.0";
+-  pname = "dlm";
+-  version = "2020-01-07";
 -
 -  src = fetchFromSourcehut {
 -    owner = "~kennylevinsen";
 -    repo = pname;
--    rev = version;
--    sha256 = "sha256-20D6HanUeAc0S9czkNJFmhsrfEqodpafkHsmwKccrHQ=";
+-    rev = "6b0e11c4f453b1a4d7a32019227539a980b7ce66";
+-    sha256 = "1r3w7my0g3v2ya317qnvjx8wnagjahpj7yx72a65hf2pjbf5x42p";
 -  };
 -
--  cargoHash = "sha256-8nMQ81Y0DnPs9WmxNASlcjTEVw5lh+nZtZ7vmmBCu2g=";
--
--  nativeBuildInputs = [
--    scdoc
--    installShellFiles
--  ];
--
--  buildInputs = [
--    pam
--  ];
--
--  postInstall = ''
--    for f in man/*; do
--      scdoc < "$f" > "$(sed 's/-\([0-9]\)\.scd$/.\1/' <<< "$f")"
--      rm "$f"
--    done
--    installManPage man/*
--  '';
+-  cargoSha256 = "01a8k60qnx2pgxb2adgw30c2hjb60w6230khm5hyqgmp7z4rm8k8";
 -
 -  meta = with lib; {
--    description = "Minimal and flexible login manager daemon";
--    longDescription = ''
--      greetd is a minimal and flexible login manager daemon
--      that makes no assumptions about what you want to launch.
--      Comes with agreety, a simple, text-based greeter.
--    '';
--    homepage = "https://sr.ht/~kennylevinsen/greetd/";
+-    description = "A stupid simple graphical login manager";
+-    homepage = "https://git.sr.ht/~kennylevinsen/dlm";
 -    license = licenses.gpl3Plus;
 -    maintainers = with maintainers; [ luc65r ];
 -    platforms = platforms.linux;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index df2dfd32e44e..936716842c4f 100644
+index 936716842c4f..1e55d98a799b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -28166,11 +28166,11 @@ with pkgs;
-   grandorgue = callPackage ../applications/audio/grandorgue { };
+@@ -28167,9 +28167,9 @@ with pkgs;
  
    greetd = recurseIntoAttrs {
--    greetd = callPackage ../os-specific/linux/greetd { };
      gtkgreet = callPackage ../os-specific/linux/gtkgreet { };
-     dlm = callPackage ../os-specific/linux/dlm { };
+-    dlm = callPackage ../os-specific/linux/dlm { };
      wlgreet = callPackage ../os-specific/linux/wlgreet { };
      tuigreet = callPackage ../os-specific/linux/tuigreet { };
-+    greetd = callPackage ../applications/display-managers/greetd { };
++    dlm = callPackage ../applications/display-managers/greetd/dlm.nix { };
+     greetd = callPackage ../applications/display-managers/greetd { };
    };
  
-   goldendict = libsForQt5.callPackage ../applications/misc/goldendict {
