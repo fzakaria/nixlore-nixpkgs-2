@@ -1,47 +1,87 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] himalaya-vim: repo split & migrated
-Date: Fri, 14 Oct 2022 07:25:29 +0000
-Message-ID: <195927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] himalaya-vim: repo split & migrated
+Date: Fri, 14 Oct 2022 07:25:30 +0000
+Message-ID: <195927.patch.641d8af34ff3@nixpkgs.nixlore.dev>
+In-Reply-To: <195927@nixpkgs.nixlore.dev>
+References: <195927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195927/commits/641d8af34ff3b075530844a02c43e2f449c7878a
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously the Vim plugin was a part of the main repository, but the author has elected to split out the project and move away from GitHub to an open source Git forge @ https://git.sr.ht/~soywod/himalaya-vim/
+Previously the Vim plugin was a part of the main repository, but the
+author has elected to split out the project and move away from GitHub
+to an open source Git forge @ https://git.sr.ht/~soywod/himalaya-vim/
 
-As such, the previous plugin is currently broken, but now it can be updated indepentently.
-
-###### Description of changes
-
-@yanganto
-
-~~My config is currently broken because it's derived through home-manager, but the plugin errors in the exact same manner as the `himalaya` binary.~~ I know it says *not* to edit the generated Vim Nix file, but I kept getting 404s (with and without the new repository added... and this sort of thing happens to me a lot for not living in the West) so I took the path of least resistance.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+As such, the previous plugin is currently broken, but now it can be
+updated indepentently.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195927
-base-commit: 9f7fe9becca3ca7c51e04fb0461ca99802dcc30c
+ .../editors/vim/plugins/generated.nix             | 11 +++++++++++
+ .../editors/vim/plugins/overrides.nix             | 15 ++-------------
+ .../editors/vim/plugins/vim-plugin-names          |  1 +
+ 3 files changed, 14 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 0d5fa1bcd314..e79797471a8b 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -3501,6 +3501,17 @@ final: prev:
+     meta.homepage = "https://github.com/travitch/hasksyn/";
+   };
+ 
++  himalaya-vim = buildVimPluginFrom2Nix {
++    pname = "himalaya-vim";
++    version = "2022-10-10";
++    src = fetchgit {
++      url = "https://git.sr.ht/~soywod/himalaya-vim";
++      rev = "747ff2a6055839cb5b403b540883515af37b7117";
++      sha256 = "sha256-0WP9JoKN/A5bmnRjQJnquk3mRC7NEflUAdqki7+zqBU=";
++    };
++    meta.homepage = "https://git.sr.ht/~soywod/himalaya-vim";
++  };
++
+   hiPairs = buildVimPluginFrom2Nix {
+     pname = "hiPairs";
+     version = "2020-12-10";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 9330377601cf..d06454aec879 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -471,20 +471,9 @@ self: super: {
+     dependencies = with self; [ lush-nvim ];
+   });
+ 
+-  himalaya-vim = buildVimPluginFrom2Nix {
+-    pname = "himalaya-vim";
+-    inherit (himalaya) src version;
++  himalaya-vim = super.himalaya-vim.overrideAttrs (old: {
+     dependencies = with self; [ himalaya ];
+-    configurePhase = ''
+-      cd vim
+-      substituteInPlace plugin/himalaya.vim \
+-        --replace 'if !executable("himalaya")' 'if v:false'
+-    '';
+-    postFixup = ''
+-      mkdir -p $out/bin
+-      ln -s ${himalaya}/bin/himalaya $out/bin/himalaya
+-    '';
+-  };
++  });
+ 
+   jedi-vim = super.jedi-vim.overrideAttrs (old: {
+     # checking for python3 support in vim would be neat, too, but nobody else seems to care
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 4b99d9d2b144..8e9bb27161d1 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -293,6 +293,7 @@ https://github.com/MrcJkb/haskell-tools.nvim/,HEAD,
+ https://github.com/neovimhaskell/haskell-vim/,,
+ https://github.com/wenzel-hoffman/haskell-with-unicode.vim/,HEAD,
+ https://github.com/travitch/hasksyn/,,
++https://git.sr.ht/~soywod/himalaya-vim,,
+ https://github.com/Yggdroot/hiPairs/,,
+ https://github.com/mpickering/hlint-refactor-vim/,,
+ https://github.com/edluffy/hologram.nvim/,,
