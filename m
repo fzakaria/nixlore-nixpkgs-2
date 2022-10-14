@@ -1,15 +1,23 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sv2v: Remove restrictive bounds check
-Date: Fri, 14 Oct 2022 15:09:08 +0000
-Message-ID: <195540.c1279134480@nixpkgs.nixlore.dev>
-In-Reply-To: <195540@nixpkgs.nixlore.dev>
-References: <195540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/top-level: add includeBuildDependencies option
+Date: Fri, 14 Oct 2022 15:30:41 +0000
+Message-ID: <195511.rc995887302@nixpkgs.nixlore.dev>
+In-Reply-To: <195511.rc995118115@nixpkgs.nixlore.dev>
+References: <195511@nixpkgs.nixlore.dev> <195511.rc995118115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195540#issuecomment-1279134480
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195511#discussion_r995887302
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you remove `sv2v` from `pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml` and run `maintainers/scripts/haskell/regenerate-hackage-packages.sh` and commit the changes, it makes it a little easier for us to test these types of PRs.
+> diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
+> @@ -140,6 +140,14 @@ let
+>        pkgs.replaceDependency { inherit oldDependency newDependency drv; }
+>      ) baseSystemAssertWarn config.system.replaceRuntimeDependencies;
+>  
+> +  systemWithBuildDeps = pkgs.buildEnv {
+> +    inherit (system) name;
+
+Right! I wrote this comment too soon and should've checked.
