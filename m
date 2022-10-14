@@ -1,41 +1,52 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] megaglest: fix broken build
-Date: Fri, 14 Oct 2022 03:15:45 +0000
-Message-ID: <195896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] megaglest: fix broken build
+Date: Fri, 14 Oct 2022 03:15:46 +0000
+Message-ID: <195896.patch.2c10164855d4@nixpkgs.nixlore.dev>
+In-Reply-To: <195896@nixpkgs.nixlore.dev>
+References: <195896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195896/commits/2c10164855d45eb264bca529d643226507795a55
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-As in the title.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195896
-base-commit: 912a3deedcf0b696a66204502a81d35c80ab813f
+ pkgs/games/megaglest/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/megaglest/default.nix b/pkgs/games/megaglest/default.nix
+index 52949cf18aae..21ee6fa37448 100644
+--- a/pkgs/games/megaglest/default.nix
++++ b/pkgs/games/megaglest/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, cmake, pkg-config, git, curl, SDL2, xercesc, openal, lua, libvlc
+-, libjpeg, wxGTK, cppunit, ftgl, glew, libogg, libvorbis, buildEnv, libpng
++, libjpeg, wxGTK30-gtk3, cppunit, ftgl, glew, libogg, libvorbis, buildEnv, libpng
+ , fontconfig, freetype, xorg, makeWrapper, bash, which, gnome, libGLU, glib
+ , fetchFromGitHub, fetchpatch
+ }:
+@@ -9,7 +9,7 @@ let
+     name = "megaglest-lib-env";
+     paths = [ SDL2 xorg.libSM xorg.libICE xorg.libX11 xorg.libXext
+       xercesc openal libvorbis lua libjpeg libpng curl fontconfig ftgl freetype
+-      stdenv.cc.cc glew libGLU wxGTK ];
++      stdenv.cc.cc glew libGLU wxGTK30-gtk3 ];
+   };
+   path-env = buildEnv {
+     name = "megaglest-path-env";
+@@ -38,11 +38,11 @@ stdenv.mkDerivation {
+   ];
+ 
+   nativeBuildInputs = [ cmake pkg-config makeWrapper git ];
+-  buildInputs = [ curl SDL2 xercesc openal lua libpng libjpeg libvlc wxGTK
++  buildInputs = [ curl SDL2 xercesc openal lua libpng libjpeg libvlc wxGTK30-gtk3
+     glib cppunit fontconfig freetype ftgl glew libogg libvorbis libGLU ];
+ 
+   cmakeFlags = [
+-    "-DCMAKE_INSTALL_PREFIX=$out"
++    "-DCMAKE_INSTALL_PREFIX=${placeholder "out"}"
+     "-DBUILD_MEGAGLEST=On"
+     "-DBUILD_MEGAGLEST_MAP_EDITOR=On"
+     "-DBUILD_MEGAGLEST_MODEL_IMPORT_EXPORT_TOOLS=On"
