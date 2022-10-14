@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] shellhub-agent: 0.10.2 -> 0.10.3
-Date: Fri, 14 Oct 2022 17:03:36 +0000
-Message-ID: <196019.patch.9cac45850280@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] squid: Address security advisories 2022.1 and 2022.2
+Date: Fri, 14 Oct 2022 17:03:37 +0000
+Message-ID: <196019.patch.41b9c7c14a37@nixpkgs.nixlore.dev>
 In-Reply-To: <196019@nixpkgs.nixlore.dev>
 References: <196019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196019/commits/9cac45850280978a21a3eb67b15a18f34cbffa2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196019/commits/41b9c7c14a37689c3eeb19a1ce2828225427c920
 X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6e213b624394967a34f9d90ec7c6badc76de0808)
+Fixes: CVE-2022-41317, CVE-2022-41318
 ---
- pkgs/applications/networking/shellhub-agent/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/squid/default.nix | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/shellhub-agent/default.nix b/pkgs/applications/networking/shellhub-agent/default.nix
-index bcdfab29a158..a38b7f85050a 100644
---- a/pkgs/applications/networking/shellhub-agent/default.nix
-+++ b/pkgs/applications/networking/shellhub-agent/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/servers/squid/default.nix b/pkgs/servers/squid/default.nix
+index 70b9c869f116..7283c7c50223 100644
+--- a/pkgs/servers/squid/default.nix
++++ b/pkgs/servers/squid/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, perl, openldap, pam, db, cyrus_sasl, libcap
+-, expat, libxml2, openssl, pkg-config, systemd
++, expat, libxml2, openssl, pkg-config, systemd, fetchpatch
+ }:
  
- buildGoModule rec {
-   pname = "shellhub-agent";
--  version = "0.10.2";
-+  version = "0.10.3";
- 
-   src = fetchFromGitHub {
-     owner = "shellhub-io";
-     repo = "shellhub";
-     rev = "v${version}";
--    sha256 = "F0kDrucPjjzlSiYDuZBO7xT0hTT0BNpHDCKbzWFQCzo=";
-+    sha256 = "XYDS9g118jv7BoI0QSncZMPspSwcnAIFKdjUgttlTgU=";
+ stdenv.mkDerivation rec {
+@@ -11,6 +11,22 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-300xCpFmOuWcKbD4GD8iYjxeb3MYaa95OAWYerlMpBw=";
    };
  
-   modRoot = "./agent";
++  patches = [
++    (fetchpatch {
++      # https://github.com/squid-cache/squid/security/advisories/GHSA-rcg9-7fqm-83mq
++      # https://www.openwall.com/lists/oss-security/2022/09/23/1
++      name = "CVE-2022-41317.patch";
++      url = "http://www.squid-cache.org/Versions/v5/changesets/SQUID-2022_1.patch";
++      hash = "sha256-lFX7dxEs0Gc1RFJVx5HHsslPQM8pwwAFi/W1Jc7PwK0=";
++    })
++    (fetchpatch {
++      # https://www.openwall.com/lists/oss-security/2022/09/23/2
++      name = "CVE-2022-41318.patch";
++      url = "http://www.squid-cache.org/Versions/v5/changesets/SQUID-2022_2.patch";
++      hash = "sha256-wWXNTTk6K6MMn1+sdHSXwGRqADM4sC1puvwAlmw/fwU=";
++    })
++  ];
++
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
+     perl openldap db cyrus_sasl expat libxml2 openssl
