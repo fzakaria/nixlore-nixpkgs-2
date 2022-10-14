@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libopenmpt: 0.6.5 -> 0.6.6
-Date: Fri, 14 Oct 2022 15:36:40 +0000
-Message-ID: <195996.patch.40a7b25bf6dc@nixpkgs.nixlore.dev>
-In-Reply-To: <195996@nixpkgs.nixlore.dev>
-References: <195996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] galaxy-buds-client: init at 4.5.2
+Date: Fri, 14 Oct 2022 15:39:26 +0000
+Message-ID: <195991.rc995895180@nixpkgs.nixlore.dev>
+In-Reply-To: <195991@nixpkgs.nixlore.dev>
+References: <195991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195996/commits/40a7b25bf6dc752cdf369064bddc68ef41eae826
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195991#discussion_r995895180
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ff3dd66849b724cf51c67d58410422067e63641b)
----
- pkgs/development/libraries/audio/libopenmpt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/audio/galaxybudsclient/default.nix b/pkgs/applications/audio/galaxybudsclient/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  nativeBuildInputs = [ autoPatchelfHook ];
+> +
+> +  buildInputs = [
+> +    stdenv.cc.cc.lib
+> +    fontconfig
+> +  ];
+> +
+> +  runtimeDeps = [
 
-diff --git a/pkgs/development/libraries/audio/libopenmpt/default.nix b/pkgs/development/libraries/audio/libopenmpt/default.nix
-index 270e4632aef1..8e5793b0bcd1 100644
---- a/pkgs/development/libraries/audio/libopenmpt/default.nix
-+++ b/pkgs/development/libraries/audio/libopenmpt/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libopenmpt";
--  version = "0.6.5";
-+  version = "0.6.6";
- 
-   outputs = [ "out" "dev" "bin" ];
- 
-   src = fetchurl {
-     url = "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-${version}+release.autotools.tar.gz";
--    sha256 = "8iq+l3za5AX2hbdRUOf7FVsseJa0cA/VSr5ohA9m6cA=";
-+    sha256 = "bdueJqQwYglEiReW/vsbuzi9kUj2z8VYgQwNPyaYdsc=";
-   };
- 
-   enableParallelBuilding = true;
+Ah. I see why my PR didn't work now.
+How did you ascertain which packages to add to this?
