@@ -1,46 +1,45 @@
-From: "peperunas" <peperunas@users.noreply.github.com>
+From: "Giulio De Pasquale" <depasquale+git@giugl.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] llvmPackages_11: Fix cross-compilation for i686
-Date: Fri, 14 Oct 2022 16:37:15 +0000
-Message-ID: <196008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] llvmPackages_11.compiler-rt: Add i486, i586, i686 to X86 family. Expose ix86 family builtins.
+Date: Fri, 14 Oct 2022 16:37:16 +0000
+Message-ID: <196008.patch.5989c9d76c59@nixpkgs.nixlore.dev>
+In-Reply-To: <196008@nixpkgs.nixlore.dev>
+References: <196008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196008/commits/5989c9d76c59adb877183f64c1788a8a93219ab1
 X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Expose `ix86` family builtins.
-
 Co-Authored-By: John Ericson <git@JohnEricson.me>
-
-###### Description of changes
-This issue is part of a series of bugfixes to improve the i686 cross-compilation pipeline.
-
-Tracking issue: https://github.com/NixOS/nixpkgs/issues/195967
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196008
-base-commit: 91fe9fa60fd83fb96b9763cbbde0aa11d7762e00
+ .../development/compilers/llvm/11/compiler-rt/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/compilers/llvm/11/compiler-rt/default.nix b/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
+index 4968c8bcfbd8..aed79034e6f1 100644
+--- a/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
+@@ -74,6 +74,8 @@ stdenv.mkDerivation {
+   postPatch = lib.optionalString (!stdenv.isDarwin) ''
+     substituteInPlace cmake/builtin-config-ix.cmake \
+       --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
++    substituteInPlace cmake/config-ix.cmake \
++      --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
+   '' + lib.optionalString stdenv.isDarwin ''
+     substituteInPlace cmake/builtin-config-ix.cmake \
+       --replace 'foreach(arch ''${ARM64})' 'foreach(arch)'
+@@ -96,6 +98,12 @@ stdenv.mkDerivation {
+     ln -s $out/lib/*/clang_rt.crtend-*.o $out/lib/crtend.o
+     ln -s $out/lib/*/clang_rt.crtbegin_shared-*.o $out/lib/crtbeginS.o
+     ln -s $out/lib/*/clang_rt.crtend_shared-*.o $out/lib/crtendS.o
++  ''
++  # See https://reviews.llvm.org/D37278 for why android exception
++  + lib.optionalString (stdenv.hostPlatform.isx86_32 && !stdenv.hostPlatform.isAndroid) ''
++    for f in $out/lib/*/*builtins-i?86*; do
++      ln -s "$f" $(echo "$f" | sed -e 's/builtins-i.86/builtins-i386/')
++    done
+   '';
+ 
+   meta = llvm_meta // {
