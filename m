@@ -1,23 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yosys: 0.20 -> 0.22
-Date: Fri, 14 Oct 2022 22:31:11 +0000
-Message-ID: <194591.rc996197268@nixpkgs.nixlore.dev>
-In-Reply-To: <194591.rc995785346@nixpkgs.nixlore.dev>
-References: <194591@nixpkgs.nixlore.dev> <194591.rc995785346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] docker, podman, etc: enable nixosTests on aarch64-linux
+Date: Fri, 14 Oct 2022 23:27:12 +0000
+Message-ID: <194694.c1279588804@nixpkgs.nixlore.dev>
+In-Reply-To: <194694@nixpkgs.nixlore.dev>
+References: <194694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194591#discussion_r996197268
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194694#issuecomment-1279588804
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/abc/default.nix b/pkgs/applications/science/logic/abc/default.nix
-> @@ -4,13 +4,13 @@
->  
->  stdenv.mkDerivation rec {
->    pname   = "abc-verifier";
-> -  version = "2022.07.27";
-> +  version = "2022.09.08";
-
-Thanks for noticing.
+@ofborg test cfssl cri-o docker docker-rootless oci-containers.docker oci-containers.podman podman podman-dnsname podman-tls-ghostunnel traefik
