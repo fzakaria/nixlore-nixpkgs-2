@@ -1,84 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.meteofrance-api: 1.0.2 -> 1.1.0
-Date: Fri, 14 Oct 2022 07:18:08 +0000
-Message-ID: <195924.patch.7ad1cd1ef1a3@nixpkgs.nixlore.dev>
-In-Reply-To: <195924@nixpkgs.nixlore.dev>
-References: <195924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.nc_dnsapi: init at 0.1.5
+Date: Fri, 14 Oct 2022 07:19:13 +0000
+Message-ID: <195925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195924/commits/7ad1cd1ef1a3b457a86a765acbf00191489e00b6
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195925
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../meteofrance-api/default.nix               | 24 ++++---------------
- 1 file changed, 4 insertions(+), 20 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/meteofrance-api/default.nix b/pkgs/development/python-modules/meteofrance-api/default.nix
-index 4e8d96c3301b..a49426bb6442 100644
---- a/pkgs/development/python-modules/meteofrance-api/default.nix
-+++ b/pkgs/development/python-modules/meteofrance-api/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
--, fetchpatch
- , poetry-core
- , pytestCheckHook
- , pythonOlder
-@@ -14,26 +13,18 @@
- 
- buildPythonPackage rec {
-   pname = "meteofrance-api";
--  version = "1.0.2";
-+  version = "1.1.0";
-   format = "pyproject";
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "hacf-fr";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-X8f0z9ZPXH7Wc3GqHmPptxpNxbHeezdOzw4gZCprumU=";
-+    hash = "sha256-1ZN/9ur6uhK7M5TurmmWgUjzkc79MPqKnT637hbAAWA=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      #  Switch to poetry-core
--      url = "https://github.com/hacf-fr/meteofrance-api/commit/7536993fe38dfe3d0833da3fd750be9277aeffa6.patch";
--      hash = "sha256-/4VgzoJxhaXoj1N1GNLJNvkQvv6IW9OcBJV6vg6kthM=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     poetry-core
-   ];
-@@ -41,9 +32,8 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     pytz
-     requests
--    urllib3
--  ] ++ lib.optionals (pythonOlder "3.7") [
-     typing-extensions
-+    urllib3
-   ];
- 
-   checkInputs = [
-@@ -51,12 +41,6 @@ buildPythonPackage rec {
-     requests-mock
-   ];
- 
--  postPatch = ''
--    # https://github.com/hacf-fr/meteofrance-api/pull/378
--    substituteInPlace pyproject.toml \
--      --replace 'pytz = ">=2020.4,<2022.0"' 'pytz = ">=2020.4,<2023.0"'
--  '';
--
-   pythonImportsCheck = [
-     "meteofrance_api"
-   ];
+Add Python package `nc_dnsapi`.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195925
+base-commit: 3fbcdd02ce2844dbb451b49e935dd803128224a2
