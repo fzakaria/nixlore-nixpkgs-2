@@ -1,36 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "senges" <senges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] csv2latex: 0.22 -> 0.23.1
-Date: Fri, 14 Oct 2022 10:24:41 +0000
-Message-ID: <195955.patch.4528ac80b888@nixpkgs.nixlore.dev>
-In-Reply-To: <195955@nixpkgs.nixlore.dev>
-References: <195955@nixpkgs.nixlore.dev>
+Subject: exploitdb : missing dependencies
+Date: Fri, 14 Oct 2022 10:36:14 +0000
+Message-ID: <195956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195955/commits/4528ac80b888c2a8fe37a2b101c61cd9ce0e92fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195956
+X-GitHub-Login: senges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/csv2latex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Looks like [exploitdb package](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/tools/security/exploitdb/default.nix#L32) is missing dependencies (sed, tput, and hawk).
 
-diff --git a/pkgs/tools/misc/csv2latex/default.nix b/pkgs/tools/misc/csv2latex/default.nix
-index 035d2cb9702d..e297bc532dc1 100644
---- a/pkgs/tools/misc/csv2latex/default.nix
-+++ b/pkgs/tools/misc/csv2latex/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "csv2latex";
--  version = "0.22";
-+  version = "0.23.1";
- 
-   src = fetchurl {
-     url = "http://brouits.free.fr/csv2latex/csv2latex-${version}.tar.gz";
--    sha256 = "09qih2zx6cvlii1n5phiinvm9xw1l8f4i60b5hg56pymzjhn97vy";
-+    sha256 = "sha256-k1vQyrVJmfaJ7jVaoW2dkPD7GO8EoDqJY5m8O2U/kYw=";
-   };
- 
-   installPhase = ''
+```
+bash-5.1# searchsploit afd windows local
+[i] Found (#1): /nix/store/vhdv7n97ilcyi0jg4lr86glaprw3jrq1-exploitdb-2022-05-18/share/exploitdb/files_exploits.csv
+[i] To remove this message, please edit "/nix/store/vhdv7n97ilcyi0jg4lr86glaprw3jrq1-exploitdb-2022-05-18/share/exploitdb/.searchsploit_rc" for "files_exploits.csv" (package_array: exploitdb)
+
+[i] Found (#1): /nix/store/vhdv7n97ilcyi0jg4lr86glaprw3jrq1-exploitdb-2022-05-18/share/exploitdb/files_shellcodes.csv
+[i] To remove this message, please edit "/nix/store/vhdv7n97ilcyi0jg4lr86glaprw3jrq1-exploitdb-2022-05-18/share/exploitdb/.searchsploit_rc" for "files_shellcodes.csv" (package_array: exploitdb)
+
+/nix/store/vhdv7n97ilcyi0jg4lr86glaprw3jrq1-exploitdb-2022-05-18/share/exploitdb/searchsploit: line 1002: sed: command not found
+/nix/store/vhdv7n97ilcyi0jg4lr86glaprw3jrq1-exploitdb-2022-05-18/share/exploitdb/searchsploit: line 533: tput: command not found
+/nix/store/vhdv7n97ilcyi0jg4lr86glaprw3jrq1-exploitdb-2022-05-18/share/exploitdb/searchsploit: line 612: sed: command not found
+/nix/store/vhdv7n97ilcyi0jg4lr86glaprw3jrq1-exploitdb-2022-05-18/share/exploitdb/searchsploit: line 612: awk: command not found
+/nix/store/vhdv7n97ilcyi0jg4lr86glaprw3jrq1-exploitdb-2022-05-18/share/exploitdb/searchsploit: line 612: awk: command not found
+Exploits: No Results
+/nix/store/vhdv7n97ilcyi0jg4lr86glaprw3jrq1-exploitdb-2022-05-18/share/exploitdb/searchsploit: line 533: tput: command not found
+/nix/store/vhdv7n97ilcyi0jg4lr86glaprw3jrq1-exploitdb-2022-05-18/share/exploitdb/searchsploit: line 612: sed: command not found
+/nix/store/vhdv7n97ilcyi0jg4lr86glaprw3jrq1-exploitdb-2022-05-18/share/exploitdb/searchsploit: line 612: awk: command not found
+/nix/store/vhdv7n97ilcyi0jg4lr86glaprw3jrq1-exploitdb-2022-05-18/share/exploitdb/searchsploit: line 612: awk: command not found
+Shellcodes: No Results
+```
+
+### Steps To Reproduce
+
+1. Run `nixos/nix:2.11.1` docker image
+2. Install `searchsploit` using `nix-env -iA nixpkgs.exploitdb`
+3. Try to search any exploit (above, first command example from searchsploit help)
+
+### Additional context
+To make sure that was the only problem, I built an `ubuntu:22.04` (which has sed, tpu and hawk by default) docker image with Nix installed (see [Dockerfile](https://gist.github.com/senges/96aa696cc1687220abefd533cc4bf903)). Everything worked as expected.
+
+### Notify maintainers
+Hello @applePrincess @fabaff, thanks for taking part of the effort of bringing pentesting tools to Nix ! :wave:
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/195956
