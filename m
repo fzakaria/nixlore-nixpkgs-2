@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows: use ofborg-eval context for pending status
-Date: Fri, 14 Oct 2022 23:09:24 +0000
-Message-ID: <195984.merged.1665788964@nixpkgs.nixlore.dev>
-In-Reply-To: <195984@nixpkgs.nixlore.dev>
-References: <195984@nixpkgs.nixlore.dev>
+Subject: Re: qtcreator cannot start in rhel9 by nix
+Date: Fri, 14 Oct 2022 23:11:10 +0000
+Message-ID: <195615.c1279577441@nixpkgs.nixlore.dev>
+In-Reply-To: <195615@nixpkgs.nixlore.dev>
+References: <195615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195984
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195615#issuecomment-1279577441
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b480c2739ea36b52971ff7f8c8d7246af9f38b5.
+Duplicate of #9415 and others
