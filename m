@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atmos: 1.8.2 -> 1.10.2
-Date: Fri, 14 Oct 2022 07:36:00 +0000
-Message-ID: <194352.merged.1665732960@nixpkgs.nixlore.dev>
-In-Reply-To: <194352@nixpkgs.nixlore.dev>
-References: <194352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mediathekview: 13.8.0 -> 13.9.1
+Date: Fri, 14 Oct 2022 13:37:48 +0000
+Message-ID: <194125.c1279022209@nixpkgs.nixlore.dev>
+In-Reply-To: <194125@nixpkgs.nixlore.dev>
+References: <194125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194352
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194125#issuecomment-1279022209
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4428e23312933a196724da2df7ab78eb5e67a88e.
+Thanks, it makes more sense to me now. :)
