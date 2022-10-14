@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sound-of-sorting: 2017-12-23 -> unstable-2022-10-12
-Date: Fri, 14 Oct 2022 10:54:31 +0000
-Message-ID: <195895.merged.1665744871@nixpkgs.nixlore.dev>
-In-Reply-To: <195895@nixpkgs.nixlore.dev>
-References: <195895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpftools: strip path to the binary from prints
+Date: Fri, 14 Oct 2022 10:57:13 +0000
+Message-ID: <195934.r1142234752@nixpkgs.nixlore.dev>
+In-Reply-To: <195934@nixpkgs.nixlore.dev>
+References: <195934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195895
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195934#pullrequestreview-1142234752
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a330d990d74bc937a55d327affe0268dac377fb.
+Approved.
+
+Reviewed-by: yu-re-ka <yu-re-ka@users.noreply.github.com>
