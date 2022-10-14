@@ -1,44 +1,49 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] gocd-server: add nixos test to passthru.tests
-Date: Fri, 14 Oct 2022 22:21:42 +0000
-Message-ID: <196060.patch.5d8650e38dab@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] gocd-agent, gocd-server: set sourceProvenance
+Date: Fri, 14 Oct 2022 22:21:43 +0000
+Message-ID: <196060.patch.2296727a58c0@nixpkgs.nixlore.dev>
 In-Reply-To: <196060@nixpkgs.nixlore.dev>
 References: <196060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196060/commits/5d8650e38dabf52b2f845f90c1f30aa35d699412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196060/commits/2296727a58c0e216aae0cb55c871df2d24675f78
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../continuous-integration/gocd-server/default.nix    | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ .../tools/continuous-integration/gocd-agent/default.nix       | 4 ++++
+ .../tools/continuous-integration/gocd-server/default.nix      | 4 ++++
+ 2 files changed, 8 insertions(+)
 
+diff --git a/pkgs/development/tools/continuous-integration/gocd-agent/default.nix b/pkgs/development/tools/continuous-integration/gocd-agent/default.nix
+index 63ea41b43d50..79ec95f49889 100644
+--- a/pkgs/development/tools/continuous-integration/gocd-agent/default.nix
++++ b/pkgs/development/tools/continuous-integration/gocd-agent/default.nix
+@@ -14,6 +14,10 @@ stdenv.mkDerivation rec {
+     homepage = "http://www.go.cd";
+     license = licenses.asl20;
+     platforms = platforms.all;
++    sourceProvenance = with sourceTypes; [
++      binaryBytecode
++      binaryNativeCode
++    ];
+     maintainers = with maintainers; [ grahamc swarren83 ];
+   };
+ 
 diff --git a/pkgs/development/tools/continuous-integration/gocd-server/default.nix b/pkgs/development/tools/continuous-integration/gocd-server/default.nix
-index 63f538358602..6773b07cbc27 100644
+index 6773b07cbc27..35707ed62cec 100644
 --- a/pkgs/development/tools/continuous-integration/gocd-server/default.nix
 +++ b/pkgs/development/tools/continuous-integration/gocd-server/default.nix
-@@ -1,4 +1,9 @@
--{ lib, stdenv, fetchurl, unzip }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, unzip
-+, nixosTests
-+}:
+@@ -20,6 +20,10 @@ stdenv.mkDerivation rec {
+     homepage = "http://www.go.cd";
+     license = licenses.asl20;
+     platforms = platforms.all;
++    sourceProvenance = with sourceTypes; [
++      binaryBytecode
++      binaryNativeCode
++    ];
+     maintainers = with maintainers; [ grahamc swarren83 ];
+   };
  
- stdenv.mkDerivation rec {
-   pname = "gocd-server";
-@@ -20,6 +25,10 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ unzip ];
- 
-+  passthru.tests = {
-+    inherit (nixosTests) gocd-server;
-+  };
-+
-   buildCommand = "
-     unzip $src -d $out
-     mv $out/go-server-${version} $out/go-server
