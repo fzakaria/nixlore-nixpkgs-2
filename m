@@ -1,44 +1,34 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nodejs-16_x: 16.17.1 -> 16.18.0
-Date: Fri, 14 Oct 2022 05:24:20 +0000
-Message-ID: <195915.patch.faddae9ab387@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nodejs-18_x: 18.10.0 -> 18.11.0
+Date: Fri, 14 Oct 2022 05:24:21 +0000
+Message-ID: <195915.patch.d8043fe30ee6@nixpkgs.nixlore.dev>
 In-Reply-To: <195915@nixpkgs.nixlore.dev>
 References: <195915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195915/commits/faddae9ab387688c2f826e1ae4b9c67fb6e7e692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195915/commits/d8043fe30ee64b0b2f04f0a8288c988bdc672d76
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nodejs/node/releases/tag/v16.18.0
+https://github.com/nodejs/node/releases/tag/v18.11.0
 ---
- pkgs/development/web/nodejs/v16.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ pkgs/development/web/nodejs/v18.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v16.nix b/pkgs/development/web/nodejs/v16.nix
-index 5e0ea0a996cc..a0586849cf75 100644
---- a/pkgs/development/web/nodejs/v16.nix
-+++ b/pkgs/development/web/nodejs/v16.nix
-@@ -8,18 +8,10 @@ let
+diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
+index 9cb626a93d98..edd3a9abef86 100644
+--- a/pkgs/development/web/nodejs/v18.nix
++++ b/pkgs/development/web/nodejs/v18.nix
+@@ -8,8 +8,8 @@ let
  in
-   buildNodejs {
-     inherit enableNpm;
--    version = "16.17.1";
--    sha256 = "sha256-ZyH+tBUtVtLGs1jOOXq9Wn8drwnuLiXFAhubTT+GozA=";
-+    version = "16.18.0";
-+    sha256 = "sha256-/P5q0jQPIpBh0+galN8Wf+P3fgFxLe3AFEoOfVjixps=";
-     patches = [
-       ./disable-darwin-v8-system-instrumentation.patch
-       ./bypass-darwin-xcrun-node16.patch
--      # Fix npm silently fail without a HOME directory https://github.com/npm/cli/issues/4996
--      (fetchpatch {
--        url = "https://github.com/npm/cli/commit/9905d0e24c162c3f6cc006fa86b4c9d0205a4c6f.patch";
--        sha256 = "sha256-RlabXWtjzTZ5OgrGf4pFkolonvTDIPlzPY1QcYDd28E=";
--        includes = [ "deps/npm/lib/npm.js" "deps/npm/lib/utils/log-file.js" ];
--        stripLen = 1;
--        extraPrefix = "deps/npm/";
--      })
-     ];
-   }
+ buildNodejs {
+   inherit enableNpm;
+-  version = "18.10.0";
+-  sha256 = "17z8081bqsldx4dl7399dp9gdsmd04lgnwvwycj7sjmyw9a1nwdd";
++  version = "18.11.0";
++  sha256 = "sha256-i5ZD3G/OecHpk3nbDOZOQ2AeLi1ziQFf6JhcxMzQzhc=";
+   patches = [
+     (fetchpatch {
+       # Fixes cross compilation to aarch64-linux by reverting https://github.com/nodejs/node/pull/43200
