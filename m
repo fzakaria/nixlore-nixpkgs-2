@@ -1,25 +1,19 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-packages.nix: remove `inherit (*xorg) *`'s
-Date: Fri, 14 Oct 2022 17:36:12 +0000
-Message-ID: <195874.rc995987208@nixpkgs.nixlore.dev>
-In-Reply-To: <195874.patch.61c3058bcb48@nixpkgs.nixlore.dev>
-References: <195874@nixpkgs.nixlore.dev> <195874.patch.61c3058bcb48@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dendrite: 0.10.1 -> 0.10.3
+Date: Fri, 14 Oct 2022 17:43:04 +0000
+Message-ID: <196002.r1142778459@nixpkgs.nixlore.dev>
+In-Reply-To: <196002@nixpkgs.nixlore.dev>
+References: <196002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195874#discussion_r995987208
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196002#pullrequestreview-1142778459
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wlroots/0.15.nix b/pkgs/development/libraries/wlroots/0.15.nix
-> @@ -22,15 +22,14 @@ stdenv.mkDerivation rec {
->    # $out for the library and $examples for the example programs (in examples):
->    outputs = [ "out" "examples" ];
->  
-> -  strictDeps = true;
+Approved.
 
-Likely an unintended change?
-(It's still in 0.14.nix and you did add it in https://github.com/NixOS/nixpkgs/pull/172186.)
+Let's give it a shot.
 
-Other than that I didn't notice anything strange :)
+Reviewed-by: winterqt <winterqt@users.noreply.github.com>
