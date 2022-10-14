@@ -1,15 +1,15 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scala-cli: 0.1.15 -> 0.1.16
-Date: Fri, 14 Oct 2022 21:57:17 +0000
-Message-ID: <196010.merged.1665784637@nixpkgs.nixlore.dev>
-In-Reply-To: <196010@nixpkgs.nixlore.dev>
-References: <196010@nixpkgs.nixlore.dev>
+Subject: Re: nixos: option to remove video modules from `boot.kernelModules`
+Date: Fri, 14 Oct 2022 21:58:37 +0000
+Message-ID: <195994.c1279510765@nixpkgs.nixlore.dev>
+In-Reply-To: <195994@nixpkgs.nixlore.dev>
+References: <195994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196010
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195994#issuecomment-1279510765
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f179de66aba18edf4e88a244172c65c57a1db0d.
+I've been experimenting with this more today and blacklisting really is good enough for now, as long as you know what you're doing!
