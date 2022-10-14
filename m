@@ -1,44 +1,48 @@
-From: "ThoFrank" <ThoFrank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia-X11 build fails on 22.05 with kernel 6.0
-Date: Fri, 14 Oct 2022 08:17:02 +0000
-Message-ID: <195654.c1278655123@nixpkgs.nixlore.dev>
-In-Reply-To: <195654@nixpkgs.nixlore.dev>
-References: <195654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] invidious: fix #195779 by disabling quic when building
+Date: Fri, 14 Oct 2022 08:19:38 +0000
+Message-ID: <195933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195654#issuecomment-1278655123
-X-GitHub-Login: ThoFrank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195933
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After the automated backport failed here #192185 I opened up a manual backport here #195843. Nixpkgs-review built most of the packages however there was one weird error.
-I don't know what I could do to fix that. Any help would be welcome @jonringer 
+###### Description of changes
 
-    error: builder for '/nix/store/v74gmplfv81l1zcbhmz88l0z68hmmhaj-linux-6.0.drv' failed with exit code 2;
-           last 10 log lines:
-           >   BTF [M] sound/x86/snd-hdmi-lpe-audio.ko
-           >   BTF [M] sound/virtio/virtio_snd.ko
-           >   BTF [M] sound/xen/snd_xen_front.ko
-           >   BTF [M] virt/lib/irqbypass.ko
-           > buildPhase completed in 10 minutes 12 seconds
-           > installing
-           > install flags: SHELL=/nix/store/9zm6br2ri10a0b71dll2wrim5bnhg6b6-bash-5.1-p16/bin/bash O=\$\(buildRoot\) CC=/nix/store/ykcrnkiicqg1pwls9kgnmf0hd9qjqp4x-gcc-wrapper-11.3.0/bin/cc HOSTCC=/nix/store/ykcrnkiicqg1pwls9kgnmf0hd9qjqp4x-gcc-wrapper-11.3.0/bin/cc ARCH=x86_64 pkgconfigdir=/nix/store/dnvg3kj4c5663cgflkj4avs9k6yiir8h-linux-6.0-dev/lib/pkgconfig m4datadir=/nix/store/dnvg3kj4c5663cgflkj4avs9k6yiir8h-linux-6.0-dev/share/aclocal aclocaldir=/nix/store/dnvg3kj4c5663cgflkj4avs9k6yiir8h-linux-6.0-dev/share/aclocal INSTALLKERNEL=/nix/store/8lsc3nrizh9212ym6mkpdj14m5hi2mph-installkernel INSTALL_PATH=\$\(out\) INSTALL_MOD_PATH=\$\(out\) -j32 install
-           >   INSTALL /nix/store/m69r1ghqwgg7ybx5xpvq6ilb66azlgjb-linux-6.0
-           > /nix/store/9zm6br2ri10a0b71dll2wrim5bnhg6b6-bash-5.1-p16/bin/bash: ../scripts/install.sh: /nix/store/9zm6br2ri10a0b71dll2wrim5bnhg6b6-bash-5.1-p16sh: bad interpreter: No such file or directory
-           > make: *** [../arch/x86/Makefile:281: install] Error 126
-           For full logs, run 'nix log /nix/store/v74gmplfv81l1zcbhmz88l0z68hmmhaj-linux-6.0.drv'.
-    error: 1 dependencies of derivation '/nix/store/wgm0qkhpf98laddhi8kv37cpjjp6j6ql-nvidia-x11-515.76-6.0.drv' failed to build
-    error: 1 dependencies of derivation '/nix/store/09wv4iaji6a2vkh3bymwf656387v2i4a-review-shell.drv' failed to build
-    
-    Link to currently reviewing PR:
-    https://github.com/NixOS/nixpkgs/pull/195843
-    
-    4 packages marked as broken and skipped:
-    linuxKernel.packages.hardkernel_4_14.nvidia_x11 linuxKernel.packages.linux_testing_bcachefs.nvidia_x11 linuxPackages_hardkernel_latest.nvidia_x11 linuxPackages_testing_bcachefs.nvidia_x11
-    
-    1 package failed to build:
-    linuxPackages_latest-libre.nvidia_x11
-    
-    31 packages built:
-    bottles bumblebee geekbench geekbench4 gl-gsync-demo gwe linuxKernel.packages.linux_4_14.nvidia_x11 linuxPackages_4_14_hardened.nvidia_x11 linuxKernel.packages.linux_4_19.nvidia_x11 linuxPackages_4_19_hardened.nvidia_x11 linuxKernel.packages.linux_4_9.nvidia_x11 linuxKernel.packages.linux_5_10.nvidia_x11 linuxPackages_5_10_hardened.nvidia_x11 linuxPackages.nvidia_x11 linuxPackages_hardened.nvidia_x11 linuxKernel.packages.linux_5_19.nvidia_x11 linuxKernel.packages.linux_5_19_hardened.nvidia_x11 linuxKernel.packages.linux_5_4.nvidia_x11 linuxPackages_latest.nvidia_x11 linuxPackages-libre.nvidia_x11 linuxPackages_lqx.nvidia_x11 linuxPackages_xanmod.nvidia_x11 linuxPackages_xanmod_latest.nvidia_x11 linuxPackages_xanmod_tt.nvidia_x11 linuxPackages_zen.nvidia_x11 mangohud monitor nvfancontrol primus psensor xpraWithNven
+Fixing a bug in invidious by adding the following compilation option:
+`-Ddisable_quic`
+
+Issue on NixOS/nixpkgs: https://github.com/NixOS/nixpkgs/issues/195779
+Issue on upstream: https://github.com/iv-org/invidious/issues/3344
+
+@infinisil
+@sbruder 
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195933
+base-commit: 789fdb916886f1f742543903e71ef78ea7507b24
