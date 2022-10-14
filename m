@@ -1,42 +1,39 @@
-From: "kilianar" <mail@kilianar.de>
+From: "Philipp" <philipp+dev@xndr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] signal-desktop: 5.60.0 -> 5.61.0
-Date: Fri, 14 Oct 2022 17:02:55 +0000
-Message-ID: <196019.patch.ac4a9b251a74@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] nheko: 0.9.3 -> 0.10.0
+Date: Fri, 14 Oct 2022 17:02:56 +0000
+Message-ID: <196019.patch.1d023a08f442@nixpkgs.nixlore.dev>
 In-Reply-To: <196019@nixpkgs.nixlore.dev>
 References: <196019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196019/commits/ac4a9b251a743adf61c77349b89502d3f7a6ef75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196019/commits/1d023a08f44202b4e4a85cdf7718bd05a1f019f8
 X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/signalapp/Signal-Desktop/releases/tag/v5.61.0
-(cherry picked from commit 5b3a96474caf07c5996a4a0e911f7848a46e1366)
+(cherry picked from commit a3aef504aa0b66eeae2bad25aa32b8046d207f19)
 ---
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
+ .../networking/instant-messengers/nheko/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 3f604e4b6cee..0aa0c88585b4 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/applications/networking/instant-messengers/nheko/default.nix b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+index 750511ebf152..d3a7abae8205 100644
+--- a/pkgs/applications/networking/instant-messengers/nheko/default.nix
++++ b/pkgs/applications/networking/instant-messengers/nheko/default.nix
+@@ -33,13 +33,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "5.60.0"; # Please backport all updates to the stable channel.
-+  version = "5.61.0"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+ mkDerivation rec {
+   pname = "nheko";
+-  version = "0.9.3";
++  version = "0.10.0";
  
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "sha256-fKbBrAohb/X7pehWfP3FVwfq0Grand2HlfOa6RE2Z6w=";
-+    sha256 = "sha256-1EPOuvul/Dh/gFwgCy7Wme6GYIP1Mi3TofTrIF3kU3g=";
+   src = fetchFromGitHub {
+     owner = "Nheko-Reborn";
+     repo = "nheko";
+     rev = "v${version}";
+-    sha256 = "sha256-h1Yahz7Rt7+r55RFTSVj6E14nWnjCs0CecljceaWgaQ=";
++    sha256 = "sha256-JNAI1+GmRgee7bqeJi8JadV3W7vXMpEvvKqqinb97Ng=";
    };
  
    nativeBuildInputs = [
