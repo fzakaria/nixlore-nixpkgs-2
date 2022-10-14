@@ -1,28 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wayqt, qtgreet: init
-Date: Fri, 14 Oct 2022 15:51:42 +0000
-Message-ID: <195371.rc995906237@nixpkgs.nixlore.dev>
-In-Reply-To: <195371.rc994067964@nixpkgs.nixlore.dev>
-References: <195371@nixpkgs.nixlore.dev> <195371.rc994067964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kyverno: 1.7.4 -> 1.8.0
+Date: Fri, 14 Oct 2022 16:00:58 +0000
+Message-ID: <195445.merged.1665763258@nixpkgs.nixlore.dev>
+In-Reply-To: <195445@nixpkgs.nixlore.dev>
+References: <195445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195371#discussion_r995906237
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195445
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/qt5-packages.nix b/pkgs/top-level/qt5-packages.nix
-> @@ -203,6 +203,8 @@ in (kdeFrameworks // plasmaMobileGear // plasma5 // plasma5.thirdParty // kdeGea
->  
->    qtforkawesome = callPackage ../development/libraries/qtforkawesome { };
->  
-> +  qtgreet = callPackage ../os-specific/linux/qtgreet/default.nix { };
-
-> Good to know. I will move them for a more appropriate place.
-
-Great! I support that. But I think it's better to follow convention now and handle changing the convention in another PR.
-
-> You are not understanding the point here.
-
-Sorry if I wasn't clear, this is in response to `meta.platforms`, not the file location.
+Merged into master as 8ee5999a79ea48919748a4b694722def59e8bfa6.
