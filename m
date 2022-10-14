@@ -1,15 +1,19 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-vaapi-driver: 0.0.6 -> 0.0.7
-Date: Fri, 14 Oct 2022 08:37:29 +0000
-Message-ID: <195851.merged.1665736649@nixpkgs.nixlore.dev>
-In-Reply-To: <195851@nixpkgs.nixlore.dev>
-References: <195851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] new-session-manager: 1.6.0 -> 1.6.1
+Date: Fri, 14 Oct 2022 08:39:54 +0000
+Message-ID: <195849.c1278681889@nixpkgs.nixlore.dev>
+In-Reply-To: <195849@nixpkgs.nixlore.dev>
+References: <195849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195849#issuecomment-1278681889
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9090dd86263231ac64b79e88512de3bf2a91969.
+Result of `nixpkgs-review pr 195849` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- new-session-manager
