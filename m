@@ -1,15 +1,15 @@
-From: "eigengrau" <eigengrau@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ballerina: 2201.1.0 -> 2201.2.1
-Date: Fri, 14 Oct 2022 09:37:47 +0000
-Message-ID: <195938.closed.1665740267@nixpkgs.nixlore.dev>
-In-Reply-To: <195938@nixpkgs.nixlore.dev>
-References: <195938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.watchdog: backport upstream fix for broken test on musl
+Date: Fri, 14 Oct 2022 09:38:47 +0000
+Message-ID: <195698.merged.1665740327@nixpkgs.nixlore.dev>
+In-Reply-To: <195698@nixpkgs.nixlore.dev>
+References: <195698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195938
-X-GitHub-Login: eigengrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195698
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging as cede056bdd8cedd42d2de6420ff12a71a7ee81e5.
