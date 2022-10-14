@@ -1,15 +1,15 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mgba: 0.9.3 -> 0.10.0
-Date: Fri, 14 Oct 2022 10:49:58 +0000
-Message-ID: <195890.merged.1665744598@nixpkgs.nixlore.dev>
-In-Reply-To: <195890@nixpkgs.nixlore.dev>
-References: <195890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sound-of-sorting: 2017-12-23 -> unstable-2022-10-12
+Date: Fri, 14 Oct 2022 10:54:31 +0000
+Message-ID: <195895.merged.1665744871@nixpkgs.nixlore.dev>
+In-Reply-To: <195895@nixpkgs.nixlore.dev>
+References: <195895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195895
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b516c4b09a917047f79b24be8665e49e9915173d.
+Merged into master as 5a330d990d74bc937a55d327affe0268dac377fb.
