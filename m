@@ -1,24 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-publish: init at 1.8.1
-Date: Fri, 14 Oct 2022 11:59:42 +0000
-Message-ID: <190309.rc995681437@nixpkgs.nixlore.dev>
-In-Reply-To: <190309.patch.65e03bdb7670@nixpkgs.nixlore.dev>
-References: <190309@nixpkgs.nixlore.dev> <190309.patch.65e03bdb7670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickstack: init at unstable-2021-01-26
+Date: Fri, 14 Oct 2022 11:59:58 +0000
+Message-ID: <190335.rc995681649@nixpkgs.nixlore.dev>
+In-Reply-To: <190335.patch.563733036d51@nixpkgs.nixlore.dev>
+References: <190335@nixpkgs.nixlore.dev> <190335.patch.563733036d51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190309#discussion_r995681437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190335#discussion_r995681649
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/git-publish/default.nix b/pkgs/applications/version-management/git-and-tools/git-publish/default.nix
-> @@ -0,0 +1,27 @@
-> +{ lib, stdenv, python, perl, fetchFromGitHub }:
-> +stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/tools/quickstack/default.nix b/pkgs/development/tools/quickstack/default.nix
+> @@ -0,0 +1,31 @@
+> +{ stdenv, lib, fetchFromGitHub, fetchpatch, cmake, pkg-config, libiberty, libelf, binutils-unwrapped, zlib }:
+> +stdenv.mkDerivation {
 
 ```suggestion
-{ lib, stdenv, python, perl, fetchFromGitHub }:
+{ stdenv, lib, fetchFromGitHub, fetchpatch, cmake, pkg-config, libiberty, libelf, binutils-unwrapped, zlib }:
 
-stdenv.mkDerivation rec {
+stdenv.mkDerivation {
 ```
