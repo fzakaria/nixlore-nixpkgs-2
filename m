@@ -1,17 +1,15 @@
-From: "tartavull" <tartavull@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pre-commit: use absolute path for binary in hook
-Date: Thu, 13 Oct 2022 02:35:26 +0000
-Message-ID: <194950.r1139939505@nixpkgs.nixlore.dev>
-In-Reply-To: <194950@nixpkgs.nixlore.dev>
-References: <194950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dendrite: 0.10.1 -> 0.10.2
+Date: Fri, 14 Oct 2022 16:16:00 +0000
+Message-ID: <195053.c1279207554@nixpkgs.nixlore.dev>
+In-Reply-To: <195053@nixpkgs.nixlore.dev>
+References: <195053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194950#pullrequestreview-1139939505
-X-GitHub-Login: tartavull
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195053#issuecomment-1279207554
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tartavull <tartavull@users.noreply.github.com>
+Superseded by GH-196002.
