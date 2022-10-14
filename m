@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chrome-gnome-shell 10.1 -> gnome-browser-connector 42.0
-Date: Fri, 14 Oct 2022 03:30:25 +0000
-Message-ID: <188746.closed.1665718225@nixpkgs.nixlore.dev>
-In-Reply-To: <188746@nixpkgs.nixlore.dev>
-References: <188746@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_libcdr:_0.1.6_=E2=86=92_0.1.7,_fix_cross-compil?= =?utf-8?q?ation?=
+Date: Fri, 14 Oct 2022 09:02:39 +0000
+Message-ID: <188954.c1278708708@nixpkgs.nixlore.dev>
+In-Reply-To: <188954@nixpkgs.nixlore.dev>
+References: <188954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188746
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188954#issuecomment-1278708708
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/26
