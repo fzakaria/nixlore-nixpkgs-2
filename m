@@ -1,52 +1,48 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] pipewire: 0.3.54 -> 0.3.55, fix pw-v4l2
-Date: Fri, 14 Oct 2022 17:04:23 +0000
-Message-ID: <196019.patch.405fb5a3568e@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] pipewire: import upstream-recommended crash fix patch
+Date: Fri, 14 Oct 2022 17:04:24 +0000
+Message-ID: <196019.patch.3d36cae07f2d@nixpkgs.nixlore.dev>
 In-Reply-To: <196019@nixpkgs.nixlore.dev>
 References: <196019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196019/commits/405fb5a3568e4153467693af02b1e8d70c4dcaaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196019/commits/3d36cae07f2d36694d5eb7d0f674f2965a729af5
 X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 11c43f0a137f56eecc3c55b155f48cc6d0d2d17c)
+(cherry picked from commit 414558010282f8ba85b39362ae7185936033be4e)
 Signed-off-by: Domen Kožar <domen@dev.si>
-(cherry picked from commit 817d1cef58a10ca55256a84c8bb630496867da91)
+(cherry picked from commit 8a142a1d8828e5d42f7f37f3c79a4cc169572866)
 Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- pkgs/development/libraries/pipewire/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/pipewire/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index fb2571e10781..38c8dfef0cbf 100644
+index 38c8dfef0cbf..f264618f3135 100644
 --- a/pkgs/development/libraries/pipewire/default.nix
 +++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -69,7 +69,7 @@ let
+@@ -2,6 +2,7 @@
+ , lib
+ , buildPackages
+ , fetchFromGitLab
++, fetchpatch
+ , removeReferencesTo
+ , python3
+ , meson
+@@ -103,6 +104,13 @@ let
+       ./0090-pipewire-config-template-paths.patch
+       # Place SPA data files in lib output to avoid dependency cycles
+       ./0095-spa-data-dir.patch
++
++      # FIXME: fix JACK crash with Ardour6, recommended by upstream, remove in .55
++      (fetchpatch {
++        name = "fix-jack-crash";
++        url = "https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/40552a0e914c3aef48ce59ce1bfb9d80516aa893.patch";
++        sha256 = "sha256-ifVVBoloq1ILgKDPSjjpaw0kbzl+Ok6PZcjG3rsfRuU=";
++      })
+     ];
  
-   self = stdenv.mkDerivation rec {
-     pname = "pipewire";
--    version = "0.3.54";
-+    version = "0.3.55";
- 
-     outputs = [
-       "out"
-@@ -87,7 +87,7 @@ let
-       owner = "pipewire";
-       repo = "pipewire";
-       rev = version;
--      sha256 = "sha256-EFkx/K5v4f7clFguiU1xFt9VacSHeVksRye73rOjPPI=";
-+      sha256 = "sha256-OAe/SpXLDQTvAEDyShTA4flqXUpjOabAQXulNeF6LLw=";
-     };
- 
-     patches = [
-@@ -150,6 +150,7 @@ let
-       "-Dinstalled_test_prefix=${placeholder "installedTests"}"
-       "-Dpipewire_pulse_prefix=${placeholder "pulse"}"
-       "-Dlibjack-path=${placeholder "jack"}/lib"
-+      "-Dlibv4l2-path=${placeholder "out"}/lib"
-       "-Dlibcamera=${mesonEnableFeature libcameraSupport}"
-       "-Droc=${mesonEnableFeature rocSupport}"
-       "-Dlibpulse=${mesonEnableFeature pulseTunnelSupport}"
+     nativeBuildInputs = [
