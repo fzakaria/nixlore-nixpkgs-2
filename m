@@ -1,41 +1,47 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] licenses: remove fdl aliases
-Date: Fri, 14 Oct 2022 16:35:33 +0000
-Message-ID: <196007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] licenses: remove fdl11
+Date: Fri, 14 Oct 2022 16:35:34 +0000
+Message-ID: <196007.patch.84d67f057460@nixpkgs.nixlore.dev>
+In-Reply-To: <196007@nixpkgs.nixlore.dev>
+References: <196007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196007/commits/84d67f05746038382426c3d72ebb7daf3fab1557
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-As in the title.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196007
-base-commit: b9a643f139e73ef95d3bd131cb4d8ee6dd7d8d23
+ lib/licenses.nix                                         | 5 -----
+ pkgs/applications/networking/newsreaders/pan/default.nix | 2 +-
+ 2 files changed, 1 insertion(+), 6 deletions(-)
+
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index 4cd65277771f..61612a2c236f 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -985,11 +985,6 @@ in mkLicense lset) ({
+     fullName = "GNU Affero General Public License v3.0";
+     deprecated = true;
+   };
+-  fdl11 = {
+-    spdxId = "GFDL-1.1";
+-    fullName = "GNU Free Documentation License v1.1";
+-    deprecated = true;
+-  };
+   fdl12 = {
+     spdxId = "GFDL-1.2";
+     fullName = "GNU Free Documentation License v1.2";
+diff --git a/pkgs/applications/networking/newsreaders/pan/default.nix b/pkgs/applications/networking/newsreaders/pan/default.nix
+index b6afe0aa44e0..854f1c3484ec 100644
+--- a/pkgs/applications/networking/newsreaders/pan/default.nix
++++ b/pkgs/applications/networking/newsreaders/pan/default.nix
+@@ -58,6 +58,6 @@ stdenv.mkDerivation rec {
+     homepage = "http://pan.rebelbase.com/";
+     maintainers = [ maintainers.eelco ];
+     platforms = platforms.linux;
+-    license = with licenses; [ gpl2Only fdl11 ];
++    license = with licenses; [ gpl2Only fdl11Only ];
+   };
+ }
