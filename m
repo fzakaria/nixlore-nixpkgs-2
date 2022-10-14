@@ -1,19 +1,15 @@
-From: "NULLx76" <NULLx76@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mmark: 2.2.28 -> 2.2.30
-Date: Fri, 14 Oct 2022 18:31:06 +0000
-Message-ID: <196032.r1142834368@nixpkgs.nixlore.dev>
-In-Reply-To: <196032@nixpkgs.nixlore.dev>
-References: <196032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] silicon: 0.4.3 -> 0.5.1
+Date: Fri, 14 Oct 2022 18:33:35 +0000
+Message-ID: <195961.c1279334612@nixpkgs.nixlore.dev>
+In-Reply-To: <195961@nixpkgs.nixlore.dev>
+References: <195961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196032#pullrequestreview-1142834368
-X-GitHub-Login: NULLx76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195961#issuecomment-1279334612
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built the package and ran it on some markdown files, all looks good
-
-Reviewed-by: NULLx76 <NULLx76@users.noreply.github.com>
+@evanjs may I join as a co-maintainer for this package?
