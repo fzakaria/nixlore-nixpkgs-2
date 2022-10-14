@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-gmmlib: 22.2.0 -> 22.2.1
-Date: Fri, 14 Oct 2022 18:20:52 +0000
-Message-ID: <196030.merged.1665771652@nixpkgs.nixlore.dev>
-In-Reply-To: <196030@nixpkgs.nixlore.dev>
-References: <196030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add teos package (The Eye of Satoshi) with clightning watchtower plugin
+Date: Fri, 14 Oct 2022 18:25:43 +0000
+Message-ID: <195782.c1279327843@nixpkgs.nixlore.dev>
+In-Reply-To: <195782@nixpkgs.nixlore.dev>
+References: <195782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196030
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195782#issuecomment-1279327843
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f90fc1a64c7a71564aa66b5529aff7c49139eed.
+Tested 2f4f8e64f50c7ba1da409a152d88129739fbb9a6 on {aarch64,x86_64}-darwin locally - it builds and works. Let's wait for the CI, then I'll merge. 👍
