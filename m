@@ -1,40 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.plugwise: 0.25.0 -> 0.25.1
-Date: Fri, 14 Oct 2022 16:09:47 +0000
-Message-ID: <196000.patch.786c9fbebd22@nixpkgs.nixlore.dev>
-In-Reply-To: <196000@nixpkgs.nixlore.dev>
-References: <196000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vte: fix build on darwin
+Date: Fri, 14 Oct 2022 16:10:44 +0000
+Message-ID: <195998.rc995922655@nixpkgs.nixlore.dev>
+In-Reply-To: <195998.rc995920703@nixpkgs.nixlore.dev>
+References: <195998@nixpkgs.nixlore.dev> <195998.rc995920703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196000/commits/786c9fbebd22cd110eb0e51b50e7626bfdbf27b2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195998#discussion_r995922655
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/plugwise/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/vte/default.nix b/pkgs/development/libraries/vte/default.nix
+> @@ -92,8 +92,13 @@ stdenv.mkDerivation rec {
+>      "-D_b_symbolic_functions=false"
+>    ];
+>  
+> -  # error: argument unused during compilation: '-pie' [-Werror,-Wunused-command-line-argument]
+> -  NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isMusl "-Wno-unused-command-line-argument";
+> +  NIX_CFLAGS_COMPILE = lib.optionals stdenv.hostPlatform.isMusl [
 
-diff --git a/pkgs/development/python-modules/plugwise/default.nix b/pkgs/development/python-modules/plugwise/default.nix
-index fb0536e62382..5401e07916a4 100644
---- a/pkgs/development/python-modules/plugwise/default.nix
-+++ b/pkgs/development/python-modules/plugwise/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "plugwise";
--  version = "0.25.0";
-+  version = "0.25.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = "python-plugwise";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-5kgUSEwrSDdVmPTnWXHGPefDWIWP8AQFBQ+CbKed+Co=";
-+    sha256 = "sha256-7LwQwtzNLB9dvV79CFBNdC5I8uw+BP+H108ljacQjgY=";
-   };
- 
-   propagatedBuildInputs = [
+Done. Thanks!
