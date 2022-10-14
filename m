@@ -1,27 +1,27 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.re: 1.9.0 -> 1.10.4
-Date: Fri, 14 Oct 2022 10:01:40 +0000
-Message-ID: <195928.rc995582757@nixpkgs.nixlore.dev>
-In-Reply-To: <195928.rc995456632@nixpkgs.nixlore.dev>
-References: <195928@nixpkgs.nixlore.dev> <195928.rc995456632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oracle-instantclient, odpic: add aarch64
+Date: Fri, 14 Oct 2022 10:04:15 +0000
+Message-ID: <195676.rc995585139@nixpkgs.nixlore.dev>
+In-Reply-To: <195676.rc995124677@nixpkgs.nixlore.dev>
+References: <195676@nixpkgs.nixlore.dev> <195676.rc995124677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195928#discussion_r995582757
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195676#discussion_r995585139
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/re/default.nix b/pkgs/development/ocaml-modules/re/default.nix
-> @@ -2,15 +2,13 @@
+> diff --git a/pkgs/development/libraries/oracle-instantclient/default.nix b/pkgs/development/libraries/oracle-instantclient/default.nix
+> @@ -22,18 +22,32 @@ let
 > [...]
->  buildDunePackage rec {
->    pname = "re";
-> -  version = "1.9.0";
-> +  version = "1.10.4";
+>    }.${stdenv.hostPlatform.system} or throwSystem;
 >  
-> -  minimumOCamlVersion = "4.02";
-> -
-> -  useDune2 = lib.versionAtLeast ocaml.version "4.08";
+> +  directory = {
+> +    x86_64-linux = "1916000";
+> +    aarch64-linux = "191000";
+> +    x86_64-darwin = "193000";
+> +  }.${stdenv.hostPlatform.system} or throwSystem;
+> +
 
-Okay, I'm surprised it built for me of this is wrong. But I can revert the `useDune2` change
+ugh.
