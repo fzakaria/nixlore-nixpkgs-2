@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.radish-bdd: 0.13.4 -> 0.14.0
-Date: Fri, 14 Oct 2022 07:34:43 +0000
-Message-ID: <195334.merged.1665732883@nixpkgs.nixlore.dev>
-In-Reply-To: <195334@nixpkgs.nixlore.dev>
-References: <195334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wayqt, qtgreet: init
+Date: Fri, 14 Oct 2022 07:51:47 +0000
+Message-ID: <195371.rc995456619@nixpkgs.nixlore.dev>
+In-Reply-To: <195371.rc994063546@nixpkgs.nixlore.dev>
+References: <195371@nixpkgs.nixlore.dev> <195371.rc994063546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195334
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195371#discussion_r995456619
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee330fed4a3edac66b67623917d9b033693fb3d5.
+> diff --git a/pkgs/os-specific/linux/qtgreet/default.nix b/pkgs/os-specific/linux/qtgreet/default.nix
+> @@ -0,0 +1,58 @@
+> +{
+
+Formatting is subjective.
