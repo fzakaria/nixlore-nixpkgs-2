@@ -1,15 +1,29 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add teos package (The Eye of Satoshi) with clightning watchtower plugin
-Date: Fri, 14 Oct 2022 20:42:18 +0000
-Message-ID: <195782.merged.1665780138@nixpkgs.nixlore.dev>
-In-Reply-To: <195782@nixpkgs.nixlore.dev>
-References: <195782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ddrescueview: 0.4alpha4 -> 0.4.5
+Date: Fri, 14 Oct 2022 20:49:44 +0000
+Message-ID: <195580.rc996138224@nixpkgs.nixlore.dev>
+In-Reply-To: <195580.patch.1355d822b4be@nixpkgs.nixlore.dev>
+References: <195580@nixpkgs.nixlore.dev> <195580.patch.1355d822b4be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195782
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195580#discussion_r996138224
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 401e3d57e3b1e6e3b34034886627a55b951017ca.
+> diff --git a/pkgs/tools/system/ddrescueview/default.nix b/pkgs/tools/system/ddrescueview/default.nix
+> @@ -1,18 +1,15 @@
+> [...]
+> -  version = "${versionBase}${versionSuffix}";
+> +  version = "0.4.5";
+>  
+>    src = fetchurl {
+> -    name = "ddrescueview-${versionBase}${versionSuffix}.tar.xz";
+> -    url = "mirror://sourceforge/ddrescueview/ddrescueview-source-${versionBase}~${versionSuffix}.tar.xz";
+> -    sha256 = "0v159nlc0lrqznbbwi7zda619is5h2rjk55gz6cl807j0kd19ycc";
+> +    name = "ddrescueview-${version}.tar.xz";
+
+```suggestion
+```
+We don't really need this because the download URL is already nice
