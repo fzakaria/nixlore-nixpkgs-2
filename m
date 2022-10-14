@@ -1,34 +1,15 @@
-From: "Weathercold" <weathercold.scr@gmail.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] iio-sensor-proxy: update homepage
-Date: Fri, 14 Oct 2022 17:04:13 +0000
-Message-ID: <196019.patch.d39b7af419fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] Merge pull request #194013 from NixOS/backport-192967-to-release-22.05
+Date: Fri, 14 Oct 2022 17:04:14 +0000
+Message-ID: <196019.patch.62d362b5977a@nixpkgs.nixlore.dev>
 In-Reply-To: <196019@nixpkgs.nixlore.dev>
 References: <196019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196019/commits/d39b7af419faed03c481982038996336cf0743cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196019/commits/62d362b5977aec8364ea73a77bcf0aa02c8abe01
 X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The github repo is archived, change to gitlab.
-
-(cherry picked from commit be28a3a7f7ec30766233ea9ec14bd6e17ce16743)
----
- pkgs/os-specific/linux/iio-sensor-proxy/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/iio-sensor-proxy/default.nix b/pkgs/os-specific/linux/iio-sensor-proxy/default.nix
-index 5f44622c5122..d2dd66056017 100644
---- a/pkgs/os-specific/linux/iio-sensor-proxy/default.nix
-+++ b/pkgs/os-specific/linux/iio-sensor-proxy/default.nix
-@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "Proxy for sending IIO sensor data to D-Bus";
--    homepage = "https://github.com/hadess/iio-sensor-proxy";
-+    homepage = "https://gitlab.freedesktop.org/hadess/iio-sensor-proxy";
-     license = licenses.gpl3 ;
-     maintainers = with maintainers; [ peterhoeg ];
-     platforms = platforms.linux;
+[nixlore: commit 62d362b5977aec8364ea73a77bcf0aa02c8abe01 is a merge and has no patch of its own.]
