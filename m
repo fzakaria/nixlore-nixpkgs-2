@@ -1,71 +1,82 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/3]_gupnp-tools:_0.10.3_=E2=86=92_0.12.0?=
-Date: Fri, 14 Oct 2022 03:40:42 +0000
-Message-ID: <195900.patch.b54b52f09df6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/3]_gnome.seahorse:_42.0_=E2=86=92_43.0?=
+Date: Fri, 14 Oct 2022 03:40:43 +0000
+Message-ID: <195900.patch.b2f3f4e332d5@nixpkgs.nixlore.dev>
 In-Reply-To: <195900@nixpkgs.nixlore.dev>
 References: <195900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195900/commits/b54b52f09df693d1c76857414d4a6f948d9dbc82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195900/commits/b2f3f4e332d54bf4c5b5984ce1e2047289c50846
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gupnp-tools/-/compare/gupnp-tools-0.10.3...gupnp-tools-0.12.0
+https://gitlab.gnome.org/GNOME/seahorse/-/compare/42.0...43.0
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/tools/networking/gupnp-tools/default.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ pkgs/desktops/gnome/apps/seahorse/default.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/networking/gupnp-tools/default.nix b/pkgs/tools/networking/gupnp-tools/default.nix
-index 967bb66256dc..95fea4dac0f9 100644
---- a/pkgs/tools/networking/gupnp-tools/default.nix
-+++ b/pkgs/tools/networking/gupnp-tools/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/desktops/gnome/apps/seahorse/default.nix b/pkgs/desktops/gnome/apps/seahorse/default.nix
+index 07e39248bb70..60de418f1e44 100644
+--- a/pkgs/desktops/gnome/apps/seahorse/default.nix
++++ b/pkgs/desktops/gnome/apps/seahorse/default.nix
+@@ -1,4 +1,5 @@
+-{ lib, stdenv
++{ stdenv
++, lib
  , fetchurl
+ , vala
  , meson
- , ninja
--, gupnp
--, gssdp
-+, gupnp_1_6
+@@ -11,7 +12,8 @@
+ , wrapGAppsHook
+ , itstool
+ , gnupg
+-, libsoup
++, desktop-file-utils
 +, libsoup_3
-+, gssdp_1_6
- , pkg-config
- , gtk3
--, libuuid
- , gettext
- , gupnp-av
- , gtksourceview4
-@@ -17,11 +17,11 @@
+ , gnome
+ , gpgme
+ , python3
+@@ -27,11 +29,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gupnp-tools";
--  version = "0.10.3";
-+  version = "0.12.0";
+   pname = "seahorse";
+-  version = "42.0";
++  version = "43.0";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "RX9Nkjk1sHhBXNK6iNeNtgB5tyWSa37hBuRWXv4yBN4=";
-+    sha256 = "XqdgfuNlZCxVWSf+3FteH+COdPBh0MPrCL2QG16yAII=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-xQys6/jeen4uXx2uC5gjIRR0Epar6NVD45I9YqFT1jA=";
++    hash = "sha256-Wx0b+6dPNlgifzyC4pbzMN0PzR70Y2tqIYIo/uXqgy0=";
    };
  
    nativeBuildInputs = [
-@@ -33,13 +33,12 @@ stdenv.mkDerivation rec {
-   ];
- 
-   buildInputs = [
--    gupnp
--    libuuid
--    gssdp
-+    gupnp_1_6
+@@ -44,6 +46,7 @@ stdenv.mkDerivation rec {
+     python3
+     openssh
+     gnupg
++    desktop-file-utils
+     gcr
+     # error: Package `...' not found in specified Vala API directories or GObject-Introspection GIR directories
+     # TODO: the vala setuphook should look for vala filess in targetOffset instead of hostOffset
+@@ -60,7 +63,7 @@ stdenv.mkDerivation rec {
+     gpgme
+     libsecret
+     avahi
+-    libsoup
 +    libsoup_3
-+    gssdp_1_6
-     gtk3
-     gupnp-av
-     gtksourceview4
--    gnome.adwaita-icon-theme
-   ];
+     p11-kit
+     openldap
+     libpwquality
+@@ -70,7 +73,7 @@ stdenv.mkDerivation rec {
+   doCheck = true;
  
-   passthru = {
+   postPatch = ''
+-    patchShebangs build-aux/
++    patchShebangs build-aux/gpg_check_version.py
+   '';
+ 
+   preCheck = ''
