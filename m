@@ -1,27 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftools: strip path to the binary from prints
-Date: Fri, 14 Oct 2022 10:00:56 +0000
-Message-ID: <195934.rc995582124@nixpkgs.nixlore.dev>
-In-Reply-To: <195934.rc995494236@nixpkgs.nixlore.dev>
-References: <195934@nixpkgs.nixlore.dev> <195934.rc995494236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.re: 1.9.0 -> 1.10.4
+Date: Fri, 14 Oct 2022 10:01:40 +0000
+Message-ID: <195928.rc995582757@nixpkgs.nixlore.dev>
+In-Reply-To: <195928.rc995456632@nixpkgs.nixlore.dev>
+References: <195928@nixpkgs.nixlore.dev> <195928.rc995456632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195934#discussion_r995582124
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195928#discussion_r995582757
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/bpftools/strip-binary-name.patch b/pkgs/os-specific/linux/bpftools/strip-binary-name.patch
-> @@ -0,0 +1,15 @@
+> diff --git a/pkgs/development/ocaml-modules/re/default.nix b/pkgs/development/ocaml-modules/re/default.nix
+> @@ -2,15 +2,13 @@
 > [...]
-> +I see no sense in including the full path in outputs like bpftool --version
-> +Especially as argv[0] may not include it, based on calling via $PATH or not.
-> +--- a/tools/bpf/bpftool/main.c
-> ++++ b/tools/bpf/bpftool/main.c
-> +@@ -443 +443,7 @@
-> +-	bin_name = argv[0];
-> ++	/* Strip the path if any. */
-> ++	const char *bin_name_slash = strrchr(argv[0], '/');
+>  buildDunePackage rec {
+>    pname = "re";
+> -  version = "1.9.0";
+> +  version = "1.10.4";
+>  
+> -  minimumOCamlVersion = "4.02";
+> -
+> -  useDune2 = lib.versionAtLeast ocaml.version "4.08";
 
-We simplify the implementation and fix this by using `program_invocation_short_name` here.  It's non-standard but implemented by at least Glibc and Musl.
+Okay, I'm surprised it built for me of this is wrong. But I can revert the `useDune2` change
