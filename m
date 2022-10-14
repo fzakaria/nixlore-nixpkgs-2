@@ -1,19 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-packages.nix: remove `inherit (*xorg) *`'s
-Date: Fri, 14 Oct 2022 12:48:35 +0000
-Message-ID: <195874.c1278964649@nixpkgs.nixlore.dev>
-In-Reply-To: <195874@nixpkgs.nixlore.dev>
-References: <195874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtkwave: 3.3.111 -> 3.3.113
+Date: Fri, 14 Oct 2022 12:52:04 +0000
+Message-ID: <195801.c1278968376@nixpkgs.nixlore.dev>
+In-Reply-To: <195801@nixpkgs.nixlore.dev>
+References: <195801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195874#issuecomment-1278964649
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195801#issuecomment-1278968376
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> does that mean `inherit (darwin.apple_sdk.frameworks)` are also discouraged?
+Result of `nixpkgs-review pr 195801` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-yes, we should avoid using args to pass packages in callPackage
+  1 package built:
 
-The practice of inheriting from the darwin set started before 2016 which is when splicing was added
+- gtkwave
