@@ -1,50 +1,50 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Wout Mertens" <Wout.Mertens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] ungoogled-chromium: 105.0.5195.127 -> 106.0.5249.62
-Date: Fri, 14 Oct 2022 17:02:51 +0000
-Message-ID: <196019.patch.60b0a92cbd69@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] restic: 0.13.1 -> 0.14.0 (#193324)
+Date: Fri, 14 Oct 2022 17:02:52 +0000
+Message-ID: <196019.patch.40eb0ecba1cd@nixpkgs.nixlore.dev>
 In-Reply-To: <196019@nixpkgs.nixlore.dev>
 References: <196019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196019/commits/60b0a92cbd6964383dbe9bf2ec0fe43cc6fb611d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196019/commits/40eb0ecba1cdcecce918a0ef3b250bfca043867d
 X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 851375d6e9af200811bec68969ca33a44b27df61)
----
- .../browsers/chromium/upstream-info.json           | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+(cherry picked from commit 5c7f600e6728b64dc4b83d7712f1221cb556ff0f)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 6406187e1623..0d0c25dc3e52 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -45,19 +45,19 @@
-     }
-   },
-   "ungoogled-chromium": {
--    "version": "105.0.5195.127",
--    "sha256": "1q15i5vcb7q20awib7csh2v7mzjnppb4pqgqzgqiixs9wj710j3m",
-+    "version": "106.0.5249.62",
-+    "sha256": "1nm6hxr0gk5263v2ypmyc72dj1xb5r3r335vjvhvcqscgpikvnhq",
-     "sha256bin64": null,
-     "deps": {
-       "gn": {
--        "version": "2022-07-11",
-+        "version": "2022-08-11",
-         "url": "https://gn.googlesource.com/gn",
--        "rev": "9ef321772ecc161937db69acb346397e0ccc484d",
--        "sha256": "0j85kgf8c1psys6kfsq5mph8n80hcbzhr7d2blqiiysmjj0wc6ng"
-+        "rev": "0bcd37bd2b83f1a9ee17088037ebdfe6eab6d31a",
-+        "sha256": "13zks2z65kg7fzzsysq4mswd4bhhy3h7ycdrpxfilcvixx2n2gac"
-       },
-       "ungoogled-patches": {
--        "rev": "105.0.5195.127-1",
--        "sha256": "0iinags8lvfiw0l55fc3ldq92qw6p01a62zs8q2av0srzpx0xd0b"
-+        "rev": "106.0.5249.62-1",
-+        "sha256": "0lm7brj3sx8rkq2nzz9w0by5mk9qp0ax1wsp68b2wcwcx6nrzjw4"
-       }
-     }
-   }
+Co-authored-by: Norbert Melzer <timmelzer@gmail.com>
+---
+ pkgs/tools/backup/restic/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/backup/restic/default.nix b/pkgs/tools/backup/restic/default.nix
+index e2e16f9f69a2..77daa19705f1 100644
+--- a/pkgs/tools/backup/restic/default.nix
++++ b/pkgs/tools/backup/restic/default.nix
+@@ -3,13 +3,13 @@
+ 
+ buildGoModule rec {
+   pname = "restic";
+-  version = "0.13.0";
++  version = "0.14.0";
+ 
+   src = fetchFromGitHub {
+     owner = "restic";
+     repo = "restic";
+     rev = "v${version}";
+-    sha256 = "sha256-pbCN262gyS5BSUTN9QU+x2Nnrc8mmCSQH6Inng4OS8c=";
++    hash = "sha256-DwXAifXXQNnbzj2XngCyqPABzB9PS/T9U2/T4/z7wm0=";
+   };
+ 
+   patches = [
+@@ -17,7 +17,7 @@ buildGoModule rec {
+     ./0001-Skip-testing-restore-with-permission-failure.patch
+   ];
+ 
+-  vendorSha256 = "sha256-DWfCjGXjZnZa2mXPmXQmvGDtXb0H1wJqCgVsDjdVy9U=";
++  vendorSha256 = "sha256-FakmnQ8RkBYjmj3piA1lDV61FdYIyBmFLY2XXN3AyIQ=";
+ 
+   subPackages = [ "cmd/restic" ];
+ 
