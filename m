@@ -1,22 +1,17 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tor-browser-bundle-bin: 11.5.2 -> 11.5.4
-Date: Fri, 14 Oct 2022 20:41:39 +0000
-Message-ID: <195780.rc996132888@nixpkgs.nixlore.dev>
-In-Reply-To: <195780.rc996090574@nixpkgs.nixlore.dev>
-References: <195780@nixpkgs.nixlore.dev> <195780.rc996090574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add teos package (The Eye of Satoshi) with clightning watchtower plugin
+Date: Fri, 14 Oct 2022 20:41:47 +0000
+Message-ID: <195782.c1279444485@nixpkgs.nixlore.dev>
+In-Reply-To: <195782@nixpkgs.nixlore.dev>
+References: <195782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195780#discussion_r996132888
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195782#issuecomment-1279444485
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-> @@ -97,17 +97,19 @@ let
->          "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
->          "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
->          "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-> +        "https://archive.torproject.org/tor-package-archive/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
+> Do you have any good way of reproducing this?
 
-the other mirrors can occasionally be useful if `torproject.org` is blocked (which happens in the wild for some dumb fortinet configs) so imho some redundancy is better
+I am not able to reproduce on aarch64-darwin with the official cargo/rust binaries. Only with the nixpkgs ones. Let's merge this PR as is and we can investigate the issue later.
