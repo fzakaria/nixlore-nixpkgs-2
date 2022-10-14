@@ -1,15 +1,19 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "seberm" <seberm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] silicon: 0.4.3 -> 0.5.1
-Date: Fri, 14 Oct 2022 18:33:35 +0000
-Message-ID: <195961.c1279334612@nixpkgs.nixlore.dev>
-In-Reply-To: <195961@nixpkgs.nixlore.dev>
-References: <195961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add teos package (The Eye of Satoshi) with clightning watchtower plugin
+Date: Fri, 14 Oct 2022 18:36:16 +0000
+Message-ID: <195782.c1279336729@nixpkgs.nixlore.dev>
+In-Reply-To: <195782@nixpkgs.nixlore.dev>
+References: <195782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195961#issuecomment-1279334612
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195782#issuecomment-1279336729
+X-GitHub-Login: seberm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@evanjs may I join as a co-maintainer for this package?
+Thank you for helping me with the testing!
+
+I have contacted teos developers via their discord channel and I asked them to take a look at the failing test.
+
+CC: @sr-gi
