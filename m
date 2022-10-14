@@ -1,15 +1,17 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mediathekview: 13.8.0 -> 13.9.1
-Date: Fri, 14 Oct 2022 13:37:48 +0000
-Message-ID: <194125.c1279022209@nixpkgs.nixlore.dev>
-In-Reply-To: <194125@nixpkgs.nixlore.dev>
-References: <194125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] blightmud: use rustPlatform.bindgenHook, nixpkgs-format
+Date: Fri, 14 Oct 2022 16:37:57 +0000
+Message-ID: <194525.c1279231575@nixpkgs.nixlore.dev>
+In-Reply-To: <194525@nixpkgs.nixlore.dev>
+References: <194525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194125#issuecomment-1279022209
-X-GitHub-Login: Moredread
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194525#issuecomment-1279231575
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, it makes more sense to me now. :)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/27
