@@ -1,93 +1,93 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.aiocsv: init at 1.2.2
-Date: Fri, 14 Oct 2022 19:46:20 +0000
-Message-ID: <196043.patch.da55381e2a07@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.reactivex: init at 4.0.4
+Date: Fri, 14 Oct 2022 19:46:21 +0000
+Message-ID: <196043.patch.2e27be3a0edb@nixpkgs.nixlore.dev>
 In-Reply-To: <196043@nixpkgs.nixlore.dev>
 References: <196043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196043/commits/da55381e2a07f58c325f14704e3328ad3a3a0d61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196043/commits/2e27be3a0edb8e91e55c198a66152621c8d365b8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiocsv/default.nix         | 54 +++++++++++++++++++
+ .../python-modules/reactivex/default.nix      | 54 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiocsv/default.nix
+ create mode 100644 pkgs/development/python-modules/reactivex/default.nix
 
-diff --git a/pkgs/development/python-modules/aiocsv/default.nix b/pkgs/development/python-modules/aiocsv/default.nix
+diff --git a/pkgs/development/python-modules/reactivex/default.nix b/pkgs/development/python-modules/reactivex/default.nix
 new file mode 100644
-index 000000000000..6a4340e5c541
+index 000000000000..4d95605a09b5
 --- /dev/null
-+++ b/pkgs/development/python-modules/aiocsv/default.nix
++++ b/pkgs/development/python-modules/reactivex/default.nix
 @@ -0,0 +1,54 @@
 +{ lib
-+, aiofiles
 +, buildPythonPackage
-+, cython
 +, fetchFromGitHub
++, poetry-core
 +, pytest-asyncio
 +, pytestCheckHook
 +, pythonOlder
++, typing-extensions
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "aiocsv";
-+  version = "1.2.2";
-+  format = "setuptools";
++  pname = "reactivex";
++  version = "4.0.4";
++  format = "pyproject";
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "MKuranowski";
-+    repo = pname;
++    owner = "ReactiveX";
++    repo = "RxPY";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-lh+yHyHU+XrK4nk1xxrxgF5zGH7lP9jHdJ+m9ncfprw=";
++    hash = "sha256-W1qYNbYV6Roz1GJtP/vpoPD6KigWaaQOWe1R5DZHlUw=";
 +  };
 +
 +  nativeBuildInputs = [
-+    cython
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    typing-extensions
 +  ];
 +
 +  checkInputs = [
-+    aiofiles
 +    pytest-asyncio
 +    pytestCheckHook
 +  ];
 +
-+  preBuild = ''
-+    export CYTHONIZE=1
++  postPatch = ''
++    # Upstream doesn't set a version for their GitHub releases
++    substituteInPlace pyproject.toml \
++      --replace 'version = "0.0.0"' 'version = "${version}"'
 +  '';
 +
 +  pythonImportsCheck = [
-+    "aiocsv"
-+  ];
-+
-+  disabledTestPaths = [
-+    # Import issue
-+    "tests/test_parser.py"
++    "reactivex"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Library for for asynchronous CSV reading/writing";
-+    homepage = "https://github.com/MKuranowski/aiocsv";
++    description = "Library for composing asynchronous and event-based programs";
++    homepage = "https://github.com/ReactiveX/RxPY";
 +    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b49f7e43e1b0..a5cfd9d77305 100644
+index a5cfd9d77305..5823cd11d4ac 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -291,6 +291,8 @@ in {
+@@ -9634,6 +9634,8 @@ in {
  
-   aiocontextvars = callPackage ../development/python-modules/aiocontextvars { };
+   readthedocs-sphinx-ext = callPackage ../development/python-modules/readthedocs-sphinx-ext { };
  
-+  aiocsv = callPackage ../development/python-modules/aiocsv { };
++  reactivex = callPackage ../development/python-modules/reactivex { };
 +
-   aiocurrencylayer = callPackage ../development/python-modules/aiocurrencylayer { };
+   rebulk = callPackage ../development/python-modules/rebulk { };
  
-   aiodiscover = callPackage ../development/python-modules/aiodiscover { };
+   recaptcha_client = callPackage ../development/python-modules/recaptcha_client { };
