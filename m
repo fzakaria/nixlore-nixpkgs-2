@@ -1,27 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] [Obsoleted] Pantheon: default to mutter 42
-Date: Fri, 14 Oct 2022 19:48:51 +0000
-Message-ID: <174279.rc996086439@nixpkgs.nixlore.dev>
-In-Reply-To: <174279@nixpkgs.nixlore.dev>
-References: <174279@nixpkgs.nixlore.dev>
+Date: Fri, 14 Oct 2022 20:40:33 +0000
+Message-ID: <174279.rc996131357@nixpkgs.nixlore.dev>
+In-Reply-To: <174279.rc996086142@nixpkgs.nixlore.dev>
+References: <174279@nixpkgs.nixlore.dev> <174279.rc996086142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174279#discussion_r996086439
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/174279#discussion_r996131357
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/desktops/gnome/default.nix b/pkgs/desktops/gnome/default.nix
-> @@ -94,8 +94,8 @@ lib.makeScope pkgs.newScope (self: with self; {
+> @@ -73,8 +73,8 @@ lib.makeScope pkgs.newScope (self: with self; {
 >  
->    mutter = callPackage ./core/mutter { };
+>    gnome-settings-daemon = callPackage ./core/gnome-settings-daemon { };
 >  
-> -  # Needed for elementary's gala and greeter until support for higher versions is provided
-> -  mutter338 = callPackage ./core/mutter/3.38 { };
-> +  # Needed for Pantheon's gala, wingpanel and greeter until support for higher versions is provided.
-> +  mutter42 = callPackage ./core/mutter/42 { };
+> -  # Using 3.38 to match Mutter used in Pantheon
+> -  gnome-settings-daemon338 = callPackage ./core/gnome-settings-daemon/3.38 { };
+> +  # Using 42 to match Mutter used in Pantheon
+> +  gnome-settings-daemon42 = callPackage ./core/gnome-settings-daemon/42 { };
 
-```suggestion
-  mutter42 = callPackage ./core/mutter/42.nix { };
-```
+There are extra patches so we need to use a subdirectory.
