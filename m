@@ -1,31 +1,30 @@
 From: "Giulio De Pasquale" <depasquale+git@giugl.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] llvmPackages_11.compiler-rt: Link crtbeginS.o and crtendS.o
-Date: Fri, 14 Oct 2022 16:37:17 +0000
-Message-ID: <196008.patch.e1b98ac28294@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] llvmPackages_11: Add `$rsrc/lib` to default cflags
+Date: Fri, 14 Oct 2022 16:37:18 +0000
+Message-ID: <196008.patch.2000ae54295e@nixpkgs.nixlore.dev>
 In-Reply-To: <196008@nixpkgs.nixlore.dev>
 References: <196008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196008/commits/e1b98ac282941d4d27cef8b3871ecbdb6157b528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196008/commits/2000ae54295e601a08ec13ea5057557a30b9a13a
 X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/11/compiler-rt/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/compilers/llvm/11/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/compilers/llvm/11/compiler-rt/default.nix b/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
-index aed79034e6f1..03ecb04b16fa 100644
---- a/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
-@@ -96,6 +96,8 @@ stdenv.mkDerivation {
-   '' + lib.optionalString (useLLVM) ''
-     ln -s $out/lib/*/clang_rt.crtbegin-*.o $out/lib/crtbegin.o
-     ln -s $out/lib/*/clang_rt.crtend-*.o $out/lib/crtend.o
-+    ln -s $out/lib/*/clang_rt.crtbegin-*.o $out/lib/crtbeginS.o
-+    ln -s $out/lib/*/clang_rt.crtend-*.o $out/lib/crtendS.o
-     ln -s $out/lib/*/clang_rt.crtbegin_shared-*.o $out/lib/crtbeginS.o
-     ln -s $out/lib/*/clang_rt.crtend_shared-*.o $out/lib/crtendS.o
-   ''
+diff --git a/pkgs/development/compilers/llvm/11/default.nix b/pkgs/development/compilers/llvm/11/default.nix
+index 82a78af85cac..c3abface37eb 100644
+--- a/pkgs/development/compilers/llvm/11/default.nix
++++ b/pkgs/development/compilers/llvm/11/default.nix
+@@ -43,6 +43,7 @@ let
+       mkdir "$rsrc"
+       ln -s "${cc.lib}/lib/clang/${release_version}/include" "$rsrc"
+       echo "-resource-dir=$rsrc" >> $out/nix-support/cc-cflags
++      echo "-B $rsrc/lib" >> $out/nix-support/cc-cflags
+     '';
+     mkExtraBuildCommands = cc: mkExtraBuildCommands0 cc + ''
+       ln -s "${targetLlvmLibraries.compiler-rt.out}/lib" "$rsrc/lib"
