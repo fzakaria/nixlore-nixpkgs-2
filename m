@@ -1,22 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-packages.nix: remove `inherit (*xorg) *`'s
-Date: Fri, 14 Oct 2022 17:49:38 +0000
-Message-ID: <195874.rc995997127@nixpkgs.nixlore.dev>
-In-Reply-To: <195874.rc995987208@nixpkgs.nixlore.dev>
-References: <195874@nixpkgs.nixlore.dev> <195874.rc995987208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] systemd: disable portabled on musl
+Date: Fri, 14 Oct 2022 17:50:17 +0000
+Message-ID: <196027.merged.1665769817@nixpkgs.nixlore.dev>
+In-Reply-To: <196027@nixpkgs.nixlore.dev>
+References: <196027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195874#discussion_r995997127
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196027
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wlroots/0.15.nix b/pkgs/development/libraries/wlroots/0.15.nix
-> @@ -22,15 +22,14 @@ stdenv.mkDerivation rec {
->    # $out for the library and $examples for the example programs (in examples):
->    outputs = [ "out" "examples" ];
->  
-> -  strictDeps = true;
-
-ah it got there because i pressed u too many times and undid the change
+Merged into staging-next as c3c829418489929a12e383406959ec2d9ec4c247.
