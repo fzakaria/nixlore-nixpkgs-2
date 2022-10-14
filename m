@@ -1,42 +1,120 @@
-From: "peperunas" <peperunas@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages_10: Make `mkExtraBuildCommands` overridable
-Date: Fri, 14 Oct 2022 16:24:55 +0000
-Message-ID: <196006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages_10: Make `mkExtraBuildCommands` overridable
+Date: Fri, 14 Oct 2022 16:24:56 +0000
+Message-ID: <196006.patch.929211986a69@nixpkgs.nixlore.dev>
+In-Reply-To: <196006@nixpkgs.nixlore.dev>
+References: <196006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196006/commits/929211986a69718c03fef6dc6edc3490c2e12021
 X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-This issue is part of a series of bugfixes to improve the i686 cross-compilation pipeline.
-
-Tracking issue: https://github.com/NixOS/nixpkgs/issues/195967
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196006
-base-commit: 671d37ac35195b6ac1da60e92f57828d598dd472
+ .../development/compilers/llvm/10/default.nix | 35 ++++++++++---------
+ 1 file changed, 18 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/10/default.nix b/pkgs/development/compilers/llvm/10/default.nix
+index 5cb6c278659d..e77adfe96d66 100644
+--- a/pkgs/development/compilers/llvm/10/default.nix
++++ b/pkgs/development/compilers/llvm/10/default.nix
+@@ -36,16 +36,6 @@ let
+ 
+   tools = lib.makeExtensible (tools: let
+     callPackage = newScope (tools // { inherit stdenv cmake libxml2 python3 isl release_version version fetch buildLlvmTools; });
+-    mkExtraBuildCommands0 = cc: ''
+-      rsrc="$out/resource-root"
+-      mkdir "$rsrc"
+-      ln -s "${cc.lib}/lib/clang/${release_version}/include" "$rsrc"
+-      echo "-resource-dir=$rsrc" >> $out/nix-support/cc-cflags
+-    '';
+-    mkExtraBuildCommands = cc: mkExtraBuildCommands0 cc + ''
+-      ln -s "${targetLlvmLibraries.compiler-rt.out}/lib" "$rsrc/lib"
+-      ln -s "${targetLlvmLibraries.compiler-rt.out}/share" "$rsrc/share"
+-    '';
+ 
+   bintoolsNoLibc' =
+     if bootBintoolsNoLibc == null
+@@ -58,6 +48,17 @@ let
+ 
+   in {
+ 
++    mkExtraBuildCommands0 = cc: ''
++      rsrc="$out/resource-root"
++      mkdir "$rsrc"
++      ln -s "${cc.lib}/lib/clang/${release_version}/include" "$rsrc"
++      echo "-resource-dir=$rsrc" >> $out/nix-support/cc-cflags
++    '';
++    mkExtraBuildCommands = cc: tools.mkExtraBuildCommands0 cc + ''
++      ln -s "${targetLlvmLibraries.compiler-rt.out}/lib" "$rsrc/lib"
++      ln -s "${targetLlvmLibraries.compiler-rt.out}/share" "$rsrc/share"
++    '';
++
+     libllvm = callPackage ./llvm {
+       inherit llvm_meta;
+     };
+@@ -102,7 +103,7 @@ let
+       extraPackages = [
+         targetLlvmLibraries.compiler-rt
+       ];
+-      extraBuildCommands = mkExtraBuildCommands cc;
++      extraBuildCommands = tools.mkExtraBuildCommands cc;
+     };
+ 
+     libcxxClang = wrapCCWith rec {
+@@ -112,7 +113,7 @@ let
+         targetLlvmLibraries.libcxxabi
+         targetLlvmLibraries.compiler-rt
+       ];
+-      extraBuildCommands = mkExtraBuildCommands cc;
++      extraBuildCommands = tools.mkExtraBuildCommands cc;
+     };
+ 
+     lld = callPackage ./lld {
+@@ -160,7 +161,7 @@ let
+         echo "-lunwind" >> $out/nix-support/cc-ldflags
+       '' + lib.optionalString stdenv.targetPlatform.isWasm ''
+         echo "-fno-exceptions" >> $out/nix-support/cc-cflags
+-      '' + mkExtraBuildCommands cc;
++      '' + tools.mkExtraBuildCommands cc;
+     };
+ 
+     clangNoLibcxx = wrapCCWith rec {
+@@ -174,7 +175,7 @@ let
+         echo "-rtlib=compiler-rt" >> $out/nix-support/cc-cflags
+         echo "-B${targetLlvmLibraries.compiler-rt}/lib" >> $out/nix-support/cc-cflags
+         echo "-nostdlib++" >> $out/nix-support/cc-cflags
+-      '' + mkExtraBuildCommands cc;
++      '' + tools.mkExtraBuildCommands cc;
+     };
+ 
+     clangNoLibc = wrapCCWith rec {
+@@ -187,7 +188,7 @@ let
+       extraBuildCommands = ''
+         echo "-rtlib=compiler-rt" >> $out/nix-support/cc-cflags
+         echo "-B${targetLlvmLibraries.compiler-rt}/lib" >> $out/nix-support/cc-cflags
+-      '' + mkExtraBuildCommands cc;
++      '' + tools.mkExtraBuildCommands cc;
+     };
+ 
+     clangNoCompilerRt = wrapCCWith rec {
+@@ -197,7 +198,7 @@ let
+       extraPackages = [ ];
+       extraBuildCommands = ''
+         echo "-nostartfiles" >> $out/nix-support/cc-cflags
+-      '' + mkExtraBuildCommands0 cc;
++      '' + tools.mkExtraBuildCommands0 cc;
+     };
+ 
+     clangNoCompilerRtWithLibc = wrapCCWith rec {
+@@ -205,7 +206,7 @@ let
+       libcxx = null;
+       bintools = bintools';
+       extraPackages = [ ];
+-      extraBuildCommands = mkExtraBuildCommands0 cc;
++      extraBuildCommands = tools.mkExtraBuildCommands0 cc;
+     };
+ 
+   });
