@@ -1,17 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cura: 4.12.1 -> 5.1.0
-Date: Thu, 13 Oct 2022 04:25:10 +0000
-Message-ID: <189042.c1277010478@nixpkgs.nixlore.dev>
-In-Reply-To: <189042@nixpkgs.nixlore.dev>
-References: <189042@nixpkgs.nixlore.dev>
+Subject: Re: ulauncher unstable failing to start
+Date: Fri, 14 Oct 2022 02:09:14 +0000
+Message-ID: <188846.closed.1665713354@nixpkgs.nixlore.dev>
+In-Reply-To: <188846@nixpkgs.nixlore.dev>
+References: <188846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189042#issuecomment-1277010478
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188846
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The approach I took to get this to build is pretty hacky :/
-
-I think this needs a cmake expert to clean it up.
+Closed.
