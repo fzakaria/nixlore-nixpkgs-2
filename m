@@ -1,72 +1,77 @@
-From: "Christian Kampka" <christian@kampka.net>
+From: "Vincent Bernat" <vincent@bernat.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] pipewire: add option to disable systemd support
-Date: Fri, 14 Oct 2022 17:04:17 +0000
-Message-ID: <196019.patch.c1d4445550c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] pipewire: 0.3.51 -> 0.3.52
+Date: Fri, 14 Oct 2022 17:04:18 +0000
+Message-ID: <196019.patch.fc345604bce1@nixpkgs.nixlore.dev>
 In-Reply-To: <196019@nixpkgs.nixlore.dev>
 References: <196019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196019/commits/c1d4445550c0f0f9678f2ef16c5449c1804f3e30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196019/commits/fc345604bce168e8ed9fcb0a56fbd6c4a4152c6c
 X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 50b21c666f4c0cc1527fcbb595f84f8e651e6173)
-Signed-off-by: Domen Kožar <domen@dev.si>
-(cherry picked from commit ca3f8ed2c461c10d1240b0a742912e2316d53cdf)
+New LC3plus codec is not enabled as it is not packaged in nixpkgs. The
+source is available from ETSI as a [ZIP file][].
+
+[ZIP file]: https://www.etsi.org/deliver/etsi_ts/103600_103699/103634/01.03.01_60/ts_103634v010301p0.zip
+
+(cherry picked from commit 11a818b7680eb0544ee860782c9c13c4204d2a56)
+(cherry picked from commit 9d181d384c9a56ca346bc95b7ec7f680b83538c3)
 Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- pkgs/development/libraries/pipewire/default.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/pipewire/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index 3d6fcb9f391c..f4de12476ee7 100644
+index f4de12476ee7..32d3c9d7300d 100644
 --- a/pkgs/development/libraries/pipewire/default.nix
 +++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -6,7 +6,9 @@
+@@ -2,6 +2,7 @@
+ , lib
+ , buildPackages
+ , fetchFromGitLab
++, fetchpatch
+ , removeReferencesTo
  , python3
  , meson
- , ninja
-+, eudev
- , systemd
-+, enableSystemd ? true
- , pkg-config
- , docutils
- , doxygen
-@@ -127,8 +129,8 @@ let
-       vulkan-headers
-       vulkan-loader
-       webrtc-audio-processing
--      systemd
--    ] ++ lib.optionals gstreamerSupport [ gst_all_1.gst-plugins-base gst_all_1.gstreamer ]
-+    ] ++ (if enableSystemd then [ systemd ] else [ eudev ])
-+    ++ lib.optionals gstreamerSupport [ gst_all_1.gst-plugins-base gst_all_1.gstreamer ]
-     ++ lib.optionals libcameraSupport [ libcamera libdrm ]
-     ++ lib.optional ffmpegSupport ffmpeg
-     ++ lib.optionals bluezSupport [ bluez libfreeaptx ldacbt sbc fdk_aac ]
-@@ -153,7 +155,9 @@ let
-       "-Dlibpulse=${mesonEnableFeature pulseTunnelSupport}"
-       "-Davahi=${mesonEnableFeature zeroconfSupport}"
-       "-Dgstreamer=${mesonEnableFeature gstreamerSupport}"
--      "-Dsystemd-system-service=enabled"
-+      "-Dsystemd-system-service=${mesonEnableFeature enableSystemd}"
-+      "-Dudev=${mesonEnableFeature (!enableSystemd)}"
-+      "-Dudevrulesdir=${placeholder "out"}/lib/udev/rules.d"
-       "-Dffmpeg=${mesonEnableFeature ffmpegSupport}"
-       "-Dbluez5=${mesonEnableFeature bluezSupport}"
-       "-Dbluez5-backend-hsp-native=${mesonEnableFeature nativeHspSupport}"
-@@ -193,8 +197,11 @@ let
-         cp ${buildPackages.pipewire}/nix-support/*.json "$out/nix-support"
-       ''}
+@@ -69,7 +70,7 @@ let
  
--      moveToOutput "share/systemd/user/pipewire-pulse.*" "$pulse"
--      moveToOutput "lib/systemd/user/pipewire-pulse.*" "$pulse"
-+      ${lib.optionalString enableSystemd ''
-+        moveToOutput "share/systemd/user/pipewire-pulse.*" "$pulse"
-+        moveToOutput "lib/systemd/user/pipewire-pulse.*" "$pulse"
-+      ''}
-+
-       moveToOutput "bin/pipewire-pulse" "$pulse"
+   self = stdenv.mkDerivation rec {
+     pname = "pipewire";
+-    version = "0.3.51";
++    version = "0.3.52";
  
-       moveToOutput "bin/pw-jack" "$jack"
+     outputs = [
+       "out"
+@@ -87,7 +88,7 @@ let
+       owner = "pipewire";
+       repo = "pipewire";
+       rev = version;
+-      sha256 = "sha256-k5OdKgkQUaelvrGS4KtO0MtSJg6cF2Nf8RrsR8Kf+C8=";
++      sha256 = "sha256-JWmO36+OF2O9sLB+Z0znwm3TH+O+pEv3cXnuwP6Wy1E=";
+     };
+ 
+     patches = [
+@@ -103,6 +104,12 @@ let
+       ./0090-pipewire-config-template-paths.patch
+       # Place SPA data files in lib output to avoid dependency cycles
+       ./0095-spa-data-dir.patch
++      # Remove 44.1KHz from allowed rates (multiple regressions reported)
++      # To be removed when 0.3.53 is released
++      (fetchpatch {
++        url = "https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/16a7c274989f47b0c0d8ba192a30316b545bd26a.patch";
++        sha256 = "sha256-VZ7ChjcR/PGfmH2DmLxfIhd3mj9668l9zLO4k2KBoqg=";
++      })
+     ];
+ 
+     nativeBuildInputs = [
+@@ -164,6 +171,7 @@ let
+       "-Dbluez5-backend-hfp-native=${mesonEnableFeature nativeHfpSupport}"
+       "-Dbluez5-backend-ofono=${mesonEnableFeature ofonoSupport}"
+       "-Dbluez5-backend-hsphfpd=${mesonEnableFeature hsphfpdSupport}"
++      "-Dbluez5-codec-lc3plus=disabled"
+       "-Dsysconfdir=/etc"
+       "-Dpipewire_confdata_dir=${placeholder "lib"}/share/pipewire"
+       "-Draop=${mesonEnableFeature raopSupport}"
