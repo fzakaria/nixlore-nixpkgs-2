@@ -1,33 +1,36 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] Merge pull request #191769 from osama-re/melpa-fetchers-v2
+Subject: [PATCH 2/2] python39: 3.9.14 -> 3.9.15
 Date: Fri, 14 Oct 2022 17:04:09 +0000
-Message-ID: <196019.patch.7497d607eac3@nixpkgs.nixlore.dev>
-In-Reply-To: <196019@nixpkgs.nixlore.dev>
-References: <196019@nixpkgs.nixlore.dev>
+Message-ID: <196020.patch.997b80d632ad@nixpkgs.nixlore.dev>
+In-Reply-To: <196020@nixpkgs.nixlore.dev>
+References: <196020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196019/commits/7497d607eac33e6d614dbdc49b4ef828e38c3795
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196020/commits/997b80d632ad6d4c27e4093fac59e6cd3b7fd3c8
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-emacs: fix emacs packages with new fetchers
+http://docs.python.org/release/3.9.15/whatsnew/changelog.html
 ---
- .../emacs/elisp-packages/libgenerated.nix     |    12 +
- .../elisp-packages/recipes-archive-melpa.json | 18435 +++++++++-------
- .../emacs/elisp-packages/update-melpa.el      |     4 +-
- pkgs/build-support/emacs/melpa.nix            |    23 +-
- .../emacs/package-build-dont-use-mtime.patch  |    40 +
- 5 files changed, 10376 insertions(+), 8138 deletions(-)
- create mode 100644 pkgs/build-support/emacs/package-build-dont-use-mtime.patch
+ pkgs/development/interpreters/python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-[nixlore: this patch is 1143114 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/libgenerated.nix b/pkgs/applications/editors/emacs/elisp-packages/libgenerated.nix
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json b/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-melpa.el b/pkgs/applications/editors/emacs/elisp-packages/update-melpa.el
-diff --git a/pkgs/build-support/emacs/melpa.nix b/pkgs/build-support/emacs/melpa.nix
-diff --git a/pkgs/build-support/emacs/package-build-dont-use-mtime.patch b/pkgs/build-support/emacs/package-build-dont-use-mtime.patch
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/7497d607eac33e6d614dbdc49b4ef828e38c3795.patch
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index 7dd57cc7b9e0..096edbf4d790 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -131,10 +131,10 @@ with pkgs;
+       sourceVersion = {
+         major = "3";
+         minor = "9";
+-        patch = "14";
++        patch = "15";
+         suffix = "";
+       };
+-      sha256 = "sha256-ZRME0hbIID/grfGoCvRy2OksOw4KeJIiKuTZ865N688=";
++      sha256 = "sha256-Etr/aAlSjZ9hVCFpUEI8njDw5HM2y1fGqgtDh91etLI=";
+     };
+     python310 = {
+       sourceVersion = {
