@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "greydot" <greydot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/35] nixosTest matrix (prev also modularity, option docs)
-Date: Fri, 14 Oct 2022 16:23:00 +0000
-Message-ID: <176557.c1279213994@nixpkgs.nixlore.dev>
-In-Reply-To: <176557@nixpkgs.nixlore.dev>
-References: <176557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] latte-dock: 0.10.4 -> unstable-2022-09-06
+Date: Fri, 14 Oct 2022 21:56:48 +0000
+Message-ID: <176895.c1279509367@nixpkgs.nixlore.dev>
+In-Reply-To: <176895@nixpkgs.nixlore.dev>
+References: <176895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176557#issuecomment-1279213994
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176895#issuecomment-1279509367
+X-GitHub-Login: greydot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think I'll have enough time to do it before 22.11, but I don't want to let it rot either. Aspirationally, I want to finish this around December or January.
+more bump?
