@@ -1,25 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libopenmpt: 0.6.5 -> 0.6.6
-Date: Thu, 13 Oct 2022 21:02:42 +0000
-Message-ID: <193489.c1278175642@nixpkgs.nixlore.dev>
-In-Reply-To: <193489@nixpkgs.nixlore.dev>
-References: <193489@nixpkgs.nixlore.dev>
+Subject: Re: exa failed to build on macOS; problem probably with unicode-collaction
+Date: Fri, 14 Oct 2022 07:58:31 +0000
+Message-ID: <193092.c1278632183@nixpkgs.nixlore.dev>
+In-Reply-To: <193092@nixpkgs.nixlore.dev>
+References: <193092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193489#issuecomment-1278175642
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193092#issuecomment-1278632183
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-22.05`, because it was unable to cherry-pick the commit(s).
+You log show unrelated error:
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin staging-22.05
-git worktree add -d .worktree/backport-193489-to-staging-22.05 origin/staging-22.05
-cd .worktree/backport-193489-to-staging-22.05
-git checkout -b backport-193489-to-staging-22.05
-ancref=$(git merge-base 5492cb0f9c4d90cbfe277aa4152ef80ef3fbfe89 ff3dd66849b724cf51c67d58410422067e63641b)
-git cherry-pick -x $ancref..ff3dd66849b724cf51c67d58410422067e63641b
 ```
+unpacking sources
+unpacking source archive /nix/store/4x7qf81140kbmgm6im7gkgp702lajbc8-unicode-collation-0.1.3.2.tar.gz
+tar: /nix/store/4x7qf81140kbmgm6im7gkgp702lajbc8-unicode-collation-0.1.3.2.tar.gz: Cannot open: No such file or directory
+tar: Error is not recoverable: exiting now
+do not know how to unpack source archive /nix/store/4x7qf81140kbmgm6im7gkgp702lajbc8-unicode-collation-0.1.3.2.tar.gz
+error: builder for '/nix/store/h7a7vycbrafq4b1cqpcnm9k9bila6j9b-unicode-collation-0.1.3.2.drv' failed with exit code 1;
+       last 7 log lines:
+       > setupCompilerEnvironmentPhase
+       > Build with /nix/store/rdibi4mm6l9r696y0222h4mqvl0126hr-ghc-9.0.2.
+       > unpacking sources
+       > unpacking source archive /nix/store/4x7qf81140kbmgm6im7gkgp702lajbc8-unicode-collation-0.1.3.2.tar.gz
+       > tar: /nix/store/4x7qf81140kbmgm6im7gkgp702lajbc8-unicode-collation-0.1.3.2.tar.gz: Cannot open: No such file or directory
+       > tar: Error is not recoverable: exiting now
+       > do not know how to unpack source archive /nix/store/4x7qf81140kbmgm6im7gkgp702lajbc8-unicode-collation-0.1.3.2.tar.gz
+       For full logs, run 'nix log /nix/store/h7a7vycbrafq4b1cqpcnm9k9bila6j9b-unicode-collation-0.1.3.2.drv'.
+error: 1 dependencies of derivation '/nix/store/fyz6j86g745h2ynx6w65l1bmjrvgz033-pandoc-2.17.1.1.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/cij37i59abv46pfmdmvw2f47vzmgd4ib-exa-0.10.1.drv' failed to build
+```
+and it build correctly now on x86_64-darwin so it seem to be a transient error. Can you retry ?
