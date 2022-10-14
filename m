@@ -1,39 +1,44 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nodejs: 16.17.1 -> 16.18.0, 18.10.0 -> 18.11.0
-Date: Fri, 14 Oct 2022 05:24:19 +0000
-Message-ID: <195915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nodejs-16_x: 16.17.1 -> 16.18.0
+Date: Fri, 14 Oct 2022 05:24:20 +0000
+Message-ID: <195915.patch.faddae9ab387@nixpkgs.nixlore.dev>
+In-Reply-To: <195915@nixpkgs.nixlore.dev>
+References: <195915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195915/commits/faddae9ab387688c2f826e1ae4b9c67fb6e7e692
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/nodejs/node/releases/tag/v16.18.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195915
-base-commit: 97801f17cd255cd3cef0865ad3d07ce7a76058be
+ pkgs/development/web/nodejs/v16.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/v16.nix b/pkgs/development/web/nodejs/v16.nix
+index 5e0ea0a996cc..a0586849cf75 100644
+--- a/pkgs/development/web/nodejs/v16.nix
++++ b/pkgs/development/web/nodejs/v16.nix
+@@ -8,18 +8,10 @@ let
+ in
+   buildNodejs {
+     inherit enableNpm;
+-    version = "16.17.1";
+-    sha256 = "sha256-ZyH+tBUtVtLGs1jOOXq9Wn8drwnuLiXFAhubTT+GozA=";
++    version = "16.18.0";
++    sha256 = "sha256-/P5q0jQPIpBh0+galN8Wf+P3fgFxLe3AFEoOfVjixps=";
+     patches = [
+       ./disable-darwin-v8-system-instrumentation.patch
+       ./bypass-darwin-xcrun-node16.patch
+-      # Fix npm silently fail without a HOME directory https://github.com/npm/cli/issues/4996
+-      (fetchpatch {
+-        url = "https://github.com/npm/cli/commit/9905d0e24c162c3f6cc006fa86b4c9d0205a4c6f.patch";
+-        sha256 = "sha256-RlabXWtjzTZ5OgrGf4pFkolonvTDIPlzPY1QcYDd28E=";
+-        includes = [ "deps/npm/lib/npm.js" "deps/npm/lib/utils/log-file.js" ];
+-        stripLen = 1;
+-        extraPrefix = "deps/npm/";
+-      })
+     ];
+   }
