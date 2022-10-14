@@ -1,17 +1,20 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpftools: strip path to the binary from prints
-Date: Fri, 14 Oct 2022 10:57:13 +0000
-Message-ID: <195934.r1142234752@nixpkgs.nixlore.dev>
-In-Reply-To: <195934@nixpkgs.nixlore.dev>
-References: <195934@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] mgba: 0.9.3 -> 0.10.0
+Date: Fri, 14 Oct 2022 10:57:51 +0000
+Message-ID: <195959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195934#pullrequestreview-1142234752
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195959
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.05`, triggered by a label in #195890.
 
-Reviewed-by: yu-re-ka <yu-re-ka@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195959
+base-commit: 3e3ef781eab85d41e4b6f0c2a4e7ed5d22aab04c
