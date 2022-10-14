@@ -1,18 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] patchRcPath hooks: init and apply to package `root`
-Date: Fri, 14 Oct 2022 11:02:12 +0000
-Message-ID: <195359.c1278854280@nixpkgs.nixlore.dev>
-In-Reply-To: <195359@nixpkgs.nixlore.dev>
-References: <195359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scala: 2.13.8 -> 2.13.10
+Date: Fri, 14 Oct 2022 13:13:43 +0000
+Message-ID: <195542.merged.1665753223@nixpkgs.nixlore.dev>
+In-Reply-To: <195542@nixpkgs.nixlore.dev>
+References: <195542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195359#issuecomment-1278854280
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195542
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The reason why I don't let `root.passthru.tests.test-thisroot` check for unbound variables so far is because `thisroot.sh` itself needs refactoring from the upstream.
-
-Here's the PR I sent to the upstream:
-https://github.com/root-project/root/pull/11557
+Merged into master as 6594eb2fc86e22005f48aaeb1011b5a72d99e58e.
