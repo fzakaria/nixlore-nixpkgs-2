@@ -1,88 +1,50 @@
-From: "Jan Solanti" <jhs@psonet.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] pipewire: 0.3.53 -> 0.3.54
-Date: Fri, 14 Oct 2022 17:04:21 +0000
-Message-ID: <196019.patch.461d9e3ecfa9@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] wireplumber: backport a fix for no sound in VMs
+Date: Fri, 14 Oct 2022 17:04:22 +0000
+Message-ID: <196019.patch.a43fcc00cf68@nixpkgs.nixlore.dev>
 In-Reply-To: <196019@nixpkgs.nixlore.dev>
 References: <196019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196019/commits/461d9e3ecfa9828378adb339458ec11311c46b53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196019/commits/a43fcc00cf686b7cd7446a5a63b3e791df4ba84e
 X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 844f03a9dd7ef3e4f1bd3e15d2fac74cafaccac4)
+(cherry picked from commit 41c194565f48e26d3efc6d1fd1857a826253128b)
 Signed-off-by: Domen Kožar <domen@dev.si>
-(cherry picked from commit 07f5f0a6e583a2e38870a41c6b477607312f346b)
+(cherry picked from commit a75535a641e9e97f7389e66a411cc2c5a600d4f5)
 Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- .../desktops/pipewire/daemon/minimal.conf.json      |  2 ++
- pkgs/development/libraries/pipewire/default.nix     | 13 ++-----------
- 2 files changed, 4 insertions(+), 11 deletions(-)
+ pkgs/development/libraries/pipewire/wireplumber.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/nixos/modules/services/desktops/pipewire/daemon/minimal.conf.json b/nixos/modules/services/desktops/pipewire/daemon/minimal.conf.json
-index c7f58fd5799a..0f1ebe5749c6 100644
---- a/nixos/modules/services/desktops/pipewire/daemon/minimal.conf.json
-+++ b/nixos/modules/services/desktops/pipewire/daemon/minimal.conf.json
-@@ -91,6 +91,7 @@
-         "adapter.auto-port-config": {
-           "mode": "dsp",
-           "monitor": false,
-+          "control": false,
-           "position": "unknown"
-         }
-       }
-@@ -109,6 +110,7 @@
-         "adapter.auto-port-config": {
-           "mode": "dsp",
-           "monitor": false,
-+          "control": false,
-           "position": "unknown"
-         }
-       }
-diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index 20af2efb11ff..fb2571e10781 100644
---- a/pkgs/development/libraries/pipewire/default.nix
-+++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -2,7 +2,6 @@
- , lib
- , buildPackages
+diff --git a/pkgs/development/libraries/pipewire/wireplumber.nix b/pkgs/development/libraries/pipewire/wireplumber.nix
+index 6600e50f25ad..14b75f770a12 100644
+--- a/pkgs/development/libraries/pipewire/wireplumber.nix
++++ b/pkgs/development/libraries/pipewire/wireplumber.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
  , fetchFromGitLab
--, fetchpatch
- , removeReferencesTo
- , python3
- , meson
-@@ -70,7 +69,7 @@ let
++, fetchpatch
+ , nix-update-script
+ , # base build deps
+   meson
+@@ -38,6 +39,15 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-3NrzOsL0MekxMMXCFubEkazzSWFNsjUsX8n2ECcr7yY=";
+   };
  
-   self = stdenv.mkDerivation rec {
-     pname = "pipewire";
--    version = "0.3.53";
-+    version = "0.3.54";
- 
-     outputs = [
-       "out"
-@@ -88,7 +87,7 @@ let
-       owner = "pipewire";
-       repo = "pipewire";
-       rev = version;
--      sha256 = "sha256-mIrBuJ+Lf5kw7xQ6TQ2mRVrdlhyzG0mw0hK9Y7kR1a4=";
-+      sha256 = "sha256-EFkx/K5v4f7clFguiU1xFt9VacSHeVksRye73rOjPPI=";
-     };
- 
-     patches = [
-@@ -104,14 +103,6 @@ let
-       ./0090-pipewire-config-template-paths.patch
-       # Place SPA data files in lib output to avoid dependency cycles
-       ./0095-spa-data-dir.patch
--
--      # audioconvert: ensure temp buffers are large enough
--      # Fixes a segfault in mpv
--      # Remove when updating past 0.3.53
--      (fetchpatch {
--        url = "https://gitlab.freedesktop.org/pipewire/pipewire/-/commit/9af94508886b19bb398f4e2a777447ca42907c2f.patch";
--        sha256 = "sha256-kmtEAWfA1FrmzSwCcGqvoOreY59kmLRQeByxyrSr8tA=";
--      })
-     ];
- 
-     nativeBuildInputs = [
++  patches = [
++    # fix sound not working in VMs
++    # FIXME: drop in next release
++    (fetchpatch {
++      url = "https://gitlab.freedesktop.org/pipewire/wireplumber/-/commit/c16e637c329bc9dda8544b18f5bd47a8d63ee253.patch";
++      sha256 = "sha256-xhhAlhOovwIjwAxXxvHRTG4GzpIPYvKQE2F4ZP1Udq8=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     meson
+     pkg-config
