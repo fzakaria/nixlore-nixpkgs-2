@@ -1,39 +1,135 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] workrave: 1.10.31 -> 1.10.50
-Date: Fri, 14 Oct 2022 07:44:59 +0000
-Message-ID: <195930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] workrave: 1.10.31 -> 1.10.50
+Date: Fri, 14 Oct 2022 07:45:00 +0000
+Message-ID: <195930.patch.9fe967f934f7@nixpkgs.nixlore.dev>
+In-Reply-To: <195930@nixpkgs.nixlore.dev>
+References: <195930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195930/commits/9fe967f934f767cfc41864c38cfa26dbc24f07e4
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195930
-base-commit: 4428e23312933a196724da2df7ab78eb5e67a88e
+ pkgs/applications/misc/workrave/default.nix | 83 +++++++++++++++++----
+ pkgs/top-level/all-packages.nix             |  2 +-
+ 2 files changed, 70 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/applications/misc/workrave/default.nix b/pkgs/applications/misc/workrave/default.nix
+index d092a910912a..a7a8e1321ca4 100644
+--- a/pkgs/applications/misc/workrave/default.nix
++++ b/pkgs/applications/misc/workrave/default.nix
+@@ -1,29 +1,84 @@
+-{ lib, stdenv, fetchFromGitHub, wrapGAppsHook
+-, autoconf, autoconf-archive, automake, gettext, intltool, libtool, pkg-config
+-, libICE, libSM, libXScrnSaver, libXtst, cheetah
+-, gobject-introspection, glib, glibmm, gtkmm3, atk, pango, pangomm, cairo
+-, cairomm , dbus, dbus-glib, gdome2, gstreamer, gst-plugins-base
+-, gst-plugins-good, libsigcxx }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, wrapGAppsHook
++, autoconf
++, autoconf-archive
++, automake
++, gettext
++, intltool
++, libtool
++, pkg-config
++, libICE
++, libSM
++, libXScrnSaver
++, libXtst
++, gobject-introspection
++, glib
++, glibmm
++, gtkmm3
++, atk
++, pango
++, pangomm
++, cairo
++, cairomm
++, dbus
++, dbus-glib
++, gdome2
++, gstreamer
++, gst-plugins-base
++, gst-plugins-good
++, libsigcxx
++, boost
++, jinja2
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "workrave";
+-  version = "1.10.31";
++  version = "1.10.50";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "0v2mx2idaxlsyv5w66b7pknlill9j9i2gqcs3vq54gak7ix9fj1p";
+-    rev = with lib;
+-      "v" + concatStringsSep "_" (splitVersion version);
+     repo = "workrave";
+     owner = "rcaelers";
++    rev = with lib;
++      "v" + concatStringsSep "_" (splitVersion version);
++    sha256 = "sha256-fSUfgk0PmiteVQis+0NmMMZXBe/377X2k9oS2yp2Qzo=";
+   };
+ 
+   nativeBuildInputs = [
+-    autoconf autoconf-archive automake gettext intltool libtool pkg-config wrapGAppsHook
++    autoconf
++    autoconf-archive
++    automake
++    gettext
++    intltool
++    libtool
++    pkg-config
++    wrapGAppsHook
++    jinja2
+   ];
++
+   buildInputs = [
+-    libICE libSM libXScrnSaver libXtst cheetah
+-    gobject-introspection glib glibmm gtkmm3 atk pango pangomm cairo cairomm
+-    dbus dbus-glib gdome2 gstreamer gst-plugins-base gst-plugins-good libsigcxx
++    libICE
++    libSM
++    libXScrnSaver
++    libXtst
++    gobject-introspection
++    glib
++    glibmm
++    gtkmm3
++    atk
++    pango
++    pangomm
++    cairo
++    cairomm
++    dbus
++    dbus-glib
++    gdome2
++    gstreamer
++    gst-plugins-base
++    gst-plugins-good
++    libsigcxx
++    boost
+   ];
+ 
+   preConfigure = "./autogen.sh";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8bf589bfa543..47e42a349561 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32608,7 +32608,7 @@ with pkgs;
+   wordgrinder = callPackage ../applications/office/wordgrinder { };
+ 
+   workrave = callPackage ../applications/misc/workrave {
+-    inherit (python27Packages) cheetah;
++    inherit (python3Packages) jinja2;
+     inherit (gst_all_1) gstreamer gst-plugins-base gst-plugins-good;
+   };
+ 
