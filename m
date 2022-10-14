@@ -1,44 +1,62 @@
-From: "K900" <me@0upti.me>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] pipewire: 0.3.57 -> 0.3.58
-Date: Fri, 14 Oct 2022 17:04:28 +0000
-Message-ID: <196019.patch.6b844875c857@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] libcamera: 2022-01-03 -> 2022-07-15
+Date: Fri, 14 Oct 2022 17:04:29 +0000
+Message-ID: <196019.patch.6a1be2f69eb7@nixpkgs.nixlore.dev>
 In-Reply-To: <196019@nixpkgs.nixlore.dev>
 References: <196019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196019/commits/6b844875c857ee068c2d6c00b27ede6990a02733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196019/commits/6a1be2f69eb788ab726c4aba61fc573a2686d45f
 X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 48bf1dd780a71096ef93ed2373e087ec6cba1351)
+Fixes the documentation build with sphinx 5.0
+
+(cherry picked from commit b4e278209f6d68e5a5f8d14b8b25e35843b37cdc)
 Signed-off-by: Domen Kožar <domen@dev.si>
-(cherry picked from commit 1bc120c7088d2dcc12221d383d6fc92205f0262c)
+(cherry picked from commit 385e3646da5fdb3b22d6ac13944fb40bb1331b33)
 Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- pkgs/development/libraries/pipewire/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libcamera/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index dd5cfb40898f..1019ca1155e4 100644
---- a/pkgs/development/libraries/pipewire/default.nix
-+++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -70,7 +70,7 @@ let
+diff --git a/pkgs/development/libraries/libcamera/default.nix b/pkgs/development/libraries/libcamera/default.nix
+index 37acf1fc8f03..3841c205b7b9 100644
+--- a/pkgs/development/libraries/libcamera/default.nix
++++ b/pkgs/development/libraries/libcamera/default.nix
+@@ -10,6 +10,7 @@
+ , openssl
+ , libdrm
+ , libevent
++, libyaml
+ , lttng-ust
+ , gst_all_1
+ , gtest
+@@ -22,12 +23,12 @@
  
-   self = stdenv.mkDerivation rec {
-     pname = "pipewire";
--    version = "0.3.57";
-+    version = "0.3.58";
+ stdenv.mkDerivation {
+   pname = "libcamera";
+-  version = "unstable-2022-01-03";
++  version = "unstable-2022-07-15";
  
-     outputs = [
-       "out"
-@@ -88,7 +88,7 @@ let
-       owner = "pipewire";
-       repo = "pipewire";
-       rev = version;
--      sha256 = "sha256-s38ob78XsPwQVUQ/8y8JOJTbGaceBHeL5v7oryAQhuY=";
-+      sha256 = "sha256-r8sDXyXwtA2o2xqglOI8XflttSScrqJ57cj1//k2tZ8=";
-     };
+   src = fetchgit {
+     url = "https://git.libcamera.org/libcamera/libcamera.git";
+-    rev = "1db1e31e664c1f613dc964d8519fe75d67b154b6";
+-    hash = "sha256-pXYPIU9xDWA870Gp1Jgizi5xnUHRvTqEq/ofFXdVZdg=";
++    rev = "e9b6b362820338d0546563444e7b1767f5c7044c";
++    hash = "sha256-geqFcMBHcVe7dPdVOal8V2pVItYUdoC+5isISqRG4Wc=";
+   };
  
-     patches = [
+   postPatch = ''
+@@ -55,6 +56,9 @@ stdenv.mkDerivation {
+     # lttng tracing
+     lttng-ust
+ 
++    # yamlparser
++    libyaml
++
+     gtest
+   ];
+ 
