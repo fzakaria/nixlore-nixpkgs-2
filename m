@@ -1,40 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.weconnect-mqtt: 0.40.2 -> 0.40.3
-Date: Fri, 14 Oct 2022 16:44:06 +0000
-Message-ID: <196012.patch.8037694af787@nixpkgs.nixlore.dev>
-In-Reply-To: <196012@nixpkgs.nixlore.dev>
-References: <196012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.nexia: 2.0.2 -> 2.0.4
+Date: Fri, 14 Oct 2022 16:44:48 +0000
+Message-ID: <195999.merged.1665765888@nixpkgs.nixlore.dev>
+In-Reply-To: <195999@nixpkgs.nixlore.dev>
+References: <195999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196012/commits/8037694af78753b32e8922646be086fd95065aa5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195999
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/weconnect-mqtt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/weconnect-mqtt/default.nix b/pkgs/development/python-modules/weconnect-mqtt/default.nix
-index c75d4559927d..19e394ff26ba 100644
---- a/pkgs/development/python-modules/weconnect-mqtt/default.nix
-+++ b/pkgs/development/python-modules/weconnect-mqtt/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "weconnect-mqtt";
--  version = "0.40.2";
-+  version = "0.40.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "tillsteinbach";
-     repo = "WeConnect-mqtt";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-TRBS51ZlE4TbDAQdQyODUNDVfIuKZtrf38iBPIGyRhI=";
-+    hash = "sha256-kV4BWQ4XfB2QjXY5b46+pxt3rhyo1glKRYO2mMJNhJM=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as e6aa11aad190fd5ea4ad63a4876f6e51f812f29e.
