@@ -1,15 +1,29 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] services.openssh: support freeform settings
-Date: Fri, 14 Oct 2022 00:21:19 +0000
-Message-ID: <193757.c1278313476@nixpkgs.nixlore.dev>
-In-Reply-To: <193757@nixpkgs.nixlore.dev>
-References: <193757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pattypan: init at 22.03
+Date: Fri, 14 Oct 2022 01:03:12 +0000
+Message-ID: <193698.rc995242838@nixpkgs.nixlore.dev>
+In-Reply-To: <193698.patch.b401f9f9588d@nixpkgs.nixlore.dev>
+References: <193698@nixpkgs.nixlore.dev> <193698.patch.b401f9f9588d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193757#issuecomment-1278313476
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193698#discussion_r995242838
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I played around with this a bit and I kept finding that many of the options required really special handling which made porting them to a freeform option type not worth it. I'd like to think about this some more... Maybe we can chat about it at NixCon.
+> diff --git a/pkgs/applications/misc/pattypan/default.nix b/pkgs/applications/misc/pattypan/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    desktopName = "Pattypan";
+> +    genericName = "An uploader for Wikimedia Commons";
+> +    categories = [ "Utility" ];
+> +    exec = "pattypan";
+> +    name = "pattypan";
+> +  };
+> +in
+> +stdenv.mkDerivation rec {
+
+```suggestion
+stdenv.mkDerivation rec {
+```
