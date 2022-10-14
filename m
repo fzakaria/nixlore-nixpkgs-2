@@ -1,51 +1,73 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Brian McKenna" <brian@brianmckenna.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] qcoro: 0.4.0 -> 0.6.0 and AArch64 fix
-Date: Fri, 14 Oct 2022 19:52:43 +0000
-Message-ID: <196047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] qcoro: 0.4.0 -> 0.6.0
+Date: Fri, 14 Oct 2022 19:52:44 +0000
+Message-ID: <196047.patch.28cbbb8bd4f5@nixpkgs.nixlore.dev>
+In-Reply-To: <196047@nixpkgs.nixlore.dev>
+References: <196047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196047/commits/28cbbb8bd4f589cb997d7bb2102c9379d07bee46
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+And fix compilation on aarch64 by using gcc11Stdenv.
 
-Alternative for https://github.com/NixOS/nixpkgs/pull/185191. I preferred opening a new PR instead of "rudely" changing the semantics of the other PR.
-
-See https://github.com/NixOS/nixpkgs/pull/185191#issuecomment-1253080004
-
-The TLDR is it is also fixing the packages using qcoro, otherwise they still wouldn't build even though qcoro itself would build. Also changed the fix to use `gcc11Stdenv`, as suggested by @SuperSandro2000 [here](https://github.com/NixOS/nixpkgs/pull/185191#discussion_r939033533).
-
-###### Things done
-
-I tested with https://github.com/NixOS/nixpkgs/pull/193858, on x86_64 and AArch64, native builds for both.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-* * *
-
-Closes #185191
-
+Co-authored-by: Samuel Dionne-Riel <samuel@dionne-riel>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196047
-base-commit: 7d682ef84f2cf07f53fac2adacf8a1388d3337c4
+ pkgs/development/libraries/qcoro/default.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/qcoro/default.nix b/pkgs/development/libraries/qcoro/default.nix
+index d5d3fd8ba1bb..7fcbd489b4c9 100644
+--- a/pkgs/development/libraries/qcoro/default.nix
++++ b/pkgs/development/libraries/qcoro/default.nix
+@@ -1,30 +1,35 @@
+-{ lib
+-, mkDerivation
++{ stdenv
++, gcc11Stdenv
++, lib
+ , fetchFromGitHub
+ , cmake
+ , libpthreadstubs
+ , qtbase
++, qtwebsockets
++, wrapQtAppsHook
+ }:
+ 
+-mkDerivation rec {
++gcc11Stdenv.mkDerivation rec {
+   pname = "qcoro";
+-  version = "0.4.0";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "danvratil";
+     repo = "qcoro";
+     rev = "v${version}";
+-    sha256 = "sha256-RVpyL+BklX8Wyk9Xj9UyuvNK5Vev8ZsrOSMxX1HtcHU=";
++    sha256 = "sha256-6kRWBzspwsO0Q6/8gQUr69DJjmkPa3lWrKTmSgVn6V4=";
+   };
+ 
+   outputs = [ "out" "dev" ];
+ 
+   nativeBuildInputs = [
++    wrapQtAppsHook
+     cmake
+   ];
+ 
+   buildInputs = [
+     qtbase
++    qtwebsockets
+     libpthreadstubs
+   ];
+ 
+@@ -34,6 +39,5 @@ mkDerivation rec {
+     license = licenses.mit;
+     maintainers = with maintainers; [ smitop ];
+     platforms = platforms.linux;
+-    badPlatforms = platforms.aarch64;
+   };
+ }
