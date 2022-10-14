@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [22.05] nss_latest: 3.82 -> 3.84
-Date: Fri, 14 Oct 2022 16:11:43 +0000
-Message-ID: <195875.merged.1665763903@nixpkgs.nixlore.dev>
-In-Reply-To: <195875@nixpkgs.nixlore.dev>
-References: <195875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vte: fix build on darwin
+Date: Fri, 14 Oct 2022 16:12:50 +0000
+Message-ID: <195998.c1279204670@nixpkgs.nixlore.dev>
+In-Reply-To: <195998@nixpkgs.nixlore.dev>
+References: <195998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195875
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195998#issuecomment-1279204670
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 78a37aa630faa41944060a966607d4f1128ea94b.
+Also is there an upstream bug? I would expect Homebrew to suffer from this as well but with a quick search I only noticed https://gitlab.gnome.org/GNOME/vte/-/issues/2592.
