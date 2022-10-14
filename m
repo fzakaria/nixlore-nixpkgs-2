@@ -1,15 +1,25 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Satont" <Satont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatty: unbreak by migrating to libsoup3
-Date: Fri, 14 Oct 2022 13:17:46 +0000
-Message-ID: <195872.c1278998297@nixpkgs.nixlore.dev>
-In-Reply-To: <195872@nixpkgs.nixlore.dev>
-References: <195872@nixpkgs.nixlore.dev>
+Subject: Redis stack
+Date: Fri, 14 Oct 2022 13:20:24 +0000
+Message-ID: <195970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195872#issuecomment-1278998297
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195970
+X-GitHub-Login: Satont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It will be nice to also bump version to distinguish the two version, in nixpkgs we commonly use `unstable-YYYY-MM-DD`.
+**Project description**
+I'd like to see redis stack in the nix-os repositories.
+Stack allows users use [RedisInsight](https://redis.io/docs/stack/insight/), [RediSearch](https://redis.io/docs/stack/search/), [RedisJSON](https://redis.io/docs/stack/json/), [RedisGraph](https://redis.io/docs/stack/graph/), [RedisTimeSeries](https://redis.io/docs/stack/timeseries/), [RedisBloom](https://redis.io/docs/stack/bloom/)
+
+**Metadata**
+
+* homepage URL: https://redis.io/docs/stack/
+* source URL: https://github.com/redis-stack/redis-stack
+* license: https://redis.io/docs/about/license/, https://github.com/redis-stack/redis-stack/blob/master/LICENSE, Redis Stack Server combines open source Redis with RediSearch, RedisJSON RedisGraph, RedisTimeSeries and RedisBloom is licensed under the Redis Source Available License.
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/195970
