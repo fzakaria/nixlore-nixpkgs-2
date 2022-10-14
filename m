@@ -1,73 +1,65 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] neochat: Work around AArch64 not using gcc11Stdenv
-Date: Fri, 14 Oct 2022 19:52:45 +0000
-Message-ID: <196047.patch.64e990c7f61e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] spacebar: Work around AArch64 not using gcc11Stdenv
+Date: Fri, 14 Oct 2022 19:52:46 +0000
+Message-ID: <196047.patch.3a2ba06a838d@nixpkgs.nixlore.dev>
 In-Reply-To: <196047@nixpkgs.nixlore.dev>
 References: <196047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196047/commits/64e990c7f61e8fe101b8a9d35c1a9397e3ea3e2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196047/commits/3a2ba06a838d773aa3dea5cdcdfb1b15b1ede8ae
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/plasma-mobile/default.nix |  2 +-
- pkgs/applications/plasma-mobile/neochat.nix | 21 ++++++++++++++++-----
- 2 files changed, 17 insertions(+), 6 deletions(-)
+ pkgs/applications/plasma-mobile/default.nix  | 2 +-
+ pkgs/applications/plasma-mobile/spacebar.nix | 8 +++++++-
+ 2 files changed, 8 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/plasma-mobile/default.nix b/pkgs/applications/plasma-mobile/default.nix
-index 9e0cf1443e2b..01c3bbc416dc 100644
+index 01c3bbc416dc..5c3caf42eb76 100644
 --- a/pkgs/applications/plasma-mobile/default.nix
 +++ b/pkgs/applications/plasma-mobile/default.nix
-@@ -73,7 +73,7 @@ let
-       krecorder = callPackage ./krecorder.nix {};
-       ktrip = callPackage ./ktrip.nix {};
-       kweather = callPackage ./kweather.nix {};
--      neochat = callPackage ./neochat.nix {};
-+      neochat = callPackage ./neochat.nix { inherit srcs; };
-       plasma-dialer = callPackage ./plasma-dialer.nix {};
+@@ -78,7 +78,7 @@ let
        plasma-phonebook = callPackage ./plasma-phonebook.nix {};
        plasma-settings = callPackage ./plasma-settings.nix {};
-diff --git a/pkgs/applications/plasma-mobile/neochat.nix b/pkgs/applications/plasma-mobile/neochat.nix
-index 8147c4fb760e..2ff22144780e 100644
---- a/pkgs/applications/plasma-mobile/neochat.nix
-+++ b/pkgs/applications/plasma-mobile/neochat.nix
-@@ -1,9 +1,13 @@
--{ mkDerivation
-+{ gcc11Stdenv
- , lib
--, pkg-config
+       plasmatube = callPackage ./plasmatube.nix {};
+-      spacebar = callPackage ./spacebar.nix {};
++      spacebar = callPackage ./spacebar.nix { inherit srcs; };
+     };
+ 
+ in lib.makeScope libsForQt5.newScope packages
+diff --git a/pkgs/applications/plasma-mobile/spacebar.nix b/pkgs/applications/plasma-mobile/spacebar.nix
+index 0e30c86df981..d5b4bdef9676 100644
+--- a/pkgs/applications/plasma-mobile/spacebar.nix
++++ b/pkgs/applications/plasma-mobile/spacebar.nix
+@@ -1,8 +1,11 @@
+ { lib
+ , mkDerivation
++, gcc11Stdenv
 +, srcs
-+
+ 
  , cmake
--, cmark
  , extra-cmake-modules
-+, pkg-config
 +, wrapQtAppsHook
-+
-+, cmark
- , kconfig
- , kdbusaddons
+ 
+ , kcontacts
  , ki18n
-@@ -25,10 +29,17 @@
- , sonnet
+@@ -18,12 +21,15 @@
+ , qtquickcontrols2
  }:
  
 -mkDerivation rec {
 +# Workaround for AArch64 not using GCC11 yet.
 +gcc11Stdenv.mkDerivation rec {
-   pname = "neochat";
-+  inherit (srcs.neochat) version src;
+   pname = "spacebar";
++  inherit (srcs.spacebar) version src;
  
--  nativeBuildInputs = [ cmake extra-cmake-modules pkg-config ];
-+  nativeBuildInputs = [
-+    cmake
-+    extra-cmake-modules
-+    pkg-config
+   nativeBuildInputs = [
+     cmake
+     extra-cmake-modules
 +    wrapQtAppsHook
-+  ];
+   ];
  
    buildInputs = [
-     cmark
