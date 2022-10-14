@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] [staging] Improve c-ares packaging
-Date: Fri, 14 Oct 2022 17:52:57 +0000
-Message-ID: <191135.rc995999582@nixpkgs.nixlore.dev>
-In-Reply-To: <191135.patch.e0d89909382d@nixpkgs.nixlore.dev>
-References: <191135@nixpkgs.nixlore.dev> <191135.patch.e0d89909382d@nixpkgs.nixlore.dev>
+Date: Fri, 14 Oct 2022 17:56:36 +0000
+Message-ID: <191135.rc996002319@nixpkgs.nixlore.dev>
+In-Reply-To: <191135.rc995999582@nixpkgs.nixlore.dev>
+References: <191135@nixpkgs.nixlore.dev> <191135.rc995999582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191135#discussion_r995999582
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191135#discussion_r996002319
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +  c-ares = callPackage ../development/libraries/c-ares {
 > +    inherit (buildPackages) cmake;
 
-We should do this more often to fix cross builds.
+actually we should just not pass packages with callPackage
+
+also i don't see a reason why cmake should be inherit here
