@@ -1,36 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snappymail: 2.18.5 -> 2.18.6
-Date: Fri, 14 Oct 2022 00:33:24 +0000
-Message-ID: <195880.patch.25901cd9e13f@nixpkgs.nixlore.dev>
-In-Reply-To: <195880@nixpkgs.nixlore.dev>
-References: <195880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obsidian: 0.15.9 -> 1.0.0
+Date: Fri, 14 Oct 2022 00:57:50 +0000
+Message-ID: <195853.rc995240369@nixpkgs.nixlore.dev>
+In-Reply-To: <195853.rc995157350@nixpkgs.nixlore.dev>
+References: <195853@nixpkgs.nixlore.dev> <195853.rc995157350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195880/commits/25901cd9e13fe1dd4640b098c3c6461887074479
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195853#discussion_r995240369
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/snappymail/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
+> @@ -25,7 +25,7 @@ let
+>    filename = if stdenv.isDarwin then "Obsidian-${version}-universal.dmg" else "obsidian-${version}.tar.gz";
+>    src = fetchurl {
+>      url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/${filename}";
+> -    sha256 = if stdenv.isDarwin then "1q9almr8k1i2wzksd09libgnvypj5k9j15y6cxg4rgnw32fa152n" else "sha256-Qz1Ic5FtxXIk8J/2spNZaqpPIgx3yNyXiAQllbVrGjw=";
+> +    sha256 = if stdenv.isDarwin then "1q9almr8k1i2wzksd09libgnvypj5k9j15y6cxg4rgnw32fa152n" else "sha256-H1Cl9SBz/mwN8gezFkcV4KxI7+xVjQV2AtyLKyjVpI8=";
 
-diff --git a/pkgs/servers/snappymail/default.nix b/pkgs/servers/snappymail/default.nix
-index f6178dba992f..ef23614f436c 100644
---- a/pkgs/servers/snappymail/default.nix
-+++ b/pkgs/servers/snappymail/default.nix
-@@ -2,11 +2,11 @@
- , dataPath ? "/var/lib/snappymail" }:
- stdenv.mkDerivation rec {
-   pname = "snappymail";
--  version = "2.18.5";
-+  version = "2.18.6";
- 
-   src = fetchurl {
-     url = "https://github.com/the-djmaze/snappymail/releases/download/v${version}/snappymail-${version}.tar.gz";
--    sha256 = "sha256-JfKxeXLlK4n2BQwJa2JV5VHtNfW6W9cdd+9W+MnxZZo=";
-+    sha256 = "sha256-BoRumpU9HjkNDr113LvIGmpsLlRJtAmGhSBcUoGO8Vc=";
-   };
- 
-   sourceRoot = "snappymail";
+Could someone who has push access to this PR set `sha256-KVWqdXzbQT93Dj4yesdnfFwAdYin1vfpPsj/ur1AGA0=` as the darwin hash? @ryantm, I'm guessing that's you.
