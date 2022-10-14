@@ -1,34 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cloud-init: need update to 22.3.4
-Date: Fri, 14 Oct 2022 12:26:55 +0000
-Message-ID: <195966@nixpkgs.nixlore.dev>
+Subject: Re: Kolide launcher
+Date: Fri, 14 Oct 2022 12:29:10 +0000
+Message-ID: <195965.c1278941727@nixpkgs.nixlore.dev>
+In-Reply-To: <195965@nixpkgs.nixlore.dev>
+References: <195965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195966
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195965#issuecomment-1278941727
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: cloud-init
-
-current version: 21.4
-desired version: 22.3.4
-
-###### Notify maintainers
-
-maintainers: @madjar @phile314
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/195966
+https://discourse.nixos.org/t/kolide-launcher-in-nixpkgs/22463/1
