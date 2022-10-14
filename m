@@ -1,15 +1,23 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "arathunku" <arathunku@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: 4.28.171 -> 4.28.184 (x86_64-linux)
-Date: Fri, 14 Oct 2022 08:43:24 +0000
-Message-ID: <195847.c1278686200@nixpkgs.nixlore.dev>
-In-Reply-To: <195847@nixpkgs.nixlore.dev>
-References: <195847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obsidian: 0.15.9 -> 1.0.0
+Date: Fri, 14 Oct 2022 08:45:02 +0000
+Message-ID: <195853.rc995510317@nixpkgs.nixlore.dev>
+In-Reply-To: <195853.rc995157350@nixpkgs.nixlore.dev>
+References: <195853@nixpkgs.nixlore.dev> <195853.rc995157350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195847#issuecomment-1278686200
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195853#discussion_r995510317
+X-GitHub-Login: arathunku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+> diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
+> @@ -25,7 +25,7 @@ let
+>    filename = if stdenv.isDarwin then "Obsidian-${version}-universal.dmg" else "obsidian-${version}.tar.gz";
+>    src = fetchurl {
+>      url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/${filename}";
+> -    sha256 = if stdenv.isDarwin then "1q9almr8k1i2wzksd09libgnvypj5k9j15y6cxg4rgnw32fa152n" else "sha256-Qz1Ic5FtxXIk8J/2spNZaqpPIgx3yNyXiAQllbVrGjw=";
+> +    sha256 = if stdenv.isDarwin then "1q9almr8k1i2wzksd09libgnvypj5k9j15y6cxg4rgnw32fa152n" else "sha256-H1Cl9SBz/mwN8gezFkcV4KxI7+xVjQV2AtyLKyjVpI8=";
+
+thank you @bobby285271, that's #TIL for me
