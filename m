@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.mirage-block-unix:_2.14.1_?= =?utf-8?q?=E2=86=92_2.14.2?=
-Date: Fri, 14 Oct 2022 20:17:57 +0000
-Message-ID: <195042.merged.1665778677@nixpkgs.nixlore.dev>
-In-Reply-To: <195042@nixpkgs.nixlore.dev>
-References: <195042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-media-driver: 22.5.2 -> 22.5.3.1
+Date: Fri, 14 Oct 2022 22:02:26 +0000
+Message-ID: <194983.merged.1665784946@nixpkgs.nixlore.dev>
+In-Reply-To: <194983@nixpkgs.nixlore.dev>
+References: <194983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195042
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194983
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f1d6c1c5d0961c99c67a475148e39f6dcf4fb9d.
+Merged into master as ac181c2752cba42833cfbf5e4707692f02e73972.
