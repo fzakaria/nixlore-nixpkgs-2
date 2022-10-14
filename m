@@ -1,43 +1,61 @@
-From: "Trundle" <Trundle@users.noreply.github.com>
+From: =?utf-8?q?Andreas_St=C3=BChrk?= <andy@hammerhartes.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pulumi: fix hash
-Date: Fri, 14 Oct 2022 19:15:04 +0000
-Message-ID: <196039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.pulumi: fix hash
+Date: Fri, 14 Oct 2022 19:15:05 +0000
+Message-ID: <196039.patch.46505dfb373a@nixpkgs.nixlore.dev>
+In-Reply-To: <196039@nixpkgs.nixlore.dev>
+References: <196039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196039/commits/46505dfb373aea0a433021c7d50baa2e8149ee99
 X-GitHub-Login: Trundle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Previous updates of Pulumi only changed the version, but never the hash, so the Python package in nixpkgs really is a rather old version.
-
-Upstream pinned the grpcio version due to hanging tests (see https://github.com/pulumi/pulumi/issues/10301), so I overwrote the grpc version.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196039
-base-commit: ff3ab5b325128ec55512831710cfa77740f07e56
+ .../python-modules/pulumi/default.nix         | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pulumi/default.nix b/pkgs/development/python-modules/pulumi/default.nix
+index 52a3cbcf91af..408f5c5bd443 100644
+--- a/pkgs/development/python-modules/pulumi/default.nix
++++ b/pkgs/development/python-modules/pulumi/default.nix
+@@ -25,6 +25,21 @@
+ }:
+ let
+   data = import ./data.nix {};
++
++  # Pulumi uses a pinned version because tests didn't pass with later versions, see
++  # https://github.com/pulumi/pulumi/issues/10301
++  grpcio-1_47 = grpcio.overrideAttrs (finalAttrs: previousAttrs: rec {
++    src = fetchFromGitHub {
++      owner = "grpc";
++      repo = "grpc";
++      rev = "v${version}";
++      hash = "sha256-fMYAos0gQelFMPkpR0DdKr4wPX+nhZSSqeaU4URqgto=";
++      fetchSubmodules = true;
++    };
++
++    version = "1.47.0";
++  });
++
+ in
+ buildPythonPackage rec {
+   pname = "pulumi";
+@@ -35,14 +50,14 @@ buildPythonPackage rec {
+     owner = "pulumi";
+     repo = "pulumi";
+     rev = "v${pulumi-bin.version}";
+-    sha256 = "sha256-vqEZEHTpJV65a3leWwYhyi3dzAsN67BXOvk5hnTPeuI=";
++    sha256 = "sha256-LbPXCwU6aJp+z5scfej5Reo2X8QUvZpASWkcDBBF1J0=";
+   };
+ 
+   propagatedBuildInputs = [
+     semver
+     protobuf
+     dill
+-    grpcio
++    grpcio-1_47
+     pyyaml
+     six
+   ];
