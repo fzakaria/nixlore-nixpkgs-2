@@ -1,170 +1,41 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docbook_sgml_dtd_{3,4}1: factor out into a common subexpression
-Date: Fri, 14 Oct 2022 03:27:46 +0000
-Message-ID: <195898.patch.2f18da8cb818@nixpkgs.nixlore.dev>
-In-Reply-To: <195898@nixpkgs.nixlore.dev>
-References: <195898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scorched3d: migrate to wxGTK32
+Date: Fri, 14 Oct 2022 03:29:18 +0000
+Message-ID: <195899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195898/commits/2f18da8cb81854908d3201877a96a9202dbdd310
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195899
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also add meta.description, meta.license and fetch ISOEnts from Internet Archive to ensure stable contents.
----
- .../sgml+xml/schemas/sgml-dtd/docbook/3.1.nix | 35 ++------------
- .../sgml+xml/schemas/sgml-dtd/docbook/4.1.nix | 35 ++------------
- .../schemas/sgml-dtd/docbook/common.nix       | 48 +++++++++++++++++++
- 3 files changed, 58 insertions(+), 60 deletions(-)
- create mode 100644 pkgs/data/sgml+xml/schemas/sgml-dtd/docbook/common.nix
+###### Description of changes
 
-diff --git a/pkgs/data/sgml+xml/schemas/sgml-dtd/docbook/3.1.nix b/pkgs/data/sgml+xml/schemas/sgml-dtd/docbook/3.1.nix
-index b1db3638682b..5711407c1532 100644
---- a/pkgs/data/sgml+xml/schemas/sgml-dtd/docbook/3.1.nix
-+++ b/pkgs/data/sgml+xml/schemas/sgml-dtd/docbook/3.1.nix
-@@ -1,37 +1,12 @@
--{ lib, stdenv, fetchurl, unzip }:
-+{ fetchurl
-+, callPackage
-+}:
- 
--let
-+callPackage ./common.nix {
-+  version = "3.1";
- 
-   src = fetchurl {
-     url = "http://www.oasis-open.org/docbook/sgml/3.1/docbk31.zip";
-     sha256 = "0f25ch7bywwhdxb1qa0hl28mgq1blqdap3rxzamm585rf4kis9i0";
-   };
--
--  isoents = fetchurl {
--    url = "http://www.oasis-open.org/cover/ISOEnts.zip";
--    sha256 = "1clrkaqnvc1ja4lj8blr0rdlphngkcda3snm7b9jzvcn76d3br6w";
--  };
--
--in
--
--stdenv.mkDerivation {
--  name = "docbook-sgml-3.1";
--
--  dontUnpack = true;
--
--  nativeBuildInputs = [ unzip ];
--
--  installPhase =
--    ''
--      o=$out/sgml/dtd/docbook-3.1
--      mkdir -p $o
--      cd $o
--      unzip ${src}
--      unzip ${isoents}
--      sed -e "s/iso-/ISO/" -e "s/.gml//" -i docbook.cat
--    '';
--
--  meta = {
--    platforms = lib.platforms.unix;
--  };
- }
-diff --git a/pkgs/data/sgml+xml/schemas/sgml-dtd/docbook/4.1.nix b/pkgs/data/sgml+xml/schemas/sgml-dtd/docbook/4.1.nix
-index 85d7ab167964..78cc0f006955 100644
---- a/pkgs/data/sgml+xml/schemas/sgml-dtd/docbook/4.1.nix
-+++ b/pkgs/data/sgml+xml/schemas/sgml-dtd/docbook/4.1.nix
-@@ -1,37 +1,12 @@
--{ lib, stdenv, fetchurl, unzip }:
-+{ fetchurl
-+, callPackage
-+}:
- 
--let
-+callPackage ./common.nix {
-+  version = "4.1";
- 
-   src = fetchurl {
-     url = "http://www.oasis-open.org/docbook/sgml/4.1/docbk41.zip";
-     sha256 = "04b3gp4zkh9c5g9kvnywdkdfkcqx3kjc04j4mpkr4xk7lgqgrany";
-   };
--
--  isoents = fetchurl {
--    url = "http://www.oasis-open.org/cover/ISOEnts.zip";
--    sha256 = "1clrkaqnvc1ja4lj8blr0rdlphngkcda3snm7b9jzvcn76d3br6w";
--  };
--
--in
--
--stdenv.mkDerivation {
--  name = "docbook-sgml-4.1";
--
--  dontUnpack = true;
--
--  nativeBuildInputs = [ unzip ];
--
--  installPhase =
--    ''
--      o=$out/sgml/dtd/docbook-4.1
--      mkdir -p $o
--      cd $o
--      unzip ${src}
--      unzip ${isoents}
--      sed -e "s/iso-/ISO/" -e "s/.gml//" -i docbook.cat
--    '';
--
--  meta = {
--    platforms = lib.platforms.unix;
--  };
- }
-diff --git a/pkgs/data/sgml+xml/schemas/sgml-dtd/docbook/common.nix b/pkgs/data/sgml+xml/schemas/sgml-dtd/docbook/common.nix
-new file mode 100644
-index 000000000000..45a71f4b1ad9
---- /dev/null
-+++ b/pkgs/data/sgml+xml/schemas/sgml-dtd/docbook/common.nix
-@@ -0,0 +1,48 @@
-+{ stdenv
-+, lib
-+, fetchurl
-+, unzip
-+
-+, version
-+, src
-+}:
-+
-+let
-+  isoents = fetchurl {
-+    url = "https://web.archive.org/web/20220713122518/http://xml.coverpages.org/ISOEnts.zip";
-+    sha256 = "1clrkaqnvc1ja4lj8blr0rdlphngkcda3snm7b9jzvcn76d3br6w";
-+  };
-+in
-+
-+stdenv.mkDerivation {
-+  pname = "docbook-sgml";
-+  inherit version;
-+
-+  nativeBuildInputs = [
-+    unzip
-+  ];
-+
-+  dontUnpack = true;
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    o=$out/sgml/dtd/docbook-${version}
-+    mkdir -p "$o"
-+    cd "$o"
-+    unzip "${src}"
-+    unzip "${isoents}"
-+    sed -e "s/iso-/ISO/" -e "s/.gml//" -i docbook.cat
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "DTD schemas for SGML variant of DocBook ${version}";
-+    license = lib.licenses.free;
-+    maintainers = [ ];
-+    platforms = lib.platforms.all;
-+  };
-+}
+As in the title.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/195899
+base-commit: 912a3deedcf0b696a66204502a81d35c80ab813f
