@@ -1,41 +1,114 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mgba: 0.9.3 -> 0.10.0
-Date: Fri, 14 Oct 2022 02:25:02 +0000
-Message-ID: <195890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mgba: 0.9.3 -> 0.10.0
+Date: Fri, 14 Oct 2022 02:25:03 +0000
+Message-ID: <195890.patch.875ba8ecdb32@nixpkgs.nixlore.dev>
+In-Reply-To: <195890@nixpkgs.nixlore.dev>
+References: <195890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195890/commits/875ba8ecdb329a294f2aafc3f5062fb81a2171fe
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Now with lua scripting engine!
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/195890
-base-commit: 04e48fc946c273ecd544278aec8e417b02451f8f
+ pkgs/applications/emulators/mgba/default.nix | 24 ++++++++++++--------
+ pkgs/top-level/all-packages.nix              | 10 +++++++-
+ 2 files changed, 23 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/emulators/mgba/default.nix b/pkgs/applications/emulators/mgba/default.nix
+index 4424bedc6f23..ce0ea6d6de8b 100644
+--- a/pkgs/applications/emulators/mgba/default.nix
++++ b/pkgs/applications/emulators/mgba/default.nix
+@@ -3,12 +3,14 @@
+ , fetchFromGitHub
+ , SDL2
+ , cmake
+-, libepoxy
+-, ffmpeg_4
++, copyDesktopItems
++, ffmpeg
+ , imagemagick
+ , libedit
+ , libelf
++, libepoxy
+ , libzip
++, lua
+ , makeDesktopItem
+ , minizip
+ , pkg-config
+@@ -18,31 +20,33 @@
+ , wrapQtAppsHook
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "mgba";
+-  version = "0.9.3";
++  version = "0.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mgba-emu";
+     repo = "mgba";
+-    rev = version;
+-    hash = "sha256-0ZtoyyoD+YjplJlPFpZgIg5119j/6X8ZaSZP+UpX5K0=";
++    rev = finalAttrs.version;
++    hash = "sha256-2thc2v3aD8t1PrREZIjzRuYfP7b3BA7uFb6R95zxsZI=";
+   };
+ 
+   nativeBuildInputs = [
+     cmake
++    copyDesktopItems
+     pkg-config
+     wrapQtAppsHook
+   ];
+ 
+   buildInputs = [
+     SDL2
+-    libepoxy
+-    ffmpeg_4
++    ffmpeg
+     imagemagick
+     libedit
+     libelf
++    libepoxy
+     libzip
++    lua
+     minizip
+     qtbase
+     qtmultimedia
+@@ -79,9 +83,9 @@ stdenv.mkDerivation rec {
+       runners, and a modern feature set for emulators that older emulators may
+       not support.
+     '';
++    changelog = "https://github.com/mgba-emu/mgba/blob/${finalAttrs.version}/CHANGES";
+     license = licenses.mpl20;
+     maintainers = with maintainers; [ MP2E AndersonTorres ];
+     platforms = platforms.linux;
+   };
+-}
+-# TODO: use desktopItem functions
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8bf589bfa543..6ea2c04db5fe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1580,7 +1580,15 @@ with pkgs;
+ 
+   melonDS = libsForQt5.callPackage ../applications/emulators/melonDS { };
+ 
+-  mgba = libsForQt5.callPackage ../applications/emulators/mgba { };
++  mgba = callPackage ../applications/emulators/mgba {
++    ffmpeg = ffmpeg_4;
++    lua = lua5_4;
++    inherit (libsForQt5)
++      qtbase
++      qtmultimedia
++      qttools
++      wrapQtAppsHook;
++  };
+ 
+   mupen64plus = callPackage ../applications/emulators/mupen64plus { };
+ 
