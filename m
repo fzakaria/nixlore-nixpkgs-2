@@ -1,18 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grafana: 9.1.7 -> 9.2.0
-Date: Fri, 14 Oct 2022 21:54:45 +0000
-Message-ID: <195703.c1279506880@nixpkgs.nixlore.dev>
-In-Reply-To: <195703@nixpkgs.nixlore.dev>
-References: <195703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scala-cli: 0.1.15 -> 0.1.16
+Date: Fri, 14 Oct 2022 21:57:17 +0000
+Message-ID: <196010.merged.1665784637@nixpkgs.nixlore.dev>
+In-Reply-To: <196010@nixpkgs.nixlore.dev>
+References: <196010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195703#issuecomment-1279506880
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196010
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nvd.nist.gov/vuln/detail/CVE-2022-31123
-https://nvd.nist.gov/vuln/detail/CVE-2022-39229
-https://nvd.nist.gov/vuln/detail/CVE-2022-39201
-https://nvd.nist.gov/vuln/detail/CVE-2022-31130
+Merged into master as 8f179de66aba18edf4e88a244172c65c57a1db0d.
