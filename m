@@ -1,51 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "peperunas" <peperunas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.nats-py: 2.1.7 -> 2.2.0
-Date: Fri, 14 Oct 2022 17:07:19 +0000
-Message-ID: <196022.patch.634be5606c53@nixpkgs.nixlore.dev>
-In-Reply-To: <196022@nixpkgs.nixlore.dev>
-References: <196022@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] llvmPackages_10.compiler-rt: Add support for i686
+Date: Fri, 14 Oct 2022 17:08:42 +0000
+Message-ID: <196023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196022/commits/634be5606c536e6afcea187d6c2a4a0c472ed30c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196023
+X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nats-py/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Description of changes
+This issue is part of a series of bugfixes to improve the i686 cross-compilation pipeline.
 
-diff --git a/pkgs/development/python-modules/nats-py/default.nix b/pkgs/development/python-modules/nats-py/default.nix
-index 069cda129d1a..c65ef0c35c23 100644
---- a/pkgs/development/python-modules/nats-py/default.nix
-+++ b/pkgs/development/python-modules/nats-py/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , stdenv
-+, aiohttp
- , buildPythonPackage
- , ed25519
- , fetchFromGitHub
-@@ -11,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "nats-py";
--  version = "2.1.7";
-+  version = "2.2.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,10 +21,11 @@ buildPythonPackage rec {
-     owner = "nats-io";
-     repo = "nats.py";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-K2ugTwfeYrdBnXFV9SHNQP+fNvUmc1yuy53gpGmmvS0=";
-+    hash = "sha256-w+YySX9RNXUttt7iLg/Efh8bNzmhIQTKMXcoPO1k4lI=";
-   };
- 
-   propagatedBuildInputs = [
-+    aiohttp
-     ed25519
-   ];
- 
+Tracking issue: https://github.com/NixOS/nixpkgs/issues/195967
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196023
+base-commit: 91fe9fa60fd83fb96b9763cbbde0aa11d7762e00
