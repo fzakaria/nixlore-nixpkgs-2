@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ipopt: 3.14.9 -> 3.14.10
-Date: Fri, 14 Oct 2022 20:30:27 +0000
-Message-ID: <196050.patch.689b960f443b@nixpkgs.nixlore.dev>
-In-Reply-To: <196050@nixpkgs.nixlore.dev>
-References: <196050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] semgrep{,-core}: 0.112.1 -> 1.0.0
+Date: Fri, 14 Oct 2022 20:30:36 +0000
+Message-ID: <195838.rc996117503@nixpkgs.nixlore.dev>
+In-Reply-To: <195838.patch.f6ca99b86d2e@nixpkgs.nixlore.dev>
+References: <195838@nixpkgs.nixlore.dev> <195838.patch.f6ca99b86d2e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196050/commits/689b960f443b85c9397c35b0986b38bc02b60a40
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195838#discussion_r996117503
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/science/math/ipopt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/security/semgrep/update.sh b/pkgs/tools/security/semgrep/update.sh
+> @@ -0,0 +1,149 @@
+> [...]
+> +replace() {
+> +    sed -i "s@$1@$2@g" "$3"
+> +}
+> +
+> +to_sri() {
+> +    nix --experimental-features nix-command hash to-sri "sha256:$1"
+> +}
+> +
 
-diff --git a/pkgs/development/libraries/science/math/ipopt/default.nix b/pkgs/development/libraries/science/math/ipopt/default.nix
-index d9341a96d3e8..c544436af8ef 100644
---- a/pkgs/development/libraries/science/math/ipopt/default.nix
-+++ b/pkgs/development/libraries/science/math/ipopt/default.nix
-@@ -12,13 +12,13 @@ assert (!blas.isILP64) && (!lapack.isILP64);
- 
- stdenv.mkDerivation rec {
-   pname = "ipopt";
--  version = "3.14.9";
-+  version = "3.14.10";
- 
-   src = fetchFromGitHub {
-     owner = "coin-or";
-     repo = "Ipopt";
-     rev = "releases/${version}";
--    sha256 = "sha256-mlRr1BjkWiJZSgpxQIc0k1tXGewJkHwxf6xe0edUHaY=";
-+    sha256 = "sha256-4SHmqalrGeqp1nBx2BQLRnRWEYw5lJk5Yao67GQw3qM=";
-   };
- 
-   CXXDEFS = [ "-DHAVE_RAND" "-DHAVE_CSTRING" "-DHAVE_CSTDIO" ];
+```suggestion
+```
