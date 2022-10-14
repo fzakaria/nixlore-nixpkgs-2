@@ -1,22 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-packages.nix: remove `inherit (*xorg) *`'s
-Date: Fri, 14 Oct 2022 17:48:54 +0000
-Message-ID: <195874.rc995996549@nixpkgs.nixlore.dev>
-In-Reply-To: <195874.rc995987208@nixpkgs.nixlore.dev>
-References: <195874@nixpkgs.nixlore.dev> <195874.rc995987208@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_libxml2:_2.10.0_=E2=86=92_2.10.2?=
+Date: Fri, 14 Oct 2022 17:49:30 +0000
+Message-ID: <195748.c1279296686@nixpkgs.nixlore.dev>
+In-Reply-To: <195748@nixpkgs.nixlore.dev>
+References: <195748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195874#discussion_r995996549
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195748#issuecomment-1279296686
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wlroots/0.15.nix b/pkgs/development/libraries/wlroots/0.15.nix
-> @@ -22,15 +22,14 @@ stdenv.mkDerivation rec {
->    # $out for the library and $examples for the example programs (in examples):
->    outputs = [ "out" "examples" ];
->  
-> -  strictDeps = true;
-
-yep, wonder how it got there.
+This is probably caused by the [removal of generated files from the tarball](https://gitlab.gnome.org/GNOME/libxml2/-/commit/b706824b612adb2c8255819c9a55e78b52774a3c) requiring us to build them ourselves. And that likely fails because expat is not available in the python used for the build.
