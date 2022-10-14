@@ -1,60 +1,62 @@
 From: "Giulio De Pasquale" <depasquale+git@giugl.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] llvmPackages_10.compiler-rt: Add i486, i586, i686
-Date: Fri, 14 Oct 2022 17:08:43 +0000
-Message-ID: <196023.patch.ab7241de71f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] llvmPackages.compiler-rt: Backported X86 support
+Date: Fri, 14 Oct 2022 17:08:44 +0000
+Message-ID: <196023.patch.e89499406d07@nixpkgs.nixlore.dev>
 In-Reply-To: <196023@nixpkgs.nixlore.dev>
 References: <196023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196023/commits/ab7241de71f9fb646c84aac3f48bbed01332f409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196023/commits/e89499406d072f1c959ce2553b18528fb60a337a
 X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-to X86 family. Link crtbeginS.o and crtendS.o Expose ix86 family builtins.
+patch from LLVM11
 ---
- .../compilers/llvm/10/compiler-rt/default.nix      | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ .../compiler-rt/X86-support-extension.patch   | 23 +++++++++++++++++++
+ .../compilers/llvm/10/compiler-rt/default.nix |  1 +
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/compilers/llvm/10/compiler-rt/X86-support-extension.patch
 
+diff --git a/pkgs/development/compilers/llvm/10/compiler-rt/X86-support-extension.patch b/pkgs/development/compilers/llvm/10/compiler-rt/X86-support-extension.patch
+new file mode 100644
+index 000000000000..f6f9336ad5ad
+--- /dev/null
++++ b/pkgs/development/compilers/llvm/10/compiler-rt/X86-support-extension.patch
+@@ -0,0 +1,23 @@
++diff --git a/lib/builtins/CMakeLists.txt b/lib/builtins/CMakeLists.txt
++index 3a66dd9c3fb..7efc85d9f9f 100644
++--- a/lib/builtins/CMakeLists.txt
+++++ b/lib/builtins/CMakeLists.txt
++@@ -301,6 +301,10 @@ if (NOT MSVC)
++     i386/umoddi3.S
++   )
++ 
+++  set(i486_SOURCES ${i386_SOURCES})
+++  set(i586_SOURCES ${i386_SOURCES})
+++  set(i686_SOURCES ${i386_SOURCES})
+++
++   if (WIN32)
++     set(i386_SOURCES
++       ${i386_SOURCES}
++@@ -608,6 +612,7 @@ else ()
++   endif()
++ 
++   foreach (arch ${BUILTIN_SUPPORTED_ARCH})
+++      message("arch: ${arch}")
++     if (CAN_TARGET_${arch})
++       # For ARM archs, exclude any VFP builtins if VFP is not supported
++       if (${arch} MATCHES "^(arm|armhf|armv7|armv7s|armv7k|armv7m|armv7em)$")
 diff --git a/pkgs/development/compilers/llvm/10/compiler-rt/default.nix b/pkgs/development/compilers/llvm/10/compiler-rt/default.nix
-index d74aa519b769..91a09560626e 100644
+index 91a09560626e..a126537f2aeb 100644
 --- a/pkgs/development/compilers/llvm/10/compiler-rt/default.nix
 +++ b/pkgs/development/compilers/llvm/10/compiler-rt/default.nix
-@@ -44,9 +44,7 @@ stdenv.mkDerivation {
-   ] ++ lib.optionals (bareMetal) [
-     "-DCOMPILER_RT_OS_DIR=baremetal"
-   ] ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
--    # The compiler-rt build infrastructure sniffs supported platforms on Darwin
--    # and finds i386;x86_64;x86_64h. We only build for x86_64, so linking fails
--    # when it tries to use libc++ and libc++api for i386.
-+    "-DDARWIN_macosx_OVERRIDE_SDK_VERSION=ON"
-     "-DDARWIN_osx_ARCHS=${stdenv.hostPlatform.darwinArch}"
-     "-DDARWIN_osx_BUILTIN_ARCHS=${stdenv.hostPlatform.darwinArch}"
-   ];
-@@ -68,6 +66,8 @@ stdenv.mkDerivation {
-   postPatch = lib.optionalString (!stdenv.isDarwin) ''
-     substituteInPlace cmake/builtin-config-ix.cmake \
-       --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
-+    substituteInPlace cmake/config-ix.cmake \
-+      --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
-   '' + lib.optionalString stdenv.isDarwin ''
-     substituteInPlace cmake/config-ix.cmake \
-       --replace 'set(COMPILER_RT_HAS_TSAN TRUE)' 'set(COMPILER_RT_HAS_TSAN FALSE)'
-@@ -86,8 +86,16 @@ stdenv.mkDerivation {
-   '' + lib.optionalString (useLLVM) ''
-     ln -s $out/lib/*/clang_rt.crtbegin-*.o $out/lib/crtbegin.o
-     ln -s $out/lib/*/clang_rt.crtend-*.o $out/lib/crtend.o
-+    ln -s $out/lib/*/clang_rt.crtbegin-*.o $out/lib/crtbeginS.o
-+    ln -s $out/lib/*/clang_rt.crtend-*.o $out/lib/crtendS.o
-     ln -s $out/lib/*/clang_rt.crtbegin_shared-*.o $out/lib/crtbeginS.o
-     ln -s $out/lib/*/clang_rt.crtend_shared-*.o $out/lib/crtendS.o
-+  ''
-+  # See https://reviews.llvm.org/D37278 for why android exception
-+  + lib.optionalString (stdenv.hostPlatform.isx86_32 && !stdenv.hostPlatform.isAndroid) ''
-+    for f in $out/lib/*/*builtins-i?86*; do
-+      ln -s "$f" $(echo "$f" | sed -e 's/builtins-i.86/builtins-i386/')
-+    done
-   '';
+@@ -56,6 +56,7 @@ stdenv.mkDerivation {
+     ./find-darwin-sdk-version.patch # don't test for macOS being >= 10.15
+     ./gnu-install-dirs.patch
+     ../../common/compiler-rt/libsanitizer-no-cyclades-11.patch
++    ./X86-support-extension.patch # backported from LLVM 11
+   ] ++ lib.optional stdenv.hostPlatform.isAarch32 ./armv7l.patch;
  
-   meta = llvm_meta // {
+   # TSAN requires XPC on Darwin, which we have no public/free source files for. We can depend on the Apple frameworks
