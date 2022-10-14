@@ -1,27 +1,17 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "Trundle" <Trundle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.re: 1.9.0 -> 1.10.4
-Date: Fri, 14 Oct 2022 12:06:52 +0000
-Message-ID: <195928.rc995686968@nixpkgs.nixlore.dev>
-In-Reply-To: <195928.rc995456632@nixpkgs.nixlore.dev>
-References: <195928@nixpkgs.nixlore.dev> <195928.rc995456632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.nc_dnsapi: init at 0.1.5
+Date: Fri, 14 Oct 2022 12:17:34 +0000
+Message-ID: <195925.r1142329306@nixpkgs.nixlore.dev>
+In-Reply-To: <195925@nixpkgs.nixlore.dev>
+References: <195925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195928#discussion_r995686968
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195925#pullrequestreview-1142329306
+X-GitHub-Login: Trundle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/re/default.nix b/pkgs/development/ocaml-modules/re/default.nix
-> @@ -2,15 +2,13 @@
-> [...]
->  buildDunePackage rec {
->    pname = "re";
-> -  version = "1.9.0";
-> +  version = "1.10.4";
->  
-> -  minimumOCamlVersion = "4.02";
-> -
-> -  useDune2 = lib.versionAtLeast ocaml.version "4.08";
+Approved.
 
-Reverted the `useDune2` change, thank you for explaining!
+Reviewed-by: Trundle <Trundle@users.noreply.github.com>
