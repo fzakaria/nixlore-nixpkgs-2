@@ -1,53 +1,31 @@
-From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <mcsinyx@disroot.org>
+From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dendrite: 0.10.1 -> 0.10.3
-Date: Fri, 14 Oct 2022 16:15:14 +0000
-Message-ID: <196002.patch.dce8ccf41cfd@nixpkgs.nixlore.dev>
-In-Reply-To: <196002@nixpkgs.nixlore.dev>
-References: <196002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] galaxy-buds-client: init at 4.5.2
+Date: Fri, 14 Oct 2022 16:17:01 +0000
+Message-ID: <195991.rc995927754@nixpkgs.nixlore.dev>
+In-Reply-To: <195991.rc995895180@nixpkgs.nixlore.dev>
+References: <195991@nixpkgs.nixlore.dev> <195991.rc995895180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196002/commits/dce8ccf41cfd456371ccb57e9b9c2ff06aedff44
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195991#discussion_r995927754
+X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dendrite/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/applications/audio/galaxybudsclient/default.nix b/pkgs/applications/audio/galaxybudsclient/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  nativeBuildInputs = [ autoPatchelfHook ];
+> +
+> +  buildInputs = [
+> +    stdenv.cc.cc.lib
+> +    fontconfig
+> +  ];
+> +
+> +  runtimeDeps = [
 
-diff --git a/pkgs/servers/dendrite/default.nix b/pkgs/servers/dendrite/default.nix
-index 51b3abce6f61..38626c52c9ef 100644
---- a/pkgs/servers/dendrite/default.nix
-+++ b/pkgs/servers/dendrite/default.nix
-@@ -3,19 +3,16 @@
- 
- buildGoModule rec {
-   pname = "matrix-dendrite";
--  version = "0.10.1";
-+  version = "0.10.3";
- 
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "dendrite";
-     rev = "v${version}";
--    sha256 = "sha256-o+vdxjxbgTPhXtmjrMXf/kBGYaaF3nvVnrG+PGnaM70=";
-+    sha256 = "sha256-ziKVv5ql1gIAIYpsRCV9f9y711hYz24M1Z+mGWO1vqs=";
-   };
- 
--  vendorSha256 = "sha256-sd2frDxtMd0YUVCCQGaNYU7KopZQC1Ld5OHnjttTrgA=";
--
--  # some tests are racy, re-enable once upstream has fixed them
--  doCheck = false;
-+  vendorSha256 = "sha256-p1UmHIM4h6oe5PRSPD8rtEJpwypTxN1IHzge0Me/9mQ=";
- 
-   checkInputs = [
-     postgresqlTestHook
-@@ -37,6 +34,7 @@ buildGoModule rec {
-   meta = with lib; {
-     homepage = "https://matrix-org.github.io/dendrite";
-     description = "A second-generation Matrix homeserver written in Go";
-+    changelog = "https://github.com/matrix-org/dendrite/releases/tag/v${version}";
-     license = licenses.asl20;
-     maintainers = teams.matrix.members;
-     platforms = platforms.unix;
+After resolving the issues `nix-build` had complained about, I found out what packages were missing by simply:
+1. Running the `./result/bin/GalaxyBudsClient` 
+2. `nix-locate lib/missing-lib --top-level`
+    a. Example: `nix-locate lib/libICE.so.6 --top-level`
+4. Append the missing runtime dependencies to the appropriate section in `default.nix`
