@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gocd-server, gocd-agent: 19.3.0 -> 22.2.0
-Date: Fri, 14 Oct 2022 22:22:29 +0000
-Message-ID: <196060.c1279533866@nixpkgs.nixlore.dev>
-In-Reply-To: <196060@nixpkgs.nixlore.dev>
-References: <196060@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ripe-atlas-tools:_remove_usage_of_lib.trivial.v?= =?utf-8?q?ersion_which_triggers_=E2=80=A6?=
+Date: Fri, 14 Oct 2022 22:56:02 +0000
+Message-ID: <196059.r1143086401@nixpkgs.nixlore.dev>
+In-Reply-To: <196059@nixpkgs.nixlore.dev>
+References: <196059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196060#issuecomment-1279533866
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196059#pullrequestreview-1143086401
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test gocd-agent gocd-server
+Approved.
+
+Sorry for this!
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
