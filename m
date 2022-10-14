@@ -1,39 +1,61 @@
-From: "Fredrik Bergroth" <fbergroth@gmail.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] wireplumber: backport a fix for bluetooth rescan loops
-Date: Fri, 14 Oct 2022 17:04:26 +0000
-Message-ID: <196019.patch.164f94bbeaeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] pipewire: 0.3.56 -> 0.3.57
+Date: Fri, 14 Oct 2022 17:04:27 +0000
+Message-ID: <196019.patch.4c1b72b2c555@nixpkgs.nixlore.dev>
 In-Reply-To: <196019@nixpkgs.nixlore.dev>
 References: <196019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196019/commits/164f94bbeaebba1d4bbff378fa0062afd627de53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196019/commits/4c1b72b2c555e0f67e7fd803d56dd0fe20047a1e
 X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cd073960275e78625eb20aa0cf1621589d4b61c2)
+(cherry picked from commit 092f4eb681a6aee6b50614eedac74629cb48db23)
 Signed-off-by: Domen Kožar <domen@dev.si>
-(cherry picked from commit 0852e9fa32faf7e5d798bcf71977169a28b30d77)
+(cherry picked from commit 7f4c844d6b010704f83a61f6cb0aaa43c28e1ab1)
 Signed-off-by: Domen Kožar <domen@dev.si>
 ---
- pkgs/development/libraries/pipewire/wireplumber.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/libraries/pipewire/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/pipewire/wireplumber.nix b/pkgs/development/libraries/pipewire/wireplumber.nix
-index 14b75f770a12..bbed4caf3d31 100644
---- a/pkgs/development/libraries/pipewire/wireplumber.nix
-+++ b/pkgs/development/libraries/pipewire/wireplumber.nix
-@@ -46,6 +46,12 @@ stdenv.mkDerivation rec {
-       url = "https://gitlab.freedesktop.org/pipewire/wireplumber/-/commit/c16e637c329bc9dda8544b18f5bd47a8d63ee253.patch";
-       sha256 = "sha256-xhhAlhOovwIjwAxXxvHRTG4GzpIPYvKQE2F4ZP1Udq8=";
-     })
-+    # fix bluetooth rescan loops
-+    # FIXME: drop in next release
-+    (fetchpatch {
-+      url = "https://gitlab.freedesktop.org/pipewire/wireplumber/-/merge_requests/398.patch";
-+      sha256 = "sha256-rEp/3fjBRbkFuw4rBW6h8O5hcy/oBP3DW7bPu5rVfNY=";
-+    })
-   ];
+diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+index f15b37316316..dd5cfb40898f 100644
+--- a/pkgs/development/libraries/pipewire/default.nix
++++ b/pkgs/development/libraries/pipewire/default.nix
+@@ -46,6 +46,7 @@
+ , libfreeaptx
+ , ldacbt
+ , fdk_aac
++, libopus
+ , nativeHspSupport ? true
+ , nativeHfpSupport ? true
+ , ofonoSupport ? true
+@@ -69,7 +70,7 @@ let
  
-   nativeBuildInputs = [
+   self = stdenv.mkDerivation rec {
+     pname = "pipewire";
+-    version = "0.3.56";
++    version = "0.3.57";
+ 
+     outputs = [
+       "out"
+@@ -87,7 +88,7 @@ let
+       owner = "pipewire";
+       repo = "pipewire";
+       rev = version;
+-      sha256 = "sha256-wbHHr7BW8Gdj9D1IjzOuD6VuXApJ5E0Zde2iKWImzxg=";
++      sha256 = "sha256-s38ob78XsPwQVUQ/8y8JOJTbGaceBHeL5v7oryAQhuY=";
+     };
+ 
+     patches = [
+@@ -133,7 +134,7 @@ let
+     ++ lib.optionals gstreamerSupport [ gst_all_1.gst-plugins-base gst_all_1.gstreamer ]
+     ++ lib.optionals libcameraSupport [ libcamera libdrm ]
+     ++ lib.optional ffmpegSupport ffmpeg
+-    ++ lib.optionals bluezSupport [ bluez libfreeaptx ldacbt sbc fdk_aac ]
++    ++ lib.optionals bluezSupport [ bluez libfreeaptx ldacbt sbc fdk_aac libopus ]
+     ++ lib.optional pulseTunnelSupport libpulseaudio
+     ++ lib.optional zeroconfSupport avahi
+     ++ lib.optional raopSupport openssl
