@@ -1,15 +1,15 @@
-From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: GameConqueror
-Date: Sun, 02 Oct 2022 11:51:42 +0000
-Message-ID: <107650.c1264624632@nixpkgs.nixlore.dev>
-In-Reply-To: <107650@nixpkgs.nixlore.dev>
-References: <107650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pihole-ftl: init at 5.8.1
+Date: Fri, 14 Oct 2022 22:49:10 +0000
+Message-ID: <108055.c1279557355@nixpkgs.nixlore.dev>
+In-Reply-To: <108055@nixpkgs.nixlore.dev>
+References: <108055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107650#issuecomment-1264624632
-X-GitHub-Login: tengkuizdihar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108055#issuecomment-1279557355
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@neonfuz sorry for tagging, but any news on this package? No pressure, I also want to try it, might be nice if you have a base that I could work on
+I would really like to get pihole into nixpkgs but I think it won't be easy and almost not feasible because it assumes almost everywhere writable FHS directories like https://github.com/pi-hole/pi-hole/blob/master/advanced/Scripts/piholeLogFlush.sh
