@@ -1,62 +1,25 @@
-From: "Giulio De Pasquale" <depasquale+git@giugl.io>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] llvmPackages.compiler-rt: Backported X86 support
-Date: Fri, 14 Oct 2022 17:08:44 +0000
-Message-ID: <196023.patch.e89499406d07@nixpkgs.nixlore.dev>
-In-Reply-To: <196023@nixpkgs.nixlore.dev>
-References: <196023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pywbem: 1.4.1 -> 1.5.0
+Date: Fri, 14 Oct 2022 17:09:53 +0000
+Message-ID: <195909.r1142742418@nixpkgs.nixlore.dev>
+In-Reply-To: <195909@nixpkgs.nixlore.dev>
+References: <195909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196023/commits/e89499406d072f1c959ce2553b18528fb60a337a
-X-GitHub-Login: peperunas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195909#pullrequestreview-1142742418
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-patch from LLVM11
----
- .../compiler-rt/X86-support-extension.patch   | 23 +++++++++++++++++++
- .../compilers/llvm/10/compiler-rt/default.nix |  1 +
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/compilers/llvm/10/compiler-rt/X86-support-extension.patch
+Approved.
 
-diff --git a/pkgs/development/compilers/llvm/10/compiler-rt/X86-support-extension.patch b/pkgs/development/compilers/llvm/10/compiler-rt/X86-support-extension.patch
-new file mode 100644
-index 000000000000..f6f9336ad5ad
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/10/compiler-rt/X86-support-extension.patch
-@@ -0,0 +1,23 @@
-+diff --git a/lib/builtins/CMakeLists.txt b/lib/builtins/CMakeLists.txt
-+index 3a66dd9c3fb..7efc85d9f9f 100644
-+--- a/lib/builtins/CMakeLists.txt
-++++ b/lib/builtins/CMakeLists.txt
-+@@ -301,6 +301,10 @@ if (NOT MSVC)
-+     i386/umoddi3.S
-+   )
-+ 
-++  set(i486_SOURCES ${i386_SOURCES})
-++  set(i586_SOURCES ${i386_SOURCES})
-++  set(i686_SOURCES ${i386_SOURCES})
-++
-+   if (WIN32)
-+     set(i386_SOURCES
-+       ${i386_SOURCES}
-+@@ -608,6 +612,7 @@ else ()
-+   endif()
-+ 
-+   foreach (arch ${BUILTIN_SUPPORTED_ARCH})
-++      message("arch: ${arch}")
-+     if (CAN_TARGET_${arch})
-+       # For ARM archs, exclude any VFP builtins if VFP is not supported
-+       if (${arch} MATCHES "^(arm|armhf|armv7|armv7s|armv7k|armv7m|armv7em)$")
-diff --git a/pkgs/development/compilers/llvm/10/compiler-rt/default.nix b/pkgs/development/compilers/llvm/10/compiler-rt/default.nix
-index 91a09560626e..a126537f2aeb 100644
---- a/pkgs/development/compilers/llvm/10/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/10/compiler-rt/default.nix
-@@ -56,6 +56,7 @@ stdenv.mkDerivation {
-     ./find-darwin-sdk-version.patch # don't test for macOS being >= 10.15
-     ./gnu-install-dirs.patch
-     ../../common/compiler-rt/libsanitizer-no-cyclades-11.patch
-+    ./X86-support-extension.patch # backported from LLVM 11
-   ] ++ lib.optional stdenv.hostPlatform.isAarch32 ./armv7l.patch;
- 
-   # TSAN requires XPC on Darwin, which we have no public/free source files for. We can depend on the Apple frameworks
+LGTM
+
+Result of nixpkgs-review pr 195909 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- check-esxi-hardware
+- python310Packages.pywbem
+- python39Packages.pywbem
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
