@@ -1,21 +1,22 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mozlz4a: enable build on Darwin
-Date: Fri, 14 Oct 2022 21:42:34 +0000
-Message-ID: <196021.r1143047761@nixpkgs.nixlore.dev>
-In-Reply-To: <196021@nixpkgs.nixlore.dev>
-References: <196021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tor-browser-bundle-bin: 11.5.2 -> 11.5.4
+Date: Fri, 14 Oct 2022 21:48:02 +0000
+Message-ID: <195780.rc996180162@nixpkgs.nixlore.dev>
+In-Reply-To: <195780.rc996090574@nixpkgs.nixlore.dev>
+References: <195780@nixpkgs.nixlore.dev> <195780.rc996090574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196021#pullrequestreview-1143047761
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195780#discussion_r996180162
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+> @@ -97,17 +97,19 @@ let
+>          "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
+>          "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
+>          "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
+> +        "https://archive.torproject.org/tor-package-archive/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
 
-Thanks @pshirshov! Since I plan on maintaining the [search portion of the firefox home-manager module](https://github.com/nix-community/home-manager/pull/2984), you can add me as a darwin maintainer if you don't want to maintain it yourself.
-
-(I have a x86_64-darwin mac to test on)
-
-Reviewed-by: kira-bruneau <kira-bruneau@users.noreply.github.com>
+Okay but then I would still move archive.torporject.org as an second link incase the first one is removed again. Or we only use archive.
