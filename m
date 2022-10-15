@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] docker, podman, etc: enable nixosTests on aarch64-linux
-Date: Fri, 14 Oct 2022 23:27:12 +0000
-Message-ID: <194694.c1279588804@nixpkgs.nixlore.dev>
-In-Reply-To: <194694@nixpkgs.nixlore.dev>
-References: <194694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yosys: 0.20 -> 0.22
+Date: Sat, 15 Oct 2022 00:26:20 +0000
+Message-ID: <194591.r1143112112@nixpkgs.nixlore.dev>
+In-Reply-To: <194591@nixpkgs.nixlore.dev>
+References: <194591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194694#issuecomment-1279588804
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194591#pullrequestreview-1143112112
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test cfssl cri-o docker docker-rootless oci-containers.docker oci-containers.podman podman podman-dnsname podman-tls-ghostunnel traefik
+Approved.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
