@@ -1,40 +1,48 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openscenegraph: migrate to wxGTK30
-Date: Sat, 15 Oct 2022 10:06:28 +0000
-Message-ID: <196110.patch.31570c3cfca1@nixpkgs.nixlore.dev>
-In-Reply-To: <196110@nixpkgs.nixlore.dev>
-References: <196110@nixpkgs.nixlore.dev>
+Subject: pkgsStatic.go: build fails
+Date: Sat, 15 Oct 2022 10:07:47 +0000
+Message-ID: <196111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196110/commits/31570c3cfca1c8f30b5e52677364ed8c3a8020aa
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196111
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/openscenegraph/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Description copied from https://github.com/NixOS/nixpkgs/issues/191941
 
-diff --git a/pkgs/development/libraries/openscenegraph/default.nix b/pkgs/development/libraries/openscenegraph/default.nix
-index 6ed7d846de20..885fbb058bd1 100644
---- a/pkgs/development/libraries/openscenegraph/default.nix
-+++ b/pkgs/development/libraries/openscenegraph/default.nix
-@@ -23,7 +23,7 @@
-   sdlSupport ? false, SDL2,
-   restSupport ? false, asio,
-   withApps ? false,
--  withExamples ? false, fltk, wxGTK,
-+  withExamples ? false, fltk, wxGTK30-gtk3,
- }:
- 
- stdenv.mkDerivation rec {
-@@ -61,7 +61,7 @@ stdenv.mkDerivation rec {
-     ++ lib.optional luaSupport lua
-     ++ lib.optional sdlSupport SDL2
-     ++ lib.optional restSupport asio
--    ++ lib.optionals withExamples [ fltk wxGTK ]
-+    ++ lib.optionals withExamples [ fltk wxGTK30-gtk3 ]
-     ++ lib.optionals stdenv.isDarwin [ AGL Carbon Cocoa Foundation ]
-     ++ lib.optional (restSupport || colladaSupport) boost
-   ;
+### Steps To Reproduce
+
+1. nix build .#pkgsMusl.go
+2. nix build .#pkgsStatic.go
+
+### Build log
+
+* nix build .#pkgsMusl.go
+  [logs](https://termbin.com/ra65)
+  ![image](https://user-images.githubusercontent.com/5861043/191064073-1b349e50-fd1f-4e27-9aa9-f31d9e3d015f.png)
+
+  Notice: Musl error is related to package: `bootstrap116`
+
+* nix build .#pkgsStatic.go
+  [logs](https://termbin.com/nv1i2)
+  ![image](https://user-images.githubusercontent.com/5861043/191067253-085e61c8-4c4a-42a9-b602-36a25e93ce29.png)
+
+### Notify maintainers
+
+### Metadata
+```
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.19.8, NixOS, 22.11 (Raccoon), 22.11.20220918.f677051`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `""`
+ - channels(intj): `""`
+ - nixpkgs: `/nix/store/fr68dr66gmggn62jir7vp1bcnignwxp9-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/196111
