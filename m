@@ -1,19 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gocd-server, gocd-agent: 19.3.0 -> 22.2.0
-Date: Sat, 15 Oct 2022 00:16:45 +0000
-Message-ID: <196060.c1279607538@nixpkgs.nixlore.dev>
-In-Reply-To: <196060@nixpkgs.nixlore.dev>
-References: <196060@nixpkgs.nixlore.dev>
+Subject: Re: networkmanager pulls in gtk3+ by default, can't seem to disable it either
+Date: Sat, 15 Oct 2022 00:17:10 +0000
+Message-ID: <196067.c1279607689@nixpkgs.nixlore.dev>
+In-Reply-To: <196067@nixpkgs.nixlore.dev>
+References: <196067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196060#issuecomment-1279607538
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196067#issuecomment-1279607689
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixosTests.gocd-server` appears already-broken:
-```
-gocd-server-start[817]: Running GoCD requires Java version >= VERSION_1_8 and <= 12. You are currently running with Java version 13. GoCD will now exit!
-```
-Without this I have no idea what I can do to test this package.
+NetworkManager contains some VPN-specific code in the project itself. I talked with the developers about moving it into the plug-ins few years back and they said they would be fine with it but I have not had time to work on it yet (and probably will not in foreseeable future).
