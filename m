@@ -1,29 +1,32 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitsign: 0.3.1 -> 0.3.2
-Date: Sat, 15 Oct 2022 07:40:23 +0000
-Message-ID: <195551.rc996268879@nixpkgs.nixlore.dev>
-In-Reply-To: <195551.rc996112764@nixpkgs.nixlore.dev>
-References: <195551@nixpkgs.nixlore.dev> <195551.rc996112764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/steam: Add fonts to /usr/share/fonts in the FHS
+Date: Sat, 15 Oct 2022 08:33:04 +0000
+Message-ID: <195521.rc996274496@nixpkgs.nixlore.dev>
+In-Reply-To: <195521.rc996125417@nixpkgs.nixlore.dev>
+References: <195521@nixpkgs.nixlore.dev> <195521.rc996125417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195551#discussion_r996268879
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195521#discussion_r996274496
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/gitsign/default.nix b/pkgs/tools/security/gitsign/default.nix
-> @@ -1,19 +1,28 @@
-> [...]
-> +
-> +  buildInputs = [ gitMinimal ];
-> +  nativeBuildInputs = [ makeWrapper ];
+> diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
+> @@ -6,6 +6,14 @@ let
+>    cfg = config.programs.steam;
 >  
->    ldflags = [ "-s" "-w" "-buildid=" "-X github.com/sigstore/gitsign/pkg/version.gitVersion=${version}" ];
->  
-> +  postInstall = ''
-> +    wrapProgram $out/bin/gitsign --prefix PATH : ${lib.makeBinPath [ gitMinimal ]}
+>    steam = pkgs.steam.override {
+> +    extraPkgs = pkgs: [
 
-So you recommend to not wrap gitsign with Git?
+Well you could do something like
 
-I find it a bit strange since in this situation it is a dependency like any other. They were using `go-git` until now but have been forced to call the git binary in order to mitigate some issues.
+```nix
+lib.makeOverridable
+  ( { extraPkgs, ... }@args:
+    steam.override (args // { extraPkgs = pkgs: [...] ++ extraPkgs pkgs; }) )
+  { extraPkgs = pkgs: []; }
+```
+(by the way, someone more experienced should check if that is the correct way to do it).
+
+But its probably easier to edit `fhsenv.nix` instead..
