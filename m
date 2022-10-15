@@ -1,15 +1,15 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mozlz4a: enable build on Darwin
-Date: Sat, 15 Oct 2022 13:51:33 +0000
-Message-ID: <196021.c1279750268@nixpkgs.nixlore.dev>
-In-Reply-To: <196021@nixpkgs.nixlore.dev>
-References: <196021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] More GNOME updates
+Date: Sat, 15 Oct 2022 14:00:37 +0000
+Message-ID: <195900.merged.1665842437@nixpkgs.nixlore.dev>
+In-Reply-To: <195900@nixpkgs.nixlore.dev>
+References: <195900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196021#issuecomment-1279750268
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195900
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that squash on merge should be enabled for the repo.
+Merged into master as a36ceb869d7d5ffa1777cee9f1b2bf2027904b02.
