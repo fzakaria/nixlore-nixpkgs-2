@@ -1,17 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa: build doesn't include device-select and overlay layers
-Date: Sat, 15 Oct 2022 04:16:09 +0000
-Message-ID: <196086.c1279653077@nixpkgs.nixlore.dev>
-In-Reply-To: <196086@nixpkgs.nixlore.dev>
-References: <196086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] terraform-providers: update 2022-10-15
+Date: Sat, 15 Oct 2022 04:29:11 +0000
+Message-ID: <196085.merged.1665808151@nixpkgs.nixlore.dev>
+In-Reply-To: <196085@nixpkgs.nixlore.dev>
+References: <196085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196086#issuecomment-1279653077
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196085
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, got the overlay working too, needs that replace in explicit_layer.d too.
-
-![image](https://user-images.githubusercontent.com/782440/195968290-a043324f-0fcd-4d49-81bf-90bd6d08c6d6.png)
+Merged into master as 335e938eb261a3397c68cbd30bb6f4cebb5bdf84.
