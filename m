@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Restore aliases
-Date: Sat, 15 Oct 2022 10:06:37 +0000
-Message-ID: <196001.c1279711264@nixpkgs.nixlore.dev>
-In-Reply-To: <196001@nixpkgs.nixlore.dev>
-References: <196001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] More GNOME updates
+Date: Sat, 15 Oct 2022 10:12:24 +0000
+Message-ID: <195900.c1279712350@nixpkgs.nixlore.dev>
+In-Reply-To: <195900@nixpkgs.nixlore.dev>
+References: <195900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196001#issuecomment-1279711264
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195900#issuecomment-1279712350
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're 18 hours and 1 rebase in. I'd like to merge this soon.
+Looks like there are still some more packages not covered by an updatescript: https://repology.org/projects/?maintainer=jtojnar%40gmail.com&outdated=1&inrepo=nix_unstable
