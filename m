@@ -1,42 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] juicefs: 1.0.0 -> 1.0.2
-Date: Sat, 15 Oct 2022 08:19:59 +0000
-Message-ID: <196102.patch.afa3d1308265@nixpkgs.nixlore.dev>
-In-Reply-To: <196102@nixpkgs.nixlore.dev>
-References: <196102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.ibeacon-ble: 0.7.3 -> 0.7.4
+Date: Sat, 15 Oct 2022 08:20:10 +0000
+Message-ID: <196092.c1279693252@nixpkgs.nixlore.dev>
+In-Reply-To: <196092@nixpkgs.nixlore.dev>
+References: <196092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196102/commits/afa3d1308265dc41a998f68f03032d47b60c2041
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196092#issuecomment-1279693252
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/juicefs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 196092` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/filesystems/juicefs/default.nix b/pkgs/tools/filesystems/juicefs/default.nix
-index 39268c3ed98e..7418e858b20c 100644
---- a/pkgs/tools/filesystems/juicefs/default.nix
-+++ b/pkgs/tools/filesystems/juicefs/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "juicefs";
--  version = "1.0.0";
-+  version = "1.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "juicedata";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-urhm2dnWIbzt1mSFDsmqJe61E6D6FWRUG6CJPy/ExOI=";
-+    sha256 = "sha256-JxN8p/935k+mWkGNSKrI7jCTxcGs5TcUXcmkDjwnzZg=";
-   };
- 
--  vendorSha256 = "sha256-LvF/6YA/OVO2cyBM1c3YYhEjT26SVXcsepn+vglRKmE=";
-+  vendorSha256 = "sha256-rYyzy6UQQu8q+ei4GAEEq+JPhAAUvHcRpIzNts150OA=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+  4 packages built:
+
+- home-assistant-component-tests.ibeacon
+- home-assistant-component-tests.tilt_ble
+- python310Packages.ibeacon-ble
+- python39Packages.ibeacon-ble
