@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.dinghy: 0.13.2 -> 0.13.4
-Date: Sat, 15 Oct 2022 07:53:23 +0000
-Message-ID: <196040.r1143155802@nixpkgs.nixlore.dev>
-In-Reply-To: <196040@nixpkgs.nixlore.dev>
-References: <196040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cve: init at 1.0.0
+Date: Sat, 15 Oct 2022 07:53:31 +0000
+Message-ID: <195940.c1279688711@nixpkgs.nixlore.dev>
+In-Reply-To: <195940@nixpkgs.nixlore.dev>
+References: <195940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196040#pullrequestreview-1143155802
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195940#issuecomment-1279688711
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Can you add `pythonImportsCheck` and try to fix or remove the checkPhase?
