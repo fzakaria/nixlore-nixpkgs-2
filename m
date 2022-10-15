@@ -1,26 +1,19 @@
 From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lxgw-wenkai: 1.222 -> 1.245.1
-Date: Sat, 15 Oct 2022 14:49:39 +0000
-Message-ID: <192152.rc996316191@nixpkgs.nixlore.dev>
-In-Reply-To: <192152.rc996311626@nixpkgs.nixlore.dev>
-References: <192152@nixpkgs.nixlore.dev> <192152.rc996311626@nixpkgs.nixlore.dev>
+Date: Sat, 15 Oct 2022 14:53:37 +0000
+Message-ID: <192152.c1279761123@nixpkgs.nixlore.dev>
+In-Reply-To: <192152@nixpkgs.nixlore.dev>
+References: <192152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192152#discussion_r996316191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192152#issuecomment-1279761123
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/lxgw-wenkai/default.nix b/pkgs/data/fonts/lxgw-wenkai/default.nix
-> @@ -1,17 +1,22 @@
->  { lib, fetchzip }:
->  
-> -let version = "1.222"; in
-> +let
-> +  version = "1.245.1";
-> +in
->  fetchzip {
->    name = "lxgw-wenkai-${version}";
+Result of `nixpkgs-review pr 192152` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The new format looks nice.
+  1 package built:
+
+- lxgw-wenkai
