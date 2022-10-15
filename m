@@ -1,12 +1,12 @@
 From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coldsnap: init at 0.4.2
-Date: Sat, 15 Oct 2022 11:04:31 +0000
-Message-ID: <196035.rc996290620@nixpkgs.nixlore.dev>
+Date: Sat, 15 Oct 2022 11:04:42 +0000
+Message-ID: <196035.rc996290643@nixpkgs.nixlore.dev>
 In-Reply-To: <196035.patch.2499446e9ece@nixpkgs.nixlore.dev>
 References: <196035@nixpkgs.nixlore.dev> <196035.patch.2499446e9ece@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196035#discussion_r996290620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196035#discussion_r996290643
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,15 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/admin/coldsnap/default.nix b/pkgs/tools/admin/coldsnap/default.nix
 > @@ -0,0 +1,28 @@
-> +{ openssl
-> +, pkg-config
-> +, rustPlatform
-> +, fetchFromGitHub
-> +, lib
-> +}:
-> +rustPlatform.buildRustPackage rec {
+> [...]
 > +  name = "coldsnap";
+> +  version = "0.4.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "awslabs";
+> +    repo = name;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-+JQjJ4F++S3eLnrqV1v4leepOvZBf8Vp575rnlDx2Cg=";
 
 ```suggestion
-  pname = "coldsnap";
+    hash = "sha256-+JQjJ4F++S3eLnrqV1v4leepOvZBf8Vp575rnlDx2Cg=";
 ```
