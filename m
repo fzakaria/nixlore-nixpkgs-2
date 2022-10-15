@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.datasets: 2.6.0 -> 2.6.1
-Date: Sat, 15 Oct 2022 19:59:20 +0000
-Message-ID: <196180.merged.1665863960@nixpkgs.nixlore.dev>
-In-Reply-To: <196180@nixpkgs.nixlore.dev>
-References: <196180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlib: 1.2.12 -> 1.2.13
+Date: Sat, 15 Oct 2022 20:00:50 +0000
+Message-ID: <196167.c1279823144@nixpkgs.nixlore.dev>
+In-Reply-To: <196167@nixpkgs.nixlore.dev>
+References: <196167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196180
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196167#issuecomment-1279823144
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ca3b674df3915ccf1ce7c3d483fef738b13a4df.
+qt5.qtbase builds
