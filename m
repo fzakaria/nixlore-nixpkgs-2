@@ -1,17 +1,16 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "f3zhead" <f3zhead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't change screen resolutions in Plasma
-Date: Tue, 11 Oct 2022 11:53:01 +0000
-Message-ID: <178393.c1274562106@nixpkgs.nixlore.dev>
-In-Reply-To: <178393@nixpkgs.nixlore.dev>
-References: <178393@nixpkgs.nixlore.dev>
+Subject: Re: LunarVim
+Date: Sat, 15 Oct 2022 21:56:20 +0000
+Message-ID: <178488.c1279839128@nixpkgs.nixlore.dev>
+In-Reply-To: <178488@nixpkgs.nixlore.dev>
+References: <178488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178393#issuecomment-1274562106
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/178488#issuecomment-1279839128
+X-GitHub-Login: f3zhead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, that does sound like the panel not supporting the mode. Mine only reports 2160p, but supports basically everything, now that "Display Configuration" creates the "fake" modes.
-
-Oddly enough, mine supports 1080p, but it isn't displayed in the drop-down.
+I found this [default.nix](https://github.com/V1RE/nixpkgs/blob/75198a323d6cdf86838755421c60cfea124ea3ad/pkgs/applications/editors/lunarvim/default.nix)
+ from [this issue](https://github.com/LunarVim/LunarVim/issues/1507)
