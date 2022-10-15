@@ -1,28 +1,41 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freshrss: patchShebangs instead of specifying interpreter at use site
-Date: Sat, 15 Oct 2022 15:08:38 +0000
-Message-ID: <196140.rc996318139@nixpkgs.nixlore.dev>
-In-Reply-To: <196140.rc996313262@nixpkgs.nixlore.dev>
-References: <196140@nixpkgs.nixlore.dev> <196140.rc996313262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dart: set sourceProvenance to binaryNativeCode
+Date: Sat, 15 Oct 2022 15:09:58 +0000
+Message-ID: <196152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196140#discussion_r996318139
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196152
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/freshrss/default.nix b/pkgs/servers/web-apps/freshrss/default.nix
-> @@ -13,6 +19,8 @@ stdenvNoCC.mkDerivation rec {
->  
->    passthru.tests = nixosTests.freshrss;
->  
-> +  buildInputs = [ php ];
+###### Description of changes
 
-without this `patchShebangs` doesn't know about php, and so it leaves the shebangs as `#!/usr/bin/env php`. AFAICT`patchShebangs` just crawls the PATH, so this `buildInputs` could be removed if we invoke `patchShebangs` with `PATH` like this:
+Because it is.
 
-```sh
-PATH="${php}/bin:$PATH" patchShebangs cli/*.php app/actualize_script.php
-```
+###### Things done
 
-i only see this pattern in a few places though: any idea what the best conventions are here?
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196152
+base-commit: c1783d5235ef541c6d435a2764cf25f43596ec22
