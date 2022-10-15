@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nusmv: init at 2.6.0
-Date: Sat, 15 Oct 2022 00:54:06 +0000
-Message-ID: <195226.r1143117068@nixpkgs.nixlore.dev>
-In-Reply-To: <195226@nixpkgs.nixlore.dev>
-References: <195226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordnet: set meta.mainProgram
+Date: Sat, 15 Oct 2022 01:17:50 +0000
+Message-ID: <195531.merged.1665796670@nixpkgs.nixlore.dev>
+In-Reply-To: <195531@nixpkgs.nixlore.dev>
+References: <195531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195226#pullrequestreview-1143117068
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195531
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 3b610fb1d5933639182641ccf51a575d3d5ad865.
