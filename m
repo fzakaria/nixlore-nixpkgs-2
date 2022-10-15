@@ -1,40 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] python310Packages.weconnect-mqtt: 0.40.2 -> 0.40.3
-Date: Sat, 15 Oct 2022 09:32:49 +0000
-Message-ID: <196108.patch.8037694af787@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] chromiumBeta: 107.0.5304.29 -> 107.0.5304.36
+Date: Sat, 15 Oct 2022 09:32:50 +0000
+Message-ID: <196108.patch.282eb843e03d@nixpkgs.nixlore.dev>
 In-Reply-To: <196108@nixpkgs.nixlore.dev>
 References: <196108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196108/commits/8037694af78753b32e8922646be086fd95065aa5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196108/commits/282eb843e03d4b43e36fadd6cb0bde2b9177ba00
 X-GitHub-Login: MidAutumnMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/weconnect-mqtt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/browsers/chromium/upstream-info.json         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/weconnect-mqtt/default.nix b/pkgs/development/python-modules/weconnect-mqtt/default.nix
-index c75d4559927d..19e394ff26ba 100644
---- a/pkgs/development/python-modules/weconnect-mqtt/default.nix
-+++ b/pkgs/development/python-modules/weconnect-mqtt/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "weconnect-mqtt";
--  version = "0.40.2";
-+  version = "0.40.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "tillsteinbach";
-     repo = "WeConnect-mqtt";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-TRBS51ZlE4TbDAQdQyODUNDVfIuKZtrf38iBPIGyRhI=";
-+    hash = "sha256-kV4BWQ4XfB2QjXY5b46+pxt3rhyo1glKRYO2mMJNhJM=";
-   };
- 
-   propagatedBuildInputs = [
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 2571e3eefd37..a18fc9ea80f8 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -19,9 +19,9 @@
+     }
+   },
+   "beta": {
+-    "version": "107.0.5304.29",
+-    "sha256": "1gid36r4hdl3wg2dbdvp847vnzggd2jga4i3pl5mdnvd3f1z0jpd",
+-    "sha256bin64": "039b1yc5x5xgfj8sbc843lpizgmrkppcnmdzqq36zgihhj4mqkrg",
++    "version": "107.0.5304.36",
++    "sha256": "1jr5jncc44jqryhg90zc7pnp590qwqdvbc9nkd28418vs0dx98r4",
++    "sha256bin64": "0lczdihl955vcabr8f46ncglgis4ci8rnjga7dv7wxs4vlyxkhv8",
+     "deps": {
+       "gn": {
+         "version": "2022-09-14",
