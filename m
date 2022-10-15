@@ -1,42 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] swayr: 0.20.1 -> 0.22.0
-Date: Sat, 15 Oct 2022 09:31:53 +0000
-Message-ID: <196108.patch.1bc7c2dcc93a@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] vintagestory: 1.16.5 -> 1.17.4
+Date: Sat, 15 Oct 2022 09:31:54 +0000
+Message-ID: <196108.patch.e19150be4fdc@nixpkgs.nixlore.dev>
 In-Reply-To: <196108@nixpkgs.nixlore.dev>
 References: <196108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196108/commits/1bc7c2dcc93a14a286cad17891e9fe174e7294a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196108/commits/e19150be4fdc0cfb313560584467208b4117fad7
 X-GitHub-Login: MidAutumnMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/wayland/swayr/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/games/vintagestory/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/wayland/swayr/default.nix b/pkgs/tools/wayland/swayr/default.nix
-index 6a391a274451..c42a9cbf9c4f 100644
---- a/pkgs/tools/wayland/swayr/default.nix
-+++ b/pkgs/tools/wayland/swayr/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/games/vintagestory/default.nix b/pkgs/games/vintagestory/default.nix
+index 4c94fa4f1ae3..5e7af156c48d 100644
+--- a/pkgs/games/vintagestory/default.nix
++++ b/pkgs/games/vintagestory/default.nix
+@@ -17,11 +17,11 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "swayr";
--  version = "0.20.1";
-+  version = "0.22.0";
+ stdenv.mkDerivation rec {
+   pname = "vintagestory";
+-  version = "1.16.5";
++  version = "1.17.4";
  
-   src = fetchFromSourcehut {
-     owner = "~tsdh";
-     repo = "swayr";
-     rev = "swayr-${version}";
--    sha256 = "sha256-kHFo5FJMzPRlnYg5iER1ULThhfJ0pY5apJNXPyHrMzE=";
-+    sha256 = "sha256-HThKeuFe4slqakQE1QAfu3SMUL/Gq9DodnAKcU/gTEY=";
+   src = fetchurl {
+     url = "https://cdn.vintagestory.at/gamefiles/stable/vs_archive_${version}.tar.gz";
+-    sha256 = "sha256-qqrQ+cs/ujzeXAa0xX5Yee3l5bo9DaH+kS1pkCt/UoU=";
++    sha256 = "sha256-q4SphwL4g1hyMMthhF7VCfRqlJrOp8uk00fPRqCfI/s=";
    };
  
--  cargoSha256 = "sha256-Tm+LSL13COfKyH2021oiKme2yO9jurQ/F+U2y9klz18=";
-+  cargoSha256 = "sha256-c13u5EWRrTd9HbL6oLMd4xeQyAncrx5OjzW7FwPIBsE=";
- 
-   patches = [
-     ./icon-paths.patch
+   nativeBuildInputs = [ makeWrapper copyDesktopItems ];
