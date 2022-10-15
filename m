@@ -1,43 +1,46 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] ncspot: 0.11.1 -> 0.11.2
-Date: Sat, 15 Oct 2022 09:33:04 +0000
-Message-ID: <196108.patch.5e988f3c2873@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] gallery-dl: 1.23.2 -> 1.23.3
+Date: Sat, 15 Oct 2022 09:33:05 +0000
+Message-ID: <196108.patch.a00b6e2fa6e7@nixpkgs.nixlore.dev>
 In-Reply-To: <196108@nixpkgs.nixlore.dev>
 References: <196108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196108/commits/5e988f3c2873238484e4b4c5ae5d6db95e16af38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196108/commits/a00b6e2fa6e716660bfeddf3282b64f597dcfa6f
 X-GitHub-Login: MidAutumnMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hrkfdn/ncspot/releases/tag/v0.11.2
+https://github.com/mikf/gallery-dl/releases/tag/v1.23.3
 ---
- pkgs/applications/audio/ncspot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/gallery-dl/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/ncspot/default.nix b/pkgs/applications/audio/ncspot/default.nix
-index 3037bfcf8081..2a56b6aa3ccf 100644
---- a/pkgs/applications/audio/ncspot/default.nix
-+++ b/pkgs/applications/audio/ncspot/default.nix
-@@ -7,16 +7,16 @@
+diff --git a/pkgs/applications/misc/gallery-dl/default.nix b/pkgs/applications/misc/gallery-dl/default.nix
+index dcb5d6c9f326..ead8475e4346 100644
+--- a/pkgs/applications/misc/gallery-dl/default.nix
++++ b/pkgs/applications/misc/gallery-dl/default.nix
+@@ -2,11 +2,11 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "ncspot";
--  version = "0.11.1";
-+  version = "0.11.2";
+ buildPythonApplication rec {
+   pname = "gallery_dl";
+-  version = "1.23.2";
++  version = "1.23.3";
  
-   src = fetchFromGitHub {
-     owner = "hrkfdn";
-     repo = "ncspot";
-     rev = "v${version}";
--    sha256 = "sha256-q4jOfcU2sNKISgO9vX2Rao2JljiYzWwB3WWMIvy8rII=";
-+    sha256 = "sha256-xJzj387exWDvNias50fELvoAxgIoxDHVVRoAD4FJHUw=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-/jkzwFBBwkfymxmD6bXj0ZAlN4RV+UERg2kRtDyIV94=";
++    sha256 = "sha256-CoZN0cLXSujZRSGFX3dsNGuvgupa4t1VrEoW+Zu41yw=";
    };
  
--  cargoSha256 = "sha256-f8yo60Gi2OdJMNxssMhladh82/ZeZ0ZWV7WmTcQ8jYo=";
-+  cargoSha256 = "sha256-6QOD8IhrnjyaOEYVYt2DA3dI6Wcu1tCXnIp+Ruc+EEo=";
+   propagatedBuildInputs = [ requests yt-dlp ];
+@@ -22,6 +22,8 @@ buildPythonApplication rec {
+     "--ignore=test/test_ytdl.py"
+   ];
  
-   nativeBuildInputs = [ pkg-config ];
- 
++  pythonImportsCheck = [ "gallery_dl" ];
++
+   meta = with lib; {
+     description = "Command-line program to download image-galleries and -collections from several image hosting sites";
+     homepage = "https://github.com/mikf/gallery-dl";
