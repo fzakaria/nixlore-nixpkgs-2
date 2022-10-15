@@ -1,117 +1,53 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "anoadragon453" <anoadragon453@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] piler: init at 1.4.9
-Date: Sat, 15 Oct 2022 12:22:59 +0000
-Message-ID: <196130.patch.c714a909de5b@nixpkgs.nixlore.dev>
-In-Reply-To: <196130@nixpkgs.nixlore.dev>
-References: <196130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitwig-studio: 4.3.8 -> 4.4
+Date: Sat, 15 Oct 2022 12:28:04 +0000
+Message-ID: <196131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196130/commits/c714a909de5b125ceb07c22569b975780b26f72a
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196131
+X-GitHub-Login: anoadragon453
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/piler/package.nix | 92 +++++++++++++++++++++++++++++++
- 1 file changed, 92 insertions(+)
- create mode 100644 pkgs/by-name/pi/piler/package.nix
+###### Description of changes
 
-diff --git a/pkgs/by-name/pi/piler/package.nix b/pkgs/by-name/pi/piler/package.nix
-new file mode 100644
-index 000000000000..8f91da8afd04
---- /dev/null
-+++ b/pkgs/by-name/pi/piler/package.nix
-@@ -0,0 +1,92 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  openssl,
-+  tre,
-+  libzip,
-+  libmysqlclient,
-+  which,
-+  php,
-+  nixosTests,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "piler";
-+  version = "1.4.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "jsuto";
-+    repo = "piler";
-+    rev = "refs/tags/piler-${finalAttrs.version}";
-+    hash = "sha256-//ImnOZoa7M1kI5BsoUuXIz34IBYsQus4L9VWWZuCZg=";
-+  };
-+
-+  postPatch = ''
-+    # Patching Makefiles to avoid changing ownership of installed files
-+    substituteInPlace Makefile.in \
-+      --replace-fail "-o \$(RUNNING_USER) -g \$(RUNNING_GROUP) " ""
-+    substituteInPlace src/Makefile.in \
-+      --replace-fail "-o \$(RUNNING_USER) -g \$(RUNNING_GROUP) " ""
-+    substituteInPlace src/Makefile.in \
-+      --replace-fail "-m 6755" ""
-+    substituteInPlace etc/Makefile.in \
-+      --replace-fail "-g \$(RUNNING_GROUP) " ""
-+    substituteInPlace util/Makefile.in \
-+      --replace-fail "-o \$(RUNNING_USER) -g \$(RUNNING_GROUP) " ""
-+
-+    patchShebangs .
-+  '';
-+
-+  nativeBuildInputs = [ which ];
-+
-+  buildInputs = [
-+    libmysqlclient
-+    libzip
-+    openssl
-+    tre
-+    php
-+  ];
-+
-+  makeFlags = [
-+    "DESTDIR=${placeholder "out"}"
-+    "sbindir=/bin"
-+    "bindir=/bin"
-+    "sysconfdir=/etc"
-+    "libdir=/lib"
-+    "libexecdir=/libexec"
-+    "datarootdir=/share"
-+    "localstatedir=/var"
-+  ];
-+
-+  configureFlags = [
-+    "--with-database=mysql"
-+    "--with-piler-user=root"
-+  ];
-+
-+  postFixup = ''
-+    substituteInPlace $out/var/piler/www/config.php \
-+      --replace-fail "/etc/piler" "$out/etc/piler"
-+    mv $out/etc/piler/config-site.dist.php $out/etc/piler/config-site.php
-+
-+    # FIXME
-+    substituteInPlace $out/libexec/piler/postinstall.sh \
-+      --replace "DATAROOTDIR=/share" "DATAROOTDIR=$out/share" \
-+      --replace "SYSCONFDIR=/etc" "SYSCONFDIR=$out/etc" \
-+      --replace "PILER_CONFIG_DIR=\"$\{SYSCONFDIR\}/piler\"" 'PILER_CONFIG_DIR="/var/lib/piler"'
-+
-+    substituteInPlace $out/etc/piler/manticore.conf.dist \
-+      --replace-fail "'/var'" "'/var/lib'" \
-+      --replace-fail "/var/piler" "/var/lib/piler"
-+  '';
-+
-+  passthru.nixosTests.piler = nixosTests.piler;
-+
-+  meta = {
-+    homepage = "https://www.mailpiler.org";
-+    description = "Open source email archiving solution";
-+    platforms = lib.platforms.unix;
-+    license = lib.licenses.gpl3;
-+    maintainers = [ lib.maintainers.onny ];
-+  };
-+})
+Update Bitwig Studio to the latest stable release 4.4. Changelog: https://downloads.bitwig.com/4.4/Release-Notes-4.4.html
+
+Replaces https://github.com/NixOS/nixpkgs/pull/194869 (bitwig-studio: 4.3.8 -> 4.3.9).
+
+###### Things done
+
+Tested basic functionality:
+
+- PipeWire, PulseAudio, JACK outputs working
+- "Spectral Suite" devices (new in 4.4) work
+- Exporting audio as FLAC
+- Windows plug-ins via [yabridge](https://github.com/robbert-vdh/yabridge)
+- MIDI keyboard functionality
+
+Checklist:
+
+- [ ] Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196131
+base-commit: 4d561fcc92ecb4ed9ca70e4c66f418cdd52d930e
