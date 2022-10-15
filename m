@@ -1,39 +1,42 @@
-From: "Charlotte Van Petegem" <charlotte.vanpetegem@ugent.be>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] python3Packages.pywlroots: 0.15.21 -> 0.15.22
-Date: Sat, 15 Oct 2022 09:31:52 +0000
-Message-ID: <196108.patch.a72a02afad09@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] swayr: 0.20.1 -> 0.22.0
+Date: Sat, 15 Oct 2022 09:31:53 +0000
+Message-ID: <196108.patch.1bc7c2dcc93a@nixpkgs.nixlore.dev>
 In-Reply-To: <196108@nixpkgs.nixlore.dev>
 References: <196108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196108/commits/a72a02afad092301b0bcd903ec202f9bea3563a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196108/commits/1bc7c2dcc93a14a286cad17891e9fe174e7294a8
 X-GitHub-Login: MidAutumnMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pywlroots/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/wayland/swayr/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pywlroots/default.nix b/pkgs/development/python-modules/pywlroots/default.nix
-index 6bc9c220ded4..8a3dec179c10 100644
---- a/pkgs/development/python-modules/pywlroots/default.nix
-+++ b/pkgs/development/python-modules/pywlroots/default.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/tools/wayland/swayr/default.nix b/pkgs/tools/wayland/swayr/default.nix
+index 6a391a274451..c42a9cbf9c4f 100644
+--- a/pkgs/tools/wayland/swayr/default.nix
++++ b/pkgs/tools/wayland/swayr/default.nix
+@@ -2,16 +2,16 @@
  
- buildPythonPackage rec {
-   pname = "pywlroots";
--  version = "0.15.21";
-+  version = "0.15.22";
-   format = "setuptools";
+ rustPlatform.buildRustPackage rec {
+   pname = "swayr";
+-  version = "0.20.1";
++  version = "0.22.0";
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-1wHV1+xrGFJWLoMIaG5jc01FfC7mV0+ArhPmWS5yG04=";
-+    sha256 = "sha256-KzpQk7ANinEVvOBeZ+8vPmuuu4LbatjHBKUL44bcAAI=";
+   src = fetchFromSourcehut {
+     owner = "~tsdh";
+     repo = "swayr";
+     rev = "swayr-${version}";
+-    sha256 = "sha256-kHFo5FJMzPRlnYg5iER1ULThhfJ0pY5apJNXPyHrMzE=";
++    sha256 = "sha256-HThKeuFe4slqakQE1QAfu3SMUL/Gq9DodnAKcU/gTEY=";
    };
  
-   nativeBuildInputs = [ pkg-config ];
+-  cargoSha256 = "sha256-Tm+LSL13COfKyH2021oiKme2yO9jurQ/F+U2y9klz18=";
++  cargoSha256 = "sha256-c13u5EWRrTd9HbL6oLMd4xeQyAncrx5OjzW7FwPIBsE=";
+ 
+   patches = [
+     ./icon-paths.patch
