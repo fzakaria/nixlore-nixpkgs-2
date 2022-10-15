@@ -1,35 +1,37 @@
 From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/systemd-boot: correctly find gen_number for specialisation
-Date: Sat, 15 Oct 2022 14:43:20 +0000
-Message-ID: <196147.patch.642323930eff@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/systemd-boot: fix entry match condition in remove_old_entries
+Date: Sat, 15 Oct 2022 14:43:21 +0000
+Message-ID: <196147.patch.437f73dd546e@nixpkgs.nixlore.dev>
 In-Reply-To: <196147@nixpkgs.nixlore.dev>
 References: <196147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196147/commits/642323930effc0c520c66ff31d84e00d481f2813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196147/commits/437f73dd546e1cbaaa9de576608bdfa0281659e3
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before this patch, the gen_number found by regex contains
-"-specialisation-foo" if specialisation is used. As a result, applying
-int() to gen_number raises ValueError, causing entries containing
-a specialisation part not being removed.
+Before this patch, the entry match condition always fails, causing all
+entries being removed. The error is not noticed because later they are
+re-generated.
 ---
- .../system/boot/loader/systemd-boot/systemd-boot-builder.py     | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../system/boot/loader/systemd-boot/systemd-boot-builder.py   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-index 5398ef6b84eb..09e5e88ee022 100644
+index 09e5e88ee022..0ad967526ba5 100644
 --- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
 +++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-@@ -175,7 +175,7 @@ def get_specialisations(profile: Optional[str], generation: int, _: Optional[str
- 
- def remove_old_entries(gens: List[SystemIdentifier]) -> None:
-     rex_profile = re.compile("^@efiSysMountPoint@/loader/entries/nixos-(.*)-generation-.*\.conf$")
--    rex_generation = re.compile("^@efiSysMountPoint@/loader/entries/nixos.*-generation-(.*)\.conf$")
-+    rex_generation = re.compile("^@efiSysMountPoint@/loader/entries/nixos.*-generation-([0-9]+)(-specialisation-.*)?\.conf$")
-     known_paths = []
-     for gen in gens:
-         known_paths.append(copy_from_profile(*gen, "kernel", True))
+@@ -185,9 +185,9 @@ def remove_old_entries(gens: List[SystemIdentifier]) -> None:
+             if rex_profile.match(path):
+                 prof = rex_profile.sub(r"\1", path)
+             else:
+-                prof = "system"
++                prof = None
+             gen_number = int(rex_generation.sub(r"\1", path))
+-            if not (prof, gen_number) in gens:
++            if not (prof, gen_number, None) in gens:
+                 os.unlink(path)
+         except ValueError:
+             pass
