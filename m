@@ -1,17 +1,17 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: fix epub-viewer
-Date: Sat, 15 Oct 2022 09:21:41 +0000
-Message-ID: <195460.c1279703654@nixpkgs.nixlore.dev>
-In-Reply-To: <195460@nixpkgs.nixlore.dev>
-References: <195460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grandorgue: 0.3.1-r2333 -> 3.8.0-1, add darwin support
+Date: Sat, 15 Oct 2022 10:51:49 +0000
+Message-ID: <195134.c1279719473@nixpkgs.nixlore.dev>
+In-Reply-To: <195134@nixpkgs.nixlore.dev>
+References: <195134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195460#issuecomment-1279703654
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195134#issuecomment-1279719473
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is some discussion [at discourse](https://discourse.nixos.org/t/why-is-qt6-qtwebengine-failing-ulimit-n/19539/10) about this issue.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-For a quick fix you can just remove `pyqt6-webengine` from the build inputs (most of the functionality should work without it).
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1279
