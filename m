@@ -1,17 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] packages-config: drop versioned emacsPackages alias
-Date: Sat, 15 Oct 2022 15:51:59 +0000
-Message-ID: <151829.c1279771366@nixpkgs.nixlore.dev>
+Date: Sat, 15 Oct 2022 21:25:11 +0000
+Message-ID: <151829.r1143229053@nixpkgs.nixlore.dev>
 In-Reply-To: <151829@nixpkgs.nixlore.dev>
 References: <151829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151829#issuecomment-1279771366
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151829#pullrequestreview-1143229053
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adisbladis What are your plans on the `emacsPackages` alias? IIRC it was added for the benefit of Hydra and is not guaranteed to stick around?
+Approved.
 
-Maybe we should re-create it in `packages-config.nix` to make sure it will stay around and it also works for older NixOS releases and the benefit of nixos-search.
+Why is `emacsPackages` treated differently from the other `*Packages`? IMO it doesn't hurt to add it to the `inherit (super)` list just in case it's ever made `dontRecurseIntoAttrs`.
+
+Reviewed-by: ncfavier <ncfavier@users.noreply.github.com>
