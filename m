@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: update plugins on 10/14/2022
-Date: Sat, 15 Oct 2022 18:50:56 +0000
-Message-ID: <196036.merged.1665859856@nixpkgs.nixlore.dev>
-In-Reply-To: <196036@nixpkgs.nixlore.dev>
-References: <196036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.wxPython_4_0: fix build on aarch64-darwin
+Date: Sat, 15 Oct 2022 19:01:38 +0000
+Message-ID: <195670.c1279810084@nixpkgs.nixlore.dev>
+In-Reply-To: <195670@nixpkgs.nixlore.dev>
+References: <195670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196036
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195670#issuecomment-1279810084
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fc700cae3a2f727d6e8ce18d4b1e505da00e2ff.
+`nixpkgs-review` reveals no new failures on nixos x86_64
