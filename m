@@ -1,53 +1,38 @@
-From: "anoadragon453" <anoadragon453@users.noreply.github.com>
+From: "Andrew Morgan" <1342360+anoadragon453@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitwig-studio: 4.3.8 -> 4.4
-Date: Sat, 15 Oct 2022 12:28:04 +0000
-Message-ID: <196131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitwig-studio: 4.3.8 -> 4.4
+Date: Sat, 15 Oct 2022 12:28:05 +0000
+Message-ID: <196131.patch.bfd27cde5f08@nixpkgs.nixlore.dev>
+In-Reply-To: <196131@nixpkgs.nixlore.dev>
+References: <196131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196131/commits/bfd27cde5f082b77620f6517760b5a709986e908
 X-GitHub-Login: anoadragon453
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update Bitwig Studio to the latest stable release 4.4. Changelog: https://downloads.bitwig.com/4.4/Release-Notes-4.4.html
-
-Replaces https://github.com/NixOS/nixpkgs/pull/194869 (bitwig-studio: 4.3.8 -> 4.3.9).
-
-###### Things done
-
-Tested basic functionality:
-
-- PipeWire, PulseAudio, JACK outputs working
-- "Spectral Suite" devices (new in 4.4) work
-- Exporting audio as FLAC
-- Windows plug-ins via [yabridge](https://github.com/robbert-vdh/yabridge)
-- MIDI keyboard functionality
-
-Checklist:
-
-- [ ] Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Bitwig 4.4 release notes:
+https://downloads.bitwig.com/4.4/Release-Notes-4.4.html
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196131
-base-commit: 4d561fcc92ecb4ed9ca70e4c66f418cdd52d930e
+ pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix
+index 4752ca174f16..dd67368e7083 100644
+--- a/pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix
++++ b/pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bitwig-studio";
+-  version = "4.3.8";
++  version = "4.4";
+ 
+   src = fetchurl {
+     url = "https://downloads.bitwig.com/stable/${version}/${pname}-${version}.deb";
+-    sha256 = "sha256-mJIzlY1m/r56e7iw5Hm+u2EbpHn5JqOMaRjpbCe8HHw=";
++    sha256 = "sha256-5xZTJc3NMhSnmrhls7EC+F5gPoHNmGih9Zwi5Hdg5V8=";
+   };
+ 
+   nativeBuildInputs = [ dpkg makeWrapper wrapGAppsHook ];
