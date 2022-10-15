@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mmctl: 7.3.0 -> 7.4.0
-Date: Sat, 15 Oct 2022 11:23:38 +0000
-Message-ID: <196125.patch.09d54e0852a0@nixpkgs.nixlore.dev>
-In-Reply-To: <196125@nixpkgs.nixlore.dev>
-References: <196125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bindle: init at 0.8.1
+Date: Sat, 15 Oct 2022 11:24:35 +0000
+Message-ID: <196116.c1279724848@nixpkgs.nixlore.dev>
+In-Reply-To: <196116@nixpkgs.nixlore.dev>
+References: <196116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196125/commits/09d54e0852a09474c254b4461331b9bff5440b3c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196116#issuecomment-1279724848
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mmctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 196116` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/mmctl/default.nix b/pkgs/tools/misc/mmctl/default.nix
-index fa4e0451d737..cecfc9fcc13b 100644
---- a/pkgs/tools/misc/mmctl/default.nix
-+++ b/pkgs/tools/misc/mmctl/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "mmctl";
--  version = "7.3.0";
-+  version = "7.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "mattermost";
-     repo = "mmctl";
-     rev = "v${version}";
--    sha256 = "sha256-4v88+3P9knVYBwbdDT6y9TrHPRwCzXHSclKKiy6dWs8=";
-+    sha256 = "sha256-pMKyvma1ZUgjo2AZOKrne7+7LijJxS9Df4SZalJpnzY=";
-   };
- 
-   vendorSha256 = null;
+  1 package built:
+
+- bindle
