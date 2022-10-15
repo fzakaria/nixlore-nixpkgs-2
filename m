@@ -1,27 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libnftnl: Enable parallel building. Disable -fortify when cross-compiling with Clang
-Date: Sat, 15 Oct 2022 16:17:56 +0000
-Message-ID: <195975.rc996325606@nixpkgs.nixlore.dev>
-In-Reply-To: <195975.patch.e40905caf475@nixpkgs.nixlore.dev>
-References: <195975@nixpkgs.nixlore.dev> <195975.patch.e40905caf475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmer: fix build on darwin
+Date: Sat, 15 Oct 2022 17:34:01 +0000
+Message-ID: <195707.rc996334106@nixpkgs.nixlore.dev>
+In-Reply-To: <195707.rc996319696@nixpkgs.nixlore.dev>
+References: <195707@nixpkgs.nixlore.dev> <195707.rc996319696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195975#discussion_r996325606
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195707#discussion_r996334106
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libnftnl/default.nix b/pkgs/development/libraries/libnftnl/default.nix
-> @@ -12,6 +12,19 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/interpreters/wasmer/default.nix b/pkgs/development/interpreters/wasmer/default.nix
+> @@ -1,12 +1,21 @@
 > [...]
-> +  #
-> +  # # object.c:399:19: error: no member named '__builtin___snprintf_chk' in 'struct obj_ops'
-> +  # #                 ret = obj->ops->snprintf(buf + offset, remain, flags, obj);
-> +  preConfigure = lib.optionalString stdenv.cc.isClang ''
-> +    for f in $(find include src -type f | grep -E '\.(c|h)$'); do
-> +      substituteInPlace "$f" \
-> +        --replace snprintf op_snprintf
-> +    done
+>  , cmake
+>  , llvmPackages
+>  , pkg-config
+>  }:
+>  
+> +let
+> +  clangGCC = runCommand "clang-gcc" {} ''
+> +    #!${stdenv.shell}
 
-You sure this isn't an exported symbol and we're not changing the ABI by doing this?
+Fixed.
