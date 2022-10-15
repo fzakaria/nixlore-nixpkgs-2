@@ -1,22 +1,15 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tor-browser-bundle-bin: 11.5.2 -> 11.5.4
-Date: Sat, 15 Oct 2022 06:19:40 +0000
-Message-ID: <195780.rc996260969@nixpkgs.nixlore.dev>
-In-Reply-To: <195780.rc996090574@nixpkgs.nixlore.dev>
-References: <195780@nixpkgs.nixlore.dev> <195780.rc996090574@nixpkgs.nixlore.dev>
+Subject: Re: `python39Packages.apache-beam` build failure on x86_64-linux as of `ae24d583`
+Date: Sat, 15 Oct 2022 06:40:12 +0000
+Message-ID: <195876.c1279676270@nixpkgs.nixlore.dev>
+In-Reply-To: <195876@nixpkgs.nixlore.dev>
+References: <195876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195780#discussion_r996260969
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195876#issuecomment-1279676270
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-> @@ -97,17 +97,19 @@ let
->          "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
->          "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
->          "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-> +        "https://archive.torproject.org/tor-package-archive/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-
-That's fine by me
+dup of https://github.com/NixOS/nixpkgs/issues/193613
