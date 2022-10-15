@@ -1,63 +1,33 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rustc: add missing xz dependency
-Date: Sat, 15 Oct 2022 23:39:57 +0000
-Message-ID: <196214.patch.465ea16de747@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rustc: add build stdenv.cc dependency
+Date: Sat, 15 Oct 2022 23:39:58 +0000
+Message-ID: <196214.patch.90c3c108c02f@nixpkgs.nixlore.dev>
 In-Reply-To: <196214@nixpkgs.nixlore.dev>
 References: <196214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196214/commits/465ea16de7477d110c654bbad0681a4ec133fe8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196214/commits/90c3c108c02fa0aae54ff2fc4526963611ae40bf
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The "bootstrap" and "installer" crates depend on lzma-sys, which will
-build its own version of xz if it can't find the liblzma.pc through
-pkg-config.  Even though it's used as a library, xz here is a native
-build input, as it is used by the build system rather than the end
-product.
+This is required when cross-compiling, as otherwise the build will
+fail due to the missing cc program.
 ---
- pkgs/development/compilers/rust/rustc.nix | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/rust/rustc.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-index e3c20bebd499..668046ac12bc 100644
+index 668046ac12bc..eb0304aca187 100644
 --- a/pkgs/development/compilers/rust/rustc.nix
 +++ b/pkgs/development/compilers/rust/rustc.nix
-@@ -2,7 +2,7 @@
- , llvmShared, llvmSharedForBuild, llvmSharedForHost, llvmSharedForTarget, llvmPackages
- , fetchurl, file, python3
- , darwin, cmake, rust, rustPlatform
--, pkg-config, openssl
-+, pkg-config, openssl, xz
- , libiconv
- , which, libffi
- , withBundledLLVM ? false
-@@ -41,6 +41,13 @@ in stdenv.mkDerivation rec {
-   # See: https://github.com/NixOS/nixpkgs/pull/56540#issuecomment-471624656
-   stripDebugList = [ "bin" ];
- 
-+  # The Rust pkg-config crate does not support prefixed pkg-config executables[1],
-+  # but it does support checking these idiosyncratic PKG_CONFIG_${TRIPLE}
-+  # environment variables.
-+  # [1]: https://github.com/rust-lang/pkg-config-rs/issues/53
-+  "PKG_CONFIG_${builtins.replaceStrings ["-"] ["_"] (rust.toRustTarget stdenv.buildPlatform)}" =
-+    "${pkgsBuildHost.stdenv.cc.targetPrefix}pkg-config";
-+
-   NIX_LDFLAGS = toString (
-        # when linking stage1 libstd: cc: undefined reference to `__cxa_begin_catch'
-        optional (stdenv.isLinux && !withBundledLLVM) "--push-state --as-needed -lstdc++ --pop-state"
-@@ -148,9 +155,11 @@ in stdenv.mkDerivation rec {
+@@ -155,7 +155,7 @@ in stdenv.mkDerivation rec {
    # use it for the normal build. This disables cmake in Nix.
    dontUseCmakeConfigure = true;
  
-+  depsBuildBuild = [ pkg-config ];
-+
+-  depsBuildBuild = [ pkg-config ];
++  depsBuildBuild = [ pkgsBuildHost.stdenv.cc pkg-config ];
+ 
    nativeBuildInputs = [
      file python3 rustPlatform.rust.rustc cmake
--    which libffi removeReferencesTo pkg-config
-+    which libffi removeReferencesTo pkg-config xz
-   ];
- 
-   buildInputs = [ openssl ]
