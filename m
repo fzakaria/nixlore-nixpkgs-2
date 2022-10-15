@@ -1,26 +1,25 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] nixos: Add `networking.fqdnOrHostName`
-Date: Sat, 15 Oct 2022 08:51:24 +0000
-Message-ID: <194759.c1279698424@nixpkgs.nixlore.dev>
+Date: Sat, 15 Oct 2022 09:49:50 +0000
+Message-ID: <194759.c1279708360@nixpkgs.nixlore.dev>
 In-Reply-To: <194759@nixpkgs.nixlore.dev>
 References: <194759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194759#issuecomment-1279698424
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194759#issuecomment-1279708360
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't understand how we can use it, because `networking.fqdn` must be set
+If I'm not mistaken, this PR is purely refactoring, centralizing existing logic, but it seems the option descriptions need some clarification.
 
-```
-      default = if (cfg.hostName != "" && cfg.domain != null)
-        then "${cfg.hostName}.${cfg.domain}"
-        else throw ''
-          The FQDN is required but cannot be determined. Please make sure that
-          both networking.hostName and networking.domain are set properly.
-        '';
-```
+> I don't understand how we can use it, because `networking.fqdn` must be set
 
-in which case do you have a hostname but not a fqdn without getting the error above?
+The `fqdn`  value is not accessed when it is not available. `fqdn` requires a `hostName` and a `domain`, but `fqdnOrHostName` will return a simple `hostName` when the `domain` (and therefore `fqdn`) are not available.
+
+> in which case do you have a hostname but not a fqdn without getting the error above?
+
+`networking.fqdnOrHostName` is for applications that want some sort of identifier for the machine, but do not care whether it's part of a nicely configured domain.
+
+Applications that expect a "properly" resolvable name should keep using `fqdn` instead of the new option, to make sure `domain` is set.
