@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: networkmanager pulls in gtk3+ by default, can't seem to disable it either
-Date: Sat, 15 Oct 2022 00:17:10 +0000
-Message-ID: <196067.c1279607689@nixpkgs.nixlore.dev>
-In-Reply-To: <196067@nixpkgs.nixlore.dev>
-References: <196067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] difftastic: 0.36.1 -> 0.37.0
+Date: Sat, 15 Oct 2022 00:22:12 +0000
+Message-ID: <196066.merged.1665793332@nixpkgs.nixlore.dev>
+In-Reply-To: <196066@nixpkgs.nixlore.dev>
+References: <196066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196067#issuecomment-1279607689
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196066
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NetworkManager contains some VPN-specific code in the project itself. I talked with the developers about moving it into the plug-ins few years back and they said they would be fine with it but I have not had time to work on it yet (and probably will not in foreseeable future).
+Merged into master as d1bf1b9918e4ec5ee34ae6b69e615016ad676cb4.
