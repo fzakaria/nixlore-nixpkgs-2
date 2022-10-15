@@ -1,54 +1,59 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libxml2: use older version during stdenv bootstrap on darwin
-Date: Sat, 15 Oct 2022 07:51:08 +0000
-Message-ID: <196100.patch.36bb8d969a76@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/3]_libsoup=5F3:_3.2.0_=E2=86=92_3.2.1?=
+Date: Sat, 15 Oct 2022 07:51:09 +0000
+Message-ID: <196100.patch.4831d19666b9@nixpkgs.nixlore.dev>
 In-Reply-To: <196100@nixpkgs.nixlore.dev>
 References: <196100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196100/commits/36bb8d969a76020c156530aed1d3fd1588842036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196100/commits/4831d19666b98ffe2e1b94e5c521cac8967926ff
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc the update PR #195748
----
- pkgs/development/libraries/libxml2/default.nix | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+https://gitlab.gnome.org/GNOME/libsoup/-/compare/3.2.0...3.2.1
 
-diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
-index cf19ec65d083..ae97292b6830 100644
---- a/pkgs/development/libraries/libxml2/default.nix
-+++ b/pkgs/development/libraries/libxml2/default.nix
-@@ -19,9 +19,19 @@
- , gnome
- }:
+Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
+---
+ pkgs/development/libraries/libsoup/3.x.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/libraries/libsoup/3.x.nix b/pkgs/development/libraries/libsoup/3.x.nix
+index af7d640b6de1..ea2f9bcadd03 100644
+--- a/pkgs/development/libraries/libsoup/3.x.nix
++++ b/pkgs/development/libraries/libsoup/3.x.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , lib
+ , fetchurl
+-, fetchpatch
+ , glib
+ , meson
+ , ninja
+@@ -23,23 +22,15 @@
  
-+let
-+  # Newer versions fail with minimal python, probably because
-+  # https://gitlab.gnome.org/GNOME/libxml2/-/commit/b706824b612adb2c8255819c9a55e78b52774a3c
-+  # This case is encountered "temporarily" during stdenv bootstrapping on darwin.
-+  # Beware that the old version has known security issues, so the final set shouldn't use it.
-+  oldVer = python.pname == "python3-minimal";
-+in
-+  assert oldVer -> stdenv.isDarwin; # reduce likelihood of using old libxml2 unintentionally
-+
  stdenv.mkDerivation rec {
-   pname = "libxml2";
--  version = "2.10.2";
-+  version = if oldVer then "2.10.1" else
-+    "2.10.2";
+   pname = "libsoup";
+-  version = "3.2.0";
++  version = "3.2.1";
  
-   outputs = [ "bin" "dev" "out" "doc" ]
-     ++ lib.optional pythonSupport "py"
-@@ -30,7 +40,8 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" "devdoc" ];
  
    src = fetchurl {
      url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0kCr5tqcZcsZAN2b86NQHM+Is8Khy5gxfQPyct2lsmU=";
-+    sha256 = if oldVer then "21a9e13cc7c4717a6c36268d0924f92c3f67a1ece6b7ff9d588958a6db9fb9d8" else
-+      "0kCr5tqcZcsZAN2b86NQHM+Is8Khy5gxfQPyct2lsmU=";
+-    sha256 = "sha256-KDI3BpjKj5+/F0w0W3PYm2BWEQOmJsLfcHJrBwf3m9M=";
++    sha256 = "sha256-ses9LDvkn7vQUacfZTLJYmvOzqaXgxkGkM1+Tf3yjyk=";
    };
  
-   patches = [
+-  # https://gitlab.gnome.org/GNOME/libsoup/-/merge_requests/310
+-  patches = [
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/GNOME/libsoup/-/commit/0fae143dc8b0e668b7a35a9c1364009e7cf06d0f.patch";
+-      sha256 = "sha256-yAKC7WGk0aQxMkT4At6Qfx1QO2InNotITrl/Lim41Jk=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     meson
+     ninja
