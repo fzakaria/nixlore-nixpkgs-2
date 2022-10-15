@@ -1,16 +1,16 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_uhttpmock:_0.5.0_=E2=86=92_0.5.5?=
-Date: Sat, 15 Oct 2022 15:51:37 +0000
-Message-ID: <196151.c1279771268@nixpkgs.nixlore.dev>
-In-Reply-To: <196151@nixpkgs.nixlore.dev>
-References: <196151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Kernel updates for 2022-10-15
+Date: Sat, 15 Oct 2022 15:51:46 +0000
+Message-ID: <196094.c1279771302@nixpkgs.nixlore.dev>
+In-Reply-To: <196094@nixpkgs.nixlore.dev>
+References: <196094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196151#issuecomment-1279771268
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196094#issuecomment-1279771302
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build libgdata
-@ofborg eval
+Not completely regression-free, but I see nothing serious so far.
+https://hydra.nixos.org/eval/1783554?filter=linuxPackages&compare=1783490#tabs-now-fail
