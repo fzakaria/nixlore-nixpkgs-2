@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdcat: switch back to GitHub
-Date: Sat, 15 Oct 2022 00:23:52 +0000
-Message-ID: <196041.merged.1665793432@nixpkgs.nixlore.dev>
-In-Reply-To: <196041@nixpkgs.nixlore.dev>
-References: <196041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] mgba: 0.9.3 -> 0.10.0
+Date: Sat, 15 Oct 2022 00:24:58 +0000
+Message-ID: <195959.merged.1665793498@nixpkgs.nixlore.dev>
+In-Reply-To: <195959@nixpkgs.nixlore.dev>
+References: <195959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196041
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195959
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ee98d9a967b4ddd4af4d561e60910f122c1c88b.
+Merged into release-22.05 as 2a1f35032aada44592ab3e0d45ff566b8fb1e33a.
