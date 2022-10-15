@@ -1,49 +1,41 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Steam games now crash back to desktop
-Date: Sat, 15 Oct 2022 02:09:47 +0000
-Message-ID: <196078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] video-trimmer: 0.7.1 -> 0.8.0
+Date: Sat, 15 Oct 2022 02:12:58 +0000
+Message-ID: <196079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196078
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196079
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-Yesterday I was able to run games using Steam. Today *all* of them quit immediately, probably because of a bug introduced in the Steam client:
+https://gitlab.gnome.org/YaLTeR/video-trimmer/-/releases
 
-```
-$ steam steam://rungameid/1282730
-steam.sh[30389]: Running Steam on nixos 22.05 64-bit
-steam.sh[30389]: STEAM_RUNTIME is enabled automatically
-setup.sh[30470]: Steam runtime environment up-to-date!
-run.sh[30482]: Warning: An unexpected error occurred while executing "/sbin/ldconfig -XNv", the exit status was 127
-steam.sh[30389]: Steam client's requirements are satisfied
-```
+###### Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior: see above.
-
-### Expected behavior
-The games should play.
-
-### Additional context
-I'm not sure whether this is something which we have to fix in nixpkgs, or whether it could be fixed upstream.
-
-### Notify maintainers
-@jagajaga @jonringer
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.72, NixOS, 22.05 (Quokka), 22.05.3620.e06bd4b64bb`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(root): `"nixos-22.05, nixos-unstable"`
- - channels(victor): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/196078
+GitHub: https://github.com/NixOS/nixpkgs/pull/196079
+base-commit: 4329a219a469bea8c2d6f753b17b4996b5797911
