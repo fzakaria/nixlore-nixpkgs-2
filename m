@@ -1,22 +1,27 @@
-From: "soupglasses" <soupglasses@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/steam: Add fonts to /usr/share/fonts in the FHS
-Date: Sat, 15 Oct 2022 21:16:20 +0000
-Message-ID: <195521.rc996355669@nixpkgs.nixlore.dev>
-In-Reply-To: <195521.rc996125417@nixpkgs.nixlore.dev>
-References: <195521@nixpkgs.nixlore.dev> <195521.rc996125417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grass: fix build on aarch64-darwin
+Date: Sat, 15 Oct 2022 22:06:39 +0000
+Message-ID: <195173.rc996359660@nixpkgs.nixlore.dev>
+In-Reply-To: <195173.rc996311094@nixpkgs.nixlore.dev>
+References: <195173@nixpkgs.nixlore.dev> <195173.rc996311094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195521#discussion_r996355669
-X-GitHub-Login: soupglasses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195173#discussion_r996359660
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
-> @@ -6,6 +6,14 @@ let
->    cfg = config.programs.steam;
->  
->    steam = pkgs.steam.override {
-> +    extraPkgs = pkgs: [
+> diff --git a/pkgs/applications/gis/grass/default.nix b/pkgs/applications/gis/grass/default.nix
+> @@ -16,14 +16,13 @@ stdenv.mkDerivation rec {
+> [...]
+> -  libLAS proj-datumgrid zstd wrapGAppsHook ]
+> -    ++ lib.optionals stdenv.isLinux [ cairo pdal wxGTK31 ]
+> -    ++ lib.optional stdenv.isDarwin wxmac
+> -    ++ (with python3Packages; [ python python-dateutil numpy ]
+> -      ++ lib.optional stdenv.isDarwin wxPython_4_0
+> -      ++ lib.optional stdenv.isLinux wxPython_4_1);
+> +  buildInputs = [
+> +    cairo flex bison zlib proj gdal libtiff libpng fftw sqlite
 
-This is still a really hacky way to include a font, and should rather be refactored into something more reproducible inside of the `fhsenv` itself.
+Done.
