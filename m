@@ -1,13 +1,13 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitsign: 0.3.1 -> 0.3.2
-Date: Sat, 15 Oct 2022 07:39:53 +0000
-Message-ID: <195551.rc996268828@nixpkgs.nixlore.dev>
+Date: Sat, 15 Oct 2022 07:40:23 +0000
+Message-ID: <195551.rc996268879@nixpkgs.nixlore.dev>
 In-Reply-To: <195551.rc996112764@nixpkgs.nixlore.dev>
 References: <195551@nixpkgs.nixlore.dev> <195551.rc996112764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195551#discussion_r996268828
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195551#discussion_r996268879
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  postInstall = ''
 > +    wrapProgram $out/bin/gitsign --prefix PATH : ${lib.makeBinPath [ gitMinimal ]}
 
-Sorry, what does this mean exactly?
+So you recommend to not wrap gitsign with Git?
+
+I find it a bit strange since in this situation it is a dependency like any other. They were using `go-git` until now but have been forced to call the git binary in order to mitigate some issues.
