@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.eas-cli: init at 2.3.0
-Date: Sat, 15 Oct 2022 01:29:52 +0000
-Message-ID: <195386.merged.1665797392@nixpkgs.nixlore.dev>
-In-Reply-To: <195386@nixpkgs.nixlore.dev>
-References: <195386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Backport 194718 to release 22.05
+Date: Sat, 15 Oct 2022 01:36:32 +0000
+Message-ID: <195381.merged.1665797792@nixpkgs.nixlore.dev>
+In-Reply-To: <195381@nixpkgs.nixlore.dev>
+References: <195381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195381
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65274b1e6fc045c2b1dd061fb9d85e199b848ded.
+Merged into release-22.05 as 7e9b727595bbd9553f688feb23c07d3f98005e75.
