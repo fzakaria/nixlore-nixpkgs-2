@@ -1,68 +1,41 @@
-From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] apple_sdk_11_0: simplify SDK unpacking
-Date: Sat, 15 Oct 2022 20:46:31 +0000
-Message-ID: <196197.patch.a0537d633fdb@nixpkgs.nixlore.dev>
-In-Reply-To: <196197@nixpkgs.nixlore.dev>
-References: <196197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linuxPackages.evdi: 1.12.0 -> 2022-10-13
+Date: Sat, 15 Oct 2022 20:49:08 +0000
+Message-ID: <196198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196197/commits/a0537d633fdbd90f26808df5ca0a890cb4d6ebdf
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196198
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The SDK was missing SDKSettings files. This is usually not a problem for
-Nix builds, because we generate our own fake SDK structure when
-necessary (in xcbuild), but not having these files blocks using the
-upstream Apple SDK in tooling such as gen-frameworks.py.
----
- pkgs/os-specific/darwin/apple-sdk-11.0/default.nix | 10 ++--------
- pkgs/os-specific/darwin/gen-frameworks.py          |  6 ++++++
- 2 files changed, 8 insertions(+), 8 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
-index 8c9e16a6ca9a..1133cca002a8 100644
---- a/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
-+++ b/pkgs/os-specific/darwin/apple-sdk-11.0/default.nix
-@@ -31,10 +31,7 @@ let
-     };
- 
-     installPhase = ''
--      cd Library/Developer/CommandLineTools/SDKs/MacOSX11.1.sdk
--
--      mkdir $out
--      cp -r System usr $out/
-+      mv Library/Developer/CommandLineTools/SDKs/MacOSX11.1.sdk $out
-     '';
-   };
- 
-@@ -49,10 +46,7 @@ let
-     };
- 
-     installPhase = ''
--      cd Library/Developer/CommandLineTools
--
--      mkdir $out
--      cp -r Library usr $out/
-+      mv Library/Developer/CommandLineTools $out
-     '';
-   };
- 
-diff --git a/pkgs/os-specific/darwin/gen-frameworks.py b/pkgs/os-specific/darwin/gen-frameworks.py
-index f6e981952f42..ec2a6c7c16ec 100755
---- a/pkgs/os-specific/darwin/gen-frameworks.py
-+++ b/pkgs/os-specific/darwin/gen-frameworks.py
-@@ -3,6 +3,12 @@
- 
- """
- Generate a frameworks.nix for a macOS SDK.
-+
-+You may point this tool at an Xcode bundled SDK, but more ideal is using the
-+SDK from Nixpkgs. For example:
-+
-+SDK_PATH="$(nix-build --no-link -A darwin.apple_sdk_11_0.MacOSX-SDK)"
-+./gen-frameworks.py "$SDK_PATH" > ./new-frameworks.nix
- """
- 
- import json
+Fix build for Linux 6.0.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196198
+base-commit: e6d6133ee8ec2c5e26398cbfb46e2c4f7ee42565
