@@ -1,41 +1,81 @@
-From: "jstranik" <jstranik@users.noreply.github.com>
+From: "Jan Stranik" <jan@stranik.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libfrozen: init 1.1.1
-Date: Sat, 15 Oct 2022 17:41:28 +0000
-Message-ID: <196170@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libfrozen: init 1.1.1
+Date: Sat, 15 Oct 2022 17:41:29 +0000
+Message-ID: <196170.patch.310658124db7@nixpkgs.nixlore.dev>
+In-Reply-To: <196170@nixpkgs.nixlore.dev>
+References: <196170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196170/commits/310658124db7cf39e1c48590e691ef88687d30a4
 X-GitHub-Login: jstranik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Packages a C++ library for constant time evaluation containers
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196170
-base-commit: 9c7c300c8517ca17bf13d78c83a41a03ad2b4128
+ maintainers/maintainer-list.nix               |  5 ++++
+ .../libraries/libfrozen/default.nix           | 26 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/libraries/libfrozen/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bae79f73b037..5f17c545da63 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15505,4 +15505,9 @@
+     github = "quasigod-io";
+     githubId = 62124625;
+   };
++  jstranik = {
++    email = "jan@stranik.org";
++    name = "Jan Stranik";
++    githubId = 1367895;
++  };
+ }
+diff --git a/pkgs/development/libraries/libfrozen/default.nix b/pkgs/development/libraries/libfrozen/default.nix
+new file mode 100644
+index 000000000000..ec77fe2502cc
+--- /dev/null
++++ b/pkgs/development/libraries/libfrozen/default.nix
+@@ -0,0 +1,26 @@
++{ lib, stdenv
++, cmake
++, fetchFromGitHub
++}:
++
++stdenv.mkDerivation rec {
++  pname = "libfrozen";
++  version = "1.1.1";
++
++  src = fetchFromGitHub {
++    owner = "serge-sans-paille";
++    repo = "frozen";
++    rev = "refs/tags/${version}";
++    sha256 = "sha256-HebDTRg1+snUwu+KumrgNMt/GOWXdHM9pMgXi51eArk=";
++  };
++
++  nativeBuildInputs = [ cmake  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/serge-sans-paille/frozen";
++    description = "A consteval containers library for C++";
++    license = licenses.asl20;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ jstranik ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0cc34e2a7f4f..c10ee8daf208 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20704,6 +20704,8 @@ with pkgs;
+ 
+   libzip = callPackage ../development/libraries/libzip { };
+ 
++  libfrozen = callPackage ../development/libraries/libfrozen { };
++
+   libzdb = callPackage ../development/libraries/libzdb { };
+ 
+   libwacom = callPackage ../development/libraries/libwacom { };
