@@ -1,39 +1,40 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: =?utf-8?q?Jakub_Koz=C5=82owski?= <kubukoz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coursier: 2.1.0-M5 -> 2.1.0-M7
-Date: Sat, 15 Oct 2022 18:41:19 +0000
-Message-ID: <196175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coursier: 2.1.0-M5 -> 2.1.0-M7
+Date: Sat, 15 Oct 2022 18:41:20 +0000
+Message-ID: <196175.patch.2d2eb1c0fc82@nixpkgs.nixlore.dev>
+In-Reply-To: <196175@nixpkgs.nixlore.dev>
+References: <196175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196175/commits/2d2eb1c0fc829502590f1021bc970ea2332c1e36
 X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196175
-base-commit: e9fdc90db81ea386ff3d41b03dc00a10ab9619f9
+ pkgs/development/tools/coursier/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/coursier/default.nix b/pkgs/development/tools/coursier/default.nix
+index 5f2e919e22fd..2d34a706ee58 100644
+--- a/pkgs/development/tools/coursier/default.nix
++++ b/pkgs/development/tools/coursier/default.nix
+@@ -2,7 +2,7 @@
+ , coreutils, git, gnused, nix, nixfmt }:
+ 
+ let
+-  version = "2.1.0-M5";
++  version = "2.1.0-M7";
+ 
+   zshCompletion = fetchurl {
+     url =
+@@ -19,7 +19,7 @@ in stdenv.mkDerivation rec {
+   src = fetchurl {
+     url =
+       "https://github.com/coursier/coursier/releases/download/v${version}/coursier";
+-    sha256 = "sha256-mp341H7bvf3Lwt66GKk3afoCtXuBnD97dYrZNx/jkYI=";
++    sha256 = "sha256-ZKltN/m4ZyOr98k5z4HfPh6jbRUM6MIew+NWo7UAz9o=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
