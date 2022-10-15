@@ -1,44 +1,42 @@
-From: "Patrick Hilhorst" <git@hilhorst.be>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.vscodium: allow more expressions to satisfy save file dialog
-Date: Sat, 15 Oct 2022 11:48:06 +0000
-Message-ID: <196127.patch.0e736b0a1003@nixpkgs.nixlore.dev>
-In-Reply-To: <196127@nixpkgs.nixlore.dev>
-References: <196127@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] psi-plus: 1.5.1640 -> 1.5.1642
+Date: Sat, 15 Oct 2022 11:50:12 +0000
+Message-ID: <196128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196127/commits/0e736b0a10032c8943bd67d123e04f334449d615
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196128
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously was not clearing due to OCR glitch, should be more robust now. Also commented out the 'quit', which was also failing.
 
-(cherry picked from commit 1bb6ca7fe1566aad6dd84b453aa3ac7cee1b9a87)
+###### Description of changes
+https://github.com/psi-plus/psi-plus-snapshots/releases/tag/1.5.1642
+https://github.com/psi-plus/psi-plus-snapshots/compare/1.5.1640...1.5.1642
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/tests/vscodium.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/tests/vscodium.nix b/nixos/tests/vscodium.nix
-index 688ddfe07e3e..d72d15468521 100644
---- a/nixos/tests/vscodium.nix
-+++ b/nixos/tests/vscodium.nix
-@@ -62,15 +62,15 @@ let
- 
-             # Save the file
-             machine.send_key('ctrl-s')
--            machine.wait_for_text('Save')
-+            machine.wait_for_text('(Save|Desktop|alice|Size)')
-             machine.screenshot('save_window')
-             machine.send_key('ret')
- 
-             # (the default filename is the first line of the file)
-             machine.wait_for_file(f'/home/alice/{test_string}')
- 
--        machine.send_key('ctrl-q')
--        machine.wait_until_fails('pgrep -x codium')
-+        # machine.send_key('ctrl-q')
-+        # machine.wait_until_fails('pgrep -x codium')
-       '';
-     });
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/196128
+base-commit: 1e58b84405c142d20d1b03730b3806b8eed5e9e1
