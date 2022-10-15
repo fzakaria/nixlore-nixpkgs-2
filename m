@@ -1,23 +1,15 @@
-From: "peperunas" <peperunas@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiofile: Don't pass '-lgcc' if using LLVM env
-Date: Sat, 15 Oct 2022 15:35:06 +0000
-Message-ID: <195971.rc996320930@nixpkgs.nixlore.dev>
-In-Reply-To: <195971.rc995978532@nixpkgs.nixlore.dev>
-References: <195971@nixpkgs.nixlore.dev> <195971.rc995978532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [22.05] libopenmpt: 0.6.4 -> 0.6.6
+Date: Sat, 15 Oct 2022 15:39:16 +0000
+Message-ID: <195996.c1279769061@nixpkgs.nixlore.dev>
+In-Reply-To: <195996@nixpkgs.nixlore.dev>
+References: <195996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195971#discussion_r996320930
-X-GitHub-Login: peperunas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195996#issuecomment-1279769061
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/audiofile/default.nix b/pkgs/development/libraries/audiofile/default.nix
-> @@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
->    };
->  
->    # fix build with gcc9
-> -  NIX_CFLAGS_LINK = lib.optional (stdenv.system == "i686-linux") "-lgcc";
-> +  NIX_CFLAGS_LINK = lib.optional (stdenv.system == "i686-linux" && !(stdenv.hostPlatform.useLLVM or false)) "-lgcc";
-
-I am not sure with Clang only; during my tests, I used a pure LLVM toolchain so I wouldn't be sure to check only for `clang`.
+The 0.6.5 bump had its label removed because it wasn't a security fix. We don't just backport everything to stable.
