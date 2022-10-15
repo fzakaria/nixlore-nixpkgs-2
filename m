@@ -1,31 +1,38 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/34] taffybar: accurately report version
-Date: Sat, 15 Oct 2022 17:31:28 +0000
-Message-ID: <196169.patch.253ff9f0af33@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/34] ihaskell: temporarily remove ihaskell-diagrams from the environment
+Date: Sat, 15 Oct 2022 17:31:29 +0000
+Message-ID: <196169.patch.9023b0173f95@nixpkgs.nixlore.dev>
 In-Reply-To: <196169@nixpkgs.nixlore.dev>
 References: <196169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196169/commits/253ff9f0af336329bc5b662b012b5c1e56b13043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196169/commits/9023b0173f952221893514a1c7033bc440a2c352
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ihaskell-display was changed recently to no longer use the
+switchToTmpDir IO action. This change also affected ihaskell-diagrams,
+but only a new version of ihaskell-display has been released.
+ihakell-diagrams' latest hackage version thus depends on a removed IO
+action from ihaskell-display and can't be compiled.
 ---
- pkgs/applications/window-managers/taffybar/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/tools/haskell/ihaskell/wrapper.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/window-managers/taffybar/default.nix b/pkgs/applications/window-managers/taffybar/default.nix
-index 2afb6e505c33..062fc2a3771d 100644
---- a/pkgs/applications/window-managers/taffybar/default.nix
-+++ b/pkgs/applications/window-managers/taffybar/default.nix
-@@ -6,7 +6,7 @@ let
+diff --git a/pkgs/development/tools/haskell/ihaskell/wrapper.nix b/pkgs/development/tools/haskell/ihaskell/wrapper.nix
+index 3a3b153cfbf2..82fca2db5df4 100644
+--- a/pkgs/development/tools/haskell/ihaskell/wrapper.nix
++++ b/pkgs/development/tools/haskell/ihaskell/wrapper.nix
+@@ -3,7 +3,9 @@ let
+   ihaskellEnv = ghcWithPackages (self: [
+     self.ihaskell
+     self.ihaskell-blaze
+-    self.ihaskell-diagrams
++    # Doesn't work with latest ihaskell versions missing an unrelated change
++    # https://github.com/IHaskell/IHaskell/issues/1378
++    # self.ihaskell-diagrams
    ] ++ packages self);
- in stdenv.mkDerivation {
-   pname = "taffybar-with-packages";
--  inherit (taffybarEnv) version;
-+  inherit (taffybar) version;
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+   ihaskellSh = writeScriptBin "ihaskell-notebook" ''
+     #! ${stdenv.shell}
