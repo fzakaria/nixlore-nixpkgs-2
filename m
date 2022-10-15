@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.37 -> 0.9.38
-Date: Sat, 15 Oct 2022 08:19:46 +0000
-Message-ID: <195941.merged.1665821986@nixpkgs.nixlore.dev>
-In-Reply-To: <195941@nixpkgs.nixlore.dev>
-References: <195941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] galaxy-buds-client: init at 4.5.2
+Date: Sat, 15 Oct 2022 08:34:55 +0000
+Message-ID: <195991.c1279695634@nixpkgs.nixlore.dev>
+In-Reply-To: <195991@nixpkgs.nixlore.dev>
+References: <195991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195941
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195991#issuecomment-1279695634
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 238677d8487d1cad8dcccf5c068ef05d050fea0b.
+I don't remember if this is a nitpick or required, but ``pname`` should match the all-packages entry.
+Commit message probably should too.
+In that case, ``repo`` should just be manually "GalaxyBudsClient".
