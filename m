@@ -1,27 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripe-atlas-tools: init at 3.0.2
-Date: Fri, 14 Oct 2022 22:12:29 +0000
-Message-ID: <187997.rc996190640@nixpkgs.nixlore.dev>
-In-Reply-To: <187997.rc996149665@nixpkgs.nixlore.dev>
-References: <187997@nixpkgs.nixlore.dev> <187997.rc996149665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages: Switch to SRI hashes, add `hash` support to bootstrap fetchurl, bump minimal nix version
+Date: Sat, 15 Oct 2022 14:28:17 +0000
+Message-ID: <187884.rc996313724@nixpkgs.nixlore.dev>
+In-Reply-To: <187884.rc953377839@nixpkgs.nixlore.dev>
+References: <187884@nixpkgs.nixlore.dev> <187884.rc953377839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187997#discussion_r996190640
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187884#discussion_r996313724
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/ripe-atlas-tools/default.nix b/pkgs/tools/networking/ripe-atlas-tools/default.nix
-> @@ -0,0 +1,95 @@
+> diff --git a/pkgs/build-support/fetchurl/boot.nix b/pkgs/build-support/fetchurl/boot.nix
+> @@ -4,12 +4,16 @@ let mirrors = import ./mirrors.nix; in
 > [...]
-> +    requests
-> +    tzlocal
-> +    pyyaml
-> +    pyopenssl
-> +  ];
-> +
-> +  preBuild = ''
-> +    echo "RIPE Atlas Tools [NixOS ${lib.trivial.version}] ${version}" > ripe/atlas/tools/user-agent
+> -, sha256
+> +, sha256 ? ""
+> +, hash ? ""
+>  , name ? baseNameOf (toString url)
+>  }:
+>  
+> +# assert only one hash is set
+> +assert hash != "" -> sha256 == "";
 
-#196059
+now it's not possible to set the hash to "" and TOFU
+
+It works in fetchurl/default https://github.com/NixOS/nixpkgs/blob/e04579e7cdce875453574a46123b73dfe6db046f/pkgs/build-support/fetchurl/default.nix#L123-L134
