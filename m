@@ -1,17 +1,15 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] galaxy-buds-client: init at 4.5.2
-Date: Sat, 15 Oct 2022 08:34:55 +0000
-Message-ID: <195991.c1279695634@nixpkgs.nixlore.dev>
-In-Reply-To: <195991@nixpkgs.nixlore.dev>
-References: <195991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.dinghy: 0.13.2 -> 0.13.4
+Date: Sat, 15 Oct 2022 08:41:55 +0000
+Message-ID: <196040.merged.1665823315@nixpkgs.nixlore.dev>
+In-Reply-To: <196040@nixpkgs.nixlore.dev>
+References: <196040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195991#issuecomment-1279695634
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196040
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't remember if this is a nitpick or required, but ``pname`` should match the all-packages entry.
-Commit message probably should too.
-In that case, ``repo`` should just be manually "GalaxyBudsClient".
+Merged into master as 143fda840353ed2462ef60478dc28e880038f05e.
