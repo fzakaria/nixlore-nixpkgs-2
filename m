@@ -1,56 +1,43 @@
-From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] etebase-server: 0.9.1 -> 0.10.0
-Date: Sat, 15 Oct 2022 15:43:04 +0000
-Message-ID: <196156.patch.fa12c2b481cf@nixpkgs.nixlore.dev>
-In-Reply-To: <196156@nixpkgs.nixlore.dev>
-References: <196156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] termonad: remove top-level termonad-with-packages alias
+Date: Sat, 15 Oct 2022 15:50:34 +0000
+Message-ID: <196157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196156/commits/fa12c2b481cf5688057126597a1f53dabcba8de4
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196157
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/etebase/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/etebase/default.nix b/pkgs/servers/etebase/default.nix
-index f92a533542dc..1aab4a4591db 100644
---- a/pkgs/servers/etebase/default.nix
-+++ b/pkgs/servers/etebase/default.nix
-@@ -1,28 +1,28 @@
--{ lib, fetchFromGitHub, buildPythonPackage, aioredis, aiofiles, django_3
--, fastapi, msgpack, pynacl, typing-extensions
-+{ lib, fetchFromGitHub, buildPythonPackage, aiofiles, django_3
-+, fastapi, msgpack, pynacl, redis, typing-extensions
- , withLdap ? true, python-ldap }:
- 
- buildPythonPackage rec {
-   pname = "etebase-server";
--  version = "0.9.1";
-+  version = "0.10.0";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "etesync";
-     repo = "server";
-     rev = "v${version}";
--    sha256 = "sha256-mYXy0N7ohNk3K2XNB6JvULF6lhL5dV8yBvooR6RuV1E=";
-+    sha256 = "sha256-z6aiXSWdLcDfOpqC5epsclXWxJq59MqWDQOnnFqGwz4=";
-   };
- 
-   patches = [ ./secret.patch ];
- 
-   propagatedBuildInputs = [
--    aioredis
-     aiofiles
-     django_3
-     fastapi
-     msgpack
-     pynacl
-+    redis
-     typing-extensions
-   ] ++ lib.optional withLdap python-ldap;
- 
+Removes the `termonad-with-packages` alias that is not used anymore.
+
+Related to https://github.com/cdepillabout/termonad/issues/196.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196157
+base-commit: 9dc664332a4f52da145720fde176578a4d2faf95
