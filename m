@@ -1,42 +1,27 @@
-From: "Azat Bahawi" <azat@bahawi.net>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] werf: 1.2.178 -> 1.2.180
-Date: Sat, 15 Oct 2022 21:28:26 +0000
-Message-ID: <196204.patch.bfc85d53af76@nixpkgs.nixlore.dev>
-In-Reply-To: <196204@nixpkgs.nixlore.dev>
-References: <196204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.17.2 -> 1.17.3
+Date: Sat, 15 Oct 2022 21:39:19 +0000
+Message-ID: <196187.rc996357472@nixpkgs.nixlore.dev>
+In-Reply-To: <196187.patch.9e25cf47a861@nixpkgs.nixlore.dev>
+References: <196187@nixpkgs.nixlore.dev> <196187.patch.9e25cf47a861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196204/commits/bfc85d53af7675c7f9dd32a3954e9eac3a309f46
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196187#discussion_r996357472
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/werf/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
+> @@ -14,12 +14,12 @@
+> [...]
+>  buildGoPackage rec {
+>    pname = "gitea";
+> -  version = "1.17.2";
+> +  version = "1.17.3";
+>  
+>    # not fetching directly from the git repo, because that lacks several vendor files for the web UI
+>    src = fetchurl {
+>      url = "https://github.com/go-gitea/gitea/releases/download/v${version}/gitea-src-${version}.tar.gz";
 
-diff --git a/pkgs/applications/networking/cluster/werf/default.nix b/pkgs/applications/networking/cluster/werf/default.nix
-index 325fb0309723..4afadc218e71 100644
---- a/pkgs/applications/networking/cluster/werf/default.nix
-+++ b/pkgs/applications/networking/cluster/werf/default.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "werf";
--  version = "1.2.178";
-+  version = "1.2.180";
- 
-   src = fetchFromGitHub {
-     owner = "werf";
-     repo = "werf";
-     rev = "v${version}";
--    hash = "sha256-gmUamDV7gH30grFkG6rqDEf73wxe+FqhPi1GkNOeKuk=";
-+    hash = "sha256-6I1Elq5tA7Vh+FaPYNVfEynTbw35WM/UuruqArGhsz4=";
-   };
- 
--  vendorHash = "sha256-4QVLxvprm27Bv/ZFgxTtqZcSAWak1e+G8s+heW1JZnA=";
-+  vendorHash = "sha256-rdrIJ1knarb7tEXl4BxYckHdX5oS2yvfcuRAI16ThU4=";
- 
-   proxyVendor = true;
- 
+Can you update this to use dl.gitea.io? The pattern is: `https://dl.gitea.io/gitea/${version}/gitea-src-${version}.tar.gz` so that when the move away from github happens, then everything will remain stable.
