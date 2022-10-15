@@ -1,27 +1,19 @@
-From: "wentam" <wentam@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proycon-wayout: init at 0.1.3
-Date: Sat, 15 Oct 2022 07:19:06 +0000
-Message-ID: <192871.c1279682941@nixpkgs.nixlore.dev>
-In-Reply-To: <192871@nixpkgs.nixlore.dev>
-References: <192871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utillinux: drop alias, don't throw
+Date: Sat, 15 Oct 2022 10:04:29 +0000
+Message-ID: <192870.c1279710918@nixpkgs.nixlore.dev>
+In-Reply-To: <192870@nixpkgs.nixlore.dev>
+References: <192870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192871#issuecomment-1279682941
-X-GitHub-Login: wentam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192870#issuecomment-1279710918
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* version bump from 0.1.2 to 0.1.3 as it's been updated while this PR awaits review
-* Rebased
+I propose to fix the problem by reverting the removals and throws: #196001
 
-In case it's useful, here's a script that can be used to test this on any wayland session:
-```
-(
-while : ; do
-  echo "foo"
-  echo ""
-  sleep 10
-done
-) | proycon-wayout -p --layer top
-```
+> This is not okay!
+
+If we don't provide a window during which things *don't break*, we're inevitably causing a lot of pain, especially when 3rd party projects are involved. I explain it in a bit more detail in the PR.
