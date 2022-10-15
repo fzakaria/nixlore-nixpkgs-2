@@ -1,35 +1,32 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Paul S" <pshirshov@eml.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] chromiumDev: 108.0.5343.2 -> 108.0.5355.0
-Date: Sat, 15 Oct 2022 09:32:51 +0000
-Message-ID: <196108.patch.53f7c7150e6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] mozlz4a: enable build on Darwin
+Date: Sat, 15 Oct 2022 09:32:52 +0000
+Message-ID: <196108.patch.28b5b053a799@nixpkgs.nixlore.dev>
 In-Reply-To: <196108@nixpkgs.nixlore.dev>
 References: <196108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196108/commits/53f7c7150e6fe4be98507459d5963764931ee001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196108/commits/28b5b053a799f8a897608587fa20b026d9e5431a
 X-GitHub-Login: MidAutumnMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See https://github.com/NixOS/nixpkgs/issues/196018
 ---
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/compression/mozlz4a/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 2571e3eefd37..6ae75546b382 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -32,9 +32,9 @@
-     }
-   },
-   "dev": {
--    "version": "108.0.5343.2",
--    "sha256": "1xg982z01zrv2lfr5qygn4391906m1z3ksi7k1l0i86g777f0ahg",
--    "sha256bin64": "0pgk3hsw1dxd6z63gpgx5ivjq49lyk608rkidp8i0acmwrvf0fqm",
-+    "version": "108.0.5355.0",
-+    "sha256": "185mj5sm6q2ahf0im52vkys9pcf0zxx849yrnghix3k487z959na",
-+    "sha256bin64": "11gns3f7k1qj3asy5skrc8z3pb6var8lbqqra47c9gs1jby60d6l",
-     "deps": {
-       "gn": {
-         "version": "2022-10-05",
+diff --git a/pkgs/tools/compression/mozlz4a/default.nix b/pkgs/tools/compression/mozlz4a/default.nix
+index 44c75436908f..25d2dbee8d1b 100644
+--- a/pkgs/tools/compression/mozlz4a/default.nix
++++ b/pkgs/tools/compression/mozlz4a/default.nix
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+     description = "A script to handle Mozilla's mozlz4 files";
+     license = lib.licenses.bsd2;
+     maintainers = [lib.maintainers.raskin];
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     homepage = "https://gist.githubusercontent.com/Tblue/62ff47bef7f894e92ed5";
+   };
+ }
