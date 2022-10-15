@@ -1,15 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Danie10" <Danie10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plausible, nixos/plausible: Default to listen on localhost.
-Date: Thu, 01 Sep 2022 22:31:25 +0000
-Message-ID: <130297.c1234853143@nixpkgs.nixlore.dev>
-In-Reply-To: <130297@nixpkgs.nixlore.dev>
-References: <130297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aether: init at 2.0.0-dev.15
+Date: Sat, 15 Oct 2022 20:10:10 +0000
+Message-ID: <130105.c1279824532@nixpkgs.nixlore.dev>
+In-Reply-To: <130105@nixpkgs.nixlore.dev>
+References: <130105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130297#issuecomment-1234853143
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/130105#issuecomment-1279824532
+X-GitHub-Login: Danie10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is the status of this PR, @nh2 — I think it would be an amazing addition, can I help? :)
+@nehbit is there a link to the dev16 release?
