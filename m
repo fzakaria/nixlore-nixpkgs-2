@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vintagestory: 1.16.5 -> 1.17.4
-Date: Sat, 15 Oct 2022 19:36:03 +0000
-Message-ID: <193839.merged.1665862563@nixpkgs.nixlore.dev>
-In-Reply-To: <193839@nixpkgs.nixlore.dev>
-References: <193839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] emacs: adapt substituteInPlace invocation to sync with upstream
+Date: Sat, 15 Oct 2022 22:46:47 +0000
+Message-ID: <193621.c1279845841@nixpkgs.nixlore.dev>
+In-Reply-To: <193621@nixpkgs.nixlore.dev>
+References: <193621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193839
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193621#issuecomment-1279845841
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c9e74c44bfbabc44f0a294ca3f07fcfcfd4306a.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1281
