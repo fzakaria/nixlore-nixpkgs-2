@@ -1,17 +1,28 @@
 From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coldsnap: init at 0.4.2
-Date: Sat, 15 Oct 2022 11:07:27 +0000
-Message-ID: <196035.r1143174376@nixpkgs.nixlore.dev>
-In-Reply-To: <196035@nixpkgs.nixlore.dev>
-References: <196035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nqc: init at 3.1.r6
+Date: Sat, 15 Oct 2022 11:09:02 +0000
+Message-ID: <196026.rc996291046@nixpkgs.nixlore.dev>
+In-Reply-To: <196026.patch.adc5c77dc999@nixpkgs.nixlore.dev>
+References: <196026@nixpkgs.nixlore.dev> <196026.patch.adc5c77dc999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196035#pullrequestreview-1143174376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196026#discussion_r996291046
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/compilers/nqc/default.nix b/pkgs/development/compilers/nqc/default.nix
+> @@ -0,0 +1,33 @@
+> +{ lib, stdenv, fetchurl }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "nqc";
+> +  version = "3.1.r6";
+> +
+> +  src = fetchurl {
+> +    url    = "https://bricxcc.sourceforge.net/nqc/release/nqc-${version}.tgz";
 
-Your commit message is incorrect, it should be `coldsnap: init at 0.4.2`. Please also change the PR name.
+```suggestion
+    url = "https://bricxcc.sourceforge.net/nqc/release/nqc-${version}.tgz";
+```
