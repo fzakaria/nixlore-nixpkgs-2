@@ -1,41 +1,92 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] video-trimmer: 0.7.1 -> 0.8.0
-Date: Sat, 15 Oct 2022 02:12:58 +0000
-Message-ID: <196079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] video-trimmer: 0.7.1 -> 0.8.0
+Date: Sat, 15 Oct 2022 02:12:59 +0000
+Message-ID: <196079.patch.069a06dd5ecb@nixpkgs.nixlore.dev>
+In-Reply-To: <196079@nixpkgs.nixlore.dev>
+References: <196079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196079/commits/069a06dd5ecb17c7bdb0a765d37511e38e59932f
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://gitlab.gnome.org/YaLTeR/video-trimmer/-/releases
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196079
-base-commit: 4329a219a469bea8c2d6f753b17b4996b5797911
+ .../video/video-trimmer/default.nix           | 27 +++++++++----------
+ 1 file changed, 12 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/applications/video/video-trimmer/default.nix b/pkgs/applications/video/video-trimmer/default.nix
+index 230654d99579..dc96263e9813 100644
+--- a/pkgs/applications/video/video-trimmer/default.nix
++++ b/pkgs/applications/video/video-trimmer/default.nix
+@@ -1,7 +1,6 @@
+ { stdenv
+ , lib
+ , fetchFromGitLab
+-, fetchpatch
+ , rustPlatform
+ , pkg-config
+ , meson
+@@ -9,42 +8,34 @@
+ , desktop-file-utils
+ , blueprint-compiler
+ , ninja
+-, gobject-introspection
+ , gtk4
+ , libadwaita
+ , gst_all_1
++, ffmpeg-full
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "video-trimmer";
+-  version = "0.7.1";
++  version = "0.8.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "YaLTeR";
+-    repo = "video-trimmer";
++    repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-D7wjJkdqqjjwwYEUZnNr7hFQK59wfTnaCLXCy+SK8Jo=";
++    hash = "sha256-0zhQoxzU1GikYP5OwqMl34RsnefJtdZox5EuTqOFnas=";
+   };
++
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-cB5dVrEbISvHrOb87uVZSkT694VKtPtyk+c1tYNCTp0=";
++    hash = "sha256-kH9AfEskh7TTXF+PZwOZNWVJmnEeMJrSEEuDGyP5A5o=";
+   };
+ 
+-  patches = [
+-    # https://gitlab.gnome.org/YaLTeR/video-trimmer/-/merge_requests/12
+-    (fetchpatch {
+-      url = "https://gitlab.gnome.org/YaLTeR/video-trimmer/-/commit/2faf4bb13d44463ea940c39ece9187f76627dbe9.diff";
+-      sha256 = "sha256-BPjwfFCDIqnS1rAlIinQ982VKdAYLyzDAPLCmPDvdp4=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     pkg-config
+     meson
+     wrapGAppsHook4
+-    gobject-introspection
+     desktop-file-utils
+     blueprint-compiler
+     ninja
+@@ -68,6 +59,12 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = true;
+ 
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --prefix PATH : "${lib.makeBinPath [ ffmpeg-full ]}"
++    )
++  '';
++
+   meta = with lib; {
+     homepage = "https://gitlab.gnome.org/YaLTeR/video-trimmer";
+     description = "Trim videos quickly";
