@@ -1,22 +1,17 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tor-browser-bundle-bin: 11.5.2 -> 11.5.4
-Date: Sat, 15 Oct 2022 22:01:00 +0000
-Message-ID: <195780.rc996359193@nixpkgs.nixlore.dev>
-In-Reply-To: <195780.rc996090574@nixpkgs.nixlore.dev>
-References: <195780@nixpkgs.nixlore.dev> <195780.rc996090574@nixpkgs.nixlore.dev>
+Subject: Re: Examples in NixOS options manual do not escape attribute names
+Date: Sat, 15 Oct 2022 22:07:37 +0000
+Message-ID: <195562.c1279840793@nixpkgs.nixlore.dev>
+In-Reply-To: <195562@nixpkgs.nixlore.dev>
+References: <195562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195780#discussion_r996359193
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195562#issuecomment-1279840793
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-> @@ -97,17 +97,19 @@ let
->          "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
->          "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
->          "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-> +        "https://archive.torproject.org/tor-package-archive/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
+I am not really in favour of introducing a new ad-hoc format ("JSON with possibly Nix-escaped keys") for something publicly exported like `options.json`. For a similar reason, I am not in favour of pushing `literalExpression` down into regular values (creating another ad-hoc format). I think "regular value or top-level `_type`" is ad-hoc enough. I am also not sure that flexibility in renderers is a goal worth pursuing; maybe some uniformity would be nice, along with avoiding duplicated work. Minimising Nix processing is a valid concern though.
 
-I prefer to keep dist.torproject.org first, because it is the official download server. I could imagine that archive.torproject.org may be a bit less powerful than the former, although I have no proof for that. For example, neither the [readme](https://archive.torproject.org/README.txt) nor the (old) [blog post](https://blog.torproject.org/archivetorprojectorg-now-live/) mention bandwidth limitations. So maybe the purpose of dist.torproject.org vs. archive.torproject.org is just to make mirroring Tor Project's files easier and less expensive for those who want to provide a mirror.
+cc @roberth
