@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jekyll: 4.2.0 -> 4.2.2
-Date: Sat, 15 Oct 2022 20:30:23 +0000
-Message-ID: <196183.merged.1665865823@nixpkgs.nixlore.dev>
-In-Reply-To: <196183@nixpkgs.nixlore.dev>
-References: <196183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cardinal: 22.09 -> 22.10
+Date: Sat, 15 Oct 2022 20:31:39 +0000
+Message-ID: <196182.merged.1665865899@nixpkgs.nixlore.dev>
+In-Reply-To: <196182@nixpkgs.nixlore.dev>
+References: <196182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196182
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31a857a386d980870a06e770966a6db52df26432.
+Merged into master as e6d6133ee8ec2c5e26398cbfb46e2c4f7ee42565.
