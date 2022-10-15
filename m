@@ -1,46 +1,42 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] gallery-dl: 1.23.2 -> 1.23.3
-Date: Sat, 15 Oct 2022 09:33:05 +0000
-Message-ID: <196108.patch.a00b6e2fa6e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] millet: 0.4.1 -> 0.4.2
+Date: Sat, 15 Oct 2022 09:33:06 +0000
+Message-ID: <196108.patch.77a4c843f722@nixpkgs.nixlore.dev>
 In-Reply-To: <196108@nixpkgs.nixlore.dev>
 References: <196108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196108/commits/a00b6e2fa6e716660bfeddf3282b64f597dcfa6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196108/commits/77a4c843f72214e74263a5c7ecb8f86eaf0ef59a
 X-GitHub-Login: MidAutumnMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mikf/gallery-dl/releases/tag/v1.23.3
 ---
- pkgs/applications/misc/gallery-dl/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/tools/millet/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/gallery-dl/default.nix b/pkgs/applications/misc/gallery-dl/default.nix
-index dcb5d6c9f326..ead8475e4346 100644
---- a/pkgs/applications/misc/gallery-dl/default.nix
-+++ b/pkgs/applications/misc/gallery-dl/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/tools/millet/default.nix b/pkgs/development/tools/millet/default.nix
+index 883e88866b78..aab15d2a9681 100644
+--- a/pkgs/development/tools/millet/default.nix
++++ b/pkgs/development/tools/millet/default.nix
+@@ -2,16 +2,16 @@
  
- buildPythonApplication rec {
-   pname = "gallery_dl";
--  version = "1.23.2";
-+  version = "1.23.3";
+ rustPlatform.buildRustPackage rec {
+   pname = "millet";
+-  version = "0.4.1";
++  version = "0.4.2";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-/jkzwFBBwkfymxmD6bXj0ZAlN4RV+UERg2kRtDyIV94=";
-+    sha256 = "sha256-CoZN0cLXSujZRSGFX3dsNGuvgupa4t1VrEoW+Zu41yw=";
+   src = fetchFromGitHub {
+     owner = "azdavis";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-7CIi1a3SyuJzvBrjTE5wS7xKXEVdmUu2RUVeL3P//z8=";
++    sha256 = "sha256-WWZi943PyWnm5TrFIWk/Lg/uQPWdfMuTQTxgNM9lF5w=";
    };
  
-   propagatedBuildInputs = [ requests yt-dlp ];
-@@ -22,6 +22,8 @@ buildPythonApplication rec {
-     "--ignore=test/test_ytdl.py"
-   ];
+-  cargoSha256 = "sha256-Dg/dq2/q+snqbkX1fR/mgKozfKZlZOuT5vXFTuu0AiY=";
++  cargoSha256 = "sha256-bHGDbHaMdQG+T1kA/clxDmnJblRYn2X7uVVF+MpvEGE=";
  
-+  pythonImportsCheck = [ "gallery_dl" ];
-+
-   meta = with lib; {
-     description = "Command-line program to download image-galleries and -collections from several image hosting sites";
-     homepage = "https://github.com/mikf/gallery-dl";
+   postPatch = ''
+     rm .cargo/config.toml
