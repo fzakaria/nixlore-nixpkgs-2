@@ -1,19 +1,15 @@
-From: "Baitinq" <Baitinq@users.noreply.github.com>
+From: "reversebeginner" <reversebeginner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SSH host key changing on every boot
-Date: Fri, 14 Oct 2022 14:22:03 +0000
-Message-ID: <195073.c1279079180@nixpkgs.nixlore.dev>
-In-Reply-To: <195073@nixpkgs.nixlore.dev>
-References: <195073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pritunl-client: init at 1.3.3300.95
+Date: Sat, 15 Oct 2022 03:46:47 +0000
+Message-ID: <195067.c1279648822@nixpkgs.nixlore.dev>
+In-Reply-To: <195067@nixpkgs.nixlore.dev>
+References: <195067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195073#issuecomment-1279079180
-X-GitHub-Login: Baitinq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195067#issuecomment-1279648822
+X-GitHub-Login: reversebeginner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```nix
-> save-root
-> ```
-
-Thank you! Ill definitely implement that to my config.
+Hi, @AndersonTorres , may I ask a question? How long does it takes to get merge?
