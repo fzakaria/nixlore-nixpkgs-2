@@ -1,19 +1,21 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "miangraham" <miangraham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-panel: 0.7.8 -> 0.7.11
-Date: Sat, 15 Oct 2022 19:24:28 +0000
-Message-ID: <194776.r1143220721@nixpkgs.nixlore.dev>
-In-Reply-To: <194776@nixpkgs.nixlore.dev>
-References: <194776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio: 28.0.3 (additional to 27.x)
+Date: Sat, 15 Oct 2022 23:13:52 +0000
+Message-ID: <194578.c1279849087@nixpkgs.nixlore.dev>
+In-Reply-To: <194578@nixpkgs.nixlore.dev>
+References: <194578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194776#pullrequestreview-1143220721
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194578#issuecomment-1279849087
+X-GitHub-Login: miangraham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+obs-ndi non-compat tracking issue: https://github.com/Palakis/obs-ndi/issues/745
 
-Confirmed working!
+Upstream is broken against v28 until they finalize a fix.
 
-Reviewed-by: berbiche <berbiche@users.noreply.github.com>
+Bleeding edge packagers like Alpine-edge, Arch, and RPMFusion seem to have rolled forward without it. It's also got users in practice--see activity on the issue above for an idea.
+
+Assuming we don't plan to wait for it, flag as broken until they have a new release and consider user impact as a factor in merge timing relative to 22.11.
