@@ -1,58 +1,38 @@
-From: "Jakob Leifhelm" <jakob.leifhelm@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] haskellPackages.sv2v: Do Jailbreak
-Date: Sat, 15 Oct 2022 09:32:44 +0000
-Message-ID: <196108.patch.8d0a5da0072b@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] trackma: 0.8.4 -> 0.8.5
+Date: Sat, 15 Oct 2022 09:32:45 +0000
+Message-ID: <196108.patch.7f53f76f0dd6@nixpkgs.nixlore.dev>
 In-Reply-To: <196108@nixpkgs.nixlore.dev>
 References: <196108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196108/commits/8d0a5da0072b048c09b240a037b71f7dc249b9f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196108/commits/7f53f76f0dd661b43d95fe2b728a8aba1aa540d3
 X-GitHub-Login: MidAutumnMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix   | 3 +++
- .../haskell-modules/configuration-hackage2nix/broken.yaml      | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix          | 2 --
- 3 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/trackma/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-index 9cc6a3ecd243..8951319e1bbb 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-@@ -147,4 +147,7 @@ self: super: {
+diff --git a/pkgs/tools/misc/trackma/default.nix b/pkgs/tools/misc/trackma/default.nix
+index ae63230c5e56..e3d6322b85eb 100644
+--- a/pkgs/tools/misc/trackma/default.nix
++++ b/pkgs/tools/misc/trackma/default.nix
+@@ -24,13 +24,13 @@ let
+ in
+ python3.pkgs.buildPythonApplication rec {
+   pname = "trackma";
+-  version = "0.8.4";
++  version = "0.8.5";
  
-   # 2022-05-31: weeder 2.3.0 requires GHC 9.2
-   weeder = doDistribute self.weeder_2_3_1;
-+
-+  # Restrictive upper bound on base and containers
-+  sv2v = doJailbreak super.sv2v;
- }
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 5c1c94fd2aea..b06c187fe9c1 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -4940,7 +4940,6 @@ broken-packages:
-   - supervisors
-   - supplemented
-   - surjective
--  - sv2v
-   - sv-core
-   - SVD2HS
-   - svfactor
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index a7bf833bad20..72c800060085 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -274696,9 +274696,7 @@ self: {
-        executableToolDepends = [ alex happy ];
-        description = "SystemVerilog to Verilog conversion";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
-        mainProgram = "sv2v";
--       broken = true;
-      }) {};
+   src = fetchFromGitHub {
+     owner = "z411";
+     repo = "trackma";
+     rev = "v${version}";
+-    sha256 = "sha256-drc39ID4WYBQ/L2py57CB5OkQNfRKNigPQW0Lp8GIMc=";
++    sha256 = "sha256-BjZw/AYFlTYtgJTDFOALHx1d71ZQsYZ2TXnEUeQVvpw=";
+     fetchSubmodules = true; # for anime-relations submodule
+   };
  
-   "svfactor" = callPackage
