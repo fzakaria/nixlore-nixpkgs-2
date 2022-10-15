@@ -1,83 +1,72 @@
-From: "David Knaack" <davidkna@users.noreply.github.com>
+From: =?utf-8?q?Christian_H=C3=B6ppner?= <chris@mkaito.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] nixos/virtualisation.oci-containers: follow podman-generated systemd units more closely
-Date: Sat, 15 Oct 2022 09:31:50 +0000
-Message-ID: <196108.patch.9f7e40205ee8@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] maintainers: remove mkaito from serokell team
+Date: Sat, 15 Oct 2022 09:31:51 +0000
+Message-ID: <196108.patch.1357f9032706@nixpkgs.nixlore.dev>
 In-Reply-To: <196108@nixpkgs.nixlore.dev>
 References: <196108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196108/commits/9f7e40205ee83731c450c034953a067ee724e487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196108/commits/1357f9032706df952345e7f896b6f981ac32c402
 X-GitHub-Login: MidAutumnMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/virtualisation/oci-containers.nix | 25 ++++++++++++++++---
- 1 file changed, 21 insertions(+), 4 deletions(-)
+ maintainers/team-list.nix               | 1 -
+ nixos/tests/oci-containers.nix          | 2 +-
+ pkgs/tools/admin/acme-sh/default.nix    | 2 +-
+ pkgs/tools/security/vault/vault-bin.nix | 2 +-
+ 4 files changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/oci-containers.nix b/nixos/modules/virtualisation/oci-containers.nix
-index fa5fe9973044..30722e8d2fc3 100644
---- a/nixos/modules/virtualisation/oci-containers.nix
-+++ b/nixos/modules/virtualisation/oci-containers.nix
-@@ -250,6 +250,7 @@ let
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index fbd7972cb2bb..a01490fc295b 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -657,7 +657,6 @@ with lib.maintainers; {
+     # Verify additions by approval of an already existing member of the team.
+     members = [
+       balsoft
+-      mkaito
+     ];
+     scope = "Group registration for Serokell employees who collectively maintain packages.";
+     shortName = "Serokell employees";
+diff --git a/nixos/tests/oci-containers.nix b/nixos/tests/oci-containers.nix
+index 68077e3540a5..1bcfb276dbee 100644
+--- a/nixos/tests/oci-containers.nix
++++ b/nixos/tests/oci-containers.nix
+@@ -12,7 +12,7 @@ let
+     name = "oci-containers-${backend}";
  
-   mkService = name: container: let
-     dependsOn = map (x: "${cfg.backend}-${x}.service") container.dependsOn;
-+    escapedName = escapeShellArg name;
-   in {
-     wantedBy = [] ++ optional (container.autoStart) "multi-user.target";
-     after = lib.optionals (cfg.backend == "docker") [ "docker.service" "docker.socket" ] ++ dependsOn;
-@@ -273,16 +274,25 @@ let
-       ${optionalString (container.imageFile != null) ''
-         ${cfg.backend} load -i ${container.imageFile}
-         ''}
-+      ${optionalString (cfg.backend == "podman") ''
-+        rm -f /run/podman-${escapedName}.ctr-id
-+        ''}
-       '';
+     meta = {
+-      maintainers = with lib.maintainers; [ adisbladis benley ] ++ lib.teams.serokell.members;
++      maintainers = with lib.maintainers; [ adisbladis benley mkaito ] ++ lib.teams.serokell.members;
+     };
  
-     script = concatStringsSep " \\\n  " ([
-       "exec ${cfg.backend} run"
-       "--rm"
--      "--name=${escapeShellArg name}"
-+      "--name=${escapedName}"
-       "--log-driver=${container.log-driver}"
-     ] ++ optional (container.entrypoint != null)
-       "--entrypoint=${escapeShellArg container.entrypoint}"
--      ++ (mapAttrsToList (k: v: "-e ${escapeShellArg k}=${escapeShellArg v}") container.environment)
-+      ++ lib.optionals (cfg.backend == "podman") [
-+        "--cidfile=/run/podman-${escapedName}.ctr-id"
-+        "--cgroups=no-conmon"
-+        "--sdnotify=conmon"
-+        "-d"
-+        "--replace"
-+      ] ++ (mapAttrsToList (k: v: "-e ${escapeShellArg k}=${escapeShellArg v}") container.environment)
-       ++ map (f: "--env-file ${escapeShellArg f}") container.environmentFiles
-       ++ map (p: "-p ${escapeShellArg p}") container.ports
-       ++ optional (container.user != null) "-u ${escapeShellArg container.user}"
-@@ -293,8 +303,12 @@ let
-       ++ map escapeShellArg container.cmd
-     );
- 
--    preStop = "[ $SERVICE_RESULT = success ] || ${cfg.backend} stop ${name}";
--    postStop = "${cfg.backend} rm -f ${name} || true";
-+    preStop = if cfg.backend == "podman"
-+      then "[ $SERVICE_RESULT = success ] || podman stop --ignore --cidfile=/run/podman-${escapedName}.ctr-id"
-+      else "[ $SERVICE_RESULT = success ] || ${cfg.backend} stop ${name}";
-+    postStop =  if cfg.backend == "podman"
-+      then "podman rm -f --ignore --cidfile=/run/podman-${escapedName}.ctr-id"
-+      else "${cfg.backend} rm -f ${name} || true";
- 
-     serviceConfig = {
-       ### There is no generalized way of supporting `reload` for docker
-@@ -313,6 +327,9 @@ let
-       # ExecReload = ...;
-       ###
- 
-+      Environment=if cfg.backend == "podman" then "PODMAN_SYSTEMD_UNIT=podman-${name}.service" else {};
-+      Type=if cfg.backend == "podman" then "notify" else {};
-+      NotifyAccess=if cfg.backend == "podman" then "all" else {};
-       TimeoutStartSec = 0;
-       TimeoutStopSec = 120;
-       Restart = "always";
+     nodes = {
+diff --git a/pkgs/tools/admin/acme-sh/default.nix b/pkgs/tools/admin/acme-sh/default.nix
+index 4a2864f04d92..544bd9f04123 100644
+--- a/pkgs/tools/admin/acme-sh/default.nix
++++ b/pkgs/tools/admin/acme-sh/default.nix
+@@ -71,7 +71,7 @@ stdenv.mkDerivation rec {
+       - Cron job notifications for renewal or error etc.
+     '';
+     license = licenses.gpl3Only;
+-    maintainers = teams.serokell.members;
++    maintainers = with lib.maintainers; [ mkaito ] ++ teams.serokell.members;
+     inherit (coreutils.meta) platforms;
+   };
+ }
+diff --git a/pkgs/tools/security/vault/vault-bin.nix b/pkgs/tools/security/vault/vault-bin.nix
+index 3e8dc21111fd..2a42101d4088 100644
+--- a/pkgs/tools/security/vault/vault-bin.nix
++++ b/pkgs/tools/security/vault/vault-bin.nix
+@@ -56,7 +56,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.vaultproject.io";
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.mpl20;
+-    maintainers = with maintainers; teams.serokell.members ++ [ offline psyanticy Chili-Man techknowlogick ];
++    maintainers = with maintainers; teams.serokell.members ++ [ offline psyanticy Chili-Man techknowlogick mkaito ];
+     mainProgram = "vault";
+     platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" "aarch64-darwin" "aarch64-linux" ];
+   };
