@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.dinghy: 0.13.2 -> 0.13.4
-Date: Sat, 15 Oct 2022 08:41:55 +0000
-Message-ID: <196040.merged.1665823315@nixpkgs.nixlore.dev>
-In-Reply-To: <196040@nixpkgs.nixlore.dev>
-References: <196040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperless-ngx: 1.9.1 -> 1.9.2
+Date: Sat, 15 Oct 2022 08:42:27 +0000
+Message-ID: <195932.c1279697012@nixpkgs.nixlore.dev>
+In-Reply-To: <195932@nixpkgs.nixlore.dev>
+References: <195932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196040
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195932#issuecomment-1279697012
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 143fda840353ed2462ef60478dc28e880038f05e.
+Result of `nixpkgs-review pr 195932` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- paperless-ngx
