@@ -1,43 +1,129 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] re2: switch to CMake
-Date: Sat, 15 Oct 2022 10:53:32 +0000
-Message-ID: <196123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] re2: switch to CMake
+Date: Sat, 15 Oct 2022 10:53:33 +0000
+Message-ID: <196123.patch.d4ca1b8a899d@nixpkgs.nixlore.dev>
+In-Reply-To: <196123@nixpkgs.nixlore.dev>
+References: <196123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196123/commits/d4ca1b8a899d6614ef06eea5bd18b734987c209e
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Switch to CMake
-- Add myself as a maintainer
-- Refactor the derivation
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196123
-base-commit: fd3f8a2f13378a5a83f5394eaf223b497d32b13e
+ pkgs/development/libraries/re2/default.nix | 79 +++++++++++-----------
+ 1 file changed, 41 insertions(+), 38 deletions(-)
+
+diff --git a/pkgs/development/libraries/re2/default.nix b/pkgs/development/libraries/re2/default.nix
+index 2e163a79d596..857da102bb8c 100644
+--- a/pkgs/development/libraries/re2/default.nix
++++ b/pkgs/development/libraries/re2/default.nix
+@@ -1,16 +1,13 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, nix-update-script
+-
+-# for passthru.tests
+-, bazel
++, cmake
++, ninja
+ , chromium
+ , grpc
+ , haskellPackages
+ , mercurial
+-, ninja
+-, python3
++, python3Packages
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -21,48 +18,54 @@ stdenv.mkDerivation rec {
+     owner = "google";
+     repo = "re2";
+     rev = version;
+-    sha256 = "sha256-UontAjOXpnPcOgoFHjf+1WSbCR7h58/U7nn4meT200Y=";
++    hash = "sha256-UontAjOXpnPcOgoFHjf+1WSbCR7h58/U7nn4meT200Y=";
+   };
+ 
+-  preConfigure = ''
+-    substituteInPlace Makefile --replace "/usr/local" "$out"
+-    # we're using gnu sed, even on darwin
+-    substituteInPlace Makefile  --replace "SED_INPLACE=sed -i '''" "SED_INPLACE=sed -i"
+-  '';
++  outputs = [ "out" "dev" ];
+ 
+-  buildFlags = lib.optionals stdenv.hostPlatform.isStatic [ "static" ];
++  nativeBuildInputs = [ cmake ninja ];
+ 
+-  enableParallelBuilding = true;
++  postPatch = ''
++    substituteInPlace re2Config.cmake.in \
++      --replace "\''${PACKAGE_PREFIX_DIR}/" ""
++  '';
+ 
+-  preCheck = "patchShebangs runtests";
+-  doCheck = true;
+-  checkTarget = if stdenv.hostPlatform.isStatic then "static-test" else "test";
++  # Needed for case-insensitive filesystems (i.e. MacOS) because a file named
++  # BUILD already exists.
++  cmakeBuildDir = "build_dir";
++
++  cmakeFlags = lib.optional (!stdenv.hostPlatform.isStatic) "-DBUILD_SHARED_LIBS:BOOL=ON";
+ 
+-  installTargets = lib.optionals stdenv.hostPlatform.isStatic [ "static-install" ];
++  # This installs a pkg-config definition.
++  postInstall = ''
++    pushd "$src"
++    make common-install prefix="$dev" SED_INPLACE="sed -i"
++    popd
++  '';
+ 
+-  doInstallCheck = true;
+-  installCheckTarget = if stdenv.hostPlatform.isStatic then "static-testinstall" else "testinstall";
++  doCheck = true;
+ 
+-  passthru = {
+-    updateScript = nix-update-script {
+-      attrPath = pname;
+-    };
+-    tests = {
+-      inherit
+-        chromium
+-        grpc
+-        mercurial;
+-      inherit (python3.pkgs)
+-        fb-re2
+-        google-re2;
+-      haskellPackages-re2 = haskellPackages.re2;
+-    };
++  passthru.tests = {
++    inherit
++      chromium
++      grpc
++      mercurial;
++    inherit (python3Packages)
++      fb-re2
++      google-re2;
++    haskell-re2 = haskellPackages.re2;
+   };
+ 
+-  meta = {
++  meta = with lib; {
++    description = "A regular expression library";
++    longDescription = ''
++      RE2 is a fast, safe, thread-friendly alternative to backtracking regular
++      expression engines like those used in PCRE, Perl, and Python. It is a C++
++      library.
++    '';
++    license = licenses.bsd3;
+     homepage = "https://github.com/google/re2";
+-    description = "An efficient, principled regular expression library";
+-    license = lib.licenses.bsd3;
+-    platforms = with lib.platforms; all;
++    maintainers = with maintainers; [ azahi ];
++    platforms = platforms.all;
+   };
+ }
