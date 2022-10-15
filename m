@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shaderc: fix glslc on aarch64-darwin
-Date: Sat, 15 Oct 2022 10:51:50 +0000
-Message-ID: <195466.c1279719480@nixpkgs.nixlore.dev>
-In-Reply-To: <195466@nixpkgs.nixlore.dev>
-References: <195466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre-web: 0.6.18 -> 0.6.19
+Date: Sat, 15 Oct 2022 11:32:57 +0000
+Message-ID: <195119.c1279726391@nixpkgs.nixlore.dev>
+In-Reply-To: <195119@nixpkgs.nixlore.dev>
+References: <195119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195466#issuecomment-1279719480
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195119#issuecomment-1279726391
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1279
+@ofborg test calibre-web
