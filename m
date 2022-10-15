@@ -2,14 +2,14 @@ From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] galaxy-buds-client: init at 4.5.2
 Date: Sat, 15 Oct 2022 07:28:06 +0000
-Message-ID: <195991.c1279684462@nixpkgs.nixlore.dev>
+Message-ID: <195991.reopened.1665818886@nixpkgs.nixlore.dev>
 In-Reply-To: <195991@nixpkgs.nixlore.dev>
 References: <195991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195991#issuecomment-1279684462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195991
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we normalize the program name to galaxybudsclient? I guess this is the more common
+Reopened.
