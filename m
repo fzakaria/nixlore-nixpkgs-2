@@ -1,92 +1,28 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_uhttpmock:_0.5.0_=E2=86=92_0.5.5?=
-Date: Sat, 15 Oct 2022 15:06:31 +0000
-Message-ID: <196151.patch.f6d8a99ff9cc@nixpkgs.nixlore.dev>
-In-Reply-To: <196151@nixpkgs.nixlore.dev>
-References: <196151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freshrss: patchShebangs instead of specifying interpreter at use site
+Date: Sat, 15 Oct 2022 15:08:38 +0000
+Message-ID: <196140.rc996318139@nixpkgs.nixlore.dev>
+In-Reply-To: <196140.rc996313262@nixpkgs.nixlore.dev>
+References: <196140@nixpkgs.nixlore.dev> <196140.rc996313262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196151/commits/f6d8a99ff9cc577a8f6652590f724382406529b7
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196140#discussion_r996318139
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.freedesktop.org/pwithnall/uhttpmock/-/compare/0.5.0...0.5.5
----
- .../libraries/uhttpmock/default.nix           | 52 +++++++++++++------
- 1 file changed, 35 insertions(+), 17 deletions(-)
+> diff --git a/pkgs/servers/web-apps/freshrss/default.nix b/pkgs/servers/web-apps/freshrss/default.nix
+> @@ -13,6 +19,8 @@ stdenvNoCC.mkDerivation rec {
+>  
+>    passthru.tests = nixosTests.freshrss;
+>  
+> +  buildInputs = [ php ];
 
-diff --git a/pkgs/development/libraries/uhttpmock/default.nix b/pkgs/development/libraries/uhttpmock/default.nix
-index a5bd2fd36162..f2f0fabb0637 100644
---- a/pkgs/development/libraries/uhttpmock/default.nix
-+++ b/pkgs/development/libraries/uhttpmock/default.nix
-@@ -1,33 +1,51 @@
--{ stdenv, lib, fetchFromGitLab, autoconf, gtk-doc, automake, libtool, pkg-config, glib, libsoup, gobject-introspection }:
-+{ stdenv
-+, lib
-+, fetchFromGitLab
-+, meson
-+, ninja
-+, pkg-config
-+, gobject-introspection
-+, vala
-+, gtk-doc
-+, docbook-xsl-nons
-+, glib
-+, libsoup
-+}:
- 
- stdenv.mkDerivation rec {
--  version="0.5.0";
-   pname = "uhttpmock";
-+  version = "0.5.5";
-+
-+  outputs = [ "out" "dev" "devdoc" ];
- 
-   src = fetchFromGitLab {
-+    domain = "gitlab.freedesktop.org";
-+    owner = "pwithnall";
-     repo = "uhttpmock";
--    owner = "uhttpmock";
-     rev = version;
--    sha256 = "0kkf670abkq5ikm3mqls475lydfsd9by1kv5im4k757xrl1br1d4";
-+    sha256 = "NuxiVVowZ8ilP9rcgapCe9OzFCpoOfZxZiSyjTeOrts=";
-   };
- 
--  nativeBuildInputs = [ pkg-config autoconf automake gtk-doc libtool gobject-introspection ];
--  buildInputs = [ glib libsoup ];
--
--  preConfigure = "NOCONFIGURE=1 ./autogen.sh";
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    gobject-introspection
-+    vala
-+    gtk-doc
-+    docbook-xsl-nons
-+  ];
- 
--  # while cross
--  # /build/source/tmp-introspect3xf43lf3/.libs/Uhm-0.0: error while loading shared libraries: libuhttpmock-0.0.so.0: cannot open shared object file: No such file or directory
--  preBuild = ''
--    mkdir -p ${placeholder "out"}/lib
--    ln -s $PWD/libuhttpmock/.libs/libuhttpmock-0.0.so.0 ${placeholder "out"}/lib/libuhttpmock-0.0.so.0
--  '';
-+  buildInputs = [
-+    glib
-+    libsoup
-+  ];
- 
-   meta = with lib; {
-     description = "Project for mocking web service APIs which use HTTP or HTTPS";
--    homepage = "https://gitlab.com/groups/uhttpmock/";
--    license = licenses.lgpl21;
-+    homepage = "https://gitlab.freedesktop.org/pwithnall/uhttpmock/";
-+    license = licenses.lgpl21Plus;
-     maintainers = with maintainers; [ ];
--    platforms = with platforms; linux;
-+    platforms = platforms.linux;
-   };
- }
+without this `patchShebangs` doesn't know about php, and so it leaves the shebangs as `#!/usr/bin/env php`. AFAICT`patchShebangs` just crawls the PATH, so this `buildInputs` could be removed if we invoke `patchShebangs` with `PATH` like this:
+
+```sh
+PATH="${php}/bin:$PATH" patchShebangs cli/*.php app/actualize_script.php
+```
+
+i only see this pattern in a few places though: any idea what the best conventions are here?
