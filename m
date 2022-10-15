@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ddclient: document that daemon should not be set
-Date: Fri, 14 Oct 2022 21:52:14 +0000
-Message-ID: <191924.merged.1665784334@nixpkgs.nixlore.dev>
-In-Reply-To: <191924@nixpkgs.nixlore.dev>
-References: <191924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pywlroots: 0.15.21 -> 0.15.22
+Date: Sat, 15 Oct 2022 08:28:43 +0000
+Message-ID: <192040.c1279694620@nixpkgs.nixlore.dev>
+In-Reply-To: <192040@nixpkgs.nixlore.dev>
+References: <192040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191924
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192040#issuecomment-1279694620
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdca71e9c0014fcf93c97f55affd04c1274bd54c.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1278
