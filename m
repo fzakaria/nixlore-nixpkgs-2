@@ -1,17 +1,24 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "JCapucho" <JCapucho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Examples in NixOS options manual do not escape attribute names
-Date: Sat, 15 Oct 2022 13:44:48 +0000
-Message-ID: <195562.c1279749030@nixpkgs.nixlore.dev>
-In-Reply-To: <195562@nixpkgs.nixlore.dev>
-References: <195562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.bismuth: 3.1.3 -> 3.1.4
+Date: Sat, 15 Oct 2022 13:46:13 +0000
+Message-ID: <195946.c1279749272@nixpkgs.nixlore.dev>
+In-Reply-To: <195946@nixpkgs.nixlore.dev>
+References: <195946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195562#issuecomment-1279749030
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195946#issuecomment-1279749272
+X-GitHub-Login: JCapucho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If I understand correctly, you're suggesting that non-`_type`d defaults and examples be rendered as `literalExpression`s by the time they reach `options.json`?
+Result of `nixpkgs-review pr 195946` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-that would be one way to do it. might be nicer to not fix non-literal examples that much though and only escape the attribute names where necessary, essentially justifying the current assumption that attr names of examples are safe to emit as-is. not making everything literal immediately would need less processing in nix and give greater flexibility for renderers. (in fact we may want to at some point push down `literalExpression` nodes to the places they are needed instead of providing examples that use them as opaque strings)
+  2 packages marked as broken and skipped:
+
+- libsForQt512.bismuth
+- libsForQt514.bismuth
+
+  1 package built:
+
+- libsForQt5.bismuth (libsForQt515.bismuth ,plasma5Packages.bismuth)
