@@ -1,22 +1,27 @@
-From: "peperunas" <peperunas@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musl: Create .so link only if enableShared is set to true
-Date: Sat, 15 Oct 2022 15:21:06 +0000
-Message-ID: <195969.rc996319494@nixpkgs.nixlore.dev>
-In-Reply-To: <195969.rc995979391@nixpkgs.nixlore.dev>
-References: <195969@nixpkgs.nixlore.dev> <195969.rc995979391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmer: fix build on darwin
+Date: Sat, 15 Oct 2022 15:23:36 +0000
+Message-ID: <195707.rc996319696@nixpkgs.nixlore.dev>
+In-Reply-To: <195707.patch.aefa37757b2b@nixpkgs.nixlore.dev>
+References: <195707@nixpkgs.nixlore.dev> <195707.patch.aefa37757b2b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195969#discussion_r996319494
-X-GitHub-Login: peperunas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195707#discussion_r996319696
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
-> @@ -37,6 +37,7 @@ let
->        then "i386"
->        else null;
+> diff --git a/pkgs/development/interpreters/wasmer/default.nix b/pkgs/development/interpreters/wasmer/default.nix
+> @@ -1,12 +1,21 @@
+> [...]
+>  , cmake
+>  , llvmPackages
+>  , pkg-config
+>  }:
 >  
-> +  enableShared = !(stdenv.hostPlatform.isx86_32 && stdenv.hostPlatform.useLLVM);
+> +let
+> +  clangGCC = runCommand "clang-gcc" {} ''
+> +    #!${stdenv.shell}
 
-I am going to cc @Ericson2314 in here
+?
