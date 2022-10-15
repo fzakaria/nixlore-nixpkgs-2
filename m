@@ -1,48 +1,38 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pkgsStatic.go: build fails
-Date: Sat, 15 Oct 2022 10:07:47 +0000
-Message-ID: <196111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cie-middleware-linux: init at 1.4.3.3
+Date: Sat, 15 Oct 2022 10:07:51 +0000
+Message-ID: <196112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196111
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196112
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Description copied from https://github.com/NixOS/nixpkgs/issues/191941
+###### Description of changes
 
-### Steps To Reproduce
+PKCS#11 module and application for interfacing with the italian identity card[1].
 
-1. nix build .#pkgsMusl.go
-2. nix build .#pkgsStatic.go
+###### Things done
 
-### Build log
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- Tested
+  - [x] Signing a generic file (CAdES): works
+  - [x] Signing a PDF (PAdES): [doesn't work](https://github.com/M0Rf30/cie-middleware-linux/issues/21)
+  - [x] Verifying a signature: works
+  - [x] Authenticating using the PKCS#11 module in Firefox: works
+- [x] Tested compilation of all packages that depend on this change (none, obviously)
+- [x] Tested basic functionality of all binary files
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-* nix build .#pkgsMusl.go
-  [logs](https://termbin.com/ra65)
-  ![image](https://user-images.githubusercontent.com/5861043/191064073-1b349e50-fd1f-4e27-9aa9-f31d9e3d015f.png)
-
-  Notice: Musl error is related to package: `bootstrap116`
-
-* nix build .#pkgsStatic.go
-  [logs](https://termbin.com/nv1i2)
-  ![image](https://user-images.githubusercontent.com/5861043/191067253-085e61c8-4c4a-42a9-b602-36a25e93ce29.png)
-
-### Notify maintainers
-
-### Metadata
-```
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.19.8, NixOS, 22.11 (Raccoon), 22.11.20220918.f677051`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(root): `""`
- - channels(intj): `""`
- - nixpkgs: `/nix/store/fr68dr66gmggn62jir7vp1bcnignwxp9-source`
-```
+[1]: https://www.cartaidentita.interno.gov.it/en/home/
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/196111
+GitHub: https://github.com/NixOS/nixpkgs/pull/196112
+base-commit: 6fa94e7ea706caffd31f545504aaf13448fbbd52
