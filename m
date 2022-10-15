@@ -1,15 +1,22 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "peperunas" <peperunas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mozlz4a: enable build on Darwin
-Date: Sat, 15 Oct 2022 15:00:14 +0000
-Message-ID: <196021.c1279762229@nixpkgs.nixlore.dev>
-In-Reply-To: <196021@nixpkgs.nixlore.dev>
-References: <196021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musl: Create .so link only if enableShared is set to true
+Date: Sat, 15 Oct 2022 15:21:06 +0000
+Message-ID: <195969.rc996319494@nixpkgs.nixlore.dev>
+In-Reply-To: <195969.rc995979391@nixpkgs.nixlore.dev>
+References: <195969@nixpkgs.nixlore.dev> <195969.rc995979391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196021#issuecomment-1279762229
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195969#discussion_r996319494
+X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the comment where this was first explained to me: https://github.com/NixOS/nixpkgs/pull/104836#issuecomment-736123877
+> diff --git a/pkgs/os-specific/linux/musl/default.nix b/pkgs/os-specific/linux/musl/default.nix
+> @@ -37,6 +37,7 @@ let
+>        then "i386"
+>        else null;
+>  
+> +  enableShared = !(stdenv.hostPlatform.isx86_32 && stdenv.hostPlatform.useLLVM);
+
+I am going to cc @Ericson2314 in here
