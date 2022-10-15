@@ -1,17 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] libavif: add libyuv to dependencies on Linux
-Date: Sat, 15 Oct 2022 18:12:00 +0000
-Message-ID: <196108.c1279798344@nixpkgs.nixlore.dev>
-In-Reply-To: <196108@nixpkgs.nixlore.dev>
-References: <196108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart: set sourceProvenance to binaryNativeCode
+Date: Sat, 15 Oct 2022 18:15:35 +0000
+Message-ID: <196152.r1143215145@nixpkgs.nixlore.dev>
+In-Reply-To: <196152@nixpkgs.nixlore.dev>
+References: <196152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196108#issuecomment-1279798344
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196152#pullrequestreview-1143215145
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Incidentally for things like this I would have preferred doing this as an "optional feature", making the package take the additional argument `enableLibyuv ? stdenv.isLinux` which would allow this to be switched on and off when overriding.
+Approved.
 
-Either way, optionality is probably not needed once #196172 is in.
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
