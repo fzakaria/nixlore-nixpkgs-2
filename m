@@ -1,39 +1,120 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] android-tools: add patch to fix build against 6.0 kernel headers
-Date: Sat, 15 Oct 2022 14:39:43 +0000
-Message-ID: <196146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] android-tools: add patch to fix build against 6.0 kernel headers
+Date: Sat, 15 Oct 2022 14:39:44 +0000
+Message-ID: <196146.patch.f5db877954c6@nixpkgs.nixlore.dev>
+In-Reply-To: <196146@nixpkgs.nixlore.dev>
+References: <196146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196146/commits/f5db877954c6839a2de43b3e2a4f70f0836fad3b
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196146
-base-commit: 95aeaf83c247b8f5aa561684317ecd860476fcd6
+ .../android-tools-kernel-headers-6.0.diff     | 82 +++++++++++++++++++
+ pkgs/tools/misc/android-tools/default.nix     |  1 +
+ 2 files changed, 83 insertions(+)
+ create mode 100644 pkgs/tools/misc/android-tools/android-tools-kernel-headers-6.0.diff
+
+diff --git a/pkgs/tools/misc/android-tools/android-tools-kernel-headers-6.0.diff b/pkgs/tools/misc/android-tools/android-tools-kernel-headers-6.0.diff
+new file mode 100644
+index 000000000000..38c0c9f39491
+--- /dev/null
++++ b/pkgs/tools/misc/android-tools/android-tools-kernel-headers-6.0.diff
+@@ -0,0 +1,82 @@
++diff --git a/vendor/adb/client/usb_linux.cpp b/vendor/adb/client/usb_linux.cpp
++index 25a50bd..0d09c47 100644
++--- a/vendor/adb/client/usb_linux.cpp
+++++ b/vendor/adb/client/usb_linux.cpp
++@@ -59,8 +59,15 @@ using namespace std::literals;
++ #define DBGX(x...)
++ 
++ struct usb_handle {
+++    usb_handle() : urb_in(0), urb_out(0) {
+++      this->urb_in = new usbdevfs_urb;
+++      this->urb_out = new usbdevfs_urb;
+++    }
+++
++     ~usb_handle() {
++       if (fd != -1) unix_close(fd);
+++      delete urb_in;
+++      delete urb_out;
++     }
++ 
++     std::string path;
++@@ -72,8 +79,8 @@ struct usb_handle {
++     unsigned zero_mask;
++     unsigned writeable = 1;
++ 
++-    usbdevfs_urb urb_in;
++-    usbdevfs_urb urb_out;
+++    usbdevfs_urb *urb_in;
+++    usbdevfs_urb *urb_out;
++ 
++     bool urb_in_busy = false;
++     bool urb_out_busy = false;
++@@ -304,7 +311,7 @@ static int usb_bulk_write(usb_handle* h, const void* data, int len) {
++     std::unique_lock<std::mutex> lock(h->mutex);
++     D("++ usb_bulk_write ++");
++ 
++-    usbdevfs_urb* urb = &h->urb_out;
+++    usbdevfs_urb* urb = h->urb_out;
++     memset(urb, 0, sizeof(*urb));
++     urb->type = USBDEVFS_URB_TYPE_BULK;
++     urb->endpoint = h->ep_out;
++@@ -343,7 +350,7 @@ static int usb_bulk_read(usb_handle* h, void* data, int len) {
++     std::unique_lock<std::mutex> lock(h->mutex);
++     D("++ usb_bulk_read ++");
++ 
++-    usbdevfs_urb* urb = &h->urb_in;
+++    usbdevfs_urb* urb = h->urb_in;
++     memset(urb, 0, sizeof(*urb));
++     urb->type = USBDEVFS_URB_TYPE_BULK;
++     urb->endpoint = h->ep_in;
++@@ -388,7 +395,7 @@ static int usb_bulk_read(usb_handle* h, void* data, int len) {
++         }
++         D("[ urb @%p status = %d, actual = %d ]", out, out->status, out->actual_length);
++ 
++-        if (out == &h->urb_in) {
+++        if (out == h->urb_in) {
++             D("[ reap urb - IN complete ]");
++             h->urb_in_busy = false;
++             if (urb->status != 0) {
++@@ -397,7 +404,7 @@ static int usb_bulk_read(usb_handle* h, void* data, int len) {
++             }
++             return urb->actual_length;
++         }
++-        if (out == &h->urb_out) {
+++        if (out == h->urb_out) {
++             D("[ reap urb - OUT compelete ]");
++             h->urb_out_busy = false;
++             h->cv.notify_all();
++@@ -501,10 +508,10 @@ void usb_kick(usb_handle* h) {
++             ** but this ensures that a reader blocked on REAPURB
++             ** will get unblocked
++             */
++-            ioctl(h->fd, USBDEVFS_DISCARDURB, &h->urb_in);
++-            ioctl(h->fd, USBDEVFS_DISCARDURB, &h->urb_out);
++-            h->urb_in.status = -ENODEV;
++-            h->urb_out.status = -ENODEV;
+++            ioctl(h->fd, USBDEVFS_DISCARDURB, h->urb_in);
+++            ioctl(h->fd, USBDEVFS_DISCARDURB, h->urb_out);
+++            h->urb_in->status = -ENODEV;
+++            h->urb_out->status = -ENODEV;
++             h->urb_in_busy = false;
++             h->urb_out_busy = false;
++             h->cv.notify_all();
+diff --git a/pkgs/tools/misc/android-tools/default.nix b/pkgs/tools/misc/android-tools/default.nix
+index 5bc9e1d820fa..030486aab335 100644
+--- a/pkgs/tools/misc/android-tools/default.nix
++++ b/pkgs/tools/misc/android-tools/default.nix
+@@ -25,6 +25,7 @@ stdenv.mkDerivation rec {
+       revert = true;
+       excludes = [ "vendor/fmtlib" ];
+     })
++    ./android-tools-kernel-headers-6.0.diff
+   ];
+ 
+   nativeBuildInputs = [ cmake perl go ];
