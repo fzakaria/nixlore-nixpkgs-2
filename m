@@ -1,32 +1,38 @@
-From: "Paul S" <pshirshov@eml.cc>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] mozlz4a: enable build on Darwin
-Date: Sat, 15 Oct 2022 09:32:52 +0000
-Message-ID: <196108.patch.28b5b053a799@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] gitleaks: 8.14.1 -> 8.15.0
+Date: Sat, 15 Oct 2022 09:32:53 +0000
+Message-ID: <196108.patch.22ac96ba3d7e@nixpkgs.nixlore.dev>
 In-Reply-To: <196108@nixpkgs.nixlore.dev>
 References: <196108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196108/commits/28b5b053a799f8a897608587fa20b026d9e5431a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196108/commits/22ac96ba3d7ea442962f60081317bd3b75366328
 X-GitHub-Login: MidAutumnMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/196018
 ---
- pkgs/tools/compression/mozlz4a/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/security/gitleaks/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/compression/mozlz4a/default.nix b/pkgs/tools/compression/mozlz4a/default.nix
-index 44c75436908f..25d2dbee8d1b 100644
---- a/pkgs/tools/compression/mozlz4a/default.nix
-+++ b/pkgs/tools/compression/mozlz4a/default.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-     description = "A script to handle Mozilla's mozlz4 files";
-     license = lib.licenses.bsd2;
-     maintainers = [lib.maintainers.raskin];
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-     homepage = "https://gist.githubusercontent.com/Tblue/62ff47bef7f894e92ed5";
+diff --git a/pkgs/tools/security/gitleaks/default.nix b/pkgs/tools/security/gitleaks/default.nix
+index 9850d317971c..ed8ebf669c3d 100644
+--- a/pkgs/tools/security/gitleaks/default.nix
++++ b/pkgs/tools/security/gitleaks/default.nix
+@@ -8,13 +8,13 @@
+ 
+ buildGoModule rec {
+   pname = "gitleaks";
+-  version = "8.14.1";
++  version = "8.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "zricethezav";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-UHl+bb7Szw+gB5oy0Wsc2fhEniXNnuIXFtV62kJy3f8=";
++    sha256 = "sha256-KqShYaUODClKkbLs3jaj55WXy9HyyBzvY5KdNOqEXPE=";
    };
- }
+ 
+   vendorSha256 = "sha256-Ev0/CSpwJDmc+Dvu/bFDzsgsq80rWImJWXNAUqYHgoE=";
