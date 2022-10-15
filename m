@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperless-ngx: 1.9.1 -> 1.9.2
-Date: Sat, 15 Oct 2022 09:55:56 +0000
-Message-ID: <195932.merged.1665827756@nixpkgs.nixlore.dev>
-In-Reply-To: <195932@nixpkgs.nixlore.dev>
-References: <195932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] More GNOME updates
+Date: Sat, 15 Oct 2022 10:01:33 +0000
+Message-ID: <195900.r1143168275@nixpkgs.nixlore.dev>
+In-Reply-To: <195900@nixpkgs.nixlore.dev>
+References: <195900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195932
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195900#pullrequestreview-1143168275
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b286501a5eadad160362299c15941a642c427317.
+Approved.
+
+Changelogs look good (basically just a translation update for gcr/seahorse, minus some minor rewrites), diff looks good. Your commit message for gupnp-tools repeats in the body.
+
+Reviewed-by: amaxine <amaxine@users.noreply.github.com>
