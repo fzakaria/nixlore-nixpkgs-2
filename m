@@ -1,23 +1,20 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "este-rs" <este-rs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cduce: init at 0.7.0-rc11
-Date: Sat, 15 Oct 2022 14:40:13 +0000
-Message-ID: <196049.rc996315086@nixpkgs.nixlore.dev>
-In-Reply-To: <196049.patch.99ef53c86d9d@nixpkgs.nixlore.dev>
-References: <196049@nixpkgs.nixlore.dev> <196049.patch.99ef53c86d9d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openasar: unstable-2022-10-02 -> unstable-2022-10-10
+Date: Sat, 15 Oct 2022 14:44:10 +0000
+Message-ID: <195973.r1143195653@nixpkgs.nixlore.dev>
+In-Reply-To: <195973@nixpkgs.nixlore.dev>
+References: <195973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196049#discussion_r996315086
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195973#pullrequestreview-1143195653
+X-GitHub-Login: este-rs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/cduce/common.nix b/pkgs/development/ocaml-modules/cduce/common.nix
-> @@ -0,0 +1,14 @@
-> +{ lib }:
-> +
-> +{
-> +  version = "0.7.0-rc11";
-> +  useDune2 = true;
+Approved.
 
-The `useDune2` attribute is deprecated.
+Works on my end:
+![image](https://user-images.githubusercontent.com/6961268/195992492-47291125-adb5-427d-b73b-f1652d835496.png)
+
+Reviewed-by: este-rs <este-rs@users.noreply.github.com>
