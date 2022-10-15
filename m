@@ -1,27 +1,27 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] re2: switch to CMake
-Date: Sat, 15 Oct 2022 15:00:01 +0000
-Message-ID: <196123.rc996317238@nixpkgs.nixlore.dev>
-In-Reply-To: <196123.patch.d4ca1b8a899d@nixpkgs.nixlore.dev>
-References: <196123@nixpkgs.nixlore.dev> <196123.patch.d4ca1b8a899d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter: add aarch64-darwin support
+Date: Sat, 15 Oct 2022 15:02:48 +0000
+Message-ID: <196133.rc996317531@nixpkgs.nixlore.dev>
+In-Reply-To: <196133.patch.cd09fd59c704@nixpkgs.nixlore.dev>
+References: <196133@nixpkgs.nixlore.dev> <196133.patch.cd09fd59c704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196123#discussion_r996317238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196133#discussion_r996317531
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/re2/default.nix b/pkgs/development/libraries/re2/default.nix
-> @@ -21,48 +19,51 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/compilers/flutter/default.nix b/pkgs/development/compilers/flutter/default.nix
+> @@ -17,12 +17,21 @@ let
 > [...]
-> +  cmakeFlags = [
-> +    "-DBUILD_SHARED_LIBS:BOOL=${if enableShared then "OFF" else "ON"}"
-> +  ];
->  
-> -  installTargets = lib.optionals stdenv.hostPlatform.isStatic [ "static-install" ];
-> +  # This installs a pkg-config definition.
-> +  postInstall = ''
-> +    cd "$src"
+> -      url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${version}-stable.tar.xz";
+> -      sha256 = hash;
+> -    };
+> +    src = (
+> +      if stdenv.hostPlatform.isLinux then fetchurl {
+> +        url = "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${version}-stable.tar.xz";
+> +        sha256 = flutterHash.linux;
+> +      } else fetchzip {
 
-If you change into a directory during any of the phases it's best to undo it when you can. `pushd`/`popd` is useful for this.
+I don't think it's safe to assume that anything that's not linux is darwin.
