@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lxgw-wenkai: 1.222 -> 1.245.1
-Date: Sat, 15 Oct 2022 14:11:07 +0000
-Message-ID: <192152.rc996311626@nixpkgs.nixlore.dev>
-In-Reply-To: <192152.patch.703878418fd9@nixpkgs.nixlore.dev>
-References: <192152@nixpkgs.nixlore.dev> <192152.patch.703878418fd9@nixpkgs.nixlore.dev>
+Date: Sat, 15 Oct 2022 14:49:39 +0000
+Message-ID: <192152.rc996316191@nixpkgs.nixlore.dev>
+In-Reply-To: <192152.rc996311626@nixpkgs.nixlore.dev>
+References: <192152@nixpkgs.nixlore.dev> <192152.rc996311626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192152#discussion_r996311626
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192152#discussion_r996316191
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,9 +23,4 @@ Content-Transfer-Encoding: 8bit
 >  fetchzip {
 >    name = "lxgw-wenkai-${version}";
 
-```suggestion
-fetchzip rec {
-  pname = "lxgw-wenkai";
-  version = "1.245.1";
-```
-This should work since recently
+The new format looks nice.
