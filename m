@@ -1,43 +1,16 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ncspot: 0.11.1 -> 0.11.2
-Date: Sat, 15 Oct 2022 15:51:29 +0000
-Message-ID: <196158.patch.5e988f3c2873@nixpkgs.nixlore.dev>
-In-Reply-To: <196158@nixpkgs.nixlore.dev>
-References: <196158@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_uhttpmock:_0.5.0_=E2=86=92_0.5.5?=
+Date: Sat, 15 Oct 2022 15:51:37 +0000
+Message-ID: <196151.c1279771268@nixpkgs.nixlore.dev>
+In-Reply-To: <196151@nixpkgs.nixlore.dev>
+References: <196151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196158/commits/5e988f3c2873238484e4b4c5ae5d6db95e16af38
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196151#issuecomment-1279771268
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hrkfdn/ncspot/releases/tag/v0.11.2
----
- pkgs/applications/audio/ncspot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/audio/ncspot/default.nix b/pkgs/applications/audio/ncspot/default.nix
-index 3037bfcf8081..2a56b6aa3ccf 100644
---- a/pkgs/applications/audio/ncspot/default.nix
-+++ b/pkgs/applications/audio/ncspot/default.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "ncspot";
--  version = "0.11.1";
-+  version = "0.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "hrkfdn";
-     repo = "ncspot";
-     rev = "v${version}";
--    sha256 = "sha256-q4jOfcU2sNKISgO9vX2Rao2JljiYzWwB3WWMIvy8rII=";
-+    sha256 = "sha256-xJzj387exWDvNias50fELvoAxgIoxDHVVRoAD4FJHUw=";
-   };
- 
--  cargoSha256 = "sha256-f8yo60Gi2OdJMNxssMhladh82/ZeZ0ZWV7WmTcQ8jYo=";
-+  cargoSha256 = "sha256-6QOD8IhrnjyaOEYVYt2DA3dI6Wcu1tCXnIp+Ruc+EEo=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+@ofborg build libgdata
+@ofborg eval
