@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adjust recent attribute deprecations
-Date: Sat, 15 Oct 2022 11:01:51 +0000
-Message-ID: <195702.closed.1665831711@nixpkgs.nixlore.dev>
-In-Reply-To: <195702@nixpkgs.nixlore.dev>
-References: <195702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coldsnap: init at 0.4.2
+Date: Sat, 15 Oct 2022 11:04:21 +0000
+Message-ID: <196035.rc996290586@nixpkgs.nixlore.dev>
+In-Reply-To: <196035.patch.2499446e9ece@nixpkgs.nixlore.dev>
+References: <196035@nixpkgs.nixlore.dev> <196035.patch.2499446e9ece@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195702
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196035#discussion_r996290586
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/tools/admin/coldsnap/default.nix b/pkgs/tools/admin/coldsnap/default.nix
+> @@ -0,0 +1,28 @@
+> +{ openssl
+> +, pkg-config
+> +, rustPlatform
+> +, fetchFromGitHub
+> +, lib
+> +}:
+
+```suggestion
+}:
+
+```
