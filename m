@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wordpress: Add wordpressPackages
-Date: Thu, 06 Oct 2022 15:23:06 +0000
-Message-ID: <173622.merged.1665069786@nixpkgs.nixlore.dev>
-In-Reply-To: <173622@nixpkgs.nixlore.dev>
-References: <173622@nixpkgs.nixlore.dev>
+Subject: Re: generateOptparseApplicativeCompletion should do nothing if we are cross-compiling
+Date: Sat, 15 Oct 2022 17:27:24 +0000
+Message-ID: <174040.closed.1665854844@nixpkgs.nixlore.dev>
+In-Reply-To: <174040@nixpkgs.nixlore.dev>
+References: <174040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173622
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174040
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 550e3ff156ae16e4e0a57014db3bbf67e22bb43c.
+Closed.
