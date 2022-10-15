@@ -1,67 +1,37 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] ruler: init at 2.4.1
-Date: Sat, 15 Oct 2022 09:32:42 +0000
-Message-ID: <196108.patch.72759fa990bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] angsd: 0.938 -> 0.940
+Date: Sat, 15 Oct 2022 09:32:43 +0000
+Message-ID: <196108.patch.4cee9b9ddbe0@nixpkgs.nixlore.dev>
 In-Reply-To: <196108@nixpkgs.nixlore.dev>
 References: <196108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196108/commits/72759fa990bd9f362012471ffc81ba8b2a0d9cae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196108/commits/4cee9b9ddbe01359bb9e73abdc89e968ee9fa328
 X-GitHub-Login: MidAutumnMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/ruler/default.nix | 28 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/tools/security/ruler/default.nix
+ pkgs/applications/science/biology/angsd/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/ruler/default.nix b/pkgs/tools/security/ruler/default.nix
-new file mode 100644
-index 000000000000..2a42a3de2813
---- /dev/null
-+++ b/pkgs/tools/security/ruler/default.nix
-@@ -0,0 +1,28 @@
-+{ lib
-+, stdenv
-+, buildGoModule
-+, fetchFromGitHub
-+}:
-+
-+buildGoModule rec {
-+  pname = "ruler";
-+  version = "2.4.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "sensepost";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-cEYpK1LB9b65xr6MCMax1vUtSWefjJdXNs4sPgx65d0=";
-+  };
-+
-+  vendorHash = "sha256-ITd3cvZmRBWK3922dDRvNHNH8KzHoVfIQI6S318ibxA=";
-+
-+  meta = with lib; {
-+    description = "Tool to abuse Exchange services";
-+    homepage = "https://github.com/sensepost/ruler";
-+    # Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International Public License
-+    # https://github.com/sensepost/ruler/blob/master/LICENSE
-+    license = with licenses; [ unfree ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 64ee8bfe9696..b7c8f803a969 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -763,6 +763,8 @@ with pkgs;
+diff --git a/pkgs/applications/science/biology/angsd/default.nix b/pkgs/applications/science/biology/angsd/default.nix
+index ec714fa7a26b..799ba87f073b 100644
+--- a/pkgs/applications/science/biology/angsd/default.nix
++++ b/pkgs/applications/science/biology/angsd/default.nix
+@@ -2,12 +2,12 @@
  
-   run = callPackage ../development/tools/run { };
+ stdenv.mkDerivation rec {
+   pname = "angsd";
+-  version = "0.938";
++  version = "0.940";
  
-+  ruler = callPackage ../tools/security/ruler { };
-+
-   mblock-mlink = callPackage ../development/tools/mblock-mlink { };
+   src = fetchFromGitHub {
+     owner = "ANGSD";
+     repo = "angsd";
+-    sha256 = "sha256-hNELuPim2caJCzJ63fQ7kIB0ZZnXcC8JIbk4dFcCs2U=";
++    sha256 = "sha256-Ppxgy54pAnqJUzNX5c12NHjKTQyEEcPSpCEEVOyZ/LA=";
+     rev = "${version}";
+   };
  
-   mod = callPackage ../development/tools/mod { };
