@@ -1,32 +1,19 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "endocrimes" <endocrimes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mlterm: unbreak on aarch64-linux
-Date: Sat, 15 Oct 2022 12:03:06 +0000
-Message-ID: <196129.patch.f5ac23ee18b5@nixpkgs.nixlore.dev>
-In-Reply-To: <196129@nixpkgs.nixlore.dev>
-References: <196129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bindle: init at 0.8.1
+Date: Sat, 15 Oct 2022 12:10:12 +0000
+Message-ID: <196116.c1279732556@nixpkgs.nixlore.dev>
+In-Reply-To: <196116@nixpkgs.nixlore.dev>
+References: <196116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196129/commits/f5ac23ee18b5ab6d7f613e7d23822caaef0212c1
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196116#issuecomment-1279732556
+X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Untested
----
- pkgs/applications/terminal-emulators/mlterm/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Result of `nixpkgs-review pr 196116` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/terminal-emulators/mlterm/default.nix b/pkgs/applications/terminal-emulators/mlterm/default.nix
-index a6f1ed851665..2783795f3e53 100644
---- a/pkgs/applications/terminal-emulators/mlterm/default.nix
-+++ b/pkgs/applications/terminal-emulators/mlterm/default.nix
-@@ -39,6 +39,8 @@ stdenv.mkDerivation rec {
- 
-     fcitx
-     ibus
-+  ] ++ lib.optionals (stdenv.system != "aarch64-linux") [
-+    # FIXME Currently broken on aarch64-linux
-     uim
-   ];
- 
+  1 package built:
+
+- bindle
