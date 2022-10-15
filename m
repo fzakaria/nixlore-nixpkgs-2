@@ -1,41 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oh-my-zsh: 2022-10-12 -> 2022-10-14
-Date: Sat, 15 Oct 2022 01:32:53 +0000
-Message-ID: <196075.patch.20c97dbdce11@nixpkgs.nixlore.dev>
-In-Reply-To: <196075@nixpkgs.nixlore.dev>
-References: <196075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] db: update meta.homepage
+Date: Sat, 15 Oct 2022 01:38:21 +0000
+Message-ID: <196076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196075/commits/20c97dbdce11ed803dd7d927f79faaddea65a5a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196076
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/oh-my-zsh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/shells/zsh/oh-my-zsh/default.nix b/pkgs/shells/zsh/oh-my-zsh/default.nix
-index 18609c78e333..1518b2a2b840 100644
---- a/pkgs/shells/zsh/oh-my-zsh/default.nix
-+++ b/pkgs/shells/zsh/oh-my-zsh/default.nix
-@@ -5,15 +5,15 @@
- , git, nix, nixfmt, jq, coreutils, gnused, curl, cacert, bash }:
- 
- stdenv.mkDerivation rec {
--  version = "2022-10-12";
-+  version = "2022-10-14";
-   pname = "oh-my-zsh";
--  rev = "b9be3a43b4da579299b4426b1ba9121f746e2555";
-+  rev = "65a1e4edbe678cdac37ad96ca4bc4f6d77e27adf";
- 
-   src = fetchFromGitHub {
-     inherit rev;
-     owner = "ohmyzsh";
-     repo = "ohmyzsh";
--    sha256 = "KKvIYEYh8wpgil8d+Uf9M7uk0etPMOtrTjESa2hwJu4=";
-+    sha256 = "qyI7CU0vKhhADZfQtD73GsyAbqdMPhDQ1uA03h4erpw=";
-   };
- 
-   strictDeps = true;
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196076
+base-commit: 66fe01ece8b67343c641ab98a0d5c3573fc11879
