@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gatekeeper: 3.9.1 -> 3.9.2
-Date: Sat, 15 Oct 2022 03:38:39 +0000
-Message-ID: <196084.patch.6bb992ae546b@nixpkgs.nixlore.dev>
-In-Reply-To: <196084@nixpkgs.nixlore.dev>
-References: <196084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] terraform-providers: update 2022-10-15
+Date: Sat, 15 Oct 2022 03:56:35 +0000
+Message-ID: <196085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196084/commits/6bb992ae546bbb769abe7b1cdd168e1df3597088
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196085
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/gatekeeper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-diff --git a/pkgs/applications/networking/cluster/gatekeeper/default.nix b/pkgs/applications/networking/cluster/gatekeeper/default.nix
-index 192f37228a73..13a4d05f5271 100644
---- a/pkgs/applications/networking/cluster/gatekeeper/default.nix
-+++ b/pkgs/applications/networking/cluster/gatekeeper/default.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "gatekeeper";
--  version = "3.9.1";
-+  version = "3.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "open-policy-agent";
-     repo = "gatekeeper";
-     rev = "v${version}";
--    sha256 = "sha256-XZASej26Mn4tq9c4nvjQNhQZWtu3L6jIgMNhyYyh5IE=";
-+    sha256 = "sha256-g6OwUCUR/F4v62yt3cCnAcys0tYYYrYVHC8vZZF5OQ4=";
-   };
- 
-   vendorSha256 = null;
+https://github.com/NixOS/nixpkgs/actions/runs/3254293525
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196085
+base-commit: a5b475a90e34660136d21cc2ba5891fa1f62d018
