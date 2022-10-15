@@ -1,39 +1,63 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rustc: fix cross
-Date: Sat, 15 Oct 2022 23:39:56 +0000
-Message-ID: <196214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rustc: add missing xz dependency
+Date: Sat, 15 Oct 2022 23:39:57 +0000
+Message-ID: <196214.patch.465ea16de747@nixpkgs.nixlore.dev>
+In-Reply-To: <196214@nixpkgs.nixlore.dev>
+References: <196214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196214/commits/465ea16de7477d110c654bbad0681a4ec133fe8d
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The "bootstrap" and "installer" crates depend on lzma-sys, which will
+build its own version of xz if it can't find the liblzma.pc through
+pkg-config.  Even though it's used as a library, xz here is a native
+build input, as it is used by the build system rather than the end
+product.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196214
-base-commit: 3d61633563fae7141b4a020fb1c4eae860711a5f
+ pkgs/development/compilers/rust/rustc.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index e3c20bebd499..668046ac12bc 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -2,7 +2,7 @@
+ , llvmShared, llvmSharedForBuild, llvmSharedForHost, llvmSharedForTarget, llvmPackages
+ , fetchurl, file, python3
+ , darwin, cmake, rust, rustPlatform
+-, pkg-config, openssl
++, pkg-config, openssl, xz
+ , libiconv
+ , which, libffi
+ , withBundledLLVM ? false
+@@ -41,6 +41,13 @@ in stdenv.mkDerivation rec {
+   # See: https://github.com/NixOS/nixpkgs/pull/56540#issuecomment-471624656
+   stripDebugList = [ "bin" ];
+ 
++  # The Rust pkg-config crate does not support prefixed pkg-config executables[1],
++  # but it does support checking these idiosyncratic PKG_CONFIG_${TRIPLE}
++  # environment variables.
++  # [1]: https://github.com/rust-lang/pkg-config-rs/issues/53
++  "PKG_CONFIG_${builtins.replaceStrings ["-"] ["_"] (rust.toRustTarget stdenv.buildPlatform)}" =
++    "${pkgsBuildHost.stdenv.cc.targetPrefix}pkg-config";
++
+   NIX_LDFLAGS = toString (
+        # when linking stage1 libstd: cc: undefined reference to `__cxa_begin_catch'
+        optional (stdenv.isLinux && !withBundledLLVM) "--push-state --as-needed -lstdc++ --pop-state"
+@@ -148,9 +155,11 @@ in stdenv.mkDerivation rec {
+   # use it for the normal build. This disables cmake in Nix.
+   dontUseCmakeConfigure = true;
+ 
++  depsBuildBuild = [ pkg-config ];
++
+   nativeBuildInputs = [
+     file python3 rustPlatform.rust.rustc cmake
+-    which libffi removeReferencesTo pkg-config
++    which libffi removeReferencesTo pkg-config xz
+   ];
+ 
+   buildInputs = [ openssl ]
