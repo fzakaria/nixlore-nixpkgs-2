@@ -1,21 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pyotgw: 2.0.3 -> 2.1.0
-Date: Sat, 15 Oct 2022 08:41:27 +0000
-Message-ID: <196093.c1279696844@nixpkgs.nixlore.dev>
-In-Reply-To: <196093@nixpkgs.nixlore.dev>
-References: <196093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] freeswitch: Fix build error
+Date: Sat, 15 Oct 2022 08:47:51 +0000
+Message-ID: <196106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196093#issuecomment-1279696844
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196106
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 196093` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.05`, triggered by a label in #192077.
 
-  3 packages built:
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- home-assistant-component-tests.opentherm_gw
-- python310Packages.pyotgw
-- python39Packages.pyotgw
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196106
+base-commit: d3974c99a5bde46166bf9c02b7a6580a4eee59df
