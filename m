@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] SoliCurses: init at unstable-2022-02-13
-Date: Sat, 15 Oct 2022 00:29:06 +0000
-Message-ID: <195694.r1143112648@nixpkgs.nixlore.dev>
-In-Reply-To: <195694@nixpkgs.nixlore.dev>
-References: <195694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] closurecompiler: 20220905 -> 20221004
+Date: Sat, 15 Oct 2022 00:32:09 +0000
+Message-ID: <195948.merged.1665793929@nixpkgs.nixlore.dev>
+In-Reply-To: <195948@nixpkgs.nixlore.dev>
+References: <195948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195694#pullrequestreview-1143112648
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195948
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 28e22af099ce588eec90ddb6db2479755c2b5b54.
