@@ -1,39 +1,64 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nginx: clear clients Connection headers
-Date: Sat, 15 Oct 2022 15:36:11 +0000
-Message-ID: <196154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nginx: clear clients Connection headers
+Date: Sat, 15 Oct 2022 15:36:12 +0000
+Message-ID: <196154.patch.2d3efd330141@nixpkgs.nixlore.dev>
+In-Reply-To: <196154@nixpkgs.nixlore.dev>
+References: <196154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196154/commits/2d3efd330141b14ff8ba6133768ea44b65d660dd
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196154
-base-commit: 597c24ce96172ecbadc321fa0bd34d73aa9bd5fd
+ nixos/doc/manual/from_md/release-notes/rl-2305.section.xml | 7 +++++++
+ nixos/doc/manual/release-notes/rl-2305.section.md          | 2 ++
+ nixos/modules/services/web-servers/nginx/default.nix       | 2 ++
+ 3 files changed, 11 insertions(+)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
+index 2ce4ce189cb4..87535cab12b3 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
+@@ -702,6 +702,13 @@
+           <literal>hipcc</literal>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <literal>services.nginx.recommendedProxySettings</literal> now
++          removes the <literal>Connection</literal> header preventing
++          clients from closing backend connections.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           Resilio sync secret keys can now be provided using a secrets
+diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
+index 148b317ba283..16f2714267d3 100644
+--- a/nixos/doc/manual/release-notes/rl-2305.section.md
++++ b/nixos/doc/manual/release-notes/rl-2305.section.md
+@@ -176,6 +176,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - `hip` has been separated into `hip`, `hip-common` and `hipcc`.
+ 
++- `services.nginx.recommendedProxySettings` now removes the `Connection` header preventing clients from closing backend connections.
++
+ - Resilio sync secret keys can now be provided using a secrets file at runtime, preventing these secrets from ending up in the Nix store.
+ 
+ - The `firewall` and `nat` module now has a nftables based implementation. Enable `networking.nftables` to use it.
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index c723b962c847..c0b90997ae9b 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -211,6 +211,8 @@ let
+         proxy_send_timeout      ${cfg.proxyTimeout};
+         proxy_read_timeout      ${cfg.proxyTimeout};
+         proxy_http_version      1.1;
++        # don't let clients close the keep-alive connection to upstream
++        proxy_set_header        "Connection" "";
+         include ${recommendedProxyConfig};
+       ''}
+ 
