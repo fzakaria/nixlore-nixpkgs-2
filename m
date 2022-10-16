@@ -1,26 +1,28 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tracker/tracker-miners: Whitelist "get_mempolicy"
-Date: Sun, 16 Oct 2022 04:11:07 +0000
-Message-ID: <196233@nixpkgs.nixlore.dev>
+Subject: freac: fix codec support
+Date: Sun, 16 Oct 2022 04:15:13 +0000
+Message-ID: <196234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196234
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-Currently, some fails fail to be extracted by tracker. Reading somewhat related bug reports, it was advised to run tracker3 extract <file> to see what's going on. On every failed file, I get ```Disallowed syscall "get_mempolicy" caught in sandbox```
-Searching, I found this bug report @ gnome gitlab https://gitlab.gnome.org/GNOME/tracker-miners/-/issues/234
+Currently, freac, while launchable, is more or less useless, as none of the codecs that are offered on other distros or the flatpak are available, only "meh! multi encoder hub" which doesnt even work either. 
+
+
 
 ### Expected behavior
-Files are successfully scanned by tracker
+Multiple codecs are available for use.
 
 ### Notify maintainers
-@bobby285271 @jtojnar @hedning @maxeaubrey
+@SCOTT-HAMILTON @shamilton 
 ### Metadata
 Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
 ```console
 m911t at Taihou in ~ % nix-shell -p nix-info --run "nix-info -m"
  - system: `"x86_64-linux"`
@@ -34,4 +36,4 @@ m911t at Taihou in ~ % nix-shell -p nix-info --run "nix-info -m"
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/196233
+GitHub: https://github.com/NixOS/nixpkgs/issues/196234
