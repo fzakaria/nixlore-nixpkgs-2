@@ -1,20 +1,19 @@
-From: "jhheider" <jhheider@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: musl: Trivial binaries built with musl will fault on nixos
-Date: Mon, 10 Oct 2022 18:33:43 +0000
-Message-ID: <94228.c1273678893@nixpkgs.nixlore.dev>
-In-Reply-To: <94228@nixpkgs.nixlore.dev>
-References: <94228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dwm: add option package
+Date: Sun, 16 Oct 2022 18:18:48 +0000
+Message-ID: <94185.r1143322615@nixpkgs.nixlore.dev>
+In-Reply-To: <94185@nixpkgs.nixlore.dev>
+References: <94185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94228#issuecomment-1273678893
-X-GitHub-Login: jhheider
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94185#pullrequestreview-1143322615
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the specific use case of producing static binaries (with musl-clang), this seems to work:
+Approved.
 
-```shell
-sed -i.bak -e 's/-dynamic-linker "\$ldso"//' ld.musl-clang
-sed -i.bak -e 's/^sflags=$/sflags="-static"/' musl-clang
-```
+I created a PR almost identical to this one. This PR looks good 👍
+
+Reviewed-by: bobvanderlinden <bobvanderlinden@users.noreply.github.com>
