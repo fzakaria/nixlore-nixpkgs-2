@@ -1,41 +1,33 @@
-From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
+From: "Rhys Davies" <rhys@memes.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] matrix-appservice-irc: Compile typescript
-Date: Sun, 16 Oct 2022 08:24:44 +0000
-Message-ID: <196253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] matrix-appservice-irc: Compile typescript
+Date: Sun, 16 Oct 2022 08:24:45 +0000
+Message-ID: <196253.patch.8eda146bb2f7@nixpkgs.nixlore.dev>
+In-Reply-To: <196253@nixpkgs.nixlore.dev>
+References: <196253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196253/commits/8eda146bb2f723e72b28c73c7097664f62e0ddf5
 X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The app currently doesn't run as we don't compile the typescript files during build. This fixes that
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Rhys Davies <rhys@memes.nz>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196253
-base-commit: 2e193264db568a42b342e4b914dc314383a6194c
+ pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix b/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
+index d76846bd2c4a..f8b0711f10bc 100644
+--- a/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
++++ b/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
+@@ -24,6 +24,9 @@ ourNodePackages.package.override {
+   dontAutoPatchelf = true;
+ 
+   postInstall = ''
++    # Compile typescript
++    npm run build
++
+     makeWrapper '${nodejs}/bin/node' "$out/bin/matrix-appservice-irc" \
+       --add-flags "$out/lib/node_modules/matrix-appservice-irc/app.js"
+   '';
