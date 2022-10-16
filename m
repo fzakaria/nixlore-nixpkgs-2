@@ -1,15 +1,15 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sleuthkit package is not building JNI libraries needed by clients like autopsy
-Date: Sat, 15 Oct 2022 14:12:22 +0000
-Message-ID: <138724.closed.1665843142@nixpkgs.nixlore.dev>
-In-Reply-To: <138724@nixpkgs.nixlore.dev>
-References: <138724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: use native qemu when cross-compiling
+Date: Sun, 16 Oct 2022 21:02:36 +0000
+Message-ID: <138774.c1280056737@nixpkgs.nixlore.dev>
+In-Reply-To: <138774@nixpkgs.nixlore.dev>
+References: <138774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138724
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138774#issuecomment-1280056737
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Rebased to fix merge conflict
