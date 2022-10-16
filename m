@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/duckdns: init
-Date: Sun, 16 Oct 2022 23:33:08 +0000
-Message-ID: <196297.rc996525007@nixpkgs.nixlore.dev>
+Date: Sun, 16 Oct 2022 23:33:16 +0000
+Message-ID: <196297.rc996525068@nixpkgs.nixlore.dev>
 In-Reply-To: <196297.patch.a4849b2b2d0b@nixpkgs.nixlore.dev>
 References: <196297@nixpkgs.nixlore.dev> <196297.patch.a4849b2b2d0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196297#discussion_r996525007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196297#discussion_r996525068
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/misc/duckdns.nix b/nixos/modules/services/misc/duckdns.nix
 > @@ -0,0 +1,74 @@
 > [...]
-> +{
 > +
-> +  ###### interface
+> +  };
 > +
-> +  options = {
 > +
-> +    services.duckdns = {
+> +  ###### implementation
+> +
+> +  config = mkIf cfg.enable {
 > +
 
 ```suggestion
-{
-  options = {
-    services.duckdns = {
+  config = mkIf cfg.enable {
 ```
