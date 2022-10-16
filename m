@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rtw89 kernel module broken on current default kernel 5.15
-Date: Sun, 16 Oct 2022 18:02:23 +0000
-Message-ID: <177844.c1280021384@nixpkgs.nixlore.dev>
-In-Reply-To: <177844@nixpkgs.nixlore.dev>
-References: <177844@nixpkgs.nixlore.dev>
+Subject: Re: Qt/KDE applications segfault on start due to stale qmlcache
+Date: Sun, 16 Oct 2022 21:20:41 +0000
+Message-ID: <177720.c1280059953@nixpkgs.nixlore.dev>
+In-Reply-To: <177720@nixpkgs.nixlore.dev>
+References: <177720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177844#issuecomment-1280021384
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177720#issuecomment-1280059953
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I would indeed be somewhat concerned about messing with dates and KDE things. Not exactly related, but see:
 
-https://discourse.nixos.org/t/getting-realtek-8852be-driver-to-work-under-nixos/22526/1
+ - https://github.com/NixOS/mobile-nixos/commit/70de5008f33fd0c750ebaee2262fd466da1c9159
