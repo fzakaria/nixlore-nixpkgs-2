@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] libical: fix tests with 32-bit time_t
-Date: Sun, 16 Oct 2022 09:53:22 +0000
-Message-ID: <196229.merged.1665914002@nixpkgs.nixlore.dev>
-In-Reply-To: <196229@nixpkgs.nixlore.dev>
-References: <196229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] GNOME: staging updates
+Date: Sun, 16 Oct 2022 10:02:47 +0000
+Message-ID: <196100.r1143276825@nixpkgs.nixlore.dev>
+In-Reply-To: <196100@nixpkgs.nixlore.dev>
+References: <196100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196229
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196100#pullrequestreview-1143276825
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 05b588218bf689c2e42d78ec117e72f673539efb.
+Approved.
+
+Diff looks good, changes look good.
+
+Reviewed-by: amaxine <amaxine@users.noreply.github.com>
