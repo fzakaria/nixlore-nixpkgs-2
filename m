@@ -1,17 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] minetestWithPackages,minetestPackages: init (minetest bundled with mods and games, package set generated from ContentDB)
-Date: Sun, 16 Oct 2022 16:17:12 +0000
-Message-ID: <194749.c1280001212@nixpkgs.nixlore.dev>
-In-Reply-To: <194749@nixpkgs.nixlore.dev>
-References: <194749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix: updating all-cabal-hashes do not invalidate callHackage
+Date: Sun, 16 Oct 2022 16:29:03 +0000
+Message-ID: <194753.c1280003392@nixpkgs.nixlore.dev>
+In-Reply-To: <194753@nixpkgs.nixlore.dev>
+References: <194753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194749#issuecomment-1280001212
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194753#issuecomment-1280003392
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I explained why I think merging this is reasonable and provided a history of relevant discussions.
+@guibou Looks like you might need to re-generate the manual?
 
-Can I at least get some constructive criticism instead of _downvotes and laughs_?
+Also, while you're at it, could you fix the commit message from your last commit message?  Even if you created the commit through the GitHub UI, it should still have the same `packageName: commit message` format as other commits.
