@@ -1,15 +1,18 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfe: 1.42 -> 1.44
-Date: Sun, 16 Oct 2022 19:26:57 +0000
-Message-ID: <196200.merged.1665948417@nixpkgs.nixlore.dev>
-In-Reply-To: <196200@nixpkgs.nixlore.dev>
-References: <196200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.withings-api: init at 2.4.0
+Date: Sun, 16 Oct 2022 19:27:25 +0000
+Message-ID: <196312.r1143329050@nixpkgs.nixlore.dev>
+In-Reply-To: <196312@nixpkgs.nixlore.dev>
+References: <196312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196200
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196312#pullrequestreview-1143329050
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec96702d7dbc5d3af40ef1c4d28040ec4a0f11e8.
+Changes requested.
+
+- Please move the home-assistant changes into a separate commit. Check the `git log` for `component-packages.nix` for ideas how to name it.
+- Also use `pkgs/servers/home-assistant/parse_requirements.py` to update the components list, don't do it by hand, because you missed something. 😉
