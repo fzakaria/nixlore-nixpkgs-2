@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib/options/showOption: fix quoting of attr-names that are not identifiers
-Date: Sun, 16 Oct 2022 18:09:02 +0000
-Message-ID: <194035.c1280022711@nixpkgs.nixlore.dev>
-In-Reply-To: <194035@nixpkgs.nixlore.dev>
-References: <194035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pass-genphrase: fix error when run without python in PATH
+Date: Sun, 16 Oct 2022 18:27:34 +0000
+Message-ID: <193586.merged.1665944854@nixpkgs.nixlore.dev>
+In-Reply-To: <193586@nixpkgs.nixlore.dev>
+References: <193586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194035#issuecomment-1280022711
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193586
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth so is it fine to keep that as-is? And: anything else tbd here? :)
+Merged into master as 053cc7bf32344944954ef4c1beef7b32fe848ccb.
