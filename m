@@ -1,17 +1,15 @@
-From: "codyps" <codyps@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] f3: fix build on darwin
-Date: Sun, 16 Oct 2022 00:34:35 +0000
-Message-ID: <194312.c1279859615@nixpkgs.nixlore.dev>
-In-Reply-To: <194312@nixpkgs.nixlore.dev>
-References: <194312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] elk6: remove
+Date: Sun, 16 Oct 2022 10:40:33 +0000
+Message-ID: <194420.c1279942559@nixpkgs.nixlore.dev>
+In-Reply-To: <194420@nixpkgs.nixlore.dev>
+References: <194420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194312#issuecomment-1279859615
-X-GitHub-Login: codyps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194420#issuecomment-1279942559
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM if parted is only required for linux (not darwin) the optional with isDarwin is fine. 👍
-
-Yes, that is the case. The `f3` default.nix already limits what executables are built with an isDarwin check to ones that don't need parted.
+OpenSearch support is probably the way forward for parsedmarc as well. Currently, they've just pinned the old version of the `elasticsearch` python package to maintain compatibility - one alternative would be for us to do the same once we have an OpenSearch module in place.
