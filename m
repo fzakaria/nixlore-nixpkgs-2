@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yandex-browser: 22.1.3.907-1 -> 22.9.1.1110-1
-Date: Sun, 16 Oct 2022 15:45:05 +0000
-Message-ID: <196288.c1279995194@nixpkgs.nixlore.dev>
-In-Reply-To: <196288@nixpkgs.nixlore.dev>
-References: <196288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.adafruit-platformdetect: 3.31.0 -> 3.32.0
+Date: Sun, 16 Oct 2022 15:45:57 +0000
+Message-ID: <196287.c1279995348@nixpkgs.nixlore.dev>
+In-Reply-To: <196287@nixpkgs.nixlore.dev>
+References: <196287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196288#issuecomment-1279995194
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196287#issuecomment-1279995348
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build
+Result of `nixpkgs-review pr 196287` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.adafruit-platformdetect
+- python39Packages.adafruit-platformdetect
