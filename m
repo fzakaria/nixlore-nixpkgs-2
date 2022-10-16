@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grass: fix build on aarch64-darwin
-Date: Sat, 15 Oct 2022 22:06:39 +0000
-Message-ID: <195173.rc996359660@nixpkgs.nixlore.dev>
-In-Reply-To: <195173.rc996311094@nixpkgs.nixlore.dev>
-References: <195173@nixpkgs.nixlore.dev> <195173.rc996311094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-hypervisor: add debug info
+Date: Sun, 16 Oct 2022 00:00:33 +0000
+Message-ID: <195207.merged.1665878433@nixpkgs.nixlore.dev>
+In-Reply-To: <195207@nixpkgs.nixlore.dev>
+References: <195207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195173#discussion_r996359660
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195207
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/gis/grass/default.nix b/pkgs/applications/gis/grass/default.nix
-> @@ -16,14 +16,13 @@ stdenv.mkDerivation rec {
-> [...]
-> -  libLAS proj-datumgrid zstd wrapGAppsHook ]
-> -    ++ lib.optionals stdenv.isLinux [ cairo pdal wxGTK31 ]
-> -    ++ lib.optional stdenv.isDarwin wxmac
-> -    ++ (with python3Packages; [ python python-dateutil numpy ]
-> -      ++ lib.optional stdenv.isDarwin wxPython_4_0
-> -      ++ lib.optional stdenv.isLinux wxPython_4_1);
-> +  buildInputs = [
-> +    cairo flex bison zlib proj gdal libtiff libpng fftw sqlite
-
-Done.
+Merged into master as 234871ac1ab2345ce01cd866238b09743e68061d.
