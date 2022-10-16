@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.17.2 -> 1.17.3
-Date: Sun, 16 Oct 2022 18:20:30 +0000
-Message-ID: <196187.c1280024972@nixpkgs.nixlore.dev>
-In-Reply-To: <196187@nixpkgs.nixlore.dev>
-References: <196187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dwm: add package option
+Date: Sun, 16 Oct 2022 18:21:13 +0000
+Message-ID: <196301.c1280025119@nixpkgs.nixlore.dev>
+In-Reply-To: <196301@nixpkgs.nixlore.dev>
+References: <196301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196187#issuecomment-1280024972
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196301#issuecomment-1280025119
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@techknowlogick @kilianar do you think it's feasible to backport the patch to 22.05?
+@ck3d Shall I close this one so that we can merge the original one? Or is it more practical make the changes here and merge this one as it is up-to-date with master?
