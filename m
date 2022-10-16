@@ -1,24 +1,45 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "MordragT" <MordragT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: add vulkanLayers option and default it to device-select, overlay
-Date: Sun, 16 Oct 2022 21:41:58 +0000
-Message-ID: <196310.rc996498894@nixpkgs.nixlore.dev>
-In-Reply-To: <196310.rc996489590@nixpkgs.nixlore.dev>
-References: <196310@nixpkgs.nixlore.dev> <196310.rc996489590@nixpkgs.nixlore.dev>
+Subject: s3fs fails build because of no matching fsspec
+Date: Sun, 16 Oct 2022 21:43:53 +0000
+Message-ID: <196321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196310#discussion_r996498894
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196321
+X-GitHub-Login: MordragT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -119,7 +120,8 @@ self = stdenv.mkDerivation {
->      "-Dgallium-opencl=icd" # Enable the gallium OpenCL frontend
->      "-Dclang-libdir=${llvmPackages.clang-unwrapped.lib}/lib"
->    ] ++ optional enablePatentEncumberedCodecs
-> -    "-Dvideo-codecs=h264dec,h264enc,h265dec,h265enc,vc1dec";
-> +    "-Dvideo-codecs=h264dec,h264enc,h265dec,h265enc,vc1dec"
-> +  ++ lib.optionals (vulkanLayers != []) [ "-D vulkan-layers=${builtins.concatStringsSep "," vulkanLayers}" ];
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install dvc with aws integration
 
-Done
+### Build log
+```
+ERROR: Could not find a version that satisfies the requirement fsspec==2022.8.2 (from s3fs) (from versions: none)
+       > ERROR: No matching distribution found for fsspec==2022.8.2
+```
+
+### Additional context
+I am running nixos on the unstable branch.
+
+### Notify maintainers
+@costrouc
+@teh 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.68, NixOS, 22.11 (Raccoon), 22.11.20220926.62228cc`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Probably fsspec needs an update to 2022.8.2
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/196321
