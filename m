@@ -1,33 +1,27 @@
-From: "Zane van Iperen" <zane@zanevaniperen.com>
+From: "kilianar" <kilianar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] navidrome: use ffmpeg-headless
-Date: Sun, 16 Oct 2022 11:24:32 +0000
-Message-ID: <196263.patch.d1f673e3b629@nixpkgs.nixlore.dev>
-In-Reply-To: <196263@nixpkgs.nixlore.dev>
-References: <196263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.17.2 -> 1.17.3
+Date: Sun, 16 Oct 2022 11:27:23 +0000
+Message-ID: <196187.rc996429664@nixpkgs.nixlore.dev>
+In-Reply-To: <196187.rc996357472@nixpkgs.nixlore.dev>
+References: <196187@nixpkgs.nixlore.dev> <196187.rc996357472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196263/commits/d1f673e3b62964da0f2d88cbd711178e59f51066
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196187#discussion_r996429664
+X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
+> @@ -14,12 +14,12 @@
+> [...]
+>  buildGoPackage rec {
+>    pname = "gitea";
+> -  version = "1.17.2";
+> +  version = "1.17.3";
+>  
+>    # not fetching directly from the git repo, because that lacks several vendor files for the web UI
+>    src = fetchurl {
+>      url = "https://github.com/go-gitea/gitea/releases/download/v${version}/gitea-src-${version}.tar.gz";
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b73de2b57606..d1f8b6bf315d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -37612,7 +37612,9 @@ with pkgs;
- 
-   gpio-utils = callPackage ../os-specific/linux/kernel/gpio-utils.nix { };
- 
--  navidrome = callPackage ../servers/misc/navidrome {};
-+  navidrome = callPackage ../servers/misc/navidrome {
-+    ffmpeg = ffmpeg-headless;
-+  };
- 
-   zalgo = callPackage ../tools/misc/zalgo { };
- 
+Done
