@@ -1,46 +1,66 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos: Restore test DX
-Date: Sun, 16 Oct 2022 14:41:12 +0000
-Message-ID: <196281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tests: Generalize nix-build file.nix hack to testing-python.nix
+Date: Sun, 16 Oct 2022 14:41:13 +0000
+Message-ID: <196281.patch.611f247810ab@nixpkgs.nixlore.dev>
+In-Reply-To: <196281@nixpkgs.nixlore.dev>
+References: <196281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196281/commits/611f247810ab76bedd6ed544068232982c071f06
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
- - Fixes `nix-build nixos/tests/<file>.nix` test invocations for test files that `import ./testing-python.nix` rather than `imports ./make-test-python.nix`.
- - Delays a warning that came too soon; see commit message.
-
-Apologies for breaking that in the first place. My focus was too much on not breaking the actual tests on hydra etc.
-
-The manual documents `nix-build -A nixosTests.<attr>`, but that's of course not enough to change people's ways. We _might_ consider cleaning up the hack and boilerplate that make `nix-build file.nix` possible later, but that should come with a plan to make the switch less painful.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196281
-base-commit: 009567814bfea842f1bb52e4de2d56a241c4190b
+ nixos/lib/testing-python.nix     | 10 ++++++++--
+ nixos/tests/make-test-python.nix |  4 +---
+ 2 files changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
+index f63b6c78f6da..d7204a2bc143 100644
+--- a/nixos/lib/testing-python.nix
++++ b/nixos/lib/testing-python.nix
+@@ -29,7 +29,9 @@ rec {
+     };
+   };
+ 
+-  # Make a full-blown test
++  # Make a full-blown test (legacy)
++  # For an official public interface to the tests, see
++  # https://nixos.org/manual/nixos/unstable/index.html#sec-calling-nixos-tests
+   makeTest =
+     { machine ? null
+     , nodes ? {}
+@@ -48,7 +50,8 @@ rec {
+           else builtins.unsafeGetAttrPos "testScript" t)
+     , extraPythonPackages ? (_ : [])
+     , interactive ? {}
+-    } @ t:
++    } @ t: let
++    testConfig =
+       (evalTest {
+         imports = [
+           { _file = "makeTest parameters"; config = t; }
+@@ -60,6 +63,9 @@ rec {
+           }
+         ];
+       }).config;
++    in
++      testConfig.test   # For nix-build
++        // testConfig;  # For all-tests.nix
+ 
+   simpleTest = as: (makeTest as).test;
+ 
+diff --git a/nixos/tests/make-test-python.nix b/nixos/tests/make-test-python.nix
+index c3bbd6742372..7a96f538d8d7 100644
+--- a/nixos/tests/make-test-python.nix
++++ b/nixos/tests/make-test-python.nix
+@@ -6,6 +6,4 @@ f: {
+ 
+ with import ../lib/testing-python.nix { inherit system pkgs; };
+ 
+-let testConfig = makeTest (if pkgs.lib.isFunction f then f (args // { inherit pkgs; inherit (pkgs) lib; }) else f);
+-in testConfig.test   # For nix-build
+-     // testConfig   # For all-tests.nix
++makeTest (if pkgs.lib.isFunction f then f (args // { inherit pkgs; inherit (pkgs) lib; }) else f)
