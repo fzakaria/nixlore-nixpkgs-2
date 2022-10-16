@@ -1,40 +1,38 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.androidtv: 0.0.68 -> 0.0.69
-Date: Sun, 16 Oct 2022 07:32:37 +0000
-Message-ID: <196246.patch.b236351cc371@nixpkgs.nixlore.dev>
-In-Reply-To: <196246@nixpkgs.nixlore.dev>
-References: <196246@nixpkgs.nixlore.dev>
+Subject: Upgade request: code-server: 4.0.1 -> 4.7.1
+Date: Sun, 16 Oct 2022 07:33:02 +0000
+Message-ID: <196247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196246/commits/b236351cc3715fa596ec7bc123e4299b12201ca1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196247
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/androidtv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The `code-server` package has been out-of-date for a while now, but now the very nice [Nix IDE plugin](https://marketplace.visualstudio.com/items?itemName=jnoortheen.nix-ide) has broken due to its age:
+```
+Activating extension 'jnoortheen.nix-ide' failed: The language client requires VS Code version ^1.67.0 but received version 1.63.0.
+```
+###### Checklist
 
-diff --git a/pkgs/development/python-modules/androidtv/default.nix b/pkgs/development/python-modules/androidtv/default.nix
-index 5af0c0b63cdc..561cbe5ddac9 100644
---- a/pkgs/development/python-modules/androidtv/default.nix
-+++ b/pkgs/development/python-modules/androidtv/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "androidtv";
--  version = "0.0.68";
-+  version = "0.0.69";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "JeffLIrion";
-     repo = "python-androidtv";
-     rev = "v${version}";
--    hash = "sha256-cRupsdHpzzxV57ZsuWqZBvtbMYWwXFSVLqsNJ7kfpPA=";
-+    hash = "sha256-GfwXYugDrxOe9ekC1M7mi0BuqmohHdgZVTO4J8+B5iI=";
-   };
- 
-   propagatedBuildInputs = [
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: code-server
+
+current version: 4.0.1
+desired version: 4.7.1
+
+###### Notify maintainers
+
+maintainers: @offlinehacker
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/196247
