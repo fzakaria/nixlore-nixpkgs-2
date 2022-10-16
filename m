@@ -1,32 +1,41 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] hedgedoc: refactor to fix editor crashing, replace inactive maintainer with myself
-Date: Sun, 16 Oct 2022 18:24:08 +0000
-Message-ID: <196305.patch.92c9d6a02c1c@nixpkgs.nixlore.dev>
-In-Reply-To: <196305@nixpkgs.nixlore.dev>
-References: <196305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mautrix-whatsapp: 0.7.0 -> 0.7.1
+Date: Sun, 16 Oct 2022 18:24:23 +0000
+Message-ID: <196306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196305/commits/92c9d6a02c1c1472e665f6fd3f07bf5e6676fffb
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196306
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1653d2e3e20ee32dfb0888192806f54c93b3b187)
+
+###### Description of changes
+ChangeLog: https://github.com/mautrix/whatsapp/releases/tag/v0.7.1
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/servers/web-apps/hedgedoc/default.nix |    76 +-
- pkgs/servers/web-apps/hedgedoc/pin.json    |     5 -
- pkgs/servers/web-apps/hedgedoc/update.sh   |    18 +-
- pkgs/servers/web-apps/hedgedoc/yarn.lock   | 11752 -------------------
- 4 files changed, 25 insertions(+), 11826 deletions(-)
- delete mode 100644 pkgs/servers/web-apps/hedgedoc/pin.json
- delete mode 100644 pkgs/servers/web-apps/hedgedoc/yarn.lock
-
-[nixlore: this patch is 549458 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/servers/web-apps/hedgedoc/default.nix b/pkgs/servers/web-apps/hedgedoc/default.nix
-diff --git a/pkgs/servers/web-apps/hedgedoc/pin.json b/pkgs/servers/web-apps/hedgedoc/pin.json
-diff --git a/pkgs/servers/web-apps/hedgedoc/update.sh b/pkgs/servers/web-apps/hedgedoc/update.sh
-diff --git a/pkgs/servers/web-apps/hedgedoc/yarn.lock b/pkgs/servers/web-apps/hedgedoc/yarn.lock
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/92c9d6a02c1c1472e665f6fd3f07bf5e6676fffb.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/196306
+base-commit: 210a84c96814e603a29087298c6352e3487bd14c
