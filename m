@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cariddi: 1.1.8 -> 1.1.9
-Date: Sun, 16 Oct 2022 04:52:11 +0000
-Message-ID: <196061.merged.1665895931@nixpkgs.nixlore.dev>
-In-Reply-To: <196061@nixpkgs.nixlore.dev>
-References: <196061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] terraform-providers: update 2022-10-16
+Date: Sun, 16 Oct 2022 05:21:51 +0000
+Message-ID: <196232.merged.1665897711@nixpkgs.nixlore.dev>
+In-Reply-To: <196232@nixpkgs.nixlore.dev>
+References: <196232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196061
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196232
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a96ef0aff08a6b9f8297729db455bfe06685dd0.
+Merged into master as 949c5ef0e9361cffec064c48c38bb52a8ec26e6c.
