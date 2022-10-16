@@ -1,15 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-cmp: follow HEAD and update
-Date: Sun, 16 Oct 2022 16:06:15 +0000
-Message-ID: <196184.merged.1665936375@nixpkgs.nixlore.dev>
-In-Reply-To: <196184@nixpkgs.nixlore.dev>
-References: <196184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ffmpeg{,_{4,5}}-headless: init
+Date: Sun, 16 Oct 2022 16:06:46 +0000
+Message-ID: <196263.rc996460877@nixpkgs.nixlore.dev>
+In-Reply-To: <196263.rc996448406@nixpkgs.nixlore.dev>
+References: <196263@nixpkgs.nixlore.dev> <196263.rc996448406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196184
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196263#discussion_r996460877
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1492aa5729307727902369a1229189d140845ee2.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -18421,9 +18421,28 @@ with pkgs;
+> [...]
+> +
+> +  ffmpeg_5-headless = callPackage ../development/libraries/ffmpeg/5.nix {
+> +    inherit (darwin.apple_sdk.frameworks) Cocoa CoreMedia VideoToolbox;
+> +
+> +    sdlSupport = false;
+> +    vdpauSupport = false;
+> +    pulseaudioSupport = false;
+> +    libva = libva-minimal;
+
+Awesome, thank you!
