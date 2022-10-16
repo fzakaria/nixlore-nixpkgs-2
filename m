@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tixati: 2.89 -> 3.16
-Date: Sun, 16 Oct 2022 17:55:42 +0000
-Message-ID: <193815.c1280020151@nixpkgs.nixlore.dev>
-In-Reply-To: <193815@nixpkgs.nixlore.dev>
-References: <193815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib/options/showOption: fix quoting of attr-names that are not identifiers
+Date: Sun, 16 Oct 2022 18:09:02 +0000
+Message-ID: <194035.c1280022711@nixpkgs.nixlore.dev>
+In-Reply-To: <194035@nixpkgs.nixlore.dev>
+References: <194035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193815#issuecomment-1280020151
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194035#issuecomment-1280022711
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd opt for removal of this package, it's unfree and unmaintained.
+@roberth so is it fine to keep that as-is? And: anything else tbd here? :)
