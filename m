@@ -1,27 +1,19 @@
-From: "mgttlinger" <mgttlinger@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nusmv: init at 2.6.0
-Date: Sun, 16 Oct 2022 16:23:10 +0000
-Message-ID: <195226.rc996462788@nixpkgs.nixlore.dev>
-In-Reply-To: <195226.rc996229908@nixpkgs.nixlore.dev>
-References: <195226@nixpkgs.nixlore.dev> <195226.rc996229908@nixpkgs.nixlore.dev>
+Subject: Re: darwin: qemu does not build with vmnet support
+Date: Sun, 16 Oct 2022 16:46:49 +0000
+Message-ID: <195459.c1280006741@nixpkgs.nixlore.dev>
+In-Reply-To: <195459@nixpkgs.nixlore.dev>
+References: <195459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195226#discussion_r996462788
-X-GitHub-Login: mgttlinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195459#issuecomment-1280006741
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/nusmv/default.nix b/pkgs/applications/science/logic/nusmv/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "A new symbolic model checker for the analysis of synchronous finite-state and infinite-state systems";
-> +    homepage = "https://nuxmv.fbk.eu/pmwiki.php";
-> +    maintainers = with maintainers; [ mgttlinger ];
-> +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-> +    platforms = platforms.linux;
+Colin Arnott ***@***.***> writes:
 
-I resolved it by implementing 32bit binary pulling as well.
+> are there any other features or flags we should be enabling to maintain compatibility with homebrew? (as that is how the qemu docs suggest installing on macos)
+
+Yes, I'd merge PRs to add any other features our QEMU package is still missing.
