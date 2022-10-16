@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazarr: 1.1.1 -> 1.1.2
-Date: Sun, 16 Oct 2022 01:49:05 +0000
-Message-ID: <196226.patch.929351a8ec38@nixpkgs.nixlore.dev>
-In-Reply-To: <196226@nixpkgs.nixlore.dev>
-References: <196226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] apple_sdk_11_0: generate frameworks.nix
+Date: Sun, 16 Oct 2022 02:08:25 +0000
+Message-ID: <196197.rc996376536@nixpkgs.nixlore.dev>
+In-Reply-To: <196197.patch.0c3aaf3e6c12@nixpkgs.nixlore.dev>
+References: <196197@nixpkgs.nixlore.dev> <196197.patch.0c3aaf3e6c12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196226/commits/929351a8ec38cd95ca4bdf72b24a41bcc749f01f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196197#discussion_r996376536
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/bazarr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/apple_sdk.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/apple_sdk.nix
+> @@ -152,30 +152,86 @@ in rec {
+> [...]
+> +      QTKit                   = { inherit CoreMedia CoreMediaIO MediaToolbox VideoToolbox; };
+> +      Quartz                  = { inherit QTKit; };
+> +      QuartzCore              = { inherit ApplicationServices CoreImage CoreVideo Metal OpenCL libobjc; };
+> +      Security                = { inherit IOKit libDER; };
+> +      TWAIN                   = { inherit Carbon; };
+> +      VideoDecodeAcceleration = { inherit CoreVideo; };
+> +      WebKit                  = { inherit ApplicationServices Carbon libobjc; };
+> +    };
 
-diff --git a/pkgs/servers/bazarr/default.nix b/pkgs/servers/bazarr/default.nix
-index ae7e4b868882..2c58a0fdb323 100644
---- a/pkgs/servers/bazarr/default.nix
-+++ b/pkgs/servers/bazarr/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bazarr";
--  version = "1.1.1";
-+  version = "1.1.2";
- 
-   sourceRoot = ".";
- 
-   src = fetchurl {
-     url = "https://github.com/morpheus65535/bazarr/releases/download/v${version}/bazarr.zip";
--    sha256 = "sha256-ClVHThhcf4QkYhgJevTKroBe0z0YZX83qKFB0thH6eM=";
-+    sha256 = "sha256-cTSRfnMYAyoOoTy0wx8sxqyS92zP6GZu8aH5hRRTxU4=";
-   };
- 
-   nativeBuildInputs = [ unzip makeWrapper ];
+These are quite a lot. How were these figured out?
+
+Could this at least be partially automated somehow?
