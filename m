@@ -1,16 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsMusl.netbsd.install failing on staging-next
-Date: Sun, 16 Oct 2022 16:39:48 +0000
-Message-ID: <195986.c1280005448@nixpkgs.nixlore.dev>
-In-Reply-To: <195986@nixpkgs.nixlore.dev>
-References: <195986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: use upstream make install
+Date: Sun, 16 Oct 2022 16:47:24 +0000
+Message-ID: <195744.c1280006839@nixpkgs.nixlore.dev>
+In-Reply-To: <195744@nixpkgs.nixlore.dev>
+References: <195744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195986#issuecomment-1280005448
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195744#issuecomment-1280006839
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like we should add back the fts input, with a comment saying to
-check pkgsMusl.netbsd.install before removing it again?
+@dotlambda or @rnhmjoj any comment on here? I don't really see a downside to this, and it should make the package easier to maintain going forward. I understand the qt6 version makes things kinda messy, but ideally the qt6 work will soon be a part of an official release and we can remove the extra logic soon, and then we'll have a much simpler package to deal with.
