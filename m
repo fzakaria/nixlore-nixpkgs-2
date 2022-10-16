@@ -1,55 +1,41 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gptfdisk: fix runtime problems with popt 1.19
-Date: Sun, 16 Oct 2022 10:20:10 +0000
-Message-ID: <196259.patch.108dee1e3ab4@nixpkgs.nixlore.dev>
-In-Reply-To: <196259@nixpkgs.nixlore.dev>
-References: <196259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] pkgsMusl.netbsd.install: fix build
+Date: Sun, 16 Oct 2022 10:22:33 +0000
+Message-ID: <196260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196259/commits/108dee1e3ab442635bbe7b0697c5d40f0139e524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196260
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/gptfdisk/default.nix     |  5 +++++
- pkgs/tools/system/gptfdisk/popt-1-19.patch | 13 +++++++++++++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/tools/system/gptfdisk/popt-1-19.patch
+###### Description of changes
 
-diff --git a/pkgs/tools/system/gptfdisk/default.nix b/pkgs/tools/system/gptfdisk/default.nix
-index 871d309d5304..436aec4c552f 100644
---- a/pkgs/tools/system/gptfdisk/default.nix
-+++ b/pkgs/tools/system/gptfdisk/default.nix
-@@ -12,6 +12,11 @@ stdenv.mkDerivation rec {
-   };
- 
-   patches = [
-+    # issues with popt 1.19 (from upstream but not yet released):
-+    # https://sourceforge.net/p/gptfdisk/code/ci/5d5e76d369a412bfb3d2cebb5fc0a7509cef878d/
-+    # https://github.com/rpm-software-management/popt/issues/80
-+    ./popt-1-19.patch
-+
-     # fix UUID generation (from upstream but not yet released):
-     # https://sourceforge.net/p/gptfdisk/code/ci/6a8416cbd12d55f882bb751993b94f72d338d96f/
-     # https://www.mail-archive.com/debian-bugs-dist@lists.debian.org/msg1853985.html
-diff --git a/pkgs/tools/system/gptfdisk/popt-1-19.patch b/pkgs/tools/system/gptfdisk/popt-1-19.patch
-new file mode 100644
-index 000000000000..ae971362cdd5
---- /dev/null
-+++ b/pkgs/tools/system/gptfdisk/popt-1-19.patch
-@@ -0,0 +1,13 @@
-+diff --git a/gptcl.cc b/gptcl.cc
-+index 34c9421..0d578eb 100644
-+--- a/gptcl.cc
-++++ b/gptcl.cc
-+@@ -155,7 +155,7 @@ int GPTDataCL::DoOptions(int argc, char* argv[]) {
-+    } // while
-+ 
-+    // Assume first non-option argument is the device filename....
-+-   device = (char*) poptGetArg(poptCon);
-++   device = strdup((char*) poptGetArg(poptCon));
-+    poptResetContext(poptCon);
-+ 
-+    if (device != NULL) {
+#195986
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196260
+base-commit: 18a642390049e57ffa05f72a71e4e7ce95d91b34
