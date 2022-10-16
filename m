@@ -1,15 +1,17 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/neovim: add note about not loading init.vim
-Date: Sun, 16 Oct 2022 19:00:00 +0000
-Message-ID: <195380.merged.1665946800@nixpkgs.nixlore.dev>
-In-Reply-To: <195380@nixpkgs.nixlore.dev>
-References: <195380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcpuid: 0.5.1 -> 0.6.0
+Date: Sun, 16 Oct 2022 21:53:28 +0000
+Message-ID: <195312.r1143343842@nixpkgs.nixlore.dev>
+In-Reply-To: <195312@nixpkgs.nixlore.dev>
+References: <195312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195380
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195312#pullrequestreview-1143343842
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62084519036017d18667c35ce959cf888d1f37ce.
+Approved.
+
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
