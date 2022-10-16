@@ -1,19 +1,27 @@
-From: "pakaca" <pakaca@users.noreply.github.com>
+From: "impl" <impl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freshrss: init at 1.20.0, tests and module
-Date: Sat, 15 Oct 2022 22:51:06 +0000
-Message-ID: <190172.c1279846384@nixpkgs.nixlore.dev>
-In-Reply-To: <190172@nixpkgs.nixlore.dev>
-References: <190172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] p4v: 2021.3.2186916 -> 2022.2.2336701, fix ELF patching, add macOS support
+Date: Sun, 16 Oct 2022 04:32:42 +0000
+Message-ID: <190073.rc996386968@nixpkgs.nixlore.dev>
+In-Reply-To: <190073.rc990560433@nixpkgs.nixlore.dev>
+References: <190073@nixpkgs.nixlore.dev> <190073.rc990560433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190172#issuecomment-1279846384
-X-GitHub-Login: pakaca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190073#discussion_r996386968
+X-GitHub-Login: impl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The greader API is not working for me. Mobile apps and newsboat fail to connect to it. Other things apart from the API seem ok.
+> diff --git a/pkgs/applications/version-management/p4v/default.nix b/pkgs/applications/version-management/p4v/default.nix
+> @@ -1,84 +1,40 @@
+> [...]
+> +in mkDerivation {
+> +  pname = "p4v";
+> +  version = "2022.2.2336701";
+> 
+> -  dontFixup = true;
+> +  src =
+> +    assert lib.assertMsg (builtins.hasAttr stdenv.hostPlatform.system srcs) "p4v is not available for ${stdenv.hostPlatform.system}";
+> +    srcs.${stdenv.hostPlatform.system};
 
-In the myserver.xxx/api page it shows the API address as myserver.xxx/api/api/greader.php (with /api/ repeated), and reports the configuration test as FAIL. Going manually to myserver/xxx/api/greader.php ghough reports "OK". 
-
-It might very well be just my ignorant self setting it up wrongly. I enabled the service, set `baseUrl`, `virtualHost`, `defaultUser` and `passwordFile`, and also added services.nginx.virtualHosts."myserver.xxx".enableACME and forceSSL.
+Hey @SuperSandro2000, could you clarify which suggestion you meant? I pushed a fix with the former (using `src = srcs.{...} or throw...`). Did you want to switch it to a hardcoded value in the meta block instead?
