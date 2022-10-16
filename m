@@ -1,15 +1,20 @@
-From: "kittywitch" <kittywitch@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: add requests required for fonts component
-Date: Sun, 16 Oct 2022 23:46:43 +0000
-Message-ID: <196326.c1280097005@nixpkgs.nixlore.dev>
-In-Reply-To: <196326@nixpkgs.nixlore.dev>
-References: <196326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] edk2-uefi-shell: init at 202202
+Date: Sun, 16 Oct 2022 23:49:50 +0000
+Message-ID: <196331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196326#issuecomment-1280097005
-X-GitHub-Login: kittywitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196331
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alphabetized!
+Bot-based backport to `release-22.05`, triggered by a label in #176312.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196331
+base-commit: 2667ea140e4c17e5f7b25bbeb21ee169064ff536
