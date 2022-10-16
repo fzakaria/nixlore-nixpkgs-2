@@ -1,21 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.qingping-ble: 0.7.0 -> 0.8.0
-Date: Sun, 16 Oct 2022 21:52:04 +0000
-Message-ID: <196322.c1280064882@nixpkgs.nixlore.dev>
-In-Reply-To: <196322@nixpkgs.nixlore.dev>
-References: <196322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbx: 0.6.8 -> 0.7.6
+Date: Sun, 16 Oct 2022 21:54:30 +0000
+Message-ID: <196320.c1280065217@nixpkgs.nixlore.dev>
+In-Reply-To: <196320@nixpkgs.nixlore.dev>
+References: <196320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196322#issuecomment-1280064882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196320#issuecomment-1280065217
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 196322` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 196320` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages built:
+  1 package built:
 
-- home-assistant-component-tests.qingping
-- python310Packages.qingping-ble
-- python39Packages.qingping-ble
+- dbx
