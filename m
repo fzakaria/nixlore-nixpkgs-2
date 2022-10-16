@@ -1,83 +1,55 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.lwt:_5.5.0_=E2=86=92_5.6.1?=
-Date: Sun, 16 Oct 2022 10:49:26 +0000
-Message-ID: <196262.patch.bdab40faab78@nixpkgs.nixlore.dev>
-In-Reply-To: <196262@nixpkgs.nixlore.dev>
-References: <196262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ffmpeg{,_{4,5}}-headless: init
+Date: Sun, 16 Oct 2022 11:24:29 +0000
+Message-ID: <196263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196262/commits/bdab40faab786eb71fa0c8a7210f863a27f72e76
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196263
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/ocaml-modules/bap/default.nix |  4 ++--
- .../development/ocaml-modules/lwt/default.nix | 22 ++++++++-----------
- 2 files changed, 11 insertions(+), 15 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/ocaml-modules/bap/default.nix b/pkgs/development/ocaml-modules/bap/default.nix
-index 868300190bb4..4585f731e3c6 100644
---- a/pkgs/development/ocaml-modules/bap/default.nix
-+++ b/pkgs/development/ocaml-modules/bap/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchFromGitHub, fetchurl, fetchpatch
- , ocaml, findlib, ocamlbuild, ocaml_oasis
--, bitstring, camlzip, cmdliner, core_kernel, ezjsonm, fileutils, ocaml_lwt, ocamlgraph, ocurl, re, uri, zarith, piqi, piqi-ocaml, uuidm, llvm, frontc, ounit, ppx_jane, parsexp
-+, bitstring, camlzip, cmdliner, core_kernel, ezjsonm, fileutils, mmap, lwt, ocamlgraph, ocurl, re, uri, zarith, piqi, piqi-ocaml, uuidm, llvm, frontc, ounit, ppx_jane, parsexp
- , utop, libxml2, ncurses
- , linenoise
- , ppx_bap
-@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
-                   z3
-                   utop libxml2 ncurses ];
- 
--  propagatedBuildInputs = [ bitstring camlzip cmdliner ppx_bap core_kernel ezjsonm fileutils ocaml_lwt ocamlgraph ocurl re uri zarith piqi parsexp
-+  propagatedBuildInputs = [ bitstring camlzip cmdliner ppx_bap core_kernel ezjsonm fileutils mmap lwt ocamlgraph ocurl re uri zarith piqi parsexp
-                             piqi-ocaml uuidm frontc yojson ];
- 
-   installPhase = ''
-diff --git a/pkgs/development/ocaml-modules/lwt/default.nix b/pkgs/development/ocaml-modules/lwt/default.nix
-index 6afc65e386ed..9be06c2e6112 100644
---- a/pkgs/development/ocaml-modules/lwt/default.nix
-+++ b/pkgs/development/ocaml-modules/lwt/default.nix
-@@ -1,29 +1,25 @@
--{ lib, fetchFromGitHub, pkg-config, ncurses, libev, buildDunePackage, ocaml
--, cppo, dune-configurator, ocplib-endian, result
--, mmap, seq
--, ocaml-syntax-shims
-+{ lib, fetchFromGitHub, libev, buildDunePackage
-+, cppo, dune-configurator, ocplib-endian
- }:
- 
--let inherit (lib) optional versionOlder; in
--
- buildDunePackage rec {
-   pname = "lwt";
--  version = "5.5.0";
-+  version = "5.6.1";
-+
-+  minimalOCamlVersion = "4.08";
- 
-   src = fetchFromGitHub {
-     owner = "ocsigen";
-     repo = "lwt";
-     rev = version;
--    sha256 = "sha256:1jbjz2rsz3j56k8vh5qlmm87hhkr250bs2m3dvpy9vsri8rkzj9z";
-+    sha256 = "sha256-XstKs0tMwliCyXnP0Vzi5WC27HKJGnATUYtbbQmH1TE=";
-   };
- 
-   strictDeps = true;
- 
--  nativeBuildInputs = [ pkg-config cppo ]
--    ++ optional (versionOlder ocaml.version "4.08") ocaml-syntax-shims;
--  buildInputs = [ dune-configurator ]
--    ++ optional (versionOlder ocaml.version "4.07") ncurses;
--  propagatedBuildInputs = [ libev mmap ocplib-endian seq result ];
-+  nativeBuildInputs = [ cppo ];
-+  buildInputs = [ dune-configurator ];
-+  propagatedBuildInputs = [ libev ocplib-endian ];
- 
-   meta = {
-     homepage = "https://ocsigen.org/lwt/";
+The FFmpeg closure is huge. It pulls in SDL, vdpau, and pulseaudio, which in turn pull in pipewire, dbus, etc., most of which are only useful for desktop systems.
+
+This introduces `-minimal` variants of FFmpeg that are quite a bit smaller (not small enough imo), and updates Navidrome and unpaper to use them. There are probably more packages that could benefit from this.
+
+For comparison:
+```
+$ nix path-info -Sh .#ffmpeg_4 .#ffmpeg_4-minimal .#ffmpeg_5 .#ffmpeg_5-minimal
+/nix/store/0p929r2ifvymzd7jjny4gfmfa68k4g82-ffmpeg-4.4.2-bin     562.2M
+/nix/store/a95pgdp816i9h230pa3yh750ar9vbdd3-ffmpeg-4.4.2-man       1.2M
+/nix/store/ba3h2sa7m3kfa55w50dbdkb50wqia25f-ffmpeg-4.4.2-bin     163.6M
+/nix/store/bspcw6q45bzyizvmkzd8g0zg5brhp0zj-ffmpeg-5.1.2-bin     562.6M
+/nix/store/fax05c69zn6jg34n0qi5syghby0v4cwj-ffmpeg-5.1.2-man       1.3M
+/nix/store/mxsqs9vk95q0cakrpj3c481wzkqacfmi-ffmpeg-4.4.2-man       1.2M
+/nix/store/sjdp7cbnp6yf0hzflfalzcc47bph1xwn-ffmpeg-5.1.2-bin     164.0M
+/nix/store/w0ra8kmiyn0l8xvfi5g1lb9a8vpdhppa-ffmpeg-5.1.2-man       1.3M
+```
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196263
+base-commit: 87d738e864333b40018706b700250d0bdff6f329
