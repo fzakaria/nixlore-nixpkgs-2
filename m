@@ -1,32 +1,38 @@
-From: "Rhys Davies" <rhys@memes.nz>
+From: "simeoncarstens" <simeoncarstens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] matrix-appservice-irc: Add rhysmdnz to maintainers
-Date: Sun, 16 Oct 2022 08:24:46 +0000
-Message-ID: <196253.patch.062f14268e34@nixpkgs.nixlore.dev>
-In-Reply-To: <196253@nixpkgs.nixlore.dev>
-References: <196253@nixpkgs.nixlore.dev>
+Subject: Foxit Reader crashes when trying to add signature image
+Date: Sun, 16 Oct 2022 09:23:29 +0000
+Message-ID: <196254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196253/commits/062f14268e34d9625e89f6374eb80dfb61a9a663
-X-GitHub-Login: rhysmdnz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196254
+X-GitHub-Login: simeoncarstens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Rhys Davies <rhys@memes.nz>
----
- pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Issue description
 
-diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix b/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
-index f8b0711f10bc..6a91e2d8aa26 100644
---- a/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
-+++ b/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
-@@ -36,7 +36,7 @@ ourNodePackages.package.override {
- 
-   meta = with lib; {
-     description = "Node.js IRC bridge for Matrix";
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ rhysmdnz ];
-     homepage = "https://github.com/matrix-org/matrix-appservice-irc";
-     license = licenses.asl20;
-     platforms = platforms.linux;
+When trying to insert a signature image, Foxit Reader crashes with the following error:
+> (FoxitReader:14762): GLib-GIO-ERROR **: 11:17:44.660: Settings schema 'org.gtk.Settings.FileChooser' does not contain a key named 'show-type-column'
+Trace/breakpoint trap (core dumped)
+
+### Steps to reproduce
+
+1. `nix-shell -p foxitreader`
+2. Open an arbitrary PDF document via `FoxitReader /some/document.pdf`
+3. Click "Protect" -> "PDF Sign" -> "Image" -> "Add Image"
+
+Foxit Reader should then crash with the above error.
+
+## Technical details
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.15.0-132-generic, Ubuntu, 18.04.5 LTS (Bionic Beaver), nobuild`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.4`
+ - channels([myusername]): `"nixpkgs-22.11pre417910.26b7e6ab6a8"`
+ - nixpkgs: `/home/myusername/.nix-defexpr/channels/nixpkgs`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/196254
