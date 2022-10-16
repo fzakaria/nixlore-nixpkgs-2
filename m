@@ -1,24 +1,17 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: add vulkanLayers option and default it to device-select, overlay
-Date: Sun, 16 Oct 2022 20:17:29 +0000
-Message-ID: <196310.rc996489590@nixpkgs.nixlore.dev>
-In-Reply-To: <196310.patch.33a5279d6206@nixpkgs.nixlore.dev>
-References: <196310@nixpkgs.nixlore.dev> <196310.patch.33a5279d6206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qogir-theme: 2022-07-17 -> 2022-10-16
+Date: Sun, 16 Oct 2022 20:17:55 +0000
+Message-ID: <196264.r1143334859@nixpkgs.nixlore.dev>
+In-Reply-To: <196264@nixpkgs.nixlore.dev>
+References: <196264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196310#discussion_r996489590
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196264#pullrequestreview-1143334859
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -119,7 +120,8 @@ self = stdenv.mkDerivation {
->      "-Dgallium-opencl=icd" # Enable the gallium OpenCL frontend
->      "-Dclang-libdir=${llvmPackages.clang-unwrapped.lib}/lib"
->    ] ++ optional enablePatentEncumberedCodecs
-> -    "-Dvideo-codecs=h264dec,h264enc,h265dec,h265enc,vc1dec";
-> +    "-Dvideo-codecs=h264dec,h264enc,h265dec,h265enc,vc1dec"
-> +  ++ lib.optionals (vulkanLayers != []) [ "-D vulkan-layers=${builtins.concatStringsSep "," vulkanLayers}" ];
+Approved.
 
-You could simplify it to use `optional`.
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
