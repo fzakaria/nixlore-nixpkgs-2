@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "kittywitch" <kittywitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-whatsapp: 0.7.0 -> 0.7.1
-Date: Sun, 16 Oct 2022 21:04:13 +0000
-Message-ID: <196306.merged.1665954253@nixpkgs.nixlore.dev>
-In-Reply-To: <196306@nixpkgs.nixlore.dev>
-References: <196306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.withings-api: init at 2.4.0
+Date: Sun, 16 Oct 2022 21:06:23 +0000
+Message-ID: <196312.c1280057526@nixpkgs.nixlore.dev>
+In-Reply-To: <196312@nixpkgs.nixlore.dev>
+References: <196312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196306
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196312#issuecomment-1280057526
+X-GitHub-Login: kittywitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 078fb3d69994585193b13cc0806a0d0c50b82e63.
+Should be solved (as far as tests are concerned?) hopefully.
