@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.plugwise: 0.25.1 -> 0.25.2
-Date: Sun, 16 Oct 2022 22:05:40 +0000
-Message-ID: <196324.c1280067077@nixpkgs.nixlore.dev>
-In-Reply-To: <196324@nixpkgs.nixlore.dev>
-References: <196324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlib: 1.2.12 -> 1.2.13
+Date: Sun, 16 Oct 2022 22:15:00 +0000
+Message-ID: <196167.c1280068947@nixpkgs.nixlore.dev>
+In-Reply-To: <196167@nixpkgs.nixlore.dev>
+References: <196167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196324#issuecomment-1280067077
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196167#issuecomment-1280068947
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 196324` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- home-assistant-component-tests.plugwise
-- python310Packages.plugwise
-- python39Packages.plugwise
+Successfully built `curl.tests.withCheck` on macos 10.15
