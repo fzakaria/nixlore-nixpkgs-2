@@ -1,15 +1,17 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vsmtp: init at 1.3.3
-Date: Sat, 15 Oct 2022 03:28:27 +0000
-Message-ID: <182552.merged.1665804507@nixpkgs.nixlore.dev>
-In-Reply-To: <182552@nixpkgs.nixlore.dev>
-References: <182552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cups-pdf(-to-pdf): init
+Date: Sun, 16 Oct 2022 17:54:13 +0000
+Message-ID: <182360.c1280019919@nixpkgs.nixlore.dev>
+In-Reply-To: <182360@nixpkgs.nixlore.dev>
+References: <182360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182552
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182360#issuecomment-1280019919
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5b475a90e34660136d21cc2ba5891fa1f62d018.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-in-distress/3604/52
