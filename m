@@ -1,19 +1,22 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaru-theme: 22.04.4 -> 22.10.3
-Date: Sun, 16 Oct 2022 13:36:46 +0000
-Message-ID: <196202.c1279971773@nixpkgs.nixlore.dev>
-In-Reply-To: <196202@nixpkgs.nixlore.dev>
-References: <196202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ffmpeg{,_{4,5}}-headless: init
+Date: Sun, 16 Oct 2022 13:37:23 +0000
+Message-ID: <196263.c1279971857@nixpkgs.nixlore.dev>
+In-Reply-To: <196263@nixpkgs.nixlore.dev>
+References: <196263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196202#issuecomment-1279971773
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196263#issuecomment-1279971857
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 196202` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> What do you think of calling it `headless` instead?
+> 
 
-  1 package built:
+No problem at all. Done.
 
-- yaru-theme
+> Essentially what you're building is a ffmpeg which doesn't come with dependencies that are only useful on a headed system rather than one that doesn't come with any, are you?
+
+Yep. My main motivation was to reduce the closure size to help my poor 30gb "server".
