@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchzip: don't error out if the directory inside the archive starts with a "."
-Date: Sun, 16 Oct 2022 16:44:17 +0000
-Message-ID: <191355.rc996465077@nixpkgs.nixlore.dev>
+Date: Sun, 16 Oct 2022 17:42:23 +0000
+Message-ID: <191355.rc996471723@nixpkgs.nixlore.dev>
 In-Reply-To: <191355.rc996204710@nixpkgs.nixlore.dev>
 References: <191355@nixpkgs.nixlore.dev> <191355.rc996204710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191355#discussion_r996465077
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191355#discussion_r996471723
+X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    url = "file://${./hiddendir.tar}";
 > +    sha256 = "sha256-UgCM4p9hpU5IHKhnpgJLU6gFsD7RnniAaX+lxvCVmQg=";
 
-It's probably because this `*` does not match `.foo` at
-
-```bash
-      fn=$(cd "$unpackDir" && echo *)
-```
+yeah, thatd explain it
