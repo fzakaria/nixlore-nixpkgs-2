@@ -1,28 +1,42 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [22.05] cinnamon.cinnamon-common: many fixes
-Date: Sun, 16 Oct 2022 15:03:26 +0000
-Message-ID: <196285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] cinnamon.cinnamon-common: fix msgfmt path for Spices.py
+Date: Sun, 16 Oct 2022 15:03:27 +0000
+Message-ID: <196285.patch.13f636225e82@nixpkgs.nixlore.dev>
+In-Reply-To: <196285@nixpkgs.nixlore.dev>
+References: <196285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196285/commits/13f636225e82c425595df4f610a191dcd4df3d9d
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Closes #168924
 
-Actually I should do this earlier, but I hope this is better than no backport.
-
-Partly backports https://github.com/NixOS/nixpkgs/pull/186742, https://github.com/NixOS/nixpkgs/pull/187434, https://github.com/NixOS/nixpkgs/pull/190918, https://github.com/NixOS/nixpkgs/pull/194687, https://github.com/NixOS/nixpkgs/pull/187856.
-
-Fixes or helps https://github.com/NixOS/nixpkgs/issues/168924, https://github.com/NixOS/nixpkgs/issues/101881, https://github.com/NixOS/nixpkgs/issues/129946, https://github.com/NixOS/nixpkgs/issues/177041, https://github.com/NixOS/nixpkgs/issues/194612 (on 22.05).
-
-###### Things done
-
-- [x] Boot into a Cinnamon 5.2 VM and check if all fixes still applies
-- [x] Re-visit all related upstream code
-
+(cherry picked from commit a29ca0ec205210ff208c5f00d6a5b9d3413f4287)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196285
-base-commit: 8de8b98839d1f20089582cfe1a81207258fcc1f1
+ pkgs/desktops/cinnamon/cinnamon-common/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
+index 303443cc5f9e..40a9677f6e40 100644
+--- a/pkgs/desktops/cinnamon/cinnamon-common/default.nix
++++ b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
+@@ -10,6 +10,7 @@
+ , cjs
+ , fetchFromGitHub
+ , gdk-pixbuf
++, gettext
+ , libgnomekbd
+ , glib
+ , gobject-introspection
+@@ -151,6 +152,8 @@ stdenv.mkDerivation rec {
+ 
+     sed "s| cinnamon-session| ${cinnamon-session}/bin/cinnamon-session|g" -i ./files/usr/bin/cinnamon-session-cinnamon  -i ./files/usr/bin/cinnamon-session-cinnamon2d
+     sed "s|/usr/bin|$out/bin|g" -i ./files/usr/share/xsessions/cinnamon.desktop ./files/usr/share/xsessions/cinnamon2d.desktop
++
++    sed "s|msgfmt|${gettext}/bin/msgfmt|g" -i ./files/usr/share/cinnamon/cinnamon-settings/bin/Spices.py
+   '';
+ 
+   passthru = {
