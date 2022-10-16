@@ -1,18 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Examples in NixOS options manual do not escape attribute names
-Date: Sun, 16 Oct 2022 13:43:18 +0000
-Message-ID: <195562.c1279972929@nixpkgs.nixlore.dev>
-In-Reply-To: <195562@nixpkgs.nixlore.dev>
-References: <195562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pt2-clone: 1.51 -> 1.53
+Date: Sun, 16 Oct 2022 13:46:23 +0000
+Message-ID: <195743.r1143296764@nixpkgs.nixlore.dev>
+In-Reply-To: <195743@nixpkgs.nixlore.dev>
+References: <195743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195562#issuecomment-1279972929
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195743#pullrequestreview-1143296764
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> converting everything into a docstrong on export seems very unnecessary
+Approved.
 
-Likewise, having multiple longer code paths and a more complicated interface is unnecessary.
-The "remainder" of those two statements is that performance of `toPretty` may be worse. That's a valid reason to come up with something more complicated than necessary. The goal of my comment was to provide a simple solution. If that's not good enough, we can settle for a fast and well-tested solution.
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
