@@ -1,28 +1,23 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] qemu-vm: remove bootDisk, refactor using make-disk-image with better EFI support
-Date: Sun, 16 Oct 2022 23:38:22 +0000
-Message-ID: <191665.c1280095520@nixpkgs.nixlore.dev>
-In-Reply-To: <191665@nixpkgs.nixlore.dev>
-References: <191665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu: Fix sphinx and sphinx-rtd-theme deps for cross
+Date: Sun, 16 Oct 2022 23:43:19 +0000
+Message-ID: <191683.rc996526602@nixpkgs.nixlore.dev>
+In-Reply-To: <191683.patch.d5ea0f654e1c@nixpkgs.nixlore.dev>
+References: <191683@nixpkgs.nixlore.dev> <191683.patch.d5ea0f654e1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191665#issuecomment-1280095520
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191683#discussion_r996526602
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test installer.simple
-@ofborg test simple
-@ofborg test non-default-filesystems
-@ofborg test swap-partition
-@ofborg test systemd-boot.basic
-@ofborg test systemd-boot.update
-@ofborg test systemd-boot.switch-test
-@ofborg test secureboot.prevent-reboot
-@ofborg test lvm2
-@ofborg test hibernate
-@ofborg test systemd-initrd-btrfs-raid
-@ofborg test systemd-initrd-luks-keyfile
-@ofborg test systemd-initrd-luks-password
-@ofborg test systemd-initrd-swraid
+> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+> @@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
+>  
+>    depsBuildBuild = [ buildPackages.stdenv.cc ];
+>  
+> -  nativeBuildInputs = [ makeWrapper removeReferencesTo pkg-config flex bison meson ninja perl python3 python3.pkgs.sphinx python3.pkgs.sphinx-rtd-theme ]
+> +  nativeBuildInputs = [ makeWrapper removeReferencesTo pkg-config flex bison meson ninja perl python3 buildPackages.python3.pkgs.sphinx buildPackages.python3.pkgs.sphinx-rtd-theme ]
+
+It seems strange that we'd need this.  Do you know why splicing doesn't take care of it for us?
