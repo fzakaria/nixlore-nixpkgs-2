@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.lazr-restfulclient: 0.14.4 -> 0.14.5
-Date: Sun, 16 Oct 2022 10:14:26 +0000
-Message-ID: <196258.patch.171ae2717a59@nixpkgs.nixlore.dev>
-In-Reply-To: <196258@nixpkgs.nixlore.dev>
-References: <196258@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] gptfdisk: fix runtime problems with popt 1.19
+Date: Sun, 16 Oct 2022 10:20:09 +0000
+Message-ID: <196259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196258/commits/171ae2717a59233b05d15f376878acac75e92edd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196259
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/lazr-restfulclient/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/lazr-restfulclient/default.nix b/pkgs/development/python-modules/lazr-restfulclient/default.nix
-index 74197621ee17..9db7239f44a7 100644
---- a/pkgs/development/python-modules/lazr-restfulclient/default.nix
-+++ b/pkgs/development/python-modules/lazr-restfulclient/default.nix
-@@ -16,13 +16,13 @@
- 
- buildPythonPackage rec {
-   pname = "lazr.restfulclient";
--  version = "0.14.4";
-+  version = "0.14.5";
- 
-   disabled = isPy27; # namespace is broken for python2
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "bf0fd6b2749b3a2d02711f854c9d23704756f7afed21fb5d5b9809d72aa6d087";
-+    sha256 = "sha256-B1FxfH502xmH6adzNXB9TX2XzwSxrQiYuCLxIzPWiHw=";
-   };
- 
-   propagatedBuildInputs = [ distro httplib2 oauthlib setuptools six wadllib ];
+Fixes crash with sgdisk
+```
+$ sudo sgdisk /dev/vda
+Problem opening  for reading! Error is 2.
+The specified file does not exist!
+
+$ 
+```
+https://github.com/rpm-software-management/popt/issues/80
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196259
+base-commit: 05b588218bf689c2e42d78ec117e72f673539efb
