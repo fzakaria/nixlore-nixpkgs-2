@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tsm-client: 8.1.15.1 -> 8.1.15.2, pin openssl version
-Date: Sun, 16 Oct 2022 17:44:20 +0000
-Message-ID: <193556.c1280018253@nixpkgs.nixlore.dev>
-In-Reply-To: <193556@nixpkgs.nixlore.dev>
-References: <193556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluidsynth: 2.2.9 -> 2.3.0
+Date: Sun, 16 Oct 2022 17:46:29 +0000
+Message-ID: <193701.c1280018588@nixpkgs.nixlore.dev>
+In-Reply-To: <193701@nixpkgs.nixlore.dev>
+References: <193701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193556#issuecomment-1280018253
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193701#issuecomment-1280018588
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1283
+Cross-compiled for aarch64 and the command `fluidsynth --version` runs fine in an emulator.
