@@ -1,28 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.google-cloud-pubsub: 2.13.9 -> 2.13.10
-Date: Sun, 16 Oct 2022 04:45:44 +0000
-Message-ID: <196230.r1143251216@nixpkgs.nixlore.dev>
-In-Reply-To: <196230@nixpkgs.nixlore.dev>
-References: <196230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkip: 0.40.4 -> 0.41.0
+Date: Sun, 16 Oct 2022 04:50:35 +0000
+Message-ID: <196063.merged.1665895835@nixpkgs.nixlore.dev>
+In-Reply-To: <196063@nixpkgs.nixlore.dev>
+References: <196063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196230#pullrequestreview-1143251216
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196063
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 196230 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
-
-- home-assistant-component-tests.google_pubsub
-- home-assistant-component-tests.nest
-- python310Packages.google-cloud-pubsub
-- python310Packages.google-nest-sdm
-- python39Packages.google-cloud-pubsub
-- python39Packages.google-nest-sdm
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as caa50503ca7d8269d6324fd99d5f2cfed750d73e.
