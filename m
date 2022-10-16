@@ -1,29 +1,45 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] listFilesRecursive: use local function for recursion
-Date: Sun, 16 Oct 2022 16:57:45 +0000
-Message-ID: <195837.rc996466662@nixpkgs.nixlore.dev>
-In-Reply-To: <195837.patch.3ae8328ac4e5@nixpkgs.nixlore.dev>
-References: <195837@nixpkgs.nixlore.dev> <195837.patch.3ae8328ac4e5@nixpkgs.nixlore.dev>
+Date: Sun, 16 Oct 2022 17:16:21 +0000
+Message-ID: <195837.c1280012865@nixpkgs.nixlore.dev>
+In-Reply-To: <195837@nixpkgs.nixlore.dev>
+References: <195837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195837#discussion_r996466662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195837#issuecomment-1280012865
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/filesystem.nix b/lib/filesystem.nix
-> @@ -47,11 +47,13 @@
-> [...]
-> -  listFilesRecursive = dir: lib.flatten (lib.mapAttrsToList (name: type:
-> -    if type == "directory" then
-> -      lib.filesystem.listFilesRecursive (dir + "/${name}")
-> -    else
-> -      dir + "/${name}"
-> -  ) (builtins.readDir dir));
-> +  listFilesRecursive = dir: let
-> +    recurse = dir: lib.flatten (lib.mapAttrsToList (name: type:
+> also useful ...
+> 
+> ```nix
+> {
+> 
+>   # Get the relative file path of an absolute Nix store path.
+>   #
+>   # Example:
+>   #   storePath: /nix/store/x0klxz8xmxfz0x0pmi3d4c6kr11iwicc-source/build/npm/gyp/yarn.lock
+>   #   result: build/npm/gyp/yarn.lock
 
-This `dir` shadows the outer `dir`, which isn't great.
-The outer `dir` isn't even needed though, at which point you might as well remove the let binding, and we're back to square one.
-To me, this implementation is more complicated and the steps required to reach this form are simple refactoring techniques. I don't think it's the purpose of this function's implementation to be something other than the simplest definition it can reasonably be.
+Not sure how this would be rendered. Many lib functions get rendered into the Nixpkgs manual.
+
+> ```
+>   getRelativeStorePath = storePath: (
+>     builtins.concatStringsSep "/" (lib.lists.drop 2 (
+>       lib.splitString "/" (removePrefixCheck builtins.storeDir storePath)
+>     ))
+>   );
+> ```
+
+Seems useful indeed, but the name sounds like it's going to return a store path. How about `splitStorePath`, which returns `{ storePath = "/nix/store/s0m3h4sh...-name"; subpath = "build/npm/gyp/yarn.lock"; }`.
+
+> ```
+>   removePrefixCheck = prefix: str: (
+>     assert !(lib.hasPrefix prefix str) ->
+> ```
+
+Path prefix checking isn't string prefix checking. You'll want to use something like the following to avoid accidentally allowing substrings of path components: https://github.com/NixOS/nixpkgs/pull/112083/files#diff-c7ec15b333bb1ce2cb8065610ad1952b59fbb0fa244cf272c12b7e020c2fa146R75-R93
+
+I'd like to hold back on adding lib functions of this sort because lazy-trees may give some constraints that - even if the code works - may cause a lazy tree to be overfetched.
