@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nvidia: Add cuda option
-Date: Sat, 15 Oct 2022 19:11:03 +0000
-Message-ID: <189321.c1279812434@nixpkgs.nixlore.dev>
+Date: Sun, 16 Oct 2022 02:35:44 +0000
+Message-ID: <189321.c1279876208@nixpkgs.nixlore.dev>
 In-Reply-To: <189321@nixpkgs.nixlore.dev>
 References: <189321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189321#issuecomment-1279812434
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189321#issuecomment-1279876208
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess I'm not familiar enough with cuda to move forward with this, closing.
+I think everything needed is already installed with `serivces.xserver.videoDriver = [ "nvidia" ];` The only thing left for the user is to use nixpkgs with `config.cudaSupport = true` so that the built packages also know to use cuda
