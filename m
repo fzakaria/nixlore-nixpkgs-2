@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchmail: add v7 and fix fetchmailconf
-Date: Sun, 16 Oct 2022 09:43:36 +0000
-Message-ID: <195861.c1279933583@nixpkgs.nixlore.dev>
-In-Reply-To: <195861@nixpkgs.nixlore.dev>
-References: <195861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openasar: unstable-2022-10-02 -> unstable-2022-10-10
+Date: Sun, 16 Oct 2022 10:22:25 +0000
+Message-ID: <195973.r1143278622@nixpkgs.nixlore.dev>
+In-Reply-To: <195973@nixpkgs.nixlore.dev>
+References: <195973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195861#issuecomment-1279933583
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195973#pullrequestreview-1143278622
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/what-should-i-name-a-dev-package-version/22512/1
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
