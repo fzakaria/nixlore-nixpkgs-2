@@ -1,41 +1,72 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "Mostly Void" <7rat13@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tran: init at 0.1.43
-Date: Sun, 16 Oct 2022 08:16:50 +0000
-Message-ID: <196252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tran: init at 0.1.43
+Date: Sun, 16 Oct 2022 08:16:51 +0000
+Message-ID: <196252.patch.bdd3a9a26d7f@nixpkgs.nixlore.dev>
+In-Reply-To: <196252@nixpkgs.nixlore.dev>
+References: <196252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196252/commits/bdd3a9a26d7fbc10773a89277bfee1b9404c88ef
 X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Securely transfer and send anything between computers with TUI.
-https://github.com/abdfnx/tran
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196252
-base-commit: dd4767bf613bf9553eee6ff37c0996b9c876e7d8
+ pkgs/tools/networking/tran/default.nix | 33 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/tools/networking/tran/default.nix
+
+diff --git a/pkgs/tools/networking/tran/default.nix b/pkgs/tools/networking/tran/default.nix
+new file mode 100644
+index 000000000000..a5daa5f2ee25
+--- /dev/null
++++ b/pkgs/tools/networking/tran/default.nix
+@@ -0,0 +1,33 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "tran";
++  version = "0.1.43";
++
++  src = fetchFromGitHub {
++    owner = "abdfnx";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-qp4g1ZLRIIz0CZ/Zey354g0j9ePE4pGb82IivLezU7s=";
++  };
++
++  vendorSha256 = "sha256-JmRTI5ZBSFULfI+ki3hI8TPaS6IVP9D14r4DwK/nx1Y=";
++
++  ldflags = [
++    "-w"
++    "-s"
++    "-X main.version=v${version}"
++  ];
++
++  subPackages = [ "." ];
++
++  meta = with lib; {
++    description = "Securely transfer and send anything between computers with TUI";
++    homepage = "https://github.com/abdfnx/tran";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dit7ya ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d58ecb7625b5..8a643d83dfaa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11821,6 +11821,8 @@ with pkgs;
+ 
+   trackma-qt = trackma.override { withQT = true; };
+ 
++  tran = callPackage ../tools/networking/tran { };
++
+   tpmmanager = libsForQt5.callPackage ../applications/misc/tpmmanager { };
+ 
+   tpm-quote-tools = callPackage ../tools/security/tpm-quote-tools { };
