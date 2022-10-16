@@ -1,22 +1,22 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qemu: Add support for `-display dbus` on Linux
-Date: Sun, 16 Oct 2022 23:41:58 +0000
-Message-ID: <196314.rc996526377@nixpkgs.nixlore.dev>
-In-Reply-To: <196314.patch.0f4950f38c41@nixpkgs.nixlore.dev>
-References: <196314@nixpkgs.nixlore.dev> <196314.patch.0f4950f38c41@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: add requests required for fonts component
+Date: Sun, 16 Oct 2022 23:43:33 +0000
+Message-ID: <196326.rc996526632@nixpkgs.nixlore.dev>
+In-Reply-To: <196326.patch.a2f9ecfeb465@nixpkgs.nixlore.dev>
+References: <196326@nixpkgs.nixlore.dev> <196326.patch.a2f9ecfeb465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196314#discussion_r996526377
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196326#discussion_r996526632
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-> @@ -27,6 +27,7 @@
->  , tpmSupport ? true
->  , uringSupport ? stdenv.isLinux, liburing
->  , canokeySupport ? false, canokey-qemu
-> +, dbusDisplaySupport ? stdenv.isLinux
+> diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
+> @@ -59,6 +59,7 @@ with python.pkgs; buildPythonApplication rec {
+>      tzdata
+>      tzlocal
+>      voluptuous
+> +    requests
 
-Why only on Linux?
+The list is sorted. :wink:
