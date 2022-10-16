@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torrenttools: init at 0.6.2
-Date: Sun, 16 Oct 2022 15:27:24 +0000
-Message-ID: <196070.r1143306132@nixpkgs.nixlore.dev>
-In-Reply-To: <196070@nixpkgs.nixlore.dev>
-References: <196070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaru-theme: 22.04.4 -> 22.10.3
+Date: Sun, 16 Oct 2022 15:27:35 +0000
+Message-ID: <196202.merged.1665934055@nixpkgs.nixlore.dev>
+In-Reply-To: <196202@nixpkgs.nixlore.dev>
+References: <196202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196070#pullrequestreview-1143306132
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196202
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as c1ba5b4938f9657fdc1385d1830f6e2111b29ea4.
