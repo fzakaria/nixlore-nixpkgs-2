@@ -1,15 +1,17 @@
 From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [staging-next] libical: fix tests with 32-bit time_t
-Date: Sun, 16 Oct 2022 06:25:24 +0000
-Message-ID: <196229.c1279902796@nixpkgs.nixlore.dev>
+Date: Sun, 16 Oct 2022 06:27:04 +0000
+Message-ID: <196229.r1143257103@nixpkgs.nixlore.dev>
 In-Reply-To: <196229@nixpkgs.nixlore.dev>
 References: <196229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196229#issuecomment-1279902796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196229#pullrequestreview-1143257103
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg libical pkgsi686Linux.libical
+Approved.
+
+Reviewed-by: trofi <trofi@users.noreply.github.com>
