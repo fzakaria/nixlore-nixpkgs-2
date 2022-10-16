@@ -1,25 +1,30 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: freac: fix codec support
-Date: Sun, 16 Oct 2022 04:15:13 +0000
-Message-ID: <196234@nixpkgs.nixlore.dev>
+Subject: handbrake: add vaapi and quicksync support
+Date: Sun, 16 Oct 2022 04:21:04 +0000
+Message-ID: <196235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196235
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-Currently, freac, while launchable, is more or less useless, as none of the codecs that are offered on other distros or the flatpak are available, only "meh! multi encoder hub" which doesnt even work either. 
+Handbrake lacks vaapi and quicksync support for intel, and i presume, vaapi for amd as well. 
 
-
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Open Handbrake
+2. Try to use VAAPI encoders
+3. Fail.
 
 ### Expected behavior
-Multiple codecs are available for use.
+VAAPI and QSV encoders are present and usable.
 
 ### Notify maintainers
-@SCOTT-HAMILTON @shamilton 
+@wmertens @Anton-Latukha 
+
 ### Metadata
 Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 
@@ -36,4 +41,4 @@ m911t at Taihou in ~ % nix-shell -p nix-info --run "nix-info -m"
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/196234
+GitHub: https://github.com/NixOS/nixpkgs/issues/196235
