@@ -1,52 +1,22 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tracker/tracker-miners: Whitelist "get_mempolicy"
-Date: Sun, 16 Oct 2022 13:18:18 +0000
-Message-ID: <196233.c1279968380@nixpkgs.nixlore.dev>
-In-Reply-To: <196233@nixpkgs.nixlore.dev>
-References: <196233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ffmpeg{,_{4,5}}-headless: init
+Date: Sun, 16 Oct 2022 13:19:36 +0000
+Message-ID: <196263.c1279968613@nixpkgs.nixlore.dev>
+In-Reply-To: <196263@nixpkgs.nixlore.dev>
+References: <196263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196233#issuecomment-1279968380
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196263#issuecomment-1279968613
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could either cherry-pick 
-https://gitlab.gnome.org/GNOME/tracker-miners/-/merge_requests/415 or 
-wait for a new release as part of GNOME 43.1 on Oct 22.
+After switching to `libva-minimal`, there's no longer any x11/wayland dependencies. This is about as small as its going to get unless I start removing headless features.
 
-On Sat, Oct 15 2022 at 21:11:19 -07:00:00, Luis O. 
-***@***.***> wrote:
-> Describe the bug
-> Currently, some fails fail to be extracted by tracker. Reading 
-> somewhat related bug reports, it was advised to run tracker3 extract 
-> to see what's going on. On every failed file, I get Disallowed 
-> syscall "get_mempolicy" caught in sandbox
->  Searching, I found this bug report @ gnome gitlab 
-> https://gitlab.gnome.org/GNOME/tracker-miners/-/issues/234
-> 
-> Expected behavior
-> Files are successfully scanned by tracker
-> 
-> Notify maintainers
-> @bobby285271 @jtojnar @hedning @maxeaubrey
-> 
-> Metadata
-> Please run nix-shell -p nix-info --run "nix-info -m" and paste the 
-> result.
-> 
-> m911t at Taihou in ~ % nix-shell -p nix-info --run "nix-info -m"
->  - system: `"x86_64-linux"`
->  - host os: `Linux 5.19.12-zen1, NixOS, 22.11 (Raccoon), 
-> 22.11pre417511.4428e233129`
->  - multi-user?: `yes`
->  - sandbox: `yes`
->  - version: `nix-env (Nix) 2.11.0`
->  - channels(root): `"nixos"`
->  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-> —
-> Reply to this email directly, view it on GitHub, or unsubscribe.
-> You are receiving this because you were mentioned.Message ID: 
-> ***@***.***>
->
+```
+/nix/store/9dyffcdc3wd7b8v0jgjpsvcwavrvzr04-ffmpeg-5.1.2-man	   1.3M
+/nix/store/fxfwfbi4li1z4x9ppc4igi4vpbdayjgp-ffmpeg-4.4.2-bin	 156.5M
+/nix/store/h13zc0ds6af1fix1zs45w0m0k7rrblgn-ffmpeg-4.4.2-man	   1.2M
+/nix/store/ry2rg145vr982vd8fr5qm2cg6xvqk0qk-ffmpeg-5.1.2-bin	 156.9M
+```
