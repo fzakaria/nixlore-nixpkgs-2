@@ -1,15 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkg/module request: `please` - a sudo clone/replacement
-Date: Sat, 15 Oct 2022 14:05:12 +0000
-Message-ID: <192475.closed.1665842712@nixpkgs.nixlore.dev>
-In-Reply-To: <192475@nixpkgs.nixlore.dev>
-References: <192475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] tinyproxy: add patch for CVE-2022-40468
+Date: Sun, 16 Oct 2022 12:24:34 +0000
+Message-ID: <192494.merged.1665923074@nixpkgs.nixlore.dev>
+In-Reply-To: <192494@nixpkgs.nixlore.dev>
+References: <192494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/192475
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192494
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into release-22.05 as 3605fd3096edba9ef5944e694d2642e32719a922.
