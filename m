@@ -1,39 +1,65 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Arcan updates
-Date: Sun, 16 Oct 2022 05:28:10 +0000
-Message-ID: <196236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] arcanPackages.arcan: cosmetical rewrite
+Date: Sun, 16 Oct 2022 05:28:11 +0000
+Message-ID: <196236.patch.da812cbc15a1@nixpkgs.nixlore.dev>
+In-Reply-To: <196236@nixpkgs.nixlore.dev>
+References: <196236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196236/commits/da812cbc15a1b199251a732e3eacc466d147241c
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196236
-base-commit: 949c5ef0e9361cffec064c48c38bb52a8ec26e6c
+ pkgs/desktops/arcan/arcan/default.nix | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/desktops/arcan/arcan/default.nix b/pkgs/desktops/arcan/arcan/default.nix
+index 0cd7e4e0db64..bfb29e2d869d 100644
+--- a/pkgs/desktops/arcan/arcan/default.nix
++++ b/pkgs/desktops/arcan/arcan/default.nix
+@@ -52,6 +52,10 @@
+ , useStaticSqlite ? false
+ }:
+ 
++let
++  cmakeFeatureFlag = feature: flag:
++    "-D${feature}=${if flag then "on" else "off"}";
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "arcan" + lib.optionalString useStaticOpenAL "-static-openal";
+   version = "0.6.2";
+@@ -156,8 +160,8 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace ./src/CMakeLists.txt --replace "SETUID" "# SETUID"
+   '';
+ 
+-  # INFO: Arcan build scripts require the manpages to be generated
+-  # before the configure phase
++  # INFO: Arcan build scripts require the manpages to be generated before the
++  # `configure` phase
+   preConfigure = lib.optionalString buildManPages ''
+     pushd doc
+     ruby docgen.rb mangen
+@@ -169,13 +173,13 @@ stdenv.mkDerivation (finalAttrs: {
+     # The upstream project recommends tagging the distribution
+     "-DDISTR_TAG=Nixpkgs"
+     "-DENGINE_BUILDTAG=${finalAttrs.version}"
+-    "-DHYBRID_SDL=on"
+-    "-DBUILTIN_LUA=${if useBuiltinLua then "on" else "off"}"
+-    "-DDISABLE_JIT=${if useBuiltinLua then "on" else "off"}"
+-    "-DSTATIC_FREETYPE=${if useStaticFreetype then "on" else "off"}"
+-    "-DSTATIC_LIBUVC=${if useStaticLibuvc then "on" else "off"}"
+-    "-DSTATIC_OPENAL=${if useStaticOpenAL then "on" else "off"}"
+-    "-DSTATIC_SQLite3=${if useStaticSqlite then "on" else "off"}"
++    (cmakeFeatureFlag "HYBRID_SDL" true)
++    (cmakeFeatureFlag "BUILTIN_LUA" useBuiltinLua)
++    (cmakeFeatureFlag "DISABLE_JIT" useBuiltinLua)
++    (cmakeFeatureFlag "STATIC_FREETYPE" useStaticFreetype)
++    (cmakeFeatureFlag "STATIC_LIBUVC" useStaticLibuvc)
++    (cmakeFeatureFlag "STATIC_OPENAL" useStaticOpenAL)
++    (cmakeFeatureFlag "STATIC_SQLite3" useStaticSqlite)
+     "../src"
+   ];
+ 
