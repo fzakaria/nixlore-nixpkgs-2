@@ -1,53 +1,26 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/iwd: allow setting iwd package
-Date: Sun, 16 Oct 2022 15:13:00 +0000
-Message-ID: <196286.patch.46982f41941e@nixpkgs.nixlore.dev>
-In-Reply-To: <196286@nixpkgs.nixlore.dev>
-References: <196286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] gptfdisk: fix runtime problems with popt 1.19
+Date: Sun, 16 Oct 2022 15:13:14 +0000
+Message-ID: <196259.rc996454601@nixpkgs.nixlore.dev>
+In-Reply-To: <196259.patch.108dee1e3ab4@nixpkgs.nixlore.dev>
+References: <196259@nixpkgs.nixlore.dev> <196259.patch.108dee1e3ab4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196286/commits/46982f41941ec10da0182b4342f9fb73a232629c
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196259#discussion_r996454601
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/iwd.nix | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/system/gptfdisk/default.nix b/pkgs/tools/system/gptfdisk/default.nix
+> @@ -12,6 +12,11 @@ stdenv.mkDerivation rec {
+>    };
+>  
+>    patches = [
+> +    # issues with popt 1.19 (from upstream but not yet released):
+> +    # https://sourceforge.net/p/gptfdisk/code/ci/5d5e76d369a412bfb3d2cebb5fc0a7509cef878d/
+> +    # https://github.com/rpm-software-management/popt/issues/80
+> +    ./popt-1-19.patch
+> +
 
-diff --git a/nixos/modules/services/networking/iwd.nix b/nixos/modules/services/networking/iwd.nix
-index a9908b01a58a..993a603c1ed5 100644
---- a/nixos/modules/services/networking/iwd.nix
-+++ b/nixos/modules/services/networking/iwd.nix
-@@ -19,6 +19,15 @@ in
-   options.networking.wireless.iwd = {
-     enable = mkEnableOption (lib.mdDoc "iwd");
- 
-+    package = mkOption {
-+      type = types.package;
-+      default = pkgs.iwd;
-+      defaultText = lib.literalExpression "pkgs.iwd";
-+      description = lib.mdDoc ''
-+        The iwd package to use.
-+      '';
-+    };
-+
-     settings = mkOption {
-       type = ini.type;
-       default = { };
-@@ -50,11 +59,11 @@ in
-     environment.etc."iwd/${configFile.name}".source = configFile;
- 
-     # for iwctl
--    environment.systemPackages = [ pkgs.iwd ];
-+    environment.systemPackages = [ cfg.package ];
- 
--    services.dbus.packages = [ pkgs.iwd ];
-+    services.dbus.packages = [ cfg.package ];
- 
--    systemd.packages = [ pkgs.iwd ];
-+    systemd.packages = [ cfg.package ];
- 
-     systemd.network.links."80-iwd" = {
-       matchConfig.Type = "wlan";
+It would be better to use `fetchpatch` here if this wasn't sourceforge, yuck.
