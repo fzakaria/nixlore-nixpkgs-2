@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.google-cloud-pubsub: 2.13.9 -> 2.13.10
-Date: Sun, 16 Oct 2022 03:26:51 +0000
-Message-ID: <196230.patch.14e866b96c42@nixpkgs.nixlore.dev>
-In-Reply-To: <196230@nixpkgs.nixlore.dev>
-References: <196230@nixpkgs.nixlore.dev>
+Subject: pitivi: add gnome-video-effects to display more effects
+Date: Sun, 16 Oct 2022 04:05:19 +0000
+Message-ID: <196231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196230/commits/14e866b96c4225a1dc959b843be866e0e602d88b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196231
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/google-cloud-pubsub/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Without gnome-video-effects, pitivi doesn't have some video effects, I noticed for example that I don't have the ScaleOrTilt effect.
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install pitivi
+2. Try to use some effects you probably used on other distros
+3. Fail, because they aren't there.
 
-diff --git a/pkgs/development/python-modules/google-cloud-pubsub/default.nix b/pkgs/development/python-modules/google-cloud-pubsub/default.nix
-index 9b7e9f63d5ec..2bc31502339b 100644
---- a/pkgs/development/python-modules/google-cloud-pubsub/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-pubsub/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "google-cloud-pubsub";
--  version = "2.13.9";
-+  version = "2.13.10";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-5hD6Pi55OviEF0szcDu6j6ME4gOcr+8dBdBW4ohJzIE=";
-+    hash = "sha256-PnRqGpfJa9xj/FSZUp7XJi8UZPbejIuuYjjBIgCRmsA=";
-   };
- 
-   propagatedBuildInputs = [
+### Expected behavior
+The effects are there.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+@jtojnar 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+m911t at Taihou in ~ % nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.19.12-zen1, NixOS, 22.11 (Raccoon), 22.11pre417511.4428e233129`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/196231
