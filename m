@@ -1,34 +1,17 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt6.qtwebengine: correct how NIX_BUILD_CORES is propagated to the gn ninja
-Date: Sun, 16 Oct 2022 01:35:27 +0000
-Message-ID: <196224.patch.0badfc4936de@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_qt6.qtwebengine:_correct_how_NIX=5FBUILD=5FCORE?= =?utf-8?q?S_is_propagated_to_the_gn_=E2=80=A6?=
+Date: Sun, 16 Oct 2022 01:35:36 +0000
+Message-ID: <196224.c1279868247@nixpkgs.nixlore.dev>
 In-Reply-To: <196224@nixpkgs.nixlore.dev>
 References: <196224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196224/commits/0badfc4936de7a895165ca170b422c443ca7e289
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196224#issuecomment-1279868247
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-port of https://github.com/NixOS/nixpkgs/pull/37889
----
- pkgs/development/libraries/qt-6/modules/qtwebengine.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-index c365f3c06853..4dff38d3acc2 100644
---- a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-@@ -228,6 +228,10 @@ qtModule {
- 
-   requiredSystemFeatures = [ "big-parallel" ];
- 
-+  preConfigure = ''
-+    export NINJAFLAGS="-j$NIX_BUILD_CORES"
-+  '';
-+
-   postInstall = ''
-     # This is required at runtime
-     mkdir $out/libexec
+https://discourse.nixos.org/t/why-is-qt6-qtwebengine-failing-ulimit-n/19539/15
