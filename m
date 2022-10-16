@@ -1,36 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.launchpadlib: 1.10.16 -> 1.10.17
-Date: Sun, 16 Oct 2022 10:06:25 +0000
-Message-ID: <196256.patch.95ba52bda441@nixpkgs.nixlore.dev>
-In-Reply-To: <196256@nixpkgs.nixlore.dev>
-References: <196256@nixpkgs.nixlore.dev>
+Subject: pidgin-sipe fails to build in nixpkgs-unstable
+Date: Sun, 16 Oct 2022 10:10:05 +0000
+Message-ID: <196257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196256/commits/95ba52bda441d0e8b2d2b7d3e5899c0c196fffa3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196257
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/launchpadlib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `git checkout nixpkgs-unstable`  # tested at 31d567846255e122846548255101980162bbf641
+2. `nix-build -A pidgin-sipe`
 
-diff --git a/pkgs/development/python-modules/launchpadlib/default.nix b/pkgs/development/python-modules/launchpadlib/default.nix
-index a5fabd195db2..8ad74504e84b 100644
---- a/pkgs/development/python-modules/launchpadlib/default.nix
-+++ b/pkgs/development/python-modules/launchpadlib/default.nix
-@@ -15,11 +15,11 @@
- 
- buildPythonPackage rec {
-   pname = "launchpadlib";
--  version = "1.10.16";
-+  version = "1.10.17";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0df4b13936f988afd0ee485f40fa6922eab783b48c38ca0108cb73c8788fca80";
-+    sha256 = "sha256-QoyxsxkJmt/anZ3dfQk3Zn4dRgkOxcgA6aIkFf8asYg=";
-   };
- 
-   propagatedBuildInputs = [
+### Build log
+```
+In file included from /nix/store/dahsdlclq07r1zf1a44n43ay0r7jdg8k-pidgin-2.14.10/include/libpurple/dbus-server.h:54,
+                 from purple-dbus.h:33,
+                 from purple-dbus-bindings.c:29:
+/nix/store/dahsdlclq07r1zf1a44n43ay0r7jdg8k-pidgin-2.14.10/include/libpurple/dbus-bindings.h:32:10: fatal error: dbus/dbus-glib-lowlevel.h: No such file or directory
+   32 | #include <dbus/dbus-glib-lowlevel.h>
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+compilation terminated.
+```
+### Additional context
+* pidgin-sipe builds fine in nixos-22.05.
+* pidgin-sipe doesn't seem well maintained -- very little activity in https://sourceforge.net/projects/sipe/ AFAICT. I'm not sure what the alternatives are.
+
+### Notify maintainers
+
+There's no listed maintainers for pidgin-sipe (nor pidgin).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/196257
