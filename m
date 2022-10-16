@@ -1,15 +1,21 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-mermaid: 0.11.2 -> 0.12.0
-Date: Sun, 16 Oct 2022 20:25:06 +0000
-Message-ID: <196238.merged.1665951906@nixpkgs.nixlore.dev>
-In-Reply-To: <196238@nixpkgs.nixlore.dev>
-References: <196238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: add vulkanLayers option and default it to device-select, overlay
+Date: Sun, 16 Oct 2022 20:28:32 +0000
+Message-ID: <196310.r1143334813@nixpkgs.nixlore.dev>
+In-Reply-To: <196310@nixpkgs.nixlore.dev>
+References: <196310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196238
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196310#pullrequestreview-1143334813
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5499415827ef1ef22fe99c0866bd856fe677849d.
+Approved.
+
+Looks good. I can confirm it evaluates, builds and works.
+
+We can update this part of the wiki after merging it: https://nixos.wiki/wiki/Mesa#Enabling_Vulkan_Layers
+
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
