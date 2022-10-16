@@ -1,22 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] freerdp: fix build on darwin
-Date: Sun, 16 Oct 2022 12:58:33 +0000
-Message-ID: <196162.rc996439607@nixpkgs.nixlore.dev>
-In-Reply-To: <196162.rc996408222@nixpkgs.nixlore.dev>
-References: <196162@nixpkgs.nixlore.dev> <196162.rc996408222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ffmpeg{,_{4,5}}-headless: init
+Date: Sun, 16 Oct 2022 13:05:40 +0000
+Message-ID: <196263.c1279965891@nixpkgs.nixlore.dev>
+In-Reply-To: <196263@nixpkgs.nixlore.dev>
+References: <196263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196162#discussion_r996439607
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196263#issuecomment-1279965891
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/remote/freerdp/default.nix b/pkgs/applications/networking/remote/freerdp/default.nix
-> @@ -47,6 +52,10 @@ let
->        dir = "libfreerdp/crypto/test";
->        file = "Test_x509_cert_info.c";
->      }
-> +    {
+> Nice idea. I wonder if what's really needed is a "headless" version with no ui support at all.
 
-Done.
+That's basically what I'm going for. I'm still experimenting with it - I'm compiling with `libva-minimal` currently.
