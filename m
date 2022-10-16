@@ -1,15 +1,16 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpsprune: 22.1 -> 22.2
-Date: Sun, 16 Oct 2022 21:06:38 +0000
-Message-ID: <195800.merged.1665954398@nixpkgs.nixlore.dev>
-In-Reply-To: <195800@nixpkgs.nixlore.dev>
-References: <195800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2022-10-13
+Date: Sun, 16 Oct 2022 21:11:37 +0000
+Message-ID: <195862.c1280058504@nixpkgs.nixlore.dev>
+In-Reply-To: <195862@nixpkgs.nixlore.dev>
+References: <195862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195800
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862#issuecomment-1280058504
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8527fb88b57d190d1e341c25d4c2e30d17e163a2.
+- [x] [rustc 1.64.0](https://hydra.nixos.org/build/195608754) fails to build on `*-darwin` @zowoq @alyssais
+  https://github.com/NixOS/nixpkgs/pull/185656#issuecomment-1282822825
