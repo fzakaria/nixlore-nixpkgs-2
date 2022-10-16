@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlib: 1.2.12 -> 1.2.13
-Date: Sun, 16 Oct 2022 23:09:03 +0000
-Message-ID: <196167.merged.1665961743@nixpkgs.nixlore.dev>
-In-Reply-To: <196167@nixpkgs.nixlore.dev>
-References: <196167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.withings-api: init at 2.4.0
+Date: Sun, 16 Oct 2022 23:23:26 +0000
+Message-ID: <196312.merged.1665962606@nixpkgs.nixlore.dev>
+In-Reply-To: <196312@nixpkgs.nixlore.dev>
+References: <196312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196167
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196312
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8ad46036c61df0858570766473cf373804d4c2ba.
+Merged into master as f10c7ab76e261c08869cb82152a54c35b9ec219b.
