@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_stdenv:_let_aarch64_use_gcc_=E2=89=A510?=
-Date: Wed, 12 Oct 2022 09:24:53 +0000
-Message-ID: <108305.c1275860641@nixpkgs.nixlore.dev>
-In-Reply-To: <108305@nixpkgs.nixlore.dev>
-References: <108305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-manual-mmdoc, nixos-manual-mmdoc: init
+Date: Mon, 17 Oct 2022 07:08:55 +0000
+Message-ID: <108063.c1280388809@nixpkgs.nixlore.dev>
+In-Reply-To: <108063@nixpkgs.nixlore.dev>
+References: <108063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108305#issuecomment-1275860641
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108063#issuecomment-1280388809
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another blocker: https://github.com/NixOS/nixpkgs/pull/191357
+@ryantm is there a plan to also convert NixOS' documentation to CommonMark? (https://ryantm.github.io/nixos/)
