@@ -1,27 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.re: 1.9.0 -> 1.10.4
-Date: Mon, 17 Oct 2022 11:06:44 +0000
-Message-ID: <195928.rc996925026@nixpkgs.nixlore.dev>
-In-Reply-To: <195928.rc996841065@nixpkgs.nixlore.dev>
-References: <195928@nixpkgs.nixlore.dev> <195928.rc996841065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Tweak nginx config for Let's Encrypt ACME challenges
+Date: Mon, 17 Oct 2022 11:07:00 +0000
+Message-ID: <195745.c1280686578@nixpkgs.nixlore.dev>
+In-Reply-To: <195745@nixpkgs.nixlore.dev>
+References: <195745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195928#discussion_r996925026
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195745#issuecomment-1280686578
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/re/default.nix b/pkgs/development/ocaml-modules/re/default.nix
-> @@ -1,16 +1,29 @@
-> [...]
-> +
->  buildDunePackage rec {
->    pname = "re";
-> -  version = "1.9.0";
-> +  version = version_sha.version;
->  
-> -  minimumOCamlVersion = "4.02";
-> +  minimalOCamlVersion = "4.02";
-
-@ulrikstrid Your previous commit was right. The comment by **Et7f3** was misleading.
+commit message does not fit contributing.md
