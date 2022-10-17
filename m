@@ -1,48 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Solene Rapenne" <solene@perso.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libdeltachat: 1.93.0 -> 1.97.0
-Date: Mon, 17 Oct 2022 11:10:53 +0000
-Message-ID: <196401.patch.a73d5afd02ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] deltachat-cursed: 0.7.1 -> 0.7.2
+Date: Mon, 17 Oct 2022 11:10:54 +0000
+Message-ID: <196401.patch.992598fbd4ec@nixpkgs.nixlore.dev>
 In-Reply-To: <196401@nixpkgs.nixlore.dev>
 References: <196401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196401/commits/a73d5afd02edea07dfff29ab15613878997f1eca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196401/commits/992598fbd4ec09da70c45fa8bb18ebac4df8e2c7
 X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/deltachat/deltachat-core-rust/blob/1.97.0/CHANGELOG.md
+https://github.com/adbenitez/deltachat-cursed/releases/tag/v0.7.2
 ---
- pkgs/development/libraries/libdeltachat/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../instant-messengers/deltachat-cursed/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libdeltachat/default.nix b/pkgs/development/libraries/libdeltachat/default.nix
-index 6221c355b227..24b4ec87df74 100644
---- a/pkgs/development/libraries/libdeltachat/default.nix
-+++ b/pkgs/development/libraries/libdeltachat/default.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix
+index 8e1ce52c266e..f1361fea1392 100644
+--- a/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix
++++ b/pkgs/applications/networking/instant-messengers/deltachat-cursed/default.nix
+@@ -5,13 +5,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "libdeltachat";
--  version = "1.93.0";
-+  version = "1.97.0";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "deltachat-cursed";
+-  version = "0.7.1";
++  version = "0.7.2";
  
    src = fetchFromGitHub {
-     owner = "deltachat";
-     repo = "deltachat-core-rust";
-     rev = version;
--    hash = "sha256-nAVZHCp28/ePYtBVSJNmR5728q5lCPGO5VP+6vKbAYo=";
-+    hash = "sha256-njeNlpXSeqKrozN1UfKnnhVJN24ZJh+MuR4Vd3S/gSQ=";
-   };
- 
-   patches = [
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-m6t/wkCRrILKdR5/NjGlACUuDJydjEKpm178BjPFDbk=";
-+    hash = "sha256-bf79yqQv516k0xCp0yd1Vid1yf8EppFFvC3HJ4RczoA=";
+     owner = "adbenitez";
+     repo = "deltachat-cursed";
+     rev = "v${version}";
+-    hash = "sha256-EA3yTP4j/jj26E8zdRwTIW+9FkI0ehK4Y8AqiCnF2xA=";
++    hash = "sha256-Cv2QT8GsPAcA5TTZGfNvFNwnUITSR0PmQE0QCO1nFNk=";
    };
  
    nativeBuildInputs = [
