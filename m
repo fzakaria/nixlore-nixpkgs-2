@@ -1,26 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: use upstream make install
-Date: Mon, 17 Oct 2022 19:53:36 +0000
-Message-ID: <195744.c1281398946@nixpkgs.nixlore.dev>
-In-Reply-To: <195744@nixpkgs.nixlore.dev>
-References: <195744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.re: 1.9.0 -> 1.10.4
+Date: Mon, 17 Oct 2022 20:19:00 +0000
+Message-ID: <195928.merged.1666037940@nixpkgs.nixlore.dev>
+In-Reply-To: <195928@nixpkgs.nixlore.dev>
+References: <195928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195744#issuecomment-1281398946
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195928
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I `diff`ed the output before and after this change. Besides the bunch of unreproducible .pyc, here's what I noticed:
-
-1. The {dist,egg}-info of qutebrowser changed somewhat: the GPL license disappeared, a SOURCES.txt and requires.txt files appeared
-2. The qutebrowser wrapped now has compatibility with [easy_install](https://xkcd.com/1987/) (yay, I guess)
-3. A bunch of files in /share/qutebrowser/scripts disappeared:
-    - link_pyqt.py
-    - setupcommon.py
-    - testbrowser_webengine.py
-    - testbrowser_webkit.py
-  This looks like testing stuff and doesn't seem to have ever been working.
-
-So, I don't see any practical downside.
+Merged into master as c164f7c021e632614d0a95957cd4b3f795995dbf.
