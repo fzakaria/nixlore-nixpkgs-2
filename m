@@ -1,132 +1,256 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] changedetection-io: init at 0.39.20.4
-Date: Mon, 17 Oct 2022 23:21:43 +0000
-Message-ID: <196488.patch.eba04bfbe863@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] nixos/changedetection-io: init
+Date: Mon, 17 Oct 2022 23:21:44 +0000
+Message-ID: <196488.patch.c9aab9ba9737@nixpkgs.nixlore.dev>
 In-Reply-To: <196488@nixpkgs.nixlore.dev>
 References: <196488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196488/commits/eba04bfbe8637465797b77da477e09c6c78064a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196488/commits/c9aab9ba9737c0b4601d816792a31cf04a75d651
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-change
 ---
- .../web-apps/changedetection-io/default.nix   | 92 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 94 insertions(+)
- create mode 100644 pkgs/servers/web-apps/changedetection-io/default.nix
+ nixos/modules/module-list.nix                 |   1 +
+ .../services/web-apps/changedetection-io.nix  | 218 ++++++++++++++++++
+ 2 files changed, 219 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/changedetection-io.nix
 
-diff --git a/pkgs/servers/web-apps/changedetection-io/default.nix b/pkgs/servers/web-apps/changedetection-io/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index c400fadef3a2..47f254136b0c 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1069,6 +1069,7 @@
+   ./services/web-apps/calibre-web.nix
+   ./services/web-apps/code-server.nix
+   ./services/web-apps/baget.nix
++  ./services/web-apps/changedetection-io.nix
+   ./services/web-apps/convos.nix
+   ./services/web-apps/dex.nix
+   ./services/web-apps/discourse.nix
+diff --git a/nixos/modules/services/web-apps/changedetection-io.nix b/nixos/modules/services/web-apps/changedetection-io.nix
 new file mode 100644
-index 000000000000..c86357637e48
+index 000000000000..83d8b32c0c83
 --- /dev/null
-+++ b/pkgs/servers/web-apps/changedetection-io/default.nix
-@@ -0,0 +1,92 @@
-+{ lib
-+, fetchFromGitHub
-+, python3
-+}:
++++ b/nixos/modules/services/web-apps/changedetection-io.nix
+@@ -0,0 +1,218 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
 +let
-+  py = python3.override {
-+    packageOverrides = final: prev: {
-+      flask = prev.flask.overridePythonAttrs (old: rec {
-+        version = "2.1.3";
-+        src = old.src.override {
-+          inherit version;
-+          sha256 = "sha256-FZcuUBffBXXD1sCQuhaLbbkCWeYgrI1+qBOjlrrVtss=";
-+        };
-+      });
-+      flask-restful = prev.flask-restful.overridePythonAttrs (old: rec {
-+        disabledTests = old.disabledTests or [ ] ++ [
-+          # fails because of flask or werkzeug downgrade
-+          "test_redirect"
-+        ];
-+      });
-+      werkzeug = prev.werkzeug.overridePythonAttrs (old: rec {
-+        version = "2.0.3";
-+        src = old.src.override {
-+          inherit version;
-+          sha256 = "sha256-uGP4/wV8UiFktgZ8niiwQRYbS+W6TQ2s7qpQoWOCLTw=";
-+        };
-+      });
++  cfg = config.services.changedetection-io;
++in
++{
++  options.services.changedetection-io = {
++    enable = mkEnableOption (lib.mdDoc "changedetection-io");
++
++    user = mkOption {
++      default = "changedetection-io";
++      type = types.str;
++      description = lib.mdDoc ''
++        User account under which changedetection-io runs.
++      '';
++    };
++
++    group = mkOption {
++      default = "changedetection-io";
++      type = types.str;
++      description = lib.mdDoc ''
++        Group account under which changedetection-io runs.
++      '';
++    };
++
++    listenAddress = mkOption {
++      type = types.str;
++      default = "localhost";
++      description = lib.mdDoc "Address the server will listen on.";
++    };
++
++    port = mkOption {
++      type = types.port;
++      default = 5000;
++      description = lib.mdDoc "Port the server will listen on.";
++    };
++
++    datastorePath = mkOption {
++      type = types.str;
++      default = "/var/lib/changedetection-io";
++      description = lib.mdDoc ''
++        The directory used to store all data for changedetection-io.
++      '';
++    };
++
++    baseURL = mkOption {
++      type = types.nullOr types.str;
++      default = null;
++      example = "https://changedetection-io.example";
++      description = lib.mdDoc ''
++        The base url used in notifications and `{base_url}` token.
++      '';
++    };
++
++    behindProxy = mkOption {
++      type = types.bool;
++      default = false;
++      description = lib.mdDoc ''
++        Enable this option when changedetection-io runs behind a reverse proxy, so that it trusts X-* headers.
++        It is recommend to run changedetection-io behind a TLS reverse proxy.
++      '';
++    };
++
++    environmentFile = mkOption {
++      type = types.nullOr types.path;
++      default = null;
++      example = "/run/secrets/changedetection-io.env";
++      description = lib.mdDoc ''
++        Securely pass environment variabels to changedetection-io.
++
++        This can be used to set for example a frontend password reproducible via `SALTED_PASS`
++        which convinetly also deactivates nags about the hosted version.
++        `SALTED_PASS` should be 64 characters long while the first 32 are the salt and the second the frontend password.
++        It can easily be retrieved from the settings file when first set via the frontend with the following command:
++        ``jq -r .settings.application.password /var/lib/changedetection-io/url-watches.json``
++      '';
++    };
++
++    webDriverSupport = mkOption {
++      type = types.bool;
++      default = false;
++      description = lib.mdDoc ''
++        Enable support for fetching web pages using WebDriver and Chromium.
++        This starts a headless chromium controlled by puppeteer in an oci container.
++
++        ::: {.note}
++        Playwright can currently leak memory.
++        See https://github.com/dgtlmoon/changedetection.io/wiki/Playwright-content-fetcher#playwright-memory-leak
++        :::
++      '';
++    };
++
++    playwrightSupport = mkOption {
++      type = types.bool;
++      default = false;
++      description = lib.mdDoc ''
++        Enable support for fetching web pages using playwright and Chromium.
++        This starts a headless Chromium controlled by puppeteer in an oci container.
++
++        ::: {.note}
++        Playwright can currently leak memory.
++        See https://github.com/dgtlmoon/changedetection.io/wiki/Playwright-content-fetcher#playwright-memory-leak
++        :::
++      '';
++    };
++
++    chromePort = mkOption {
++      type = types.port;
++      default = 4444;
++      description = lib.mdDoc ''
++        A free port on which webDriverSupport or playwrightSupport listen on localhost.
++      '';
 +    };
 +  };
-+in
-+py.pkgs.buildPythonApplication rec {
-+  pname = "changedetection-io";
-+  version = "0.39.20.3";
-+  format = "setuptools";
 +
-+  src = fetchFromGitHub {
-+    owner = "dgtlmoon";
-+    repo = "changedetection.io";
-+    rev = version;
-+    sha256 = "sha256-0Sv/1YoZuSnslQgMOu+uHTxb9QewXPC0tLAvzJA4Aa8=";
-+  };
++  config = mkIf cfg.enable {
++    assertions = [
++      {
++        assertion = !((cfg.webDriverSupport == true) && (cfg.playwrightSupport == true));
++        message = "'services.changedetection-io.webDriverSupport' and 'services.changedetion-io.playwrightSupport' cannot be used together.";
++      }
++    ];
 +
-+  postPatch = ''
-+    substituteInPlace requirements.txt \
-+      --replace "bs4" "beautifulsoup4" \
-+      --replace "cryptography ~= 3.4" "cryptography" \
-+      --replace "selenium ~= 4.1.0" "selenium"
-+  '';
++    systemd = let
++      defaultStateDir = cfg.datastorePath == "/var/lib/changedetection-io";
++    in {
++      services.changedetection-io = {
++        wantedBy = [ "mutli-user.target" ];
++        after = [ "network.target" ];
++        preStart = ''
++          mkdir -p ${cfg.datastorePath}
++        '';
++        serviceConfig = {
++          User = cfg.user;
++          Group = cfg.group;
++          StateDirectory = mkIf defaultStateDir "changedetion-io";
++          StateDirectoryMode = mkIf defaultStateDir "0750";
++          WorkingDirectory = cfg.datastorePath;
++          Environment = lib.optional (cfg.baseURL != null) "BASE_URL=${cfg.baseURL}"
++            ++ lib.optional cfg.behindProxy "USE_X_SETTINGS=1"
++            ++ lib.optional cfg.webDriverSupport "WEBDRIVER_URL=http://127.0.0.1:${toString cfg.chromePort}/wd/hub"
++            ++ lib.optional cfg.playwrightSupport "PLAYWRIGHT_DRIVER_URL=ws://127.0.0.1:${toString cfg.chromePort}/?stealth=1&--disable-web-security=true";
++          EnvironmentFile = mkIf (cfg.environmentFile != null) cfg.environmentFile;
++          ExecStart = ''
++            ${pkgs.changedetection-io}/bin/changedetection.py \
++              -h ${cfg.listenAddress} -p ${toString cfg.port} -d ${cfg.datastorePath}
++          '';
++          ProtectHome = true;
++          ProtectSystem = true;
++          Restart = "on-failure";
++        };
++      };
++      tmpfiles.rules = mkIf defaultStateDir [
++        "d ${cfg.datastorePath} 0750 ${cfg.user} ${cfg.group} - -"
++      ];
++    };
 +
-+  propagatedBuildInputs = with py.pkgs; [
-+    flask
-+    flask-wtf
-+    eventlet
-+    validators
-+    timeago
-+    inscriptis
-+    feedgen
-+    flask-login
-+    flask-restful
-+    pytz
-+    brotli
-+    requests
-+    urllib3
-+    chardet
-+    wtforms
-+    jsonpath-ng
-+    jq
-+    apprise
-+    paho-mqtt
-+    cryptography
-+    beautifulsoup4
-+    lxml
-+    selenium
-+    werkzeug
-+    playwright
-+  ] ++ requests.optional-dependencies.socks;
++    users = {
++      users = optionalAttrs (cfg.user == "changedetection-io") {
++        "changedetection-io" = {
++          isSystemUser = true;
++          group = "changedetection-io";
++        };
++      };
 +
-+  # tests can currently not be run in one pytest invocation and without docker
-+  doCheck = false;
++      groups = optionalAttrs (cfg.group == "changedetection-io") {
++        "changedetection-io" = { };
++      };
++    };
 +
-+  checkInputs = with py.pkgs; [
-+    pytest-flask
-+    pytestCheckHook
-+  ];
++    virtualisation = {
++      oci-containers.containers = lib.mkMerge [
++        (mkIf cfg.webDriverSupport {
++          changedetection-io-webdriver = {
++            image = "selenium/standalone-chrome";
++            environment = {
++              VNC_NO_PASSWORD = "1";
++              SCREEN_WIDTH = "1920";
++              SCREEN_HEIGHT = "1080";
++              SCREEN_DEPTH = "24";
++            };
++            ports = [
++              "127.0.0.1:${toString cfg.chromePort}:4444"
++            ];
++            volumes = [
++              "/dev/shm:/dev/shm"
++            ];
++            extraOptions = [ "--network=bridge" ];
++          };
++        })
 +
-+  meta = with lib; {
-+    homepage = "https://github.com/dgtlmoon/changedetection.io";
-+    description = "Simplest self-hosted free open source website change detection tracking, monitoring and notification service";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ SuperSandro2000 ];
++        (mkIf cfg.playwrightSupport {
++          changedetection-io-playwright = {
++            image = "browserless/chrome";
++            environment = {
++              SCREEN_WIDTH = "1920";
++              SCREEN_HEIGHT = "1024";
++              SCREEN_DEPTH = "16";
++              ENABLE_DEBUGGER = "false";
++              PREBOOT_CHROME = "true";
++              CONNECTION_TIMEOUT = "300000";
++              MAX_CONCURRENT_SESSIONS = "10";
++              CHROME_REFRESH_TIME = "600000";
++              DEFAULT_BLOCK_ADS = "true";
++              DEFAULT_STEALTH = "true";
++            };
++            ports = [
++              "127.0.0.1:${toString cfg.chromePort}:3000"
++            ];
++            extraOptions = [ "--network=bridge" ];
++          };
++        })
++      ];
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5710817b86d2..068ebf4145fa 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3548,6 +3548,8 @@ with pkgs;
- 
-   cambalache = callPackage ../development/tools/cambalache { };
- 
-+  changedetection-io = callPackage ../servers/web-apps/changedetection-io { };
-+
-   clipster = callPackage ../tools/misc/clipster { };
- 
-   clockify = callPackage ../applications/office/clockify {
