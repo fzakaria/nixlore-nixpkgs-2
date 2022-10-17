@@ -1,61 +1,41 @@
-From: "schnusch" <schnusch@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] zabbix: remove manual subprocess check from update script
-Date: Mon, 17 Oct 2022 19:06:45 +0000
-Message-ID: <196451.patch.19e1965690a5@nixpkgs.nixlore.dev>
-In-Reply-To: <196451@nixpkgs.nixlore.dev>
-References: <196451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] gjs: add darwin support
+Date: Mon, 17 Oct 2022 19:07:50 +0000
+Message-ID: <196452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196451/commits/19e1965690a53200dc4249725e5714b6258093b4
-X-GitHub-Login: andreaswolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196452
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/zabbix/update.py | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/monitoring/zabbix/update.py b/pkgs/servers/monitoring/zabbix/update.py
-index 6de0f09912d9..cb43513397c3 100755
---- a/pkgs/servers/monitoring/zabbix/update.py
-+++ b/pkgs/servers/monitoring/zabbix/update.py
-@@ -12,12 +12,9 @@ from urllib.parse import urljoin
- from urllib.request import urlopen
- 
- 
--def run(*args, check=True, **kwargs):
-+def run(*args, **kwargs):
-     print('$', *map(shlex.quote, args), file=sys.stderr)
--    p = subprocess.run(args, **kwargs)
--    if check:
--        p.check_returncode()
--    return p
-+    return subprocess.run(args, **kwargs)
- 
- 
- def respect_numbers(x):
-@@ -68,7 +65,7 @@ mapAttrs (_: attrs:
- ) (
-   import ./versions.nix (x: x)
- )
--''', stdout=subprocess.PIPE, encoding='utf-8').stdout)
-+''', check=True, stdout=subprocess.PIPE, encoding='utf-8').stdout)
- 
- for attr, info in info.items():
-     if attr == 'latest':
-@@ -80,7 +77,7 @@ for attr, info in info.items():
-     m = re.search(r'(?<=-).*?(?=\.tar\.[^.]*$)', url)
-     version = m[0]
-     sha256 = run('nix-prefetch-url', '--type', 'sha256', url,
--                 stdout=subprocess.PIPE, encoding='utf-8').stdout.strip()
-+                 check=True, stdout=subprocess.PIPE, encoding='utf-8').stdout.strip()
- 
-     replace(info, version=version)
-     replace(info, sha256=sha256)
-@@ -102,4 +99,4 @@ for attr, info in info.items():
- 
-     run('git', 'commit',
-         '-m', 'zabbix: %s -> %s' % (info['version']['value'], version),
--        'versions.nix', check=False)
-+        'versions.nix')
+Also build gnome-maps and gnome-weather on macOS.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196452
+base-commit: 5c48070dcda08367417f3eb258a117eafbf9c7c4
