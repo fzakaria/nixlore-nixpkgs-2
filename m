@@ -1,31 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "starcraft66" <starcraft66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.azure-mgmt-datafactory: update disabled
-Date: Mon, 17 Oct 2022 21:49:11 +0000
-Message-ID: <196475.patch.954a90c7d2bc@nixpkgs.nixlore.dev>
-In-Reply-To: <196475@nixpkgs.nixlore.dev>
-References: <196475@nixpkgs.nixlore.dev>
+Subject: Re: OVE-20221017-0001: PolyMC appears to be compromised
+Date: Mon, 17 Oct 2022 21:50:19 +0000
+Message-ID: <196460.c1281538446@nixpkgs.nixlore.dev>
+In-Reply-To: <196460@nixpkgs.nixlore.dev>
+References: <196460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196475/commits/954a90c7d2bcdf8c539321eda3f8853f854fc296
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196460#issuecomment-1281538446
+X-GitHub-Login: starcraft66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/azure-mgmt-datafactory/default.nix           | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/azure-mgmt-datafactory/default.nix b/pkgs/development/python-modules/azure-mgmt-datafactory/default.nix
-index c847d2b9609a..cadf74a5f653 100644
---- a/pkgs/development/python-modules/azure-mgmt-datafactory/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-datafactory/default.nix
-@@ -13,7 +13,7 @@ buildPythonPackage rec {
-   version = "2.8.1";
-   format = "setuptools";
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
+Not using a metadata server will effectively make the launcher useless unless you already have instances created and don't intend to modify them. Since there doesn't seem to be any alternative meta-server other than the MultiMC one at the moment (afaik MultiMC is _not_ okay with other launchers and forks using their official meta, correct me if I am wrong), I will put up a PR marking the package vulnerable for the time being.
