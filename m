@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] tinyproxy: add patch for CVE-2022-40468
-Date: Sun, 16 Oct 2022 12:24:34 +0000
-Message-ID: <192494.merged.1665923074@nixpkgs.nixlore.dev>
-In-Reply-To: <192494@nixpkgs.nixlore.dev>
-References: <192494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picom-jonaburg: init at unstable-2022-03-19
+Date: Mon, 17 Oct 2022 18:10:10 +0000
+Message-ID: <192343.r1144607110@nixpkgs.nixlore.dev>
+In-Reply-To: <192343@nixpkgs.nixlore.dev>
+References: <192343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192494
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192343#pullrequestreview-1144607110
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 3605fd3096edba9ef5944e694d2642e32719a922.
+Changes requested.
+
+Please rebase instead of merging `master`.
