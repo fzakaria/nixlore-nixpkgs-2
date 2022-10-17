@@ -1,17 +1,27 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nimbus: init at 23.2.0
-Date: Mon, 17 Oct 2022 16:32:06 +0000
-Message-ID: <193216.c1281143820@nixpkgs.nixlore.dev>
-In-Reply-To: <193216@nixpkgs.nixlore.dev>
-References: <193216@nixpkgs.nixlore.dev>
+Date: Mon, 17 Oct 2022 18:21:54 +0000
+Message-ID: <193216.rc997377399@nixpkgs.nixlore.dev>
+In-Reply-To: <193216.patch.7f114675cc89@nixpkgs.nixlore.dev>
+References: <193216@nixpkgs.nixlore.dev> <193216.patch.7f114675cc89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193216#issuecomment-1281143820
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193216#discussion_r997377399
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry if you're not interested by I'm desperate for reviews, and you've worked on the Geth package and service.
+> diff --git a/pkgs/applications/blockchains/nimbus/default.nix b/pkgs/applications/blockchains/nimbus/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +      While it's optimised for embedded systems and resource-restricted devices --
+> +      including Raspberry Pis, its low resource usage also makes it an excellent choice
+> +      for any server or desktop (where it simply takes up fewer resources).
+> +    '';
+> +    branch = "stable";
+> +    license = with licenses; [ asl20 mit ];
+> +    maintainers = with maintainers; [ jakubgs ];
+> +    platforms = with platforms; x86_64 ++ arm ++ aarch64;
 
-I'd appreciate some feedback from @pennae @ncfavier @iceman-p @bachp @ryantm.
+Is there a reason to limit this to only these three architectures?
