@@ -1,54 +1,41 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <stan.pitucha@envato.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-cinnabar: fix darwin build
-Date: Mon, 17 Oct 2022 11:22:00 +0000
-Message-ID: <196403.patch.138543af5e66@nixpkgs.nixlore.dev>
-In-Reply-To: <196403@nixpkgs.nixlore.dev>
-References: <196403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-nomad: fix darwin build
+Date: Mon, 17 Oct 2022 11:26:09 +0000
+Message-ID: <196404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196403/commits/138543af5e66be0a7a25623baa08ec3a90baa7c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196404
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/git-cinnabar/default.nix | 3 ++-
- pkgs/top-level/all-packages.nix                               | 4 +++-
- 2 files changed, 5 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-cinnabar/default.nix b/pkgs/applications/version-management/git-and-tools/git-cinnabar/default.nix
-index df6a084bbd75..4141c6c1b6a4 100644
---- a/pkgs/applications/version-management/git-and-tools/git-cinnabar/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-cinnabar/default.nix
-@@ -1,5 +1,6 @@
- { stdenv, lib, fetchFromGitHub, autoconf, makeWrapper
- , curl, libiconv, mercurial, zlib
-+, CoreServices
- }:
- 
- let
-@@ -19,7 +20,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ autoconf makeWrapper ];
--  buildInputs = [ curl zlib ] ++ lib.optional stdenv.isDarwin libiconv;
-+  buildInputs = [ curl zlib ] ++ lib.optionals stdenv.isDarwin [ libiconv CoreServices ];
- 
-   # Ignore submodule status failing due to no git in environment.
-   makeFlags = [ "SUBMODULE_STATUS=yes" ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ac51b9fcc46b..24295e0222ca 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6941,7 +6941,9 @@ with pkgs;
- 
-   git-chglog = callPackage ../applications/version-management/git-and-tools/git-chglog { };
- 
--  git-cinnabar = callPackage ../applications/version-management/git-and-tools/git-cinnabar { };
-+  git-cinnabar = callPackage ../applications/version-management/git-and-tools/git-cinnabar {
-+    inherit (darwin.apple_sdk.frameworks) CoreServices;
-+  };
- 
-   git-cliff = callPackage ../applications/version-management/git-and-tools/git-cliff {
-     inherit (darwin.apple_sdk.frameworks) Security;
+Add missing framework
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196404
+base-commit: ff3ab5b325128ec55512831710cfa77740f07e56
