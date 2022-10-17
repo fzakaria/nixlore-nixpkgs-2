@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "eigengrau" <eigengrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_amiri:_0.117_=E2=86=92_0.900?=
-Date: Mon, 17 Oct 2022 07:28:08 +0000
-Message-ID: <195343.merged.1665991688@nixpkgs.nixlore.dev>
-In-Reply-To: <195343@nixpkgs.nixlore.dev>
-References: <195343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catppuccin-cursors: init at 0.2.0
+Date: Mon, 17 Oct 2022 08:22:41 +0000
+Message-ID: <195221.c1280472719@nixpkgs.nixlore.dev>
+In-Reply-To: <195221@nixpkgs.nixlore.dev>
+References: <195221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195343
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195221#issuecomment-1280472719
+X-GitHub-Login: eigengrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c823391b0332825cfba218745b17041dc60bf953.
+Looks good (though a local build on 16-core i9 took 65 minutes for some reason :sweat_smile:). One possible improvement I see is that the derivation includes all 16×4 variants of the theme, each of which has a size of ~7M (16×4×4 variants if you count cursor size). The total size of the package is 500M, which you then need to install even if most people will effectively only use one of the variants. Maybe it would make sense to expose the variants individually instead of as one big derivation.
