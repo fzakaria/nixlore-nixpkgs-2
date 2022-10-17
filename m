@@ -1,19 +1,25 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfreefare: fix darwin build
-Date: Mon, 17 Oct 2022 15:14:47 +0000
-Message-ID: <196415.r1144359678@nixpkgs.nixlore.dev>
-In-Reply-To: <196415@nixpkgs.nixlore.dev>
-References: <196415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox-{,bin-}unwrapped: 105.0.3 -> 106.0; firefox-esr-102-unwrapped: 102.3.0esr -> 102.4.0esr
+Date: Mon, 17 Oct 2022 15:20:05 +0000
+Message-ID: <196406.c1281041866@nixpkgs.nixlore.dev>
+In-Reply-To: <196406@nixpkgs.nixlore.dev>
+References: <196406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196415#pullrequestreview-1144359678
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196406#issuecomment-1281041866
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
 
-I cannot test this locally (no OSX atm), so I cannot exactly confirm this is needed or not. That said, it does make sense in context of darwin. The changes themselves look good as well. :+1:
-
-Reviewed-by: bobvanderlinden <bobvanderlinden@users.noreply.github.com>
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.05
+git worktree add -d .worktree/backport-196406-to-release-22.05 origin/release-22.05
+cd .worktree/backport-196406-to-release-22.05
+git checkout -b backport-196406-to-release-22.05
+ancref=$(git merge-base b3f561a7498602d8164a8149a71e68ad9df70892 43c3a9fdf60266e7cbf268bcc86d62c49d6c2ac0)
+git cherry-pick -x $ancref..43c3a9fdf60266e7cbf268bcc86d62c49d6c2ac0
+```
