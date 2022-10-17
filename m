@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cups-pdf(-to-pdf): init
-Date: Sun, 16 Oct 2022 17:54:13 +0000
-Message-ID: <182360.c1280019919@nixpkgs.nixlore.dev>
-In-Reply-To: <182360@nixpkgs.nixlore.dev>
-References: <182360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome-extension-manager: init at 0.4.0
+Date: Mon, 17 Oct 2022 12:20:11 +0000
+Message-ID: <182210.merged.1666009211@nixpkgs.nixlore.dev>
+In-Reply-To: <182210@nixpkgs.nixlore.dev>
+References: <182210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182360#issuecomment-1280019919
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182210
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-in-distress/3604/52
+Merged into master as 24312ec52750ba043a086c666065b8d8cd6d4725.
