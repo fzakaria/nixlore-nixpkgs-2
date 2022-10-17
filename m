@@ -1,15 +1,22 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.class_group_vdf: init at 0.0.4
-Date: Mon, 17 Oct 2022 15:51:39 +0000
-Message-ID: <196366.c1281090656@nixpkgs.nixlore.dev>
-In-Reply-To: <196366@nixpkgs.nixlore.dev>
-References: <196366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnome: bump extensions, expose gnome43Extensions
+Date: Mon, 17 Oct 2022 15:55:32 +0000
+Message-ID: <196424.rc997242496@nixpkgs.nixlore.dev>
+In-Reply-To: <196424.patch.a8506443eb9f@nixpkgs.nixlore.dev>
+References: <196424@nixpkgs.nixlore.dev> <196424.patch.a8506443eb9f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196366#issuecomment-1281090656
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196424#discussion_r997242496
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review @vbgl, I have addressed your comments :ok_hand:
+> diff --git a/pkgs/desktops/gnome/extensions/collisions.json b/pkgs/desktops/gnome/extensions/collisions.json
+> @@ -40,6 +40,10 @@
+>        "transparent-window@pbxqdown.github.com",
+>        "transparentwindows.mdirshad07"
+>      ],
+> +    "azan-islamic-prayer-times": [
+
+You need to handle that collision in `extension-renames.nix`
