@@ -1,27 +1,27 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.mec: init at 0.1.0
-Date: Mon, 17 Oct 2022 08:10:11 +0000
-Message-ID: <196365.rc996736638@nixpkgs.nixlore.dev>
-In-Reply-To: <196365.rc996702948@nixpkgs.nixlore.dev>
-References: <196365@nixpkgs.nixlore.dev> <196365.rc996702948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlib: 1.2.12 -> 1.2.13
+Date: Mon, 17 Oct 2022 08:11:29 +0000
+Message-ID: <196167.rc996737918@nixpkgs.nixlore.dev>
+In-Reply-To: <196167.patch.017b667099a9@nixpkgs.nixlore.dev>
+References: <196167@nixpkgs.nixlore.dev> <196167.patch.017b667099a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196365#discussion_r996736638
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196167#discussion_r996737918
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/mec/default.nix b/pkgs/development/ocaml-modules/mec/default.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
+> @@ -23,14 +23,14 @@ assert splitStaticOutput -> static;
 > [...]
-> +
-> +  propagatedBuildInputs = [
-> +    eqaf
-> +    bigarray-compat
-> +    hex
-> +    ff-sig
-> +    ff
-> +    alcotest
+>  stdenv.mkDerivation (rec {
+>    pname = "zlib";
+> -  version = "1.2.12";
+> +  version = "1.2.13";
+>  
+>    src = fetchurl {
+>      urls =
+>        [ "https://www.zlib.net/fossils/zlib-${version}.tar.gz"  # stable archive path
 
-It's actually correct, the usage is here: https://gitlab.com/nomadic-labs/cryptography/ocaml-ec/-/blob/master/src/curve/ec_pbt.ml#L21
+Arch fetches from https://github.com/archlinux/svntogit-packages/blob/2dfdf85b4155a2c94b01518d9de55c7263d92fe9/trunk/PKGBUILD#L13
