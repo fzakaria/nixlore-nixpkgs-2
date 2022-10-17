@@ -1,19 +1,20 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfreefare: fix darwin build
-Date: Mon, 17 Oct 2022 20:23:03 +0000
-Message-ID: <196415.c1281446955@nixpkgs.nixlore.dev>
-In-Reply-To: <196415@nixpkgs.nixlore.dev>
-References: <196415@nixpkgs.nixlore.dev>
+Subject: Re: FreshRSS greader API failing
+Date: Mon, 17 Oct 2022 20:26:28 +0000
+Message-ID: <196307.c1281450922@nixpkgs.nixlore.dev>
+In-Reply-To: <196307@nixpkgs.nixlore.dev>
+References: <196307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196415#issuecomment-1281446955
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196307#issuecomment-1281450922
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 196415` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+seems to me like:
+https://github.com/FreshRSS/FreshRSS/issues/3741
+improved via
+https://github.com/FreshRSS/FreshRSS/pull/3934
 
-  1 package failed to build:
-
-- libfreefare
+So if we stick to: https://github.com/FreshRSS/FreshRSS/blob/edge/docs/en/admins/10_ServerConfig.md#nginx-configuration this should be solved.
