@@ -1,41 +1,55 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <stan.pitucha@envato.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rojo: fix darwin build
-Date: Mon, 17 Oct 2022 13:42:04 +0000
-Message-ID: <196425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rojo: fix darwin build
+Date: Mon, 17 Oct 2022 13:42:05 +0000
+Message-ID: <196425.patch.baf90a8999e0@nixpkgs.nixlore.dev>
+In-Reply-To: <196425@nixpkgs.nixlore.dev>
+References: <196425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196425/commits/baf90a8999e03325d669df3919e605be6749c928
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add missing framework
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196425
-base-commit: b7448d90188b29ddab313b0b573620780c842b85
+ pkgs/development/tools/rojo/default.nix | 3 +++
+ pkgs/top-level/all-packages.nix         | 4 +++-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/rojo/default.nix b/pkgs/development/tools/rojo/default.nix
+index 3a2645e788ef..69ff0e360016 100644
+--- a/pkgs/development/tools/rojo/default.nix
++++ b/pkgs/development/tools/rojo/default.nix
+@@ -4,6 +4,7 @@
+ , rustPlatform
+ , pkg-config
+ , openssl
++, CoreServices
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -26,6 +27,8 @@ rustPlatform.buildRustPackage rec {
+ 
+   buildInputs = [
+     openssl
++  ] ++ lib.optionals stdenv.isDarwin [
++    CoreServices
+   ];
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ac51b9fcc46b..0453a75956f9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25367,7 +25367,9 @@ with pkgs;
+ 
+   roccat-tools = callPackage ../os-specific/linux/roccat-tools { };
+ 
+-  rojo = callPackage ../development/tools/rojo { };
++  rojo = callPackage ../development/tools/rojo {
++    inherit (darwin.apple_sdk.frameworks) CoreServices;
++  };
+ 
+   rtsp-simple-server = callPackage ../servers/rtsp-simple-server { };
+ 
