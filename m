@@ -1,41 +1,86 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yaup: init at unstable-2019-10-16
-Date: Mon, 17 Oct 2022 10:06:41 +0000
-Message-ID: <196389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yaup: init at unstable-2019-10-16
+Date: Mon, 17 Oct 2022 10:06:42 +0000
+Message-ID: <196389.patch.eac67059ddf2@nixpkgs.nixlore.dev>
+In-Reply-To: <196389@nixpkgs.nixlore.dev>
+References: <196389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196389/commits/eac67059ddf294daec978806ec4b952ff5f26208
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Yet Another UPnP Portmapper
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196389
-base-commit: 6bcc117fcfb5f959d15da84ef0483abb4a56c59d
+ pkgs/applications/networking/yaup/default.nix | 47 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/applications/networking/yaup/default.nix
+
+diff --git a/pkgs/applications/networking/yaup/default.nix b/pkgs/applications/networking/yaup/default.nix
+new file mode 100644
+index 000000000000..5894e758e9d9
+--- /dev/null
++++ b/pkgs/applications/networking/yaup/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, intltool
++, pkg-config
++, wrapGAppsHook
++, gtk3
++, miniupnpc
++}:
++
++stdenv.mkDerivation rec {
++  pname = "yaup";
++  version = "unstable-2019-10-16";
++
++  src = fetchFromGitHub {
++    owner = "Holarse-Linuxgaming";
++    repo = "yaup";
++    rev = "7ee3fdbd8c1ecf0a0e6469c47560e26082808250";
++    hash = "sha256-RWnNjpgXRYncz9ID8zirENffy1UsfHD1H6Mmd8DKN4k=";
++  };
++
++  nativeBuildInputs = [
++    intltool
++    pkg-config
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    gtk3
++    miniupnpc
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/Holarse-Linuxgaming/yaup";
++    description = "Yet Another UPnP Portmapper";
++    longDescription = ''
++      Portmapping made easy.
++      Portforward your incoming traffic to a specified local ip.
++      Mostly used for IPv4.
++    '';
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ fgaz ];
++    platforms = platforms.all;
++    # ld: unknown option: --export-dynamic
++    broken = stdenv.isDarwin;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d8fc9a535480..6deafb541053 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -33149,6 +33149,8 @@ with pkgs;
+ 
+   yate = callPackage ../applications/misc/yate { };
+ 
++  yaup = callPackage ../applications/networking/yaup { };
++
+   ydiff = with python3.pkgs; toPythonApplication ydiff;
+ 
+   ydict = callPackage ../applications/misc/ydict {};
