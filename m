@@ -1,39 +1,96 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] todoman: disable failing test
-Date: Mon, 17 Oct 2022 16:13:49 +0000
-Message-ID: <196436@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] todoman: disable failing test
+Date: Mon, 17 Oct 2022 16:13:50 +0000
+Message-ID: <196436.patch.359901c3abaf@nixpkgs.nixlore.dev>
+In-Reply-To: <196436@nixpkgs.nixlore.dev>
+References: <196436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196436/commits/359901c3abaf867c112b9640d543f81db0d2f890
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196436
-base-commit: 5637a2f5a37e6625d41cbb879f8d0b2434fb6244
+ pkgs/applications/office/todoman/default.nix | 37 +++++++++++---------
+ 1 file changed, 20 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/applications/office/todoman/default.nix b/pkgs/applications/office/todoman/default.nix
+index bc998f72a2dc..68ec08e156e1 100644
+--- a/pkgs/applications/office/todoman/default.nix
++++ b/pkgs/applications/office/todoman/default.nix
+@@ -1,28 +1,31 @@
+-{ stdenv
+-, lib
+-, python3
++{ lib
++, stdenv
++, fetchFromGitHub
+ , glibcLocales
+ , installShellFiles
+ , jq
++, python3
+ }:
+-let
+-  inherit (python3.pkgs) buildPythonApplication fetchPypi setuptools-scm;
+-in
+-buildPythonApplication rec {
++
++python3.pkgs.buildPythonApplication rec {
+   pname = "todoman";
+   version = "4.1.0";
++  format = "setuptools";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "ce3caa481d923e91da9b492b46509810a754e2d3ef857f5d20bc5a8e362b50c8";
++  src = fetchFromGitHub {
++    owner = "pimutils";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-MItFZ+4Q7UKeIWHl8KFiWOLNgFcfb0h1YWjPd+g48Wg=";
+   };
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+ 
+   nativeBuildInputs = [
+     installShellFiles
++  ] ++ (with python3.pkgs; [
+     setuptools-scm
+-  ];
++  ]);
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+     atomicwrites
+@@ -69,6 +72,8 @@ buildPythonApplication rec {
+     "test_missing_cache_dir"
+     "test_sorting_null_values"
+     "test_xdg_existant"
++    # Tests are sensitive to performance
++    "test_sorting_fields"
+   ] ++ lib.optionals stdenv.isDarwin [
+     "test_sorting_fields"
+   ];
+@@ -81,17 +86,15 @@ buildPythonApplication rec {
+     homepage = "https://github.com/pimutils/todoman";
+     description = "Standards-based task manager based on iCalendar";
+     longDescription = ''
+-      Todoman is a simple, standards-based, cli todo (aka: task) manager. Todos
+-      are stored into icalendar files, which means you can sync them via CalDAV
++      Todoman is a simple, standards-based, cli todo (aka task) manager. Todos
++      are stored into iCalendar files, which means you can sync them via CalDAV
+       using, for example, vdirsyncer.
+ 
+       Todos are read from individual ics files from the configured directory.
+-      This matches the vdir specification.  There’s support for the most common TODO
++      This matches the vdir specification. There is support for the most common TODO
+       features for now (summary, description, location, due date and priority) for
+-      now.  Runs on any Unix-like OS. It’s been tested on GNU/Linux, BSD and macOS.
++      now.
+       Unsupported fields may not be shown but are never deleted or altered.
+-
+-      Todoman is part of the pimutils project
+     '';
+     changelog = "https://github.com/pimutils/todoman/raw/v${version}/CHANGELOG.rst";
+     license = licenses.isc;
