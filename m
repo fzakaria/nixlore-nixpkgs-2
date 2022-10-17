@@ -1,22 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libxcrypt tracking issue for Haskell
-Date: Mon, 17 Oct 2022 09:05:59 +0000
-Message-ID: <196378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.mec: init at 0.1.0
+Date: Mon, 17 Oct 2022 09:09:20 +0000
+Message-ID: <196365.rc996806731@nixpkgs.nixlore.dev>
+In-Reply-To: <196365.rc996702948@nixpkgs.nixlore.dev>
+References: <196365@nixpkgs.nixlore.dev> <196365.rc996702948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196378
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196365#discussion_r996806731
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* [x] Initial adjustments for packages depending on `libcrypt` (https://github.com/NixOS/nixpkgs/pull/181764)
-* [x] Test and merge `libNixName` resolver update for `cabal2nix` (https://github.com/NixOS/cabal2nix/pull/576)
-* [x] Regenerate package set and drop `libxcrypt` overrides after `staging-next` is merged (#195862)
-* [x] Release updated `cabal2nix`, so that it'll be shipped with 22.11 (but do not backport to 22.05)
-* [x] Ship cabal2nix 2.19.1 in nixpkgs
+> diff --git a/pkgs/development/ocaml-modules/mec/default.nix b/pkgs/development/ocaml-modules/mec/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [
+> +    eqaf
+> +    bigarray-compat
+> +    hex
+> +    ff-sig
+> +    ff
+> +    alcotest
 
-cc @NixOS/haskell
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/196378
+Suprising design.
