@@ -1,41 +1,55 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <stan.pitucha@envato.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-obfuscate: fix darwin build
-Date: Mon, 17 Oct 2022 12:14:50 +0000
-Message-ID: <196411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-obfuscate: fix darwin build
+Date: Mon, 17 Oct 2022 12:14:51 +0000
+Message-ID: <196411.patch.7f308439e9c3@nixpkgs.nixlore.dev>
+In-Reply-To: <196411@nixpkgs.nixlore.dev>
+References: <196411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196411/commits/7f308439e9c360a7ce8ed23e600d6f885ea61e55
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add the missing framework
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196411
-base-commit: cef3d09c6e3baed5ae96002b4fa23b1afa4915e4
+ pkgs/applications/graphics/gnome-obfuscate/default.nix | 3 +++
+ pkgs/top-level/all-packages.nix                        | 4 +++-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/graphics/gnome-obfuscate/default.nix b/pkgs/applications/graphics/gnome-obfuscate/default.nix
+index 1fca4d2004e2..4dc186c5f843 100644
+--- a/pkgs/applications/graphics/gnome-obfuscate/default.nix
++++ b/pkgs/applications/graphics/gnome-obfuscate/default.nix
+@@ -15,6 +15,7 @@
+ , glib
+ , gtk4
+ , libadwaita
++, Foundation
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -54,6 +55,8 @@ stdenv.mkDerivation rec {
+     glib
+     gtk4
+     libadwaita
++  ] ++ lib.optionals stdenv.isDarwin [
++    Foundation
+   ];
+ 
+   postPatch = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ac51b9fcc46b..16ff64f78829 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30608,7 +30608,9 @@ with pkgs;
+ 
+   obconf = callPackage ../tools/X11/obconf { };
+ 
+-  gnome-obfuscate = callPackage ../applications/graphics/gnome-obfuscate { };
++  gnome-obfuscate = callPackage ../applications/graphics/gnome-obfuscate {
++    inherit (darwin.apple_sdk.frameworks) Foundation;
++  };
+ 
+   obs-studio = libsForQt5.callPackage ../applications/video/obs-studio {
+     ffmpeg_4 = ffmpeg-full;
