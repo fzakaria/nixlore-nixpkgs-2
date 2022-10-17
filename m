@@ -1,15 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 105: util-linux-2.36.2: 1 advisory [5.5]
-Date: Fri, 07 Oct 2022 15:05:38 +0000
-Message-ID: <133980.closed.1665155138@nixpkgs.nixlore.dev>
-In-Reply-To: <133980@nixpkgs.nixlore.dev>
-References: <133980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] playwright: init at 1.13.1
+Date: Mon, 17 Oct 2022 18:53:01 +0000
+Message-ID: <133672.c1281328240@nixpkgs.nixlore.dev>
+In-Reply-To: <133672@nixpkgs.nixlore.dev>
+References: <133672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/133980
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133672#issuecomment-1281328240
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closing in favor of #184511
