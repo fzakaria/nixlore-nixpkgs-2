@@ -1,22 +1,19 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strawberry: build with libgpod
-Date: Tue, 11 Oct 2022 08:43:08 +0000
-Message-ID: <162952.c1274324193@nixpkgs.nixlore.dev>
-In-Reply-To: <162952@nixpkgs.nixlore.dev>
-References: <162952@nixpkgs.nixlore.dev>
+Subject: Re: Declarative containers ignore networking.nameservers, even with privateNetwork=true
+Date: Mon, 17 Oct 2022 07:52:58 +0000
+Message-ID: <162686.c1280437371@nixpkgs.nixlore.dev>
+In-Reply-To: <162686@nixpkgs.nixlore.dev>
+References: <162686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/162952#issuecomment-1274324193
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/162686#issuecomment-1280437371
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+i think the culprit is the following:
 
-The way to install it:
+https://github.com/NixOS/nixpkgs/blob/50add64e1d90ad9bda1ebcf11dd45ea3993a1e32/nixos/modules/virtualisation/container-config.nix#L7
 
-environment.systemPackages = with pkgs; [ (strawberry.override { withIpod = true; }) ];
-
-Take a look at:
-
-https://github.com/peterhoeg/nixpkgs/tree/strawberry
+https://github.com/NixOS/nixpkgs/blob/50add64e1d90ad9bda1ebcf11dd45ea3993a1e32/nixos/modules/virtualisation/container-config.nix#L14
