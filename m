@@ -1,43 +1,83 @@
-From: "andreaswolf" <andreaswolf@users.noreply.github.com>
+From: "Andreas Wolf" <dev@a-w.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] zabbix: Support for 6.0
-Date: Mon, 17 Oct 2022 19:06:41 +0000
-Message-ID: <196451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] zabbix: Support for 6.0
+Date: Mon, 17 Oct 2022 19:06:42 +0000
+Message-ID: <196451.patch.8dd82f3f4192@nixpkgs.nixlore.dev>
+In-Reply-To: <196451@nixpkgs.nixlore.dev>
+References: <196451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196451/commits/8dd82f3f41928d7663b3a61ddeba87c44852adc5
 X-GitHub-Login: andreaswolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+See https://github.com/NixOS/nixpkgs/pull/145502#issuecomment-967241003
 
-This is a followup to https://github.com/NixOS/nixpkgs/pull/145502. I took this PR and replaced Zabbix 5.4 by 6.0. I could build it locally, but did not test it yet.
-
-Please be gentle, this is my second week of working with Nix and NixOS… :sweat_smile:
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-Authored-By: mc-fugger <mc-fugger@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196451
-base-commit: 6c10d499c6be24c9acb23977772c8828f1badbec
+ pkgs/servers/monitoring/zabbix/agent2.nix   | 5 ++++-
+ pkgs/servers/monitoring/zabbix/versions.nix | 7 +++++++
+ pkgs/top-level/all-packages.nix             | 1 +
+ pkgs/top-level/packages-config.nix          | 1 +
+ 4 files changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/monitoring/zabbix/agent2.nix b/pkgs/servers/monitoring/zabbix/agent2.nix
+index b4463bf05e5e..b82ddd3206be 100644
+--- a/pkgs/servers/monitoring/zabbix/agent2.nix
++++ b/pkgs/servers/monitoring/zabbix/agent2.nix
+@@ -12,7 +12,10 @@ import ./versions.nix ({ version, sha256 }:
+ 
+     modRoot = "src/go";
+ 
+-    vendorSha256 = "1417qi061xc4m55z0vz420fr7qpi24kw5yj9wq7iic92smakgkjn";
++    vendorSha256 =
++        if "${lib.versions.majorMinor version}" == "5.0" then "1417qi061xc4m55z0vz420fr7qpi24kw5yj9wq7iic92smakgkjn"
++        else if "${lib.versions.majorMinor version}" == "6.0" then "sha256-W95Z9pIhd5MQJAGn94kiVbQVFkmvjGPWfMx4JyJ2/EU="
++        else throw "unsupported version ${version} for zabbix-agent2";
+ 
+     nativeBuildInputs = [ autoreconfHook pkg-config ];
+     buildInputs = [ libiconv openssl pcre zlib ];
+diff --git a/pkgs/servers/monitoring/zabbix/versions.nix b/pkgs/servers/monitoring/zabbix/versions.nix
+index 5bc4930621fb..b2c4f0442f86 100644
+--- a/pkgs/servers/monitoring/zabbix/versions.nix
++++ b/pkgs/servers/monitoring/zabbix/versions.nix
+@@ -1,7 +1,14 @@
+ generic: {
++  v60 = generic {
++    version = "6.0.9";
++    sha256 = "0rzdlmfvyqys166zi94q1c6pbf57b0g1dygb23ixsx083gq1hh01";
++    vendorSha256 = "sha256-W95Z9pIhd5MQJAGn94kiVbQVFkmvjGPWfMx4JyJ2/EU=";
++  };
++
+   v50 = generic {
+     version = "5.0.19";
+     sha256 = "sha256-esa7DczdaWiG8Ru9py8HlOhvhkjV8IQjMwuiJ6F5c6E=";
++    vendorSha256 = "1417qi061xc4m55z0vz420fr7qpi24kw5yj9wq7iic92smakgkjn";
+   };
+ 
+   v40 = generic {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b2b5555d7733..8bef39c0d7c1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24627,6 +24627,7 @@ with pkgs;
+     server = server-pgsql;
+   };
+ 
++  zabbix60 = recurseIntoAttrs (zabbixFor "v60");
+   zabbix50 = recurseIntoAttrs (zabbixFor "v50");
+   zabbix40 = dontRecurseIntoAttrs (zabbixFor "v40");
+ 
+diff --git a/pkgs/top-level/packages-config.nix b/pkgs/top-level/packages-config.nix
+index ae26275e10cf..223e31b3b72f 100644
+--- a/pkgs/top-level/packages-config.nix
++++ b/pkgs/top-level/packages-config.nix
+@@ -27,6 +27,7 @@
+       ut2004Packages
+       zabbix40
+       zabbix50
++      zabbix60
+       zeroadPackages
+     ;
+ 
