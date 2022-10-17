@@ -1,17 +1,27 @@
-From: "Baitinq" <Baitinq@users.noreply.github.com>
+From: "mktip" <mktip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/duckdns: init
-Date: Mon, 17 Oct 2022 09:40:30 +0000
-Message-ID: <196297.c1280580148@nixpkgs.nixlore.dev>
-In-Reply-To: <196297@nixpkgs.nixlore.dev>
-References: <196297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] circumflex: init at 2.6
+Date: Mon, 17 Oct 2022 09:41:03 +0000
+Message-ID: <196149.rc996842159@nixpkgs.nixlore.dev>
+In-Reply-To: <196149.rc996831393@nixpkgs.nixlore.dev>
+References: <196149@nixpkgs.nixlore.dev> <196149.rc996831393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196297#issuecomment-1280580148
-X-GitHub-Login: Baitinq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196149#discussion_r996842159
+X-GitHub-Login: mktip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think we need this module. Setting up a service that curls a target and a timer is quite simple and this does not integrate any software client. Also there are already other services which do something very similar and are more powerful like ddclient.
+> diff --git a/pkgs/applications/networking/circumflex/default.nix b/pkgs/applications/networking/circumflex/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +buildGoModule rec {
+> +  pname = "circumflex";
+> +  version = "2.6";
+> +
+> +  src = fetchFromGitHub {
+> +    repo = "circumflex";
+> +    owner = "bensadeh";
+> +    rev = "2.6";
 
-Makes sense, thank you
+can you elaborate further? You mean version as an argument to `fetchFromGithub`? what should it contain? and where can I read more about it if possible?
