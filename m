@@ -1,15 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OVE-20221017-0001: PolyMC appears to be compromised
-Date: Mon, 17 Oct 2022 20:32:46 +0000
-Message-ID: <196460.c1281458382@nixpkgs.nixlore.dev>
-In-Reply-To: <196460@nixpkgs.nixlore.dev>
-References: <196460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lefthook: 1.1.2 -> 1.1.3
+Date: Mon, 17 Oct 2022 20:32:57 +0000
+Message-ID: <196461.r1144775659@nixpkgs.nixlore.dev>
+In-Reply-To: <196461@nixpkgs.nixlore.dev>
+References: <196461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196460#issuecomment-1281458382
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196461#pullrequestreview-1144775659
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ccing maintainers @cleverca22 @starcraft66
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
