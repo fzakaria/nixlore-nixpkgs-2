@@ -1,19 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services/garage: init
-Date: Mon, 17 Oct 2022 09:57:58 +0000
-Message-ID: <190181.r1143864227@nixpkgs.nixlore.dev>
-In-Reply-To: <190181@nixpkgs.nixlore.dev>
-References: <190181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] p4v: 2021.3.2186916 -> 2022.2.2336701, fix ELF patching, add macOS support
+Date: Mon, 17 Oct 2022 12:14:49 +0000
+Message-ID: <190073.rc996985380@nixpkgs.nixlore.dev>
+In-Reply-To: <190073.rc990560433@nixpkgs.nixlore.dev>
+References: <190073@nixpkgs.nixlore.dev> <190073.rc990560433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190181#pullrequestreview-1143864227
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190073#discussion_r996985380
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/version-management/p4v/default.nix b/pkgs/applications/version-management/p4v/default.nix
+> @@ -1,84 +1,40 @@
+> [...]
+> +in mkDerivation {
+> +  pname = "p4v";
+> +  version = "2022.2.2336701";
+> 
+> -  dontFixup = true;
+> +  src =
+> +    assert lib.assertMsg (builtins.hasAttr stdenv.hostPlatform.system srcs) "p4v is not available for ${stdenv.hostPlatform.system}";
+> +    srcs.${stdenv.hostPlatform.system};
 
-overall LGTM
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Should be good now
