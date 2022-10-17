@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.asyncio-mqtt: 0.12.1 -> 0.13.0
-Date: Mon, 17 Oct 2022 21:19:30 +0000
-Message-ID: <196470.patch.bf28aa7ce37a@nixpkgs.nixlore.dev>
-In-Reply-To: <196470@nixpkgs.nixlore.dev>
-References: <196470@nixpkgs.nixlore.dev>
+Subject: Re: OVE-20221017-0001: PolyMC appears to be compromised
+Date: Mon, 17 Oct 2022 21:20:58 +0000
+Message-ID: <196460.c1281510701@nixpkgs.nixlore.dev>
+In-Reply-To: <196460@nixpkgs.nixlore.dev>
+References: <196460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196470/commits/bf28aa7ce37a5650818ae49a7b9dc6e8ecc9d3d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196460#issuecomment-1281510701
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/asyncio_mqtt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Some additional information from the (now former) maintainers who were removed by Lenny Lennington. These messages are from the Discord server they made (Titled PlaceholderMC), as they work to fork the project (See the [PlaceholderMC org](https://github.com/PlaceholderMC) and [PlaceholderMC repository](https://github.com/PlaceholderMC/PlaceholderMC)
+The Discord server these messages are in can be found [here](https://discord.gg/hX4g537UNE)
 
-diff --git a/pkgs/development/python-modules/asyncio_mqtt/default.nix b/pkgs/development/python-modules/asyncio_mqtt/default.nix
-index c0ae1cea95f7..6114da8ce592 100644
---- a/pkgs/development/python-modules/asyncio_mqtt/default.nix
-+++ b/pkgs/development/python-modules/asyncio_mqtt/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "asyncio-mqtt";
--  version = "0.12.1";
-+  version = "0.13.0";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     pname = "asyncio_mqtt";
-     inherit version;
--    sha256 = "sha256-bb+FpF+U0m50ZUEWgK2jlHtQVG6YII1dUuegp+16fDg=";
-+    sha256 = "sha256-877o390IBSTpP+zOxWLGRHhjFK5LtH720r2aZnlwuCU=";
-   };
- 
-   propagatedBuildInputs = [
+From #announcements: ([Message link](https://discord.com/channels/1031648380885147709/1031649048890978324/1031649903644000317))
+> LennyMcLenington (one of the founders of polymc and a maintainer), who had most of the access, went rouge. We don't know at this time if it's him or if his account was compromised
+he removed all of our perms and removed us from the github org
+I suggest not downloading or updating PolyMC until this situation is over
+Flatpak and MPR (Ubuntu/Debian) are under my control and should be safe. Currently checking status of the other packages.
+however i wouldnt open polymc even from these 
+ABOUT CURRENT INSTALLATIONS:
+IF you turn off internet everything is safe, but if you create new instances or shit updates itself metaserver could possibly be compromised
+
+Also CCing some of the former PolyMC maintainers, who are in the PlaceholderMC discord:
+@Scrumplex, @dada513, @txtsd
