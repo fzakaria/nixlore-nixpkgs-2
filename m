@@ -1,45 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cyclic-pentane" <cyclic-pentane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] duckscript: 0.8.15 -> 0.8.16
-Date: Mon, 17 Oct 2022 14:45:45 +0000
-Message-ID: <196430.patch.d0e73c7030f9@nixpkgs.nixlore.dev>
-In-Reply-To: <196430@nixpkgs.nixlore.dev>
-References: <196430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xournalpp: 1.1.1 -> 1.1.2
+Date: Mon, 17 Oct 2022 14:52:05 +0000
+Message-ID: <196431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196430/commits/d0e73c7030f9bd89ec0de02a03f9c68fe6bd857b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196431
+X-GitHub-Login: cyclic-pentane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/duckscript/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
+https://github.com/xournalpp/xournalpp/releases/tag/v1.1.2
 
-diff --git a/pkgs/development/tools/rust/duckscript/default.nix b/pkgs/development/tools/rust/duckscript/default.nix
-index 71a455274912..43f49a28d2e2 100644
---- a/pkgs/development/tools/rust/duckscript/default.nix
-+++ b/pkgs/development/tools/rust/duckscript/default.nix
-@@ -13,11 +13,11 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "duckscript_cli";
--  version = "0.8.15";
-+  version = "0.8.16";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-o8tbeKHdu4t0xQR+ZqUoCd6ekrSDkccFveZ2WL822nU=";
-+    sha256 = "sha256-H9lZIIJrE6onqGHw0l8Y58IW9EAcQ7eCHxgqqeSLgGY=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage rec {
-   buildInputs = [ openssl ]
-     ++ lib.optionals stdenv.isDarwin [ Security SystemConfiguration libiconv ];
- 
--  cargoSha256 = "sha256-wIRX8n7mt6xMyJh/zwganZ9Dmr0BdtualQJW6833a40=";
-+  cargoSha256 = "sha256-DQw3DDOUo4ogf6PIY7/1U0uiyX8dpXE5D2P8QDdie9M=";
- 
-   meta = with lib; {
-     description = "Simple, extendable and embeddable scripting language.";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196431
+base-commit: 814dbe2a4f33e46bf76e57347b885766ed0c38a1
