@@ -1,15 +1,17 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/github-runners: support multiple runners on the same host
-Date: Mon, 17 Oct 2022 14:36:13 +0000
-Message-ID: <196421.c1280964332@nixpkgs.nixlore.dev>
-In-Reply-To: <196421@nixpkgs.nixlore.dev>
-References: <196421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox-{,bin-}unwrapped: 105.0.3 -> 106.0; firefox-esr-102-unwrapped: 102.3.0esr -> 102.4.0esr
+Date: Mon, 17 Oct 2022 14:37:44 +0000
+Message-ID: <196406.r1144286726@nixpkgs.nixlore.dev>
+In-Reply-To: <196406@nixpkgs.nixlore.dev>
+References: <196406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196421#issuecomment-1280964332
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196406#pullrequestreview-1144286726
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #176691 by @thomasjm who tries to reuse the option definition of the original module (that's a good idea, I'd say).
+Approved.
+
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
