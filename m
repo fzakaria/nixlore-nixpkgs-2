@@ -1,15 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.tox: fix toml dependency
-Date: Mon, 17 Oct 2022 07:58:28 +0000
-Message-ID: <196360.c1280443298@nixpkgs.nixlore.dev>
-In-Reply-To: <196360@nixpkgs.nixlore.dev>
-References: <196360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.psygnal: 0.3.5 -> 0.5.0
+Date: Mon, 17 Oct 2022 07:58:37 +0000
+Message-ID: <196356.c1280443434@nixpkgs.nixlore.dev>
+In-Reply-To: <196356@nixpkgs.nixlore.dev>
+References: <196356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196360#issuecomment-1280443298
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196356#issuecomment-1280443434
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no top-level attribute tox. Please add one or update the commit message.
+Result of `nixpkgs-review pr 196356` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- napari (python310Packages.napari)
+- python310Packages.magicgui
+- python310Packages.napari-npe2
+- python310Packages.psygnal
+- python39Packages.magicgui
+- python39Packages.napari
+- python39Packages.napari-npe2
+- python39Packages.psygnal
