@@ -1,15 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imhex: init at 1.19.3
-Date: Sun, 16 Oct 2022 14:17:37 +0000
-Message-ID: <184488.merged.1665929857@nixpkgs.nixlore.dev>
-In-Reply-To: <184488@nixpkgs.nixlore.dev>
-References: <184488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] playwright: init at 1.22.0
+Date: Mon, 17 Oct 2022 18:51:49 +0000
+Message-ID: <184511.rc997402686@nixpkgs.nixlore.dev>
+In-Reply-To: <184511.rc985148248@nixpkgs.nixlore.dev>
+References: <184511@nixpkgs.nixlore.dev> <184511.rc985148248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184488
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184511#discussion_r997402686
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 751e222a73252ed8c2a0bdc5636d70790356a017.
+> diff --git a/pkgs/development/python-modules/playwright/default.nix b/pkgs/development/python-modules/playwright/default.nix
+> @@ -0,0 +1,247 @@
+> [...]
+> +  disabled = pythonOlder "3.7";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "microsoft";
+> +    repo = "playwright-python";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-K9hVTGGqTx3tTjGrwcLQisp3gq/lLJ/Y0GLDZcikSzw=";
+> +    leaveDotGit = true;
+
+@ento yes, please use that suggestion.
