@@ -1,41 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "andreaswolf" <andreaswolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prowlarr: 0.4.6.1969 -> 0.4.7.2016
-Date: Mon, 17 Oct 2022 19:03:53 +0000
-Message-ID: <196450.patch.e4ee3684f3dd@nixpkgs.nixlore.dev>
-In-Reply-To: <196450@nixpkgs.nixlore.dev>
-References: <196450@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] zabbix: Support for 6.0
+Date: Mon, 17 Oct 2022 19:06:41 +0000
+Message-ID: <196451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196450/commits/e4ee3684f3dd76d2dd1fe237cc2d897f571af13b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196451
+X-GitHub-Login: andreaswolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/prowlarr/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/prowlarr/default.nix b/pkgs/servers/prowlarr/default.nix
-index 4655bfc6e405..f7fde43b75e9 100644
---- a/pkgs/servers/prowlarr/default.nix
-+++ b/pkgs/servers/prowlarr/default.nix
-@@ -16,14 +16,14 @@ let
-   }."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
- 
-   hash = {
--    x64-linux_hash = "sha256-IGCRQWI0jz7t8dMAgvRNTdPTOFp5469VgEJgZCz5zyQ=";
--    arm64-linux_hash = "sha256-X/SCgKM7hZQQLwkrBlTLkV4GkxymEC1JuvKaxe+RAxY=";
--    x64-osx_hash = "sha256-sFfuiwTYvizTJR47Vhtk7KMAo8fg8WvI7RFIuhltnWc=";
-+    x64-linux_hash = "sha256-H0OTEaUD6NVzZT0OpPONRl+wuCdrFXbiY9yHqc6/9e0=";
-+    arm64-linux_hash = "sha256-L7jTqC5IMB2pD3d71Uc/kDsfw5LVScJ97sjkq73XgVM=";
-+    x64-osx_hash = "sha256-tFpfgRq7Xlh8uBoNBHb6aXBDzsa48JC8ge9XGdSvZaI=";
-   }."${arch}-${os}_hash";
- 
- in stdenv.mkDerivation rec {
-   pname = "prowlarr";
--  version = "0.4.6.1969";
-+  version = "0.4.7.2016";
- 
-   src = fetchurl {
-     url = "https://github.com/Prowlarr/Prowlarr/releases/download/v${version}/Prowlarr.develop.${version}.${os}-core-${arch}.tar.gz";
+This is a followup to https://github.com/NixOS/nixpkgs/pull/145502. I took this PR and replaced Zabbix 5.4 by 6.0. I could build it locally, but did not test it yet.
+
+Please be gentle, this is my second week of working with Nix and NixOS… :sweat_smile:
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196451
+base-commit: 6c10d499c6be24c9acb23977772c8828f1badbec
