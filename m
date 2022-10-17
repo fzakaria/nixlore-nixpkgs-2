@@ -1,41 +1,70 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/printing: add services.printing.stateless option
-Date: Mon, 17 Oct 2022 21:51:06 +0000
-Message-ID: <196477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/printing: add services.printing.stateless option
+Date: Mon, 17 Oct 2022 21:51:07 +0000
+Message-ID: <196477.patch.a99ab1fbc16d@nixpkgs.nixlore.dev>
+In-Reply-To: <196477@nixpkgs.nixlore.dev>
+References: <196477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196477/commits/a99ab1fbc16dfdbe4922aa30357886fd5e09e7a0
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+This will remove all state directories related to CUPS on startup, which
+is particularly useful for guaranteeing that printer discovery works
+more reliably on some networks, since CUPS will no longer be able to
+store state that effects the next run of the service, such as old
+printer names and mDNS information.
 
-This will remove all state directories related to CUPS on startup, which is particularly useful for guaranteeing that printer discovery works more reliably on some networks, since CUPS will no longer be able to store state that effects the next run of the service, such as old printer names and mDNS information.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196477
-base-commit: d9ef9f36454393adaee6674e978c0caee82f979a
+ nixos/modules/services/printing/cupsd.nix | 14 ++++++++++++--
+ nixos/tests/printing.nix                  |  1 +
+ 2 files changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
+index fea7ffb673ca..ae59dcc226de 100644
+--- a/nixos/modules/services/printing/cupsd.nix
++++ b/nixos/modules/services/printing/cupsd.nix
+@@ -134,6 +134,15 @@ in
+         '';
+       };
+ 
++      stateless = mkOption {
++        type = types.bool;
++        default = false;
++        description = lib.mdDoc ''
++          If set, all state directories relating to CUPS will be removed on
++          startup of the service.
++        '';
++      };
++
+       startWhenNeeded = mkOption {
+         type = types.bool;
+         default = true;
+@@ -343,8 +352,9 @@ in
+ 
+         path = [ cups.out ];
+ 
+-        preStart =
+-          ''
++        preStart = lib.optionalString cfg.stateless ''
++          rm -rf /var/cache/cups /var/lib/cups /var/spool/cups
++        '' + ''
+             mkdir -m 0700 -p /var/cache/cups
+             mkdir -m 0700 -p /var/spool/cups
+             mkdir -m 0755 -p ${cfg.tempDir}
+diff --git a/nixos/tests/printing.nix b/nixos/tests/printing.nix
+index 6338fd8d8ac1..cfebe232d92a 100644
+--- a/nixos/tests/printing.nix
++++ b/nixos/tests/printing.nix
+@@ -4,6 +4,7 @@ import ./make-test-python.nix ({pkgs, ... }:
+ let
+   printingServer = startWhenNeeded: {
+     services.printing.enable = true;
++    services.printing.stateless = true;
+     services.printing.startWhenNeeded = startWhenNeeded;
+     services.printing.listenAddresses = [ "*:631" ];
+     services.printing.defaultShared = true;
