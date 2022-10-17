@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hllizi" <hllizi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.protobuf: remove old and no longer required code
-Date: Mon, 17 Oct 2022 01:09:42 +0000
-Message-ID: <194734.merged.1665968982@nixpkgs.nixlore.dev>
-In-Reply-To: <194734@nixpkgs.nixlore.dev>
-References: <194734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] minetestWithPackages,minetestPackages: init (minetest bundled with mods and games, package set generated from ContentDB)
+Date: Mon, 17 Oct 2022 08:58:05 +0000
+Message-ID: <194749.c1280518380@nixpkgs.nixlore.dev>
+In-Reply-To: <194749@nixpkgs.nixlore.dev>
+References: <194749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194734
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194749#issuecomment-1280518380
+X-GitHub-Login: hllizi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as fd3f8a2f13378a5a83f5394eaf223b497d32b13e.
+> I explained why I think merging this is reasonable and provided a history of relevant discussions.
+> 
+> Can I at least get some constructive criticism instead of _downvotes and laughs_?
+
+Seems like I might have downvoted that, too, but that wasn't intentional.
