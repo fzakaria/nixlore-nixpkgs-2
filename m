@@ -1,41 +1,63 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodePackages.showdown: init at 2.1.0
-Date: Mon, 17 Oct 2022 19:10:08 +0000
-Message-ID: <196453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodePackages.showdown: init at 2.1.0
+Date: Mon, 17 Oct 2022 19:10:09 +0000
+Message-ID: <196453.patch.183907097fdd@nixpkgs.nixlore.dev>
+In-Reply-To: <196453@nixpkgs.nixlore.dev>
+References: <196453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196453/commits/183907097fdd23bc70246467203df8c0f8283d2b
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I've only added the `showdown` part, because if I update everything it causes a lot of build issues. `commander-9.4.1` is already in the `sources` attribute.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196453
-base-commit: 9ecb3b8e4440db6051202d5183139c2608ea8ba4
+ .../node-packages/node-packages.json          |  1 +
+ .../node-packages/node-packages.nix           | 21 +++++++++++++++++++
+ 2 files changed, 22 insertions(+)
+
+diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+index f9bb0b1a82f1..844e457a7a9c 100644
+--- a/pkgs/development/node-packages/node-packages.json
++++ b/pkgs/development/node-packages/node-packages.json
+@@ -296,6 +296,7 @@
+ , "socket.io"
+ , "speed-test"
+ , "sql-formatter"
++, "showdown"
+ , "ssb-server"
+ , "stackdriver-statsd-backend"
+ , "stf"
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+index bcd84a04bb26..4742aa884a14 100644
+--- a/pkgs/development/node-packages/node-packages.nix
++++ b/pkgs/development/node-packages/node-packages.nix
+@@ -138558,6 +138558,27 @@ in
+     bypassCache = true;
+     reconstructLock = true;
+   };
++  showdown = nodeEnv.buildNodePackage {
++    name = "showdown";
++    packageName = "showdown";
++    version = "2.1.0";
++    src = fetchurl {
++      url = "https://registry.npmjs.org/showdown/-/showdown-2.1.0.tgz";
++      sha512 = "/6NVYu4U819R2pUIk79n67SYgJHWCce0a5xTP979WbNp0FL9MN1I1QK662IDU1b6JzKTvmhgI7T7JYIxBi3kMQ==";
++    };
++    dependencies = [
++      sources."commander-9.4.1"
++    ];
++    buildInputs = globalBuildInputs;
++    meta = {
++      description = "A Markdown to HTML converter written in Javascript";
++      homepage = "http://showdownjs.com/";
++      license = "MIT";
++    };
++    production = true;
++    bypassCache = true;
++    reconstructLock = true;
++  };
+   ssb-server = nodeEnv.buildNodePackage {
+     name = "ssb-server";
+     packageName = "ssb-server";
