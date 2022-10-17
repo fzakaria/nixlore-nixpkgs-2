@@ -1,40 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-pgx: 0.5.0 -> 0.5.3
-Date: Mon, 17 Oct 2022 09:03:06 +0000
-Message-ID: <196377.patch.117c7160502d@nixpkgs.nixlore.dev>
-In-Reply-To: <196377@nixpkgs.nixlore.dev>
-References: <196377@nixpkgs.nixlore.dev>
+Subject: libxcrypt tracking issue for Haskell
+Date: Mon, 17 Oct 2022 09:05:59 +0000
+Message-ID: <196378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196377/commits/117c7160502d3f28c912d6a4e846eea81df61cda
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196378
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-pgx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+* [x] Initial adjustments for packages depending on `libcrypt` (https://github.com/NixOS/nixpkgs/pull/181764)
+* [x] Test and merge `libNixName` resolver update for `cabal2nix` (https://github.com/NixOS/cabal2nix/pull/576)
+* [x] Regenerate package set and drop `libxcrypt` overrides after `staging-next` is merged (#195862)
+* [x] Release updated `cabal2nix`, so that it'll be shipped with 22.11 (but do not backport to 22.05)
+* [x] Ship cabal2nix 2.19.1 in nixpkgs
 
-diff --git a/pkgs/development/tools/rust/cargo-pgx/default.nix b/pkgs/development/tools/rust/cargo-pgx/default.nix
-index e4ff582964fa..5d4e6851f6f8 100644
---- a/pkgs/development/tools/rust/cargo-pgx/default.nix
-+++ b/pkgs/development/tools/rust/cargo-pgx/default.nix
-@@ -2,14 +2,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-pgx";
--  version = "0.5.0";
-+  version = "0.5.3";
- 
-   src = fetchCrate {
-     inherit version pname;
--    sha256 = "sha256-5UH34l4zmKFZY2uHLDqJ1kW/QRQbII0/zmmGA3DFKB4=";
-+    sha256 = "sha256-Glc6MViZeQzfZ+pOcbcJzL5hHEXSoqfksGwVZxOJ6G0=";
-   };
- 
--  cargoSha256 = "sha256-1CU/VrNS3tGycjel5MV6SrZJ7LExds2YhdO+VAHgusM=";
-+  cargoSha256 = "sha256-Ag9lj3uR4Cijfcr+NFdCFb9K84b8QhGamLECzVpcN0U=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+cc @NixOS/haskell
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/196378
