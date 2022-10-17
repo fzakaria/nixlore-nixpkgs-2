@@ -1,78 +1,41 @@
-From: "Ulrik Strid" <ulrik.strid@outlook.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.mec: init at 0.1.0
-Date: Mon, 17 Oct 2022 07:26:13 +0000
-Message-ID: <196365.patch.bcf1bed225e3@nixpkgs.nixlore.dev>
-In-Reply-To: <196365@nixpkgs.nixlore.dev>
-References: <196365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ocamlPackages.class_group_vdf: init at 0.0.4
+Date: Mon, 17 Oct 2022 07:27:49 +0000
+Message-ID: <196366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196365/commits/bcf1bed225e3510de9e63cba74e14305d38437be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196366
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/ocaml-modules/mec/default.nix | 39 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/mec/default.nix
+###### Description of changes
 
-diff --git a/pkgs/development/ocaml-modules/mec/default.nix b/pkgs/development/ocaml-modules/mec/default.nix
-new file mode 100644
-index 000000000000..8381cf821ed3
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/mec/default.nix
-@@ -0,0 +1,39 @@
-+{ lib, fetchzip, buildDunePackage, ocaml
-+, zarith, eqaf, bigarray-compat, hex, ff-sig, ff
-+, alcotest, bisect_ppx }:
-+
-+buildDunePackage rec {
-+  pname = "mec";
-+  version = "0.1.0";
-+  src = fetchzip {
-+    url = "https://gitlab.com/nomadic-labs/cryptography/ocaml-ec/-/archive/${version}/ocaml-ec-${version}.tar.bz2";
-+    sha256 = "sha256-uIcGj/exSfuuzsv6C/bnJXpYRu3OY3dcKMW/7+qwi2U=";
-+  };
-+
-+  minimalOCamlVersion = "4.12";
-+
-+  propagatedBuildInputs = [
-+    eqaf
-+    bigarray-compat
-+    hex
-+    ff-sig
-+    ff
-+    alcotest
-+  ];
-+
-+  buildInputs = [
-+    zarith
-+  ];
-+
-+  checkInputs = [
-+    alcotest
-+    bisect_ppx
-+  ];
-+
-+  meta = {
-+    description = "Mec - Mini Elliptic Curve library";
-+    homepage = "https://gitlab.com/nomadic-labs/cryptography/ocaml-ec";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.ulrikstrid ];
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index cf5b4fcb5987..49bd07052450 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -793,6 +793,8 @@ let
- 
-     mdx = callPackage ../development/ocaml-modules/mdx { };
- 
-+    mec = callPackage ../development/ocaml-modules/mec { };
-+
-     menhir = callPackage ../development/ocaml-modules/menhir { };
- 
-     menhirLib = callPackage ../development/ocaml-modules/menhir/lib.nix { };
+Broken out from #195344
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196366
+base-commit: 5637a2f5a37e6625d41cbb879f8d0b2434fb6244
