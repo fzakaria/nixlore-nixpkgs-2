@@ -1,15 +1,15 @@
 From: "tuxiqae" <tuxiqae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] NixOS: Add missing enablePHP under Abstractions example
-Date: Mon, 17 Oct 2022 22:32:23 +0000
-Message-ID: <196473.closed.1666045943@nixpkgs.nixlore.dev>
+Date: Mon, 17 Oct 2022 22:36:46 +0000
+Message-ID: <196473.c1281581138@nixpkgs.nixlore.dev>
 In-Reply-To: <196473@nixpkgs.nixlore.dev>
 References: <196473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196473#issuecomment-1281581138
 X-GitHub-Login: tuxiqae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+What just happened here?? I only force pushed, why did it close and add you all as reviewers??
