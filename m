@@ -1,17 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: update IDEs
-Date: Mon, 17 Oct 2022 21:43:02 +0000
-Message-ID: <195831.c1281532677@nixpkgs.nixlore.dev>
-In-Reply-To: <195831@nixpkgs.nixlore.dev>
-References: <195831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: use upstream make install
+Date: Mon, 17 Oct 2022 22:00:15 +0000
+Message-ID: <195744.r1144859340@nixpkgs.nixlore.dev>
+In-Reply-To: <195744@nixpkgs.nixlore.dev>
+References: <195744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195831#issuecomment-1281532677
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195744#pullrequestreview-1144859340
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I only have used/tested IntelliJ IDEA Community so can't review this particular merge request.
+Approved.
 
-There are two places you might get some reviewers, the matrix channel or the discourse review request thread: https://discourse.nixos.org/t/prs-ready-for-review/3032/
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
