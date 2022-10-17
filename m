@@ -1,43 +1,19 @@
-From: "Amneesh Singh" <natto@weirdnatto.in>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] default-crate-overrides: add alsa-lib for alsa-sys crate
-Date: Mon, 17 Oct 2022 18:35:27 +0000
-Message-ID: <196449.patch.74de12157273@nixpkgs.nixlore.dev>
-In-Reply-To: <196449@nixpkgs.nixlore.dev>
-References: <196449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xournalpp: 1.1.1 -> 1.1.2
+Date: Mon, 17 Oct 2022 18:36:27 +0000
+Message-ID: <196431.r1144638074@nixpkgs.nixlore.dev>
+In-Reply-To: <196431@nixpkgs.nixlore.dev>
+References: <196431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196449/commits/74de121572732797c944a0f94273bc4044eae223
-X-GitHub-Login: natto1784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196431#pullrequestreview-1144638074
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Amneesh Singh <natto@weirdnatto.in>
----
- pkgs/build-support/rust/default-crate-overrides.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Approved.
 
-diff --git a/pkgs/build-support/rust/default-crate-overrides.nix b/pkgs/build-support/rust/default-crate-overrides.nix
-index f6383af44e82..fa421406e679 100644
---- a/pkgs/build-support/rust/default-crate-overrides.nix
-+++ b/pkgs/build-support/rust/default-crate-overrides.nix
-@@ -28,6 +28,7 @@
- , rdkafka
- , udev
- , libevdev
-+, alsa-lib
- , ...
- }:
- 
-@@ -35,6 +36,11 @@ let
-   inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
- in
- {
-+  alsa-sys = attrs: {
-+    nativeBuildInputs = [ pkg-config ];
-+    buildInputs = [ alsa-lib ];
-+  };
-+
-   cairo-rs = attrs: {
-     buildInputs = [ cairo ];
-   };
+Tested and working.
+
+Reviewed-by: Tungsten842 <Tungsten842@users.noreply.github.com>
