@@ -1,34 +1,23 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "starcraft66" <starcraft66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemu: add patch for CVE-2022-3165
-Date: Mon, 17 Oct 2022 22:12:25 +0000
-Message-ID: <196479.patch.ceee8090d1d0@nixpkgs.nixlore.dev>
-In-Reply-To: <196479@nixpkgs.nixlore.dev>
-References: <196479@nixpkgs.nixlore.dev>
+Subject: Replace PolyMC with successor
+Date: Mon, 17 Oct 2022 22:13:22 +0000
+Message-ID: <196480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196479/commits/ceee8090d1d0bf3561ab3a58e77f5c3970e8a8a3
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196480
+X-GitHub-Login: starcraft66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/qemu/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## Issue description
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index 683d94fc2be9..42a556a451fb 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -112,6 +112,11 @@ stdenv.mkDerivation rec {
-       revert = true;
-     })
-     ./9pfs-use-GHashTable-for-fid-table.patch
-+    (fetchpatch {
-+      name = "CVE-2022-3165.patch";
-+      url = "https://gitlab.com/qemu-project/qemu/-/commit/d307040b18bfcb1393b910f1bae753d5c12a4dc7.patch";
-+      sha256 = "sha256-YPhm580lBNuAv7G1snYccKZ2V5ycdV8Ri8mTw5jjFBc=";
-+    })
-   ]
-   ++ lib.optional nixosTestRunner ./force-uid0-on-9p.patch;
- 
+As discussed in https://github.com/NixOS/nixpkgs/issues/196460, the PolyMC minecraft launcher project appears to have been compromised and its meta-data server cannot be trusted anymore. The package has been marked as vulnerable, however there is not yet a suitable replacement launcher complete with meta-data server to make it usable.
+
+Non-compromised PolyMC maintainers have started a spin-off fork at [PlaceholderMC](https://github.com/PlaceholderMC/PlaceholderMC).
+Discord discussion for PlaceholderMC: https://discord.gg/hX4g537UNE
+
+Leaving this open as a tracking issue for the moment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/196480
