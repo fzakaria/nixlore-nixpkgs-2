@@ -1,17 +1,30 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polymc: mark knownVulnerabilities OVE-20221017-0001
+Subject: Re: [PATCH 0/1] nixos/printing: add services.printing.stateless option
 Date: Mon, 17 Oct 2022 21:54:27 +0000
-Message-ID: <196476.r1144854935@nixpkgs.nixlore.dev>
-In-Reply-To: <196476@nixpkgs.nixlore.dev>
-References: <196476@nixpkgs.nixlore.dev>
+Message-ID: <196477.rc997541743@nixpkgs.nixlore.dev>
+In-Reply-To: <196477.patch.a99ab1fbc16d@nixpkgs.nixlore.dev>
+References: <196477@nixpkgs.nixlore.dev> <196477.patch.a99ab1fbc16d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196476#pullrequestreview-1144854935
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196477#discussion_r997541743
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
+> @@ -345,6 +354,11 @@ in
+>  
+>          preStart =
+>            ''
+> +            ${lib.optionalString cfg.stateless ''
+> +              rm -rf /var/cache/cups
+> +              rm -rf /var/spool/cups
+> +              rm -rf /var/lib/cups
+> +            ''}
 
-Reviewed-by: LunNova <LunNova@users.noreply.github.com>
+```suggestion
+        preStart = lib.optionalString cfg.stateless ''
+          rm -rf /var/cache/cups /var/lib/cups /var/spool/cups
+        '' + ''
+```
