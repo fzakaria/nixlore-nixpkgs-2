@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.twitterapi: 2.7.13 -> 2.8.1
-Date: Mon, 17 Oct 2022 09:09:57 +0000
-Message-ID: <196373.merged.1665997797@nixpkgs.nixlore.dev>
-In-Reply-To: <196373@nixpkgs.nixlore.dev>
-References: <196373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.mec: init at 0.1.0
+Date: Mon, 17 Oct 2022 09:10:24 +0000
+Message-ID: <196365.rc996807737@nixpkgs.nixlore.dev>
+In-Reply-To: <196365.patch.bcf1bed225e3@nixpkgs.nixlore.dev>
+References: <196365@nixpkgs.nixlore.dev> <196365.patch.bcf1bed225e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196373
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196365#discussion_r996807737
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 567bcf2eca43f92d197e87ccae08f5a780720a6e.
+> diff --git a/pkgs/development/ocaml-modules/mec/default.nix b/pkgs/development/ocaml-modules/mec/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    alcotest
+> +    bisect_ppx
+> +  ];
+> +
+> +  meta = {
+> +    description = "Mec - Mini Elliptic Curve library";
+> +    license = lib.licenses.mit;
+> +    platforms = ocaml.meta.platforms;
+
+The `platforms` attribute is set by `buildDunePackage`; yet `homepage` seems missing.
