@@ -1,43 +1,44 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pypy39: fix executable name for 3.9
-Date: Mon, 17 Oct 2022 10:59:32 +0000
-Message-ID: <196400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pypy: fix executable name for 3.9
+Date: Mon, 17 Oct 2022 10:59:33 +0000
+Message-ID: <196400.patch.0d7a8e28d06f@nixpkgs.nixlore.dev>
+In-Reply-To: <196400@nixpkgs.nixlore.dev>
+References: <196400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196400/commits/0d7a8e28d06f1a63b6a48069bc3ba75a043e129a
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I missed to test the actual 3.9 build... too many pypy versions...
-
-https://github.com/NixOS/nixpkgs/pull/196367
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196400
-base-commit: 24312ec52750ba043a086c666065b8d8cd6d4725
+ pkgs/development/interpreters/python/pypy/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/python/pypy/default.nix b/pkgs/development/interpreters/python/pypy/default.nix
+index e8c7d3ba65e5..c0c11b121af7 100644
+--- a/pkgs/development/interpreters/python/pypy/default.nix
++++ b/pkgs/development/interpreters/python/pypy/default.nix
+@@ -23,11 +23,12 @@ with lib;
+ 
+ let
+   isPy3k = substring 0 1 pythonVersion == "3";
++  isPy39OrNewer = versionAtLeast pythonVersion "3.9";
+   passthru = passthruFun {
+     inherit self sourceVersion pythonVersion packageOverrides;
+     implementation = "pypy";
+     libPrefix = "pypy${pythonVersion}";
+-    executable = "pypy${if isPy3k then "3" else ""}";
++    executable = "pypy${if isPy39OrNewer then lib.versions.majorMinor pythonVersion else if isPy3k then "3" else ""}";
+     sitePackages = "site-packages";
+     hasDistutilsCxxPatch = false;
+     inherit pythonAttr;
+@@ -148,6 +149,7 @@ in with passthru; stdenv.mkDerivation rec {
+     cp -R {include,lib_pypy,lib-python,${executable}-c} $out/${executable}-c
+     cp lib${executable}-c${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/
+     ln -s $out/${executable}-c/${executable}-c $out/bin/${executable}
++    ${optionalString isPy39OrNewer "ln -s $out/bin/${executable}-c $out/bin/pypy3"}
+ 
+     # other packages expect to find stuff according to libPrefix
+     ln -s $out/${executable}-c/include $out/include/${libPrefix}
