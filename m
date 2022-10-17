@@ -1,85 +1,41 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] upnp-router-control: init at 0.3.1
-Date: Mon, 17 Oct 2022 10:04:29 +0000
-Message-ID: <196388.patch.120f6fec4200@nixpkgs.nixlore.dev>
-In-Reply-To: <196388@nixpkgs.nixlore.dev>
-References: <196388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yaup: init at unstable-2019-10-16
+Date: Mon, 17 Oct 2022 10:06:41 +0000
+Message-ID: <196389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196388/commits/120f6fec4200d7f19ef3e1c4029a872853b5f237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196389
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../upnp-router-control/default.nix           | 46 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/applications/networking/upnp-router-control/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/upnp-router-control/default.nix b/pkgs/applications/networking/upnp-router-control/default.nix
-new file mode 100644
-index 000000000000..793dca750655
---- /dev/null
-+++ b/pkgs/applications/networking/upnp-router-control/default.nix
-@@ -0,0 +1,46 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, intltool
-+, pkg-config
-+, wrapGAppsHook
-+, gssdp
-+, gtk3
-+, gupnp
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "upnp-router-control";
-+  version = "0.3.1";
-+
-+  src = fetchurl {
-+    url = "https://launchpad.net/upnp-router-control/trunk/${version}/+download/upnp-router-control-${version}.tar.gz";
-+    hash = "sha256-bYbw4Z5hDlFTSGk5XE2gnnXRPYMl4IzV+kzlwfR98yg=";
-+  };
-+
-+  nativeBuildInputs = [
-+    intltool
-+    pkg-config
-+    wrapGAppsHook
-+  ];
-+
-+  buildInputs = [
-+    gssdp
-+    gtk3
-+    gupnp
-+  ];
-+
-+  meta = with lib; {
-+    # also https://gitlab.gnome.org/DnaX/upnp-router-control
-+    homepage = "https://launchpad.net/upnp-router-control";
-+    description = "Access some parameters of the router and manage port forwarding";
-+    longDescription = ''
-+      A GTK application to access some parameters of the router like:
-+      the network speed, the external IP and the model name.
-+      It can manage port forwarding through a simple GUI interface.
-+    '';
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ fgaz ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dce53cf1e09d..6ebb493e3efd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32199,6 +32199,8 @@ with pkgs;
- 
-   unison-ucm = callPackage ../development/compilers/unison { };
- 
-+  upnp-router-control = callPackage ../applications/networking/upnp-router-control { };
-+
-   urh = callPackage ../applications/radio/urh { };
- 
-   uroboros = callPackage ../tools/system/uroboros { };
+Yet Another UPnP Portmapper
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196389
+base-commit: 6bcc117fcfb5f959d15da84ef0483abb4a56c59d
