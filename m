@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydrus: 502a -> 502
-Date: Mon, 17 Oct 2022 16:14:59 +0000
-Message-ID: <196437.patch.1b01ed9831fb@nixpkgs.nixlore.dev>
-In-Reply-To: <196437@nixpkgs.nixlore.dev>
-References: <196437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libowfat: fix build with glibc 2.34
+Date: Mon, 17 Oct 2022 16:15:33 +0000
+Message-ID: <196283.r1144457804@nixpkgs.nixlore.dev>
+In-Reply-To: <196283@nixpkgs.nixlore.dev>
+References: <196283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196437/commits/1b01ed9831fb770de0c887fda77b12878bff7e9d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196283#pullrequestreview-1144457804
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/hydrus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/graphics/hydrus/default.nix b/pkgs/applications/graphics/hydrus/default.nix
-index 018d6bf0b7b9..d120b3bfcc9a 100644
---- a/pkgs/applications/graphics/hydrus/default.nix
-+++ b/pkgs/applications/graphics/hydrus/default.nix
-@@ -10,14 +10,14 @@
- 
- python3Packages.buildPythonPackage rec {
-   pname = "hydrus";
--  version = "502a";
-+  version = "502";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "hydrusnetwork";
-     repo = "hydrus";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-GmYjf2r5dyxkPWTmypChKbkeifCMFKi1lzRhPNe7Ckw=";
-+    hash = "sha256-f3VnPmrRdo4PLQvS5pUafOh6ppq4hiwolz/FVVBNgxI=";
-   };
- 
-   nativeBuildInputs = [
+LGTM
+
+Reviewed-by: ck3d <ck3d@users.noreply.github.com>
