@@ -1,31 +1,21 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libadwaita is unsupported on Darwin
-Date: Mon, 17 Oct 2022 19:12:08 +0000
-Message-ID: <196445.c1281348586@nixpkgs.nixlore.dev>
-In-Reply-To: <196445@nixpkgs.nixlore.dev>
-References: <196445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octoprint: 1.8.4 -> 1.8.6
+Date: Mon, 17 Oct 2022 19:16:16 +0000
+Message-ID: <196446.c1281353099@nixpkgs.nixlore.dev>
+In-Reply-To: <196446@nixpkgs.nixlore.dev>
+References: <196446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196445#issuecomment-1281348586
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196446#issuecomment-1281353099
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found `vte` is also having this issue and this overlay fixes both:
-```nix
-{
-  libadwaita = pkgs.libadwaita.overrideAttrs (old: {
-    doCheck = pkgs.stdenv.isLinux;
-    buildInputs = old.buildInputs ++ pkgs.lib.optionals pkgs.stdenv.isDarwin (with pkgs.darwin.apple_sdk.frameworks; [
-      AppKit Foundation
-    ]);
-    meta.platforms = pkgs.lib.platforms.unix;
-  });
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-  vte = pkgs.vte.overrideAttrs (old: {
-    mesonFlags = old.mesonFlags ++ [ "-D_b_symbolic_functions=false" ];
-    meta.broken = false;
-  });
-}
- ```
+Result of `nixpkgs-review pr 196446` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- octoprint
