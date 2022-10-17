@@ -1,17 +1,27 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victoriametrics: 1.82.0 -> 1.82.1
-Date: Mon, 17 Oct 2022 07:46:23 +0000
-Message-ID: <196213.r1143648155@nixpkgs.nixlore.dev>
-In-Reply-To: <196213@nixpkgs.nixlore.dev>
-References: <196213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.mec: init at 0.1.0
+Date: Mon, 17 Oct 2022 07:48:52 +0000
+Message-ID: <196365.rc996716443@nixpkgs.nixlore.dev>
+In-Reply-To: <196365.rc996702948@nixpkgs.nixlore.dev>
+References: <196365@nixpkgs.nixlore.dev> <196365.rc996702948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196213#pullrequestreview-1143648155
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196365#discussion_r996716443
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/ocaml-modules/mec/default.nix b/pkgs/development/ocaml-modules/mec/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [
+> +    eqaf
+> +    bigarray-compat
+> +    hex
+> +    ff-sig
+> +    ff
+> +    alcotest
 
-Reviewed-by: yorickvP <yorickvP@users.noreply.github.com>
+Is it really correct or is it an upstream bug (that you may report)?
