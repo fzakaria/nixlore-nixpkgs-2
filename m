@@ -1,30 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/printing: add services.printing.stateless option
-Date: Mon, 17 Oct 2022 21:54:27 +0000
-Message-ID: <196477.rc997541743@nixpkgs.nixlore.dev>
-In-Reply-To: <196477.patch.a99ab1fbc16d@nixpkgs.nixlore.dev>
-References: <196477@nixpkgs.nixlore.dev> <196477.patch.a99ab1fbc16d@nixpkgs.nixlore.dev>
+Subject: Re: OVE-20221017-0001: PolyMC appears to be compromised
+Date: Mon, 17 Oct 2022 21:56:24 +0000
+Message-ID: <196460.c1281543862@nixpkgs.nixlore.dev>
+In-Reply-To: <196460@nixpkgs.nixlore.dev>
+References: <196460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196477#discussion_r997541743
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196460#issuecomment-1281543862
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
-> @@ -345,6 +354,11 @@ in
->  
->          preStart =
->            ''
-> +            ${lib.optionalString cfg.stateless ''
-> +              rm -rf /var/cache/cups
-> +              rm -rf /var/spool/cups
-> +              rm -rf /var/lib/cups
-> +            ''}
-
-```suggestion
-        preStart = lib.optionalString cfg.stateless ''
-          rm -rf /var/cache/cups /var/lib/cups /var/spool/cups
-        '' + ''
-```
+The other maintainers seem to have given up on regaining control and have created a new project: https://github.com/PlaceholderMC/PlaceholderMC
