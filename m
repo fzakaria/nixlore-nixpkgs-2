@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LoganWalls" <LoganWalls@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.asana: 1.0.0 -> 2.0.0
-Date: Mon, 17 Oct 2022 21:12:17 +0000
-Message-ID: <196468.patch.d4e625df3f05@nixpkgs.nixlore.dev>
-In-Reply-To: <196468@nixpkgs.nixlore.dev>
-References: <196468@nixpkgs.nixlore.dev>
+Subject: Citeproc executable not available without override
+Date: Mon, 17 Oct 2022 21:16:51 +0000
+Message-ID: <196469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196468/commits/d4e625df3f059d999604488afebc9bfaf9cd12a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196469
+X-GitHub-Login: LoganWalls
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/asana/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+`haskellPackages.citeproc` does not provide an executable (for example, entering a nix shell and calling `citeproc -h` fails with `citeproc: command not found`
 
-diff --git a/pkgs/development/python-modules/asana/default.nix b/pkgs/development/python-modules/asana/default.nix
-index 09ff95885441..24e189cb55b5 100644
---- a/pkgs/development/python-modules/asana/default.nix
-+++ b/pkgs/development/python-modules/asana/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "asana";
--  version = "1.0.0";
-+  version = "2.0.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "asana";
-     repo = "python-asana";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-SbYTLGBCfKbjhyzM5OnVX6kxEMnofwPIyzwuJvYORhw=";
-+    sha256 = "sha256-sY7M446krFIcyWkN2pk9FTa+VTXEOZ6xnHePx35e8IY=";
-   };
- 
-   propagatedBuildInputs = [
+### Steps To Reproduce
+1. Run `nix-shell -p 'haskell.lib.justStaticExecutables haskellPackages.citeproc' --run 'citeproc -h'`
+
+### Expected behavior
+The `citeproc` executable should be available without an override.
+
+### Additional context
+I posted about this issue in the [discourse](https://discourse.nixos.org/t/haskell-executable-not-added-to-path-in-nix-shell/22554?u=loganwalls). @sternenseemann was very helpful and pointed out that upstream has disabled the executable by default – placing it behind a cabal flag.
+
+He shared the following workaround (which works for me):
+```console
+nix-shell -p "with haskell.lib.compose; justStaticExecutables (addBuildDepends [ haskellPackages.aeson-pretty haskellPackages.text-icu ] (enableCabalFlag \"executable\" haskellPackages.citeproc))"
+```
+
+It would be nice if the executable were accessible without needing to alter the build dependencies and the flags, though. So I've opened this issue.
+
+### Notify maintainers
+@NixOS/haskell
+
+### Metadata
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 21.6.0, macOS 12.6`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.9.1`
+ - channels(logan): `"home-manager, nixpkgs"`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/Users/logan/.nix-defexpr/channels/nixpkgs`
+```
+
+Thank you!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/196469
