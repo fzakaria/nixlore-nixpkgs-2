@@ -1,17 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firefox-{,bin-}unwrapped: 105.0.3 -> 106.0; firefox-esr-102-unwrapped: 102.3.0esr -> 102.4.0esr
-Date: Mon, 17 Oct 2022 14:37:44 +0000
-Message-ID: <196406.r1144286726@nixpkgs.nixlore.dev>
-In-Reply-To: <196406@nixpkgs.nixlore.dev>
-References: <196406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.0.76 -> 0.0.79
+Date: Mon, 17 Oct 2022 14:41:36 +0000
+Message-ID: <196303.merged.1666017696@nixpkgs.nixlore.dev>
+In-Reply-To: <196303@nixpkgs.nixlore.dev>
+References: <196303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196406#pullrequestreview-1144286726
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196303
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+Merged into master as 43df5e15f143f0c84e5eb23baff6a84eb971ea8d.
