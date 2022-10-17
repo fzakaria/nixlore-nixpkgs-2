@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: add requests required for fonts component
-Date: Mon, 17 Oct 2022 00:02:18 +0000
-Message-ID: <196326.merged.1665964938@nixpkgs.nixlore.dev>
-In-Reply-To: <196326@nixpkgs.nixlore.dev>
-References: <196326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ffmpeg{,_{4,5}}-headless: init
+Date: Mon, 17 Oct 2022 00:05:13 +0000
+Message-ID: <196263.c1280100792@nixpkgs.nixlore.dev>
+In-Reply-To: <196263@nixpkgs.nixlore.dev>
+References: <196263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196326
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196263#issuecomment-1280100792
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 946774a4d14af09fa8a5358dcb5f033cc311064b.
+`pkgsMusl` and `pkgsCross.aarch64-multiplatform` variants build too, nixos x86_64, for both 4 and 5.
