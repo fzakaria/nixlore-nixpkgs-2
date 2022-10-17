@@ -1,40 +1,49 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python310Packages.jsonpath-ng: 1.5.2 -> 1.5.3
-Date: Mon, 17 Oct 2022 23:21:40 +0000
-Message-ID: <196488.patch.a25188054f4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python310Packages.selenium: 4.4.2 -> 4.5.0, add SuperSandro2000 as maintainer
+Date: Mon, 17 Oct 2022 23:21:41 +0000
+Message-ID: <196488.patch.bccd6352d3ab@nixpkgs.nixlore.dev>
 In-Reply-To: <196488@nixpkgs.nixlore.dev>
 References: <196488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196488/commits/a25188054f4f3309c6d893f0ba1b8215f8dc4197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196488/commits/bccd6352d3abc4ca6bfb87c00cc695e92a146181
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jsonpath-ng/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/selenium/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jsonpath-ng/default.nix b/pkgs/development/python-modules/jsonpath-ng/default.nix
-index da3a03c2a3e0..fce18a6da2cc 100644
---- a/pkgs/development/python-modules/jsonpath-ng/default.nix
-+++ b/pkgs/development/python-modules/jsonpath-ng/default.nix
-@@ -9,13 +9,14 @@
+diff --git a/pkgs/development/python-modules/selenium/default.nix b/pkgs/development/python-modules/selenium/default.nix
+index 4c7eedf281d3..2656f460ff6a 100644
+--- a/pkgs/development/python-modules/selenium/default.nix
++++ b/pkgs/development/python-modules/selenium/default.nix
+@@ -12,14 +12,15 @@
  
  buildPythonPackage rec {
-   pname = "jsonpath-ng";
--  version = "1.5.2";
-+  version = "1.5.3";
+   pname = "selenium";
+-  version = "4.4.2";
++  version = "4.5.0";
+   disabled = pythonOlder "3.7";
  
    src = fetchFromGitHub {
-     owner = "h2non";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "1cxjwhx0nj85a3awnl7j6afnk07awzv45qfwxl5jqbbc9cxh5bd6";
-+    # missing tag https://github.com/h2non/jsonpath-ng/issues/114
-+    rev = "cce4a3d4063ac8af928795acc53beb27a2bfd101";
-+    sha256 = "sha256-+9iQHQs5TQhZFeIqMlsa3FFPfZEktAWy1lSdJU7kZrc=";
+     owner = "SeleniumHQ";
+     repo = "selenium";
+-    rev = "refs/tags/selenium-${version}-python"; # check if there is a newer tag with -python suffix
+-    hash = "sha256-sJJ3i4mnGp5fDgo64p6B2vRCqp/Wm99VoyRLyy4nBH8=";
++    # check if there is a newer tag with or without -python suffix
++    rev = "refs/tags/selenium-${version}";
++    hash = "sha256-K90CQYTeX9GKpP0ahxLx2HO5HG0P6MN7jeWmHtfiOns=";
    };
  
-   propagatedBuildInputs = [
+   postPatch = ''
+@@ -50,6 +51,6 @@ buildPythonPackage rec {
+     description = "Bindings for Selenium WebDriver";
+     homepage = "https://selenium.dev/";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ jraygauthier ];
++    maintainers = with maintainers; [ jraygauthier SuperSandro2000 ];
+   };
+ }
