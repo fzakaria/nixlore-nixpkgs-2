@@ -1,15 +1,15 @@
-From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OVE-20221017-0001: PolyMC appears to be compromised
-Date: Mon, 17 Oct 2022 22:04:12 +0000
-Message-ID: <196460.c1281551750@nixpkgs.nixlore.dev>
-In-Reply-To: <196460@nixpkgs.nixlore.dev>
-References: <196460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-browser: 22.1.3.907-1 -> 22.9.1.1110-1
+Date: Mon, 17 Oct 2022 22:05:16 +0000
+Message-ID: <196288.merged.1666044316@nixpkgs.nixlore.dev>
+In-Reply-To: <196288@nixpkgs.nixlore.dev>
+References: <196288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196460#issuecomment-1281551750
-X-GitHub-Login: TheArcaneBrony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196288
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-as for a possible patch, the binary could be renamed and replaced with a shellscript that sed's the url out of configs
+Merged into master as a8cc292e7d7fe39fa85576afd8bdd22353f3a300.
