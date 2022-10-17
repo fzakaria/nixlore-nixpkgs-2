@@ -1,19 +1,27 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ardour: 6.9 -> 7.1
-Date: Mon, 17 Oct 2022 08:09:21 +0000
-Message-ID: <196290.r1143680349@nixpkgs.nixlore.dev>
-In-Reply-To: <196290@nixpkgs.nixlore.dev>
-References: <196290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.mec: init at 0.1.0
+Date: Mon, 17 Oct 2022 08:10:11 +0000
+Message-ID: <196365.rc996736638@nixpkgs.nixlore.dev>
+In-Reply-To: <196365.rc996702948@nixpkgs.nixlore.dev>
+References: <196365@nixpkgs.nixlore.dev> <196365.rc996702948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196290#pullrequestreview-1143680349
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196365#discussion_r996736638
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/ocaml-modules/mec/default.nix b/pkgs/development/ocaml-modules/mec/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [
+> +    eqaf
+> +    bigarray-compat
+> +    hex
+> +    ff-sig
+> +    ff
+> +    alcotest
 
-Thank you!
-
-Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
+It's actually correct, the usage is here: https://gitlab.com/nomadic-labs/cryptography/ocaml-ec/-/blob/master/src/curve/ec_pbt.ml#L21
