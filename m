@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tdesktop: group voice chat is stuck on "connecting"
-Date: Mon, 17 Oct 2022 14:13:28 +0000
-Message-ID: <196239.closed.1666016008@nixpkgs.nixlore.dev>
-In-Reply-To: <196239@nixpkgs.nixlore.dev>
-References: <196239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgrss: fix darwin build
+Date: Mon, 17 Oct 2022 14:16:57 +0000
+Message-ID: <196418.merged.1666016217@nixpkgs.nixlore.dev>
+In-Reply-To: <196418@nixpkgs.nixlore.dev>
+References: <196418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196239
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196418
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 870ac6b24dbe3f1d5caeb42a8d278d5f0855b6fd.
