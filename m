@@ -1,17 +1,17 @@
 From: "gbpdt" <gbpdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] apache-airflow: 2.3.4 -> 2.4.1
-Date: Mon, 17 Oct 2022 16:49:34 +0000
-Message-ID: <194113.c1281163251@nixpkgs.nixlore.dev>
+Date: Mon, 17 Oct 2022 16:50:39 +0000
+Message-ID: <194113.c1281164416@nixpkgs.nixlore.dev>
 In-Reply-To: <194113@nixpkgs.nixlore.dev>
 References: <194113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194113#issuecomment-1281163251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194113#issuecomment-1281164416
 X-GitHub-Login: gbpdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> W tests seem to work if the `checkPhase` is turned into a `preCheck` and the `export HOME=$(mktemp -d)` is moved to the end of the `postInstall` (because it needs to be set before the `pythonImportsCheck` phase)
+> I'm not sure how useful a check of just the web ui is without any of the other machinery working around it.
 
-Thanks, will try to remember to incorporate this in a future update.
+You can invoke the built-in bash and python operator examples and check they run, which seems like a worthwhile end-to-end test.
