@@ -1,41 +1,67 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] warp: 0.2.1 -> 0.3.1
-Date: Mon, 17 Oct 2022 09:20:59 +0000
-Message-ID: <196380@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] warp: 0.2.1 -> 0.3.1
+Date: Mon, 17 Oct 2022 09:21:00 +0000
+Message-ID: <196380.patch.e08ac9511f92@nixpkgs.nixlore.dev>
+In-Reply-To: <196380@nixpkgs.nixlore.dev>
+References: <196380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196380/commits/e08ac9511f92e50180e75793aaadd1721c61a77f
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://gitlab.gnome.org/World/warp/-/compare/v0.2.1...v0.3.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196380
-base-commit: 340f71837bb12a8f1bb0c164eb41b1fbe5acf8c0
+ pkgs/applications/networking/warp/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/warp/default.nix b/pkgs/applications/networking/warp/default.nix
+index 4efec422ce31..5a1a59d7c6e1 100644
+--- a/pkgs/applications/networking/warp/default.nix
++++ b/pkgs/applications/networking/warp/default.nix
+@@ -9,7 +9,7 @@
+ , pkg-config
+ , python3
+ , rustPlatform
+-, wrapGAppsHook
++, wrapGAppsHook4
+ , glib
+ , gtk4
+ , libadwaita
+@@ -17,14 +17,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "warp";
+-  version = "0.2.1";
++  version = "0.3.1";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "World";
+-    repo = "warp";
++    repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-ajz450ix68TDkhyAZd1IgZA/jUnXULrYZOSdcoOL+S0=";
++    hash = "sha256-0zjtaF0RwI7Sj2D5vRaiBJI+Bp/F17VO9ywMRqZyqxI=";
+   };
+ 
+   postPatch = ''
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-08xbd2YmJw2NTrxBrnJZMV2VvX6V0eX+fxbEEWFoC9c=";
++    hash = "sha256-HotArxXfmT6Gw6ZZZQ4X6bTx0EFb6vZLbXxhddmGID8=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
+     ninja
+     pkg-config
+     python3
+-    wrapGAppsHook
++    wrapGAppsHook4
+   ] ++ (with rustPlatform; [
+     cargoSetupHook
+     rust.cargo
