@@ -1,45 +1,41 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zlib: 1.2.12 -> 1.2.13
-Date: Mon, 17 Oct 2022 06:05:32 +0000
-Message-ID: <196167.c1280333184@nixpkgs.nixlore.dev>
-In-Reply-To: <196167@nixpkgs.nixlore.dev>
-References: <196167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] banking: fix gi introspection and darwin build
+Date: Mon, 17 Oct 2022 06:12:14 +0000
+Message-ID: <196355.c1280338921@nixpkgs.nixlore.dev>
+In-Reply-To: <196355@nixpkgs.nixlore.dev>
+References: <196355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196167#issuecomment-1280333184
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196355#issuecomment-1280338921
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm:
-```
-$ nix-prefetch-url https://www.zlib.net/fossils/zlib-1.2.13.tar.gz |  xargs nix hash to-sri --type sha256 | cat
-path is '/nix/store/8dqk7dzy3jbvs557k3381x1wlwrpnyba-zlib-1.2.13.tar.gz'
-sha256-xS3K0fQGl3ZJh+bg3Pj5Z5JNa9YiIOKYXfAN9wcuYYw=
-```
-Looks like I'm catpcha'd:
-```
-$ head -n 100 /nix/store/8dqk7dzy3jbvs557k3381x1wlwrpnyba-zlib-1.2.13.tar.gz
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Captcha</title>
-    <link rel="stylesheet"
-          href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css"
-          integrity="sha384-1q8mTJOASx8j1Au+a5WDVnPi2lkFfwwEAa8hDDdjZlpLegxhjVME1fgjWPGmkzs7"
-          crossorigin="anonymous">
-    <link href="data:image/x-icon;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQEAYAAABPYyMiAAAABmJLR0T///////8JWPfcAAAACXBIWXMAAABIAAAASABGyWs+AAAAF0lEQVRIx2NgGAWjYBSMglEwCkbBSAcACBAAAeaR9cIAAAAASUVORK5CYII="
-          rel="icon" type="image/x-icon"/>
-    <link href="https://fonts.googleapis.com/css?family=Noto+Sans"
-          rel="stylesheet">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+The linked issue states that strictDeps should only be disabled as a last resort, and gobject-introspection's hooks run properly when it is put in nativeBuildInputs. Moving gobject-introspection to nativeBuildInputs, I was able to build and run the app on x86_64-darwin.
 
-    <script src="https://www.google.com/recaptcha/api.js?hl=en"
-            async defer>
-    </script>
-...
+```diff
+--- a/pkgs/applications/office/banking/default.nix
++++ b/pkgs/applications/office/banking/default.nix
+@@ -13,6 +13,7 @@
+ , gobject-introspection
+ , libadwaita
+ , librsvg
++, gtk4
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+@@ -40,10 +41,11 @@ python3.pkgs.buildPythonApplication rec {
+     ninja
+     pkg-config
+     wrapGAppsHook4
++    gobject-introspection
++    gtk4
+   ];
+ 
+   buildInputs = [
+-    gobject-introspection
+     libadwaita
+     librsvg
+   ];
 ```
-Apologies for the noise.
