@@ -1,15 +1,18 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions: Add GNOME 43
-Date: Mon, 17 Oct 2022 12:55:49 +0000
-Message-ID: <192929.c1280817708@nixpkgs.nixlore.dev>
-In-Reply-To: <192929@nixpkgs.nixlore.dev>
-References: <192929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] utillinux: drop alias, don't throw
+Date: Mon, 17 Oct 2022 13:04:27 +0000
+Message-ID: <192870.c1280828860@nixpkgs.nixlore.dev>
+In-Reply-To: <192870@nixpkgs.nixlore.dev>
+References: <192870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192929#issuecomment-1280817708
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192870#issuecomment-1280828860
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli Ah yes, I always forget that part. Can't wait for auto-callpackage ^^
+
+> We should expose this attrset in Nixpkgs itself,
+
+#196419
