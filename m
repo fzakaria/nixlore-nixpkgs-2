@@ -1,39 +1,43 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] GNOME cleanups
-Date: Mon, 17 Oct 2022 04:26:25 +0000
-Message-ID: <196351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] ostree: Do not depend on GTK
+Date: Mon, 17 Oct 2022 04:26:26 +0000
+Message-ID: <196351.patch.7d254361827a@nixpkgs.nixlore.dev>
+In-Reply-To: <196351@nixpkgs.nixlore.dev>
+References: <196351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196351/commits/7d254361827af3181e3f7c090f83a8435b975d3b
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+`wrapGAppsHook` was introduced in https://github.com/NixOS/nixpkgs/commit/a350ad306aa8ee0a9d4fc28c533cad4e4c5493f5
+to ensure `glib-networking` is picked up into `GIO_EXTRA_MODULES` environment variable.
+But for that `wrapGAppsNoGuiHook` is sufficient, so let’s switch to that.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196351
-base-commit: 8ccede8feb6563c48eb6876a7d047448d6254dc4
+ pkgs/tools/misc/ostree/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/ostree/default.nix b/pkgs/tools/misc/ostree/default.nix
+index 6d1ca41e937b..3ef92d895a06 100644
+--- a/pkgs/tools/misc/ostree/default.nix
++++ b/pkgs/tools/misc/ostree/default.nix
+@@ -15,7 +15,7 @@
+ , e2fsprogs
+ , libsoup
+ , glib-networking
+-, wrapGAppsHook
++, wrapGAppsNoGuiHook
+ , gpgme
+ , which
+ , makeWrapper
+@@ -82,7 +82,7 @@ in stdenv.mkDerivation rec {
+     libxslt
+     docbook-xsl-nons
+     docbook_xml_dtd_42
+-    wrapGAppsHook
++    wrapGAppsNoGuiHook
+   ];
+ 
+   buildInputs = [
