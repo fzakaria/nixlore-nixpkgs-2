@@ -1,43 +1,115 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] textpieces: init at 3.3.0
-Date: Mon, 17 Oct 2022 12:44:53 +0000
-Message-ID: <196416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] textpieces: init at 3.3.0
+Date: Mon, 17 Oct 2022 12:44:54 +0000
+Message-ID: <196416.patch.573a1fc1677f@nixpkgs.nixlore.dev>
+In-Reply-To: <196416@nixpkgs.nixlore.dev>
+References: <196416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196416/commits/573a1fc1677fab51c6ffa845fff61aa5f9e9440e
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Swiss knife of text processing.
-
-https://github.com/liferooter/textpieces
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196416
-base-commit: c66f87262aae8430c589256c5e3108aba8e7df15
+ pkgs/tools/text/textpieces/default.nix | 76 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 +
+ 2 files changed, 78 insertions(+)
+ create mode 100644 pkgs/tools/text/textpieces/default.nix
+
+diff --git a/pkgs/tools/text/textpieces/default.nix b/pkgs/tools/text/textpieces/default.nix
+new file mode 100644
+index 000000000000..db4edd417c20
+--- /dev/null
++++ b/pkgs/tools/text/textpieces/default.nix
+@@ -0,0 +1,76 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, python3
++, meson
++, ninja
++, pkg-config
++, vala
++, glib
++, gtk4
++, libgee
++, libadwaita
++, json-glib
++, blueprint-compiler
++, gtksourceview5
++, gobject-introspection
++, wrapGAppsHook4
++, appstream-glib
++, desktop-file-utils
++}:
++
++let
++  pythonEnv = python3.withPackages ( ps: with ps; [ pyyaml ] );
++in
++stdenv.mkDerivation rec {
++  pname = "textpieces";
++  version = "3.3.0";
++
++  src = fetchFromGitHub {
++    owner = "liferooter";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-QLPvK2kiOGf8XN2aors6cZtl9d9uqsxcho2A1kISO5Y=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    pythonEnv
++    vala
++    blueprint-compiler
++    wrapGAppsHook4
++    appstream-glib
++    desktop-file-utils
++  ];
++
++  buildInputs = [
++    glib
++    gtk4
++    libadwaita
++    libgee
++    json-glib
++    gtksourceview5
++    gobject-introspection
++  ];
++
++  runtimeDependencies = [
++    pythonEnv
++  ];
++
++  postPatch = ''
++    chmod +x build-aux/meson/postinstall.py
++    patchShebangs build-aux/meson/postinstall.py
++    patchShebangs scripts/
++  '';
++
++  meta = with lib; {
++    description = "Quick text processing";
++    longDescription = "A small tool for quick text transformations such as checksums, encoding, decoding and so on.";
++    homepage = "https://github.com/liferooter/textpieces";
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ zendo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ac51b9fcc46b..73473d04719a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31911,6 +31911,8 @@ with pkgs;
+ 
+   terminal-notifier = callPackage ../applications/misc/terminal-notifier {};
+ 
++  textpieces = callPackage ../tools/text/textpieces { };
++
+   textplots = callPackage ../tools/graphics/textplots { };
+ 
+   texture-synthesis = callPackage ../tools/graphics/texture-synthesis { };
