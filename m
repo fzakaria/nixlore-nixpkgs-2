@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ners" <ners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gns3-gui,gns3-server: 2.2.31 -> 2.2.34
-Date: Sat, 15 Oct 2022 20:11:28 +0000
-Message-ID: <195091.merged.1665864688@nixpkgs.nixlore.dev>
-In-Reply-To: <195091@nixpkgs.nixlore.dev>
-References: <195091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 389-ds-base: 2.0.7 -> 2.3.0
+Date: Mon, 17 Oct 2022 09:25:27 +0000
+Message-ID: <195096.c1280554982@nixpkgs.nixlore.dev>
+In-Reply-To: <195096@nixpkgs.nixlore.dev>
+References: <195096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195091
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195096#issuecomment-1280554982
+X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e08dfb7454b8700b9ff59f6a12795f96be9427a1.
+I've updated the existing package, as well as the PR description.
