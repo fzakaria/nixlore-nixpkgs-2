@@ -1,15 +1,16 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "gbtb" <gbtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre-web: 0.6.18 -> 0.6.19
-Date: Mon, 17 Oct 2022 14:07:50 +0000
-Message-ID: <195119.merged.1666015670@nixpkgs.nixlore.dev>
-In-Reply-To: <195119@nixpkgs.nixlore.dev>
-References: <195119@nixpkgs.nixlore.dev>
+Subject: Re: Invoke AI - Featureful Stable Diffusion distribution
+Date: Mon, 17 Oct 2022 14:11:08 +0000
+Message-ID: <195412.c1280925822@nixpkgs.nixlore.dev>
+In-Reply-To: <195412@nixpkgs.nixlore.dev>
+References: <195412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195119
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195412#issuecomment-1280925822
+X-GitHub-Login: gbtb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8eec1cf7ec4a1de6730bbd6812b52e929f2f66c7.
+Hello :smiley: 
+[Here](https://github.com/gbtb/nix-stable-diffusion) is my flake for running InvokeAI on AMD ROCM. I'm not sure whether I want to attempt packaging InvokeAI as a whole, but I'm planning to submit, at least, required packages for SD to nixpkgs.
