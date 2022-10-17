@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Trundle" <Trundle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Tweak nginx config for Let's Encrypt ACME challenges
-Date: Mon, 17 Oct 2022 11:07:00 +0000
-Message-ID: <195745.c1280686578@nixpkgs.nixlore.dev>
-In-Reply-To: <195745@nixpkgs.nixlore.dev>
-References: <195745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pulumi: fix hash
+Date: Mon, 17 Oct 2022 11:20:26 +0000
+Message-ID: <196039.c1280702402@nixpkgs.nixlore.dev>
+In-Reply-To: <196039@nixpkgs.nixlore.dev>
+References: <196039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195745#issuecomment-1280686578
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196039#issuecomment-1280702402
+X-GitHub-Login: Trundle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-commit message does not fit contributing.md
+Indeed. It's because #196178 was merged in the meantime, so now the hash doesn't match with the version again. I changed it to the new value now.
