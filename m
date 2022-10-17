@@ -1,17 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "YisuiDenghua" <YisuiDenghua@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] emacs: adapt substituteInPlace invocation to sync with upstream
-Date: Mon, 17 Oct 2022 13:09:59 +0000
-Message-ID: <193621.r1144130758@nixpkgs.nixlore.dev>
-In-Reply-To: <193621@nixpkgs.nixlore.dev>
-References: <193621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hmcl-bin: init at 3.5.3.227
+Date: Mon, 17 Oct 2022 15:19:19 +0000
+Message-ID: <193920.rc997201295@nixpkgs.nixlore.dev>
+In-Reply-To: <193920.rc993160265@nixpkgs.nixlore.dev>
+References: <193920@nixpkgs.nixlore.dev> <193920.rc993160265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193621#pullrequestreview-1144130758
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193920#discussion_r997201295
+X-GitHub-Login: YisuiDenghua
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/games/hmcl-bin/default.nix b/pkgs/games/hmcl-bin/default.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +      wayland
+> +    ]);
+> +  in ''
+> +    runHook preInstall
+> +    mkdir -p $out/{bin,lib/hmcl-bin}
+> +    cp $src $out/lib/hmcl-bin/hmcl-bin.jar
+> +    install -Dm644 $icon $out/share/icons/hicolor/48x48/apps/hmcl.png
+> +    makeWrapper  ${jdk}/bin/java $out/bin/hmcl-bin \
 
-Since this has silently failed once already, could we make this a patch instead? That will blow up the derivation right from the start when the patch doesn't apply anymore.
+fixed them, thanks
