@@ -1,26 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mgunyho" <mgunyho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pkg-config: set pkg-config-rs-compatible env vars
-Date: Mon, 17 Oct 2022 06:25:32 +0000
-Message-ID: <196333.rc996653221@nixpkgs.nixlore.dev>
-In-Reply-To: <196333.rc996622891@nixpkgs.nixlore.dev>
-References: <196333@nixpkgs.nixlore.dev> <196333.rc996622891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tere: 1.2.0 -> 1.3.0
+Date: Mon, 17 Oct 2022 06:32:50 +0000
+Message-ID: <196177.rc996657521@nixpkgs.nixlore.dev>
+In-Reply-To: <196177.rc996569969@nixpkgs.nixlore.dev>
+References: <196177@nixpkgs.nixlore.dev> <196177.rc996569969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196333#discussion_r996653221
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196177#discussion_r996657521
+X-GitHub-Login: mgunyho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/pkg-config-wrapper/setup-hook.sh b/pkgs/build-support/pkg-config-wrapper/setup-hook.sh
-> @@ -25,5 +25,11 @@ addEnvHooks "$targetOffset" pkgConfigWrapper_addPkgConfigPath
+> diff --git a/pkgs/tools/misc/tere/default.nix b/pkgs/tools/misc/tere/default.nix
+> @@ -2,20 +2,16 @@
+> [...]
+>    };
 >  
->  export PKG_CONFIG${role_post}=@targetPrefix@@baseBinName@
->  
-> +# The Rust pkg-config crate does not support prefixed pkg-config executables[1],
-> +# but it does support checking these idiosyncratic PKG_CONFIG_${TRIPLE}
-> +# environment variables.
-> +# [1]: https://github.com/rust-lang/pkg-config-rs/issues/53
-> +export PKG_CONFIG_@rustTarget@=@targetPrefix@@baseBinName@
+> -  cargoSha256 = "sha256-8qSikfsHX8xwBqSSxWwNbiOpXmfzwGTAOALPjxVHadc=";
+> -
+> -  # This test confirmed not working.
+> -  # https://github.com/mgunyho/tere/issues/44
+> -  cargoPatches = [ ./brokentest.patch ];
+> +  cargoSha256 = "sha256-hMAxKijmlckkCtQZiC5ubaZQKU2m99gL/MkYoU7zQxU=";
 
-What if it was in the cargo setuphook? Than as soon as you add rustc to a build, you would get it.
+Ah, yeah I suppose that config is ubuntu-specific. Do you know of a better/more cross-platform way to do this? Should I put the linker path somewhere in my global cargo config or something?
