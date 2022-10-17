@@ -1,17 +1,17 @@
-From: "pakaca" <pakaca@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freshrss: init at 1.20.0, tests and module
-Date: Sun, 16 Oct 2022 18:22:28 +0000
-Message-ID: <190172.c1280025339@nixpkgs.nixlore.dev>
-In-Reply-To: <190172@nixpkgs.nixlore.dev>
-References: <190172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services/garage: init
+Date: Mon, 17 Oct 2022 09:53:28 +0000
+Message-ID: <190181.c1280595796@nixpkgs.nixlore.dev>
+In-Reply-To: <190181@nixpkgs.nixlore.dev>
+References: <190181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190172#issuecomment-1280025339
-X-GitHub-Login: pakaca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190181#issuecomment-1280595796
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, ok. You don't get the doublE `api/api/greader.php` that I get, so I must have some additional config error.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I'll open the issue.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1287
