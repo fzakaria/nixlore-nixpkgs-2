@@ -1,15 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libavif: add libyuv as dependencies
-Date: Mon, 17 Oct 2022 18:55:05 +0000
-Message-ID: <196268.merged.1666032905@nixpkgs.nixlore.dev>
-In-Reply-To: <196268@nixpkgs.nixlore.dev>
-References: <196268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octoprint: 1.8.4 -> 1.8.6
+Date: Mon, 17 Oct 2022 19:02:10 +0000
+Message-ID: <196446.c1281336768@nixpkgs.nixlore.dev>
+In-Reply-To: <196446@nixpkgs.nixlore.dev>
+References: <196446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196268
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196446#issuecomment-1281336768
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 110ec005169f153d5c18764d3c098174e4afc1d1.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 196446` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- octoprint
