@@ -1,40 +1,35 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "MidAutumnMoon" <MidAutumnMoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/update-users-groups.pl: sort json file for better reproducibility
-Date: Mon, 17 Oct 2022 00:38:00 +0000
-Message-ID: <196337.patch.62cace13fea5@nixpkgs.nixlore.dev>
-In-Reply-To: <196337@nixpkgs.nixlore.dev>
-References: <196337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libavif: add libyuv as dependencies
+Date: Mon, 17 Oct 2022 00:38:11 +0000
+Message-ID: <196268.c1280112585@nixpkgs.nixlore.dev>
+In-Reply-To: <196268@nixpkgs.nixlore.dev>
+References: <196268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196337/commits/62cace13fea50b41145b77b84033e8c1728a085c
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196268#issuecomment-1280112585
+X-GitHub-Login: MidAutumnMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/update-users-groups.pl | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Why?
 
-diff --git a/nixos/modules/config/update-users-groups.pl b/nixos/modules/config/update-users-groups.pl
-index 5a21cb45d52b..4368ec24ea9e 100644
---- a/nixos/modules/config/update-users-groups.pl
-+++ b/nixos/modules/config/update-users-groups.pl
-@@ -186,7 +186,7 @@ foreach my $name (keys %groupsCur) {
- # Rewrite /etc/group. FIXME: acquire lock.
- my @lines = map { join(":", $_->{name}, $_->{password}, $_->{gid}, $_->{members}) . "\n" }
-     (sort { $a->{gid} <=> $b->{gid} } values(%groupsOut));
--updateFile($gidMapFile, to_json($gidMap));
-+updateFile($gidMapFile, to_json($gidMap, {canonical => 1}));
- updateFile("/etc/group", \@lines);
- nscdInvalidate("group");
- 
-@@ -272,7 +272,7 @@ foreach my $name (keys %usersCur) {
- # Rewrite /etc/passwd. FIXME: acquire lock.
- @lines = map { join(":", $_->{name}, $_->{fakePassword}, $_->{uid}, $_->{gid}, $_->{description}, $_->{home}, $_->{shell}) . "\n" }
-     (sort { $a->{uid} <=> $b->{uid} } (values %usersOut));
--updateFile($uidMapFile, to_json($uidMap));
-+updateFile($uidMapFile, to_json($uidMap, {canonical => 1}));
- updateFile("/etc/passwd", \@lines);
- nscdInvalidate("passwd");
- 
+Some optimization could be done when libyuv is enabled, applications use libavif could potentially benefit from that. See https://github.com/AOMediaCodec/libavif/issues/441
+
+A trivial benchmark:
+
+- without libyuv
+```
+$ hyperfine --warmup 8 'avifdec pic.avif /tmp/pic.png'
+Benchmark 1: avifdec pic.avif /tmp/pic.png
+  Time (mean ± σ):     672.7 ms ±   4.2 ms    [User: 664.9 ms, System: 6.8 ms]
+  Range (min … max):   667.7 ms … 683.6 ms    10 runs
+```
+
+- with libyuv
+```
+$ hyperfine --warmup 8 './result/bin/avifdec pic.avif /tmp/pic.png'
+Benchmark 1: ./result/bin/avifdec pic.avif /tmp/pic.png
+  Time (mean ± σ):     553.6 ms ±   1.8 ms    [User: 545.6 ms, System: 7.7 ms]
+  Range (min … max):   551.8 ms … 558.0 ms    10 runs
+```
