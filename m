@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] butane: 0.15.0 -> 0.16.0
-Date: Mon, 17 Oct 2022 08:26:03 +0000
-Message-ID: <196372.patch.9579824f3108@nixpkgs.nixlore.dev>
-In-Reply-To: <196372@nixpkgs.nixlore.dev>
-References: <196372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.tox: fix toml dependency
+Date: Mon, 17 Oct 2022 08:26:58 +0000
+Message-ID: <196360.rc996758586@nixpkgs.nixlore.dev>
+In-Reply-To: <196360.rc996755337@nixpkgs.nixlore.dev>
+References: <196360@nixpkgs.nixlore.dev> <196360.rc996755337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196372/commits/9579824f3108c32842b485f3fc05d41566eaa9ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196360#discussion_r996758586
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/butane/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/tox/default.nix b/pkgs/development/python-modules/tox/default.nix
+> @@ -8,15 +8,20 @@
+> [...]
+>    pname = "tox";
+>    version = "3.26.0";
+>  
+>    buildInputs = [ setuptools-scm ];
+> -  propagatedBuildInputs = [ packaging pluggy py six virtualenv toml filelock ];
+> +  propagatedBuildInputs = [ packaging pluggy py six virtualenv filelock ]
+> +                          ++ lib.optional (pythonAtLeast "3.7" && pythonOlder "3.11") tomli
+> +                          ++ lib.optional (pythonOlder "3.7") toml;
 
-diff --git a/pkgs/development/tools/butane/default.nix b/pkgs/development/tools/butane/default.nix
-index d79a141acf8d..115a745cf221 100644
---- a/pkgs/development/tools/butane/default.nix
-+++ b/pkgs/development/tools/butane/default.nix
-@@ -4,13 +4,13 @@ with lib;
- 
- buildGoModule rec {
-   pname = "butane";
--  version = "0.15.0";
-+  version = "0.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "coreos";
-     repo = "butane";
-     rev = "v${version}";
--    sha256 = "sha256-Aa3IBLBJwSDaQ+BJakxBZB27yx0gelDoujWLaAaQ9VI=";
-+    sha256 = "sha256-PjuQ5eEW/CdghkVHozxrG9WPNKJZwUcf7/ZRIcUAtJY=";
-   };
- 
-   vendorSha256 = null;
+I guess I can drop this:
+
+```
+╭─[~/git/nixpkgs]─[tox]
+╰─ % nix-shell -p python2.pkgs.tox
+error: freezegun-1.2.2 not supported for interpreter python2.7
+(use '--show-trace' to show detailed location information)
+```
