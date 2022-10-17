@@ -1,38 +1,24 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkg-config: use dontUnpack instead of no-op phase
-Date: Mon, 17 Oct 2022 00:23:41 +0000
-Message-ID: <196334.patch.979a975dbe07@nixpkgs.nixlore.dev>
-In-Reply-To: <196334@nixpkgs.nixlore.dev>
-References: <196334@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocaml-ng.ocamlPackages=5F5=5F0.ocaml:_init_at_5?= =?utf-8?q?.0.0-=CE=B21?=
+Date: Mon, 17 Oct 2022 00:25:01 +0000
+Message-ID: <196150.rc996533482@nixpkgs.nixlore.dev>
+In-Reply-To: <196150.patch.001ff479f072@nixpkgs.nixlore.dev>
+References: <196150@nixpkgs.nixlore.dev> <196150.patch.001ff479f072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196334/commits/979a975dbe0743037fdc190c51f51c83e3d59df8
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196150#discussion_r996533482
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/pkg-config-wrapper/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+> diff --git a/pkgs/development/compilers/ocaml/5.0.nix b/pkgs/development/compilers/ocaml/5.0.nix
+> @@ -0,0 +1,9 @@
+> +import ./generic.nix {
+> +  major_version = "5";
+> +  minor_version = "0";
+> +  patch_version = "0-beta1";
+> +  src = fetchTarball {
+> +    url = "https://caml.inria.fr/pub/distrib/ocaml-5.0/ocaml-5.0.0~beta1.tar.xz";
 
-diff --git a/pkgs/build-support/pkg-config-wrapper/default.nix b/pkgs/build-support/pkg-config-wrapper/default.nix
-index ca14a4495fed..f68597662608 100644
---- a/pkgs/build-support/pkg-config-wrapper/default.nix
-+++ b/pkgs/build-support/pkg-config-wrapper/default.nix
-@@ -46,14 +46,11 @@ stdenv.mkDerivation {
-   strictDeps = true;
-   dontBuild = true;
-   dontConfigure = true;
-+  dontUnpack = true;
- 
-   # Additional flags passed to pkg-config.
-   addFlags = lib.optional stdenv.targetPlatform.isStatic "--static";
- 
--  unpackPhase = ''
--    src=$PWD
--  '';
--
-   installPhase =
-     ''
-       mkdir -p $out/bin $out/nix-support
+Don't we prefer github url ?
