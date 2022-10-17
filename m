@@ -1,26 +1,108 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cve: init at 1.0.0
-Date: Mon, 17 Oct 2022 07:13:20 +0000
-Message-ID: <195940.c1280393627@nixpkgs.nixlore.dev>
-In-Reply-To: <195940@nixpkgs.nixlore.dev>
-References: <195940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.peewee: 3.15.1 -> 3.15.3
+Date: Mon, 17 Oct 2022 07:32:22 +0000
+Message-ID: <196024.c1280415564@nixpkgs.nixlore.dev>
+In-Reply-To: <196024@nixpkgs.nixlore.dev>
+References: <196024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195940#issuecomment-1280393627
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196024#issuecomment-1280415564
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > try to fix or remove the checkPhase?
+Result of `nixpkgs-review pr 196024` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Removed:
+  2 packages marked as broken and skipped:
 
-```
-checkInputs = [ tox tomli pytest setuptools ];
-  checkPhase = ''
-    PYVER=$(python --version | cut -d ' ' -f 2 | cut -d '.' -f 1,2 | tr -d '.')
-    # FIXME tox insists on calling pip which tries to download setuptools...
-    # TOX_TESTENV_PASSENV="PYTHONPATH SETUPTOOLS_SCM_PRETEND_VERSION" tox -v -e py$PYVER
-  '';
-```
+- python310Packages.pytest-ansible
+- python39Packages.pytest-ansible
+
+  1 package failed to build:
+
+- etesync-dav
+
+  81 packages built:
+
+- ansible (ansible_2_12)
+- ansible-later (python310Packages.ansible-later)
+- ansible-lint (python310Packages.ansible-lint)
+- ansible_2_13 (python310Packages.ansible-core)
+- cozy
+- dyndnsc
+- etebase-server (python310Packages.etebase-server)
+- gkraken
+- gwe
+- home-assistant-component-tests.bmw_connected_drive
+- matrix-commander
+- mirage-im
+- opsdroid
+- pantalaimon
+- pantalaimon-headless
+- parsedmarc (python310Packages.parsedmarc)
+- pgadmin4
+- python310Packages.aiofile
+- python310Packages.aiomisc
+- python310Packages.ansible
+- python310Packages.ansible-compat
+- python310Packages.ansible-kernel
+- python310Packages.ansible-runner
+- python310Packages.bimmer-connected
+- python310Packages.caio
+- python310Packages.dependency-injector
+- python310Packages.etesync
+- python310Packages.fastapi
+- python310Packages.fastapi-mail
+- python310Packages.flask-admin
+- python310Packages.flask-security-too
+- python310Packages.geoip2
+- python310Packages.json-logging
+- python310Packages.matrix-nio
+- python310Packages.mocket
+- python310Packages.nplusone
+- python310Packages.ormar
+- python310Packages.peewee
+- python310Packages.slowapi
+- python310Packages.sopel
+- python310Packages.strawberry-graphql
+- ttp (python310Packages.ttp)
+- python310Packages.wtf-peewee
+- python39Packages.aiofile
+- python39Packages.aiomisc
+- python39Packages.ansible
+- python39Packages.ansible-compat
+- python39Packages.ansible-core
+- python39Packages.ansible-kernel
+- python39Packages.ansible-later
+- python39Packages.ansible-lint
+- python39Packages.ansible-runner
+- python39Packages.bimmer-connected
+- python39Packages.caio
+- python39Packages.dependency-injector
+- python39Packages.etebase-server
+- python39Packages.etesync
+- python39Packages.fastapi
+- python39Packages.fastapi-mail
+- python39Packages.flask-admin
+- python39Packages.flask-security-too
+- python39Packages.geoip2
+- python39Packages.json-logging
+- python39Packages.matrix-nio
+- python39Packages.mocket
+- python39Packages.nplusone
+- python39Packages.ormar
+- python39Packages.parsedmarc
+- python39Packages.peewee
+- python39Packages.slowapi
+- python39Packages.sopel
+- python39Packages.strawberry-graphql
+- python39Packages.ttp
+- python39Packages.wtf-peewee
+- semgrep
+- soco-cli
+- sqlite-web
+- sublime-music
+- theharvester
+- vorta
+- weechatScripts.weechat-matrix
