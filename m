@@ -1,56 +1,68 @@
 From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] ocamlPackages.lambda-term: 3.2.0 -> 3.3.1
-Date: Mon, 17 Oct 2022 07:16:48 +0000
-Message-ID: <196362.patch.6230c695d315@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ocamlPackages.utop: 2.9.2 -> 2.10.0
+Date: Mon, 17 Oct 2022 07:16:49 +0000
+Message-ID: <196362.patch.bcd907db0142@nixpkgs.nixlore.dev>
 In-Reply-To: <196362@nixpkgs.nixlore.dev>
 References: <196362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196362/commits/6230c695d31532837b4c3c80d83f7d971d7dffc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196362/commits/bcd907db0142ab8d539a8f149f8f71d28a84032a
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/lambda-term/default.nix           | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/development/tools/ocaml/utop/default.nix | 27 ++++++++++++++++---
+ 1 file changed, 23 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/lambda-term/default.nix b/pkgs/development/ocaml-modules/lambda-term/default.nix
-index e44fdbe3ee80..239cbca42986 100644
---- a/pkgs/development/ocaml-modules/lambda-term/default.nix
-+++ b/pkgs/development/ocaml-modules/lambda-term/default.nix
-@@ -1,9 +1,9 @@
--{ lib, fetchFromGitHub, buildDunePackage, ocaml, zed, lwt_log, lwt_react, mew_vi }:
-+{ lib, fetchFromGitHub, buildDunePackage, ocaml, zed, lwt_log, lwt_react, mew_vi, uucp, logs }:
+diff --git a/pkgs/development/tools/ocaml/utop/default.nix b/pkgs/development/tools/ocaml/utop/default.nix
+index 195ae47a1634..5d500339ff67 100644
+--- a/pkgs/development/tools/ocaml/utop/default.nix
++++ b/pkgs/development/tools/ocaml/utop/default.nix
+@@ -1,22 +1,41 @@
+ { lib, stdenv, fetchurl, ocaml, findlib
+ , lambda-term, cppo, makeWrapper, buildDunePackage
++, zed, logs, lwt, react, lwt_react
+ }:
  
- let params =
-   if lib.versionAtLeast ocaml.version "4.08" then {
--    version = "3.2.0";
--    sha256 = "sha256:048k26644wq5wlwk0j179dxrxyz9nxqqq4vvhyh6pqpgxdajd44i";
-+    version = "3.3.1";
-+    sha256 = "sha256-C124bhdrY+XzL93zzNEbCr+U+7CYBZDm0hlAw+iqat4=";
-   } else {
-     version = "3.1.0";
-     sha256 = "1k0ykiz0vhpyyj9fkss29ajas4fh1xh449j702xkvayqipzj1mkg";
-@@ -14,7 +14,9 @@ buildDunePackage rec {
-   pname = "lambda-term";
-   inherit (params) version;
- 
--  useDune2 = true;
-+  duneVersion = if lib.versionAtLeast ocaml.version "4.08" then "3" else "2";
++let
++  switch =
++    if lib.versionAtLeast ocaml.version "4.08"
++    then
++      {
++        version = "2.10.0";
++        sha256 = "sha256-R10WovnqYcYCrDJnPuIQx2zHaPchSYfXDAaVMsJ4LQA=";
++        duneVersion = "3";
++        propagatedBuildInputs = [ lambda-term zed logs ];
++      }
++    else
++      {
++        version = "2.9.2";
++        sha256 = "sha256-kvFBCe69TRQIWvZV47SH7ISus9k8afGRw5WLKzKqw08=";
++        duneVersion = "2";
++        propagatedBuildInputs = [ lambda-term ];
++      };
++in
 +
-+  strictDeps = true;
+ buildDunePackage rec {
+   pname = "utop";
+-  version = "2.9.2";
++
++  inherit (switch) version duneVersion propagatedBuildInputs;
  
-   src = fetchFromGitHub {
-     owner = "ocaml-community";
-@@ -23,7 +25,8 @@ buildDunePackage rec {
-     inherit (params) sha256;
+   minimalOCamlVersion = "4.03";
+ 
+   src = fetchurl {
+     url = "https://github.com/ocaml-community/utop/releases/download/${version}/utop-${version}.tbz";
+-    sha256 = "sha256-kvFBCe69TRQIWvZV47SH7ISus9k8afGRw5WLKzKqw08=";
++    sha256 = switch.sha256;
    };
  
--  propagatedBuildInputs = [ zed lwt_log lwt_react mew_vi ];
-+  propagatedBuildInputs = [ zed lwt_log lwt_react mew_vi ]
-+    ++ lib.optional (lib.versionAtLeast version "3.3.1") [ uucp logs ] ;
+   nativeBuildInputs = [ makeWrapper cppo ];
  
-   meta = {
-     description = "Terminal manipulation library for OCaml";
+-  propagatedBuildInputs = [ lambda-term ];
+-
+   postFixup =
+    let
+      path = "etc/utop/env";
