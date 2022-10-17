@@ -1,30 +1,19 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] hyprpaper: mark as broken on Aarch64
-Date: Mon, 17 Oct 2022 01:38:59 +0000
-Message-ID: <196339.patch.35bd7ecf2515@nixpkgs.nixlore.dev>
-In-Reply-To: <196339@nixpkgs.nixlore.dev>
-References: <196339@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocaml-ng.ocamlPackages=5F5=5F0.ocaml:_init_at_5?= =?utf-8?q?.0.0-=CE=B21?=
+Date: Mon, 17 Oct 2022 01:54:05 +0000
+Message-ID: <196150.r1143409897@nixpkgs.nixlore.dev>
+In-Reply-To: <196150@nixpkgs.nixlore.dev>
+References: <196150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196339/commits/35bd7ecf251591476917a7b6c99056ca5dda3288
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196150#pullrequestreview-1143409897
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix b/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix
-index f7c28ff35d22..8362097ddf9e 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprpaper/default.nix
-@@ -59,5 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ wozeparrot ];
-     inherit (wayland.meta) platforms;
-+    # ofborg failure: g++ does not recognize '-std=c++23'
-+    broken = stdenv.isAarch64;
-   };
- })
+I tried to build on x86_64-darwin and we get caught by this bug https://github.com/ocaml/ocaml/issues/11376. I think we should add broken here https://github.com/NixOS/nixpkgs/blob/af34e3be8c7d11b89779ccb5617c0c5f843dda6b/pkgs/development/compilers/ocaml/generic.nix#L140 to avoid hydra trying to build it.
+
+Reviewed-by: Et7f3 <Et7f3@users.noreply.github.com>
