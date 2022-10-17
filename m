@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Ballerina: 2201.1.0 -> 2201.2.1
-Date: Mon, 17 Oct 2022 14:00:34 +0000
-Message-ID: <193170.merged.1666015234@nixpkgs.nixlore.dev>
-In-Reply-To: <193170@nixpkgs.nixlore.dev>
-References: <193170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nimbus: init at 23.2.0
+Date: Mon, 17 Oct 2022 16:32:06 +0000
+Message-ID: <193216.c1281143820@nixpkgs.nixlore.dev>
+In-Reply-To: <193216@nixpkgs.nixlore.dev>
+References: <193216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193170
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193216#issuecomment-1281143820
+X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4cadb8aa4ac9d16f38699397bffdec2deebe308.
+Sorry if you're not interested by I'm desperate for reviews, and you've worked on the Geth package and service.
+
+I'd appreciate some feedback from @pennae @ncfavier @iceman-p @bachp @ryantm.
