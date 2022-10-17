@@ -1,15 +1,17 @@
-From: "Hoverbear" <Hoverbear@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coldsnap: init at 0.4.2
-Date: Mon, 17 Oct 2022 15:26:41 +0000
-Message-ID: <196035.c1281051598@nixpkgs.nixlore.dev>
-In-Reply-To: <196035@nixpkgs.nixlore.dev>
-References: <196035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qutebrowser: use upstream make install
+Date: Mon, 17 Oct 2022 15:39:11 +0000
+Message-ID: <195744.c1281074176@nixpkgs.nixlore.dev>
+In-Reply-To: <195744@nixpkgs.nixlore.dev>
+References: <195744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196035#issuecomment-1281051598
-X-GitHub-Login: Hoverbear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195744#issuecomment-1281074176
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review @azahi ! I seem to have gotten the format for init'ing packages mixed up. :sweat_smile:
+Should that substitute be `/etc/X11/xkb/` instead?
+
+Might have something to do with https://chromium.googlesource.com/chromium/src/+/7f847625f24d8152c13ebd1a3d75c264f50633b5/ui/events/ozone/layout/xkb/xkb_keyboard_layout_engine.cc#673 `XKB_CONTEXT_NO_DEFAULT_INCLUDES` getting set.
