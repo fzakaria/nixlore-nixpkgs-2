@@ -1,41 +1,39 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <stan.pitucha@envato.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gringo: fix darwin build
-Date: Mon, 17 Oct 2022 04:36:32 +0000
-Message-ID: <196352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gringo: fix darwin build
+Date: Mon, 17 Oct 2022 04:36:33 +0000
+Message-ID: <196352.patch.cc1368a92f4a@nixpkgs.nixlore.dev>
+In-Reply-To: <196352@nixpkgs.nixlore.dev>
+References: <196352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196352/commits/cc1368a92f4afbb0e719f5d22152e808d2462ac5
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fix darwin build by referencing libcxxabi explicitly.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196352
-base-commit: 85d3faa8775709ab35f78f7a0097c06c1f9527b8
+ pkgs/tools/misc/gringo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/gringo/default.nix b/pkgs/tools/misc/gringo/default.nix
+index 02314ec77e9c..cbaa96110722 100644
+--- a/pkgs/tools/misc/gringo/default.nix
++++ b/pkgs/tools/misc/gringo/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchurl,
+   bison, re2c, sconsPackages,
+-  libcxx
++  libcxx, libcxxabi
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+     substituteInPlace ./SConstruct \
+       --replace \
+         "env['LIBPATH']        = []" \
+-        "env['LIBPATH']        = ['${lib.getLib libcxx}/lib']"
++        "env['LIBPATH']        = ['${lib.getLib libcxx}/lib', '${lib.getLib libcxxabi}/lib']"
+   '' + ''
+     sed '1i#include <limits>' -i libgringo/gringo/{control,term}.hh
+   '';
