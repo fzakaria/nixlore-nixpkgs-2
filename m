@@ -1,38 +1,40 @@
-From: "quasigod-io" <quasigod-io@protonmail.com>
+From: "natto1784" <natto1784@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grapejuice: 5.5.4 -> 6.2.2
-Date: Mon, 17 Oct 2022 18:33:18 +0000
-Message-ID: <196448.patch.c7ee149d58b1@nixpkgs.nixlore.dev>
-In-Reply-To: <196448@nixpkgs.nixlore.dev>
-References: <196448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] default-crate-overrides: add alsa-lib for alsa-sys crate
+Date: Mon, 17 Oct 2022 18:35:26 +0000
+Message-ID: <196449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196448/commits/c7ee149d58b1def0829a37f15f28fe2131aa1137
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196449
+X-GitHub-Login: natto1784
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/grapejuice/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Signed-off-by: Amneesh Singh <natto@weirdnatto.in>
 
-diff --git a/pkgs/games/grapejuice/default.nix b/pkgs/games/grapejuice/default.nix
-index 8f621ff7fe48..f58596fccc12 100644
---- a/pkgs/games/grapejuice/default.nix
-+++ b/pkgs/games/grapejuice/default.nix
-@@ -18,13 +18,13 @@
- 
- python3Packages.buildPythonApplication rec  {
-   pname = "grapejuice";
--  version = "5.5.4";
-+  version = "6.2.2";
- 
-   src = fetchFromGitLab {
-     owner = "BrinkerVII";
-     repo = "grapejuice";
-     rev = "v${version}";
--    sha256 = "sha256-y4J0589FgNahRmoPkVtHYtc6/OIfUi9bhz6BZrSeWVI=";
-+    sha256 = "sha256-wwM3q8Z4bYZod7/KcGc/PXlyLQxLRPkF1TdtFcg8mNE=";
-   };
- 
-   nativeBuildInputs = [
+###### Description of changes
+Added override for the alsa-sys crate
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196449
+base-commit: 87c6a9a57c4ef5fb5f5917caf05be685d4abc632
