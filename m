@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.psygnal: 0.3.5 -> 0.5.0
-Date: Mon, 17 Oct 2022 11:26:36 +0000
-Message-ID: <196356.c1280709514@nixpkgs.nixlore.dev>
-In-Reply-To: <196356@nixpkgs.nixlore.dev>
-References: <196356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pyscf: 2.0.1 -> 2.1.1
+Date: Mon, 17 Oct 2022 11:28:13 +0000
+Message-ID: <196376.merged.1666006093@nixpkgs.nixlore.dev>
+In-Reply-To: <196376@nixpkgs.nixlore.dev>
+References: <196376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196356#issuecomment-1280709514
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196376
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-👀  I re-ran `nix run github:NixOS/nixpkgs/c47002498ddafe450ac423109737161c1ef8469f#napari` and it works. Something special about the `nixpkgs-review` shell
+Merged into master as b3f561a7498602d8164a8149a71e68ad9df70892.
