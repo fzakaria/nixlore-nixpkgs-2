@@ -1,27 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] circumflex: init at 2.6
-Date: Mon, 17 Oct 2022 09:33:13 +0000
-Message-ID: <196149.rc996831393@nixpkgs.nixlore.dev>
-In-Reply-To: <196149.patch.fba19d0290ca@nixpkgs.nixlore.dev>
-References: <196149@nixpkgs.nixlore.dev> <196149.patch.fba19d0290ca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.class_group_vdf: init at 0.0.4
+Date: Mon, 17 Oct 2022 09:33:22 +0000
+Message-ID: <196366.rc996831639@nixpkgs.nixlore.dev>
+In-Reply-To: <196366.patch.1b00242e68fd@nixpkgs.nixlore.dev>
+References: <196366@nixpkgs.nixlore.dev> <196366.patch.1b00242e68fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196149#discussion_r996831393
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196366#discussion_r996831639
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/circumflex/default.nix b/pkgs/applications/networking/circumflex/default.nix
-> @@ -0,0 +1,25 @@
+> diff --git a/pkgs/development/ocaml-modules/class_group_vdf/default.nix b/pkgs/development/ocaml-modules/class_group_vdf/default.nix
+> @@ -0,0 +1,45 @@
 > [...]
-> +buildGoModule rec {
-> +  pname = "circumflex";
-> +  version = "2.6";
+> +  ];
 > +
-> +  src = fetchFromGitHub {
-> +    repo = "circumflex";
-> +    owner = "bensadeh";
-> +    rev = "2.6";
+> +  doCheck = true;
+> +
+> +  meta = {
+> +    description = "Verifiable Delay Functions bindings to Chia's VDF";
+> +    license = lib.licenses.mit;
+> +    platforms = ocaml.meta.platforms;
 
-Maybe use `version` here just to have one place to update later?
+Same comment as for the other PR :-)
