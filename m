@@ -1,34 +1,41 @@
-From: "farnoy" <farnoy@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-container: Run containers using unified cgroup hierarchy
-Date: Mon, 17 Oct 2022 12:37:23 +0000
-Message-ID: <196413.c1280791857@nixpkgs.nixlore.dev>
-In-Reply-To: <196413@nixpkgs.nixlore.dev>
-References: <196413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libfreefare: fix darwin build
+Date: Mon, 17 Oct 2022 12:43:12 +0000
+Message-ID: <196415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196413#issuecomment-1280791857
-X-GitHub-Login: farnoy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196415
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the log from `container@test.service`, using declarative containers:
-```
-Oct 17 13:54:45 eridanis systemd[1]: Starting Container 'test'...
-Oct 17 13:54:46 eridanis container test[88707]: Spawning container test on /var/lib/nixos-containers/test.
-Oct 17 13:54:46 eridanis container test[88707]: Press ^] three times within 1s to kill container.
-Oct 17 13:54:46 eridanis container test[88707]:
-Oct 17 13:54:46 eridanis container test[88707]: <<< NixOS Stage 2 >>>
-Oct 17 13:54:46 eridanis container test[88707]:
-Oct 17 13:54:46 eridanis container test[88707]: running activation script...
-Oct 17 13:54:46 eridanis container test[88707]: setting up /etc...
-Oct 17 13:54:46 eridanis container test[88707]: starting systemd...
-Oct 17 13:54:46 eridanis container test[88707]: systemd 251.4 running in system mode (+PAM +AUDIT -SELINUX +APPARMOR +IMA +SMACK +SE>
-Oct 17 13:54:46 eridanis container test[88707]: Detected virtualization systemd-nspawn.
-Oct 17 13:54:46 eridanis container test[88707]: Detected architecture x86-64.
-Oct 17 13:54:46 eridanis container test[88707]: Failed to create symlink /sys/fs/cgroup/cpu: Read-only file system
-Oct 17 13:54:46 eridanis container test[88707]: Failed to create symlink /sys/fs/cgroup/cpuacct: Read-only file system
-Oct 17 13:54:46 eridanis container test[88707]: Failed to create symlink /sys/fs/cgroup/net_cls: Read-only file system
-Oct 17 13:54:46 eridanis container test[88707]: Failed to create symlink /sys/fs/cgroup/net_prio: Read-only file system
-```
-I thought it could be relevant, but after googling around, these seem like errors that happen after systemd decided to use cgroupv1. I'm not sure how to debug its decision to use legacy cgroups inthe first place.
+###### Description of changes
+
+Add missing frameworks
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196415
+base-commit: 24312ec52750ba043a086c666065b8d8cd6d4725
