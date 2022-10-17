@@ -1,15 +1,17 @@
-From: "zoedsoupe" <zoedsoupe@users.noreply.github.com>
+From: "codyps" <codyps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpacks: 0.9.2 -> 0.10.3
-Date: Sun, 16 Oct 2022 21:23:35 +0000
-Message-ID: <194422.c1280060475@nixpkgs.nixlore.dev>
-In-Reply-To: <194422@nixpkgs.nixlore.dev>
-References: <194422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] f3: fix build on darwin
+Date: Mon, 17 Oct 2022 00:08:22 +0000
+Message-ID: <194312.c1280101995@nixpkgs.nixlore.dev>
+In-Reply-To: <194312@nixpkgs.nixlore.dev>
+References: <194312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194422#issuecomment-1280060475
-X-GitHub-Login: zoedsoupe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194312#issuecomment-1280101995
+X-GitHub-Login: codyps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+> Can you please squash the two commits.
+
+done, squashed
