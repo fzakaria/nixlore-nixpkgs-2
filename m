@@ -1,17 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPythonPackage: fix regression if no setuptools is used
-Date: Mon, 17 Oct 2022 16:09:12 +0000
-Message-ID: <195055.c1281114293@nixpkgs.nixlore.dev>
-In-Reply-To: <195055@nixpkgs.nixlore.dev>
-References: <195055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] huggle: init at 3.4.10
+Date: Tue, 18 Oct 2022 19:34:25 +0000
+Message-ID: <194946.rc998632295@nixpkgs.nixlore.dev>
+In-Reply-To: <194946.patch.075649e87cf4@nixpkgs.nixlore.dev>
+References: <194946@nixpkgs.nixlore.dev> <194946.patch.075649e87cf4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195055#issuecomment-1281114293
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194946#discussion_r998632295
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I converted this to an error message now. Does `pyproject` also works with projects that have a `setup.py`? Ideally users don't have too know too much about the internals to make it work.
+> diff --git a/pkgs/applications/misc/huggle/default.nix b/pkgs/applications/misc/huggle/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    wrapQtAppsHook
+> +    pkg-config
+> +    ncurses
+> +    which
+> +    cmake
+> +    libyamlcpp
 
-Yes and no. `pyproject` projects can use `setuptools` as backend (`setup.py`), but then `setuptools` needs to be explicitly added to `nativeBuildInputs`.
+Shouldn't ncurses and libyamlcpp go to buildInputs?
