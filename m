@@ -1,15 +1,15 @@
-From: "andreoss" <andreoss@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.openssh.hostKeys permissions are too open
-Date: Tue, 18 Oct 2022 13:09:43 +0000
-Message-ID: <194599.c1282361675@nixpkgs.nixlore.dev>
-In-Reply-To: <194599@nixpkgs.nixlore.dev>
-References: <194599@nixpkgs.nixlore.dev>
+Subject: Re: broadcom_sta fails to build on kernel 6.0.0
+Date: Tue, 18 Oct 2022 16:29:30 +0000
+Message-ID: <194903.closed.1666110570@nixpkgs.nixlore.dev>
+In-Reply-To: <194903@nixpkgs.nixlore.dev>
+References: <194903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194599#issuecomment-1282361675
-X-GitHub-Login: andreoss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194903
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The workaround works
+Closed.
