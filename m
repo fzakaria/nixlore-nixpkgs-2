@@ -1,17 +1,20 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nali: 0.5.3 -> 0.6.0
-Date: Tue, 18 Oct 2022 04:28:50 +0000
-Message-ID: <196490.r1145073648@nixpkgs.nixlore.dev>
-In-Reply-To: <196490@nixpkgs.nixlore.dev>
-References: <196490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.gsconnect: 50 -> 54
+Date: Tue, 18 Oct 2022 04:30:43 +0000
+Message-ID: <196489.r1145074778@nixpkgs.nixlore.dev>
+In-Reply-To: <196489@nixpkgs.nixlore.dev>
+References: <196489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196490#pullrequestreview-1145073648
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196489#pullrequestreview-1145074778
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Looks good, maybe also add the following to the commit message since there will be more context to these changes:
 
-Reviewed-by: XYenon <XYenon@users.noreply.github.com>
+```
+https://github.com/GSConnect/gnome-shell-extension-gsconnect/compare/v50...v54
+https://github.com/GSConnect/gnome-shell-extension-gsconnect/pull/1370
+```
