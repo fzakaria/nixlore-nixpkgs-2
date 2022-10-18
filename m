@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] pleroma: fix captcha
-Date: Tue, 18 Oct 2022 20:03:55 +0000
-Message-ID: <196643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pleroma: fix captcha
+Date: Tue, 18 Oct 2022 20:03:56 +0000
+Message-ID: <196626.c1282938244@nixpkgs.nixlore.dev>
+In-Reply-To: <196626@nixpkgs.nixlore.dev>
+References: <196626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196626#issuecomment-1282938244
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #196626.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/196643
-base-commit: 9d0f0163b211dd3c0fe635253d1bbc6781c1a779
+Successfully created backport PR #196643 for `release-22.05`.
