@@ -1,21 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "X9VoiD" <X9VoiD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lispPackages_new.cl-freetype2: Fix freetype native dependency
-Date: Tue, 18 Oct 2022 11:20:43 +0000
-Message-ID: <195378.c1282226713@nixpkgs.nixlore.dev>
-In-Reply-To: <195378@nixpkgs.nixlore.dev>
-References: <195378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] broadcom_sta: fix build on linux 6.0
+Date: Tue, 18 Oct 2022 11:51:00 +0000
+Message-ID: <195392.c1282261967@nixpkgs.nixlore.dev>
+In-Reply-To: <195392@nixpkgs.nixlore.dev>
+References: <195392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195378#issuecomment-1282226713
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195392#issuecomment-1282261967
+X-GitHub-Login: X9VoiD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->> The package compiles fine on x86_64-linux, didn't try it though.
->> 
->> I see some packages build failures with `nixpkgs-review` and I'm not aware of the state of lispPackages_new, but given the name I suppose it's a work in progress?
->
->See https://github.com/NixOS/nixpkgs/issues/155851 which I think is relevant. Afaict it's WIP and intended to relpace lispPackages.
+Gonna ping @teto, just in case you weren't aware of the issue and/or this PR.
 
-I think it is also a bit more trusting towards Quicklisp, which allows it to has everything upstream has (even if some binary deps are missing) unlike lispPackages which needs things to somewhat work even to generate an expression. So instead of only declaring a subset of working things (some more would work if we tried), it declares all the things and some are broken.
+###### did not mean to bother, no rush.
