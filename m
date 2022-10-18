@@ -1,16 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/peertube: add nginx configuration
-Date: Tue, 18 Oct 2022 20:34:48 +0000
-Message-ID: <191061.c1282972384@nixpkgs.nixlore.dev>
-In-Reply-To: <191061@nixpkgs.nixlore.dev>
-References: <191061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] birdsitelive: init at 0.20.0
+Date: Tue, 18 Oct 2022 20:54:00 +0000
+Message-ID: <191231.rc998703423@nixpkgs.nixlore.dev>
+In-Reply-To: <191231.rc982797359@nixpkgs.nixlore.dev>
+References: <191231@nixpkgs.nixlore.dev> <191231.rc982797359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191061#issuecomment-1282972384
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191231#discussion_r998703423
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added small fixes.
-cc @SuperSandro2000
+> diff --git a/nixos/tests/birdsitelive.nix b/nixos/tests/birdsitelive.nix
+> @@ -0,0 +1,118 @@
+> [...]
+> +    };
+> +  };
+> +
+> +  testScript = { nodes, ... }: ''
+> +    start_all()
+> +    birdsitelive.succeed(('echo F2SkZ6NNhuNjgbRVPHbYsOsJXpxKlCJxzS5xhkkw9RXuKq4hLL'
+> +      ' | tr g5cd3Y1GroT9k42iPnK6sqHBfwSjuIVv0XAxtFNCQDUpLWzElORyZMaehJ8mb7'
+> +      ' 0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
+
+Could you add a short comment with that information? Otherwise the next person could be confused as me.
