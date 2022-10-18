@@ -1,15 +1,15 @@
-From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
+From: "nektro" <nektro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Jetbrains plugins
-Date: Tue, 18 Oct 2022 17:46:58 +0000
-Message-ID: <191341.c1282781879@nixpkgs.nixlore.dev>
-In-Reply-To: <191341@nixpkgs.nixlore.dev>
-References: <191341@nixpkgs.nixlore.dev>
+Subject: Re: request: add llvmPackages_15
+Date: Tue, 18 Oct 2022 18:03:43 +0000
+Message-ID: <191132.c1282802837@nixpkgs.nixlore.dev>
+In-Reply-To: <191132@nixpkgs.nixlore.dev>
+References: <191132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191341#issuecomment-1282781879
-X-GitHub-Login: GenericNerdyUsername
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191132#issuecomment-1282802837
+X-GitHub-Login: nektro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added the update script and reworked how you add plugins, though I'm really tired and have definitely missed something, I'm just putting this out there so other people can suggest improvements or use it
+https://github.com/llvm/llvm-project/releases/tag/llvmorg-15.0.3
