@@ -1,93 +1,142 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3.pkgs.pure-protobuf: init at 2.2.0
-Date: Tue, 18 Oct 2022 07:26:50 +0000
-Message-ID: <196550.patch.2e5a87609551@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] komikku: init at 1.9.0
+Date: Tue, 18 Oct 2022 07:26:51 +0000
+Message-ID: <196550.patch.32578801125f@nixpkgs.nixlore.dev>
 In-Reply-To: <196550@nixpkgs.nixlore.dev>
 References: <196550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196550/commits/2e5a8760955158d875cd1e831a51758bb6527387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196550/commits/32578801125fa9cf23fad337a6d4e23725ad4c93
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pure-protobuf/default.nix  | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/pure-protobuf/default.nix
+ pkgs/applications/misc/komikku/default.nix | 103 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |   2 +
+ 2 files changed, 105 insertions(+)
+ create mode 100644 pkgs/applications/misc/komikku/default.nix
 
-diff --git a/pkgs/development/python-modules/pure-protobuf/default.nix b/pkgs/development/python-modules/pure-protobuf/default.nix
+diff --git a/pkgs/applications/misc/komikku/default.nix b/pkgs/applications/misc/komikku/default.nix
 new file mode 100644
-index 000000000000..f7d74dc8ea5a
+index 000000000000..b277e699b252
 --- /dev/null
-+++ b/pkgs/development/python-modules/pure-protobuf/default.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/applications/misc/komikku/default.nix
+@@ -0,0 +1,103 @@
 +{ lib
-+, buildPythonPackage
-+, pythonOlder
-+, fetchFromGitHub
-+, hatchling
-+, hatch-vcs
-+, toml
-+, pytestCheckHook
-+, pytest-benchmark
++, fetchFromGitLab
++, desktop-file-utils
++, gettext
++, glib
++, gobject-introspection
++, gtk4
++, libadwaita
++, libnotify
++, webkitgtk_5_0
++, meson
++, ninja
++, pkg-config
++, python3
++, wrapGAppsHook4
++, nix-update-script
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "pure-protobuf";
-+  version = "2.2.0";
++python3.pkgs.buildPythonApplication rec {
++  pname = "komikku";
++  version = "1.9.0";
 +
-+  format = "pyproject";
++  format = "other";
 +
-+  disabled = pythonOlder "3.7";
-+
-+  # PyPi lacks tests.
-+  src = fetchFromGitHub {
-+    owner = "eigenein";
-+    repo = "protobuf";
-+    rev = version;
-+    hash = "sha256-9yJlPZzQ/iQcDX2lsuRk4+cMRY7FhqNIcFhgF1FzdEI=";
++  src = fetchFromGitLab {
++    owner = "valos";
++    repo = "Komikku";
++    rev = "v${version}";
++    sha256 = "sha256-UFam3C9jZNuJvTlccyUvhp4z624hPByPhX7cPROv528=";
 +  };
 +
 +  nativeBuildInputs = [
-+    hatchling
-+    hatch-vcs
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook4
++    gettext
++    glib # for glib-compile-resources
++    desktop-file-utils
++    gobject-introspection
 +  ];
 +
-+  checkInputs = [
++  buildInputs = [
++    glib
++    gtk4
++    libadwaita
++    libnotify
++    webkitgtk_5_0
++    gobject-introspection
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    pygobject3
++    beautifulsoup4
++    brotli
++    cloudscraper
++    dateparser
++    emoji
++    keyring
++    lxml
++    python-magic
++    natsort
++    pillow
++    pure-protobuf
++    rarfile
++    unidecode
++  ];
++
++  checkInputs = with python3.pkgs; [
 +    pytestCheckHook
-+    pytest-benchmark
++    pytest-steps
 +  ];
 +
-+  # pytest-benchmark currently broken.
-+  # https://github.com/ionelmc/pytest-benchmark/issues/226
++  # Tests require network
 +  doCheck = false;
 +
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++  # Prevent double wrapping.
++  dontWrapGApps = true;
 +
-+  pythonImportsCheck = [
-+    "pure_protobuf"
-+  ];
++  preCheck = ''
++    # Step out of Meson’s build directory.
++    cd ..
++  '';
++
++  preFixup = ''
++    makeWrapperArgs+=(
++      "''${gappsWrapperArgs[@]}"
++    )
++  '';
++
++  passthru = {
++    updateScript = nix-update-script {
++      attrPath = "komikku";
++    };
++  };
 +
 +  meta = with lib; {
-+    description = "Python implementation of Protocol Buffers with dataclass-based schemas";
-+    homepage = "https://github.com/eigenein/protobuf";
-+    license = licenses.mit;
++    description = "Manga reader for GNOME";
++    homepage = "https://valos.gitlab.io/Komikku/";
++    license = licenses.gpl2Plus;
 +    maintainers = with maintainers; [ ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fa89e522c064..e4bd36374f63 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7572,6 +7572,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 32a484db713a..1486a141e1bd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37278,6 +37278,8 @@ with pkgs;
  
-   pure-pcapy3 = callPackage ../development/python-modules/pure-pcapy3 { };
+   kmon = callPackage ../tools/system/kmon { };
  
-+  pure-protobuf = callPackage ../development/python-modules/pure-protobuf { };
++  komikku = callPackage ../applications/misc/komikku { };
 +
-   purepng = callPackage ../development/python-modules/purepng { };
+   kompose = callPackage ../applications/networking/cluster/kompose { };
  
-   pure-python-adb = callPackage ../development/python-modules/pure-python-adb { };
+   kompute = callPackage ../development/libraries/kompute { };
