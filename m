@@ -1,15 +1,33 @@
-From: "PhoenixOrigin" <PhoenixOrigin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Replace PolyMC with successor
-Date: Tue, 18 Oct 2022 21:04:33 +0000
-Message-ID: <196480.c1283002007@nixpkgs.nixlore.dev>
-In-Reply-To: <196480@nixpkgs.nixlore.dev>
-References: <196480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asyncua: init at 1.0.0
+Date: Tue, 18 Oct 2022 21:06:47 +0000
+Message-ID: <196552.rc998713136@nixpkgs.nixlore.dev>
+In-Reply-To: <196552.patch.88707c9dc70e@nixpkgs.nixlore.dev>
+References: <196552@nixpkgs.nixlore.dev> <196552.patch.88707c9dc70e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196480#issuecomment-1283002007
-X-GitHub-Login: PhoenixOrigin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196552#discussion_r998713136
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Slightly incorrect, the lead dev came back after 3 years or something is what I was told in the server then the leader kicked all of the maintainers for leftist views (basically he is homophobic). After this the maintaners are making prismlauncher. However PolyMC is **not** compromised; the lead dev is looking for new maintaners right now actually. (All the old maintaners have switched pretty much) I might have gotten something wrong but this is my experience.
+> diff --git a/pkgs/development/python-modules/asyncua/default.nix b/pkgs/development/python-modules/asyncua/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    aiosqlite
+> +    aiofiles
+> +    pytz
+> +    python-dateutil
+> +    sortedcontainers
+> +    cryptography
+> +    typing-extensions
+> +  ];
+
+See https://github.com/FreeOpcUa/opcua-asyncio/blob/master/setup.py#L26
+
+```suggestion
+  ] ++ lib.optionals (pythonOlder "3.8") [
+    typing-extensions
+  ];
+```
