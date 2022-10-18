@@ -1,62 +1,39 @@
-From: "figsoda" <figsoda@pm.me>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-modules: 0.5.11 -> 0.5.12
-Date: Tue, 18 Oct 2022 14:47:47 +0000
-Message-ID: <196604.patch.a2474ce493d3@nixpkgs.nixlore.dev>
-In-Reply-To: <196604@nixpkgs.nixlore.dev>
-References: <196604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hvm: 1.0.88 -> 1.0.89
+Date: Tue, 18 Oct 2022 14:57:00 +0000
+Message-ID: <196605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196604/commits/a2474ce493d33b9439f6b0170ce28a50b2ac518c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196605
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/rust/cargo-modules/default.nix      | 20 +++++++++----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/rust/cargo-modules/default.nix b/pkgs/development/tools/rust/cargo-modules/default.nix
-index 04a9b05732c2..5c5a210724a2 100644
---- a/pkgs/development/tools/rust/cargo-modules/default.nix
-+++ b/pkgs/development/tools/rust/cargo-modules/default.nix
-@@ -1,30 +1,28 @@
--{ lib, rustPlatform, fetchFromGitHub, stdenv, CoreFoundation, CoreServices }:
-+{ lib, rustPlatform, fetchCrate, stdenv, CoreFoundation, CoreServices }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-modules";
--  version = "0.5.11";
-+  version = "0.5.12";
- 
--  src = fetchFromGitHub {
--    owner = "regexident";
--    repo = pname;
--    rev = version;
--    sha256 = "sha256-dxy46ls0n7j2uax+djqB9Zy/uGgV37w5K1Zc8Wzd1Vc=";
-+  src = fetchCrate {
-+    inherit pname version;
-+    sha256 = "sha256-Fm3D1VnudZhXpH7ymQNpViwwODvXYeO/e2xT3XXfclk=";
-   };
- 
--  cargoSha256 = "sha256-2Q4pGnMo4FiPPGz2XXOv6+zB5DxHA8oEqztidO2Vvyw=";
-+  cargoSha256 = "sha256-PiYonf+aD+Q3mWtP+7NDu9wu3vKrMRAlYh94fXLMWD8=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     CoreFoundation
-     CoreServices
-   ];
- 
-+  # the crate version doesn't include all the files required to run tests
-+  doCheck = false;
-+
-   meta = with lib; {
-     description = "A cargo plugin for showing a tree-like overview of a crate's modules";
-     homepage = "https://github.com/regexident/cargo-modules";
-     license = with licenses; [ mpl20 ];
--    # all tests fail with:
--    # thread 'main' panicked at 'called `Result::unwrap()` on an `Err` value: "tests run with disabled concurrency, automatic snapshot name generation is not supported.  Consider using the \"backtrace\" feature of insta which tries to recover test names from the call stack."', /private/tmp/nix-build-cargo-modules-0.5.9.drv-0/cargo-modules-0.5.9-vendor.tar.gz/insta/src/runtime.rs:908:22
--    broken = (stdenv.isDarwin && stdenv.isx86_64);
-     maintainers = with maintainers; [ figsoda rvarago ];
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196605
+base-commit: 3203d30d9aa9ce90d9fa40395445e998a0b86ad1
