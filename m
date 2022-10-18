@@ -1,45 +1,102 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] komikku: init at 1.6.1
-Date: Tue, 18 Oct 2022 07:26:47 +0000
-Message-ID: <196550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3.pkgs.pytest-harvest: init at 1.10.4
+Date: Tue, 18 Oct 2022 07:26:48 +0000
+Message-ID: <196550.patch.e09d95cca7eb@nixpkgs.nixlore.dev>
+In-Reply-To: <196550@nixpkgs.nixlore.dev>
+References: <196550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196550/commits/e09d95cca7eb2a821d1d747ea89768021b61d2c3
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://valos.gitlab.io/Komikku/
-
-A manga reader for GNOME.
-
-Works now but needs a maintainer.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196550
-base-commit: e2019c49d4a0b6f4d4b34aab814a8922e94c9445
+ .../python-modules/pytest-harvest/default.nix | 63 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-harvest/default.nix
+
+diff --git a/pkgs/development/python-modules/pytest-harvest/default.nix b/pkgs/development/python-modules/pytest-harvest/default.nix
+new file mode 100644
+index 000000000000..6cd8f97bf7e0
+--- /dev/null
++++ b/pkgs/development/python-modules/pytest-harvest/default.nix
+@@ -0,0 +1,63 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, decopatch
++, makefun
++, setuptools-scm
++, pytest
++, pytestCheckHook
++, pytest-cases
++, pandas
++, tabulate
++}:
++
++buildPythonPackage rec {
++  pname = "pytest-harvest";
++  version = "1.10.4";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "+A1ylYw0lRHOtf+oolphZtHsarz93CNpBAjzG5ancSQ=";
++  };
++
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
++
++  buildInputs = [
++    pytest
++  ];
++
++  propagatedBuildInputs = [
++    decopatch
++    makefun
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    pytest-cases
++    pandas
++    tabulate
++  ];
++
++  pythonImportsCheck = [
++    "pytest_harvest"
++  ];
++
++  postPatch = ''
++    # Not actually needed?
++    substituteInPlace setup.cfg \
++      --replace "pytest-runner" ""
++
++    # Defining 'pytest_plugins' in a non-top-level conftest is no longer supported.
++    # https://github.com/smarie/python-pytest-harvest/pull/62
++    mv pytest_harvest/tests/conftest.py .
++  '';
++
++  meta = with lib; {
++    description = "Library for creating step-wise/incremental tests in pytest";
++    homepage = "https://github.com/smarie/python-pytest-harvest";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8517b61116ab..db9ebb5c2ca3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8978,6 +8978,8 @@ self: super: with self; {
+ 
+   pytest-golden = callPackage ../development/python-modules/pytest-golden { };
+ 
++  pytest-harvest = callPackage ../development/python-modules/pytest-harvest { };
++
+   pytest-helpers-namespace = callPackage ../development/python-modules/pytest-helpers-namespace { };
+ 
+   pytest-html = callPackage ../development/python-modules/pytest-html { };
