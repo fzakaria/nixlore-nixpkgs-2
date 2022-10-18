@@ -1,75 +1,39 @@
-From: "figsoda" <figsoda@pm.me>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kind2: 0.2.77 -> 0.2.79
-Date: Tue, 18 Oct 2022 15:04:27 +0000
-Message-ID: <196607.patch.ab62aac6bb41@nixpkgs.nixlore.dev>
-In-Reply-To: <196607@nixpkgs.nixlore.dev>
-References: <196607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flintlock: 0.3.0 -> 0.4.0
+Date: Tue, 18 Oct 2022 15:04:30 +0000
+Message-ID: <196608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196607/commits/ab62aac6bb414270685faed7914d4bf807fbff42
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196608
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/kind2/default.nix | 25 ++++++++++++++++----
- pkgs/top-level/all-packages.nix              |  4 +++-
- 2 files changed, 24 insertions(+), 5 deletions(-)
+###### Description of changes
+https://github.com/weaveworks-liquidmetal/flintlock/releases/tag/v0.4.0
+###### Things done
 
-diff --git a/pkgs/development/compilers/kind2/default.nix b/pkgs/development/compilers/kind2/default.nix
-index ffb02b3a90cb..7e84d78e0d8e 100644
---- a/pkgs/development/compilers/kind2/default.nix
-+++ b/pkgs/development/compilers/kind2/default.nix
-@@ -1,15 +1,32 @@
--{ lib, rustPlatform, fetchCrate }:
-+{ lib
-+, rustPlatform
-+, fetchCrate
-+, pkg-config
-+, openssl
-+, stdenv
-+, Security
-+}:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "kind2";
--  version = "0.2.77";
-+  version = "0.2.79";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "sha256-drWAWiSALq8rb3J2phNE/dt4e6xmJY7Ob8cES1kYEPo=";
-+    sha256 = "sha256-QRPk7BpGVvhGHcDxCWJtJp5d3QOq72ESt5VbaSq5jBU=";
-   };
- 
--  cargoSha256 = "sha256-rF0TvNWE90sUqslBGPnGmD6mZFPlCCkM1jyuFt8n8Nw=";
-+  cargoSha256 = "sha256-i7RAJmhUQzjMe9w7z7hPrpiap64L12Shu4DL+e5A6oc=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ openssl ] ++ lib.optional stdenv.isDarwin Security;
-+
-+  # these tests are flaky
-+  checkFlags = [
-+    "--skip=test_checker"
-+    "--skip=test_run_hvm"
-+  ];
- 
-   meta = with lib; {
-     description = "A functional programming language and proof assistant";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 29ec62363efb..ff5dec441c05 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14350,7 +14350,9 @@ with pkgs;
- 
-   jwasm =  callPackage ../development/compilers/jwasm { };
- 
--  kind2 = callPackage ../development/compilers/kind2 { };
-+  kind2 = callPackage ../development/compilers/kind2 {
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+  };
- 
-   knightos-genkfs = callPackage ../development/tools/knightos/genkfs { };
- 
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196608
+base-commit: 3203d30d9aa9ce90d9fa40395445e998a0b86ad1
