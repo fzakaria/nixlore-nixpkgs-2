@@ -1,27 +1,15 @@
-From: "iopq" <iopq@users.noreply.github.com>
+From: "chuahou" <chuahou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Xray package, mostly a copy of v2ray, but with better UDP support
-Date: Mon, 17 Oct 2022 15:27:42 +0000
-Message-ID: <187987.rc997211329@nixpkgs.nixlore.dev>
-In-Reply-To: <187987.rc958618318@nixpkgs.nixlore.dev>
-References: <187987@nixpkgs.nixlore.dev> <187987.rc958618318@nixpkgs.nixlore.dev>
+Subject: Re: Sioyek build fails with mupdf 1.20.x
+Date: Tue, 18 Oct 2022 15:52:08 +0000
+Message-ID: <187823.c1282618859@nixpkgs.nixlore.dev>
+In-Reply-To: <187823@nixpkgs.nixlore.dev>
+References: <187823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187987#discussion_r997211329
-X-GitHub-Login: iopq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187823#issuecomment-1282618859
+X-GitHub-Login: chuahou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/xray/default.nix b/pkgs/tools/networking/xray/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +  doCheck = false;
-> +
-> +  buildPhase = ''
-> +    buildFlagsArray=(-v -p $NIX_BUILD_CORES -ldflags="-s -w -buildid=")
-> +    runHook preBuild
-> +    go build "''${buildFlagsArray[@]}" -o xray ./main
-> +    runHook postBuild
-> +  '';
-
-Just did the necessary changes for this
+This was fixed with #188572.
