@@ -1,27 +1,27 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] polymc,prismlauncher: replace PolyMC with PrismLauncher
-Date: Tue, 18 Oct 2022 18:24:14 +0000
-Message-ID: <196624.rc998574919@nixpkgs.nixlore.dev>
-In-Reply-To: <196624.rc998560825@nixpkgs.nixlore.dev>
-References: <196624@nixpkgs.nixlore.dev> <196624.rc998560825@nixpkgs.nixlore.dev>
+Date: Tue, 18 Oct 2022 18:24:40 +0000
+Message-ID: <196624.rc998575259@nixpkgs.nixlore.dev>
+In-Reply-To: <196624.rc998573243@nixpkgs.nixlore.dev>
+References: <196624@nixpkgs.nixlore.dev> <196624.rc998573243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196624#discussion_r998574919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196624#discussion_r998575259
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-> @@ -581,7 +581,21 @@ In addition to numerous new and upgraded packages, this release has the followin
+> diff --git a/pkgs/games/prismlauncher/default.nix b/pkgs/games/prismlauncher/default.nix
+> @@ -0,0 +1,91 @@
 > [...]
-> +  developers being hostile to 3rd party package maintainers. PrismLauncher
-> +  removes all MultiMC branding and is aimed at providing proper 3rd party
-> +  packages like the one contained in Nixpkgs. This change affects the data
-> +  folder where game instances and other save and configuration files are stored.
-> +  Users with existing installations should rename `~/.local/share/multimc` to
-> +  `~/.local/share/PolyMC`. The main config file's path has also moved from
-> +  `~/.local/share/multimc/multimc.cfg` to
-> +  `~/.local/share/PolyMC/prismlauncher.cfg`.
+> +      owner = "PrismLauncher";
+> +      repo = "PrismLauncher";
+> +      rev = "243600b75babc636bdd1ac0dc8fd5fa4a2db1a0c";
+> +      sha256 = "sha256-cDwa6NeZew+MubtRmUViLA8gUaoH3AMxD9PdQcgSgSU=";
+> +    };
+> +
+> +    nativeBuildInputs = [extra-cmake-modules tomlplusplus ghc_filesystem cmake file jdk wrapQtAppsHook];
+> +    buildInputs = [qtbase zlib quazip];
 
-The launcher looks for the old directories first. This is our current way of "migrating" users. In the future `.local/share/PrismLauncher` should be preferred data directory.
+tomlplusplus is a header-only library and therefore a build-time dependency
