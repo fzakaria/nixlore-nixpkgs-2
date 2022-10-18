@@ -1,15 +1,20 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gtk-layer-shell is missing vapi file in dev
-Date: Tue, 18 Oct 2022 21:28:02 +0000
-Message-ID: <196173.c1283025620@nixpkgs.nixlore.dev>
-In-Reply-To: <196173@nixpkgs.nixlore.dev>
-References: <196173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.py-libzfs: init at 22.2.1
+Date: Tue, 18 Oct 2022 21:28:58 +0000
+Message-ID: <196295.c1283026406@nixpkgs.nixlore.dev>
+In-Reply-To: <196295@nixpkgs.nixlore.dev>
+References: <196295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196173#issuecomment-1283025620
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196295#issuecomment-1283026406
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gtk-layer-shell reports as 0.6.0 when there's 0.7.0 that has the fix.
+Result of `nixpkgs-review pr 196295` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python310Packages.py-libzfs
+- python39Packages.py-libzfs
