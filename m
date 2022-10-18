@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/printing: add services.printing.stateless option
-Date: Tue, 18 Oct 2022 21:22:04 +0000
-Message-ID: <196477.r1146536399@nixpkgs.nixlore.dev>
+Date: Tue, 18 Oct 2022 21:22:12 +0000
+Message-ID: <196477.merged.1666128132@nixpkgs.nixlore.dev>
 In-Reply-To: <196477@nixpkgs.nixlore.dev>
 References: <196477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196477#pullrequestreview-1146536399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196477
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as e188e93b8fb8028de3a9d44158d384d4d8411cfa.
