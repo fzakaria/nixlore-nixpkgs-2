@@ -1,12 +1,12 @@
 From: "jakubgs" <jakubgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nimbus: init at 23.2.0
-Date: Tue, 18 Oct 2022 07:37:41 +0000
-Message-ID: <193216.rc997830992@nixpkgs.nixlore.dev>
+Date: Tue, 18 Oct 2022 07:41:27 +0000
+Message-ID: <193216.rc997834864@nixpkgs.nixlore.dev>
 In-Reply-To: <193216.rc997377399@nixpkgs.nixlore.dev>
 References: <193216@nixpkgs.nixlore.dev> <193216.rc997377399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193216#discussion_r997830992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193216#discussion_r997834864
 X-GitHub-Login: jakubgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with maintainers; [ jakubgs ];
 > +    platforms = with platforms; x86_64 ++ arm ++ aarch64;
 
-Yes. I discussed this with the team and those are the only ones we test for and build in CI. So we have no guarantee it would work in a stable manner on any others. And considering this software can lose you money if it's not stable it's kinda important to indicate which architectures we can guarantee to work well.
+Also for that reason these are the only binaries we include in releases:
+https://github.com/status-im/nimbus-eth2/releases/tag/v22.10.1
