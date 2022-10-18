@@ -1,77 +1,148 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rebar3WithPlugins: update patches
-Date: Tue, 18 Oct 2022 16:18:31 +0000
-Message-ID: <196619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rebar3WithPlugins: update patches
+Date: Tue, 18 Oct 2022 16:18:32 +0000
+Message-ID: <196619.patch.3f48b4537f85@nixpkgs.nixlore.dev>
+In-Reply-To: <196619@nixpkgs.nixlore.dev>
+References: <196619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196619/commits/3f48b4537f859afb4d5452c6cf0bcf1239f7a8d4
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fix build error for `rebar3WithPlugins`:
-```
-$ nix-build . -A pkgs.rebar3WithPlugins
-these 2 derivations will be built:
-  /nix/store/j1a0b5g384fjdb4zaq9m0pxaxidjw7zr-rebar3-3.20.0.drv
-  /nix/store/m3pxv76h2y13dp22v5prnjzyxmjm9vyg-rebar3-with-plugins-3.20.0.drv
-building '/nix/store/j1a0b5g384fjdb4zaq9m0pxaxidjw7zr-rebar3-3.20.0.drv'...
-unpacking sources
-unpacking source archive /nix/store/7c646w7nmjjws0z2vw8qwiddlv40am1y-source
-source root is source
-patching sources
-applying patch /nix/store/p38nkw4csb55d5bv10603iwmzzr9mlxp-skip-plugins.patch
-can't find file to patch at input line 5
-Perhaps you used the wrong -p or --strip option?
-The text leading up to this was:
---------------------------
-|diff --git a/src/rebar_plugins.erl b/src/rebar_plugins.erl
-|index f2d22233..c61fa553 100644
-|--- a/src/rebar_plugins.erl
-|+++ b/src/rebar_plugins.erl
---------------------------
-File to patch:
-Skip this patch? [y]
-Skipping patch.
-2 out of 2 hunks ignored
-error: builder for '/nix/store/j1a0b5g384fjdb4zaq9m0pxaxidjw7zr-rebar3-3.20.0.drv' failed with exit code 1;
-       last 10 log lines:
-       > --------------------------
-       > |diff --git a/src/rebar_plugins.erl b/src/rebar_plugins.erl
-       > |index f2d22233..c61fa553 100644
-       > |--- a/src/rebar_plugins.erl
-       > |+++ b/src/rebar_plugins.erl
-       > --------------------------
-       > File to patch:
-       > Skip this patch? [y]
-       > Skipping patch.
-       > 2 out of 2 hunks ignored
-       For full logs, run 'nix log /nix/store/j1a0b5g384fjdb4zaq9m0pxaxidjw7zr-rebar3-3.20.0.drv'.
-```
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196619
-base-commit: 33a0a67cbf4cf00c6ee940b83a832daa0a92e0a4
+ .../rebar3/global-plugins.patch               | 10 ++--
+ .../build-managers/rebar3/skip-plugins.patch  | 52 ++++++++++++++-----
+ .../rebar3/tmp-tests-skip.patch               | 17 ------
+ 3 files changed, 44 insertions(+), 35 deletions(-)
+ delete mode 100644 pkgs/development/tools/build-managers/rebar3/tmp-tests-skip.patch
+
+diff --git a/pkgs/development/tools/build-managers/rebar3/global-plugins.patch b/pkgs/development/tools/build-managers/rebar3/global-plugins.patch
+index 9a8bb48f988a..80207c197d82 100644
+--- a/pkgs/development/tools/build-managers/rebar3/global-plugins.patch
++++ b/pkgs/development/tools/build-managers/rebar3/global-plugins.patch
+@@ -1,8 +1,8 @@
+-diff --git a/src/rebar_plugins.erl b/src/rebar_plugins.erl
+-index f2d22233..bee2cf18 100644
+---- a/src/rebar_plugins.erl
+-+++ b/src/rebar_plugins.erl
+-@@ -30,7 +30,8 @@ project_plugins_install(State) ->
++diff --git a/apps/rebar/src/rebar_plugins.erl b/apps/rebar/src/rebar_plugins.erl
++index 469be42e..3a901cbe 100644
++--- a/apps/rebar/src/rebar_plugins.erl
+++++ b/apps/rebar/src/rebar_plugins.erl
++@@ -31,7 +31,8 @@ project_plugins_install(State) ->
+  top_level_install(State) ->
+      Profiles = rebar_state:current_profiles(State),
+      lists:foldl(fun(Profile, StateAcc) ->
+diff --git a/pkgs/development/tools/build-managers/rebar3/skip-plugins.patch b/pkgs/development/tools/build-managers/rebar3/skip-plugins.patch
+index 3ee1656c9ede..80394f495e83 100644
+--- a/pkgs/development/tools/build-managers/rebar3/skip-plugins.patch
++++ b/pkgs/development/tools/build-managers/rebar3/skip-plugins.patch
+@@ -1,30 +1,40 @@
+-diff --git a/src/rebar_plugins.erl b/src/rebar_plugins.erl
+-index f2d22233..c61fa553 100644
+---- a/src/rebar_plugins.erl
+-+++ b/src/rebar_plugins.erl
+-@@ -106,31 +106,9 @@ handle_plugins(Profile, Plugins, State, Upgrade) ->
++diff --git a/apps/rebar/src/rebar_plugins.erl b/apps/rebar/src/rebar_plugins.erl
++index cd5f377c..469be42e 100644
++--- a/apps/rebar/src/rebar_plugins.erl
+++++ b/apps/rebar/src/rebar_plugins.erl
++@@ -108,41 +108,9 @@ handle_plugins(Profile, Plugins, State, Upgrade) ->
+      State3 = rebar_state:set(State2, deps_dir, DepsDir),
+      rebar_state:lock(State3, Locks).
+  
+--handle_plugin(Profile, Plugin, State, Upgrade) ->
+-+handle_plugin(_Profile, Plugin, State, _Upgrade) ->
++-handle_plugin(Profile, Plugin, State, SrcPlugins, Upgrade) ->
+++handle_plugin(_Profile, Plugin, State, _SrcPlugins, _Upgrade) ->
+      try
+--        {Apps, State2} = rebar_prv_install_deps:handle_deps_as_profile(Profile, State, [Plugin], Upgrade),
+--        {no_cycle, Sorted} = rebar_prv_install_deps:find_cycles(Apps),
++-        %% Inject top-level src plugins as project apps, so that they get skipped
++-        %% by the installation as already seen
++-        ProjectApps = rebar_state:project_apps(State),
++-        State0 = rebar_state:project_apps(State, SrcPlugins),
++-        %% We however have to pick the deps of top-level apps and promote them
++-        %% directly to make sure they are installed if they were not also at the top level
++-        TopDeps = top_level_deps(State, SrcPlugins),
++-        %% Install the plugins
++-        {Apps, State1} = rebar_prv_install_deps:handle_deps_as_profile(Profile, State0, [Plugin|TopDeps], Upgrade),
++-        {no_cycle, Sorted} = rebar_prv_install_deps:find_cycles(SrcPlugins++Apps),
+ -        ToBuild = rebar_prv_install_deps:cull_compile(Sorted, []),
++-        %% Return things to normal
++-        State2 = rebar_state:project_apps(State1, ProjectApps),
+ -
+ -        %% Add already built plugin deps to the code path
+ -        ToBuildPaths = [rebar_app_info:ebin_dir(A) || A <- ToBuild],
+--        PreBuiltPaths = [Ebin || A <- Apps,
++-        PreBuiltPaths = [Ebin || A <- Sorted,
+ -                                 Ebin <- [rebar_app_info:ebin_dir(A)],
+ -                                 not lists:member(Ebin, ToBuildPaths)],
+ -        code:add_pathsa(PreBuiltPaths),
+ -
+ -        %% Build plugin and its deps
+--        build_plugins(ToBuild, Apps, State2),
++-        build_plugins(ToBuild, Sorted, State2),
+ -
+ -        %% Add newly built deps and plugin to code path
+--        State3 = rebar_state:update_all_plugin_deps(State2, Apps),
++-        State3 = rebar_state:update_all_plugin_deps(State2, Sorted),
+ -        NewCodePaths = [rebar_app_info:ebin_dir(A) || A <- ToBuild],
+ -
+ -        %% Store plugin code paths so we can remove them when compiling project apps
+@@ -36,7 +46,7 @@ index f2d22233..c61fa553 100644
+      catch
+          ?WITH_STACKTRACE(C,T,S)
+              ?DEBUG("~p ~p ~p", [C, T, S]),
+-@@ -138,15 +116,6 @@ handle_plugin(Profile, Plugin, State, Upgrade) ->
++@@ -150,15 +118,6 @@ handle_plugin(Profile, Plugin, State, SrcPlugins, Upgrade) ->
+              {[], State}
+      end.
+  
+@@ -52,3 +62,19 @@ index f2d22233..c61fa553 100644
+  plugin_providers({Plugin, _, _, _}) when is_atom(Plugin) ->
+      validate_plugin(Plugin);
+  plugin_providers({Plugin, _, _}) when is_atom(Plugin) ->
++@@ -251,15 +210,6 @@ prepare_plugin(AppInfo) ->
++         false -> rebar_app_info:valid(Relocated, undefined) % force revalidation
++     end.
++ 
++-top_level_deps(State, Apps) ->
++-    CurrentProfiles = rebar_state:current_profiles(State),
++-    Keys = lists:append([[{plugins, P}, {deps, P}] || P <- CurrentProfiles]),
++-    RawDeps = lists:foldl(fun(App, Acc) ->
++-        %% Only support the profiles we would with regular plugins?
++-        lists:append([rebar_app_info:get(App, Key, []) || Key <- Keys]) ++ Acc
++-    end, [], Apps),
++-    rebar_utils:tup_dedup(RawDeps).
++-
++ needs_rebuild(AppInfo) ->
++     %% if source files are newer than built files then the code was edited
++     %% and can't be considered valid -- force a rebuild.
+diff --git a/pkgs/development/tools/build-managers/rebar3/tmp-tests-skip.patch b/pkgs/development/tools/build-managers/rebar3/tmp-tests-skip.patch
+deleted file mode 100644
+index b90e0f9d2bb6..000000000000
+--- a/pkgs/development/tools/build-managers/rebar3/tmp-tests-skip.patch
++++ /dev/null
+@@ -1,17 +0,0 @@
+-diff --git a/test/rebar_file_utils_SUITE.erl b/test/rebar_file_utils_SUITE.erl
+-index d771a82..05cfbf7 100644
+---- a/test/rebar_file_utils_SUITE.erl
+-+++ b/test/rebar_file_utils_SUITE.erl
+-@@ -34,13 +34,11 @@
+-
+- all() ->
+-     [{group, tmpdir},
+--     {group, reset_dir},
+-      {group, mv},
+-      path_from_ancestor,
+-      canonical_path,
+-      absolute_path,
+-      normalized_path,
+--     resolve_link,
+-      split_dirname,
+-      mv_warning_is_ignored].
