@@ -1,111 +1,40 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] retroarch: 1.11.0 -> 1.12.0
-Date: Tue, 18 Oct 2022 21:55:12 +0000
-Message-ID: <196623.c1283050460@nixpkgs.nixlore.dev>
-In-Reply-To: <196623@nixpkgs.nixlore.dev>
-References: <196623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.pyunifiprotect: 4.3.3 -> 4.3.4
+Date: Tue, 18 Oct 2022 21:57:30 +0000
+Message-ID: <196657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196623#issuecomment-1283050460
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196657
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 196623` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
+https://github.com/AngellusMortis/pyunifiprotect/releases/tag/v4.3.4
 
-  93 packages built:
+###### Things done
 
-- kodiPackages.libretro-genplus
-- kodiPackages.libretro-mgba
-- kodiPackages.libretro-snes9x
-- libretro.atari800
-- libretro.beetle-gba
-- libretro.beetle-lynx
-- libretro.beetle-ngp
-- libretro.beetle-pce-fast
-- libretro.beetle-pcfx
-- libretro.beetle-psx
-- libretro.beetle-psx-hw
-- libretro.beetle-saturn
-- libretro.beetle-snes
-- libretro.beetle-supafaust
-- libretro.beetle-supergrafx
-- libretro.beetle-vb
-- libretro.beetle-wswan
-- libretro.blastem
-- libretro.bluemsx
-- libretro.bsnes
-- libretro.bsnes-hd
-- libretro.bsnes-mercury
-- libretro.bsnes-mercury-balanced
-- libretro.bsnes-mercury-performance
-- libretro.citra
-- libretro.desmume
-- libretro.desmume2015
-- libretro.dolphin
-- libretro.dosbox
-- libretro.eightyone
-- libretro.fbalpha2012
-- libretro.fbneo
-- libretro.fceumm
-- libretro.flycast
-- libretro.fmsx
-- libretro.freeintv
-- libretro.gambatte
-- libretro.genesis-plus-gx
-- libretro.gpsp
-- libretro.gw
-- libretro.handy
-- libretro.hatari
-- libretro.mame
-- libretro.mame2000
-- libretro.mame2003
-- libretro.mame2003-plus
-- libretro.mame2010
-- libretro.mame2015
-- libretro.mame2016
-- libretro.melonds
-- libretro.mesen
-- libretro.mesen-s
-- libretro.meteor
-- libretro.mgba
-- libretro.mupen64plus
-- libretro.neocd
-- libretro.nestopia
-- libretro.np2kai
-- libretro.nxengine
-- libretro.o2em
-- libretro.opera
-- libretro.parallel-n64
-- libretro.pcsx-rearmed
-- libretro.pcsx2
-- libretro.picodrive
-- libretro.play
-- libretro.ppsspp
-- libretro.prboom
-- libretro.prosystem
-- libretro.puae
-- libretro.quicknes
-- libretro.sameboy
-- libretro.scummvm
-- libretro.smsplus-gx
-- libretro.snes9x
-- libretro.snes9x2002
-- libretro.snes9x2005
-- libretro.snes9x2005-plus
-- libretro.snes9x2010
-- libretro.stella
-- libretro.stella2014
-- libretro.swanstation
-- libretro.tgbdual
-- libretro.thepowdertoy
-- libretro.tic80
-- libretro.vba-m
-- libretro.vba-next
-- libretro.vecx
-- libretro.virtualjaguar
-- libretro.yabause
-- retroarch
-- retroarchBare
-- retroarchFull
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196657
+base-commit: bc064ae3ff34539a580c6423dcc64d63a5368196
