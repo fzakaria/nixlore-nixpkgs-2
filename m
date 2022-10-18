@@ -1,19 +1,21 @@
-From: "yrd" <yrd@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] changedetection-io: init at 0.39.20.4
-Date: Tue, 18 Oct 2022 05:47:34 +0000
-Message-ID: <196488.r1145119549@nixpkgs.nixlore.dev>
-In-Reply-To: <196488@nixpkgs.nixlore.dev>
-References: <196488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.class_group_vdf: init at 0.0.4
+Date: Tue, 18 Oct 2022 05:50:08 +0000
+Message-ID: <196366.rc997743865@nixpkgs.nixlore.dev>
+In-Reply-To: <196366.patch.1b00242e68fd@nixpkgs.nixlore.dev>
+References: <196366@nixpkgs.nixlore.dev> <196366.patch.1b00242e68fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196488#pullrequestreview-1145119549
-X-GitHub-Login: yrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196366#discussion_r997743865
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/ocaml-modules/class_group_vdf/default.nix b/pkgs/development/ocaml-modules/class_group_vdf/default.nix
+> @@ -0,0 +1,44 @@
+> +{ lib, fetchFromGitLab, buildDunePackage, ocaml
 
-Nice, thanks so much for finishing this up @SuperSandro2000 !
-
-Reviewed-by: yrd <yrd@users.noreply.github.com>
+```suggestion
+{ lib, fetchFromGitLab, buildDunePackage
+```
