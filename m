@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "MGenerowicz" <MGenerowicz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib/options/showOption: fix quoting of attr-names that are not identifiers
-Date: Tue, 18 Oct 2022 09:31:55 +0000
-Message-ID: <194035.merged.1666085515@nixpkgs.nixlore.dev>
-In-Reply-To: <194035@nixpkgs.nixlore.dev>
-References: <194035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.47.0 -> 2.48.0
+Date: Tue, 18 Oct 2022 10:04:14 +0000
+Message-ID: <193569.c1282143220@nixpkgs.nixlore.dev>
+In-Reply-To: <193569@nixpkgs.nixlore.dev>
+References: <193569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194035
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193569#issuecomment-1282143220
+X-GitHub-Login: MGenerowicz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6259b29f290e27b8853982bfded52d3f0653bdc2.
+Can someone please review this update
