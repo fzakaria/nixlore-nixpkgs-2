@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vaultwarden-mysql: 1.25.2 -> 1.26.0
-Date: Tue, 18 Oct 2022 06:04:35 +0000
-Message-ID: <196539.patch.4146842c2986@nixpkgs.nixlore.dev>
-In-Reply-To: <196539@nixpkgs.nixlore.dev>
-References: <196539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.bls12-381: 3.0.0 -> 4.0.0
+Date: Tue, 18 Oct 2022 06:08:12 +0000
+Message-ID: <196399.rc997754058@nixpkgs.nixlore.dev>
+In-Reply-To: <196399.rc997727565@nixpkgs.nixlore.dev>
+References: <196399@nixpkgs.nixlore.dev> <196399.rc997727565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196539/commits/4146842c29867d0aaca317dec564e718bb0cc256
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196399#discussion_r997754058
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/vaultwarden/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/ocaml-modules/bls12-381/default.nix b/pkgs/development/ocaml-modules/bls12-381/default.nix
+> @@ -1,21 +1,17 @@
+> -{ lib, buildDunePackage, fetchFromGitLab, ff-sig, zarith
+> -, zarith_stubs_js, integers_stubs_js, integers, hex
+> -, ff-pbt, bisect_ppx, alcotest
+> -}:
+> +{ lib, buildDunePackage, fetchFromGitLab, ocaml
 
-diff --git a/pkgs/tools/security/vaultwarden/default.nix b/pkgs/tools/security/vaultwarden/default.nix
-index f06ae50ca41e..d4d5626d32e0 100644
---- a/pkgs/tools/security/vaultwarden/default.nix
-+++ b/pkgs/tools/security/vaultwarden/default.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "vaultwarden";
--  version = "1.25.2";
-+  version = "1.26.0";
- 
-   src = fetchFromGitHub {
-     owner = "dani-garcia";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-6CpdvLCw7SUmWm9NHAxFAo454Rrp1FloDp67YAr0pjQ=";
-+    sha256 = "sha256-LPIc1odUBvjVJty3GYYFNhile4XBWMisLUeVtWH6xgE=";
-   };
- 
--  cargoSha256 = "sha256-+rXQGZNUz6UDLFVNbyHF6dTe3nEm5/2ITmVI+MfY6nM=";
-+  cargoSha256 = "sha256-IfseODaoqlPNBlVjS+9+rKXAOq29TgULMA/ogmqg0NA=";
- 
-   postPatch = ''
-     # Upstream specifies 1.57; nixpkgs has 1.56 which also produces a working
+It's the platform thing again :see_no_evil: fixed
