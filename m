@@ -1,19 +1,17 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goaccess: 1.6.3 -> 1.6.4
-Date: Tue, 18 Oct 2022 16:47:42 +0000
-Message-ID: <194418.r1146185374@nixpkgs.nixlore.dev>
-In-Reply-To: <194418@nixpkgs.nixlore.dev>
-References: <194418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] curl-impersonate: init at 0.5.4 and replace curl-impersonate-bin
+Date: Tue, 18 Oct 2022 18:14:07 +0000
+Message-ID: <194310.c1282816848@nixpkgs.nixlore.dev>
+In-Reply-To: <194310@nixpkgs.nixlore.dev>
+References: <194310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194418#pullrequestreview-1146185374
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194310#issuecomment-1282816848
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I rebased to fix merge conflict. There were no other changes in that last push
 
-LGTM
-
-Reviewed-by: rapenne-s <rapenne-s@users.noreply.github.com>
+I still haven't had time to look at the complexity of dealing with rearchitecting the build system to avoid building a few (patched) deps internally instead of using system libs, but hopefully will get to that at some point
