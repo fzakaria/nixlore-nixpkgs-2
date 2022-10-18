@@ -1,68 +1,94 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gnome-online-accounts: add darwin support
-Date: Tue, 18 Oct 2022 11:16:32 +0000
-Message-ID: <196577.patch.079a950f524d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] evolution-data-server: add darwin support
+Date: Tue, 18 Oct 2022 11:16:33 +0000
+Message-ID: <196577.patch.b082de986e23@nixpkgs.nixlore.dev>
 In-Reply-To: <196577@nixpkgs.nixlore.dev>
 References: <196577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196577/commits/079a950f524db708d59491b1f84a528925766790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196577/commits/b082de986e23822fb63984e908e87abdd40ed239
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/gnome-online-accounts/default.nix       | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ .../core/evolution-data-server/default.nix    | 24 +++++++++++++++++--
+ 1 file changed, 22 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/gnome-online-accounts/default.nix b/pkgs/development/libraries/gnome-online-accounts/default.nix
-index 9ffa5d2a0d72..5344534aec5d 100644
---- a/pkgs/development/libraries/gnome-online-accounts/default.nix
-+++ b/pkgs/development/libraries/gnome-online-accounts/default.nix
-@@ -8,6 +8,7 @@
+diff --git a/pkgs/desktops/gnome/core/evolution-data-server/default.nix b/pkgs/desktops/gnome/core/evolution-data-server/default.nix
+index 73890d27a002..9f5721fcd54d 100644
+--- a/pkgs/desktops/gnome/core/evolution-data-server/default.nix
++++ b/pkgs/desktops/gnome/core/evolution-data-server/default.nix
+@@ -32,6 +32,7 @@
  , ninja
- , libxslt
- , gtk3
-+, enableBackend ? stdenv.isLinux
+ , libkrb5
+ , openldap
++, enableOAuth2 ? stdenv.isLinux
  , webkitgtk_4_1
- , json-glib
- , librest_1_0
-@@ -33,7 +34,7 @@ stdenv.mkDerivation rec {
-   pname = "gnome-online-accounts";
-   version = "3.46.0";
+ , webkitgtk_5_0
+ , libaccounts-glib
+@@ -46,6 +47,7 @@
+ , libgweather
+ , boost
+ , protobuf
++, libiconv
+ }:
  
--  outputs = [ "out" "man" "dev" "devdoc" ];
-+  outputs = [ "out" "dev" ] ++ lib.optionals enableBackend [ "man" "devdoc" ];
- 
-   # https://gitlab.gnome.org/GNOME/gnome-online-accounts/issues/87
-   src = fetchFromGitLab {
-@@ -46,8 +47,9 @@ stdenv.mkDerivation rec {
- 
-   mesonFlags = [
-     "-Dfedora=false" # not useful in NixOS or for NixOS users.
--    "-Dgtk_doc=true"
--    "-Dman=true"
-+    "-Dgoabackend=${lib.boolToString enableBackend}"
-+    "-Dgtk_doc=${lib.boolToString enableBackend}"
-+    "-Dman=${lib.boolToString enableBackend}"
-     "-Dmedia_server=true"
-   ];
- 
-@@ -79,6 +81,7 @@ stdenv.mkDerivation rec {
-     libxml2
-     libsecret
-     libsoup_3
-+  ] ++ lib.optionals enableBackend [
+ stdenv.mkDerivation rec {
+@@ -90,7 +92,6 @@ stdenv.mkDerivation rec {
+     gnome-online-accounts
+     p11-kit
+     libgweather
+-    libaccounts-glib
+     icu
+     sqlite
+     libkrb5
+@@ -101,11 +102,17 @@ stdenv.mkDerivation rec {
+     libphonenumber
+     boost
+     protobuf
++  ] ++ lib.optionals stdenv.isLinux [
++    libaccounts-glib
++  ] ++ lib.optionals stdenv.isDarwin [
++    libiconv
+   ] ++ lib.optionals withGtk3 [
+     gtk3
++  ] ++ lib.optionals (withGtk3 && enableOAuth2) [
      webkitgtk_4_1
+   ] ++ lib.optionals withGtk4 [
+     gtk4
++  ] ++ lib.optionals (withGtk4 && enableOAuth2) [
+     webkitgtk_5_0
    ];
  
-@@ -94,7 +97,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     homepage = "https://wiki.gnome.org/Projects/GnomeOnlineAccounts";
-     description = "Single sign-on framework for GNOME";
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
+@@ -130,8 +137,21 @@ stdenv.mkDerivation rec {
+     "-DENABLE_EXAMPLES=${lib.boolToString withGtk3}"
+     "-DENABLE_CANBERRA=${lib.boolToString withGtk3}"
+     "-DENABLE_GTK4=${lib.boolToString withGtk4}"
++    "-DENABLE_OAUTH2_WEBKITGTK=${lib.boolToString (withGtk3 && enableOAuth2)}"
++    "-DENABLE_OAUTH2_WEBKITGTK4=${lib.boolToString (withGtk4 && enableOAuth2)}"
+   ];
+ 
++  postPatch = lib.optionalString stdenv.isDarwin ''
++    substituteInPlace cmake/modules/SetupBuildFlags.cmake \
++      --replace "-Wl,--no-undefined" ""
++    substituteInPlace src/services/evolution-alarm-notify/e-alarm-notify.c \
++      --replace "G_OS_WIN32" "__APPLE__"
++  '';
++
++  postInstall = lib.optionalString stdenv.isDarwin ''
++    ln -s $out/lib/${pname}/*.dylib $out/lib/
++  '';
++
+   passthru = {
+     # In order for GNOME not to depend on OCaml through Coccinelle,
+     # we materialize the SmPL patch into a unified diff-style patch.
+@@ -175,6 +195,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://wiki.gnome.org/Apps/Evolution";
      license = licenses.lgpl2Plus;
      maintainers = teams.gnome.members;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
    };
+ }
