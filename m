@@ -1,31 +1,17 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pleroma: fix captcha
-Date: Tue, 18 Oct 2022 17:26:57 +0000
-Message-ID: <196626.patch.bc47164f29ef@nixpkgs.nixlore.dev>
-In-Reply-To: <196626@nixpkgs.nixlore.dev>
-References: <196626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] polymc,prismlauncher: replace PolyMC with PrismLauncher
+Date: Tue, 18 Oct 2022 17:30:13 +0000
+Message-ID: <196624.c1282762051@nixpkgs.nixlore.dev>
+In-Reply-To: <196624@nixpkgs.nixlore.dev>
+References: <196624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196626/commits/bc47164f29ef724a3ff71d504b39870ccc087abc
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196624#issuecomment-1282762051
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/pleroma/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> The PolyMC maintainers need to be asked if they want to be prismlauncher maintainers (and should probably decide if they want PolyMC to be removed as done here or if they would prefer it to have a security vulnerability added instead)
 
-diff --git a/pkgs/servers/pleroma/default.nix b/pkgs/servers/pleroma/default.nix
-index e4204f28f1d5..870cc156cb40 100644
---- a/pkgs/servers/pleroma/default.nix
-+++ b/pkgs/servers/pleroma/default.nix
-@@ -50,6 +50,8 @@ beamPackages.mixRelease rec {
-           sha256 = "0qbf86l59kmpf1nd82v4141ba9ba75xwmnqzpgbm23fa1hh8pi9c";
-         };
-         beamDeps = with final; [ ];
-+
-+        postInstall = "mv priv/* $out/lib/erlang/lib/${name}-${version}/priv/";
-       };
-       remote_ip = beamPackages.buildMix rec {
-         name = "remote_ip";
+I would love to be a co-maintainer. I don't use NixOS on my desktop yet, but I am still interested in packaging the app for Nix.
