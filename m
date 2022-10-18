@@ -1,15 +1,29 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arkade: 0.8.45 -> 0.8.46
-Date: Tue, 18 Oct 2022 12:41:51 +0000
-Message-ID: <196363.merged.1666096911@nixpkgs.nixlore.dev>
-In-Reply-To: <196363@nixpkgs.nixlore.dev>
-References: <196363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waynergy: init at 0.0.13
+Date: Tue, 18 Oct 2022 12:42:46 +0000
+Message-ID: <196478.rc998157362@nixpkgs.nixlore.dev>
+In-Reply-To: <196478.patch.b4cce939b66b@nixpkgs.nixlore.dev>
+References: <196478@nixpkgs.nixlore.dev> <196478.patch.b4cce939b66b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196363
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196478#discussion_r998157362
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c77b29073f0d679aee8056da3ced1cfb3d3aecb.
+> diff --git a/pkgs/tools/wayland/waynergy/default.nix b/pkgs/tools/wayland/waynergy/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "waynergy";
+> +  version = "0.0.13";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "r-c-f";
+> +    repo = "waynergy";
+> +    rev = "refs/tags/v${version}";
+
+```suggestion
+    rev = "v${version}";
+```
