@@ -1,15 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "chgrv" <chgrv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 109: uclibc-ng-1.0.38: 1 advisory [9.6]
-Date: Fri, 07 Oct 2022 15:43:21 +0000
-Message-ID: <150705.closed.1665157401@nixpkgs.nixlore.dev>
-In-Reply-To: <150705@nixpkgs.nixlore.dev>
-References: <150705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nkdfu: init at 0.1
+Date: Tue, 18 Oct 2022 08:21:22 +0000
+Message-ID: <150860.closed.1666081282@nixpkgs.nixlore.dev>
+In-Reply-To: <150860@nixpkgs.nixlore.dev>
+References: <150860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150705
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150860
+X-GitHub-Login: chgrv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Closed without merging.
