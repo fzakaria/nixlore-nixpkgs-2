@@ -1,26 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nimraylib-now: init at 0.15.0
-Date: Tue, 18 Oct 2022 19:30:52 +0000
-Message-ID: <194822.rc998629507@nixpkgs.nixlore.dev>
-In-Reply-To: <194822.patch.914ce95bca08@nixpkgs.nixlore.dev>
-References: <194822@nixpkgs.nixlore.dev> <194822.patch.914ce95bca08@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 15.4.1 -> 15.4.2
+Date: Tue, 18 Oct 2022 21:34:16 +0000
+Message-ID: <194767.merged.1666128856@nixpkgs.nixlore.dev>
+In-Reply-To: <194767@nixpkgs.nixlore.dev>
+References: <194767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194822#discussion_r998629507
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194767
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/nim-packages/nimraylib-now/default.nix b/pkgs/development/nim-packages/nimraylib-now/default.nix
-> @@ -0,0 +1,8 @@
-> +{ fetchFromGitHub }:
-> +
-> +fetchFromGitHub {
-> +  owner = "greenfork";
-> +  repo = "nimraylib_now";
-> +  rev = "v0.15.0";
-> +  sha256 = "sha256-18YiAzJ46dpD5JN+gH0MWKchZ5YLPBNcm9eVFnyy2Sw";
-> +}
-
-This is just the source code, nothing else.
+Merged into master as 219aa8ff22f467869628b2bd9d725e7d5509aa7a.
