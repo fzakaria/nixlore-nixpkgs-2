@@ -1,65 +1,39 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.solo-python: 0.0.31 -> 0.1.1
-Date: Tue, 18 Oct 2022 12:46:47 +0000
-Message-ID: <196586.patch.26a338bbfd06@nixpkgs.nixlore.dev>
-In-Reply-To: <196586@nixpkgs.nixlore.dev>
-References: <196586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ttmkfdir: fix cross
+Date: Tue, 18 Oct 2022 12:54:57 +0000
+Message-ID: <196587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196586/commits/26a338bbfd069b3f274ef3956e033bbfabbf3ad1
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196587
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+ mark broken
----
- .../python-modules/solo-python/default.nix      | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/solo-python/default.nix b/pkgs/development/python-modules/solo-python/default.nix
-index 4e4a807729cf..78fcc22c9f10 100644
---- a/pkgs/development/python-modules/solo-python/default.nix
-+++ b/pkgs/development/python-modules/solo-python/default.nix
-@@ -12,9 +12,9 @@
- , requests
- }:
- 
-- buildPythonPackage rec {
-+buildPythonPackage rec {
-   pname = "solo-python";
--  version = "0.0.31";
-+  version = "0.1.1";
-   format = "flit";
- 
-   disabled = pythonOlder "3.6";
-@@ -23,13 +23,9 @@
-     owner = "solokeys";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-OguAHeNpom+zthREzdhejy5HJUIumrtwB0WJAwUNiSA=";
-+    sha256 = "sha256-XVPYr7JwxeZfZ68+vQ7a7MNiAfJ2bvMbM3R1ryVJ+OU=";
-   };
- 
--  patchPhase = ''
--    sed -i '/fido2/c\"fido2",' pyproject.toml
--  '';
--
-   propagatedBuildInputs = [
-     click
-     cryptography
-@@ -54,9 +50,12 @@
-   ];
- 
-   meta = with lib; {
--    description = "Python tool and library for SoloKeys";
--    homepage = "https://github.com/solokeys/solo-python";
-+    description = "Python tool and library for SoloKeys Solo 1";
-+    homepage = "https://github.com/solokeys/solo1-cli";
-     maintainers = with maintainers; [ wucke13 ];
-     license = with licenses; [ asl20 mit ];
-+    # not compatible with fido2 >= 1.0.0
-+    # https://github.com/solokeys/solo1-cli/issues/157
-+    broken = versionAtLeast fido2.version "1.0.0";
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196587
+base-commit: 6eb0ee3032c5da445ec20c5101afbe9571c9e0af
