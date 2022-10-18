@@ -1,27 +1,19 @@
-From: "Minion3665" <Minion3665@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] polymc,prismlauncher: replace PolyMC with PrismLauncher
-Date: Tue, 18 Oct 2022 18:41:37 +0000
-Message-ID: <196624.rc998589146@nixpkgs.nixlore.dev>
-In-Reply-To: <196624.rc998573243@nixpkgs.nixlore.dev>
-References: <196624@nixpkgs.nixlore.dev> <196624.rc998573243@nixpkgs.nixlore.dev>
+Date: Tue, 18 Oct 2022 18:42:57 +0000
+Message-ID: <196624.rc998590315@nixpkgs.nixlore.dev>
+In-Reply-To: <196624.rc998543473@nixpkgs.nixlore.dev>
+References: <196624@nixpkgs.nixlore.dev> <196624.rc998543473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196624#discussion_r998589146
-X-GitHub-Login: Minion3665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196624#discussion_r998590315
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/games/prismlauncher/default.nix b/pkgs/games/prismlauncher/default.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +      owner = "PrismLauncher";
-> +      repo = "PrismLauncher";
-> +      rev = "243600b75babc636bdd1ac0dc8fd5fa4a2db1a0c";
-> +      sha256 = "sha256-cDwa6NeZew+MubtRmUViLA8gUaoH3AMxD9PdQcgSgSU=";
-> +    };
-> +
-> +    nativeBuildInputs = [extra-cmake-modules tomlplusplus ghc_filesystem cmake file jdk wrapQtAppsHook];
-> +    buildInputs = [qtbase zlib quazip];
+> @@ -0,0 +1,94 @@
+> +{
 
-Ahhh, gotcha, I didn't realize that it had moved into buildInputs, my bad
+alejandra is doing a style uncomaptible with nixpkgs-fmt so it can't be used.
