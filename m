@@ -1,27 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dupe-krill: init at 1.4.8
-Date: Tue, 18 Oct 2022 19:36:34 +0000
-Message-ID: <196298.rc998634056@nixpkgs.nixlore.dev>
-In-Reply-To: <196298.patch.2b44223dff38@nixpkgs.nixlore.dev>
-References: <196298@nixpkgs.nixlore.dev> <196298.patch.2b44223dff38@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.gdown: 4.5.1 -> 4.5.2
+Date: Tue, 18 Oct 2022 19:43:50 +0000
+Message-ID: <196522.c1282917636@nixpkgs.nixlore.dev>
+In-Reply-To: <196522@nixpkgs.nixlore.dev>
+References: <196522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196298#discussion_r998634056
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196522#issuecomment-1282917636
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/dupe-krill/default.nix b/pkgs/tools/filesystems/dupe-krill/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +      };
-> +
-> +    in
-> +    runCommand "dupe-krill-with-cargo.lock" { } ''
-> +      cp -R ${source} $out
-> +      chmod +w $out
-> +      cp ${./Cargo.lock} $out/Cargo.lock
-> +    '';
+Result of `nixpkgs-review pr 196522` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This can easily be done via postFetch
+  3 packages built:
+
+- gdown (python310Packages.gdown)
+- python39Packages.gdown
+- tts
