@@ -1,15 +1,20 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh: 2.17.0 -> 2.18.0
-Date: Tue, 18 Oct 2022 12:03:59 +0000
-Message-ID: <196575.merged.1666094639@nixpkgs.nixlore.dev>
-In-Reply-To: <196575@nixpkgs.nixlore.dev>
-References: <196575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] clamav: 0.105.0 -> 0.105.1
+Date: Tue, 18 Oct 2022 12:05:58 +0000
+Message-ID: <196580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196575
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196580
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c321a3bf252a8f919306d66a12326577f4802314.
+Bot-based backport to `release-22.05`, triggered by a label in #183206.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196580
+base-commit: 47edaa313fc3767ce3026037a5b62352f22f3602
