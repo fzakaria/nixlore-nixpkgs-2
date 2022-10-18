@@ -1,65 +1,75 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ocamlPackages.herelib: remove at 112.35.00
-Date: Tue, 18 Oct 2022 11:34:24 +0000
-Message-ID: <196578.patch.5266491db3bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ocamlPackages.buildOcaml: remove
+Date: Tue, 18 Oct 2022 11:34:25 +0000
+Message-ID: <196578.patch.63aacce5fe68@nixpkgs.nixlore.dev>
 In-Reply-To: <196578@nixpkgs.nixlore.dev>
 References: <196578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196578/commits/5266491db3bc5d2dd987be79bb191a8f5b4254b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196578/commits/63aacce5fe686b31b2f41b70c9ec81cd54c5f203
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/herelib/default.nix         | 26 -------------------
- pkgs/top-level/ocaml-packages.nix             |  2 --
- 2 files changed, 28 deletions(-)
- delete mode 100644 pkgs/development/ocaml-modules/herelib/default.nix
+ pkgs/build-support/ocaml/default.nix | 36 ----------------------------
+ pkgs/top-level/ocaml-packages.nix    |  2 --
+ 2 files changed, 38 deletions(-)
+ delete mode 100644 pkgs/build-support/ocaml/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/herelib/default.nix b/pkgs/development/ocaml-modules/herelib/default.nix
+diff --git a/pkgs/build-support/ocaml/default.nix b/pkgs/build-support/ocaml/default.nix
 deleted file mode 100644
-index f9267ede60ae..000000000000
---- a/pkgs/development/ocaml-modules/herelib/default.nix
+index 38029e8a4800..000000000000
+--- a/pkgs/build-support/ocaml/default.nix
 +++ /dev/null
-@@ -1,26 +0,0 @@
--{ lib, buildOcaml, fetchFromGitHub, camlp4 }:
+@@ -1,36 +0,0 @@
+-{ lib, stdenv, writeText, ocaml, findlib, ocamlbuild, camlp4 }:
 -
--buildOcaml rec {
--  version = "112.35.00";
--  pname = "herelib";
--
--  minimumSupportedOcamlVersion = "4.00";
--
--  src = fetchFromGitHub {
--    owner = "janestreet";
--    repo = "herelib";
--    rev = version;
--    sha256 = "sha256-EuMhHu2na3lcpsJ1wMVOgBr6VKndlonq8jgAW01eelI=";
+-{ pname ? args.name, version, nativeBuildInputs ? [],
+-  createFindlibDestdir ?  true,
+-  dontStrip ? true,
+-  minimumSupportedOcamlVersion ? null,
+-  hasSharedObjects ? false,
+-  setupHook ? null,
+-  meta ? {}, ...
+-}@args:
+-let
+-  defaultMeta = {
+-    platforms = ocaml.meta.platforms or [];
 -  };
+-in
+-  assert minimumSupportedOcamlVersion != null ->
+-          lib.versionOlder minimumSupportedOcamlVersion ocaml.version;
+-
+-stdenv.mkDerivation (args // {
+-  name = "ocaml-${pname}-${version}";
+-
+-  nativeBuildInputs = [ ocaml findlib ocamlbuild camlp4 ] ++ nativeBuildInputs;
 -
 -  strictDeps = true;
 -
--  buildInputs = [ camlp4 ];
+-  setupHook = if setupHook == null && hasSharedObjects
+-  then writeText "setupHook.sh" ''
+-    export CAML_LD_LIBRARY_PATH="''${CAML_LD_LIBRARY_PATH-}''${CAML_LD_LIBRARY_PATH:+:}''$1/lib/ocaml/${ocaml.version}/site-lib/${pname}/"
+-    ''
+-  else setupHook;
 -
--  meta = with lib; {
--    homepage = "https://github.com/janestreet/herelib";
--    description = "Syntax extension for inserting the current location";
--    license = licenses.asl20;
--    maintainers = [ maintainers.ericbmerritt ];
--  };
--}
+-  inherit createFindlibDestdir;
+-  inherit dontStrip;
+-
+-  meta = defaultMeta // meta;
+-})
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index b6b2d749d369..e61b8e348e31 100644
+index e61b8e348e31..946bc3afe509 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -529,8 +529,6 @@ let
+@@ -10,8 +10,6 @@ let
  
-     hashcons = callPackage ../development/ocaml-modules/hashcons { };
+     # Libs
  
--    herelib = callPackage ../development/ocaml-modules/herelib { };
+-    buildOcaml = callPackage ../build-support/ocaml { };
 -
-     hidapi = callPackage ../development/ocaml-modules/hidapi { };
+     buildOasisPackage = callPackage ../build-support/ocaml/oasis.nix { };
  
-     higlo = callPackage ../development/ocaml-modules/higlo { };
+     buildDunePackage = callPackage ../build-support/ocaml/dune.nix {};
