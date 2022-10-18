@@ -1,12 +1,12 @@
 From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] polymc,prismlauncher: replace PolyMC with PrismLauncher
-Date: Tue, 18 Oct 2022 17:15:06 +0000
-Message-ID: <196624.rc998508255@nixpkgs.nixlore.dev>
-In-Reply-To: <196624@nixpkgs.nixlore.dev>
-References: <196624@nixpkgs.nixlore.dev>
+Date: Tue, 18 Oct 2022 17:15:43 +0000
+Message-ID: <196624.rc998508849@nixpkgs.nixlore.dev>
+In-Reply-To: <196624.rc998508255@nixpkgs.nixlore.dev>
+References: <196624@nixpkgs.nixlore.dev> <196624.rc998508255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196624#discussion_r998508255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196624#discussion_r998508849
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.mit;
 > +    maintainers = with maintainers; [ Scrumplex ];
 
-It's unusual to add someone else as a maintainer, unless you're also @Scrumplex on a different account?
+Oh my bad, this is from Scrumplex's PR and not for merging.
