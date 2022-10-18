@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clamav: 0.105.0 -> 0.105.1
-Date: Tue, 18 Oct 2022 12:05:59 +0000
-Message-ID: <183206.c1282279513@nixpkgs.nixlore.dev>
-In-Reply-To: <183206@nixpkgs.nixlore.dev>
-References: <183206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgbackrest: init at 2.41
+Date: Tue, 18 Oct 2022 14:31:10 +0000
+Message-ID: <183465.c1282492264@nixpkgs.nixlore.dev>
+In-Reply-To: <183465@nixpkgs.nixlore.dev>
+References: <183465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183206#issuecomment-1282279513
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183465#issuecomment-1282492264
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #196580 for `release-22.05`.
+@zaninime are you still interested in working on this PR?
