@@ -1,36 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.fastbencode: 0.0.12 -> 0.0.13
-Date: Tue, 18 Oct 2022 02:26:54 +0000
-Message-ID: <196512.patch.87356efbeab4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.fastbencode: disable on older Python releases
+Date: Tue, 18 Oct 2022 02:26:55 +0000
+Message-ID: <196512.patch.0696229f841b@nixpkgs.nixlore.dev>
 In-Reply-To: <196512@nixpkgs.nixlore.dev>
 References: <196512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196512/commits/87356efbeab46f38376ceda667cb0108cf7be1a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196512/commits/0696229f841bf8e59f70145dfbd02b522fd8658e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fastbencode/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/fastbencode/default.nix    | 23 +++++++++++++++----
+ 1 file changed, 18 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/fastbencode/default.nix b/pkgs/development/python-modules/fastbencode/default.nix
-index 05afeac763bb..db9d4764f566 100644
+index db9d4764f566..0e91f5aaf248 100644
 --- a/pkgs/development/python-modules/fastbencode/default.nix
 +++ b/pkgs/development/python-modules/fastbencode/default.nix
-@@ -2,11 +2,11 @@
+@@ -1,17 +1,30 @@
+-{ lib, buildPythonPackage, fetchPypi, python, cython }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, python
++, pythonOlder
++, cython
++}:
  
  buildPythonPackage rec {
    pname = "fastbencode";
--  version = "0.0.12";
-+  version = "0.0.13";
+   version = "0.0.13";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-w7F+70R1Wizo/i0GGCc13ADf6JqARtPXMS6/qTmPKEY=";
-+    sha256 = "sha256-jwAXWJwrybcV6CrDBlsKY/KL3xdTw016pJUZnAXmxsk=";
+-    sha256 = "sha256-jwAXWJwrybcV6CrDBlsKY/KL3xdTw016pJUZnAXmxsk=";
++    hash = "sha256-jwAXWJwrybcV6CrDBlsKY/KL3xdTw016pJUZnAXmxsk=";
    };
  
-   nativeBuildInputs = [ cython ];
+-  nativeBuildInputs = [ cython ];
++  nativeBuildInputs = [
++    cython
++  ];
+ 
+-  pythonImportsCheck = [ "fastbencode" ];
++  pythonImportsCheck = [
++    "fastbencode"
++  ];
+ 
+   checkPhase = ''
+     ${python.interpreter} -m unittest fastbencode.tests.test_suite
+@@ -21,6 +34,6 @@ buildPythonPackage rec {
+     description = "Fast implementation of bencode";
+     homepage = "https://github.com/breezy-team/fastbencode";
+     license = licenses.gpl2Plus;
+-    maintainers = [ maintainers.marsam ];
++    maintainers = with maintainers; [ marsam ];
+   };
+ }
