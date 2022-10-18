@@ -1,47 +1,42 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: fix cc for pseudo-crosscompilation
-Date: Tue, 18 Oct 2022 00:19:35 +0000
-Message-ID: <196497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: fix cc for pseudo-crosscompilation
+Date: Tue, 18 Oct 2022 00:19:36 +0000
+Message-ID: <196497.patch.f2a2931b6c25@nixpkgs.nixlore.dev>
+In-Reply-To: <196497@nixpkgs.nixlore.dev>
+References: <196497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196497/commits/f2a2931b6c25f43a389e6b17cb8a9992fae551c5
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is possible to force nixpkgs to take cross-compilation pathways, e.g. using pkgsCross.gnu64 on an x86_64-linux system.
+It is possible to force nixpkgs to take cross-compilation pathways,
+e.g. using pkgsCross.gnu64 on an x86_64-linux system.
 
-This final stdenv stage is predicated on `crossSystem == localSystem`, but in a pseudo-crosscompilation scenario, the binaries are still targetPrefixed even though the cross and local systems are the same. This results in a nonfunctional cc-wrapper, usually manifesting as `configure: error: C compiler cannot create executables`
+This final stdenv stage is predicated on `crossSystem == localSystem`,
+but in a pseudo-crosscompilation scenario, the binaries are still
+targetPrefixed even though the cross and local systems are the same.
+This results in a nonfunctional cc-wrapper, usually manifesting as
+`configure: error: C compiler cannot create executables`
 
-Thus, this condition should be based on `targetPrefix == ""` to handle that edge case.
-
-Example failure: https://hydra.nixos.org/build/195146340/nixlog/1
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Thus, this condition should be based on `targetPrefix == ""`
+to handle that edge case.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196497
-base-commit: 011e3c19c86a51b1583cd364c49364471b08d59d
+ pkgs/stdenv/linux/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index 03856d5c0711..8cde716bbe5d 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -456,7 +456,7 @@ in
+         };
+ 
+         gnumake = super.gnumake.override { inBootstrap = false; };
+-      } // lib.optionalAttrs (super.stdenv.targetPlatform == localSystem) {
++      } // lib.optionalAttrs (super.stdenv.cc.targetPrefix == "") {
+         # Need to get rid of these when cross-compiling.
+         inherit (prevStage) binutils binutils-unwrapped;
+         gcc = cc;
