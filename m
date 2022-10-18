@@ -1,19 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc11: Update back to 11.3 on Darwin
-Date: Tue, 18 Oct 2022 17:14:55 +0000
-Message-ID: <196565.r1146227878@nixpkgs.nixlore.dev>
-In-Reply-To: <196565@nixpkgs.nixlore.dev>
-References: <196565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] polymc,prismlauncher: replace PolyMC with PrismLauncher
+Date: Tue, 18 Oct 2022 17:15:06 +0000
+Message-ID: <196624.rc998508255@nixpkgs.nixlore.dev>
+In-Reply-To: <196624@nixpkgs.nixlore.dev>
+References: <196624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196565#pullrequestreview-1146227878
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196624#discussion_r998508255
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/tomlplusplus/default.nix b/pkgs/development/libraries/tomlplusplus/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ meson ninja ];
+> +
+> +  meta = with lib;{
+> +    homepage = "https://github.com/marzer/tomlplusplus";
+> +    description = "Header-only TOML config file parser and serializer for C++17";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ Scrumplex ];
 
-LGTM
-
-Reviewed-by: veprbl <veprbl@users.noreply.github.com>
+It's unusual to add someone else as a maintainer, unless you're also @Scrumplex on a different account?
