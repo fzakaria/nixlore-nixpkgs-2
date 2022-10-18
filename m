@@ -1,29 +1,29 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python310Packages.archinfo: 9.2.22 -> 9.2.23
-Date: Tue, 18 Oct 2022 19:12:26 +0000
-Message-ID: <196637.patch.3be0b0fdc1bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python310Packages.ailment: 9.2.22 -> 9.2.23
+Date: Tue, 18 Oct 2022 19:12:27 +0000
+Message-ID: <196637.patch.0959ba3fac4b@nixpkgs.nixlore.dev>
 In-Reply-To: <196637@nixpkgs.nixlore.dev>
 References: <196637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196637/commits/3be0b0fdc1bd1091b12bbba5a05e824c49c06fa6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196637/commits/0959ba3fac4b236dedfe09da1cd15ce0049483a8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/archinfo/default.nix | 4 ++--
+ pkgs/development/python-modules/ailment/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/archinfo/default.nix b/pkgs/development/python-modules/archinfo/default.nix
-index c4c492009a96..ce6c61a343eb 100644
---- a/pkgs/development/python-modules/archinfo/default.nix
-+++ b/pkgs/development/python-modules/archinfo/default.nix
+diff --git a/pkgs/development/python-modules/ailment/default.nix b/pkgs/development/python-modules/ailment/default.nix
+index 2c19b714c957..494e1ac87993 100644
+--- a/pkgs/development/python-modules/ailment/default.nix
++++ b/pkgs/development/python-modules/ailment/default.nix
 @@ -8,7 +8,7 @@
  
  buildPythonPackage rec {
-   pname = "archinfo";
+   pname = "ailment";
 -  version = "9.2.22";
 +  version = "9.2.23";
    format = "pyproject";
@@ -33,8 +33,8 @@ index c4c492009a96..ce6c61a343eb 100644
      owner = "angr";
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-fqGz8+ZKmeBuwbjxFofspKSMdyG0NLVj+Jq+VPK2A90=";
-+    hash = "sha256-PjxM25k8wTl5e0ZyIVCUq6BENiLRMAgMaUeUaxYTIBo=";
+-    hash = "sha256-mCShbfpIsbIxFs/YDJY21Cvorn6sAB4f+s5zops8MAc=";
++    hash = "sha256-CWjqVtVioIiEf6kvqknt4KiQmom3bA3AOJQHszKOLWM=";
    };
  
    nativeBuildInputs = [
