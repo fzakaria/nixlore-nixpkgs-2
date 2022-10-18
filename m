@@ -1,47 +1,76 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fulcio: 0.6.0 -> 1.0.0
-Date: Tue, 18 Oct 2022 06:50:30 +0000
-Message-ID: <196546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fulcio: 0.6.0 -> 1.0.0
+Date: Tue, 18 Oct 2022 06:50:31 +0000
+Message-ID: <196546.patch.beb95747bb40@nixpkgs.nixlore.dev>
+In-Reply-To: <196546@nixpkgs.nixlore.dev>
+References: <196546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196546/commits/beb95747bb40edcaefdbdcbab9d1c353076e475b
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 https://github.com/sigstore/fulcio/releases/tag/v1.0.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- fulcio
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196546
-base-commit: bc8fa2fd05041cfc779f6567cca90890c6ea27e6
+ pkgs/tools/security/fulcio/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/security/fulcio/default.nix b/pkgs/tools/security/fulcio/default.nix
+index d099cd2c0dbe..91ec0a5c2503 100644
+--- a/pkgs/tools/security/fulcio/default.nix
++++ b/pkgs/tools/security/fulcio/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "fulcio";
+-  version = "0.6.0";
++  version = "1.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sigstore";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-ZWDvFSx+zH/P0ZfdqxAe+c4jFUH8mfY1vpUXlIxw1sI=";
++    sha256 = "sha256-djnDHRD/vHfsem03896qcEb6uzgW3OCMBLqMDHca9vY=";
+     # populate values that require us to use git. By doing this in postFetch we
+     # can delete .git afterwards and maintain better reproducibility of the src.
+     leaveDotGit = true;
+@@ -20,7 +20,7 @@ buildGoModule rec {
+       find "$out" -name .git -print0 | xargs -0 rm -rf
+     '';
+   };
+-  vendorSha256 = "sha256-LLvaaOZzp9b99eYOsfvbPRwZqSNfoinVUfYDmPiw5Mk=";
++  vendorSha256 = "sha256-X+M/E1kWhgS408PHwMg5jnDn2ad1NW6xvlLucuOLAeg=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+@@ -29,14 +29,14 @@ buildGoModule rec {
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X github.com/sigstore/fulcio/pkg/server.gitVersion=v${version}"
+-    "-X github.com/sigstore/fulcio/pkg/server.gitTreeState=clean"
++    "-X sigs.k8s.io/release-utils/version.gitVersion=v${version}"
++    "-X sigs.k8s.io/release-utils/version.gitTreeState=clean"
+   ];
+ 
+   # ldflags based on metadata from git and source
+   preBuild = ''
+-    ldflags+=" -X github.com/sigstore/fulcio/pkg/server.gitCommit=$(cat COMMIT)"
+-    ldflags+=" -X github.com/sigstore/fulcio/pkg/server.buildDate=$(cat SOURCE_DATE_EPOCH)"
++    ldflags+=" -X sigs.k8s.io/release-utils/version.gitCommit=$(cat COMMIT)"
++    ldflags+=" -X sigs.k8s.io/release-utils/version.buildDate=$(cat SOURCE_DATE_EPOCH)"
+   '';
+ 
+   preCheck = ''
+@@ -59,7 +59,7 @@ buildGoModule rec {
+   installCheckPhase = ''
+     runHook preInstallCheck
+     $out/bin/fulcio --help
+-    $out/bin/fulcio version | grep "v${version}"
++    $out/bin/fulcio version 2>&1 | grep "v${version}"
+     runHook postInstallCheck
+   '';
+ 
