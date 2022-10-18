@@ -1,43 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Minion3665" <Minion3665@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.isbnlib: disable on older Python releases
-Date: Tue, 18 Oct 2022 18:14:00 +0000
-Message-ID: <196630.patch.553c2a60385d@nixpkgs.nixlore.dev>
-In-Reply-To: <196630@nixpkgs.nixlore.dev>
-References: <196630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] polymc,prismlauncher: replace PolyMC with PrismLauncher
+Date: Tue, 18 Oct 2022 18:14:55 +0000
+Message-ID: <196624.rc998566460@nixpkgs.nixlore.dev>
+In-Reply-To: <196624.rc998560825@nixpkgs.nixlore.dev>
+References: <196624@nixpkgs.nixlore.dev> <196624.rc998560825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196630/commits/553c2a60385d0309b7e1db5e98585605290b4cbb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196624#discussion_r998566460
+X-GitHub-Login: Minion3665
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/isbnlib/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+> @@ -581,7 +581,21 @@ In addition to numerous new and upgraded packages, this release has the followin
+> [...]
+> +  developers being hostile to 3rd party package maintainers. PrismLauncher
+> +  removes all MultiMC branding and is aimed at providing proper 3rd party
+> +  packages like the one contained in Nixpkgs. This change affects the data
+> +  folder where game instances and other save and configuration files are stored.
+> +  Users with existing installations should rename `~/.local/share/multimc` to
+> +  `~/.local/share/PolyMC`. The main config file's path has also moved from
+> +  `~/.local/share/multimc/multimc.cfg` to
+> +  `~/.local/share/PolyMC/prismlauncher.cfg`.
 
-diff --git a/pkgs/development/python-modules/isbnlib/default.nix b/pkgs/development/python-modules/isbnlib/default.nix
-index 6f7e1738e76c..edbb42b74db1 100644
---- a/pkgs/development/python-modules/isbnlib/default.nix
-+++ b/pkgs/development/python-modules/isbnlib/default.nix
-@@ -3,15 +3,19 @@
- , fetchPypi
- , nose
- , coverage
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "isbnlib";
-   version = "3.10.12";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-FOZNsZK8PTPJhK0BvGQiPqCr8au3rwHsjE3dCKWGtDM=";
-+    hash = "sha256-FOZNsZK8PTPJhK0BvGQiPqCr8au3rwHsjE3dCKWGtDM=";
-   };
- 
-   checkInputs = [
+On my machine this isn't the case (i.e. there is no .local/share/PrismLauncher folder and .local/share/PolyMC/prismlauncher.cfg exists). Can you confirm that the commit this was changed in is definitely after the one we're using here?
