@@ -1,16 +1,19 @@
-From: "Ashdemai" <Ashdemai@users.noreply.github.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Replace PolyMC with successor
-Date: Tue, 18 Oct 2022 19:24:33 +0000
-Message-ID: <196480.c1282896791@nixpkgs.nixlore.dev>
+Date: Tue, 18 Oct 2022 19:29:21 +0000
+Message-ID: <196480.c1282901823@nixpkgs.nixlore.dev>
 In-Reply-To: <196480@nixpkgs.nixlore.dev>
 References: <196480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196480#issuecomment-1282896791
-X-GitHub-Login: Ashdemai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196480#issuecomment-1282901823
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PolyMC is not compromised, no malicious code has been introduced to the project. Why not check the commits yourself before believing what are now competitors to the project?
-The only thing that was removed was the CoC and added a new key because they removed it on their way out.
+The owner has removed access from a ton of contributors without valid reason and is overall acting like an egotistical nut.
+
+It may be worth discussing leaving PolyMC as is, but it is definitely necessary to package the replacement.
+
+The pull request mentions speaking to the PolyMC maintainers to see if they will continue to maintain it or switch to PrismLauncher.
