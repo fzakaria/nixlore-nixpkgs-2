@@ -1,27 +1,27 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] polymc,prismlauncher: replace PolyMC with PrismLauncher
-Date: Tue, 18 Oct 2022 18:57:30 +0000
-Message-ID: <196624.rc998602477@nixpkgs.nixlore.dev>
-In-Reply-To: <196624.rc998595217@nixpkgs.nixlore.dev>
-References: <196624@nixpkgs.nixlore.dev> <196624.rc998595217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igh-ethercat: init at 1.5
+Date: Tue, 18 Oct 2022 18:57:40 +0000
+Message-ID: <196556.rc998602657@nixpkgs.nixlore.dev>
+In-Reply-To: <196556.patch.68f99e2c451f@nixpkgs.nixlore.dev>
+References: <196556@nixpkgs.nixlore.dev> <196556.patch.68f99e2c451f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196624#discussion_r998602477
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196556#discussion_r998602657
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/prismlauncher/default.nix b/pkgs/games/prismlauncher/default.nix
-> @@ -0,0 +1,91 @@
+> diff --git a/pkgs/os-specific/linux/igh-ethercat-master/default.nix b/pkgs/os-specific/linux/igh-ethercat-master/default.nix
+> @@ -0,0 +1,54 @@
 > [...]
-> +  quazip,
-> +  glfw,
-> +  openal,
-> +  extra-cmake-modules,
-> +  tomlplusplus,
-> +  ghc_filesystem,
-> +  msaClientID ? "",
-> +  jdks ? [jdk jdk8],
+> +
+> +  patches = [
+> +    ./ethercatctl.in.patch
+> +  ];
+> +
+> +  buildPhase = ''
+> +    bash ./bootstrap
+> +    ./configure --prefix=$out --with-linux-dir="${kernel.dev}/lib/modules/${kernel.modDirVersion}/build/" --disable-8139too --disable-e100 --disable-e1000 --disable-e1000e --disable-r8169 --disable-igb --enable-ccat
 
-That will make launching old packs significantly less convenient.
+This should be done in configurePhase
