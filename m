@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stratis-cli: 3.2.0 -> 3.3.0
-Date: Tue, 18 Oct 2022 22:03:33 +0000
-Message-ID: <196658.patch.fffa50508e92@nixpkgs.nixlore.dev>
-In-Reply-To: <196658@nixpkgs.nixlore.dev>
-References: <196658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc11: Update back to 11.3 on Darwin
+Date: Tue, 18 Oct 2022 22:04:01 +0000
+Message-ID: <196565.c1283058301@nixpkgs.nixlore.dev>
+In-Reply-To: <196565@nixpkgs.nixlore.dev>
+References: <196565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196658/commits/fffa50508e92aed176786012898dc904cb4e5f55
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196565#issuecomment-1283058301
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/stratis-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/filesystems/stratis-cli/default.nix b/pkgs/tools/filesystems/stratis-cli/default.nix
-index 145d570b6a8c..066bc0b0d1d7 100644
---- a/pkgs/tools/filesystems/stratis-cli/default.nix
-+++ b/pkgs/tools/filesystems/stratis-cli/default.nix
-@@ -6,13 +6,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "stratis-cli";
--  version = "3.2.0";
-+  version = "3.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "stratis-storage";
-     repo = pname;
--    rev = "v${version}";
--    hash = "sha256-JQXTzvm4l/pl2T4djZ3HEdDQJdFE+I9doe8Iv5q34kw=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-tS9kjXE7wn5j13PO8c3C98MpFbgmR4le/PNKoXKPKQg=";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
+Yes, but I believe it's inconvenient for the current commits.  They're in a place where even stdenv binaries are missing, and I'm not speaking of possible regressions that haven't been discovered there yet.  Better do that with this pair of commits based on recent `master` or at least `staging-next` branch (though there's still a large rustc regression on `staging-next`).
