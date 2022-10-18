@@ -1,148 +1,101 @@
-From: "misuzu" <bakalolka@gmail.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rebar3WithPlugins: update patches
-Date: Tue, 18 Oct 2022 16:18:32 +0000
-Message-ID: <196619.patch.3f48b4537f85@nixpkgs.nixlore.dev>
-In-Reply-To: <196619@nixpkgs.nixlore.dev>
-References: <196619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] onlyoffice-bin: 7.1.0 -> 7.2.0
+Date: Tue, 18 Oct 2022 16:18:37 +0000
+Message-ID: <196620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196619/commits/3f48b4537f859afb4d5452c6cf0bcf1239f7a8d4
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196620
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../rebar3/global-plugins.patch               | 10 ++--
- .../build-managers/rebar3/skip-plugins.patch  | 52 ++++++++++++++-----
- .../rebar3/tmp-tests-skip.patch               | 17 ------
- 3 files changed, 44 insertions(+), 35 deletions(-)
- delete mode 100644 pkgs/development/tools/build-managers/rebar3/tmp-tests-skip.patch
+Closes #195131
 
-diff --git a/pkgs/development/tools/build-managers/rebar3/global-plugins.patch b/pkgs/development/tools/build-managers/rebar3/global-plugins.patch
-index 9a8bb48f988a..80207c197d82 100644
---- a/pkgs/development/tools/build-managers/rebar3/global-plugins.patch
-+++ b/pkgs/development/tools/build-managers/rebar3/global-plugins.patch
-@@ -1,8 +1,8 @@
--diff --git a/src/rebar_plugins.erl b/src/rebar_plugins.erl
--index f2d22233..bee2cf18 100644
----- a/src/rebar_plugins.erl
--+++ b/src/rebar_plugins.erl
--@@ -30,7 +30,8 @@ project_plugins_install(State) ->
-+diff --git a/apps/rebar/src/rebar_plugins.erl b/apps/rebar/src/rebar_plugins.erl
-+index 469be42e..3a901cbe 100644
-+--- a/apps/rebar/src/rebar_plugins.erl
-++++ b/apps/rebar/src/rebar_plugins.erl
-+@@ -31,7 +31,8 @@ project_plugins_install(State) ->
-  top_level_install(State) ->
-      Profiles = rebar_state:current_profiles(State),
-      lists:foldl(fun(Profile, StateAcc) ->
-diff --git a/pkgs/development/tools/build-managers/rebar3/skip-plugins.patch b/pkgs/development/tools/build-managers/rebar3/skip-plugins.patch
-index 3ee1656c9ede..80394f495e83 100644
---- a/pkgs/development/tools/build-managers/rebar3/skip-plugins.patch
-+++ b/pkgs/development/tools/build-managers/rebar3/skip-plugins.patch
-@@ -1,30 +1,40 @@
--diff --git a/src/rebar_plugins.erl b/src/rebar_plugins.erl
--index f2d22233..c61fa553 100644
----- a/src/rebar_plugins.erl
--+++ b/src/rebar_plugins.erl
--@@ -106,31 +106,9 @@ handle_plugins(Profile, Plugins, State, Upgrade) ->
-+diff --git a/apps/rebar/src/rebar_plugins.erl b/apps/rebar/src/rebar_plugins.erl
-+index cd5f377c..469be42e 100644
-+--- a/apps/rebar/src/rebar_plugins.erl
-++++ b/apps/rebar/src/rebar_plugins.erl
-+@@ -108,41 +108,9 @@ handle_plugins(Profile, Plugins, State, Upgrade) ->
-      State3 = rebar_state:set(State2, deps_dir, DepsDir),
-      rebar_state:lock(State3, Locks).
-  
---handle_plugin(Profile, Plugin, State, Upgrade) ->
--+handle_plugin(_Profile, Plugin, State, _Upgrade) ->
-+-handle_plugin(Profile, Plugin, State, SrcPlugins, Upgrade) ->
-++handle_plugin(_Profile, Plugin, State, _SrcPlugins, _Upgrade) ->
-      try
---        {Apps, State2} = rebar_prv_install_deps:handle_deps_as_profile(Profile, State, [Plugin], Upgrade),
---        {no_cycle, Sorted} = rebar_prv_install_deps:find_cycles(Apps),
-+-        %% Inject top-level src plugins as project apps, so that they get skipped
-+-        %% by the installation as already seen
-+-        ProjectApps = rebar_state:project_apps(State),
-+-        State0 = rebar_state:project_apps(State, SrcPlugins),
-+-        %% We however have to pick the deps of top-level apps and promote them
-+-        %% directly to make sure they are installed if they were not also at the top level
-+-        TopDeps = top_level_deps(State, SrcPlugins),
-+-        %% Install the plugins
-+-        {Apps, State1} = rebar_prv_install_deps:handle_deps_as_profile(Profile, State0, [Plugin|TopDeps], Upgrade),
-+-        {no_cycle, Sorted} = rebar_prv_install_deps:find_cycles(SrcPlugins++Apps),
- -        ToBuild = rebar_prv_install_deps:cull_compile(Sorted, []),
-+-        %% Return things to normal
-+-        State2 = rebar_state:project_apps(State1, ProjectApps),
- -
- -        %% Add already built plugin deps to the code path
- -        ToBuildPaths = [rebar_app_info:ebin_dir(A) || A <- ToBuild],
---        PreBuiltPaths = [Ebin || A <- Apps,
-+-        PreBuiltPaths = [Ebin || A <- Sorted,
- -                                 Ebin <- [rebar_app_info:ebin_dir(A)],
- -                                 not lists:member(Ebin, ToBuildPaths)],
- -        code:add_pathsa(PreBuiltPaths),
- -
- -        %% Build plugin and its deps
---        build_plugins(ToBuild, Apps, State2),
-+-        build_plugins(ToBuild, Sorted, State2),
- -
- -        %% Add newly built deps and plugin to code path
---        State3 = rebar_state:update_all_plugin_deps(State2, Apps),
-+-        State3 = rebar_state:update_all_plugin_deps(State2, Sorted),
- -        NewCodePaths = [rebar_app_info:ebin_dir(A) || A <- ToBuild],
- -
- -        %% Store plugin code paths so we can remove them when compiling project apps
-@@ -36,7 +46,7 @@ index f2d22233..c61fa553 100644
-      catch
-          ?WITH_STACKTRACE(C,T,S)
-              ?DEBUG("~p ~p ~p", [C, T, S]),
--@@ -138,15 +116,6 @@ handle_plugin(Profile, Plugin, State, Upgrade) ->
-+@@ -150,15 +118,6 @@ handle_plugin(Profile, Plugin, State, SrcPlugins, Upgrade) ->
-              {[], State}
-      end.
-  
-@@ -52,3 +62,19 @@ index f2d22233..c61fa553 100644
-  plugin_providers({Plugin, _, _, _}) when is_atom(Plugin) ->
-      validate_plugin(Plugin);
-  plugin_providers({Plugin, _, _}) when is_atom(Plugin) ->
-+@@ -251,15 +210,6 @@ prepare_plugin(AppInfo) ->
-+         false -> rebar_app_info:valid(Relocated, undefined) % force revalidation
-+     end.
-+ 
-+-top_level_deps(State, Apps) ->
-+-    CurrentProfiles = rebar_state:current_profiles(State),
-+-    Keys = lists:append([[{plugins, P}, {deps, P}] || P <- CurrentProfiles]),
-+-    RawDeps = lists:foldl(fun(App, Acc) ->
-+-        %% Only support the profiles we would with regular plugins?
-+-        lists:append([rebar_app_info:get(App, Key, []) || Key <- Keys]) ++ Acc
-+-    end, [], Apps),
-+-    rebar_utils:tup_dedup(RawDeps).
-+-
-+ needs_rebuild(AppInfo) ->
-+     %% if source files are newer than built files then the code was edited
-+     %% and can't be considered valid -- force a rebuild.
-diff --git a/pkgs/development/tools/build-managers/rebar3/tmp-tests-skip.patch b/pkgs/development/tools/build-managers/rebar3/tmp-tests-skip.patch
-deleted file mode 100644
-index b90e0f9d2bb6..000000000000
---- a/pkgs/development/tools/build-managers/rebar3/tmp-tests-skip.patch
-+++ /dev/null
-@@ -1,17 +0,0 @@
--diff --git a/test/rebar_file_utils_SUITE.erl b/test/rebar_file_utils_SUITE.erl
--index d771a82..05cfbf7 100644
----- a/test/rebar_file_utils_SUITE.erl
--+++ b/test/rebar_file_utils_SUITE.erl
--@@ -34,13 +34,11 @@
--
-- all() ->
--     [{group, tmpdir},
---     {group, reset_dir},
--      {group, mv},
--      path_from_ancestor,
--      canonical_path,
--      absolute_path,
--      normalized_path,
---     resolve_link,
--      split_dirname,
--      mv_warning_is_ignored].
+###### Description of changes
+
+This is a version bump for onlyoffice-bin. I needed to add QT5 Wayland to get it to build. I don't know what changed to make it require Wayland.
+
+Here's the changelog (copy-pasted below): https://github.com/ONLYOFFICE/DesktopEditors/blob/master/CHANGELOG.md#720
+
+## All Editors
+
+- Show warning on macros execution if connection to another host. Fix CVE-2021-43446
+- Vector printing if the page does not contain gradient fills
+- Removed the restriction on the minimum window size
+- Top toolbar optimizations for smaller screens
+- Added the ability to choose "Contrast Dark" or "System default" interface theme
+- Redone of icons in header line
+- Redone of settings page in the editors
+- New interface languages - "Portuguese (Portugal)" and "Armenian"
+- Improved color selection component
+- The ability to disable the alternative menu in the editors
+- Completely redesigned search inside the document
+- New hotkeys for "Special Paste"
+- Added "Cut" and "Select All" buttons to the toolbar next to Copy/Paste
+- Major improvements in Font engine (For languages like Bengali or Sinhala) (only in Document Editor and Presentation Editor)
+- Ligatures support
+- Ability to insert tables as OLE object
+- Support for images as a bulleted list and the ability to work with them
+- Major improvements in "EMF" and "WMF" files rendering
+
+## Document Editor
+
+- Ability to remove Header/Footer from toolbar
+- Ability to insert current heading in TOC
+- New warning if there is no TOC in document
+- Navigation panel renamed to "Headings"
+- Major improvements in "pdf", "djvu", "xps" convert to "docx"
+- Correct display greek letters as numbered list items
+
+## Spreadsheet Editor
+
+- Ability to "Switch rows and columns" for Chart
+- New "Italiano (Svizzera)" language for regional settings
+- Row number highlight for filter
+- Remove "First sheet" and "Last sheet" from bottom toolbar
+- Selection of copied range
+- Pivot table option - "Auto-fit column widths on update"
+- 1904 date system support
+- Presentation Editor
+- Animation with Custom path
+- New advanced settings "Placement" tab for graphic images
+- Added VLC libs so codecs are not required for video and audio playback
+
+## Forms
+
+- Search in embedded and forms mode
+- Change field width for "Comb of characters"-enabled field
+- Ability to set tag for field
+- New "Format" and "Allowed Symbols" settings for field
+- New field types - "Phone number", "Email Address" and "Complex Field"
+
+## Fixes
+
+- Various fixes and updates for all components
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196620
+base-commit: 06e2c42ae411d57087217096cacb409ade96ac74
