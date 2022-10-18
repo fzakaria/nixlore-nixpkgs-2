@@ -1,43 +1,48 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] update ayatana-ido, libayatana-indicator, libayatana-appindicator
-Date: Tue, 18 Oct 2022 12:13:59 +0000
-Message-ID: <196581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] ayatana-ido: 0.8.2 -> 0.9.2, convert to cmake, cleanup
+Date: Tue, 18 Oct 2022 12:14:00 +0000
+Message-ID: <196581.patch.3dcb73893d8e@nixpkgs.nixlore.dev>
+In-Reply-To: <196581@nixpkgs.nixlore.dev>
+References: <196581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196581/commits/3dcb73893d8e0573e22a54802ed936d83a1b6d97
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Update, converted to CMake.
-Removed the gtk2 versions under the assumption that nobody uses them anyways.
-
-I have tested that paysystray and netbird-ui still work properly on my system.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196581
-base-commit: 81f5772d8d159790a9b3bb0c47c2e8c0797f612d
+ pkgs/development/libraries/ayatana-ido/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/ayatana-ido/default.nix b/pkgs/development/libraries/ayatana-ido/default.nix
+index 03b89411168a..4a1bed05a3fb 100644
+--- a/pkgs/development/libraries/ayatana-ido/default.nix
++++ b/pkgs/development/libraries/ayatana-ido/default.nix
+@@ -1,20 +1,20 @@
+ { lib, stdenv, fetchFromGitHub
+-, pkg-config, autoreconfHook
+-, gtk3, gobject-introspection, gtk-doc, vala
++, pkg-config, cmake
++, gtk3
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "ayatana-ido";
+-  version = "0.8.2";
++  version = "0.9.2";
+ 
+   src = fetchFromGitHub {
+     owner = "AyatanaIndicators";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-nJ4F2faK0XZPj9GzUk3Ueap5h6rALFXISHqFQ30RuoU=";
++    sha256 = "sha256-0LswdcV4VSg5o5uJ6vfw713eDnMbodZPQ9d2djxHc6k=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config autoreconfHook gtk-doc vala gobject-introspection ];
++  nativeBuildInputs = [ pkg-config cmake ];
+ 
+   buildInputs = [ gtk3 ];
+ 
