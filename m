@@ -1,27 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tomlplusplus: init at 3.2.0
-Date: Tue, 18 Oct 2022 17:34:21 +0000
-Message-ID: <193038.rc998526214@nixpkgs.nixlore.dev>
-In-Reply-To: <193038.rc998516387@nixpkgs.nixlore.dev>
-References: <193038@nixpkgs.nixlore.dev> <193038.rc998516387@nixpkgs.nixlore.dev>
+Date: Tue, 18 Oct 2022 17:40:41 +0000
+Message-ID: <193038.c1282774237@nixpkgs.nixlore.dev>
+In-Reply-To: <193038@nixpkgs.nixlore.dev>
+References: <193038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193038#discussion_r998526214
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193038#issuecomment-1282774237
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tomlplusplus/default.nix b/pkgs/development/libraries/tomlplusplus/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "tomlplusplus";
-> +  version = "3.2.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "marzer";
-> +    repo = pname;
-> +    rev = "4b166b69f28e70a416a1a04a98f365d2aeb90de8";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Oh I should have looked at the code, not just the suggestion :sweat_smile:
+https://discourse.nixos.org/t/prs-already-reviewed/2617/644
