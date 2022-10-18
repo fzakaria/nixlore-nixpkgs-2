@@ -1,17 +1,17 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waynergy: init at 0.0.13
-Date: Tue, 18 Oct 2022 13:18:56 +0000
-Message-ID: <196478.r1145804748@nixpkgs.nixlore.dev>
-In-Reply-To: <196478@nixpkgs.nixlore.dev>
-References: <196478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/garage: provide multiple versions to provide an upgrade path for future major releases
+Date: Tue, 18 Oct 2022 13:19:43 +0000
+Message-ID: <196195.r1145806234@nixpkgs.nixlore.dev>
+In-Reply-To: <196195@nixpkgs.nixlore.dev>
+References: <196195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196478#pullrequestreview-1145804748
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196195#pullrequestreview-1145806234
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Overall approval of splitting up packages into major releases.
 
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+( `garage -> garage_0_7` ) and `garage_0_8` are building fine.
