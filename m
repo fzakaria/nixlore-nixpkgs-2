@@ -1,420 +1,130 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] pantheon.gnome-settings-daemon: 3.38.2 -> 42.2
-Date: Tue, 18 Oct 2022 02:24:51 +0000
-Message-ID: <196511.patch.3a97d63d5c4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] pantheon.gala: 6.3.1 -> 7.0.1
+Date: Tue, 18 Oct 2022 02:24:52 +0000
+Message-ID: <196511.patch.6eec505196c9@nixpkgs.nixlore.dev>
 In-Reply-To: <196511@nixpkgs.nixlore.dev>
 References: <196511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196511/commits/3a97d63d5c4f06c3909fc7a78f6c6e65ead4478d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196511/commits/6eec505196c94945703a197b6aee07aabf85d9fe
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/compare/GNOME_SETTINGS_DAEMON_3_38_2...42.2
----
- .../gnome-settings-daemon/3.38/default.nix    | 167 ------------------
- .../3.38/fix-paths.patch                      |  15 --
- .../core/gnome-settings-daemon/42/default.nix | 135 ++++++++++++++
- .../gnome-settings-daemon/42/fix-paths.patch  |  15 ++
- pkgs/desktops/gnome/default.nix               |   5 +-
- pkgs/desktops/pantheon/default.nix            |   4 +-
- 6 files changed, 155 insertions(+), 186 deletions(-)
- delete mode 100644 pkgs/desktops/gnome/core/gnome-settings-daemon/3.38/default.nix
- delete mode 100644 pkgs/desktops/gnome/core/gnome-settings-daemon/3.38/fix-paths.patch
- create mode 100644 pkgs/desktops/gnome/core/gnome-settings-daemon/42/default.nix
- create mode 100644 pkgs/desktops/gnome/core/gnome-settings-daemon/42/fix-paths.patch
+We are delaying gala updates since Oct 2022 (6.3.2) because
+those versions are not shipped in elementary OS 6.1 and not
+many users test them and I decided I cannot properly test them.
+So instead, we manually backport patches that we can confirm
+fixes issues people care. We mostly manage to do that.
 
-diff --git a/pkgs/desktops/gnome/core/gnome-settings-daemon/3.38/default.nix b/pkgs/desktops/gnome/core/gnome-settings-daemon/3.38/default.nix
-deleted file mode 100644
-index 4a09956c4b54..000000000000
---- a/pkgs/desktops/gnome/core/gnome-settings-daemon/3.38/default.nix
-+++ /dev/null
-@@ -1,167 +0,0 @@
--{ stdenv
--, lib
+Starting from 7.0.0, this is shipped in the new elementary OS 7
+stable release and used by more people. It still contains some
+regressions compared to our patched 6.3.1 but should be usuable
+in most cases (when you only have a single display). And starting
+from 7.0.1, support for older mutter is dropped, and some of
+the fixes are done together with large sized formatting changes,
+making manual backport much more harder. So I decided that this
+will be a good chance to ship this to NixOS users.
+---
+ .../pantheon/desktop/gala/default.nix         | 69 +------------------
+ 1 file changed, 2 insertions(+), 67 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/desktop/gala/default.nix b/pkgs/desktops/pantheon/desktop/gala/default.nix
+index 2a6c79666b3f..89e035d86901 100644
+--- a/pkgs/desktops/pantheon/desktop/gala/default.nix
++++ b/pkgs/desktops/pantheon/desktop/gala/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
 -, fetchpatch
--, substituteAll
--, fetchurl
--, meson
--, ninja
--, pkg-config
--, gnome
--, perl
--, gettext
--, gtk3
--, glib
--, libnotify
--, libgnomekbd
--, lcms2
--, libpulseaudio
--, alsa-lib
--, libcanberra-gtk3
--, upower
--, colord
--, libgweather
--, polkit
--, gsettings-desktop-schemas
--, geoclue2
--, systemd
--, libgudev
--, libwacom
--, libxslt
--, libxml2
--, modemmanager
--, networkmanager
--, gnome-desktop
--, geocode-glib_2
--, docbook_xsl
--, wrapGAppsHook
--, python3
--, tzdata
--, nss
--, gcr
--, gnome-session-ctl
--, pantheon
--}:
+ , nix-update-script
+ , pkg-config
+ , meson
+@@ -26,83 +25,19 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gala";
+-  version = "6.3.1";
++  version = "7.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-7RZt6gA3wyp1cxIWBYFK+fYFSZDbjHcwYa2snOmDw1Y=";
++    sha256 = "sha256-YHmmF9tYDgMieLCs9My7NU16Ysq4n2sxWT/7MpaerkI=";
+   };
+ 
+   patches = [
+     # We look for plugins in `/run/current-system/sw/lib/` because
+     # there are multiple plugin providers (e.g. gala and wingpanel).
+     ./plugins-dir.patch
 -
--stdenv.mkDerivation rec {
--  pname = "gnome-settings-daemon";
--  version = "3.38.2";
--
--  src = fetchurl {
--    url = "mirror://gnome/sources/gnome-settings-daemon/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "136p3prdqvc0lvrcqs4h7crpnfqnimqklpzjivq5w4g1rhbdbhrj";
--  };
--
--  patches = [
--    # https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/merge_requests/202
+-    # WindowManager: save/restore easing on workspace switch
+-    # https://github.com/elementary/gala/pull/1430
 -    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/gnome-settings-daemon/commit/aae1e774dd9de22fe3520cf9eb2bfbf7216f5eb0.patch";
--      sha256 = "O4m0rOW8Zrgu3Q0p0OA8b951VC0FjYbOUk9MLzB9icI=";
+-      url = "https://github.com/elementary/gala/commit/1f94db16c627f73af5dc69714611815e4691b5e8.patch";
+-      sha256 = "sha256-PLNbAXyOG0TMn1y2QIBnL6BOQVqBA+DBgPOVJo4nDr8=";
 -    })
 -
--    (substituteAll {
--      src = ./fix-paths.patch;
--      inherit tzdata;
+-    # WindowSwitcher: fix initial alt-tab switcher indicator visibility
+-    # https://github.com/elementary/gala/pull/1417
+-    (fetchpatch {
+-      url = "https://github.com/elementary/gala/commit/e0095415cdbfc369e6482e84b8aaffc6a04cafe7.patch";
+-      sha256 = "sha256-n/BJPIrUaCQtBgDotOLq/bCAAccdbL6OwciXY115HsM=";
 -    })
 -
--    # Adjust to libgweather changes.
--    # https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/merge_requests/217
+-    # MultitaskingView: fix allocation assertions
+-    # https://github.com/elementary/gala/pull/1463
 -    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/gnome-settings-daemon/commit/82d88014dfca2df7e081712870e1fb017c16b808.patch";
--      sha256 = "H5k/v+M2bRaswt5nrDJFNn4gS4BdB0UfzdjUCT4yLKg=";
+-      url = "https://github.com/elementary/gala/commit/23c7edeb0ee9b0ff0aa48c1d19fbd1739df7af78.patch";
+-      sha256 = "sha256-OfIDBfVEZoY8vMu9F8gtfRg4TYA1MUAG94BSOBKVGcI=";
 -    })
 -
--    # Fix build with new meson
--    # plugins/power/meson.build:78:7: ERROR: Function does not take positional arguments.
--    # https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/merge_requests/283
+-    # Work around crash when receiving notifications
+-    # https://github.com/elementary/gala/pull/1497
 -    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/commit/afa7e4bb9c519e2daf500a6079088669500768c0.patch";
--      sha256 = "8wxJIKPoZyfs1t0zAsb5SVCdt297NUiGmXIBNI6hbCQ=";
--    })
--    # meson.build:86:3: ERROR: The `==` operator of str does not accept objects of type bool (True)
--    # https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/merge_requests/249
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/commit/28e28e9e598342c897ae5ca350d0da6f4aea057b.diff";
--      sha256 = "U+suR7wYjLWPqmkJpHm6pPOWL7sjL6GhIFX8MHrBRAY=";
+-      url = "https://github.com/elementary/gala/commit/8842e576e3e8643a018d506605f80d152e3f5cec.patch";
+-      sha256 = "sha256-xu9Rh7TH0ccRU1TInTNTm+dDaCXj5aaEwDw3rBW02q8=";
 -    })
 -
--    # Port to gweather4
+-    # ShadowEffect: let Clutter know the shadow's size
+-    # https://github.com/elementary/gala/pull/1500
 -    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/commit/66cae69ad82cfc59435016fba737ce046ffb7e66.patch";
--      sha256 = "zf8/rkKdQQFNV/qx/jo4kx1KoLl7SUSu4/T1OBGrZ4c=";
+-      url = "https://github.com/elementary/gala/commit/34a208e26d2ee0bf4a1689c8ad6ddfc06c540ff8.patch";
+-      sha256 = "sha256-KPIXNWTlKGc3JImt82t5lmcMu0bqrPx1JNv+TbsxhOg=";
+-    })
+-
+-    # Fix awkward two-finger scroll in multitasking view
+-    # https://github.com/elementary/gala/pull/1499
+-    (fetchpatch {
+-      url = "https://github.com/elementary/gala/commit/c175d2662dd05e940a5b3311cc9dc285242b7fc5.patch";
+-      sha256 = "sha256-xsxYDagPmaNSZO/Cj7NjPqBHCc1hrqvpboAvPIg9P58=";
+-    })
+-
+-    # Fix crash when monitor is turned off
+-    # https://github.com/elementary/gala/pull/1491
+-    (fetchpatch {
+-      url = "https://github.com/elementary/gala/commit/1487660812a343e6a6178881e6e7b25c2405cece.patch";
+-      sha256 = "sha256-YsRaWmDSg0h0RFTUOoMxlNcKoA4MNa8AhW1GGmk8qLA=";
+-    })
+-
+-    # Fix quick zooming (next 3 patches)
+-    # https://github.com/elementary/gala/pull/1501
+-    (fetchpatch {
+-      url = "https://github.com/elementary/gala/commit/b9c5c9c79a045c3eef7695f74f82d851438ba7e2.patch";
+-      sha256 = "sha256-PGjf/B/7UQxpW0Pby7ZXuMoDlamZwEaDvaN9PaRulHU=";
 -    })
 -    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/commit/f390e6e9d56ce7d3e3a725b8204d81c0b6240515.patch";
--      sha256 = "8mfnlhkSF9ogjVWE+IESzRQzrxHQSwUWsq5OLBM08iM=";
+-      url = "https://github.com/elementary/gala/commit/49d3ddae5b631027466ff528c2935e05a8f5dc3f.patch";
+-      sha256 = "sha256-hvm2GcqiMYYxOLpQFXdyz325jZme7W+VYipu5goKoiU=";
 -    })
--
--    # Use geocode-glib_2 dependency
--    # https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/merge_requests/300
 -    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/commit/03739474621e579e10b72577960ff94b4001e7ff.patch";
--      sha256 = "W4uD4ChNPZSsmQfmfmmXFA2Sm1RDkV7MqG8DmT4qeCY=";
+-      url = "https://github.com/elementary/gala/commit/45126e4c2d3736e872c05941a2047a54788cd011.patch";
+-      sha256 = "sha256-LdhFFFNwvF1p1LqJXer8+DOgAptiHZHlfnQBwVEIZjo=";
 -    })
--  ];
--
--  nativeBuildInputs = [
--    meson
--    ninja
--    pkg-config
--    perl
--    gettext
--    libxml2
--    libxslt
--    docbook_xsl
--    wrapGAppsHook
--    python3
--  ];
--
--  buildInputs = [
--    gtk3
--    glib
--    gsettings-desktop-schemas
--    modemmanager
--    networkmanager
--    libnotify
--    libgnomekbd # for org.gnome.libgnomekbd.keyboard schema
--    gnome-desktop
--    lcms2
--    libpulseaudio
--    alsa-lib
--    libcanberra-gtk3
--    upower
--    colord
--    libgweather
--    nss
--    polkit
--    geocode-glib_2
--    geoclue2
--    systemd
--    libgudev
--    libwacom
--    gcr
--  ];
--
--  mesonFlags = [
--    "-Dudev_dir=${placeholder "out"}/lib/udev"
--    "-Dgnome_session_ctl_path=${gnome-session-ctl}/libexec/gnome-session-ctl"
--  ];
--
--  # Default for release buildtype but passed manually because
--  # we're using plain
--  env.NIX_CFLAGS_COMPILE = "-DG_DISABLE_CAST_CHECKS";
--
--  postPatch = ''
--    for f in gnome-settings-daemon/codegen.py plugins/power/gsd-power-constants-update.pl meson_post_install.py; do
--      chmod +x $f
--      patchShebangs $f
--    done
--  '';
--
--  meta = with lib; {
--    description = "GNOME Settings Daemon";
--    homepage = "https://gitlab.gnome.org/GNOME/gnome-settings-daemon/";
--    license = licenses.gpl2Plus;
--    maintainers = teams.pantheon.members;
--    platforms = platforms.linux;
--  };
--}
-diff --git a/pkgs/desktops/gnome/core/gnome-settings-daemon/3.38/fix-paths.patch b/pkgs/desktops/gnome/core/gnome-settings-daemon/3.38/fix-paths.patch
-deleted file mode 100644
-index 2229302cab7c..000000000000
---- a/pkgs/desktops/gnome/core/gnome-settings-daemon/3.38/fix-paths.patch
-+++ /dev/null
-@@ -1,15 +0,0 @@
----- a/plugins/datetime/tz.h
--+++ b/plugins/datetime/tz.h
--@@ -27,11 +27,7 @@
-- 
-- #include <glib.h>
-- 
---#ifndef __sun
---#  define TZ_DATA_FILE "/usr/share/zoneinfo/zone.tab"
---#else
---#  define TZ_DATA_FILE "/usr/share/lib/zoneinfo/tab/zone_sun.tab"
---#endif
--+#define TZ_DATA_FILE "@tzdata@/share/zoneinfo/zone.tab"
-- 
-- typedef struct _TzDB TzDB;
-- typedef struct _TzLocation TzLocation;
-diff --git a/pkgs/desktops/gnome/core/gnome-settings-daemon/42/default.nix b/pkgs/desktops/gnome/core/gnome-settings-daemon/42/default.nix
-new file mode 100644
-index 000000000000..e05040cc6e4c
---- /dev/null
-+++ b/pkgs/desktops/gnome/core/gnome-settings-daemon/42/default.nix
-@@ -0,0 +1,135 @@
-+{ stdenv
-+, lib
-+, fetchpatch
-+, substituteAll
-+, fetchurl
-+, meson
-+, ninja
-+, pkg-config
-+, gnome
-+, perl
-+, gettext
-+, gtk3
-+, glib
-+, libnotify
-+, libgnomekbd
-+, lcms2
-+, libpulseaudio
-+, alsa-lib
-+, libcanberra-gtk3
-+, upower
-+, colord
-+, libgweather
-+, polkit
-+, gsettings-desktop-schemas
-+, geoclue2
-+, systemd
-+, libgudev
-+, libwacom
-+, libxslt
-+, libxml2
-+, modemmanager
-+, networkmanager
-+, gnome-desktop
-+, geocode-glib_2
-+, docbook_xsl
-+, wrapGAppsHook
-+, python3
-+, tzdata
-+, nss
-+, gcr
-+, gnome-session-ctl
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "gnome-settings-daemon";
-+  version = "42.2";
-+
-+  src = fetchurl {
-+    url = "mirror://gnome/sources/gnome-settings-daemon/${lib.versions.major version}/${pname}-${version}.tar.xz";
-+    sha256 = "nESXFKqOwSccDbUTffNFgZWUPwXM0KyJNdkzl3cLqwA=";
-+  };
-+
-+  patches = [
-+    # https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/merge_requests/202
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/gnome-settings-daemon/commit/aae1e774dd9de22fe3520cf9eb2bfbf7216f5eb0.patch";
-+      sha256 = "O4m0rOW8Zrgu3Q0p0OA8b951VC0FjYbOUk9MLzB9icI=";
-+    })
-+
-+    (substituteAll {
-+      src = ./fix-paths.patch;
-+      inherit tzdata;
-+    })
-+
-+    # Use geocode-glib_2 dependency
-+    # https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/merge_requests/300
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/commit/03739474621e579e10b72577960ff94b4001e7ff.patch";
-+      sha256 = "W4uD4ChNPZSsmQfmfmmXFA2Sm1RDkV7MqG8DmT4qeCY=";
-+    })
-+  ];
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    perl
-+    gettext
-+    libxml2
-+    libxslt
-+    docbook_xsl
-+    wrapGAppsHook
-+    python3
-+  ];
-+
-+  buildInputs = [
-+    gtk3
-+    glib
-+    gsettings-desktop-schemas
-+    modemmanager
-+    networkmanager
-+    libnotify
-+    libgnomekbd # for org.gnome.libgnomekbd.keyboard schema
-+    gnome-desktop
-+    lcms2
-+    libpulseaudio
-+    alsa-lib
-+    libcanberra-gtk3
-+    upower
-+    colord
-+    libgweather
-+    nss
-+    polkit
-+    geocode-glib_2
-+    geoclue2
-+    systemd
-+    libgudev
-+    libwacom
-+    gcr
-+  ];
-+
-+  mesonFlags = [
-+    "-Dudev_dir=${placeholder "out"}/lib/udev"
-+    "-Dgnome_session_ctl_path=${gnome-session-ctl}/libexec/gnome-session-ctl"
-+  ];
-+
-+  # Default for release buildtype but passed manually because
-+  # we're using plain
-+  env.NIX_CFLAGS_COMPILE = "-DG_DISABLE_CAST_CHECKS";
-+
-+  postPatch = ''
-+    for f in gnome-settings-daemon/codegen.py plugins/power/gsd-power-constants-update.pl meson_post_install.py; do
-+      chmod +x $f
-+      patchShebangs $f
-+    done
-+  '';
-+
-+  meta = with lib; {
-+    description = "GNOME Settings Daemon";
-+    homepage = "https://gitlab.gnome.org/GNOME/gnome-settings-daemon/";
-+    license = licenses.gpl2Plus;
-+    maintainers = teams.pantheon.members;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/desktops/gnome/core/gnome-settings-daemon/42/fix-paths.patch b/pkgs/desktops/gnome/core/gnome-settings-daemon/42/fix-paths.patch
-new file mode 100644
-index 000000000000..2229302cab7c
---- /dev/null
-+++ b/pkgs/desktops/gnome/core/gnome-settings-daemon/42/fix-paths.patch
-@@ -0,0 +1,15 @@
-+--- a/plugins/datetime/tz.h
-++++ b/plugins/datetime/tz.h
-+@@ -27,11 +27,7 @@
-+ 
-+ #include <glib.h>
-+ 
-+-#ifndef __sun
-+-#  define TZ_DATA_FILE "/usr/share/zoneinfo/zone.tab"
-+-#else
-+-#  define TZ_DATA_FILE "/usr/share/lib/zoneinfo/tab/zone_sun.tab"
-+-#endif
-++#define TZ_DATA_FILE "@tzdata@/share/zoneinfo/zone.tab"
-+ 
-+ typedef struct _TzDB TzDB;
-+ typedef struct _TzLocation TzLocation;
-diff --git a/pkgs/desktops/gnome/default.nix b/pkgs/desktops/gnome/default.nix
-index 1e2c79eee928..155d8413ee2a 100644
---- a/pkgs/desktops/gnome/default.nix
-+++ b/pkgs/desktops/gnome/default.nix
-@@ -75,8 +75,8 @@ lib.makeScope pkgs.newScope (self: with self; {
+   ];
  
-   gnome-settings-daemon = callPackage ./core/gnome-settings-daemon { };
- 
--  # Using 3.38 to match Mutter used in Pantheon
--  gnome-settings-daemon338 = callPackage ./core/gnome-settings-daemon/3.38 { };
-+  # Using 42 to match Mutter used in Pantheon
-+  gnome-settings-daemon42 = callPackage ./core/gnome-settings-daemon/42 { };
- 
-   gnome-software = callPackage ./core/gnome-software { };
- 
-@@ -272,4 +272,5 @@ lib.makeScope pkgs.newScope (self: with self; {
-   gnome-devel-docs = throw "The ‘gnome.gnome-devel-docs’ package was removed as it is outdated and no longer relevant."; # added 2022-10-26
- 
-   mutter338 = throw "The ‘gnome.mutter338’ package was removed as it is no longer needed by Pantheon."; # added 2023-02-22
-+  gnome-settings-daemon338 = throw "The ‘gnome.gnome-settings-daemon338’ package was removed as it is no longer needed by Pantheon."; # added 2023-02-22
- }
-diff --git a/pkgs/desktops/pantheon/default.nix b/pkgs/desktops/pantheon/default.nix
-index cbd197afed8e..a96cce755c97 100644
---- a/pkgs/desktops/pantheon/default.nix
-+++ b/pkgs/desktops/pantheon/default.nix
-@@ -42,8 +42,8 @@ lib.makeScope pkgs.newScope (self: with self; {
- 
-   mutter = pkgs.gnome.mutter42;
- 
--  # Using 3.38 to match Mutter used in Pantheon
--  gnome-settings-daemon = pkgs.gnome.gnome-settings-daemon338;
-+  # Using 42 to match Mutter used in Pantheon
-+  gnome-settings-daemon = pkgs.gnome.gnome-settings-daemon42;
- 
-   elementary-gsettings-schemas = callPackage ./desktop/elementary-gsettings-schemas { };
- 
+   nativeBuildInputs = [
