@@ -1,29 +1,32 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] services/garage: init
-Date: Tue, 18 Oct 2022 12:22:17 +0000
-Message-ID: <190181.rc998134281@nixpkgs.nixlore.dev>
+Date: Tue, 18 Oct 2022 12:43:55 +0000
+Message-ID: <190181.rc998158667@nixpkgs.nixlore.dev>
 In-Reply-To: <190181.patch.9b7dc6cb1c6b@nixpkgs.nixlore.dev>
 References: <190181@nixpkgs.nixlore.dev> <190181.patch.9b7dc6cb1c6b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190181#discussion_r998134281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190181#discussion_r998158667
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/garage.nix b/nixos/modules/services/web-servers/garage.nix
-> @@ -0,0 +1,84 @@
+> diff --git a/nixos/tests/garage.nix b/nixos/tests/garage.nix
+> @@ -0,0 +1,168 @@
 > [...]
-> +        StateDirectory = mkIf (hasPrefix "/var/lib/garage" cfg.settings.data_dir && hasPrefix "/var/lib/garage" cfg.settings.metadata_dir) "garage";
-> +        DynamicUser = lib.mkDefault true;
-> +        ProtectHome = true;
-> +        NoNewPrivileges = true;
-> +      };
-> +      environment = {
-> +        RUST_LOG = lib.mkDefault "garage=${cfg.logLevel}";
-> +        RUST_BACKTRACE = lib.mkDefault "1";
+> +
+> +      for key in nodes:
+> +        for other_key in nodes:
+> +          if other_key != key:
+> +            other_id = node_ids[other_key]
+> +            get_machine(key).succeed(f"garage-manage node connect {other_id.node_id}@{other_id.host}")
+> +
+> +      # Provide a unique zone called `nixcon` for all the nodes.
 
-I'm unsure, if a production service should run with RUST_BACKTRACE set as default.
-I only see `nixos/modules/services/matrix/conduit.nix` using this in `extraEnvironment` as an example.
-This way one could also set RUST_BACKTRACE="full".
+Shouldn't zones be numbered (dc1) or location-based, so one can conclude, that these are used for redundancy decisions?
+
+And maybe add a warning, that this test use only one zone.
+I heard rumors, that such tests are used to bootstrap these services. ;)
+
+BTW: Why is this zone called nixcon? ;)
