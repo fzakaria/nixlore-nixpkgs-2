@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: 1.23.11 -> 1.24.6
-Date: Sun, 16 Oct 2022 00:13:39 +0000
-Message-ID: <183451.closed.1665879219@nixpkgs.nixlore.dev>
-In-Reply-To: <183451@nixpkgs.nixlore.dev>
-References: <183451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clamav: 0.105.0 -> 0.105.1
+Date: Tue, 18 Oct 2022 12:05:59 +0000
+Message-ID: <183206.c1282279513@nixpkgs.nixlore.dev>
+In-Reply-To: <183206@nixpkgs.nixlore.dev>
+References: <183206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183451
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183206#issuecomment-1282279513
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR #196580 for `release-22.05`.
