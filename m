@@ -1,39 +1,81 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdfdiff: 0.92 -> 0.93
-Date: Tue, 18 Oct 2022 03:28:43 +0000
-Message-ID: <196519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdfdiff: 0.92 -> 0.93
+Date: Tue, 18 Oct 2022 03:28:44 +0000
+Message-ID: <196519.patch.e2dfb801b60c@nixpkgs.nixlore.dev>
+In-Reply-To: <196519@nixpkgs.nixlore.dev>
+References: <196519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196519/commits/e2dfb801b60ce06c898dc983063603e8779e3f4d
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196519
-base-commit: 88eab1e431cabd0ed621428d8b40d425a07af39f
+ pkgs/applications/misc/pdfdiff/default.nix | 42 ++++++++++++----------
+ 1 file changed, 24 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/applications/misc/pdfdiff/default.nix b/pkgs/applications/misc/pdfdiff/default.nix
+index e21b06bf25ca..1db342260ab3 100644
+--- a/pkgs/applications/misc/pdfdiff/default.nix
++++ b/pkgs/applications/misc/pdfdiff/default.nix
+@@ -1,34 +1,40 @@
+-{ lib, python2Packages, fetchurl, xpdf }:
++{ lib, stdenv, python3Packages, fetchFromGitHub, makeWrapper, xpdf, testers, pdfdiff }:
+ 
+-python2Packages.buildPythonApplication rec {
++stdenv.mkDerivation rec {
+   pname = "pdfdiff";
+-  version = "0.92";
++  version = "0.93";
+ 
+-  src = fetchurl {
+-    url = "https://www.cs.ox.ac.uk/people/cas.cremers/downloads/software/pdfdiff.py";
+-    sha256 = "0zxwjjbklz87wkbhkmsvhc7xmv5php7m2a9vm6ydhmhlxsybf836";
++  src = fetchFromGitHub {
++    owner = "cascremers";
++    repo = "pdfdiff";
++    rev = version;
++    sha256 = "sha256-NPki/PFm0b71Ksak1mimR4w6J2a0jBCbQDTMQR4uZFI=";
+   };
+ 
+-  buildInputs = [  python2Packages.wrapPython ];
++  postPatch = ''
++    sed -i -r 's|progName = "pdfdiff.py"|progName = "pdfdiff"|' pdfdiff.py
++  '';
++
++  nativeBuildInputs = [ makeWrapper ];
+ 
+   dontConfigure = true;
+   dontBuild = true;
+   doCheck = false;
+ 
+-  unpackPhase = "cp $src pdfdiff.py";
++  installPhase = ''
++    install -D -m 0755 pdfdiff.py $out/bin/pdfdiff
++  '';
+ 
+-  postPatch = ''
+-    sed -i -r 's|pdftotextProgram = "pdftotext"|pdftotextProgram = "${xpdf}/bin/pdftotext"|' pdfdiff.py
+-    sed -i -r 's|progName = "pdfdiff.py"|progName = "pdfdiff"|' pdfdiff.py
+-    '';
++  postFixup = ''
++    substituteInPlace $out/bin/pdfdiff --replace "#!/usr/bin/env python3" "#!${python3Packages.python.interpreter}"
+ 
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp pdfdiff.py $out/bin/pdfdiff
+-    chmod +x $out/bin/pdfdiff
++    wrapProgram $out/bin/pdfdiff --prefix PATH : ${lib.makeBinPath [ xpdf ]}
++  '';
+ 
+-    substituteInPlace $out/bin/pdfdiff --replace "#!/usr/bin/python" "#!${python2Packages.python.interpreter}"
+-    '';
++  passthru.tests.version = testers.testVersion {
++    package = pdfdiff;
++    command = "pdfdiff --help";
++  };
+ 
+   meta = with lib; {
+     homepage = "http://www.cs.ox.ac.uk/people/cas.cremers/misc/pdfdiff.html";
