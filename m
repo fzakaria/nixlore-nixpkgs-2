@@ -1,42 +1,91 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pleroma: 2.4.3 -> 2.4.4
-Date: Tue, 18 Oct 2022 17:26:49 +0000
-Message-ID: <196625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pleroma: 2.4.3 -> 2.4.4
+Date: Tue, 18 Oct 2022 17:26:50 +0000
+Message-ID: <196625.patch.249a6382db4a@nixpkgs.nixlore.dev>
+In-Reply-To: <196625@nixpkgs.nixlore.dev>
+References: <196625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196625/commits/249a6382db4a0df72c4aac74b96221ef5d6aaa5a
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 https://pleroma.social/announcements/2022/10/08/pleroma-security-release-2.4.4/
-
-Depends on https://github.com/NixOS/nixpkgs/pull/196619
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196625
-base-commit: 66fb0ca69f47d7f74012923857fad85915d993e1
+ pkgs/servers/pleroma/default.nix | 14 ++++++++------
+ pkgs/servers/pleroma/mix.nix     | 15 ++++++++++++++-
+ 2 files changed, 22 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/servers/pleroma/default.nix b/pkgs/servers/pleroma/default.nix
+index e4204f28f1d5..0b8cd34dcdd8 100644
+--- a/pkgs/servers/pleroma/default.nix
++++ b/pkgs/servers/pleroma/default.nix
+@@ -7,14 +7,14 @@
+ 
+ beamPackages.mixRelease rec {
+   pname = "pleroma";
+-  version = "2.4.3";
++  version = "2.4.4";
+ 
+   src = fetchFromGitLab {
+     domain = "git.pleroma.social";
+     owner = "pleroma";
+     repo = "pleroma";
+     rev = "v${version}";
+-    sha256 = "sha256-x8j/2Eot/EEHsedgZntB5MPxlYMNDlFyZtmiMdhcS7U=";
++    sha256 = "sha256-0I1Hh2KDpUsjRe/qwIWhQBMWPr/c2RkUQk/Mxti+6ZU=";
+   };
+   stripDebug = false;
+ 
+@@ -119,11 +119,13 @@ beamPackages.mixRelease rec {
+         name = "crypt";
+         version = "0.4.3";
+ 
+-        src = fetchFromGitHub {
+-          owner = "msantos";
++        src = fetchFromGitLab {
++          domain = "git.pleroma.social";
++          group = "pleroma";
++          owner = "elixir-libraries";
+           repo = "crypt";
+-          rev = "f75cd55325e33cbea198fb41fe41871392f8fb76";
+-          sha256 = "sha256-ZYhZTe7cTITkl8DZ4z2IOlxTX5gnbJImu/lVJ2ZjR1o=";
++          rev = "cf2aa3f11632e8b0634810a15b3e612c7526f6a3";
++          sha256 = "sha256-48QIsgyEaDzvnihdsFy7pYURLFcb9G8DXIrf5Luk3zo=";
+         };
+ 
+         postInstall = "mv $out/lib/erlang/lib/crypt-${version}/priv/{source,crypt}.so";
+diff --git a/pkgs/servers/pleroma/mix.nix b/pkgs/servers/pleroma/mix.nix
+index 9c512889531c..4f57f0eadfbd 100644
+--- a/pkgs/servers/pleroma/mix.nix
++++ b/pkgs/servers/pleroma/mix.nix
+@@ -1380,7 +1380,7 @@ let
+       src = fetchHex {
+         pkg = "${name}";
+         version = "${version}";
+-        sha256 = "sha256-aJTmihIPRUU02ZBF6jMl93QOpxJgvDFfguKXMdVwpug=";
++        sha256 = "1s56f3ak35z2h9gk3g302akhwx7p4lrylichv4s4ai8g2a5fd538";
+       };
+ 
+       beamDeps = [];
+@@ -1515,5 +1515,18 @@ let
+ 
+       beamDeps = [];
+     };
++
++    websockex = buildMix rec {
++      name = "websockex";
++      version = "0.4.3";
++
++      src = fetchHex {
++        pkg = "${name}";
++        version = "${version}";
++        sha256 = "1r2kmi2pcmdzvgbd08ci9avy0g5p2lhx80jn736a98w55c3ygwlm";
++      };
++
++      beamDeps = [];
++    };
+   };
+ in self
