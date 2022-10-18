@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] WIP nixos/opengl: move to hardware.drivers
-Date: Sun, 16 Oct 2022 17:52:03 +0000
-Message-ID: <158079.rc996472779@nixpkgs.nixlore.dev>
+Date: Tue, 18 Oct 2022 09:36:35 +0000
+Message-ID: <158079.rc997966407@nixpkgs.nixlore.dev>
 In-Reply-To: <158079.rc996428706@nixpkgs.nixlore.dev>
 References: <158079@nixpkgs.nixlore.dev> <158079.rc996428706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158079#discussion_r996472779
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158079#discussion_r997966407
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      dri support is now always enabled in Mesa.
 > +    '')
 
-what's the desired way forward? I thought this was the canonical way to do it.
-
-I only added the first 4 `opengl` lines, the `vaapiDrivers` and `s3tc` lines existed already.
-https://github.com/NixOS/nixpkgs/blob/a941ed551305a3b21489b59bda2330b9faafcbdb/nixos/modules/hardware/opengl.nix#L28-L31
-
-The `driSupport` I removed because all the consuming logic just was never used and implied.
+You could use `mkRenamedOptionModuleWith { sinceRelease = 2211; from = ...; to = ...; }`. This will start warning on `master` when 2205 is EOL.
