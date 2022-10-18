@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "andreoss" <andreoss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Backport 193938 to release 22.05
-Date: Tue, 18 Oct 2022 12:45:53 +0000
-Message-ID: <194723.merged.1666097153@nixpkgs.nixlore.dev>
-In-Reply-To: <194723@nixpkgs.nixlore.dev>
-References: <194723@nixpkgs.nixlore.dev>
+Subject: Re: services.openssh.hostKeys permissions are too open
+Date: Tue, 18 Oct 2022 13:09:43 +0000
+Message-ID: <194599.c1282361675@nixpkgs.nixlore.dev>
+In-Reply-To: <194599@nixpkgs.nixlore.dev>
+References: <194599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194723
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194599#issuecomment-1282361675
+X-GitHub-Login: andreoss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 5b6b18163894e469a96268c2226198a05b13b9ab.
+The workaround works
