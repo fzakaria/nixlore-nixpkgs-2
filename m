@@ -1,37 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Ashdemai" <Ashdemai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.fastbencode: 0.0.12 -> 0.0.13
-Date: Tue, 18 Oct 2022 19:02:57 +0000
-Message-ID: <196512.c1282874720@nixpkgs.nixlore.dev>
-In-Reply-To: <196512@nixpkgs.nixlore.dev>
-References: <196512@nixpkgs.nixlore.dev>
+Subject: Re: Replace PolyMC with successor
+Date: Tue, 18 Oct 2022 19:24:33 +0000
+Message-ID: <196480.c1282896791@nixpkgs.nixlore.dev>
+In-Reply-To: <196480@nixpkgs.nixlore.dev>
+References: <196480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196512#issuecomment-1282874720
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196480#issuecomment-1282896791
+X-GitHub-Login: Ashdemai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 196512` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- hydra-unstable
-
-  15 packages built:
-
-- breezy (python310Packages.breezy)
-- cabal2nix
-- dep2nix
-- devpi-client
-- flatpak-builder
-- hydra_unstable
-- nix-prefetch-bzr
-- nix-prefetch-scripts
-- nix-update-source
-- python310Packages.check-manifest
-- python310Packages.fastbencode
-- python39Packages.breezy
-- python39Packages.check-manifest
-- python39Packages.fastbencode
-- vcstool
+PolyMC is not compromised, no malicious code has been introduced to the project. Why not check the commits yourself before believing what are now competitors to the project?
+The only thing that was removed was the CoC and added a new key because they removed it on their way out.
