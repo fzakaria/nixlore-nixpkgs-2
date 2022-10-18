@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.semver: init at 0.1.0
-Date: Tue, 18 Oct 2022 14:42:29 +0000
-Message-ID: <196364.merged.1666104149@nixpkgs.nixlore.dev>
-In-Reply-To: <196364@nixpkgs.nixlore.dev>
-References: <196364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xournalpp: 1.1.1 -> 1.1.2
+Date: Tue, 18 Oct 2022 14:53:51 +0000
+Message-ID: <196431.r1145990449@nixpkgs.nixlore.dev>
+In-Reply-To: <196431@nixpkgs.nixlore.dev>
+References: <196431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196364
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196431#pullrequestreview-1145990449
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b593442345ecbdf689a749a68bc89d5ec1cfe397.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
