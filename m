@@ -1,22 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hy.withPackages: override meta.mainProgram
-Date: Tue, 18 Oct 2022 22:30:51 +0000
-Message-ID: <196384.c1283082302@nixpkgs.nixlore.dev>
-In-Reply-To: <196384@nixpkgs.nixlore.dev>
-References: <196384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrapFish: use `writeShellApplication` and add `runtimeInputs`
+Date: Tue, 18 Oct 2022 22:33:21 +0000
+Message-ID: <196464.merged.1666132401@nixpkgs.nixlore.dev>
+In-Reply-To: <196464@nixpkgs.nixlore.dev>
+References: <196464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196384#issuecomment-1283082302
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196464
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The problem, that I see with that is, that we are also inheriting the `license` attribute. This means we are effectively stating that this combination of packages has the same license as `hy` itself. I would propose to set the `license` attribute to `null` at least.
-> 
-> >  passthru = hy.passthru; # so we can call `(hy.withPackages (_: [])).withPackages`, not that this work as expected though
-> 
-> Should we leave it out until it works then?
-> 
-
-Can we filter the license attribute them? Setting it to null can have unintended consequences.
+Merged into master as 0056b112372d4b319d8bcf12d034641ff8b7cb0c.
