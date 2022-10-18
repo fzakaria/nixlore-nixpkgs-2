@@ -1,17 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waynergy: init at 0.0.13
-Date: Tue, 18 Oct 2022 13:00:11 +0000
-Message-ID: <196478.r1145770860@nixpkgs.nixlore.dev>
-In-Reply-To: <196478@nixpkgs.nixlore.dev>
-References: <196478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/virtualisation: fix oci-containers with docker
+Date: Tue, 18 Oct 2022 13:06:19 +0000
+Message-ID: <196447.merged.1666098379@nixpkgs.nixlore.dev>
+In-Reply-To: <196447@nixpkgs.nixlore.dev>
+References: <196447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196478#pullrequestreview-1145770860
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196447
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+Merged into master as 314959198fcd9ecd3eb32a4b6dbf9e6eee364464.
