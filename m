@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Vivien-lelouette" <Vivien-lelouette@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/printing: add services.printing.stateless option
-Date: Tue, 18 Oct 2022 21:22:12 +0000
-Message-ID: <196477.merged.1666128132@nixpkgs.nixlore.dev>
-In-Reply-To: <196477@nixpkgs.nixlore.dev>
-References: <196477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ardour: 6.9 -> 7.1
+Date: Tue, 18 Oct 2022 21:25:49 +0000
+Message-ID: <196290.c1283023802@nixpkgs.nixlore.dev>
+In-Reply-To: <196290@nixpkgs.nixlore.dev>
+References: <196290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196477
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196290#issuecomment-1283023802
+X-GitHub-Login: Vivien-lelouette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e188e93b8fb8028de3a9d44158d384d4d8411cfa.
+I can't wait to try it out :)
