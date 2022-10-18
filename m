@@ -1,38 +1,75 @@
 From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linuxHeaders: use elf-header from build packages
-Date: Tue, 18 Oct 2022 00:28:40 +0000
-Message-ID: <196502.patch.4b73e231f9bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linuxHeaders: fix cross-compilation from darwin to mips
+Date: Tue, 18 Oct 2022 00:28:41 +0000
+Message-ID: <196502.patch.b45cf446ea50@nixpkgs.nixlore.dev>
 In-Reply-To: <196502@nixpkgs.nixlore.dev>
 References: <196502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196502/commits/4b73e231f9bb41a2fbc7720923715899b26bdb97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196502/commits/b45cf446ea501649bdccef866fb01e5b1042143c
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Splicing does not work correctly here, so elf-header was being
-pulled from the host packages. It must be pulled from the build
-packages since it is used by the HOSTCC for build-time tools.
+mips tools require endian headers which are different on darwin.
+Add stub headers to define the appropriate byte swap functions.
 
-Note that using buildPackages here causes infinite recursion.
-
-Fixes darwin -> linux-mips cross-compilation of linuxHeaders.
+Co-authored-by: Adam Joseph <54836058+amjoseph-nixpkgs@users.noreply.github.com>
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../linux/kernel-headers/default.nix          | 30 +++++++++++++++++++
+ 1 file changed, 30 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 93554e795c6c..1dd4b4b71133 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24853,7 +24853,7 @@ with pkgs;
-   lkl = callPackage ../applications/virtualization/lkl { };
-   lklWithFirewall = callPackage ../applications/virtualization/lkl { firewallSupport = true; };
+diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
+index daa8c1ae2019..0b38a31fe956 100644
+--- a/pkgs/os-specific/linux/kernel-headers/default.nix
++++ b/pkgs/os-specific/linux/kernel-headers/default.nix
+@@ -1,11 +1,37 @@
+ { stdenvNoCC, lib, buildPackages, fetchurl, perl, elf-header
+ , bison ? null, flex ? null, python ? null, rsync ? null
++, writeTextFile
+ }:
  
--  inherit (callPackages ../os-specific/linux/kernel-headers { })
-+  inherit (callPackages ../os-specific/linux/kernel-headers { inherit (pkgsBuildBuild) elf-header; })
-     linuxHeaders makeLinuxHeaders;
+ assert stdenvNoCC.hostPlatform.isAndroid ->
+   (flex != null && bison != null && python != null && rsync != null);
  
-   klibc = callPackage ../os-specific/linux/klibc { };
+ let
++
++  # As part of building a hostPlatform=mips kernel, Linux creates and runs a
++  # tiny utility `arch/mips/boot/tools/relocs_main.c` for the buildPlatform.
++  # This utility references a glibc-specific header `byteswap.h`.  There is a
++  # compatibility header in gnulib for most BSDs, but not for Darwin, so we
++  # synthesize one here.
++  darwin-endian-h = writeTextFile {
++    name = "endian-h";
++    text = ''
++      #include <byteswap.h>
++    '';
++    destination = "/include/endian.h";
++  };
++  darwin-byteswap-h = writeTextFile {
++    name = "byteswap-h";
++    text = ''
++      #pragma once
++      #include <libkern/OSByteOrder.h>
++      #define bswap_16 OSSwapInt16
++      #define bswap_32 OSSwapInt32
++      #define bswap_64 OSSwapInt64
++    '';
++    destination = "/include/byteswap.h";
++  };
++
+   makeLinuxHeaders = { src, version, patches ? [] }: stdenvNoCC.mkDerivation {
+     inherit src;
+ 
+@@ -25,6 +51,10 @@ let
+       perl elf-header
+     ] ++ lib.optionals stdenvNoCC.hostPlatform.isAndroid [
+       flex bison python rsync
++    ] ++ lib.optionals (stdenvNoCC.buildPlatform.isDarwin &&
++                        stdenvNoCC.hostPlatform.isMips) [
++      darwin-endian-h
++      darwin-byteswap-h
+     ];
+ 
+     extraIncludeDirs = lib.optional (with stdenvNoCC.hostPlatform; isPower && is32bit && isBigEndian) ["ppc"];
