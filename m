@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update dotnet packages
-Date: Tue, 18 Oct 2022 17:54:53 +0000
-Message-ID: <195839.merged.1666115693@nixpkgs.nixlore.dev>
-In-Reply-To: <195839@nixpkgs.nixlore.dev>
-References: <195839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2022-10-13
+Date: Tue, 18 Oct 2022 18:02:13 +0000
+Message-ID: <195862.c1282800656@nixpkgs.nixlore.dev>
+In-Reply-To: <195862@nixpkgs.nixlore.dev>
+References: <195862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195839
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195862#issuecomment-1282800656
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff18febbfe28b5027832dc9f2772d49d8733c84e.
+0bea4a194f7103fcedc0226a74e50657875a7c4d also broke iortcw
