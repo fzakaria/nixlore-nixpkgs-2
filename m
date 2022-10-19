@@ -1,24 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.sphinxcontrib-spelling: 7.6.1 -> 7.6.2
-Date: Wed, 19 Oct 2022 05:56:43 +0000
-Message-ID: <196674.r1146887224@nixpkgs.nixlore.dev>
-In-Reply-To: <196674@nixpkgs.nixlore.dev>
-References: <196674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc11: Update back to 11.3 on Darwin
+Date: Wed, 19 Oct 2022 05:57:10 +0000
+Message-ID: <196565.c1283470190@nixpkgs.nixlore.dev>
+In-Reply-To: <196565@nixpkgs.nixlore.dev>
+References: <196565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196674#pullrequestreview-1146887224
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196565#issuecomment-1283470190
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 196674 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python310Packages.sphinxcontrib-spelling
-- python39Packages.sphinxcontrib-spelling
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Builds in progress at https://hydra.nixos.org/jobset/nixpkgs/pr-196565-darwin-gcc11.3
