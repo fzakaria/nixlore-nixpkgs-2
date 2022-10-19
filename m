@@ -1,19 +1,20 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell development shells are not very useful
-Date: Wed, 19 Oct 2022 14:22:57 +0000
-Message-ID: <196753.c1284100382@nixpkgs.nixlore.dev>
-In-Reply-To: <196753@nixpkgs.nixlore.dev>
-References: <196753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.dask-jobqueue: 0.8.0 -> 0.8.1
+Date: Wed, 19 Oct 2022 14:23:30 +0000
+Message-ID: <196757.c1284101192@nixpkgs.nixlore.dev>
+In-Reply-To: <196757@nixpkgs.nixlore.dev>
+References: <196757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196753#issuecomment-1284100382
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196757#issuecomment-1284101192
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for writing such detailed answers to such an underspecified question! It seems like both `foo.env` and `shellFor` do what I want (use Nix for dependencies) and I can add `cabal-install` to the build inputs so this is good.
+Result of `nixpkgs-review pr 196757` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`developPackage` doesn't seem to use `ghcWithPackages` so it still runs into missing `pkg-config` stuff when trying to build a package depending on e.g. `gnuidn`.
+  2 packages built:
 
-Agreed that there's no bug here, just needs better documentation.
+- python310Packages.dask-jobqueue
+- python39Packages.dask-jobqueue
