@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvitop: init at 0.10.0
-Date: Wed, 19 Oct 2022 21:32:20 +0000
-Message-ID: <196733.rc999952607@nixpkgs.nixlore.dev>
-In-Reply-To: <196733.rc999517032@nixpkgs.nixlore.dev>
-References: <196733@nixpkgs.nixlore.dev> <196733.rc999517032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] nextcloud-client: 3.6.0 -> 3.6.1
+Date: Wed, 19 Oct 2022 21:33:36 +0000
+Message-ID: <196762.merged.1666215216@nixpkgs.nixlore.dev>
+In-Reply-To: <196762@nixpkgs.nixlore.dev>
+References: <196762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196733#discussion_r999952607
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196762
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/nvitop/default.nix b/pkgs/tools/system/nvitop/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  propagatedBuildInputs = with python3Packages; [
-> +    cachetools
-> +    psutil
-> +    termcolor
-> +    nvidia-ml-py
-> +  ];
-> +
-> +  doCheck = false;
-
-We can do that, too.
+Merged into release-22.05 as 451c1a3e32ac73288d0f6fa48d53c9f2c1c5a3d8.
