@@ -1,15 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beam-modules/fetch-rebar-deps: Fix incorrect usage of 'prePhases' attr
-Date: Wed, 19 Oct 2022 15:53:03 +0000
-Message-ID: <194267.c1284232711@nixpkgs.nixlore.dev>
-In-Reply-To: <194267@nixpkgs.nixlore.dev>
-References: <194267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nixpkgs: make `nixpkgs.config` mergeable
+Date: Wed, 19 Oct 2022 17:16:00 +0000
+Message-ID: <194207.rc999740368@nixpkgs.nixlore.dev>
+In-Reply-To: <194207.rc999644923@nixpkgs.nixlore.dev>
+References: <194207@nixpkgs.nixlore.dev> <194207.rc999644923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194267#issuecomment-1284232711
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194207#discussion_r999740368
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you !
+> diff --git a/lib/types.nix b/lib/types.nix
+> @@ -884,6 +885,28 @@ rec {
+> [...]
+> +      check = builtins.isFunction;
+> +      merge = const
+> +        (foldl'
+> +          (final: override: pkgs:
+> +            let
+> +              final' = final pkgs;
+> +            in final' // (override.value (pkgs // final')))
+> +          (const {}));
+
+Is that `functionTo attrs` then?
