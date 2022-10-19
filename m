@@ -1,19 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] polymc,prismlauncher: replace PolyMC with PrismLauncher
-Date: Wed, 19 Oct 2022 17:30:35 +0000
-Message-ID: <196624.r1148015234@nixpkgs.nixlore.dev>
-In-Reply-To: <196624@nixpkgs.nixlore.dev>
-References: <196624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.aioswitcher: 3.0.3 -> 3.1.0
+Date: Wed, 19 Oct 2022 17:35:55 +0000
+Message-ID: <196750.merged.1666200955@nixpkgs.nixlore.dev>
+In-Reply-To: <196750@nixpkgs.nixlore.dev>
+References: <196750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196624#pullrequestreview-1148015234
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196750
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-can't test right now, but package LGTM
-
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+Merged into master as 6d011f9296bbc53e169eed147311e6494485f011.
