@@ -1,45 +1,21 @@
-From: "Michael Adler" <therisen06@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gofumpt: 0.3.1 -> 0.5.0
-Date: Wed, 19 Oct 2022 06:36:17 +0000
-Message-ID: <196716.patch.b9a22d597f76@nixpkgs.nixlore.dev>
-In-Reply-To: <196716@nixpkgs.nixlore.dev>
-References: <196716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pylutron-caseta: 0.16.0 -> 0.17.0
+Date: Wed, 19 Oct 2022 06:41:40 +0000
+Message-ID: <196709.c1283508897@nixpkgs.nixlore.dev>
+In-Reply-To: <196709@nixpkgs.nixlore.dev>
+References: <196709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196716/commits/b9a22d597f76e356062a475c0a9879e57d75008d
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196709#issuecomment-1283508897
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gofumpt/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 196709` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/gofumpt/default.nix b/pkgs/development/tools/gofumpt/default.nix
-index 9030a185d566..482a0f8df225 100644
---- a/pkgs/development/tools/gofumpt/default.nix
-+++ b/pkgs/development/tools/gofumpt/default.nix
-@@ -2,16 +2,19 @@
- 
- buildGoModule rec {
-   pname = "gofumpt";
--  version = "0.3.1";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "mvdan";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-uXRYVLFDyRZ83mth8Fh+MG9fNv2lUfE3BTljM9v9rjI=";
-+    hash = "sha256-3buGLgxAaAIwLXWLpX+K7VRx47DuvUI4W8vw4TuXSts=";
-   };
- 
--  vendorSha256 = "sha256-Il1E1yOejLEdKRRMqelGeJbHRjx4qFymf7N98BEdFzg=";
-+  vendorHash = "sha256-W0WKEQgOIFloWsB4E1RTICVKVlj9ChGSpo92X+bjNEk=";
-+
-+  # tests require network
-+  doCheck = false;
- 
-   meta = with lib; {
-     description = "A stricter gofmt";
+  3 packages built:
+
+- home-assistant-component-tests.lutron_caseta
+- python310Packages.pylutron-caseta
+- python39Packages.pylutron-caseta
