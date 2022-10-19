@@ -1,47 +1,32 @@
-From: "Roman Melnikov" <roman.melnikov@serokell.io>
+From: "Vladimir Serov" <me@cab404.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] Fix copr-cli src hash
-Date: Wed, 19 Oct 2022 04:32:27 +0000
-Message-ID: <196696.patch.4fb3bd7010f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] nix.conf: disable config checks on "checkConfig = false"
+Date: Wed, 19 Oct 2022 04:32:28 +0000
+Message-ID: <196696.patch.474aa7a8487f@nixpkgs.nixlore.dev>
 In-Reply-To: <196696@nixpkgs.nixlore.dev>
 References: <196696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196696/commits/4fb3bd7010f32f8564124f21fe5a9e102494bdd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196696/commits/474aa7a8487fc05d6ab1065efffd8f631c3848c1
 X-GitHub-Login: rvem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+checkConfig = false used to trigger on nix 2.3
 ---
- pkgs/tools/package-management/copr-cli/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ nixos/modules/services/misc/nix-daemon.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/package-management/copr-cli/default.nix b/pkgs/tools/package-management/copr-cli/default.nix
-index 89a0cbd58ce1..00d2fc837879 100644
---- a/pkgs/tools/package-management/copr-cli/default.nix
-+++ b/pkgs/tools/package-management/copr-cli/default.nix
-@@ -6,21 +6,19 @@ let
-     owner = "fedora-copr";
-     repo = "copr";
-     rev = "copr-cli-1.95-1";
--    sha256 = "0p6mrir6yhp9mi52dicd4j183bjvxlqdh03w57s7l22fcmrhsz26";
-+    sha256 = "1qhn1l4ikkf6z391q1n68m9c50h1wvxya4w25pnzryklqz9xfra4";
-   };
-   python-copr = buildPythonApplication {
-     propagatedBuildInputs = with python39Packages;
-       [ requests-toolbelt requests marshmallow six munch ];
--    src = common-src;
--    sourceRoot = "./python";
-+    src = "${common-src}/python";
-     name = "copr";
-     version = "1.112";
-   };
- in buildPythonApplication rec {
-   propagatedBuildInputs = with python39Packages;
-     [ requests humanize jinja2 simplejson python-copr ];
--  src = common-src;
--  sourceRoot = "./cli";
-+  src = "${common-src}/cli";
-   name = "copr-cli";
-   version = "1.95-1";
-   doCheck = false;
+diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
+index ba3ea4c47ac1..dfa4949f45a6 100644
+--- a/nixos/modules/services/misc/nix-daemon.nix
++++ b/nixos/modules/services/misc/nix-daemon.nix
+@@ -63,7 +63,7 @@ let
+         if pkgs.stdenv.hostPlatform != pkgs.stdenv.buildPlatform then ''
+           echo "Ignoring validation for cross-compilation"
+         ''
+-        else ''
++        else if !cfg.checkConfig then ":" else ''
+           echo "Validating generated nix.conf"
+           ln -s $out ./nix.conf
+           set -e
