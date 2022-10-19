@@ -1,21 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiounifi: 39 -> 40
-Date: Wed, 19 Oct 2022 10:43:17 +0000
-Message-ID: <196734.c1283800138@nixpkgs.nixlore.dev>
-In-Reply-To: <196734@nixpkgs.nixlore.dev>
-References: <196734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gosec: 2.13.1 -> 2.14.0
+Date: Wed, 19 Oct 2022 10:43:55 +0000
+Message-ID: <196735.c1283800944@nixpkgs.nixlore.dev>
+In-Reply-To: <196735@nixpkgs.nixlore.dev>
+References: <196735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196734#issuecomment-1283800138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196735#issuecomment-1283800944
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 196734` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 196735` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages built:
+  1 package built:
 
-- home-assistant-component-tests.unifi
-- python310Packages.aiounifi
-- python39Packages.aiounifi
+- gosec
