@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.nvidia-ml-py: init 11.515.48
-Date: Tue, 18 Oct 2022 20:50:56 +0000
-Message-ID: <189028.merged.1666126256@nixpkgs.nixlore.dev>
+Date: Wed, 19 Oct 2022 09:51:05 +0000
+Message-ID: <189028.c1283731875@nixpkgs.nixlore.dev>
 In-Reply-To: <189028@nixpkgs.nixlore.dev>
 References: <189028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189028
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189028#issuecomment-1283731875
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d93b59509cfbbdaec39896f7c19e61b9a033aba5.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/python-dll-import/22594/3
