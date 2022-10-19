@@ -1,27 +1,19 @@
 From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] GitHub runners: configurable user, environment, and service overrides + multiple runners
-Date: Wed, 19 Oct 2022 10:53:37 +0000
-Message-ID: <176691.rc999279916@nixpkgs.nixlore.dev>
-In-Reply-To: <176691.rc994845704@nixpkgs.nixlore.dev>
-References: <176691@nixpkgs.nixlore.dev> <176691.rc994845704@nixpkgs.nixlore.dev>
+Date: Wed, 19 Oct 2022 10:54:07 +0000
+Message-ID: <176691.r1147321555@nixpkgs.nixlore.dev>
+In-Reply-To: <176691@nixpkgs.nixlore.dev>
+References: <176691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176691#discussion_r999279916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176691#pullrequestreview-1147321555
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/github-runners.nix b/nixos/modules/services/continuous-integration/github-runners.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    systemd.services = flip mapAttrs' cfg (n: v:
-> +      let
-> +        svcName = "github-runner-${n}";
-> +      in
-> +        nameValuePair svcName
-> +        (import ./github-runner/service.nix (args // {
-> +          inherit svcName;
-> +          cfg = v;
+Approved.
 
-Thanks!
+Thanks for your effort!
+
+Reviewed-by: veehaitch <veehaitch@users.noreply.github.com>
