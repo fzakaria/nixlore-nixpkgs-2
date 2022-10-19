@@ -1,15 +1,21 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] zrythm: 1.0.0-alpha.28.1.3 -> 1.0.0-beta.3.10.1
-Date: Tue, 18 Oct 2022 20:00:54 +0000
-Message-ID: <190730.c1282935111@nixpkgs.nixlore.dev>
-In-Reply-To: <190730@nixpkgs.nixlore.dev>
-References: <190730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.2.16 -> 6.2.22
+Date: Wed, 19 Oct 2022 08:51:58 +0000
+Message-ID: <190704.c1283656572@nixpkgs.nixlore.dev>
+In-Reply-To: <190704@nixpkgs.nixlore.dev>
+References: <190704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190730#issuecomment-1282935111
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190704#issuecomment-1283656572
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I've already seen it, probably incompatible with the currently-in-staging `libpanel` version. I might need to bump it again.
+Result of `nixpkgs-review pr 190704` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- metasploit
+- msfpc
+- social-engineer-toolkit
