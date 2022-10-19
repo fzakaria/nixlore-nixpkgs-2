@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] stratis-cli: 3.2.0 -> 3.3.0
-Date: Wed, 19 Oct 2022 02:15:34 +0000
-Message-ID: <196680.patch.36948f3c6549@nixpkgs.nixlore.dev>
-In-Reply-To: <196680@nixpkgs.nixlore.dev>
-References: <196680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.scope-nvim: init at 2022-06-27
+Date: Wed, 19 Oct 2022 02:16:46 +0000
+Message-ID: <196678.c1283295503@nixpkgs.nixlore.dev>
+In-Reply-To: <196678@nixpkgs.nixlore.dev>
+References: <196678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196680/commits/36948f3c65496d39c99cb8ef0e84c12265754a6c
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196678#issuecomment-1283295503
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/stratis-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 196678` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/filesystems/stratis-cli/default.nix b/pkgs/tools/filesystems/stratis-cli/default.nix
-index 145d570b6a8c..066bc0b0d1d7 100644
---- a/pkgs/tools/filesystems/stratis-cli/default.nix
-+++ b/pkgs/tools/filesystems/stratis-cli/default.nix
-@@ -6,13 +6,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "stratis-cli";
--  version = "3.2.0";
-+  version = "3.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "stratis-storage";
-     repo = pname;
--    rev = "v${version}";
--    hash = "sha256-JQXTzvm4l/pl2T4djZ3HEdDQJdFE+I9doe8Iv5q34kw=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-tS9kjXE7wn5j13PO8c3C98MpFbgmR4le/PNKoXKPKQg=";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
+  32 packages built:
+
+- vimPlugins.SpaceVim
+- vimPlugins.ccc-nvim
+- vimPlugins.chad
+- vimPlugins.coc-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.coq-artifacts
+- vimPlugins.coq-thirdparty
+- vimPlugins.coq_nvim
+- vimPlugins.dial-nvim
+- vimPlugins.fern-vim
+- vimPlugins.fzf-lua
+- vimPlugins.kanagawa-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.material-nvim
+- vimPlugins.noice-nvim
+- vimPlugins.nvim-metals
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.octo-nvim
+- vimPlugins.onedark-nvim
+- vimPlugins.onedarkpro-nvim
+- vimPlugins.onenord-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.satellite-nvim
+- vimPlugins.scope-nvim
+- vimPlugins.suda-vim
+- vimPlugins.tokyonight-nvim
+- vimPlugins.trim-nvim
+- vimPlugins.vim-colorschemes
+- vimPlugins.vim-tpipeline
+- vimPlugins.vimtex
+- vimPlugins.zig-vim
