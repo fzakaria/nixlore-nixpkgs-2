@@ -1,43 +1,78 @@
-From: "rxiao" <ran.xiao@silverpond.com.au>
+From: "ran xiao" <ben.xiao@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] fix formatting
-Date: Wed, 19 Oct 2022 06:07:31 +0000
-Message-ID: <196708.patch.28da6e7346cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] download additional models
+Date: Wed, 19 Oct 2022 06:07:32 +0000
+Message-ID: <196708.patch.990dc26ae164@nixpkgs.nixlore.dev>
 In-Reply-To: <196708@nixpkgs.nixlore.dev>
 References: <196708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196708/commits/28da6e7346cfc422402041bd5245873ad9ead863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196708/commits/990dc26ae164fb40cbfc25113973a7175e47eb06
 X-GitHub-Login: benxiao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mediapipe/binary-hashes.nix | 2 +-
- pkgs/development/python-modules/mediapipe/default.nix       | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/mediapipe/default.nix      | 23 +++++++++++++++----
+ 1 file changed, 19 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mediapipe/binary-hashes.nix b/pkgs/development/python-modules/mediapipe/binary-hashes.nix
-index 4cff7274b558..14e4637bc652 100644
---- a/pkgs/development/python-modules/mediapipe/binary-hashes.nix
-+++ b/pkgs/development/python-modules/mediapipe/binary-hashes.nix
-@@ -6,4 +6,4 @@
-   cp310 = {
-     sha256 = "4a9622deabc54ebf259f5f958789c7e92a38d01938ae0dd01de017c4eb799580";
-   };
--}
-\ No newline at end of file
-+}
 diff --git a/pkgs/development/python-modules/mediapipe/default.nix b/pkgs/development/python-modules/mediapipe/default.nix
-index f85f966cf25a..a1ec3b6cb95f 100644
+index a1ec3b6cb95f..ce486ab74f13 100644
 --- a/pkgs/development/python-modules/mediapipe/default.nix
 +++ b/pkgs/development/python-modules/mediapipe/default.nix
-@@ -48,7 +48,7 @@ buildPythonPackage rec {
+@@ -1,6 +1,8 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, fetchurl
++, curl
+ , python3
+ , pythonOlder
+ , pythonAtLeast
+@@ -27,13 +29,20 @@ let
+ in
+ 
+ buildPythonPackage rec {
+-  
++
+   inherit pname version;
+   disabled = pythonOlder "3.8" || pythonAtLeast "3.11";
+   format = "wheel";
+   doCheck = false;
+ 
+-  src = let
++
++  poseHeavy = fetchurl {
++    url="https://storage.googleapis.com/mediapipe-assets/pose_landmark_heavy.tflite";
++    sha256="sha256-WeQtcbzUTL26vEGfD/dmhllf0mVBlWa9QAnvcD6o4f4=";
++  }; 
++
++  src =
++    let
+       pyShortVersion = "cp${builtins.replaceStrings ["."] [""] python.pythonVersion}";
+       binary-hash = (import ./binary-hashes.nix)."${pyShortVersion}";
+     in
+@@ -48,8 +57,8 @@ buildPythonPackage rec {
    nativeBuildInputs = [ pythonRelaxDepsHook autoPatchelfHook ];
  
    pythonRemoveDeps = [ "opencv-contrib-python" ];
--  
-+    
-   pythonRelaxDeps = ["protobuf"];
+-    
+-  pythonRelaxDeps = ["protobuf"];
++
++  pythonRelaxDeps = [ "protobuf" ];
  
    propagatedBuildInputs = with python.pkgs;[
+     opencv4
+@@ -60,6 +69,12 @@ buildPythonPackage rec {
+     matplotlib
+   ];
+ 
++
++  postInstall = ''
++  cp ${poseHeavy} $out/${python.sitePackages}/mediapipe/modules/pose_landmark/pose_landmark_heavy.tflite
++  '';
++
++
+   pythonImportsCheck = [ "mediapipe" ];
+ 
+   meta = with lib; {
