@@ -1,15 +1,35 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] retroarch: 1.11.0 -> 1.12.0
-Date: Wed, 19 Oct 2022 09:15:37 +0000
-Message-ID: <196623.merged.1666170937@nixpkgs.nixlore.dev>
-In-Reply-To: <196623@nixpkgs.nixlore.dev>
-References: <196623@nixpkgs.nixlore.dev>
+Subject: Proper module system documentation
+Date: Wed, 19 Oct 2022 09:17:29 +0000
+Message-ID: <196729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196623
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196729
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6e757f7c94a2cfed6c1e283dc5f1a69df655e3f.
+**Project description**
+
+The module system is scarcely documented, and only in the context of NixOS.
+
+Goals:
+- 
+- Be truthful to the architecture (not part of NixOS)
+- Make future docs work consistent and easier by using nixdoc
+
+Plan:
+
+- [ ] Phase 1 (as documented in the pad)
+  - [ ] Move types documentation to `lib.types` nixdoc (+ render in Nixpkgs manual + redirect from NixOS)
+  - [ ] Move options documentation to `lib.options` nixdoc (same)
+  - [ ] Move modules documentation to `lib.modules` nixdoc (same)
+- [ ] Phase 2
+  - [ ] Fill gaps in library docs
+  - [ ] Document types/concepts (taking info from "Context" part of https://github.com/NixOS/nixpkgs/issues/196729#issuecomment-3503259299 and/or other sources)
+  - [ ] Write/improve introductions
+  - [ ] Review usability of NixOS manual
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/196729
