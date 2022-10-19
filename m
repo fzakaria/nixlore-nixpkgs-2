@@ -1,41 +1,87 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rfc: init at 0.2.6
-Date: Wed, 19 Oct 2022 18:44:53 +0000
-Message-ID: <196795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rfc: init at 0.2.6
+Date: Wed, 19 Oct 2022 18:44:54 +0000
+Message-ID: <196795.patch.661294831548@nixpkgs.nixlore.dev>
+In-Reply-To: <196795@nixpkgs.nixlore.dev>
+References: <196795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196795/commits/661294831548257084f2b09ecfe698dd3b4ec00d
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/bfontaine/rfc
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196795
-base-commit: d639b2dfacdb3464faa11936a8c751ea3ff57775
+ pkgs/tools/misc/rfc/default.nix | 48 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/tools/misc/rfc/default.nix
+
+diff --git a/pkgs/tools/misc/rfc/default.nix b/pkgs/tools/misc/rfc/default.nix
+new file mode 100644
+index 000000000000..e58c35fef3bd
+--- /dev/null
++++ b/pkgs/tools/misc/rfc/default.nix
+@@ -0,0 +1,48 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++, curl
++, installShellFiles
++, makeWrapper
++}:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "rfc";
++  version = "0.2.6";
++
++  src = fetchFromGitHub {
++    owner = "bfontaine";
++    repo = "rfc";
++    rev = "v${version}";
++    hash = "sha256-dfaeTdJiJuKp8/k6LBP+RC60gTRHfHR5hhLD4ZWJufE=";
++  };
++
++  nativeBuildInputs = [ installShellFiles makeWrapper ];
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm755 -t $out/bin rfc
++    wrapProgram $out/bin/rfc \
++      --prefix PATH : ${lib.makeBinPath [ curl ]}
++    installManPage man/rfc.1
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "A tool to read RFCs from the command line";
++    longDescription = ''
++      rfc is a little tool written in Bash to read RFCs from the command-line.
++      It fetches RFCs and drafts from the Web and caches them locally.
++    '';
++    homepage = "https://github.com/bfontaine/rfc";
++    changelog = "https://github.com/bfontaine/rfc/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ azahi ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7a2194ba1c97..6b6463aaaf9a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36742,6 +36742,8 @@ with pkgs;
+ 
+   renderizer = callPackage ../development/tools/renderizer {};
+ 
++  rfc = callPackage ../tools/misc/rfc { };
++
+   rfc-bibtex = python3Packages.callPackage ../development/python-modules/rfc-bibtex { };
+ 
+   pick-colour-picker = python3Packages.callPackage ../applications/graphics/pick-colour-picker {
