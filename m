@@ -1,133 +1,76 @@
 From: "Skyler Grey" <skyler3665@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] prismlauncher: init at 5.0
-Date: Wed, 19 Oct 2022 07:57:57 +0000
-Message-ID: <196721.patch.0398dd769fa9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] release-notes-2205: suggest using prismlauncher
+Date: Wed, 19 Oct 2022 07:57:58 +0000
+Message-ID: <196721.patch.15d4e09deea0@nixpkgs.nixlore.dev>
 In-Reply-To: <196721@nixpkgs.nixlore.dev>
 References: <196721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196721/commits/0398dd769fa941ce8ce893b3f9e21dcd397e569e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196721/commits/15d4e09deea04f4e6775abc6e12046535bd469d8
 X-GitHub-Login: Minion3665
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Previously PolyMC was the suggested replacement for MultiMC
+- As PolyMC is marked as insecure and prismlauncher is a replacement,
+  this commit suggests using it instead
 ---
- pkgs/games/prismlauncher/default.nix | 94 ++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 +
- 2 files changed, 96 insertions(+)
- create mode 100644 pkgs/games/prismlauncher/default.nix
+ .../from_md/release-notes/rl-2205.section.xml | 20 +++++++++----------
+ .../manual/release-notes/rl-2205.section.md   | 10 +++++++++-
+ 2 files changed, 19 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/games/prismlauncher/default.nix b/pkgs/games/prismlauncher/default.nix
-new file mode 100644
-index 000000000000..a7797861f30a
---- /dev/null
-+++ b/pkgs/games/prismlauncher/default.nix
-@@ -0,0 +1,94 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, jdk8
-+, jdk
-+, zlib
-+, file
-+, wrapQtAppsHook
-+, xorg
-+, libpulseaudio
-+, qtbase
-+, libGL
-+, quazip
-+, glfw
-+, openal
-+, extra-cmake-modules
-+, tomlplusplus
-+, ghc_filesystem
-+, msaClientID ? ""
-+, jdks ? [ jdk jdk8 ]
-+,
-+}:
-+let
-+  libnbtplusplus = fetchFromGitHub {
-+    owner = "PrismLauncher";
-+    repo = "libnbtplusplus";
-+    rev = "2203af7eeb48c45398139b583615134efd8d407f";
-+    sha256 = "sha256-TvVOjkUobYJD9itQYueELJX3wmecvEdCbJ0FinW2mL4=";
-+  };
-+in
-+stdenv.mkDerivation rec {
-+  pname = "prismlauncher";
-+  version = "5.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "PrismLauncher";
-+    repo = "PrismLauncher";
-+    rev = version;
-+    sha256 = "sha256-oN+DpJ08N/ar5wLAahgpBV9DeHtMTwSrE7uOwT3A+Yo=";
-+  };
-+
-+  nativeBuildInputs = [ extra-cmake-modules ghc_filesystem cmake file jdk wrapQtAppsHook ];
-+  buildInputs = [ qtbase zlib quazip tomlplusplus ];
-+
-+  cmakeFlags = lib.optionals (msaClientID != "") [ "-DLauncher_MSA_CLIENT_ID=${msaClientID}" ];
-+  dontWrapQtApps = true;
-+
-+  postUnpack = ''
-+    rm -rf source/libraries/libnbtplusplus
-+    mkdir source/libraries/libnbtplusplus
-+    ln -s ${libnbtplusplus}/* source/libraries/libnbtplusplus
-+    chmod -R +r+w source/libraries/libnbtplusplus
-+    chown -R $USER: source/libraries/libnbtplusplus
-+  '';
-+
-+  postInstall =
-+    let
-+      libpath = with xorg;
-+        lib.makeLibraryPath [
-+          libX11
-+          libXext
-+          libXcursor
-+          libXrandr
-+          libXxf86vm
-+          libpulseaudio
-+          libGL
-+          glfw
-+          openal
-+          stdenv.cc.cc.lib
-+        ];
-+    in
-+    ''
-+      # xorg.xrandr needed for LWJGL [2.9.2, 3) https://github.com/LWJGL/lwjgl/issues/128
-+      wrapQtApp $out/bin/prismlauncher \
-+        --set LD_LIBRARY_PATH /run/opengl-driver/lib:${libpath} \
-+        --prefix PRISMLAUNCHER_JAVA_PATHS : ${lib.makeSearchPath "bin/java" jdks} \
-+        --prefix PATH : ${lib.makeBinPath [xorg.xrandr]}
-+    '';
-+
-+  meta = with lib; {
-+    homepage = "https://prismlauncher.org/";
-+    description = "A free, open source launcher for Minecraft";
-+    longDescription = ''
-+      Allows you to have multiple, separate instances of Minecraft (each with
-+      their own mods, texture packs, saves, etc) and helps you manage them and
-+      their associated options with a simple interface.
-+    '';
-+    platforms = platforms.linux;
-+    changelog = "https://github.com/PrismLauncher/PrismLauncher/releases/tag/${version}";
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ minion3665 Scrumplex ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e835a89c7956..64dcb263bc95 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32212,6 +32212,8 @@ with pkgs;
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+index 1ee0f0b8eea0..124387b7700c 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2205.section.xml
+@@ -1524,18 +1524,18 @@
+       </listitem>
+       <listitem>
+         <para>
+-          MultiMC has been replaced with the fork PolyMC due to upstream
+-          developers being hostile to 3rd party package maintainers.
+-          PolyMC removes all MultiMC branding and is aimed at providing
+-          proper 3rd party packages like the one contained in Nixpkgs.
+-          This change affects the data folder where game instances and
+-          other save and configuration files are stored. Users with
+-          existing installations should rename
++          MultiMC has been replaced with the fork PrismLauncher due to
++          upstream developers being hostile to 3rd party package
++          maintainers. PrismLauncher removes all MultiMC branding and is
++          aimed at providing proper 3rd party packages like the one
++          contained in Nixpkgs. This change affects the data folder
++          where game instances and other save and configuration files
++          are stored. Users with existing installations should rename
+           <literal>~/.local/share/multimc</literal> to
+-          <literal>~/.local/share/polymc</literal>. The main config
+-          file’s path has also moved from
++          <literal>~/.local/share/PrismLauncher</literal>. The main
++          config file’s path has also moved from
+           <literal>~/.local/share/multimc/multimc.cfg</literal> to
+-          <literal>~/.local/share/polymc/polymc.cfg</literal>.
++          <literal>~/.local/share/PrismLauncher/prismlauncher.cfg</literal>.
+         </para>
+       </listitem>
+       <listitem>
+diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
+index cfd64973b924..f240449e1380 100644
+--- a/nixos/doc/manual/release-notes/rl-2205.section.md
++++ b/nixos/doc/manual/release-notes/rl-2205.section.md
+@@ -587,7 +587,15 @@ In addition to numerous new and upgraded packages, this release has the followin
  
-   polymc = libsForQt5.callPackage ../games/polymc { };
+ - The `miller` package has been upgraded from 5.10.3 to [6.2.0](https://github.com/johnkerl/miller/releases/tag/v6.2.0). See [What's new in Miller 6](https://miller.readthedocs.io/en/latest/new-in-miller-6).
  
-+  prismlauncher = libsForQt5.callPackage ../games/prismlauncher { };
-+
-   pong3d = callPackage ../games/pong3d { };
+-- MultiMC has been replaced with the fork PolyMC due to upstream developers being hostile to 3rd party package maintainers. PolyMC removes all MultiMC branding and is aimed at providing proper 3rd party packages like the one contained in Nixpkgs. This change affects the data folder where game instances and other save and configuration files are stored. Users with existing installations should rename `~/.local/share/multimc` to `~/.local/share/polymc`. The main config file's path has also moved from `~/.local/share/multimc/multimc.cfg` to `~/.local/share/polymc/polymc.cfg`.
++- MultiMC has been replaced with the fork PrismLauncher due to upstream
++  developers being hostile to 3rd party package maintainers. PrismLauncher
++  removes all MultiMC branding and is aimed at providing proper 3rd party
++  packages like the one contained in Nixpkgs. This change affects the data
++  folder where game instances and other save and configuration files are stored.
++  Users with existing installations should rename `~/.local/share/multimc` to
++  `~/.local/share/PrismLauncher`. The main config file's path has also moved
++  from `~/.local/share/multimc/multimc.cfg` to
++  `~/.local/share/PrismLauncher/prismlauncher.cfg`.
  
-   pokerth = libsForQt5.callPackage ../games/pokerth {
+ - `systemd-nspawn@.service` settings have been reverted to the default systemd behaviour. User namespaces are now activated by default. If you want to keep running nspawn containers without user namespaces you need to set `systemd.nspawn.<name>.execConfig.PrivateUsers = false`
+ 
