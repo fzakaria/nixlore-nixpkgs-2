@@ -1,15 +1,15 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Replace PolyMC with successor
-Date: Wed, 19 Oct 2022 14:29:37 +0000
-Message-ID: <196480.c1284110805@nixpkgs.nixlore.dev>
-In-Reply-To: <196480@nixpkgs.nixlore.dev>
-References: <196480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocamlPackages.zed: 3.1.0 -> 3.2.0, ocamlPackages.lambdaterm: 3.2.0 -> 3.3.1
+Date: Wed, 19 Oct 2022 14:45:37 +0000
+Message-ID: <196362.c1284134026@nixpkgs.nixlore.dev>
+In-Reply-To: <196362@nixpkgs.nixlore.dev>
+References: <196362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196480#issuecomment-1284110805
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196362#issuecomment-1284134026
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed it does, and I would vastly prefer to package Prism Launcher for this reason. However discussion about a compiled `multimc` package should probably happen there.
+I gave the same treatment to `utop` as `zed` and `lambda-term`
