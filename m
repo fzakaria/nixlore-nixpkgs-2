@@ -1,43 +1,76 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "Chuang Zhu" <git@chuang.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ncnn: fix build
-Date: Wed, 19 Oct 2022 15:52:22 +0000
-Message-ID: <196779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ncnn: fix build
+Date: Wed, 19 Oct 2022 15:52:23 +0000
+Message-ID: <196779.patch.536e8c558eb7@nixpkgs.nixlore.dev>
+In-Reply-To: <196779@nixpkgs.nixlore.dev>
+References: <196779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196779/commits/536e8c558eb7c5ce7d7b3a8bf1500f40a4cfcb5f
 X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes #192617. The breakage is introduced by a glslang update. Now `${glslang}/lib/cmake/OSDependentTargets.cmake` points to `${glslang}/share/glslang/glslang-targets.cmake`. The latter requires the `SPIRV-Tools-opt` target. So the two lines in patch should be moved before `OSDependentTargets.cmake`.
+Fixes #192617. The breakage is introduced by a glslang update. Now
+`${glslang}/lib/cmake/OSDependentTargets.cmake` points to
+`${glslang}/share/glslang/glslang-targets.cmake`. The latter requires
+the `SPIRV-Tools-opt` target. So the two lines in patch should be moved
+before `OSDependentTargets.cmake`.
 
 This also fixes a breakage introduced by cmake described in #144170.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196779
-base-commit: 132f5147993b296d2cf9d5f0ad08780328231c9d
+ .../libraries/ncnn/cmakelists.patch           | 29 ++++++++++++++-----
+ pkgs/development/libraries/ncnn/default.nix   |  1 -
+ 2 files changed, 21 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/libraries/ncnn/cmakelists.patch b/pkgs/development/libraries/ncnn/cmakelists.patch
+index 23499a1b9922..30f39a7a3f50 100644
+--- a/pkgs/development/libraries/ncnn/cmakelists.patch
++++ b/pkgs/development/libraries/ncnn/cmakelists.patch
+@@ -1,13 +1,26 @@
+ diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index 98611276..989350bb 100644
++index c453d23e..66b4aa24 100644
+ --- a/CMakeLists.txt
+ +++ b/CMakeLists.txt
+-@@ -260,6 +260,8 @@ if(NCNN_VULKAN)
+-                 include("${GLSLANG_TARGET_DIR}/HLSLTargets.cmake")
+-             endif()
+-             include("${GLSLANG_TARGET_DIR}/glslangTargets.cmake")
++@@ -478,6 +478,8 @@ if(NCNN_VULKAN)
++ 
++             find_package(Threads)
++ 
+ +            include("${GLSLANG_TARGET_DIR}/SPIRV-Tools/SPIRV-ToolsTarget.cmake")
+ +            include("${GLSLANG_TARGET_DIR}/SPIRV-Tools-opt/SPIRV-Tools-optTargets.cmake")
+-             include("${GLSLANG_TARGET_DIR}/SPIRVTargets.cmake")
+- 
+-             if (NOT TARGET glslang OR NOT TARGET SPIRV)
++             include("${GLSLANG_TARGET_DIR}/OSDependentTargets.cmake")
++             include("${GLSLANG_TARGET_DIR}/OGLCompilerTargets.cmake")
++             if(EXISTS "${GLSLANG_TARGET_DIR}/HLSLTargets.cmake")
++diff --git a/src/ncnn.pc.in b/src/ncnn.pc.in
++index b580fcee..be2becd0 100644
++--- a/src/ncnn.pc.in
+++++ b/src/ncnn.pc.in
++@@ -1,6 +1,6 @@
++ prefix=${pcfiledir}/../..
++-librarydir=${prefix}/@CMAKE_INSTALL_LIBDIR@
++-includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@
+++librarydir=@CMAKE_INSTALL_FULL_LIBDIR@
+++includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@
++ 
++ Name: @CMAKE_PROJECT_NAME@
++ Description: high-performance neural network inference framework optimized for the mobile platform
+diff --git a/pkgs/development/libraries/ncnn/default.nix b/pkgs/development/libraries/ncnn/default.nix
+index d8ed1c8a1943..0b07fab8668c 100644
+--- a/pkgs/development/libraries/ncnn/default.nix
++++ b/pkgs/development/libraries/ncnn/default.nix
+@@ -45,6 +45,5 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/Tencent/ncnn";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ tilcreator ];
+-    broken = true; # at 2022-11-23
+   };
+ }
