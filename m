@@ -1,54 +1,54 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] pantheon.wingpanel-indicator-a11y: 1.0.0 -> 1.0.1
-Date: Wed, 19 Oct 2022 08:20:38 +0000
-Message-ID: <196726.patch.dbd2014438fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] pantheon.wingpanel-indicator-session: 2.3.0 -> 2.3.1
+Date: Wed, 19 Oct 2022 08:20:39 +0000
+Message-ID: <196726.patch.ddf4773de882@nixpkgs.nixlore.dev>
 In-Reply-To: <196726@nixpkgs.nixlore.dev>
 References: <196726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196726/commits/dbd2014438fc4780648222cd2cce1ea3a90150a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196726/commits/ddf4773de88282d1720de82002749853f11c9b14
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../desktop/wingpanel-indicators/a11y/default.nix  | 14 ++------------
+ .../wingpanel-indicators/session/default.nix       | 14 ++------------
  1 file changed, 2 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/a11y/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/a11y/default.nix
-index eab86136c7d9..af83ad915535 100644
---- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/a11y/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/a11y/default.nix
-@@ -1,7 +1,6 @@
- { lib
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/session/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/session/default.nix
+index 41039ff686e9..db3b9807a013 100644
+--- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/session/default.nix
++++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/session/default.nix
+@@ -2,7 +2,6 @@
  , stdenv
  , fetchFromGitHub
--, fetchpatch
  , nix-update-script
+-, fetchpatch
+ , pkg-config
  , meson
  , ninja
-@@ -16,24 +15,15 @@
+@@ -17,24 +16,15 @@
  
  stdenv.mkDerivation rec {
-   pname = "wingpanel-indicator-a11y";
--  version = "1.0.0";
-+  version = "1.0.1";
+   pname = "wingpanel-indicator-session";
+-  version = "2.3.0";
++  version = "2.3.1";
  
    src = fetchFromGitHub {
      owner = "elementary";
      repo = pname;
      rev = version;
--    sha256 = "1adx1sx9qh02hjgv5h0gwyn116shjl3paxmyaiv4cgh6vq3ndp3c";
-+    sha256 = "sha256-iS+xTCjbRZfaUiOtHbQ+/SaajfWWAlC9XiZbIGZPO9I=";
+-    sha256 = "0hww856qjl4kjmmksd5gp8bc5vj4fhs2s9fmbnpbf88lg5ds0wv0";
++    sha256 = "sha256-2AEMe5dctTicW1MiGRV1SMjN/uFxQGbOYzCNFS1/KNk=";
    };
  
 -  patches = [
 -    # Upstream code not respecting our localedir
--    # https://github.com/elementary/wingpanel-indicator-a11y/pull/48
+-    # https://github.com/elementary/wingpanel-indicator-session/pull/162
 -    (fetchpatch {
--      url = "https://github.com/elementary/wingpanel-indicator-a11y/commit/fb8412d56bc1c42b70e8ee41b837e8024e1297f7.patch";
--      sha256 = "0619npdw9wvaz1zk2lzikczyjdqba8v8c9ry9zizvvl4j1i1ad7k";
+-      url = "https://github.com/elementary/wingpanel-indicator-session/commit/e85032da8e923df4589dc75ccded10026b6c1cd7.patch";
+-      sha256 = "139b2zbc6qjaw41nwfjkqv4npahkzryv4p5m6v10273clv6l72ng";
 -    })
 -  ];
 -
