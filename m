@@ -1,22 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "m4dc4p" <m4dc4p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mypy-boto3-s3: 1.24.76 -> 1.24.94
-Date: Wed, 19 Oct 2022 22:37:41 +0000
-Message-ID: <196823.c1284643684@nixpkgs.nixlore.dev>
-In-Reply-To: <196823@nixpkgs.nixlore.dev>
-References: <196823@nixpkgs.nixlore.dev>
+Subject: Re: Unable to update modified time on files in docker image
+Date: Wed, 19 Oct 2022 22:38:53 +0000
+Message-ID: <196804.c1284644398@nixpkgs.nixlore.dev>
+In-Reply-To: <196804@nixpkgs.nixlore.dev>
+References: <196804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196823#issuecomment-1284643684
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196804#issuecomment-1284644398
+X-GitHub-Login: m4dc4p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 196823` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@roberth It looks like `tar` will override any modification time to `$SOURCE_DATE_EPOCH`:
 
-  4 packages built:
+```
+              tar \
+                --sort name \
+                --numeric-owner --mtime "@$SOURCE_DATE_EPOCH" \
+                --hard-dereference \
+                -cf $out/layer.tar .
+```
 
-- python310Packages.dependency-injector
-- python310Packages.mypy-boto3-s3
-- python39Packages.dependency-injector
-- python39Packages.mypy-boto3-s3
+(https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/docker/default.nix#L902)
+
+So in `fakeRootCommands` I could change `SOURCE_DATE_EPOCH` to get the effect I want?
