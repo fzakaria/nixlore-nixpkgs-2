@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] GitHub runners: configurable user, environment, and service overrides + multiple runners
-Date: Wed, 19 Oct 2022 11:38:23 +0000
-Message-ID: <176691.merged.1666179503@nixpkgs.nixlore.dev>
-In-Reply-To: <176691@nixpkgs.nixlore.dev>
-References: <176691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pkg-config: fixes for prefixed pkg-config
+Date: Wed, 19 Oct 2022 18:37:03 +0000
+Message-ID: <176952.c1284421674@nixpkgs.nixlore.dev>
+In-Reply-To: <176952@nixpkgs.nixlore.dev>
+References: <176952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176691
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176952#issuecomment-1284421674
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff27dc3a09932f8931846c7723322e482a8616cc.
+Ok, let's get just those few updates in as a start and leave the unconditional prefixing for another day.
