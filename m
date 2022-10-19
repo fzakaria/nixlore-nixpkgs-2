@@ -1,12 +1,12 @@
 From: "rrbutani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/30] llvmPackages_15: init at `15.0.7`
-Date: Wed, 19 Oct 2022 19:27:22 +0000
-Message-ID: <194634.rc999857257@nixpkgs.nixlore.dev>
+Date: Wed, 19 Oct 2022 19:28:39 +0000
+Message-ID: <194634.rc999858238@nixpkgs.nixlore.dev>
 In-Reply-To: <194634.rc999829893@nixpkgs.nixlore.dev>
 References: <194634@nixpkgs.nixlore.dev> <194634.rc999829893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194634#discussion_r999857257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194634#discussion_r999858238
 X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    ++ lib.optional stdenv.hostPlatform.isDarwin ./darwin-targetconditionals.patch
 > +    ++ lib.optional stdenv.hostPlatform.isAarch32 ./armv7l.patch
 
-I think I'm missing some context here; I know that you dropped this patch from `llvmPackages_14` (https://github.com/NixOS/nixpkgs/pull/178328) but I'm fuzzy on what exactly was causing the error originally (#87419) and what changed in upstream to make this no longer required.
+I think updating this patch to apply is just a matter of tweaking a few line numbers but since this patch has already been dropped from `llvmPackages_14.compiler-rt` I'll remove it from here as well.
+
+I intend to replace `llvmPackages_git` with a copy of `llvmPackages_15` in a follow up PR so I'm going to hold off on mirroring this change in `llvmPackages_git`.
