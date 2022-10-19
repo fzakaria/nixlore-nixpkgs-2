@@ -1,15 +1,15 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/cloud-init: fix hostname and resolvconf configuration
-Date: Wed, 19 Oct 2022 10:35:35 +0000
-Message-ID: <193715.c1283790709@nixpkgs.nixlore.dev>
-In-Reply-To: <193715@nixpkgs.nixlore.dev>
-References: <193715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flac: build with cmake, fixes cross compilation
+Date: Wed, 19 Oct 2022 18:57:16 +0000
+Message-ID: <193886.c1284443078@nixpkgs.nixlore.dev>
+In-Reply-To: <193886@nixpkgs.nixlore.dev>
+References: <193886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193715#issuecomment-1283790709
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193886#issuecomment-1284443078
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/195505 marked the test as broken. This PR should also prevent cases where a failing test runs till the test times out.
+I was just preparing a PR and got a merge conflict, thanks for already fixing this! My solution was worse (using `configure` script patches that already landed upstream).
