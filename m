@@ -1,43 +1,35 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] rustc: don't strip bootstrap on darwin
-Date: Wed, 19 Oct 2022 20:56:23 +0000
-Message-ID: <196815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustc: don't strip bootstrap on darwin
+Date: Wed, 19 Oct 2022 20:56:24 +0000
+Message-ID: <196815.patch.8a277e7b426e@nixpkgs.nixlore.dev>
+In-Reply-To: <196815@nixpkgs.nixlore.dev>
+References: <196815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196815/commits/8a277e7b426eb1834bcea4b42a409d42f9e97af3
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes the issue seen in https://github.com/NixOS/nixpkgs/pull/185656#issuecomment-1282822825
-
-I verified up to ripgrep locally.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196815
-base-commit: 958cbc7d51ec9a4bacafebee5f39f48ffd98e146
+ pkgs/development/compilers/rust/binary.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/compilers/rust/binary.nix b/pkgs/development/compilers/rust/binary.nix
+index 6c3751cbb575..1de90cdddacf 100644
+--- a/pkgs/development/compilers/rust/binary.nix
++++ b/pkgs/development/compilers/rust/binary.nix
+@@ -52,6 +52,12 @@ rec {
+       # https://github.com/rust-lang/rust/issues/34722#issuecomment-232164943
+     '';
+ 
++    # The strip tool in cctools 973.0.1 and up appears to break rlibs in the
++    # binaries. The lib.rmeta object inside the ar archive should contain an
++    # .rmeta section, but it is removed. Luckily, this doesn't appear to be an
++    # issue for Rust builds produced by Nix.
++    dontStrip = stdenv.isDarwin;
++
+     setupHooks = ./setup-hook.sh;
+   };
+ 
