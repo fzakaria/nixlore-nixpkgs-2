@@ -1,40 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.azure-storage-file-share: 12.10.0 -> 12.10.1
-Date: Wed, 19 Oct 2022 14:48:31 +0000
-Message-ID: <196772.patch.a9bb64088d0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.azure-storage-file-share: adjust input
+Date: Wed, 19 Oct 2022 14:48:32 +0000
+Message-ID: <196772.patch.ec5d7e687a46@nixpkgs.nixlore.dev>
 In-Reply-To: <196772@nixpkgs.nixlore.dev>
 References: <196772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196772/commits/a9bb64088d0e3738b5ba88a1bb6879399590c3b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196772/commits/ec5d7e687a46f74493d752888c59f0baca3df289
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- update disabled
 ---
- .../python-modules/azure-storage-file-share/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/azure-storage-file-share/default.nix   | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/azure-storage-file-share/default.nix b/pkgs/development/python-modules/azure-storage-file-share/default.nix
-index dc016068569e..71420eb264ec 100644
+index 71420eb264ec..9957f87f7654 100644
 --- a/pkgs/development/python-modules/azure-storage-file-share/default.nix
 +++ b/pkgs/development/python-modules/azure-storage-file-share/default.nix
-@@ -11,7 +11,7 @@
+@@ -2,11 +2,11 @@
+ , buildPythonPackage
+ , fetchPypi
+ , pythonOlder
+-
+-# pythonPackages
+ , azure-core
+ , cryptography
++, isodate
+ , msrest
++, typing-extensions
+ }:
  
  buildPythonPackage rec {
-   pname = "azure-storage-file-share";
--  version = "12.10.0";
-+  version = "12.10.1";
+@@ -14,7 +14,7 @@ buildPythonPackage rec {
+   version = "12.10.1";
    format = "setuptools";
  
-   disabled = pythonOlder "3.6";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.7";
+ 
    src = fetchPypi {
      inherit pname version;
-     extension = "zip";
--    hash = "sha256-ANp31hkDL4TGoeP6Or9fI0LjYGyVMQJfuzd8RLrYZxI=";
-+    hash = "sha256-Vnm72cdg/9P+J3Scnj5jcG6kLCdIVMGnxnU9an2oxGQ=";
-   };
- 
+@@ -25,7 +25,9 @@ buildPythonPackage rec {
    propagatedBuildInputs = [
+     azure-core
+     cryptography
++    isodate
+     msrest
++    typing-extensions
+   ];
+ 
+   # requires checkout from monorepo
