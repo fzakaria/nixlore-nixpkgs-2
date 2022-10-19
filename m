@@ -1,23 +1,19 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] abseil-cpp: lock in provided vocabulary type
-Date: Wed, 19 Oct 2022 08:26:06 +0000
-Message-ID: <196718.rc999111069@nixpkgs.nixlore.dev>
-In-Reply-To: <196718.patch.f3eca0342be2@nixpkgs.nixlore.dev>
-References: <196718@nixpkgs.nixlore.dev> <196718.patch.f3eca0342be2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wails: 2.0.0 -> 2.1.0
+Date: Wed, 19 Oct 2022 08:27:15 +0000
+Message-ID: <196640.c1283623949@nixpkgs.nixlore.dev>
+In-Reply-To: <196640@nixpkgs.nixlore.dev>
+References: <196640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196718#discussion_r999111069
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196640#issuecomment-1283623949
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/science/math/or-tools/default.nix b/pkgs/development/libraries/science/math/or-tools/default.nix
-> @@ -26,6 +26,10 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-dEYMPWpa3J9EqtCq3kubdUYJivNRTOKUpNDx3UC1IcQ=";
->    };
->  
-> +  patches = [
-> +    ./absl-string_view.patch
+Result of `nixpkgs-review pr 196640` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The patch should have a comment explaining its purpose.
+  1 package built:
+
+- wails
