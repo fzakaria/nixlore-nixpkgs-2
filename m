@@ -1,15 +1,27 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "kloenk" <kloenk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wails: 2.0.0 -> 2.1.0
-Date: Wed, 19 Oct 2022 08:28:23 +0000
-Message-ID: <196640.c1283625330@nixpkgs.nixlore.dev>
-In-Reply-To: <196640@nixpkgs.nixlore.dev>
-References: <196640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] polymc,prismlauncher: replace PolyMC with PrismLauncher
+Date: Wed, 19 Oct 2022 08:28:51 +0000
+Message-ID: <196624.rc999115864@nixpkgs.nixlore.dev>
+In-Reply-To: <196624.rc998592655@nixpkgs.nixlore.dev>
+References: <196624@nixpkgs.nixlore.dev> <196624.rc998592655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196640#issuecomment-1283625330
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196624#discussion_r999115864
+X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+> diff --git a/pkgs/games/prismlauncher/default.nix b/pkgs/games/prismlauncher/default.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +          glfw
+> +          openal
+> +          stdenv.cc.cc.lib
+> +        ];
+> +    in ''
+> +      # xorg.xrandr needed for LWJGL [2.9.2, 3) https://github.com/LWJGL/lwjgl/issues/128
+> +      wrapQtApp $out/bin/prismlauncher \
+> +        --set LD_LIBRARY_PATH /run/opengl-driver/lib:${libpath} \
+
+That's also what I know, as the lwjgl jars are downloaded.
