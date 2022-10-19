@@ -1,17 +1,19 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drone-oss: 2.13.0 -> 2.14.0
-Date: Wed, 19 Oct 2022 08:37:23 +0000
-Message-ID: <196715.r1147103785@nixpkgs.nixlore.dev>
-In-Reply-To: <196715@nixpkgs.nixlore.dev>
-References: <196715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildkit: 0.10.4 -> 0.10.5
+Date: Wed, 19 Oct 2022 08:57:09 +0000
+Message-ID: <196700.r1147135764@nixpkgs.nixlore.dev>
+In-Reply-To: <196700@nixpkgs.nixlore.dev>
+References: <196700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196715#pullrequestreview-1147103785
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196700#pullrequestreview-1147135764
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>
+LGTM 🐯
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
