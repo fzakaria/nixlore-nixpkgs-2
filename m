@@ -1,44 +1,32 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] haskellPackages.vado: unbreak
-Date: Wed, 19 Oct 2022 14:12:47 +0000
-Message-ID: <196767.patch.0717d94ccfa9@nixpkgs.nixlore.dev>
-In-Reply-To: <196767@nixpkgs.nixlore.dev>
-References: <196767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvitop: init at 0.10.0
+Date: Wed, 19 Oct 2022 14:12:53 +0000
+Message-ID: <196733.rc999517032@nixpkgs.nixlore.dev>
+In-Reply-To: <196733.patch.687253e0b06b@nixpkgs.nixlore.dev>
+References: <196733@nixpkgs.nixlore.dev> <196733.patch.687253e0b06b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196767/commits/0717d94ccfa989d9dda322c0c590f4e9e710c0dd
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196733#discussion_r999517032
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
- 2 files changed, 3 deletions(-)
+> diff --git a/pkgs/tools/system/nvitop/default.nix b/pkgs/tools/system/nvitop/default.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  propagatedBuildInputs = with python3Packages; [
+> +    cachetools
+> +    psutil
+> +    termcolor
+> +    nvidia-ml-py
+> +  ];
+> +
+> +  doCheck = false;
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 772a783d2a2c..dc529d6fe8fc 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -5429,7 +5429,6 @@ broken-packages:
-   - uxadt
-   - vabal-lib
-   - vacuum
--  - vado
-   - validated-types
-   - Validation
-   - validations
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index c118236e06ae..c296ad16e1ab 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -299159,8 +299159,6 @@ self: {
-        ];
-        description = "Runs commands on remote machines using ssh";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "valid" = callPackage
+```suggestion
+  # has no tests
+  doCheck = false;
+```
+
+and missing pythonImportsCheck if that works.
