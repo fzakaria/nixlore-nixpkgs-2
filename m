@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/nix-daemon: make checkConfig fully disable nix.conf validation
-Date: Tue, 18 Oct 2022 19:38:37 +0000
-Message-ID: <161124.r1146410063@nixpkgs.nixlore.dev>
+Date: Wed, 19 Oct 2022 21:45:18 +0000
+Message-ID: <161124.r1148312891@nixpkgs.nixlore.dev>
 In-Reply-To: <161124@nixpkgs.nixlore.dev>
 References: <161124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161124#pullrequestreview-1146410063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161124#pullrequestreview-1148312891
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
