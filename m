@@ -1,40 +1,34 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] squid: build with openssl 3.0
-Date: Wed, 19 Oct 2022 03:13:03 +0000
-Message-ID: <196688@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] squid: build with openssl 3.0
+Date: Wed, 19 Oct 2022 03:13:04 +0000
+Message-ID: <196688.patch.356c241304e0@nixpkgs.nixlore.dev>
+In-Reply-To: <196688@nixpkgs.nixlore.dev>
+References: <196688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196688/commits/356c241304e05d637c81fe6a1b6f47432e3b05cb
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Squid 5.7 (05 Sep 2022) officially contains support for OpenSSL 3.0, per https://github.com/squid-cache/squid/pull/694#issuecomment-1237150607
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196688
-base-commit: 1aa7d4e6c61526606d9e26f939cdb60ec8f45fcd
+ pkgs/top-level/all-packages.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 29ec62363efb..453216c778ce 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24202,10 +24202,7 @@ with pkgs;
+ 
+   spring-boot-cli = callPackage ../development/tools/spring-boot-cli { };
+ 
+-  squid = callPackage ../servers/squid {
+-    # https://bugs.squid-cache.org/show_bug.cgi?id=5133
+-    openssl = openssl_1_1;
+-  };
++  squid = callPackage ../servers/squid { };
+ 
+   duckling-proxy = callPackage ../servers/duckling-proxy { };
+ 
