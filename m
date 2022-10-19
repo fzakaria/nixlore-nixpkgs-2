@@ -1,17 +1,21 @@
-From: "stehessel" <stehessel@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roxctl: 3.72.0 -> 3.72.1
-Date: Wed, 19 Oct 2022 20:45:04 +0000
-Message-ID: <196810.r1148250206@nixpkgs.nixlore.dev>
-In-Reply-To: <196810@nixpkgs.nixlore.dev>
-References: <196810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.demetriek: init at 0.4.0
+Date: Wed, 19 Oct 2022 20:45:38 +0000
+Message-ID: <196811.c1284553273@nixpkgs.nixlore.dev>
+In-Reply-To: <196811@nixpkgs.nixlore.dev>
+References: <196811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196810#pullrequestreview-1148250206
-X-GitHub-Login: stehessel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196811#issuecomment-1284553273
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 196811` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: stehessel <stehessel@users.noreply.github.com>
+  3 packages built:
+
+- home-assistant-component-tests.lametric
+- python310Packages.demetriek
+- python39Packages.demetriek
