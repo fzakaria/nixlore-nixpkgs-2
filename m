@@ -1,39 +1,36 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mysql-shell: 8.0.30 -> 8.0.31
-Date: Wed, 19 Oct 2022 14:37:19 +0000
-Message-ID: <196770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] v8_8_x: 8.8.278.14 -> 8.8.278.17
+Date: Wed, 19 Oct 2022 14:37:20 +0000
+Message-ID: <196770.patch.7db86a30ec7e@nixpkgs.nixlore.dev>
+In-Reply-To: <196770@nixpkgs.nixlore.dev>
+References: <196770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196770/commits/7db86a30ec7e16e00a9630b812611aef74270501
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196770
-base-commit: f44ba1be526c8da9e79a5759feca2365204003f6
+ pkgs/development/libraries/v8/8_x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/v8/8_x.nix b/pkgs/development/libraries/v8/8_x.nix
+index b5184bafcbff..d602082cb6f1 100644
+--- a/pkgs/development/libraries/v8/8_x.nix
++++ b/pkgs/development/libraries/v8/8_x.nix
+@@ -7,11 +7,11 @@
+ # Use update.sh to update all checksums.
+ 
+ let
+-  version = "8.8.278.14";
++  version = "8.8.278.17";
+   v8Src = fetchgit {
+     url = "https://chromium.googlesource.com/v8/v8";
+     rev = version;
+-    sha256 = "0w6zldyas9w6p394876ssn3pnr5rjzjy1a5dcsmdkfj51m4rlg8m";
++    sha256 = "191b936c36vcnzcjxq9zr37g9jgpj0qfbr0yv9zscsbn656b2zxr";
+   };
+ 
+   git_url = "https://chromium.googlesource.com";
