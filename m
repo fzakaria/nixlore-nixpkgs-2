@@ -1,15 +1,15 @@
-From: "acarrico" <acarrico@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MythTV: 31.0 -> 32.0
-Date: Wed, 19 Oct 2022 16:25:11 +0000
-Message-ID: <190082.c1284274185@nixpkgs.nixlore.dev>
-In-Reply-To: <190082@nixpkgs.nixlore.dev>
-References: <190082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haste-server: 787d839086faee0b55c76ce5944fa207d22e85b4 -> 20919c946602b8151157f647e475e30687a43727
+Date: Wed, 19 Oct 2022 20:57:24 +0000
+Message-ID: <190294.c1284565504@nixpkgs.nixlore.dev>
+In-Reply-To: <190294@nixpkgs.nixlore.dev>
+References: <190294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190082#issuecomment-1284274185
-X-GitHub-Login: acarrico
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190294#issuecomment-1284565504
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added the ```fix-qmake-var-syntax``` patch on top of @zero-one01 's  branch [here](https://github.com/acarrico/nixpkgs/tree/fix-190082). I haven't tried building it yet since my machine is already building my original version of the derivation in the background (due to NixOS upgrade), and it takes hours. That is actually what prompted me to notice this issue :).
+shouldn't the version be in the format `unstable-YYYY-MM-DD`?
