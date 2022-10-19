@@ -1,35 +1,21 @@
-From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustc: don't strip bootstrap on darwin
-Date: Wed, 19 Oct 2022 20:56:24 +0000
-Message-ID: <196815.patch.8a277e7b426e@nixpkgs.nixlore.dev>
-In-Reply-To: <196815@nixpkgs.nixlore.dev>
-References: <196815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.python-fullykiosk: init at 0.0.11
+Date: Wed, 19 Oct 2022 20:56:41 +0000
+Message-ID: <196813.c1284564762@nixpkgs.nixlore.dev>
+In-Reply-To: <196813@nixpkgs.nixlore.dev>
+References: <196813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196815/commits/8a277e7b426eb1834bcea4b42a409d42f9e97af3
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196813#issuecomment-1284564762
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/rust/binary.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Result of `nixpkgs-review pr 196813` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/compilers/rust/binary.nix b/pkgs/development/compilers/rust/binary.nix
-index 6c3751cbb575..1de90cdddacf 100644
---- a/pkgs/development/compilers/rust/binary.nix
-+++ b/pkgs/development/compilers/rust/binary.nix
-@@ -52,6 +52,12 @@ rec {
-       # https://github.com/rust-lang/rust/issues/34722#issuecomment-232164943
-     '';
- 
-+    # The strip tool in cctools 973.0.1 and up appears to break rlibs in the
-+    # binaries. The lib.rmeta object inside the ar archive should contain an
-+    # .rmeta section, but it is removed. Luckily, this doesn't appear to be an
-+    # issue for Rust builds produced by Nix.
-+    dontStrip = stdenv.isDarwin;
-+
-     setupHooks = ./setup-hook.sh;
-   };
- 
+  3 packages built:
+
+- home-assistant-component-tests.fully_kiosk
+- python310Packages.python-fullykiosk
+- python39Packages.python-fullykiosk
