@@ -1,41 +1,34 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "Gabriel Arazas" <foo.dogsquared@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnome-extension-manager: remove workaround
-Date: Wed, 19 Oct 2022 10:20:27 +0000
-Message-ID: <196737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnome-extension-manager: remove workaround
+Date: Wed, 19 Oct 2022 10:20:28 +0000
+Message-ID: <196737.patch.37a4203e80af@nixpkgs.nixlore.dev>
+In-Reply-To: <196737@nixpkgs.nixlore.dev>
+References: <196737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196737/commits/37a4203e80af29d57c8fdebc87c97c073c40c888
 X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I forgot to check this package if the problem from #36468 is still present. Turns out the fix has been added some time from upstream at mjakeman/extension-manager#263. My bad. >_<
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This has been added some time from upstream. See
+mjakeman/extension-manager#263.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196737
-base-commit: 93005a2a692ccdfaf24a97665554f47636ea3cd5
+ pkgs/applications/misc/gnome-extension-manager/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/gnome-extension-manager/default.nix b/pkgs/applications/misc/gnome-extension-manager/default.nix
+index bcc66b19cf2b..28a4fa84caeb 100644
+--- a/pkgs/applications/misc/gnome-extension-manager/default.nix
++++ b/pkgs/applications/misc/gnome-extension-manager/default.nix
+@@ -54,9 +54,6 @@ stdenv.mkDerivation rec {
+     text-engine
+   ];
+ 
+-  # See https://github.com/NixOS/nixpkgs/issues/36468.
+-  mesonFlags = [ "-Dc_args=-I${glib.dev}/include/gio-unix-2.0" ];
+-
+   meta = with lib; {
+     description = "Desktop app for managing GNOME shell extensions";
+     homepage = "https://github.com/mjakeman/extension-manager";
