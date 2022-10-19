@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] proycon-wayout: init at 0.1.3
-Date: Wed, 19 Oct 2022 04:38:56 +0000
-Message-ID: <192871.c1283416190@nixpkgs.nixlore.dev>
-In-Reply-To: <192871@nixpkgs.nixlore.dev>
-References: <192871@nixpkgs.nixlore.dev>
+Date: Wed, 19 Oct 2022 05:12:37 +0000
+Message-ID: <192871.rc998948721@nixpkgs.nixlore.dev>
+In-Reply-To: <192871.patch.46539f80fd65@nixpkgs.nixlore.dev>
+References: <192871@nixpkgs.nixlore.dev> <192871.patch.46539f80fd65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192871#issuecomment-1283416190
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192871#discussion_r998948721
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/tools/wayland/proycon-wayout/default.nix b/pkgs/tools/wayland/proycon-wayout/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    repo = "wayout";
+> +    rev = version;
+> +    sha256 = "sha256-pxHz8y63xX9I425OG0jPvQVx4mAbTYHxVMMkfjZpURo=";
+> +  };
+> +
+> +  depsBuildBuild = [ pkg-config ];
+> +  nativeBuildInputs = [ scdoc ninja meson cmake pkg-config wayland-scanner ];
+> +  buildInputs = [ wayland-protocols wayland cairo pango wayland-scanner ];
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1290
+wayland-scanner isn't normally in both inputs. Can you double check that with strictDeps?
