@@ -1,21 +1,15 @@
-From: "liketechnik" <liketechnik@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] polymc,prismlauncher: replace PolyMC with PrismLauncher
-Date: Wed, 19 Oct 2022 17:16:58 +0000
-Message-ID: <196624.c1284333572@nixpkgs.nixlore.dev>
-In-Reply-To: <196624@nixpkgs.nixlore.dev>
-References: <196624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.azure-storage-file-share: 12.10.0 -> 12.10.1
+Date: Wed, 19 Oct 2022 17:17:10 +0000
+Message-ID: <196772.merged.1666199830@nixpkgs.nixlore.dev>
+In-Reply-To: <196772@nixpkgs.nixlore.dev>
+References: <196772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196624#issuecomment-1284333572
-X-GitHub-Login: liketechnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196772
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> however it would be nice to get some more testing & reviewing after the updated version
-
-Works beautifully on my side! :) Even automatically picks up my previous PolyMC stuff
-
----
-
-One very minor thing that most likely is not an issue with nix packaging though: The news feed still shows the PolyMC news.
+Merged into master as 3356f0d7ce899c68d8c7364da6a367022aaec0d9.
