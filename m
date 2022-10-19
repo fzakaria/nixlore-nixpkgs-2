@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.aws-lambda-builders: 1.19.0 -> 1.20.0
-Date: Wed, 19 Oct 2022 14:29:28 +0000
-Message-ID: <196769.patch.cd0efc8a4ca4@nixpkgs.nixlore.dev>
-In-Reply-To: <196769@nixpkgs.nixlore.dev>
-References: <196769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moltenvk: 1.1.11 -> 1.2.0
+Date: Wed, 19 Oct 2022 14:30:07 +0000
+Message-ID: <196763.c1284111580@nixpkgs.nixlore.dev>
+In-Reply-To: <196763@nixpkgs.nixlore.dev>
+References: <196763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196769/commits/cd0efc8a4ca4d171c6ed720d342b1aaa01d77d14
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196763#issuecomment-1284111580
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aws-lambda-builders/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aws-lambda-builders/default.nix b/pkgs/development/python-modules/aws-lambda-builders/default.nix
-index 03899b7a0222..b5198752ad82 100644
---- a/pkgs/development/python-modules/aws-lambda-builders/default.nix
-+++ b/pkgs/development/python-modules/aws-lambda-builders/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "aws-lambda-builders";
--  version = "1.19.0";
-+  version = "1.20.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "awslabs";
-     repo = "aws-lambda-builders";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-mWb/24/9O8HvzblgudbVaLDR1igTkYpWZn53VqN2vbg=";
-+    hash = "sha256-+XOxz3xWIYacfUizztd4mH5kvBw/dkN9WiS38dONs7Y=";
-   };
- 
-   propagatedBuildInputs = [
+While testing the update, I noticed that vkQuake is broken on Darwin. On x86_64-darwin, it just renders a texture atlas in the top level corner. On aarch64-darwin, it crashes. It appears the breakage happened with #184123. If I back to 1.13 and SDL2 to a 2.0.x release (because vkQuake 1.13 checks and bails if the SDL2 is newer), it works. @ylh
