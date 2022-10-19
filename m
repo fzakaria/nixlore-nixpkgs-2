@@ -1,17 +1,19 @@
-From: "Derpford" <Derpford@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Replace PolyMC with successor
-Date: Wed, 19 Oct 2022 23:21:46 +0000
-Message-ID: <196480.c1284694005@nixpkgs.nixlore.dev>
-In-Reply-To: <196480@nixpkgs.nixlore.dev>
-References: <196480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mavproxy: 1.8.57 -> 1.8.59
+Date: Wed, 19 Oct 2022 23:29:09 +0000
+Message-ID: <196064.r1148382982@nixpkgs.nixlore.dev>
+In-Reply-To: <196064@nixpkgs.nixlore.dev>
+References: <196064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196480#issuecomment-1284694005
-X-GitHub-Login: Derpford
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196064#pullrequestreview-1148382982
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Again though, the point is to remove it until such point that PolyMC is actively maintained.
+Approved.
 
-Even if PolyMC starts being actively maintained again--there's no reason to trust that project anymore. It is currently under control of someone who is, by all appearances, not trustworthy.
+Tested graphing a log file with `MAVExplorer.py` and connecting to ArduPlane with `mavproxy.py` in combination with #196644.
+
+Reviewed-by: lopsided98 <lopsided98@users.noreply.github.com>
