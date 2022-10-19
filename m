@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "urbas" <urbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Libreoffice-fresh: 7.3. 3.2 -> 7.4.2.3, libreoffice-still: 7.2.6.2 -> 7.3.6.2
-Date: Wed, 19 Oct 2022 08:32:08 +0000
-Message-ID: <196535.merged.1666168328@nixpkgs.nixlore.dev>
-In-Reply-To: <196535@nixpkgs.nixlore.dev>
-References: <196535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dupe-krill: init at 1.4.8
+Date: Wed, 19 Oct 2022 08:48:29 +0000
+Message-ID: <196298.rc999139305@nixpkgs.nixlore.dev>
+In-Reply-To: <196298.rc998634056@nixpkgs.nixlore.dev>
+References: <196298@nixpkgs.nixlore.dev> <196298.rc998634056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196535
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196298#discussion_r999139305
+X-GitHub-Login: urbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef859e282251e878f3d71ca4917e213253ad6cbf.
+> diff --git a/pkgs/tools/filesystems/dupe-krill/default.nix b/pkgs/tools/filesystems/dupe-krill/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +      };
+> +
+> +    in
+> +    runCommand "dupe-krill-with-cargo.lock" { } ''
+> +      cp -R ${source} $out
+> +      chmod +w $out
+> +      cp ${./Cargo.lock} $out/Cargo.lock
+> +    '';
+
+Nice! Converted to `postFetch`. :+1:
