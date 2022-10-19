@@ -1,15 +1,16 @@
-From: "AnatolyPopov" <AnatolyPopov@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains: version file cleanup
-Date: Sun, 16 Oct 2022 20:58:18 +0000
-Message-ID: <173759.c1280056012@nixpkgs.nixlore.dev>
-In-Reply-To: <173759@nixpkgs.nixlore.dev>
-References: <173759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] profiles/minimal: reduce size
+Date: Wed, 19 Oct 2022 19:21:04 +0000
+Message-ID: <173661.c1284467845@nixpkgs.nixlore.dev>
+In-Reply-To: <173661@nixpkgs.nixlore.dev>
+References: <173661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173759#issuecomment-1280056012
-X-GitHub-Login: AnatolyPopov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173661#issuecomment-1284467845
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Maybe you could take a look since you actively reviewing/merging PRs related to all these IDEs? I see people are still manually editing these outdated and unused fields in the json..
+Rebased PR.
+What is needed to get this PR merged? :)
