@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-show-asm: init at 0.1.24
-Date: Wed, 19 Oct 2022 00:31:46 +0000
-Message-ID: <196390.c1283179554@nixpkgs.nixlore.dev>
-In-Reply-To: <196390@nixpkgs.nixlore.dev>
-References: <196390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] refactor hyprwm
+Date: Wed, 19 Oct 2022 00:45:58 +0000
+Message-ID: <196339.merged.1666140358@nixpkgs.nixlore.dev>
+In-Reply-To: <196339@nixpkgs.nixlore.dev>
+References: <196339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196390#issuecomment-1283179554
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196339
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-darwin build is still failing, maybe we can just mark it broken if you can't figure something out and worry about it later
+Merged into master as f2fb245007b9ed70cca7dfcc31ddd28a4c6f8432.
