@@ -1,36 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.django-celery-beat: 2.3.0 -> 2.4.0
-Date: Wed, 19 Oct 2022 16:25:23 +0000
-Message-ID: <196782.patch.ce97b1017af4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.django-celery-beat: disable on older Python releases
+Date: Wed, 19 Oct 2022 16:25:24 +0000
+Message-ID: <196782.patch.5e679251a950@nixpkgs.nixlore.dev>
 In-Reply-To: <196782@nixpkgs.nixlore.dev>
 References: <196782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196782/commits/ce97b1017af497c45c2af0cd8ab5b4ecef607149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196782/commits/5e679251a950e101d67a7c6495dee84c49180fec
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/django-celery-beat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/django-celery-beat/default.nix   | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/django-celery-beat/default.nix b/pkgs/development/python-modules/django-celery-beat/default.nix
-index be1b627525f6..6e2fd1925a24 100644
+index 6e2fd1925a24..b933a1f89cec 100644
 --- a/pkgs/development/python-modules/django-celery-beat/default.nix
 +++ b/pkgs/development/python-modules/django-celery-beat/default.nix
-@@ -13,11 +13,11 @@
+@@ -9,15 +9,20 @@
+ , pytest-timeout
+ , pytest-django
+ , case
+-, pytestCheckHook }:
++, pytestCheckHook
++, pythonOlder
++}:
  
  buildPythonPackage rec {
    pname = "django-celery-beat";
--  version = "2.3.0";
-+  version = "2.4.0";
+   version = "2.4.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-uiT4btlWug7itDI3pJMD6/Wqfg+wzLfgVCt+MaRj3Lo=";
-+    sha256 = "sha256-WO/pRg5Dc6JBwrPYOVGPKaKK4ZvICo26INogTH6lBhM=";
+-    sha256 = "sha256-WO/pRg5Dc6JBwrPYOVGPKaKK4ZvICo26INogTH6lBhM=";
++    hash = "sha256-WO/pRg5Dc6JBwrPYOVGPKaKK4ZvICo26INogTH6lBhM=";
    };
  
    propagatedBuildInputs = [
+@@ -40,7 +45,9 @@ buildPythonPackage rec {
+     "t/unit/test_schedulers.py"
+   ];
+ 
+-  pythonImportsCheck = [ "django_celery_beat" ];
++  pythonImportsCheck = [
++    "django_celery_beat"
++  ];
+ 
+   meta = with lib; {
+     description = "Celery Periodic Tasks backed by the Django ORM";
