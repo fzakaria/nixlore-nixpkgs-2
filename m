@@ -1,29 +1,28 @@
-From: "claes" <claes@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: Add option to influence override strategies in systemd units
-Date: Wed, 19 Oct 2022 21:27:42 +0000
-Message-ID: <186314.rc999949470@nixpkgs.nixlore.dev>
-In-Reply-To: <186314.patch.6d313530993c@nixpkgs.nixlore.dev>
-References: <186314@nixpkgs.nixlore.dev> <186314.patch.6d313530993c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] manticoresearch: init at 5.0.3
+Date: Wed, 19 Oct 2022 21:28:08 +0000
+Message-ID: <186112.c1284592993@nixpkgs.nixlore.dev>
+In-Reply-To: <186112@nixpkgs.nixlore.dev>
+References: <186112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186314#discussion_r999949470
-X-GitHub-Login: claes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186112#issuecomment-1284592993
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/systemd-unit-options.nix b/nixos/lib/systemd-unit-options.nix
-> @@ -48,6 +48,18 @@ in rec {
-> [...]
-> +    representation = mkOption {
-> +      default = "auto";
-> +      type = types.enum [ "auto" "drop-in" ];
-> +      description = lib.mdDoc ''
-> +        Defines how unit configuration is represented for systemd:
-> +        `auto` creates a unit file when no unit file is available
-> +        otherwise a drop-in.
-> +        `drop-in` creates a drop-in file named `overrides.conf`.
+On linux it tries to download some archive which is forbidden in the sandbox:
 
-Perhaps add something like 
-"Use 'drop-in' for template units (units with @ in the name)" 
-to make it more clear to the user when this is intended to be used?
+``` 
+-- Using src='https://github.com/manticoresoftware/re2/archive/2015-06-01.zip'
+CMake Error at re2-subbuild/re2-populate-prefix/src/re2-populate-stamp/download-re2-populate.cmake:170 (message):
+  Each download failed!
+    error: downloading 'https://github.com/manticoresoftware/re2/archive/2015-06-01.zip' failed
+          status_code: 6
+          status_string: "Couldn't resolve host name"
+          log:
+          --- LOG BEGIN ---
+          Could not resolve host: github.com
+  Closing connection 0
+```
