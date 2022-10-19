@@ -1,40 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "KoviRobi" <KoviRobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.bluetooth-auto-recovery: 0.3.5 -> 0.3.6
-Date: Wed, 19 Oct 2022 22:43:24 +0000
-Message-ID: <196827.patch.2796229f16f6@nixpkgs.nixlore.dev>
-In-Reply-To: <196827@nixpkgs.nixlore.dev>
-References: <196827@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libfive-unstable: 2020-02-15 -> 2022-05-19
+Date: Wed, 19 Oct 2022 22:44:25 +0000
+Message-ID: <196828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196827/commits/2796229f16f628ca819a9118a973d92701e3c32b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196828
+X-GitHub-Login: KoviRobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/bluetooth-auto-recovery/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix b/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
-index dc0f8c8ef298..602f87584ef7 100644
---- a/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
-+++ b/pkgs/development/python-modules/bluetooth-auto-recovery/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "bluetooth-auto-recovery";
--  version = "0.3.5";
-+  version = "0.3.6";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "Bluetooth-Devices";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-AG8JIAZcq6y9W2onp99FuDv9NxJnN/lsym9l1NRDfBM=";
-+    hash = "sha256-2GmBO67sUIjasF5MHrDkZ4D+dk3xN+HNpc7nSN+qTaQ=";
-   };
- 
-   nativeBuildInputs = [
+Unbreak and update libfive thanks to @lboklin #195327. I've tested it on my older models, a function got renamed `extrude -> extrude-z` but that's a language change in libfive, once I made that things worked nicely.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196828
+base-commit: e41b961b43487c30ef4f5cc25ae266073b73647b
