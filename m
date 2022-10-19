@@ -1,15 +1,15 @@
-From: "Sciencentistguy" <Sciencentistguy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rnnoise-plugin: 0.91 -> 1.03
-Date: Wed, 19 Oct 2022 20:13:06 +0000
-Message-ID: <195715.c1284521375@nixpkgs.nixlore.dev>
-In-Reply-To: <195715@nixpkgs.nixlore.dev>
-References: <195715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.nc_dnsapi: init at 0.1.5
+Date: Wed, 19 Oct 2022 20:20:27 +0000
+Message-ID: <195925.merged.1666210827@nixpkgs.nixlore.dev>
+In-Reply-To: <195925@nixpkgs.nixlore.dev>
+References: <195925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195715#issuecomment-1284521375
-X-GitHub-Login: Sciencentistguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195925
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 done
+Merged into master as d05a65d21a80b066e48ad52cf795c9cb70f21459.
