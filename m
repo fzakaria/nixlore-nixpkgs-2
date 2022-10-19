@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Continous" <Continous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octosql: 0.11.0 -> 0.11.1
-Date: Wed, 19 Oct 2022 01:21:30 +0000
-Message-ID: <196504.merged.1666142490@nixpkgs.nixlore.dev>
-In-Reply-To: <196504@nixpkgs.nixlore.dev>
-References: <196504@nixpkgs.nixlore.dev>
+Subject: Re: Replace PolyMC with successor
+Date: Wed, 19 Oct 2022 01:29:56 +0000
+Message-ID: <196480.c1283252071@nixpkgs.nixlore.dev>
+In-Reply-To: <196480@nixpkgs.nixlore.dev>
+References: <196480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196504
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196480#issuecomment-1283252071
+X-GitHub-Login: Continous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1aa7d4e6c61526606d9e26f939cdb60ec8f45fcd.
+Assuming that PolyMC continues development as normal, I disagree with the categorization of this as a security vulnerability. Plenty of single-dev applications are permitted. Making exception for drama, political, or ideological reasons sets a bad precedent.
