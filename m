@@ -1,12 +1,12 @@
 From: "Markus Hauck" <markus1189@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] haskellPackages.binsm: unbreak
-Date: Wed, 19 Oct 2022 14:12:42 +0000
-Message-ID: <196767.patch.bae32f7c87e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] haskellPackages.copilot-c99: unbreak
+Date: Wed, 19 Oct 2022 14:12:43 +0000
+Message-ID: <196767.patch.12821d191e30@nixpkgs.nixlore.dev>
 In-Reply-To: <196767@nixpkgs.nixlore.dev>
 References: <196767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196767/commits/bae32f7c87e8596c8d2923d301e082ead967d820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196767/commits/12821d191e300b974d3954154fdc2a5a5c443e9b
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,28 +18,27 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 40a36c5956be..46b646b92115 100644
+index 46b646b92115..5b14f627255e 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -387,7 +387,6 @@ broken-packages:
-   - bind-marshal
-   - binembed
-   - bins
--  - binsm
-   - bio
-   - BiobaseBlast
-   - BiobaseNewick
+@@ -859,7 +859,6 @@ broken-packages:
+   - control-monad-failure-mtl
+   - Control-Monad-ST2
+   - contstuff
+-  - copilot-c99
+   - copilot-sbv
+   - copr
+   - coquina
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index a70c8c16f323..a542f412b424 100644
+index a542f412b424..e8dc053137f0 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -44244,9 +44244,7 @@ self: {
+@@ -68238,8 +68238,6 @@ self: {
         ];
-        description = "binary files splitter and merger";
-        license = "unknown";
+        description = "A compiler for Copilot targeting C99";
+        license = lib.licenses.bsd3;
 -       hydraPlatforms = lib.platforms.none;
-        mainProgram = "binsm";
 -       broken = true;
       }) {};
  
-   "bio" = callPackage
+   "copilot-cbmc" = callPackage
