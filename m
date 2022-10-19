@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mktip" <mktip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] circumflex: init at 2.6
-Date: Wed, 19 Oct 2022 20:19:48 +0000
-Message-ID: <196149.r1148221103@nixpkgs.nixlore.dev>
-In-Reply-To: <196149@nixpkgs.nixlore.dev>
-References: <196149@nixpkgs.nixlore.dev>
+Date: Wed, 19 Oct 2022 20:29:46 +0000
+Message-ID: <196149.rc999905331@nixpkgs.nixlore.dev>
+In-Reply-To: <196149.rc997216170@nixpkgs.nixlore.dev>
+References: <196149@nixpkgs.nixlore.dev> <196149.rc997216170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196149#pullrequestreview-1148221103
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196149#discussion_r999905331
+X-GitHub-Login: mktip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/circumflex/default.nix b/pkgs/applications/networking/circumflex/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +      --prefix PATH : ${lib.makeBinPath [ less ncurses ]}
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A command line tool for browsing Hacker News in your terminal";
+> +    homepage = "https://github.com/bensadeh/circumflex";
+> +    license = licenses.agpl3;
+> +    mainProgram = "clx";
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+I apologize, I removed `mainProgram = "clx";` by mistake. I just re-added it.
