@@ -1,39 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DrPyser" <DrPyser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.django-oauth-toolkit: 2.1.0 -> 2.2.0
-Date: Wed, 19 Oct 2022 16:41:04 +0000
-Message-ID: <196783.patch.1e64a24e6489@nixpkgs.nixlore.dev>
-In-Reply-To: <196783@nixpkgs.nixlore.dev>
-References: <196783@nixpkgs.nixlore.dev>
+Subject: pythonPackages.virtualenv fails to build because of dependency on freezegun-1.2.2 not supported for python 2.7
+Date: Wed, 19 Oct 2022 16:42:35 +0000
+Message-ID: <196784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196783/commits/1e64a24e64897ae12a037b5a9c5df770aefbe69c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196784
+X-GitHub-Login: DrPyser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-oauth-toolkit/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nix build --show-trace nixpkgs#pythonPackages.virtualenv`
 
-diff --git a/pkgs/development/python-modules/django-oauth-toolkit/default.nix b/pkgs/development/python-modules/django-oauth-toolkit/default.nix
-index 7905c1c985fe..e98ff368a5bc 100644
---- a/pkgs/development/python-modules/django-oauth-toolkit/default.nix
-+++ b/pkgs/development/python-modules/django-oauth-toolkit/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-oauth-toolkit";
--  version = "2.1.0";
-+  version = "2.2.0";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "jazzband";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-c78QYlU/gB4Lt04TlQFjtsS6pyjDm/fURBMa9hXLpLI=";
-+    sha256 = "sha256-mynchdvrfBGKMeFFb2oDaANhtSCxq85Nibx7GfSY2nQ=";
-   };
- 
-   postPatch = ''
+### Build log
+https://gist.githubusercontent.com/DrPyser/25be8480294fdea1b0dc7b78619d3731/raw/2540fc8e8e88a226a573dc2f07d3d6639a37cecb/nix-build-pythonPackages.virtualenv.log
+
+### Additional context
+Trying to setup a basic python 2 development environment with support for virtualenv.
+
+### Notify maintainers
+@cillianderoiste 
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.55, NixOS, 22.05 (Quokka), 22.05.20220720.26fe761`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.9.1`
+ - channels(root): `"nixos-21.11.337967.573603b7fdb, nixos-unstable"`
+ - channels(drpyser): `"home-manager-21.11, nixos-21.11.337011.e7d63bd0d50, nixos-unstable-22.05pre363562.30d3d79b7d3, nixpkgs-22.05pre363562.30d3d79b7d3"`
+ - nixpkgs: `/home/drpyser/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/196784
