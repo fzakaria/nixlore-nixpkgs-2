@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "taylor1791" <taylor1791@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bundletool: 1.11.2 -> 1.12.1
-Date: Wed, 19 Oct 2022 05:31:38 +0000
-Message-ID: <196702.patch.ad8236b43574@nixpkgs.nixlore.dev>
-In-Reply-To: <196702@nixpkgs.nixlore.dev>
-References: <196702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-lambda: init at 0.11.2
+Date: Wed, 19 Oct 2022 05:33:40 +0000
+Message-ID: <196701.rc998958587@nixpkgs.nixlore.dev>
+In-Reply-To: <196701.patch.4f9179c1f6d5@nixpkgs.nixlore.dev>
+References: <196701@nixpkgs.nixlore.dev> <196701.patch.4f9179c1f6d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196702/commits/ad8236b4357423ea7435073918a1c4d890937b78
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196701#discussion_r998958587
+X-GitHub-Login: taylor1791
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/bundletool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/rust/cargo-lambda/default.nix b/pkgs/development/tools/rust/cargo-lambda/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  };
+> +
+> +  cargoSha256 = "sha256-oSqoSvv8IiChtduQQA31wItHcsnRBAQgOCrQN4sjcx8=";
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  postInstall = ''
+> +    wrapProgram $out/bin/cargo-lambda --prefix PATH : ${lib.makeBinPath [ cargo-watch ]}
 
-diff --git a/pkgs/development/tools/bundletool/default.nix b/pkgs/development/tools/bundletool/default.nix
-index c23a18ff2702..97aae84e14d3 100644
---- a/pkgs/development/tools/bundletool/default.nix
-+++ b/pkgs/development/tools/bundletool/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "bundletool";
--  version = "1.11.2";
-+  version = "1.12.1";
- 
-   src = fetchurl {
-     url = "https://github.com/google/bundletool/releases/download/${version}/bundletool-all-${version}.jar";
--    sha256 = "sha256-MCZW642cjuC0XQ0MXnLlyQEJft3z1gaZaXYD1qIiffg=";
-+    sha256 = "sha256-yn8Nz2f0UffzTrI+g1MoDpOYj7frq6/US86auYkcs3I=";
-   };
- 
-   dontUnpack = true;
+`cargo-watch` is a runtime dependency of  `cargo-lambda`. By ensuring that cargo-watch is available, it will not try and download `cargo-watch` automatically at runtime.
