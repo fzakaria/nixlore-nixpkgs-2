@@ -1,17 +1,19 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-show-asm: init at 0.1.24
-Date: Wed, 19 Oct 2022 01:41:38 +0000
-Message-ID: <196390.c1283262867@nixpkgs.nixlore.dev>
-In-Reply-To: <196390@nixpkgs.nixlore.dev>
-References: <196390@nixpkgs.nixlore.dev>
+Subject: Re: Replace PolyMC with successor
+Date: Wed, 19 Oct 2022 02:53:03 +0000
+Message-ID: <196480.c1283336199@nixpkgs.nixlore.dev>
+In-Reply-To: <196480@nixpkgs.nixlore.dev>
+References: <196480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196390#issuecomment-1283262867
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196480#issuecomment-1283336199
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> darwin build is still failing, maybe we can just mark it broken if you can't figure something out and worry about it later
+To my (biased and personal) taste, I wouldn't want to support a maintainer who has very clearly expressed their very hateful biases, and who subsequently ousted the people who worked on the majority of the codebase.
 
-Ok, I give up with darwin build.
+In a more pragmatic sense, 'firing' the *entire development team* is not a normal track for development by any metric, much less for as flippant as a reason as they did, so I agree with LunNova here. It is highly unlikely for development to continue on PolyMC as it did in the past, especially since the community has been pretty dead-set on dropping it as soon as possible.
+
+Should the project managed to somehow claw back trust and actually pursue active development, then maybe there would be some justification to package it again (despite the problems with the aforementioned developer), but as it stands there just isn't a reason to not switch to Prism Launcher since it's the project with active maintainership behind it.
