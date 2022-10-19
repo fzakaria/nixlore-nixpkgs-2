@@ -1,41 +1,98 @@
-From: "firefly-cpp" <firefly-cpp@users.noreply.github.com>
+From: "firefly-cpp" <iztok@iztok-jr-fister.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.niaaml: init at 1.1.11
-Date: Wed, 19 Oct 2022 12:25:38 +0000
-Message-ID: <196752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.niaaml: init at 1.1.11
+Date: Wed, 19 Oct 2022 12:25:39 +0000
+Message-ID: <196752.patch.878dbbfb6f7a@nixpkgs.nixlore.dev>
+In-Reply-To: <196752@nixpkgs.nixlore.dev>
+References: <196752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196752/commits/878dbbfb6f7a264bfaedd2d7ebd28668a709c533
 X-GitHub-Login: firefly-cpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Description: NiaAML is a framework for Automated Machine Learning based on nature-inspired algorithms for optimization.
-Link: [NiaAML](https://github.com/lukapecnik/NiaAML)
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196752
-base-commit: 1268429f00ca959406eef07c3b2ed9a29ba922ae
+ .../python-modules/niaaml/default.nix         | 59 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/niaaml/default.nix
+
+diff --git a/pkgs/development/python-modules/niaaml/default.nix b/pkgs/development/python-modules/niaaml/default.nix
+new file mode 100644
+index 000000000000..1df6e50941f7
+--- /dev/null
++++ b/pkgs/development/python-modules/niaaml/default.nix
+@@ -0,0 +1,59 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, niapy
++, numpy
++, pandas
++, poetry-core
++, scikit-learn
++, toml-adapt
++, pytestCheckHook
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "niaaml";
++  version = "1.1.11";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "lukapecnik";
++    repo = "NiaAML";
++    rev = "${version}";
++    sha256 = "sha256-B87pI1EpZj1xECrgTmzN5S35Cy1nPowBRyu1IDb5zCE=";
++  };
++
++  nativeBuildInputs = [
++    poetry-core
++    toml-adapt
++  ];
++
++  propagatedBuildInputs = [
++    niapy
++    numpy
++    pandas
++    scikit-learn
++  ];
++
++  # create scikit-learn dep version consistent
++  preBuild = ''
++    toml-adapt -path pyproject.toml -a change -dep scikit-learn -ver X
++  '';
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "niaaml"
++  ];
++
++  meta = with lib; {
++    description = "Python automated machine learning framework";
++    homepage = "https://github.com/lukapecnik/NiaAML";
++    license = licenses.mit;
++    maintainers = with maintainers; [ firefly-cpp ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 58b814a21b59..129bec631e62 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6230,6 +6230,8 @@ in {
+     enablePython = true; # ... and its Python bindings
+   })).python;
+ 
++  niaaml = callPackage ../development/python-modules/niaaml { };
++
+   niaarm = callPackage ../development/python-modules/niaarm { };
+ 
+   niapy = callPackage ../development/python-modules/niapy { };
