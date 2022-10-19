@@ -1,19 +1,27 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Replace PolyMC with successor
-Date: Wed, 19 Oct 2022 18:49:27 +0000
-Message-ID: <196480.c1284435078@nixpkgs.nixlore.dev>
-In-Reply-To: <196480@nixpkgs.nixlore.dev>
-References: <196480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] changedetection-io: init at 0.39.20.4
+Date: Wed, 19 Oct 2022 18:51:52 +0000
+Message-ID: <196488.rc999827370@nixpkgs.nixlore.dev>
+In-Reply-To: <196488.rc998966031@nixpkgs.nixlore.dev>
+References: <196488@nixpkgs.nixlore.dev> <196488.rc998966031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196480#issuecomment-1284435078
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196488#discussion_r999827370
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-RCE stands for remote code execution, "RCE isn't an RCE, its a OVE" does not make sense. The OVE is an identifier for the RCE and github hijack/takeover issue.
+> diff --git a/pkgs/development/python-modules/playwright/default.nix b/pkgs/development/python-modules/playwright/default.nix
+> @@ -0,0 +1,214 @@
+> [...]
+> +  format = "setuptools";
+> +  disabled = pythonOlder "3.7";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "microsoft";
+> +    repo = "playwright-python";
+> +    rev = "v${version}";
+> +    # if setuptools_scm is not listing files via git almost all python files are excluded
 
-The RCE is present by design in all similar launchers, it is the combination of the RCE and the volatile sole developer controlling the metadata server which is a big issue.
-
-I like the idea of having the metadata repo as an optional input to the package so we could reduce that attack vector, and using it locally, but that would require some significant patches or upstream changes.
+It misses a lot files from https://github.com/microsoft/playwright-python/tree/main/playwright which are important for changedetection-io to work. I don't fully understand why and lack the knowledge of setuptools-scm to work around this.
