@@ -1,33 +1,44 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bundler: 2.3.23 -> 2.3.24
-Date: Wed, 19 Oct 2022 21:42:34 +0000
-Message-ID: <196820.patch.5ef2aa2f6d6a@nixpkgs.nixlore.dev>
-In-Reply-To: <196820@nixpkgs.nixlore.dev>
-References: <196820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] invidious: unstable-2022-08-13 -> unstable-2022-11-02
+Date: Wed, 19 Oct 2022 21:45:58 +0000
+Message-ID: <196821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196820/commits/5ef2aa2f6d6ae0f841852cb58797d1acf3069f18
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196821
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ruby-modules/bundler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/ruby-modules/bundler/default.nix b/pkgs/development/ruby-modules/bundler/default.nix
-index 13848a602dcf..9d2edcb749c5 100644
---- a/pkgs/development/ruby-modules/bundler/default.nix
-+++ b/pkgs/development/ruby-modules/bundler/default.nix
-@@ -4,8 +4,8 @@ buildRubyGem rec {
-   inherit ruby;
-   name = "${gemName}-${version}";
-   gemName = "bundler";
--  version = "2.3.23";
--  source.sha256 = "sha256-xYrUhtzNfN3X9r8GqGj9d1aeZkcPozFrk/2c9oVkKx8=";
-+  version = "2.3.24";
-+  source.sha256 = "sha256-6qLrjDiS6HD5eSUrIZa9d+tVHh2/PNxOsWS6AexEOMQ=";
-   dontPatchShebangs = true;
- 
-   passthru.updateScript = writeScript "gem-update-script" ''
+Update to new version.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+@sbruder 
+@infinisil
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196821
+base-commit: 54ada69be86cba9d0d8b9cb2f63e00ef2312c6d3
