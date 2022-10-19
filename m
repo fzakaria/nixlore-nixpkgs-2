@@ -1,18 +1,19 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Haskell development shells are not very useful
-Date: Wed, 19 Oct 2022 12:29:19 +0000
-Message-ID: <196753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc11: Update back to 11.3 on Darwin
+Date: Wed, 19 Oct 2022 12:32:59 +0000
+Message-ID: <196565.r1147469845@nixpkgs.nixlore.dev>
+In-Reply-To: <196565@nixpkgs.nixlore.dev>
+References: <196565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196753
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196565#pullrequestreview-1147469845
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix develop nixpkgs#haskellPackages.foo` gives me a shell without cabal, and if I add cabal myself it fails most of the time because of a missing system dependency (`pkg-config`, `zlib`, ...).
+Approved.
 
-cc @sternenseemann @cdepillabout @maralorn
+WFM on x86_64-darwin.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/196753
+Reviewed-by: toonn <toonn@users.noreply.github.com>
