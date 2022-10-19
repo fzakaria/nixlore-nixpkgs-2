@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grandorgue: 0.3.1-r2333 -> 3.8.0-1, add darwin support
-Date: Tue, 18 Oct 2022 19:32:50 +0000
-Message-ID: <195134.merged.1666121570@nixpkgs.nixlore.dev>
-In-Reply-To: <195134@nixpkgs.nixlore.dev>
-References: <195134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mepo: 0.4.2 -> 1.0
+Date: Wed, 19 Oct 2022 04:42:10 +0000
+Message-ID: <195416.r1146838013@nixpkgs.nixlore.dev>
+In-Reply-To: <195416@nixpkgs.nixlore.dev>
+References: <195416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195134
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195416#pullrequestreview-1146838013
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9806415f8579fe5e3ea121e7cd9decea56b808a8.
+Approved.
+
+Reviewed-by: McSinyx <McSinyx@users.noreply.github.com>
