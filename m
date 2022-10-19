@@ -1,17 +1,19 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wine{Unstable,Staging}: 7.17 -> 7.19
-Date: Wed, 19 Oct 2022 08:14:48 +0000
-Message-ID: <196656.c1283609113@nixpkgs.nixlore.dev>
-In-Reply-To: <196656@nixpkgs.nixlore.dev>
-References: <196656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harmonia: init at 0.2.0
+Date: Wed, 19 Oct 2022 08:18:31 +0000
+Message-ID: <196645.c1283613603@nixpkgs.nixlore.dev>
+In-Reply-To: <196645@nixpkgs.nixlore.dev>
+References: <196645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196656#issuecomment-1283609113
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196645#issuecomment-1283613603
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSamus Ok, I'm curious though, did you see any compiler segfaults? Maybe something changed on master between our two PRs.
+Result of `nixpkgs-review pr 196645` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-EDIT: Oops, I broke this PR by force pushing the branch before re-opening it.
+  1 package built:
+
+- harmonia
