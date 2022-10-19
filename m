@@ -1,15 +1,19 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "jdelStrother" <jdelStrother@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] abseil-cpp: lock in provided vocabulary types
-Date: Tue, 18 Oct 2022 21:54:37 +0000
-Message-ID: <186490.c1283050060@nixpkgs.nixlore.dev>
-In-Reply-To: <186490@nixpkgs.nixlore.dev>
-References: <186490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] manticoresearch: init at 5.0.3
+Date: Wed, 19 Oct 2022 09:57:35 +0000
+Message-ID: <186112.c1283740011@nixpkgs.nixlore.dev>
+In-Reply-To: <186112@nixpkgs.nixlore.dev>
+References: <186112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186490#issuecomment-1283050060
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186112#issuecomment-1283740011
+X-GitHub-Login: jdelStrother
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please open a new pull request as people who were requested will now get a notification for any action
+OK, I've pushed an update that uses mkDerivation for all the dependencies, rather than having manticore build a bunch of subprojects.
+
+I've also dropped the optional galera dependency: I'm not using clustered mode so can't vouch for if it even works,
+it was using a fork from https://github.com/klirichek/galera which is low on details for why it's been
+forked, and the existing mariadb-galera package is broken on darwin.
