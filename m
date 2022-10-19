@@ -1,15 +1,17 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enchant: 2.3.2 -> 2.3.3
-Date: Sun, 16 Oct 2022 18:22:16 +0000
-Message-ID: <169801.merged.1665944536@nixpkgs.nixlore.dev>
-In-Reply-To: <169801@nixpkgs.nixlore.dev>
-References: <169801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] golden-cheetah: 3.6-DEV2111 -> 3.6-RC1, qt5.14 -> qt5
+Date: Wed, 19 Oct 2022 09:03:15 +0000
+Message-ID: <170050.r1147145959@nixpkgs.nixlore.dev>
+In-Reply-To: <170050@nixpkgs.nixlore.dev>
+References: <170050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169801
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170050#pullrequestreview-1147145959
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 2ff6fc993e6ac4ac618a6f1eb67b383d9a122b9a.
+Approved.
+
+Reviewed-by: rapenne-s <rapenne-s@users.noreply.github.com>
