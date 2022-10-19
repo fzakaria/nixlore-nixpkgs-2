@@ -1,40 +1,50 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dovecot: build with openssl 3.0
-Date: Wed, 19 Oct 2022 02:36:09 +0000
-Message-ID: <196685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dovecot: build with openssl 3.0
+Date: Wed, 19 Oct 2022 02:36:10 +0000
+Message-ID: <196685.patch.b32db0ec0269@nixpkgs.nixlore.dev>
+In-Reply-To: <196685@nixpkgs.nixlore.dev>
+References: <196685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196685/commits/b32db0ec02694e481190a603785e948bc84f8a51
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-The same patch is applied by RHEL, debian and ubuntu.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196685
-base-commit: 216f82bfc090015b6309a19a6d8ea441da69bffe
+ pkgs/servers/mail/dovecot/default.nix | 5 +++++
+ pkgs/top-level/all-packages.nix       | 4 +---
+ 2 files changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
+index 81d858d41b4c..9c9121baf0e4 100644
+--- a/pkgs/servers/mail/dovecot/default.nix
++++ b/pkgs/servers/mail/dovecot/default.nix
+@@ -63,6 +63,11 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/dovecot/core/compare/7bad6a24%5E..a1022072.patch";
+       hash = "sha256-aSyRcQreyA9j8QwkODHqPpRuS3vzouVatEWCqhh+r+8=";
+     })
++    # fix openssl 3.0 compatibility
++    (fetchpatch {
++      url = "https://salsa.debian.org/debian/dovecot/-/raw/debian/1%252.3.19.1+dfsg1-2/debian/patches/Support-openssl-3.0.patch";
++      hash = "sha256-PbBB1jIY3jIC8Js1NY93zkV0gISGUq7Nc67Ul5tN7sw=";
++    })
+   ];
+ 
+   configureFlags = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 29ec62363efb..04d5df4c7abc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23234,9 +23234,7 @@ with pkgs;
+ 
+   dodgy = with python3Packages; toPythonApplication dodgy;
+ 
+-  dovecot = callPackage ../servers/mail/dovecot {
+-    openssl = openssl_1_1;
+-  };
++  dovecot = callPackage ../servers/mail/dovecot { };
+   dovecot_pigeonhole = callPackage ../servers/mail/dovecot/plugins/pigeonhole { };
+   dovecot_fts_xapian = callPackage ../servers/mail/dovecot/plugins/fts_xapian { };
+ 
