@@ -1,35 +1,34 @@
-From: =?utf-8?q?Christian_H=C3=B6ppner?= <christian.hoppner@serokell.io>
+From: "Kirill Elagin" <kirelagin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] nginx: Always disable auth_request in ACME location blocks
-Date: Wed, 19 Oct 2022 04:32:22 +0000
-Message-ID: <196696.patch.4c8c63530350@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] borgbackup: Specify dependencies correctly
+Date: Wed, 19 Oct 2022 04:32:23 +0000
+Message-ID: <196696.patch.bb617585ab45@nixpkgs.nixlore.dev>
 In-Reply-To: <196696@nixpkgs.nixlore.dev>
 References: <196696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196696/commits/4c8c63530350acd389e9259784ff43a8ca0902a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196696/commits/bb617585ab45fd196585b52389ac1acb1f09623b
 X-GitHub-Login: rvem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-servers/nginx/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Otherwise it says:
 
-diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-index aa782b4267e8..beccc83a9600 100644
---- a/nixos/modules/services/web-servers/nginx/default.nix
-+++ b/nixos/modules/services/web-servers/nginx/default.nix
-@@ -279,10 +279,12 @@ let
-             ${optionalString (vhost.acmeFallbackHost != null) "try_files $uri @acme-fallback;"}
-             ${optionalString (vhost.acmeRoot != null) "root ${vhost.acmeRoot};"}
-             auth_basic off;
-+            auth_request off;
-           }
-           ${optionalString (vhost.acmeFallbackHost != null) ''
-             location @acme-fallback {
-               auth_basic off;
-+              auth_request off;
-               proxy_pass http://${vhost.acmeFallbackHost};
-             }
-           ''}
+Failed to add dependency on borgbackup-job-albali, ignoring: Invalid argument
+---
+ nixos/modules/services/backup/borgbackup.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+index 990459e2d57c..9c02a6b80861 100644
+--- a/nixos/modules/services/backup/borgbackup.nix
++++ b/nixos/modules/services/backup/borgbackup.nix
+@@ -113,7 +113,7 @@ let
+ 
+   mkCheckService = name: cfg: nameValuePair "borgbackup-check-${name}" rec {
+       description = "Check BorgBackup repository ${name}";
+-      after = [ "borgbackup-job-${name}" ];
++      after = [ "borgbackup-job-${name}.service" ];
+       conflicts = after;
+       path = with pkgs; [ borgbackup openssh ];
+       serviceConfig = {
