@@ -1,42 +1,68 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] maintainers: add Scrumplex
-Date: Wed, 19 Oct 2022 07:57:54 +0000
-Message-ID: <196721.patch.da17dc4d5d49@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] tomlplusplus: init at 3.2.0
+Date: Wed, 19 Oct 2022 07:57:55 +0000
+Message-ID: <196721.patch.476bff3f96b9@nixpkgs.nixlore.dev>
 In-Reply-To: <196721@nixpkgs.nixlore.dev>
 References: <196721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196721/commits/da17dc4d5d49abf9b6cce7ccc3caa93ae3291e8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196721/commits/476bff3f96b9534b0b6162c77a4d95fdbe54bfb7
 X-GitHub-Login: Minion3665
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-Signed-off-by: Skyler Grey <skyler3665@gmail.com>
 ---
- maintainers/maintainer-list.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ .../libraries/tomlplusplus/default.nix        | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/libraries/tomlplusplus/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index e0dfa3131a21..9482888708b1 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11466,6 +11466,17 @@
-     githubId = 3598650;
-     name = "Fritz Otlinghaus";
-   };
-+  Scrumplex = {
-+    name = "Sefa Eyeoglu";
-+    email = "contact@scrumplex.net";
-+    matrix = "@Scrumplex:duckhub.io";
-+    github = "Scrumplex";
-+    githubId = 11587657;
-+    keys = [{
-+      longkeyid = "rsa2048/0xC10411294912A422";
-+      fingerprint = "AF1F B107 E188 CB97 9A94  FD7F C104 1129 4912 A422";
-+    }];
+diff --git a/pkgs/development/libraries/tomlplusplus/default.nix b/pkgs/development/libraries/tomlplusplus/default.nix
+new file mode 100644
+index 000000000000..be1c4b7d9c81
+--- /dev/null
++++ b/pkgs/development/libraries/tomlplusplus/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, stdenv
++, meson
++, ninja
++, fetchFromGitHub
++}:
++
++stdenv.mkDerivation rec {
++  pname = "tomlplusplus";
++  version = "3.2.0";
++
++  src = fetchFromGitHub {
++    owner = "marzer";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-nohO4eySs73BSgjvq+uzybiE5lw2rFY5YqGbl/oqGek=";
 +  };
-   scubed2 = {
-     email = "scubed2@gmail.com";
-     github = "scubed2";
++
++  nativeBuildInputs = [ meson ninja ];
++
++  meta = with lib;{
++    homepage = "https://github.com/marzer/tomlplusplus";
++    description = "Header-only TOML config file parser and serializer for C++17";
++    license = licenses.mit;
++    maintainers = with maintainers; [ Scrumplex ];
++    platforms = with platforms; unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 573bc2de9e28..e835a89c7956 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21009,6 +21009,8 @@ with pkgs;
+ 
+   tomlcpp = callPackage ../development/libraries/tomlcpp { };
+ 
++  tomlplusplus = callPackage ../development/libraries/tomlplusplus { };
++
+   tokyocabinet = callPackage ../development/libraries/tokyo-cabinet { };
+ 
+   tokyotyrant = callPackage ../development/libraries/tokyo-tyrant { };
