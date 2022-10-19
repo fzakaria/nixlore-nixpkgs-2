@@ -1,54 +1,50 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.graphql_ppx: use dune 3
-Date: Wed, 19 Oct 2022 15:27:01 +0000
-Message-ID: <196774.patch.5432627695ce@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/2]_ocamlPackages.reason:_3.8.1_=E2=86=92_3.8.2?=
+Date: Wed, 19 Oct 2022 15:27:02 +0000
+Message-ID: <196774.patch.e9c94439699e@nixpkgs.nixlore.dev>
 In-Reply-To: <196774@nixpkgs.nixlore.dev>
 References: <196774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196774/commits/5432627695ce065eb1d3beaf97029fd29ea6b671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196774/commits/e9c94439699e1519b11de8e339989e6eda069fd9
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/graphql_ppx/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/reason/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/graphql_ppx/default.nix b/pkgs/development/ocaml-modules/graphql_ppx/default.nix
-index 5c38602e8df0..020108a90362 100644
---- a/pkgs/development/ocaml-modules/graphql_ppx/default.nix
-+++ b/pkgs/development/ocaml-modules/graphql_ppx/default.nix
-@@ -1,4 +1,5 @@
- { lib, buildDunePackage, fetchFromGitHub, alcotest, reason
-+, result
- , ppxlib
- , yojson }:
+diff --git a/pkgs/development/compilers/reason/default.nix b/pkgs/development/compilers/reason/default.nix
+index ad075b5adb4b..6dca665ad99d 100644
+--- a/pkgs/development/compilers/reason/default.nix
++++ b/pkgs/development/compilers/reason/default.nix
+@@ -1,15 +1,15 @@
+-{ lib, callPackage, stdenv, makeWrapper, fetchurl, ocaml, findlib, dune_2
++{ lib, callPackage, stdenv, makeWrapper, fetchurl, ocaml, findlib, dune_3
+ , ncurses
+ , fix, menhir, menhirLib, menhirSdk, merlin-extend, ppxlib, utop, cppo, ppx_derivers
+ }:
  
-@@ -6,6 +7,8 @@ buildDunePackage rec {
-   pname = "graphql_ppx";
-   version = "1.2.2";
+ stdenv.mkDerivation rec {
+   pname = "ocaml${ocaml.version}-reason";
+-  version = "3.8.1";
++  version = "3.8.2";
  
-+  duneVersion = "3";
-+
-   minimalOCamlVersion = "4.08";
+   src = fetchurl {
+     url = "https://github.com/reasonml/reason/releases/download/${version}/reason-${version}.tbz";
+-    sha256 = "sha256-v827CfYrTBCPJubcOAQxYT5N5LBl348UNk7+Ss6o5BQ=";
++    sha256 = "sha256-etzEXbILje+CrfJxIhH7jthEMoSJdS6O33QoG8HrLvI=";
+   };
  
-   src = fetchFromGitHub {
-@@ -19,6 +22,7 @@ buildDunePackage rec {
+   nativeBuildInputs = [
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
  
-   propagatedBuildInputs = [
-     reason
-+    result
-     yojson
-   ];
- 
-@@ -26,8 +30,6 @@ buildDunePackage rec {
- 
-   doCheck = true;
- 
--  useDune2 = true;
--
-   meta = {
-     homepage = "https://github.com/reasonml-community/graphql_ppx";
-     description = "GraphQL PPX rewriter for Bucklescript/ReasonML";
+   buildInputs = [
+     cppo
+-    dune_2
++    dune_3
+     findlib
+     fix
+     menhir
