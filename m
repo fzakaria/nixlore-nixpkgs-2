@@ -1,41 +1,61 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: =?utf-8?q?S=C3=A9bastien_Maret?= <sebastien.maret@univ-grenoble-alpes.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gildas: restore Python support
-Date: Wed, 19 Oct 2022 20:36:51 +0000
-Message-ID: <196812@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gildas: restore Python support
+Date: Wed, 19 Oct 2022 20:36:52 +0000
+Message-ID: <196812.patch.35370b7fefb5@nixpkgs.nixlore.dev>
+In-Reply-To: <196812@nixpkgs.nixlore.dev>
+References: <196812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196812/commits/35370b7fefb5bf88afea5e307751142b277b0a1c
 X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR restores Python support for the gildas package, which was missing since the last update. The new patch is needed to build on x86_64-darwin with Python support.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196812
-base-commit: efc8480b92ddeb0c1795027749cf0212749e197a
+ .../science/astronomy/gildas/default.nix            |  4 ++--
+ .../science/astronomy/gildas/python-ldflags.patch   | 13 +++++++++++++
+ 2 files changed, 15 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/applications/science/astronomy/gildas/python-ldflags.patch
+
+diff --git a/pkgs/applications/science/astronomy/gildas/default.nix b/pkgs/applications/science/astronomy/gildas/default.nix
+index 0a98c1b7a03b..703416f074aa 100644
+--- a/pkgs/applications/science/astronomy/gildas/default.nix
++++ b/pkgs/applications/science/astronomy/gildas/default.nix
+@@ -3,7 +3,7 @@
+ }:
+ 
+ let
+-  python3Env = python3.withPackages(ps: with ps; [ numpy ]);
++  python3Env = python3.withPackages(ps: with ps; [ numpy setuptools ]);
+ in
+ 
+ stdenv.mkDerivation rec {
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ gtk2-x11 lesstif cfitsio python3Env ncurses ]
+     ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [ CoreFoundation ]);
+ 
+-  patches = [ ./wrapper.patch ./clang.patch ./aarch64.patch ];
++  patches = [ ./wrapper.patch ./clang.patch ./aarch64.patch ./python-ldflags.patch ];
+ 
+   NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-unused-command-line-argument";
+ 
+diff --git a/pkgs/applications/science/astronomy/gildas/python-ldflags.patch b/pkgs/applications/science/astronomy/gildas/python-ldflags.patch
+new file mode 100644
+index 000000000000..3bbcb9f36e99
+--- /dev/null
++++ b/pkgs/applications/science/astronomy/gildas/python-ldflags.patch
+@@ -0,0 +1,13 @@
++diff -ruN gildas-src-oct22b/admin/python-config-ldflags.py gildas-src-oct22b.patched/admin/python-config-ldflags.py
++--- gildas-src-oct22b/admin/python-config-ldflags.py	2022-10-03 14:16:33.000000000 +0200
+++++ gildas-src-oct22b.patched/admin/python-config-ldflags.py	2022-10-19 22:03:53.000000000 +0200
++@@ -32,7 +32,7 @@
++   libs.insert(0, '-L' + getvar('LIBDIR'))
++ 
++ # Framework (specific for Mac)
++-if not getvar('PYTHONFRAMEWORK'):
++-    libs.extend(getvar('LINKFORSHARED').split())
+++#if not getvar('PYTHONFRAMEWORK'):
+++#    libs.extend(getvar('LINKFORSHARED').split())
++ 
++ print(' '.join(libs))
