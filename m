@@ -1,17 +1,17 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "Derpford" <Derpford@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_testing: 6.0-rc5 -> 6.1-rc1
-Date: Wed, 19 Oct 2022 17:00:57 +0000
-Message-ID: <196332.r1147973727@nixpkgs.nixlore.dev>
-In-Reply-To: <196332@nixpkgs.nixlore.dev>
-References: <196332@nixpkgs.nixlore.dev>
+Subject: Re: Replace PolyMC with successor
+Date: Wed, 19 Oct 2022 17:14:22 +0000
+Message-ID: <196480.c1284330939@nixpkgs.nixlore.dev>
+In-Reply-To: <196480@nixpkgs.nixlore.dev>
+References: <196480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196332#pullrequestreview-1147973727
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196480#issuecomment-1284330939
+X-GitHub-Login: Derpford
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> But that doesn't change that PolyMC still exists. Prism is not PolyMC, no matter how much you dislike the split/purge.
 
-Reviewed-by: a-kenji <a-kenji@users.noreply.github.com>
+Well, yeah, that's the point of switching the package out. Prism is not PolyMC; PolyMC is currently entirely controlled by one guy who cannot be trusted anymore, and Prism is run by the development team that was kicked out.
