@@ -1,15 +1,15 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gosec: 2.13.1 -> 2.14.0
-Date: Wed, 19 Oct 2022 18:22:20 +0000
-Message-ID: <196444.closed.1666203740@nixpkgs.nixlore.dev>
-In-Reply-To: <196444@nixpkgs.nixlore.dev>
-References: <196444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydrus: 502a -> 502
+Date: Wed, 19 Oct 2022 18:35:13 +0000
+Message-ID: <196437.c1284419891@nixpkgs.nixlore.dev>
+In-Reply-To: <196437@nixpkgs.nixlore.dev>
+References: <196437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196444
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196437#issuecomment-1284419891
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Yeah, this PR should not have happened to begin with lol
