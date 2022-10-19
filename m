@@ -1,17 +1,21 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc11: Update back to 11.3 on Darwin
-Date: Wed, 19 Oct 2022 06:08:30 +0000
-Message-ID: <196565.c1283479251@nixpkgs.nixlore.dev>
-In-Reply-To: <196565@nixpkgs.nixlore.dev>
-References: <196565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyotgw: 2.1.0 -> 2.1.1
+Date: Wed, 19 Oct 2022 06:09:19 +0000
+Message-ID: <196706.c1283479969@nixpkgs.nixlore.dev>
+In-Reply-To: <196706@nixpkgs.nixlore.dev>
+References: <196706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196565#issuecomment-1283479251
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196706#issuecomment-1283479969
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Though I'm surprised that the testing branch is based on a commit from August ([0f5230c](https://github.com/NixOS/nixpkgs/commit/0f5230c0ddf95244bba43286bf75669d6af056c4)).
+Result of `nixpkgs-review pr 196706` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Oops, the local `master` ref in my nixpkgs checkout on my Mac was severely outdated. Rebased.
+  3 packages built:
+
+- home-assistant-component-tests.opentherm_gw
+- python310Packages.pyotgw
+- python39Packages.pyotgw
