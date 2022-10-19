@@ -1,15 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.nc_dnsapi: init at 0.1.5
-Date: Wed, 19 Oct 2022 20:20:27 +0000
-Message-ID: <195925.merged.1666210827@nixpkgs.nixlore.dev>
-In-Reply-To: <195925@nixpkgs.nixlore.dev>
-References: <195925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rnnoise-plugin: 0.91 -> 1.03
+Date: Wed, 19 Oct 2022 20:41:27 +0000
+Message-ID: <195715.rc999914564@nixpkgs.nixlore.dev>
+In-Reply-To: <195715.patch.dfcb1937b11c@nixpkgs.nixlore.dev>
+References: <195715@nixpkgs.nixlore.dev> <195715.patch.dfcb1937b11c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195715#discussion_r999914564
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d05a65d21a80b066e48ad52cf795c9cb70f21459.
+> diff --git a/pkgs/development/libraries/rnnoise-plugin/default.nix b/pkgs/development/libraries/rnnoise-plugin/default.nix
+> @@ -1,17 +1,56 @@
+> [...]
+> +, webkitgtk
+> +, xorg
+> +, llvmPackages
+> +, WebKit
+> +, MetalKit
+> +, CoreAudioKit
+> +, simd
+> +,
+
+```suggestion
+```
