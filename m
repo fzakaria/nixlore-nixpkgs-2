@@ -1,12 +1,12 @@
 From: "Markus Hauck" <markus1189@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] haskellPackages.copilot-c99: unbreak
-Date: Wed, 19 Oct 2022 14:12:43 +0000
-Message-ID: <196767.patch.12821d191e30@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] haskellPackages.data-compat: unbreak
+Date: Wed, 19 Oct 2022 14:12:44 +0000
+Message-ID: <196767.patch.8e5422d24606@nixpkgs.nixlore.dev>
 In-Reply-To: <196767@nixpkgs.nixlore.dev>
 References: <196767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196767/commits/12821d191e300b974d3954154fdc2a5a5c443e9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196767/commits/8e5422d2460610122d29a6d25280fb76889c7d2a
 X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,27 +18,27 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 46b646b92115..5b14f627255e 100644
+index 5b14f627255e..a3265f3a2907 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -859,7 +859,6 @@ broken-packages:
-   - control-monad-failure-mtl
-   - Control-Monad-ST2
-   - contstuff
--  - copilot-c99
-   - copilot-sbv
-   - copr
-   - coquina
+@@ -970,7 +970,6 @@ broken-packages:
+   - database-study
+   - data-check
+   - data-combinator-gen
+-  - data-compat
+   - data-concurrent-queue
+   - data-construction
+   - data-constructors
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index a542f412b424..e8dc053137f0 100644
+index e8dc053137f0..95a9ac270c7f 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -68238,8 +68238,6 @@ self: {
-        ];
-        description = "A compiler for Copilot targeting C99";
-        license = lib.licenses.bsd3;
+@@ -73822,8 +73822,6 @@ self: {
+        libraryHaskellDepends = [ base constraints ];
+        description = "Define Backwards Compatibility Schemes for Arbitrary Data";
+        license = lib.licenses.mit;
 -       hydraPlatforms = lib.platforms.none;
 -       broken = true;
       }) {};
  
-   "copilot-cbmc" = callPackage
+   "data-concurrent-queue" = callPackage
