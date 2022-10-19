@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kind2: 0.2.77 -> 0.2.79
-Date: Wed, 19 Oct 2022 14:20:24 +0000
-Message-ID: <196607.merged.1666189224@nixpkgs.nixlore.dev>
-In-Reply-To: <196607@nixpkgs.nixlore.dev>
-References: <196607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyupgrade: 3.0.0 -> 3.1.0
+Date: Wed, 19 Oct 2022 14:22:56 +0000
+Message-ID: <196740.merged.1666189376@nixpkgs.nixlore.dev>
+In-Reply-To: <196740@nixpkgs.nixlore.dev>
+References: <196740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196607
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196740
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e387c179c60f0b47f1d0359364fef090457df53.
+Merged into master as 5cee2ba1217d71fefe7155c8898c8597e3a231b5.
