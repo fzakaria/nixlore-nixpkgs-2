@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvitop: init at 0.10.0
-Date: Wed, 19 Oct 2022 22:00:11 +0000
-Message-ID: <196733.rc999970723@nixpkgs.nixlore.dev>
-In-Reply-To: <196733.rc999517032@nixpkgs.nixlore.dev>
-References: <196733@nixpkgs.nixlore.dev> <196733.rc999517032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-22.05] maintainers: add Scrumplex and minion3665, tomlplusplus: init at 3.2.0, prismlauncher: init at 5.0
+Date: Wed, 19 Oct 2022 22:08:39 +0000
+Message-ID: <196721.r1148331650@nixpkgs.nixlore.dev>
+In-Reply-To: <196721@nixpkgs.nixlore.dev>
+References: <196721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196733#discussion_r999970723
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196721#pullrequestreview-1148331650
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/nvitop/default.nix b/pkgs/tools/system/nvitop/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  propagatedBuildInputs = with python3Packages; [
-> +    cachetools
-> +    psutil
-> +    termcolor
-> +    nvidia-ml-py
-> +  ];
-> +
-> +  doCheck = false;
+Approved.
 
-Ok, I removed `doCheck = false;` and added this !
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
