@@ -1,149 +1,101 @@
-From: =?utf-8?q?Christian_H=C3=B6ppner?= <christian.hoppner@serokell.io>
+From: "Roman Melnikov" <roman.melnikov@serokell.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] [OPS-1102] Allow BK agent concurrency
-Date: Wed, 19 Oct 2022 04:32:25 +0000
-Message-ID: <196696.patch.f857d8fad0e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] Add copr-cli and dput to nixpkgs
+Date: Wed, 19 Oct 2022 04:32:26 +0000
+Message-ID: <196696.patch.90021d50b897@nixpkgs.nixlore.dev>
 In-Reply-To: <196696@nixpkgs.nixlore.dev>
 References: <196696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196696/commits/f857d8fad0e6600d7e686db120771fdeb203905a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196696/commits/90021d50b89727063c51d4c61a86a67c38c542a3
 X-GitHub-Login: rvem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+These tools are needed for publishing Fedora and Ubuntu packages to Copr
+and Launchpad.
 ---
- .../buildkite-agents.nix                      | 62 ++++++++++++-------
- nixos/tests/buildkite-agents.nix              | 20 +++++-
- 2 files changed, 59 insertions(+), 23 deletions(-)
+ .../package-management/copr-cli/default.nix   | 27 +++++++++++++++++++
+ .../tools/package-management/dput/default.nix | 16 +++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +++
+ 3 files changed, 47 insertions(+)
+ create mode 100644 pkgs/tools/package-management/copr-cli/default.nix
+ create mode 100644 pkgs/tools/package-management/dput/default.nix
 
-diff --git a/nixos/modules/services/continuous-integration/buildkite-agents.nix b/nixos/modules/services/continuous-integration/buildkite-agents.nix
-index 69bc5065ff1b..5181a67457ce 100644
---- a/nixos/modules/services/continuous-integration/buildkite-agents.nix
-+++ b/nixos/modules/services/continuous-integration/buildkite-agents.nix
-@@ -37,6 +37,23 @@ let
-         description = lib.mdDoc "Whether to enable this buildkite agent";
-       };
- 
-+      count = mkOption {
-+        default = 1;
-+        type = types.int;
-+        description = "How many instances of this agent to start";
-+      };
+diff --git a/pkgs/tools/package-management/copr-cli/default.nix b/pkgs/tools/package-management/copr-cli/default.nix
+new file mode 100644
+index 000000000000..89a0cbd58ce1
+--- /dev/null
++++ b/pkgs/tools/package-management/copr-cli/default.nix
+@@ -0,0 +1,27 @@
++{ fetchFromGitHub, python39Packages }:
 +
-+      extraServiceConfig = mkOption {
-+        default = {};
-+        type = types.attrs;
-+        description = "Attributes recursively merged into each unit's serviceConfig";
-+        example = literalExample ''
-+          {
-+            EnvironmentFile = "/run/secrets/buildkite/environment";
-+          }
-+        '';
-+      };
-+
-       package = mkOption {
-         default = pkgs.buildkite-agent;
-         defaultText = literalExpression "pkgs.buildkite-agent";
-@@ -216,16 +233,17 @@ in
-     "buildkite-agent-${name}" = {};
-   });
- 
--  config.systemd.services = mapAgents (name: cfg: {
--    "buildkite-agent-${name}" =
--      { description = "Buildkite Agent";
--        wantedBy = [ "multi-user.target" ];
--        after = [ "network.target" ];
--        path = cfg.runtimePackages ++ [ cfg.package pkgs.coreutils ];
--        environment = config.networking.proxy.envVars // {
--          HOME = cfg.dataDir;
--          NIX_REMOTE = "daemon";
--        };
-+  config.systemd.services = mapAgents (name: cfg:
-+    mkMerge ((flip map) (range 1 cfg.count) (n: {
-+      "buildkite-agent-${name}-${toString n}" =
-+        { description = "Buildkite Agent";
-+          wantedBy = [ "multi-user.target" ];
-+          after = [ "network.target" ];
-+          path = cfg.runtimePackages ++ [ cfg.package pkgs.coreutils ];
-+          environment = config.networking.proxy.envVars // {
-+            HOME = cfg.dataDir;
-+            NIX_REMOTE = "daemon";
-+          };
- 
-         ## NB: maximum care is taken so that secrets (ssh keys and the CI token)
-         ##     don't end up in the Nix store.
-@@ -253,18 +271,18 @@ in
-             EOF
-           '';
- 
--        serviceConfig =
--          { ExecStart = "${cfg.package}/bin/buildkite-agent start --config ${cfg.dataDir}/buildkite-agent.cfg";
--            User = "buildkite-agent-${name}";
--            RestartSec = 5;
--            Restart = "on-failure";
--            TimeoutSec = 10;
--            # set a long timeout to give buildkite-agent a chance to finish current builds
--            TimeoutStopSec = "2 min";
--            KillMode = "mixed";
--          };
--      };
--  });
-+          serviceConfig =
-+            { ExecStart = "${cfg.package}/bin/buildkite-agent start --config ${cfg.dataDir}/buildkite-agent.cfg";
-+              User = "buildkite-agent-${name}";
-+              RestartSec = 5;
-+              Restart = "on-failure";
-+              TimeoutSec = 10;
-+              # set a long timeout to give buildkite-agent a chance to finish current builds
-+              TimeoutStopSec = "2 min";
-+              KillMode = "mixed";
-+            } // cfg.extraServiceConfig;
-+        };
-+    })));
- 
-   config.assertions = mapAgents (name: cfg: [
-       { assertion = cfg.hooksPath == (hooksDir cfg) || all (v: v == null) (attrValues cfg.hooks);
-diff --git a/nixos/tests/buildkite-agents.nix b/nixos/tests/buildkite-agents.nix
-index 2c5593323e87..28f3a702210a 100644
---- a/nixos/tests/buildkite-agents.nix
-+++ b/nixos/tests/buildkite-agents.nix
-@@ -1,6 +1,8 @@
- import ./make-test-python.nix ({ pkgs, ... }:
- 
--{
 +let
-+  envFile = pkgs.writeText "environment" "FOO=bar";
-+in {
-   name = "buildkite-agent";
-   meta = with pkgs.lib.maintainers; {
-     maintainers = [ flokli ];
-@@ -15,6 +17,11 @@ import ./make-test-python.nix ({ pkgs, ... }:
-       two = {
-         tokenPath = (pkgs.writeText "my-token" "1234");
-       };
-+      concurrent = {
-+        tokenPath = (pkgs.writeText "my-token" "9123");
-+        extraServiceConfig.EnvironmentFile = "${envFile}";
-+        count = 8;
-+      };
-     };
-   };
- 
-@@ -27,5 +34,16 @@ import ./make-test-python.nix ({ pkgs, ... }:
-     machine.wait_for_file("/var/lib/buildkite-agent-one/.ssh/id_rsa")
- 
-     machine.wait_for_file("/var/lib/buildkite-agent-two/buildkite-agent.cfg")
++  inherit (python39Packages) buildPythonApplication;
++  common-src = fetchFromGitHub {
++    owner = "fedora-copr";
++    repo = "copr";
++    rev = "copr-cli-1.95-1";
++    sha256 = "0p6mrir6yhp9mi52dicd4j183bjvxlqdh03w57s7l22fcmrhsz26";
++  };
++  python-copr = buildPythonApplication {
++    propagatedBuildInputs = with python39Packages;
++      [ requests-toolbelt requests marshmallow six munch ];
++    src = common-src;
++    sourceRoot = "./python";
++    name = "copr";
++    version = "1.112";
++  };
++in buildPythonApplication rec {
++  propagatedBuildInputs = with python39Packages;
++    [ requests humanize jinja2 simplejson python-copr ];
++  src = common-src;
++  sourceRoot = "./cli";
++  name = "copr-cli";
++  version = "1.95-1";
++  doCheck = false;
++}
+diff --git a/pkgs/tools/package-management/dput/default.nix b/pkgs/tools/package-management/dput/default.nix
+new file mode 100644
+index 000000000000..3eabc4b555d9
+--- /dev/null
++++ b/pkgs/tools/package-management/dput/default.nix
+@@ -0,0 +1,16 @@
++{ fetchzip, python39Packages }:
 +
-+    machine.wait_for_file("/var/lib/buildkite-agent-concurrent/buildkite-agent.cfg")
++let
++  inherit (python39Packages) buildPythonApplication;
++in
++buildPythonApplication rec {
++  propagatedBuildInputs = with python39Packages;
++    [ debian gpgme pygpgme testscenarios pkgs.gpgme setuptools ];
++  src = fetchzip {
++    url = "https://launchpad.net/ubuntu/+archive/primary/+sourcefiles/dput/1.1.0ubuntu1/dput_1.1.0ubuntu1.tar.xz";
++    sha256 = "1dgmyhmpnw71y1qs9z6npi9m46qh2vjs5g2vvaj1ak57333w2f7d";
++  };
++  name = "dput";
++  version = "1.1.0";
++  doCheck = false;
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e457bc19d40f..2de24208faaa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2442,6 +2442,8 @@ with pkgs;
+ 
+   coolreader = libsForQt5.callPackage ../applications/misc/coolreader {};
+ 
++  copr-cli = callPackage ../tools/package-management/copr-cli {};
 +
-+    # Make sure all 8 concurrent agent units exist and have the environment file set
-+    for n in range(1, 8):
-+        i = machine.get_unit_info("buildkite-agent-concurrent-{}".format(n))
-+        assert (
-+            "${envFile}"
-+            in i["EnvironmentFiles"]
-+        )
-+        assert i["LoadState"] == "loaded"
-   '';
- })
+   corsair = with python3Packages; toPythonApplication corsair-scan;
+ 
+   cosign = callPackage ../tools/security/cosign {
+@@ -2516,6 +2518,8 @@ with pkgs;
+ 
+   dpt-rp1-py = callPackage ../tools/misc/dpt-rp1-py { };
+ 
++  dput = callPackage ../tools/package-management/dput {};
++
+   dot-http = callPackage ../development/tools/dot-http {
+     openssl = openssl_1_1;
+     inherit (darwin.apple_sdk.frameworks) Security;
