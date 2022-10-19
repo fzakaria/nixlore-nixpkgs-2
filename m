@@ -1,23 +1,23 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pymavlink: 2.4.35 -> 2.4.37
-Date: Wed, 19 Oct 2022 08:22:41 +0000
-Message-ID: <196644.c1283618587@nixpkgs.nixlore.dev>
-In-Reply-To: <196644@nixpkgs.nixlore.dev>
-References: <196644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] abseil-cpp: lock in provided vocabulary type
+Date: Wed, 19 Oct 2022 08:26:06 +0000
+Message-ID: <196718.rc999111069@nixpkgs.nixlore.dev>
+In-Reply-To: <196718.patch.f3eca0342be2@nixpkgs.nixlore.dev>
+References: <196718@nixpkgs.nixlore.dev> <196718.patch.f3eca0342be2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196644#issuecomment-1283618587
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196718#discussion_r999111069
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mavexplorer fails to run after this update
-```
+> diff --git a/pkgs/development/libraries/science/math/or-tools/default.nix b/pkgs/development/libraries/science/math/or-tools/default.nix
+> @@ -26,6 +26,10 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-dEYMPWpa3J9EqtCq3kubdUYJivNRTOKUpNDx3UC1IcQ=";
+>    };
+>  
+> +  patches = [
+> +    ./absl-string_view.patch
 
-[nix-shell:~/.cache/nixpkgs-review/pr-196644]$ ./results/mavproxy/bin/MAVExplorer.py 
-Traceback (most recent call last):
-  File "/nix/store/1gdfmd3bmm4khrnica46av7x23fz4l8w-MAVProxy-1.8.57/bin/.MAVExplorer.py-wrapped", line 33, in <module>
-    from lxml import objectify
-ImportError: cannot import name 'objectify' from 'lxml' (/nix/store/08pa4zf3db7ndarinc0bwa0x7gs3rhs7-python3.9-lxml-4.9.1/lib/python3.9/site-packages/lxml/__init__.py)
-```
+The patch should have a comment explaining its purpose.
