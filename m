@@ -1,13 +1,13 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildNpmPackage: init
-Date: Wed, 19 Oct 2022 11:47:10 +0000
-Message-ID: <189539.rc999331498@nixpkgs.nixlore.dev>
+Date: Wed, 19 Oct 2022 11:55:43 +0000
+Message-ID: <189539.rc999340646@nixpkgs.nixlore.dev>
 In-Reply-To: <189539.rc990435692@nixpkgs.nixlore.dev>
 References: <189539@nixpkgs.nixlore.dev> <189539.rc990435692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189539#discussion_r999331498
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189539#discussion_r999340646
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +in
 > +stdenv.mkDerivation (args // {
 
-I feel like the best route here is to document that `lib.escapeStrings` should be used in this context, or breakages will happen. I think that's really all we can do, right?
-
-Better than nothing, at least...
+I'm really not sure. I think the hook taking arguments is much clearer. However it is a new way of doing things, and in the [Nixpkgs Architecture Team](https://nixos.org/community/teams/nixpkgs-architecture.html) there have been discussions around improving the state-of-the art for this kind of thing, so it would be a shame for this somewhat new idea to be invalidated soonish. But then again, hooks taking arguments isn't a revolutionary new idea, it's just combining existing mechanisms in a new way. And btw, there's at least one hook and one usage of that hook which does take arguments: https://github.com/NixOS/nixpkgs/blob/678b994771c7fadfb3d7d3d96ee63fdf6fc574d0/pkgs/tools/filesystems/ceph/default.nix#L159
