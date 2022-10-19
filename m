@@ -1,18 +1,19 @@
-From: "DrPyser" <DrPyser@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.virtualenv fails to build because of dependency on freezegun-1.2.2 not supported for python 2.7
-Date: Wed, 19 Oct 2022 19:44:40 +0000
-Message-ID: <196784.c1284491839@nixpkgs.nixlore.dev>
-In-Reply-To: <196784@nixpkgs.nixlore.dev>
-References: <196784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.68.0 -> 1.69.0
+Date: Wed, 19 Oct 2022 19:47:44 +0000
+Message-ID: <196686.r1148183711@nixpkgs.nixlore.dev>
+In-Reply-To: <196686@nixpkgs.nixlore.dev>
+References: <196686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196784#issuecomment-1284491839
-X-GitHub-Login: DrPyser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196686#pullrequestreview-1148183711
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, but why is it required ? If I understand correctly it's used for testing? I didn't ask nix to install this library, I asked for virtualenv from the python 2 package set. 
-If freezegun is indeed functionally required to build virtualenv for python 2, can't it be frozen to a previous version that supports python 2?
+Approved.
 
-Or in other words, is there a way to get a working python 2 environment with virtualenv support through nix?
+deployed to my server and working
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
