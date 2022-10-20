@@ -1,43 +1,41 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "ngkz" <ngkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zlib.src: shuffle download URLs
-Date: Thu, 20 Oct 2022 10:52:41 +0000
-Message-ID: <196910.patch.735d63b668c3@nixpkgs.nixlore.dev>
-In-Reply-To: <196910@nixpkgs.nixlore.dev>
-References: <196910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt5.qtwebengine: 5.15.8 -> 5.15.11
+Date: Thu, 20 Oct 2022 10:54:05 +0000
+Message-ID: <196911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196910/commits/735d63b668c32fa227d2518591d8c2c44eb03ee3
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196911
+X-GitHub-Login: ngkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On sourceforge I see only versions up to 1.2.11:
-  https://sourceforge.net/projects/libpng/files/zlib/
-and the order is switched to avoid captcha (I didn't encounter it):
-  https://github.com/NixOS/nixpkgs/pull/196167#issuecomment-1280333184
----
- pkgs/development/libraries/zlib/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
-index 61d6a5ea8689..89586d82cc9e 100644
---- a/pkgs/development/libraries/zlib/default.nix
-+++ b/pkgs/development/libraries/zlib/default.nix
-@@ -26,10 +26,12 @@ stdenv.mkDerivation (rec {
-   version = "1.2.13";
- 
-   src = fetchurl {
--    urls =
--      [ "https://www.zlib.net/fossils/zlib-${version}.tar.gz"  # stable archive path
--        "mirror://sourceforge/libpng/zlib/${version}/zlib-${version}.tar.gz"
--      ];
-+    urls = [
-+      # This URL works for 1.2.13 only; hopefully also for future releases.
-+      "https://github.com/madler/zlib/releases/download/v${version}/zlib-${version}.tar.gz"
-+      # Stable archive path, but captcha can be encountered, causing hash mismatch.
-+      "https://www.zlib.net/fossils/zlib-${version}.tar.gz"
-+    ];
-     hash = "sha256-s6JN6XqP28g1uYMxaVAQMLiXcDG8tUs7OsE3QPhGqzA=";
-   };
- 
+Update QtWebEngine to 5.15.11. Changes between 5.15.8 and 5.15.11 contain multiple security updates. Tested with qutebrowser.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196911
+base-commit: c8f907045f1cbedd3c1c1e6e916badce0ca07816
