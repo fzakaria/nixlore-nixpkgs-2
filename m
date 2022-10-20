@@ -1,12 +1,12 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 6.1.36 -> 6.1.40
-Date: Thu, 20 Oct 2022 05:56:21 +0000
-Message-ID: <196570.c1284979793@nixpkgs.nixlore.dev>
-In-Reply-To: <196570@nixpkgs.nixlore.dev>
-References: <196570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.torch: fix by using older kernel headers
+Date: Thu, 20 Oct 2022 05:56:28 +0000
+Message-ID: <196571.c1284979888@nixpkgs.nixlore.dev>
+In-Reply-To: <196571@nixpkgs.nixlore.dev>
+References: <196571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196570#issuecomment-1284979793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196571#issuecomment-1284979888
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
