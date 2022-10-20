@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.patiencediff: 0.2.3 -> 0.2.6
-Date: Thu, 20 Oct 2022 07:43:14 +0000
-Message-ID: <196870.r1148716057@nixpkgs.nixlore.dev>
-In-Reply-To: <196870@nixpkgs.nixlore.dev>
-References: <196870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.mne-python: 1.2.0 -> 1.2.1
+Date: Thu, 20 Oct 2022 07:43:50 +0000
+Message-ID: <196858.merged.1666251830@nixpkgs.nixlore.dev>
+In-Reply-To: <196858@nixpkgs.nixlore.dev>
+References: <196858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196870#pullrequestreview-1148716057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196858
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as d328c0772fda2b6831f86cf872ba62553490ae05.
