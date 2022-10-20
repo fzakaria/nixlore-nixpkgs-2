@@ -1,46 +1,37 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] nixos/nscd: add option to use nsncd, init nsncd
-Date: Thu, 20 Oct 2022 11:33:30 +0000
-Message-ID: <196917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixosTests.nscd: update subtest name and comment
+Date: Thu, 20 Oct 2022 11:33:31 +0000
+Message-ID: <196917.patch.a3b07e369346@nixpkgs.nixlore.dev>
+In-Reply-To: <196917@nixpkgs.nixlore.dev>
+References: <196917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196917/commits/a3b07e3693462f656e5473e6b1a2a15e20c24c2a
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-This provides a `services.nscd.enableNsncd`, which will use `nsncd` instead of `nscd` to provide NSS lookups.
-
-We use [nix-community/nsncd](https://github.com/nix-community/nsncd/tree/host-lookups-and-noops) due to https://github.com/twosigma/nsncd/discussions/44:
-
-> We'd definitely like to collaborate with you and work to incorporate your changes in our project. But this is not the main day-to-day job for any of us, so if we're too slow to respond feel free to keep experimenting in your forks and we'll try to keep up with your pace.
-
-The nscd test has been included, to ensure it works the way it's supposed to.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+test_host_lookups can be used against different daemons speaking the
+nscd protocol.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196917
-base-commit: 667e1161878c5b3d600d13ef213bd40e34e36b14
+ nixos/tests/nscd.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/nscd.nix b/nixos/tests/nscd.nix
+index 7bb6d90c3d4e..23f03b6d8262 100644
+--- a/nixos/tests/nscd.nix
++++ b/nixos/tests/nscd.nix
+@@ -40,9 +40,10 @@ in
+                   "systemd-run --pty --property=Type=oneshot --property=DynamicUser=yes --property=User=iamatest whoami"
+               )
+ 
+-      # Test resolution of somehost.test with getent', to make sure we go via nscd
++      # Test resolution of somehost.test with getent', to make sure we go via
++      # nscd protocol
+       def test_host_lookups():
+-          with subtest("host lookups via nscd"):
++          with subtest("host lookups via nscd protocol"):
+               # ahosts
+               output = machine.succeed("${getent'} ahosts somehost.test")
+               assert "192.0.2.1" in output
