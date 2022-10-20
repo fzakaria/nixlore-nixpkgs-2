@@ -1,43 +1,48 @@
-From: "virusdave" <virusdave@users.noreply.github.com>
+From: "Dave Nicponski" <dave.nicponski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nginx: acme-related improvements migrated from sources linked in PR description.
-Date: Thu, 20 Oct 2022 14:39:36 +0000
-Message-ID: <196939@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] More nginx acme-related improvements
+Date: Thu, 20 Oct 2022 14:39:37 +0000
+Message-ID: <196939.patch.25344f44d9e0@nixpkgs.nixlore.dev>
+In-Reply-To: <196939@nixpkgs.nixlore.dev>
+References: <196939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196939/commits/25344f44d9e044cf258cac76f9e3fd09950be444
 X-GitHub-Login: virusdave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### More nginx acme-related improvements
-
-Add the remaining [suggested tweaks](https://github.com/NixOS/nixpkgs/pull/195745#issuecomment-1285510084) from an [suggested example config](https://gist.github.com/mingderwang/bdf30ead416c9dc0b29710f864c88517).
-
-NB: Will rebase (and remove this part of PR comment) once https://github.com/NixOS/nixpkgs/pull/195745 is merged.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add the remaining [suggested tweaks](https://github.com/NixOS/nixpkgs/pull/195745#issuecomment-1285510084) from an [suggested example config](https://gist.github.com/mingderwang/bdf30ead416c9dc0b29710f864c88517)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196939
-base-commit: e12483116b3b51a185a33a272bf351e357ba9a99
+ nixos/modules/services/web-servers/nginx/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index 9cbac370612f..62e98bb07004 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -275,16 +275,23 @@ let
+         redirectListen = filter (x: !x.ssl) defaultListen;
+ 
+         acmeLocation = optionalString (vhost.enableACME || vhost.useACMEHost != null) ''
++          # Hide /acme-challenge subdirectory and return 404 on all requests.
++          # It is somewhat more secure than letting Nginx return 403.
++          location = /.well-known/acme-challenge/ {
++            return 404;
++          }
+           # Rule for legitimate ACME Challenge requests (like /.well-known/acme-challenge/xxxxxxxxx)
+           # We use ^~ here, so that we don't check any regexes (which could
+           # otherwise easily override this intended match accidentally).
+           location ^~ /.well-known/acme-challenge/ {
++            default_type "text/plain";
++            auth_basic off;
+             ${optionalString (vhost.acmeFallbackHost != null) "try_files $uri @acme-fallback;"}
+             ${optionalString (vhost.acmeRoot != null) "root ${vhost.acmeRoot};"}
+-            auth_basic off;
+           }
+           ${optionalString (vhost.acmeFallbackHost != null) ''
+             location @acme-fallback {
++              default_type "text/plain";
+               auth_basic off;
+               proxy_pass http://${vhost.acmeFallbackHost};
+             }
