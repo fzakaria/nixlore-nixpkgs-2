@@ -1,31 +1,54 @@
-From: =?utf-8?q?Andreas_St=C3=BChrk?= <andy@hammerhartes.de>
+From: "Vincent Haupert" <mail@vincent-haupert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] python310Packages.pulumi-azure-native: init at 1.81.0
-Date: Thu, 20 Oct 2022 15:43:13 +0000
-Message-ID: <196945.patch.b725a0b647c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] pulumi: passthru.{pkgs,withPackages}
+Date: Thu, 20 Oct 2022 15:43:14 +0000
+Message-ID: <196945.patch.ce1faf92f29e@nixpkgs.nixlore.dev>
 In-Reply-To: <196945@nixpkgs.nixlore.dev>
 References: <196945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196945/commits/b725a0b647c2ed13b342c3c1f43bbbb5610bafbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196945/commits/ce1faf92f29eaff45cbe922ffee970b1f2e2c007
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/tools/admin/pulumi/default.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 327536a97f2b..1506136f5546 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1074,6 +1074,8 @@ self: super: with self; {
+diff --git a/pkgs/tools/admin/pulumi/default.nix b/pkgs/tools/admin/pulumi/default.nix
+index e143ddb88d37..5f0b754e8ddb 100644
+--- a/pkgs/tools/admin/pulumi/default.nix
++++ b/pkgs/tools/admin/pulumi/default.nix
+@@ -5,6 +5,11 @@
+ , fetchFromGitHub
+ , installShellFiles
+ , git
++  # passthru
++, runCommand
++, makeWrapper
++, pulumi
++, pulumiPackages
+ }:
  
-   pulumi-aws = callPackage ../development/python-modules/pulumi-aws { };
+ buildGoModule rec {
+@@ -76,6 +81,19 @@ buildGoModule rec {
+       --zsh  <($out/bin/pulumi gen-completion zsh)
+   '';
  
-+  pulumi-azure-native = pkgs.pulumiPackages.pulumi-azure-native.sdks.python;
++  passthru = {
++    pkgs = pulumiPackages;
++    withPackages = f: runCommand "${pulumi.name}-with-packages"
++      {
++        nativeBuildInputs = [ makeWrapper ];
++      }
++      ''
++        mkdir -p $out/bin
++        makeWrapper ${pulumi}/bin/pulumi $out/bin/pulumi \
++          --suffix PATH : ${lib.makeSearchPath "bin" (f pulumiPackages)}
++      '';
++  };
 +
-   pulumi-random = pkgs.pulumiPackages.pulumi-random.sdks.python;
- 
-   backcall = callPackage ../development/python-modules/backcall { };
+   meta = with lib; {
+     homepage = "https://pulumi.io/";
+     description = "Pulumi is a cloud development platform that makes creating cloud programs easy and productive";
