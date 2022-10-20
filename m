@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] esptool: 3.3.1 -> 4.4
-Date: Tue, 11 Oct 2022 15:58:11 +0000
-Message-ID: <173431.c1274925995@nixpkgs.nixlore.dev>
-In-Reply-To: <173431@nixpkgs.nixlore.dev>
-References: <173431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libopensmtpd: init at 0.7; opensmtpd-filter-dkimsign: init at 0.6
+Date: Thu, 20 Oct 2022 07:12:52 +0000
+Message-ID: <173181.c1285052784@nixpkgs.nixlore.dev>
+In-Reply-To: <173181@nixpkgs.nixlore.dev>
+References: <173181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173431#issuecomment-1274925995
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173181#issuecomment-1285052784
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the split should happen soon, so we'll have both in 22.11.
+Result of `nixpkgs-review pr 173181` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- libopensmtpd
+- opensmtpd-filter-dkimsign
