@@ -1,15 +1,15 @@
 From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netatalk: FreeBSD patchset 3.1.13_3, critical fix
-Date: Thu, 20 Oct 2022 20:13:37 +0000
-Message-ID: <196933.merged.1666296817@nixpkgs.nixlore.dev>
-In-Reply-To: <196933@nixpkgs.nixlore.dev>
-References: <196933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsoup_3: support cross-compilation
+Date: Thu, 20 Oct 2022 20:17:02 +0000
+Message-ID: <196952.merged.1666297022@nixpkgs.nixlore.dev>
+In-Reply-To: <196952@nixpkgs.nixlore.dev>
+References: <196952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196952
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1ecca017821eb3a8b89ac109f8b673764f62e40.
+Merged into staging as 6d9a9c7218c5ef892f8170d31d90c25ea60f1658.
