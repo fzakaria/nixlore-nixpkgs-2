@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rrbutani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mypy-boto3-s3: 1.24.76 -> 1.24.94
-Date: Thu, 20 Oct 2022 06:15:57 +0000
-Message-ID: <196823.merged.1666246557@nixpkgs.nixlore.dev>
-In-Reply-To: <196823@nixpkgs.nixlore.dev>
-References: <196823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sorted-grep: init at 1.0
+Date: Thu, 20 Oct 2022 06:16:19 +0000
+Message-ID: <196866.c1284996829@nixpkgs.nixlore.dev>
+In-Reply-To: <196866@nixpkgs.nixlore.dev>
+References: <196866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196823
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196866#issuecomment-1284996829
+X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51793d3e7c8546214b212dc8e17dbaf4248eee94.
+Result of `nixpkgs-review pr 196866` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- sorted-grep
