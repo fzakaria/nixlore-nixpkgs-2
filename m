@@ -1,28 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] manticoresearch: init at 5.0.3
-Date: Wed, 19 Oct 2022 21:28:08 +0000
-Message-ID: <186112.c1284592993@nixpkgs.nixlore.dev>
-In-Reply-To: <186112@nixpkgs.nixlore.dev>
-References: <186112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: Add option to influence override strategies in systemd units
+Date: Thu, 20 Oct 2022 07:50:52 +0000
+Message-ID: <186314.rc1000265751@nixpkgs.nixlore.dev>
+In-Reply-To: <186314.patch.6d313530993c@nixpkgs.nixlore.dev>
+References: <186314@nixpkgs.nixlore.dev> <186314.patch.6d313530993c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186112#issuecomment-1284592993
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186314#discussion_r1000265751
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On linux it tries to download some archive which is forbidden in the sandbox:
+> diff --git a/nixos/lib/systemd-unit-options.nix b/nixos/lib/systemd-unit-options.nix
+> @@ -48,6 +48,18 @@ in rec {
+>        '';
+>      };
+>  
+> +    representation = mkOption {
 
-``` 
--- Using src='https://github.com/manticoresoftware/re2/archive/2015-06-01.zip'
-CMake Error at re2-subbuild/re2-populate-prefix/src/re2-populate-stamp/download-re2-populate.cmake:170 (message):
-  Each download failed!
-    error: downloading 'https://github.com/manticoresoftware/re2/archive/2015-06-01.zip' failed
-          status_code: 6
-          status_string: "Couldn't resolve host name"
-          log:
-          --- LOG BEGIN ---
-          Could not resolve host: github.com
-  Closing connection 0
-```
+What about `useDropin` or `asDropin` instead? I'd probably not understand what this is doing, just by looking at the configuration name.
