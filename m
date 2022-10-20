@@ -1,41 +1,53 @@
-From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
+From: "GenericNerdyUsername" <genericnerdyusername@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/modules/system/boot: add useStdQemu option
-Date: Thu, 20 Oct 2022 14:57:29 +0000
-Message-ID: <196941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/modules/system/boot: add useStdQemu option
+Date: Thu, 20 Oct 2022 14:57:30 +0000
+Message-ID: <196941.patch.3dc762d4f288@nixpkgs.nixlore.dev>
+In-Reply-To: <196941@nixpkgs.nixlore.dev>
+References: <196941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196941/commits/3dc762d4f28841f9a566ba79cdc300a9ebdee1c4
 X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 This allows the binary cache to be used, while also giving the option of compiling for a single arch to save space
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196941
-base-commit: 4b7ad2c7eab37e3ade26e560a5c01a4b5a4321c3
+ nixos/modules/system/boot/binfmt.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/binfmt.nix b/nixos/modules/system/boot/binfmt.nix
+index bf1688feb19e..113078443301 100644
+--- a/nixos/modules/system/boot/binfmt.nix
++++ b/nixos/modules/system/boot/binfmt.nix
+@@ -279,6 +279,16 @@ in {
+         '';
+         type = types.listOf types.str;
+       };
++
++      useStdQemu = mkOption {
++        default = true;
++        example = false;
++        description = lib.mdDoc ''
++          Use the normal pkgs.qemu instead of the one specific to the system being emulated.
++          This means it can be can be fetched from the binary cache, but does take up more space.
++        '';
++        type = types.bool;
++      };
+     };
+   };
+ 
+@@ -286,7 +296,11 @@ in {
+     boot.binfmt.registrations = builtins.listToAttrs (map (system: {
+       name = system;
+       value = { config, ... }: let
+-        interpreter = getEmulator system;
++        emu = getEmulator system;
++        storePathLen = builtins.stringLength pkgs.qemu.outPath;
++        binPath = builtins.substring storePathLen (builtins.stringLength emu) emu;
++        useStdQemu = cfg.useStdQemu && (lib.hasInfix "qemu" emu);
++        interpreter = if useStdQemu then pkgs.qemu.outPath + binPath else emu;
+         qemuArch = getQemuArch system;
+ 
+         preserveArgvZero = "qemu-${qemuArch}" == baseNameOf interpreter;
