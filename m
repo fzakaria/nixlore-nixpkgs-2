@@ -1,27 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.demetriek: init at 0.4.0
-Date: Thu, 20 Oct 2022 11:07:06 +0000
-Message-ID: <196811.rc1000485189@nixpkgs.nixlore.dev>
-In-Reply-To: <196811.patch.d6a2e039bb32@nixpkgs.nixlore.dev>
-References: <196811@nixpkgs.nixlore.dev> <196811.patch.d6a2e039bb32@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.python-fullykiosk: init at 0.0.11
+Date: Thu, 20 Oct 2022 11:09:35 +0000
+Message-ID: <196813.merged.1666264175@nixpkgs.nixlore.dev>
+In-Reply-To: <196813@nixpkgs.nixlore.dev>
+References: <196813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196811#discussion_r1000485189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196813
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/demetriek/default.nix b/pkgs/development/python-modules/demetriek/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +  ];
-> +
-> +  postPatch = ''
-> +    # Upstream doesn't set a version for the pyproject.toml
-> +    substituteInPlace pyproject.toml \
-> +      --replace "0.0.0" "${version}" \
-> +      --replace "--cov" ""
-> +  '';
-
-Please move this up just below the src fetcher. This is where we generally keep the patch phase.
+Merged into master as cb3285613f40126b3ba9b8ba92333f98e9fc46de.
