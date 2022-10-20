@@ -1,21 +1,32 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lisp-modules-new: strip any unrelated defsystem from the .asd
-Date: Thu, 20 Oct 2022 16:28:14 +0000
-Message-ID: <196818.c1285840202@nixpkgs.nixlore.dev>
-In-Reply-To: <196818@nixpkgs.nixlore.dev>
-References: <196818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sorted-grep: init at 1.0
+Date: Thu, 20 Oct 2022 16:33:20 +0000
+Message-ID: <196866.rc1000867476@nixpkgs.nixlore.dev>
+In-Reply-To: <196866.rc1000185669@nixpkgs.nixlore.dev>
+References: <196866@nixpkgs.nixlore.dev> <196866.rc1000185669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196818#issuecomment-1285840202
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196866#discussion_r1000867476
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> diff --git a/pkgs/tools/text/sorted-grep/default.nix b/pkgs/tools/text/sorted-grep/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +    description = "Sgrep (sorted grep) searches sorted input files for lines that match a search key";
+> +    longDescription = ''
+> +      Sgrep (sorted grep) searches sorted input files for lines that match a search
+> +      key and outputs the matching lines. When searching large files sgrep is much
+> +      faster than traditional Unix grep, but with significant restrictions.
+> +    '';
+> +    platforms = platforms.unix;
+> +    license = licenses.gpl3;
 
->In this PR I work around a problem this introduces, but before we merge it I'd say the real question is why do we do this?
+I went with GPLv3 because the COPYING file in `sgrep-1.0.tgz` starts with:
 
-1. Upstream Quicklisp system index does this.
-2. Sometimes these additional systems are needed.
-3. Sometimes they are actively not needed because they have too many extra deps, e.g. some tests.
-3.1. Yes, there are some cyclical depednencies between ASD _files_ even though not between ASDF systems.
+```
+                    GNU GENERAL PUBLIC LICENSE
+                       Version 3, 29 June 2007
+```
