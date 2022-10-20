@@ -1,44 +1,60 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nixpkgs: Only error when nixpkgs options are actually used
-Date: Thu, 20 Oct 2022 09:21:02 +0000
-Message-ID: <196904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nixpkgs: Only error when nixpkgs options are actually used
+Date: Thu, 20 Oct 2022 09:21:03 +0000
+Message-ID: <196904.patch.1e9864c85ebe@nixpkgs.nixlore.dev>
+In-Reply-To: <196904@nixpkgs.nixlore.dev>
+References: <196904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196904/commits/1e9864c85ebe6cf2fcc4dd0a7e5307a491ab549b
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-> I think the introduction of nixpkgs.hostPlatform et al messed something up
-> Even if you set nixpkgs.pkgs it forces you to also set hostPlatform
-
-cc @lovesegfault
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196904
-base-commit: 24167c94f07362b9bdcbb6610136803cc2916e24
+ nixos/modules/misc/nixpkgs.nix      | 7 ++++++-
+ nixos/modules/misc/nixpkgs/test.nix | 6 ++++++
+ 2 files changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
+index e8becb6bf8cc..5bd7eb1408b2 100644
+--- a/nixos/modules/misc/nixpkgs.nix
++++ b/nixos/modules/misc/nixpkgs.nix
+@@ -55,6 +55,11 @@ let
+     check = builtins.isAttrs;
+   };
+ 
++  # Whether `pkgs` was constructed by this module - not if nixpkgs.pkgs or
++  # _module.args.pkgs is set. However, determining whether _module.args.pkgs
++  # is defined elsewhere does not seem feasible.
++  constructedByMe = !opt.pkgs.isDefined;
++
+   hasBuildPlatform = opt.buildPlatform.highestPrio < (mkOptionDefault {}).priority;
+   hasHostPlatform = opt.hostPlatform.isDefined;
+   hasPlatform = hasHostPlatform || hasBuildPlatform;
+@@ -358,7 +363,7 @@ in
+         }
+       )
+       {
+-        assertion = hasPlatform -> legacyOptionsDefined == [];
++        assertion = constructedByMe -> hasPlatform -> legacyOptionsDefined == [];
+         message = ''
+           Your system configures nixpkgs with the platform parameter${optionalString hasBuildPlatform "s"}:
+           ${hostPlatformLine
+diff --git a/nixos/modules/misc/nixpkgs/test.nix b/nixos/modules/misc/nixpkgs/test.nix
+index 9e8851707f8f..a6d8877ae070 100644
+--- a/nixos/modules/misc/nixpkgs/test.nix
++++ b/nixos/modules/misc/nixpkgs/test.nix
+@@ -59,5 +59,11 @@ lib.recurseIntoAttrs {
+           For a future proof system configuration, we recommend to remove
+           the legacy definitions.
+         ''];
++    assert getErrors {
++        nixpkgs.localSystem = pkgs.stdenv.hostPlatform;
++        nixpkgs.hostPlatform = pkgs.stdenv.hostPlatform;
++        nixpkgs.pkgs = pkgs;
++      } == [];
++
+     pkgs.emptyFile;
+ }
