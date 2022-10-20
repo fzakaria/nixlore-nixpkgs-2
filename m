@@ -1,15 +1,37 @@
-From: "k0ral" <k0ral@users.noreply.github.com>
+From: "s-ol" <s-ol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lfs: 2.5.0 -> 2.6.0
-Date: Thu, 20 Oct 2022 14:05:02 +0000
-Message-ID: <196922.c1285607493@nixpkgs.nixlore.dev>
-In-Reply-To: <196922@nixpkgs.nixlore.dev>
-References: <196922@nixpkgs.nixlore.dev>
+Subject: Upgade request: luafilesystem: 1.7.0 -> 1.8.0
+Date: Thu, 20 Oct 2022 14:06:45 +0000
+Message-ID: <196932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196922#issuecomment-1285607493
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196932
+X-GitHub-Login: s-ol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested binary on my side, looks good to me :+1: .
+Version 1.8.0 is available [from luarocks](https://luarocks.org/modules/hisham/luafilesystem) and [adds Lua 5.4 support](http://lunarmodules.github.io/luafilesystem/#history).
+It looks like this should be a trivial bump in the luarocks csv.
+
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: `legacyPackages.x86_64-linux.luaPackages.luafilesystem`
+
+current version: 1.7.0-2
+desired version: 1.8.0-1
+
+###### Notify maintainers
+
+maintainers: @flosse
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/196932
