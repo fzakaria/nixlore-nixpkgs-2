@@ -1,17 +1,19 @@
-From: "nioncode" <nioncode@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.full: add
-Date: Wed, 19 Oct 2022 08:07:31 +0000
-Message-ID: <181730.c1283599938@nixpkgs.nixlore.dev>
-In-Reply-To: <181730@nixpkgs.nixlore.dev>
-References: <181730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Migrate from glibc's libcrypt to libxcrypt
+Date: Thu, 20 Oct 2022 18:52:12 +0000
+Message-ID: <181764.c1285996448@nixpkgs.nixlore.dev>
+In-Reply-To: <181764@nixpkgs.nixlore.dev>
+References: <181764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181730#issuecomment-1283599938
-X-GitHub-Login: nioncode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181764#issuecomment-1285996448
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested this on x86_64-linux and compiled a Qt gui application, which worked fine.
-
-LGTM :rocket:
+Tests can get weird sometimes
+```
+AssertionError: did not expect 'darwin' platform would have native support for 'bcrypt'
+```
+https://nix-cache.s3.amazonaws.com/log/1lhcrj4003daw01abrqshwlz3765qdyd-python3.10-passlib-1.7.4.drv
