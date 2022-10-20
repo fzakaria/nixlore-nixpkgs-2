@@ -1,41 +1,82 @@
-From: "justinmir" <justinmir@users.noreply.github.com>
+From: "justin.miron" <justin.miron@reddit.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tctl: init at 1.16.3
-Date: Thu, 20 Oct 2022 22:49:08 +0000
-Message-ID: <196989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tctl: init at 1.16.3
+Date: Thu, 20 Oct 2022 22:49:09 +0000
+Message-ID: <196989.patch.1610d5f69c5f@nixpkgs.nixlore.dev>
+In-Reply-To: <196989@nixpkgs.nixlore.dev>
+References: <196989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196989/commits/1610d5f69c5f04eec9536b80e78ee1f63485a7c2
 X-GitHub-Login: justinmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-tctl: [https://github.com/temporalio/tctl](https://github.com/temporalio/tctl)
-Command line tool for operating [Temporal](https://temporal.io/)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196989
-base-commit: dd2351ee2f2671d2f2216dd843e4997060eb9576
+ maintainers/maintainer-list.nix   |  6 ++++++
+ pkgs/tools/admin/tctl/default.nix | 25 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 3 files changed, 33 insertions(+)
+ create mode 100644 pkgs/tools/admin/tctl/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 426ffbe7666f..91649b792bb5 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6869,6 +6869,12 @@
+     githubId = 7183441;
+     name = "Justin Lovinger";
+   };
++  justinmir = {
++    email = "justinmiron@protonmail.com";
++    github = "justinmir";
++    githubId = 8886628;
++    name = "Justin Miron";
++  };
+   justinwoo = {
+     email = "moomoowoo@gmail.com";
+     github = "justinwoo";
+diff --git a/pkgs/tools/admin/tctl/default.nix b/pkgs/tools/admin/tctl/default.nix
+new file mode 100644
+index 000000000000..1e2d83245414
+--- /dev/null
++++ b/pkgs/tools/admin/tctl/default.nix
+@@ -0,0 +1,25 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "go-tctl";
++  version = "1.16.3";
++
++  src = fetchFromGitHub {
++    owner = "temporalio";
++    repo = "tctl";
++    rev = "v${version}";
++    sha256 = "sha256-GZTCxHs2/HeQIYRkhGzNYYyCd/vcGRey2lsFU7fV4gM=";
++  };
++
++  vendorSha256 = "sha256-9bgovXVj+qddfDSI4DTaNYH4H8Uc4DZqeVYG5TWXTNw=";
++
++  subPackages = [ "cmd/tctl" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/temporalio/tctl";
++    description = "Temporal CLI to perform various tasks on a Temporal Server";
++    maintainers = with maintainers; [ justinmir ];
++    license = licenses.mit;
++    mainProgram = "tctl";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f410a459bb53..66334555fb0d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36979,6 +36979,8 @@ with pkgs;
+ 
+   tcat = callPackage ../tools/misc/tcat { };
+ 
++  tctl = callPackage ../tools/admin/tctl { };
++
+   tellico = libsForQt5.callPackage ../applications/misc/tellico { };
+ 
+   termpdfpy = python3Packages.callPackage ../applications/misc/termpdf.py {};
