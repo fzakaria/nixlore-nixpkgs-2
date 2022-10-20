@@ -1,81 +1,39 @@
-From: "figsoda" <figsoda@pm.me>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-show-asm: unbreak on darwin
-Date: Thu, 20 Oct 2022 03:18:27 +0000
-Message-ID: <196861.patch.0a66a6bbe222@nixpkgs.nixlore.dev>
-In-Reply-To: <196861@nixpkgs.nixlore.dev>
-References: <196861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hypr: init at unstable-2022-05-25
+Date: Thu, 20 Oct 2022 03:18:30 +0000
+Message-ID: <196862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196861/commits/0a66a6bbe2226e298909281dd7a4c775baada2de
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196862
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/rust/cargo-show-asm/default.nix     | 31 +++++++++++++------
- 1 file changed, 22 insertions(+), 9 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/rust/cargo-show-asm/default.nix b/pkgs/development/tools/rust/cargo-show-asm/default.nix
-index 094753f955ca..e67a6a696d69 100644
---- a/pkgs/development/tools/rust/cargo-show-asm/default.nix
-+++ b/pkgs/development/tools/rust/cargo-show-asm/default.nix
-@@ -1,13 +1,16 @@
- { lib
--, stdenv
--, fetchFromGitHub
- , rustPlatform
--, pkg-config
-+, fetchFromGitHub
-+, curl
- , installShellFiles
-+, pkg-config
- , openssl
-+, stdenv
-+, darwin
- , nix-update-script
- , callPackage
- }:
-+
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-asm";
-   version = "0.1.24";
-@@ -21,14 +24,25 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoHash = "sha256-S7OpHNjiTfQg7aPmHEx6Q/OV5QA9pB29F3MTIeiLAXg=";
- 
--  nativeBuildInputs = [ pkg-config installShellFiles ];
--  buildInputs = [ openssl ];
-+  nativeBuildInputs = [
-+    curl.dev
-+    installShellFiles
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    curl
-+    openssl
-+  ] ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
-+    CoreFoundation
-+    SystemConfiguration
-+  ]);
- 
-   postInstall = ''
--    installShellCompletion --cmd foobar \
-+    installShellCompletion --cmd cargo-asm \
-       --bash <($out/bin/cargo-asm --bpaf-complete-style-bash) \
-       --fish <($out/bin/cargo-asm --bpaf-complete-style-fish) \
--      --zsh  <($out/bin/cargo-asm --bpaf-complete-style-zsh )
-+      --zsh  <($out/bin/cargo-asm --bpaf-complete-style-zsh)
-   '';
- 
-   passthru = {
-@@ -44,7 +58,6 @@ rustPlatform.buildRustPackage rec {
-     description = "Cargo subcommand showing the assembly, LLVM-IR and MIR generated for Rust code";
-     homepage = "https://github.com/pacak/cargo-show-asm";
-     license = with licenses; [ asl20 mit ];
--    maintainers = with maintainers; [ oxalica ];
--    broken = stdenv.isDarwin; # FIXME: Seems to have issue compiling bundled curl.
-+    maintainers = with maintainers; [ figsoda oxalica ];
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196862
+base-commit: a8aefa107d27361c759f7e755bcef577c10e8079
