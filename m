@@ -1,43 +1,40 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] openssl_1_1: use less
-Date: Thu, 20 Oct 2022 10:02:14 +0000
-Message-ID: <196906@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] cyrus_sasl: make compatible with openssl3
+Date: Thu, 20 Oct 2022 10:02:15 +0000
+Message-ID: <196906.patch.332770b9547a@nixpkgs.nixlore.dev>
+In-Reply-To: <196906@nixpkgs.nixlore.dev>
+References: <196906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196906/commits/332770b9547ac2ceda2c71bdf97102e111fdd5ef
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-This should hopefully make it so updating `openssl_1_1` is not a mass rebuild on linux and and stdenv rebuild on darwin anymore.
-
-Sadly I don't think I documented the specific python packages that motivated me to commit 8dfc998207dca2e2928cd1f204e4f37444aa40a6.
-
-Edit: I built `nixosTests.openldap` on x86_64-linux. See comments for more testing.
-
-###### Things done
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196906
-base-commit: 2d228bfcade9afd91bc3a79bf06f38b2d7911b91
+ pkgs/development/libraries/cyrus-sasl/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/cyrus-sasl/default.nix b/pkgs/development/libraries/cyrus-sasl/default.nix
+index 632c8427e4db..db23009b8fa9 100644
+--- a/pkgs/development/libraries/cyrus-sasl/default.nix
++++ b/pkgs/development/libraries/cyrus-sasl/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, openssl, openldap, libkrb5, db, gettext
++{ lib, stdenv, fetchurl, fetchpatch, openssl, openldap, libkrb5, db, gettext
+ , pam, libxcrypt, fixDarwinDylibNames, autoreconfHook, enableLdap ? false
+ , buildPackages, pruneLibtoolFiles, nixosTests }:
+ 
+@@ -19,6 +19,11 @@ stdenv.mkDerivation rec {
+   patches = [
+     # Fix cross-compilation
+     ./cyrus-sasl-ac-try-run-fix.patch
++    # make compatible with openssl3. can probably be dropped with any release after 2.1.28
++    (fetchpatch {
++      url = "https://github.com/cyrusimap/cyrus-sasl/compare/cb549ef71c5bb646fe583697ebdcaba93267a237...c2bd3afbca57f176d8c650670ce371444bb7fcc0.patch";
++      hash = "sha256-bYeIkvle1Ms7Lnoob4eLd4RbPFHtPkKRZvfHNCBJY/s=";
++    })
+   ];
+ 
+   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
