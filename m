@@ -1,42 +1,65 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "Oleksii Filonenko" <brightone@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitAndTools.gex: init at 0.3.3
-Date: Thu, 20 Oct 2022 13:53:04 +0000
-Message-ID: <196931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitAndTools.gex: init at 0.3.3
+Date: Thu, 20 Oct 2022 13:53:05 +0000
+Message-ID: <196931.patch.62cc7966120a@nixpkgs.nixlore.dev>
+In-Reply-To: <196931@nixpkgs.nixlore.dev>
+References: <196931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196931/commits/62cc7966120a8cb873e6ff1e4c8a0314e948e419
 X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[gex](https://github.com/Piturnah/gex) - cross-platform git workflow improvement tool inspired by Magit
-Current release: [0.3.3](https://github.com/Piturnah/gex/releases/tag/v0.3.3)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196931
-base-commit: d473597e332a0bf83f826192684dad128ced147f
+ .../git-and-tools/gex/default.nix             | 26 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/applications/version-management/git-and-tools/gex/default.nix
+
+diff --git a/pkgs/applications/version-management/git-and-tools/gex/default.nix b/pkgs/applications/version-management/git-and-tools/gex/default.nix
+new file mode 100644
+index 000000000000..dbcc63419b75
+--- /dev/null
++++ b/pkgs/applications/version-management/git-and-tools/gex/default.nix
+@@ -0,0 +1,26 @@
++{ lib
++, stdenv
++, rustPlatform
++, fetchFromGitHub
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "gex";
++  version = "0.3.3";
++
++  src = fetchFromGitHub {
++    owner = "Piturnah";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-oUcQKpZqqb8wZDpdFfpxLpwdfQlokJE5bsoPwxh+JMM=";
++  };
++
++  cargoHash = "sha256-ZFrIlNysjlXI8n78N2Hkff6gAplipxSQXUWG8HJq8fs=";
++
++  meta = with lib; {
++    description = "Git Explorer: cross-platform git workflow improvement tool inspired by Magit";
++    homepage = "https://github.com/Piturnah/gex";
++    license = with licenses; [ asl20 /* or */ mit ];
++    maintainers = with maintainers; [ Br1ght0ne ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f241e01fbaf4..a65abf259b9e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6655,6 +6655,8 @@ with pkgs;
+ 
+   gexiv2 = callPackage ../development/libraries/gexiv2 { };
+ 
++  gex = callPackage ../applications/version-management/git-and-tools/gex { };
++
+   gftp = callPackage ../applications/networking/ftp/gftp {
+     gtk = gtk2;
+   };
