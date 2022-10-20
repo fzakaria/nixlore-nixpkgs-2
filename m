@@ -1,25 +1,15 @@
-From: "anoadragon453" <anoadragon453@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ardour: 6.9 -> 7.1
-Date: Thu, 20 Oct 2022 00:19:57 +0000
-Message-ID: <196290.rc1000034902@nixpkgs.nixlore.dev>
-In-Reply-To: <196290.rc998780240@nixpkgs.nixlore.dev>
-References: <196290@nixpkgs.nixlore.dev> <196290.rc998780240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 2.4.14 -> 2.4.15
+Date: Thu, 20 Oct 2022 00:59:26 +0000
+Message-ID: <196551.merged.1666227566@nixpkgs.nixlore.dev>
+In-Reply-To: <196551@nixpkgs.nixlore.dev>
+References: <196551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196290#discussion_r1000034902
-X-GitHub-Login: anoadragon453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196551
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/ardour/default.nix b/pkgs/applications/audio/ardour/default.nix
-> @@ -156,16 +156,16 @@ stdenv.mkDerivation rec {
->      # wscript does not install these for some reason
->      install -vDm 644 "build/gtk2_ardour/ardour.xml" \
->        -t "$out/share/mime/packages"
-> -    install -vDm 644 "build/gtk2_ardour/ardour6.desktop" \
-> +    install -vDm 644 "build/gtk2_ardour/ardour7.desktop" \
-
-I've applied this suggestion to `default.nix` instead, which should help make updating ardour more trivial in the future.
-
-As @magnetophon notes, I've left `6.nix` alone as it's likely to be removed in the not-too-distant future.
+Merged into master as 73da0677e783fa4a97d85bb346f1d4d8c095b569.
