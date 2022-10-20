@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapidsvn: migrate to wxGTK30
-Date: Thu, 20 Oct 2022 01:11:43 +0000
-Message-ID: <195884.c1284760523@nixpkgs.nixlore.dev>
-In-Reply-To: <195884@nixpkgs.nixlore.dev>
-References: <195884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asc: migrate to wxGTK32
+Date: Thu, 20 Oct 2022 01:11:44 +0000
+Message-ID: <195889.c1284760532@nixpkgs.nixlore.dev>
+In-Reply-To: <195889@nixpkgs.nixlore.dev>
+References: <195889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195884#issuecomment-1284760523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195889#issuecomment-1284760532
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
