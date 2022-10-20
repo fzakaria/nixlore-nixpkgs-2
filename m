@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tdlib, tdlib-purple: fix build on aarch64-darwin
-Date: Thu, 20 Oct 2022 01:23:05 +0000
-Message-ID: <195689.c1284770995@nixpkgs.nixlore.dev>
-In-Reply-To: <195689@nixpkgs.nixlore.dev>
-References: <195689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tqsl: migrate to wxGTK32
+Date: Thu, 20 Oct 2022 01:36:34 +0000
+Message-ID: <195882.merged.1666229794@nixpkgs.nixlore.dev>
+In-Reply-To: <195882@nixpkgs.nixlore.dev>
+References: <195882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195689#issuecomment-1284770995
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195882
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/646
+Merged into master as 916be06faa90d66291362a0952430132ed03e2af.
