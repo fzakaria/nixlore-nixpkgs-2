@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/peertube: add nginx configuration
-Date: Thu, 20 Oct 2022 11:36:41 +0000
-Message-ID: <191061.rc1000511161@nixpkgs.nixlore.dev>
+Date: Thu, 20 Oct 2022 11:36:52 +0000
+Message-ID: <191061.rc1000511334@nixpkgs.nixlore.dev>
 In-Reply-To: <191061.patch.abdcfec3a0eb@nixpkgs.nixlore.dev>
 References: <191061@nixpkgs.nixlore.dev> <191061.patch.abdcfec3a0eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191061#discussion_r1000511161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191061#discussion_r1000511334
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,14 @@ Content-Transfer-Encoding: 8bit
 > @@ -441,6 +458,269 @@ in {
 > [...]
 > +
-> +            rewrite ^/static/streaming-playlists/(.*)$  /$1 break;
+> +            rewrite ^/static/redundancy/(.*)$           /$1 break;
 > +          '';
 > +        };
 > +
-> +        locations."~ ^/static/webseed/" = {
+> +        locations."^~ /static/streaming-playlists/" = {
 > +          tryFiles = "$uri @api";
-> +          root = "${cfg.settings.storage.videos}";
+> +          root = "${cfg.settings.storage.streaming_playlists}";
 
 ```suggestion
-          root = cfg.settings.storage.videos;
+          root = cfg.settings.storage.streaming_playlists;
 ```
