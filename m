@@ -1,27 +1,28 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixpkgs: make `nixpkgs.config` mergeable
-Date: Thu, 20 Oct 2022 09:12:18 +0000
-Message-ID: <194207.rc1000365215@nixpkgs.nixlore.dev>
-In-Reply-To: <194207.rc999652489@nixpkgs.nixlore.dev>
-References: <194207@nixpkgs.nixlore.dev> <194207.rc999652489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rnote, poppler: update
+Date: Thu, 20 Oct 2022 16:28:26 +0000
+Message-ID: <194232.rc1000862590@nixpkgs.nixlore.dev>
+In-Reply-To: <194232.patch.085e1f9e3f1c@nixpkgs.nixlore.dev>
+References: <194232@nixpkgs.nixlore.dev> <194232.patch.085e1f9e3f1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194207#discussion_r1000365215
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194232#discussion_r1000862590
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
-> @@ -131,10 +131,26 @@ let
-> [...]
-> +      '';
-> +    };
-> +
-> +    perlPackageOverrides = mkOption {
-> +      default = const {};
-> +      type = types.overrideFnType;
-> +      description = lib.mdDoc ''
-> +        A function that takes the final set of Perl packages and returns an attribute set of packages to add or change.
+> diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
+> @@ -78,6 +79,12 @@ stdenv.mkDerivation rec {
+>        # e.g., those from the "Effects" menu.
+>        python3 = "${python3Env}/bin/python";
+>      })
+> +    # Use the patch from the Arch Linux package repository to support
+> +    # Poppler 22.09.0.
+> +    (fetchpatch {
+> +      url = "https://raw.githubusercontent.com/archlinux/svntogit-packages/b2f65dfb60ae0c8cd6cd9affd3d71064082a6201/trunk/inkscape-1.2.1-poppler-22.09.0.patch";
+> +      sha256 = "sha256-XoR9EcHELbcXrTm8A3COO4VfDgqZ7krI2X2b/kr4mFw=";
 
-That's as expected. This just demonstrates that `perlPackageOverrides` gets the `pkgs` as an argument and not `pkgs.perlPackages`, since there's only `pkgs.AAAAAASomeThingsFailToEvaluate` and no `pkgs.perlPackages.AAAAAASomeThingsFailToEvaluate`. Don't mind this specific attribute name, it's not related to this issue.
+> error: hash mismatch in fixed-output derivation '/nix/store/3ivg15v1q680girk11j16hgxnvzb6h31-inkscape-1.2.1-poppler-22.09.0.patch.drv':
+>          specified: sha256-XoR9EcHELbcXrTm8A3COO4VfDgqZ7krI2X2b/kr4mFw=
+>             got:    sha256-pArvsS/qoCTMAisF8yj3agZKrb90zRFZkck1TX0KeGc=
