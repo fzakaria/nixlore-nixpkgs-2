@@ -1,32 +1,27 @@
-From: "Eric Drechsel" <eric@pdxhub.org>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obsidian: enable wayland flag if NIXOS_OZONE_WL is set
-Date: Thu, 20 Oct 2022 23:29:34 +0000
-Message-ID: <196992.patch.40d0d325d3e6@nixpkgs.nixlore.dev>
-In-Reply-To: <196992@nixpkgs.nixlore.dev>
-References: <196992@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.faraday:_0.8.1_=E2=86=92_0.8.2?=
+Date: Thu, 20 Oct 2022 23:31:42 +0000
+Message-ID: <196958.rc1001214528@nixpkgs.nixlore.dev>
+In-Reply-To: <196958.patch.472088a8262f@nixpkgs.nixlore.dev>
+References: <196958@nixpkgs.nixlore.dev> <196958.patch.472088a8262f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196992/commits/40d0d325d3e62d2e4d9a095f461d7a247499d289
-X-GitHub-Login: edrex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196958#discussion_r1001214528
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/obsidian/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/ocaml-modules/faraday/default.nix b/pkgs/development/ocaml-modules/faraday/default.nix
+> @@ -2,22 +2,18 @@
+>  
+>  buildDunePackage rec {
+>    pname = "faraday";
+> -  version = "0.8.1";
+> -
+> -  useDune2 = true;
+> -
+> -  minimumOCamlVersion = "4.02";
 
-diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
-index 2ef17f9c1cdf..e7b5d668aa5a 100644
---- a/pkgs/applications/misc/obsidian/default.nix
-+++ b/pkgs/applications/misc/obsidian/default.nix
-@@ -51,7 +51,8 @@ let
-       runHook preInstall
-       mkdir -p $out/bin
-       makeWrapper ${electron_18}/bin/electron $out/bin/obsidian \
--        --add-flags $out/share/obsidian/app.asar
-+        --add-flags $out/share/obsidian/app.asar \
-+        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland}}"
-       install -m 444 -D resources/app.asar $out/share/obsidian/app.asar
-       install -m 444 -D resources/obsidian.asar $out/share/obsidian/obsidian.asar
-       install -m 444 -D "${desktopItem}/share/applications/"* \
+Why are you removing this ? does it build with 4.07 ? putting again give better error message:
+> `error: faraday-0.8.1 is not available for OCaml 4.07.1`
