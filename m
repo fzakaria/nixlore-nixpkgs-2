@@ -1,15 +1,15 @@
-From: "greedy" <greedy@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghidra: add support for aarch64-darwin
-Date: Thu, 20 Oct 2022 14:01:52 +0000
-Message-ID: <196930.c1285600474@nixpkgs.nixlore.dev>
-In-Reply-To: <196930@nixpkgs.nixlore.dev>
-References: <196930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lfs: 2.5.0 -> 2.6.0
+Date: Thu, 20 Oct 2022 14:05:02 +0000
+Message-ID: <196922.c1285607493@nixpkgs.nixlore.dev>
+In-Reply-To: <196922@nixpkgs.nixlore.dev>
+References: <196922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196930#issuecomment-1285600474
-X-GitHub-Login: greedy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196922#issuecomment-1285607493
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A backport to 22.05 would be nice
+Tested binary on my side, looks good to me :+1: .
