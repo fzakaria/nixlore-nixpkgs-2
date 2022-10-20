@@ -1,40 +1,31 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] cyrus_sasl: make compatible with openssl3
-Date: Thu, 20 Oct 2022 10:02:15 +0000
-Message-ID: <196906.patch.332770b9547a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] Revert "cyrus_sasl: pin to openssl_1_1"
+Date: Thu, 20 Oct 2022 10:02:16 +0000
+Message-ID: <196906.patch.a0869efd093e@nixpkgs.nixlore.dev>
 In-Reply-To: <196906@nixpkgs.nixlore.dev>
 References: <196906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196906/commits/332770b9547ac2ceda2c71bdf97102e111fdd5ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196906/commits/a0869efd093e05863b9e538ea4c512a32f711ad1
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit 1f48d6fd5000461e7501942f4f2da9b62330bfe8.
 ---
- pkgs/development/libraries/cyrus-sasl/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/cyrus-sasl/default.nix b/pkgs/development/libraries/cyrus-sasl/default.nix
-index 632c8427e4db..db23009b8fa9 100644
---- a/pkgs/development/libraries/cyrus-sasl/default.nix
-+++ b/pkgs/development/libraries/cyrus-sasl/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, openssl, openldap, libkrb5, db, gettext
-+{ lib, stdenv, fetchurl, fetchpatch, openssl, openldap, libkrb5, db, gettext
- , pam, libxcrypt, fixDarwinDylibNames, autoreconfHook, enableLdap ? false
- , buildPackages, pruneLibtoolFiles, nixosTests }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a3df8b0cad68..968bcbdf37f8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18381,7 +18381,6 @@ with pkgs;
  
-@@ -19,6 +19,11 @@ stdenv.mkDerivation rec {
-   patches = [
-     # Fix cross-compilation
-     ./cyrus-sasl-ac-try-run-fix.patch
-+    # make compatible with openssl3. can probably be dropped with any release after 2.1.28
-+    (fetchpatch {
-+      url = "https://github.com/cyrusimap/cyrus-sasl/compare/cb549ef71c5bb646fe583697ebdcaba93267a237...c2bd3afbca57f176d8c650670ce371444bb7fcc0.patch";
-+      hash = "sha256-bYeIkvle1Ms7Lnoob4eLd4RbPFHtPkKRZvfHNCBJY/s=";
-+    })
-   ];
+   cyrus_sasl = callPackage ../development/libraries/cyrus-sasl {
+     libkrb5 = if stdenv.isFreeBSD then libheimdal else libkrb5;
+-    openssl = openssl_1_1;
+   };
  
-   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
+   # Make bdb5 the default as it is the last release under the custom
