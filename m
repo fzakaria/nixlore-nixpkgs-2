@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.pomodoro: 0.21.1 -> 0.22.0
-Date: Thu, 20 Oct 2022 16:07:33 +0000
-Message-ID: <196894.merged.1666282053@nixpkgs.nixlore.dev>
-In-Reply-To: <196894@nixpkgs.nixlore.dev>
-References: <196894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lemmeknow: 0.6.0 -> 0.7.0
+Date: Thu, 20 Oct 2022 16:11:34 +0000
+Message-ID: <196756.merged.1666282294@nixpkgs.nixlore.dev>
+In-Reply-To: <196756@nixpkgs.nixlore.dev>
+References: <196756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196894
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196756
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1968357809f8db329028c20df8c4882892e9329d.
+Merged into master as 12643b3d6f67a544048fc5bbad734b5345e65399.
