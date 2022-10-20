@@ -1,39 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treesheets: unstable-2022-10-11 -> unstable-2022-10-20
-Date: Thu, 20 Oct 2022 22:22:44 +0000
-Message-ID: <196987.patch.ac1028057d62@nixpkgs.nixlore.dev>
-In-Reply-To: <196987@nixpkgs.nixlore.dev>
-References: <196987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.neodev-nvim: properly replace lua-dev-nvim
+Date: Thu, 20 Oct 2022 22:29:20 +0000
+Message-ID: <196961.c1286229043@nixpkgs.nixlore.dev>
+In-Reply-To: <196961@nixpkgs.nixlore.dev>
+References: <196961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196987/commits/ac1028057d62f06404b6c0433c9f03c245274cd5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196961#issuecomment-1286229043
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/treesheets/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 196961` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/office/treesheets/default.nix b/pkgs/applications/office/treesheets/default.nix
-index 6a0bb48c7ded..2920ae3ccf8c 100644
---- a/pkgs/applications/office/treesheets/default.nix
-+++ b/pkgs/applications/office/treesheets/default.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "treesheets";
--  version = "unstable-2022-10-11";
-+  version = "unstable-2022-10-20";
- 
-   src = fetchFromGitHub {
-     owner = "aardappel";
-     repo = "treesheets";
--    rev = "be79e537c148d961d40137a7f83d7bdcc4119dd6";
--    sha256 = "GKRxb6W9PDY7nzgPTPRPmA9GBvD4zLaZwnalZan3+m0=";
-+    rev = "12580ce39ee89f0ae6b9bdb304f7bc68a74ecdf7";
-+    sha256 = "Z1BAYRcoeYOWomfwgBS/CQbejARs6sqsyZorhbJ/RdI=";
-   };
- 
-   nativeBuildInputs = [
+  50 packages built:
+
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.SpaceVim
+- vimPlugins.aerial-nvim
+- vimPlugins.barbar-nvim
+- vimPlugins.bufferline-nvim
+- vimPlugins.catppuccin-nvim
+- vimPlugins.ccc-nvim
+- vimPlugins.chad
+- vimPlugins.cmp-dap
+- vimPlugins.cmp-snippy
+- vimPlugins.cmp-vim-lsp
+- vimPlugins.coc-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.coq-artifacts
+- vimPlugins.coq-thirdparty
+- vimPlugins.coq_nvim
+- vimPlugins.fzf-lua
+- vimPlugins.julia-vim
+- vimPlugins.kanagawa-nvim
+- vimPlugins.lazy-lsp-nvim
+- vimPlugins.lean-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.lualine-nvim
+- vimPlugins.material-nvim
+- vimPlugins.neodev-nvim
+- vimPlugins.nightfox-nvim
+- vimPlugins.noice-nvim
+- vimPlugins.nordic-nvim
+- vimPlugins.nui-nvim
+- vimPlugins.null-ls-nvim
+- vimPlugins.nvim-base16
+- vimPlugins.nvim-dap
+- vimPlugins.nvim-dap-python
+- vimPlugins.nvim-dap-ui
+- vimPlugins.nvim-jdtls
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-metals
+- vimPlugins.nvim-snippy
+- vimPlugins.nvim-spectre
+- vimPlugins.nvim-treesitter
+- vimPlugins.onedark-nvim
+- vimPlugins.onedarkpro-nvim
+- vimPlugins.onenord-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.telescope-coc-nvim
+- vimPlugins.tokyonight-nvim
+- vimPlugins.vim-lsp
+- vimPlugins.vim-prosession
+- vimPlugins.vim-table-mode
+- vimPlugins.vim-vsnip-integ
