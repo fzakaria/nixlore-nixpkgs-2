@@ -1,19 +1,16 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "ThoFrank" <ThoFrank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coldsnap: init at 0.4.2
-Date: Thu, 20 Oct 2022 16:57:09 +0000
-Message-ID: <196035.r1149634569@nixpkgs.nixlore.dev>
-In-Reply-To: <196035@nixpkgs.nixlore.dev>
-References: <196035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11: 515.65.01 -> 515.76
+Date: Thu, 20 Oct 2022 18:43:00 +0000
+Message-ID: <195843.c1285986667@nixpkgs.nixlore.dev>
+In-Reply-To: <195843@nixpkgs.nixlore.dev>
+References: <195843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196035#pullrequestreview-1149634569
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195843#issuecomment-1285986667
+X-GitHub-Login: ThoFrank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM!
-
-Reviewed-by: azahi <azahi@users.noreply.github.com>
+@Schweber Well I don't know how to.
+Maybe @NickCao or @superherointj could help us here.
