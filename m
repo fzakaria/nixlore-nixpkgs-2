@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upnp-router-control: init at 0.3.1
-Date: Thu, 20 Oct 2022 07:21:42 +0000
-Message-ID: <196388.c1285061740@nixpkgs.nixlore.dev>
-In-Reply-To: <196388@nixpkgs.nixlore.dev>
-References: <196388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaup: init at unstable-2019-10-16
+Date: Thu, 20 Oct 2022 07:21:43 +0000
+Message-ID: <196389.c1285061758@nixpkgs.nixlore.dev>
+In-Reply-To: <196389@nixpkgs.nixlore.dev>
+References: <196389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196388#issuecomment-1285061740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196389#issuecomment-1285061758
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
