@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bundler: 2.3.23 -> 2.3.24
-Date: Thu, 20 Oct 2022 08:14:02 +0000
-Message-ID: <196820.merged.1666253642@nixpkgs.nixlore.dev>
-In-Reply-To: <196820@nixpkgs.nixlore.dev>
-References: <196820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bundletool: 1.11.2 -> 1.12.1
+Date: Thu, 20 Oct 2022 08:14:25 +0000
+Message-ID: <196702.merged.1666253665@nixpkgs.nixlore.dev>
+In-Reply-To: <196702@nixpkgs.nixlore.dev>
+References: <196702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196702
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f3a270008f750bc869c38158823ac0b47010e762.
+Merged into master as 9cd345b47467ffdd72c7c13c62f7de5870932668.
