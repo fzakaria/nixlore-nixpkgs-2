@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] libowfat: fix build with glibc 2.34
-Date: Thu, 20 Oct 2022 19:57:10 +0000
-Message-ID: <196668.merged.1666295830@nixpkgs.nixlore.dev>
-In-Reply-To: <196668@nixpkgs.nixlore.dev>
-References: <196668@nixpkgs.nixlore.dev>
+Subject: Re: [nix-darwin/home-manager] manual-combined.xml fails to validate
+Date: Thu, 20 Oct 2022 20:08:36 +0000
+Message-ID: <196651.c1286080869@nixpkgs.nixlore.dev>
+In-Reply-To: <196651@nixpkgs.nixlore.dev>
+References: <196651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196668
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196651#issuecomment-1286080869
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 277121e05c6f034668c9fa7cfe0c9cf1eb303aec.
+OK, home-manager upstream seems fixed, I'd wait until the nix-darwin PR is merged and then I'd close this issue.
