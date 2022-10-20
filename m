@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] cc-wrapper: generating compile_commands.json using cc-wrapper
-Date: Wed, 19 Oct 2022 22:09:32 +0000
-Message-ID: <192694.c1284624650@nixpkgs.nixlore.dev>
-In-Reply-To: <192694@nixpkgs.nixlore.dev>
-References: <192694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glooctl: 1.12.21 -> 1.12.31
+Date: Thu, 20 Oct 2022 00:58:29 +0000
+Message-ID: <192772.merged.1666227509@nixpkgs.nixlore.dev>
+In-Reply-To: <192772@nixpkgs.nixlore.dev>
+References: <192772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192694#issuecomment-1284624650
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192772
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/using-nix-infrastructure-to-reliably-generate-compile-commands-json/21961/20
+Merged into master as 7f625a2b52a677dc0062012bac9120450a16870b.
