@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaup: init at unstable-2019-10-16
-Date: Thu, 20 Oct 2022 07:21:43 +0000
-Message-ID: <196389.c1285061758@nixpkgs.nixlore.dev>
-In-Reply-To: <196389@nixpkgs.nixlore.dev>
-References: <196389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hikounomizu: init at 0.9.2
+Date: Thu, 20 Oct 2022 07:21:44 +0000
+Message-ID: <196397.c1285061766@nixpkgs.nixlore.dev>
+In-Reply-To: <196397@nixpkgs.nixlore.dev>
+References: <196397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196389#issuecomment-1285061758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196397#issuecomment-1285061766
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
