@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh: 2.18.0 -> 2.18.1
-Date: Thu, 20 Oct 2022 12:44:33 +0000
-Message-ID: <196924.merged.1666269873@nixpkgs.nixlore.dev>
-In-Reply-To: <196924@nixpkgs.nixlore.dev>
-References: <196924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drone: 2.13.0 -> 2.14.0
+Date: Thu, 20 Oct 2022 12:51:04 +0000
+Message-ID: <196610.r1149183631@nixpkgs.nixlore.dev>
+In-Reply-To: <196610@nixpkgs.nixlore.dev>
+References: <196610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196924
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196610#pullrequestreview-1149183631
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a1a454d366d84f98b8d2ee6537fdf2f16b79037.
+Approved.
+
+Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>
