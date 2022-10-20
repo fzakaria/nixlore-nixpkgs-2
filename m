@@ -1,19 +1,17 @@
 From: "rrbutani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cauwugo: init at 0.1.0
-Date: Thu, 20 Oct 2022 06:55:04 +0000
-Message-ID: <196860.c1285034829@nixpkgs.nixlore.dev>
+Date: Thu, 20 Oct 2022 06:56:41 +0000
+Message-ID: <196860.r1148652396@nixpkgs.nixlore.dev>
 In-Reply-To: <196860@nixpkgs.nixlore.dev>
 References: <196860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196860#issuecomment-1285034829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196860#pullrequestreview-1148652396
 X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 196860` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- cauwugo
+Reviewed-by: rrbutani <rrbutani@users.noreply.github.com>
