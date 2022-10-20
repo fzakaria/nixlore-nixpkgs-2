@@ -1,27 +1,15 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] influxdb: 1.8.10 -> 1.10.0
-Date: Thu, 20 Oct 2022 22:02:29 +0000
-Message-ID: <196725.rc1001159439@nixpkgs.nixlore.dev>
-In-Reply-To: <196725.rc1001137635@nixpkgs.nixlore.dev>
-References: <196725@nixpkgs.nixlore.dev> <196725.rc1001137635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-cli: 0.11.3 -> 0.11.4
+Date: Thu, 20 Oct 2022 22:05:58 +0000
+Message-ID: <196976.merged.1666303558@nixpkgs.nixlore.dev>
+In-Reply-To: <196976@nixpkgs.nixlore.dev>
+References: <196976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196725#discussion_r1001159439
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196976
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/influxdb/default.nix b/pkgs/servers/nosql/influxdb/default.nix
-> @@ -1,17 +1,81 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ bash pkg-config ];
-> +
-> +  PKG_CONFIG_PATH = "${flux}/pkgconfig";
-> +
-> +  prePatch = ''
-> +    substituteInPlace Makefile \
-> +      --replace './pkg-config.sh' $src/pkg-config.sh
-
-They are, but the former causes an error, while with the full path it works.
+Merged into master as 26bcd8a598e6402dbbcbe9c30beb4c5007bc25b9.
