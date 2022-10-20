@@ -1,17 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lisp-modules-new: strip any unrelated defsystem from the .asd
-Date: Thu, 20 Oct 2022 15:33:04 +0000
-Message-ID: <196818.c1285754887@nixpkgs.nixlore.dev>
-In-Reply-To: <196818@nixpkgs.nixlore.dev>
-References: <196818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird: 0.10.0 -> 0.10.1
+Date: Thu, 20 Oct 2022 15:39:16 +0000
+Message-ID: <196942.r1149511673@nixpkgs.nixlore.dev>
+In-Reply-To: <196942@nixpkgs.nixlore.dev>
+References: <196942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196818#issuecomment-1285754887
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196942#pullrequestreview-1149511673
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Upon further reflection I realize I was so focused on fixing this bug, I didn't stop to think about why it exists in the first place. The real question is why are these packages imported top-level?
+Approved.
 
-Well, why wouldn't a rev-dep do that, I guess?…
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>
