@@ -1,12 +1,12 @@
 From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackfire: add missing aarch64-darwin
-Date: Thu, 20 Oct 2022 10:16:51 +0000
-Message-ID: <191042.r1148971273@nixpkgs.nixlore.dev>
-In-Reply-To: <191042@nixpkgs.nixlore.dev>
-References: <191042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfilezilla: 0.38.1 -> 0.39.1
+Date: Thu, 20 Oct 2022 11:16:41 +0000
+Message-ID: <190894.r1149051332@nixpkgs.nixlore.dev>
+In-Reply-To: <190894@nixpkgs.nixlore.dev>
+References: <190894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191042#pullrequestreview-1148971273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190894#pullrequestreview-1149051332
 X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
