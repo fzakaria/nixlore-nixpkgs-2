@@ -1,31 +1,34 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] Revert "cyrus_sasl: pin to openssl_1_1"
-Date: Thu, 20 Oct 2022 10:02:16 +0000
-Message-ID: <196906.patch.a0869efd093e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] Revert "openldap: pin to openssl_1_1"
+Date: Thu, 20 Oct 2022 10:02:17 +0000
+Message-ID: <196906.patch.4d30c4aaea76@nixpkgs.nixlore.dev>
 In-Reply-To: <196906@nixpkgs.nixlore.dev>
 References: <196906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196906/commits/a0869efd093e05863b9e538ea4c512a32f711ad1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196906/commits/4d30c4aaea76d92792c7cdeff4c4849fe62bdea4
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 1f48d6fd5000461e7501942f4f2da9b62330bfe8.
+This reverts commit de5a1214ce07075f3800fe4a9e2c10821a32bf10.
 ---
- pkgs/top-level/all-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a3df8b0cad68..968bcbdf37f8 100644
+index 968bcbdf37f8..f6b6a384cf2a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -18381,7 +18381,6 @@ with pkgs;
+@@ -21469,9 +21469,7 @@ with pkgs;
  
-   cyrus_sasl = callPackage ../development/libraries/cyrus-sasl {
-     libkrb5 = if stdenv.isFreeBSD then libheimdal else libkrb5;
+   openexrid-unstable = callPackage ../development/libraries/openexrid-unstable { };
+ 
+-  openldap = callPackage ../development/libraries/openldap {
 -    openssl = openssl_1_1;
-   };
+-  };
++  openldap = callPackage ../development/libraries/openldap { };
  
-   # Make bdb5 the default as it is the last release under the custom
+   opencolorio = darwin.apple_sdk_11_0.callPackage ../development/libraries/opencolorio {
+     inherit (darwin.apple_sdk_11_0.frameworks) Carbon GLUT Cocoa;
