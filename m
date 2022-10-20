@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bats: 1.8.0 -> 1.8.2
-Date: Thu, 20 Oct 2022 22:37:03 +0000
-Message-ID: <196880.merged.1666305423@nixpkgs.nixlore.dev>
-In-Reply-To: <196880@nixpkgs.nixlore.dev>
-References: <196880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxify: 0.0.7 -> 0.0.8
+Date: Thu, 20 Oct 2022 22:39:16 +0000
+Message-ID: <196966.c1286236461@nixpkgs.nixlore.dev>
+In-Reply-To: <196966@nixpkgs.nixlore.dev>
+References: <196966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196880
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196966#issuecomment-1286236461
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 353e83880bbaefe1c25beb12291b6cd1bebc30a8.
+Duplicate of #196963
