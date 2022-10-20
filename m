@@ -1,41 +1,92 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mmsd: init at 1.12.1 with module
-Date: Thu, 20 Oct 2022 19:20:28 +0000
-Message-ID: <196965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mmsd: init at 1.12.1
+Date: Thu, 20 Oct 2022 19:20:29 +0000
+Message-ID: <196965.patch.acac950ef6a5@nixpkgs.nixlore.dev>
+In-Reply-To: <196965@nixpkgs.nixlore.dev>
+References: <196965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196965/commits/acac950ef6a5f74db4ff602d234676e644a48c32
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Package [Multimedia Messaging Service Daemon - The Next Generation](https://gitlab.com/kop316/mmsd) and add a NixOS service launched through the D-Bus by apps like Purism's [chatty](https://source.puri.sm/Librem5/chatty/-/blob/master/README.md#build-and-install-mmsd-tng).
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196965
-base-commit: fb769ee3c30fc5fc8298655e8f26fbd5c03e597f
+ pkgs/tools/networking/mmsd-tng/default.nix | 53 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/tools/networking/mmsd-tng/default.nix
+
+diff --git a/pkgs/tools/networking/mmsd-tng/default.nix b/pkgs/tools/networking/mmsd-tng/default.nix
+new file mode 100644
+index 000000000000..eaf122637519
+--- /dev/null
++++ b/pkgs/tools/networking/mmsd-tng/default.nix
+@@ -0,0 +1,53 @@
++{ lib, stdenv
++, fetchFromGitLab
++, c-ares
++, dbus
++, glib
++, libphonenumber
++, libsoup
++, meson
++, mobile-broadband-provider-info
++, modemmanager
++, ninja
++, pkg-config
++, protobuf
++}:
++
++stdenv.mkDerivation rec {
++  pname = "mmsd-tng";
++  version = "1.12.1";
++
++  src = fetchFromGitLab {
++    owner = "kop316";
++    repo = "mmsd";
++    rev = version;
++    sha256 = "sha256-fhbiTJWmQwJpuMaVX2qWyWwJ/2Y/Vczo//+0T0b6jhA=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [
++    c-ares
++    dbus
++    glib
++    libphonenumber
++    libsoup
++    mobile-broadband-provider-info
++    modemmanager
++    protobuf
++  ];
++
++  doCheck = true;
++
++  meta = with lib; {
++    description = "Multimedia Messaging Service Daemon - The Next Generation";
++    homepage = "https://gitlab.com/kop316/mmsd";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ julm ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4b906f8c5f42..a4b39c1efc03 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30573,6 +30573,8 @@ with pkgs;
+ 
+   mmsd = callPackage ../tools/networking/mmsd { };
+ 
++  mmsd-tng = callPackage ../tools/networking/mmsd-tng { };
++
+   mmtc = callPackage ../applications/audio/mmtc { };
+ 
+   mnamer = callPackage ../applications/misc/mnamer { };
