@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fsg: migrate to wxGTK32
-Date: Thu, 20 Oct 2022 01:38:11 +0000
-Message-ID: <195892.merged.1666229891@nixpkgs.nixlore.dev>
-In-Reply-To: <195892@nixpkgs.nixlore.dev>
-References: <195892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megaglest: fix broken build
+Date: Thu, 20 Oct 2022 01:38:33 +0000
+Message-ID: <195896.merged.1666229913@nixpkgs.nixlore.dev>
+In-Reply-To: <195896@nixpkgs.nixlore.dev>
+References: <195896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195896
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42c6b4c3e3bcb12f408eb0957fd30f3c6b4b9a89.
+Merged into master as c0e2314de675717f19c2f76a6695fe1eef113d1f.
