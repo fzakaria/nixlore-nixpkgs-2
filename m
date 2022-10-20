@@ -1,15 +1,17 @@
-From: "the-argus" <the-argus@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/getty: mkdefault for etc/issue
-Date: Thu, 20 Oct 2022 15:13:09 +0000
-Message-ID: <194644.c1285715274@nixpkgs.nixlore.dev>
-In-Reply-To: <194644@nixpkgs.nixlore.dev>
-References: <194644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio: 28.0.3 (additional to 27.x)
+Date: Thu, 20 Oct 2022 18:18:31 +0000
+Message-ID: <194578.c1285960938@nixpkgs.nixlore.dev>
+In-Reply-To: <194578@nixpkgs.nixlore.dev>
+References: <194578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194644#issuecomment-1285715274
-X-GitHub-Login: the-argus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194578#issuecomment-1285960938
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an extremely minor change (one line of code). Just bumping activity because its an easy review.
+> Since many plugins aren't ported yet and the changes to the derivation seem fairly minimal, could we keep around both versions?
+
+I've had quiet a look today but as there are fundamental changes like `stdenv.mkDerivation` vs `mkDerivation` my solution would be two separate derivations even with some duplicate code as we intend to drop 27 in the near future? Otherwise I would need some help/ideas on a more generic approach/example
