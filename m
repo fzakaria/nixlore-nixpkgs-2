@@ -1,29 +1,47 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nixpkgs: make `nixpkgs.config` mergeable
-Date: Wed, 19 Oct 2022 22:24:08 +0000
-Message-ID: <194207.rc999984295@nixpkgs.nixlore.dev>
-In-Reply-To: <194207.rc999644923@nixpkgs.nixlore.dev>
-References: <194207@nixpkgs.nixlore.dev> <194207.rc999644923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wine{Unstable,Staging}: 7.17 -> 7.20
+Date: Thu, 20 Oct 2022 07:45:44 +0000
+Message-ID: <194215.c1285088726@nixpkgs.nixlore.dev>
+In-Reply-To: <194215@nixpkgs.nixlore.dev>
+References: <194215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194207#discussion_r999984295
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194215#issuecomment-1285088726
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types.nix b/lib/types.nix
-> @@ -884,6 +885,28 @@ rec {
-> [...]
-> +      check = builtins.isFunction;
-> +      merge = const
-> +        (foldl'
-> +          (final: override: pkgs:
-> +            let
-> +              final' = final pkgs;
-> +            in final' // (override.value (pkgs // final')))
-> +          (const {}));
+Result of `nixpkgs-review pr 194215` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Ok, then it needs a `coercedTo`.
+  29 packages built:
 
-`optCall` can be replaced by `lib.toFunction`, but I guess we'll only need `lib.const` anyway.
+- exactaudiocopy
+- grapejuice
+- lutris
+- lutris-free
+- lutris-unwrapped
+- pipelight
+- playonlinux
+- q4wine
+- winbox
+- wine (winePackages.full ,winePackages.stableFull)
+- wine-staging (winePackages.stagingFull)
+- wine-wayland (winePackages.waylandFull)
+- wine64 (wine64Packages.full ,wine64Packages.stableFull)
+- wine64Packages.staging
+- wine64Packages.stagingFull
+- wine64Packages.unstable
+- wine64Packages.unstableFull
+- wine64Packages.waylandFull
+- winePackages.staging
+- winePackages.unstable
+- winePackages.unstableFull
+- wineWowPackages.full (wineWowPackages.stableFull)
+- wineWowPackages.staging
+- wineWowPackages.stagingFull
+- wineWowPackages.unstable
+- wineWowPackages.unstableFull
+- wineWowPackages.waylandFull
+- yabridge
+- yabridgectl
