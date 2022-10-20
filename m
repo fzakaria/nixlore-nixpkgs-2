@@ -1,31 +1,72 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "thomask77" <thomask77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-show-asm: unbreak on darwin
-Date: Thu, 20 Oct 2022 14:19:21 +0000
-Message-ID: <196861.rc1000699388@nixpkgs.nixlore.dev>
-In-Reply-To: <196861.rc1000225395@nixpkgs.nixlore.dev>
-References: <196861@nixpkgs.nixlore.dev> <196861.rc1000225395@nixpkgs.nixlore.dev>
+Subject: hostname --fqdn broken when enableIPv6 = false
+Date: Thu, 20 Oct 2022 14:26:54 +0000
+Message-ID: <196934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196861#discussion_r1000699388
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196934
+X-GitHub-Login: thomask77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cargo-show-asm/default.nix b/pkgs/development/tools/rust/cargo-show-asm/default.nix
-> @@ -1,13 +1,16 @@
-> [...]
-> -, pkg-config
-> +, fetchFromGitHub
-> +, curl
->  , installShellFiles
-> +, pkg-config
->  , openssl
-> +, stdenv
-> +, darwin
+### Describe the bug
 
-even though not strictly enforced, there is a sorting convention for nixpkgs
+In NixOS 22.05, the domain name is not set correctly when `networking.enableIPv6` is set to `false`.
 
-> Arguments should be listed in the order they are used, with the exception of lib, which always goes first.
+### Steps To Reproduce
 
-https://nixos.org/manual/nixpkgs/unstable/#sec-syntax
+1) It's working with IPv6:
+```nix
+{
+  networking.hostName = "foo";
+  networking.domain = "bar.baz";
+  networking.enableIPv6 = true;
+}
+```
+
+```bash
+$ hostname --fqdn
+foo.bar.baz
+```
+
+2) .. but broken without:
+```nix
+{
+  networking.hostName = "foo";
+  networking.domain = "bar.baz";
+  networking.enableIPv6 = false;
+}
+```
+
+```bash
+$ hostname --fqdn
+foo
+```
+
+### Expected behavior
+
+Obviously, it should work in both cases.
+
+### Additional context
+
+The issue seems to be related to `nscd`:
+`systemctl stop nscd` also fixes the problem.
+
+Similar issues seem to have been discussed in #1248, #10183 and #87633, but it's still broken.
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.74, NixOS, 22.05 (Quokka), 22.05.3702.c5203abb132`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"nixos-22.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/196934
