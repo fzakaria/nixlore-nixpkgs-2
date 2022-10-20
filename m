@@ -1,15 +1,15 @@
-From: "Hoverbear" <Hoverbear@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coldsnap: init at 0.4.2
-Date: Thu, 20 Oct 2022 15:13:53 +0000
-Message-ID: <196035.c1285716201@nixpkgs.nixlore.dev>
-In-Reply-To: <196035@nixpkgs.nixlore.dev>
-References: <196035@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.findlib:_1.9.3_=E2=86=92_1.9.6?=
+Date: Thu, 20 Oct 2022 15:35:46 +0000
+Message-ID: <195827.merged.1666280146@nixpkgs.nixlore.dev>
+In-Reply-To: <195827@nixpkgs.nixlore.dev>
+References: <195827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196035#issuecomment-1285716201
-X-GitHub-Login: Hoverbear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195827
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bizarre, here I even tested on Mac...
+Merged into master as f14d4f4df26e3fed9ec9b012116fc81e95165410.
