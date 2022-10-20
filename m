@@ -1,19 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.mne-python: 1.2.0 -> 1.2.1
-Date: Thu, 20 Oct 2022 07:12:43 +0000
-Message-ID: <196858.r1148672459@nixpkgs.nixlore.dev>
-In-Reply-To: <196858@nixpkgs.nixlore.dev>
-References: <196858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-show-asm: unbreak on darwin
+Date: Thu, 20 Oct 2022 07:13:04 +0000
+Message-ID: <196861.rc1000228551@nixpkgs.nixlore.dev>
+In-Reply-To: <196861.patch.0a66a6bbe222@nixpkgs.nixlore.dev>
+References: <196861@nixpkgs.nixlore.dev> <196861.patch.0a66a6bbe222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196858#pullrequestreview-1148672459
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196861#discussion_r1000228551
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/rust/cargo-show-asm/default.nix b/pkgs/development/tools/rust/cargo-show-asm/default.nix
+> @@ -21,14 +24,25 @@ rustPlatform.buildRustPackage rec {
+>  
+>    cargoHash = "sha256-S7OpHNjiTfQg7aPmHEx6Q/OV5QA9pB29F3MTIeiLAXg=";
+>  
+> -  nativeBuildInputs = [ pkg-config installShellFiles ];
+> -  buildInputs = [ openssl ];
+> +  nativeBuildInputs = [
+> +    curl.dev
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Is both `curl.dev` and `curl` below required? Using it in both `nativeBuildInputs` and `buildInputs` is kind of weird.
