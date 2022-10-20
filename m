@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rrbutani" <rrbutani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.devolo-plc-api: 0.8.0 -> 0.8.1
-Date: Thu, 20 Oct 2022 06:17:25 +0000
-Message-ID: <196824.merged.1666246645@nixpkgs.nixlore.dev>
-In-Reply-To: <196824@nixpkgs.nixlore.dev>
-References: <196824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sorted-grep: init at 1.0
+Date: Thu, 20 Oct 2022 06:17:38 +0000
+Message-ID: <196866.c1284998033@nixpkgs.nixlore.dev>
+In-Reply-To: <196866@nixpkgs.nixlore.dev>
+References: <196866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196824
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196866#issuecomment-1284998033
+X-GitHub-Login: rrbutani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e72712a010f9127d9f96ef495315ad7e5ade3b1.
+Result of `nixpkgs-review pr 196866` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- sorted-grep
