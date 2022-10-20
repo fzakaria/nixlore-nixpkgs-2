@@ -1,72 +1,45 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins.neodev-nvim: properly replace lua-dev-nvim
-Date: Thu, 20 Oct 2022 19:11:53 +0000
-Message-ID: <196961.c1286017716@nixpkgs.nixlore.dev>
-In-Reply-To: <196961@nixpkgs.nixlore.dev>
-References: <196961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Update nginx packages
+Date: Thu, 20 Oct 2022 19:12:04 +0000
+Message-ID: <196964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196961#issuecomment-1286017716
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196964
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 196961` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
+Update packages:
+- nginxStable: 1.22.0 -> 1.22.1
+- nginxMainline: 1.23.1 -> 1.23.2
+- nginxQuic: 3550b00d9dc8 -> 3be953161026
 
-  1 package marked as broken and skipped:
+cc @ajs124 @7c6f434c
 
-- vimPlugins.table-mode
+###### Things done
 
-  50 packages built:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.SpaceVim
-- vimPlugins.aerial-nvim
-- vimPlugins.barbar-nvim
-- vimPlugins.bufferline-nvim
-- vimPlugins.catppuccin-nvim
-- vimPlugins.ccc-nvim
-- vimPlugins.chad
-- vimPlugins.cmp-dap
-- vimPlugins.cmp-snippy
-- vimPlugins.cmp-vim-lsp
-- vimPlugins.coc-nvim
-- vimPlugins.completion-treesitter
-- vimPlugins.coq-artifacts
-- vimPlugins.coq-thirdparty
-- vimPlugins.coq_nvim
-- vimPlugins.fzf-lua
-- vimPlugins.julia-vim
-- vimPlugins.kanagawa-nvim
-- vimPlugins.lazy-lsp-nvim
-- vimPlugins.lean-nvim
-- vimPlugins.leap-ast-nvim
-- vimPlugins.lualine-nvim
-- vimPlugins.material-nvim
-- vimPlugins.neodev-nvim
-- vimPlugins.nightfox-nvim
-- vimPlugins.noice-nvim
-- vimPlugins.nordic-nvim
-- vimPlugins.nui-nvim
-- vimPlugins.null-ls-nvim
-- vimPlugins.nvim-base16
-- vimPlugins.nvim-dap
-- vimPlugins.nvim-dap-python
-- vimPlugins.nvim-dap-ui
-- vimPlugins.nvim-jdtls
-- vimPlugins.nvim-lspconfig
-- vimPlugins.nvim-metals
-- vimPlugins.nvim-snippy
-- vimPlugins.nvim-spectre
-- vimPlugins.nvim-treesitter
-- vimPlugins.onedark-nvim
-- vimPlugins.onedarkpro-nvim
-- vimPlugins.onenord-nvim
-- vimPlugins.refactoring-nvim
-- vimPlugins.telescope-coc-nvim
-- vimPlugins.tokyonight-nvim
-- vimPlugins.vim-lsp
-- vimPlugins.vim-prosession
-- vimPlugins.vim-table-mode
-- vimPlugins.vim-vsnip-integ
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196964
+base-commit: c9719e7fd69951b9477d012a6d13a20252de0269
