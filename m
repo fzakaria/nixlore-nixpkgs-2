@@ -1,19 +1,31 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-show-asm: unbreak on darwin
-Date: Thu, 20 Oct 2022 06:43:55 +0000
-Message-ID: <196861.c1285023297@nixpkgs.nixlore.dev>
-In-Reply-To: <196861@nixpkgs.nixlore.dev>
-References: <196861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.tezos-bls12-381-polynomial: init at 0.1.2
+Date: Thu, 20 Oct 2022 06:45:24 +0000
+Message-ID: <196583.rc1000203922@nixpkgs.nixlore.dev>
+In-Reply-To: <196583.patch.f033d6130336@nixpkgs.nixlore.dev>
+References: <196583@nixpkgs.nixlore.dev> <196583.patch.f033d6130336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196861#issuecomment-1285023297
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196583#discussion_r1000203922
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 196861` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/ocaml-modules/tezos-bls12-381-polynomial/default.nix b/pkgs/development/ocaml-modules/tezos-bls12-381-polynomial/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  src = fetchFromGitLab {
+> +    owner = "nomadic-labs/cryptography";
+> +    repo = "privacy-team";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-HVeKZCPBRJWQXkcI2J7Fl4qGviYLD5x+4W4pAY/W4jA=";
+> +  };
+> +
+> +  propagatedBuildInputs = [bls12-381 data-encoding mec];
 
-  1 package built:
+```suggestion
+  propagatedBuildInputs = [bls12-381 data-encoding];
+```
 
-- cargo-show-asm
+Library `mec` is not needed, is it?
