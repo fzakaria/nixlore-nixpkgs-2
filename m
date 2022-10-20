@@ -1,19 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "aquifolly" <aquifolly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netatalk: FreeBSD patchset 3.1.13_3, critical fix
-Date: Thu, 20 Oct 2022 18:39:01 +0000
-Message-ID: <196933.c1285982389@nixpkgs.nixlore.dev>
-In-Reply-To: <196933@nixpkgs.nixlore.dev>
-References: <196933@nixpkgs.nixlore.dev>
+Subject: Re: MultiMC packaging request
+Date: Thu, 20 Oct 2022 18:41:23 +0000
+Message-ID: <196912.c1285984911@nixpkgs.nixlore.dev>
+In-Reply-To: <196912@nixpkgs.nixlore.dev>
+References: <196912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196933#issuecomment-1285982389
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196912#issuecomment-1285984911
+X-GitHub-Login: aquifolly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 196933` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- netatalk
+@DylanJava I think this is unlikely to happen, but if you want a launcher similar, you could check out PrismLauncher, which will be in nixpkgs very soon
