@@ -1,22 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: Add option to influence override strategies in systemd units
-Date: Thu, 20 Oct 2022 07:50:52 +0000
-Message-ID: <186314.rc1000265751@nixpkgs.nixlore.dev>
-In-Reply-To: <186314.patch.6d313530993c@nixpkgs.nixlore.dev>
-References: <186314@nixpkgs.nixlore.dev> <186314.patch.6d313530993c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] manticoresearch: init at 5.0.3
+Date: Thu, 20 Oct 2022 15:52:58 +0000
+Message-ID: <186112.c1285792863@nixpkgs.nixlore.dev>
+In-Reply-To: <186112@nixpkgs.nixlore.dev>
+References: <186112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186314#discussion_r1000265751
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186112#issuecomment-1285792863
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/systemd-unit-options.nix b/nixos/lib/systemd-unit-options.nix
-> @@ -48,6 +48,18 @@ in rec {
->        '';
->      };
->  
-> +    representation = mkOption {
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-What about `useDropin` or `asDropin` instead? I'd probably not understand what this is doing, just by looking at the configuration name.
+https://discourse.nixos.org/t/struggling-with-cmake-dependencies/22629/1
