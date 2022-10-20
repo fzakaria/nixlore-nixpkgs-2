@@ -1,15 +1,31 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [snapper-gui] ValueError: Namespace Gtk not available
-Date: Thu, 20 Oct 2022 14:18:08 +0000
-Message-ID: <196778.closed.1666275488@nixpkgs.nixlore.dev>
-In-Reply-To: <196778@nixpkgs.nixlore.dev>
-References: <196778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-show-asm: unbreak on darwin
+Date: Thu, 20 Oct 2022 14:19:21 +0000
+Message-ID: <196861.rc1000699388@nixpkgs.nixlore.dev>
+In-Reply-To: <196861.rc1000225395@nixpkgs.nixlore.dev>
+References: <196861@nixpkgs.nixlore.dev> <196861.rc1000225395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196778
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196861#discussion_r1000699388
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/tools/rust/cargo-show-asm/default.nix b/pkgs/development/tools/rust/cargo-show-asm/default.nix
+> @@ -1,13 +1,16 @@
+> [...]
+> -, pkg-config
+> +, fetchFromGitHub
+> +, curl
+>  , installShellFiles
+> +, pkg-config
+>  , openssl
+> +, stdenv
+> +, darwin
+
+even though not strictly enforced, there is a sorting convention for nixpkgs
+
+> Arguments should be listed in the order they are used, with the exception of lib, which always goes first.
+
+https://nixos.org/manual/nixpkgs/unstable/#sec-syntax
