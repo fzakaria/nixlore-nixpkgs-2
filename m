@@ -1,19 +1,15 @@
-From: "rrbutani" <rrbutani@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-about: unbreak on darwin
-Date: Thu, 20 Oct 2022 07:05:42 +0000
-Message-ID: <196777.c1285045517@nixpkgs.nixlore.dev>
-In-Reply-To: <196777@nixpkgs.nixlore.dev>
-References: <196777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buf: 1.8.0 -> 1.9.0
+Date: Thu, 20 Oct 2022 07:06:30 +0000
+Message-ID: <196882.c1285046321@nixpkgs.nixlore.dev>
+In-Reply-To: <196882@nixpkgs.nixlore.dev>
+References: <196882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196777#issuecomment-1285045517
-X-GitHub-Login: rrbutani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196882#issuecomment-1285046321
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 196777` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- cargo-about
+Out dated and replaced by #196886
