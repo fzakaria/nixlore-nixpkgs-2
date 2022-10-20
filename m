@@ -1,19 +1,15 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deltachat-cursed: 0.7.1 -> 0.7.2
-Date: Thu, 20 Oct 2022 10:15:23 +0000
-Message-ID: <196401.c1285284857@nixpkgs.nixlore.dev>
-In-Reply-To: <196401@nixpkgs.nixlore.dev>
-References: <196401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlib: 1.2.12 -> 1.2.13
+Date: Thu, 20 Oct 2022 10:52:58 +0000
+Message-ID: <196167.c1285325726@nixpkgs.nixlore.dev>
+In-Reply-To: <196167@nixpkgs.nixlore.dev>
+References: <196167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196401#issuecomment-1285284857
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196167#issuecomment-1285325726
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 196401` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- deltachat-cursed
+E.g. like this?  https://github.com/NixOS/nixpkgs/pull/196910
