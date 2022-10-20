@@ -1,27 +1,41 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Build `pulumi` binary and packages from source
-Date: Thu, 20 Oct 2022 20:40:13 +0000
-Message-ID: <196945.rc1001091624@nixpkgs.nixlore.dev>
-In-Reply-To: <196945.patch.9d6738665745@nixpkgs.nixlore.dev>
-References: <196945@nixpkgs.nixlore.dev> <196945.patch.9d6738665745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] felix-fm: 1.3.0 -> 1.3.1
+Date: Thu, 20 Oct 2022 20:40:53 +0000
+Message-ID: <196973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196945#discussion_r1001091624
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196973
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pulumi/default.nix b/pkgs/development/python-modules/pulumi/default.nix
-> @@ -1,75 +1,62 @@
-> [...]
-> +    substituteInPlace setup.py --replace "3.0.0" "${version}"
->    '';
->  
-> -  # disabled because tests try to fetch go packages from the net
-> -  doCheck = false;
-> +  # Verify that the version substitution works
-> +  checkPhase = ''
-> +    pip show "${pname}" | grep "Version: ${version}" > /dev/null \
+###### Description of changes
 
-Replaced `checkPhase`s should have `runHook preCheck` and `runHook postCheck` at the beginning and end of their bodies respectively.
+https://github.com/kyoheiu/felix/compare/v1.3.0...v1.3.1
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/196973
+base-commit: b4ee59329a20441cdcc7d8e77e7412c4ba8e87dc
