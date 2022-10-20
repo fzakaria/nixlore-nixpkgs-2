@@ -1,16 +1,18 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bottles: 2022.5.28-trento-3 -> 2022.10.14.1
-Date: Thu, 20 Oct 2022 07:24:49 +0000
-Message-ID: <196817.c1285064998@nixpkgs.nixlore.dev>
-In-Reply-To: <196817@nixpkgs.nixlore.dev>
-References: <196817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invidious: unstable-2022-08-13 -> unstable-2022-11-02
+Date: Thu, 20 Oct 2022 07:30:08 +0000
+Message-ID: <196821.c1285071697@nixpkgs.nixlore.dev>
+In-Reply-To: <196821@nixpkgs.nixlore.dev>
+References: <196821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196817#issuecomment-1285064998
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196821#issuecomment-1285071697
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that some more dependencies are needed according to: https://github.com/bottlesdevs/Bottles/wiki/Packaging.
-libusb, faudio, openldap, ffmpeg and libyaml.
+> It isn't indeed, but invidious has an `updateScript`, so it's all automated, check out https://nixos.org/manual/nixpkgs/stable/#var-passthru-updateScript :)
+
+Great ! Thank you for the info :)
+Is there anything else to do before merging this then ?
