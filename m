@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.google-cloud-datastore: 2.8.3 -> 2.9.0
-Date: Thu, 20 Oct 2022 07:08:13 +0000
-Message-ID: <196835.merged.1666249693@nixpkgs.nixlore.dev>
-In-Reply-To: <196835@nixpkgs.nixlore.dev>
-References: <196835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: 0.8.8 -> 0.8.9
+Date: Thu, 20 Oct 2022 07:08:42 +0000
+Message-ID: <196650.merged.1666249722@nixpkgs.nixlore.dev>
+In-Reply-To: <196650@nixpkgs.nixlore.dev>
+References: <196650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196835
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196650
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ac72e3b4ba8fbfe52adec482897af423c385a50.
+Merged into master as cd04e5cbbab5387ea746f7becb02a8989e916287.
