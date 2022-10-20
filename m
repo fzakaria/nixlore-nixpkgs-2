@@ -1,93 +1,31 @@
-From: =?utf-8?q?Andreas_St=C3=BChrk?= <andy@hammerhartes.de>
+From: "Vincent Haupert" <mail@vincent-haupert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] pulumiPackages: add support for Python SDKs
-Date: Thu, 20 Oct 2022 15:43:09 +0000
-Message-ID: <196945.patch.3582d5c4aa39@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] python310Packages.pulumi-random: init at 4.8.2
+Date: Thu, 20 Oct 2022 15:43:10 +0000
+Message-ID: <196945.patch.08328db2a42c@nixpkgs.nixlore.dev>
 In-Reply-To: <196945@nixpkgs.nixlore.dev>
 References: <196945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196945/commits/3582d5c4aa39a1072e2476fc2ef7a242c76ba721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196945/commits/08328db2a42c9be6d9080cc208fba34e56dbc906
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/pulumi-packages/base.nix | 53 +++++++++++++++++++++++
- 1 file changed, 53 insertions(+)
+ pkgs/top-level/python-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/admin/pulumi-packages/base.nix b/pkgs/tools/admin/pulumi-packages/base.nix
-index c14b6ec32ac5..001a247379bc 100644
---- a/pkgs/tools/admin/pulumi-packages/base.nix
-+++ b/pkgs/tools/admin/pulumi-packages/base.nix
-@@ -1,5 +1,6 @@
- { buildGoModule
- , fetchFromGitHub
-+, python3Packages
- }:
- let
-   mkBasePackage =
-@@ -24,6 +25,52 @@ let
-         "-w"
-       ] ++ extraLdflags;
-     } // args);
-+
-+  mkPythonPackage =
-+    { meta
-+    , pname
-+    , src
-+    , version
-+    , ...
-+    }: python3Packages.callPackage
-+      ({ buildPythonPackage, pythonOlder, parver, pulumi, semver }:
-+      buildPythonPackage rec {
-+        inherit pname meta src version;
-+        format = "setuptools";
-+
-+        disabled = pythonOlder "3.7";
-+
-+        sourceRoot = "${src.name}/sdk/python";
-+
-+        propagatedBuildInputs = [
-+          parver
-+          pulumi
-+          semver
-+        ];
-+
-+        postPatch = ''
-+          sed -i \
-+            -e 's/^VERSION = .*/VERSION = "${version}"/g' \
-+            -e 's/^PLUGIN_VERSION = .*/PLUGIN_VERSION = "${version}"/g' \
-+            setup.py
-+        '';
-+
-+        # Auto-generated; upstream does not have any tests.
-+        # Verify that the version substitution works
-+        checkPhase = ''
-+          runHook preCheck
-+
-+          pip show "${pname}" | grep "Version: ${version}" > /dev/null \
-+            || (echo "ERROR: Version substitution seems to be broken"; exit 1)
-+
-+          runHook postCheck
-+        '';
-+
-+        pythonImportsCheck = [
-+          (builtins.replaceStrings [ "-" ] [ "_" ] pname)
-+        ];
-+      })
-+      { };
- in
- { owner
- , repo
-@@ -72,4 +119,10 @@ mkBasePackage ({
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ae46e21fd2e1..ee5d53204f0c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1074,6 +1074,8 @@ self: super: with self; {
  
-     VERSION=v${version} go generate cmd/${cmdRes}/main.go
-   '';
+   pulumi-aws = callPackage ../development/python-modules/pulumi-aws { };
+ 
++  pulumi-random = pkgs.pulumiPackages.pulumi-random.sdks.python;
 +
-+  passthru.sdks.python = mkPythonPackage {
-+    inherit meta src version;
-+
-+    pname = repo;
-+  };
- } // args)
+   backcall = callPackage ../development/python-modules/backcall { };
+ 
+   backoff = callPackage ../development/python-modules/backoff { };
