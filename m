@@ -1,72 +1,108 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] nsncd: init at unstable-2021-10-20
-Date: Thu, 20 Oct 2022 11:33:33 +0000
-Message-ID: <196917.patch.308548f25331@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] nixos/nscd: add enableNsncd option
+Date: Thu, 20 Oct 2022 11:33:34 +0000
+Message-ID: <196917.patch.aee40c2d8a23@nixpkgs.nixlore.dev>
 In-Reply-To: <196917@nixpkgs.nixlore.dev>
 References: <196917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196917/commits/308548f2533154a2c07e476a7851f9ede4c9db61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196917/commits/aee40c2d8a2327248b8f01c824ce0ed0bcf6ba28
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is currently pointing to a custom branch that contains the missing
-request types from https://github.com/twosigma/nsncd/issues/37, as well
-as Type=notify support.
----
- pkgs/os-specific/linux/nsncd/default.nix | 30 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/os-specific/linux/nsncd/default.nix
+When set, this switches from using nscd to using nsncd.
 
-diff --git a/pkgs/os-specific/linux/nsncd/default.nix b/pkgs/os-specific/linux/nsncd/default.nix
-new file mode 100644
-index 000000000000..f2005f50a580
---- /dev/null
-+++ b/pkgs/os-specific/linux/nsncd/default.nix
-@@ -0,0 +1,30 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, rustPlatform
-+, nix-gitignore
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "nsncd";
-+  version = "unstable-2021-10-20";
-+
-+  src = fetchFromGitHub {
-+    owner = "nix-community";
-+    repo = "nsncd";
-+    rev = "b9425070bb308565a6e4dc5aefd568952a07a4ed";
-+    hash = "sha256-ZjInzPJo+PWAM2gAKhlasLXiqo+2Df4DIXpNwtqQVc8=";
-+  };
-+
-+  cargoSha256 = "sha256-hxdI+HHB0PB/zDMI21Pg5Xr9mTDn4T+OcAAenUox4bs=";
-+
-+  meta = with lib; {
-+    description = "the name service non-caching daemon";
-+    longDescription = ''
-+      nsncd is a nscd-compatible daemon that proxies lookups, without caching.
-+    '';
-+    homepage = "https://github.com/twosigma/nsncd";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ flokli ninjatrappeur ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 29ec62363efb..4ab17ab5e7a7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -36594,6 +36594,8 @@ with pkgs;
+It's a protocol-compatible, non-caching and much less flaky alternative.
+---
+ nixos/modules/services/system/nscd.nix | 30 +++++++++++++++++++-------
+ 1 file changed, 22 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/modules/services/system/nscd.nix b/nixos/modules/services/system/nscd.nix
+index 7980ad0aed79..fdc5190d084b 100644
+--- a/nixos/modules/services/system/nscd.nix
++++ b/nixos/modules/services/system/nscd.nix
+@@ -27,6 +27,15 @@ in
+         '';
+       };
  
-   nhentai = callPackage ../applications/misc/nhentai { };
- 
-+  nsncd = callPackage ../os-specific/linux/nsncd { };
++      enableNsncd = mkOption {
++        type = types.bool;
++        default = false;
++        description = lib.mdDoc ''
++          Whether to use nsncd instead of nscd.
++          This is a nscd-compatible daemon, that proxies lookups, without any caching.
++        '';
++      };
 +
-   nvd = callPackage ../tools/package-management/nvd { };
+       user = mkOption {
+         type = types.str;
+         default = "nscd";
+@@ -60,7 +69,10 @@ in
+             then pkgs.stdenv.cc.libc.bin
+             else pkgs.glibc.bin;
+         '';
+-        description = lib.mdDoc "package containing the nscd binary to be used by the service";
++        description = lib.mdDoc ''
++          package containing the nscd binary to be used by the service.
++          Ignored when enableNsncd is set to true.
++        '';
+       };
  
-   solfege = python3Packages.callPackage ../misc/solfege { };
+     };
+@@ -82,7 +94,8 @@ in
+ 
+     systemd.services.nscd =
+       {
+-        description = "Name Service Cache Daemon";
++        description = "Name Service Cache Daemon"
++          + lib.optionalString cfg.enableNsncd " (nsncd)";
+ 
+         before = [ "nss-lookup.target" "nss-user-lookup.target" ];
+         wants = [ "nss-lookup.target" "nss-user-lookup.target" ];
+@@ -91,14 +104,14 @@ in
+ 
+         environment = { LD_LIBRARY_PATH = nssModulesPath; };
+ 
+-        restartTriggers = [
++        restartTriggers = lib.optionals (!cfg.enableNsncd) ([
+           config.environment.etc.hosts.source
+           config.environment.etc."nsswitch.conf".source
+           config.environment.etc."nscd.conf".source
+         ] ++ optionals config.users.mysql.enable [
+           config.environment.etc."libnss-mysql.cfg".source
+           config.environment.etc."libnss-mysql-root.cfg".source
+-        ];
++        ]);
+ 
+         # In some configurations, nscd needs to be started as root; it will
+         # drop privileges after all the NSS modules have read their
+@@ -109,8 +122,10 @@ in
+         # and so users can set the owner of those files to the nscd user.
+         serviceConfig =
+           {
+-            ExecStart = "!@${cfg.package}/bin/nscd nscd";
+-            Type = "forking";
++            ExecStart =
++              if cfg.enableNsncd then "${pkgs.nsncd}/bin/nsncd"
++              else "!@${cfg.package}/bin/nscd nscd";
++            Type = if cfg.enableNsncd then "notify" else "forking";
+             User = cfg.user;
+             Group = cfg.group;
+             RemoveIPC = true;
+@@ -123,13 +138,12 @@ in
+             PIDFile = "/run/nscd/nscd.pid";
+             Restart = "always";
+             ExecReload =
+-              [
++              lib.optionals (!cfg.enableNsncd) [
+                 "${cfg.package}/bin/nscd --invalidate passwd"
+                 "${cfg.package}/bin/nscd --invalidate group"
+                 "${cfg.package}/bin/nscd --invalidate hosts"
+               ];
+           };
+       };
+-
+   };
+ }
