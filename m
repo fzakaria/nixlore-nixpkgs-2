@@ -1,44 +1,75 @@
-From: "greedy" <greedy@users.noreply.github.com>
+From: "Geoff Reedy" <geoff@programmer-monk.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghidra: add support for aarch64-darwin
-Date: Thu, 20 Oct 2022 13:41:02 +0000
-Message-ID: <196930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghidra: add support for aarch64-darwin
+Date: Thu, 20 Oct 2022 13:41:03 +0000
+Message-ID: <196930.patch.e69d148812fe@nixpkgs.nixlore.dev>
+In-Reply-To: <196930@nixpkgs.nixlore.dev>
+References: <196930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196930/commits/e69d148812feb8ea6188d84d343ac02bdabb0424
 X-GitHub-Login: greedy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-Adds aarch64-darwin as a supported platform.
-
-This also changes the method used to change Java's notion of the user home directory. Instead of redirecting /etc/passwd to a generated file, the JAVA_TOOL_OPTIONS environment variable is used to provide a value for the user.home system property. The redirect method did not seem to be effective on my Monterey (12.6) system and the new approach is IMO simpler anyway.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This also changes the method used to change Java's notion of the user
+home directory. Instead of redirecting /etc/passwd to a generated file,
+the JAVA_TOOL_OPTIONS environment variable is used to provide a value
+for the user.home system property. The redirect method did not seem to
+be effective on my Monterey (12.6) system and the new approach is IMO
+simpler anyway.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/196930
-base-commit: d473597e332a0bf83f826192684dad128ced147f
+ pkgs/tools/security/ghidra/build.nix | 26 +++++++++-----------------
+ 1 file changed, 9 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/tools/security/ghidra/build.nix b/pkgs/tools/security/ghidra/build.nix
+index 3e7197f543d2..23bc1d216f35 100644
+--- a/pkgs/tools/security/ghidra/build.nix
++++ b/pkgs/tools/security/ghidra/build.nix
+@@ -84,7 +84,10 @@ HERE
+ 
+     nativeBuildInputs = [ gradle perl ] ++ lib.optional stdenv.isDarwin xcbuild;
+     buildPhase = ''
+-      export GRADLE_USER_HOME=$(mktemp -d)
++      export HOME="$NIX_BUILD_TOP/home"
++      mkdir -p "$HOME"
++      export JAVA_TOOL_OPTIONS="-Duser.home='$HOME'"
++      export GRADLE_USER_HOME="$HOME/.gradle"
+ 
+       # First, fetch the static dependencies.
+       gradle --no-daemon --info -Dorg.gradle.java.home=${openjdk11} -I gradle/support/fetchDependencies.gradle init
+@@ -116,21 +119,10 @@ in stdenv.mkDerivation rec {
+   patches = [ ./0001-Use-protobuf-gradle-plugin.patch ];
+   postPatch = fixProtoc;
+ 
+-  buildPhase = (lib.optionalString stdenv.isDarwin ''
+-    export HOME=$(mktemp -d)
+-
+-    # construct a dummy /etc/passwd file - something attempts to determine
+-    # the user's "real" home using this
+-    DUMMY_PASSWD=$(realpath ../dummy-passwd)
+-    cat > $DUMMY_PASSWD <<EOF
+-    $(whoami)::$(id -u):$(id -g)::$HOME:$SHELL
+-    EOF
+-
+-    export NIX_REDIRECTS=/etc/passwd=$DUMMY_PASSWD
+-    export DYLD_INSERT_LIBRARIES=${libredirect}/lib/libredirect.dylib
+-  '') + ''
+-
+-    export GRADLE_USER_HOME=$(mktemp -d)
++  buildPhase = ''
++    export HOME="$NIX_BUILD_TOP/home"
++    mkdir -p "$HOME"
++    export JAVA_TOOL_OPTIONS="-Duser.home='$HOME'"
+ 
+     ln -s ${deps}/dependencies dependencies
+ 
+@@ -170,7 +162,7 @@ in stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "A software reverse engineering (SRE) suite of tools developed by NSA's Research Directorate in support of the Cybersecurity mission";
+     homepage = "https://ghidra-sre.org/";
+-    platforms = [ "x86_64-linux" "x86_64-darwin" ];
++    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" ];
+     sourceProvenance = with sourceTypes; [
+       fromSource
+       binaryBytecode  # deps
