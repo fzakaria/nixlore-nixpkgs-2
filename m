@@ -1,26 +1,26 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] woodpecker: 0.15.3 -> 0.15.5
-Date: Thu, 20 Oct 2022 02:42:09 +0000
-Message-ID: <196616.rc1000089816@nixpkgs.nixlore.dev>
-In-Reply-To: <196616.rc998862564@nixpkgs.nixlore.dev>
-References: <196616@nixpkgs.nixlore.dev> <196616.rc998862564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] rustc: don't strip bootstrap on darwin
+Date: Thu, 20 Oct 2022 02:42:47 +0000
+Message-ID: <196815.rc1000090127@nixpkgs.nixlore.dev>
+In-Reply-To: <196815.rc1000064184@nixpkgs.nixlore.dev>
+References: <196815@nixpkgs.nixlore.dev> <196815.rc1000064184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196616#discussion_r1000089816
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196815#discussion_r1000090127
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/continuous-integration/woodpecker/common.nix b/pkgs/development/tools/continuous-integration/woodpecker/common.nix
-> @@ -1,8 +1,8 @@
->  { lib, fetchFromGitHub }:
->  let
-> -  version = "0.15.3";
-> -  srcSha256 = "sha256-HOOH3H2SXLcT2oW/xL80TO+ZSI+Haulnznpb4hlCQow=";
-> -  yarnSha256 = "sha256-x9g0vSoexfknqLejgcNIigmkFnqYsmhcQNTOStcj68o=";
-> +  version = "0.15.5";
-> +  srcSha256 = "sha256-yaA2PKw4xuqd8vGXh/GhcJJHw4mJ1z97tWJTREE14ow=";
-> +  yarnSha256 = "sha256-1jpb4gblmknl81f6iclqg8ba82ca931q38xpm0kzki8y5ayk9n67";
+> diff --git a/pkgs/development/compilers/rust/binary.nix b/pkgs/development/compilers/rust/binary.nix
+> @@ -52,6 +52,12 @@ rec {
+>        # https://github.com/rust-lang/rust/issues/34722#issuecomment-232164943
+>      '';
+>  
+> +    # The strip tool in cctools 973.0.1 and up appears to break rlibs in the
+> +    # binaries. The lib.rmeta object inside the ar archive should contain an
+> +    # .rmeta section, but it is removed. Luckily, this doesn't appear to be an
+> +    # issue for Rust builds produced by Nix.
 
-thanks. I've resolved it.
+For extra posterity, the PR that added the line linked above: 
+- https://github.com/NixOS/nixpkgs/pull/34227
