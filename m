@@ -1,19 +1,17 @@
 From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Proposing another implementation of lisp-modules
-Date: Thu, 20 Oct 2022 16:40:27 +0000
-Message-ID: <155851.c1285854780@nixpkgs.nixlore.dev>
+Date: Thu, 20 Oct 2022 16:43:41 +0000
+Message-ID: <155851.c1285858455@nixpkgs.nixlore.dev>
 In-Reply-To: <155851@nixpkgs.nixlore.dev>
 References: <155851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155851#issuecomment-1285854780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155851#issuecomment-1285858455
 X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> E.g. `cl-async-util` and `cl-async-base`, which are basically local to `cl-async`, are both exposed alongside it. Do you know why this is?
+in particular to work around this problem:
 
-I made systems exist in their own `.asd` file to ensure that there is always a single `<package>.asd` file in the asdf source registry. otherwise it's ambiguous from which one to load <package>.
-
-I think that asdf started warning about this some time ago, which caused a huge drama
+>Let's say a project contains foo.asd and bar.asd. One packages foo as a nix package and places it into the immutable /nix/store. Now loading foo works fine. Later on, one might want to package bar as well. One puts both store paths in the source registry. Now ASDF will, depending on which system appears first in CL_SOURCE_REGISTRY, either try to load foo from {bar}/foo.asd or from {foo}/foo.asd, and, load bar from either {bar}/bar.asd or {foo}/bar.asd. In the {bar} case, foo fails and bar succeeds and In the {foo} case, foo succeeds and bar fails. This is because {foo} only contains the fasls of foo, and vice versa. Now loading triggers a write attempt to /nix/store to compile the missing fasls.
