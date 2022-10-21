@@ -1,41 +1,86 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.prof_spacetime: remove
-Date: Fri, 21 Oct 2022 18:57:28 +0000
-Message-ID: <197097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.prof_spacetime: remove
+Date: Fri, 21 Oct 2022 18:57:29 +0000
+Message-ID: <197097.patch.ca6874105a0e@nixpkgs.nixlore.dev>
+In-Reply-To: <197097@nixpkgs.nixlore.dev>
+References: <197097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197097/commits/ca6874105a0ed60cc2fa4c9a33eab3e93bf7c10e
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-currently does not build, unmaintained upstream, and only useful for ocaml <= 4.11 as spacetime was removed in ocaml 4.12
-
-cc @ulrikstrid @vbgl
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+currently does not build, unmaintained upstream, and only useful for
+ocaml <= 4.11 as spacetime was removed in ocaml 4.12
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197097
-base-commit: 301aada7a64812853f2e2634a530ef5d34505048
+ .../ocaml-modules/prof_spacetime/default.nix  | 45 -------------------
+ pkgs/top-level/ocaml-packages.nix             |  2 -
+ 2 files changed, 47 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/prof_spacetime/default.nix
+
+diff --git a/pkgs/development/ocaml-modules/prof_spacetime/default.nix b/pkgs/development/ocaml-modules/prof_spacetime/default.nix
+deleted file mode 100644
+index 3df59e329aaf..000000000000
+--- a/pkgs/development/ocaml-modules/prof_spacetime/default.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{ buildDunePackage
+-, lib
+-, fetchFromGitHub
+-, ocaml
+-, cmdliner
+-, spacetime_lib
+-, yojson
+-, cohttp
+-, ocaml_lwt
+-, cohttp-lwt-unix
+-, lambda-term
+-, stdlib-shims
+-}:
+-
+-buildDunePackage rec {
+-  pname = "prof_spacetime";
+-  version = "0.3.0";
+-  useDune2 = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "lpw25";
+-    repo = pname;
+-    rev = version;
+-    sha256 = "1s88gf6x5almmyi58zx4q23w89mvahfjwhvyfg29ya5s1pjbc9hi";
+-  };
+-
+-  buildInputs = [
+-    cmdliner
+-    spacetime_lib
+-    yojson
+-    cohttp
+-    ocaml_lwt
+-    cohttp-lwt-unix
+-    lambda-term
+-    stdlib-shims
+-  ];
+-
+-  meta = {
+-    description = "A viewer for OCaml spacetime profiles";
+-    license = lib.licenses.mit;
+-    maintainers = [ lib.maintainers.symphorien ];
+-    broken = true; # 2022-10-20, doesn't work with updated lambda-term
+-    inherit (src.meta) homepage;
+-  };
+-}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index d8250fc8aa80..57de939a5f87 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1326,8 +1326,6 @@ let
+ 
+     process = callPackage ../development/ocaml-modules/process { };
+ 
+-    prof_spacetime = callPackage ../development/ocaml-modules/prof_spacetime { };
+-
+     progress = callPackage ../development/ocaml-modules/progress { };
+ 
+     promise_jsoo = callPackage ../development/ocaml-modules/promise_jsoo { };
