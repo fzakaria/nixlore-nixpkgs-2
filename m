@@ -1,25 +1,24 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bottles: 2022.5.28-trento-3 -> 2022.10.14.1
-Date: Fri, 21 Oct 2022 18:55:24 +0000
-Message-ID: <196817.rc1002097263@nixpkgs.nixlore.dev>
-In-Reply-To: <196817.rc1001940820@nixpkgs.nixlore.dev>
-References: <196817@nixpkgs.nixlore.dev> <196817.rc1001940820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: fix *.desktop files Exec commands
+Date: Fri, 21 Oct 2022 19:01:42 +0000
+Message-ID: <196994.rc1002101852@nixpkgs.nixlore.dev>
+In-Reply-To: <196994.patch.10a81d17628b@nixpkgs.nixlore.dev>
+References: <196994@nixpkgs.nixlore.dev> <196994.patch.10a81d17628b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196817#discussion_r1002097263
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196994#discussion_r1002101852
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -27163,9 +27163,7 @@ with pkgs;
+> diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+> @@ -364,6 +364,11 @@ in
+>      ln -s $out/bin/soffice $out/bin/libreoffice
+>      ln -s $out/lib/libreoffice/share/xdg $out/share/applications
 >  
->    bonzomatic = callPackage ../applications/editors/bonzomatic { };
->  
-> -  bottles = callPackage ../applications/misc/bottles {
-> -    wine = wineWowPackages.minimal;
+> +    for f in $out/share/applications/*.desktop; do
+> +      substituteInPlace "$f" \
+> +        --replace "Exec=libreoffice${major}.${minor}"    "Exec=$out/bin/soffice"
 
-I don't really get the point of being able to do that, because the point of Bottles is to use the Wine versions downloaded from the app, not the system one.
-If someone wanted to use system Wine, it works with a Wine installed via `environment.systemPackages`.
-And if someone _really_ needs to use a specific version of system Wine just for Bottles (which, I repeat, is probably downloadable from Bottles itself), they could still do `(bottles.overrideAttrs (oldAttrs: rec {propagatedBuildInputs = oldAttrs.propagatedBuildInputs ++ [ myWine ];}))`.
+absolute paths in Exec= are problematic, see https://github.com/NixOS/nixpkgs/pull/68035
