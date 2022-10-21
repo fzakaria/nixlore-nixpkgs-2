@@ -1,15 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cffi: patch closures to work on M1 machines
-Date: Fri, 21 Oct 2022 13:13:36 +0000
-Message-ID: <187636.r1150936396@nixpkgs.nixlore.dev>
-In-Reply-To: <187636@nixpkgs.nixlore.dev>
-References: <187636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: create missing static gzip and brotli files
+Date: Fri, 21 Oct 2022 16:31:39 +0000
+Message-ID: <187936.c1287190229@nixpkgs.nixlore.dev>
+In-Reply-To: <187936@nixpkgs.nixlore.dev>
+References: <187936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187636#pullrequestreview-1150936396
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187936#issuecomment-1287190229
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried building this on x86_64-darwin and both Python 2.7 and 3.10 cffi tests failed with one error. Maybe a rebase can help since it's been a while? Though currently a Rustc fix is going through staging-next, so until that's in staging I think we'd need to wait.
+Small update and rebased PR.
