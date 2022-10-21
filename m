@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] onlyoffice-documentserver: 7.2.0 -> 7.2.1
-Date: Fri, 21 Oct 2022 23:44:45 +0000
-Message-ID: <197138.patch.fa7d5ddf9279@nixpkgs.nixlore.dev>
-In-Reply-To: <197138@nixpkgs.nixlore.dev>
-References: <197138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mesa: 22.2.1 -> 22.2.2
+Date: Fri, 21 Oct 2022 23:48:48 +0000
+Message-ID: <197092.c1287540393@nixpkgs.nixlore.dev>
+In-Reply-To: <197092@nixpkgs.nixlore.dev>
+References: <197092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197138/commits/fa7d5ddf9279f549ef2afd6035be4276133e2942
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197092#issuecomment-1287540393
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/onlyoffice-documentserver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/onlyoffice-documentserver/default.nix b/pkgs/servers/onlyoffice-documentserver/default.nix
-index 8584a924f188..9955de2f8ae3 100644
---- a/pkgs/servers/onlyoffice-documentserver/default.nix
-+++ b/pkgs/servers/onlyoffice-documentserver/default.nix
-@@ -15,11 +15,11 @@ let
-   # var/www/onlyoffice/documentserver/server/DocService/docservice
-   onlyoffice-documentserver = stdenv.mkDerivation rec {
-     pname = "onlyoffice-documentserver";
--    version = "7.2.0";
-+    version = "7.2.1";
- 
-     src = fetchurl {
-       url = "https://github.com/ONLYOFFICE/DocumentServer/releases/download/v${lib.concatStringsSep "." (lib.take 3 (lib.splitVersion version))}/onlyoffice-documentserver_amd64.deb";
--      sha256 = "sha256-BaKLOOZUrTzmBlXqo6wWRAoxrTIjUqhTzgFPNVpbueM=";
-+      sha256 = "sha256-V9s7UVz2BcuEObcsT6X2FulBlkz1BX2JM/bs/7vyZvI=";
-     };
- 
-     preferLocalBuild = true;
+I've removed the lint commit, the inconsistencies may hurt my reading, but I'm totally not the right person to judge what style is better.
