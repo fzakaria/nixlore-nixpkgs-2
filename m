@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-tools: add patch to fix build against 6.0 kernel headers
-Date: Fri, 21 Oct 2022 06:31:29 +0000
-Message-ID: <196146.c1286518716@nixpkgs.nixlore.dev>
-In-Reply-To: <196146@nixpkgs.nixlore.dev>
-References: <196146@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocaml-ng.ocamlPackages=5F5=5F0.ocaml:_init_at_5?= =?utf-8?q?.0.0-=CE=B21?=
+Date: Fri, 21 Oct 2022 07:10:29 +0000
+Message-ID: <196150.c1286551399@nixpkgs.nixlore.dev>
+In-Reply-To: <196150@nixpkgs.nixlore.dev>
+References: <196150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196146#issuecomment-1286518716
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196150#issuecomment-1286551399
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream merged a similar patch in the meantime: https://github.com/nmeum/android-tools/pull/85
-
-They're exactly the same, except they have additional diffs in `usb_close()` and `register_device()`.  I'd expect their patch is more correct, but I haven't _really_ reviewed either.
+I’ve tried to address the build failure with clang.
