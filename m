@@ -1,43 +1,28 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "cathaysia" <cathaysia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: eog: add libjxl for jpegxl support
-Date: Fri, 21 Oct 2022 01:52:56 +0000
-Message-ID: <197005@nixpkgs.nixlore.dev>
+Subject: qtcreator is too old
+Date: Fri, 21 Oct 2022 01:54:29 +0000
+Message-ID: <197006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197005
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197006
+X-GitHub-Login: cathaysia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Image Viewer (previously eye of gnome) can't display jpeg xl images. According to [this bug report](https://gitlab.gnome.org/GNOME/eog/-/issues/167), all it would take for it to show images is to install libjxl, but on nixOS this isn't enough.
+###### Project name
+`nix search` name:
+qtcreator
+current version: 5.0.3
+desired version: 8.0.1
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Open a jpegxl image with eog
-2. It says that it's an unrecognized format
-3. ...
+###### Notify maintainers
 
-### Expected behavior
-Being able to see jpegxl images
+maintainers: @akaWolf 
 
-### Notify maintainers
-@jtojnar 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+###### Note for maintainers
 
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.0.2-zen1, NixOS, 22.11 (Raccoon), 22.11pre418157.104e8082de1`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(root): `"nixos"`
- - channels(m911t): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
+qtcreator 8.0.1 needs qt6, but it add many features, included ui promote. So I think maybe it should be update?
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/197005
+GitHub: https://github.com/NixOS/nixpkgs/issues/197006
