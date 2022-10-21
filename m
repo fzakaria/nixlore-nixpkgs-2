@@ -1,15 +1,28 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] odo: update meta data
-Date: Fri, 21 Oct 2022 13:56:43 +0000
-Message-ID: <197066.merged.1666360603@nixpkgs.nixlore.dev>
-In-Reply-To: <197066@nixpkgs.nixlore.dev>
-References: <197066@nixpkgs.nixlore.dev>
+Subject: python3Packages.cupy is broken
+Date: Fri, 21 Oct 2022 14:05:57 +0000
+Message-ID: <197073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197066
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197073
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2615fa1055a8462db5c5be0b2ef5fd77b42aad10.
+### Describe the bug
+
+From what I could tell this was only mentioned in some comment of a closed PR.
+
+This is blocking me from wrapping up a flake for Invoke AI (a Stable Diffusion webui).
+
+Any help/advice would be appreciated.
+
+This was described on Discourse by @aidalgol : https://discourse.nixos.org/t/undefined-symbol-in-pyx-based-package/22025
+
+```
+cupy_backends/cuda/libs/cutensor.cpp:5717:17: error: ‘CUTENSOR_VERSION’ was not declared in this scope; did you mean ‘CUTENSOR_OP_SIN’?
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/197073
