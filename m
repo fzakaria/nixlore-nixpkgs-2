@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eva: 0.3.0 -> 0.3.0-2, add figsoda as a maintainer
-Date: Fri, 21 Oct 2022 13:11:46 +0000
-Message-ID: <197003.c1286943517@nixpkgs.nixlore.dev>
-In-Reply-To: <197003@nixpkgs.nixlore.dev>
-References: <197003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/httpd: Make option adminAddr optional
+Date: Fri, 21 Oct 2022 13:12:25 +0000
+Message-ID: <196597.merged.1666357945@nixpkgs.nixlore.dev>
+In-Reply-To: <196597@nixpkgs.nixlore.dev>
+References: <196597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197003#issuecomment-1286943517
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196597
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Calling that `0.3.0 -> 0.3.0` is really confusing. If you apply these kinds of changes, please actually describe what you do in your commit message.
+Merged into master as c54a28030f9f0268c7575d1f6a6daa44da75ef34.
