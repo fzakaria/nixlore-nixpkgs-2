@@ -1,17 +1,22 @@
-From: "Aehmlo" <Aehmlo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deldir: specify iconv library for darwin.
-Date: Fri, 21 Oct 2022 14:21:46 +0000
-Message-ID: <196979.c1287036559@nixpkgs.nixlore.dev>
-In-Reply-To: <196979@nixpkgs.nixlore.dev>
-References: <196979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncdu: fix cpu impurity
+Date: Fri, 21 Oct 2022 14:22:02 +0000
+Message-ID: <197046.rc1001850153@nixpkgs.nixlore.dev>
+In-Reply-To: <197046.patch.6674d1f42002@nixpkgs.nixlore.dev>
+References: <197046@nixpkgs.nixlore.dev> <197046.patch.6674d1f42002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196979#issuecomment-1287036559
-X-GitHub-Login: Aehmlo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197046#discussion_r1001850153
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does look like this fixes `deldir`. There's another iconv-related issue that arises when trying to install `interp` (the package I'm really after), but `nix-shell -E 'with import ./default.nix {}; runCommand "dummy" { buildInputs = [ rPackages.deldir ]; } ""'` works without issue for me on aarch64-darwin.
+> diff --git a/pkgs/tools/misc/ncdu/default.nix b/pkgs/tools/misc/ncdu/default.nix
+> @@ -19,6 +19,8 @@ stdenv.mkDerivation rec {
+>  
+>    PREFIX = placeholder "out";
+>  
+> +  ZIG_FLAGS = "-Drelease-safe -Dcpu=baseline"; # see https://github.com/NixOS/nixpkgs/issues/169461
 
-Update: the new build failure seems to be with `interp` itself, and adding `interp = lib.optionals stdenv.isDarwin [ pkgs.libiconv ];` to `packagesWithBuildInputs` on top of this patch makes the whole thing work for me on aarch64-darwin.
+Please also add a short comment why we do this in addition to the link.
