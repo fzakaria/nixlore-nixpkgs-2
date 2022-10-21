@@ -1,39 +1,84 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Candy Cloud" <candyc1oud@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minivmac: init at 36.04
-Date: Fri, 21 Oct 2022 12:10:15 +0000
-Message-ID: <197064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minivmac: init at 36.04
+Date: Fri, 21 Oct 2022 12:10:16 +0000
+Message-ID: <197064.patch.f22af4f3bd60@nixpkgs.nixlore.dev>
+In-Reply-To: <197064@nixpkgs.nixlore.dev>
+References: <197064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197064/commits/f22af4f3bd605be21f07e42cf90498b58159e42b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197064
-base-commit: 05bfaaa416fa7afc42f317fd5ced929b282842ef
+ .../emulators/minivmac/default.nix            | 45 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/applications/emulators/minivmac/default.nix
+
+diff --git a/pkgs/applications/emulators/minivmac/default.nix b/pkgs/applications/emulators/minivmac/default.nix
+new file mode 100644
+index 000000000000..8d190d55aee0
+--- /dev/null
++++ b/pkgs/applications/emulators/minivmac/default.nix
+@@ -0,0 +1,45 @@
++{ lib, stdenv, fetchurl, libX11 }:
++
++let
++  inherit (stdenv.hostPlatform) system;
++
++  throwSystem = throw "Unsupported system: ${stdenv.hostPlatform.system}";
++
++  arch = {
++    "x86_64-linux" = "lx64";
++    "i686-linux" = "lx86";
++  }."${system}" or throwSystem;
++
++in
++stdenv.mkDerivation rec {
++  pname = "minivmac";
++  version = "36.04";
++
++  src = fetchurl {
++    url = "https://www.gryphel.com/d/minivmac/minivmac-36.04/minivmac-${version}.src.tgz";
++    sha256 = "sha256-m3NDzsh3Ixd6ID5prTuvIPSbTo8DYZ42bEvycFFn36Q=";
++  };
++
++  buildInputs = [ libX11 ];
++
++  buildPhase = ''
++    $CC setup/tool.c -o setup_t
++    ./setup_t -t ${arch} > setup.sh
++    . setup.sh
++    make
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 minivmac $out/bin/minivmac
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "A miniature early Macintosh emulator";
++    homepage = "https://www.gryphel.com/c/minivmac/";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ candyc1oud ];
++    platforms = [ "i686-linux" "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7ebca4b24c28..53a823238c9f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8582,6 +8582,8 @@ with pkgs;
+ 
+   ministat = callPackage ../tools/misc/ministat { };
+ 
++  minivmac = callPackage ../applications/emulators/minivmac { };
++
+   mjolnir = callPackage ../servers/mjolnir { };
+ 
+   mmutils = callPackage ../tools/X11/mmutils { };
