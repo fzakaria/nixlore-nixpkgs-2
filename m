@@ -1,99 +1,96 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python310Packages.daphne: 3.0.2 -> 4.0.0
-Date: Fri, 21 Oct 2022 08:58:54 +0000
-Message-ID: <197042.patch.5804c8cde298@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python310Packages.channels-redis: 3.4.1 -> 4.0.0
+Date: Fri, 21 Oct 2022 08:58:55 +0000
+Message-ID: <197042.patch.a169e6f7b268@nixpkgs.nixlore.dev>
 In-Reply-To: <197042@nixpkgs.nixlore.dev>
 References: <197042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197042/commits/5804c8cde29861afe79a4668d7252877549ebab5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197042/commits/a169e6f7b268e87d817400f7cf52243e525a5b47
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/daphne/default.nix         | 57 +++++++++++++------
- 1 file changed, 41 insertions(+), 16 deletions(-)
+ .../python-modules/channels-redis/default.nix | 48 ++++++++++++-------
+ 1 file changed, 31 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/daphne/default.nix b/pkgs/development/python-modules/daphne/default.nix
-index 90b108e3bc74..e4bbb16abbe9 100644
---- a/pkgs/development/python-modules/daphne/default.nix
-+++ b/pkgs/development/python-modules/daphne/default.nix
-@@ -1,35 +1,60 @@
--{ lib, stdenv, buildPythonPackage, isPy3k, fetchFromGitHub
--, asgiref, autobahn, twisted, pytest-runner
--, hypothesis, pytest, pytest-asyncio, service-identity, pyopenssl
-+{ lib
-+, stdenv
-+, asgiref
-+, autobahn
-+, buildPythonPackage
-+, django
+diff --git a/pkgs/development/python-modules/channels-redis/default.nix b/pkgs/development/python-modules/channels-redis/default.nix
+index 6ee3dc340c63..9d24655c36f4 100644
+--- a/pkgs/development/python-modules/channels-redis/default.nix
++++ b/pkgs/development/python-modules/channels-redis/default.nix
+@@ -3,7 +3,8 @@
+ , asgiref
+ , buildPythonPackage
+ , channels
+-, fetchPypi
++, cryptography
 +, fetchFromGitHub
-+, hypothesis
-+, pytest-asyncio
-+, pytestCheckHook
-+, pythonOlder
-+, twisted
- }:
-+
+ , hiredis
+ , msgpack
+ , pythonOlder
+@@ -12,34 +13,47 @@
+ 
  buildPythonPackage rec {
-   pname = "daphne";
--  version = "3.0.2";
+   pname = "channels-redis";
+-  version = "3.4.1";
 +  version = "4.0.0";
 +  format = "setuptools";
  
--  disabled = !isPy3k;
+-  disabled = pythonOlder "3.6";
 +  disabled = pythonOlder "3.7";
  
-   src = fetchFromGitHub {
-     owner = "django";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-KWkMV4L7bA2Eo/u4GGif6lmDNrZAzvYyDiyzyWt9LeI=";
-+    hash = "sha256-vPMrmC2B0Pcvk8Y1FsJ4PXnzIMtPod7lL2u0IYNVUxc=";
+-  src = fetchPypi {
+-    inherit version;
+-    pname = "channels_redis";
+-    sha256 = "sha256-eOSi8rKnRP5ah4SOw2te5J9SLGgIzv5sWDZj0NUx+qg=";
++  src = fetchFromGitHub {
++    owner = "django";
++    repo = "channels_redis";
++    rev = version;
++    hash = "sha256-YiLNrMRroa8T4uPNwa5ussFoFYjyg31waGpBGhAETmY=";
    };
  
--  nativeBuildInputs = [ pytest-runner ];
+-  buildInputs = [ redis hiredis ];
 -
--  propagatedBuildInputs = [ asgiref autobahn twisted service-identity pyopenssl ];
-+  propagatedBuildInputs = [
-+    asgiref
-+    autobahn
-+    twisted
-+  ] ++ twisted.optional-dependencies.tls;
-+
-+  checkInputs = [
-+    django
-+    hypothesis
-+    pytest-asyncio
-+    pytestCheckHook
+-  propagatedBuildInputs = [ channels msgpack aioredis asgiref ];
++  buildInputs = [
++    hiredis
++    redis
 +  ];
 +
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "pytest-runner" ""
-+  '';
++  propagatedBuildInputs = [
++    aioredis
++    asgiref
++    channels
++    msgpack
++  ];
++
++  passthru.optional-dependencies = {
++    cryptography = [
++      cryptography
++    ];
++  };
  
--  checkInputs = [ hypothesis pytest pytest-asyncio ];
-+  # Most tests fail on darwin
-+  doCheck = !stdenv.isDarwin;
+   # Fails with : ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 6379)
+   # (even with a local Redis instance running)
+   doCheck = false;
  
--  doCheck = !stdenv.isDarwin; # most tests fail on darwin
--
--  checkPhase = ''
--    py.test
+-  postPatch = ''
+-    sed -i "s/msgpack~=0.6.0/msgpack/" setup.py
+-    sed -i "s/aioredis~=1.0/aioredis/" setup.py
 -  '';
+-
+-  pythonImportsCheck = [ "channels_redis" ];
 +  pythonImportsCheck = [
-+    "daphne"
++    "channels_redis"
 +  ];
  
    meta = with lib; {
-     description = "Django ASGI (HTTP/WebSocket) server";
--    license = licenses.bsd3;
-     homepage = "https://github.com/django/daphne";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ ];
+-    homepage = "https://github.com/django/channels_redis/";
+     description = "Redis-backed ASGI channel layer implementation";
++    homepage = "https://github.com/django/channels_redis/";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ mmai ];
    };
- }
