@@ -1,43 +1,83 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] xdg-utils,nixos/xdg/portal: implement workaround for opening programs from FHS envs or wrappers reliably
-Date: Fri, 21 Oct 2022 21:04:29 +0000
-Message-ID: <197118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] xdg-utils: add patch which adds NIXOS_XDG_OPEN_USE_PORTAL env var
+Date: Fri, 21 Oct 2022 21:04:30 +0000
+Message-ID: <197118.patch.b2fd1de106c1@nixpkgs.nixlore.dev>
+In-Reply-To: <197118@nixpkgs.nixlore.dev>
+References: <197118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197118/commits/b2fd1de106c1348802fd9eeecfdd0731663704fd
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Works around #160923, does not enable the fix by default. Requires `xdg.portal = { enable = true; xdgOpenUsePortal = true; }` to activate it, which depends on a running portal.
-
-Alternative approach to #187293
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+from https://github.com/freedesktop/xdg-utils/pull/12
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197118
-base-commit: dd86663a262ab8150c1b7c6e5cf2a573cd35a9f8
+ .../xdg-utils/allow-forcing-portal-use.patch  | 29 +++++++++++++++++++
+ pkgs/tools/X11/xdg-utils/default.nix          |  9 +++++-
+ 2 files changed, 37 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/tools/X11/xdg-utils/allow-forcing-portal-use.patch
+
+diff --git a/pkgs/tools/X11/xdg-utils/allow-forcing-portal-use.patch b/pkgs/tools/X11/xdg-utils/allow-forcing-portal-use.patch
+new file mode 100644
+index 000000000000..0a011c05dee9
+--- /dev/null
++++ b/pkgs/tools/X11/xdg-utils/allow-forcing-portal-use.patch
+@@ -0,0 +1,29 @@
++From 835eed6a2b975fba40c3ac18b4cf5429ba9d2836 Mon Sep 17 00:00:00 2001
++From: Luna Nova <git@lunnova.dev>
++Date: Wed, 7 Sep 2022 08:45:56 -0700
++Subject: [PATCH] xdg-open: add $XDG_OPEN_USE_PORTAL env var
++
++When set, the same mechanism that is used in a flatpak is used,
++a dbus call to the portal. This is useful for distros with non-flatpak
++wrapper or sandboxing features which require the same treatment, eg NixOS.
++
++See https://github.com/NixOS/nixpkgs/issues/160923
++---
++ scripts/xdg-open.in | 4 ++++
++ 1 file changed, 4 insertions(+)
++
++diff --git a/scripts/xdg-open.in b/scripts/xdg-open.in
++index 8de839a..80d8fb3 100644
++--- a/scripts/xdg-open.in
+++++ b/scripts/xdg-open.in
++@@ -508,6 +508,10 @@ if [ x"$DE" = x"" ]; then
++     DE=generic
++ fi
++ 
+++if [ -n "$NIXOS_XDG_OPEN_USE_PORTAL"  ]; then
+++    DE=flatpak
+++fi
+++
++ DEBUG 2 "Selected DE $DE"
++ 
++ # sanitize BROWSER (avoid calling ourselves in particular)
+diff --git a/pkgs/tools/X11/xdg-utils/default.nix b/pkgs/tools/X11/xdg-utils/default.nix
+index 6be7e940c1f2..f54ef825fa0f 100644
+--- a/pkgs/tools/X11/xdg-utils/default.nix
++++ b/pkgs/tools/X11/xdg-utils/default.nix
+@@ -1,7 +1,8 @@
+ { lib, stdenv, fetchFromGitLab, fetchFromGitHub
+ , file, libxslt, docbook_xml_dtd_412, docbook_xsl, xmlto
+ , w3m, gnugrep, gnused, coreutils, xset, perlPackages
+-, mimiSupport ? false, gawk }:
++, mimiSupport ? false, gawk
++, withXdgOpenUsePortalPatch ? true }:
+ 
+ let
+   # A much better xdg-open
+@@ -30,6 +31,12 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-8PtXfI8hRneEpnUvIV3M+6ACjlkx0w/NEiJFdGbbHnQ=";
+   };
+ 
++  patches = lib.optionals withXdgOpenUsePortalPatch [
++    # Allow forcing the use of XDG portals using NIXOS_XDG_OPEN_USE_PORTAL environment variable.
++    # Upstream PR: https://github.com/freedesktop/xdg-utils/pull/12
++    ./allow-forcing-portal-use.patch
++  ];
++
+   # just needed when built from git
+   nativeBuildInputs = [ libxslt docbook_xml_dtd_412 docbook_xsl xmlto w3m ];
+ 
