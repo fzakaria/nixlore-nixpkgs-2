@@ -1,35 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyway: 9.4.0 -> 9.5.1
-Date: Fri, 21 Oct 2022 09:57:21 +0000
-Message-ID: <197053.patch.46e0f0d649cd@nixpkgs.nixlore.dev>
-In-Reply-To: <197053@nixpkgs.nixlore.dev>
-References: <197053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: fix *.desktop files Exec commands
+Date: Fri, 21 Oct 2022 09:59:04 +0000
+Message-ID: <196994.c1286733223@nixpkgs.nixlore.dev>
+In-Reply-To: <196994@nixpkgs.nixlore.dev>
+References: <196994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197053/commits/46e0f0d649cdee318668175bbbca479b6d036767
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196994#issuecomment-1286733223
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/flyway/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> >I would suggest leaving it `default.nix` as it belongs to the package itself (and not necessarily the wrapper)
+> 
+> It's about superficial additions just to launch the code in various environments, and seems prone to future breakage if the naming scheme drifts, that would be nice to fix without rebuilds for testing…
+> 
 
-diff --git a/pkgs/development/tools/flyway/default.nix b/pkgs/development/tools/flyway/default.nix
-index f0ab9d147a46..89f178e4bb91 100644
---- a/pkgs/development/tools/flyway/default.nix
-+++ b/pkgs/development/tools/flyway/default.nix
-@@ -1,10 +1,10 @@
- { lib, stdenv, fetchurl, jre_headless, makeWrapper }:
- stdenv.mkDerivation rec{
-   pname = "flyway";
--  version = "9.4.0";
-+  version = "9.5.1";
-   src = fetchurl {
-     url = "mirror://maven/org/flywaydb/flyway-commandline/${version}/flyway-commandline-${version}.tar.gz";
--    sha256 = "sha256-hly2yjewKYx11kVfv1DX7Bfi5wFnmegP4rVKtEbkxYQ=";
-+    sha256 = "sha256-ieGRP9SGI8w42f3BNcO5mv/DB3E4Hzxe0q1P5EaBxK8=";
-   };
-   nativeBuildInputs = [ makeWrapper ];
-   dontBuild = true;
+That's a good point. I haven't thought of that. Changes in `.desktop` file have been rare upstream so I wouldn't expect a name drift soon. 
+Maybe we should keep that idea for another PR and first merge this one to fix the existing issue of the desktop files not working?
