@@ -1,40 +1,71 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "Henner Zeller" <h.zeller@acm.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] verible: 0.0-2172-g238b6df60 -> 0.0-2472-ga80124e1
-Date: Fri, 21 Oct 2022 10:38:52 +0000
-Message-ID: <197054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] verible: 0.0-2172-g238b6df60 -> 0.0-2472-ga80124e1
+Date: Fri, 21 Oct 2022 10:38:53 +0000
+Message-ID: <197054.patch.c4c025e250a9@nixpkgs.nixlore.dev>
+In-Reply-To: <197054@nixpkgs.nixlore.dev>
+References: <197054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197054/commits/c4c025e250a966a976d6d262b13e0f71fd5d3ff3
 X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uses bazel_4 now; works well with the recently added testing capability in buildBazelPackage (#192639)
-
-###### Description of changes
-
-Bug fixes, improved performance. Better working preprocessor. Removed compile warnings by updating underlying libraries.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable
-  - checkPhase: all 563 unit tests all ran successfully
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Uses bazel_4 now; works well with the recently added testing
+capability in buildBazelPackage (#192639)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197054
-base-commit: 295778ad21806918c16176164497f2793e2133f4
+ pkgs/development/tools/verible/default.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/verible/default.nix b/pkgs/development/tools/verible/default.nix
+index 684e2e009ac1..3f82fcce15cb 100644
+--- a/pkgs/development/tools/verible/default.nix
++++ b/pkgs/development/tools/verible/default.nix
+@@ -13,18 +13,18 @@ let
+ in
+ buildBazelPackage rec {
+   pname = "verible";
+-  version = "0.0-2172-g238b6df6";
++  version = "0.0-2472-ga80124e1";
+ 
+   # These environment variables are read in bazel/build-version.py to create
+   # a build string. Otherwise it would attempt to extract it from .git/.
+-  GIT_DATE = "2022-08-08";
++  GIT_DATE = "2022-10-21";
+   GIT_VERSION = version;
+ 
+   src = fetchFromGitHub {
+     owner = "chipsalliance";
+     repo = "verible";
+     rev = "v${version}";
+-    sha256 = "sha256-iOJhdbipuqqBiYGgk95d1c8bEK6Z16l16GuzYCQRc2g=";
++    sha256 = "sha256:0jpdxqhnawrl80pbc8544pyggdp5s3cbc7byc423d5v0sri2f96v";
+   };
+ 
+   patches = [
+@@ -41,10 +41,13 @@ buildBazelPackage rec {
+   ];
+ 
+   fetchAttrs = {
+-    # Fixed output derivation hash after bazel fetch
++    # Fixed output derivation hash after bazel fetch.
++    # This varies per platform, probably from the JDK pulled in being part
++    # of the output derivation ? Is there a more robust way to do this ?
++    # (Hashes extracted from the ofborg build logs)
+     sha256 = {
+-      aarch64-linux = "sha256-BnZ/jZ+KF/sNrVSYu1UGxyBe66fWVaIrwiqRQuYGVrY=";
+-      x86_64-linux = "sha256-45PINJ7VtL5Jl/nAQNkiSCt8wUwtytNfgeNMZaz3Y9U=";
++      aarch64-linux = "sha256-6Udp7sZKGU8gcy6+5WPhkSWunf1sVkha8l5S1UQsC04=";
++      x86_64-linux = "sha256-WfhgbJFaM/ipdd1dRjPeVZ1mK2hotb0wLmKjO7e+BO4=";
+     }.${system} or (throw "No hash for system: ${system}");
+   };
+ 
+@@ -69,6 +72,7 @@ buildBazelPackage rec {
+       verilog/tools
+   '';
+ 
++  bazel = bazel_4;
+   removeRulesCC = false;
+   bazelTarget = ":install-binaries";
+   bazelTestTargets = [ "//..." ];
