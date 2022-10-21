@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkSSLCert: 2.53.0 -> 2.54.0
-Date: Fri, 21 Oct 2022 07:35:33 +0000
-Message-ID: <197014.merged.1666337733@nixpkgs.nixlore.dev>
-In-Reply-To: <197014@nixpkgs.nixlore.dev>
-References: <197014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/nscd: add option to use nsncd, init nsncd
+Date: Fri, 21 Oct 2022 07:38:09 +0000
+Message-ID: <196917.rc1001467263@nixpkgs.nixlore.dev>
+In-Reply-To: <196917.rc1001455945@nixpkgs.nixlore.dev>
+References: <196917@nixpkgs.nixlore.dev> <196917.rc1001455945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197014
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196917#discussion_r1001467263
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 667e1161878c5b3d600d13ef213bd40e34e36b14.
+> diff --git a/nixos/modules/services/system/nscd.nix b/nixos/modules/services/system/nscd.nix
+> @@ -89,14 +104,14 @@ in
+>  
+>          environment = { LD_LIBRARY_PATH = nssModulesPath; };
+>  
+> -        restartTriggers = [
+> +        restartTriggers = lib.optionals cfg.enableNsncd ([
+
+Yes, you're right. Updated, thanks!
