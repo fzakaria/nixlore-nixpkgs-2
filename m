@@ -1,27 +1,19 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sorted-grep: init at 1.0
-Date: Fri, 21 Oct 2022 01:33:07 +0000
-Message-ID: <196866.rc1001269824@nixpkgs.nixlore.dev>
-In-Reply-To: <196866.rc1001262540@nixpkgs.nixlore.dev>
-References: <196866@nixpkgs.nixlore.dev> <196866.rc1001262540@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.faraday:_0.8.1_=E2=86=92_0.8.2?=
+Date: Fri, 21 Oct 2022 01:36:32 +0000
+Message-ID: <196958.r1150201632@nixpkgs.nixlore.dev>
+In-Reply-To: <196958@nixpkgs.nixlore.dev>
+References: <196958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196866#discussion_r1001269824
-X-GitHub-Login: ivan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196958#pullrequestreview-1150201632
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/sorted-grep/default.nix b/pkgs/tools/text/sorted-grep/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    rm -f Makefile
-> +  '';
-> +
-> +  buildPhase = ''
-> +    $CC -Wall -O2 -o sgrep sgrep.c
-> +  '';
-> +
-> +  installPhase = ''
+Approved.
 
-Thanks, added
+` nix build github:vbgl/nixpkgs/ocaml-faraday-0.8.2#ocaml-ng.ocamlPackages_4_08.faraday` and ` nix build github:vbgl/nixpkgs/ocaml-faraday-0.8.2#ocaml-ng.ocamlPackages_4_08.faraday` compile fine on x86_64-darwin. However I can't post result of Nixpkgs-reviews it seem to be unrelated breakage
+
+Reviewed-by: Et7f3 <Et7f3@users.noreply.github.com>
