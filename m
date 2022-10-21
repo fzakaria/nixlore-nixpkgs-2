@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/58] Merge pull request #195848 from helsinki-systems/upd/tzdata2205
-Date: Fri, 21 Oct 2022 10:47:27 +0000
-Message-ID: <197057.patch.a23076f9232e@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/58] Merge release-22.05 into staging-next-22.05
+Date: Fri, 21 Oct 2022 10:47:28 +0000
+Message-ID: <197057.patch.54b7615b6a25@nixpkgs.nixlore.dev>
 In-Reply-To: <197057@nixpkgs.nixlore.dev>
 References: <197057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197057/commits/a23076f9232e7cb0e5f78a7bc9dcd62ccb9869ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197057/commits/54b7615b6a25ec757b97b646380bb1f6173eeaf8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a23076f9232e7cb0e5f78a7bc9dcd62ccb9869ac is a merge and has no patch of its own.]
+[nixlore: commit 54b7615b6a25ec757b97b646380bb1f6173eeaf8 is a merge and has no patch of its own.]
