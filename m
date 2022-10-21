@@ -1,17 +1,19 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "swflint" <swflint@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-packages: cleanup using `statix` and `deadnix`
-Date: Fri, 21 Oct 2022 19:43:17 +0000
-Message-ID: <197108.c1287368480@nixpkgs.nixlore.dev>
-In-Reply-To: <197108@nixpkgs.nixlore.dev>
-References: <197108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openai: 0.23.1 -> 0.24.0
+Date: Fri, 21 Oct 2022 19:44:54 +0000
+Message-ID: <197103.r1151473268@nixpkgs.nixlore.dev>
+In-Reply-To: <197103@nixpkgs.nixlore.dev>
+References: <197103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197108#issuecomment-1287368480
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197103#pullrequestreview-1151473268
+X-GitHub-Login: swflint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 197108` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-(Confirms changes did not effect any packages.)
+Thanks for the fixes for pyreadstat/readstat!  Given that it appears they build on the relevant OS/architecture combinations, I'm good with them!
+
+Reviewed-by: swflint <swflint@users.noreply.github.com>
