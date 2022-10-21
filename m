@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.casbin: 1.17.1 -> 1.17.2
-Date: Fri, 21 Oct 2022 05:58:56 +0000
-Message-ID: <197023.patch.585392ee2aa5@nixpkgs.nixlore.dev>
-In-Reply-To: <197023@nixpkgs.nixlore.dev>
-References: <197023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] calibre-web: don't use the flask_login alias
+Date: Fri, 21 Oct 2022 06:01:07 +0000
+Message-ID: <197024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197023/commits/585392ee2aa5c79ebfb323d470f17537962d7432
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197024
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/casbin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This was somehow forgotten in a11a2a6d18 (PR #196488).
 
-diff --git a/pkgs/development/python-modules/casbin/default.nix b/pkgs/development/python-modules/casbin/default.nix
-index 2d1e8ec09663..3072917f2ff1 100644
---- a/pkgs/development/python-modules/casbin/default.nix
-+++ b/pkgs/development/python-modules/casbin/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "casbin";
--  version = "1.17.1";
-+  version = "1.17.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = "pycasbin";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-uh5XPhLoCnJtVnEDG+/oQvneEL1KLMWfAx+RXH/GCyE=";
-+    hash = "sha256-wJYGo87K9Ae2HoN/ZR3S0EiX2v68vs+Vb75nA+Csass=";
-   };
- 
-   propagatedBuildInputs = [
+https://hydra.nixos.org/build/195985112
+- - -
+The usual checklist doesn't apply here.  I checked:
+- [x] `git grep flask_login`
+- [x] `nix build -f pkgs/top-level/release.nix tarball`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/197024
+base-commit: 0b8181e2640ddb98ac1c4e76cd5e8e68dde4dd79
