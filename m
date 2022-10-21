@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libreoffice-still: 7.2.6.2 -> 7.3.5.2, libreoffice-fresh: 7.3.3.2 -> 7.4.0.3
-Date: Thu, 20 Oct 2022 11:23:20 +0000
-Message-ID: <187468.closed.1666265000@nixpkgs.nixlore.dev>
-In-Reply-To: <187468@nixpkgs.nixlore.dev>
-References: <187468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/xdg/xdg-open: init
+Date: Fri, 21 Oct 2022 16:46:57 +0000
+Message-ID: <187293.c1287208306@nixpkgs.nixlore.dev>
+In-Reply-To: <187293@nixpkgs.nixlore.dev>
+References: <187293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187468
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187293#issuecomment-1287208306
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@Atemu how do you feel about including https://github.com/freedesktop/xdg-utils/pull/12 in nixpkgs in a separate PR before it gets merged?
+
+xdg-utils seem very slow to respond to PRs.
