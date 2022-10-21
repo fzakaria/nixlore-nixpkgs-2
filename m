@@ -1,30 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wayqt, qtgreet: init
-Date: Fri, 21 Oct 2022 21:56:16 +0000
-Message-ID: <195371.rc1002210753@nixpkgs.nixlore.dev>
-In-Reply-To: <195371.patch.d278b7be6185@nixpkgs.nixlore.dev>
-References: <195371@nixpkgs.nixlore.dev> <195371.patch.d278b7be6185@nixpkgs.nixlore.dev>
+Date: Fri, 21 Oct 2022 22:19:23 +0000
+Message-ID: <195371.rc1002219719@nixpkgs.nixlore.dev>
+In-Reply-To: <195371.rc1002210436@nixpkgs.nixlore.dev>
+References: <195371@nixpkgs.nixlore.dev> <195371.rc1002210436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195371#discussion_r1002210753
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195371#discussion_r1002219719
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wayqt/default.nix b/pkgs/development/libraries/wayqt/default.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/applications/display-managers/greetd/qtgreet/default.nix b/pkgs/applications/display-managers/greetd/qtgreet/default.nix
+> @@ -0,0 +1,58 @@
 > [...]
 > +
-> +stdenv.mkDerivation (finalAtrrs: {
-> +  pname = "wayqt";
-> +  version = "unstable-2022-09-27";
-> +
-> +  src = fetchFromGitLab {
-> +    owner = "desktop-frameworks";
-> +    repo = finalAtrrs.pname;
+> +  qtbase,
+> +  json_c,
+> +  wlroots,
+> +  wayqt,
+> +  wayland,
+> +  pixman
+> +}:
 
-```suggestion
-    repo = "wayqt";
-```
-same here
+And style shouldn't be mandated in Nixpkgs until it's codified.
+
+Once we have decided on a style in an RFC, I will use that. Until then, let me use whatever I want.
