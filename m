@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.05] opcr-policy: init at 0.1.42
-Date: Fri, 21 Oct 2022 10:50:33 +0000
-Message-ID: <194574.merged.1666349433@nixpkgs.nixlore.dev>
-In-Reply-To: <194574@nixpkgs.nixlore.dev>
-References: <194574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages_15: init at 15.0.2
+Date: Fri, 21 Oct 2022 12:21:22 +0000
+Message-ID: <194781.closed.1666354882@nixpkgs.nixlore.dev>
+In-Reply-To: <194781@nixpkgs.nixlore.dev>
+References: <194781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194574
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194781
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as c087c823f11eb1e29b268d04ea892d64fd3eaa8a.
+Closed without merging.
