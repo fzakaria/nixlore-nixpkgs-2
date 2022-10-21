@@ -1,41 +1,43 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.{pp,ocaml-lsp}: remove myself as maintainer
-Date: Fri, 21 Oct 2022 19:04:49 +0000
-Message-ID: <197099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.{pp,ocaml-lsp}: remove myself as maintainer
+Date: Fri, 21 Oct 2022 19:04:50 +0000
+Message-ID: <197099.patch.777a91f6f893@nixpkgs.nixlore.dev>
+In-Reply-To: <197099@nixpkgs.nixlore.dev>
+References: <197099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197099/commits/777a91f6f893c09cbbcf1144e48be2acd2a620e9
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-cc @ulrikstrid @marsam
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197099
-base-commit: 301aada7a64812853f2e2634a530ef5d34505048
+ pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix | 2 +-
+ pkgs/development/ocaml-modules/pp/default.nix        | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix b/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix
+index 910616601245..41cf9fd32290 100644
+--- a/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix
++++ b/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix
+@@ -59,6 +59,6 @@ buildDunePackage rec {
+     description = "Jsonrpc protocol implementation in OCaml";
+     license = licenses.isc;
+     platforms = platforms.unix;
+-    maintainers = with maintainers; [ symphorien marsam ];
++    maintainers = with maintainers; [ marsam ];
+   };
+ }
+diff --git a/pkgs/development/ocaml-modules/pp/default.nix b/pkgs/development/ocaml-modules/pp/default.nix
+index 70c509ec22ce..7602d7024524 100644
+--- a/pkgs/development/ocaml-modules/pp/default.nix
++++ b/pkgs/development/ocaml-modules/pp/default.nix
+@@ -23,6 +23,6 @@ buildDunePackage rec {
+     description = "A an alternative pretty printing library to the Format module of the OCaml standard library";
+     license = licenses.mit;
+     platforms = platforms.unix;
+-    maintainers = with maintainers; [ symphorien ];
++    maintainers = with maintainers; [ ];
+   };
+ }
