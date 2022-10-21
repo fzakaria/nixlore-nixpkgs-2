@@ -1,15 +1,15 @@
-From: "iopq" <iopq@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Xray package, mostly a copy of v2ray, but with better UDP support
-Date: Fri, 21 Oct 2022 12:54:03 +0000
-Message-ID: <187987.closed.1666356843@nixpkgs.nixlore.dev>
-In-Reply-To: <187987@nixpkgs.nixlore.dev>
-References: <187987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.cffi: patch closures to work on M1 machines
+Date: Fri, 21 Oct 2022 13:13:36 +0000
+Message-ID: <187636.r1150936396@nixpkgs.nixlore.dev>
+In-Reply-To: <187636@nixpkgs.nixlore.dev>
+References: <187636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187987
-X-GitHub-Login: iopq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187636#pullrequestreview-1150936396
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I tried building this on x86_64-darwin and both Python 2.7 and 3.10 cffi tests failed with one error. Maybe a rebase can help since it's been a while? Though currently a Rustc fix is going through staging-next, so until that's in staging I think we'd need to wait.
