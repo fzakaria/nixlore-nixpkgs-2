@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MGenerowicz" <MGenerowicz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shot-scraper: init at 1.1.1
-Date: Fri, 21 Oct 2022 11:12:12 +0000
-Message-ID: <196974.rc1001667197@nixpkgs.nixlore.dev>
-In-Reply-To: <196974@nixpkgs.nixlore.dev>
-References: <196974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 2.48.0 -> 2.49.0
+Date: Fri, 21 Oct 2022 11:22:39 +0000
+Message-ID: <196913.c1286825076@nixpkgs.nixlore.dev>
+In-Reply-To: <196913@nixpkgs.nixlore.dev>
+References: <196913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196974#discussion_r1001667197
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196913#issuecomment-1286825076
+X-GitHub-Login: MGenerowicz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/shot-scraper/default.nix b/pkgs/development/python-modules/shot-scraper/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    click-default-group
-> +    playwright
-> +    pyyaml
-> +  ];
-> +
-> +  # skip tests due to network access
-> +#   doCheck = false;
-> +
-
-Stale?
+@mmahut can this please be reviewed
