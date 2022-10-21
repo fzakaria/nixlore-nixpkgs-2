@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.azure-mgmt-resource: 21.2.0 -> 21.2.1
-Date: Fri, 21 Oct 2022 08:12:15 +0000
-Message-ID: <197019.r1150533514@nixpkgs.nixlore.dev>
-In-Reply-To: <197019@nixpkgs.nixlore.dev>
-References: <197019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update nginx packages
+Date: Fri, 21 Oct 2022 08:12:19 +0000
+Message-ID: <196964.merged.1666339939@nixpkgs.nixlore.dev>
+In-Reply-To: <196964@nixpkgs.nixlore.dev>
+References: <196964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197019#pullrequestreview-1150533514
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196964
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 0c44cc0033c6c2a4e4856cdb22bdcef5ea2caa8b.
