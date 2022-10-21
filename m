@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ncdu: Illegal instruction (core dumped)
-Date: Fri, 21 Oct 2022 09:31:38 +0000
-Message-ID: <185644.c1286704185@nixpkgs.nixlore.dev>
-In-Reply-To: <185644@nixpkgs.nixlore.dev>
-References: <185644@nixpkgs.nixlore.dev>
+Subject: Re: pkgs.networkmanager_strongswan does not work with NetworkManager properly
+Date: Fri, 21 Oct 2022 13:55:15 +0000
+Message-ID: <185761.c1287001884@nixpkgs.nixlore.dev>
+In-Reply-To: <185761@nixpkgs.nixlore.dev>
+References: <185761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185644#issuecomment-1286704185
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185761#issuecomment-1287001884
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proposed a fix in https://github.com/NixOS/nixpkgs/pull/197046
+You can set `networking.networkmanager.enableStrongSwan = true;` instead
