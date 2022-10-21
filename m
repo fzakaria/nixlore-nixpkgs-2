@@ -1,27 +1,20 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] influxdb: 1.8.10 -> 1.10.0
-Date: Fri, 21 Oct 2022 07:53:35 +0000
-Message-ID: <196725.rc1001481766@nixpkgs.nixlore.dev>
-In-Reply-To: <196725.rc1001137635@nixpkgs.nixlore.dev>
-References: <196725@nixpkgs.nixlore.dev> <196725.rc1001137635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.05] thunderbird-{,bin-}unwrapped: 102.3.3 -> 102.4.0
+Date: Fri, 21 Oct 2022 07:57:00 +0000
+Message-ID: <197034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196725#discussion_r1001481766
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197034
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/influxdb/default.nix b/pkgs/servers/nosql/influxdb/default.nix
-> @@ -1,17 +1,81 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ bash pkg-config ];
-> +
-> +  PKG_CONFIG_PATH = "${flux}/pkgconfig";
-> +
-> +  prePatch = ''
-> +    substituteInPlace Makefile \
-> +      --replace './pkg-config.sh' $src/pkg-config.sh
+Bot-based backport to `release-22.05`, triggered by a label in #196921.
 
-You're absolutely right, I've removed it now.
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/197034
+base-commit: 22b999f0e6644cf206b1164a1ad9449f55ec5c1e
