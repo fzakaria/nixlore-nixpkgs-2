@@ -1,19 +1,25 @@
 From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libreoffice: fix *.desktop files Exec commands
-Date: Fri, 21 Oct 2022 07:59:49 +0000
-Message-ID: <196994.c1286605336@nixpkgs.nixlore.dev>
-In-Reply-To: <196994@nixpkgs.nixlore.dev>
-References: <196994@nixpkgs.nixlore.dev>
+Date: Fri, 21 Oct 2022 08:00:24 +0000
+Message-ID: <196994.rc1001488115@nixpkgs.nixlore.dev>
+In-Reply-To: <196994.patch.10a81d17628b@nixpkgs.nixlore.dev>
+References: <196994@nixpkgs.nixlore.dev> <196994.patch.10a81d17628b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196994#issuecomment-1286605336
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196994#discussion_r1001488115
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason, libreoffice starts just fine with dmenu on my system..
+> diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+> @@ -364,6 +364,12 @@ in
+>      ln -s $out/bin/soffice $out/bin/libreoffice
+>      ln -s $out/lib/libreoffice/share/xdg $out/share/applications
+>  
+> +    for f in $out/share/applications/*.desktop; do
+> +      substituteInPlace "$f" \
+> +        --replace "Exec=libreofficedev${major}.${minor}" "Exec=libreoffice" \
 
-I mistook the `UNIXBASISROOTNAME` for `libreoffice` and not `libreoffice{major}.{minor}` and was thrown off by the `substituteInPlace` call failing. So you're right and this PR should be merged. I just have a small change: AFAIK `libreofficedev` isn't used anymore and should be removed. (This was probably what threw the errors anyway)
-
-Edit: Typos
+```suggestion
+```
