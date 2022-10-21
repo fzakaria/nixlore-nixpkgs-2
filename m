@@ -1,28 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonic-server: init at 1.4.0
-Date: Fri, 21 Oct 2022 21:36:22 +0000
-Message-ID: <196937.rc1002201988@nixpkgs.nixlore.dev>
-In-Reply-To: <196937.patch.35da064ed574@nixpkgs.nixlore.dev>
-References: <196937@nixpkgs.nixlore.dev> <196937.patch.35da064ed574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncdu: fix cpu impurity
+Date: Fri, 21 Oct 2022 21:58:52 +0000
+Message-ID: <197046.r1151590662@nixpkgs.nixlore.dev>
+In-Reply-To: <197046@nixpkgs.nixlore.dev>
+References: <197046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196937#discussion_r1002201988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197046#pullrequestreview-1151590662
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/search/sonic-server/default.nix b/pkgs/servers/search/sonic-server/default.nix
-> @@ -0,0 +1,61 @@
-> +{ lib
-> +, rustPlatform
-> +, llvmPackages
-> +, clang
-> +, fetchFromGitHub
-> +, withJemallocAllocator ? true
-> +, withChineseTokenizer ? true
-> +, ...
+Approved.
 
-```suggestion
-```
-Why would you want to turn them off? They don't seem to increase closure size.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
