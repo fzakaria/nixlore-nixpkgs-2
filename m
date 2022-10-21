@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.passlib: disable native support test on darwin
-Date: Fri, 21 Oct 2022 20:25:33 +0000
-Message-ID: <197077.c1287402108@nixpkgs.nixlore.dev>
-In-Reply-To: <197077@nixpkgs.nixlore.dev>
-References: <197077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mesa: 22.2.1 -> 22.2.2
+Date: Fri, 21 Oct 2022 20:27:48 +0000
+Message-ID: <197092.c1287404064@nixpkgs.nixlore.dev>
+In-Reply-To: <197092@nixpkgs.nixlore.dev>
+References: <197092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197077#issuecomment-1287402108
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197092#issuecomment-1287404064
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Typical modern systems don't have the support, I think.  At least I expect our libxcrypt on darwin is currently a little unusual (but sounds fine for improved cross-platform consistency).   https://github.com/NixOS/nixpkgs/pull/181764#issuecomment-1285996448
+IIRC there was some sort of push to move away from with rather than using it more, but I couldn't find a reference for it.
+
+Hard to search for because most fulltext search engines have `with` ignored. :(
+
+Building this to test is taking forever as usual due to other changes in staging that aren't in the cache, so will take a while to report back on that.
