@@ -1,32 +1,32 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] nginxStable: 1.22.0 -> 1.22.1
-Date: Fri, 21 Oct 2022 09:49:09 +0000
-Message-ID: <197049.patch.1a0c0c9599da@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] nginxMainline: 1.23.0 -> 1.23.1
+Date: Fri, 21 Oct 2022 09:49:10 +0000
+Message-ID: <197049.patch.11139690f0ee@nixpkgs.nixlore.dev>
 In-Reply-To: <197049@nixpkgs.nixlore.dev>
 References: <197049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197049/commits/1a0c0c9599da83e49a39b6459a9609cbf59b0b70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197049/commits/11139690f0eec1b8330752f574ab4ef28f9cfdbf
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2392241c0b54fba32d02ecac8cdfa8bcca7d2376)
+(cherry picked from commit ba7d7192f544b9833629d9af742b9ac7402b0f78)
 ---
- pkgs/servers/http/nginx/stable.nix | 4 ++--
+ pkgs/servers/http/nginx/mainline.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/http/nginx/stable.nix b/pkgs/servers/http/nginx/stable.nix
-index 5d4db3a403b6..eb3c90aa7c6c 100644
---- a/pkgs/servers/http/nginx/stable.nix
-+++ b/pkgs/servers/http/nginx/stable.nix
+diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
+index 227b4212e0ab..ba84963a763c 100644
+--- a/pkgs/servers/http/nginx/mainline.nix
++++ b/pkgs/servers/http/nginx/mainline.nix
 @@ -1,6 +1,6 @@
- { callPackage, ... } @ args:
+ { callPackage, ... }@args:
  
  callPackage ./generic.nix args {
--  version = "1.22.0";
--  sha256 = "0lzb4sn8hv491zad9kbpvka3m5ayjf1pxqbwllri980idyd5cgdk";
-+  version = "1.22.1";
-+  sha256 = "sha256-nrszOp6CuVKs0+K0rrHU/2QG9ySRurbNn+afDepzfzE=";
+-  version = "1.23.0";
+-  sha256 = "sha256-ggrKo1uScr6ennL23vpKXykhgkcJ+KpHcseKsx7ZTNE=";
++  version = "1.23.1";
++  sha256 = "sha256-Xu4b0cI+O5R3pFUy8fNq5heLQ9VxqWB+aVPO8m1d8eI=";
  }
