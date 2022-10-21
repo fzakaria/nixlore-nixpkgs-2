@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] manticoresearch: init at 5.0.3
-Date: Thu, 20 Oct 2022 15:52:58 +0000
-Message-ID: <186112.c1285792863@nixpkgs.nixlore.dev>
+Date: Fri, 21 Oct 2022 10:36:27 +0000
+Message-ID: <186112.c1286773746@nixpkgs.nixlore.dev>
 In-Reply-To: <186112@nixpkgs.nixlore.dev>
 References: <186112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186112#issuecomment-1285792863
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186112#issuecomment-1286773746
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> https://github.com/manticoresoftware/re2
 
-https://discourse.nixos.org/t/struggling-with-cmake-dependencies/22629/1
+Strange that they're using a really old version of re2. Hopefully the latest version of re2 might work as well
