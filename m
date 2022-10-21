@@ -1,38 +1,54 @@
 From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vimPlugins: resolve github repository redirects
-Date: Fri, 21 Oct 2022 12:39:38 +0000
-Message-ID: <197067.patch.3716e5901dab@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vimPlugins.dracula-nvim: init at 2022-10-21
+Date: Fri, 21 Oct 2022 12:39:39 +0000
+Message-ID: <197067.patch.f3edf110ed27@nixpkgs.nixlore.dev>
 In-Reply-To: <197067@nixpkgs.nixlore.dev>
 References: <197067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197067/commits/3716e5901dab43d205183a394cbb6fad94313d35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197067/commits/f3edf110ed27265614626698e0dfd4bfeecb15cb
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 8864501724ed..c165627d0ab8 100644
+index c165627d0ab8..fcc5b8db6bf1 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -12936,12 +12936,12 @@ final: prev:
- 
-   which-key-nvim = buildVimPluginFrom2Nix {
-     pname = "which-key.nvim";
--    version = "2022-09-18";
-+    version = "2022-10-21";
-     src = fetchFromGitHub {
-       owner = "folke";
-       repo = "which-key.nvim";
--      rev = "6885b669523ff4238de99a7c653d47b081b5506d";
--      sha256 = "1fwb3mmc190xam96jm743ml56idx3zvqmxf8j61yhb8879879rj6";
-+      rev = "26eb5300565b7bc1f5d8163ef2c49d6f0a14bc5f";
-+      sha256 = "0agfa4nbfwrq7zczzr93653gpk4x8i5vgv628fh1nif26idgqwki";
-     };
-     meta.homepage = "https://github.com/folke/which-key.nvim/";
+@@ -2610,6 +2610,18 @@ final: prev:
+     meta.homepage = "https://github.com/doki-theme/doki-theme-vim/";
    };
+ 
++  dracula-nvim = buildVimPluginFrom2Nix {
++    pname = "dracula.nvim";
++    version = "2022-10-21";
++    src = fetchFromGitHub {
++      owner = "Mofiqul";
++      repo = "dracula.nvim";
++      rev = "ca1fc7a554386c2d31996ee28c8ad70731117bce";
++      sha256 = "11jzhzr0yx67gci3gbxzif9hyvk7pw533ii0r24wbfv7nh9dvqh6";
++    };
++    meta.homepage = "https://github.com/Mofiqul/dracula.nvim/";
++  };
++
+   dressing-nvim = buildVimPluginFrom2Nix {
+     pname = "dressing.nvim";
+     version = "2022-10-03";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 54f0a669856d..8688c3322a54 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -218,6 +218,7 @@ https://github.com/monaqa/dial.nvim/,HEAD,
+ https://github.com/sindrets/diffview.nvim/,,
+ https://github.com/direnv/direnv.vim/,,
+ https://github.com/doki-theme/doki-theme-vim/,,
++https://github.com/Mofiqul/dracula.nvim/,HEAD,
+ https://github.com/stevearc/dressing.nvim/,,
+ https://github.com/Shougo/echodoc.vim/,,
+ https://github.com/sainnhe/edge/,,
