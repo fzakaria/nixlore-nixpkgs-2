@@ -1,30 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hikounomizu: init at 0.9.2
-Date: Fri, 21 Oct 2022 11:05:22 +0000
-Message-ID: <196397.rc1001662110@nixpkgs.nixlore.dev>
-In-Reply-To: <196397.patch.0eceb37a6c6f@nixpkgs.nixlore.dev>
-References: <196397@nixpkgs.nixlore.dev> <196397.patch.0eceb37a6c6f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaup: init at unstable-2019-10-16
+Date: Fri, 21 Oct 2022 11:06:42 +0000
+Message-ID: <196389.rc1001663088@nixpkgs.nixlore.dev>
+In-Reply-To: <196389.patch.eac67059ddf2@nixpkgs.nixlore.dev>
+References: <196389@nixpkgs.nixlore.dev> <196389.patch.eac67059ddf2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196397#discussion_r1001662110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196389#discussion_r1001663088
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/hikounomizu/default.nix b/pkgs/games/hikounomizu/default.nix
-> @@ -0,0 +1,77 @@
+> diff --git a/pkgs/applications/networking/yaup/default.nix b/pkgs/applications/networking/yaup/default.nix
+> @@ -0,0 +1,45 @@
 > [...]
-> +    openal
-> +    libogg
-> +    libvorbis
-> +    libGLU
-> +  ];
-> +
-> +  postBuild = ''
-> +    make data
+> +    longDescription = ''
+> +      Portmapping made easy.
+> +      Portforward your incoming traffic to a specified local ip.
+> +      Mostly used for IPv4.
+> +    '';
+> +    license = licenses.gpl3Plus;
+> +    maintainers = with maintainers; [ fgaz ];
+> +    platforms = platforms.all;
 
 ```suggestion
-    make data -j$NIX_BUILD_CORES
+    # ld: unknown option: --export-dynamic
+    broken = stdenv.isDarwin;
+    platforms = platforms.all;
 ```
-or is that sequential?
