@@ -1,17 +1,17 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python310Packages.channels: 3.0.5 -> 4.0.0, python310Packages.daphne: 3.0.2 -> 4.0.0
-Date: Fri, 21 Oct 2022 12:51:36 +0000
-Message-ID: <197042.c1286921219@nixpkgs.nixlore.dev>
-In-Reply-To: <197042@nixpkgs.nixlore.dev>
-References: <197042@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.faraday:_0.8.1_=E2=86=92_0.8.2?=
+Date: Fri, 21 Oct 2022 12:55:30 +0000
+Message-ID: <196958.r1150909659@nixpkgs.nixlore.dev>
+In-Reply-To: <196958@nixpkgs.nixlore.dev>
+References: <196958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197042#issuecomment-1286921219
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196958#pullrequestreview-1150909659
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok. Figured out that there is an error in the new versions and this is why the tests fail (as they should). Could you have a look at https://github.com/gador/nixpkgs/tree/pr-197042 and incorporate it in this PR? 
+Approved.
 
-Edit: Easier to look at https://github.com/NixOS/nixpkgs/commit/660cc66ce7cd586bde8e3734159e55e52f55bbd9
+Reviewed-by: Et7f3 <Et7f3@users.noreply.github.com>
