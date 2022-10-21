@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuplot: migrate to wxGTK32
-Date: Fri, 21 Oct 2022 23:41:01 +0000
-Message-ID: <195910.c1287537724@nixpkgs.nixlore.dev>
-In-Reply-To: <195910@nixpkgs.nixlore.dev>
-References: <195910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmlcopyeditor: 1.2.1.3 -> 1.3.1.0
+Date: Fri, 21 Oct 2022 23:41:03 +0000
+Message-ID: <195877.c1287537737@nixpkgs.nixlore.dev>
+In-Reply-To: <195877@nixpkgs.nixlore.dev>
+References: <195877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195910#issuecomment-1287537724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195877#issuecomment-1287537737
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
