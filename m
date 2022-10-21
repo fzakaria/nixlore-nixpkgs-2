@@ -1,51 +1,15 @@
-From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/58] wavpack: 5.4.0 -> 5.5.0
-Date: Fri, 21 Oct 2022 10:47:20 +0000
-Message-ID: <197057.patch.d0f7899b232c@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/58] Merge release-22.05 into staging-next-22.05
+Date: Fri, 21 Oct 2022 10:47:21 +0000
+Message-ID: <197057.patch.9e597b54df90@nixpkgs.nixlore.dev>
 In-Reply-To: <197057@nixpkgs.nixlore.dev>
 References: <197057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197057/commits/d0f7899b232cfa9bb79033006fe6b170042740cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197057/commits/9e597b54df908a581bb74cd2fb16caacdcc348a6
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2021-44269
-
-(cherry picked from commit 27738d46f7691786b29edeb82c022d91d82311a4)
----
- pkgs/development/libraries/wavpack/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/libraries/wavpack/default.nix b/pkgs/development/libraries/wavpack/default.nix
-index e3527ac32a46..67d8bccf51f0 100644
---- a/pkgs/development/libraries/wavpack/default.nix
-+++ b/pkgs/development/libraries/wavpack/default.nix
-@@ -1,19 +1,22 @@
--{ lib, stdenv, fetchFromGitHub, autoreconfHook, libiconv }:
-+{ lib, stdenv, fetchFromGitHub, gettext, autoreconfHook, libiconv }:
- 
- stdenv.mkDerivation rec {
-   pname = "wavpack";
--  version = "5.4.0";
-+  version = "5.5.0";
- 
-   enableParallelBuilding = true;
- 
-   nativeBuildInputs = [ autoreconfHook ];
-   buildInputs = lib.optional stdenv.isDarwin libiconv;
- 
-+  # autogen.sh:9
-+  preAutoreconf = "cp ${gettext}/share/gettext/config.rpath .";
-+
-   src = fetchFromGitHub {
-     owner = "dbry";
-     repo = "WavPack";
-     rev = version;
--    sha256 = "1b6szk2vmnqnv5w7h8yc1iazjlidlraq1lwjbmc3fi0snbn6qj44";
-+    hash = "sha256-4QDtLywu0PT+YsMV26M74bL2P7p4s1tk8ZBQtQcubaU=";
-   };
- 
-   meta = with lib; {
+[nixlore: commit 9e597b54df908a581bb74cd2fb16caacdcc348a6 is a merge and has no patch of its own.]
