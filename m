@@ -1,15 +1,17 @@
-From: "dzmitry-lahoda" <dzmitry-lahoda@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Include support for rootless container and user creation in oci-containers
-Date: Tue, 20 Sep 2022 13:12:35 +0000
-Message-ID: <112902.c1252335250@nixpkgs.nixlore.dev>
-In-Reply-To: <112902@nixpkgs.nixlore.dev>
-References: <112902@nixpkgs.nixlore.dev>
+Subject: Re: maintainers/scripts/update.nix does not work with some packages
+Date: Fri, 21 Oct 2022 20:06:23 +0000
+Message-ID: <112583.c1287386613@nixpkgs.nixlore.dev>
+In-Reply-To: <112583@nixpkgs.nixlore.dev>
+References: <112583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112902#issuecomment-1252335250
-X-GitHub-Login: dzmitry-lahoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112583#issuecomment-1287386613
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-some scripts use docker as build system, so it would be fast track for nixification before going nix deep
+I just hit this problem myself while adding `updateScript` attrs to packages I maintain
+
+I can confirm that #160453 fixes the issue for me, so are there any concerns preventing that PR from being merged @jtojnar?
