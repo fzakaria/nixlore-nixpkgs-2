@@ -1,12 +1,12 @@
 From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttyd: 1.7.1 -> 1.7.2
-Date: Fri, 21 Oct 2022 21:29:22 +0000
-Message-ID: <196846.r1151572475@nixpkgs.nixlore.dev>
-In-Reply-To: <196846@nixpkgs.nixlore.dev>
-References: <196846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] visualvm: 2.1.4 -> 2.1.5
+Date: Fri, 21 Oct 2022 21:31:57 +0000
+Message-ID: <196670.r1151574169@nixpkgs.nixlore.dev>
+In-Reply-To: <196670@nixpkgs.nixlore.dev>
+References: <196670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196846#pullrequestreview-1151572475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196670#pullrequestreview-1151574169
 X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
