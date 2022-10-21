@@ -1,15 +1,17 @@
-From: "j0lol" <j0lol@users.noreply.github.com>
+From: "hardselius" <hardselius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clicking on links does not open browser on discord.
-Date: Fri, 21 Oct 2022 21:13:23 +0000
-Message-ID: <197088.closed.1666386803@nixpkgs.nixlore.dev>
-In-Reply-To: <197088@nixpkgs.nixlore.dev>
-References: <197088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsonnet-language-server: 0.9.1 -> 0.10.0
+Date: Fri, 21 Oct 2022 21:13:45 +0000
+Message-ID: <197094.r1151560193@nixpkgs.nixlore.dev>
+In-Reply-To: <197094@nixpkgs.nixlore.dev>
+References: <197094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197088
-X-GitHub-Login: j0lol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197094#pullrequestreview-1151560193
+X-GitHub-Login: hardselius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: hardselius <hardselius@users.noreply.github.com>
