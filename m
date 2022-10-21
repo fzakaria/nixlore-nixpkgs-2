@@ -1,15 +1,33 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rPackages.deldir fails to build on Darwin
-Date: Fri, 21 Oct 2022 01:13:35 +0000
-Message-ID: <196940.c1286333920@nixpkgs.nixlore.dev>
-In-Reply-To: <196940@nixpkgs.nixlore.dev>
-References: <196940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sorted-grep: init at 1.0
+Date: Fri, 21 Oct 2022 01:14:21 +0000
+Message-ID: <196866.rc1001262348@nixpkgs.nixlore.dev>
+In-Reply-To: <196866.patch.21ad24291d35@nixpkgs.nixlore.dev>
+References: <196866@nixpkgs.nixlore.dev> <196866.patch.21ad24291d35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196940#issuecomment-1286333920
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196866#discussion_r1001262348
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The first key in the json file I attached is `rPackages.A3.x86_64-darwin`, and I can build it by executing `nix-build -E 'with (import ./. {}); rPackages.A3'` in the root nixpkgs dir. Hopefully a similar procedure works for all relevant packages without having the `.drv` files.
+> diff --git a/pkgs/tools/text/sorted-grep/default.nix b/pkgs/tools/text/sorted-grep/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +  postPatch = ''
+> +    # Its Makefile is missing compiler flags and an install step
+> +    rm -f Makefile
+> +  '';
+> +
+> +  buildPhase = ''
+> +    $CC -Wall -O2 -o sgrep sgrep.c
+
+```suggestion
+    runHook preBuild
+    
+    ${stdenv.cc.targetPrefix}cc -Wall -O2 -o sgrep sgrep.c
+    
+    runHook postBuild
+```
