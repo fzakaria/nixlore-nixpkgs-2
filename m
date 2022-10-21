@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cppcheck: 2.9 -> 2.9.1
-Date: Fri, 21 Oct 2022 08:47:17 +0000
-Message-ID: <197041.patch.c66ac46e6187@nixpkgs.nixlore.dev>
-In-Reply-To: <197041@nixpkgs.nixlore.dev>
-References: <197041@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.faraday:_0.8.1_=E2=86=92_0.8.2?=
+Date: Fri, 21 Oct 2022 08:49:27 +0000
+Message-ID: <196958.rc1001536514@nixpkgs.nixlore.dev>
+In-Reply-To: <196958.rc1001214528@nixpkgs.nixlore.dev>
+References: <196958@nixpkgs.nixlore.dev> <196958.rc1001214528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197041/commits/c66ac46e61879fcaca95763a7824ae788e706fb6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196958#discussion_r1001536514
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/cppcheck/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/ocaml-modules/faraday/default.nix b/pkgs/development/ocaml-modules/faraday/default.nix
+> @@ -2,22 +2,18 @@
+>  
+>  buildDunePackage rec {
+>    pname = "faraday";
+> -  version = "0.8.1";
+> -
+> -  useDune2 = true;
+> -
+> -  minimumOCamlVersion = "4.02";
 
-diff --git a/pkgs/development/tools/analysis/cppcheck/default.nix b/pkgs/development/tools/analysis/cppcheck/default.nix
-index 2be42ab978f8..7a7a902a0ad7 100644
---- a/pkgs/development/tools/analysis/cppcheck/default.nix
-+++ b/pkgs/development/tools/analysis/cppcheck/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cppcheck";
--  version = "2.9";
-+  version = "2.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "danmar";
-     repo = "cppcheck";
-     rev = version;
--    sha256 = "sha256-UkmtW/3CLU9tFNjVLhQPhYkYflFLOBc/7Qc8lSBOo3I=";
-+    sha256 = "sha256-0dqcBxqCAwoa7ob0tVRtFSsysmyvBuS8NhLOB9P4FCg=";
-   };
- 
-   buildInputs = [ pcre
+```
+$  nix build github:vbgl/nixpkgs/ocaml-faraday-0.8.2#ocaml-ng.ocamlPackages_4_07.faraday
+error: fmt is not available for OCaml 4.07.1
+```
+if we set this to `4.08.0` then we get `error: faraday-0.8.2 is not available for OCaml 4.07.1`
