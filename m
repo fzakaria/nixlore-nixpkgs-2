@@ -1,27 +1,16 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgbackrest: init at 2.41
-Date: Fri, 21 Oct 2022 07:12:12 +0000
-Message-ID: <183465.rc1001444676@nixpkgs.nixlore.dev>
-In-Reply-To: <183465.rc950714863@nixpkgs.nixlore.dev>
-References: <183465@nixpkgs.nixlore.dev> <183465.rc950714863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mprocs: 0.4.0 -> 0.6.1
+Date: Fri, 21 Oct 2022 08:42:28 +0000
+Message-ID: <183550.c1286650849@nixpkgs.nixlore.dev>
+In-Reply-To: <183550@nixpkgs.nixlore.dev>
+References: <183550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183465#discussion_r1001444676
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183550#issuecomment-1286650849
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/pgbackrest/default.nix b/pkgs/tools/backup/pgbackrest/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +}:
-> +stdenv.mkDerivation rec {
-> +  pname = "pgbackrest";
-> +  version = "2.40";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "pgbackrest";
-> +    repo = "pgbackrest";
-
-I think I had multiple discussions in the past about this, and especially @SuperSandro2000 was against this kind of substituting everything with variables. Is there some sort of standard nowadays about this?
+I close this PR because I opened a new one for updating to a more recent version:
+https://github.com/NixOS/nixpkgs/pull/197040
