@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dub: enable aarch64-linux
-Date: Fri, 21 Oct 2022 19:06:53 +0000
-Message-ID: <197022.merged.1666379213@nixpkgs.nixlore.dev>
-In-Reply-To: <197022@nixpkgs.nixlore.dev>
-References: <197022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] JAX upgrades
+Date: Fri, 21 Oct 2022 19:11:53 +0000
+Message-ID: <196977.merged.1666379513@nixpkgs.nixlore.dev>
+In-Reply-To: <196977@nixpkgs.nixlore.dev>
+References: <196977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197022
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196977
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ad41618237904585993268d74d65c4115e7d370.
+Merged into master as 068b47748531af4c522de33c34f5045a5a38d574.
