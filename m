@@ -1,15 +1,27 @@
-From: "KoviRobi" <KoviRobi@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfive-unstable: 2020-02-15 -> 2022-05-19
-Date: Fri, 21 Oct 2022 22:39:35 +0000
-Message-ID: <196828.c1287502788@nixpkgs.nixlore.dev>
-In-Reply-To: <196828@nixpkgs.nixlore.dev>
-References: <196828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] clutter: add darwin support
+Date: Fri, 21 Oct 2022 22:52:08 +0000
+Message-ID: <196849.rc1002232282@nixpkgs.nixlore.dev>
+In-Reply-To: <196849.rc1001217810@nixpkgs.nixlore.dev>
+References: <196849@nixpkgs.nixlore.dev> <196849.rc1001217810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196828#issuecomment-1287502788
-X-GitHub-Login: KoviRobi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196849#discussion_r1002232282
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @risicle, I don't have a Mac so I cannot test it. Looking at the libfive sources it seems like https://github.com/libfive/libfive/issues/470 was meant to fix it, but alas it doesn't seem to work for you sadly. There is also https://github.com/libfive/libfive/issues/462 complaining about similar things that I have to be honest I haven't fully comprehended but seems like 10.15 should work? I can only remove `darwin` from the list of supported platforms, I cannot think of anything else
+> diff --git a/pkgs/development/libraries/clutter/default.nix b/pkgs/development/libraries/clutter/default.nix
+> @@ -19,12 +19,20 @@ stdenv.mkDerivation rec {
+> [...]
+>    nativeBuildInputs = [ pkg-config gobject-introspection ];
+> -  propagatedBuildInputs =
+> -    [ libX11 libGL libGLU libXext libXfixes libXdamage libXcomposite libXi cogl pango
+> -      atk json-glib gobject-introspection libxcb libinput libgudev libxkbcommon
+> -    ];
+> +  propagatedBuildInputs = [
+> +    cogl pango atk json-glib gobject-introspection
+> +  ] ++ lib.optionals stdenv.isLinux [
+
+Done. Thanks!
