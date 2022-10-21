@@ -1,182 +1,41 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.mocket: disable test_gethostbyname
-Date: Fri, 21 Oct 2022 19:00:58 +0000
-Message-ID: <197078.c1287333858@nixpkgs.nixlore.dev>
-In-Reply-To: <197078@nixpkgs.nixlore.dev>
-References: <197078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.{pp,ocaml-lsp}: remove myself as maintainer
+Date: Fri, 21 Oct 2022 19:04:49 +0000
+Message-ID: <197099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197078#issuecomment-1287333858
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197099
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 197078` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  46 packages marked as broken and skipped:
+cc @ulrikstrid @marsam
 
-- baserow
-- buildbot
-- buildbot-full
-- buildbot-ui
-- dyndnsc
-- etesync-dav
-- grab-site
-- magic-wormhole
-- mailman
-- mailman-hyperkitty
-- mitmproxy
-- mitmproxy2swagger
-- odoo
-- paperless-ngx
-- privacyidea
-- python310Packages.buildbot
-- python310Packages.buildbot-full
-- python310Packages.buildbot-ui
-- python310Packages.channels
-- python310Packages.channels-redis
-- python310Packages.daphne
-- python310Packages.json-logging
-- python310Packages.ldaptor
-- python310Packages.magic-wormhole
-- python310Packages.magic-wormhole-mailbox-server
-- python310Packages.mitmproxy
-- python310Packages.privacyidea-ldap-proxy
-- python310Packages.pytest-ansible
-- python310Packages.strawberry-graphql
-- python39Packages.buildbot
-- python39Packages.buildbot-full
-- python39Packages.buildbot-ui
-- python39Packages.channels
-- python39Packages.channels-redis
-- python39Packages.daphne
-- python39Packages.json-logging
-- python39Packages.ldaptor
-- python39Packages.magic-wormhole
-- python39Packages.magic-wormhole-mailbox-server
-- python39Packages.mitmproxy
-- python39Packages.privacyidea-ldap-proxy
-- python39Packages.pytest-ansible
-- python39Packages.strawberry-graphql
-- wapiti
-- zeroc-ice
-- zeroc-ice-cpp11
+###### Things done
 
-  40 packages failed to build:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- buildbot-worker (python310Packages.buildbot-worker)
-- datadog-agent
-- datadog-process-agent
-- napalm
-- pypiserver (python310Packages.pypiserver)
-- python310Packages.aiofile
-- python310Packages.aiomisc
-- python310Packages.amqtt
-- python310Packages.bimmer-connected
-- python310Packages.caio
-- python310Packages.magic-wormhole-transit-relay
-- python310Packages.napalm
-- python310Packages.napalm-hp-procurve
-- python310Packages.radicale_infcloud
-- python310Packages.roombapy
-- python310Packages.volvooncall
-- python39Packages.aiofile
-- python39Packages.aiomisc
-- python39Packages.amqtt
-- python39Packages.bimmer-connected
-- python39Packages.buildbot-worker
-- python39Packages.caio
-- python39Packages.magic-wormhole-transit-relay
-- python39Packages.napalm
-- python39Packages.napalm-hp-procurve
-- python39Packages.pypiserver
-- python39Packages.radicale_infcloud
-- python39Packages.roombapy
-- python39Packages.volvooncall
-- radicale (radicale3)
-- sourcehut.buildsrht
-- sourcehut.dispatchsrht
-- sourcehut.gitsrht
-- sourcehut.hgsrht
-- sourcehut.hubsrht
-- sourcehut.listssrht
-- sourcehut.mansrht
-- sourcehut.metasrht
-- sourcehut.pastesrht
-- sourcehut.todosrht
-
-  72 packages built:
-
-- ansible (ansible_2_12)
-- ansible-later (python310Packages.ansible-later)
-- ansible-lint (python310Packages.ansible-lint)
-- ansible_2_13 (python310Packages.ansible-core)
-- apache-airflow (python310Packages.apache-airflow)
-- devpi-client
-- devpi-server
-- etebase-server (python310Packages.etebase-server)
-- gam
-- octoprint
-- parsedmarc (python310Packages.parsedmarc)
-- pgadmin4
-- python310Packages.ansible
-- python310Packages.ansible-compat
-- python310Packages.ansible-kernel
-- python310Packages.ansible-runner
-- python310Packages.autobahn
-- python310Packages.ciscoconfparse
-- python310Packages.dependency-injector
-- python310Packages.fastapi
-- python310Packages.fastapi-mail
-- python310Packages.flask-admin
-- python310Packages.flask-appbuilder
-- python310Packages.flask-security-too
-- python310Packages.geoip2
-- python310Packages.ihatemoney
-- python310Packages.mocket
-- python310Packages.ormar
-- python310Packages.passlib
-- python310Packages.pg8000
-- python310Packages.slowapi
-- python310Packages.sopel
-- python310Packages.sqlalchemy-continuum
-- python310Packages.sqlalchemy-i18n
-- python310Packages.sqlalchemy-utils
-- trytond (python310Packages.trytond)
-- ttp (python310Packages.ttp)
-- python39Packages.ansible
-- python39Packages.ansible-compat
-- python39Packages.ansible-core
-- python39Packages.ansible-kernel
-- python39Packages.ansible-later
-- python39Packages.ansible-lint
-- python39Packages.ansible-runner
-- python39Packages.apache-airflow
-- python39Packages.autobahn
-- python39Packages.ciscoconfparse
-- python39Packages.dependency-injector
-- python39Packages.etebase-server
-- python39Packages.fastapi
-- python39Packages.fastapi-mail
-- python39Packages.flask-admin
-- python39Packages.flask-appbuilder
-- python39Packages.flask-security-too
-- python39Packages.geoip2
-- python39Packages.ihatemoney
-- python39Packages.mocket
-- python39Packages.ormar
-- python39Packages.parsedmarc
-- python39Packages.passlib
-- python39Packages.pg8000
-- python39Packages.slowapi
-- python39Packages.sopel
-- python39Packages.sqlalchemy-continuum
-- python39Packages.sqlalchemy-i18n
-- python39Packages.sqlalchemy-utils
-- python39Packages.trytond
-- python39Packages.ttp
-- radicale2
-- soco-cli
-- sourcehut.coresrht
-- theharvester
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/197099
+base-commit: 301aada7a64812853f2e2634a530ef5d34505048
