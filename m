@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.qtwebengine: 5.15.8 -> 5.15.11
-Date: Fri, 21 Oct 2022 08:37:37 +0000
-Message-ID: <196911.merged.1666341457@nixpkgs.nixlore.dev>
-In-Reply-To: <196911@nixpkgs.nixlore.dev>
-References: <196911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: fix *.desktop files Exec commands
+Date: Fri, 21 Oct 2022 08:39:58 +0000
+Message-ID: <196994.c1286648109@nixpkgs.nixlore.dev>
+In-Reply-To: <196994@nixpkgs.nixlore.dev>
+References: <196994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196911
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196994#issuecomment-1286648109
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee9ca839209890165e1945f266caec7f26678113.
+Should it `default.nix` or in the wrapper?
