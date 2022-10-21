@@ -1,17 +1,15 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.faraday:_0.8.1_=E2=86=92_0.8.2?=
-Date: Fri, 21 Oct 2022 12:55:30 +0000
-Message-ID: <196958.r1150909659@nixpkgs.nixlore.dev>
-In-Reply-To: <196958@nixpkgs.nixlore.dev>
-References: <196958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eva: 0.3.0 -> 0.3.0-2, add figsoda as a maintainer
+Date: Fri, 21 Oct 2022 13:11:46 +0000
+Message-ID: <197003.c1286943517@nixpkgs.nixlore.dev>
+In-Reply-To: <197003@nixpkgs.nixlore.dev>
+References: <197003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196958#pullrequestreview-1150909659
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197003#issuecomment-1286943517
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Et7f3 <Et7f3@users.noreply.github.com>
+Calling that `0.3.0 -> 0.3.0` is really confusing. If you apply these kinds of changes, please actually describe what you do in your commit message.
