@@ -1,17 +1,15 @@
-From: "billksun" <billksun@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.bismuth: 3.1.3 -> 3.1.4
-Date: Fri, 21 Oct 2022 19:38:15 +0000
-Message-ID: <195946.c1287364496@nixpkgs.nixlore.dev>
-In-Reply-To: <195946@nixpkgs.nixlore.dev>
-References: <195946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jenkins: jdk11 -> jdk17
+Date: Fri, 21 Oct 2022 20:59:03 +0000
+Message-ID: <195567.merged.1666385943@nixpkgs.nixlore.dev>
+In-Reply-To: <195567@nixpkgs.nixlore.dev>
+References: <195567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195946#issuecomment-1287364496
-X-GitHub-Login: billksun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195567
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the proper way to test PRs without rebuilding everything?
-
-I did a fork and applied the commit to my fork, then did a `nix-env -iA libsForQt5.bismuth -f {local nixpkgs repo}` and it is building a ton of stuff and exhausting my 32 GB of RAM.
+Merged into master as 3dd1098f45b447333e01c96a47bb254e527e507e.
