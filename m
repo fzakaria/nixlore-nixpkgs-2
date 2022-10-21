@@ -1,39 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xmlada: 22.0.0 -> 23.0.0
-Date: Fri, 21 Oct 2022 02:06:00 +0000
-Message-ID: <197008.patch.16413524bb13@nixpkgs.nixlore.dev>
-In-Reply-To: <197008@nixpkgs.nixlore.dev>
-References: <197008@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qownnotes: 22.9.2 -> 22.10.2
+Date: Fri, 21 Oct 2022 02:07:24 +0000
+Message-ID: <197009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197008/commits/16413524bb132bce12ec32d00d763464d251465c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197009
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ada/xmlada/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/ada/xmlada/default.nix b/pkgs/development/libraries/ada/xmlada/default.nix
-index cd0aad61d403..e80371e092e8 100644
---- a/pkgs/development/libraries/ada/xmlada/default.nix
-+++ b/pkgs/development/libraries/ada/xmlada/default.nix
-@@ -9,14 +9,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xmlada";
--  version = "22.0.0";
-+  version = "23.0.0";
- 
-   src = fetchFromGitHub {
-     name = "xmlada-${version}-src";
-     owner = "AdaCore";
-     repo = "xmlada";
-     rev = "v${version}";
--    sha256 = "1pg6m0sfc1vwvd18r80jv2vwrsb2qgvyl8jmmrmpbdni0npx0kv3";
-+    sha256 = "sha256-covcSwlQQjRKTv0DdMEgahXXlch0TeKnvSyOsGO9+e0=";
-   };
- 
-   nativeBuildInputs = [
+https://github.com/pbek/QOwnNotes/compare/v22.9.2...v22.10.2
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/197009
+base-commit: 6aea62f93862a88a71cf28ca7b5e91500168dbd7
