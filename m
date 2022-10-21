@@ -1,24 +1,15 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-review: Use gitMinimal instead of git to reduce download size
-Date: Fri, 21 Oct 2022 20:49:47 +0000
-Message-ID: <196991.c1287424076@nixpkgs.nixlore.dev>
-In-Reply-To: <196991@nixpkgs.nixlore.dev>
-References: <196991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] felix-fm: 1.3.0 -> 1.3.1
+Date: Fri, 21 Oct 2022 20:50:50 +0000
+Message-ID: <196973.merged.1666385450@nixpkgs.nixlore.dev>
+In-Reply-To: <196973@nixpkgs.nixlore.dev>
+References: <196973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196991#issuecomment-1287424076
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196973
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you have a normal git already installed this will actually increase system closure size because then you have both installed. 
-
-You would need to use the same channel for your shell and your system. I am on unstable so from time to time it fetch different version of git. for instance I have 2.37.3 and 2.37.2 each downloading perl + my system git (I am on Darwin)
-
-> If so we can't change this because then we would be missing git ssh support.
-
-With this I am able to clone from ssh url.
-`nix shell -i nixpkgs#gitMinimal nixpkgs#openssh`
-
-Also I don't understand for which feature perl is pulled in gitMinimal `-i` and `-p` works fine so I think this comment is outdated https://github.com/git/git/blob/45c9f05c44b1cb6bd2d6cb95a22cf5e3d21d5b63/INSTALL#L122-L130
+Merged into master as f70a77fef1f65494c2507104fa7272b00d913516.
