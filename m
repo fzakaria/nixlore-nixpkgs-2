@@ -1,40 +1,28 @@
 From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mesa: 22.2.1 -> 22.2.2
-Date: Fri, 21 Oct 2022 17:42:47 +0000
-Message-ID: <197092.patch.aa8d873a4ebf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mesa: rm unused attributes
+Date: Fri, 21 Oct 2022 17:42:48 +0000
+Message-ID: <197092.patch.8d7db0597f97@nixpkgs.nixlore.dev>
 In-Reply-To: <197092@nixpkgs.nixlore.dev>
 References: <197092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197092/commits/aa8d873a4ebf0a0e78121a17f92f94ae918623d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197092/commits/8d7db0597f972c153237cb5c6cc97c16c04d6c41
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mesa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/mesa/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-index 0fbc3f0c2164..8ca5512031c6 100644
+index 8ca5512031c6..81d827623c8c 100644
 --- a/pkgs/development/libraries/mesa/default.nix
 +++ b/pkgs/development/libraries/mesa/default.nix
-@@ -35,7 +35,7 @@ with lib;
- let
-   # Release calendar: https://www.mesa3d.org/release-calendar.html
-   # Release frequency: https://www.mesa3d.org/releasing.html#schedule
--  version = "22.2.1";
-+  version = "22.2.2";
-   branch  = versions.major version;
- 
- self = stdenv.mkDerivation {
-@@ -50,7 +50,7 @@ self = stdenv.mkDerivation {
-       "ftp://ftp.freedesktop.org/pub/mesa/${version}/mesa-${version}.tar.xz"
-       "ftp://ftp.freedesktop.org/pub/mesa/older-versions/${branch}.x/${version}/mesa-${version}.tar.xz"
-     ];
--    sha256 = "0079beac0a33f45e7e0aec59e6913eafbc4268a3f1e2e330017440494f91b13c";
-+    sha256 = "2de11fb74fc5cc671b818e49fe203cea0cd1d8b69756e97cdb06a2f4e78948f9";
-   };
- 
-   # TODO:
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, fetchpatch, buildPackages
++{ stdenv, lib, fetchurl
+ , meson, pkg-config, ninja
+ , intltool, bison, flex, file, python3Packages, wayland-scanner
+ , expat, libdrm, xorg, wayland, wayland-protocols, openssl
