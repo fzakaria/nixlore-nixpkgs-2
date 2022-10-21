@@ -1,39 +1,41 @@
-From: "Michael Maurer" <mjmaurer777@gmail.com>
+From: "j0lol" <j0lol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.poetry: fix thread crashes in tests on aarch64-darwin
-Date: Fri, 21 Oct 2022 16:51:00 +0000
-Message-ID: <197087.patch.511fdd09d2c2@nixpkgs.nixlore.dev>
-In-Reply-To: <197087@nixpkgs.nixlore.dev>
-References: <197087@nixpkgs.nixlore.dev>
+Subject: Clicking on links does not open browser on discord.
+Date: Fri, 21 Oct 2022 17:00:26 +0000
+Message-ID: <197088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197087/commits/511fdd09d2c210af296ef423f32651516300a7a3
-X-GitHub-Login: mjmaurer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197088
+X-GitHub-Login: j0lol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/poetry/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+### Describe the bug
+Whenever i click on a link in discord, it does not open the link in discord.
 
-diff --git a/pkgs/development/python-modules/poetry/default.nix b/pkgs/development/python-modules/poetry/default.nix
-index 3105187c98a7..7d51941cd88c 100644
---- a/pkgs/development/python-modules/poetry/default.nix
-+++ b/pkgs/development/python-modules/poetry/default.nix
-@@ -106,8 +106,15 @@ buildPythonPackage rec {
-     pytest-xdist
-   ];
- 
--  preCheck = ''
-+  preCheck = (''
-     export HOME=$TMPDIR
-+  '' + lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) ''
-+    # https://github.com/python/cpython/issues/74570#issuecomment-1093748531
-+    export no_proxy='*';
-+  '');
-+
-+  postCheck = lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) ''
-+    unset no_proxy
-   '';
- 
-   disabledTests = [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. launch discord
+2. click link
+
+### Expected behavior
+Link to open in firefox
+
+### Notify maintainers
+MP2E@archlinux.us 
+drsingh2518@icloud.com 
+artturin@artturin.com 
+infinidoge@inx.moe
+
+### Metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.0.2, NixOS, 22.11 (Raccoon), 22.11pre419179.b7d8c687782`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/197088
