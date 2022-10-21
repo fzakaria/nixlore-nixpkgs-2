@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fsql: 0.5.0 -> 0.5.1
-Date: Fri, 21 Oct 2022 20:55:05 +0000
-Message-ID: <196746.merged.1666385705@nixpkgs.nixlore.dev>
-In-Reply-To: <196746@nixpkgs.nixlore.dev>
-References: <196746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.72.2.22286 -> 1.72.2.22289
+Date: Fri, 21 Oct 2022 20:59:03 +0000
+Message-ID: <196998.c1287430882@nixpkgs.nixlore.dev>
+In-Reply-To: <196998@nixpkgs.nixlore.dev>
+References: <196998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196746
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196998#issuecomment-1287430882
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e902243667584daf6e558bafd3bde3ab370af2c4.
+duplicate of @196543
