@@ -1,20 +1,31 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] vault-medusa: Add myself as maintainer
-Date: Fri, 21 Oct 2022 11:14:55 +0000
-Message-ID: <197061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vault-medusa: Add myself as maintainer
+Date: Fri, 21 Oct 2022 11:14:56 +0000
+Message-ID: <197061.patch.c50f51e7018f@nixpkgs.nixlore.dev>
+In-Reply-To: <197061@nixpkgs.nixlore.dev>
+References: <197061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197061/commits/c50f51e7018fed26440a508262651d5bde54c137
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #190143.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 9eb6f65782a4165badc4c217d53a5cbe76c37a72)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197061
-base-commit: d52297c4bdf280380bae3d9709d90ff438ee3866
+ pkgs/tools/security/vault-medusa/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/security/vault-medusa/default.nix b/pkgs/tools/security/vault-medusa/default.nix
+index 552fa90a4c14..f248890ad03b 100644
+--- a/pkgs/tools/security/vault-medusa/default.nix
++++ b/pkgs/tools/security/vault-medusa/default.nix
+@@ -17,6 +17,6 @@ buildGoModule rec {
+     description = "A cli tool for importing and exporting Hashicorp Vault secrets";
+     homepage = "https://github.com/jonasvinther/medusa";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ "bpaulin" ];
++    maintainers = with maintainers; [ onny ];
+   };
+ }
