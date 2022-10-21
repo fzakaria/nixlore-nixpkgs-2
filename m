@@ -1,30 +1,24 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfive-unstable: 2020-02-15 -> 2022-05-19
-Date: Fri, 21 Oct 2022 20:14:34 +0000
-Message-ID: <196828.c1287393620@nixpkgs.nixlore.dev>
-In-Reply-To: <196828@nixpkgs.nixlore.dev>
-References: <196828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-review: Use gitMinimal instead of git to reduce download size
+Date: Fri, 21 Oct 2022 20:49:47 +0000
+Message-ID: <196991.c1287424076@nixpkgs.nixlore.dev>
+In-Reply-To: <196991@nixpkgs.nixlore.dev>
+References: <196991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196828#issuecomment-1287393620
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196991#issuecomment-1287424076
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build libfive
+> If you have a normal git already installed this will actually increase system closure size because then you have both installed. 
 
-Fails for me on macos 10.15:
-```
-FAILED: libfive/src/CMakeFiles/libfive.dir/eval/eval_jacobian.cpp.o 
-/nix/store/w20by2g6j2zkckixf1mmj60n3dqm7hc3-clang-wrapper-11.1.0/bin/clang++ -Dlibfive_EXPORTS -I/tmp/nix-build-libfive-unstable-2022-05-19.drv-0/source/libfive/src/../include -isystem /nix/store/2c70basc65vx9c29j1fk49bzgg11frin-eigen-3.4.0/include/eigen3 -Wall -Wextra -g -fPIC -pedantic -Werror=switch -march=native -O3 -DNDEBUG 
-In file included from /tmp/nix-build-libfive-unstable-2022-05-19.drv-0/source/libfive/src/eval/eval_jacobian.cpp:10:
-In file included from /tmp/nix-build-libfive-unstable-2022-05-19.drv-0/source/libfive/src/../include/libfive/eval/eval_jacobian.hpp:13:
-In file included from /tmp/nix-build-libfive-unstable-2022-05-19.drv-0/source/libfive/src/../include/libfive/eval/eval_feature.hpp:13:
-In file included from /tmp/nix-build-libfive-unstable-2022-05-19.drv-0/source/libfive/src/../include/libfive/eval/eval_deriv_array.hpp:13:
-/tmp/nix-build-libfive-unstable-2022-05-19.drv-0/source/libfive/src/../include/libfive/eval/eval_array.hpp:127:5: error: use of undeclared identifier 'aligned_alloc'
-    ALIGNED_OPERATOR_NEW_AND_DELETE(ArrayEvaluator)
-    ^
-/tmp/nix-build-libfive-unstable-2022-05-19.drv-0/source/libfive/src/../include/libfive/render/brep/default_new_delete.hpp:61:16: note: expanded from macro 'ALIGNED_OPERATOR_NEW_AND_DELETE'
-        return aligned_alloc(std::alignment_of_v<T>, size);
-```
+You would need to use the same channel for your shell and your system. I am on unstable so from time to time it fetch different version of git. for instance I have 2.37.3 and 2.37.2 each downloading perl + my system git (I am on Darwin)
+
+> If so we can't change this because then we would be missing git ssh support.
+
+With this I am able to clone from ssh url.
+`nix shell -i nixpkgs#gitMinimal nixpkgs#openssh`
+
+Also I don't understand for which feature perl is pulled in gitMinimal `-i` and `-p` works fine so I think this comment is outdated https://github.com/git/git/blob/45c9f05c44b1cb6bd2d6cb95a22cf5e3d21d5b63/INSTALL#L122-L130
