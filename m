@@ -1,32 +1,15 @@
-From: "ianmjones" <ianmjones@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: fix *.desktop files Exec commands
-Date: Fri, 21 Oct 2022 14:26:21 +0000
-Message-ID: <196994.c1287042711@nixpkgs.nixlore.dev>
-In-Reply-To: <196994@nixpkgs.nixlore.dev>
-References: <196994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre-web: don't use the flask_login alias
+Date: Fri, 21 Oct 2022 14:30:13 +0000
+Message-ID: <197024.c1287047634@nixpkgs.nixlore.dev>
+In-Reply-To: <197024@nixpkgs.nixlore.dev>
+References: <197024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196994#issuecomment-1287042711
-X-GitHub-Login: ianmjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197024#issuecomment-1287047634
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 196994` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  14 packages built:
-
-- jpsxdec
-- libreoffice (libreoffice-still)
-- libreoffice-fresh
-- libreoffice-fresh-unwrapped
-- libreoffice-qt
-- libreoffice-still-unwrapped
-- openlp
-- openlpFull
-- paperwork
-- python310Packages.paperwork-backend
-- python310Packages.paperwork-shell
-- python39Packages.paperwork-backend
-- python39Packages.paperwork-shell
-- unoconv
+It wasn't detected by OfBorg, no idea why.  (it has a step that seems like it should detect such a thing but maybe it doesn't evaluate all packages)
