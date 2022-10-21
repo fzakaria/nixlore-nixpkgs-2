@@ -1,19 +1,17 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "calavera" <calavera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.faraday:_0.8.1_=E2=86=92_0.8.2?=
-Date: Fri, 21 Oct 2022 01:36:32 +0000
-Message-ID: <196958.r1150201632@nixpkgs.nixlore.dev>
-In-Reply-To: <196958@nixpkgs.nixlore.dev>
-References: <196958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-lambda: init at 0.11.2
+Date: Fri, 21 Oct 2022 01:39:22 +0000
+Message-ID: <196701.c1286348031@nixpkgs.nixlore.dev>
+In-Reply-To: <196701@nixpkgs.nixlore.dev>
+References: <196701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196958#pullrequestreview-1150201632
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196701#issuecomment-1286348031
+X-GitHub-Login: calavera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+this is awesome @taylor1791 !
 
-` nix build github:vbgl/nixpkgs/ocaml-faraday-0.8.2#ocaml-ng.ocamlPackages_4_08.faraday` and ` nix build github:vbgl/nixpkgs/ocaml-faraday-0.8.2#ocaml-ng.ocamlPackages_4_08.faraday` compile fine on x86_64-darwin. However I can't post result of Nixpkgs-reviews it seem to be unrelated breakage
-
-Reviewed-by: Et7f3 <Et7f3@users.noreply.github.com>
+Make sure `zig` is also available as a runtime dependency, since Cargo Lambda uses it for cross compiling.
