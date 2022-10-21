@@ -1,15 +1,21 @@
-From: "dguibert" <dguibert@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudnn: fix 8.6.0 src url after upstream change
-Date: Fri, 21 Oct 2022 08:25:50 +0000
-Message-ID: <196983.merged.1666340750@nixpkgs.nixlore.dev>
-In-Reply-To: <196983@nixpkgs.nixlore.dev>
-References: <196983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.life360: 5.1.1 -> 5.2.0
+Date: Fri, 21 Oct 2022 08:28:40 +0000
+Message-ID: <197037.c1286636072@nixpkgs.nixlore.dev>
+In-Reply-To: <197037@nixpkgs.nixlore.dev>
+References: <197037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196983
-X-GitHub-Login: dguibert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197037#issuecomment-1286636072
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37270ca43f787cb134b708caddf76253cca24252.
+Result of `nixpkgs-review pr 197037` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- home-assistant-component-tests.life360
+- python310Packages.life360
+- python39Packages.life360
