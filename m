@@ -1,15 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sylpheed: apply patch for CVE-2021-37746
-Date: Fri, 21 Oct 2022 20:31:46 +0000
-Message-ID: <195335.c1287408361@nixpkgs.nixlore.dev>
-In-Reply-To: <195335@nixpkgs.nixlore.dev>
-References: <195335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wayqt, qtgreet: init
+Date: Fri, 21 Oct 2022 21:55:36 +0000
+Message-ID: <195371.rc1002210436@nixpkgs.nixlore.dev>
+In-Reply-To: <195371.patch.4984ee8bbbc8@nixpkgs.nixlore.dev>
+References: <195371@nixpkgs.nixlore.dev> <195371.patch.4984ee8bbbc8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195335#issuecomment-1287408361
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195371#discussion_r1002210436
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #197115 for `release-22.05`.
+> diff --git a/pkgs/applications/display-managers/greetd/qtgreet/default.nix b/pkgs/applications/display-managers/greetd/qtgreet/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +
+> +  qtbase,
+> +  json_c,
+> +  wlroots,
+> +  wayqt,
+> +  wayland,
+> +  pixman
+> +}:
+
+Alejandra shouldn't be used in nixpkgs.
