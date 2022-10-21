@@ -1,15 +1,16 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux: enable PERSISTENT_KEYRINGS and KEYS_REQUEST_CACHE
-Date: Fri, 14 Oct 2022 12:46:01 +0000
-Message-ID: <184770.merged.1665751561@nixpkgs.nixlore.dev>
-In-Reply-To: <184770@nixpkgs.nixlore.dev>
-References: <184770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmctl: fix version encoded inside binary
+Date: Fri, 21 Oct 2022 01:14:05 +0000
+Message-ID: <184978.c1286334204@nixpkgs.nixlore.dev>
+In-Reply-To: <184978@nixpkgs.nixlore.dev>
+References: <184978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184770
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184978#issuecomment-1286334204
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71f2836fbab0f8697119255b6edc7d5f1f3309b9.
+Log is available at:
+https://r.ryantm.com/log/cmctl/2022-10-20.log
