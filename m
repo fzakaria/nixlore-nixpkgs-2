@@ -1,40 +1,44 @@
-From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/58] avahi: add patch for CVE-2021-3468
-Date: Fri, 21 Oct 2022 10:47:23 +0000
-Message-ID: <197057.patch.4a7bf1fce12d@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/58] tzdata: 2022b -> 2022c
+Date: Fri, 21 Oct 2022 10:47:24 +0000
+Message-ID: <197057.patch.bd08df0fc8ad@nixpkgs.nixlore.dev>
 In-Reply-To: <197057@nixpkgs.nixlore.dev>
 References: <197057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197057/commits/4a7bf1fce12d470a48a502bdefa1456a0b8079d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197057/commits/bd08df0fc8ad86d47ec7c8106c19ff2f1a9f93f5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 039e1a05f5db32f5e9ff9dfe13501d631b7001bf)
+https://mm.icann.org/pipermail/tz-announce/2022-August/000072.html
+(cherry picked from commit 913ea47f6ba806e964251061ed58989a12b78577)
 ---
- pkgs/development/libraries/avahi/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/data/misc/tzdata/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/avahi/default.nix b/pkgs/development/libraries/avahi/default.nix
-index 1732b5df04e2..511ea4d1e4be 100644
---- a/pkgs/development/libraries/avahi/default.nix
-+++ b/pkgs/development/libraries/avahi/default.nix
-@@ -33,10 +33,16 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
+index 7cb13e0535ee..1a6cba44ef87 100644
+--- a/pkgs/data/misc/tzdata/default.nix
++++ b/pkgs/data/misc/tzdata/default.nix
+@@ -2,16 +2,16 @@
  
-   patches = [
-     ./no-mkdir-localstatedir.patch
-+    # CVE-2021-36217 / CVE-2021-3502
-     (fetchpatch {
-       url = "https://github.com/lathiat/avahi/commit/9d31939e55280a733d930b15ac9e4dda4497680c.patch";
-       sha256 = "sha256-BXWmrLWUvDxKPoIPRFBpMS3T4gijRw0J+rndp6iDybU=";
+ stdenv.mkDerivation rec {
+   pname = "tzdata";
+-  version = "2022b";
++  version = "2022c";
+ 
+   srcs = [
+     (fetchurl {
+       url = "https://data.iana.org/time-zones/releases/tzdata${version}.tar.gz";
+-      hash = "sha256-9ZDq8Eo5UkVCbCvk+uccFDrqXOvBEIi3oKVwRGHfOX0=";
++      hash = "sha256-aXT040i/IyMnS1bf+edQAkfjFZ6qS0hd+gzWbnXBS/4=";
      })
-+    # CVE-2021-3468
-+    (fetchpatch {
-+      url = "https://github.com/lathiat/avahi/commit/447affe29991ee99c6b9732fc5f2c1048a611d3b.patch";
-+      sha256 = "sha256-qWaCU1ZkCg2PmijNto7t8E3pYRN/36/9FrG8okd6Gu8=";
-+    })
+     (fetchurl {
+       url = "https://data.iana.org/time-zones/releases/tzcode${version}.tar.gz";
+-      hash = "sha256-urINlD5ZoyGENfSNhopOVS8Y1tfz3RKGYMVmDIC4oF8=";
++      hash = "sha256-Pnzh82IMwEgZB8fgdNaZEHkyhb/+DKMx7xptGuPqkMw=";
+     })
    ];
  
-   buildInputs = [ libdaemon dbus glib expat libiconv libevent ]
