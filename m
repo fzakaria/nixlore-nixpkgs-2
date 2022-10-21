@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dolibarr: 16.0.0 -> 16.0.1
-Date: Fri, 21 Oct 2022 09:07:48 +0000
-Message-ID: <197043.patch.0b53d19370f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/dolibarr: add to all-tests
+Date: Fri, 21 Oct 2022 09:07:49 +0000
+Message-ID: <197043.patch.48adf8f8d12c@nixpkgs.nixlore.dev>
 In-Reply-To: <197043@nixpkgs.nixlore.dev>
 References: <197043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197043/commits/0b53d19370f4f02703c1c4e5310e793190581ecc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197043/commits/48adf8f8d12cda558dba35afa9d35fc674f5d0b1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/dolibarr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/all-tests.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/servers/web-apps/dolibarr/default.nix b/pkgs/servers/web-apps/dolibarr/default.nix
-index a0eacd743d00..0d6de0c61999 100644
---- a/pkgs/servers/web-apps/dolibarr/default.nix
-+++ b/pkgs/servers/web-apps/dolibarr/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dolibarr";
--  version = "16.0.0";
-+  version = "16.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "Dolibarr";
-     repo = "dolibarr";
-     rev = version;
--    sha256 = "sha256-6BS1UHcfxiG1AXJSagxydtl5TU7tyZt21Q3geNmwkYY=";
-+    sha256 = "sha256-67Ox0DP4vfiz8GgD3nfa4FyB6Qrqkc2zt1iMS584CWs=";
-   };
- 
-   dontBuild = true;
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 91291d2bbfec..6bb366c19bdf 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -170,6 +170,7 @@ in {
+   documentation = pkgs.callPackage ../modules/misc/documentation/test.nix { inherit nixosLib; };
+   doh-proxy-rust = handleTest ./doh-proxy-rust.nix {};
+   dokuwiki = handleTest ./dokuwiki.nix {};
++  dolibarr = handleTest ./dolibarr.nix {};
+   domination = handleTest ./domination.nix {};
+   dovecot = handleTest ./dovecot.nix {};
+   drbd = handleTest ./drbd.nix {};
