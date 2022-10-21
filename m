@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nvidia-ml-py: init 11.515.48
-Date: Wed, 19 Oct 2022 09:51:05 +0000
-Message-ID: <189028.c1283731875@nixpkgs.nixlore.dev>
-In-Reply-To: <189028@nixpkgs.nixlore.dev>
-References: <189028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zram: support built-in zram
+Date: Fri, 21 Oct 2022 21:20:14 +0000
+Message-ID: <188958.r1151564746@nixpkgs.nixlore.dev>
+In-Reply-To: <188958@nixpkgs.nixlore.dev>
+References: <188958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189028#issuecomment-1283731875
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188958#pullrequestreview-1151564746
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/python-dll-import/22594/3
+Reviewed-by: rapenne-s <rapenne-s@users.noreply.github.com>
