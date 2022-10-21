@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Microsoft Intune Portal
-Date: Fri, 21 Oct 2022 05:41:42 +0000
-Message-ID: <196237.c1286486456@nixpkgs.nixlore.dev>
-In-Reply-To: <196237@nixpkgs.nixlore.dev>
-References: <196237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-tools: add patch to fix build against 6.0 kernel headers
+Date: Fri, 21 Oct 2022 06:31:29 +0000
+Message-ID: <196146.c1286518716@nixpkgs.nixlore.dev>
+In-Reply-To: <196146@nixpkgs.nixlore.dev>
+References: <196146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196237#issuecomment-1286486456
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196146#issuecomment-1286518716
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Upstream merged a similar patch in the meantime: https://github.com/nmeum/android-tools/pull/85
 
-https://discourse.nixos.org/t/microsoft-defender-for-endpoint/22572/2
+They're exactly the same, except they have additional diffs in `usb_close()` and `register_device()`.  I'd expect their patch is more correct, but I haven't _really_ reviewed either.
