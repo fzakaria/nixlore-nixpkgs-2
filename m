@@ -1,15 +1,32 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ianmjones" <ianmjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] openssl_1_1: use less
-Date: Fri, 21 Oct 2022 14:26:10 +0000
-Message-ID: <196906.c1287042453@nixpkgs.nixlore.dev>
-In-Reply-To: <196906@nixpkgs.nixlore.dev>
-References: <196906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: fix *.desktop files Exec commands
+Date: Fri, 21 Oct 2022 14:26:21 +0000
+Message-ID: <196994.c1287042711@nixpkgs.nixlore.dev>
+In-Reply-To: <196994@nixpkgs.nixlore.dev>
+References: <196994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196906#issuecomment-1287042453
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196994#issuecomment-1287042711
+X-GitHub-Login: ianmjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally a minor update run that goes into the next staging-next cycle, but then we'd ideally need to start today.
+Result of `nixpkgs-review pr 196994` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  14 packages built:
+
+- jpsxdec
+- libreoffice (libreoffice-still)
+- libreoffice-fresh
+- libreoffice-fresh-unwrapped
+- libreoffice-qt
+- libreoffice-still-unwrapped
+- openlp
+- openlpFull
+- paperwork
+- python310Packages.paperwork-backend
+- python310Packages.paperwork-shell
+- python39Packages.paperwork-backend
+- python39Packages.paperwork-shell
+- unoconv
