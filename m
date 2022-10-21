@@ -1,24 +1,15 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: fix *.desktop files Exec commands
-Date: Fri, 21 Oct 2022 19:01:42 +0000
-Message-ID: <196994.rc1002101852@nixpkgs.nixlore.dev>
-In-Reply-To: <196994.patch.10a81d17628b@nixpkgs.nixlore.dev>
-References: <196994@nixpkgs.nixlore.dev> <196994.patch.10a81d17628b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dub: enable aarch64-linux
+Date: Fri, 21 Oct 2022 19:06:53 +0000
+Message-ID: <197022.merged.1666379213@nixpkgs.nixlore.dev>
+In-Reply-To: <197022@nixpkgs.nixlore.dev>
+References: <197022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196994#discussion_r1002101852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197022
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
-> @@ -364,6 +364,11 @@ in
->      ln -s $out/bin/soffice $out/bin/libreoffice
->      ln -s $out/lib/libreoffice/share/xdg $out/share/applications
->  
-> +    for f in $out/share/applications/*.desktop; do
-> +      substituteInPlace "$f" \
-> +        --replace "Exec=libreoffice${major}.${minor}"    "Exec=$out/bin/soffice"
-
-absolute paths in Exec= are problematic, see https://github.com/NixOS/nixpkgs/pull/68035
+Merged into master as 9ad41618237904585993268d74d65c4115e7d370.
