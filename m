@@ -1,38 +1,38 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] pantheon.switchboard-plug-onlineaccounts: 6.5.0 -> 6.5.1
-Date: Sat, 22 Oct 2022 02:14:53 +0000
-Message-ID: <197152.patch.a96548da7027@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] pantheon.switchboard-plug-pantheon-shell: 6.3.0 -> 6.3.1
+Date: Sat, 22 Oct 2022 02:14:54 +0000
+Message-ID: <197152.patch.707720e32da8@nixpkgs.nixlore.dev>
 In-Reply-To: <197152@nixpkgs.nixlore.dev>
 References: <197152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197152/commits/a96548da70279c22fad750338a6e3baf472a6e57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197152/commits/707720e32da8c66cda9f0d1f8b1344e1e1d9f063
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../apps/switchboard-plugs/onlineaccounts/default.nix         | 4 ++--
+ .../apps/switchboard-plugs/pantheon-shell/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/onlineaccounts/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/onlineaccounts/default.nix
-index 7b9fb8bf6989..eea28916220c 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/onlineaccounts/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/onlineaccounts/default.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/pantheon-shell/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/pantheon-shell/default.nix
+index f5941f20bfa8..f79a8d82cf60 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/pantheon-shell/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/pantheon-shell/default.nix
+@@ -25,13 +25,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "switchboard-plug-onlineaccounts";
--  version = "6.5.0";
-+  version = "6.5.1";
+   pname = "switchboard-plug-pantheon-shell";
+-  version = "6.3.0";
++  version = "6.3.1";
  
    src = fetchFromGitHub {
      owner = "elementary";
      repo = pname;
      rev = version;
--    sha256 = "sha256-Q/vvXKyeedn5o7HnL9F5ixSjJS3OWrvvHbzvx2fW2qY=";
-+    sha256 = "sha256-7eKbOf5lD2zwmZc0k9PWGwnqaqXmwgJPmij0WtMT7Qk=";
+-    sha256 = "sha256-xaMoemI87uSlTN6qkxMiC26mdoU7nHTTCRnJgjQFtF4=";
++    sha256 = "sha256-lyqALaPbkAI6MITF353PNVLJT8eGIk8QURR+1mUmrv0=";
    };
  
-   patches = [
+   nativeBuildInputs = [
