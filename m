@@ -1,31 +1,22 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonic-server: init at 1.4.0
-Date: Sat, 22 Oct 2022 12:24:10 +0000
-Message-ID: <196937.rc1002456630@nixpkgs.nixlore.dev>
-In-Reply-To: <196937.patch.35da064ed574@nixpkgs.nixlore.dev>
-References: <196937@nixpkgs.nixlore.dev> <196937.patch.35da064ed574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] evolution-data-server: add darwin support
+Date: Sat, 22 Oct 2022 12:28:45 +0000
+Message-ID: <196577.rc1002457147@nixpkgs.nixlore.dev>
+In-Reply-To: <196577.rc1002456033@nixpkgs.nixlore.dev>
+References: <196577@nixpkgs.nixlore.dev> <196577.rc1002456033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196937#discussion_r1002456630
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196577#discussion_r1002457147
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/search/sonic-server/default.nix b/pkgs/servers/search/sonic-server/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +    substitute \
-> +      ./examples/config/systemd.service $out/usr/lib/systemd/system/sonic-server.service \
-> +      --replace /bin/sonic $out/bin/sonic \
-> +      --replace /etc/sonic.cfg $out/etc/sonic/config.cfg
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Fast, lightweight and schema-less search backend.";
+> diff --git a/pkgs/desktops/gnome/core/evolution-data-server/default.nix b/pkgs/desktops/gnome/core/evolution-data-server/default.nix
+> @@ -32,6 +32,7 @@
+>  , ninja
+>  , libkrb5
+>  , openldap
+> +, enableOAuth2 ? !webkitgtk_4_1.meta.broken
 
-```suggestion
-    description = "Fast, lightweight and schema-less search backend";
-```
-
-CONTRIBUTING.md requires descriptions not end in punctuation
+Done.
