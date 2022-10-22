@@ -1,77 +1,77 @@
 From: "Peter Pentchev" <roam@ringlet.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] python3Packages.backports-strenum: init at 1.2.4
-Date: Sat, 22 Oct 2022 23:02:09 +0000
-Message-ID: <197288.patch.949646815de3@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] python3Packages.cfg_diag: init at 0.4.0
+Date: Sat, 22 Oct 2022 23:02:10 +0000
+Message-ID: <197288.patch.c53f3cebb4bc@nixpkgs.nixlore.dev>
 In-Reply-To: <197288@nixpkgs.nixlore.dev>
 References: <197288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197288/commits/949646815de38d6665430a15fd7a80b0ad3f2f5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197288/commits/c53f3cebb4bce144a1d17e62fa74b2774e498e42
 X-GitHub-Login: ppentchev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../backports-strenum/default.nix             | 38 +++++++++++++++++++
+ .../python-modules/cfg_diag/default.nix       | 38 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/backports-strenum/default.nix
+ create mode 100644 pkgs/development/python-modules/cfg_diag/default.nix
 
-diff --git a/pkgs/development/python-modules/backports-strenum/default.nix b/pkgs/development/python-modules/backports-strenum/default.nix
+diff --git a/pkgs/development/python-modules/cfg_diag/default.nix b/pkgs/development/python-modules/cfg_diag/default.nix
 new file mode 100644
-index 000000000000..b82aa59b2ae0
+index 000000000000..60dd1b8f6627
 --- /dev/null
-+++ b/pkgs/development/python-modules/backports-strenum/default.nix
++++ b/pkgs/development/python-modules/cfg_diag/default.nix
 @@ -0,0 +1,38 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pythonAtLeast
-+, python
-+, setuptools-scm
++{ buildPythonPackage
++, fetchFromGitHub
++, lib
 +, pytestCheckHook
++, setuptools
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "backports-strenum";
-+  version = "1.2.4";
++let
++  cfg_diag = buildPythonPackage rec {
++    pname = "cfg_diag";
++    version = "0.4.0";
++    format = "pyproject";
 +
-+  disabled = pythonAtLeast "3.11";
++    src = fetchFromGitHub {
++      owner = "storpool";
++      repo = "python-cfg_diag";
++      rev = "release/${version}";
++      sha256 = "y9g/0JzbeF1gab/HaTfKj1AtAdcY6LO1aeEn+A2Ms/s=";
++    };
 +
-+  src = fetchPypi {
-+    inherit version;
-+    pname = "backports.strenum";
-+    sha256 = "sha256-h7Z/0UE6886Vm1ZdhN3vmXds3ZemLi/S0FUM2swhDe4=";
++    meta = with lib; {
++      homepage = "https://github.com/storpool/python-cfg_diag";
++      description = "A common configuration-storage class with a .diag() method";
++      license = licenses.bsd2;
++      maintainers = with maintainers; [ ppentchev ];
++    };
++
++    propagatedBuildInputs = [
++      setuptools
++    ];
++
++    checkInputs = [
++      pytestCheckHook
++    ];
++    pythonImportsCheck = [ "cfg_diag" ];
 +  };
-+
-+  propagatedBuildInputs = [
-+    setuptools-scm
-+  ];
-+
-+  pythonImportsCheck = [ "backports.strenum" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  meta = with lib; {
-+    description = "Backport of the standard library module strenum";
-+    homepage = "https://github.com/clbarnes/backports.strenum";
-+    license = licenses.psfl;
-+    maintainers = with maintainers; [ ppentchev ];
-+  };
-+}
++in
++cfg_diag
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ace7eaf4044e..1fe24391f07c 100644
+index 1fe24391f07c..9e9e2fb7083d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1175,6 +1175,8 @@ self: super: with self; {
+@@ -1719,6 +1719,8 @@ self: super: with self; {
  
-   backports-shutil-which = callPackage ../development/python-modules/backports-shutil-which { };
+   cfgv = callPackage ../development/python-modules/cfgv { };
  
-+  backports-strenum = callPackage ../development/python-modules/backports-strenum { };
++  cfg_diag = callPackage ../development/python-modules/cfg_diag { };
 +
-   backports_tempfile = callPackage ../development/python-modules/backports_tempfile { };
+   cfn-flip = callPackage ../development/python-modules/cfn-flip { };
  
-   backports_unittest-mock = callPackage ../development/python-modules/backports_unittest-mock { };
+   cfn-lint = callPackage ../development/python-modules/cfn-lint { };
