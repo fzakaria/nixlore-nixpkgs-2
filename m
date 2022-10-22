@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yukiisbored" <yukiisbored@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flow: 0.190.0 -> 0.190.1
-Date: Sat, 22 Oct 2022 13:34:10 +0000
-Message-ID: <197226.patch.061659268e0d@nixpkgs.nixlore.dev>
-In-Reply-To: <197226@nixpkgs.nixlore.dev>
-References: <197226@nixpkgs.nixlore.dev>
+Subject: All labels should have descriptions
+Date: Sat, 22 Oct 2022 13:36:51 +0000
+Message-ID: <197227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197226/commits/061659268e0dc138860e068f34760d28fb8e1b08
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197227
+X-GitHub-Login: yukiisbored
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/flow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Problem
 
-diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
-index 4cf5bc4b93f6..147fb131b185 100644
---- a/pkgs/development/tools/analysis/flow/default.nix
-+++ b/pkgs/development/tools/analysis/flow/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "flow";
--  version = "0.190.0";
-+  version = "0.190.1";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "flow";
-     rev = "v${version}";
--    sha256 = "sha256-/MxV1nbOwqW1SKaKhWFpdg6PuQflmqRgF76/JPuegRg=";
-+    sha256 = "sha256-mDNzqNKXQ3H25y+T/E3yooPPhgA5Pz1q/Tm24l5bWK8=";
-   };
- 
-   makeFlags = [ "FLOW_RELEASE=1" ];
+Currently the nixpkgs repository has 167 labels and most of them lack a description of what each of them mean. This is especially confusing with labels such as [`8.has: package (new)`](https://github.com/NixOS/nixpkgs/labels/8.has:%20package%20(new)), [`8.has: package (update)`](https://github.com/NixOS/nixpkgs/labels/8.has:%20package%20(update)) which aren't clear, even if you look at the list of issues.
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+## Proposal
+
+Every single label must have a clear and concise description on what they mean and what kind of issues / pull requests should have them.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/197227
