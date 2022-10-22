@@ -1,15 +1,17 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "mschwaig" <mschwaig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skytemple: 1.3.10 -> 1.3.11.post1
-Date: Sat, 22 Oct 2022 11:21:34 +0000
-Message-ID: <193000.c1287764443@nixpkgs.nixlore.dev>
-In-Reply-To: <193000@nixpkgs.nixlore.dev>
-References: <193000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add issue template for unreproducible packages
+Date: Sat, 22 Oct 2022 12:17:12 +0000
+Message-ID: <192724.r1151946772@nixpkgs.nixlore.dev>
+In-Reply-To: <192724@nixpkgs.nixlore.dev>
+References: <192724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193000#issuecomment-1287764443
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192724#pullrequestreview-1151946772
+X-GitHub-Login: mschwaig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested some of the complex function (applying patches, displaying graph, running the ROM). They work.
+Approved.
+
+Reviewed-by: mschwaig <mschwaig@users.noreply.github.com>
