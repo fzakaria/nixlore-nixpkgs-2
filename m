@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "IceDBorn" <IceDBorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nodejs failed to build on aarch64-darwin on Hydra
-Date: Fri, 21 Oct 2022 23:36:51 +0000
-Message-ID: <193331.closed.1666395411@nixpkgs.nixlore.dev>
-In-Reply-To: <193331@nixpkgs.nixlore.dev>
-References: <193331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] protonup-ng: init at 0.2.1
+Date: Sat, 22 Oct 2022 06:29:11 +0000
+Message-ID: <193062.closed.1666420151@nixpkgs.nixlore.dev>
+In-Reply-To: <193062@nixpkgs.nixlore.dev>
+References: <193062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193331
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193062
+X-GitHub-Login: IceDBorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
