@@ -1,54 +1,50 @@
 From: "Peter Pentchev" <roam@ringlet.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] python3Packages.trivver: init at 2.2.2
-Date: Sat, 22 Oct 2022 23:02:11 +0000
-Message-ID: <197288.patch.3b5ffabd4fbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] python3Packages.typedload: init at 2.22
+Date: Sat, 22 Oct 2022 23:02:12 +0000
+Message-ID: <197288.patch.321a2016bd71@nixpkgs.nixlore.dev>
 In-Reply-To: <197288@nixpkgs.nixlore.dev>
 References: <197288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197288/commits/3b5ffabd4fbe692ed022c3efae49c76dad274bd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197288/commits/321a2016bd71826ee07f8f164c643926d2610a6f
 X-GitHub-Login: ppentchev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/trivver/default.nix        | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/trivver/default.nix
+ .../python-modules/typedload/default.nix      | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/typedload/default.nix
 
-diff --git a/pkgs/development/python-modules/trivver/default.nix b/pkgs/development/python-modules/trivver/default.nix
+diff --git a/pkgs/development/python-modules/typedload/default.nix b/pkgs/development/python-modules/typedload/default.nix
 new file mode 100644
-index 000000000000..dc4a313e09b8
+index 000000000000..067ca0c7e025
 --- /dev/null
-+++ b/pkgs/development/python-modules/trivver/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/typedload/default.nix
+@@ -0,0 +1,32 @@
 +{ buildPythonPackage
-+, fetchFromGitLab
++, fetchPypi
 +, lib
-+, ddt
-+, pytestCheckHook
 +, setuptools
 +}:
 +
 +let
-+  trivver = buildPythonPackage rec {
-+    pname = "trivver";
-+    version = "2.2.2";
++  typedload = buildPythonPackage rec {
++    pname = "typedload";
++    version = "2.22";
 +    format = "pyproject";
 +
-+    src = fetchFromGitLab {
-+      owner = "ppentchev";
-+      repo = "python-trivver";
-+      rev = "release/${version}";
-+      sha256 = "Qh9tg7CCYLSfogYEJLpfBG0y3jF1jIjhD0Y0XvGo/VQ=";
++    src = fetchPypi {
++      inherit pname version;
++      sha256 = "k1mhAbdwmySxDDqvoxSP9A0VCxtJ+PFGs0m9QDQwywY=";
 +    };
 +
 +    meta = with lib; {
-+      homepage = "https://gitlab.com/ppentchev/python-trivver";
-+      description = " Compare package versions in all their varied glory";
-+      license = licenses.bsd2;
++      homepage = "https://ltworf.github.io/typedload/";
++      description = "Load and dump json-like data into typed data structures";
++      license = licenses.gpl3;
 +      maintainers = with maintainers; [ ppentchev ];
 +    };
 +
@@ -56,24 +52,20 @@ index 000000000000..dc4a313e09b8
 +      setuptools
 +    ];
 +
-+    checkInputs = [
-+      ddt
-+      pytestCheckHook
-+    ];
-+    pythonImportsCheck = [ "trivver" ];
++    pythonImportsCheck = [ "typedload" ];
 +  };
 +in
-+trivver
++typedload
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9e9e2fb7083d..ef46907fa75c 100644
+index ef46907fa75c..9969782ab9f9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12228,6 +12228,8 @@ self: super: with self; {
+@@ -12330,6 +12330,8 @@ self: super: with self; {
  
-   trio-websocket = callPackage ../development/python-modules/trio-websocket { };
+   typed-settings = callPackage ../development/python-modules/typed-settings { };
  
-+  trivver = callPackage ../development/python-modules/trivver { };
++  typedload = callPackage ../development/python-modules/typedload { };
 +
-   troposphere = callPackage ../development/python-modules/troposphere { };
+   typeguard = callPackage ../development/python-modules/typeguard { };
  
-   trove-classifiers = callPackage ../development/python-modules/trove-classifiers { };
+   typepy = callPackage ../development/python-modules/typepy { };
