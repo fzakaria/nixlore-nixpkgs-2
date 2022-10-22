@@ -1,19 +1,19 @@
 From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: unable to resume from suspend
-Date: Fri, 07 Oct 2022 13:24:00 +0000
-Message-ID: <119843.c1271589491@nixpkgs.nixlore.dev>
+Date: Sat, 22 Oct 2022 00:55:32 +0000
+Message-ID: <119843.c1287564186@nixpkgs.nixlore.dev>
 In-Reply-To: <119843@nixpkgs.nixlore.dev>
 References: <119843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119843#issuecomment-1271589491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119843#issuecomment-1287564186
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They told me they only support the operating systems RHEL, Ubuntu, SLED / SLES and Windows. So we don't get any support.
+I was able to reproduce the issue on Ubuntu and created a new issue: https://gitlab.freedesktop.org/drm/amd/-/issues/2223
 
-For a screenshot of their reply, see my social media post: https://chaos.social/@davidak/109127096164812811
+I was not able to create a new support ticket since their contact form is broken:
 
-So i think the only thing we can do is using a kernel version that works stable and avoid those that crash often.
+![Screenshot from 2022-10-22 02-02-30](https://user-images.githubusercontent.com/91113/197309220-10157410-566f-4f77-9b58-3fc5042b20c0.png)
