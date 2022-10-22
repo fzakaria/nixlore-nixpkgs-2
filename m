@@ -1,133 +1,118 @@
 From: "laalsaas" <laalsaas@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mepo: 0.4.2 -> 1.1
-Date: Sat, 22 Oct 2022 21:55:11 +0000
-Message-ID: <197275.patch.e6b777307252@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mepo: init module
+Date: Sat, 22 Oct 2022 21:55:12 +0000
+Message-ID: <197275.patch.5f07247a0738@nixpkgs.nixlore.dev>
 In-Reply-To: <197275@nixpkgs.nixlore.dev>
 References: <197275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197275/commits/e6b77730725277ce96284c715ac26d0c10215876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197275/commits/5f07247a07387d29e2323e4856d5992b67efdac6
 X-GitHub-Login: laalsaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/mepo/default.nix | 53 +++++++++++++------------
- pkgs/top-level/all-packages.nix         |  1 -
- 2 files changed, 28 insertions(+), 26 deletions(-)
+ .../from_md/release-notes/rl-2211.section.xml |  8 ++++
+ .../manual/release-notes/rl-2211.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/mepo.nix               | 46 +++++++++++++++++++
+ 4 files changed, 57 insertions(+)
+ create mode 100644 nixos/modules/programs/mepo.nix
 
-diff --git a/pkgs/applications/misc/mepo/default.nix b/pkgs/applications/misc/mepo/default.nix
-index 1afcd3c3f1a7..5a7640c2414f 100644
---- a/pkgs/applications/misc/mepo/default.nix
-+++ b/pkgs/applications/misc/mepo/default.nix
-@@ -4,38 +4,38 @@
- , pkg-config
- , zig
- , makeWrapper
-+, busybox
- , curl
- , SDL2
- , SDL2_gfx
- , SDL2_image
- , SDL2_ttf
-+, findutils
- , jq
- , ncurses
--, inconsolata-nerdfont
--, dmenu
--, xdotool
--, bemenu
--, withX11 ? false
-+, gnome
-+, xorg
-+, util-linux
-+, gpsd
-+, geoclue2-with-demo-agent
- }:
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+index a2f67d2707ee..107e5cde107b 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+@@ -457,6 +457,14 @@
+           <link linkend="opt-services.uptime-kuma.enable">services.uptime-kuma</link>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <link xlink:href="https://mepo.milesalan.com">Mepo</link>, a
++          fast, simple, hackable OSM map viewer for mobile and desktop
++          Linux. Available as
++          <link linkend="opt-programs.mepo.enable">programs.mepo.enable</link>.
++        </para>
++      </listitem>
+     </itemizedlist>
+   </section>
+   <section xml:id="sec-release-22.11-incompatibilities">
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+index 3540881c4622..bccbfe33374d 100644
+--- a/nixos/doc/manual/release-notes/rl-2211.section.md
++++ b/nixos/doc/manual/release-notes/rl-2211.section.md
+@@ -149,6 +149,8 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
  
--let
--  menuInputs = if withX11 then [ dmenu xdotool ] else [ bemenu ];
--in stdenv.mkDerivation rec {
-+stdenv.mkDerivation rec {
-   pname = "mepo";
--  version = "0.4.2";
-+  version = "1.1";
+ - [Uptime Kuma](https://uptime.kuma.pet/), a fancy self-hosted monitoring tool. Available as [services.uptime-kuma](#opt-services.uptime-kuma.enable).
  
-   src = fetchFromSourcehut {
-     owner = "~mil";
-     repo = pname;
-     rev = version;
--    hash = "sha256-k6YXaqB3EwbDPlTvijZf10q+IYwt4/MiqGXL495KIcY=";
-+    hash = "sha256-OIZ617QLjiTiDwcsn0DnRussYtjDkVyifr2mdSqA98A=";
-   };
- 
-   nativeBuildInputs = [ pkg-config zig makeWrapper ];
- 
-   buildInputs = [
--    curl SDL2 SDL2_gfx SDL2_image SDL2_ttf inconsolata-nerdfont jq ncurses
--  ] ++ menuInputs;
-+    curl SDL2 SDL2_gfx SDL2_image SDL2_ttf jq ncurses
-+  ];
- 
-   preBuild = ''
-     export HOME=$TMPDIR
-@@ -54,30 +54,33 @@ in stdenv.mkDerivation rec {
-     runHook preInstall
- 
-     zig build -Drelease-safe=true -Dcpu=baseline --prefix $out install
-+    install -d $out/share/man/man1
-+    $out/bin/mepo -docman > $out/share/man/man1/mepo.1
- 
-     runHook postInstall
-   '';
- 
-   postInstall = ''
--    wrapProgram $out/bin/mepo_dl.sh\
--      --suffix PATH : ${lib.makeBinPath [ jq ncurses ]}
--    wrapProgram $out/bin/mepo_ui_helper_menu.sh\
--      --suffix PATH : ${lib.makeBinPath menuInputs}
--    for script in $(grep -l jq out/bin/mepo_ui_menu_*.sh); do
--      wrapProgram $script --suffix PATH : $out/bin:${lib.makeBinPath [ jq ]}
--    done
--    for prog in $out/bin/mepo*; do
--      if [ ! -f $out/bin/.$(basename $prog)-wrapped ]; then
--        wrapProgram $prog --suffix PATH : $out/bin
--      fi
-+    substituteInPlace $out/bin/mepo_ui_menu_user_pin_updater.sh \
-+      --replace /usr/libexec/geoclue-2.0 ${geoclue2-with-demo-agent}/libexec/geoclue-2.0
-+    substituteInPlace $out/bin/mepo_ui_central_menu.sh \
-+      --replace "grep mepo_" "grep '^\.mepo_\|^mepo_'" \
-+      --replace " ls " " ls -a " #circumvent wrapping for script detection
-+    for program in $out/bin/* ; do
-+      wrapProgram $program \
-+        --suffix PATH : $out/bin:${lib.makeBinPath ([ jq ncurses curl busybox findutils util-linux gpsd gnome.zenity xorg.xwininfo ])}
-     done
-   '';
- 
-   meta = with lib; {
-     description = "Fast, simple, and hackable OSM map viewer";
--    homepage = "https://sr.ht/~mil/mepo/";
-+    longDescription = ''
-+      It is recommended to use the corresponding NixOS module.
-+    '';
++- [Mepo](https://mepo.milesalan.com), a fast, simple, hackable OSM map viewer for mobile and desktop Linux. Available as [programs.mepo.enable](#opt-programs.mepo.enable).
 +
-+    homepage = "https://mepo.milesalan.com";
-     license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ sikmir McSinyx ];
-+    maintainers = with maintainers; [ sikmir McSinyx laalsaas ];
-     platforms = platforms.linux;
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 51a52a449159..c4fc60a13b15 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30240,7 +30240,6 @@ with pkgs;
-   merkaartor = libsForQt5.callPackage ../applications/misc/merkaartor { };
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
  
-   mepo = callPackage ../applications/misc/mepo { };
--  mepo-x11 = callPackage ../applications/misc/mepo { withX11 = true; };
- 
-   meshcentral = callPackage ../tools/admin/meshcentral { };
- 
+ ## Backward Incompatibilities {#sec-release-22.11-incompatibilities}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index cadcb2e99dc9..8dac67f0c308 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -187,6 +187,7 @@
+   ./programs/liboping.nix
+   ./programs/light.nix
+   ./programs/mdevctl.nix
++  ./programs/mepo.nix
+   ./programs/mosh.nix
+   ./programs/mininet.nix
+   ./programs/msmtp.nix
+diff --git a/nixos/modules/programs/mepo.nix b/nixos/modules/programs/mepo.nix
+new file mode 100644
+index 000000000000..4b1706a2a0e5
+--- /dev/null
++++ b/nixos/modules/programs/mepo.nix
+@@ -0,0 +1,46 @@
++{ pkgs, config, lib, ...}:
++with lib;
++let
++  cfg = config.programs.mepo;
++in
++{
++  options.programs.mepo = {
++    enable = mkEnableOption (mdDoc "Mepo");
++
++    locationBackends = {
++      gpsd = mkOption {
++        type = types.bool;
++        default = false;
++        description = mdDoc ''
++          Whether to enable location detection via gpsd.
++          This may require additional configuration of gpsd, see [here](#opt-services.gpsd.enable)
++        '';
++      };
++
++      geoclue = mkOption {
++        type = types.bool;
++        default = true;
++        description = mdDoc "Whether to enable location detection via geoclue";
++      };
++    };
++  };
++
++  config = mkIf cfg.enable {
++    environment.systemPackages = with pkgs; [
++      mepo
++    ] ++ lib.optional cfg.locationBackends.geoclue geoclue2-with-demo-agent
++    ++ lib.optional cfg.locationBackends.gpsd gpsd;
++
++    services.geoclue2 = mkIf cfg.locationBackends.geoclue {
++      enable = true;
++      appConfig.where-am-i = {
++        isAllowed = true;
++        isSystem = false;
++      };
++    };
++
++    services.gpsd.enable = cfg.locationBackends.gpsd;
++  };
++
++  meta.maintainers = with maintainers; [ laalsaas ];
++}
