@@ -1,24 +1,29 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] ocamlPackages.ppxlib: 0.24.0 -> 0.28.0
-Date: Sat, 22 Oct 2022 12:52:58 +0000
-Message-ID: <195515.rc1002463909@nixpkgs.nixlore.dev>
-In-Reply-To: <195515@nixpkgs.nixlore.dev>
-References: <195515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wayqt, qtgreet: init
+Date: Sat, 22 Oct 2022 12:58:00 +0000
+Message-ID: <195371.rc1002464654@nixpkgs.nixlore.dev>
+In-Reply-To: <195371.rc1002210436@nixpkgs.nixlore.dev>
+References: <195371@nixpkgs.nixlore.dev> <195371.rc1002210436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195515#discussion_r1002463909
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195371#discussion_r1002464654
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-> @@ -571,7 +573,9 @@ let
->  
->      gapi-ocaml = callPackage ../development/ocaml-modules/gapi-ocaml { };
->  
-> -    gen_js_api = callPackage ../development/ocaml-modules/gen_js_api { };
-> +    gen_js_api = callPackage ../development/ocaml-modules/gen_js_api {
-> +      ppxlib = ppxlib.override { version = "0.24.0"; };
+> diff --git a/pkgs/applications/display-managers/greetd/qtgreet/default.nix b/pkgs/applications/display-managers/greetd/qtgreet/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +
+> +  qtbase,
+> +  json_c,
+> +  wlroots,
+> +  wayqt,
+> +  wayland,
+> +  pixman
+> +}:
 
-Can you update gen_js_api to 1.1.1 ?
+That is not how it works or could work. If we don't do anything until it is fully automated then we don't get anywhere.
+
+Alejandra purposely decided to do all formatting differently than nixpkgs, nix-fmt or nixpkgs-fmt and we can't use two formatters that are complete opposites.
