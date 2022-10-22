@@ -1,39 +1,40 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.ocaml-recovery-parser: add update script
-Date: Sat, 22 Oct 2022 23:13:47 +0000
-Message-ID: <197290.patch.465bf9742fbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.ocaml-recovery-parser: 0.2.2 -> 0.2.4
+Date: Sat, 22 Oct 2022 23:13:48 +0000
+Message-ID: <197290.patch.94c37b03f30f@nixpkgs.nixlore.dev>
 In-Reply-To: <197290@nixpkgs.nixlore.dev>
 References: <197290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197290/commits/465bf9742fbe6c45927b166839549c39e28a7754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197290/commits/94c37b03f30fdebec8ef4125b76f94ad3eed2f5f
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ocaml/ocaml-recovery-parser/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../development/tools/ocaml/ocaml-recovery-parser/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/tools/ocaml/ocaml-recovery-parser/default.nix b/pkgs/development/tools/ocaml/ocaml-recovery-parser/default.nix
-index 19ce91574bff..7998d1e672a4 100644
+index 7998d1e672a4..0aa456ee6cec 100644
 --- a/pkgs/development/tools/ocaml/ocaml-recovery-parser/default.nix
 +++ b/pkgs/development/tools/ocaml/ocaml-recovery-parser/default.nix
-@@ -4,6 +4,7 @@
- , fix
- , menhirLib
- , menhirSdk
-+, gitUpdater
- }:
+@@ -9,7 +9,7 @@
  
  buildDunePackage rec {
-@@ -26,6 +27,8 @@ buildDunePackage rec {
-     menhirSdk
-   ];
+   pname = "ocaml-recovery-parser";
+-  version = "0.2.2";
++  version = "0.2.4";
  
-+  passthru.updateScript = gitUpdater { };
-+
-   meta = with lib; {
-     description = "A simple fork of OCaml parser with support for error recovery";
-     homepage = "https://github.com/serokell/ocaml-recovery-parser";
+   minimalOCamlVersion = "4.08";
+   useDune2 = true;
+@@ -18,7 +18,7 @@ buildDunePackage rec {
+     owner = "serokell";
+     repo = pname;
+     rev = version;
+-    sha256 = "qQHvAPNQBbsvlQRh19sz9BtfhhMOp3uPthVozc1fpw8=";
++    sha256 = "gOKvjmlcHDOgsTllj2sPL/qNtW/rlNlEVIrosahNsAQ=";
+   };
+ 
+   propagatedBuildInputs = [
