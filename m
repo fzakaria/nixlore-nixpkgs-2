@@ -1,15 +1,23 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kics: 1.6.1 -> 1.6.2
-Date: Sat, 22 Oct 2022 04:24:27 +0000
-Message-ID: <195817.merged.1666412667@nixpkgs.nixlore.dev>
-In-Reply-To: <195817@nixpkgs.nixlore.dev>
-References: <195817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] splice.nix: start to remove xorg special casing
+Date: Sat, 22 Oct 2022 05:33:29 +0000
+Message-ID: <195721.rc1002359366@nixpkgs.nixlore.dev>
+In-Reply-To: <195721.patch.6f3574f6f734@nixpkgs.nixlore.dev>
+References: <195721@nixpkgs.nixlore.dev> <195721.patch.6f3574f6f734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195817
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195721#discussion_r1002359366
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c91d45d117d3b88758bb483bad467db6ad388f6.
+> diff --git a/pkgs/development/libraries/tk/generic.nix b/pkgs/development/libraries/tk/generic.nix
+> @@ -40,7 +40,7 @@ tcl.mkTclDerivation {
+>    nativeBuildInputs = [ pkg-config ];
+>    buildInputs = lib.optional enableAqua (with darwin.apple_sdk.frameworks; [ Cocoa ]);
+>  
+> -  propagatedBuildInputs = [ libXft ];
+> +  propagatedBuildInputs = [ xorg.libXft ];
+
+Isn't it to be used as before? What exactly are you doing here?
