@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.meshtastic: 1.3.40 -> 1.3.42
-Date: Sat, 22 Oct 2022 10:26:21 +0000
-Message-ID: <197179.merged.1666434381@nixpkgs.nixlore.dev>
-In-Reply-To: <197179@nixpkgs.nixlore.dev>
-References: <197179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eyedropper: 0.3.1 -> 0.4.0
+Date: Sat, 22 Oct 2022 10:30:35 +0000
+Message-ID: <197190.r1151921085@nixpkgs.nixlore.dev>
+In-Reply-To: <197190@nixpkgs.nixlore.dev>
+References: <197190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197179
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197190#pullrequestreview-1151921085
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c52a2d270a84b7dfe645453fce0c304472d12a75.
+Approved.
+
+Reviewed-by: zendo <zendo@users.noreply.github.com>
