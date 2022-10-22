@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: 1.12.2 -> 1.12.3
-Date: Sat, 22 Oct 2022 01:27:10 +0000
-Message-ID: <197119.c1287572474@nixpkgs.nixlore.dev>
-In-Reply-To: <197119@nixpkgs.nixlore.dev>
-References: <197119@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.cupy is broken
+Date: Sat, 22 Oct 2022 01:43:47 +0000
+Message-ID: <197073.c1287575946@nixpkgs.nixlore.dev>
+In-Reply-To: <197073@nixpkgs.nixlore.dev>
+References: <197073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197119#issuecomment-1287572474
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197073#issuecomment-1287575946
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Its a noop change according to their release page https://github.com/goreleaser/goreleaser/releases/tag/v1.12.3
+Looks like the cause is an outdated version of cutensor. It appears cupy is the only dependent of that so hopefully an upgrade is simple. I am working on a patch now.
