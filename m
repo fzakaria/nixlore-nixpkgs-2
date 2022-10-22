@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Dissallow underscore in python pkg attribute
-Date: Sat, 22 Oct 2022 14:19:37 +0000
-Message-ID: <197228.c1287808580@nixpkgs.nixlore.dev>
-In-Reply-To: <197228@nixpkgs.nixlore.dev>
-References: <197228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Xray package, mostly a copy of v2ray, but with better UDP support
+Date: Sat, 22 Oct 2022 14:20:43 +0000
+Message-ID: <197072.rc1002493870@nixpkgs.nixlore.dev>
+In-Reply-To: <197072.r1152003228@nixpkgs.nixlore.dev>
+References: <197072@nixpkgs.nixlore.dev> <197072.r1152003228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197228#issuecomment-1287808580
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197072#discussion_r1002493870
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We do use underscores for variants and different versions.
+> diff --git a/nixos/modules/services/networking/xray.nix b/nixos/modules/services/networking/xray.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +
+> +          Either `configFile` or `config` must be specified.
+> +
+> +          See <https://www.v2fly.org/en_US/config/overview.html>.
+> +        '';
+> +      };
+> +
+> +      config = mkOption {
+
+By convention we call this `settings` in NixOS.
