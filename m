@@ -1,27 +1,17 @@
-From: "pleshevskiy" <pleshevskiy@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonic-server: init at 1.4.0
-Date: Sat, 22 Oct 2022 13:22:28 +0000
-Message-ID: <196937.rc1002470724@nixpkgs.nixlore.dev>
-In-Reply-To: <196937.rc1002201730@nixpkgs.nixlore.dev>
-References: <196937@nixpkgs.nixlore.dev> <196937.rc1002201730@nixpkgs.nixlore.dev>
+Subject: Re: MultiMC packaging request
+Date: Sat, 22 Oct 2022 14:34:36 +0000
+Message-ID: <196912.c1287811850@nixpkgs.nixlore.dev>
+In-Reply-To: <196912@nixpkgs.nixlore.dev>
+References: <196912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196937#discussion_r1002470724
-X-GitHub-Login: pleshevskiy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196912#issuecomment-1287811850
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/search/sonic-server/default.nix b/pkgs/servers/search/sonic-server/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  };
-> +
-> +  cargoSha256 = "sha256-ObhKGjaIma6fUVUT3xadpy/GPYlnm0nKmRVxFmoePyQ=";
-> +
-> +  buildNoDefaultFeatures = true;
-> +  buildFeatures =
-> +    (lib.optional withJemallocAllocator "allocator-jemalloc")
-> +    ++ (lib.optional withChineseTokenizer "tokenizer-chinese");
+PolyMC and PollyMC are also great alternatives.
 
-Thank you! didn't know about that
+You can override PolyMC with PollyMC sources and it just works.
