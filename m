@@ -1,39 +1,71 @@
-From: "ChrisPattison" <ChrisPattison@users.noreply.github.com>
+From: "Chris Pattison" <chpattison@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Asymptote: 2.67 -> 2.83
-Date: Sat, 22 Oct 2022 23:57:06 +0000
-Message-ID: <197294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Asymptote: 2.67 -> 2.83
+Date: Sat, 22 Oct 2022 23:57:07 +0000
+Message-ID: <197294.patch.4a2abb6b6d1d@nixpkgs.nixlore.dev>
+In-Reply-To: <197294@nixpkgs.nixlore.dev>
+References: <197294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197294/commits/4a2abb6b6d1dd50354a09b1532ccb14f6b983c7d
 X-GitHub-Login: ChrisPattison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197294
-base-commit: 85ca72b2e4a857e4b0a5844c6443988f65b19fe9
+ pkgs/tools/graphics/asymptote/default.nix | 13 ++-----------
+ pkgs/top-level/all-packages.nix           |  2 +-
+ 2 files changed, 3 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/tools/graphics/asymptote/default.nix b/pkgs/tools/graphics/asymptote/default.nix
+index eef97b55cca9..8e287f007349 100644
+--- a/pkgs/tools/graphics/asymptote/default.nix
++++ b/pkgs/tools/graphics/asymptote/default.nix
+@@ -9,24 +9,16 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.67";
++  version = "2.83";
+   pname = "asymptote";
+ 
+   src = fetchFromGitHub {
+     owner = "vectorgraphics";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-dMgsKBg6YQ3mdx3jFqjX4vZeizaier8+ZQUl4J6QXNE=";
++    hash = "sha256-Kz1uh3fMbADd39seunfL5O2Q31VLGKhu/ZuKi9/kuEc=";
+   };
+ 
+-  patches =
+-    (lib.optional (lib.versionOlder version "2.68")
+-      (fetchpatch {
+-        url = "https://github.com/vectorgraphics/asymptote/commit/3361214340d58235f4dbb8f24017d0cd5d94da72.patch";
+-        hash = "sha256-1RYMZcwbjBAM7aAXFBbwst0eozWYFtJ8HcicjXogS/w=";
+-      }))
+-  ;
+-
+   nativeBuildInputs = [
+     autoreconfHook
+     bison
+@@ -80,7 +72,6 @@ stdenv.mkDerivation rec {
+     description =  "A tool for programming graphics intended to replace Metapost";
+     license = licenses.gpl3Plus;
+     maintainers = [ maintainers.raskin ];
+-    broken = stdenv.isDarwin;  # https://github.com/vectorgraphics/asymptote/issues/69
+     platforms = platforms.linux ++ platforms.darwin;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d93a084ffcd1..f919f83df30e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2154,7 +2154,7 @@ with pkgs;
+   astc-encoder = callPackage ../tools/graphics/astc-encoder { };
+ 
+   asymptote = callPackage ../tools/graphics/asymptote {
+-    texLive = texlive.combine { inherit (texlive) scheme-small epsf cm-super texinfo; };
++    texLive = texlive.combine { inherit (texlive) scheme-small epsf cm-super texinfo media9 ocgx2; };
+     gsl = gsl_1;
+   };
+ 
