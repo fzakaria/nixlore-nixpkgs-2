@@ -1,23 +1,22 @@
-From: "spiderbit" <spiderbit@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: exwm.extraPackages not availible
-Date: Sat, 22 Oct 2022 23:39:53 +0000
-Message-ID: <197292.c1287949244@nixpkgs.nixlore.dev>
-In-Reply-To: <197292@nixpkgs.nixlore.dev>
-References: <197292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: don't fixup on darwin
+Date: Sat, 22 Oct 2022 23:42:18 +0000
+Message-ID: <197249.rc1002600454@nixpkgs.nixlore.dev>
+In-Reply-To: <197249.patch.b29b81e45855@nixpkgs.nixlore.dev>
+References: <197249@nixpkgs.nixlore.dev> <197249.patch.b29b81e45855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197292#issuecomment-1287949244
-X-GitHub-Login: spiderbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197249#discussion_r1002600454
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well rebooted now vterm works, but telega brings some weird:
+> diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
+> @@ -46,6 +46,8 @@ in
+>  
+>      updateScript = ./update-vscode.sh;
+>  
+> +    dontFixup = stdenv.isDarwin;
 
-> string-trim-right: Wrong type argument: stringp, nil
-
-Error, strange enough if I try to run telega but also if I try to describe-function telega...
-
-and xwwp does not work because:
-
-> user-error: Your Emacs was not compiled with xwidgets support
+A short comment why we want this wouldn't hurt
