@@ -1,43 +1,34 @@
 From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] prismlauncher: pass -DLauncher_QT_VERSION_MAJOR=6 on qt6, add qtsvg dep for icons
-Date: Sat, 22 Oct 2022 01:45:31 +0000
-Message-ID: <197150.patch.a7f6c1dd96e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] prismlauncher,prismlauncher-qt5: add separate qt5 and qt6 aliases
+Date: Sat, 22 Oct 2022 01:45:32 +0000
+Message-ID: <197150.patch.2a4f267ce4f6@nixpkgs.nixlore.dev>
 In-Reply-To: <197150@nixpkgs.nixlore.dev>
 References: <197150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197150/commits/a7f6c1dd96e2fccc5055dfe2568dd6381ab245e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197150/commits/2a4f267ce4f61c9292f5fc6e612321be9df2c33a
 X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This one shouldn't get backported because qt6 packaging has a bunch of unresolved issues in 22.05
 ---
- pkgs/games/prismlauncher/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/games/prismlauncher/default.nix b/pkgs/games/prismlauncher/default.nix
-index a7797861f30a..f839f6314eaf 100644
---- a/pkgs/games/prismlauncher/default.nix
-+++ b/pkgs/games/prismlauncher/default.nix
-@@ -10,6 +10,7 @@
- , xorg
- , libpulseaudio
- , qtbase
-+, qtsvg
- , libGL
- , quazip
- , glfw
-@@ -41,9 +42,10 @@ stdenv.mkDerivation rec {
-   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 87352531ddf6..235cd0114503 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -34254,7 +34254,9 @@ with pkgs;
  
-   nativeBuildInputs = [ extra-cmake-modules ghc_filesystem cmake file jdk wrapQtAppsHook ];
--  buildInputs = [ qtbase zlib quazip tomlplusplus ];
-+  buildInputs = [ qtbase qtsvg zlib quazip tomlplusplus ];
+   planetary_annihilation = callPackage ../games/planetaryannihilation { };
  
--  cmakeFlags = lib.optionals (msaClientID != "") [ "-DLauncher_MSA_CLIENT_ID=${msaClientID}" ];
-+  cmakeFlags = lib.optionals (msaClientID != "") [ "-DLauncher_MSA_CLIENT_ID=${msaClientID}" ]
-+    ++ lib.optionals (lib.versionAtLeast qtbase.version "6") [ "-DLauncher_QT_VERSION_MAJOR=6" ];
-   dontWrapQtApps = true;
+-  prismlauncher = libsForQt5.callPackage ../games/prismlauncher { };
++  prismlauncher-qt5 = libsForQt5.callPackage ../games/prismlauncher { };
++
++  prismlauncher = qt6Packages.callPackage ../games/prismlauncher { };
  
-   postUnpack = ''
+   pong3d = callPackage ../games/pong3d { };
+ 
