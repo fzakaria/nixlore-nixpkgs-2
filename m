@@ -1,38 +1,52 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] pantheon.elementary-onboarding: 7.0.0 -> 7.0.1
-Date: Sat, 22 Oct 2022 02:14:57 +0000
-Message-ID: <197152.patch.0ecef487160e@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] pantheon.pantheon-agent-geoclue2: 1.0.5 -> 1.0.6
+Date: Sat, 22 Oct 2022 02:14:58 +0000
+Message-ID: <197152.patch.6c2cda994d00@nixpkgs.nixlore.dev>
 In-Reply-To: <197152@nixpkgs.nixlore.dev>
 References: <197152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197152/commits/0ecef487160e2661fd6b59c3de2d56daf0bff978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197152/commits/6c2cda994d0029a0bd8a8e014b4e5efec4c70803
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pantheon/desktop/elementary-onboarding/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../pantheon/services/pantheon-agent-geoclue2/default.nix   | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix b/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix
-index a68fa7268727..246feae7323a 100644
---- a/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/elementary-onboarding/default.nix
-@@ -19,13 +19,13 @@
+diff --git a/pkgs/desktops/pantheon/services/pantheon-agent-geoclue2/default.nix b/pkgs/desktops/pantheon/services/pantheon-agent-geoclue2/default.nix
+index 005ae0a461b3..2d4309c0177c 100644
+--- a/pkgs/desktops/pantheon/services/pantheon-agent-geoclue2/default.nix
++++ b/pkgs/desktops/pantheon/services/pantheon-agent-geoclue2/default.nix
+@@ -11,18 +11,19 @@
+ , libgee
+ , desktop-file-utils
+ , geoclue2
++, granite
+ , wrapGAppsHook
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "elementary-onboarding";
--  version = "7.0.0";
-+  version = "7.0.1";
+   pname = "pantheon-agent-geoclue2";
+-  version = "1.0.5";
++  version = "1.0.6";
  
    src = fetchFromGitHub {
      owner = "elementary";
-     repo = "onboarding";
+     repo = pname;
      rev = version;
--    sha256 = "sha256-bxOy9VivpgL4xXJhDF7K/gpq9zcCFIJFfRpG7QC8svE=";
-+    sha256 = "sha256-qfkrjIct+Dcf2nep7ixgjC7ILz+gZt4SHGfb1hywwcY=";
+-    sha256 = "0hx3sky0vd2vshkscy3w5x3s18gd45cfqh510xhbmvc0sa32q9gd";
++    sha256 = "sha256-DvE0/bR4mVfqCw/c/1h75M8DfCiNPZ2h6Jl6ySk1qxs=";
    };
  
    nativeBuildInputs = [
+@@ -36,6 +37,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     geoclue2
++    granite
+     gtk3
+     libgee
+   ];
