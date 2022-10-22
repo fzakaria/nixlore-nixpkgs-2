@@ -1,39 +1,17 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xpra: fix application icon location
-Date: Sat, 22 Oct 2022 19:14:12 +0000
-Message-ID: <197259.patch.d5b195d21f68@nixpkgs.nixlore.dev>
-In-Reply-To: <197259@nixpkgs.nixlore.dev>
-References: <197259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prismlauncher: add qt6 build, move legacy qt5 build to prismlauncher-qt5
+Date: Sat, 22 Oct 2022 19:21:12 +0000
+Message-ID: <197150.c1287889480@nixpkgs.nixlore.dev>
+In-Reply-To: <197150@nixpkgs.nixlore.dev>
+References: <197150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197259/commits/d5b195d21f68cb1a2d9b7b1c6554cea467005da7
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197150#issuecomment-1287889480
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes the icon visible in desktop environments. (Tested in GNOME).
----
- pkgs/tools/X11/xpra/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/tools/X11/xpra/default.nix b/pkgs/tools/X11/xpra/default.nix
-index b478ab4886bf..dd94f5ad46a2 100644
---- a/pkgs/tools/X11/xpra/default.nix
-+++ b/pkgs/tools/X11/xpra/default.nix
-@@ -186,9 +186,14 @@ in buildPythonApplication rec {
-     )
-   '';
- 
--  # append module paths to xorg.conf
-   postInstall = ''
-+    # append module paths to xorg.conf
-     cat ${xorgModulePaths} >> $out/etc/xpra/xorg.conf
-+
-+    # make application icon visible to desktop environemnts
-+    icon_dir="$out/share/icons/hicolor/64x64/apps"
-+    mkdir -p "$icon_dir"
-+    ln -sr "$out/share/icons/xpra.png" "$icon_dir"
-   '';
- 
-   doCheck = false;
+https://discourse.nixos.org/t/prs-already-reviewed/2617/652
