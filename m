@@ -1,20 +1,19 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prismlauncher: add qt6 build, move legacy qt5 build to prismlauncher-qt5
-Date: Sat, 22 Oct 2022 15:14:19 +0000
-Message-ID: <197150.c1287822709@nixpkgs.nixlore.dev>
-In-Reply-To: <197150@nixpkgs.nixlore.dev>
-References: <197150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/uvesafb: init
+Date: Sat, 22 Oct 2022 15:14:35 +0000
+Message-ID: <197229.rc1002506417@nixpkgs.nixlore.dev>
+In-Reply-To: <197229.patch.d31cf8ca0cbf@nixpkgs.nixlore.dev>
+References: <197229@nixpkgs.nixlore.dev> <197229.patch.d31cf8ca0cbf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197150#issuecomment-1287822709
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197229#discussion_r1002506417
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 197150` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/system/boot/uvesafb.nix b/nixos/modules/system/boot/uvesafb.nix
+> @@ -0,0 +1,35 @@
+> +{ config, lib, pkgs, ... }:
 
-  2 packages built:
-
-- prismlauncher
-- prismlauncher-qt5
+Yu can be a bit more liberal in spacing here. It is easier to read when using blank lines.
