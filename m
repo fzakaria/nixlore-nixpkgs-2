@@ -1,23 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages: Update dependencies for Coccinelle
-Date: Sat, 22 Oct 2022 14:42:55 +0000
-Message-ID: <197184.rc1002498629@nixpkgs.nixlore.dev>
-In-Reply-To: <197184.patch.a028e1dc9634@nixpkgs.nixlore.dev>
-References: <197184@nixpkgs.nixlore.dev> <197184.patch.a028e1dc9634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] millet: 0.4.2 -> 0.5.6
+Date: Sat, 22 Oct 2022 14:46:21 +0000
+Message-ID: <197208.merged.1666449981@nixpkgs.nixlore.dev>
+In-Reply-To: <197208@nixpkgs.nixlore.dev>
+References: <197208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197184#discussion_r1002498629
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197208
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/pyml/default.nix b/pkgs/development/ocaml-modules/pyml/default.nix
-> @@ -2,13 +2,13 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "pyml";
-
-```suggestion
-  pname = "ocaml${ocaml.version}-pyml";
-```
+Merged into master as 73d70fc8924787b702b18356c7d26aea8a6179d6.
