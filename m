@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goaccess: 1.6.3 -> 1.6.4
-Date: Sat, 22 Oct 2022 03:43:27 +0000
-Message-ID: <194418.merged.1666410207@nixpkgs.nixlore.dev>
-In-Reply-To: <194418@nixpkgs.nixlore.dev>
-References: <194418@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_tippecanoe:_2.6.0_=E2=86=92_2.9.0?=
+Date: Sat, 22 Oct 2022 07:32:01 +0000
+Message-ID: <194452.c1287660375@nixpkgs.nixlore.dev>
+In-Reply-To: <194452@nixpkgs.nixlore.dev>
+References: <194452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194418
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194452#issuecomment-1287660375
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d266f763e1e93cdf501a1ce1c29b95f96a8281e.
+Duplicates #197162
