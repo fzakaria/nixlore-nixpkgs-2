@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zf: init at 0.7.0
-Date: Sat, 22 Oct 2022 00:14:06 +0000
-Message-ID: <187403.c1287548992@nixpkgs.nixlore.dev>
-In-Reply-To: <187403@nixpkgs.nixlore.dev>
-References: <187403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/snipe-it: Add missing upload directories
+Date: Sat, 22 Oct 2022 11:55:13 +0000
+Message-ID: <187270.rc1002453165@nixpkgs.nixlore.dev>
+In-Reply-To: <187270.rc960378393@nixpkgs.nixlore.dev>
+References: <187270@nixpkgs.nixlore.dev> <187270.rc960378393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187403#issuecomment-1287548992
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187270#discussion_r1002453165
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/servers/web-apps/snipe-it/default.nix b/pkgs/servers/web-apps/snipe-it/default.nix
+> @@ -7,12 +7,19 @@ let
+>      noDev = true; # Disable development dependencies
+>    }).overrideAttrs (attrs : {
+>      installPhase = attrs.installPhase + ''
+> +      # Before symlinking the following directories, copy the invalid_barcode.gif
+> +      # to a different location. The `snipe-it-setup` oneshot service will then
+> +      # copy the file back during bootstrap.
+> +      cp $out/public/uploads/barcodes/invalid_barcode.gif $out/
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1298
+We symlink the public/ directory with the dataDir so this likely won't work.
