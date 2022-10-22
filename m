@@ -1,27 +1,41 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prismlauncher: add qt6 build, move legacy qt5 build to prismlauncher-qt5
-Date: Sat, 22 Oct 2022 23:33:42 +0000
-Message-ID: <197150.rc1002599427@nixpkgs.nixlore.dev>
-In-Reply-To: <197150.rc1002596929@nixpkgs.nixlore.dev>
-References: <197150@nixpkgs.nixlore.dev> <197150.rc1002596929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] create infrastructure for open-vsx vscode extensions
+Date: Sat, 22 Oct 2022 23:39:37 +0000
+Message-ID: <197293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197150#discussion_r1002599427
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197293
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -34254,7 +34254,9 @@ with pkgs;
->  
->    planetary_annihilation = callPackage ../games/planetaryannihilation { };
->  
-> -  prismlauncher = libsForQt5.callPackage ../games/prismlauncher { };
-> +  prismlauncher-qt5 = libsForQt5.callPackage ../games/prismlauncher { };
+###### Description of changes
 
-At least for now it's useful if we get any bug reports to be able to confirm easily if it applies on the qt5 version too.
+Create a bunch of functions that generate derivations for VSCode extensions published on open-vsx.org
 
-Personally I'm not the most sure about the quality of the qt6 packaging (this is probably because I worked on it lol) so maybe that's just a lack of confidence about my own contributions!
+###### Things done
 
-Happy to remove it or keep it, whatever the consensus is.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/197293
+base-commit: ea049ea24019f8c78325b8b7804d9166bbe75902
