@@ -1,17 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] nixos/syncthing: remove exit code 2 from exit status success
-Date: Sat, 22 Oct 2022 19:39:01 +0000
-Message-ID: <197261.r1152118281@nixpkgs.nixlore.dev>
-In-Reply-To: <197261@nixpkgs.nixlore.dev>
-References: <197261@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_aerc:_0.12.0_=E2=86=92_0.13.0?=
+Date: Sat, 22 Oct 2022 19:41:36 +0000
+Message-ID: <197232.c1287894566@nixpkgs.nixlore.dev>
+In-Reply-To: <197232@nixpkgs.nixlore.dev>
+References: <197232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197261#pullrequestreview-1152118281
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197232#issuecomment-1287894566
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 197232` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+  1 package built:
+
+- aerc
