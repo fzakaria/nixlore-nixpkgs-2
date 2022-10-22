@@ -1,34 +1,43 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/18] gnome.updateScript: Return explicitly set attr path
-Date: Sat, 22 Oct 2022 15:26:22 +0000
-Message-ID: <197238.patch.a9b97f18d003@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/18] gnome.updateScript: Prevent downgrading packages
+Date: Sat, 22 Oct 2022 15:26:23 +0000
+Message-ID: <197238.patch.812dd30e629d@nixpkgs.nixlore.dev>
 In-Reply-To: <197238@nixpkgs.nixlore.dev>
 References: <197238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197238/commits/a9b97f18d003ebca2e0b8a0c04fe14f02e4505be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197238/commits/812dd30e629dbc6cf7be240de004ca70799cce87
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The update script currently requires attribute to be passed.
-Let’s return it using the commit feature.
-Otherwise, `update.nix` would use the attribute it first found
-for the commit message, which can be something like `emscriptenPackages.libxml2`.
 ---
- pkgs/desktops/gnome/update.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/desktops/gnome/update.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/desktops/gnome/update.nix b/pkgs/desktops/gnome/update.nix
-index 2f6384c5aa76..9f03be660ae5 100644
+index 9f03be660ae5..ce8ed07a5ae3 100644
 --- a/pkgs/desktops/gnome/update.nix
 +++ b/pkgs/desktops/gnome/update.nix
-@@ -63,6 +63,7 @@ let
+@@ -25,6 +25,7 @@ let
+     import os
+     import subprocess
+     import sys
++    from libversion import Version
  
-     report = [
-         {
-+            "attrPath": attr_path,
-             "commitBody": f"https://gitlab.gnome.org/GNOME/{package_name}/-/compare/{package_version}...{latest_tag}",
-         },
-     ]
+     _, attr_path, package_name, package_version, version_policy, *remaining_args = sys.argv
+ 
+@@ -51,6 +52,12 @@ let
+         ],
+         encoding="utf-8",
+     )
++
++    if Version(latest_tag) <= Version(package_version):
++        # No newer updates found.
++        print(json.dumps([]))
++        sys.exit(0)
++
+     latest_tag = latest_tag.strip()
+     subprocess.run(
+         [
