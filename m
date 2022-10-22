@@ -1,15 +1,20 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/endlessh: init module
-Date: Sat, 22 Oct 2022 15:10:06 +0000
-Message-ID: <197221.c1287821807@nixpkgs.nixlore.dev>
-In-Reply-To: <197221@nixpkgs.nixlore.dev>
-References: <197221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prismlauncher: add qt6 build, move legacy qt5 build to prismlauncher-qt5
+Date: Sat, 22 Oct 2022 15:14:19 +0000
+Message-ID: <197150.c1287822709@nixpkgs.nixlore.dev>
+In-Reply-To: <197150@nixpkgs.nixlore.dev>
+References: <197150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197221#issuecomment-1287821807
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197150#issuecomment-1287822709
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, the other one exposes Prometheus metrics and is written in Go. This one is in C and simpler. I'm adding this so that other people could use it.
+Result of `nixpkgs-review pr 197150` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- prismlauncher
+- prismlauncher-qt5
