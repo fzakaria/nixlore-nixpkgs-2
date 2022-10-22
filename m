@@ -1,22 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] evolution-data-server: add darwin support
-Date: Sat, 22 Oct 2022 12:28:45 +0000
-Message-ID: <196577.rc1002457147@nixpkgs.nixlore.dev>
-In-Reply-To: <196577.rc1002456033@nixpkgs.nixlore.dev>
-References: <196577@nixpkgs.nixlore.dev> <196577.rc1002456033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.robotframework: 5.0.1 -> 6.0.1
+Date: Sat, 22 Oct 2022 12:35:38 +0000
+Message-ID: <196831.c1287778368@nixpkgs.nixlore.dev>
+In-Reply-To: <196831@nixpkgs.nixlore.dev>
+References: <196831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196577#discussion_r1002457147
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196831#issuecomment-1287778368
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/core/evolution-data-server/default.nix b/pkgs/desktops/gnome/core/evolution-data-server/default.nix
-> @@ -32,6 +32,7 @@
->  , ninja
->  , libkrb5
->  , openldap
-> +, enableOAuth2 ? !webkitgtk_4_1.meta.broken
-
-Done.
+`nixpkgs-review` reveals no new failures for me on macos 10.15 or nixos x86_64. But several robotframework-related libraries are already broken, so not sure how much of a thorough test that is.
