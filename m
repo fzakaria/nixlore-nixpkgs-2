@@ -1,15 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arcanPackages.cat9: init at unstable-2018-09-13
-Date: Sat, 22 Oct 2022 14:51:52 +0000
-Message-ID: <197171.c1287815611@nixpkgs.nixlore.dev>
-In-Reply-To: <197171@nixpkgs.nixlore.dev>
-References: <197171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spirv-llvm-translator_14: init at 14.0.0
+Date: Sat, 22 Oct 2022 14:52:53 +0000
+Message-ID: <197235.c1287816405@nixpkgs.nixlore.dev>
+In-Reply-To: <197235@nixpkgs.nixlore.dev>
+References: <197235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197171#issuecomment-1287815611
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197235#issuecomment-1287816405
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some tests are needed, but I believe it can be released now.
+Result of `nixpkgs-review pr 197235` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- spirv-llvm-translator_14
