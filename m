@@ -1,106 +1,102 @@
 From: "Peter Pentchev" <roam@ringlet.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] python3Packages.contextlib-chdir: init at 1.0.2
-Date: Sat, 22 Oct 2022 23:02:16 +0000
-Message-ID: <197288.patch.79c0fbbd34f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] python3Packages.test-stages: init at 0.1.2
+Date: Sat, 22 Oct 2022 23:02:17 +0000
+Message-ID: <197288.patch.0cddf3bd8193@nixpkgs.nixlore.dev>
 In-Reply-To: <197288@nixpkgs.nixlore.dev>
 References: <197288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197288/commits/79c0fbbd34f234e5303108de7d40d5ac2311f7cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197288/commits/0cddf3bd8193c101dfaf7f46c72a812db2d8b4f4
 X-GitHub-Login: ppentchev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../contextlib-chdir/default.nix              | 35 +++++++++++++++++++
- .../contextlib-chdir/setup-no-packages.patch  | 24 +++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 3 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/contextlib-chdir/default.nix
- create mode 100644 pkgs/development/python-modules/contextlib-chdir/setup-no-packages.patch
+ .../python-modules/test-stages/default.nix    | 63 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/python-modules/test-stages/default.nix
 
-diff --git a/pkgs/development/python-modules/contextlib-chdir/default.nix b/pkgs/development/python-modules/contextlib-chdir/default.nix
+diff --git a/pkgs/development/python-modules/test-stages/default.nix b/pkgs/development/python-modules/test-stages/default.nix
 new file mode 100644
-index 000000000000..2decd3b7d3ec
+index 000000000000..696793274d24
 --- /dev/null
-+++ b/pkgs/development/python-modules/contextlib-chdir/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/test-stages/default.nix
+@@ -0,0 +1,63 @@
 +{ buildPythonPackage
-+, fetchPypi
++, fetchFromGitLab
 +, lib
-+, setuptools
++, pytestCheckHook
++
++, hatchling
++, hatch-requirements-txt
++
++, click
++, distlib
++, parse-stages
++, pyparsing
++, utf8-locale
++
++, contextlib-chdir
++, tox
 +}:
 +
 +let
-+  contextlib-chdir = buildPythonPackage rec {
-+    pname = "contextlib-chdir";
-+    version = "1.0.2";
++  test-stages = buildPythonPackage rec {
++    pname = "test-stages";
++    version = "0.1.2";
 +    format = "pyproject";
 +
-+    src = fetchPypi {
-+      inherit pname version;
-+      sha256 = "sha256-WEBqcdsAZH/Mz8flLp4E5E0p6s8wQA58C6OxXwnV8/o=";
++    src = fetchFromGitLab {
++      owner = "ppentchev";
++      repo = "test-stages";
++      rev = "release/${version}";
++      sha256 = "9EvDJRFu/9pRqT2tdjA0RP2W8BAZt6Yc+V1FjvPmov4=";
 +    };
 +
-+    patches = [
-+      ./setup-no-packages.patch
-+    ];
-+
 +    meta = with lib; {
-+      description = "Backport of contextlib.chdir stdlib class added in Python3.11";
-+      license = licenses.bsd3;
++      homepage = "https://devel.ringlet.net/devel/test-stages/";
++      description = "Group Tox, Nox, etc environments into stages, run them in parallel";
++      license = licenses.bsd2;
 +      maintainers = with maintainers; [ ppentchev ];
 +    };
 +
 +    propagatedBuildInputs = [
-+      setuptools
++      hatchling
++      hatch-requirements-txt
++
++      click
++      distlib
++      parse-stages
++      pyparsing
++      utf8-locale
++
++      contextlib-chdir
++      tox
 +    ];
 +
-+    pythonImportsCheck = [ "contextlib_chdir" ];
++    checkInputs = [
++      pytestCheckHook
++    ];
++    pythonImportsCheck = [
++      "test_stages"
++      "test_stages.tox_stages.__main__"
++      "tox_trivtags"
++    ];
 +  };
 +in
-+contextlib-chdir
-diff --git a/pkgs/development/python-modules/contextlib-chdir/setup-no-packages.patch b/pkgs/development/python-modules/contextlib-chdir/setup-no-packages.patch
-new file mode 100644
-index 000000000000..58fae0b06cb6
---- /dev/null
-+++ b/pkgs/development/python-modules/contextlib-chdir/setup-no-packages.patch
-@@ -0,0 +1,24 @@
-+Description: Do not declare any packages in the setup metadata
-+Author: Peter Pentchev <pp@storpool.com>
-+Last-Update: 2023-03-10
-+
-+--- a/setup.py
-++++ b/setup.py
-+@@ -32,7 +32,7 @@
-+                       '.git/refs/remotes/origin/*']}
-+ 
-+ modules = \
-+-['py']
-++['contextlib_chdir']
-+ setup_kwargs = {
-+     'name': 'contextlib-chdir',
-+     'version': '1.0.2',
-+@@ -43,8 +43,6 @@
-+     'maintainer': 'None',
-+     'maintainer_email': 'None',
-+     'url': 'None',
-+-    'packages': packages,
-+-    'package_data': package_data,
-+     'py_modules': modules,
-+     'python_requires': '>=3.6,<4.0',
-+ }
++test-stages
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1f81ab3d814b..181c720a7aaa 100644
+index 181c720a7aaa..398df9e9cd84 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2065,6 +2065,8 @@ self: super: with self; {
+@@ -11908,6 +11908,8 @@ self: super: with self; {
  
-   contextlib2 = callPackage ../development/python-modules/contextlib2 { };
+   testscenarios = callPackage ../development/python-modules/testscenarios { };
  
-+  contextlib-chdir = callPackage ../development/python-modules/contextlib-chdir { };
++  test-stages = callPackage ../development/python-modules/test-stages { };
 +
-   contexttimer = callPackage ../development/python-modules/contexttimer { };
+   testtools = callPackage ../development/python-modules/testtools { };
  
-   contourpy = callPackage ../development/python-modules/contourpy { };
+   test-tube = callPackage ../development/python-modules/test-tube { };
