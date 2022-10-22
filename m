@@ -1,15 +1,15 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocm-thunk: 5.2.1 -> 5.3.0
-Date: Sat, 22 Oct 2022 20:49:49 +0000
-Message-ID: <194509.closed.1666471789@nixpkgs.nixlore.dev>
-In-Reply-To: <194509@nixpkgs.nixlore.dev>
-References: <194509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] elk6: remove
+Date: Sat, 22 Oct 2022 22:36:30 +0000
+Message-ID: <194420.c1287937332@nixpkgs.nixlore.dev>
+In-Reply-To: <194420@nixpkgs.nixlore.dev>
+References: <194420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194509
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194420#issuecomment-1287937332
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Anyone willing to package up OpenSearch then? How about Graylog 4.3? Let's not drop the ball here.
