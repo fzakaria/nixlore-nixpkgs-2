@@ -1,19 +1,23 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: don't fixup on darwin
-Date: Sat, 22 Oct 2022 17:26:54 +0000
-Message-ID: <197249.r1152079135@nixpkgs.nixlore.dev>
-In-Reply-To: <197249@nixpkgs.nixlore.dev>
-References: <197249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/uvesafb: init
+Date: Sat, 22 Oct 2022 17:35:21 +0000
+Message-ID: <197229.rc1002541872@nixpkgs.nixlore.dev>
+In-Reply-To: <197229.patch.d31cf8ca0cbf@nixpkgs.nixlore.dev>
+References: <197229@nixpkgs.nixlore.dev> <197229.patch.d31cf8ca0cbf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197249#pullrequestreview-1152079135
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197229#discussion_r1002541872
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/system/boot/uvesafb.nix b/nixos/modules/system/boot/uvesafb.nix
+> @@ -0,0 +1,45 @@
+> +{ config, lib, pkgs, ... }:
+> +let
+> +  cfg = config.boot.uvesafb;
 
-lgtm
+A hint:
 
-Reviewed-by: reckenrode <reckenrode@users.noreply.github.com>
+Change all `lib.<X>` to `X` and  list them here as `inherit (lib) X ...;`
