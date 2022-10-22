@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ibus-engines.stt-vosk: init at 0.2.0
-Date: Sat, 22 Oct 2022 12:18:19 +0000
-Message-ID: <185255.c1287775690@nixpkgs.nixlore.dev>
-In-Reply-To: <185255@nixpkgs.nixlore.dev>
-References: <185255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nerd-dictation: init at unstable-2022-07-12
+Date: Sat, 22 Oct 2022 12:18:20 +0000
+Message-ID: <185148.c1287775697@nixpkgs.nixlore.dev>
+In-Reply-To: <185148@nixpkgs.nixlore.dev>
+References: <185148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185255#issuecomment-1287775690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185148#issuecomment-1287775697
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
