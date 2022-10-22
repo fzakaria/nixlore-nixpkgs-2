@@ -1,47 +1,74 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "Evils" <evils.devils@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] f3: fix linux build
-Date: Sat, 22 Oct 2022 07:22:27 +0000
-Message-ID: <197174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] f3: fix linux build
+Date: Sat, 22 Oct 2022 07:22:28 +0000
+Message-ID: <197174.patch.bb9bc68e2bb8@nixpkgs.nixlore.dev>
+In-Reply-To: <197174@nixpkgs.nixlore.dev>
+References: <197174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197174/commits/bb9bc68e2bb8622bf58a74cee24ff3248490868a
 X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-lib.optional -> lib.optionals to actually get the linux dependencies
-
-and some other cleanup
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-  - only `f3write`, `f3read`, `f3probe`
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
-@jmesmon mind checking i didn't break your darwin fix?
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197174
-base-commit: 475b32c37970489cc69fa805c4a27e572a278bba
+ pkgs/tools/filesystems/f3/default.nix | 30 ++++++++++++++-------------
+ 1 file changed, 16 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/f3/default.nix b/pkgs/tools/filesystems/f3/default.nix
+index e11fad78d9f1..ebdedd5b4aa3 100644
+--- a/pkgs/tools/filesystems/f3/default.nix
++++ b/pkgs/tools/filesystems/f3/default.nix
+@@ -1,5 +1,9 @@
+-{ stdenv, lib, fetchFromGitHub
+-, parted, systemd, argp-standalone
++{ stdenv
++, lib
++, fetchFromGitHub
++, parted
++, systemd
++, argp-standalone
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -14,20 +18,18 @@ stdenv.mkDerivation rec {
+   };
+ 
+   postPatch = ''
+-     sed -i 's/-oroot -groot//' Makefile
++    sed -i 's/-oroot -groot//' Makefile
+ 
+-     for f in f3write.h2w log-f3wr; do
+-      substituteInPlace $f \
+-        --replace '$(dirname $0)' $out/bin
+-     done
++    for f in f3write.h2w log-f3wr; do
++     substituteInPlace $f \
++       --replace '$(dirname $0)' $out/bin
++    done
+   '';
+ 
+-  buildInputs = lib.optional stdenv.isLinux [ systemd parted ]
+-  ++ lib.optional stdenv.isDarwin [ argp-standalone ];
++  buildInputs = lib.optionals stdenv.isLinux [ systemd parted ]
++    ++ lib.optionals stdenv.isDarwin [ argp-standalone ];
+ 
+-  enableParallelBuilding = true;
+-
+-  buildFlags   = [
++  buildFlags = [
+     "all" # f3read, f3write
+   ]
+   ++ lib.optional stdenv.isLinux "extra"; # f3brew, f3fix, f3probe
+@@ -48,8 +50,8 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "Fight Flash Fraud";
+-    homepage = "http://oss.digirati.com.br/f3/";
++    homepage = "https://fight-flash-fraud.readthedocs.io/en/stable/";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ makefu ];
++    maintainers = with maintainers; [ makefu evils ];
+   };
+ }
