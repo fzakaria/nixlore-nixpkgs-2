@@ -1,27 +1,19 @@
-From: "VolodiaPG" <VolodiaPG@users.noreply.github.com>
+From: "Zonsopkomst" <Zonsopkomst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] popcorntime: init at 0.4.9
-Date: Tue, 18 Oct 2022 08:02:23 +0000
-Message-ID: <168121.rc997859762@nixpkgs.nixlore.dev>
-In-Reply-To: <168121.rc997598576@nixpkgs.nixlore.dev>
-References: <168121@nixpkgs.nixlore.dev> <168121.rc997598576@nixpkgs.nixlore.dev>
+Subject: Re: gnucash needs dconf
+Date: Sat, 22 Oct 2022 01:26:51 +0000
+Message-ID: <168205.c1287572400@nixpkgs.nixlore.dev>
+In-Reply-To: <168205@nixpkgs.nixlore.dev>
+References: <168205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168121#discussion_r997859762
-X-GitHub-Login: VolodiaPG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/168205#issuecomment-1287572400
+X-GitHub-Login: Zonsopkomst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/popcorntime/default.nix b/pkgs/applications/video/popcorntime/default.nix
-> @@ -0,0 +1,80 @@
-> [...]
-> +  makeWrapperArgs = [
-> +    "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ gcc-unwrapped.lib gtk3 udev ]}"
-> +    "--prefix PATH : ${lib.makeBinPath [ stdenv.cc ]}"
-> +  ];
-> +
-> +  # Extract and copy executable in $out/bin
-> +  installPhase = ''
-> +    mkdir -p $out/share/applications $out/bin $out/opt/bin $out/share/icons/hicolor/scalable/apps/
+@domenkozar @AndersonTorres @rski (adding maintainers)- Could a simple solution be to document that dconf should be installed along side Gnucash, such as in the "How to Install" section on nixos.org (and/or the upcoming Tweag manual or nix.dev or whatever other site will be the official manual at some point :) )?  More work and complexity would be negative, but something simple that contains a flag as to why the application is not saving the state could be useful.  I had opened a discourse post (https://discourse.nixos.org/t/gnucash-not-saving-last-state/22307/2) as I ran into the same issue recently, but there is no documentation available on the subject for laypeople.  Just a thought.  This is where I go whenever I start looking for a package:
 
-It was supposed to be populated by a `.desktop` entry and its icon, however it looks like it got lost somewhere ; from what I've understood it wasn't being created using the correct method…
+![image](https://user-images.githubusercontent.com/73287303/197309769-9c4c014d-48bb-4777-b7ce-8185615f6b08.png)
+
+And of course- thank you and great work guys!
