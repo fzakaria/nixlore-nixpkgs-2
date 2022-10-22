@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tailscale: 1.32.0 -> 1.32.1
-Date: Sat, 22 Oct 2022 03:36:57 +0000
-Message-ID: <197160.patch.bb9cdefb7dc8@nixpkgs.nixlore.dev>
-In-Reply-To: <197160@nixpkgs.nixlore.dev>
-References: <197160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rconc: init at 0.1.4
+Date: Sat, 22 Oct 2022 03:37:16 +0000
+Message-ID: <197113.rc1002321296@nixpkgs.nixlore.dev>
+In-Reply-To: <197113.patch.d1e1c91a13fe@nixpkgs.nixlore.dev>
+References: <197113@nixpkgs.nixlore.dev> <197113.patch.d1e1c91a13fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197160/commits/bb9cdefb7dc8bc5d93d1740d1164968635641262
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197113#discussion_r1002321296
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/tailscale/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/networking/rconc/default.nix b/pkgs/tools/networking/rconc/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +
+> +  cargoSha256 = "sha256-rSN/wm52ZhJ8JUEUC51Xv5eIpwvOR3LvTdFjGl64VVk=";
+> +
+> +  meta = with lib; {
+> +    description = "Simple cross-platform RCON client written in rust";
+> +    homepage = "https://github.com/klemens/rconc";
+> +    license = licenses.gpl3Only;
+> +    platforms = platforms.all;
 
-diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-index ecb2108858e4..e6634d031234 100644
---- a/pkgs/servers/tailscale/default.nix
-+++ b/pkgs/servers/tailscale/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "tailscale";
--  version = "1.32.0";
-+  version = "1.32.1";
- 
-   src = fetchFromGitHub {
-     owner = "tailscale";
-     repo = "tailscale";
-     rev = "v${version}";
--    sha256 = "sha256-+pJ7YwJKtlB/UmuvKT4zoWRn1ZBAf75/GcscPbFuA8c=";
-+    sha256 = "sha256-gy8C/JA/KoFtPBHZMwNW0EuW8M/+bTIxUcA/Et+P7zs=";
-   };
-   vendorSha256 = "sha256-VW6FvbgLcokVGunTCHUXKuH5+O6T55hGIP2g5kFfBsE=";
- 
+Not all platforms have a Rust toolchain. You can just ignore the attribute here, it will be filled automagically by buildRustPackage.
+
+```suggestion
+```
