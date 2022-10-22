@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rlwrap: 0.45.2 -> 0.46
-Date: Sat, 22 Oct 2022 01:57:11 +0000
-Message-ID: <197151.patch.2392662336c1@nixpkgs.nixlore.dev>
-In-Reply-To: <197151@nixpkgs.nixlore.dev>
-References: <197151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xdg-utils,nixos/xdg/portal: implement workaround for opening programs from FHS envs or wrappers reliably
+Date: Sat, 22 Oct 2022 02:09:39 +0000
+Message-ID: <197118.rc1002301464@nixpkgs.nixlore.dev>
+In-Reply-To: <197118.rc1002228117@nixpkgs.nixlore.dev>
+References: <197118@nixpkgs.nixlore.dev> <197118.rc1002228117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197151/commits/2392662336c165425ab27c5cf0ac6758bd48b665
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197118#discussion_r1002301464
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/rlwrap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/X11/xdg-utils/default.nix b/pkgs/tools/X11/xdg-utils/default.nix
+> @@ -1,7 +1,9 @@
+>  { lib, stdenv, fetchFromGitLab, fetchFromGitHub
+>  , file, libxslt, docbook_xml_dtd_412, docbook_xsl, xmlto
+>  , w3m, gnugrep, gnused, coreutils, xset, perlPackages
+> -, mimiSupport ? false, gawk }:
+> +, mimiSupport ? false, gawk
+> +, glib
+> +, withPortalPatch ? true }:
 
-diff --git a/pkgs/tools/misc/rlwrap/default.nix b/pkgs/tools/misc/rlwrap/default.nix
-index 3a050cf781e5..e21842e3604e 100644
---- a/pkgs/tools/misc/rlwrap/default.nix
-+++ b/pkgs/tools/misc/rlwrap/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rlwrap";
--  version = "0.45.2";
-+  version = "0.46";
- 
-   src = fetchFromGitHub {
-     owner = "hanslub42";
-     repo = "rlwrap";
-     rev = "v${version}";
--    sha256 = "sha256-ubhAOyswdDG0mFKpnSDDq5f7umyCHsW/m721IHdjNMc=";
-+    sha256 = "sha256-NlpVg1AimJn3VAbUl2GK1kaLkqU1Djw7/2Uc21AY0Jo=";
-   };
- 
-   postPatch = ''
+Oh, I thought we had a `programs.xdg-open` or something where you could simply configure the package but we don't.
