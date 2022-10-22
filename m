@@ -1,15 +1,29 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sorted-grep: init at 1.0
-Date: Sat, 22 Oct 2022 21:30:25 +0000
-Message-ID: <196866.merged.1666474225@nixpkgs.nixlore.dev>
-In-Reply-To: <196866@nixpkgs.nixlore.dev>
-References: <196866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tauray: init at 1.0.1
+Date: Sat, 22 Oct 2022 21:31:02 +0000
+Message-ID: <196855.rc1002585281@nixpkgs.nixlore.dev>
+In-Reply-To: <196855.patch.2e9c023d0b56@nixpkgs.nixlore.dev>
+References: <196855@nixpkgs.nixlore.dev> <196855.patch.2e9c023d0b56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196855#discussion_r1002585281
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a751bdc56b9741f4fb5e43c7dbb0a28e1e7ebf7c.
+> diff --git a/pkgs/applications/graphics/tauray/default.nix b/pkgs/applications/graphics/tauray/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "Tauray is a real-time rendering framework, with a focus on distributed computing, scalability, portability and low latency.";
+> +    homepage = "https://github.com/vga-group/tauray";
+> +    license = licenses.lgpl21Only;
+> +    maintainers = with maintainers; [ jansol ];
+> +  };
+> +}
+> +
+
+```suggestion
+})
+```
