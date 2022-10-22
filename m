@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/xdg/xdg-open: init
-Date: Fri, 21 Oct 2022 19:02:33 +0000
-Message-ID: <187293.c1287335134@nixpkgs.nixlore.dev>
-In-Reply-To: <187293@nixpkgs.nixlore.dev>
-References: <187293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zf: init at 0.7.0
+Date: Sat, 22 Oct 2022 00:14:06 +0000
+Message-ID: <187403.c1287548992@nixpkgs.nixlore.dev>
+In-Reply-To: <187403@nixpkgs.nixlore.dev>
+References: <187403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187293#issuecomment-1287335134
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187403#issuecomment-1287548992
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd make it a patch behind a flag.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1298
