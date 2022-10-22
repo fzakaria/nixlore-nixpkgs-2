@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpsd: 3.23.1 -> 3.24
-Date: Fri, 21 Oct 2022 22:17:43 +0000
-Message-ID: <184187.merged.1666390663@nixpkgs.nixlore.dev>
-In-Reply-To: <184187@nixpkgs.nixlore.dev>
-References: <184187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libaio: 0.3.112 -> 0.3.113
+Date: Sat, 22 Oct 2022 12:33:27 +0000
+Message-ID: <184266.c1287777928@nixpkgs.nixlore.dev>
+In-Reply-To: <184266@nixpkgs.nixlore.dev>
+References: <184266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184187
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184266#issuecomment-1287777928
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 949be351f6200a16ef82487864bd38c7a386f979.
+changelog here: https://pagure.io/libaio/blob/1b18bfafc6a2f7b9fa2c6be77a95afed8b7be448/f/libaio.spec#_60
