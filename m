@@ -1,77 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "graham33" <graham33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.cdcs: 0.1.8 -> 0.1.9
-Date: Sat, 22 Oct 2022 10:20:32 +0000
-Message-ID: <197200.patch.d72352e04a1e@nixpkgs.nixlore.dev>
-In-Reply-To: <197200@nixpkgs.nixlore.dev>
-References: <197200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apache-airflow: correctly run pytest checks
+Date: Sat, 22 Oct 2022 10:20:50 +0000
+Message-ID: <197201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197200/commits/d72352e04a1e27a90d17b0fee9ff0b4d09760e61
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197201
+X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- enable tests
----
- .../python-modules/cdcs/default.nix           | 23 +++++++++++++++----
- 1 file changed, 18 insertions(+), 5 deletions(-)
+Previously the whole checkPhase was overridden with the preparatory test setup commands, which prevented pytestCheckHook from having an effect. Fixed to do the preparatory work in preCheck.
 
-diff --git a/pkgs/development/python-modules/cdcs/default.nix b/pkgs/development/python-modules/cdcs/default.nix
-index 748d0ff623fd..2c608c06251e 100644
---- a/pkgs/development/python-modules/cdcs/default.nix
-+++ b/pkgs/development/python-modules/cdcs/default.nix
-@@ -1,16 +1,20 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, ipython
- , numpy
- , pandas
- , pytestCheckHook
- , pythonOlder
- , requests
-+, responses
-+, setuptools
-+, tqdm
- }:
- 
- buildPythonPackage rec {
--  version = "0.1.8";
-   pname = "cdcs";
-+  version = "0.1.9";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -18,18 +22,27 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "usnistgov";
-     repo = "pycdcs";
--    rev = "v${version}";
--    sha256 = "sha256-s+COE7hus1J5I8PTdagl7KEK5QFoidjQ3ee46kOWmkE=";
-+    # https://github.com/usnistgov/pycdcs/issues/1
-+    rev = "0a770b752301c27e227ca40a4752f305b55dee20";
-+    sha256 = "sha256-AUrVEFea4VtBJXWWgECqdBFCqKuHWAlh07Dljp+HBa0=";
-   };
- 
-+  nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-+    ipython
-     numpy
-     pandas
-     requests
-+    tqdm
-   ];
- 
--  # Project has no tests
--  doCheck = false;
-+  checkInputs = [
-+    pytestCheckHook
-+    responses
-+  ];
- 
-   pythonImportsCheck = [
-     "cdcs"
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/197201
+base-commit: 79638604bb6524665a13e9b721c6b647313f5d85
