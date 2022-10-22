@@ -1,15 +1,15 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atmos: 1.10.2 -> 1.10.4
-Date: Sat, 22 Oct 2022 03:27:09 +0000
-Message-ID: <196225.merged.1666409229@nixpkgs.nixlore.dev>
-In-Reply-To: <196225@nixpkgs.nixlore.dev>
-References: <196225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2022-10-10 -> 2022-10-17
+Date: Sat, 22 Oct 2022 03:41:34 +0000
+Message-ID: <196527.merged.1666410094@nixpkgs.nixlore.dev>
+In-Reply-To: <196527@nixpkgs.nixlore.dev>
+References: <196527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196527
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c06ce54b8c00b7fa99c961c1be1bc080448b605.
+Merged into master as 510e232f28c837db89a5ec4c76e818a80c1cc026.
