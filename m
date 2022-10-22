@@ -1,15 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "eliasp" <eliasp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 103: jdom-1.0: 1 advisory [7.5]
-Date: Mon, 10 Oct 2022 07:30:46 +0000
-Message-ID: <128378.c1272890858@nixpkgs.nixlore.dev>
-In-Reply-To: <128378@nixpkgs.nixlore.dev>
-References: <128378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] imapsync: 1.727 -> 2.140
+Date: Sat, 22 Oct 2022 23:25:23 +0000
+Message-ID: <128462.c1287946170@nixpkgs.nixlore.dev>
+In-Reply-To: <128462@nixpkgs.nixlore.dev>
+References: <128462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128378#issuecomment-1272890858
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128462#issuecomment-1287946170
+X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like this has been here at 1.0 for 17 years. I wonder if anyone uses it.
+Done! Builds & runs just fine here!
