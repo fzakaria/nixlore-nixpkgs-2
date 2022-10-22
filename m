@@ -1,15 +1,15 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nali: 0.6.0 -> 0.7.0
-Date: Sat, 22 Oct 2022 03:20:56 +0000
-Message-ID: <197133.merged.1666408856@nixpkgs.nixlore.dev>
-In-Reply-To: <197133@nixpkgs.nixlore.dev>
-References: <197133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubeone: 1.5.1 -> 1.5.2
+Date: Sat, 22 Oct 2022 03:22:15 +0000
+Message-ID: <197102.merged.1666408935@nixpkgs.nixlore.dev>
+In-Reply-To: <197102@nixpkgs.nixlore.dev>
+References: <197102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197102
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dca997c84e326a7fe5b4ce867e17ffb5fb899c2e.
+Merged into master as 954b90d807dd4ab6094133371e7531b51b44869d.
