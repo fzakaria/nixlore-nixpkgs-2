@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tauray: init at 1.0.1
-Date: Sat, 22 Oct 2022 21:31:06 +0000
-Message-ID: <196855.r1152150803@nixpkgs.nixlore.dev>
-In-Reply-To: <196855@nixpkgs.nixlore.dev>
-References: <196855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: drop unnecessary go 1.19 overrides
+Date: Sat, 22 Oct 2022 22:24:14 +0000
+Message-ID: <197001.merged.1666477454@nixpkgs.nixlore.dev>
+In-Reply-To: <197001@nixpkgs.nixlore.dev>
+References: <197001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196855#pullrequestreview-1152150803
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197001
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as a971bf2267ed17a015e31b5bf161bbba7ca5f635.
