@@ -1,23 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-sdk: properly copy license files
-Date: Sat, 22 Oct 2022 14:36:10 +0000
-Message-ID: <194797.rc1002497333@nixpkgs.nixlore.dev>
-In-Reply-To: <194797.patch.2c3a2ac7e2ce@nixpkgs.nixlore.dev>
-References: <194797@nixpkgs.nixlore.dev> <194797.patch.2c3a2ac7e2ce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wordbook: init at unstable-2022-11-02
+Date: Sat, 22 Oct 2022 17:44:54 +0000
+Message-ID: <194581.c1287867746@nixpkgs.nixlore.dev>
+In-Reply-To: <194581@nixpkgs.nixlore.dev>
+References: <194581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194797#discussion_r1002497333
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194581#issuecomment-1287867746
+X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dotnet/combine-packages.nix b/pkgs/development/compilers/dotnet/combine-packages.nix
-> @@ -21,7 +21,7 @@ assert lib.assertMsg ((builtins.length packages) > 0)
->        makeWrapper
->      ];
->      postBuild = ''
-> -      cp -R ${cli}/{dotnet,LICENSE.txt,nix-support,ThirdPartyNotices.txt} $out/
-> +      cp -R ${cli}/{dotnet,share,nix-support} $out/
-
-We can't use symlinks here?
+```shellsession
+[nix-shell:~/.cache/nixpkgs-review/pr-194581]$ ./results/wordbook/bin/wordbook 
+Traceback (most recent call last):
+  File "/nix/store/29rqd0jhnzfinxm21gqp5bwnlk76272i-wordbook-unstable-2022-08-30/bin/.wordbook-wrapped", line 44, in <module>
+    from wordbook.main import Application
+  File "/nix/store/29rqd0jhnzfinxm21gqp5bwnlk76272i-wordbook-unstable-2022-08-30/share/wordbook/wordbook/main.py", line 9, in <module>
+    gi.require_version("Gdk", "4.0")
+  File "/nix/store/gwq3inwc86axcxb82jpwkzci3hjpw1xd-python3.10-pygobject-3.42.2/lib/python3.10/site-packages/gi/__init__.py", line 126, in require_version
+    raise ValueError('Namespace %s not available' % namespace)
+ValueError: Namespace Gdk not available
+```
