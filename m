@@ -1,38 +1,38 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] pantheon.switchboard-plug-network: 2.4.3 -> 2.4.4
-Date: Sat, 22 Oct 2022 02:14:52 +0000
-Message-ID: <197152.patch.4950a3b9c6b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] pantheon.switchboard-plug-onlineaccounts: 6.5.0 -> 6.5.1
+Date: Sat, 22 Oct 2022 02:14:53 +0000
+Message-ID: <197152.patch.a96548da7027@nixpkgs.nixlore.dev>
 In-Reply-To: <197152@nixpkgs.nixlore.dev>
 References: <197152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197152/commits/4950a3b9c6b7ad2b749aca31894eee59a2f703a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197152/commits/a96548da70279c22fad750338a6e3baf472a6e57
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pantheon/apps/switchboard-plugs/network/default.nix       | 4 ++--
+ .../apps/switchboard-plugs/onlineaccounts/default.nix         | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix
-index 9262e248e017..a136ca5e4e26 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/network/default.nix
-@@ -18,13 +18,13 @@
+diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/onlineaccounts/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/onlineaccounts/default.nix
+index 7b9fb8bf6989..eea28916220c 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard-plugs/onlineaccounts/default.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/onlineaccounts/default.nix
+@@ -17,13 +17,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "switchboard-plug-network";
--  version = "2.4.3";
-+  version = "2.4.4";
+   pname = "switchboard-plug-onlineaccounts";
+-  version = "6.5.0";
++  version = "6.5.1";
  
    src = fetchFromGitHub {
      owner = "elementary";
      repo = pname;
      rev = version;
--    sha256 = "sha256-g0EvdYwgs+5l3wFKhQbf9o8iUr6NOvBqv+VM6xYThPA=";
-+    sha256 = "sha256-g62+DF84eEI+TvUr1OkeqLnCLz/b7e+xwuTNZS0WJQA=";
+-    sha256 = "sha256-Q/vvXKyeedn5o7HnL9F5ixSjJS3OWrvvHbzvx2fW2qY=";
++    sha256 = "sha256-7eKbOf5lD2zwmZc0k9PWGwnqaqXmwgJPmij0WtMT7Qk=";
    };
  
    patches = [
