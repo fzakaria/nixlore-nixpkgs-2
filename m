@@ -1,17 +1,15 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_aerc:_0.12.0_=E2=86=92_0.13.0?=
-Date: Sat, 22 Oct 2022 14:58:49 +0000
-Message-ID: <197232.r1152018066@nixpkgs.nixlore.dev>
-In-Reply-To: <197232@nixpkgs.nixlore.dev>
-References: <197232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arcanPackages.cat9: init at unstable-2018-09-13
+Date: Sat, 22 Oct 2022 14:59:00 +0000
+Message-ID: <197171.merged.1666450740@nixpkgs.nixlore.dev>
+In-Reply-To: <197171@nixpkgs.nixlore.dev>
+References: <197171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197232#pullrequestreview-1152018066
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197171
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rapenne-s <rapenne-s@users.noreply.github.com>
+Merged into master as 5906d56cec523da9ecb1baa2448d5cab5a6f8d8a.
