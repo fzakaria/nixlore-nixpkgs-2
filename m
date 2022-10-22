@@ -1,17 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jitsi-videobridge: add openssl to LD_LIBRARY_PATH
-Date: Sat, 22 Oct 2022 10:40:55 +0000
-Message-ID: <193590.r1151923549@nixpkgs.nixlore.dev>
-In-Reply-To: <193590@nixpkgs.nixlore.dev>
-References: <193590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] frr: add patch for CVE-2022-37032
+Date: Sat, 22 Oct 2022 14:48:28 +0000
+Message-ID: <193954.c1287815107@nixpkgs.nixlore.dev>
+In-Reply-To: <193954@nixpkgs.nixlore.dev>
+References: <193954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193590#pullrequestreview-1151923549
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193954#issuecomment-1287815107
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+On top of this, we run the package tests which all pass.
