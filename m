@@ -1,17 +1,28 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio: 28.0.3 (additional to 27.x)
-Date: Sat, 22 Oct 2022 20:10:16 +0000
-Message-ID: <194578.c1287901879@nixpkgs.nixlore.dev>
-In-Reply-To: <194578@nixpkgs.nixlore.dev>
-References: <194578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.black: 22.8.0 -> 22.10.0
+Date: Sat, 22 Oct 2022 23:14:04 +0000
+Message-ID: <194899.rc1002596625@nixpkgs.nixlore.dev>
+In-Reply-To: <194899.patch.2bbee7441831@nixpkgs.nixlore.dev>
+References: <194899@nixpkgs.nixlore.dev> <194899.patch.2bbee7441831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194578#issuecomment-1287901879
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194899#discussion_r1002596625
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @Atemu again for your help - I'm not quite sure if it's fully the solution you proposed but there were some issues with importing additional packages in 27/28.nix and appending to buildInputs so I came across this solution in a library and got it adapted and working. Both versions 27.x and 28.x are building and possible to launch without errors.
+> diff --git a/pkgs/development/python-modules/black/default.nix b/pkgs/development/python-modules/black/default.nix
+> @@ -21,15 +24,17 @@
+> [...]
+>    src = fetchPypi {
+>      inherit pname version;
+> -    hash = "sha256-eS9+tUC6mhfoZWU4cB0+sa/LE047RbcfILJcd6jbfm4=";
+> +    hash = "sha256-9RNYjaWZlD4M3k4yzJh56CXVhyDWVXBi0QmMWtgAgOE=";
+>    };
+>  
+> +  format = "pyproject";
+> +
 
-One thing I'm unsure about, how to handle/proceed with the plugins as there are sometimes different build/things for LibObs etc. needed.
+```suggestion
+```
