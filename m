@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/7]_terraform-providers.aws:_4.36.0_=E2=86=92_4.36.1?=
-Date: Sat, 22 Oct 2022 04:16:14 +0000
-Message-ID: <197166.patch.ccc981dce948@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/7]_terraform-providers.remote:_0.1.0_=E2=86=92_0.1.1?=
+Date: Sat, 22 Oct 2022 04:16:15 +0000
+Message-ID: <197166.patch.0d5000d7b398@nixpkgs.nixlore.dev>
 In-Reply-To: <197166@nixpkgs.nixlore.dev>
 References: <197166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197166/commits/ccc981dce9488a11437c0548d02cb8f9a2632a7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197166/commits/0d5000d7b398929efd9c8f54af921418d56cdbe2
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +17,24 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index c52bc622c1db..7f43fc135877 100644
+index 7f43fc135877..be72f39149ea 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -102,13 +102,13 @@
-     "version": "2.24.1"
+@@ -976,13 +976,13 @@
+     "version": "3.4.3"
    },
-   "aws": {
--    "hash": "sha256-0oN4kbAm2j32VZhcPe62M8ILEBHxeujnTMgeToDsAe4=",
-+    "hash": "sha256-IWcENR7OnW2jFHsKTYLLPkZKqgeKdrQE0YceqZ9lduU=",
-     "owner": "hashicorp",
-     "provider-source-address": "registry.terraform.io/hashicorp/aws",
-     "repo": "terraform-provider-aws",
--    "rev": "v4.36.0",
--    "vendorHash": "sha256-rIZUmZHeYJGdKSKjw14gbIH6mCEYbBe5VthnLXjqKJc=",
--    "version": "4.36.0"
-+    "rev": "v4.36.1",
-+    "vendorHash": "sha256-CwrBNz1HzuTlmuh6fq/hLSi9bG7PUIFx6Fp8WoRdb/Q=",
-+    "version": "4.36.1"
+   "remote": {
+-    "hash": "sha256-h6V2sd6j2HzIN1MVMBMqquM54fzmzHPcPfsP5t4bU1A=",
++    "hash": "sha256-up4+W2mLii7alqdcBoMBTAWI5Vwfc1QtsDK592sAcDM=",
+     "owner": "tenstad",
+     "provider-source-address": "registry.terraform.io/tenstad/remote",
+     "repo": "terraform-provider-remote",
+-    "rev": "v0.1.0",
+-    "vendorHash": "sha256-ckPs3iaFbmHbBnwRuYn9XdnGZsj+UoYK4OE/9B6Z6Kc=",
+-    "version": "0.1.0"
++    "rev": "v0.1.1",
++    "vendorHash": "sha256-dMT3PEYNu9NxwLmY5SHa79yeVSB8Pi3UBEHiGvGGVmU=",
++    "version": "0.1.1"
    },
-   "azuread": {
-     "hash": "sha256-rj/ODxmuK0Ro1KVHh4onR/evtUdKzay9BpQDgrx+eNA=",
+   "rundeck": {
+     "hash": "sha256-GkX5p6hV66G45JG3aJmYD5e2LQvf6kmfa6fQK10tc68=",
