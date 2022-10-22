@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] changie: 1.9.1 -> 1.10.0
-Date: Sat, 22 Oct 2022 17:18:30 +0000
-Message-ID: <197199.merged.1666459110@nixpkgs.nixlore.dev>
-In-Reply-To: <197199@nixpkgs.nixlore.dev>
-References: <197199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix: make nix.checkConfig == false entirely not check the config
+Date: Sat, 22 Oct 2022 17:20:24 +0000
+Message-ID: <197224.c1287860059@nixpkgs.nixlore.dev>
+In-Reply-To: <197224@nixpkgs.nixlore.dev>
+References: <197224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197199
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197224#issuecomment-1287860059
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4752722090be8e7fd4ecceb12bee492851837d3d.
+duplicates #161124, lmao
