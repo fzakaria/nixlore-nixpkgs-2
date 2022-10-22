@@ -1,40 +1,41 @@
 From: "Gabriel Arazas" <foo.dogsquared@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dialect: 2.0.2 -> 2.1.1
-Date: Sat, 22 Oct 2022 14:12:43 +0000
-Message-ID: <197230.patch.52935cb8a799@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dialect: add update script
+Date: Sat, 22 Oct 2022 14:12:44 +0000
+Message-ID: <197230.patch.be19ced5142e@nixpkgs.nixlore.dev>
 In-Reply-To: <197230@nixpkgs.nixlore.dev>
 References: <197230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197230/commits/52935cb8a7993de7a97b6246bddafe5a49f372a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197230/commits/be19ced5142e7d09345437d057e38d8e4525733b
 X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/dialect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/dialect/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/applications/misc/dialect/default.nix b/pkgs/applications/misc/dialect/default.nix
-index 6e504ab71736..05d9a853dea5 100644
+index 05d9a853dea5..8c04161844b1 100644
 --- a/pkgs/applications/misc/dialect/default.nix
 +++ b/pkgs/applications/misc/dialect/default.nix
-@@ -18,7 +18,7 @@
+@@ -14,6 +14,7 @@
+ , gst_all_1
+ , libsoup_3
+ , libadwaita
++, nix-update-script
+ }:
  
  python3.pkgs.buildPythonApplication rec {
-   pname = "dialect";
--  version = "2.0.2";
-+  version = "2.1.1";
+@@ -69,6 +70,10 @@ python3.pkgs.buildPythonApplication rec {
+   # handle setup hooks better
+   strictDeps = false;
  
-   format = "other";
- 
-@@ -27,7 +27,7 @@ python3.pkgs.buildPythonApplication rec {
-     repo = pname;
-     rev = version;
-     fetchSubmodules = true;
--    hash = "sha256-55vqxS0ySV8lItxLl1J+wLvPtmR87HzGfAiOKuhigFA=";
-+    hash = "sha256-ytZnolQTOj0dpv+ouN1N7sypr1LxSN/Uhp7qP0ZOTHE=";
-   };
- 
-   nativeBuildInputs = [
++  passthru.updateScript = nix-update-script {
++    attrPath = pname;
++  };
++
+   meta = with lib; {
+     homepage = "https://github.com/dialect-app/dialect";
+     description = "A translation app for GNOME";
