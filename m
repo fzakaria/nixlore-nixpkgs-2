@@ -1,29 +1,17 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "VolodiaPG" <VolodiaPG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nautilus navigates folders very slowly and ignores theming
-Date: Sat, 22 Oct 2022 09:39:15 +0000
-Message-ID: <197188@nixpkgs.nixlore.dev>
+Subject: Re: Enhancement: enable dynamic triple/double buffering (v4) in gnome.mutter
+Date: Sat, 22 Oct 2022 09:42:58 +0000
+Message-ID: <197181.c1287696164@nixpkgs.nixlore.dev>
+In-Reply-To: <197181@nixpkgs.nixlore.dev>
+References: <197181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197188
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197181#issuecomment-1287696164
+X-GitHub-Login: VolodiaPG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latest unstable version of nautilus is opening folders very slowly for me and also ignores system theming. I'm using dwm and lightdm. The problem appeared between fd54651f5ffb4a36e8463e0c327a78442b26cbe7 and 32096899af23d49010bd8cf6a91695888d9d9e73.
+Understood, I was finding odd such a patch was not applied yet, now I get why ; the reason was way above my head ^^'
 
-### Metadata
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.74, NixOS, 22.11 (Raccoon), 22.11.20221018.3209689`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(root): `"nix-ld, nixos, nixos-hardware, nixos_21.11-21.11, unstable"`
- - nixpkgs: `/nix/store/9kmadlrpp8w5vqk76nrcf948lsx2b1k1-source`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/197188
+Thanks for taking time to reply, I'll close this then.
