@@ -1,38 +1,29 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] limesuite: 22.09.0 -> 22.09.1
-Date: Sat, 22 Oct 2022 09:39:04 +0000
-Message-ID: <197187.patch.8681090586a5@nixpkgs.nixlore.dev>
-In-Reply-To: <197187@nixpkgs.nixlore.dev>
-References: <197187@nixpkgs.nixlore.dev>
+Subject: nautilus navigates folders very slowly and ignores theming
+Date: Sat, 22 Oct 2022 09:39:15 +0000
+Message-ID: <197188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197187/commits/8681090586a5709560895e5272df7078cde37efd
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197188
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/limesuite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The latest unstable version of nautilus is opening folders very slowly for me and also ignores system theming. I'm using dwm and lightdm. The problem appeared between fd54651f5ffb4a36e8463e0c327a78442b26cbe7 and 32096899af23d49010bd8cf6a91695888d9d9e73.
 
-diff --git a/pkgs/applications/radio/limesuite/default.nix b/pkgs/applications/radio/limesuite/default.nix
-index f98eb7639c1a..3eafadce114a 100644
---- a/pkgs/applications/radio/limesuite/default.nix
-+++ b/pkgs/applications/radio/limesuite/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "limesuite";
--  version = "22.09.0";
-+  version = "22.09.1";
- 
-   src = fetchFromGitHub {
-     owner = "myriadrf";
-     repo = "LimeSuite";
-     rev = "v${version}";
--    sha256 = "sha256-HV0ejx7ImJ7GvAyCi0a7OPB0/2UiLQxxhYR2bc2uYCA=";
-+    sha256 = "sha256-t3v2lhPZ1L/HRRBwA3k1KfIpih6R4TUmBWaIm8sVGdY=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.74, NixOS, 22.11 (Raccoon), 22.11.20221018.3209689`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `"nix-ld, nixos, nixos-hardware, nixos_21.11-21.11, unstable"`
+ - nixpkgs: `/nix/store/9kmadlrpp8w5vqk76nrcf948lsx2b1k1-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/197188
