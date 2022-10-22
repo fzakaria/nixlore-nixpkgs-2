@@ -1,10 +1,12 @@
-From: "ethorsoe" <ethorsoe@users.noreply.github.com>
+From: "Emil Karlson" <jekarlson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/dokuwiki: Use stateDir everywhere
-Date: Sat, 22 Oct 2022 06:37:41 +0000
-Message-ID: <197172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/dokuwiki: Use stateDir everywhere
+Date: Sat, 22 Oct 2022 06:37:42 +0000
+Message-ID: <197172.patch.082bc22205c5@nixpkgs.nixlore.dev>
+In-Reply-To: <197172@nixpkgs.nixlore.dev>
+References: <197172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197172/commits/082bc22205c56a558777cb91694036c7d596a49a
 X-GitHub-Login: ethorsoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,34 +14,59 @@ Content-Transfer-Encoding: 8bit
 
 Current module does not use non-default stateDir everywhere.
 
-Statedir has a consistent default, use the cfg.stateDir everywhere unconditionally.
-
-###### Description of changes
-
-Use stateDir in a consistent way
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Statedir has a consistent default, use the cfg.stateDir everywhere
+unconditionally.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197172
-base-commit: 00a4d236da788cd599362d2150ab3ea6d0cb21f0
+ nixos/modules/services/web-apps/dokuwiki.nix | 25 ++++++++++----------
+ 1 file changed, 12 insertions(+), 13 deletions(-)
+
+diff --git a/nixos/modules/services/web-apps/dokuwiki.nix b/nixos/modules/services/web-apps/dokuwiki.nix
+index f4016cd5228e..f0b3c7b2bcf8 100644
+--- a/nixos/modules/services/web-apps/dokuwiki.nix
++++ b/nixos/modules/services/web-apps/dokuwiki.nix
+@@ -7,7 +7,6 @@ let
+   eachSite = cfg.sites;
+   user = "dokuwiki";
+   webserver = config.services.${cfg.webserver};
+-  stateDir = hostName: "/var/lib/dokuwiki/${hostName}/data";
+ 
+   dokuwikiAclAuthConfig = hostName: cfg: pkgs.writeText "acl.auth-${hostName}.php" ''
+     # acl.auth.php
+@@ -325,17 +324,17 @@ in
+ 
+   {
+     systemd.tmpfiles.rules = flatten (mapAttrsToList (hostName: cfg: [
+-      "d ${stateDir hostName}/attic 0750 ${user} ${webserver.group} - -"
+-      "d ${stateDir hostName}/cache 0750 ${user} ${webserver.group} - -"
+-      "d ${stateDir hostName}/index 0750 ${user} ${webserver.group} - -"
+-      "d ${stateDir hostName}/locks 0750 ${user} ${webserver.group} - -"
+-      "d ${stateDir hostName}/log 0750 ${user} ${webserver.group} - -"
+-      "d ${stateDir hostName}/media 0750 ${user} ${webserver.group} - -"
+-      "d ${stateDir hostName}/media_attic 0750 ${user} ${webserver.group} - -"
+-      "d ${stateDir hostName}/media_meta 0750 ${user} ${webserver.group} - -"
+-      "d ${stateDir hostName}/meta 0750 ${user} ${webserver.group} - -"
+-      "d ${stateDir hostName}/pages 0750 ${user} ${webserver.group} - -"
+-      "d ${stateDir hostName}/tmp 0750 ${user} ${webserver.group} - -"
++      "d ${cfg.stateDir}/attic 0750 ${user} ${webserver.group} - -"
++      "d ${cfg.stateDir}/cache 0750 ${user} ${webserver.group} - -"
++      "d ${cfg.stateDir}/index 0750 ${user} ${webserver.group} - -"
++      "d ${cfg.stateDir}/locks 0750 ${user} ${webserver.group} - -"
++      "d ${cfg.stateDir}/log 0750 ${user} ${webserver.group} - -"
++      "d ${cfg.stateDir}/media 0750 ${user} ${webserver.group} - -"
++      "d ${cfg.stateDir}/media_attic 0750 ${user} ${webserver.group} - -"
++      "d ${cfg.stateDir}/media_meta 0750 ${user} ${webserver.group} - -"
++      "d ${cfg.stateDir}/meta 0750 ${user} ${webserver.group} - -"
++      "d ${cfg.stateDir}/pages 0750 ${user} ${webserver.group} - -"
++      "d ${cfg.stateDir}/tmp 0750 ${user} ${webserver.group} - -"
+     ] ++ lib.optional (cfg.aclFile != null) "C ${cfg.aclFile} 0640 ${user} ${webserver.group} - ${pkg hostName cfg}/share/dokuwiki/conf/acl.auth.php.dist"
+     ++ lib.optional (cfg.usersFile != null) "C ${cfg.usersFile} 0640 ${user} ${webserver.group} - ${pkg hostName cfg}/share/dokuwiki/conf/users.auth.php.dist"
+     ) eachSite);
+@@ -359,7 +358,7 @@ in
+           };
+ 
+           "~ ^/data/" = {
+-            root = "${stateDir hostName}";
++            root = "${cfg.stateDir}";
+             extraConfig = "internal;";
+           };
+ 
