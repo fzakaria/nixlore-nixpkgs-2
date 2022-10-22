@@ -1,15 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "ivan" <ivan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] influxdb: 1.8.10 -> 1.10.0
-Date: Sat, 22 Oct 2022 04:49:09 +0000
-Message-ID: <196725.merged.1666414149@nixpkgs.nixlore.dev>
-In-Reply-To: <196725@nixpkgs.nixlore.dev>
-References: <196725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sorted-grep: init at 1.0
+Date: Sat, 22 Oct 2022 05:11:38 +0000
+Message-ID: <196866.rc1002352114@nixpkgs.nixlore.dev>
+In-Reply-To: <196866.rc1002320813@nixpkgs.nixlore.dev>
+References: <196866@nixpkgs.nixlore.dev> <196866.rc1002320813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196725
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196866#discussion_r1002352114
+X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5beacfe32742104651e21cf1473d0c63dba6c6e4.
+> diff --git a/pkgs/tools/text/sorted-grep/default.nix b/pkgs/tools/text/sorted-grep/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    # Its Makefile is missing compiler flags and an install step
+> +    rm -f Makefile
+> +  '';
+> +
+> +  buildPhase = ''
+> +    runHook preBuild
+> +
+> +    $CC -Wall -O2 -o sgrep sgrep.c
+
+Sorry about that, fixed now; I just misread the diff earlier.
