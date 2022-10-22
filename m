@@ -1,40 +1,61 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "astrojhgu" <astrojhgu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_7/7]_terraform-providers.wavefront:_3.2.0_=E2=86=92_3.3.?= =?utf-8?q?0?=
-Date: Sat, 22 Oct 2022 04:16:18 +0000
-Message-ID: <197166.patch.6b74ad18b357@nixpkgs.nixlore.dev>
-In-Reply-To: <197166@nixpkgs.nixlore.dev>
-References: <197166@nixpkgs.nixlore.dev>
+Subject: `unar` failed to be built
+Date: Sat, 22 Oct 2022 04:37:23 +0000
+Message-ID: <197167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197166/commits/6b74ad18b357391ca724da9cd82d8eae2369f713
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197167
+X-GitHub-Login: astrojhgu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `sudo nix-channel --update`
+2. `nix-shell -p unar`
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index cdbe7dd8ec20..98084d83873e 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1275,13 +1275,13 @@
-     "version": "2.11.4"
-   },
-   "wavefront": {
--    "hash": "sha256-6hqVAg3YwkEDBpkgPQZQyrjHfKfRc8+iTZqMg2vBwJI=",
-+    "hash": "sha256-6uEEvTX0a+pZ9V+upBZOWH+IemEimVk9Jtfiz2UF5fI=",
-     "owner": "vmware",
-     "provider-source-address": "registry.terraform.io/vmware/wavefront",
-     "repo": "terraform-provider-wavefront",
--    "rev": "v3.2.0",
--    "vendorHash": "sha256-0N2YWVnbGvD4YLdEtfdvAjhLY4zkj07GoXtFFPSD5Zk=",
--    "version": "3.2.0"
-+    "rev": "v3.3.0",
-+    "vendorHash": "sha256-ib1Esx2AO7b9S+v+zzuATgSVHI3HVwbzEeyqhpBz1BQ=",
-+    "version": "3.3.0"
-   },
-   "yandex": {
-     "hash": "sha256-WdiJD1gt56VDFe2qVKwiYOvneixaGRie6mrxdOCklQY=",
+### Build log
+```
+/nix/store/dh600f7nvv102bkqpyiilr6r79qs6qsq-binutils-2.39/bin/ld: Build/DetectorTest.o:(.data.rel.ro+0x10): undefined reference to `__objc_class_n
+ame_NSData'
+/nix/store/dh600f7nvv102bkqpyiilr6r79qs6qsq-binutils-2.39/bin/ld: Build/DetectorTest.o:(.data.rel.ro+0x18): undefined reference to `__objc_class_n
+ame_NSString'
+/nix/store/dh600f7nvv102bkqpyiilr6r79qs6qsq-binutils-2.39/bin/ld: libUniversalDetector.a(UniversalDetector.o):(.data.rel.ro+0x0): undefined refere
+nce to `__objc_class_name_NSArray'
+/nix/store/dh600f7nvv102bkqpyiilr6r79qs6qsq-binutils-2.39/bin/ld: libUniversalDetector.a(UniversalDetector.o):(.data.rel.ro+0x8): undefined refere
+nce to `__objc_class_name_NSString'
+/nix/store/dh600f7nvv102bkqpyiilr6r79qs6qsq-binutils-2.39/bin/ld: libUniversalDetector.a(UniversalDetector.o):(.data.rel.ro+0x10): undefined refer
+ence to `__objc_class_name_NSObject' 
+clang-11: error: linker command failed with exit code 1 (use -v to see invocation)
+make[1]: *** [Makefile.linux:64: DetectorTest] Error 1
+make[1]: Leaving directory '/build/source/UniversalDetector'
+make: *** [Makefile.linux:75: ../UniversalDetector/libUniversalDetector.a] Error 2
+make: *** Waiting for unfinished jobs....
+```
+The full log is attached as
+[unar_build.log](https://github.com/NixOS/nixpkgs/files/9843597/unar_build.log)
+### Additional context
+This error was found during a system upgrading
+```
+sudo nixos-rebuild --upgrade
+```
+and can be reproduced by `nix-shell -p unar`
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.74, NixOS, 22.11 (Raccoon), 22.11pre418157.104e8082de1`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/197167
