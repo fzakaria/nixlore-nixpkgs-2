@@ -1,26 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Apache Kafka upgrade to 3.x
-Date: Fri, 21 Oct 2022 22:02:50 +0000
-Message-ID: <185169.rc1002213651@nixpkgs.nixlore.dev>
-In-Reply-To: <185169.rc999919191@nixpkgs.nixlore.dev>
-References: <185169@nixpkgs.nixlore.dev> <185169.rc999919191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ibus-engines.stt-vosk: init at 0.2.0
+Date: Sat, 22 Oct 2022 12:18:19 +0000
+Message-ID: <185255.c1287775690@nixpkgs.nixlore.dev>
+In-Reply-To: <185255@nixpkgs.nixlore.dev>
+References: <185255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185169#discussion_r1002213651
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185255#issuecomment-1287775690
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/kafka.nix b/nixos/tests/kafka.nix
-> @@ -74,6 +74,10 @@ let
->    }) { inherit system; });
->  
->  in with pkgs; {
-> -  kafka_2_7  = makeKafkaTest "kafka_2_7"  apacheKafka_2_7;
->    kafka_2_8  = makeKafkaTest "kafka_2_8"  apacheKafka_2_8;
-> +  kafka_3_0  = makeKafkaTest "kafka_3_0"  apacheKafka_3_0;
-> +  kafka_3_1  = makeKafkaTest "kafka_3_1"  apacheKafka_3_1;
-> +  kafka_3_2  = makeKafkaTest "kafka_3_2"  apacheKafka_3_2;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I guess you need them when upgrading?
+https://discourse.nixos.org/t/speech-to-text-virtual-keyboard-in-nixos/22684/2
