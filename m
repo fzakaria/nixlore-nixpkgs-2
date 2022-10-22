@@ -1,25 +1,32 @@
 From: "chuangzhu" <chuangzhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wordbook: init at unstable-2022-11-02
-Date: Sat, 22 Oct 2022 17:44:54 +0000
-Message-ID: <194581.c1287867746@nixpkgs.nixlore.dev>
-In-Reply-To: <194581@nixpkgs.nixlore.dev>
-References: <194581@nixpkgs.nixlore.dev>
+Date: Sat, 22 Oct 2022 17:50:30 +0000
+Message-ID: <194581.rc1002545695@nixpkgs.nixlore.dev>
+In-Reply-To: <194581.patch.242949ca5f47@nixpkgs.nixlore.dev>
+References: <194581@nixpkgs.nixlore.dev> <194581.patch.242949ca5f47@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194581#issuecomment-1287867746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194581#discussion_r1002545695
 X-GitHub-Login: chuangzhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```shellsession
-[nix-shell:~/.cache/nixpkgs-review/pr-194581]$ ./results/wordbook/bin/wordbook 
-Traceback (most recent call last):
-  File "/nix/store/29rqd0jhnzfinxm21gqp5bwnlk76272i-wordbook-unstable-2022-08-30/bin/.wordbook-wrapped", line 44, in <module>
-    from wordbook.main import Application
-  File "/nix/store/29rqd0jhnzfinxm21gqp5bwnlk76272i-wordbook-unstable-2022-08-30/share/wordbook/wordbook/main.py", line 9, in <module>
-    gi.require_version("Gdk", "4.0")
-  File "/nix/store/gwq3inwc86axcxb82jpwkzci3hjpw1xd-python3.10-pygobject-3.42.2/lib/python3.10/site-packages/gi/__init__.py", line 126, in require_version
-    raise ValueError('Namespace %s not available' % namespace)
-ValueError: Namespace Gdk not available
+> diff --git a/pkgs/applications/misc/wordbook/default.nix b/pkgs/applications/misc/wordbook/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "fushinari";
+> +    repo = "Wordbook";
+> +    rev = "f72d9e748b7e182649dc18cefe27f93cf674e4b3";
+> +    hash = "sha256-ZL2ZgTezgH6wXxEgI2YAYOjX/DPb5irAAvyz7XGFl+U=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+
+```suggestion
+  nativeBuildInputs = [
+    gobject-introspection
 ```
+
+Seems to be a problems described in #56943, adding `gobject-introspection` to both `nativeBuildInputs` and `buildInputs` is a work around.
