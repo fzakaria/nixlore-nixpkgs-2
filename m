@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cdcs: 0.1.8 -> 0.1.9
-Date: Sat, 22 Oct 2022 17:07:00 +0000
-Message-ID: <197200.merged.1666458420@nixpkgs.nixlore.dev>
-In-Reply-To: <197200@nixpkgs.nixlore.dev>
-References: <197200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libde265: 1.0.8 -> 1.0.9
+Date: Sat, 22 Oct 2022 17:07:43 +0000
+Message-ID: <197196.c1287857279@nixpkgs.nixlore.dev>
+In-Reply-To: <197196@nixpkgs.nixlore.dev>
+References: <197196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197200
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197196#issuecomment-1287857279
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef0cd8215c93283b108c684fbfbaf36578223919.
+I hesitated but the last PR on this package targeted `master` directly.
