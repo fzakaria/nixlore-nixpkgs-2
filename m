@@ -1,52 +1,53 @@
 From: "Peter Pentchev" <roam@ringlet.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] python3Packages.cfg_diag: init at 0.4.0
-Date: Sat, 22 Oct 2022 23:02:10 +0000
-Message-ID: <197288.patch.c53f3cebb4bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] python3Packages.trivver: init at 2.2.2
+Date: Sat, 22 Oct 2022 23:02:11 +0000
+Message-ID: <197288.patch.3b5ffabd4fbe@nixpkgs.nixlore.dev>
 In-Reply-To: <197288@nixpkgs.nixlore.dev>
 References: <197288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197288/commits/c53f3cebb4bce144a1d17e62fa74b2774e498e42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197288/commits/3b5ffabd4fbe692ed022c3efae49c76dad274bd1
 X-GitHub-Login: ppentchev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cfg_diag/default.nix       | 38 +++++++++++++++++++
+ .../python-modules/trivver/default.nix        | 40 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/cfg_diag/default.nix
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/trivver/default.nix
 
-diff --git a/pkgs/development/python-modules/cfg_diag/default.nix b/pkgs/development/python-modules/cfg_diag/default.nix
+diff --git a/pkgs/development/python-modules/trivver/default.nix b/pkgs/development/python-modules/trivver/default.nix
 new file mode 100644
-index 000000000000..60dd1b8f6627
+index 000000000000..dc4a313e09b8
 --- /dev/null
-+++ b/pkgs/development/python-modules/cfg_diag/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/trivver/default.nix
+@@ -0,0 +1,40 @@
 +{ buildPythonPackage
-+, fetchFromGitHub
++, fetchFromGitLab
 +, lib
++, ddt
 +, pytestCheckHook
 +, setuptools
 +}:
 +
 +let
-+  cfg_diag = buildPythonPackage rec {
-+    pname = "cfg_diag";
-+    version = "0.4.0";
++  trivver = buildPythonPackage rec {
++    pname = "trivver";
++    version = "2.2.2";
 +    format = "pyproject";
 +
-+    src = fetchFromGitHub {
-+      owner = "storpool";
-+      repo = "python-cfg_diag";
++    src = fetchFromGitLab {
++      owner = "ppentchev";
++      repo = "python-trivver";
 +      rev = "release/${version}";
-+      sha256 = "y9g/0JzbeF1gab/HaTfKj1AtAdcY6LO1aeEn+A2Ms/s=";
++      sha256 = "Qh9tg7CCYLSfogYEJLpfBG0y3jF1jIjhD0Y0XvGo/VQ=";
 +    };
 +
 +    meta = with lib; {
-+      homepage = "https://github.com/storpool/python-cfg_diag";
-+      description = "A common configuration-storage class with a .diag() method";
++      homepage = "https://gitlab.com/ppentchev/python-trivver";
++      description = " Compare package versions in all their varied glory";
 +      license = licenses.bsd2;
 +      maintainers = with maintainers; [ ppentchev ];
 +    };
@@ -56,22 +57,23 @@ index 000000000000..60dd1b8f6627
 +    ];
 +
 +    checkInputs = [
++      ddt
 +      pytestCheckHook
 +    ];
-+    pythonImportsCheck = [ "cfg_diag" ];
++    pythonImportsCheck = [ "trivver" ];
 +  };
 +in
-+cfg_diag
++trivver
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1fe24391f07c..9e9e2fb7083d 100644
+index 9e9e2fb7083d..ef46907fa75c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1719,6 +1719,8 @@ self: super: with self; {
+@@ -12228,6 +12228,8 @@ self: super: with self; {
  
-   cfgv = callPackage ../development/python-modules/cfgv { };
+   trio-websocket = callPackage ../development/python-modules/trio-websocket { };
  
-+  cfg_diag = callPackage ../development/python-modules/cfg_diag { };
++  trivver = callPackage ../development/python-modules/trivver { };
 +
-   cfn-flip = callPackage ../development/python-modules/cfn-flip { };
+   troposphere = callPackage ../development/python-modules/troposphere { };
  
-   cfn-lint = callPackage ../development/python-modules/cfn-lint { };
+   trove-classifiers = callPackage ../development/python-modules/trove-classifiers { };
