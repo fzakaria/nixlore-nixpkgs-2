@@ -1,28 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vdirsyncer: init
-Date: Wed, 19 Oct 2022 20:36:49 +0000
-Message-ID: <161640.r1148240859@nixpkgs.nixlore.dev>
-In-Reply-To: <161640@nixpkgs.nixlore.dev>
-References: <161640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgsx86Darwin: init
+Date: Sat, 22 Oct 2022 13:03:39 +0000
+Message-ID: <161657.c1287785353@nixpkgs.nixlore.dev>
+In-Reply-To: <161657@nixpkgs.nixlore.dev>
+References: <161657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161640#pullrequestreview-1148240859
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161657#issuecomment-1287785353
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I don’t have much to add except I agree regarding the name. Considering that macOS 10.12 (the version supported by the default x86_64-darwin SDK) supports 32-bit processes, I can see there being some confusion with the name even though nixpkgs doesn’t (and shouldn’t) support 32-bit Darwin.
 
-from the log:
-
-```
- Explanation: The documentation contains descriptions, examples, or defaults written in DocBook. NixOS is in the process of migrating from DocBook to Markdown, and DocBook is disallowed for in-tree modules. To change your contribution to use Markdown, apply mdDoc and literalMD. For example:
-
-  example.foo = mkOption {
-    description = lib.mdDoc ''your description'';
-    defaultText = lib.literalMD ''your description of default'';
-  }
-
-  example.enable = mkEnableOption (lib.mdDoc ''your thing'');
-```
+One thing I wonder is how usable `pkgsCross.x86_64-darwin` should be from aarch64-darwin. I get an infinite recursion when trying to do `nix build nixpkgs#pkgsCross.x86_64-darwin.hello`, but if that were fixed, would it be preferable to `pkgsx86_64Darwin.hello` in most cases (due to using aarch64-darwin `nativeBuildInputs` where possible)?
