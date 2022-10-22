@@ -1,52 +1,41 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "merijnb" <merijnb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libde265: 1.0.8 -> 1.0.9
+Subject: [PATCH 0/1] Deduplicate flask babel derivations
 Date: Sat, 22 Oct 2022 10:13:51 +0000
-Message-ID: <197196.patch.3c039485457b@nixpkgs.nixlore.dev>
-In-Reply-To: <197196@nixpkgs.nixlore.dev>
-References: <197196@nixpkgs.nixlore.dev>
+Message-ID: <197197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197196/commits/3c039485457b50bfc2daa3036f05722f2ff78813
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197197
+X-GitHub-Login: merijnb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2021-36409, CVE-2021-35452, CVE-2021-36408, CVE-2021-36410 and CVE-2021-36411.
-https://github.com/strukturag/libde265/releases/tag/v1.0.9
----
- pkgs/development/libraries/libde265/default.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+Looks like these are not really maintained, just automatically updated. Bit silly to have them both, so I picked the slightly more extensive one, fixed the license (both were wrong, that might have drifted over time), added an alias and fixed proactively all references to the dashless name.
 
-diff --git a/pkgs/development/libraries/libde265/default.nix b/pkgs/development/libraries/libde265/default.nix
-index 762fe1765fd2..2fcd972ad04f 100644
---- a/pkgs/development/libraries/libde265/default.nix
-+++ b/pkgs/development/libraries/libde265/default.nix
-@@ -1,24 +1,16 @@
--{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, pkg-config }:
-+{ lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config }:
- 
- stdenv.mkDerivation rec {
--  version = "1.0.8";
-+  version = "1.0.9";
-   pname = "libde265";
- 
-   src = fetchFromGitHub {
-     owner = "strukturag";
-     repo = "libde265";
-     rev = "v${version}";
--    sha256 = "1dzflqbk248lz5ws0ni5acmf32b3rmnq5gsfaz7691qqjxkl1zml";
-+    sha256 = "sha256-OpiQapppuKCR27tIG5OW+KiNMP9ysv7CaobiBOW6VUI=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "CVE-2022-1253.patch";
--      url = "https://github.com/strukturag/libde265/commit/8e89fe0e175d2870c39486fdd09250b230ec10b8.patch";
--      sha256 = "sha256-F1BOWFx9oXR2trM22atyD3AJ5x6vVfURQ/PTlYP2Ibg=";
--    })
--  ];
--
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
- 
-   enableParallelBuilding = true;
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/197197
+base-commit: cde19b84698fc1c8f48832cbdba9e5913fe1857f
