@@ -1,35 +1,67 @@
-From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
+From: "lstrojny" <lstrojny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux-zen: 6.0.2-zen1 -> 6.0.3-zen2
-Date: Sat, 22 Oct 2022 12:15:06 +0000
-Message-ID: <197212.patch.d3d997df27f2@nixpkgs.nixlore.dev>
-In-Reply-To: <197212@nixpkgs.nixlore.dev>
-References: <197212@nixpkgs.nixlore.dev>
+Subject: ansible-lint fails to invoke ansible-config dump
+Date: Sat, 22 Oct 2022 12:15:58 +0000
+Message-ID: <197213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197212/commits/d3d997df27f29eff295ba259acdb06e2589a6eca
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197213
+X-GitHub-Login: lstrojny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Setup
+`cat flake.nix`
+```nix
+{
+  description = "Ansible environment";
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 34b21f1b6949..99980b46e08b 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -4,9 +4,9 @@ let
-   # comments with variant added for update script
-   # ./update-zen.py zen
-   zenVariant = {
--    version = "6.0.2"; #zen
--    suffix = "zen1"; #zen
--    sha256 = "1x80ah2cszj3fbxfpdnlr30r1fblgrhydslfh9vrk48l0z3z80a7"; #zen
-+    version = "6.0.3"; #zen
-+    suffix = "zen2"; #zen
-+    sha256 = "1paywv7y4jizlq092irjcn9r62npzglrf5s008l6129b9q5ib0v8"; #zen
-     isLqx = false;
-   };
-   # ./update-zen.py lqx
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    flake-utils.url = "github:numtide/flake-utils";
+  };
+
+  outputs = { self, nixpkgs, flake-utils }:
+    flake-utils.lib.eachDefaultSystem (system:
+      let pkgs = nixpkgs.legacyPackages.${system};
+      in { devShell = pkgs.mkShell { buildInputs = [ pkgs.ansible pkgs.ansible-lint ]; }; });
+}
+```
+### What happens
+Executing `ansible-lint` shows this error:
+```
+Traceback (most recent call last):
+  File "/nix/store/phcgygmn0grvp3mzivyfc8ngnfjgvr0d-python3.10-ansible-core-2.13.5/bin/.ansible-config-wrapped", line 6, in <module>
+    from ansible.cli.config import main
+ImportError: cannot import name 'main' from 'ansible.cli.config' (/nix/store/jycwh6vb03x2ak1dn5x39dzfvz92shz6-python3.10-ansible-core-2.12.6/lib/python3.10/site-packages/ansible/cli/config.py)
+Traceback (most recent call last):
+  File "/nix/store/091gq2myvrjlyg0ypvlfdyblyf3wdh7l-python3.10-ansible-lint-6.8.2/bin/.ansible-lint-wrapped", line 9, in <module>
+    sys.exit(_run_cli_entrypoint())
+  File "/nix/store/091gq2myvrjlyg0ypvlfdyblyf3wdh7l-python3.10-ansible-lint-6.8.2/lib/python3.10/site-packages/ansiblelint/__main__.py", line 314, in _run_cli_entrypoint
+    sys.exit(main(sys.argv))
+  File "/nix/store/091gq2myvrjlyg0ypvlfdyblyf3wdh7l-python3.10-ansible-lint-6.8.2/lib/python3.10/site-packages/ansiblelint/__main__.py", line 194, in main
+    app = get_app(offline=options.offline)
+  File "/nix/store/091gq2myvrjlyg0ypvlfdyblyf3wdh7l-python3.10-ansible-lint-6.8.2/lib/python3.10/site-packages/ansiblelint/app.py", line 325, in get_app
+    app = App(options=default_options)
+  File "/nix/store/091gq2myvrjlyg0ypvlfdyblyf3wdh7l-python3.10-ansible-lint-6.8.2/lib/python3.10/site-packages/ansiblelint/app.py", line 47, in __init__
+    self.runtime = Runtime(isolated=True)
+  File "/nix/store/2djmd1s3vl1pr53sv6p3avff2dd3g6pp-python3.10-ansible-compat-2.2.1/lib/python3.10/site-packages/ansible_compat/runtime.py", line 96, in __init__
+    self.config = AnsibleConfig()
+  File "/nix/store/2djmd1s3vl1pr53sv6p3avff2dd3g6pp-python3.10-ansible-compat-2.2.1/lib/python3.10/site-packages/ansible_compat/config.py", line 425, in __init__
+    config_dump = subprocess.check_output(
+  File "/nix/store/pg1za7jn6cl9nlkvg51hclwxyiswiq34-python3-3.10.7/lib/python3.10/subprocess.py", line 420, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+  File "/nix/store/pg1za7jn6cl9nlkvg51hclwxyiswiq34-python3-3.10.7/lib/python3.10/subprocess.py", line 524, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['ansible-config', 'dump']' returned non-zero exit status 
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Run `flake develop`
+2. Run `ansible-lint`
+
+### Expected behavior
+`ansible-lint` should run
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/197213
