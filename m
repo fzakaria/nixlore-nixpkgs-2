@@ -1,8 +1,8 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] corectrl: 1.2.7 -> 1.3.1
-Date: Sat, 22 Oct 2022 20:18:29 +0000
-Message-ID: <197234.closed.1666469909@nixpkgs.nixlore.dev>
+Date: Sat, 22 Oct 2022 20:18:32 +0000
+Message-ID: <197234.reopened.1666469912@nixpkgs.nixlore.dev>
 In-Reply-To: <197234@nixpkgs.nixlore.dev>
 References: <197234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
