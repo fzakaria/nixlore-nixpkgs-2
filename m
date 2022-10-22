@@ -1,35 +1,41 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] infracost: unbreak on x86_64
-Date: Sat, 22 Oct 2022 07:39:34 +0000
-Message-ID: <197175.patch.5ce44c3c7e85@nixpkgs.nixlore.dev>
-In-Reply-To: <197175@nixpkgs.nixlore.dev>
-References: <197175@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.hahomematic: 2022.10.6 -> 2022.10.8
+Date: Sat, 22 Oct 2022 07:44:38 +0000
+Message-ID: <197176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197175/commits/5ce44c3c7e8575054474692acc1784428c3dfbf9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197176
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/infracost/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+###### Description of changes
+https://github.com/danielperna84/hahomematic/releases/tag/2022.10.8
+https://github.com/danielperna84/hahomematic/releases/tag/2022.10.7
 
-diff --git a/pkgs/tools/misc/infracost/default.nix b/pkgs/tools/misc/infracost/default.nix
-index f160b4d25097..dd0aafbae84d 100644
---- a/pkgs/tools/misc/infracost/default.nix
-+++ b/pkgs/tools/misc/infracost/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub, installShellFiles, stdenv }:
-+{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
- 
- buildGoModule rec {
-   pname = "infracost";
-@@ -63,6 +63,5 @@ buildGoModule rec {
-     '';
-     license = licenses.asl20;
-     maintainers = with maintainers; [ davegallant jk ];
--    broken = stdenv.isx86_64; # https://hydra.nixos.org/build/193087915
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/197176
+base-commit: 4f8287f3d597c73b0d706cfad028c2d51821f64d
