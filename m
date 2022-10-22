@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-guest-agent: 20220927.00 -> 20221018.00
-Date: Sat, 22 Oct 2022 11:15:45 +0000
-Message-ID: <196589.merged.1666437345@nixpkgs.nixlore.dev>
-In-Reply-To: <196589@nixpkgs.nixlore.dev>
-References: <196589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cgal_5: 5.5 -> 5.5.1
+Date: Sat, 22 Oct 2022 11:58:41 +0000
+Message-ID: <197033.merged.1666439921@nixpkgs.nixlore.dev>
+In-Reply-To: <197033@nixpkgs.nixlore.dev>
+References: <197033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196589
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197033
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4983e3e4dc3fca7501b487a7341378464bf6d9f0.
+Merged into master as 6c484dbae7337e89ad07232c5e8cc2f65cc34b7e.
