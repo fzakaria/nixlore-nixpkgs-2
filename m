@@ -1,27 +1,24 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Et7f3" <Et7f3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wayqt, qtgreet: init
-Date: Fri, 21 Oct 2022 22:19:44 +0000
-Message-ID: <195371.rc1002219859@nixpkgs.nixlore.dev>
-In-Reply-To: <195371.rc1002210510@nixpkgs.nixlore.dev>
-References: <195371@nixpkgs.nixlore.dev> <195371.rc1002210510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] ocamlPackages.ppxlib: 0.24.0 -> 0.28.0
+Date: Sat, 22 Oct 2022 12:52:58 +0000
+Message-ID: <195515.rc1002463909@nixpkgs.nixlore.dev>
+In-Reply-To: <195515@nixpkgs.nixlore.dev>
+References: <195515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195371#discussion_r1002219859
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195515#discussion_r1002463909
+X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/display-managers/greetd/qtgreet/default.nix b/pkgs/applications/display-managers/greetd/qtgreet/default.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +
-> +stdenv.mkDerivation (finalAtrrs: {
-> +  pname = "qtgreet";
-> +  version = "unstable-2022-01-24"; # Couldn't get 1.0.0 to build
-> +
-> +  src = fetchFromGitLab {
-> +    owner = "marcusbritanicus";
-> +    repo = finalAtrrs.pname;
+> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+> @@ -571,7 +573,9 @@ let
+>  
+>      gapi-ocaml = callPackage ../development/ocaml-modules/gapi-ocaml { };
+>  
+> -    gen_js_api = callPackage ../development/ocaml-modules/gen_js_api { };
+> +    gen_js_api = callPackage ../development/ocaml-modules/gen_js_api {
+> +      ppxlib = ppxlib.override { version = "0.24.0"; };
 
-I prefer it the other way.
+Can you update gen_js_api to 1.1.1 ?
