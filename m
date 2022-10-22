@@ -1,17 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MultiMC packaging request
-Date: Sat, 22 Oct 2022 14:34:36 +0000
-Message-ID: <196912.c1287811850@nixpkgs.nixlore.dev>
-In-Reply-To: <196912@nixpkgs.nixlore.dev>
-References: <196912@nixpkgs.nixlore.dev>
+Subject: Re: Proper module system documentation
+Date: Sat, 22 Oct 2022 14:39:48 +0000
+Message-ID: <196729.c1287813017@nixpkgs.nixlore.dev>
+In-Reply-To: <196729@nixpkgs.nixlore.dev>
+References: <196729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196912#issuecomment-1287811850
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196729#issuecomment-1287813017
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PolyMC and PollyMC are also great alternatives.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-You can override PolyMC with PollyMC sources and it just works.
+https://discourse.nixos.org/t/2022-10-22-documentation-team-meeting-notes-12-nixcon-edition/22689/1
