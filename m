@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_4/7]_terraform-providers.remote:_0.1.0_=E2=86=92_0.1.1?=
-Date: Sat, 22 Oct 2022 04:16:15 +0000
-Message-ID: <197166.patch.0d5000d7b398@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_5/7]_terraform-providers.rancher2:_1.24.1_=E2=86=92_1.24?= =?utf-8?q?.2?=
+Date: Sat, 22 Oct 2022 04:16:16 +0000
+Message-ID: <197166.patch.50d61492e1ab@nixpkgs.nixlore.dev>
 In-Reply-To: <197166@nixpkgs.nixlore.dev>
 References: <197166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197166/commits/0d5000d7b398929efd9c8f54af921418d56cdbe2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197166/commits/50d61492e1ab50c1bfb8f1713170198332219ae2
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +17,24 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 7f43fc135877..be72f39149ea 100644
+index be72f39149ea..2e9b7bf73abe 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -976,13 +976,13 @@
-     "version": "3.4.3"
+@@ -958,13 +958,13 @@
+     "version": "1.7.0"
    },
-   "remote": {
--    "hash": "sha256-h6V2sd6j2HzIN1MVMBMqquM54fzmzHPcPfsP5t4bU1A=",
-+    "hash": "sha256-up4+W2mLii7alqdcBoMBTAWI5Vwfc1QtsDK592sAcDM=",
-     "owner": "tenstad",
-     "provider-source-address": "registry.terraform.io/tenstad/remote",
-     "repo": "terraform-provider-remote",
--    "rev": "v0.1.0",
--    "vendorHash": "sha256-ckPs3iaFbmHbBnwRuYn9XdnGZsj+UoYK4OE/9B6Z6Kc=",
--    "version": "0.1.0"
-+    "rev": "v0.1.1",
-+    "vendorHash": "sha256-dMT3PEYNu9NxwLmY5SHa79yeVSB8Pi3UBEHiGvGGVmU=",
-+    "version": "0.1.1"
+   "rancher2": {
+-    "hash": "sha256-B+GBBjqKw+1rU8Y2SW1ly5ZXBbTxQNc0FewWKe1WaVI=",
++    "hash": "sha256-TqztIk0sHevfv+BpNZJUs1XbwrbzJtcqdafGN5fTVaE=",
+     "owner": "rancher",
+     "provider-source-address": "registry.terraform.io/rancher/rancher2",
+     "repo": "terraform-provider-rancher2",
+-    "rev": "v1.24.1",
+-    "vendorHash": "sha256-4dhDSaekq9xyhiXtzk5WL3RTL1phrMnwL66mL9ixijA=",
+-    "version": "1.24.1"
++    "rev": "v1.24.2",
++    "vendorHash": "sha256-Ntq4wxXPUGbu4+6X1pBsmQsqfJ/jccTiHDJeHVpWe8Y=",
++    "version": "1.24.2"
    },
-   "rundeck": {
-     "hash": "sha256-GkX5p6hV66G45JG3aJmYD5e2LQvf6kmfa6fQK10tc68=",
+   "random": {
+     "hash": "sha256-oYtvVK0OOHyLUG6amhkvmr6zlbzy0CKoS3DxztoLbdE=",
