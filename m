@@ -1,25 +1,42 @@
-From: "stnert" <stnert@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: onlyoffice-bin does not show the icon in GNOME
-Date: Sun, 23 Oct 2022 15:35:42 +0000
-Message-ID: <197385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud25: init
+Date: Sun, 23 Oct 2022 15:38:13 +0000
+Message-ID: <197386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197385
-X-GitHub-Login: stnert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197386
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that the OnlyOffice package in GNOME does not set the default icon in the "Show applications" part. 
+###### Description of changes
 
-GNOME Version => 43.2
+As always, I'd file a backport PR with the non-breaking changes.
+Also, removed `nextcloud23` because it'll reach its end of life within 22.11.
 
-### Additional context
-![Screenshot from 2022-10-23 12-22-26](https://user-images.githubusercontent.com/48295298/197401196-2354f5e2-0f7d-4935-b79f-ed366e8c8a7b.png)
+###### Things done
 
-
-### Notify maintainers
-@nh2 , @GTrunSec
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/197385
+GitHub: https://github.com/NixOS/nixpkgs/pull/197386
+base-commit: 0e6df35f39651504249a05191f9a78d251707e22
