@@ -1,21 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lifecycled: 3.2.0 -> 3.3.0
-Date: Sun, 23 Oct 2022 18:21:52 +0000
-Message-ID: <197112.r1152343899@nixpkgs.nixlore.dev>
-In-Reply-To: <197112@nixpkgs.nixlore.dev>
-References: <197112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libowfat: pull a(nother) patch from Gentoo
+Date: Sun, 23 Oct 2022 18:22:52 +0000
+Message-ID: <197405.c1288170043@nixpkgs.nixlore.dev>
+In-Reply-To: <197405@nixpkgs.nixlore.dev>
+References: <197405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197112#pullrequestreview-1152343899
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197405#issuecomment-1288170043
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Builds & runs, nixos x86_64 & aarch64.
-
-A nixos test would be useful to ensure the module still works.
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+This fix isn't needed on 22.05, apparently.
