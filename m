@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] services/garage: init
-Date: Sun, 23 Oct 2022 16:41:47 +0000
-Message-ID: <190181.rc1002737550@nixpkgs.nixlore.dev>
+Date: Sun, 23 Oct 2022 16:44:13 +0000
+Message-ID: <190181.rc1002737806@nixpkgs.nixlore.dev>
 In-Reply-To: <190181.rc998158667@nixpkgs.nixlore.dev>
 References: <190181@nixpkgs.nixlore.dev> <190181.rc998158667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190181#discussion_r1002737550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190181#discussion_r1002737806
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      # Provide a unique zone called `nixcon` for all the nodes.
 
-Will ad multiple zones :)
+Addressed
