@@ -1,15 +1,31 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "t184256" <t184256@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] awscli2: 2.7.33 -> 2.8.5
-Date: Sun, 23 Oct 2022 21:07:17 +0000
-Message-ID: <197270.c1288201491@nixpkgs.nixlore.dev>
-In-Reply-To: <197270@nixpkgs.nixlore.dev>
-References: <197270@nixpkgs.nixlore.dev>
+Subject: Re: android-tools fails to build on master
+Date: Sun, 23 Oct 2022 21:09:19 +0000
+Message-ID: <197430.c1288201817@nixpkgs.nixlore.dev>
+In-Reply-To: <197430@nixpkgs.nixlore.dev>
+References: <197430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197270#issuecomment-1288201491
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197430#issuecomment-1288201817
+X-GitHub-Login: t184256
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for doing the work on this. I'm a little concerned with how slow tests are - I made the mistake of trying to build on my laptop the first time, and only moving to a 32 thread Ryzen made this a semi-tolerable experience (at "just" ~10 minutes). I suppose as long as there's a cached build this is fine, but after 20 minutes I was (according to the output) 1% done on my 8 thread intel laptop.
+```
+In file included from /build/android-tools-31.0.3p1/vendor/adb/client/usb_linux.cpp:28:
+/nix/store/s0bilv45smda8ys10rdwawbks8ma3j3y-linux-headers-6.0/include/linux/usbdevice_fs.h:134:41: error: flexible array member 'usbdevfs_urb::iso_frame_desc' not at end of 'struct usb_handle'
+  134 |         struct usbdevfs_iso_packet_desc iso_frame_desc[];
+      |                                         ^~~~~~~~~~~~~~
+/build/android-tools-31.0.3p1/vendor/adb/client/usb_linux.cpp:76:18: note: next member 'usbdevfs_urb usb_handle::urb_out' declared here
+   76 |     usbdevfs_urb urb_out;
+      |                  ^~~~~~~
+/build/android-tools-31.0.3p1/vendor/adb/client/usb_linux.cpp:61:8: note: in the definition of 'struct usb_handle'
+   61 | struct usb_handle {
+      |        ^~~~~~~~~~
+[ 18%] Building C object vendor/CMakeFiles/libsepol.dir/selinux/libsepol/src/debug.c.o
+[ 18%] Building C object vendor/CMakeFiles/libsepol.dir/selinux/libsepol/src/ebitmap.c.o
+[ 18%] Building C object vendor/CMakeFiles/libsepol.dir/selinux/libsepol/src/expand.c.o
+make[2]: *** [vendor/CMakeFiles/libadb.dir/build.make:318: vendor/CMakeFiles/libadb.dir/adb/client/usb_linux.cpp.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:439: vendor/CMakeFiles/libadb.dir/all] Error 2
+```
