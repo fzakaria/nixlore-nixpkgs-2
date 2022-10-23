@@ -1,37 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] sublime-music: relax deepdiff constraint
-Date: Sun, 23 Oct 2022 07:17:25 +0000
-Message-ID: <197338.patch.24822f5a9484@nixpkgs.nixlore.dev>
-In-Reply-To: <197338@nixpkgs.nixlore.dev>
-References: <197338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dialect: 2.0.2 -> 2.1.1
+Date: Sun, 23 Oct 2022 07:22:01 +0000
+Message-ID: <197230.c1288035879@nixpkgs.nixlore.dev>
+In-Reply-To: <197230@nixpkgs.nixlore.dev>
+References: <197230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197338/commits/24822f5a9484e0849b27fcedcb58163c23a29b7f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197230#issuecomment-1288035879
+X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/sublime-music/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Updated to Dialect 2.1.1 (which was released just after the approval).
 
-diff --git a/pkgs/applications/audio/sublime-music/default.nix b/pkgs/applications/audio/sublime-music/default.nix
-index 4b50ff3e7ea0..a9329c34212d 100644
---- a/pkgs/applications/audio/sublime-music/default.nix
-+++ b/pkgs/applications/audio/sublime-music/default.nix
-@@ -32,9 +32,11 @@ python3Packages.buildPythonApplication rec {
-     wrapGAppsHook
-   ];
- 
--  # Can be removed in later versions
--  # https://gitlab.com/sublime-music/sublime-music/-/issues/343
--  pythonRelaxDeps = [ "python-mpv" ];
-+  # Can be removed in later versions (probably > 0.11.16)
-+  pythonRelaxDeps = [
-+    "deepdiff"
-+    "python-mpv"
-+  ];
- 
-   buildInputs = [
-     gtk3
+@linsui, you might want to take a look again.
