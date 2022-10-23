@@ -1,27 +1,15 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services/garage: init
-Date: Sun, 23 Oct 2022 16:54:32 +0000
-Message-ID: <190181.rc1002738989@nixpkgs.nixlore.dev>
-In-Reply-To: <190181.rc997577510@nixpkgs.nixlore.dev>
-References: <190181@nixpkgs.nixlore.dev> <190181.rc997577510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librsvg: 2.54.4 -> 2.54.5
+Date: Sun, 23 Oct 2022 23:42:23 +0000
+Message-ID: <190305.closed.1666568543@nixpkgs.nixlore.dev>
+In-Reply-To: <190305@nixpkgs.nixlore.dev>
+References: <190305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190181#discussion_r1002738989
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190305
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/garage.nix b/nixos/modules/services/web-servers/garage.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +    };
-> +  };
-> +
-> +  config = mkIf cfg.enable {
-> +    environment.systemPackages = [ (pkgs.writeShellScriptBin "garage-manage" ''
-> +      export GARAGE_CONFIG_FILE="${configFile}"
-> +      exec ${cfg.package}/bin/garage "$@"
-> +    '') ]; # For administration
-
-Done
+Closed without merging.
