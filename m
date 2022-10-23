@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cshatag: 2.0 -> 2.1.0
-Date: Sun, 23 Oct 2022 11:32:46 +0000
-Message-ID: <197358.patch.68182f3fc9f2@nixpkgs.nixlore.dev>
-In-Reply-To: <197358@nixpkgs.nixlore.dev>
-References: <197358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromiumBeta: 107.0.5304.36 -> 107.0.5304.62
+Date: Sun, 23 Oct 2022 11:39:58 +0000
+Message-ID: <197347.merged.1666525198@nixpkgs.nixlore.dev>
+In-Reply-To: <197347@nixpkgs.nixlore.dev>
+References: <197347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197358/commits/68182f3fc9f2d5cdb9d02ac236b503958c9d3d3c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197347
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/cshatag/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/cshatag/default.nix b/pkgs/os-specific/linux/cshatag/default.nix
-index dc210b017a68..64fb6f4f88ff 100644
---- a/pkgs/os-specific/linux/cshatag/default.nix
-+++ b/pkgs/os-specific/linux/cshatag/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "cshatag";
--  version = "2.0";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "rfjakob";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-jSRMNLS+JnA3coZf9zkOL/buxZubhbftXnxDJx0nwuU=";
-+    sha256 = "sha256-Ez8zGVX10A7xuggkh3n7w/qzda8f4t6EgSc9l6SPEZQ=";
-   };
- 
--  vendorSha256 = "sha256-BX7jbYhs3+yeOUvPvz08aV2p14bXNGTag4QYkCHr5DQ=";
-+  vendorSha256 = "sha256-QTnwltsoyUbH4vob5go1KBrb9gwxaaPNW3S4sxVls3k=";
- 
-   ldflags = [ "-s" "-w" ];
- 
+Merged into master as 5a9caa6e26a9336a5d0bf8ebd7e9ed7be7d629e7.
