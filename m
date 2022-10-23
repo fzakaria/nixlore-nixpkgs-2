@@ -1,30 +1,39 @@
-From: "Mihai Fufezan" <fufexan@protonmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: enable amd_pstate
-Date: Sun, 23 Oct 2022 00:06:52 +0000
-Message-ID: <197295.patch.7520ab8e66af@nixpkgs.nixlore.dev>
-In-Reply-To: <197295@nixpkgs.nixlore.dev>
-References: <197295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.@zwave-js/server: init at 1.24.0
+Date: Sun, 23 Oct 2022 00:07:03 +0000
+Message-ID: <197149.c1287953135@nixpkgs.nixlore.dev>
+In-Reply-To: <197149@nixpkgs.nixlore.dev>
+References: <197149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197295/commits/7520ab8e66af8e6851c9057e04801626c11c2658
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197149#issuecomment-1287953135
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/common-config.nix | 1 +
- 1 file changed, 1 insertion(+)
+I don't have a zwave device, but this looks good. Quickly tested the startup and it correctly complains about the missing device I passed.
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 57fe7420f481..7e591d57c68c 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -78,6 +78,7 @@ let
-       INTEL_RAPL                       = whenAtLeast "5.3" module;
-       X86_INTEL_LPSS                   = yes;
-       X86_INTEL_PSTATE                 = yes;
-+      X86_AMD_PSTATE                   = whenAtLeast "5.17" module;
-     };
- 
-     external-firmware = {
+Next it would be good to add a module and a test, but I think merging this quickly is prudent, so we don't wait for any conflicts.
+```
+❯ ./result/bin/zwave-server /dev/ttyUSB0
+02:05:30.330 DRIVER   ███████╗ ██╗    ██╗  █████╗  ██╗   ██╗ ███████╗             ██╗ ███████╗
+                      ╚══███╔╝ ██║    ██║ ██╔══██╗ ██║   ██║ ██╔════╝             ██║ ██╔════╝
+                        ███╔╝  ██║ █╗ ██║ ███████║ ██║   ██║ █████╗   █████╗      ██║ ███████╗
+                       ███╔╝   ██║███╗██║ ██╔══██║ ╚██╗ ██╔╝ ██╔══╝   ╚════╝ ██   ██║ ╚════██║
+                      ███████╗ ╚███╔███╔╝ ██║  ██║  ╚████╔╝  ███████╗        ╚█████╔╝ ███████║
+                      ╚══════╝  ╚══╝╚══╝  ╚═╝  ╚═╝   ╚═══╝   ╚══════╝         ╚════╝  ╚══════╝
+02:05:30.334 DRIVER   version 10.3.0
+02:05:30.334 DRIVER   
+02:05:30.334 DRIVER   starting driver...
+02:05:30.340 DRIVER   opening serial port /dev/ttyUSB0
+02:05:39.355 DRIVER   Failed to open the serial port: Error: No such file or directory, cannot open 
+                      /dev/ttyUSB0
+02:05:39.358 DRIVER   destroying driver instance...
+Unable to start driver ZWaveError: Failed to open the serial port: Error: No such file or directory, cannot open /dev/ttyUSB0 (ZW0100)
+    at Driver.openSerialport (/nix/store/wbnp9l09xl99qkz95wjriyhkkwxawjnr-_at_zwave-js_slash_server-1.24.0/lib/node_modules/@zwave-js/server/node_modules/zwave-js/src/lib/driver/Driver.ts:1070:9)
+    at Immediate.<anonymous> (/nix/store/wbnp9l09xl99qkz95wjriyhkkwxawjnr-_at_zwave-js_slash_server-1.24.0/lib/node_modules/@zwave-js/server/node_modules/zwave-js/src/lib/driver/Driver.ts:947:5) {
+  code: 100,
+  context: undefined,
+  transactionSource: undefined
+}
