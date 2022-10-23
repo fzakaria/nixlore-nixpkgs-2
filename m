@@ -1,36 +1,104 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unciv: 4.2.13 -> 4.2.16
+Subject: Multiple `allowUnfreePredicate`s should compose with `or`
 Date: Sun, 23 Oct 2022 04:59:43 +0000
-Message-ID: <197324.patch.54412402fb99@nixpkgs.nixlore.dev>
-In-Reply-To: <197324@nixpkgs.nixlore.dev>
-References: <197324@nixpkgs.nixlore.dev>
+Message-ID: <197325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197324/commits/54412402fb99851bff823d3cdf8573cc14f45836
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197325
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/unciv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Specifying `nixpkgs.config.allowUnfreePredicate` in two files, and then importing one from the other, results in only one of the `allowUnfreePredicate`s taking effect. Instead, any package matching *any* `allowUnfreePredicate` should be allowed.
 
-diff --git a/pkgs/games/unciv/default.nix b/pkgs/games/unciv/default.nix
-index d27f468a53ad..f25f11461f43 100644
---- a/pkgs/games/unciv/default.nix
-+++ b/pkgs/games/unciv/default.nix
-@@ -25,11 +25,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "unciv";
--  version = "4.2.13";
-+  version = "4.2.16";
- 
-   src = fetchurl {
-     url = "https://github.com/yairm210/Unciv/releases/download/${version}/Unciv.jar";
--    sha256 = "sha256-xYYuToo+19qaVyWFKrgjsqVs78rHdX/hyZ/nXYlPFMU=";
-+    sha256 = "sha256-AViMFK3MwDbd+N1ycqcMAzzCVudnU/kZWcsqr5Wx31k=";
-   };
- 
-   dontUnpack = true;
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Specify `imports = [./host.nix];`, `fonts.fonts = [pkgs.corefonts];`, and
+   ```nix
+   nixpkgs.config.allowUnfreePredicate = pkg:
+     builtins.elem (
+       lib.getName pkg
+     ) (
+       map lib.getName [
+         pkgs.corefonts
+       ]
+     );
+   ```
+   in `/etc/nixos/configuration.nix`
+3. Specify 
+   ```nix
+   nixpkgs.config.allowUnfreePredicate = pkg:
+     (
+       builtins.elem (
+         lib.getName pkg
+       ) (
+         map lib.getName [
+           pkgs.steam
+           pkgs.steamPackages.steam
+         ]
+       )
+     );
+   ```
+   and `programs.steam.enable = true;` in `/etc/nixos/host.nix`.
+5. Run `nixos-rebuild`
+
+This command will fail because only the `/etc/nixos/configuration.nix` `allowUnfreePredicate` is taken into account, so Steam can't be installed.
+
+### Expected behavior
+
+Both `pkgs.corefonts` and `pkgs.steam` should be installed, analogous to how `environment.systemPackages` from imported packages are joined with local `environment.systemPackages` to install all of them.
+
+### Additional context
+
+[Workaround](https://unix.stackexchange.com/a/720909/3645):
+
+```nix
+{
+  config,
+  lib,
+  modulesPath,
+  pkgs,
+  specialArgs,
+  options,
+}: let
+  imports = [
+    /etc/nixos/cachix.nix
+    /etc/nixos/root.nix
+  ];
+in {
+  inherit imports;
+
+  nixpkgs.config.allowUnfreePredicate = pkg:
+    (builtins.elem (lib.getName pkg) [
+      "bar"
+    ])
+    || builtins.any (
+      path: let
+        package = import path {
+          inherit config lib modulesPath pkgs specialArgs options;
+        };
+      in
+        if builtins.hasAttr "nixpkgs" package
+        then package.nixpkgs.config.allowUnfreePredicate pkg
+        else false
+    )
+    imports;
+}
+```
+
+### Notify maintainers
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.74, NixOS, 22.05 (Quokka), 22.05.3737.3933d8bb912`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `"home-manager-22.05.tar.gz, nixos-22.05"`
+ - channels(victor): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/197325
