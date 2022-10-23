@@ -1,46 +1,47 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.dnscrypt-proxy2: Check that a UDP port is being listened on
-Date: Sun, 23 Oct 2022 23:13:00 +0000
-Message-ID: <197450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.dnscrypt-proxy2: Check that a UDP port is being listened on
+Date: Sun, 23 Oct 2022 23:13:01 +0000
+Message-ID: <197450.patch.98d2540aefd5@nixpkgs.nixlore.dev>
+In-Reply-To: <197450@nixpkgs.nixlore.dev>
+References: <197450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197450/commits/98d2540aefd570dc7aeab3ce386d8809dc5fd8c2
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-Motivation: Ensure this test catches startup failures such as https://github.com/NixOS/nixpkgs/issues/197443
-
-dnscrypt-proxy2 is currently broken, but the test doesn't catch that. This PR fixes the test. https://github.com/NixOS/nixpkgs/pull/197379 fixes dnscrypt-proxy2.
-
-cc @joachifm @MidAutumnMoon
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Motivation: Ensure this test catches startup failures such as
+https://github.com/NixOS/nixpkgs/issues/197443
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197450
-base-commit: 4235ae43d5daef4bdd440553f196295692acab14
+ nixos/tests/dnscrypt-proxy2.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/tests/dnscrypt-proxy2.nix b/nixos/tests/dnscrypt-proxy2.nix
+index 1ba5d983e9b9..4435d77bbf3b 100644
+--- a/nixos/tests/dnscrypt-proxy2.nix
++++ b/nixos/tests/dnscrypt-proxy2.nix
+@@ -1,4 +1,6 @@
+-import ./make-test-python.nix ({ pkgs, ... }: {
++import ./make-test-python.nix ({ pkgs, ... }: let
++  localProxyPort = 43;
++in {
+   name = "dnscrypt-proxy2";
+   meta = with pkgs.lib.maintainers; {
+     maintainers = [ joachifm ];
+@@ -9,7 +11,6 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+     # for a caching DNS client.
+     client =
+     { ... }:
+-    let localProxyPort = 43; in
+     {
+       security.apparmor.enable = true;
+ 
+@@ -32,5 +33,6 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+   testScript = ''
+     client.wait_for_unit("dnsmasq")
+     client.wait_for_unit("dnscrypt-proxy2")
++    client.wait_until_succeeds("ss --numeric --udp --listening | grep -q ${toString localProxyPort}")
+   '';
+ })
