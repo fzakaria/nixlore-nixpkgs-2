@@ -1,43 +1,124 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rocprim: init at 2.11.0-5.3.1
-Date: Sun, 23 Oct 2022 06:55:55 +0000
-Message-ID: <197337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rocprim: init at 2.11.0-5.3.1
+Date: Sun, 23 Oct 2022 06:55:56 +0000
+Message-ID: <197337.patch.249540acdda0@nixpkgs.nixlore.dev>
+In-Reply-To: <197337@nixpkgs.nixlore.dev>
+References: <197337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197337/commits/249540acdda0f40287ab171846c39bba9d92c661
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Tracking: #197885
-First part in a whole bunch of porting...
-``rocprim.passthru.tests`` will likely always fail due to it being in a vm, but I have confirmed the tests generated do work on hardware.
-Depends on  #197838
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197337
-base-commit: 5e4062b90166efeb53b49221834e2d1c75c90088
+ .../development/libraries/rocprim/default.nix | 85 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 87 insertions(+)
+ create mode 100644 pkgs/development/libraries/rocprim/default.nix
+
+diff --git a/pkgs/development/libraries/rocprim/default.nix b/pkgs/development/libraries/rocprim/default.nix
+new file mode 100644
+index 000000000000..97b8daf8a7b1
+--- /dev/null
++++ b/pkgs/development/libraries/rocprim/default.nix
+@@ -0,0 +1,85 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, rocm-cmake
++, rocm-runtime
++, rocm-device-libs
++, rocm-comgr
++, hip
++, gtest ? null
++, gbenchmark ? null
++, buildTests ? false
++, buildBenchmarks ? false
++}:
++
++assert buildTests -> gtest != null;
++assert buildBenchmarks -> gbenchmark != null;
++
++stdenv.mkDerivation rec {
++  pname = "rocprim";
++  rocmVersion = "5.3.1";
++  version = "2.11.0-${rocmVersion}";
++
++  outputs = [
++    "out"
++  ] ++ lib.optionals buildTests [
++    "test"
++  ] ++ lib.optionals buildBenchmarks [
++    "benchmark"
++  ];
++
++  src = fetchFromGitHub {
++    owner = "ROCmSoftwarePlatform";
++    repo = "rocPRIM";
++    rev = "rocm-${rocmVersion}";
++    hash = "sha256-aapvj9bwwlg7VJfnH1PVR8DulMcJh1xR6B4rPPGU6Q4=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    rocm-cmake
++    hip
++  ];
++
++  buildInputs = [
++    rocm-runtime
++    rocm-device-libs
++    rocm-comgr
++  ] ++ lib.optionals buildTests [
++    gtest
++  ] ++ lib.optionals buildBenchmarks [
++    gbenchmark
++  ];
++
++  cmakeFlags = [
++    "-DCMAKE_CXX_COMPILER=hipcc"
++    # Manually define CMAKE_INSTALL_<DIR>
++    # See: https://github.com/NixOS/nixpkgs/pull/197838
++    "-DCMAKE_INSTALL_BINDIR=bin"
++    "-DCMAKE_INSTALL_LIBDIR=lib"
++    "-DCMAKE_INSTALL_INCLUDEDIR=include"
++  ] ++ lib.optionals buildTests [
++    "-DBUILD_TEST=ON"
++  ] ++ lib.optionals buildBenchmarks [
++    "-DBUILD_BENCHMARK=ON"
++  ];
++
++  postInstall = lib.optionalString buildTests ''
++    mkdir -p $test/bin
++    mv $out/bin/test_* $test/bin
++  '' + lib.optionalString buildBenchmarks ''
++    mkdir -p $benchmark/bin
++    mv $out/bin/benchmark_* $benchmark/bin
++  '' + lib.optionalString (buildTests || buildBenchmarks) ''
++    rmdir $out/bin
++  '';
++
++  meta = with lib; {
++    description = "ROCm parallel primitives";
++    homepage = "https://github.com/ROCmSoftwarePlatform/rocPRIM";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ Madouura ];
++    broken = rocmVersion != hip.version;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7e5ed41963f2..34a8354e5b42 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14859,6 +14859,8 @@ with pkgs;
+ 
+   rocminfo = callPackage ../development/tools/rocminfo { };
+ 
++  rocprim = callPackage ../development/libraries/rocprim { };
++
+   rtags = callPackage ../development/tools/rtags {
+     inherit (darwin) apple_sdk;
+   };
