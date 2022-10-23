@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starfetch: 0.0.2 -> 0.0.3
-Date: Sun, 23 Oct 2022 04:18:15 +0000
-Message-ID: <197314.merged.1666498695@nixpkgs.nixlore.dev>
-In-Reply-To: <197314@nixpkgs.nixlore.dev>
-References: <197314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hurl: build with openssl 3.0
+Date: Sun, 23 Oct 2022 04:19:09 +0000
+Message-ID: <197307.merged.1666498749@nixpkgs.nixlore.dev>
+In-Reply-To: <197307@nixpkgs.nixlore.dev>
+References: <197307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197314
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197307
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f06ee92c26b001ce70c89df002ee4793f188bd7b.
+Merged into master as a3282222e816322fc60e71d6197b45a941db4a1a.
