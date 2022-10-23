@@ -1,43 +1,51 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] faad2: add some key reverse-dependencies to `passthru.tests`
-Date: Sun, 23 Oct 2022 11:40:18 +0000
-Message-ID: <197359@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] faad2: add some key reverse-dependencies to passthru.tests
+Date: Sun, 23 Oct 2022 11:40:19 +0000
+Message-ID: <197359.patch.2ddb42ff08ce@nixpkgs.nixlore.dev>
+In-Reply-To: <197359@nixpkgs.nixlore.dev>
+References: <197359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197359/commits/2ddb42ff08ce5c65add794b31588296406b1f748
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This is helpful for packages which trigger a huge number of rebuilds because it's impractical to do a full `nixpkgs-review`.
-
-These are the packages I tested in #197192.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197359
-base-commit: 5a9caa6e26a9336a5d0bf8ebd7e9ed7be7d629e7
+ pkgs/development/libraries/faad2/default.nix | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/faad2/default.nix b/pkgs/development/libraries/faad2/default.nix
+index 8b1757ed5634..eb6915c7e67c 100644
+--- a/pkgs/development/libraries/faad2/default.nix
++++ b/pkgs/development/libraries/faad2/default.nix
+@@ -1,5 +1,14 @@
+-{lib, stdenv, fetchFromGitHub, autoreconfHook
++{lib
++, stdenv
++, fetchFromGitHub
++, autoreconfHook
+ , drmSupport ? false # Digital Radio Mondiale
++
++# for passthru.tests
++, gst_all_1
++, mpd
++, ocamlPackages
++, vlc
+ }:
+ 
+ with lib;
+@@ -19,6 +28,12 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ autoreconfHook ];
+ 
++  passthru.tests = {
++    inherit mpd vlc;
++    inherit (gst_all_1) gst-plugins-bad;
++    ocaml-faad = ocamlPackages.faad;
++  };
++
+   meta = {
+     description = "An open source MPEG-4 and MPEG-2 AAC decoder";
+     homepage = "https://sourceforge.net/projects/faac/";
