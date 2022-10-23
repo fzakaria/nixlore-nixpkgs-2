@@ -1,40 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.fastapi: 0.85.0 -> 0.85.1
-Date: Sun, 23 Oct 2022 19:05:27 +0000
-Message-ID: <197412.patch.85cc98a9da45@nixpkgs.nixlore.dev>
-In-Reply-To: <197412@nixpkgs.nixlore.dev>
-References: <197412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/netboot: Allow squashfs compression to be customizable
+Date: Sun, 23 Oct 2022 19:05:39 +0000
+Message-ID: <197132.r1152347885@nixpkgs.nixlore.dev>
+In-Reply-To: <197132@nixpkgs.nixlore.dev>
+References: <197132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197412/commits/85cc98a9da45a3e8491b73c9af2e854c14d377fb
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197132#pullrequestreview-1152347885
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fastapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/fastapi/default.nix b/pkgs/development/python-modules/fastapi/default.nix
-index 8815da5dfdee..753cb1567e66 100644
---- a/pkgs/development/python-modules/fastapi/default.nix
-+++ b/pkgs/development/python-modules/fastapi/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "fastapi";
--  version = "0.85.0";
-+  version = "0.85.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "tiangolo";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-mgrw5MQMqFcXExtsu/jW01dMlygfE1GzSqXHI6BG7j4=";
-+    hash = "sha256-pMKWaj81rDX+zPHGvHakMDWN8+SU2qBAStk7HqENaig=";
-   };
- 
-   nativeBuildInputs = [
+Changes requested.
