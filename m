@@ -1,38 +1,23 @@
-From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
+From: "MidAutumnMoon" <MidAutumnMoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paperless-ngx: remove unused build input
-Date: Sun, 23 Oct 2022 09:20:02 +0000
-Message-ID: <197345.patch.5b7d3d28ca4c@nixpkgs.nixlore.dev>
-In-Reply-To: <197345@nixpkgs.nixlore.dev>
-References: <197345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/miniflux: fix startup failure caused by improper SystemCallFilter
+Date: Sun, 23 Oct 2022 09:20:40 +0000
+Message-ID: <197302.rc1002673663@nixpkgs.nixlore.dev>
+In-Reply-To: <197302.rc1002670769@nixpkgs.nixlore.dev>
+References: <197302@nixpkgs.nixlore.dev> <197302.rc1002670769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197345/commits/5b7d3d28ca4c5cf991e36a870ea4a3be3ee2a491
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197302#discussion_r1002673663
+X-GitHub-Login: MidAutumnMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package `libmysqlclient` is required for MySQL support.
+> diff --git a/nixos/modules/services/web-apps/miniflux.nix b/nixos/modules/services/web-apps/miniflux.nix
+> @@ -116,7 +116,7 @@ in
+>          RestrictRealtime = true;
+>          RestrictSUIDSGID = true;
+>          SystemCallArchitectures = "native";
+> -        SystemCallFilter = [ "@system-service" "~@privileged" "~@resources" ];
+> +        SystemCallFilter = [ "@system-service" ];
 
-Because it is not a Python package, adding it to
-`propagatedBuildInputs` has no effects on the build output.
-
-It could be added to `path` instead, but because we're only
-supporting and testing postgresql suppport in NixOS,
-we should leave it out.
----
- pkgs/applications/office/paperless-ngx/default.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
-index 6fa29c1dbbd7..e11b34e52bcf 100644
---- a/pkgs/applications/office/paperless-ngx/default.nix
-+++ b/pkgs/applications/office/paperless-ngx/default.nix
-@@ -115,7 +115,6 @@ python.pkgs.pythonPackages.buildPythonApplication rec {
-     inotifyrecursive
-     joblib
-     langdetect
--    pkgs.libmysqlclient
-     lxml
-     msgpack
-     numpy
+For a reference: https://github.com/systemd/systemd/blob/4856f63846fc794711e1b8ec970e4c56494cd320/src/shared/seccomp-util.c#L860
