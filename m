@@ -1,17 +1,17 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skytemple: 1.3.10 -> 1.3.11.post1
-Date: Sat, 22 Oct 2022 13:52:22 +0000
-Message-ID: <193000.r1151982880@nixpkgs.nixlore.dev>
-In-Reply-To: <193000@nixpkgs.nixlore.dev>
-References: <193000@nixpkgs.nixlore.dev>
+Subject: Re: Download for oraclejdk8 fails
+Date: Sun, 23 Oct 2022 19:38:28 +0000
+Message-ID: <193053.c1288183864@nixpkgs.nixlore.dev>
+In-Reply-To: <193053@nixpkgs.nixlore.dev>
+References: <193053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193000#pullrequestreview-1151982880
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193053#issuecomment-1288183864
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I would say that updating the package to the latest patch level (which should be freely available without an Oracle account) would save some trouble for whoever is trying to build the dependent packages.
 
-Reviewed-by: sugar700 <sugar700@users.noreply.github.com>
+But Oracle requires an account even for the latest version of oraclejdk8...
