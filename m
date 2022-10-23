@@ -1,15 +1,21 @@
-From: "anmonteiro" <anmonteiro@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] ocamlPackages.ppxlib: 0.24.0 -> 0.28.0
-Date: Sun, 23 Oct 2022 17:50:01 +0000
-Message-ID: <195515.c1288163509@nixpkgs.nixlore.dev>
-In-Reply-To: <195515@nixpkgs.nixlore.dev>
-References: <195515@nixpkgs.nixlore.dev>
+Subject: Re: webkitgtk* build requires lots of RAM
+Date: Sun, 23 Oct 2022 19:09:32 +0000
+Message-ID: <195522.c1288178117@nixpkgs.nixlore.dev>
+In-Reply-To: <195522@nixpkgs.nixlore.dev>
+References: <195522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195515#issuecomment-1288163509
-X-GitHub-Login: anmonteiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195522#issuecomment-1288178117
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bisect_ppx maintainer has been absent since the end of February. I made a patch here that has ppxlib 0.28 compat: https://github.com/anmonteiro/bisect_ppx/tree/fork
+Actually, the `webkitgtk*` builds often get out of RAM even on Hydra recently, so it's certainly something that's worth improving.
+
+EDIT: recent example failures:
+ - https://hydra.nixos.org/build/196426003#tabs-buildsteps
+ - https://hydra.nixos.org/build/196426031#tabs-buildsteps
+ - https://hydra.nixos.org/build/196426700#tabs-buildsteps
+ - https://hydra.nixos.org/build/196426537#tabs-buildsteps
