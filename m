@@ -1,19 +1,15 @@
-From: "ianmjones" <ianmjones@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plexamp: 4.4.0 -> 4.5.0
-Date: Sun, 23 Oct 2022 21:54:42 +0000
-Message-ID: <196996.c1288209525@nixpkgs.nixlore.dev>
-In-Reply-To: <196996@nixpkgs.nixlore.dev>
-References: <196996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] openssl_1_1: use less
+Date: Sun, 23 Oct 2022 21:58:13 +0000
+Message-ID: <196906.c1288210036@nixpkgs.nixlore.dev>
+In-Reply-To: <196906@nixpkgs.nixlore.dev>
+References: <196906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196996#issuecomment-1288209525
-X-GitHub-Login: ianmjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196906#issuecomment-1288210036
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 196996` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- plexamp
+Verified the python change exemplary with ``nix build .#python3.pkgs.uamqp .#python3.pkgs.cryptography .#python3.pkgs.m2crypto`` which all succeeded.
