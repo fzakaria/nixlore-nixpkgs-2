@@ -1,75 +1,15 @@
-From: "ed-aka-yaboi" <ed-aka-yaboi@users.noreply.github.com>
+From: "dbeckwith" <dbeckwith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Sublime Text needs libcurl dependency
-Date: Sun, 23 Oct 2022 21:31:10 +0000
-Message-ID: <146635.c1288205708@nixpkgs.nixlore.dev>
+Date: Sun, 23 Oct 2022 21:37:54 +0000
+Message-ID: <146635.c1288206872@nixpkgs.nixlore.dev>
 In-Reply-To: <146635@nixpkgs.nixlore.dev>
 References: <146635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146635#issuecomment-1288205708
-X-GitHub-Login: ed-aka-yaboi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146635#issuecomment-1288206872
+X-GitHub-Login: dbeckwith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is still an issue when running nix on manjaro.
-
-I  have this flake::
-
-``` nix
-{
-  description = "Terminal dev environment";
-
-  inputs = { nixpkgs.url = "github:nixos/nixpkgs/nixos-21.11"; };
-
-  outputs = { self, nixpkgs }:
-    let
-      system = "x86_64-linux";
-      pkgs = import nixpkgs { inherit system; };
-    in {
-      devShells.${system}.default = pkgs.mkShell {
-        buildInputs = with pkgs; [
-          sublime4
-	  curl
-        ];
-      };
-    };
-}
-
-```
-
-and this flake.lock
-
-``` json
-{
-  "nodes": {
-    "nixpkgs": {
-      "locked": {
-        "lastModified": 1659446231,
-        "narHash": "sha256-hekabNdTdgR/iLsgce5TGWmfIDZ86qjPhxDg/8TlzhE=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "eabc38219184cc3e04a974fe31857d8e0eac098d",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "nixos-21.11",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
-    "root": {
-      "inputs": {
-        "nixpkgs": "nixpkgs"
-      }
-    }
-  },
-  "root": "root",
-  "version": 7
-}
-```
-
-I get into the shell with `NIXPKGS_ALLOW_UNFREE=1 nix develop --impure  `
-
-running `subl lol` gives you the errors
+@blakat360 This issue was fixed in b1239b8d486135eb0696743578fbadc052235e72 which is in NixOS 22.05, but you seem to be using an earlier version (21.11). You'll need to upgrade to get this fix. I don't think including `curl` in the shell `buildInputs` will properly make it available to the sublime package.
