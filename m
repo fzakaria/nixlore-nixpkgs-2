@@ -1,15 +1,17 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages: update, add `grammarly-languageserver`
-Date: Sun, 23 Oct 2022 03:58:11 +0000
-Message-ID: <197311.c1287997737@nixpkgs.nixlore.dev>
-In-Reply-To: <197311@nixpkgs.nixlore.dev>
-References: <197311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-output-monitor: set meta.mainProgram
+Date: Sun, 23 Oct 2022 04:05:04 +0000
+Message-ID: <197145.c1287998620@nixpkgs.nixlore.dev>
+In-Reply-To: <197145@nixpkgs.nixlore.dev>
+References: <197145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197311#issuecomment-1287997737
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197145#issuecomment-1287998620
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marsam, alrighty, removed those commits.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1302
