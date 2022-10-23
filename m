@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: deltachat-cursed immediately crash at runtime
-Date: Sat, 22 Oct 2022 23:35:44 +0000
-Message-ID: <196371.closed.1666481744@nixpkgs.nixlore.dev>
-In-Reply-To: <196371@nixpkgs.nixlore.dev>
-References: <196371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdfdiff: 0.92 -> 0.93
+Date: Sun, 23 Oct 2022 01:18:58 +0000
+Message-ID: <196519.closed.1666487938@nixpkgs.nixlore.dev>
+In-Reply-To: <196519@nixpkgs.nixlore.dev>
+References: <196519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196371
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196519
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
