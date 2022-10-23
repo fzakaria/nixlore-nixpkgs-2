@@ -1,39 +1,79 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] Cleanup maintainers
-Date: Sun, 23 Oct 2022 04:38:57 +0000
-Message-ID: <197322@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] libpst: remove tohl from meta.maintainers list
+Date: Sun, 23 Oct 2022 04:38:58 +0000
+Message-ID: <197322.patch.9cbb690d7b29@nixpkgs.nixlore.dev>
+In-Reply-To: <197322@nixpkgs.nixlore.dev>
+References: <197322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197322/commits/9cbb690d7b29b1bf9f9c6238cea1826403d0599a
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Because tohl disappeared (last seen 2021-01-28).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197322
-base-commit: e60beee3ac707c6fe6ddc17cdbe0253ae6edc6dd
+ pkgs/development/libraries/libpst/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/libraries/libpst/default.nix b/pkgs/development/libraries/libpst/default.nix
+index f51db1d6c6de..d6d33957b9a6 100644
+--- a/pkgs/development/libraries/libpst/default.nix
++++ b/pkgs/development/libraries/libpst/default.nix
+@@ -2,29 +2,29 @@
+ , stdenv
+ , fetchurl
+ , autoreconfHook
+-, pkg-config
+ , bzip2
+ , doxygen
+ , gettext
+ , imagemagick
+ , libgsf
++, pkg-config
+ , xmlto
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "libpst";
+   version = "0.6.76";
+ 
+   src = fetchurl {
+-    url = "http://www.five-ten-sg.com/libpst/packages/${pname}-${version}.tar.gz";
+-    sha256 = "0hhbbb8ddsgjhv9y1xd8s9ixlhdnjmhw12v06jwx4j6vpgp1na9x";
++    url = "http://www.five-ten-sg.com/libpst/packages/${finalAttrs.pname}-${finalAttrs.version}.tar.gz";
++    hash = "sha256-PSkb7rvbSNK5NGCLwGGVtkHaY9Ko9eDThvLp1tBaC0I=";
+   };
+ 
+   nativeBuildInputs = [
+     autoreconfHook
+-    pkg-config
+     doxygen
+     gettext
++    pkg-config
+     xmlto
+   ];
+ 
+@@ -35,9 +35,9 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   configureFlags = [
+-    "--enable-python=no"
+     "--disable-static"
+     "--enable-libpst-shared"
++    "--enable-python=no"
+   ];
+ 
+   doCheck = true;
+@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://www.five-ten-sg.com/libpst/";
+     description = "A library to read PST (MS Outlook Personal Folders) files";
+     license = licenses.gpl2Plus;
+-    maintainers = [ maintainers.tohl ];
++    maintainers = [ ];
+     platforms = platforms.unix;
+   };
+-}
++})
