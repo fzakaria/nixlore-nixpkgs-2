@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] asciidoctor: 2.0.17 -> 2.0.18
-Date: Sun, 23 Oct 2022 16:03:20 +0000
-Message-ID: <196250.c1288144349@nixpkgs.nixlore.dev>
-In-Reply-To: <196250@nixpkgs.nixlore.dev>
-References: <196250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ArchiSteamFarm: 5.2.8.3 -> 5.3.1.2
+Date: Sun, 23 Oct 2022 17:31:15 +0000
+Message-ID: <196057.rc1002743431@nixpkgs.nixlore.dev>
+In-Reply-To: <196057.patch.b38799bbb4b7@nixpkgs.nixlore.dev>
+References: <196057@nixpkgs.nixlore.dev> <196057.patch.b38799bbb4b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196250#issuecomment-1288144349
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196057#discussion_r1002743431
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/misc/ArchiSteamFarm/update.sh b/pkgs/applications/misc/ArchiSteamFarm/update.sh
+> @@ -1,10 +1,8 @@
+>  #!/usr/bin/env nix-shell
+> -#!nix-shell -I nixpkgs=../../../.. -i bash -p curl gnused jq common-updater-scripts
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1303
+Using the local nixpkgs checkout seems valuable, in case that contains necessary updates not present in the channels yet.
+
+ I also recall the maintainer script having trouble when not executed from nixpkgs root, but I'm not entirely sure about that.
