@@ -1,128 +1,80 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hipcub: init at 2.12.0-5.3.1
-Date: Sun, 23 Oct 2022 08:16:53 +0000
-Message-ID: <197342.patch.2debe18abb1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixosTests.hipcub: init
+Date: Sun, 23 Oct 2022 08:16:54 +0000
+Message-ID: <197342.patch.6253a1ef8554@nixpkgs.nixlore.dev>
 In-Reply-To: <197342@nixpkgs.nixlore.dev>
 References: <197342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197342/commits/2debe18abb1b54922c3f12752e59ebc8033c71bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197342/commits/6253a1ef8554b6cd508f47ed4b4cc85d0026b28e
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/hipcub/default.nix | 89 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 91 insertions(+)
- create mode 100644 pkgs/development/libraries/hipcub/default.nix
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/hipcub.nix                        | 18 ++++++++++++++++++
+ pkgs/development/libraries/hipcub/default.nix |  5 +++++
+ 3 files changed, 24 insertions(+)
+ create mode 100644 nixos/tests/hipcub.nix
 
-diff --git a/pkgs/development/libraries/hipcub/default.nix b/pkgs/development/libraries/hipcub/default.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index a3253339c035..df04fdd78326 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -256,6 +256,7 @@ in {
+   hbase3 = handleTest ./hbase.nix { package=pkgs.hbase3; };
+   hedgedoc = handleTest ./hedgedoc.nix {};
+   herbstluftwm = handleTest ./herbstluftwm.nix {};
++  hipcub = handleTest ./hipcub.nix {};
+   installed-tests = pkgs.recurseIntoAttrs (handleTest ./installed-tests {});
+   invidious = handleTest ./invidious.nix {};
+   oci-containers = handleTestOn ["aarch64-linux" "x86_64-linux"] ./oci-containers.nix {};
+diff --git a/nixos/tests/hipcub.nix b/nixos/tests/hipcub.nix
 new file mode 100644
-index 000000000000..facb890a3eb7
+index 000000000000..2c9709165504
 --- /dev/null
-+++ b/pkgs/development/libraries/hipcub/default.nix
-@@ -0,0 +1,89 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, rocm-cmake
-+, rocm-runtime
-+, rocm-device-libs
-+, rocm-comgr
-+, rocprim
-+, hip
-+, gtest ? null
-+, gbenchmark ? null
-+, buildTests ? false
-+, buildBenchmarks ? false
-+}:
++++ b/nixos/tests/hipcub.nix
+@@ -0,0 +1,18 @@
++import ./make-test-python.nix ({ lib, pkgs, ... }:
 +
-+assert buildTests -> gtest != null;
-+assert buildBenchmarks -> gbenchmark != null;
++with lib;
 +
-+# CUB can also be used as a backend instead of rocPRIM.
-+stdenv.mkDerivation rec {
-+  pname = "hipcub";
-+  rocmVersion = "5.3.1";
-+  version = "2.12.0-${rocmVersion}";
++{
++  name = "hipcub";
++  meta.maintainers = with maintainers; [ Madouura ];
++  nodes.machine = { };
 +
-+  outputs = [
-+    "out"
-+  ] ++ lib.optionals buildTests [
-+    "test"
-+  ] ++ lib.optionals buildBenchmarks [
-+    "benchmark"
-+  ];
++  # This will likely always fail due to this being a virtual machine with no gpu
++  testScript = ''
++    machine.wait_for_unit("default.target")
++    machine.succeed("find ${(pkgs.hipcub.override { buildTests = true; }).test}/bin -maxdepth 1 -type f -executable -name 'test_*' > tests")
 +
-+  src = fetchFromGitHub {
-+    owner = "ROCmSoftwarePlatform";
-+    repo = "hipCUB";
-+    rev = "rocm-${rocmVersion}";
-+    hash = "sha256-/GMZKbMD1sZQCM2FulM9jiJQ8ByYZinn0C8d/deFh0g=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    rocm-cmake
-+    hip
-+  ];
-+
-+  buildInputs = [
-+    rocm-runtime
-+    rocm-device-libs
-+    rocm-comgr
-+    rocprim
-+  ] ++ lib.optionals buildTests [
-+    gtest
-+  ] ++ lib.optionals buildBenchmarks [
-+    gbenchmark
-+  ];
-+
-+  cmakeFlags = [
-+    "-DCMAKE_CXX_COMPILER=hipcc"
-+    "-DHIP_ROOT_DIR=${hip}"
-+    # Manually define CMAKE_INSTALL_<DIR>
-+    # See: https://github.com/NixOS/nixpkgs/pull/197838
-+    "-DCMAKE_INSTALL_BINDIR=bin"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+  ] ++ lib.optionals buildTests [
-+    "-DBUILD_TEST=ON"
-+  ] ++ lib.optionals buildBenchmarks [
-+    "-DBUILD_BENCHMARK=ON"
-+  ];
-+
-+  postInstall = lib.optionalString buildTests ''
-+    mkdir -p $test/bin
-+    mv $out/bin/test_* $test/bin
-+  '' + lib.optionalString buildBenchmarks ''
-+    mkdir -p $benchmark/bin
-+    mv $out/bin/benchmark_* $benchmark/bin
-+  '' + lib.optionalString (buildTests || buildBenchmarks) ''
-+    rmdir $out/bin
++    # We can do this directly with find, but can't get the command to fail
++    machine.succeed("for test in $(cat tests); do $test; done")
 +  '';
-+
-+  meta = with lib; {
-+    description = "Thin wrapper library on top of rocPRIM or CUB";
-+    homepage = "https://github.com/ROCmSoftwarePlatform/hipCUB";
-+    license = with licenses; [ bsd3 ];
-+    maintainers = with maintainers; [ Madouura ];
-+    broken = rocmVersion != hip.version;
++})
+diff --git a/pkgs/development/libraries/hipcub/default.nix b/pkgs/development/libraries/hipcub/default.nix
+index facb890a3eb7..76801e34470c 100644
+--- a/pkgs/development/libraries/hipcub/default.nix
++++ b/pkgs/development/libraries/hipcub/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, nixosTests
+ , cmake
+ , rocm-cmake
+ , rocm-runtime
+@@ -79,6 +80,10 @@ stdenv.mkDerivation rec {
+     rmdir $out/bin
+   '';
+ 
++  passthru.tests = {
++    smoke-test = nixosTests.hipcub;
 +  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7e5ed41963f2..d687f63386a9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14833,6 +14833,8 @@ with pkgs;
-     inherit (llvmPackages_rocm) clang llvm;
-   };
- 
-+  hipcub = callPackage ../development/libraries/hipcub { };
 +
-   rocm-cmake = callPackage ../development/tools/build-managers/rocm-cmake { };
- 
-   rocm-comgr = callPackage ../development/libraries/rocm-comgr {
+   meta = with lib; {
+     description = "Thin wrapper library on top of rocPRIM or CUB";
+     homepage = "https://github.com/ROCmSoftwarePlatform/hipCUB";
