@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.ocaml-recovery-parser: 0.2.2 -> 0.2.4
-Date: Sun, 23 Oct 2022 13:06:06 +0000
-Message-ID: <197290.merged.1666530366@nixpkgs.nixlore.dev>
-In-Reply-To: <197290@nixpkgs.nixlore.dev>
-References: <197290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ppx_deriving_cmdliner: 0.6.0 -> 0.6.1
+Date: Sun, 23 Oct 2022 13:06:09 +0000
+Message-ID: <197369.c1288108997@nixpkgs.nixlore.dev>
+In-Reply-To: <197369@nixpkgs.nixlore.dev>
+References: <197369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197290
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197369#issuecomment-1288108997
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d32ce83dc76474587c5794d638d3e11b1e309300.
+Result of `nixpkgs-review pr 197369` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ocamlPackages.ppx_deriving_cmdliner
