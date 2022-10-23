@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.eve: 2.0.1 -> 2.0.2
-Date: Sun, 23 Oct 2022 19:08:41 +0000
-Message-ID: <197329.merged.1666552121@nixpkgs.nixlore.dev>
-In-Reply-To: <197329@nixpkgs.nixlore.dev>
-References: <197329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/endlessh: init module
+Date: Sun, 23 Oct 2022 19:09:01 +0000
+Message-ID: <197221.rc1002754961@nixpkgs.nixlore.dev>
+In-Reply-To: <197221.rc1002753667@nixpkgs.nixlore.dev>
+References: <197221@nixpkgs.nixlore.dev> <197221.rc1002753667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197329
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197221#discussion_r1002754961
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a9de34238ad7a0a2a05235dd5d86a910e2e7e8b.
+> diff --git a/nixos/modules/services/security/endlessh.nix b/nixos/modules/services/security/endlessh.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +        let
+> +          needsPrivileges = cfg.port < 1024;
+> +          capabilities = [ "" ] ++ optionals needsPrivileges [ "CAP_NET_BIND_SERVICE" ];
+> +          rootDirectory = "/run/endlessh";
+> +        in
+> +        {
+> +          Restart = "always";
+> +          ExecStart = with cfg; concatStringsSep " " ([
+
+Good point, thanks!
