@@ -1,116 +1,42 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmucl_binary: 21b -> 21d
-Date: Sun, 23 Oct 2022 01:52:14 +0000
-Message-ID: <197303.patch.9df05da28f9b@nixpkgs.nixlore.dev>
-In-Reply-To: <197303@nixpkgs.nixlore.dev>
-References: <197303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] Use ffmpeg-headless where applicable.
+Date: Sun, 23 Oct 2022 01:52:27 +0000
+Message-ID: <197304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197303/commits/9df05da28f9b13c361d7fb3fbcca41f940e3edd6
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197304
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And a complete rewite of this somewhat old expression.
----
- pkgs/development/compilers/cmucl/binary.nix | 78 +++++++++++++--------
- 1 file changed, 48 insertions(+), 30 deletions(-)
+###### Description of changes
+Following on from https://github.com/NixOS/nixpkgs/pull/196263. Now that we have `ffmpeg-headless`, use it!
 
-diff --git a/pkgs/development/compilers/cmucl/binary.nix b/pkgs/development/compilers/cmucl/binary.nix
-index 12e863b2070e..fb0f8b2ce2c8 100644
---- a/pkgs/development/compilers/cmucl/binary.nix
-+++ b/pkgs/development/compilers/cmucl/binary.nix
-@@ -1,44 +1,62 @@
--{lib, stdenv, fetchurl}:
--
--let
--  inherit (stdenv.hostPlatform) system;
--  version = "21b";
--  downloadUrl = arch:
--    "http://common-lisp.net/project/cmucl/downloads/release/" +
--    "${version}/cmucl-${version}-${arch}.tar.bz2";
--  fetchDist = {arch, sha256}: fetchurl {
--    url = downloadUrl arch;
--    inherit sha256;
--  };
--  dist =
--    if system == "i686-linux" then fetchDist {
--        arch = "x86-linux";
--        sha256 = "13k3b5ygnbsq6n2i3r5i4ljw3r1qlskn2p5f4x9hrx6vfvbb3k7a";
--      }
--    else throw "Unsupported platform for cmucl.";
--in
--
--stdenv.mkDerivation {
-+{ lib
-+, stdenv
-+, fetchurl
-+, installShellFiles
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "cmucl-binary";
--  inherit version;
-+  version = "21d";
-+
-+  srcs = [
-+    (fetchurl {
-+      url = "http://common-lisp.net/project/cmucl/downloads/release/"
-+            + finalAttrs.version + "/cmucl-${finalAttrs.version}-x86-linux.tar.bz2";
-+      hash = "sha256-RdctcqPTtQh1Yb3BrpQ8jtRFQn85OcwOt1l90H6xDZs=";
-+    })
-+    (fetchurl {
-+      url = "http://common-lisp.net/project/cmucl/downloads/release/"
-+            + finalAttrs.version + "/cmucl-${finalAttrs.version}-x86-linux.extra.tar.bz2";
-+      hash = "sha256-zEmiW3m5VPpFgPxV1WJNCqgYRlHMovtaMXcgXyNukls=";
-+    })];
-+
-+  sourceRoot = ".";
-+
-+  outputs = [ "out" "doc" "man" ];
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+  ];
-+
-+  dontConfigure = true;
-+  dontBuild = true;
- 
--  buildCommand = ''
--    mkdir -p $out
--    tar -C $out -xjf ${dist}
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -pv $out $doc/share $man
-+    mv bin lib -t $out
-+    mv -v doc -t $doc/share
-+    installManPage man/man1/*
-+
-+    runHook postInstall
-+  '';
-+
-+  postFixup = ''
-     patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-       $out/bin/lisp
-   '';
- 
--  meta = {
-+  meta = with lib; {
-+    homepage = "http://www.cons.org/cmucl/";
-     description = "The CMU implementation of Common Lisp";
-     longDescription = ''
-       CMUCL is a free implementation of the Common Lisp programming language
-       which runs on most major Unix platforms.  It mainly conforms to the
-       ANSI Common Lisp standard.
-     '';
--    license = lib.licenses.free;		# public domain
--    homepage = "http://www.cons.org/cmucl/";
-+    license = licenses.publicDomain;
-     maintainers = [ ];
--    platforms = lib.platforms.linux;
-+    platforms = [ "i686-linux" "x86_64-linux" ];
-   };
--}
-+})
+Specifically, we can now cleanup `ffmpeg` override for `pipewire`.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/197304
+base-commit: 6633b0c8842ef364eaec81e81c40aa7ee0237080
