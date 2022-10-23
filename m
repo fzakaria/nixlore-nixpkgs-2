@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nerd-dictation: init at unstable-2022-07-12
-Date: Sat, 22 Oct 2022 12:18:20 +0000
-Message-ID: <185148.c1287775697@nixpkgs.nixlore.dev>
-In-Reply-To: <185148@nixpkgs.nixlore.dev>
-References: <185148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ldc: bump; dmd: bump, fix on Darwin, cleanup
+Date: Sun, 23 Oct 2022 17:59:25 +0000
+Message-ID: <185507.c1288165227@nixpkgs.nixlore.dev>
+In-Reply-To: <185507@nixpkgs.nixlore.dev>
+References: <185507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185148#issuecomment-1287775697
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185507#issuecomment-1288165227
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/speech-to-text-virtual-keyboard-in-nixos/22684/2
+Rebased to resolve merge conflict, squashed DMD commits.
