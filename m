@@ -1,17 +1,15 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "MidAutumnMoon" <MidAutumnMoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccache: 4.7 -> 4.7.1
-Date: Sun, 23 Oct 2022 08:10:59 +0000
-Message-ID: <197334.r1152258091@nixpkgs.nixlore.dev>
-In-Reply-To: <197334@nixpkgs.nixlore.dev>
-References: <197334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/miniflux: fix startup failure caused by improper SystemCallFilter
+Date: Sun, 23 Oct 2022 08:13:12 +0000
+Message-ID: <197302.c1288047455@nixpkgs.nixlore.dev>
+In-Reply-To: <197302@nixpkgs.nixlore.dev>
+References: <197302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197334#pullrequestreview-1152258091
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197302#issuecomment-1288047455
+X-GitHub-Login: MidAutumnMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rapenne-s <rapenne-s@users.noreply.github.com>
+Not systemd's fault, this is similar to the situation in https://github.com/NixOS/nixpkgs/pull/189934 :/
