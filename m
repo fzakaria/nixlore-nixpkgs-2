@@ -1,32 +1,39 @@
 From: "Zane van Iperen" <zane@zanevaniperen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] ffmpegthumbnailer: allow build on unix platforms
-Date: Sun, 23 Oct 2022 01:52:32 +0000
-Message-ID: <197304.patch.58211b7b139e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] pipewire: use ffmpeg-headless
+Date: Sun, 23 Oct 2022 01:52:33 +0000
+Message-ID: <197304.patch.0cf541b3dd0b@nixpkgs.nixlore.dev>
 In-Reply-To: <197304@nixpkgs.nixlore.dev>
 References: <197304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197304/commits/58211b7b139e6692c4eb53057b5a75b2964433e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197304/commits/0cf541b3dd0bd7dffdeec4b2b93a7655b5549d34
 X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switching to ffmpeg-headless allows building on Darwin.
 ---
- pkgs/development/libraries/ffmpegthumbnailer/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/ffmpegthumbnailer/default.nix b/pkgs/development/libraries/ffmpegthumbnailer/default.nix
-index eb1251987ad9..381bb7b2984c 100644
---- a/pkgs/development/libraries/ffmpegthumbnailer/default.nix
-+++ b/pkgs/development/libraries/ffmpegthumbnailer/default.nix
-@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
-         This thumbnailer was designed to be as fast and lightweight as possible.
-         The only dependencies are ffmpeg and libpng.
-     ";
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-     license = licenses.gpl2Plus;
-     maintainers = [ maintainers.jagajaga ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 97b0e4695d4f..53f0b5624d9e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15875,12 +15875,10 @@ with pkgs;
+ 
+   pipewire = callPackage ../development/libraries/pipewire {
+     # ffmpeg depends on SDL2 which depends on pipewire by default.
+-    # Break the cycle by disabling pipewire support in our ffmpeg.
+-    ffmpeg = ffmpeg.override {
+-      SDL2 = SDL2.override {
+-        pipewireSupport = false;
+-      };
+-    };
++    # Break the cycle by depending on ffmpeg-headless.
++    # Pipewire only uses libavcodec (via an SPA plugin), which isn't
++    # affected by the *-headless changes.
++    ffmpeg = ffmpeg-headless;
    };
+ 
+   pipewire-media-session = callPackage ../development/libraries/pipewire/media-session.nix {};
