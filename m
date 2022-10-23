@@ -1,15 +1,27 @@
 From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions: add a few popular extensions
-Date: Sun, 23 Oct 2022 15:53:21 +0000
-Message-ID: <197371.c1288142506@nixpkgs.nixlore.dev>
-In-Reply-To: <197371@nixpkgs.nixlore.dev>
-References: <197371@nixpkgs.nixlore.dev>
+Date: Sun, 23 Oct 2022 15:53:29 +0000
+Message-ID: <197371.rc1002731339@nixpkgs.nixlore.dev>
+In-Reply-To: <197371.rc1002720372@nixpkgs.nixlore.dev>
+References: <197371@nixpkgs.nixlore.dev> <197371.rc1002720372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197371#issuecomment-1288142506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197371#discussion_r1002731339
 X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 fixed it
+> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+> @@ -1774,6 +1774,40 @@ let
+> [...]
+>        ms-vscode.cpptools = callPackage ./cpptools { };
+>  
+> +      ms-vscode.cmake-tools = buildVscodeMarketplaceExtension {
+> +        mktplcRef = {
+> +          name = "cmake-tools";
+> +          publisher = "ms-vscode";
+> +          version = "1.13.17";
+> +          sha256 = "0szgwqlj2cbww7ciykv5za3ldj4kw1xfvrq6bfh4mdq7xdb2k523";
+
+fixed it
