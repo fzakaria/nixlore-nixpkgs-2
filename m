@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rlwrap: 0.45.2 -> 0.46
-Date: Sun, 23 Oct 2022 01:15:27 +0000
-Message-ID: <197151.merged.1666487727@nixpkgs.nixlore.dev>
-In-Reply-To: <197151@nixpkgs.nixlore.dev>
-References: <197151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-posh: 12.6.5 -> 12.6.7
+Date: Sun, 23 Oct 2022 01:16:36 +0000
+Message-ID: <197137.merged.1666487796@nixpkgs.nixlore.dev>
+In-Reply-To: <197137@nixpkgs.nixlore.dev>
+References: <197137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197137
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a875caf005d3276b7e74035837438187564f6e72.
+Merged into master as da731a35b33e0ef7835f5962a5c4e05fc42e3cda.
