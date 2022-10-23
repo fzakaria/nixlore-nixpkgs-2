@@ -1,15 +1,21 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-posh: 12.6.7 -> 12.6.8
-Date: Sun, 23 Oct 2022 23:22:30 +0000
-Message-ID: <197446.merged.1666567350@nixpkgs.nixlore.dev>
-In-Reply-To: <197446@nixpkgs.nixlore.dev>
-References: <197446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpki-client: init at 8.0
+Date: Sun, 23 Oct 2022 23:23:11 +0000
+Message-ID: <197445.rc1002789113@nixpkgs.nixlore.dev>
+In-Reply-To: <197445.patch.03e9f77a167a@nixpkgs.nixlore.dev>
+References: <197445@nixpkgs.nixlore.dev> <197445.patch.03e9f77a167a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197446
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197445#discussion_r1002789113
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6d82b914dfa82c5b0304ff3d20e5c295e72454c.
+> diff --git a/pkgs/tools/networking/rpki-arin-tal/default.nix b/pkgs/tools/networking/rpki-arin-tal/default.nix
+> @@ -0,0 +1,31 @@
+> +{ lib, stdenv, fetchurl, writeScript, bash }:
+
+```suggestion
+{ lib, stdenv, fetchurl, writeScript }:
+```
