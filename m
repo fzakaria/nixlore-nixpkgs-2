@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-output-monitor: set meta.mainProgram
-Date: Sun, 23 Oct 2022 13:30:03 +0000
-Message-ID: <197145.c1288113798@nixpkgs.nixlore.dev>
-In-Reply-To: <197145@nixpkgs.nixlore.dev>
-References: <197145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ppx_deriving_cmdliner: 0.6.0 -> 0.6.1
+Date: Sun, 23 Oct 2022 13:35:11 +0000
+Message-ID: <197369.merged.1666532111@nixpkgs.nixlore.dev>
+In-Reply-To: <197369@nixpkgs.nixlore.dev>
+References: <197369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197145#issuecomment-1288113798
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197369
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can't really do ``nix run nixpkgs#nix-output-manager`` because you need to pipe something into it.
+Merged into master as 5fe6c0f86917f971f8cc141d105ef3f98c21c83e.
