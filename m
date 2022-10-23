@@ -1,19 +1,19 @@
-From: "hax404" <hax404@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chrysalis: 0.11.8 -> 0.11.9
-Date: Sun, 23 Oct 2022 22:27:21 +0000
-Message-ID: <197399.r1152384233@nixpkgs.nixlore.dev>
-In-Reply-To: <197399@nixpkgs.nixlore.dev>
-References: <197399@nixpkgs.nixlore.dev>
+Subject: Re: Go 1.19 binaries that use `@resources` SystemCallFilter crashing on startup due to SECCOMP failure
+Date: Sun, 23 Oct 2022 22:27:51 +0000
+Message-ID: <197443.c1288215910@nixpkgs.nixlore.dev>
+In-Reply-To: <197443@nixpkgs.nixlore.dev>
+References: <197443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197399#pullrequestreview-1152384233
-X-GitHub-Login: hax404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197443#issuecomment-1288215910
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://github.com/NixOS/nixpkgs/pull/197379 looks like it could a fix for this? (Update: Confirmed this fixes it.)
 
-Builds and starts. I don't have the needed keyboard to test it.
-
-Reviewed-by: hax404 <hax404@users.noreply.github.com>
+Also, we should look into:
+* why the test passes, despite dnscrypt-proxy2 failing to start.
+* what triggered this issue? I see no recent changes to dnscrypt-proxy2 pkg or service.
