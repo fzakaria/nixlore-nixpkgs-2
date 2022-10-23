@@ -1,40 +1,60 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "SaltyKitkat" <SaltyKitkat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openmolcas: 22.06 -> 22.10
-Date: Sun, 23 Oct 2022 16:08:31 +0000
-Message-ID: <197390.patch.bd5597dce4a9@nixpkgs.nixlore.dev>
-In-Reply-To: <197390@nixpkgs.nixlore.dev>
-References: <197390@nixpkgs.nixlore.dev>
+Subject: kinfocenter: wrongly launch systemsettings
+Date: Sun, 23 Oct 2022 16:11:42 +0000
+Message-ID: <197391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197390/commits/bd5597dce4a9f7ca7608c62a35c0eb7b977cd7aa
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197391
+X-GitHub-Login: SaltyKitkat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/chemistry/openmolcas/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/science/chemistry/openmolcas/default.nix b/pkgs/applications/science/chemistry/openmolcas/default.nix
-index 52dd025bf027..f1df2a486c42 100644
---- a/pkgs/applications/science/chemistry/openmolcas/default.nix
-+++ b/pkgs/applications/science/chemistry/openmolcas/default.nix
-@@ -15,14 +15,14 @@ let
- 
- in stdenv.mkDerivation {
-   pname = "openmolcas";
--  version = "22.06";
-+  version = "22.10";
- 
-   src = fetchFromGitLab {
-     owner = "Molcas";
-     repo = "OpenMolcas";
-     # The tag keeps moving, fix a hash instead
--    rev = "17238da5c339c41ddf14ceb88f139d57143d7a14"; # 2022-06-17
--    sha256 = "0g17x5fp27b57f7j284xl3b3i9c4b909q504wpz0ipb0mrcvcpdp";
-+    rev = "aedb15be52d6dee285dd3e10e9d05f44e4ca969a"; # 2022-10-22
-+    sha256 = "sha256-7d2wBIEg/r5bPZXlngTIZxYdMN0UIop7TA+WFZmzCo8=";
-   };
- 
-   patches = [
+Exec kinfocenter but systemsettings pops up after upgrading to KDE Plasma 5.26.1.
+
+related: #108356
+
+currently `kinfocenter` is a symlink to `systemsettings5`
+which is a shell exec `.systemsettings5-wrapped`
+which is a symlink to `systemsettings`
+which is a shell exec `.systemsettings-wrapped`
+which is the real binary.
+
+And when we exec `kinfocenter`, the binary will finally get `arg[0] == .systemsettings5-wrapped`.
+
+I guess this is the reason. Maybe we should link `kinfocenter` to `systemsettings`?
+
+Or maybe we don't need to wrap the binary if it is a symlink like the `systemsettings5` above? Will this cause other problems?
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Upgrage kde plasma to 5.26.1.
+2. Exec `kinfocenter`
+
+### Expected behavior
+Kinfocenter pop up when exec `kinfocenter`
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@ttuegel
+@nyanloutre
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+- system: `"x86_64-linux"`
+- host os: `Linux 6.0.3-xanmod1, NixOS, 22.11 (Raccoon), 22.11.20221021.301aada`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.11.0`
+- nixpkgs: `/nix/store/z59rm6q29zvd8sb1hs305bjpy9wb5bzk-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/197391
