@@ -1,69 +1,42 @@
-From: "moncheeta" <moncheeta@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Lunar Client Blank Window
-Date: Sun, 23 Oct 2022 17:24:06 +0000
-Message-ID: <197397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python38Packages.pybind11: fix build
+Date: Sun, 23 Oct 2022 17:26:48 +0000
+Message-ID: <197398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197397
-X-GitHub-Login: moncheeta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197398
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A blank window appears when launching Lunar Client.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Launch Lunar Client from a terminal(to see the messages)
+Fixes the build of python38Packages.pybind11 by adding `libxcrypt` to
+`buildInputs`.
 
-You should see the below messages appear in your terminal.
-```
-(node:2) DeprecationWarning: file property is deprecated and will be removed in v5.
-(Use `lunarclient --trace-deprecation ...` to show where the warning was created)
-12:15:34.678 › Failed to start IPC server: Port not available.
-12:15:34.680 › Will try again in 30 seconds.
-Gtk-Message: 12:15:34.704: Failed to load module "colorreload-gtk-module"
-12:15:34.746 (autoUpdater) › Checking for update
-12:15:35.251 (autoUpdater) › Found version 2.13.0 (url: Lunar Client-2.13.0.AppImage)
-12:15:35.266 (autoUpdater) › Downloading update from Lunar Client-2.13.0.AppImage
-12:15:35.267 (autoUpdater) › updater cache dir: /home/moncheeta/.cache/lunarclient-updater
-12:15:35.297 (autoUpdater) › Error: Error: APPIMAGE env is not defined
-    at newError (/nix/store/0fldzfhzgly354vgnwmgzymcgzkjalbi-lunar-client-extracted/resources/app.asar/node_modules/builder-util-runtime/src/index.ts:29:17)
-    at Object.task (/nix/store/0fldzfhzgly354vgnwmgzymcgzkjalbi-lunar-client-extracted/resources/app.asar/node_modules/electron-updater/src/AppImageUpdater.ts:42:17)
-    at AppImageUpdater.executeDownload (/nix/store/0fldzfhzgly354vgnwmgzymcgzkjalbi-lunar-client-extracted/resources/app.asar/node_modules/electron-updater/src/AppUpdater.ts:617:25)
-(node:2) UnhandledPromiseRejectionWarning: Error: APPIMAGE env is not defined
-    at newError (/nix/store/0fldzfhzgly354vgnwmgzymcgzkjalbi-lunar-client-extracted/resources/app.asar/node_modules/builder-util-runtime/src/index.ts:29:17)
-    at Object.task (/nix/store/0fldzfhzgly354vgnwmgzymcgzkjalbi-lunar-client-extracted/resources/app.asar/node_modules/electron-updater/src/AppImageUpdater.ts:42:17)
-    at AppImageUpdater.executeDownload (/nix/store/0fldzfhzgly354vgnwmgzymcgzkjalbi-lunar-client-extracted/resources/app.asar/node_modules/electron-updater/src/AppUpdater.ts:617:25)
-(node:2) UnhandledPromiseRejectionWarning: Unhandled promise rejection. This error originated either by throwing inside of an async function without a catch block, or by rejecting a promise which was not handled with .catch(). To terminate the node process on unhandled promise rejection, use the CLI flag `--unhandled-rejections=strict` (see https://nodejs.org/api/cli.html#cli_unhandled_rejections_mode). (rejection id: 2)
-(node:2) [DEP0018] DeprecationWarning: Unhandled promise rejections are deprecated. In the future, promise rejections that are not handled will terminate the Node.js process with a non-zero exit code.
-```
-After that message, lunar client continues to print out the below in the terminal.
-```
-12:16:04.702               › Failed to start IPC server: Port not available.
-12:16:04.702               › Will try again in 30 seconds.
-```
+###### Things done
 
-### Expected behavior
-Lunar Client is supposed to launch properly.
-
-### Notify maintainers
-@zyansheep
-@Technical27 
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.19.8, NixOS, 22.11 (Raccoon), 22.11.20220911.c97e777`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(root): `"nixos"`
- - channels(moncheeta): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/197397
+GitHub: https://github.com/NixOS/nixpkgs/pull/197398
+base-commit: c75872637be9f4e89322b9754563b93533b7e407
