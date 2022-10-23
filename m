@@ -1,15 +1,75 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "ed-aka-yaboi" <ed-aka-yaboi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Fix shellcheck SC2148 and SC1008
-Date: Mon, 17 Oct 2022 13:53:01 +0000
-Message-ID: <146601.c1280898454@nixpkgs.nixlore.dev>
-In-Reply-To: <146601@nixpkgs.nixlore.dev>
-References: <146601@nixpkgs.nixlore.dev>
+Subject: Re: Sublime Text needs libcurl dependency
+Date: Sun, 23 Oct 2022 21:31:10 +0000
+Message-ID: <146635.c1288205708@nixpkgs.nixlore.dev>
+In-Reply-To: <146635@nixpkgs.nixlore.dev>
+References: <146635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146601#issuecomment-1280898454
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/146635#issuecomment-1288205708
+X-GitHub-Login: ed-aka-yaboi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#!@runtimeShell@ Allow to resolve bash at build time. So for wrapper I would prefer using that. For independant script that will not be rebuild `/usr/bin/env bash` seem better because it choose bash at runtime. `#!/usr/bin/env nix-shell` with `--pure` is even better because it show explicitly dependencies of a script but require more work to use this style so just usign env is fine if you only need tools in stdenv like sed/find/cat/cd/mv/...
+This is still an issue when running nix on manjaro.
+
+I  have this flake::
+
+``` nix
+{
+  description = "Terminal dev environment";
+
+  inputs = { nixpkgs.url = "github:nixos/nixpkgs/nixos-21.11"; };
+
+  outputs = { self, nixpkgs }:
+    let
+      system = "x86_64-linux";
+      pkgs = import nixpkgs { inherit system; };
+    in {
+      devShells.${system}.default = pkgs.mkShell {
+        buildInputs = with pkgs; [
+          sublime4
+	  curl
+        ];
+      };
+    };
+}
+
+```
+
+and this flake.lock
+
+``` json
+{
+  "nodes": {
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1659446231,
+        "narHash": "sha256-hekabNdTdgR/iLsgce5TGWmfIDZ86qjPhxDg/8TlzhE=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "eabc38219184cc3e04a974fe31857d8e0eac098d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-21.11",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}
+```
+
+I get into the shell with `NIXPKGS_ALLOW_UNFREE=1 nix develop --impure  `
+
+running `subl lol` gives you the errors
