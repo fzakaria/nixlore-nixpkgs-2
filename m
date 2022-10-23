@@ -1,15 +1,15 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "queezle42" <queezle42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsMusl.pkgsStatic.stdenv is broken
-Date: Sun, 16 Oct 2022 23:39:24 +0000
-Message-ID: <114510.c1280095725@nixpkgs.nixlore.dev>
-In-Reply-To: <114510@nixpkgs.nixlore.dev>
-References: <114510@nixpkgs.nixlore.dev>
+Subject: Re: pulseaudio: Cannot connect to system-wide pulseaudio after activating new NixOS system configuration
+Date: Sun, 23 Oct 2022 23:22:25 +0000
+Message-ID: <114399.c1288227503@nixpkgs.nixlore.dev>
+In-Reply-To: <114399@nixpkgs.nixlore.dev>
+References: <114399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114510#issuecomment-1280095725
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114399#issuecomment-1288227503
+X-GitHub-Login: queezle42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened a new issue for `pkgsStatic` using musl, so it's easier to find and people can refer to it: https://github.com/NixOS/nixpkgs/issues/196329.
+@WesleyAC That looks like the correct fix and should be added to the Pulseaudio module. I have switched to Pipewire since I opened the issue, are you interested in creating the PR?
