@@ -1,15 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/grafana: refactor for RFC42
-Date: Sun, 23 Oct 2022 11:28:25 +0000
-Message-ID: <191768.merged.1666524505@nixpkgs.nixlore.dev>
-In-Reply-To: <191768@nixpkgs.nixlore.dev>
-References: <191768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] btrbk: Use sudo or doas based on configuration
+Date: Sun, 23 Oct 2022 19:46:40 +0000
+Message-ID: <191974.c1288185792@nixpkgs.nixlore.dev>
+In-Reply-To: <191974@nixpkgs.nixlore.dev>
+References: <191974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191768
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191974#issuecomment-1288185792
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9afc634e37dfed483468ae5589254e7c0d8ab7c.
+> the existing module is designed so that you can set you set another backend than btrfs-progs-sudo (see the function addDefaults) so this should not fail when neither sudo nor doas are set (but possibly it should check that the backend option is set by the user)
+
+btrbk needs a suid tool like sudo or doas, since the systemd service runs as a dedicated non-root user. And the module needs a dedicated btrbk user because otherwise the sshAccess part could not be implemented sensibly.
+
+> The diff itself LGTM. I'm still not sure if this approach is general enough since there are maybe more SUID wrappers. Would be better to also have reviews from others.
+
+As of now btrbk only supports sudo and doas: https://github.com/digint/btrbk/blob/master/btrbk#L328
