@@ -1,21 +1,27 @@
-From: "tu-maurice" <tu-maurice@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] btrbk: Use sudo or doas based on configuration
-Date: Sun, 23 Oct 2022 19:46:40 +0000
-Message-ID: <191974.c1288185792@nixpkgs.nixlore.dev>
-In-Reply-To: <191974@nixpkgs.nixlore.dev>
-References: <191974@nixpkgs.nixlore.dev>
+Date: Sun, 23 Oct 2022 20:11:53 +0000
+Message-ID: <191974.rc1002765040@nixpkgs.nixlore.dev>
+In-Reply-To: <191974.patch.3144b00d2486@nixpkgs.nixlore.dev>
+References: <191974@nixpkgs.nixlore.dev> <191974.patch.3144b00d2486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191974#issuecomment-1288185792
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191974#discussion_r1002765040
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the existing module is designed so that you can set you set another backend than btrfs-progs-sudo (see the function addDefaults) so this should not fail when neither sudo nor doas are set (but possibly it should check that the backend option is set by the user)
+> diff --git a/nixos/tests/btrbk-doas.nix b/nixos/tests/btrbk-doas.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +    publicKey = ''
+> +      ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHHxQHThDpD9/AMWNqQer3Tg9gXMb2lTZMn0pelo8xyv
+> +    '';
+> +  in
+> +  {
+> +    name = "btrbk-doas";
+> +    meta = with pkgs.lib; {
+> +      maintainers = with maintainers; [ symphorien tu-maurice ];
 
-btrbk needs a suid tool like sudo or doas, since the systemd service runs as a dedicated non-root user. And the module needs a dedicated btrbk user because otherwise the sshAccess part could not be implemented sensibly.
-
-> The diff itself LGTM. I'm still not sure if this approach is general enough since there are maybe more SUID wrappers. Would be better to also have reviews from others.
-
-As of now btrbk only supports sudo and doas: https://github.com/digint/btrbk/blob/master/btrbk#L328
+Is this correct?
