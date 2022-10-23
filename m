@@ -1,21 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rpki-client: init at 8.0
-Date: Sun, 23 Oct 2022 23:23:11 +0000
-Message-ID: <197445.rc1002789113@nixpkgs.nixlore.dev>
+Date: Sun, 23 Oct 2022 23:23:37 +0000
+Message-ID: <197445.rc1002789184@nixpkgs.nixlore.dev>
 In-Reply-To: <197445.patch.03e9f77a167a@nixpkgs.nixlore.dev>
 References: <197445@nixpkgs.nixlore.dev> <197445.patch.03e9f77a167a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197445#discussion_r1002789113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197445#discussion_r1002789184
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/rpki-arin-tal/default.nix b/pkgs/tools/networking/rpki-arin-tal/default.nix
-> @@ -0,0 +1,31 @@
-> +{ lib, stdenv, fetchurl, writeScript, bash }:
+> diff --git a/nixos/modules/services/networking/rpki-client.nix b/nixos/modules/services/networking/rpki-client.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +      users.rpki-client = {
+> +        description = "OpenBSD rpki-client";
+> +        group = "rpki-client";
+> +        isSystemUser = true;
+> +      };
+> +      groups.rpki-client = { };
+> +    };
+> +  };
 
-```suggestion
-{ lib, stdenv, fetchurl, writeScript }:
-```
+Is this a hard requirement or configurable?
