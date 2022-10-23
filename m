@@ -1,17 +1,17 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Download for oraclejdk8 fails
-Date: Sun, 23 Oct 2022 19:38:28 +0000
-Message-ID: <193053.c1288183864@nixpkgs.nixlore.dev>
-In-Reply-To: <193053@nixpkgs.nixlore.dev>
-References: <193053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libphonenumber: fix cross-compilation
+Date: Sun, 23 Oct 2022 19:48:16 +0000
+Message-ID: <192661.r1152361449@nixpkgs.nixlore.dev>
+In-Reply-To: <192661@nixpkgs.nixlore.dev>
+References: <192661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193053#issuecomment-1288183864
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192661#pullrequestreview-1152361449
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would say that updating the package to the latest patch level (which should be freely available without an Oracle account) would save some trouble for whoever is trying to build the dependent packages.
+Changes requested.
 
-But Oracle requires an account even for the latest version of oraclejdk8...
+Ofborg has trouble with the cross-compilation, could you check? Also still think that gtest doesn't belong in buildInputs, maybe it should be in checkInputs.
