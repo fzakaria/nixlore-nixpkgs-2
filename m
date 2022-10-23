@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nc4nix: init at unstable-2022-08-06
-Date: Sun, 23 Oct 2022 13:04:32 +0000
-Message-ID: <197370.c1288108655@nixpkgs.nixlore.dev>
-In-Reply-To: <197370@nixpkgs.nixlore.dev>
-References: <197370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.ocaml-recovery-parser: 0.2.2 -> 0.2.4
+Date: Sun, 23 Oct 2022 13:06:06 +0000
+Message-ID: <197290.merged.1666530366@nixpkgs.nixlore.dev>
+In-Reply-To: <197290@nixpkgs.nixlore.dev>
+References: <197290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197370#issuecomment-1288108655
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197290
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dasJ @ajs124 Could you please add a license information upstream?
+Merged into master as d32ce83dc76474587c5794d638d3e11b1e309300.
