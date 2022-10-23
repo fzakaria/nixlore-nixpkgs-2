@@ -1,37 +1,32 @@
 From: "Zane van Iperen" <zane@zanevaniperen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] ffmpegthumbnailer: switch to ffmpeg-headless
-Date: Sun, 23 Oct 2022 01:52:31 +0000
-Message-ID: <197304.patch.8a1506d06460@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] ffmpegthumbnailer: allow build on unix platforms
+Date: Sun, 23 Oct 2022 01:52:32 +0000
+Message-ID: <197304.patch.58211b7b139e@nixpkgs.nixlore.dev>
 In-Reply-To: <197304@nixpkgs.nixlore.dev>
 References: <197304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197304/commits/8a1506d06460138757984ec9ada9c4a60c673e15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197304/commits/58211b7b139e6692c4eb53057b5a75b2964433e8
 X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Switching to ffmpeg-headless allows building on Darwin.
 ---
- pkgs/development/libraries/ffmpegthumbnailer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/ffmpegthumbnailer/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/ffmpegthumbnailer/default.nix b/pkgs/development/libraries/ffmpegthumbnailer/default.nix
-index bfe8f80032dd..eb1251987ad9 100644
+index eb1251987ad9..381bb7b2984c 100644
 --- a/pkgs/development/libraries/ffmpegthumbnailer/default.nix
 +++ b/pkgs/development/libraries/ffmpegthumbnailer/default.nix
-@@ -1,4 +1,4 @@
--{ fetchFromGitHub, lib, stdenv, ffmpeg, cmake, libpng, pkg-config, libjpeg
-+{ fetchFromGitHub, lib, stdenv, ffmpeg-headless, cmake, libpng, pkg-config, libjpeg
- }:
- 
- stdenv.mkDerivation rec {
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+@@ -33,7 +33,7 @@ stdenv.mkDerivation rec {
+         This thumbnailer was designed to be as fast and lightweight as possible.
+         The only dependencies are ffmpeg and libpng.
+     ";
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     license = licenses.gpl2Plus;
+     maintainers = [ maintainers.jagajaga ];
    };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
--  buildInputs = [ ffmpeg libpng libjpeg ];
-+  buildInputs = [ ffmpeg-headless libpng libjpeg ];
-   cmakeFlags = [ "-DENABLE_THUMBNAILER=ON" ];
- 
-   # https://github.com/dirkvdb/ffmpegthumbnailer/issues/215
