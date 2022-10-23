@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "thenonameguy" <thenonameguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.click-shell: init at 2.1
-Date: Sun, 23 Oct 2022 13:47:18 +0000
-Message-ID: <197366.r1152312509@nixpkgs.nixlore.dev>
-In-Reply-To: <197366@nixpkgs.nixlore.dev>
-References: <197366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sftpgo: init at 2.4.0
+Date: Sun, 23 Oct 2022 13:55:08 +0000
+Message-ID: <197368.c1288118569@nixpkgs.nixlore.dev>
+In-Reply-To: <197368@nixpkgs.nixlore.dev>
+References: <197368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197366#pullrequestreview-1152312509
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197368#issuecomment-1288118569
+X-GitHub-Login: thenonameguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+TODO:
+- [x] add shell completions via `sftpgo gen completion $SHELL`
+- [x] add man pages via `sftpgo gen man`
