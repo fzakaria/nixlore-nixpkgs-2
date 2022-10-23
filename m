@@ -1,17 +1,18 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "nessdoor" <nessdoor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libphonenumber: fix cross-compilation
-Date: Sun, 23 Oct 2022 19:48:16 +0000
-Message-ID: <192661.r1152361449@nixpkgs.nixlore.dev>
-In-Reply-To: <192661@nixpkgs.nixlore.dev>
-References: <192661@nixpkgs.nixlore.dev>
+Subject: Re: Download for oraclejdk8 fails
+Date: Sun, 23 Oct 2022 22:57:36 +0000
+Message-ID: <193053.c1288221632@nixpkgs.nixlore.dev>
+In-Reply-To: <193053@nixpkgs.nixlore.dev>
+References: <193053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192661#pullrequestreview-1152361449
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193053#issuecomment-1288221632
+X-GitHub-Login: nessdoor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Oh my, didn't notice that at all.
+Well, in that case I think I should close the issue, but this could remain a little bit of a problem that maybe we should keep track of.
 
-Ofborg has trouble with the cross-compilation, could you check? Also still think that gtest doesn't belong in buildInputs, maybe it should be in checkInputs.
+Will ask on Discourse.
