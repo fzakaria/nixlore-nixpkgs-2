@@ -1,39 +1,54 @@
-From: "kilofox" <kilofox@users.noreply.github.com>
+From: "rocko" <ofelix@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.vim-bepoptimist: init at 2021-05-09
-Date: Sun, 23 Oct 2022 17:46:43 +0000
-Message-ID: <197404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.vim-bepoptimist: init at 2021-05-09
+Date: Sun, 23 Oct 2022 17:46:44 +0000
+Message-ID: <197404.patch.b0226cd11ef8@nixpkgs.nixlore.dev>
+In-Reply-To: <197404@nixpkgs.nixlore.dev>
+References: <197404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197404/commits/b0226cd11ef8f11aea00bae96141eaa5fbe7d131
 X-GitHub-Login: kilofox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197404
-base-commit: 074da18a72269cc5a6cf444dce42daea5649b2fe
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index fcc5b8db6bf1..89bcc074d08b 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -8777,6 +8777,18 @@ final: prev:
+     meta.homepage = "https://github.com/nathangrigg/vim-beancount/";
+   };
+ 
++  vim-bepoptimist = buildVimPluginFrom2Nix {
++    pname = "vim-bepoptimist";
++    version = "2021-05-09";
++    src = fetchFromGitHub {
++      owner = "vegaelle";
++      repo = "vim-bepoptimist";
++      rev = "f1a494d8a14c4f2b5c39b331c35bf0d031fdfcb4";
++      sha256 = "18zplhkka6r4w5i0z5wfjj1lan380fzciyjjq0ixkv24d5x2kfpz";
++    };
++    meta.homepage = "https://github.com/vegaelle/vim-bepoptimist/";
++  };
++
+   vim-better-whitespace = buildVimPluginFrom2Nix {
+     pname = "vim-better-whitespace";
+     version = "2022-06-30";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 8688c3322a54..5dd59920c8c9 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -738,6 +738,7 @@ https://github.com/gioele/vim-autoswap/,,
+ https://github.com/bazelbuild/vim-bazel/,,
+ https://github.com/moll/vim-bbye/,,
+ https://github.com/nathangrigg/vim-beancount/,,
++https://github.com/vegaelle/vim-bepoptimist/,HEAD,
+ https://github.com/ntpeters/vim-better-whitespace/,,
+ https://github.com/MattesGroeger/vim-bookmarks/,,
+ https://github.com/gyim/vim-boxdraw/,,
