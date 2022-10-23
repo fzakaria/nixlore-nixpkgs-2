@@ -1,36 +1,15 @@
-From: "guangtao" <gtrunsec@hardenedlinux.org>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] onlyoffice-bin: fix icon location
-Date: Sun, 23 Oct 2022 21:05:35 +0000
-Message-ID: <197434.patch.59cf5102f01f@nixpkgs.nixlore.dev>
-In-Reply-To: <197434@nixpkgs.nixlore.dev>
-References: <197434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] awscli2: 2.7.33 -> 2.8.5
+Date: Sun, 23 Oct 2022 21:07:17 +0000
+Message-ID: <197270.c1288201491@nixpkgs.nixlore.dev>
+In-Reply-To: <197270@nixpkgs.nixlore.dev>
+References: <197270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197434/commits/59cf5102f01f0f6aa368a9ba82202edca86a1845
-X-GitHub-Login: GTrunSec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197270#issuecomment-1288201491
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/onlyoffice-bin/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/applications/office/onlyoffice-bin/default.nix b/pkgs/applications/office/onlyoffice-bin/default.nix
-index e2dfb12c92f9..ba4a75ddfbaa 100644
---- a/pkgs/applications/office/onlyoffice-bin/default.nix
-+++ b/pkgs/applications/office/onlyoffice-bin/default.nix
-@@ -145,6 +145,13 @@ stdenv.mkDerivation rec {
-     mv usr/share/* $out/share/
-     mv opt/onlyoffice/desktopeditors $out/share
- 
-+    for f in $out/share/desktopeditors/asc-de-*.png; do
-+      size=$(basename "$f" ".png" | cut -d"-" -f3)
-+      res="''${size}x''${size}"
-+      mkdir -pv "$out/share/icons/hicolor/$res/apps"
-+      ln -s "$f" "$out/share/icons/hicolor/$res/apps/onlyoffice-desktopeditors.png"
-+    done;
-+
-     substituteInPlace $out/bin/onlyoffice-desktopeditors \
-       --replace "/opt/onlyoffice/" "$out/share/"
- 
+Thank you for doing the work on this. I'm a little concerned with how slow tests are - I made the mistake of trying to build on my laptop the first time, and only moving to a 32 thread Ryzen made this a semi-tolerable experience (at "just" ~10 minutes). I suppose as long as there's a cached build this is fine, but after 20 minutes I was (according to the output) 1% done on my 8 thread intel laptop.
