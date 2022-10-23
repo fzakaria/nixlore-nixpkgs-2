@@ -1,43 +1,86 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "ilkecan" <ilkecan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keepassxc: 2.7.1 -> 2.7.3
-Date: Sun, 23 Oct 2022 19:01:21 +0000
-Message-ID: <197411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keepassxc: 2.7.1 -> 2.7.3
+Date: Sun, 23 Oct 2022 19:01:22 +0000
+Message-ID: <197411.patch.765e7419275d@nixpkgs.nixlore.dev>
+In-Reply-To: <197411@nixpkgs.nixlore.dev>
+References: <197411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197411/commits/765e7419275d021b96f8318b5d5fb1dbf20ac9d1
 X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-- https://github.com/keepassxreboot/keepassxc/releases/tag/2.7.2
-- https://github.com/keepassxreboot/keepassxc/releases/tag/2.7.3
-
-Tested on NixOS with `withKeePassX11` both enabled and disabled.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197411
-base-commit: ea88d75f17940bbaf4459cd0461ceba66e08555e
+ pkgs/applications/misc/keepassx/community.nix | 20 ++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/misc/keepassx/community.nix b/pkgs/applications/misc/keepassx/community.nix
+index c7040e1c96c7..d7838661d0fe 100644
+--- a/pkgs/applications/misc/keepassx/community.nix
++++ b/pkgs/applications/misc/keepassx/community.nix
+@@ -25,12 +25,13 @@
+ , zlib
+ 
+ , withKeePassBrowser ? true
++, withKeePassFDOSecrets ? true
+ , withKeePassKeeShare ? true
+-, withKeePassSSHAgent ? true
+ , withKeePassNetworking ? true
++, withKeePassSSHAgent ? true
+ , withKeePassTouchID ? true
++, withKeePassX11 ? true
+ , withKeePassYubiKey ? true
+-, withKeePassFDOSecrets ? true
+ 
+ , nixosTests
+ }:
+@@ -39,13 +40,13 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "keepassxc";
+-  version = "2.7.1";
++  version = "2.7.3";
+ 
+   src = fetchFromGitHub {
+     owner = "keepassxreboot";
+     repo = "keepassxc";
+     rev = version;
+-    sha256 = "sha256-BOtehDzlWhhfXj8TOFvFN4f86Hl2EC3rO4qUIl9fqq4=";
++    sha256 = "sha256-mtOnUB6+iBBqgPT5KKhEX4M7UUM3s5fT0OTePE6THXw=";
+   };
+ 
+   NIX_CFLAGS_COMPILE = optionalString stdenv.cc.isClang [
+@@ -65,11 +66,12 @@ stdenv.mkDerivation rec {
+     "-DWITH_GUI_TESTS=ON"
+     "-DWITH_XC_UPDATECHECK=OFF"
+   ]
++  ++ (optional (!withKeePassX11) "-DWITH_XC_X11=OFF")
++  ++ (optional (withKeePassFDOSecrets && stdenv.isLinux) "-DWITH_XC_FDOSECRETS=ON")
++  ++ (optional (withKeePassYubiKey && stdenv.isLinux) "-DWITH_XC_YUBIKEY=ON")
+   ++ (optional withKeePassBrowser "-DWITH_XC_BROWSER=ON")
+   ++ (optional withKeePassKeeShare "-DWITH_XC_KEESHARE=ON")
+   ++ (optional withKeePassNetworking "-DWITH_XC_NETWORKING=ON")
+-  ++ (optional (withKeePassYubiKey && stdenv.isLinux) "-DWITH_XC_YUBIKEY=ON")
+-  ++ (optional (withKeePassFDOSecrets && stdenv.isLinux) "-DWITH_XC_FDOSECRETS=ON")
+   ++ (optional withKeePassSSHAgent "-DWITH_XC_SSHAGENT=ON");
+ 
+   doCheck = true;
+@@ -103,13 +105,13 @@ stdenv.mkDerivation rec {
+     qrencode
+     qtbase
+     qtsvg
+-    qtx11extras
+     readline
+     zlib
+   ]
+-  ++ optional stdenv.isLinux libusb1
++  ++ optional (stdenv.isDarwin && withKeePassTouchID) darwin.apple_sdk.frameworks.LocalAuthentication
+   ++ optional stdenv.isDarwin qtmacextras
+-  ++ optional (stdenv.isDarwin && withKeePassTouchID) darwin.apple_sdk.frameworks.LocalAuthentication;
++  ++ optional stdenv.isLinux libusb1
++  ++ optional withKeePassX11 qtx11extras;
+ 
+   passthru.tests = nixosTests.keepassxc;
+ 
