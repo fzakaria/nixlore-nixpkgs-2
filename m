@@ -1,49 +1,24 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages: update, add `grammarly-languageserver`
-Date: Sun, 23 Oct 2022 03:16:32 +0000
-Message-ID: <197311.c1287992241@nixpkgs.nixlore.dev>
-In-Reply-To: <197311@nixpkgs.nixlore.dev>
-References: <197311@nixpkgs.nixlore.dev>
+Subject: AAXtoMP3
+Date: Sun, 23 Oct 2022 03:19:46 +0000
+Message-ID: <197312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197311#issuecomment-1287992241
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197312
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
+> [C]onvert AAX (or AAXC) files to common MP3, M4A, M4B, flac and ogg formats through a basic bash script frontend to FFMPEG.
 
-  1 package marked as broken and skipped:
+**Metadata**
 
-- nodePackages.stf
+* homepage URL: https://krumpetpirate.github.io/AAXtoMP3/
+* source URL: https://github.com/KrumpetPirate/AAXtoMP3
+* license: WTFPL
+* platforms: Linux, MacOS
 
-  27 packages built:
-
-- concurrently
-- epgstation
-- joplin
-- nodePackages.cdk8s-cli
-- nodePackages.cdktf-cli
-- nodePackages.eslint
-- nodePackages.eslint_d
-- nodePackages.expo-cli
-- nodePackages.fauna-shell
-- nodePackages.firebase-tools
-- nodePackages.gatsby-cli
-- nodePackages.grammarly-languageserver
-- nodePackages.graphql-language-service-cli
-- nodePackages.hyperpotamus
-- nodePackages.js-beautify
-- nodePackages.katex
-- nodePackages.lerna
-- nodePackages.npm-check-updates
-- nodePackages.orval
-- nodePackages.pnpm
-- nodePackages.serverless
-- nodePackages.textlint-rule-write-good
-- nodePackages.uppy-companion
-- nodePackages.vscode-langservers-extracted
-- nodePackages.write-good
-- shepherd
-- vscode-extensions.matklad.rust-analyzer
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/197312
