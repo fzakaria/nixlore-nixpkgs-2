@@ -1,29 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tokio-console: 0.1.3 -> 0.1.7
-Date: Sun, 23 Oct 2022 14:32:14 +0000
-Message-ID: <197202.rc1002720200@nixpkgs.nixlore.dev>
-In-Reply-To: <197202.patch.6fec6c54cd56@nixpkgs.nixlore.dev>
-References: <197202@nixpkgs.nixlore.dev> <197202.patch.6fec6c54cd56@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password: 2.7.1 -> 2.7.2
+Date: Sun, 23 Oct 2022 14:32:30 +0000
+Message-ID: <197331.c1288126708@nixpkgs.nixlore.dev>
+In-Reply-To: <197331@nixpkgs.nixlore.dev>
+References: <197331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197202#discussion_r1002720200
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197331#issuecomment-1288126708
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/tokio-console/default.nix b/pkgs/development/tools/tokio-console/default.nix
-> @@ -6,24 +6,33 @@
-> [...]
->    };
->  
-> -  cargoSha256 = "sha256-584EC9x7tJE3pHqgQVh6LWKuCgLXuBBEnaPvo1A8RIs=";
-> +  cargoSha256 = "sha256-K/auhqlL/K6RYE0lHyvSUqK1cOwJBBZD3QTUevZzLXQ=";
->  
->    nativeBuildInputs = [ protobuf ];
->  
-> +  # uses currently unable tokio features
+Result of `nixpkgs-review pr 197331` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> unable
+  1 package built:
 
-?
+- _1password
