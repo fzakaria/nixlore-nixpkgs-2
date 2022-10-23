@@ -1,23 +1,17 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.onnx, python3Packages.skl2onnx: fix build
-Date: Sun, 23 Oct 2022 10:14:18 +0000
-Message-ID: <197194.rc1002683862@nixpkgs.nixlore.dev>
-In-Reply-To: <197194.rc1002598130@nixpkgs.nixlore.dev>
-References: <197194@nixpkgs.nixlore.dev> <197194.rc1002598130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/modules: `prepareImport`, nixos: import the flake default module
+Date: Sun, 23 Oct 2022 10:32:18 +0000
+Message-ID: <197215.r1152288581@nixpkgs.nixlore.dev>
+In-Reply-To: <197215@nixpkgs.nixlore.dev>
+References: <197215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197194#discussion_r1002683862
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197215#pullrequestreview-1152288581
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/onnx/default.nix b/pkgs/development/python-modules/onnx/default.nix
-> @@ -48,6 +48,8 @@ buildPythonPackage rec {
->      substituteInPlace tools/protoc-gen-mypy.sh.in \
->        --replace "/bin/bash" "${bash}/bin/bash"
-> 
-> +    substituteInPlace  requirements.txt \
-> +      --replace "protobuf >= 3.12.2, <= 3.20.1" ""
+Changes requested.
 
-I thought I fixed, but I could not build onnx (due to conflicting constraints). So I just use `pythonRelaxDepsHook` for both onnx and skl2onnx (as suggested https://github.com/NixOS/nixpkgs/pull/197194#issuecomment-1288060622)
+As I said on https://github.com/NixOS/nixpkgs/issues/196584, I don't think this should go here. It's a "policy vs mechanism" thing, we can just use functions like https://github.com/hercules-ci/flake-parts/commit/7450589a9007ba72db544849e21cf1794d91bf7f at the call-site.
