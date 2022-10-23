@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btrfs-progs: 5.19.1 -> 6.0
-Date: Sun, 23 Oct 2022 18:58:24 +0000
-Message-ID: <195663.c1288175955@nixpkgs.nixlore.dev>
-In-Reply-To: <195663@nixpkgs.nixlore.dev>
-References: <195663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.nautilus: use the gtk4 FileChooser settings schema (fixes crash-on-start)
+Date: Sun, 23 Oct 2022 20:24:45 +0000
+Message-ID: <195985.c1288193731@nixpkgs.nixlore.dev>
+In-Reply-To: <195985@nixpkgs.nixlore.dev>
+References: <195985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195663#issuecomment-1288175955
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195985#issuecomment-1288193731
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build btrfs-progs
+I think we can afford to wait a little longer, unless 43.1 isn't happening for nautilus at all anymore. GDM never got any minor releases last cycle, so I'm not sure what the situation is.
