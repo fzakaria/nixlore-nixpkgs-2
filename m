@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.qingping-ble: 0.8.0 -> 0.8.2
-Date: Sun, 23 Oct 2022 00:51:00 +0000
-Message-ID: <197283.merged.1666486260@nixpkgs.nixlore.dev>
-In-Reply-To: <197283@nixpkgs.nixlore.dev>
-References: <197283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] nixos/syncthing: remove exit code 2 from exit status success
+Date: Sun, 23 Oct 2022 00:52:12 +0000
+Message-ID: <197261.merged.1666486332@nixpkgs.nixlore.dev>
+In-Reply-To: <197261@nixpkgs.nixlore.dev>
+References: <197261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197261
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e14c21ee3c0ee09f805b30fe17d39fced6e81fba.
+Merged into release-22.05 as 2fc3c0ee1dd60a99b6e870bb02c5ad3c308bddac.
