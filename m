@@ -1,26 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "unfokus" <unfokus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rpki-client: init at 8.0
-Date: Sun, 23 Oct 2022 23:34:20 +0000
-Message-ID: <197445.rc1002791149@nixpkgs.nixlore.dev>
-In-Reply-To: <197445.rc1002789972@nixpkgs.nixlore.dev>
-References: <197445@nixpkgs.nixlore.dev> <197445.rc1002789972@nixpkgs.nixlore.dev>
+Date: Sun, 23 Oct 2022 23:39:17 +0000
+Message-ID: <197445.rc1002792293@nixpkgs.nixlore.dev>
+In-Reply-To: <197445.rc1002789230@nixpkgs.nixlore.dev>
+References: <197445@nixpkgs.nixlore.dev> <197445.rc1002789230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197445#discussion_r1002791149
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197445#discussion_r1002792293
+X-GitHub-Login: unfokus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/rpki-arin-tal/default.nix b/pkgs/tools/networking/rpki-arin-tal/default.nix
-> @@ -0,0 +1,31 @@
-> +{ lib, stdenv, fetchurl, writeScript, bash }:
+> diff --git a/nixos/modules/services/networking/rpki-client.nix b/nixos/modules/services/networking/rpki-client.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +          See {command}`man 7 systemd.time` for the format.
+> +        '';
+> +      };
+> +    };
+> +  };
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "rpki-arin-tal";
-> +  version = "1.0";
-> +
-> +  src = fetchurl {
-> +    url = "https://www.arin.net/resources/manage/rpki/arin.tal";
+> +  config = mkIf cfg.enable {
+> +    environment.systemPackages = [ cfg.package ];
 
-Too lazy to spell out what you see? The url works for me.
+yes, it is also used as cli tool
