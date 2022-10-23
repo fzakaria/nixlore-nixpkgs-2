@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] runitor: 0.10.1 -> 1.0.0
-Date: Sun, 23 Oct 2022 01:09:01 +0000
-Message-ID: <197300.patch.d391b026d7d0@nixpkgs.nixlore.dev>
-In-Reply-To: <197300@nixpkgs.nixlore.dev>
-References: <197300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyrseas: 0.8.0 -> 0.9.1
+Date: Sun, 23 Oct 2022 01:13:15 +0000
+Message-ID: <197156.merged.1666487595@nixpkgs.nixlore.dev>
+In-Reply-To: <197156@nixpkgs.nixlore.dev>
+References: <197156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197300/commits/d391b026d7d0e22dca3a84b08b42ba733a085ea1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197156
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/runitor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/system/runitor/default.nix b/pkgs/tools/system/runitor/default.nix
-index bd547aa70b88..6af7e76dfd2a 100644
---- a/pkgs/tools/system/runitor/default.nix
-+++ b/pkgs/tools/system/runitor/default.nix
-@@ -2,14 +2,14 @@
- 
- buildGoModule rec {
-   pname = "runitor";
--  version = "0.10.1";
-+  version = "1.0.0";
-   vendorSha256 = null;
- 
-   src = fetchFromGitHub {
-     owner = "bdd";
-     repo = "runitor";
-     rev = "v${version}";
--    sha256 = "sha256-qqfaA1WAHkuiyzyQbrSvnmwuRXElArErJ6PtLPOxzsg=";
-+    sha256 = "sha256-6+U6Mh1XMdGaAmOrqUlVBX9d/GfOgXE22GwcLl0EfIU=";
-   };
- 
-   ldflags = [
+Merged into master as 19759de16ff9f37bc9ead89c01b5d177109cbc1f.
