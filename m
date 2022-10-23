@@ -1,27 +1,23 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/uvesafb: init
-Date: Sun, 23 Oct 2022 07:00:53 +0000
-Message-ID: <197229.rc1002651595@nixpkgs.nixlore.dev>
-In-Reply-To: <197229.patch.d31cf8ca0cbf@nixpkgs.nixlore.dev>
-References: <197229@nixpkgs.nixlore.dev> <197229.patch.d31cf8ca0cbf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.onnx, python3Packages.skl2onnx: fix build
+Date: Sun, 23 Oct 2022 07:16:11 +0000
+Message-ID: <197194.rc1002653885@nixpkgs.nixlore.dev>
+In-Reply-To: <197194.rc1002598130@nixpkgs.nixlore.dev>
+References: <197194@nixpkgs.nixlore.dev> <197194.rc1002598130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197229#discussion_r1002651595
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197194#discussion_r1002653885
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/uvesafb.nix b/nixos/modules/system/boot/uvesafb.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +
-> +      v86d.package = lib.mkOption {
-> +        type = lib.types.package;
-> +
-> +        description = lib.mdDoc "Which v86d package to use with uvesafb";
-> +
-> +        defaultText = "config.boot.kernelPackages.v86d.overrideAttrs (old: {
-> +          hardeningDisable = [ \"all\" ];
+> diff --git a/pkgs/development/python-modules/onnx/default.nix b/pkgs/development/python-modules/onnx/default.nix
+> @@ -48,6 +48,8 @@ buildPythonPackage rec {
+>      substituteInPlace tools/protoc-gen-mypy.sh.in \
+>        --replace "/bin/bash" "${bash}/bin/bash"
+> 
+> +    substituteInPlace  requirements.txt \
+> +      --replace "protobuf >= 3.12.2, <= 3.20.1" ""
 
-Why not be use `` so you can avoid escaping here?
+fixed!
