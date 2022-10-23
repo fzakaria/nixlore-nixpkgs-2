@@ -1,40 +1,44 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libowfat: pull a(nother) patch from Gentoo
-Date: Sun, 23 Oct 2022 18:08:37 +0000
-Message-ID: <197405.patch.c2ad51b7497e@nixpkgs.nixlore.dev>
-In-Reply-To: <197405@nixpkgs.nixlore.dev>
-References: <197405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/filesystems: add nfs4 to fsToSkipCheck
+Date: Sun, 23 Oct 2022 18:09:43 +0000
+Message-ID: <197406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197405/commits/c2ad51b7497ee5d846b87a1419fbe6f10702e256
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197406
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the build of opentracker:
-https://hydra.nixos.org/build/196397424
-which in turn allows to build all transmission.tests
----
- pkgs/development/libraries/libowfat/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/development/libraries/libowfat/default.nix b/pkgs/development/libraries/libowfat/default.nix
-index edfdb73e2037..3dfb910f1cd6 100644
---- a/pkgs/development/libraries/libowfat/default.nix
-+++ b/pkgs/development/libraries/libowfat/default.nix
-@@ -9,6 +9,14 @@ stdenv.mkDerivation rec {
-     sha256 = "1hcqg7pvy093bxx8wk7i4gvbmgnxz2grxpyy7b4mphidjbcv7fgl";
-   };
- 
-+  patches = [
-+    (fetchurl {
-+      name = "first_deferred.patch";
-+      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/dev-libs/libowfat/files/libowfat-0.32-gcc10.patch?id=129f4ab9f8571c651937c46ba7bd4c82d6d052a2";
-+      sha256 = "zxWb9qq5dkDucOsiPfGG1Gb4BZ6HmhBjgSe3tBnydP4=";
-+    })
-+  ];
-+
-   # Fix for glibc 2.34 from Gentoo
-   # https://gitweb.gentoo.org/repo/gentoo.git/commit/?id=914a4aa87415dabfe77181a2365766417a5919a4
-   postPatch = ''
+This change fixes this system journal warning for
+`fileSystems.<name>.fsType = "nfs4"` configurations:
+```
+  systemd-fstab-generator[714]: Checking was requested for "192.168.0.6:/data", but it is not a device.
+```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/197406
+base-commit: 30f6859a3ab126d943c23f92d2b158fe850f78f9
