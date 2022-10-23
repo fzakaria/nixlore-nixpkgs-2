@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-show-asm: unbreak on darwin
-Date: Sun, 23 Oct 2022 00:50:00 +0000
-Message-ID: <196861.merged.1666486200@nixpkgs.nixlore.dev>
-In-Reply-To: <196861@nixpkgs.nixlore.dev>
-References: <196861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cppcheck: 2.9 -> 2.9.1
+Date: Sun, 23 Oct 2022 01:34:09 +0000
+Message-ID: <197041.c1287971907@nixpkgs.nixlore.dev>
+In-Reply-To: <197041@nixpkgs.nixlore.dev>
+References: <197041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196861
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197041#issuecomment-1287971907
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3872be28fadc481838688e3f5916d76065e6cd49.
+There is no 2.9.1 tag in upstream
