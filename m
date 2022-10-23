@@ -1,26 +1,23 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nqc: init at 3.1.r6
-Date: Sun, 23 Oct 2022 12:08:37 +0000
-Message-ID: <196026.c1288097939@nixpkgs.nixlore.dev>
-In-Reply-To: <196026@nixpkgs.nixlore.dev>
-References: <196026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mxu11x0: Update Source Hashes
+Date: Sun, 23 Oct 2022 13:11:45 +0000
+Message-ID: <195667.r1152308256@nixpkgs.nixlore.dev>
+In-Reply-To: <195667@nixpkgs.nixlore.dev>
+References: <195667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196026#issuecomment-1288097939
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195667#pullrequestreview-1152308256
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 196026` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package failed to build:
+Sure enough these are the new hashes of these tarballs. Did anything 'meaningful' change or was this just a change in the compression?
 
-- nqc
-```
-error: hash mismatch in fixed-output derivation '/nix/store/yaary5b43dfay9pgx17nmigyj4bh41b5-nqc-01-Linux_usb_and_tcp.diff.drv':
-         specified: sha256-eU1Poa9vVZiNKa3xuq4Z1FHN96YI/I4hrGoGlUvpr3w=
-            got:    sha256-UZmmhhhfLAUus36TOBhiDQ8KUeEdYhGHVFwqKqDIqII=
-error: 1 dependencies of derivation '/nix/store/fldh7b59bhg6z367f60dqbbn15gsbhps-nqc-3.1.r6.drv' failed to build
-```
-You need to regenerate hashes.
+To be more resilient against that, a further improvement would be to use `fetchzip` instead of `fetchurl`.
+
+This is already an improvement, though, so LGTM.
+
+Reviewed-by: raboof <raboof@users.noreply.github.com>
