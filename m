@@ -1,17 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nqc: init at 3.1.r6
-Date: Sun, 23 Oct 2022 14:06:31 +0000
-Message-ID: <196026.r1152315099@nixpkgs.nixlore.dev>
-In-Reply-To: <196026@nixpkgs.nixlore.dev>
-References: <196026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.nautilus: use the gtk4 FileChooser settings schema (fixes crash-on-start)
+Date: Sun, 23 Oct 2022 18:35:53 +0000
+Message-ID: <195985.c1288172326@nixpkgs.nixlore.dev>
+In-Reply-To: <195985@nixpkgs.nixlore.dev>
+References: <195985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196026#pullrequestreview-1152315099
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195985#issuecomment-1288172326
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: azahi <azahi@users.noreply.github.com>
+So we wanna wait or merge this?
