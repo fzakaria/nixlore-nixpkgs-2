@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ldc: bump; dmd: bump, fix on Darwin, cleanup
-Date: Sun, 23 Oct 2022 17:59:25 +0000
-Message-ID: <185507.c1288165227@nixpkgs.nixlore.dev>
-In-Reply-To: <185507@nixpkgs.nixlore.dev>
-References: <185507@nixpkgs.nixlore.dev>
+Subject: Re: neovim plugin infrastructure
+Date: Sun, 23 Oct 2022 21:29:24 +0000
+Message-ID: <185397.c1288205364@nixpkgs.nixlore.dev>
+In-Reply-To: <185397@nixpkgs.nixlore.dev>
+References: <185397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185507#issuecomment-1288165227
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/185397#issuecomment-1288205364
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to resolve merge conflict, squashed DMD commits.
+the process should be clearer now that staging was merged.
