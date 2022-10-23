@@ -1,15 +1,17 @@
 From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gcc: upgrade aarch64-linux default from 9 to 11
-Date: Sun, 23 Oct 2022 03:04:04 +0000
-Message-ID: <167726.c1287990787@nixpkgs.nixlore.dev>
+Date: Sun, 23 Oct 2022 03:53:13 +0000
+Message-ID: <167726.c1287997038@nixpkgs.nixlore.dev>
 In-Reply-To: <167726@nixpkgs.nixlore.dev>
 References: <167726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167726#issuecomment-1287990787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167726#issuecomment-1287997038
 X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am able to confirm that these commits specifically fix `pkgs.icu`. If I just change GCC's version it does not build and gives the same errors I posted earlier. I will give `protobuf` a try too. The stdenv built fine for me, not sure exactly how `dejagnu` relates. Is this GCC's own test suite failing? Is that run by default?
+Unfortunately, it looks like the problem with `dejagnu` is not that the tests fail, but that the `expect` tool it uses for testing itself aborts during shutdown. I briefly investigated with GDB and the abort occurs as a result of `pthread_exit()` calling `__libc_fatal()`.
+
+This suggests there's still something fundamentally wrong with the approach proposed here.
