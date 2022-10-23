@@ -1,31 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions: add a few popular extensions
-Date: Sun, 23 Oct 2022 14:33:54 +0000
-Message-ID: <197371.c1288127004@nixpkgs.nixlore.dev>
-In-Reply-To: <197371@nixpkgs.nixlore.dev>
-References: <197371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/uvesafb: init
+Date: Sun, 23 Oct 2022 14:35:43 +0000
+Message-ID: <197229.rc1002720653@nixpkgs.nixlore.dev>
+In-Reply-To: <197229.rc1002651595@nixpkgs.nixlore.dev>
+References: <197229@nixpkgs.nixlore.dev> <197229.rc1002651595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197371#issuecomment-1288127004
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197229#discussion_r1002720653
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 197371` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/system/boot/uvesafb.nix b/nixos/modules/system/boot/uvesafb.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +      v86d.package = lib.mkOption {
+> +        type = lib.types.package;
+> +
+> +        description = lib.mdDoc "Which v86d package to use with uvesafb";
+> +
+> +        defaultText = "config.boot.kernelPackages.v86d.overrideAttrs (old: {
+> +          hardeningDisable = [ \"all\" ];
 
-  1 package failed to build:
-
-- vscode-extensions.ms-vscode.cmake-tools
-
-  9 packages built:
-
-- vscode-extensions.ms-toolsai.jupyter-keymap
-- vscode-extensions.ms-toolsai.vscode-jupyter-cell-tags
-- vscode-extensions.ms-toolsai.vscode-jupyter-slideshow
-- vscode-extensions.ms-vscode.hexeditor
-- vscode-extensions.ms-vscode.makefile-tools
-- vscode-extensions.twxs.cmake
-- vscode-extensions.vscjava.vscode-java-dependency
-- vscode-extensions.vscjava.vscode-maven
-- vscode-extensions.vscjava.vscode-spring-initializr
+Nice catch
