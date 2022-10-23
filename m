@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: 1.12.2 -> 1.12.3
-Date: Sun, 23 Oct 2022 14:43:43 +0000
-Message-ID: <197119.merged.1666536223@nixpkgs.nixlore.dev>
-In-Reply-To: <197119@nixpkgs.nixlore.dev>
-References: <197119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/uvesafb: init
+Date: Sun, 23 Oct 2022 14:47:32 +0000
+Message-ID: <197229.rc1002722329@nixpkgs.nixlore.dev>
+In-Reply-To: <197229.rc1002533382@nixpkgs.nixlore.dev>
+References: <197229@nixpkgs.nixlore.dev> <197229.rc1002533382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197119
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197229#discussion_r1002722329
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 419fcc78bf04bd91ccbc9380912272b8e9e6fbf1.
+> diff --git a/nixos/modules/system/boot/uvesafb.nix b/nixos/modules/system/boot/uvesafb.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +      enable = lib.mkEnableOption (lib.mdDoc "uvesafb");
+> +
+> +      gfx-mode = lib.mkOption {
+> +        type = lib.types.str;
+> +
+> +        default = "1024x768-32";
+> +
+> +        description = lib.mdDoc "Screen resolution";
+
+I linked the kernel documentation about it
