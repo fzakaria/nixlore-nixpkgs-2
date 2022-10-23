@@ -1,37 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dconf2nix: 0.0.12 -> 0.1.1
-Date: Sun, 23 Oct 2022 06:47:10 +0000
-Message-ID: <197336.patch.c502300eccc0@nixpkgs.nixlore.dev>
-In-Reply-To: <197336@nixpkgs.nixlore.dev>
-References: <197336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.jsbeautifier: 1.14.6 -> 1.14.7
+Date: Sun, 23 Oct 2022 06:52:27 +0000
+Message-ID: <197323.r1152240994@nixpkgs.nixlore.dev>
+In-Reply-To: <197323@nixpkgs.nixlore.dev>
+References: <197323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197336/commits/c502300eccc097603a46e57869ee988e77ab3b4d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197323#pullrequestreview-1152240994
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/haskell/dconf2nix/dconf2nix.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/haskell/dconf2nix/dconf2nix.nix b/pkgs/development/tools/haskell/dconf2nix/dconf2nix.nix
-index 66341d2c8c50..eae92da19267 100644
---- a/pkgs/development/tools/haskell/dconf2nix/dconf2nix.nix
-+++ b/pkgs/development/tools/haskell/dconf2nix/dconf2nix.nix
-@@ -3,11 +3,11 @@
- }:
- mkDerivation {
-   pname = "dconf2nix";
--  version = "0.0.12";
-+  version = "0.1.1";
-   src = fetchgit {
-     url = "https://github.com/gvolpe/dconf2nix.git";
--    sha256 = "0cy47g6ksxf7p0qnzljg0c5dv65r79krkzw6iasivv8czc2lv8sc";
--    rev = "101e102c6a3aa79d1787e2ae77fa3379153d29f8";
-+    sha256 = "0frqnq7ryr4gvkbb67n0615d9h1blps2kp55ic05n7wxyh26adgz";
-+    rev = "2fc3b0dfbbce9f1ea2ee89f3689a7cb95b33b63f";
-     fetchSubmodules = true;
-   };
-   isLibrary = true;
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
