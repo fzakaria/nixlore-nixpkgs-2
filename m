@@ -1,41 +1,36 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/contributing: Explicitly allow trivial changes by non-authors
-Date: Sun, 23 Oct 2022 04:25:09 +0000
-Message-ID: <197319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/contributing: Explicitly allow trivial changes by non-authors
+Date: Sun, 23 Oct 2022 04:25:10 +0000
+Message-ID: <197319.patch.713369c44b1b@nixpkgs.nixlore.dev>
+In-Reply-To: <197319@nixpkgs.nixlore.dev>
+References: <197319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197319/commits/713369c44b1bcf17b5d2f209bb229656ce2613bf
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 Discussed and proposed at https://discourse.nixos.org/t/rules-around-adding-to-someones-pr/22671/3
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197319
-base-commit: 65d0797d29dfb4f7c3af1820551cca9f412cdc04
+ doc/contributing/reviewing-contributions.chapter.md | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/doc/contributing/reviewing-contributions.chapter.md b/doc/contributing/reviewing-contributions.chapter.md
+index 4452695a6f38..0e6a0dd5b530 100644
+--- a/doc/contributing/reviewing-contributions.chapter.md
++++ b/doc/contributing/reviewing-contributions.chapter.md
+@@ -302,6 +302,12 @@ Container system, boot system and library changes are some examples of the pull
+ 
+ It is possible for community members that have enough knowledge and experience on a special topic to contribute by merging pull requests.
+ 
++In case the PR is stuck waiting for the original author to apply a trivial
++change (a typo, capitalisation change, etc.) and the author allowed the members
++to modify the PR, consider applying it yourself. (or commit the existing review
++suggestion) You should pay extra attention to make sure the addition doesn't go
++against the idea of the original PR and would not be opposed by the author.
++
+ <!--
+ The following paragraphs about how to deal with unactive contributors is just a proposition and should be modified to what the community agrees to be the right policy.
+ 
