@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pleshevskiy" <pleshevskiy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sonic-server: init at 1.4.0
-Date: Sun, 23 Oct 2022 18:41:41 +0000
-Message-ID: <196937.rc1002751732@nixpkgs.nixlore.dev>
+Date: Sun, 23 Oct 2022 19:31:07 +0000
+Message-ID: <196937.rc1002757854@nixpkgs.nixlore.dev>
 In-Reply-To: <196937.rc1002201988@nixpkgs.nixlore.dev>
 References: <196937@nixpkgs.nixlore.dev> <196937.rc1002201988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196937#discussion_r1002751732
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196937#discussion_r1002757854
+X-GitHub-Login: pleshevskiy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,6 @@ Content-Transfer-Encoding: 8bit
 > +, withChineseTokenizer ? true
 > +, ...
 
-Yes, I know but why do we want them. Wouldn't it be even better if we enabled those features all the time?
+I haven't used these features on my server for three years. Maybe someone else doesn't need them either. But they are default features in sonic-server. So I turned them on by default to be expected.
+
+I can remove them as you suggested and I will use overrideAttrs. but I don't understand where the boundary is in the parameters. Why in some cases we can do that and in some cases we can't.
