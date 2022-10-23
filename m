@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mprocs: 0.6.3 -> 0.6.4
-Date: Sun, 23 Oct 2022 21:19:23 +0000
-Message-ID: <197436.patch.38130b7dcc46@nixpkgs.nixlore.dev>
-In-Reply-To: <197436@nixpkgs.nixlore.dev>
-References: <197436@nixpkgs.nixlore.dev>
+Subject: Re: pythonPackages.dbus-next fails to build
+Date: Sun, 23 Oct 2022 21:24:30 +0000
+Message-ID: <197408.c1288204476@nixpkgs.nixlore.dev>
+In-Reply-To: <197408@nixpkgs.nixlore.dev>
+References: <197408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197436/commits/38130b7dcc46eb6bc4abb161b55e2d29f3a5ef70
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197408#issuecomment-1288204476
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/mprocs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Just ran into the same problem when updating my system flake.
+For bisecting purposes, nixpkgs 61a8739e25aff217d3c706f376187398d10cd39c was my previous (working) configuration.
 
-diff --git a/pkgs/tools/misc/mprocs/default.nix b/pkgs/tools/misc/mprocs/default.nix
-index 2c09a9092764..4f47476f5f51 100644
---- a/pkgs/tools/misc/mprocs/default.nix
-+++ b/pkgs/tools/misc/mprocs/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mprocs";
--  version = "0.6.3";
-+  version = "0.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "pvolok";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-CEvQq5tBVRvjgb/yReuGkPk8Uq1oZbrsGilV4ulOPEk=";
-+    sha256 = "sha256-uwr+cHenV38IsTEW/PQB0kCDsyahiQrBh4s8v8SyEn8=";
-   };
- 
--  cargoSha256 = "sha256-RK8VmEajfqYXGS8VMCRxhENLbe40CdaC+vS4EKeW958=";
-+  cargoSha256 = "sha256-H9oHppG7sew/3JrUtWq2Pip1S9H36qYeHu6x/sPfwV0=";
- 
-   # Package tests are currently failing (even upstream) but the package seems to work fine.
-   # Relevant issues:
+EDIT: bisection in progress, have to do some large builds now:
+```
+$ git bisect log
+git bisect start
+# status: waiting for both good and bad commits
+# bad: [86ad681303d9bc567cca762b239f3fde0b951d64] Merge pull request #194195 from r-ryantm/auto-update/gnuplot
+git bisect bad 86ad681303d9bc567cca762b239f3fde0b951d64
+# status: waiting for good commit(s), bad commit known
+# good: [61a8739e25aff217d3c706f376187398d10cd39c] Merge pull request #195676 from K900/oracle-fixes
+git bisect good 61a8739e25aff217d3c706f376187398d10cd39c
+# good: [ba90bab628277d977d3a381e91d4ce0af4ea4f91] Merge pull request #196781 from 9999years/fix-ormolu-fourmolu-darwin-aarch64
+git bisect good ba90bab628277d977d3a381e91d4ce0af4ea4f91
+# bad: [c43416535429396cc99bccf16e7fbe4c0adea4cf] Merge master into staging-next
+git bisect bad c43416535429396cc99bccf16e7fbe4c0adea4cf
+# bad: [62bcf0ac6285e98583d42b41649bd3d1aaab6896] Merge staging-next into staging
+git bisect bad 62bcf0ac6285e98583d42b41649bd3d1aaab6896
+# good: [448bb9bbaecd27e90e3a20b761736db25c939e87] vimUtils.buildVimPlugin: prevent building twice
+git bisect good 448bb9bbaecd27e90e3a20b761736db25c939e87
+```
