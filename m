@@ -1,15 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "joergdw" <joergdw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mc: help with discoverability
-Date: Sun, 23 Oct 2022 04:06:20 +0000
-Message-ID: <189474.merged.1666497980@nixpkgs.nixlore.dev>
-In-Reply-To: <189474@nixpkgs.nixlore.dev>
-References: <189474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] rubyPackages.cf-uaac: init at 4.6.0
+Date: Mon, 24 Oct 2022 15:47:28 +0000
+Message-ID: <189079.c1289236769@nixpkgs.nixlore.dev>
+In-Reply-To: <189079@nixpkgs.nixlore.dev>
+References: <189079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189474
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189079#issuecomment-1289236769
+X-GitHub-Login: joergdw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51dd37e4ecd5b3cd8fd5fdbabe9adcb920c7b9d3.
+Hi colleagues, could I kindly ask you to comment if there is something left to do for this change? Or could it be merged already?
