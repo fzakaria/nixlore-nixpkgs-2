@@ -1,31 +1,15 @@
-From: "merijnb" <merijnb@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Dissallow underscore in python pkg attribute
-Date: Mon, 24 Oct 2022 20:12:39 +0000
-Message-ID: <197228.c1289552459@nixpkgs.nixlore.dev>
-In-Reply-To: <197228@nixpkgs.nixlore.dev>
-References: <197228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dawncut: init at 1.54a
+Date: Mon, 24 Oct 2022 20:38:59 +0000
+Message-ID: <197306.merged.1666643939@nixpkgs.nixlore.dev>
+In-Reply-To: <197306@nixpkgs.nixlore.dev>
+References: <197306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197228#issuecomment-1289552459
-X-GitHub-Login: merijnb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197306
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 
-
-Which package names are you thinking of explicitly? I've already allowed names of the form where the underscore is followed by a digit, this lets things like `tensorflow-build_2` and `django_2 django_3 django_4` through as allowed.
-
-This was the first dissallowed list, when just the underscore was vetoed:
-
-```
-error: Underscore not allowed in python package attribute names: amazon_kclpy antlr4_8-python3-runtime antlr4_9-python3-runtime argon2_cffi async_generator async_stagger atsim_potentials backports_abc backports_csv backports_functools_lru_cache backports_shutil_get_terminal_size backports_ssl_match_hostname backports_tempfile backports_unittest-mock backports_weakref bash_kernel beancount_docverif bip_utils bt_proximity cryptography_vectors cx_Freeze cx_oracle cython_3 deep_merge diff_cover discogs_client distutils_extra django_2 django_3 django_4 django_appconf django_classytags django_colorful django_compat django_contrib_comments django_environ django_extensions django_guardian django_hijack django_hijack_admin django_modelcluster django_nose django_polymorphic django_redis django_reversion django_silk django_tagging django_taggit django_treebeard docker_pycreds dogpile_cache email_validator et_xmlfile face_recognition face_recognition_models factory_boy fake_factory fastnlo_toolkit filebrowser_safe flask_assets flask_elastic flask_login flask_mail flask_marshmallow flask_migrate flask_principal flask_script flask_sqlalchemy flask_testing flask_wtf flowlogs_reader flufl_bounce flufl_i18n flufl_lock github3_py google_api_python_client googleapis_common_protos gradient_statsd graphite_api graphite_beacon grappelli_safe groestlcoin_hash grpc_google_iam_v1 guzzle_sphinx_theme hcs_utils ipython_genutils itanium_demangler jaraco_classes jaraco_collections jaraco_functools jaraco_itertools jaraco_logging jaraco_stream jaraco_text jinja2_pluralize jinja2_time jsonpath_rw jsonschema_3 jupyter_client jupyter_console jupyter_core jupyter_server jupyterlab_launcher jupyterlab_server keepkey_agent lazr_config lazr_delegates lazy_import ledger_agent line_profiler logilab_astng logilab_common ludios_wpull mac_alias memory_profiler mistune_0_8 mistune_2_0 multi_key_dict nose_progressive nose_warnings_filters opsdroid_get_image_size posix_ipc prometheus_client prompt_toolkit proxy_tools py_scrypt py_stringmatching pygame_sdl2 pymaging_png pyqt5_sip pyqt5_with_qtmultimedia pyqt5_with_qtwebkit pyramid_beaker pyramid_chameleon pyramid_exclog pyramid_hawkauth pyramid_jinja2 pyramid_mako pyramid_multiauth pytest_6 pytest_xdist python_fedora python_keyczar python_magic python_mimeparse python_openzwave python_simple_hipchat qds_sdk querystring_parser radicale_infcloud radio_beam readme_renderer recaptcha_client repeated_test repoze_lru repoze_sphinx_autointerface repoze_who requests_download requests_ntlm requests_oauthlib requests_toolbelt restructuredtext_lint retry_decorator ruamel_base ruamel_yaml ruamel_yaml_clib setuptools_scm sip_4 smart_open sorl_thumbnail spacy_models spark_parser sphinx_pypi_upload sphinx_rtd_theme sphinxcontrib_httpdomain sphinxcontrib_newsfeed sphinxcontrib_plantuml sqlalchemy_migrate supervise_api sysv_ipc tensorflow-bin_2 tensorflow-build_2 tensorflow-estimator_2 tensorflow-tensorboard_2 tornado_4 tornado_5 trezor_agent tvdb_api update_checker vega_datasets websocket_client wxPython_4_0 wxPython_4_1 x11_hash zc_buildout_nix zc_lockfile zope_broken zope_component zope_configuration zope_contenttype zope_copy zope_deprecation zope_dottedname zope_event zope_exceptions zope_filerepresentation zope_i18nmessageid zope_interface zope_lifecycleevent zope_location zope_proxy zope_schema zope_size zope_testing zope_testrunner
-```
-
-with the more relaxed rule of allowing a digit after, the banned list looks like this: 
-
-```
-error: Underscore not allowed in python package attribute names: amazon_kclpy async_generator async_stagger atsim_potentials backports_abc backports_csv backports_functools_lru_cache backports_shutil_get_terminal_size backports_ssl_match_hostname backports_tempfile backports_unittest-mock backports_weakref bash_kernel beancount_docverif bip_utils cx_Freeze cx_oracle deep_merge distutils_extra django_classytags django_colorful django_compat django_contrib_comments django_hijack django_hijack_admin django_nose django_silk django_tagging django_treebeard docker_pycreds et_xmlfile factory_boy fastnlo_toolkit filebrowser_safe flask_assets flask_elastic flask_mail flask_marshmallow flask_migrate flask_principal flask_script flowlogs_reader flufl_bounce flufl_i18n flufl_lock github3_py gradient_statsd grappelli_safe groestlcoin_hash guzzle_sphinx_theme hcs_utils ipython_genutils jaraco_classes jaraco_collections jaraco_functools jaraco_itertools jaraco_logging jaraco_stream jaraco_text jinja2_pluralize jinja2_time jsonpath_rw jupyter_console jupyter_core jupyter_server jupyterlab_launcher jupyterlab_server keepkey_agent lazr_config lazr_delegates lazy_import ledger_agent line_profiler logilab_astng logilab_common ludios_wpull mac_alias memory_profiler multi_key_dict nose_progressive nose_warnings_filters opsdroid_get_image_size posix_ipc proxy_tools py_scrypt py_stringmatching pygame_sdl2 pymaging_png pyqt5_sip pyqt5_with_qtmultimedia pyqt5_with_qtwebkit pyramid_beaker pyramid_chameleon pyramid_exclog pyramid_hawkauth pyramid_jinja2 pyramid_mako pyramid_multiauth python_fedora python_keyczar python_openzwave qds_sdk querystring_parser radicale_infcloud radio_beam readme_renderer recaptcha_client repoze_lru repoze_sphinx_autointerface repoze_who requests_download requests_ntlm restructuredtext_lint retry_decorator sorl_thumbnail spacy_models spark_parser sphinx_pypi_upload sphinxcontrib_httpdomain sphinxcontrib_newsfeed supervise_api sysv_ipc trezor_agent tvdb_api update_checker vega_datasets x11_hash zc_lockfile zope_broken zope_component zope_configuration zope_contenttype zope_copy zope_deprecation zope_dottedname zope_event zope_exceptions zope_filerepresentation zope_i18nmessageid zope_interface zope_lifecycleevent zope_location zope_proxy zope_schema zope_size zope_testing zope_testrunner
-```
-
-BTW, there are 184 packages in python-packages with an underscore, and 5685 without, so I think it is worth cleaning this up, but would like to invite opinions!
+Merged into master as cde19b84698fc1c8f48832cbdba9e5913fe1857f.
