@@ -1,13 +1,13 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/grafana: refactor for RFC42
-Date: Mon, 24 Oct 2022 08:21:35 +0000
-Message-ID: <191768.rc1003022696@nixpkgs.nixlore.dev>
-In-Reply-To: <191768.patch.9f963f36e521@nixpkgs.nixlore.dev>
-References: <191768@nixpkgs.nixlore.dev> <191768.patch.9f963f36e521@nixpkgs.nixlore.dev>
+Date: Mon, 24 Oct 2022 08:43:49 +0000
+Message-ID: <191768.rc1003047090@nixpkgs.nixlore.dev>
+In-Reply-To: <191768.rc1003022696@nixpkgs.nixlore.dev>
+References: <191768@nixpkgs.nixlore.dev> <191768.rc1003022696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191768#discussion_r1003022696
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191768#discussion_r1003047090
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      ) ''
 > +          Provisioning Grafana datasources with options has been deprecated.
 
-This warning seems to be triggering for me in a config that isn't using datasources provisioning. Could it be because the option defaults to `[]`? Haven't really debugged it yet.
+@KFearsoff would you midn taking a look? :)
