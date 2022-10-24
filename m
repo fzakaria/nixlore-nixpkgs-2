@@ -1,47 +1,17 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "Hoverbear" <Hoverbear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.reorder-python-imports: 3.8.5 -> 3.9.0
-Date: Mon, 24 Oct 2022 15:05:10 +0000
-Message-ID: <197577.patch.e0fb27cc3200@nixpkgs.nixlore.dev>
-In-Reply-To: <197577@nixpkgs.nixlore.dev>
-References: <197577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Coldsnap maintenance
+Date: Mon, 24 Oct 2022 15:08:29 +0000
+Message-ID: <197570.r1153316425@nixpkgs.nixlore.dev>
+In-Reply-To: <197570@nixpkgs.nixlore.dev>
+References: <197570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197577/commits/e0fb27cc3200d5a52fd9d697bc849365038b0a58
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197570#pullrequestreview-1153316425
+X-GitHub-Login: Hoverbear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
----
- .../python-modules/reorder-python-imports/default.nix       | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/reorder-python-imports/default.nix b/pkgs/development/python-modules/reorder-python-imports/default.nix
-index d238ea39947f..632dbd55356c 100644
---- a/pkgs/development/python-modules/reorder-python-imports/default.nix
-+++ b/pkgs/development/python-modules/reorder-python-imports/default.nix
-@@ -2,19 +2,21 @@
- , buildPythonPackage
- , fetchFromGitHub
- , pytestCheckHook
-+, pythonOlder
- , aspy-refactor-imports
- , classify-imports
- }:
- 
- buildPythonPackage rec {
-   pname = "reorder-python-imports";
--  version = "3.8.5";
-+  version = "3.9.0";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "asottile";
-     repo = "reorder_python_imports";
-     rev = "v${version}";
--    hash = "sha256-p/yhvPd2U5QSGBJFUjdy1Nmt83p8JGm2f0qKiXSjN30=";
-+    hash = "sha256-z8giVbW8+k/y9Kg+O2tMle5MoRAar2Gccx2YCtFQvxw=";
-   };
- 
-   propagatedBuildInputs = [
+Reviewed-by: Hoverbear <Hoverbear@users.noreply.github.com>
