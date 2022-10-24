@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argo: 3.4.1 -> 3.4.2
-Date: Mon, 24 Oct 2022 07:37:17 +0000
-Message-ID: <197506.patch.0d0251b5cefa@nixpkgs.nixlore.dev>
-In-Reply-To: <197506@nixpkgs.nixlore.dev>
-References: <197506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.arp: ethernet is a buildInputs
+Date: Mon, 24 Oct 2022 07:40:31 +0000
+Message-ID: <197423.merged.1666597231@nixpkgs.nixlore.dev>
+In-Reply-To: <197423@nixpkgs.nixlore.dev>
+References: <197423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197506/commits/0d0251b5cefa8434855315062e8e36596788f081
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197423
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/argo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/argo/default.nix b/pkgs/applications/networking/cluster/argo/default.nix
-index 3fd45f3e9c28..cefe6b575be1 100644
---- a/pkgs/applications/networking/cluster/argo/default.nix
-+++ b/pkgs/applications/networking/cluster/argo/default.nix
-@@ -19,16 +19,16 @@ let
- in
- buildGoModule rec {
-   pname = "argo";
--  version = "3.4.1";
-+  version = "3.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "argoproj";
-     repo = "argo";
-     rev = "v${version}";
--    sha256 = "sha256-bAfND84mbJulv0IO6JF2c+ZbwKeND8AVAJHmdMmhZ/s=";
-+    sha256 = "sha256-ST5XVgij1h+4EWLlwdFmIYZ0RPSH5IoTw0YdP0a+Sa4=";
-   };
- 
--  vendorSha256 = "sha256-S4p56/OZpufpi71aueYTvPcM4LoZWyAhcAzUUUrUw4Q=";
-+  vendorSha256 = "sha256-h6Ioy1wBOAOCGcqcLlPyqX5pyx22BIiHKx4ct0HmnyA=";
- 
-   doCheck = false;
- 
+Merged into master as e175bd9f85b623ecb2075def4c91c941ad2ab43e.
