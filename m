@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nimraylib-now: init at 0.15.0
-Date: Mon, 24 Oct 2022 16:23:53 +0000
-Message-ID: <194822.c1289283806@nixpkgs.nixlore.dev>
-In-Reply-To: <194822@nixpkgs.nixlore.dev>
-References: <194822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dmenu: 5.1 -> 5.2
+Date: Mon, 24 Oct 2022 21:26:16 +0000
+Message-ID: <194882.r1153825620@nixpkgs.nixlore.dev>
+In-Reply-To: <194882@nixpkgs.nixlore.dev>
+References: <194882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194822#issuecomment-1289283806
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194882#pullrequestreview-1153825620
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will close this for now because we need a test or a packages that builds with this Nim library as a dependency.
+Approved.
+
+Reviewed-by: pSub <pSub@users.noreply.github.com>
