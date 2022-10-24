@@ -1,31 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chrony: remove unused assertion
-Date: Mon, 24 Oct 2022 00:07:39 +0000
-Message-ID: <197460.patch.677f5e15f40d@nixpkgs.nixlore.dev>
-In-Reply-To: <197460@nixpkgs.nixlore.dev>
-References: <197460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Use ffmpeg-headless where applicable.
+Date: Mon, 24 Oct 2022 00:15:41 +0000
+Message-ID: <197304.rc1002800197@nixpkgs.nixlore.dev>
+In-Reply-To: <197304.rc1002781907@nixpkgs.nixlore.dev>
+References: <197304@nixpkgs.nixlore.dev> <197304.rc1002781907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197460/commits/677f5e15f40d872f5465c474a1ff61d058a49c20
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197304#discussion_r1002800197
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/chrony/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -15739,12 +15739,8 @@ with pkgs;
+> [...]
+> -    # Break the cycle by disabling pipewire support in our ffmpeg.
+> -    ffmpeg = ffmpeg.override {
+> -      SDL2 = SDL2.override {
+> -        pipewireSupport = false;
+> -      };
+> -    };
+> +    # Break the cycle by depending on ffmpeg-headless.
+> +    ffmpeg = ffmpeg-headless;
 
-diff --git a/pkgs/tools/networking/chrony/default.nix b/pkgs/tools/networking/chrony/default.nix
-index 585117b5cc73..de710e6b3f18 100644
---- a/pkgs/tools/networking/chrony/default.nix
-+++ b/pkgs/tools/networking/chrony/default.nix
-@@ -1,8 +1,6 @@
- { lib, stdenv, fetchurl, pkg-config, libcap, readline, texinfo, nss, nspr
- , libseccomp, pps-tools, gnutls }:
- 
--assert stdenv.isLinux -> libcap != null;
--
- stdenv.mkDerivation rec {
-   pname = "chrony";
-   version = "4.3";
+It's only used in https://github.com/PipeWire/pipewire/blob/master/spa/plugins/ffmpeg/ffmpeg.c and friends, and just for encoding/decoding, so only `libavcodec`. The `-headless` changes shouldn't affect this (except _maybe_ the change to `libva-minimal`, but I seriously doubt that would hurt).
