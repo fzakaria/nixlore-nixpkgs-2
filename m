@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-validate: 0.6.12 -> 0.6.13
-Date: Mon, 24 Oct 2022 00:08:41 +0000
-Message-ID: <194437.closed.1666570121@nixpkgs.nixlore.dev>
-In-Reply-To: <194437@nixpkgs.nixlore.dev>
-References: <194437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] payload_dumper: init at unstable-2022-04-11
+Date: Mon, 24 Oct 2022 07:14:48 +0000
+Message-ID: <194548.c1288525603@nixpkgs.nixlore.dev>
+In-Reply-To: <194548@nixpkgs.nixlore.dev>
+References: <194548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194437
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194548#issuecomment-1288525603
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Nobody is complaining nor reviewing so I'm merging.
