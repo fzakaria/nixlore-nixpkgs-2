@@ -1,25 +1,15 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plexamp: 4.4.0 -> 4.5.0
-Date: Mon, 24 Oct 2022 08:43:57 +0000
-Message-ID: <196996.rc1003047231@nixpkgs.nixlore.dev>
-In-Reply-To: <196996.rc1002778900@nixpkgs.nixlore.dev>
-References: <196996@nixpkgs.nixlore.dev> <196996.rc1002778900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phrase-cli: 2.5.2 -> 2.5.3
+Date: Mon, 24 Oct 2022 08:44:51 +0000
+Message-ID: <196960.merged.1666601091@nixpkgs.nixlore.dev>
+In-Reply-To: <196960@nixpkgs.nixlore.dev>
+References: <196960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196996#discussion_r1003047231
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196960
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/plexamp/default.nix b/pkgs/applications/audio/plexamp/default.nix
-> @@ -33,7 +33,7 @@ in appimageTools.wrapType2 {
->    meta = with lib; {
->      description = "A beautiful Plex music player for audiophiles, curators, and hipsters";
->      homepage = "https://plexamp.com/";
-> -    changelog = "https://forums.plex.tv/t/plexamp-release-notes/221280/46";
-> +    changelog = "https://forums.plex.tv/t/plexamp-release-notes/221280/47";
-
-```suggestion
-    changelog = "https://forums.plex.tv/t/plexamp-release-notes/221280/48";
-```
+Merged into master as 4e9c16bee9c153ef7b9ae3304b9c2b77b6e7843a.
