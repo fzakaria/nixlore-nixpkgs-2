@@ -1,12 +1,12 @@
 From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] coder: fix web frontend building
-Date: Mon, 24 Oct 2022 22:09:08 +0000
-Message-ID: <197613.rc1003815439@nixpkgs.nixlore.dev>
+Date: Mon, 24 Oct 2022 22:14:58 +0000
+Message-ID: <197613.rc1003818519@nixpkgs.nixlore.dev>
 In-Reply-To: <197613.patch.56ecab709a5a@nixpkgs.nixlore.dev>
 References: <197613@nixpkgs.nixlore.dev> <197613.patch.56ecab709a5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197613#discussion_r1003815439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197613#discussion_r1003818519
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/coder.nix b/nixos/modules/services/web-apps/coder.nix
 > @@ -0,0 +1,165 @@
 > [...]
-> +
-> +  config = mkIf cfg.enable {
-> +    systemd.services.coder = let
-> +      # see https://github.com/coder/coder/issues/4731
-> +      pgCtl = pkgs.writeScript "pg_ctl" ''
-> +        #!${pkgs.bash}/bin/bash
-> +
-> +        exec ${pkgs.postgresql_14}/bin/pg_ctl "$@" -o '--unix_socket_directories=${cfg.homeDir}'
+> +        rm -f ${cfg.homeDir}/.config/coderv2/postgres/bin/bin/initdb
+> +        rm -f ${cfg.homeDir}/.config/coderv2/postgres/bin/bin/pg_ctl
+> +        rm -f ${cfg.homeDir}/.config/coderv2/postgres/bin/bin/postgres
+> +        rm -f ${cfg.homeDir}/.config/coderv2/postgres/bin/share
+> +        ln -s ${pkgs.postgresql_14}/bin/initdb ${cfg.homeDir}/.config/coderv2/postgres/bin/bin/initdb
+> +        ln -s ${pgCtl} ${cfg.homeDir}/.config/coderv2/postgres/bin/bin/pg_ctl
+> +        ln -s ${pkgs.postgresql_14}/bin/postgres ${cfg.homeDir}/.config/coderv2/postgres/bin/bin/postgres
+> +        ln -s ${pkgs.postgresql_14}/share ${cfg.homeDir}/.config/coderv2/postgres/bin/
 
-That's weird. I saw the issue but I don't understand why we should do that. Postgres should get launched through this service. 
-
-The `postresql` module has a socket in `/run/postgresql` by default. But regardless of that it's up to the user whether to us a socket or connect by IP.
+First of all, we shouldn't pin Postgres version here. 
+Secondly, why is this done? We shouldn't integrate Postgres support here directly. We must provide an option that has a connection setting, and it should be up to the user how to deal with it.
