@@ -1,39 +1,49 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "Ingo Blechschmidt" <iblech@speicherleck.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tuxpaint: 0.9.27 -> 0.9.28
-Date: Mon, 24 Oct 2022 12:24:32 +0000
-Message-ID: <197535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tuxpaint: 0.9.27 -> 0.9.28
+Date: Mon, 24 Oct 2022 12:24:33 +0000
+Message-ID: <197535.patch.150a54fee9d0@nixpkgs.nixlore.dev>
+In-Reply-To: <197535@nixpkgs.nixlore.dev>
+References: <197535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197535/commits/150a54fee9d0e09bf8cd0f0d5bc081eda4a2ebb1
 X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197535
-base-commit: d765b3576f3afc8e3b1c66026e9597eceaf492df
+ pkgs/games/tuxpaint/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/games/tuxpaint/default.nix b/pkgs/games/tuxpaint/default.nix
+index 638fa170f50f..e03079bf60dd 100644
+--- a/pkgs/games/tuxpaint/default.nix
++++ b/pkgs/games/tuxpaint/default.nix
+@@ -4,12 +4,12 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.9.27";
++  version = "0.9.28";
+   pname = "tuxpaint";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/tuxpaint/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-qyuA6J34gijNDsCmyQtJ1UPLFXqjj7kMvTop8AFAVXo=";
++    url = "mirror://sourceforge/tuxpaint/${version}/${pname}-${version}-sdl1.tar.gz";
++    sha256 = "sha256-b4Ru9GqyGf2jMmM24szGXO2vbSxCwvPmA6tgEUWhhos=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -29,8 +29,8 @@ stdenv.mkDerivation rec {
+ 
+   # stamps
+   stamps = fetchurl {
+-    url = "mirror://sourceforge/project/tuxpaint/tuxpaint-stamps/2021-11-25/tuxpaint-stamps-2021.11.25.tar.gz";
+-    sha256 = "sha256-y1XuIbLSW0QO4has+rC7jZBq8cma28d+jbEe7DBYnVI=";
++    url = "mirror://sourceforge/project/tuxpaint/tuxpaint-stamps/2022-06-04/tuxpaint-stamps-2022.06.04.tar.gz";
++    sha256 = "sha256-hCBlV2+uVUNY4A5R1xpJJhamSQsStZIigGdHfCh6C/g=";
+   };
+ 
+   postInstall = ''
