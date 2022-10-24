@@ -1,84 +1,111 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/23] lib/modules: Only interpret class declaration in non-shorthand mode
-Date: Mon, 24 Oct 2022 13:23:11 +0000
-Message-ID: <197547.patch.84b1b017026b@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/23] nixos,nixpkgs: Add module classes
+Date: Mon, 24 Oct 2022 13:23:12 +0000
+Message-ID: <197547.patch.79703eef083d@nixpkgs.nixlore.dev>
 In-Reply-To: <197547@nixpkgs.nixlore.dev>
 References: <197547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197547/commits/84b1b017026bb1d0a37a8d3ef553f073225b4e8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197547/commits/79703eef083d70046873dbb86f08e2ff08f58197
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is to avoid stealing keys from submodules. `class` might be
-common enough that reinterpreting existing `class` attributes in
-configurations as a declaration leads to fairly widespread problems.
+This allows modules that declare their class to be checked.
+While that's not most user modules, frameworks can take advantage
+of this by setting declaring the module class for their users.
+That way, the mistake of importing a module into the wrong hierarchy
+can be reported more clearly in some cases.
 ---
- lib/modules.nix                                   |  2 +-
- lib/tests/modules.sh                              |  2 ++
- lib/tests/modules/class-check.nix                 |  1 +
- .../define-freeform-keywords-shorthand.nix        | 15 +++++++++++++++
- 4 files changed, 19 insertions(+), 1 deletion(-)
- create mode 100644 lib/tests/modules/define-freeform-keywords-shorthand.nix
+ doc/doc-support/default.nix          | 5 ++++-
+ nixos/lib/eval-cacheable-options.nix | 1 +
+ nixos/lib/eval-config-minimal.nix    | 4 +++-
+ nixos/lib/testing/default.nix        | 5 ++++-
+ nixos/modules/misc/documentation.nix | 1 +
+ pkgs/top-level/default.nix           | 1 +
+ 6 files changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 9377c2e1e9dc..4533252c60e2 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -511,7 +511,7 @@ let
-         imports = m.require or [] ++ m.imports or [];
-         options = {};
-         config = addFreeformType (removeAttrs m ["_file" "key" "disabledModules" "require" "imports" "freeformType"]);
--        class = m.class or null;
-+        class = null;
-       };
+diff --git a/doc/doc-support/default.nix b/doc/doc-support/default.nix
+index bea3e12a70b3..67195a4a58b0 100644
+--- a/doc/doc-support/default.nix
++++ b/doc/doc-support/default.nix
+@@ -45,7 +45,10 @@ let
+   # NB: This file describes the Nixpkgs manual, which happens to use module
+   #     docs infra originally developed for NixOS.
+   optionsDoc = pkgs.nixosOptionsDoc {
+-    inherit (pkgs.lib.evalModules { modules = [ ../../pkgs/top-level/config.nix ]; }) options;
++    inherit (pkgs.lib.evalModules {
++      modules = [ ../../pkgs/top-level/config.nix ];
++      specialArgs.class = "nixpkgsConfig";
++    }) options;
+     documentType = "none";
+     transformOptions = opt:
+       opt // {
+diff --git a/nixos/lib/eval-cacheable-options.nix b/nixos/lib/eval-cacheable-options.nix
+index c3ba2ce66375..d26967ebe09b 100644
+--- a/nixos/lib/eval-cacheable-options.nix
++++ b/nixos/lib/eval-cacheable-options.nix
+@@ -33,6 +33,7 @@ let
+     ];
+     specialArgs = {
+       inherit config pkgs utils;
++      class = "nixos";
+     };
+   };
+   docs = import "${nixosPath}/doc/manual" {
+diff --git a/nixos/lib/eval-config-minimal.nix b/nixos/lib/eval-config-minimal.nix
+index d45b9ffd4261..7e28f4305127 100644
+--- a/nixos/lib/eval-config-minimal.nix
++++ b/nixos/lib/eval-config-minimal.nix
+@@ -40,7 +40,9 @@ let
+     inherit prefix modules;
+     specialArgs = {
+       modulesPath = builtins.toString ../modules;
+-    } // specialArgs;
++    } // specialArgs // {
++      class = "nixos";
++    };
+   };
  
-   applyModuleArgsIfFunction = key: f: args@{ config, options, lib, ... }:
-diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index c2a8e566cb8c..116a0778aebc 100755
---- a/lib/tests/modules.sh
-+++ b/lib/tests/modules.sh
-@@ -255,6 +255,8 @@ checkConfigError 'A definition for option .* is not of type .*' \
- ## Freeform modules
- # Assigning without a declared option should work
- checkConfigOutput '^"24"$' config.value ./freeform-attrsOf.nix ./define-value-string.nix
-+# Shorthand modules interpret `meta` and `class` as config items
-+checkConfigOutput '^true$' options._module.args.value.result ./freeform-attrsOf.nix ./define-freeform-keywords-shorthand.nix
- # No freeform assignments shouldn't make it error
- checkConfigOutput '^{ }$' config ./freeform-attrsOf.nix
- # but only if the type matches
-diff --git a/lib/tests/modules/class-check.nix b/lib/tests/modules/class-check.nix
-index 6e02f8c30920..f492c844abfb 100644
---- a/lib/tests/modules/class-check.nix
-+++ b/lib/tests/modules/class-check.nix
-@@ -25,6 +25,7 @@
-           ./module-class-is-nixos.nix
-           { _file = "foo.nix#darwinModules.default";
-             class = "darwin";
-+            config = {};
-             imports = [];
-           }
-         ];
-diff --git a/lib/tests/modules/define-freeform-keywords-shorthand.nix b/lib/tests/modules/define-freeform-keywords-shorthand.nix
-new file mode 100644
-index 000000000000..8de1ec6a7475
---- /dev/null
-+++ b/lib/tests/modules/define-freeform-keywords-shorthand.nix
-@@ -0,0 +1,15 @@
-+{ config, ... }: {
-+  class = { "just" = "data"; };
-+  a = "one";
-+  b = "two";
-+  meta = "meta";
-+
-+  _module.args.result =
-+    let r = builtins.removeAttrs config [ "_module" ];
-+    in builtins.trace (builtins.deepSeq r r) (r == {
-+      a = "one";
-+      b = "two";
-+      class = { "just" = "data"; };
-+      meta = "meta";
-+    });
-+}
+ in
+diff --git a/nixos/lib/testing/default.nix b/nixos/lib/testing/default.nix
+index 9d4f9dbc43d7..1bd6278ce684 100644
+--- a/nixos/lib/testing/default.nix
++++ b/nixos/lib/testing/default.nix
+@@ -1,7 +1,10 @@
+ { lib }:
+ let
+ 
+-  evalTest = module: lib.evalModules { modules = testModules ++ [ module ]; };
++  evalTest = module: lib.evalModules {
++    modules = testModules ++ [ module ];
++    specialArgs.class = "nixosTest";
++  };
+   runTest = module: (evalTest ({ config, ... }: { imports = [ module ]; result = config.test; })).config.result;
+ 
+   testModules = [
+diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
+index e0c6af4abe10..1821dd866cb1 100644
+--- a/nixos/modules/misc/documentation.nix
++++ b/nixos/modules/misc/documentation.nix
+@@ -39,6 +39,7 @@ let
+             _module.check = false;
+           } ] ++ docModules.eager;
+           specialArgs = specialArgs // {
++            class = "nixos";
+             pkgs = scrubDerivations "pkgs" pkgs;
+             # allow access to arbitrary options for eager modules, eg for getting
+             # option types from lazy modules
+diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
+index b32aabc3a1fd..f54ce84aedad 100644
+--- a/pkgs/top-level/default.nix
++++ b/pkgs/top-level/default.nix
+@@ -82,6 +82,7 @@ in let
+         config = config1;
+       })
+     ];
++    specialArgs.class = "nixpkgsConfig";
+   };
+ 
+   # take all the rest as-is
