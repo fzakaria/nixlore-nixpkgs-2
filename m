@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "GRBurst" <GRBurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flavours: 0.5.2 -> 0.6.1
-Date: Mon, 24 Oct 2022 10:13:24 +0000
-Message-ID: <197464.merged.1666606404@nixpkgs.nixlore.dev>
-In-Reply-To: <197464@nixpkgs.nixlore.dev>
-References: <197464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcwd: 2019-05-09 -> 1.0
+Date: Mon, 24 Oct 2022 10:16:33 +0000
+Message-ID: <197339.r1152892988@nixpkgs.nixlore.dev>
+In-Reply-To: <197339@nixpkgs.nixlore.dev>
+References: <197339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197464
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197339#pullrequestreview-1152892988
+X-GitHub-Login: GRBurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57b25e9d80e43495af84468143f1ccac638f22e4.
+Approved.
+
+LGTM, thank you very much! :-)
+
+Reviewed-by: GRBurst <GRBurst@users.noreply.github.com>
