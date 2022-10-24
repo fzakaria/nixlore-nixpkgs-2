@@ -1,42 +1,33 @@
-From: "marzipankaiser" <marzipankaiser@users.noreply.github.com>
+From: =?utf-8?q?Marcial_Gai=C3=9Fert?= <uni@gaisseml.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.scalameta.metals: 1.12.18 -> 1.20.0
-Date: Mon, 24 Oct 2022 15:58:12 +0000
-Message-ID: <197586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.scalameta.metals: 1.12.18 -> 1.20.0
+Date: Mon, 24 Oct 2022 15:58:13 +0000
+Message-ID: <197586.patch.6d90b301aff1@nixpkgs.nixlore.dev>
+In-Reply-To: <197586@nixpkgs.nixlore.dev>
+References: <197586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197586/commits/6d90b301aff1e836786b8c9c1f72ab8864eb8342
 X-GitHub-Login: marzipankaiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update Metals VS Code Plugin from 1.12.18 to 1.20.0.
-See https://github.com/scalameta/metals-vscode/blob/main/CHANGELOG.md
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`) - i.e.: loaded into vscode via manually updating the symlink. Seemed to work fine (on `aarch64-darwin`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197586
-base-commit: 4a177de7f287d10dd889063b86bc9c54d3029606
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index bcf73969c161..01e80d1f3e6a 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -2178,8 +2178,8 @@ let
+         mktplcRef = {
+           name = "metals";
+           publisher = "scalameta";
+-          version = "1.12.18";
+-          sha256 = "104h3qfdn0y4138g3mdw1209qqh3mj3jsdsbzpnw2plk1cmr3nx5";
++          version = "1.20.0";
++          sha256 = "3EjXzSMBIim13dRP1fBmbV/OtLmBjvcmjDXwYoeGfLA=";
+         };
+         meta = {
+           license = lib.licenses.asl20;
