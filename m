@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamlwgriffiths" <adamlwgriffiths@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.oslo-db: 12.1.0 -> 12.2.0
-Date: Mon, 24 Oct 2022 03:05:15 +0000
-Message-ID: <197477.patch.905f022f9b0a@nixpkgs.nixlore.dev>
-In-Reply-To: <197477@nixpkgs.nixlore.dev>
-References: <197477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] raylib-games: init at 2022-10-14
+Date: Mon, 24 Oct 2022 03:14:10 +0000
+Message-ID: <197467.c1288356377@nixpkgs.nixlore.dev>
+In-Reply-To: <197467@nixpkgs.nixlore.dev>
+References: <197467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197477/commits/905f022f9b0a02a32069fb052bce2976657af9fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197467#issuecomment-1288356377
+X-GitHub-Login: adamlwgriffiths
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oslo-db/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/oslo-db/default.nix b/pkgs/development/python-modules/oslo-db/default.nix
-index 6f50c4cbffb3..65d98db529ee 100644
---- a/pkgs/development/python-modules/oslo-db/default.nix
-+++ b/pkgs/development/python-modules/oslo-db/default.nix
-@@ -16,12 +16,12 @@
- 
- buildPythonPackage rec {
-   pname = "oslo-db";
--  version = "12.1.0";
-+  version = "12.2.0";
- 
-   src = fetchPypi {
-     pname = "oslo.db";
-     inherit version;
--    sha256 = "sha256-NekFa19t537lMlld8CX6iG4qstxIN4v11vTobdN8v3Y=";
-+    sha256 = "sha256-wAA/+oqFjUfbFYIxSWWC9jgFpgqvIg4AlKhVM3MwGuc=";
-   };
- 
-   nativeBuildInputs = [ pbr ];
+Thanks for the updates, I don't feel qualified to ok NixOS PR's though, so I'll abstain if you don't mind.
