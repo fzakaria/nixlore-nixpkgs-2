@@ -1,12 +1,12 @@
 From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/endlessh-go: set proper SystemCallFilter
-Date: Mon, 24 Oct 2022 11:34:37 +0000
-Message-ID: <197473.r1152992771@nixpkgs.nixlore.dev>
-In-Reply-To: <197473@nixpkgs.nixlore.dev>
-References: <197473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/navidrome: set proper SystemCallFilter
+Date: Mon, 24 Oct 2022 11:34:51 +0000
+Message-ID: <197476.r1152993042@nixpkgs.nixlore.dev>
+In-Reply-To: <197476@nixpkgs.nixlore.dev>
+References: <197476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197473#pullrequestreview-1152992771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197476#pullrequestreview-1152993042
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
