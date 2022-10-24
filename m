@@ -1,12 +1,12 @@
 From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] coder: fix web frontend building
-Date: Mon, 24 Oct 2022 22:17:49 +0000
-Message-ID: <197613.rc1003820279@nixpkgs.nixlore.dev>
+Date: Mon, 24 Oct 2022 22:18:26 +0000
+Message-ID: <197613.rc1003820606@nixpkgs.nixlore.dev>
 In-Reply-To: <197613.patch.56ecab709a5a@nixpkgs.nixlore.dev>
 References: <197613@nixpkgs.nixlore.dev> <197613.patch.56ecab709a5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197613#discussion_r1003820279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197613#discussion_r1003820606
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        User = "coder";
 > +        Group = "coder";
 
-Formatting is incorrect.
+We probably should add an option so that it would be possible to set a different user/group.
