@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iopq" <iopq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cglm: 0.8.5 -> 0.8.8
-Date: Mon, 24 Oct 2022 13:53:56 +0000
-Message-ID: <197554.patch.69b683ad17c8@nixpkgs.nixlore.dev>
-In-Reply-To: <197554@nixpkgs.nixlore.dev>
-References: <197554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Xray package, mostly a copy of v2ray, but with better UDP support
+Date: Mon, 24 Oct 2022 13:55:08 +0000
+Message-ID: <197072.rc1003345329@nixpkgs.nixlore.dev>
+In-Reply-To: <197072.rc1002493870@nixpkgs.nixlore.dev>
+References: <197072@nixpkgs.nixlore.dev> <197072.rc1002493870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197554/commits/69b683ad17c8f0860a67790b9accf30af4951de7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197072#discussion_r1003345329
+X-GitHub-Login: iopq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cglm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/xray.nix b/nixos/modules/services/networking/xray.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +
+> +          Either `configFile` or `config` must be specified.
+> +
+> +          See <https://www.v2fly.org/en_US/config/overview.html>.
+> +        '';
+> +      };
+> +
+> +      config = mkOption {
 
-diff --git a/pkgs/development/libraries/cglm/default.nix b/pkgs/development/libraries/cglm/default.nix
-index 5929c9dcbd3b..d21c0243bf3d 100644
---- a/pkgs/development/libraries/cglm/default.nix
-+++ b/pkgs/development/libraries/cglm/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cglm";
--  version = "0.8.5";
-+  version = "0.8.8";
- 
-   src = fetchFromGitHub {
-     owner = "recp";
-     repo = "cglm";
-     rev = "v${version}";
--    sha256 = "sha256-PJHDZXc0DD/d+K/4uouv5F8gAf1sE5e3jLkGILPMpnI=";
-+    sha256 = "sha256-BzZb8NDgf1NnkZaaxs+0YlVuYod/uiWJxA3geaYN7e0=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+I don't want to break the options from v2ray since the config files are interchangeable between the programs (you may want to just change v2 to x when switching to xray)
+
+https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/networking/v2ray.nix
