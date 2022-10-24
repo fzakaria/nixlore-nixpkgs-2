@@ -1,15 +1,15 @@
-From: "MidAutumnMoon" <MidAutumnMoon@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitea + nixos/gitea: unpin & set proper SystemCallFilter
-Date: Mon, 24 Oct 2022 11:40:01 +0000
-Message-ID: <197472.c1288907966@nixpkgs.nixlore.dev>
-In-Reply-To: <197472@nixpkgs.nixlore.dev>
-References: <197472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-pgx: 0.5.3 -> 0.5.6
+Date: Mon, 24 Oct 2022 11:40:25 +0000
+Message-ID: <197518.merged.1666611625@nixpkgs.nixlore.dev>
+In-Reply-To: <197518@nixpkgs.nixlore.dev>
+References: <197518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197472#issuecomment-1288907966
-X-GitHub-Login: MidAutumnMoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197518
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tomfitzhenry Sure, and thanks :)
+Merged into master as 29571c9c54d38379f312ce280363387755c3f7c4.
