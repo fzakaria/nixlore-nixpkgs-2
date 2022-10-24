@@ -1,15 +1,15 @@
-From: "keksbg" <keksbg@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwarfs: 0.6.1 -> 0.6.2
-Date: Mon, 24 Oct 2022 19:29:38 +0000
-Message-ID: <197592.c1289497368@nixpkgs.nixlore.dev>
-In-Reply-To: <197592@nixpkgs.nixlore.dev>
-References: <197592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.forgit: 2022-08-16 -> 2022-10-14
+Date: Mon, 24 Oct 2022 19:32:46 +0000
+Message-ID: <197576.merged.1666639966@nixpkgs.nixlore.dev>
+In-Reply-To: <197576@nixpkgs.nixlore.dev>
+References: <197576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197592#issuecomment-1289497368
-X-GitHub-Login: keksbg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197576
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That feels a bit like a hack, although I guess until it gets fixed upstream this is our best bet. I'll wait for others to weigh in on this, though
+Merged into master as 2ebe637b8d5db6c6059936112611230ab1dc9273.
