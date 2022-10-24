@@ -1,48 +1,43 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wordpressPackages.plugins.merge-minify-refresh: init at 1.13.2
-Date: Mon, 24 Oct 2022 12:59:41 +0000
-Message-ID: <197540.patch.35a52564f8e2@nixpkgs.nixlore.dev>
-In-Reply-To: <197540@nixpkgs.nixlore.dev>
-References: <197540@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kestrel: init at 0.10.0
+Date: Mon, 24 Oct 2022 13:00:23 +0000
+Message-ID: <197541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197540/commits/35a52564f8e2cc69ffafac463ded66fe31ccc4a6
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197541
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/wordpress/packages/plugins.json       | 6 ++++++
- .../web-apps/wordpress/packages/wordpress-plugins.json      | 1 +
- 2 files changed, 7 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/servers/web-apps/wordpress/packages/plugins.json b/pkgs/servers/web-apps/wordpress/packages/plugins.json
-index 74be4614dfeb..047b26d1a9dc 100644
---- a/pkgs/servers/web-apps/wordpress/packages/plugins.json
-+++ b/pkgs/servers/web-apps/wordpress/packages/plugins.json
-@@ -77,6 +77,12 @@
-     "sha256": "050ip4vd514nlfw69ax9x8acszlcsqzd7zw5bdvy1xk3dlva6fkb",
-     "version": "3.101.0"
-   },
-+  "merge-minify-refresh": {
-+    "path": "merge-minify-refresh/trunk",
-+    "rev": "2749953",
-+    "sha256": "1k3d59jfz4v6fjsm37gy0i32b6cr4vxv8rrrgll82fpwxs60i866",
-+    "version": "1.13.2"
-+  },
-   "opengraph": {
-     "path": "opengraph/tags/1.11.0",
-     "rev": "2730257",
-diff --git a/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json b/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
-index e0e6458684da..4e4e84ab8ccc 100644
---- a/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
-+++ b/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
-@@ -12,6 +12,7 @@
- , "jetpack-lite"
- , "lightbox-photoswipe"
- , "mailpoet"
-+, "merge-minify-refresh"
- , "opengraph"
- , "simple-login-captcha"
- , "static-mail-sender-configurator"
+Kestrel is a data-at-rest file encryption program that lets you encrypt files to anyone with a public key.
+
+https://github.com/finfet/kestrel
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/197541
+base-commit: f93f9f43c6b3347b2091a8a41421d31e84cb9275
