@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311: 3.11.0-rc2 -> 3.11.0
-Date: Mon, 24 Oct 2022 22:38:48 +0000
-Message-ID: <197626.c1289721503@nixpkgs.nixlore.dev>
-In-Reply-To: <197626@nixpkgs.nixlore.dev>
-References: <197626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.neo-tree-nvim: init at 2022-10-22
+Date: Mon, 24 Oct 2022 22:39:21 +0000
+Message-ID: <197567.r1153896833@nixpkgs.nixlore.dev>
+In-Reply-To: <197567@nixpkgs.nixlore.dev>
+References: <197567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197626#issuecomment-1289721503
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197567#pullrequestreview-1153896833
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dupe of https://github.com/NixOS/nixpkgs/pull/197623?
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
