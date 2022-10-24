@@ -1,42 +1,123 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rccl: init at 2.12.10-5.3.1
-Date: Mon, 24 Oct 2022 13:09:55 +0000
-Message-ID: <197543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rccl: init at 2.12.10-5.3.1
+Date: Mon, 24 Oct 2022 13:09:56 +0000
+Message-ID: <197543.patch.851c368b7e26@nixpkgs.nixlore.dev>
+In-Reply-To: <197543@nixpkgs.nixlore.dev>
+References: <197543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197543/commits/851c368b7e26cac0db3b7117b9a45970e098463e
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Tracking: #197885
-Fifth part in a whole bunch of porting...
-``rccl.passthru.tests`` will likely always fail due to it being in a vm, but I have confirmed the tests generated do work on hardware.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197543
-base-commit: 5e4062b90166efeb53b49221834e2d1c75c90088
+ pkgs/development/libraries/rccl/default.nix | 84 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 +
+ 2 files changed, 86 insertions(+)
+ create mode 100644 pkgs/development/libraries/rccl/default.nix
+
+diff --git a/pkgs/development/libraries/rccl/default.nix b/pkgs/development/libraries/rccl/default.nix
+new file mode 100644
+index 000000000000..440705b2c017
+--- /dev/null
++++ b/pkgs/development/libraries/rccl/default.nix
+@@ -0,0 +1,84 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, rocm-cmake
++, rocm-runtime
++, rocm-device-libs
++, rocm-comgr
++, rocm-smi
++, hip
++, gtest
++, chrpath ? null
++, buildTests ? false
++}:
++
++assert buildTests -> chrpath != null;
++
++stdenv.mkDerivation rec {
++  pname = "rccl";
++  rocmVersion = "5.3.1";
++  version = "2.12.10-${rocmVersion}";
++
++  outputs = [
++    "out"
++  ] ++ lib.optionals buildTests [
++    "test"
++  ];
++
++  src = fetchFromGitHub {
++    owner = "ROCmSoftwarePlatform";
++    repo = "rccl";
++    rev = "rocm-${rocmVersion}";
++    hash = "sha256-whRXGD8oINDYhFs8+hEWKWoGNqacGlyy7xi8peA8Qsk=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    rocm-cmake
++    hip
++  ];
++
++  buildInputs = [
++    rocm-runtime
++    rocm-device-libs
++    rocm-comgr
++    rocm-smi
++    gtest
++  ] ++ lib.optionals buildTests [
++    chrpath
++  ];
++
++  cmakeFlags = [
++    "-DCMAKE_C_COMPILER=hipcc"
++    "-DCMAKE_CXX_COMPILER=hipcc"
++    # Manually define CMAKE_INSTALL_<DIR>
++    # See: https://github.com/NixOS/nixpkgs/pull/197838
++    "-DCMAKE_INSTALL_BINDIR=bin"
++    "-DCMAKE_INSTALL_LIBDIR=lib"
++    "-DCMAKE_INSTALL_INCLUDEDIR=include"
++  ] ++ lib.optionals buildTests [
++    "-DBUILD_TESTS=ON"
++  ];
++
++  # Replace the manually set parallel jobs to NIX_BUILD_CORES
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace "8 P" "$NIX_BUILD_CORES P" \
++      --replace "8)" "$NIX_BUILD_CORES)"
++  '';
++
++  postInstall = lib.optionalString buildTests ''
++    mkdir -p $test/bin
++    mv $out/bin/* $test/bin
++    rmdir $out/bin
++  '';
++
++  meta = with lib; {
++    description = "ROCm communication collectives library";
++    homepage = "https://github.com/ROCmSoftwarePlatform/rccl";
++    license = with licenses; [ bsd2 bsd3 ];
++    maintainers = with maintainers; [ Madouura ];
++    broken = rocmVersion != hip.version;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7e5ed41963f2..ebcd3d0229c8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14833,6 +14833,8 @@ with pkgs;
+     inherit (llvmPackages_rocm) clang llvm;
+   };
+ 
++  rccl = callPackage ../development/libraries/rccl { };
++
+   rocm-cmake = callPackage ../development/tools/build-managers/rocm-cmake { };
+ 
+   rocm-comgr = callPackage ../development/libraries/rocm-comgr {
