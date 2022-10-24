@@ -1,43 +1,45 @@
-From: "PhilippWoelfel" <PhilippWoelfel@users.noreply.github.com>
+From: "Philipp Woelfel" <philipp.woelfel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pdfstudio: 2022.0.2 -> 2022.1.1
-Date: Mon, 24 Oct 2022 20:40:52 +0000
-Message-ID: <197619@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pdfstudio: v2022.0.2 -> v2022.1.1
+Date: Mon, 24 Oct 2022 20:40:53 +0000
+Message-ID: <197619.patch.da346e48237c@nixpkgs.nixlore.dev>
+In-Reply-To: <197619@nixpkgs.nixlore.dev>
+References: <197619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197619/commits/da346e48237cd6339cc690ee52d4a114622f03a6
 X-GitHub-Login: PhilippWoelfel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Updates pdfstudio to the latest version (See https://kbpdfstudio.qoppa.com/pdf-studio-2022-change-log/)
-- Fixes https://github.com/NixOS/nixpkgs/issues/197595
-- Fixes version number of pdfstudioviewer ("2022.1.0" instead of "2022.0.2")
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197619
-base-commit: cde19b84698fc1c8f48832cbdba9e5913fe1857f
+ pkgs/applications/misc/pdfstudio/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/pdfstudio/default.nix b/pkgs/applications/misc/pdfstudio/default.nix
+index 0cf141428321..b1985eed076a 100644
+--- a/pkgs/applications/misc/pdfstudio/default.nix
++++ b/pkgs/applications/misc/pdfstudio/default.nix
+@@ -30,7 +30,7 @@ in
+ {
+   pdfstudioviewer = callPackage ./common.nix rec {
+     inherit desktopName pname program year;
+-    version = "${year}.0.2";
++    version = "${year}.1.0";
+     longDescription = ''
+       PDF Studio Viewer is an easy to use, full-featured PDF editing software. This is the free edition. For the standard/pro edition, see the package pdfstudio.
+     '';
+@@ -56,10 +56,10 @@ in
+ 
+   pdfstudio2022 = callPackage ./common.nix rec {
+     inherit desktopName longDescription pname program year;
+-    version = "${year}.0.2";
++    version = "${year}.1.1";
+     src = fetchurl {
+-      url = "https://download.qoppa.com/pdfstudio/v${year}/PDFStudio_v${dot2dash version}_linux64_adoptium17.deb";
+-      sha256 = "sha256-fWZXCyizP++pkmC+UpgCzGvb0QrNs4RI6iC4ZBL8hLE=";
++      url = "https://download.qoppa.com/pdfstudio/v${year}/PDFStudio_v${dot2dash version}_linux64.deb";
++      sha256 = "sha256-OPmNhnkeSvHZZbh4SaMU/vDSLrDdTmMmuSGP2HyzVm4=";
+     };
+     extraBuildInputs = [
+       libgccjit #for libstdc++.so.6 and libgomp.so.1
