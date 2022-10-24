@@ -1,43 +1,35 @@
-From: "martiert" <martiert@users.noreply.github.com>
+From: =?utf-8?q?Martin_Erts=C3=A5s?= <martiert@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Dspdfviewer
-Date: Mon, 24 Oct 2022 05:51:18 +0000
-Message-ID: <197489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add martiert
+Date: Mon, 24 Oct 2022 05:51:19 +0000
+Message-ID: <197489.patch.0bfa9aa12c29@nixpkgs.nixlore.dev>
+In-Reply-To: <197489@nixpkgs.nixlore.dev>
+References: <197489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197489/commits/0bfa9aa12c29dc1aec40f8eecc79180526e9280a
 X-GitHub-Login: martiert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-dspdfviewer is a pre-rendering and caching (read: fast) full-screen pdf viewer specifically designed for latex-beamer presentations, that were created with the show notes on second screen=right option.
-
-https://dspdfviewer.danny-edel.de
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197489
-base-commit: ffca9ffaaafb38c8979068cee98b2644bd3f14cb
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 39b94a5e75b4..88f07211e116 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8651,6 +8651,12 @@
+     github = "SuperSamus";
+     githubId = 40663462;
+   };
++  martiert = {
++    name = "Martin Ertsås";
++    email = "martiert@gmail.com";
++    github = "martiert";
++    githubId = 223288;
++  };
+   marzipankaiser = {
+     email = "nixos@gaisseml.de";
+     github = "marzipankaiser";
