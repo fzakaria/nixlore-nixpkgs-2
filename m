@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Emantor" <Emantor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LibreOffice 7.3.6.2 & 7.4.2.4 *.desktop files have incorrect binary names in Exec command
-Date: Mon, 24 Oct 2022 02:03:14 +0000
-Message-ID: <196981.closed.1666576994@nixpkgs.nixlore.dev>
-In-Reply-To: <196981@nixpkgs.nixlore.dev>
-References: <196981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xwayland: 22.1.3 -> 22.1.5
+Date: Mon, 24 Oct 2022 03:24:42 +0000
+Message-ID: <196923.c1288362659@nixpkgs.nixlore.dev>
+In-Reply-To: <196923@nixpkgs.nixlore.dev>
+References: <196923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196981
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196923#issuecomment-1288362659
+X-GitHub-Login: Emantor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Because it's not tested yet.
