@@ -1,26 +1,27 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rPackages.deldir fails to build on Darwin
-Date: Mon, 24 Oct 2022 00:51:51 +0000
-Message-ID: <196940.c1288258708@nixpkgs.nixlore.dev>
-In-Reply-To: <196940@nixpkgs.nixlore.dev>
-References: <196940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/btrbk: fix ordering of subsections and refactor
+Date: Mon, 24 Oct 2022 01:16:21 +0000
+Message-ID: <196617.rc1002812132@nixpkgs.nixlore.dev>
+In-Reply-To: <196617.rc999610258@nixpkgs.nixlore.dev>
+References: <196617@nixpkgs.nixlore.dev> <196617.rc999610258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196940#issuecomment-1288258708
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196617#discussion_r1002812132
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-nix-repl> :b pkgs.writeScript "file_r.nix" ("{rPackages, stdenv}: stdenv.mkDerivation { name = ''all''; buildInputs = [\n" + builtins.concatStringsSep " " (builtins.map (e: "rPackages.${e}\n") (builtins.attrNames rPackages)) + "];}")
+> diff --git a/nixos/modules/services/backup/btrbk.nix b/nixos/modules/services/backup/btrbk.nix
+> @@ -1,72 +1,71 @@
+> [...]
+> -  sshEnabled = cfg.sshAccess != [ ];
+> -  serviceEnabled = cfg.instances != { };
+> -  attr2Lines = attr:
+> +  # The priority of an option or section.
+> +  # The configurations format are order-sensitive. Pairs are added as children of
+> +  # the last sections if possible, otherwise, they start a new section.
+> +  # We sort them in topological order to put orphan pairs first,
+> +  # follows by sections may contain it.
 
-This derivation produced the following outputs:
-  out -> /nix/store/g28idx91b0hmlaz6z6403qh4gqjxr9k6-file_r.nix
-[1 built]
-$ cp /nix/store/g28idx91b0hmlaz6z6403qh4gqjxr9k6-file_r.nix all_r_packages.nix.txt
-```
-[all_r_packages.nix.txt](https://github.com/NixOS/nixpkgs/files/9847989/all_r_packages.nix.txt)
-I removed `rPackages.buildRPackage` since it is not a packages.
-
-with the numbers of packages and my disk space I think it won't fit in my disk. Can ofBorg build all those ? if no I will try to do by batch.
+Rephrased.
