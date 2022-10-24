@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update ocaml packages.git and paf le chien
-Date: Mon, 24 Oct 2022 14:48:25 +0000
-Message-ID: <197422.merged.1666622905@nixpkgs.nixlore.dev>
-In-Reply-To: <197422@nixpkgs.nixlore.dev>
-References: <197422@nixpkgs.nixlore.dev>
+Subject: Re: [Build failure] zeroad / 0ad - nixos-unstable
+Date: Mon, 24 Oct 2022 14:50:01 +0000
+Message-ID: <197553.c1289157179@nixpkgs.nixlore.dev>
+In-Reply-To: <197553@nixpkgs.nixlore.dev>
+References: <197553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197422
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197553#issuecomment-1289157179
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0766c6574776957774ffa4fc7eda0f36dad5b91b.
+Already fixed by https://github.com/NixOS/nixpkgs/pull/197504, just waiting for review and merge (and the channel advance necessary).
