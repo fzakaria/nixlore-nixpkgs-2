@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pydal: 20220814.1 -> 20220916.1
-Date: Mon, 24 Oct 2022 05:38:27 +0000
-Message-ID: <197488.patch.5abe9ce6c944@nixpkgs.nixlore.dev>
-In-Reply-To: <197488@nixpkgs.nixlore.dev>
-References: <197488@nixpkgs.nixlore.dev>
+Subject: Re: Trilium Notes
+Date: Mon, 24 Oct 2022 05:39:37 +0000
+Message-ID: <197340.closed.1666589977@nixpkgs.nixlore.dev>
+In-Reply-To: <197340@nixpkgs.nixlore.dev>
+References: <197340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197488/commits/5abe9ce6c9441273a4b533ef9b21fa0e537df811
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197340
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pydal/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pydal/default.nix b/pkgs/development/python-modules/pydal/default.nix
-index 006a6409e493..a3bd6ee91469 100644
---- a/pkgs/development/python-modules/pydal/default.nix
-+++ b/pkgs/development/python-modules/pydal/default.nix
-@@ -6,12 +6,12 @@
- 
- buildPythonPackage rec {
-   pname = "pydal";
--  version = "20220814.1";
-+  version = "20220916.1";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-zl9dDQSTBSKGA4wMqueXF46McldLYE4hUIcM0467CNA=";
-+    sha256 = "sha256-GKnJ1aRLuJp+wQVjzL51o/KteGD5k4X221bDzpIiEEQ=";
-   };
- 
-   postPatch = ''
+Closed.
