@@ -1,13 +1,13 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "KFearsoff" <KFearsoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] nixos/grafana: refactor for RFC42
-Date: Mon, 24 Oct 2022 14:08:28 +0000
-Message-ID: <191768.rc1003361077@nixpkgs.nixlore.dev>
+Date: Mon, 24 Oct 2022 14:16:36 +0000
+Message-ID: <191768.rc1003370843@nixpkgs.nixlore.dev>
 In-Reply-To: <191768.rc1002901711@nixpkgs.nixlore.dev>
 References: <191768@nixpkgs.nixlore.dev> <191768.rc1002901711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191768#discussion_r1003361077
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191768#discussion_r1003370843
+X-GitHub-Login: KFearsoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    (mkRenamedOptionModule [ "services" "grafana" "auth" "disableLoginForm" ] [ "services" "grafana" "settings" "auth" "disable_login_form" ])
 > +    (mkRenamedOptionModule [ "services" "grafana" "auth" "anonymous" "enable" ] [ "services" "grafana" "settings" "auth" "anonymous" "enable" ])
 
-I think @eadwu means the NixOS option should be `services.grafana.settings."auth.anonymous".enabled`, which is a bit counter-intuitive. I also hit that problem when migrating my config. In my case, I tried `settings.auth.proxy.enabled` and it failed with the following error: ```error: A definition for option `services.grafana.settings.auth.proxy' is not of type `INI atom (null, bool, int, float or string)'```.
+Uhhhh. This is really interesting. I'm pretty sure this is an oversight on how INI is generated, if it's not a plain bug.
+It doesn't seem like there is an open issue for that, and this is REALLY unintuitive. I'll come up with the workaround for the time being, and I'll link the issue about the INI format here once I've opened it.
