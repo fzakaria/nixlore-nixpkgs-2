@@ -1,16 +1,15 @@
-From: "ThoFrank" <ThoFrank@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidia_x11: 515.65.01 -> 515.76
-Date: Mon, 24 Oct 2022 06:57:08 +0000
-Message-ID: <195843.c1288507086@nixpkgs.nixlore.dev>
-In-Reply-To: <195843@nixpkgs.nixlore.dev>
-References: <195843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btrfs-progs: 5.19.1 -> 6.0
+Date: Mon, 24 Oct 2022 08:20:03 +0000
+Message-ID: <195663.merged.1666599603@nixpkgs.nixlore.dev>
+In-Reply-To: <195663@nixpkgs.nixlore.dev>
+References: <195663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195843#issuecomment-1288507086
-X-GitHub-Login: ThoFrank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195663
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for all your feedback! I personally don't need the newest kernel. And 22.11 is right around the corner, so I think rejecting this pr is fine.
-I updated the formatting in case anyone wants to merge it though.
+Merged into master as 1d09c251447f377c2991b40d58ba29db0ee5ef06.
