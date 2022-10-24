@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.mailmanclient: 3.3.3 -> 3.3.4
-Date: Mon, 24 Oct 2022 14:27:24 +0000
-Message-ID: <197456.merged.1666621644@nixpkgs.nixlore.dev>
-In-Reply-To: <197456@nixpkgs.nixlore.dev>
-References: <197456@nixpkgs.nixlore.dev>
+Subject: Re: pythonPackages.dbus-next fails to build
+Date: Mon, 24 Oct 2022 14:30:07 +0000
+Message-ID: <197408.c1289126687@nixpkgs.nixlore.dev>
+In-Reply-To: <197408@nixpkgs.nixlore.dev>
+References: <197408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197456
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197408#issuecomment-1289126687
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cea6114fa05e7dca156098a028b697f9d678372b.
+https://github.com/altdesktop/python-dbus-next/issues/135
