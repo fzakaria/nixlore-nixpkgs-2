@@ -1,30 +1,15 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "keksbg" <keksbg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xorg.xorg-server: mark as broken on darwin
-Date: Mon, 24 Oct 2022 19:29:18 +0000
-Message-ID: <197606.patch.238fca0edb29@nixpkgs.nixlore.dev>
-In-Reply-To: <197606@nixpkgs.nixlore.dev>
-References: <197606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwarfs: 0.6.1 -> 0.6.2
+Date: Mon, 24 Oct 2022 19:29:38 +0000
+Message-ID: <197592.c1289497368@nixpkgs.nixlore.dev>
+In-Reply-To: <197592@nixpkgs.nixlore.dev>
+References: <197592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197606/commits/238fca0edb29b9c1a67591ce3a7b729860a87f64
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197592#issuecomment-1289497368
+X-GitHub-Login: keksbg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/x11/xorg/overrides.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 26ab03280e71..e261409d7d24 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -738,6 +738,7 @@ self: super:
-             buildInputs = [ xorgproto libdrm openssl libX11 libXau libXaw libxcb xcbutil xcbutilwm xcbutilimage xcbutilkeysyms xcbutilrenderutil libXdmcp libXfixes libxkbfile libXmu libXpm libXrender libXres libXt ];
-             postPatch = lib.optionalString stdenv.isLinux "sed '1i#include <malloc.h>' -i include/os.h";
-             meta.platforms = lib.platforms.unix;
-+            meta.broken = stdenv.isDarwin;
-         } else throw "unsupported xorg abiCompat ${abiCompat} for ${attrs_passed.name}";
- 
-     in attrs //
+That feels a bit like a hack, although I guess until it gets fixed upstream this is our best bet. I'll wait for others to weigh in on this, though
