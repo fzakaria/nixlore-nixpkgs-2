@@ -1,12 +1,12 @@
 From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] coder: fix web frontend building
-Date: Mon, 24 Oct 2022 21:57:29 +0000
-Message-ID: <197613.rc1003807844@nixpkgs.nixlore.dev>
+Date: Mon, 24 Oct 2022 21:58:43 +0000
+Message-ID: <197613.rc1003808550@nixpkgs.nixlore.dev>
 In-Reply-To: <197613.patch.56ecab709a5a@nixpkgs.nixlore.dev>
 References: <197613@nixpkgs.nixlore.dev> <197613.patch.56ecab709a5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197613#discussion_r1003807844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197613#discussion_r1003808550
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/misc/coder/default.nix b/pkgs/applications/misc/coder/default.nix
 > @@ -0,0 +1,76 @@
 > [...]
+> +  vendorSha256 = "sha256-+3Zy0zArCXkvD4ogfKdu9W9gJXveAhwFXKG1VRDvOkI=";
 > +
-> +  offlineCache = fetchYarnDeps {
-> +    yarnLock = src + "/site/yarn.lock";
-> +    sha256 = "sha256-uDNPRQTpsgxyC5ks+2Qq/wiKjkbjWwSO+cJc5X6qmAA=";
-> +  };
-> +
-> +  yarn16 = pkgs.yarn.override { nodejs = pkgs.nodejs-16_x; };
-> +  nodePackages16 = pkgs.nodePackages.override { nodejs = pkgs.nodejs-16_x; };
+> +  # Flags as provided by the build automation of the project:
+> +  #   https://github.com/coder/coder/blob/075e891f287b27cdb481a48e129f20a1e6a7de12/scripts/build_go.sh#L89
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X github.com/coder/coder/buildinfo.tag=${version}"
 
-Version overrides should be done in `all-packages.nix`.
+```suggestion
+    "-X github.com/coder/coder/buildinfo.tag=${src.rev}"
+```
