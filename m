@@ -1,29 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile-sqlite3: init at 0.1.3
-Date: Mon, 24 Oct 2022 19:53:00 +0000
-Message-ID: <197555.rc1003694071@nixpkgs.nixlore.dev>
-In-Reply-To: <197555.patch.00ebdd89472a@nixpkgs.nixlore.dev>
-References: <197555@nixpkgs.nixlore.dev> <197555.patch.00ebdd89472a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.neo: 0.11.0 -> 0.11.1
+Date: Mon, 24 Oct 2022 20:07:36 +0000
+Message-ID: <197466.r1153711729@nixpkgs.nixlore.dev>
+In-Reply-To: <197466@nixpkgs.nixlore.dev>
+References: <197466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197555#discussion_r1003694071
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197466#pullrequestreview-1153711729
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/guile-modules/guile-sqlite3/default.nix b/pkgs/development/guile-modules/guile-sqlite3/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  ];
-> +
-> +  doCheck = true;
-> +  makeFlags = [ "GUILE_AUTO_COMPILE=0" ];
-> +  enableParallelBuilding = true;
-> +
-> +  meta = with lib; {
-> +    description = "Guile bindings for the SQLite3 database engine.";
+Approved.
 
-```suggestion
-    description = "Guile bindings for the SQLite3 database engine";
-```
+Looks fine to me.
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
