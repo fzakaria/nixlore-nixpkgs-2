@@ -1,123 +1,77 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rccl: init at 2.12.10-5.3.1
-Date: Mon, 24 Oct 2022 13:09:56 +0000
-Message-ID: <197543.patch.851c368b7e26@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixosTests.rccl: init
+Date: Mon, 24 Oct 2022 13:09:57 +0000
+Message-ID: <197543.patch.7e3f66a54827@nixpkgs.nixlore.dev>
 In-Reply-To: <197543@nixpkgs.nixlore.dev>
 References: <197543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197543/commits/851c368b7e26cac0db3b7117b9a45970e098463e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197543/commits/7e3f66a54827931ce12250defbf7312d7ee951ea
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/rccl/default.nix | 84 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 2 files changed, 86 insertions(+)
- create mode 100644 pkgs/development/libraries/rccl/default.nix
+ nixos/tests/all-tests.nix                   |  1 +
+ nixos/tests/rccl.nix                        | 15 +++++++++++++++
+ pkgs/development/libraries/rccl/default.nix |  5 +++++
+ 3 files changed, 21 insertions(+)
+ create mode 100644 nixos/tests/rccl.nix
 
-diff --git a/pkgs/development/libraries/rccl/default.nix b/pkgs/development/libraries/rccl/default.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index a3253339c035..24ef8bf77f3d 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -540,6 +540,7 @@ in {
+   radarr = handleTest ./radarr.nix {};
+   radicale = handleTest ./radicale.nix {};
+   rasdaemon = handleTest ./rasdaemon.nix {};
++  rccl = handleTest ./rccl.nix {};
+   redis = handleTest ./redis.nix {};
+   redmine = handleTest ./redmine.nix {};
+   restartByActivationScript = handleTest ./restart-by-activation-script.nix {};
+diff --git a/nixos/tests/rccl.nix b/nixos/tests/rccl.nix
 new file mode 100644
-index 000000000000..440705b2c017
+index 000000000000..badc7c4f9a9a
 --- /dev/null
++++ b/nixos/tests/rccl.nix
+@@ -0,0 +1,15 @@
++import ./make-test-python.nix ({ lib, pkgs, ... }:
++
++with lib;
++
++{
++  name = "rccl";
++  meta.maintainers = with maintainers; [ Madouura ];
++  nodes.machine = { };
++
++  # This will likely always fail due to this being a virtual machine with no gpu
++  testScript = ''
++    machine.wait_for_unit("default.target")
++    machine.succeed("${(pkgs.rccl.override { buildTests = true; }).test}/bin/UnitTests")
++  '';
++})
+diff --git a/pkgs/development/libraries/rccl/default.nix b/pkgs/development/libraries/rccl/default.nix
+index 440705b2c017..cef8b9f5f554 100644
+--- a/pkgs/development/libraries/rccl/default.nix
 +++ b/pkgs/development/libraries/rccl/default.nix
-@@ -0,0 +1,84 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, rocm-cmake
-+, rocm-runtime
-+, rocm-device-libs
-+, rocm-comgr
-+, rocm-smi
-+, hip
-+, gtest
-+, chrpath ? null
-+, buildTests ? false
-+}:
-+
-+assert buildTests -> chrpath != null;
-+
-+stdenv.mkDerivation rec {
-+  pname = "rccl";
-+  rocmVersion = "5.3.1";
-+  version = "2.12.10-${rocmVersion}";
-+
-+  outputs = [
-+    "out"
-+  ] ++ lib.optionals buildTests [
-+    "test"
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "ROCmSoftwarePlatform";
-+    repo = "rccl";
-+    rev = "rocm-${rocmVersion}";
-+    hash = "sha256-whRXGD8oINDYhFs8+hEWKWoGNqacGlyy7xi8peA8Qsk=";
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, nixosTests
+ , cmake
+ , rocm-cmake
+ , rocm-runtime
+@@ -74,6 +75,10 @@ stdenv.mkDerivation rec {
+     rmdir $out/bin
+   '';
+ 
++  passthru.tests = {
++    smoke-test = nixosTests.rccl;
 +  };
 +
-+  nativeBuildInputs = [
-+    cmake
-+    rocm-cmake
-+    hip
-+  ];
-+
-+  buildInputs = [
-+    rocm-runtime
-+    rocm-device-libs
-+    rocm-comgr
-+    rocm-smi
-+    gtest
-+  ] ++ lib.optionals buildTests [
-+    chrpath
-+  ];
-+
-+  cmakeFlags = [
-+    "-DCMAKE_C_COMPILER=hipcc"
-+    "-DCMAKE_CXX_COMPILER=hipcc"
-+    # Manually define CMAKE_INSTALL_<DIR>
-+    # See: https://github.com/NixOS/nixpkgs/pull/197838
-+    "-DCMAKE_INSTALL_BINDIR=bin"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+  ] ++ lib.optionals buildTests [
-+    "-DBUILD_TESTS=ON"
-+  ];
-+
-+  # Replace the manually set parallel jobs to NIX_BUILD_CORES
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace "8 P" "$NIX_BUILD_CORES P" \
-+      --replace "8)" "$NIX_BUILD_CORES)"
-+  '';
-+
-+  postInstall = lib.optionalString buildTests ''
-+    mkdir -p $test/bin
-+    mv $out/bin/* $test/bin
-+    rmdir $out/bin
-+  '';
-+
-+  meta = with lib; {
-+    description = "ROCm communication collectives library";
-+    homepage = "https://github.com/ROCmSoftwarePlatform/rccl";
-+    license = with licenses; [ bsd2 bsd3 ];
-+    maintainers = with maintainers; [ Madouura ];
-+    broken = rocmVersion != hip.version;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7e5ed41963f2..ebcd3d0229c8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14833,6 +14833,8 @@ with pkgs;
-     inherit (llvmPackages_rocm) clang llvm;
-   };
- 
-+  rccl = callPackage ../development/libraries/rccl { };
-+
-   rocm-cmake = callPackage ../development/tools/build-managers/rocm-cmake { };
- 
-   rocm-comgr = callPackage ../development/libraries/rocm-comgr {
+   meta = with lib; {
+     description = "ROCm communication collectives library";
+     homepage = "https://github.com/ROCmSoftwarePlatform/rccl";
