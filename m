@@ -1,17 +1,15 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-cache: 0.8.2 -> 0.8.3
-Date: Mon, 24 Oct 2022 09:21:52 +0000
-Message-ID: <197511.r1152822075@nixpkgs.nixlore.dev>
-In-Reply-To: <197511@nixpkgs.nixlore.dev>
-References: <197511@nixpkgs.nixlore.dev>
+Subject: Re: nixosTests.acme build broken
+Date: Mon, 24 Oct 2022 09:22:28 +0000
+Message-ID: <197513.c1288717207@nixpkgs.nixlore.dev>
+In-Reply-To: <197513@nixpkgs.nixlore.dev>
+References: <197513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197511#pullrequestreview-1152822075
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197513#issuecomment-1288717207
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rapenne-s <rapenne-s@users.noreply.github.com>
+Weird, seems to be caused by some syscall blocking, likely from [this change](https://github.com/NixOS/nixpkgs/pull/191861/files#diff-f72bfee4e4288266759893ea9ae9b14380c9169157e61dae1a35132757b387e0R328). I had no problem with the test suite at the time however. Both lego and minica are having issues. Will investigate further.
