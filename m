@@ -1,27 +1,19 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.testbook: init at 0.4.2
-Date: Mon, 24 Oct 2022 14:13:03 +0000
-Message-ID: <197551.rc1003366613@nixpkgs.nixlore.dev>
-In-Reply-To: <197551.patch.33a6b4a2024d@nixpkgs.nixlore.dev>
-References: <197551@nixpkgs.nixlore.dev> <197551.patch.33a6b4a2024d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jadx: 1.4.4 -> 1.4.5
+Date: Mon, 24 Oct 2022 14:13:37 +0000
+Message-ID: <197505.r1153218960@nixpkgs.nixlore.dev>
+In-Reply-To: <197505@nixpkgs.nixlore.dev>
+References: <197505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197551#discussion_r1003366613
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197505#pullrequestreview-1153218960
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -3456,6 +3456,12 @@
->      githubId = 8852888;
->      name = "David Izquierdo";
->    };
-> +  djacu = {
-> +    email = "daniel.n.baker@gmail.com";
-> +    github = "djacu";
-> +    githubId = "7043297";
+Approved.
 
-```suggestion
-    githubId = 7043297;
-```
+Wonder how upstream builds deal with the issue, since the broken version is used...
+
+Reviewed-by: winterqt <winterqt@users.noreply.github.com>
