@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.peaqevcore: 7.0.8 -> 7.0.10
-Date: Mon, 24 Oct 2022 03:01:00 +0000
-Message-ID: <197475.patch.0447862b5404@nixpkgs.nixlore.dev>
-In-Reply-To: <197475@nixpkgs.nixlore.dev>
-References: <197475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-show-asm: 0.1.24 -> 0.2.0
+Date: Mon, 24 Oct 2022 03:01:03 +0000
+Message-ID: <197468.r1152492196@nixpkgs.nixlore.dev>
+In-Reply-To: <197468@nixpkgs.nixlore.dev>
+References: <197468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197475/commits/0447862b540435846b28f377667e5a690c179c34
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197468#pullrequestreview-1152492196
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/peaqevcore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/peaqevcore/default.nix b/pkgs/development/python-modules/peaqevcore/default.nix
-index dc8bd7e433b0..8ca7b10fb561 100644
---- a/pkgs/development/python-modules/peaqevcore/default.nix
-+++ b/pkgs/development/python-modules/peaqevcore/default.nix
-@@ -6,14 +6,14 @@
- 
- buildPythonPackage rec {
-   pname = "peaqevcore";
--  version = "7.0.8";
-+  version = "7.0.10";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-B6N9JLjbezYMO1119OR58cDhKY1ry7FKf+Q9wpHGiBE=";
-+    hash = "sha256-97Evn/FT1SCQaiSNKBi0akajc7LkywqzJQEaqxm6s+U=";
-   };
- 
-   postPatch = ''
+lgtm
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
