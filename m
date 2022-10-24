@@ -1,31 +1,20 @@
-From: "MidAutumnMoon" <me@418.im>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/endlessh-go: set proper SystemCallFilter
-Date: Mon, 24 Oct 2022 02:49:23 +0000
-Message-ID: <197473.patch.804ba245bfe3@nixpkgs.nixlore.dev>
-In-Reply-To: <197473@nixpkgs.nixlore.dev>
-References: <197473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 15.4.2 -> 15.5.0
+Date: Mon, 24 Oct 2022 02:57:50 +0000
+Message-ID: <197470.c1288346039@nixpkgs.nixlore.dev>
+In-Reply-To: <197470@nixpkgs.nixlore.dev>
+References: <197470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197473/commits/804ba245bfe371e114aa5425d7f33978965f29c4
-X-GitHub-Login: MidAutumnMoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197470#issuecomment-1288346039
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/security/endlessh-go.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+There seems to be two main issues after skimming the logs:
 
-diff --git a/nixos/modules/services/security/endlessh-go.nix b/nixos/modules/services/security/endlessh-go.nix
-index 61cca5531739..6557ec953cd8 100644
---- a/nixos/modules/services/security/endlessh-go.nix
-+++ b/nixos/modules/services/security/endlessh-go.nix
-@@ -126,7 +126,7 @@ in
-           RestrictRealtime = true;
-           RestrictSUIDSGID = true;
-           SystemCallArchitectures = "native";
--          SystemCallFilter = [ "@system-service" "~@resources" "~@privileged" ];
-+          SystemCallFilter = [ "@system-service" "~@privileged" ];
-         };
-     };
- 
+1. Gitaly now requires libgit2 v1.5.0, and we currently pin it to v1.3.0. Easy fix.
+2. `Could not find omniauth-google-oauth2-1.1.1 in locally installed gems`: looks like the vendored gems list was changed more than I thought, I'll fix it.
+
+Hopefully everything's green after these fixes, and we just have to deal with the Gemfile modification stuff I mentioned initially.
