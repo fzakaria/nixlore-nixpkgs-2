@@ -1,21 +1,33 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/navidrome: set proper SystemCallFilter
-Date: Mon, 24 Oct 2022 11:34:51 +0000
-Message-ID: <197476.r1152993042@nixpkgs.nixlore.dev>
-In-Reply-To: <197476@nixpkgs.nixlore.dev>
-References: <197476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] blueman: 2.3.2 -> 2.3.4
+Date: Mon, 24 Oct 2022 11:35:40 +0000
+Message-ID: <197530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197476#pullrequestreview-1152993042
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197530
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Description of changes
 
-LGTM. Great fixing!
+https://github.com/blueman-project/blueman/compare/2.3.2...2.3.4
 
-Context for others: https://github.com/NixOS/nixpkgs/issues/197443#issuecomment-1288887376 discusses a similar issue. @MidAutumnMoon feel free to tag me as approver on these fixups.
+Finally no more [duplicate tray icon](https://github.com/blueman-project/blueman/issues/1870) in cinnamon!
 
-Reviewed-by: tomfitzhenry <tomfitzhenry@users.noreply.github.com>
+https://user-images.githubusercontent.com/20080233/197519958-3dc992c8-2b47-4fdb-8d5e-ce6eda3d184b.png
+
+The patch in https://github.com/NixOS/nixpkgs/commit/6b98d70f61219e32efbab3e6658608b286fc5756 has been removed a while (?) ago so let's drop autoreconfHook.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/197530
+base-commit: ebb0fadcf885e2b98fb56a1a3a0247d30f2da41f
