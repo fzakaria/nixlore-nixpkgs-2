@@ -1,25 +1,20 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freshrss: patchShebangs instead of specifying interpreter at use site
-Date: Mon, 24 Oct 2022 06:08:50 +0000
-Message-ID: <196140.rc1002908531@nixpkgs.nixlore.dev>
-In-Reply-To: <196140.rc1002907603@nixpkgs.nixlore.dev>
-References: <196140@nixpkgs.nixlore.dev> <196140.rc1002907603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidrome: 0.47.5 -> 0.48.0
+Date: Mon, 24 Oct 2022 06:08:51 +0000
+Message-ID: <196304.c1288465335@nixpkgs.nixlore.dev>
+In-Reply-To: <196304@nixpkgs.nixlore.dev>
+References: <196304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196140#discussion_r1002908531
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196304#issuecomment-1288465335
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/freshrss.nix b/nixos/modules/services/web-apps/freshrss.nix
-> @@ -267,7 +267,7 @@ in
->            Group = "freshrss";
->            StateDirectory = "freshrss";
->            WorkingDirectory = cfg.package;
-> -          ExecStart = "${pkgs.php}/bin/php ./app/actualize_script.php";
-> +          ExecStart = "./app/actualize_script.php";
+For testing, files that errored out before will continue to error until you clear your database. (And you'll need to use the new module as well, not just the package. This is a hassle. See https://nixos.org/manual/nixos/stable/index.html#sec-replace-modules)
 
-Once I've read the error message again I agree with it... It's not an absolute path, it's a relative path. It's also not an executable name. So maybe we should just make `ExecStart = "${cfg.package}/app/actualize_script.php";` and it should be fine.
-
-EDIT: I tried this in: https://github.com/etu/nixconfig/commit/d0129de671d145906144bbda2ebe2ef160ce847f it works for me, so it should do the job for everyone else as well when applied to nixpkgs :slightly_smiling_face:
+Several upstream bugs that I can see:
+- No logging for a dying ffmpeg process
+- Zero length file in transcoding cache when ffmpeg dies
+- Database permanently thinks there's something in the transcoding cache even if the files go away. Didn't see an obvious way to repair this.
