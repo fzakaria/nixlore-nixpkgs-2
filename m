@@ -1,60 +1,24 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/23] lib.modules: configurationClass -> class
-Date: Mon, 24 Oct 2022 13:23:23 +0000
-Message-ID: <197547.patch.eab660d91e5d@nixpkgs.nixlore.dev>
-In-Reply-To: <197547@nixpkgs.nixlore.dev>
-References: <197547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onlyoffice-bin: fixes Icon location
+Date: Mon, 24 Oct 2022 13:28:30 +0000
+Message-ID: <197434.rc1003314706@nixpkgs.nixlore.dev>
+In-Reply-To: <197434.patch.59cf5102f01f@nixpkgs.nixlore.dev>
+References: <197434@nixpkgs.nixlore.dev> <197434.patch.59cf5102f01f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197547/commits/eab660d91e5d7a2796bc6e4b94b5939ed593db29
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197434#discussion_r1003314706
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This simplifies the documentation. `configuration` is implied by `_type`.
----
- doc/module-system/module-system.chapter.md | 4 ++--
- lib/modules.nix                            | 2 +-
- lib/tests/modules.sh                       | 2 +-
- 3 files changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/applications/office/onlyoffice-bin/default.nix b/pkgs/applications/office/onlyoffice-bin/default.nix
+> @@ -148,6 +148,7 @@ stdenv.mkDerivation rec {
+>      ln -s $out/share/desktopeditors/DesktopEditors $out/bin/DesktopEditors
+>  
+>      substituteInPlace $out/share/applications/onlyoffice-desktopeditors.desktop \
+> +      --replace "Icon=onlyoffice-desktopeditors" "Icon=$out/share/desktopeditors/asc-de-128.png" \
 
-diff --git a/doc/module-system/module-system.chapter.md b/doc/module-system/module-system.chapter.md
-index b82a546e4aa6..927f66073748 100644
---- a/doc/module-system/module-system.chapter.md
-+++ b/doc/module-system/module-system.chapter.md
-@@ -100,6 +100,6 @@ A portion of the configuration tree which is elided from `config`.
- 
- A nominal type marker, always `"configuration"`.
- 
--#### `configurationClass` {#module-system-lib-evalModules-return-value-_configurationClass}
-+#### `class` {#module-system-lib-evalModules-return-value-_configurationClass}
- 
--Equal to the [`class` parameter](#module-system-lib-evalModules-param-class).
-+The [`class` argument](#module-system-lib-evalModules-param-class).
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 5e7f5d7a86d4..4dc8c663b2fe 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -326,7 +326,7 @@ let
-         config = checked (removeAttrs config [ "_module" ]);
-         _module = checked (config._module);
-         inherit extendModules type;
--        configurationClass = class;
-+        class = class;
-       };
-     in result;
- 
-diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index 0aac5b946a3b..45c247cbbea6 100755
---- a/lib/tests/modules.sh
-+++ b/lib/tests/modules.sh
-@@ -364,7 +364,7 @@ checkConfigOutput '^1$' config.sub.specialisation.value ./extendModules-168767-i
- 
- # Class checks, evalModules
- checkConfigOutput '^{ }$' config.ok.config ./class-check.nix
--checkConfigOutput '"nixos"' config.ok.configurationClass ./class-check.nix
-+checkConfigOutput '"nixos"' config.ok.class ./class-check.nix
- checkConfigError 'The module .*/module-class-is-darwin.nix was imported into nixos instead of darwin.' config.fail.config ./class-check.nix
- checkConfigError 'The module foo.nix#darwinModules.default was imported into nixos instead of darwin.' config.fail-anon.config ./class-check.nix
- 
+I'm not sure if there a nixpkgs policy on this, but know that .desktop files often get copied out of the nix store and into $HOME/(.config/autostart?) where the nix store path references in them bitrot and break.
+
+I think a better way to handle this is to symlink the icon into a directory where icons are looked for, such as `$out/share/icons/hicolor/64x64/apps/onlyoffice-desktopeditors.png`, instead of changing the .desktop file.
