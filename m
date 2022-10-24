@@ -1,29 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-tools: 31.0.3p1 -> 33.0.3
-Date: Mon, 24 Oct 2022 18:54:34 +0000
-Message-ID: <196144.rc1003646721@nixpkgs.nixlore.dev>
-In-Reply-To: <196144.patch.99793b4019a1@nixpkgs.nixlore.dev>
-References: <196144@nixpkgs.nixlore.dev> <196144.patch.99793b4019a1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] textpieces: init at 3.3.0
+Date: Mon, 24 Oct 2022 21:50:23 +0000
+Message-ID: <196416.merged.1666648223@nixpkgs.nixlore.dev>
+In-Reply-To: <196416@nixpkgs.nixlore.dev>
+References: <196416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196144#discussion_r1003646721
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196416
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/android-tools/default.nix b/pkgs/tools/misc/android-tools/default.nix
-> @@ -9,11 +9,11 @@ in
-> [...]
->    pname = "android-tools";
-> -  version = "31.0.3p1";
-> +  version = "33.0.3";
->  
->    src = fetchurl {
->      url = "https://github.com/nmeum/android-tools/releases/download/${version}/android-tools-${version}.tar.xz";
-> -    sha256 = "1f2svy381r798hjinrc2xiwz13gkkqxfill343zvv8jqkn8rzxhf";
-> +    sha256 = "sha256-jOF02reB1d69Ke0PllciMfd3vuGbjvPBZ+M9PqdnC8U=";
-
-```suggestion
-    hash = "sha256-jOF02reB1d69Ke0PllciMfd3vuGbjvPBZ+M9PqdnC8U=";
-```
+Merged into master as cb4b0f1abd24284c246b61fee5de0ef2970099c1.
