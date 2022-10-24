@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] localstack: 1.0.4 -> 1.2.0, fix build
-Date: Mon, 24 Oct 2022 19:03:03 +0000
-Message-ID: <197572.c1289467928@nixpkgs.nixlore.dev>
-In-Reply-To: <197572@nixpkgs.nixlore.dev>
-References: <197572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwarfs: 0.6.1 -> 0.6.2
+Date: Mon, 24 Oct 2022 19:08:12 +0000
+Message-ID: <197592.c1289473909@nixpkgs.nixlore.dev>
+In-Reply-To: <197592@nixpkgs.nixlore.dev>
+References: <197592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197572#issuecomment-1289467928
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197592#issuecomment-1289473909
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seeing as this fixes a build, going to merge
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1306
