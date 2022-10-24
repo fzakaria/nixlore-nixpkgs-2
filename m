@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trash-cli: 0.22.8.27 -> 0.22.10.20
-Date: Mon, 24 Oct 2022 09:54:52 +0000
-Message-ID: <197515.merged.1666605292@nixpkgs.nixlore.dev>
-In-Reply-To: <197515@nixpkgs.nixlore.dev>
-References: <197515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.keymap-layer-nvim: init at 2022-07-16
+Date: Mon, 24 Oct 2022 09:55:25 +0000
+Message-ID: <197403.merged.1666605325@nixpkgs.nixlore.dev>
+In-Reply-To: <197403@nixpkgs.nixlore.dev>
+References: <197403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197515
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197403
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0bf48e315af5216988c817d07820db55f94c487.
+Merged into master as 14932d0bba39ec02ac2f2551457b5cf3f9371d4c.
