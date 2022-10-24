@@ -1,29 +1,41 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flake.nix: NixOS `nixpkgs` registry pin as `nixos`
-Date: Mon, 24 Oct 2022 11:05:34 +0000
-Message-ID: <197424.rc1003186991@nixpkgs.nixlore.dev>
-In-Reply-To: <197424.patch.a2515f187d87@nixpkgs.nixlore.dev>
-References: <197424@nixpkgs.nixlore.dev> <197424.patch.a2515f187d87@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ocamlPackages.lablgtk:_2.18.12_=E2=86=92_2.18.13?=
+Date: Mon, 24 Oct 2022 11:05:44 +0000
+Message-ID: <197527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197424#discussion_r1003186991
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197527
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/flake.nix b/flake.nix
-> @@ -26,6 +26,7 @@
->                  system.nixos.versionSuffix =
->                    ".${final.substring 0 8 (self.lastModifiedDate or self.lastModified or "19700101")}.${self.shortRev or "dirty"}";
->                  system.nixos.revision = final.mkIf (self ? rev) self.rev;
-> +                nix.registry.nixos.flake = "${self}";
+###### Description of changes
 
- - The nix registry (flake registry?) just reinvents `NIX_PATH` for the CLI. Both are extra namespaces that are set _implicitly_ through the environment, whether that's an env variable or a non-local file. Instead, we could remove the registry indirection by adding a `/etc/nixpkgs/flake.{nix,lock}`, so that we can do `nix shell /etc/nixpkgs#foo`? This makes the dependency obvious.
+Ready for OCaml 5: https://github.com/garrigue/lablgtk/blob/2.18.13/CHANGES
 
-The other issues are of secondary importance, but I'll list them anyway because they correspond to requirements for a `/etc/nixpkgs` solution as well.
+###### Things done
 
- - This line defeats lazy trees by unpacking the archive.
- - It does not seem to preserve flake metadata such as `sourceInfo`.
- - Closure size: this is only relevant for systems that need to be capable of evaluating. Many deployment tools do not require this feature. This includes `nixos-rebuild` with `--target-host`.
- - By depending on the Nixpkgs revision, we'll be creating more system generations where nothing changes except the Nixpkgs revision. This could lead to huge boot menus and unnecessary remote activations.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/197527
+base-commit: c66f87262aae8430c589256c5e3108aba8e7df15
