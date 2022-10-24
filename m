@@ -1,20 +1,15 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/zsh prefers completions shipped with Zsh over completions shipped with installed packages
-Date: Mon, 24 Oct 2022 16:12:50 +0000
-Message-ID: <197502.c1289270660@nixpkgs.nixlore.dev>
-In-Reply-To: <197502@nixpkgs.nixlore.dev>
-References: <197502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] raylib-games: init at 2022-10-14
+Date: Mon, 24 Oct 2022 16:19:00 +0000
+Message-ID: <197467.c1289278056@nixpkgs.nixlore.dev>
+In-Reply-To: <197467@nixpkgs.nixlore.dev>
+References: <197467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197502#issuecomment-1289270660
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197467#issuecomment-1289278056
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well when I saw your issue this morning I realized that I didn't have working curl completions either, and all I did was:
-```
-       curl
-  +    curl.out
-```
-And they worked after a rebuild. I am on a very recent version of nixos-unstable though, so maybe this is only an issue in the stable release?
+~~This package is building from a shallow fork, https://github.com/raysan5/raylib-games/pull/18/files~~
