@@ -1,33 +1,32 @@
 From: "MidAutumnMoon" <me@418.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gitea: unpin Go 1.18
-Date: Mon, 24 Oct 2022 02:41:18 +0000
-Message-ID: <197472.patch.0a71fa0f0d7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/gitea: set proper SystemCallFilter
+Date: Mon, 24 Oct 2022 02:41:19 +0000
+Message-ID: <197472.patch.c1e1336f50e4@nixpkgs.nixlore.dev>
 In-Reply-To: <197472@nixpkgs.nixlore.dev>
 References: <197472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197472/commits/0a71fa0f0d7b48640dc26285291f4080e186a258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197472/commits/c1e1336f50e49414953834c3e639a9e321588e38
 X-GitHub-Login: MidAutumnMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+remove trailing whitespace
 ---
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ nixos/modules/services/misc/gitea.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1e25d5bbf669..b3aa95113801 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7156,9 +7156,7 @@ with pkgs;
+diff --git a/nixos/modules/services/misc/gitea.nix b/nixos/modules/services/misc/gitea.nix
+index d9dece3343f6..ac598108a01e 100644
+--- a/nixos/modules/services/misc/gitea.nix
++++ b/nixos/modules/services/misc/gitea.nix
+@@ -592,7 +592,7 @@ in
+         PrivateMounts = true;
+         # System Call Filtering
+         SystemCallArchitectures = "native";
+-        SystemCallFilter = "~@clock @cpu-emulation @debug @keyring @memlock @module @mount @obsolete @raw-io @reboot @resources @setuid @swap";
++        SystemCallFilter = "~@clock @cpu-emulation @debug @keyring @memlock @module @mount @obsolete @raw-io @reboot @setuid @swap";
+       };
  
-   git-latexdiff = callPackage ../tools/typesetting/git-latexdiff { };
- 
--  gitea = callPackage ../applications/version-management/gitea {
--    buildGoPackage = buildGo118Package; # nixosTests.gitea fails with 1.19
--  };
-+  gitea = callPackage ../applications/version-management/gitea { };
- 
-   gokart = callPackage ../development/tools/gokart { };
- 
+       environment = {
