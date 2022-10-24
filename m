@@ -1,17 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dnscrypt-proxy2: properly set SystemCallFilter
-Date: Mon, 24 Oct 2022 11:22:59 +0000
-Message-ID: <197379.r1152980449@nixpkgs.nixlore.dev>
-In-Reply-To: <197379@nixpkgs.nixlore.dev>
-References: <197379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] librewolf: 105.0.1-1 -> 106.0.1-1
+Date: Mon, 24 Oct 2022 11:26:57 +0000
+Message-ID: <197454.merged.1666610817@nixpkgs.nixlore.dev>
+In-Reply-To: <197454@nixpkgs.nixlore.dev>
+References: <197454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197379#pullrequestreview-1152980449
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197454
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tomfitzhenry <tomfitzhenry@users.noreply.github.com>
+Merged into release-22.05 as 6107f97012a0c134c5848125b5aa1b149b76d2c9.
