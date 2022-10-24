@@ -1,50 +1,43 @@
 From: "eigengrau" <eigengrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/zsh prefers completions shipped with Zsh over completions shipped with installed packages
-Date: Mon, 24 Oct 2022 07:27:12 +0000
-Message-ID: <197502@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/zsh: prefer added completions over completions shipped with Zsh
+Date: Mon, 24 Oct 2022 07:28:34 +0000
+Message-ID: <197503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197503
 X-GitHub-Login: eigengrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The NixOS Zsh module currently sets the fpath in a way in which completions shipped with Zsh are preferred over completions included in an installed package.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
+Zsh ships some rudimentary completions for programs where upstream also ships their own completions (e.g., curl). So as not to shadow those completions, we now prepend to the fpath instead of appending.
 
-1. Deploy a NixOS system.
-```nix
-programs.zsh = {
-  enable = true;
-  enableCompletion = true;
-};
-```
-2. Type `curl -<TAB>`
-3. Observe that no completions are shown, because the completion shipped with Zsh does not handle options (compare with `curl <TAB>`)
+###### Things done
 
-### Expected behavior
-Completions shipped with packages installed into profiles should be preferred over completions shipped with Zsh.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Notify maintainers
-No maintainers are set, so I’ll just ping @Mic92 and @nrdxp.
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.74, NixOS, 22.05 (Quokka), 22.05.20221022.3933d8b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(root): `""`
- - channels(seb): `""`
- - nixpkgs: `/etc/nixpkgs/channels/stable`
-```
+Fixes #197502
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/197502
+GitHub: https://github.com/NixOS/nixpkgs/pull/197503
+base-commit: 06dd62f9b49f77cb1f757953ff0c1ded85c0a7bf
