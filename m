@@ -1,27 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Documentation: Add UML diagrams
-Date: Sat, 22 Oct 2022 18:00:28 +0000
-Message-ID: <192058.rc1002547357@nixpkgs.nixlore.dev>
-In-Reply-To: <192058.rc987440107@nixpkgs.nixlore.dev>
-References: <192058@nixpkgs.nixlore.dev> <192058.rc987440107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rare: 1.8.9 -> 1.9.2
+Date: Mon, 24 Oct 2022 08:32:26 +0000
+Message-ID: <192118.c1288637182@nixpkgs.nixlore.dev>
+In-Reply-To: <192118@nixpkgs.nixlore.dev>
+References: <192118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192058#discussion_r1002547357
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192118#issuecomment-1288637182
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/diagrams/pull-request.plantuml b/doc/diagrams/pull-request.plantuml
-> @@ -0,0 +1,71 @@
-> [...]
-> +  :<&bolt> Start new jobset build>
-> +  if (Evaluation is green?) is (no) then
-> +
-> +  stop
-> +  else (yes)
-> +  endif
-> +
-> +  :<&cog> Update channel and git branch>
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I removed the `hydra` diagram. This idea is to make another diagram describing the hydra workflows.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1304
