@@ -1,72 +1,20 @@
-From: "ajs124" <git@ajs124.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvme-cli: 1.16 -> 2.1.2
-Date: Mon, 24 Oct 2022 16:57:41 +0000
-Message-ID: <197590.patch.fc4875649185@nixpkgs.nixlore.dev>
-In-Reply-To: <197590@nixpkgs.nixlore.dev>
-References: <197590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-22.05] libtasn1: 4.18.0 -> 4.19.0
+Date: Mon, 24 Oct 2022 16:59:05 +0000
+Message-ID: <197591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197590/commits/fc4875649185061c3b229629fda736d8f6587d4e
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197591
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nvme-cli/default.nix | 32 +++++++++++++++------
- 1 file changed, 23 insertions(+), 9 deletions(-)
+Bot-based backport to `staging-22.05`, triggered by a label in #188184.
 
-diff --git a/pkgs/os-specific/linux/nvme-cli/default.nix b/pkgs/os-specific/linux/nvme-cli/default.nix
-index c7819afe3ef4..08d5f887762e 100644
---- a/pkgs/os-specific/linux/nvme-cli/default.nix
-+++ b/pkgs/os-specific/linux/nvme-cli/default.nix
-@@ -1,26 +1,40 @@
- { lib, stdenv, fetchFromGitHub, pkg-config
-+, meson
-+, ninja
- , libuuid
-+, libnvme
-+, json_c
-+, zlib
-+, python3
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "nvme-cli";
--  version = "1.16";
-+  version = "2.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "linux-nvme";
-     repo = "nvme-cli";
-     rev = "v${version}";
--    sha256 = "sha256-/wDQxsN1sji56zfcvqx02iciYnyxjIbL85bNaRwrHYw=";
-+    hash = "sha256-ZjgysgWMmBlN+aalI5u2vQ58XrtEbJlDPCqUN6avv08=";
-   };
- 
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ libuuid ];
-+  mesonFlags = [
-+    "-Dversion-tag=${version}"
-+  ];
- 
--  makeFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
--
--  # To omit the hostnqn and hostid files that are impure and should be unique
--  # for each target host:
--  installTargets = [ "install-spec" ];
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    python3.pkgs.nose2
-+  ];
-+  buildInputs = [
-+    libuuid
-+    libnvme
-+    json_c
-+    zlib
-+  ];
- 
-   meta = with lib; {
-     inherit (src.meta) homepage; # https://nvmexpress.org/
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/197591
+base-commit: da51441b33959ab99fd34b2de80ddca0dec7e3fb
