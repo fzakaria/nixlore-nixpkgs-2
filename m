@@ -1,45 +1,69 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-show-asm: 0.1.24 -> 0.2.0
-Date: Mon, 24 Oct 2022 01:27:40 +0000
-Message-ID: <197468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-show-asm: 0.1.24 -> 0.2.0
+Date: Mon, 24 Oct 2022 01:27:41 +0000
+Message-ID: <197468.patch.af70d7b5c9f2@nixpkgs.nixlore.dev>
+In-Reply-To: <197468@nixpkgs.nixlore.dev>
+References: <197468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197468/commits/af70d7b5c9f2cb433629f1361e16749948d74566
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Version bump 0.1.24 -> 0.2.0
-Changelog: https://github.com/pacak/cargo-show-asm/blob/0.2.0/Changelog.md#020---2022-10-22
-
-With dependency to lib `cargo` removed, `openssl` and `libgit` are also removed. It would be easier for darwin build.
-~I removed darwin SDK to see if it builds in CI.~ It builds.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197468
-base-commit: 1e684b371cf05300bc2b432f958f285855bac8fb
+ .../tools/rust/cargo-show-asm/default.nix     | 20 +++----------------
+ 1 file changed, 3 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-show-asm/default.nix b/pkgs/development/tools/rust/cargo-show-asm/default.nix
+index e67a6a696d69..243c23ee52d3 100644
+--- a/pkgs/development/tools/rust/cargo-show-asm/default.nix
++++ b/pkgs/development/tools/rust/cargo-show-asm/default.nix
+@@ -1,43 +1,29 @@
+ { lib
+ , rustPlatform
+ , fetchFromGitHub
+-, curl
+ , installShellFiles
+-, pkg-config
+-, openssl
+ , stdenv
+-, darwin
+ , nix-update-script
+ , callPackage
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-asm";
+-  version = "0.1.24";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "pacak";
+     repo = "cargo-show-asm";
+     rev = version;
+-    hash = "sha256-ahkKUtg5M88qddzEwYxPecDtBofGfPVxKuYKgmsbWYc=";
++    hash = "sha256-qsr28zuvu+i7P/MpwhDKQFFXTyFFo+vWrjBrpD1V8PY=";
+   };
+ 
+-  cargoHash = "sha256-S7OpHNjiTfQg7aPmHEx6Q/OV5QA9pB29F3MTIeiLAXg=";
++  cargoHash = "sha256-IL+BB08uZr5fm05ITxpm66jTb+pYYlLKOwQ8uf5rKSs=";
+ 
+   nativeBuildInputs = [
+-    curl.dev
+     installShellFiles
+-    pkg-config
+   ];
+ 
+-  buildInputs = [
+-    curl
+-    openssl
+-  ] ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
+-    CoreFoundation
+-    SystemConfiguration
+-  ]);
+-
+   postInstall = ''
+     installShellCompletion --cmd cargo-asm \
+       --bash <($out/bin/cargo-asm --bpaf-complete-style-bash) \
