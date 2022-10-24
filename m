@@ -1,52 +1,50 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nwg-wrapper: 0.1.2 -> 0.1.3
-Date: Mon, 24 Oct 2022 18:47:23 +0000
-Message-ID: <197602.patch.ae54952c4e2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] flashfocus: 2.2.3 -> 2.3.1
+Date: Mon, 24 Oct 2022 18:47:24 +0000
+Message-ID: <197602.patch.6444c18e9ce2@nixpkgs.nixlore.dev>
 In-Reply-To: <197602@nixpkgs.nixlore.dev>
 References: <197602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197602/commits/ae54952c4e2d8e3cdebd2947bc07afb9ace4fee6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197602/commits/6444c18e9ce2d4bc883b9b356952d701f77f2d6a
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-strictDeps can now be enabled because I fixed gobject-introspection's hook
-
-just make sure that gobject-introspection is in nativeBuildInputs
+add updateScript
 ---
- pkgs/applications/misc/nwg-wrapper/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ pkgs/misc/flashfocus/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/nwg-wrapper/default.nix b/pkgs/applications/misc/nwg-wrapper/default.nix
-index 4e7f864f3eaa..2ff04c09b82e 100644
---- a/pkgs/applications/misc/nwg-wrapper/default.nix
-+++ b/pkgs/applications/misc/nwg-wrapper/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/misc/flashfocus/default.nix b/pkgs/misc/flashfocus/default.nix
+index b74464de4f68..67cde0924c29 100644
+--- a/pkgs/misc/flashfocus/default.nix
++++ b/pkgs/misc/flashfocus/default.nix
+@@ -1,12 +1,12 @@
+-{ lib, python3, netcat-openbsd }:
++{ lib, python3, netcat-openbsd, nix-update-script }:
  
- python3Packages.buildPythonPackage rec {
-   pname = "nwg-wrapper";
--  version = "0.1.2";
-+  version = "0.1.3";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "flashfocus";
+-  version = "2.2.3";
++  version = "2.3.1";
  
-   src = fetchFromGitHub {
-     owner = "nwg-piotr";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "114y55mv2rgnp75a3c7rk46v5v84d1zqb6wkha7x16ab6xa9phzl";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-GKDAdjO67aedCEFHKDukQ+oPMomTPwFE/CvJu112fus=";
+   src = python3.pkgs.fetchPypi {
+     inherit pname version;
+-    sha256 = "0cn44hryvz2wl7xklaslxsb3l2i3f8jkgmml0n9v2ks22j5l4r4h";
++    sha256 = "sha256-XT3CKJWn1uKnPPsJC+MWlEAd8sWdVTEXz5b3n0UUedY=";
    };
  
-   nativeBuildInputs = [ gobject-introspection wrapGAppsHook ];
-@@ -17,9 +17,6 @@ python3Packages.buildPythonPackage rec {
+   postPatch = ''
+@@ -36,6 +36,10 @@ python3.pkgs.buildPythonApplication rec {
  
-   propagatedBuildInputs = with python3Packages; [ i3ipc pygobject3 ];
+   pythonImportsCheck = [ "flashfocus" ];
  
--  # ValueError: Namespace GtkLayerShell not available
--  strictDeps = false;
--
-   # No tests
-   doCheck = false;
- 
++  passthru.updateScript = nix-update-script {
++    attrPath = pname;
++  };
++
+   meta = with lib; {
+     homepage = "https://github.com/fennerm/flashfocus";
+     description = "Simple focus animations for tiling window managers";
