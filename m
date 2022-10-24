@@ -1,39 +1,31 @@
-From: "MidAutumnMoon" <MidAutumnMoon@users.noreply.github.com>
+From: "MidAutumnMoon" <me@418.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/endlessh-go: set proper SystemCallFilter
-Date: Mon, 24 Oct 2022 02:49:22 +0000
-Message-ID: <197473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/endlessh-go: set proper SystemCallFilter
+Date: Mon, 24 Oct 2022 02:49:23 +0000
+Message-ID: <197473.patch.804ba245bfe3@nixpkgs.nixlore.dev>
+In-Reply-To: <197473@nixpkgs.nixlore.dev>
+References: <197473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197473/commits/804ba245bfe371e114aa5425d7f33978965f29c4
 X-GitHub-Login: MidAutumnMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197473
-base-commit: 956e35d0b10cd48df91e1b4e2c928efe178335ed
+ nixos/modules/services/security/endlessh-go.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/security/endlessh-go.nix b/nixos/modules/services/security/endlessh-go.nix
+index 61cca5531739..6557ec953cd8 100644
+--- a/nixos/modules/services/security/endlessh-go.nix
++++ b/nixos/modules/services/security/endlessh-go.nix
+@@ -126,7 +126,7 @@ in
+           RestrictRealtime = true;
+           RestrictSUIDSGID = true;
+           SystemCallArchitectures = "native";
+-          SystemCallFilter = [ "@system-service" "~@resources" "~@privileged" ];
++          SystemCallFilter = [ "@system-service" "~@privileged" ];
+         };
+     };
+ 
