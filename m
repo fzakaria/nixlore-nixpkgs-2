@@ -1,15 +1,15 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/zsh prefers completions shipped with Zsh over completions shipped with installed packages
-Date: Mon, 24 Oct 2022 14:33:39 +0000
-Message-ID: <197502.c1289132363@nixpkgs.nixlore.dev>
-In-Reply-To: <197502@nixpkgs.nixlore.dev>
-References: <197502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oath-toolkit: replace update script with nix-update
+Date: Mon, 24 Oct 2022 14:36:15 +0000
+Message-ID: <197439.c1289136664@nixpkgs.nixlore.dev>
+In-Reply-To: <197439@nixpkgs.nixlore.dev>
+References: <197439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197502#issuecomment-1289132363
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197439#issuecomment-1289136664
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eigengrau, curl might be a bad example of this, since just adding `environment.systemPackages = [ curl ]` does not include the completions for curl in your system derivation at all. You have to also include `curl.out` (since the default output is `bin`) in this case. This is a fair bit annoying and non-obvious, but completions do work if you do this.
+@mweinelt What do you think of the one just pushed, or would `replace update script with nix-update` be better? I think either work, not sure if any particular one is better, though.
