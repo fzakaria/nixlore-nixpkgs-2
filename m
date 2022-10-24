@@ -1,77 +1,33 @@
-From: "Madoura" <madouura@gmail.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.hipsparse: init
-Date: Mon, 24 Oct 2022 05:24:43 +0000
-Message-ID: <197487.patch.0b45a8f1fb9b@nixpkgs.nixlore.dev>
-In-Reply-To: <197487@nixpkgs.nixlore.dev>
-References: <197487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cargo-llvm-cov: fix tests, mark broken as needed
+Date: Mon, 24 Oct 2022 05:28:25 +0000
+Message-ID: <197478.rc1002892826@nixpkgs.nixlore.dev>
+In-Reply-To: <197478.rc1002874427@nixpkgs.nixlore.dev>
+References: <197478@nixpkgs.nixlore.dev> <197478.rc1002874427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197487/commits/0b45a8f1fb9b63905d76e9f2edcdbbd21dd47b8c
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197478#discussion_r1002892826
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix                        |  1 +
- nixos/tests/hipsparse.nix                        | 15 +++++++++++++++
- pkgs/development/libraries/hipsparse/default.nix |  5 +++++
- 3 files changed, 21 insertions(+)
- create mode 100644 nixos/tests/hipsparse.nix
+> diff --git a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    inherit owner repo;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-2O0MyL4SF/2AUpgWYUDWQ5dDpa84pwmnKGtAaWi5bwQ=";
+> +  };
+> +
+> +  cargoLock.lockFile = "${cargoLock}";
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index a3253339c035..24e486c55caf 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -256,6 +256,7 @@ in {
-   hbase3 = handleTest ./hbase.nix { package=pkgs.hbase3; };
-   hedgedoc = handleTest ./hedgedoc.nix {};
-   herbstluftwm = handleTest ./herbstluftwm.nix {};
-+  hipsparse = handleTest ./hipsparse.nix {};
-   installed-tests = pkgs.recurseIntoAttrs (handleTest ./installed-tests {});
-   invidious = handleTest ./invidious.nix {};
-   oci-containers = handleTestOn ["aarch64-linux" "x86_64-linux"] ./oci-containers.nix {};
-diff --git a/nixos/tests/hipsparse.nix b/nixos/tests/hipsparse.nix
-new file mode 100644
-index 000000000000..6a5beff19fa9
---- /dev/null
-+++ b/nixos/tests/hipsparse.nix
-@@ -0,0 +1,15 @@
-+import ./make-test-python.nix ({ lib, pkgs, ... }:
-+
-+with lib;
-+
-+{
-+  name = "hipsparse";
-+  meta.maintainers = with maintainers; [ Madouura ];
-+  nodes.machine = { };
-+
-+  # This will likely always fail due to this being a virtual machine with no gpu
-+  testScript = ''
-+    machine.wait_for_unit("default.target")
-+    machine.succeed("${(pkgs.hipsparse.override { buildTests = true; }).test}/bin/hipsparse-test ")
-+  '';
-+})
-diff --git a/pkgs/development/libraries/hipsparse/default.nix b/pkgs/development/libraries/hipsparse/default.nix
-index cf3fab40cef8..4170a0d47ad8 100644
---- a/pkgs/development/libraries/hipsparse/default.nix
-+++ b/pkgs/development/libraries/hipsparse/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, nixosTests
- , cmake
- , rocm-cmake
- , rocm-runtime
-@@ -122,6 +123,10 @@ in stdenv.mkDerivation rec {
-     rmdir $out/bin
-   '';
- 
-+  passthru.tests = {
-+    smoke-test = nixosTests.hipsparse;
-+  };
-+
-   meta = with lib; {
-     description = "ROCm SPARSE marshalling library";
-     homepage = "https://github.com/ROCmSoftwarePlatform/hipSPARSE";
+Right, because the Cargo update hook runs after that check, but before anything else, for whatever reason.
+
+I personally don't see any downsides to moving it above that check -- do you mind making a commit to do that on this branch, before the addition of the package? (You can pick if it goes before or after the maintainer addition, though -- whatever seems "more correct" in that regard.)
+
+Name it something like `fetchCargoTarball: run cargoUpdateHook before checking for Cargo.lock` or similar, not sure.
+
+I'll ping someone re: that change after you push it just in case it's undesirable for whatever reason.
