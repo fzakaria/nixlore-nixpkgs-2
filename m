@@ -1,47 +1,61 @@
-From: "SamLukeYes" <samlukeyes123@gmail.com>
+From: "daudi" <daudi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arch-install-scripts: 26 -> 27
-Date: Mon, 24 Oct 2022 17:22:38 +0000
-Message-ID: <197594.patch.3a10bbd4be77@nixpkgs.nixlore.dev>
-In-Reply-To: <197594@nixpkgs.nixlore.dev>
-References: <197594@nixpkgs.nixlore.dev>
+Subject: URL to install pdfstudio2022 has changed and installation now fails
+Date: Mon, 24 Oct 2022 17:25:32 +0000
+Message-ID: <197595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197594/commits/3a10bbd4be77064ea2e71ca6ad821e8488f58c4b
-X-GitHub-Login: SamLukeYes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197595
+X-GitHub-Login: daudi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/arch-install-scripts/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+### Describe the bug
+When installing pdfstudio2022 the installation is looking for:
 
-diff --git a/pkgs/tools/misc/arch-install-scripts/default.nix b/pkgs/tools/misc/arch-install-scripts/default.nix
-index ae447896eb6c..f8f2e10be85c 100644
---- a/pkgs/tools/misc/arch-install-scripts/default.nix
-+++ b/pkgs/tools/misc/arch-install-scripts/default.nix
-@@ -22,13 +22,13 @@
- 
- resholve.mkDerivation rec {
-   pname = "arch-install-scripts";
--  version = "26";
-+  version = "27";
- 
-   src = fetchFromGitHub {
-     owner = "archlinux";
-     repo = "arch-install-scripts";
-     rev = "v${version}";
--    hash = "sha256-TRo1ANKSt3njw4HdBMUymMJDpTkL/i5/hdSqxHZnuYw=";
-+    hash = "sha256-owJImToG8GIk1TfkSKJyXCu9RTJ1qYlvQ6DTMSazaeQ=";
-   };
- 
-   nativeBuildInputs = [ asciidoc gnum4 ];
-@@ -64,6 +64,8 @@ resholve.mkDerivation rec {
-       # packages resholve should resolve executables from
-       inputs = [ coreutils gawk gnugrep pacman util-linux ];
- 
-+      execer = [ "cannot:${pacman}/bin/pacman-key" ];
-+
-       # TODO: no good way to resolve mount/umount in Nix builds for now
-       # see https://github.com/abathur/resholve/issues/29
-       fake = {
+https://download.qoppa.com/pdfstudio/v2022/PDFStudio_v2022_0_2_linux64_adoptium17.deb
+
+But this file doesn't exist. The current version of pdfstudio 2022 is 1.1 and I have tried changing the version number, but
+
+https://download.qoppa.com/pdfstudio/v2022/PDFStudio_v2022_1_1_linux64_adoptium17.deb
+
+doesn't exist either.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add pdfstudio2022 (unstable) to home.nix or configuration.nix 
+
+### Expected behavior
+Expected to download the deb file and install it.
+
+### Screenshots
+No screenshots applicable.
+
+### Additional context
+N/A
+
+### Notify maintainers
+@PhilippWoelfel 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.74, NixOS, 22.05 (Quokka), 22.05.20221019.c5203ab`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+```console
+  [user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.74, NixOS, 22.05 (Quokka), 22.05.20221019.c5203ab`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/197595
