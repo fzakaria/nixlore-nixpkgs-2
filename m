@@ -1,15 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] librewolf: 105.0.1-1 -> 106.0.1-1
-Date: Mon, 24 Oct 2022 11:26:57 +0000
-Message-ID: <197454.merged.1666610817@nixpkgs.nixlore.dev>
-In-Reply-To: <197454@nixpkgs.nixlore.dev>
-References: <197454@nixpkgs.nixlore.dev>
+Subject: Re: nixosTests.acme build broken
+Date: Mon, 24 Oct 2022 11:27:19 +0000
+Message-ID: <197513.c1288894062@nixpkgs.nixlore.dev>
+In-Reply-To: <197513@nixpkgs.nixlore.dev>
+References: <197513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197454
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197513#issuecomment-1288894062
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 6107f97012a0c134c5848125b5aa1b149b76d2c9.
+> does not seem to block the channel, maybe it should
+
+Agreed to add this test suite to the list of channel blockers.
