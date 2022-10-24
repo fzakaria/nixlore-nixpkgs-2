@@ -1,95 +1,43 @@
-From: "thyol" <thyol@pm.me>
+From: "kouyk" <kouyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sratoolkit: init at 2.11.3
-Date: Mon, 24 Oct 2022 14:56:49 +0000
-Message-ID: <197575.patch.81d6f1c7dc78@nixpkgs.nixlore.dev>
-In-Reply-To: <197575@nixpkgs.nixlore.dev>
-References: <197575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fishPlugins.forgit: 2022-08-16 -> 2022-10-14
+Date: Mon, 24 Oct 2022 14:59:08 +0000
+Message-ID: <197576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197575/commits/81d6f1c7dc78ea07a6516efec4dafbc32fee9738
-X-GitHub-Login: thyol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197576
+X-GitHub-Login: kouyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/biology/sratoolkit/default.nix    | 56 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/applications/science/biology/sratoolkit/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/science/biology/sratoolkit/default.nix b/pkgs/applications/science/biology/sratoolkit/default.nix
-new file mode 100644
-index 000000000000..8a1bb5376eaf
---- /dev/null
-+++ b/pkgs/applications/science/biology/sratoolkit/default.nix
-@@ -0,0 +1,56 @@
-+{ stdenv
-+, lib
-+, fetchurl
-+, autoPatchelfHook
-+, libidn
-+, zlib
-+, bzip2
-+}:
-+
-+
-+let
-+  libidn11 = libidn.overrideAttrs (old: {
-+    pname = "libidn";
-+    version = "1.34";
-+    src = fetchurl {
-+      url = "mirror://gnu/libidn/libidn-1.34.tar.gz";
-+      sha256 = "0g3fzypp0xjcgr90c5cyj57apx1cmy0c6y9lvw2qdcigbyby469p";
-+    };
-+  });
-+
-+in
-+
-+stdenv.mkDerivation rec {
-+  pname = "sratoolkit";
-+  version = "2.11.3";
-+
-+  src = fetchurl {
-+    url = "https://ftp-trace.ncbi.nlm.nih.gov/sra/sdk/${version}/sratoolkit.${version}-ubuntu64.tar.gz";
-+    sha256 = "1590lc4cplxr3lhjqci8fjncy67imn2h14qd2l87chmhjh243qvx";
-+  };
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+  ];
-+
-+  buildInputs = [
-+    libidn11
-+    zlib
-+    bzip2
-+    stdenv.cc.cc.lib
-+  ];
-+
-+  sourceRoot = "./sratoolkit.${version}-ubuntu64/bin";
-+
-+  installPhase = ''
-+    find -L . -executable -type f -! -name "*remote-fuser*" -exec install -m755 -D {} $out/bin/{} \;
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/ncbi/sra-tools";
-+    description = "The SRA Toolkit and SDK from NCBI is a collection of tools and libraries for using data in the INSDC Sequence Read Archives.";
-+    license = licenses.publicDomain;
-+    maintainers = with maintainers; [ thyol ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fcb049f54fc0..a3de8b1175a7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16218,6 +16218,8 @@ with pkgs;
- 
-   srandrd = callPackage ../tools/X11/srandrd { };
- 
-+  sratoolkit = callPackage ../applications/science/biology/sratoolkit { };
-+
-   srecord = callPackage ../development/tools/misc/srecord { };
- 
-   srelay = callPackage ../tools/networking/srelay { };
+Improvements to existing features and bug fixes.
+
+Changes: https://github.com/wfxr/forgit/compare/3f50933...2872548
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/197576
+base-commit: 7b3f05af9b76c6f2645acdd491bf012a29ccdcd3
