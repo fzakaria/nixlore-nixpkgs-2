@@ -1,41 +1,47 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.reorder-python-imports: 3.8.1 -> 3.9.0
-Date: Mon, 24 Oct 2022 15:05:08 +0000
-Message-ID: <197577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.reorder-python-imports: 3.8.1 -> 3.8.5
+Date: Mon, 24 Oct 2022 15:05:09 +0000
+Message-ID: <197577.patch.60805f2fa5b2@nixpkgs.nixlore.dev>
+In-Reply-To: <197577@nixpkgs.nixlore.dev>
+References: <197577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197577/commits/60805f2fa5b28e9db1dd9219b27f5e52bb7d4d44
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Changelog](https://github.com/asottile/reorder_python_imports/compare/v3.8.1...v3.9.0)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197577
-base-commit: 7b3f05af9b76c6f2645acdd491bf012a29ccdcd3
+ .../python-modules/reorder-python-imports/default.nix       | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/reorder-python-imports/default.nix b/pkgs/development/python-modules/reorder-python-imports/default.nix
+index 795a3168c82f..d238ea39947f 100644
+--- a/pkgs/development/python-modules/reorder-python-imports/default.nix
++++ b/pkgs/development/python-modules/reorder-python-imports/default.nix
+@@ -2,21 +2,19 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , pytestCheckHook
+-, pythonOlder
+ , aspy-refactor-imports
+ , classify-imports
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "reorder-python-imports";
+-  version = "3.8.1";
+-  disabled = pythonOlder "3.7";
++  version = "3.8.5";
+ 
+   src = fetchFromGitHub {
+     owner = "asottile";
+     repo = "reorder_python_imports";
+     rev = "v${version}";
+-    hash = "sha256-CLC9dfNSYqEBZB2fP34jpA/4cxm0HZzjo/e7Yn8XPFc=";
++    hash = "sha256-p/yhvPd2U5QSGBJFUjdy1Nmt83p8JGm2f0qKiXSjN30=";
+   };
+ 
+   propagatedBuildInputs = [
