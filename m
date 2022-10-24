@@ -1,12 +1,12 @@
 From: "JoshVanL" <JoshVanL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cmctl: set passthru.updateScript option
-Date: Mon, 24 Oct 2022 15:51:38 +0000
-Message-ID: <197578.rc1003482620@nixpkgs.nixlore.dev>
+Date: Mon, 24 Oct 2022 15:52:59 +0000
+Message-ID: <197578.rc1003484114@nixpkgs.nixlore.dev>
 In-Reply-To: <197578.rc1003479927@nixpkgs.nixlore.dev>
 References: <197578@nixpkgs.nixlore.dev> <197578.rc1003479927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197578#discussion_r1003482620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197578#discussion_r1003484114
 X-GitHub-Login: JoshVanL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,6 +19,6 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  passthru.updateScript = ./update.sh;
 
-No worries!
+>passthru.updateScript is usually added before meta. (To follow phases order)
 
-Apologies on the delay for opening this up.
+@superherointj Do you mean "just before meta"?
