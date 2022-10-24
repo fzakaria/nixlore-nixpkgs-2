@@ -1,19 +1,25 @@
-From: "bertof" <bertof@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangal: 3.12.0 -> 3.14.0
-Date: Mon, 24 Oct 2022 08:08:58 +0000
-Message-ID: <197429.r1152702287@nixpkgs.nixlore.dev>
-In-Reply-To: <197429@nixpkgs.nixlore.dev>
-References: <197429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/contributing: Explicitly allow trivial changes by non-authors
+Date: Mon, 24 Oct 2022 08:12:48 +0000
+Message-ID: <197319.rc1003004763@nixpkgs.nixlore.dev>
+In-Reply-To: <197319.rc1002696180@nixpkgs.nixlore.dev>
+References: <197319@nixpkgs.nixlore.dev> <197319.rc1002696180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197429#pullrequestreview-1152702287
-X-GitHub-Login: bertof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197319#discussion_r1003004763
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/contributing/reviewing-contributions.chapter.md b/doc/contributing/reviewing-contributions.chapter.md
+> @@ -302,6 +302,12 @@ Container system, boot system and library changes are some examples of the pull
+>  
+>  It is possible for community members that have enough knowledge and experience on a special topic to contribute by merging pull requests.
+>  
+> +In case the PR is stuck waiting for the original author to apply a trivial
+> +change (a typo, capitalisation change, etc.) and the author allowed the members
 
-Derivation ok, tested on x86_64 linux
+The checkmark already exists in GH with actual enforcement: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/allowing-changes-to-a-pull-request-branch-created-from-a-fork
 
-Reviewed-by: bertof <bertof@users.noreply.github.com>
+I don't think it's a good idea to duplicate it in the pr template.
