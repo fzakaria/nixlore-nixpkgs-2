@@ -1,43 +1,41 @@
-From: "jeffguorg" <jeffguorg@users.noreply.github.com>
+From: "Chao Guo" <jeffguorg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Allow override allowGoReference for gophernotes
-Date: Mon, 24 Oct 2022 15:25:12 +0000
-Message-ID: <197582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Allow override allowGoReference for gophernotes
+Date: Mon, 24 Oct 2022 15:25:13 +0000
+Message-ID: <197582.patch.6ca913e91ac1@nixpkgs.nixlore.dev>
+In-Reply-To: <197582@nixpkgs.nixlore.dev>
+References: <197582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197582/commits/6ca913e91ac14430787a2dc87390797f77894dab
 X-GitHub-Login: jeffguorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add an argument to allow overriding allowGoReference.
-
-> Hi, I'm quite new to Nix and NixOS and I'm still learning about the Nix Language. Please tell me if there is further improvement or correction to do.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197582
-base-commit: 55325e23f81f28b4b65a7b5cf115c9b187d45529
+ pkgs/applications/editors/gophernotes/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/applications/editors/gophernotes/default.nix b/pkgs/applications/editors/gophernotes/default.nix
+index 9efb2fd57714..b426185da966 100644
+--- a/pkgs/applications/editors/gophernotes/default.nix
++++ b/pkgs/applications/editors/gophernotes/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildGoModule
+ , fetchFromGitHub
++, allowGoReference ? false
+ }:
+ 
+ buildGoModule rec {
+@@ -15,6 +16,10 @@ buildGoModule rec {
+   };
+ 
+   vendorSha256 = "sha256-iIBqx52fD12R+7MSjQNihMYYtZ9vPAdJndOG4YJVhy4=";
++  
++  # Allow gophernotes to reach go paths when pulling down third party modules
++  # or it might fail, complaining that it cannot find GOROOT
++  allowGoReference = allowGoReference;
+ 
+   meta = with lib; {
+     description = "Go kernel for Jupyter notebooks";
