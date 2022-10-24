@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ameertaweel" <ameertaweel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] watchmate: init at 0.3.0
-Date: Mon, 24 Oct 2022 06:30:10 +0000
-Message-ID: <193602.c1288484398@nixpkgs.nixlore.dev>
-In-Reply-To: <193602@nixpkgs.nixlore.dev>
-References: <193602@nixpkgs.nixlore.dev>
+Subject: Re: NetworkManager fails to connect to enterprise network
+Date: Mon, 24 Oct 2022 13:51:54 +0000
+Message-ID: <193646.c1289069619@nixpkgs.nixlore.dev>
+In-Reply-To: <193646@nixpkgs.nixlore.dev>
+References: <193646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193602#issuecomment-1288484398
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193646#issuecomment-1289069619
+X-GitHub-Login: ameertaweel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Two of my friends and I have the same issue with our university's network. We're the only NixOS users in university (as far as we know). All other students can connect normally.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/655
+@Myaats workaround did not work for us.
