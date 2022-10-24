@@ -1,47 +1,35 @@
-From: "Weathercold" <Weathercold@users.noreply.github.com>
+From: "Weathercold" <weathercold.scr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] vscode, vscodium: fix/add insiders build
-Date: Mon, 24 Oct 2022 15:48:48 +0000
-Message-ID: <197584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add @Weathercold
+Date: Mon, 24 Oct 2022 15:48:49 +0000
+Message-ID: <197584.patch.b8f3516335e9@nixpkgs.nixlore.dev>
+In-Reply-To: <197584@nixpkgs.nixlore.dev>
+References: <197584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197584/commits/b8f3516335e91ecf5e836c84feecaadf4b806071
 X-GitHub-Login: Weathercold
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Fix VSCode Insiders (`vscode.override { isInsiders = true; }`). Apparently it was broken for a long time.
-- Add option `isInsiders` to vscodium to build the insiders version.
-- Add `vscode-insiders`, `vscode-insiders-with-extensions`, and `vscodium-insiders` in all-packages.
-- Update the autoupdate script to also update the insiders build.
-- Add myself to maintainers.
-
-Still unfinished.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197584
-base-commit: 7b0122aede0382ec215b8d455d821d7134515979
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c5499dc7945d..d355f70ef1fd 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -14458,6 +14458,12 @@
+     github = "wdavidw";
+     githubId = 46896;
+   };
++  weathercold = {
++    email = "weathercold.scr@gmail.com";
++    github = "Weathercold";
++    githubId = 49368953;
++    name = "Weathercold";
++  };
+   WeebSorceress = {
+     name = "WeebSorceress";
+     email = "hello@weebsorceress.anonaddy.me";
