@@ -1,111 +1,111 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/23] nixos,nixpkgs: Add module classes
-Date: Mon, 24 Oct 2022 13:23:12 +0000
-Message-ID: <197547.patch.79703eef083d@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/23] doc: Add Module System chapter start
+Date: Mon, 24 Oct 2022 13:23:13 +0000
+Message-ID: <197547.patch.ee1e14be0c87@nixpkgs.nixlore.dev>
 In-Reply-To: <197547@nixpkgs.nixlore.dev>
 References: <197547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197547/commits/79703eef083d70046873dbb86f08e2ff08f58197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197547/commits/ee1e14be0c8789745986698950e32f5946a7d272
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows modules that declare their class to be checked.
-While that's not most user modules, frameworks can take advantage
-of this by setting declaring the module class for their users.
-That way, the mistake of importing a module into the wrong hierarchy
-can be reported more clearly in some cases.
 ---
- doc/doc-support/default.nix          | 5 ++++-
- nixos/lib/eval-cacheable-options.nix | 1 +
- nixos/lib/eval-config-minimal.nix    | 4 +++-
- nixos/lib/testing/default.nix        | 5 ++++-
- nixos/modules/misc/documentation.nix | 1 +
- pkgs/top-level/default.nix           | 1 +
- 6 files changed, 14 insertions(+), 3 deletions(-)
+ doc/manual.xml                             |  4 ++
+ doc/module-system/module-system.chapter.md | 69 ++++++++++++++++++++++
+ 2 files changed, 73 insertions(+)
+ create mode 100644 doc/module-system/module-system.chapter.md
 
-diff --git a/doc/doc-support/default.nix b/doc/doc-support/default.nix
-index bea3e12a70b3..67195a4a58b0 100644
---- a/doc/doc-support/default.nix
-+++ b/doc/doc-support/default.nix
-@@ -45,7 +45,10 @@ let
-   # NB: This file describes the Nixpkgs manual, which happens to use module
-   #     docs infra originally developed for NixOS.
-   optionsDoc = pkgs.nixosOptionsDoc {
--    inherit (pkgs.lib.evalModules { modules = [ ../../pkgs/top-level/config.nix ]; }) options;
-+    inherit (pkgs.lib.evalModules {
-+      modules = [ ../../pkgs/top-level/config.nix ];
-+      specialArgs.class = "nixpkgsConfig";
-+    }) options;
-     documentType = "none";
-     transformOptions = opt:
-       opt // {
-diff --git a/nixos/lib/eval-cacheable-options.nix b/nixos/lib/eval-cacheable-options.nix
-index c3ba2ce66375..d26967ebe09b 100644
---- a/nixos/lib/eval-cacheable-options.nix
-+++ b/nixos/lib/eval-cacheable-options.nix
-@@ -33,6 +33,7 @@ let
-     ];
-     specialArgs = {
-       inherit config pkgs utils;
-+      class = "nixos";
-     };
-   };
-   docs = import "${nixosPath}/doc/manual" {
-diff --git a/nixos/lib/eval-config-minimal.nix b/nixos/lib/eval-config-minimal.nix
-index d45b9ffd4261..7e28f4305127 100644
---- a/nixos/lib/eval-config-minimal.nix
-+++ b/nixos/lib/eval-config-minimal.nix
-@@ -40,7 +40,9 @@ let
-     inherit prefix modules;
-     specialArgs = {
-       modulesPath = builtins.toString ../modules;
--    } // specialArgs;
-+    } // specialArgs // {
-+      class = "nixos";
-+    };
-   };
- 
- in
-diff --git a/nixos/lib/testing/default.nix b/nixos/lib/testing/default.nix
-index 9d4f9dbc43d7..1bd6278ce684 100644
---- a/nixos/lib/testing/default.nix
-+++ b/nixos/lib/testing/default.nix
-@@ -1,7 +1,10 @@
- { lib }:
- let
- 
--  evalTest = module: lib.evalModules { modules = testModules ++ [ module ]; };
-+  evalTest = module: lib.evalModules {
-+    modules = testModules ++ [ module ];
-+    specialArgs.class = "nixosTest";
-+  };
-   runTest = module: (evalTest ({ config, ... }: { imports = [ module ]; result = config.test; })).config.result;
- 
-   testModules = [
-diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
-index e0c6af4abe10..1821dd866cb1 100644
---- a/nixos/modules/misc/documentation.nix
-+++ b/nixos/modules/misc/documentation.nix
-@@ -39,6 +39,7 @@ let
-             _module.check = false;
-           } ] ++ docModules.eager;
-           specialArgs = specialArgs // {
-+            class = "nixos";
-             pkgs = scrubDerivations "pkgs" pkgs;
-             # allow access to arbitrary options for eager modules, eg for getting
-             # option types from lazy modules
-diff --git a/pkgs/top-level/default.nix b/pkgs/top-level/default.nix
-index b32aabc3a1fd..f54ce84aedad 100644
---- a/pkgs/top-level/default.nix
-+++ b/pkgs/top-level/default.nix
-@@ -82,6 +82,7 @@ in let
-         config = config1;
-       })
-     ];
-+    specialArgs.class = "nixpkgsConfig";
-   };
- 
-   # take all the rest as-is
+diff --git a/doc/manual.xml b/doc/manual.xml
+index 8aca36017684..de3d40f553c0 100644
+--- a/doc/manual.xml
++++ b/doc/manual.xml
+@@ -12,7 +12,11 @@
+   <xi:include href="using/configuration.chapter.xml" />
+   <xi:include href="using/overlays.chapter.xml" />
+   <xi:include href="using/overrides.chapter.xml" />
++ </part>
++ <part>
++  <title>Nixpkgs <code>lib</code></title>
+   <xi:include href="functions.xml" />
++  <xi:include href="module-system/module-system.chapter.xml" />
+  </part>
+  <part xml:id="part-stdenv">
+   <title>Standard environment</title>
+diff --git a/doc/module-system/module-system.chapter.md b/doc/module-system/module-system.chapter.md
+new file mode 100644
+index 000000000000..34214a85148a
+--- /dev/null
++++ b/doc/module-system/module-system.chapter.md
+@@ -0,0 +1,69 @@
++# Module System {#module-system}
++
++## Introduction {#module-system-introduction}
++
++The module system is a language for handling configuration, implemented as a Nix library.
++
++Compared to plain Nix, it adds documentation, type checking and composition or extensibility.
++
++NOTE: This chapter is new and not complete yet. For a gentle introduction to the module system, in the context of NixOS, see [Writing NixOS Modules](https://nixos.org/manual/nixos/unstable/index.html#sec-writing-modules) in the NixOS manual.
++
++## `lib.evalModules` {#module-system-lib-evalModules}
++
++Evaluate a set of modules.  The result is a set with the attributes:
++
++### Parameters {#module-system-lib-evalModules-parameters}
++
++#### `modules` {#module-system-lib-evalModules-param-modules}
++
++A list of modules. These are merged together using various methods to form the final configuration.
++
++#### `specialArgs` {#module-system-lib-evalModules-param-specialArgs}
++
++An attribute set of module arguments that can be used in `imports`.
++
++This is in contrast to `config._module.args`, which is only available within the module fixpoint, which does not exist before all imports are resolved.
++
++#### `specialArgs.class` {#module-system-lib-evalModules-param-specialArgs-class}
++
++If the `class` attribute is set in `specialArgs`, the module system will rejected modules with a different `class`.
++
++This improves the error message that users will encounter when they import an incompatible module that was designed for a different class of configurations.
++
++The `class` value should be in camelcase, and, if applicable, it should match the prefix of the attributes used in (experimental) flakes. Some examples are:
++
++ - `nixos`: NixOS modules
++ - `nixosTest`: modules that constitute a [NixOS VM test](https://nixos.org/manual/nixos/stable/index.html#sec-nixos-tests)
++
++#### `prefix` {#module-system-lib-evalModules-param-prefix}
++
++A list of strings representing the location at or below which all options are evaluated. This is used by `types.submodule` to improve error reporting and find the implicit `name` module argument.
++
++### Return value {#module-system-lib-evalModules-return-value}
++
++#### `options` {#module-system-lib-evalModules-return-value-options}
++
++The nested set of all option declarations.
++
++#### `config` {#module-system-lib-evalModules-return-value-config}
++
++The nested set of all option values.
++
++#### `type` {#module-system-lib-evalModules-return-value-type}
++
++A module system type representing the module set as a submodule, to be extended by configuration from the containing module set.
++
++This is also available as the module argument `moduleType`.
++
++#### `extendModules` {#module-system-lib-evalModules-return-value-extendModules}
++
++A function similar to `evalModules` but building on top of the module set. Its arguments, `modules` and `specialArgs` are added to the existing values.
++
++Using `extendModules` a few times has no performance impact as long as you only reference the final `options` and `config`.
++If you do reference multiple `config` (or `options`) from before and after `extendModules`, performance is the same as with multiple `evalModules` invocations, because the new modules' ability to override existing configuration fundamentally requires a new fixpoint to be constructed.
++
++This is also available as a module argument.
++
++#### `_module` {#module-system-lib-evalModules-return-value-_module}
++
++A portion of the configuration tree which is elided from `config`. It contains some values that are mostly internal to the module system implementation.
