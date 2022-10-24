@@ -1,40 +1,89 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "LucaFulchir" <LucaFulchir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pynobo: 1.5.0 -> 1.6.0
-Date: Mon, 24 Oct 2022 14:03:59 +0000
-Message-ID: <197560.patch.19d86c4e2d2f@nixpkgs.nixlore.dev>
-In-Reply-To: <197560@nixpkgs.nixlore.dev>
-References: <197560@nixpkgs.nixlore.dev>
+Subject: wordpress+nginx: enableACME does not work
+Date: Mon, 24 Oct 2022 14:04:38 +0000
+Message-ID: <197561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197560/commits/19d86c4e2d2fb00bbee0bf12faf639266aa22876
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197561
+X-GitHub-Login: LucaFulchir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pynobo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/pynobo/default.nix b/pkgs/development/python-modules/pynobo/default.nix
-index 1fe4262df4ca..97b3f2c5be59 100644
---- a/pkgs/development/python-modules/pynobo/default.nix
-+++ b/pkgs/development/python-modules/pynobo/default.nix
-@@ -6,7 +6,7 @@
- 
- buildPythonPackage rec {
-   pname = "pynobo";
--  version = "1.5.0";
-+  version = "1.6.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-     owner = "echoromeo";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-msJClYHljib8sATooI8q4irz6cC8hEgvcxLmmgatvwU=";
-+    hash = "sha256-YbQfdOLO1gs7+oiwe4rDmmD1o7MG+vma5xPlrtNZ00M=";
-   };
- 
-   # Project has no tests
+wordpress and `enableACME` can not generate a certificate.  
+This is caused by wordpress, which includes a "deny-all" that overrides the acme directory
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+any wordpress + nginx with enableACME
+```
+nginx = {
+  virtualHosts = {
+    "example.com" = {
+      enableACME = true;
+      addSSL = true;
+      http2 = true;
+      listen = [
+        { addr = "[0.0.0.0]"; port = 80; }
+        { addr = "[0.0.0.0]"; port = 443; ssl=true; }
+      ];
+};};};
+wordpress = {
+  webserver = "nginx";
+  sites = {
+    "example.com" = {
+       ...your conf...
+};};};
+```
+nginx error will look like:
+```
+[error]: ... access forbidden by rule, client: [cut], server: example.com, request: "GET /.well-known/acme-challenge/blablabla HTTP/1.1", host: "example.com"
+```
+### Expected behavior
+certificate is generated correctly and conf reloaded
+
+### Additional context
+the nginx generated conf that creates the problem is:
+```
+		location /.well-known/acme-challenge {
+			root /var/lib/acme/acme-challenge;
+			auth_basic off;
+		}
+                [cut]
+		location ~ /\. {
+			deny all;
+		}
+```
+
+Due to nginx precendence rules, the `~` has precedence over the initial `location /.well-known...`, which is never triggered.
+
+Current workaround: nested location in the location that overrides ACME
+```
+nginx.virtualHosts."example.com".locations = {
+            "~ /\\." = {
+              extraConfig = ''
+                location ~ /\.well-known/acme-challenge {
+                  root /var/lib/acme/acme-challenge;
+                  allow all;
+                }
+              '';
+            };};
+```
+
+Best resolution (IMHO, untested): change enableACME to generate a regex, like `location ~ /\.well-known/acme-challenge`
+
+### Notify maintainers
+
+Can't find maintainers, pinging the wp-nginx committer @eonpatapon and a few of the last committers in the module: @onny @pennae 
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.0.2, NixOS, 22.05 (Quokka), 22.05.3705.44fc3cb0973`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/197561
