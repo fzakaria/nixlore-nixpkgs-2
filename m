@@ -1,30 +1,47 @@
 From: "Isa" <hi@f2k1.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] aliases: add graylog
-Date: Mon, 24 Oct 2022 10:32:39 +0000
-Message-ID: <197524.patch.117f6944c73d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] graylog: let the user decide which version of graylog to use
+Date: Mon, 24 Oct 2022 10:32:40 +0000
+Message-ID: <197524.patch.c7629a78b771@nixpkgs.nixlore.dev>
 In-Reply-To: <197524@nixpkgs.nixlore.dev>
 References: <197524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197524/commits/117f6944c73de13bc488cdb98879547f45001d75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197524/commits/c7629a78b771521edf3db96bd8fbab0ae72b2604
 X-GitHub-Login: f2k1de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/aliases.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/modules/services/logging/graylog.nix | 4 ++--
+ pkgs/tools/misc/graylog/plugins.nix        | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 4f00b0e30c90..1c0330d98158 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -638,6 +638,7 @@ mapAliases ({
-   grafana-mimir = throw "'grafana-mimir' has been renamed to/replaced by 'mimir'"; # Added 2022-06-07
-   gr-ais = gnuradio3_7.pkgs.ais; # Added 2019-05-27, changed 2020-10-16
-   grantlee5 = throw "'grantlee5' has been renamed to/replaced by 'libsForQt5.grantlee'"; # Converted to throw 2022-02-22
-+  graylog = throw "graylog is now available in versions 3.3 up to 5.0. Please mind the upgrade path and choose the appropriate version. Direct upgrading from 3.3 to 4.3 or above is not supported"; # Added 2023-04-24
-   gr-gsm = gnuradio3_7.pkgs.gsm; # Added 2019-05-27, changed 2020-10-16
-   grib-api = throw "grib-api has been replaced by ecCodes => https://confluence.ecmwf.int/display/ECC/GRIB-API+migration"; # Added 2022-01-05
-   gringo = clingo; # added 2022-11-27
+diff --git a/nixos/modules/services/logging/graylog.nix b/nixos/modules/services/logging/graylog.nix
+index 70c3ca50888c..1eb51c50ff79 100644
+--- a/nixos/modules/services/logging/graylog.nix
++++ b/nixos/modules/services/logging/graylog.nix
+@@ -37,8 +37,8 @@ in
+ 
+       package = mkOption {
+         type = types.package;
+-        default = pkgs.graylog;
+-        defaultText = literalExpression "pkgs.graylog";
++        default = if versionOlder config.system.stateVersion "23.05" then pkgs.graylog-3_3 else pkgs.graylog-5_0;
++        defaultText = literalExpression (if versionOlder config.system.stateVersion "23.05" then "pkgs.graylog-3_3" else "pkgs.graylog-5_0");
+         description = lib.mdDoc "Graylog package to use.";
+       };
+ 
+diff --git a/pkgs/tools/misc/graylog/plugins.nix b/pkgs/tools/misc/graylog/plugins.nix
+index 9edf81f63629..205576584581 100644
+--- a/pkgs/tools/misc/graylog/plugins.nix
++++ b/pkgs/tools/misc/graylog/plugins.nix
+@@ -17,7 +17,7 @@ let
+       dontUnpack = true;
+       nativeBuildInputs = [ unzip ];
+       meta = a.meta // {
+-        platforms = graylog.meta.platforms;
++        platforms = graylog-5_0.meta.platforms;
+         maintainers = (a.meta.maintainers or []) ++ [ maintainers.fadenb ];
+         sourceProvenance = with sourceTypes; [ binaryBytecode ];
+       };
