@@ -1,20 +1,20 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.testbook: init at 0.4.2
-Date: Mon, 24 Oct 2022 15:47:55 +0000
-Message-ID: <197551.c1289237365@nixpkgs.nixlore.dev>
-In-Reply-To: <197551@nixpkgs.nixlore.dev>
-References: <197551@nixpkgs.nixlore.dev>
+Subject: Re: nixos/zsh prefers completions shipped with Zsh over completions shipped with installed packages
+Date: Mon, 24 Oct 2022 16:12:50 +0000
+Message-ID: <197502.c1289270660@nixpkgs.nixlore.dev>
+In-Reply-To: <197502@nixpkgs.nixlore.dev>
+References: <197502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197551#issuecomment-1289237365
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197502#issuecomment-1289270660
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 197551` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python310Packages.testbook
-- python39Packages.testbook
+Well when I saw your issue this morning I realized that I didn't have working curl completions either, and all I did was:
+```
+       curl
+  +    curl.out
+```
+And they worked after a rebuild. I am on a very recent version of nixos-unstable though, so maybe this is only an issue in the stable release?
