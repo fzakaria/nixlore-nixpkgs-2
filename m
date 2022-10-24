@@ -1,36 +1,36 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] raylib-games: init at 2022-10-14
-Date: Mon, 24 Oct 2022 01:21:18 +0000
-Message-ID: <197467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] raylib: propagate GL and X11 libraries
+Date: Mon, 24 Oct 2022 01:21:19 +0000
+Message-ID: <197467.patch.b8abd26cca19@nixpkgs.nixlore.dev>
+In-Reply-To: <197467@nixpkgs.nixlore.dev>
+References: <197467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197467/commits/b8abd26cca1922f6093b7680734eace91c8d1a33
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-We have Raylib packaged but not any games that use the library.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197467
-base-commit: 53ebe3accc851ac22c1bd1b37cfe78082bef4956
+ pkgs/development/libraries/raylib/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/raylib/default.nix b/pkgs/development/libraries/raylib/default.nix
+index b25fd269d968..6d1859fe32f4 100644
+--- a/pkgs/development/libraries/raylib/default.nix
++++ b/pkgs/development/libraries/raylib/default.nix
+@@ -19,10 +19,12 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ cmake ];
++
+   buildInputs = [
+-    mesa libGLU glfw libX11 libXi libXcursor libXrandr libXinerama
++    mesa glfw libXi libXcursor libXrandr libXinerama
+   ] ++ lib.optional alsaSupport alsa-lib
+     ++ lib.optional pulseSupport libpulseaudio;
++  propagatedBuildInputs = [ libGLU libX11 ];
+ 
+   patches = [
+     # fixes glfw compile error;
