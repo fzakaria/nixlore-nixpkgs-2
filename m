@@ -1,45 +1,15 @@
-From: "Ulrik Strid" <ulrik.strid@outlook.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ligo: 0.53.0 -> 0.54.0
-Date: Mon, 24 Oct 2022 07:56:55 +0000
-Message-ID: <197508.patch.f8cad893d014@nixpkgs.nixlore.dev>
-In-Reply-To: <197508@nixpkgs.nixlore.dev>
-References: <197508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo: 1.9.11p3 -> 1.9.12
+Date: Mon, 24 Oct 2022 08:07:39 +0000
+Message-ID: <197498.merged.1666598859@nixpkgs.nixlore.dev>
+In-Reply-To: <197498@nixpkgs.nixlore.dev>
+References: <197498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197508/commits/f8cad893d014d49c154677097d292be911297407
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197498
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ligo/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/ligo/default.nix b/pkgs/development/compilers/ligo/default.nix
-index 5fb879b21f02..0858711c9033 100644
---- a/pkgs/development/compilers/ligo/default.nix
-+++ b/pkgs/development/compilers/ligo/default.nix
-@@ -9,12 +9,12 @@
- 
- ocamlPackages.buildDunePackage rec {
-   pname = "ligo";
--  version = "0.53.0";
-+  version = "0.54.0";
-   src = fetchFromGitLab {
-     owner = "ligolang";
-     repo = "ligo";
-     rev = version;
--    sha256 = "sha256-WNiN9UrwXCwfxWnR5oPm9sGWelQCpooCXh43T2QaOnI=";
-+    sha256 = "sha256-Iq72gDaS05yhxAYjIUrqiCwBkx5aWbVpYPcQlgojhNU=";
-     fetchSubmodules = true;
-   };
- 
-@@ -78,6 +78,7 @@ ocamlPackages.buildDunePackage rec {
-     ipaddr
-     bls12-381
-     bls12-381-legacy
-+    bls12-381-signature
-     ptime
-     mtime
-     lwt_log
+Merged into master as 3d62cd9a6c3119a04bcc314300addbe4a333b6b3.
