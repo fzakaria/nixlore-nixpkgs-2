@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.bismuth: 3.1.3 -> 3.1.4
-Date: Mon, 24 Oct 2022 21:49:14 +0000
-Message-ID: <197120.closed.1666648154@nixpkgs.nixlore.dev>
-In-Reply-To: <197120@nixpkgs.nixlore.dev>
-References: <197120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] awscli2: 2.7.33 -> 2.8.5
+Date: Mon, 24 Oct 2022 22:05:21 +0000
+Message-ID: <197270.c1289679458@nixpkgs.nixlore.dev>
+In-Reply-To: <197270@nixpkgs.nixlore.dev>
+References: <197270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197120
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197270#issuecomment-1289679458
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I disabled the integration, backend and functional tests (were very slow >= 10 min).
+
+I only kept the unit tests execution to ensure that the program "is mostly tested" without degrading the build time (~2 min)
+
+What do you think?
