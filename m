@@ -1,15 +1,22 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwarfs: 0.6.1 -> 0.6.2
-Date: Mon, 24 Oct 2022 19:34:27 +0000
-Message-ID: <197592.c1289502446@nixpkgs.nixlore.dev>
-In-Reply-To: <197592@nixpkgs.nixlore.dev>
-References: <197592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Update packages maintained by Artturin
+Date: Mon, 24 Oct 2022 19:38:25 +0000
+Message-ID: <197602.r1153677658@nixpkgs.nixlore.dev>
+In-Reply-To: <197602@nixpkgs.nixlore.dev>
+References: <197602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197592#issuecomment-1289502446
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197602#pullrequestreview-1153677658
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As long as an upstream issue is filed about this and that's linked in the comment, I think we should be fine.
+Approved.
+
+Tested `discord-ptb` and it works properly.
+The update script change also looks good.
+
+Can't test `nwg-wrapper` properly since I am not running Wayland, but both it and `flashfocus`' binaries seem to be working properly, producing help text and their expected output given my setup.
+
+Reviewed-by: Infinidoge <Infinidoge@users.noreply.github.com>
