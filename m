@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpu-x: 4.5.0 -> 4.5.1
-Date: Mon, 24 Oct 2022 10:00:18 +0000
-Message-ID: <197522.patch.ef19ad48752d@nixpkgs.nixlore.dev>
-In-Reply-To: <197522@nixpkgs.nixlore.dev>
-References: <197522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.bls12-381-signature: init at 1.0.0
+Date: Mon, 24 Oct 2022 10:10:10 +0000
+Message-ID: <197494.rc1003132759@nixpkgs.nixlore.dev>
+In-Reply-To: <197494.rc1003005293@nixpkgs.nixlore.dev>
+References: <197494@nixpkgs.nixlore.dev> <197494.rc1003005293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197522/commits/ef19ad48752d38813617bf2257b7269688fc1bb6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197494#discussion_r1003132759
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/cpu-x/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/ocaml-modules/bls12-381-signature/default.nix b/pkgs/development/ocaml-modules/bls12-381-signature/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  integers_stubs_js,
+> +}:
+> +
+> +buildDunePackage rec {
+> +  pname = "bls12-381-signature";
+> +  version = "1.0.0";
+> +  src = fetchzip {
+> +    url = "https://gitlab.com/nomadic-labs/cryptography/ocaml-${pname}/-/archive/${version}/ocaml-bls12-381-signature-$¥{version}.tar.bz2";
 
-diff --git a/pkgs/applications/misc/cpu-x/default.nix b/pkgs/applications/misc/cpu-x/default.nix
-index 83acab8704d7..4fc4dd8b6108 100644
---- a/pkgs/applications/misc/cpu-x/default.nix
-+++ b/pkgs/applications/misc/cpu-x/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cpu-x";
--  version = "4.5.0";
-+  version = "4.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "X0rg";
-     repo = "CPU-X";
-     rev = "v${version}";
--    sha256 = "sha256-pkyYfGpACF8kRCCUwEQtA5tMDSShsm+58KzUruc5pXE=";
-+    sha256 = "sha256-rmRfKw2KMLsO3qfy2QznCIugvM2CLSxBUDgIzONYULk=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config wrapGAppsHook nasm makeWrapper ];
+Fixed
