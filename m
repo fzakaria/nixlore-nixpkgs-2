@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.urlextract: 1.6.0 -> 1.7.0
-Date: Mon, 24 Oct 2022 16:04:23 +0000
-Message-ID: <197588.patch.886f852ac2a8@nixpkgs.nixlore.dev>
-In-Reply-To: <197588@nixpkgs.nixlore.dev>
-References: <197588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/grafana: fix issues with rfc42 refactoring
+Date: Mon, 24 Oct 2022 16:28:42 +0000
+Message-ID: <197585.merged.1666628922@nixpkgs.nixlore.dev>
+In-Reply-To: <197585@nixpkgs.nixlore.dev>
+References: <197585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197588/commits/886f852ac2a8b6e1f502c8aa6157ed14cd2b6d76
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197585
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/urlextract/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/urlextract/default.nix b/pkgs/development/python-modules/urlextract/default.nix
-index ce520ba1cca3..960dfadff90c 100644
---- a/pkgs/development/python-modules/urlextract/default.nix
-+++ b/pkgs/development/python-modules/urlextract/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "urlextract";
--  version = "1.6.0";
-+  version = "1.7.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-V08NjFYtN3M2pRVIQMfk7s9UwQKlOJcciX9zEwdaiIc=";
-+    hash = "sha256-DBzgI5EyPhdCexdo6WKsKSsoDF/ownw94mYtrMlmRLI=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as 8a7f3f32716afb1a2875896bfbd44f862b7f4860.
