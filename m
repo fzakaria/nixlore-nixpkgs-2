@@ -1,40 +1,19 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Add support for gnuradio on darwin
-Date: Tue, 25 Oct 2022 02:51:18 +0000
-Message-ID: <197639.c1289906327@nixpkgs.nixlore.dev>
-In-Reply-To: <197639@nixpkgs.nixlore.dev>
-References: <197639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.flake8-bugbear: 22.9.23 -> 22.10.25
+Date: Tue, 25 Oct 2022 02:51:36 +0000
+Message-ID: <197646.r1154057365@nixpkgs.nixlore.dev>
+In-Reply-To: <197646@nixpkgs.nixlore.dev>
+References: <197646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197639#issuecomment-1289906327
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197646#pullrequestreview-1154057365
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 197639` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages marked as broken and skipped:
+Same hash as #197634
 
-- gplates
-- libsForQt512.qwt
-- libsForQt514.qwt
-
-  3 packages failed to build:
-
-- gnuradio3_8Packages.ais
-- gnuradio3_8Packages.grnet
-- gnuradio3_8Packages.osmosdr
-
-  10 packages built:
-
-- gnuradio
-- gnuradio3_8
-- gnuradio3_8Minimal
-- gnuradio3_8Packages.gnuradio
-- gnuradio3_8Packages.rds
-- gnuradio3_9
-- gnuradioMinimal (gnuradio3_9Minimal)
-- gnuradio3_9Packages.gnuradio
-- libsForQt5.qwt
-- testdisk-qt
+Reviewed-by: newAM <newAM@users.noreply.github.com>
