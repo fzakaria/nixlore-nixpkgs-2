@@ -1,13 +1,13 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] go_1_17: remove
-Date: Tue, 25 Oct 2022 08:14:25 +0000
-Message-ID: <185756.rc1004149490@nixpkgs.nixlore.dev>
-In-Reply-To: <185756.patch.134d3cf7f827@nixpkgs.nixlore.dev>
-References: <185756@nixpkgs.nixlore.dev> <185756.patch.134d3cf7f827@nixpkgs.nixlore.dev>
+Date: Tue, 25 Oct 2022 08:24:11 +0000
+Message-ID: <185756.rc1004159979@nixpkgs.nixlore.dev>
+In-Reply-To: <185756.rc1004149490@nixpkgs.nixlore.dev>
+References: <185756@nixpkgs.nixlore.dev> <185756.rc1004149490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185756#discussion_r1004149490
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185756#discussion_r1004159979
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      maintainers = with maintainers; [ mvnetbiz ];
 > +    broken = stdenv.isDarwin; # build fails with go > 1.17
 
-I think `badPlatforms` is the preferred way to mark a package broken like this.
+`badPlatforms` is ambiguous and undocumented.
