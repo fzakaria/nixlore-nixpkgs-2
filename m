@@ -1,27 +1,23 @@
-From: "kfiz" <kfiz@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongoDB: Enable 6.0 update for darwin
-Date: Tue, 25 Oct 2022 09:15:16 +0000
-Message-ID: <197499.rc1004218402@nixpkgs.nixlore.dev>
-In-Reply-To: <197499.rc1004006915@nixpkgs.nixlore.dev>
-References: <197499@nixpkgs.nixlore.dev> <197499.rc1004006915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Dissallow underscore in python pkg attribute
+Date: Tue, 25 Oct 2022 09:35:22 +0000
+Message-ID: <197228.rc1004240473@nixpkgs.nixlore.dev>
+In-Reply-To: <197228.patch.19d0f2610df3@nixpkgs.nixlore.dev>
+References: <197228@nixpkgs.nixlore.dev> <197228.patch.19d0f2610df3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197499#discussion_r1004218402
-X-GitHub-Login: kfiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197228#discussion_r1004240473
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/mongodb/mongodb.nix b/pkgs/servers/nosql/mongodb/mongodb.nix
-> @@ -121,14 +121,14 @@ in stdenv.mkDerivation rec {
-> [...]
->      # Fix debug gcc 11 and clang 12 builds on Fedora
->      # https://github.com/mongodb/mongo/commit/e78b2bf6eaa0c43bd76dbb841add167b443d2bb0.patch
->      substituteInPlace src/mongo/db/query/plan_summary_stats.h --replace '#include <string>' '#include <optional>
->      #include <string>'
->      substituteInPlace src/mongo/db/exec/plan_stats.h --replace '#include <string>' '#include <optional>
->      #include <string>'
-> -  '' + lib.optionalString stdenv.isDarwin ''
-> +  '' + lib.optionalString (stdenv.isDarwin && versionOlder version "6.0") ''
+> diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+> @@ -13,6 +13,12 @@
+>  
+>  (let
+>  
+> +  checkPythonPkgsAttrNames = self: super:
 
-Don't think so. This is basically saying that starting with mongoDB v6 that `substituteInPlace` statement is not needed anymore. So versions <6.0 should continue to work as they will receive the patch.
+Good to have this check!
+(just putting this comment here so it is easier to find this function when reviewing)
