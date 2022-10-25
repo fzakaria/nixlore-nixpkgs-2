@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: don't fixup on darwin
-Date: Tue, 25 Oct 2022 00:24:16 +0000
-Message-ID: <197249.c1289811423@nixpkgs.nixlore.dev>
-In-Reply-To: <197249@nixpkgs.nixlore.dev>
-References: <197249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxcd: 0.35.0 -> 0.36.0
+Date: Tue, 25 Oct 2022 00:41:14 +0000
+Message-ID: <197537.merged.1666658474@nixpkgs.nixlore.dev>
+In-Reply-To: <197537@nixpkgs.nixlore.dev>
+References: <197537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197249#issuecomment-1289811423
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197537
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nix-on-macos-ventura/22733/6
+Merged into master as 422f7cb3613fdc4740dced36ec0d52511405c287.
