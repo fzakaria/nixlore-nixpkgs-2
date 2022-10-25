@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "wyndon" <wyndon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jwm: 2.4.2 -> 2.4.3
-Date: Tue, 25 Oct 2022 21:40:53 +0000
-Message-ID: <197240.merged.1666734053@nixpkgs.nixlore.dev>
-In-Reply-To: <197240@nixpkgs.nixlore.dev>
-References: <197240@nixpkgs.nixlore.dev>
+Subject: Re: IceCat
+Date: Tue, 25 Oct 2022 21:42:24 +0000
+Message-ID: <197432.c1291175017@nixpkgs.nixlore.dev>
+In-Reply-To: <197432@nixpkgs.nixlore.dev>
+References: <197432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197240
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197432#issuecomment-1291175017
+X-GitHub-Login: wyndon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 834a64f03983f137010a0f6f7c4e82ab915c7a6b.
+Why do we need Icecat when we already have Librewolf ?
