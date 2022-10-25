@@ -1,17 +1,22 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "MidAutumnMoon" <MidAutumnMoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build2: 0.14 -> 0.15
-Date: Tue, 25 Oct 2022 06:47:21 +0000
-Message-ID: <197666.c1290062218@nixpkgs.nixlore.dev>
-In-Reply-To: <197666@nixpkgs.nixlore.dev>
-References: <197666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/{listmonk,croc,galene}: set proper SystemCallFilter
+Date: Tue, 25 Oct 2022 06:47:52 +0000
+Message-ID: <197657.rc1004068843@nixpkgs.nixlore.dev>
+In-Reply-To: <197657.rc1004054681@nixpkgs.nixlore.dev>
+References: <197657@nixpkgs.nixlore.dev> <197657.rc1004054681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197666#issuecomment-1290062218
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197657#discussion_r1004068843
+X-GitHub-Login: MidAutumnMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/196516
+> diff --git a/nixos/modules/services/mail/listmonk.nix b/nixos/modules/services/mail/listmonk.nix
+> @@ -202,7 +202,7 @@ in {
+>          NoNewPrivileges = true;
+>          CapabilityBoundingSet = "";
+>          SystemCallArchitecture = "native";
+> -        SystemCallFilter = [ "@system-service" "~@privileged" "@resources" ];
 
-Did we do anything differently?
+My guess is that the original module author either had a typo, or misunderstood how a list parameter works in NixOS systemd module :/, so I removed it for clarity.
