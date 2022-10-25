@@ -1,34 +1,46 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eduke32: 20210910 -> 20221026
-Date: Tue, 25 Oct 2022 22:10:15 +0000
-Message-ID: <197798.c1291196023@nixpkgs.nixlore.dev>
-In-Reply-To: <197798@nixpkgs.nixlore.dev>
-References: <197798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: 106.0.5249.119 -> 107.0.5304.68
+Date: Tue, 25 Oct 2022 22:11:12 +0000
+Message-ID: <197799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197798#issuecomment-1291196023
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197799
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does it build for you? Fails here as:
-```
-build flags: -j16 SHELL=/nix/store/dd3713mm8wql4r2d5jxx0f58g16nfm4h-bash-5.1-p16/bin/bash SDLCONFIG=/nix/store/7j59kg0bsr5
-9k7bqp0s4h5gybbqd160z-SDL2-2.24.0/bin/sdl2-config
-Building object obj/duke3d/astub.o...^MBuilding object obj/duke3d/sounds_mapster32.o...^MBuilding object obj/duke3d/build_
-icon.o...^MBuilding object obj/duke3d/m32common.o...^MBuilding object obj/duke3d/m32def.o...^MBuilding object obj/duke3d/m
-32exec.o...^MBuilding object obj/duke3d/m32vars.o...^MBuilding object obj/build/build.o...^MBuilding object obj/build/conf
-ig.o...^MBuilding object obj/build/startgtk.editor.o...^MBuilding: make  - -j16 --jobserver-auth=4,5 -- SDLCONFIG=/nix/sto
-re/7j59kg0bsr59k7bqp0s4h5gybbqd160z-SDL2-2.24.0/bin/sdl2-config SHELL=/nix/store/dd3713mm8wql4r2d5jxx0f58g16nfm4h-bash-5.1
--p16/bin/bash
-Building object obj/duke3d/actors.o...^MBuilding object obj/duke3d/anim.o...^MBuilding object obj/duke3d/cheats.o...^MBuil
-ding object obj/duke3d/cmdline.o...^MBuilding object obj/duke3d/config.o...^MIn file included from source/duke3d/rsrc/eduk
-e32_icon.c:2,
-                 from source/duke3d/rsrc/build_icon.c:1:
-source/build/include/sdl_inc.h:17:12: fatal error: SDL2/SDL.h: No such file or directory
-   17 | #  include <SDL2/SDL.h>
-      |            ^~~~~~~~~~~~
-compilation terminated.
-Failed building obj/duke3d/build_icon.o from source/duke3d/rsrc/build_icon.c!
-```
+https://chromereleases.googleblog.com/2022/10/stable-channel-update-for-desktop_25.html
+
+This update includes 14 security fixes.
+
+CVEs:
+CVE-2022-3652 CVE-2022-3653 CVE-2022-3654 CVE-2022-3655 CVE-2022-3656 CVE-2022-3657 CVE-2022-3658 CVE-2022-3659 CVE-2022-3660 CVE-2022-3661
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/197799
+base-commit: 34890f4f61cca907c6cc5dc58c857d353345c7a2
