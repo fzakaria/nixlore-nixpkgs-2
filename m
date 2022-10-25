@@ -1,15 +1,21 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] citrix_workspace: 22.07.0 -> 22.12.0
-Date: Tue, 25 Oct 2022 07:27:56 +0000
-Message-ID: <196585.c1290111998@nixpkgs.nixlore.dev>
-In-Reply-To: <196585@nixpkgs.nixlore.dev>
-References: <196585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bottles: 2022.5.28-trento-3 -> 2022.10.14.1
+Date: Tue, 25 Oct 2022 07:34:24 +0000
+Message-ID: <196817.r1154234467@nixpkgs.nixlore.dev>
+In-Reply-To: <196817@nixpkgs.nixlore.dev>
+References: <196817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196585#issuecomment-1290111998
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196817#pullrequestreview-1154234467
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @cawilliamson, I just checked `selfservice.desktop` and it points to `bin/selfservice` which is the same what you execute from the CLI. So if it works from the CLI, then it must be due to your `PATH` or other environment variables which aren't set if you launch the desktop file directly. My conclusion is that our wrapper is incomplete and missing something which fixes the glib-networking issue (obviously, this is loaded somehow dynamically).
+Changes requested.
+
+Awesome work, overall LGTM, just a few questions though.
+
+The lag in the UI can be something blocking an async request, maybe?
+
+I have nuked `~/.local/share/bottles/` a few times to track the issue between versions but did not get lucky, since upstream is responsive, opening an issue may help clarify the case or at least help with debug.
