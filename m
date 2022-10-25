@@ -1,52 +1,41 @@
-From: "Occhioverde" <Occhioverde@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: LanguageTool builder fails with exit code 141
-Date: Tue, 25 Oct 2022 19:46:11 +0000
-Message-ID: <197785@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] svtplay-dl: 4.13 -> 4.14
+Date: Tue, 25 Oct 2022 20:03:05 +0000
+Message-ID: <197786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197785
-X-GitHub-Login: Occhioverde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197786
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Add `languagetool.enable = true;` to your system module's `services`
-2. Rebuild your system
-3. See the error in log
+###### Description of changes
 
-### Build log
-```console
-root@Ricky-First-Laptop /e/nixos# nixos-rebuild switch
-building the system configuration...
-error: builder for '/nix/store/1cvd7xgpdc94kkwxk2vqdbr37snhacic-languagetool.conf.drv' failed with exit code 141
-error: 1 dependencies of derivation '/nix/store/dsrvvhrhalr8li1i9vq0r2xmb52ywcnk-unit-languagetool.service.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/9w66lswkz6bxh6h06vfaf59clvc9ysmy-system-units.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/3z6f7snlqnwv4xc1ribq8kfwhw91sfzj-etc.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/b56bdlln9b5s30qyz8qk0a4x4pk51yl4-nixos-system-Ricky-First-Laptop-22.11.20221025.f994293.drv' failed to build
-```
+Bump svtplay-dl.
 
-### Additional context
-The Nix Flake is locked on Nixpkgs Unstable rev. f994293d1eb8812f032e8919e10a594567cf6ef7
+###### Things done
 
-### Notify maintainers
-@edwtjo
-@fedeinthemix
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-root@Ricky-First-Laptop /e/nixos# nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 5.19.12-zen1, NixOS, 22.11 (Raccoon), 22.11.20221013.ba187fb`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(root): `"nixos-22.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/197785
+GitHub: https://github.com/NixOS/nixpkgs/pull/197786
+base-commit: 3689a76637f9b233529ec79d0927142ff28b0a5a
