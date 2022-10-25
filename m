@@ -1,29 +1,23 @@
-From: "stnert" <stnert@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Bugfix -> deltachat-desktop
-Date: Tue, 25 Oct 2022 21:37:59 +0000
-Message-ID: <197796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "meson: expose python3 in passthru"
+Date: Tue, 25 Oct 2022 21:41:23 +0000
+Message-ID: <197760.r1155533958@nixpkgs.nixlore.dev>
+In-Reply-To: <197760@nixpkgs.nixlore.dev>
+References: <197760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197796
-X-GitHub-Login: stnert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197760#pullrequestreview-1155533958
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the tests made with the binary, the problem is in the libdeltachat version, I have up the default.nix for more information. 
+Approved.
 
-Thanks to support -> @hugosenari
+Nice.
 
-Print of build -> ![Screenshot from 2022-10-25 17-36-12](https://user-images.githubusercontent.com/48295298/197886399-2f32f894-0a37-4779-809b-3a03642e8462.png)
+`nixpkgs-review` happy for me, macos 10.15, nixos x86_64 & aarch64.
 
-Default.nix with the corrections  -> https://github.com/stnert/My-Configuration-NixOS/blob/main/default.nix
+Might be worth updating the commit message now that it does more than revert the meson commit, or split it into two commits.
 
-###### Notify maintainers
-@thiagokokada @Misterio77 
-
-maintainer:
- 
-@dotlambda
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/197796
+Reviewed-by: risicle <risicle@users.noreply.github.com>
