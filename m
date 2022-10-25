@@ -1,39 +1,36 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] gnome.nixos-gsettings-overrides: Ensure the settings are not overwritten
-Date: Tue, 25 Oct 2022 21:04:11 +0000
-Message-ID: <197794.patch.9e99c0195db8@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] snappymail: 2.18.6 -> 2.19.2
+Date: Tue, 25 Oct 2022 21:04:12 +0000
+Message-ID: <197794.patch.6d7fbc7887a1@nixpkgs.nixlore.dev>
 In-Reply-To: <197794@nixpkgs.nixlore.dev>
 References: <197794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/9e99c0195db854285e11af1c99c17fd503c1bd19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/6d7fbc7887a1a122ac003a6f88be002b061f5f49
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/commit/1d4bddaed58c23fbfb4df0bf80d5ffd6803a6a34
-started copying override files from packages into the schema for compilation.
-`gsettings-desktop-schemas` package contains `remove-backgrounds.gschema.override`
-which is later in the alphabet than `nixos-defaults.gschema.override`
-so it would take precedence over the values from the GNOME NixOS module,
-causing the background to not be set, among other things.
-
-Let’s rename the override file coming from the module to be applied last.
 ---
- pkgs/desktops/gnome/nixos/gsettings-overrides/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/snappymail/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/nixos/gsettings-overrides/default.nix b/pkgs/desktops/gnome/nixos/gsettings-overrides/default.nix
-index e75e2eb1e887..fbe08a93d89d 100644
---- a/pkgs/desktops/gnome/nixos/gsettings-overrides/default.nix
-+++ b/pkgs/desktops/gnome/nixos/gsettings-overrides/default.nix
-@@ -47,7 +47,7 @@ runCommand "gnome-gsettings-overrides" { preferLocalBuild = true; } ''
-   ${concatMapStringsSep "\n" (pkg: "cp -rf \"${glib.getSchemaPath pkg}\"/*.xml \"${glib.getSchemaPath pkg}\"/*.gschema.override \"$schema_dir\"") gsettingsOverridePackages}
+diff --git a/pkgs/servers/snappymail/default.nix b/pkgs/servers/snappymail/default.nix
+index ef23614f436c..678540c4195c 100644
+--- a/pkgs/servers/snappymail/default.nix
++++ b/pkgs/servers/snappymail/default.nix
+@@ -2,11 +2,11 @@
+ , dataPath ? "/var/lib/snappymail" }:
+ stdenv.mkDerivation rec {
+   pname = "snappymail";
+-  version = "2.18.6";
++  version = "2.19.2";
  
-   chmod -R a+w "$data_dir"
--  cat - > "$schema_dir/nixos-defaults.gschema.override" <<- EOF
-+  cat - > "$schema_dir/zz-nixos-defaults.gschema.override" <<- EOF
-   ${gsettingsOverrides}
-   EOF
+   src = fetchurl {
+     url = "https://github.com/the-djmaze/snappymail/releases/download/v${version}/snappymail-${version}.tar.gz";
+-    sha256 = "sha256-BoRumpU9HjkNDr113LvIGmpsLlRJtAmGhSBcUoGO8Vc=";
++    sha256 = "sha256-nIv70cS+7euRvtarI6DeXNst8a0rLVClYQ7CJubQUBU=";
+   };
  
+   sourceRoot = "snappymail";
