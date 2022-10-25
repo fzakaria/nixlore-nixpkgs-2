@@ -1,36 +1,38 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] snappymail: 2.18.6 -> 2.19.2
-Date: Tue, 25 Oct 2022 21:04:12 +0000
-Message-ID: <197794.patch.6d7fbc7887a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] nordzy-icon-theme: 1.7 -> 1.7.3
+Date: Tue, 25 Oct 2022 21:04:13 +0000
+Message-ID: <197794.patch.08ac27cd9afb@nixpkgs.nixlore.dev>
 In-Reply-To: <197794@nixpkgs.nixlore.dev>
 References: <197794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/6d7fbc7887a1a122ac003a6f88be002b061f5f49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/08ac27cd9afb55df4526f5b3e6b2c3f99ead2850
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/snappymail/default.nix | 4 ++--
+ pkgs/data/icons/nordzy-icon-theme/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/snappymail/default.nix b/pkgs/servers/snappymail/default.nix
-index ef23614f436c..678540c4195c 100644
---- a/pkgs/servers/snappymail/default.nix
-+++ b/pkgs/servers/snappymail/default.nix
-@@ -2,11 +2,11 @@
- , dataPath ? "/var/lib/snappymail" }:
- stdenv.mkDerivation rec {
-   pname = "snappymail";
--  version = "2.18.6";
-+  version = "2.19.2";
+diff --git a/pkgs/data/icons/nordzy-icon-theme/default.nix b/pkgs/data/icons/nordzy-icon-theme/default.nix
+index 23bb6564d451..2de1d81dd415 100644
+--- a/pkgs/data/icons/nordzy-icon-theme/default.nix
++++ b/pkgs/data/icons/nordzy-icon-theme/default.nix
+@@ -8,13 +8,13 @@
  
-   src = fetchurl {
-     url = "https://github.com/the-djmaze/snappymail/releases/download/v${version}/snappymail-${version}.tar.gz";
--    sha256 = "sha256-BoRumpU9HjkNDr113LvIGmpsLlRJtAmGhSBcUoGO8Vc=";
-+    sha256 = "sha256-nIv70cS+7euRvtarI6DeXNst8a0rLVClYQ7CJubQUBU=";
+ stdenvNoCC.mkDerivation rec {
+   pname = "nordzy-icon-theme";
+-  version = "1.7";
++  version = "1.7.3";
+ 
+   src = fetchFromGitHub {
+     owner = "alvatip";
+     repo = "Nordzy-icon";
+     rev = version;
+-    sha256 = "sha256-pyWEHP7tqg7Cca38a7cGTCx/PCQ+OqG2koxQB6PSzkA=";
++    sha256 = "sha256-hKWfUlZqDKFwy4/jnZ9hnAClR7tuAa8sVf5DKmRa/XY=";
    };
  
-   sourceRoot = "snappymail";
+   # In the post patch phase we should first make sure to patch shebangs.
