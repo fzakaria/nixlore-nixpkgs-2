@@ -1,36 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.xattr: 0.9.9 -> 0.10.0
-Date: Tue, 25 Oct 2022 12:52:21 +0000
-Message-ID: <197729.patch.f396720ef21a@nixpkgs.nixlore.dev>
-In-Reply-To: <197729@nixpkgs.nixlore.dev>
-References: <197729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-appservice-irc: 0.35.1 -> 0.36.0
+Date: Tue, 25 Oct 2022 12:53:29 +0000
+Message-ID: <197699.c1290507694@nixpkgs.nixlore.dev>
+In-Reply-To: <197699@nixpkgs.nixlore.dev>
+References: <197699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197729/commits/f396720ef21af95ad184ebf514f6b28623200ec0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197699#issuecomment-1290507694
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xattr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The `npm install` step in node2nix is supposed to be an optional "check" step to ensure nothing is missing according to node2nix docs and when npmv8 started running more scripts at `npm install`, a lot of packages broke because they had questionable install scripts that had expectations node2nix didn't meet (and were generally more related to creating packages than actual building/installing)
 
-diff --git a/pkgs/development/python-modules/xattr/default.nix b/pkgs/development/python-modules/xattr/default.nix
-index 28b9f809dd00..ee31542d08b9 100644
---- a/pkgs/development/python-modules/xattr/default.nix
-+++ b/pkgs/development/python-modules/xattr/default.nix
-@@ -7,11 +7,11 @@
- 
- buildPythonPackage rec {
-   pname = "xattr";
--  version = "0.9.9";
-+  version = "0.10.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "09cb7e1efb3aa1b4991d6be4eb25b73dc518b4fe894f0915f5b0dcede972f346";
-+    sha256 = "sha256-ciZS0qUyTheJHEFtTHbZHM+YgwqPUWoN6FM86GfzrK8=";
-   };
- 
-   propagatedBuildInputs = [ cffi ];
+The `npm rebuild` step should be running the `build` script (which is all the `prepare` script does), though, should it not?
+
+(Also it's probably slightly more correct to say the real reason install scripts were ignored is that I don't know what I'm doing and was just trying to make everything in `nodePackages` work about as well as it did before just with a recent Node version. So if someone who knows more about npm than me can provide more guidance on that, I would very much appreciate assistance if I had done anything wrong)
