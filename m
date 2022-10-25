@@ -1,36 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] tidal-hifi: 4.3.0 -> 4.3.1
-Date: Tue, 25 Oct 2022 21:04:53 +0000
-Message-ID: <197794.patch.184c58fd4a44@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] zellij: 0.31.4 -> 0.32.0
+Date: Tue, 25 Oct 2022 21:04:54 +0000
+Message-ID: <197794.patch.ada6c249c603@nixpkgs.nixlore.dev>
 In-Reply-To: <197794@nixpkgs.nixlore.dev>
 References: <197794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/184c58fd4a446a70620688cd8938b8451ae7b612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/ada6c249c6031ddf248c1c51a5faac5ff12e3e2a
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/applications/audio/tidal-hifi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/zellij/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/audio/tidal-hifi/default.nix b/pkgs/applications/audio/tidal-hifi/default.nix
-index f81854aec28f..8905351da533 100644
---- a/pkgs/applications/audio/tidal-hifi/default.nix
-+++ b/pkgs/applications/audio/tidal-hifi/default.nix
-@@ -37,11 +37,11 @@
+diff --git a/pkgs/tools/misc/zellij/default.nix b/pkgs/tools/misc/zellij/default.nix
+index f1b7ec062b27..a1cc57ea52f0 100644
+--- a/pkgs/tools/misc/zellij/default.nix
++++ b/pkgs/tools/misc/zellij/default.nix
+@@ -15,16 +15,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "tidal-hifi";
--  version = "4.3.0";
-+  version = "4.3.1";
+ rustPlatform.buildRustPackage rec {
+   pname = "zellij";
+-  version = "0.31.4";
++  version = "0.32.0";
  
-   src = fetchurl {
-     url = "https://github.com/Mastermindzh/tidal-hifi/releases/download/${version}/tidal-hifi_${version}_amd64.deb";
--    sha256 = "sha256-/ZESysxaDhMpyTKHjjoRMiLM7SMESA5VIfgWCqdyDck=";
-+    sha256 = "sha256-Q+K8oF1VEsuhmhPH6K3as1+71vCfaKCdzRzCIxtiXvE=";
+   src = fetchFromGitHub {
+     owner = "zellij-org";
+     repo = "zellij";
+     rev = "v${version}";
+-    sha256 = "sha256-eULdBwQNquk4jj1SjdMsAN7S7mBSZs7jVAwMyFvOlWk=";
++    sha256 = "sha256-AZSchcWYg9G7lps6EgupPksXbvKzrs8wlse1jsbC8Rs=";
    };
  
-   nativeBuildInputs = [ autoPatchelfHook dpkg makeWrapper ];
+-  cargoSha256 = "sha256-bKOY1r5SxAI9D+9YkYhX2l+pm2kZ6GEU2cf5NFqhuSU=";
++  cargoSha256 = "sha256-UZb5jVO5E4Yin5ua9QVsRzQGa35Onm4s/w7ys31+vX4=";
+ 
+   nativeBuildInputs = [
+     mandown
