@@ -1,19 +1,19 @@
 From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sumneko-lua-language-server: set log path to `$XDG_CACHE_HOME`
-Date: Tue, 25 Oct 2022 21:17:47 +0000
-Message-ID: <197410.r1155510419@nixpkgs.nixlore.dev>
-In-Reply-To: <197410@nixpkgs.nixlore.dev>
-References: <197410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fava: 1.22.3 -> 1.23
+Date: Tue, 25 Oct 2022 21:20:07 +0000
+Message-ID: <197452.c1291156732@nixpkgs.nixlore.dev>
+In-Reply-To: <197452@nixpkgs.nixlore.dev>
+References: <197452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197410#pullrequestreview-1155510419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197452#issuecomment-1291156732
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 197452` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  1 package built:
 
-Reviewed-by: ck3d <ck3d@users.noreply.github.com>
+- fava
