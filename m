@@ -1,15 +1,17 @@
-From: "MidAutumnMoon" <MidAutumnMoon@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Go 1.19 binaries that use `@resources` SystemCallFilter crashing on startup due to SECCOMP failure
-Date: Tue, 25 Oct 2022 08:04:32 +0000
-Message-ID: <197443.c1290152181@nixpkgs.nixlore.dev>
-In-Reply-To: <197443@nixpkgs.nixlore.dev>
-References: <197443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filezilla: 3.60.2 -> 3.61.0
+Date: Tue, 25 Oct 2022 08:05:50 +0000
+Message-ID: <197526.r1154327074@nixpkgs.nixlore.dev>
+In-Reply-To: <197526@nixpkgs.nixlore.dev>
+References: <197526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197443#issuecomment-1290152181
-X-GitHub-Login: MidAutumnMoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197526#pullrequestreview-1154327074
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @ehmry Could you take a look at `yggdrasil`'s tests?
+Approved.
+
+Reviewed-by: pSub <pSub@users.noreply.github.com>
