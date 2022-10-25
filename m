@@ -1,23 +1,15 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "ameertaweel" <ameertaweel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_=F0=9F=A6=9D_NixOS_22.11_-_Release_schedule?=
-Date: Tue, 25 Oct 2022 07:28:34 +0000
-Message-ID: <193585.c1290112677@nixpkgs.nixlore.dev>
-In-Reply-To: <193585@nixpkgs.nixlore.dev>
-References: <193585@nixpkgs.nixlore.dev>
+Subject: Re: NetworkManager fails to connect to enterprise network
+Date: Tue, 25 Oct 2022 12:03:02 +0000
+Message-ID: <193646.c1290436576@nixpkgs.nixlore.dev>
+In-Reply-To: <193646@nixpkgs.nixlore.dev>
+References: <193646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193585#issuecomment-1290112677
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193646#issuecomment-1290436576
+X-GitHub-Login: ameertaweel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found this issue by accident, it would be nice if the release schedule would be announced on the forum like it has happened the last releases, and if it is just a "schedule is available at GitHub, please follow the link".
-
-The release schedule is a major piece of information and relevant to all of us, not only to those that follow GH issues. It should therefore be announced on all available channels.
-
-In my opinion this includes, but is not limited to:
-
-* The discourse
-* The website (blog?)
-* Matrix channel subject
+@fee1-dead sure, but can you please tell me the exact command to run? This is the first time I deal with `wpa_supplicant`...
