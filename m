@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] argo: 3.4.1 -> 3.4.2
-Date: Tue, 25 Oct 2022 21:04:35 +0000
-Message-ID: <197794.patch.0d0251b5cefa@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] blueman: 2.3.2 -> 2.3.4
+Date: Tue, 25 Oct 2022 21:04:36 +0000
+Message-ID: <197794.patch.0b35b258aed6@nixpkgs.nixlore.dev>
 In-Reply-To: <197794@nixpkgs.nixlore.dev>
 References: <197794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/0d0251b5cefa8434855315062e8e36596788f081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/0b35b258aed68d2aac1924a583e11d8c4e11f54e
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/blueman-project/blueman/compare/2.3.2...2.3.4
 ---
- pkgs/applications/networking/cluster/argo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/bluetooth/blueman/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/argo/default.nix b/pkgs/applications/networking/cluster/argo/default.nix
-index 3fd45f3e9c28..cefe6b575be1 100644
---- a/pkgs/applications/networking/cluster/argo/default.nix
-+++ b/pkgs/applications/networking/cluster/argo/default.nix
-@@ -19,16 +19,16 @@ let
- in
- buildGoModule rec {
-   pname = "argo";
--  version = "3.4.1";
-+  version = "3.4.2";
+diff --git a/pkgs/tools/bluetooth/blueman/default.nix b/pkgs/tools/bluetooth/blueman/default.nix
+index 1aa668d86f4d..27d4f2d7f1af 100644
+--- a/pkgs/tools/bluetooth/blueman/default.nix
++++ b/pkgs/tools/bluetooth/blueman/default.nix
+@@ -1,24 +1,23 @@
+ { config, stdenv, lib, fetchurl, intltool, pkg-config, python3Packages, bluez, gtk3
+ , obex_data_server, xdg-utils, dnsmasq, dhcp, libappindicator, iproute2
+-, gnome, librsvg, wrapGAppsHook, gobject-introspection, autoreconfHook
+-, networkmanager, withPulseAudio ? config.pulseaudio or stdenv.isLinux, libpulseaudio, fetchpatch }:
++, gnome, librsvg, wrapGAppsHook, gobject-introspection
++, networkmanager, withPulseAudio ? config.pulseaudio or stdenv.isLinux, libpulseaudio }:
  
-   src = fetchFromGitHub {
-     owner = "argoproj";
-     repo = "argo";
-     rev = "v${version}";
--    sha256 = "sha256-bAfND84mbJulv0IO6JF2c+ZbwKeND8AVAJHmdMmhZ/s=";
-+    sha256 = "sha256-ST5XVgij1h+4EWLlwdFmIYZ0RPSH5IoTw0YdP0a+Sa4=";
+ let
+   pythonPackages = python3Packages;
+ 
+ in stdenv.mkDerivation rec {
+   pname = "blueman";
+-  version = "2.3.2";
++  version = "2.3.4";
+ 
+   src = fetchurl {
+     url = "https://github.com/blueman-project/blueman/releases/download/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-hM99f9Fzh1HHfgYF9y5M3UtyMHindo/j81MJmToDUK4=";
++    sha256 = "sha256-wgYzghQ38yydPRkOzXDR4vclXXSn1pefInEb3C5WAVI=";
    };
  
--  vendorSha256 = "sha256-S4p56/OZpufpi71aueYTvPcM4LoZWyAhcAzUUUrUw4Q=";
-+  vendorSha256 = "sha256-h6Ioy1wBOAOCGcqcLlPyqX5pyx22BIiHKx4ct0HmnyA=";
+   nativeBuildInputs = [
+     gobject-introspection intltool pkg-config pythonPackages.cython
+     pythonPackages.wrapPython wrapGAppsHook
+-    autoreconfHook # drop when below patch is removed
+   ];
  
-   doCheck = false;
- 
+   buildInputs = [ bluez gtk3 pythonPackages.python librsvg
