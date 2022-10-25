@@ -1,37 +1,39 @@
-From: "Austin Butler" <austinabutler@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] python3Packages.google-cloud-iam: 2.8.2 -> 2.9.0
-Date: Tue, 25 Oct 2022 21:04:51 +0000
-Message-ID: <197794.patch.92ffa1d783de@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] python310Packages.jc: 1.22.0 -> 1.22.1
+Date: Tue, 25 Oct 2022 21:04:52 +0000
+Message-ID: <197794.patch.37a30e698bad@nixpkgs.nixlore.dev>
 In-Reply-To: <197794@nixpkgs.nixlore.dev>
 References: <197794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/92ffa1d783deda23f828fc10a2aa1a3af3d76d44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/37a30e698badb555cc618cff0d781c1702105d2e
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/google-cloud-iam/default.nix | 4 ++--
+ pkgs/development/python-modules/jc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-iam/default.nix b/pkgs/development/python-modules/google-cloud-iam/default.nix
-index 8070d76d4148..21ca4ff099fe 100644
---- a/pkgs/development/python-modules/google-cloud-iam/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-iam/default.nix
-@@ -12,12 +12,12 @@
+diff --git a/pkgs/development/python-modules/jc/default.nix b/pkgs/development/python-modules/jc/default.nix
+index f0c808459d2f..9c097335b2c3 100644
+--- a/pkgs/development/python-modules/jc/default.nix
++++ b/pkgs/development/python-modules/jc/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-iam";
--  version = "2.8.2";
-+  version = "2.9.0";
+   pname = "jc";
+-  version = "1.22.0";
++  version = "1.22.1";
    disabled = pythonOlder "3.6";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-QrMYsuj9BremQGxociZRGIm/4aQRDHC7dRz6uo1PzOI=";
-+    sha256 = "sha256-/FPuPDJC+AuRNCtKv7pFrpsOlopPFEV/KggDWulRU8A=";
+   src = fetchFromGitHub {
+     owner = "kellyjonbrazil";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-cRa52rFZlSH0D5u9L7NcWbQGCNdOlRE2koRi8VgVpAo=";
++    sha256 = "sha256-cD+Fzjtj2rqe6zCIBYmBiUGlZTkIvjM+Aw+/gE1bbRY=";
    };
  
-   propagatedBuildInputs = [ google-api-core libcst proto-plus ];
+   propagatedBuildInputs = [ ruamel-yaml xmltodict pygments ];
