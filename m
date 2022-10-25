@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_=F0=9F=A6=9D_NixOS_22.11_-_Feature_Freeze_&_Release_Blocker?= =?utf-8?q?s?=
-Date: Tue, 25 Oct 2022 09:43:08 +0000
-Message-ID: <194208.c1290276763@nixpkgs.nixlore.dev>
-In-Reply-To: <194208@nixpkgs.nixlore.dev>
-References: <194208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvme-cli: 1.16 -> 2.1.2
+Date: Tue, 25 Oct 2022 12:59:25 +0000
+Message-ID: <194537.closed.1666702765@nixpkgs.nixlore.dev>
+In-Reply-To: <194537@nixpkgs.nixlore.dev>
+References: <194537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194208#issuecomment-1290276763
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194537
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] I just found a crash in our acme service (lego), which looks like a release blocker to me: https://github.com/NixOS/nixpkgs/pull/197702
+Closed without merging.
