@@ -1,18 +1,23 @@
-From: "archer-65" <archer-65@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.dbus-next fails to build
-Date: Tue, 25 Oct 2022 20:09:42 +0000
-Message-ID: <197408.c1291079514@nixpkgs.nixlore.dev>
-In-Reply-To: <197408@nixpkgs.nixlore.dev>
-References: <197408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prismlauncher: add qt6 build, move legacy qt5 build to prismlauncher-qt5
+Date: Tue, 25 Oct 2022 20:22:49 +0000
+Message-ID: <197150.rc1004930407@nixpkgs.nixlore.dev>
+In-Reply-To: <197150.rc1002596929@nixpkgs.nixlore.dev>
+References: <197150@nixpkgs.nixlore.dev> <197150.rc1002596929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197408#issuecomment-1291079514
-X-GitHub-Login: archer-65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197150#discussion_r1004930407
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note that the downgrade would undo some security fixes; see PR #195264
-> ... which is also why we backported this problem to 22.05.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -34254,7 +34254,9 @@ with pkgs;
+>  
+>    planetary_annihilation = callPackage ../games/planetaryannihilation { };
+>  
+> -  prismlauncher = libsForQt5.callPackage ../games/prismlauncher { };
+> +  prismlauncher-qt5 = libsForQt5.callPackage ../games/prismlauncher { };
 
-I see...I'll wait to re-enable qtile then
+@SuperSandro2000 any more input given these replies?
