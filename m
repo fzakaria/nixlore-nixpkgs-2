@@ -1,42 +1,153 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rocfft: init at 1.0.18-5.3.1
-Date: Tue, 25 Oct 2022 08:42:09 +0000
-Message-ID: <197693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rocfft: init at 1.0.18-5.3.1
+Date: Tue, 25 Oct 2022 08:42:10 +0000
+Message-ID: <197693.patch.77d62ecd2a20@nixpkgs.nixlore.dev>
+In-Reply-To: <197693@nixpkgs.nixlore.dev>
+References: <197693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197693/commits/77d62ecd2a20fc90c401060122d2ebb3a4b90f6e
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Tracking: #197885
-Sixth part in a whole bunch of porting...
-``rocfft.passthru.tests`` will likely always fail due to it being in a vm. I am unsure as to the status of tests on hardware, there many of them and while the majority do seem to pass, some fail. May be client-specific as I can't find any reason for the package to be causing the failures.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197693
-base-commit: 5e4062b90166efeb53b49221834e2d1c75c90088
+ pkgs/development/libraries/rocfft/default.nix | 114 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 2 files changed, 116 insertions(+)
+ create mode 100644 pkgs/development/libraries/rocfft/default.nix
+
+diff --git a/pkgs/development/libraries/rocfft/default.nix b/pkgs/development/libraries/rocfft/default.nix
+new file mode 100644
+index 000000000000..9dbc5a66fb18
+--- /dev/null
++++ b/pkgs/development/libraries/rocfft/default.nix
+@@ -0,0 +1,114 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, rocm-cmake
++, rocm-runtime
++, rocm-device-libs
++, rocm-comgr
++, hip
++, sqlite
++, python3
++, gtest ? null
++, boost ? null
++, fftw ? null
++, fftwFloat ? null
++, llvmPackages ? null
++, buildTests ? false
++, buildBenchmarks ? false
++}:
++
++assert buildTests -> gtest != null;
++assert buildBenchmarks -> fftw != null;
++assert buildBenchmarks -> fftwFloat != null;
++assert (buildTests || buildBenchmarks) -> boost != null;
++assert (buildTests || buildBenchmarks) -> llvmPackages != null;
++
++stdenv.mkDerivation rec {
++  pname = "rocfft";
++  rocmVersion = "5.3.1";
++  version = "1.0.18-${rocmVersion}";
++
++  outputs = [
++    "out"
++  ] ++ lib.optionals buildTests [
++    "test"
++  ] ++ lib.optionals buildBenchmarks [
++    "benchmark"
++  ];
++
++  src = fetchFromGitHub {
++    owner = "ROCmSoftwarePlatform";
++    repo = "rocFFT";
++    rev = "rocm-${rocmVersion}";
++    hash = "sha256-jb2F1fRe+YLloYJ/KtzrptUDhmdBDBtddeW/g55owKM=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    rocm-cmake
++    hip
++  ];
++
++  buildInputs = [
++    rocm-runtime
++    rocm-device-libs
++    rocm-comgr
++    sqlite
++    python3
++  ] ++ lib.optionals buildTests [
++    gtest
++  ] ++ lib.optionals (buildTests || buildBenchmarks) [
++    boost
++    fftw
++    fftwFloat
++    llvmPackages.openmp
++  ];
++
++  propogatedBuildInputs = lib.optionals buildTests [
++    fftw
++    fftwFloat
++  ];
++
++  cmakeFlags = [
++    "-DCMAKE_C_COMPILER=hipcc"
++    "-DCMAKE_CXX_COMPILER=hipcc"
++    "-DUSE_HIP_CLANG=ON"
++    "-DSQLITE_USE_SYSTEM_PACKAGE=ON"
++    # Manually define CMAKE_INSTALL_<DIR>
++    # See: https://github.com/NixOS/nixpkgs/pull/197838
++    "-DCMAKE_INSTALL_BINDIR=bin"
++    "-DCMAKE_INSTALL_LIBDIR=lib"
++    "-DCMAKE_INSTALL_INCLUDEDIR=include"
++  ] ++ lib.optionals buildTests [
++    "-DBUILD_CLIENTS_TESTS=ON"
++  ] ++ lib.optionals buildBenchmarks [
++    "-DBUILD_CLIENTS_RIDER=ON"
++    "-DBUILD_CLIENTS_SAMPLES=ON"
++  ];
++
++  postInstall = lib.optionalString buildTests ''
++    mkdir -p $test/{bin,lib/fftw}
++    cp -a $out/bin/* $test/bin
++    ln -s ${fftw}/lib/libfftw*.so $test/lib/fftw
++    ln -s ${fftwFloat}/lib/libfftw*.so $test/lib/fftw
++    rm -r $out/lib/fftw
++    rm $test/bin/{rocfft_rtc_helper,*-rider} || true
++  '' + lib.optionalString buildBenchmarks ''
++    mkdir -p $benchmark/bin
++    cp -a $out/bin/* $benchmark/bin
++    rm $benchmark/bin/{rocfft_rtc_helper,*-test} || true
++  '' + lib.optionalString (buildTests || buildBenchmarks ) ''
++    mv $out/bin/rocfft_rtc_helper $out
++    rm -r $out/bin/*
++    mv $out/rocfft_rtc_helper $out/bin
++  '';
++
++  meta = with lib; {
++    description = "FFT implementation for ROCm ";
++    homepage = "https://github.com/ROCmSoftwarePlatform/rocFFT";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ Madouura ];
++    broken = rocmVersion != hip.version;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7e5ed41963f2..0b1ad7a1432d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14859,6 +14859,8 @@ with pkgs;
+ 
+   rocminfo = callPackage ../development/tools/rocminfo { };
+ 
++  rocfft = callPackage ../development/libraries/rocfft { };
++
+   rtags = callPackage ../development/tools/rtags {
+     inherit (darwin) apple_sdk;
+   };
