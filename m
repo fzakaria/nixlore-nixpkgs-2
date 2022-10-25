@@ -1,40 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pretentious7" <pretentious7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.flake8-bugbear: 22.9.23 -> 22.10.25
-Date: Tue, 25 Oct 2022 02:30:56 +0000
-Message-ID: <197646.patch.6979aad7b157@nixpkgs.nixlore.dev>
-In-Reply-To: <197646@nixpkgs.nixlore.dev>
-References: <197646@nixpkgs.nixlore.dev>
+Subject: sioyek not starting with `Could not Initialize GLX`
+Date: Tue, 25 Oct 2022 02:48:24 +0000
+Message-ID: <197647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197646/commits/6979aad7b1574ec7fb3752b06476b09abd4066b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197647
+X-GitHub-Login: pretentious7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flake8-bugbear/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+ sioyek fails with the following error:
+```console
+Warning: Ignoring XDG_SESSION_TYPE=wayland on Gnome. Use QT_QPA_PLATFORM=wayland to run on Wayland anyway.
 
-diff --git a/pkgs/development/python-modules/flake8-bugbear/default.nix b/pkgs/development/python-modules/flake8-bugbear/default.nix
-index 3bd384c413cd..40e611ca8b86 100644
---- a/pkgs/development/python-modules/flake8-bugbear/default.nix
-+++ b/pkgs/development/python-modules/flake8-bugbear/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "flake8-bugbear";
--  version = "22.9.23";
-+  version = "22.10.25";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "PyCQA";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-LI8NnAB87Iel5aTVb2BIwHUB6KVtHzLvu+pJnFI3nw0=";
-+    hash = "sha256-+eE9MY1k9JN0l3g8/wWOfbhkoSZLYG+wPKvl63R1n3o=";
-   };
- 
-   propagatedBuildInputs = [
+(process:65354): Gtk-WARNING **: 22:42:24.574: Locale not supported by C library.
+	Using the fallback 'C' locale.
+qt.glx: qglx_findConfig: Failed to finding matching FBConfig for QSurfaceFormat(version 3.3, options QFlags<QSurfaceFormat::FormatOption>(), depthBufferSize -1, redBufferSize 1, greenBufferSize 1, blueBufferSize 1, alphaBufferSize -1, stencilBufferSize -1, samples -1, swapBehavior QSurfaceFormat::SingleBuffer, swapInterval 1, colorSpace QSurfaceFormat::DefaultColorSpace, profile  QSurfaceFormat::CoreProfile)
+qt.glx: qglx_findConfig: Failed to finding matching FBConfig for QSurfaceFormat(version 3.3, options QFlags<QSurfaceFormat::FormatOption>(), depthBufferSize -1, redBufferSize 1, greenBufferSize 1, blueBufferSize 1, alphaBufferSize -1, stencilBufferSize -1, samples -1, swapBehavior QSurfaceFormat::SingleBuffer, swapInterval 1, colorSpace QSurfaceFormat::DefaultColorSpace, profile  QSurfaceFormat::CoreProfile)
+Could not initialize GLX
+Aborted
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+In terminal:
+1. nix-shell -p sioyek
+2. sioyek
+3.
+
+### Expected behavior
+I expect sioyek to start in a new window
+
+### Additional context
+I've checked that the appimage behaves as expected.
+
+### Notify maintainers
+@podocarp
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/q1drpnp5qifc38akiv4r169ll7cizisp-nix-info
+copying path '/nix/store/q1drpnp5qifc38akiv4r169ll7cizisp-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.0.0-rc7-amd64, Debian GNU/Linux, 11 (bullseye), nobuild`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.5.1`
+ - channels(abhishek): `"nixpkgs-22.11pre417468.31d56784625"`
+ - nixpkgs: `/home/abhishek/.nix-defexpr/channels/nixpkgs`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/197647
