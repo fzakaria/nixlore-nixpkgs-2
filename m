@@ -1,15 +1,27 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filezilla: 3.60.2 -> 3.61.0
-Date: Tue, 25 Oct 2022 08:06:07 +0000
-Message-ID: <197526.merged.1666685167@nixpkgs.nixlore.dev>
-In-Reply-To: <197526@nixpkgs.nixlore.dev>
-References: <197526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] awscli2: 2.7.33 -> 2.8.5
+Date: Tue, 25 Oct 2022 08:15:29 +0000
+Message-ID: <197270.rc1004150584@nixpkgs.nixlore.dev>
+In-Reply-To: <197270.patch.1961b2afb6cc@nixpkgs.nixlore.dev>
+References: <197270@nixpkgs.nixlore.dev> <197270.patch.1961b2afb6cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197526
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197270#discussion_r1004150584
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 412db88df0f56b0e3a2cb199f07a3c209fd1efdb.
+> diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
+> @@ -87,13 +92,47 @@ with py.pkgs; buildPythonApplication rec {
+> [...]
+> +    # Integration tests require networking
+> +    "tests/integration"
+> +
+> +    # Disable slow tests (only run unit tests)
+> +    "tests/backends"
+> +    "tests/functional"
+> +
+> +    # Disable failing tests
+
+Just a question, did you get a why these tests are failing?
