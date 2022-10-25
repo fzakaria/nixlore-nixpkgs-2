@@ -1,44 +1,65 @@
-From: "Luke Gorrie" <luke@nuddy.net>
+From: "alex-fu27" <alex-fu27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lispPackages_new.kons-9: init at 2022-11-05
-Date: Tue, 25 Oct 2022 08:47:37 +0000
-Message-ID: <197694.patch.62acee1b18fa@nixpkgs.nixlore.dev>
-In-Reply-To: <197694@nixpkgs.nixlore.dev>
-References: <197694@nixpkgs.nixlore.dev>
+Subject: glXChooseFBConfig fails on non-NixOS
+Date: Tue, 25 Oct 2022 08:52:29 +0000
+Message-ID: <197695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197694/commits/62acee1b18faf8d23015c2d9649482d7e62bee7b
-X-GitHub-Login: lukego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197695
+X-GitHub-Login: alex-fu27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/lisp-modules-new/packages.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+### Describe the bug
+Programs installed with Nix on non-NixOS (Arch in this case) say they are unable to get information about the display, and as far as I can tell it is because `glXChooseFBConfig` returns a null pointer.
 
-diff --git a/pkgs/development/lisp-modules-new/packages.nix b/pkgs/development/lisp-modules-new/packages.nix
-index 7f1e17376654..3cde7ef8c159 100644
---- a/pkgs/development/lisp-modules-new/packages.nix
-+++ b/pkgs/development/lisp-modules-new/packages.nix
-@@ -344,7 +344,21 @@ let
-     lispLibs = with ql; [ alexandria trivia fset float-features split-sequence uiop
-                           trivial-garbage fiasco yason trivial-benchmark
-                           html-entities ];
-+  };
- 
-+  kons-9 = build-asdf-system {
-+    pname = "kons-9";
-+    version = "2022-11-05";
-+    src = pkgs.fetchFromGitHub {
-+      owner = "kaveh808";
-+      repo = "kons-9";
-+      rev = "308b1215b9fb964d55be528511e68d84e6de2c03";
-+      sha256 = "sha256-1GZ+zycQ5xNMHVrNbW7zTL+u69TFQI/dpZBphqekFyo=";
-+    };
-+    lispLibs = with ql; [
-+      closer-mop trivial-main-thread trivial-backtrace cffi cl-opengl
-+      cl-glu cl-glfw3 cl-vectors cl-paths-ttf clobber origin
-+    ];
-   };
- 
-   };
+### Steps To Reproduce
+To reproduce the behavior, e.g.:
+```console
+$ nix-env -iA nixpkgs.prusa-slicer
+$ which prusa-slicer
+/home/alex/.nix-profile/bin/prusa-slicer
+$ prusa-slicer
+[2022-10-25 10:20:52.866820] [0x00007fdb022a5b40] [trace]   Initializing StaticPrintConfigs
+Gtk-Message: 10:20:52.879: Failed to load module "xapp-gtk3-module"
+Gtk-Message: 10:20:52.879: Failed to load module "canberra-gtk-module"
+./src/unix/glx11.cpp(626): assert ""Assert failure"" failed in InitVisual(): Failed to get a XVisualInfo for the requested attributes.
+```
+(An Error message window actually opens, so gtk works!)
+
+### Expected behavior
+The error does not occur.
+
+### Additional context
+The error occurs in wxWidgets' `InitVisual()`, which calls `glXChooseFBConfig`.
+
+This problem occured to me with other programs, too: I wanted to build a program ([LDSO](https://github.com/tum-vision/LDSO)) in a pure nix-shell. It depends on `pangolin` which is in nixpkgs, and the program crashes with 
+```console
+terminate called after throwing an instance of 'std::runtime_error'
+  what():  Pangolin X11: Unable to retrieve framebuffer options
+Aborted (core dumped)
+```
+after calling `glXChooseFBConfig`, but I thought I just didn't configure my nix-shell correctly and built in on my Arch...
+
+### Notify maintainers
+@primeos for libglvnd where the function comes from and maybe @vcunat for libGL?
+
+### Metadata
+```console
+alex@alexnb ~> nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/q1drpnp5qifc38akiv4r169ll7cizisp-nix-info
+copying path '/nix/store/q1drpnp5qifc38akiv4r169ll7cizisp-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.0.1-arch2-1, Arch Linux, noversion, rolling`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(root): `"nixpkgs"`
+ - channels(alex): `"home-manager"`
+ - channels(mintech): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/197695
