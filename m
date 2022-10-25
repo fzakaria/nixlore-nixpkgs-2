@@ -1,33 +1,46 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Gabriel Arazas" <foo.dogsquared@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python310Packages.playwright: fix path to firefox
-Date: Tue, 25 Oct 2022 21:04:25 +0000
-Message-ID: <197794.patch.bff3c5c47820@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] shortwave: 3.0.0 -> 3.1.0
+Date: Tue, 25 Oct 2022 21:04:26 +0000
+Message-ID: <197794.patch.2f60b0e25e2b@nixpkgs.nixlore.dev>
 In-Reply-To: <197794@nixpkgs.nixlore.dev>
 References: <197794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/bff3c5c4782008ac46982b37ade3d897c3d184be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/2f60b0e25e2b2a3ea71eed61645d75a1768f28b6
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/playwright/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/shortwave/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/playwright/default.nix b/pkgs/development/python-modules/playwright/default.nix
-index d9adb09e0db1..eff758b10a81 100644
---- a/pkgs/development/python-modules/playwright/default.nix
-+++ b/pkgs/development/python-modules/playwright/default.nix
-@@ -126,8 +126,8 @@ let
-       --set FONTCONFIG_FILE ${fontconfig}
-   '' + lib.optionalString withFirefox ''
-     FIREFOX_REVISION=$(jq -r '.browsers[] | select(.name == "firefox").revision' $BROWSERS_JSON)
--    mkdir -p $out/firefox-$FIREFOX_REVISION
--    ln -s ${firefox}/bin/firefox $out/firefox-$FIREFOX_REVISION/firefox
-+    mkdir -p $out/firefox-$FIREFOX_REVISION/firefox
-+    ln -s ${firefox}/bin/firefox $out/firefox-$FIREFOX_REVISION/firefox/firefox
-   '' + ''
-     FFMPEG_REVISION=$(jq -r '.browsers[] | select(.name == "ffmpeg").revision' $BROWSERS_JSON)
-     mkdir -p $out/ffmpeg-$FFMPEG_REVISION
+diff --git a/pkgs/applications/audio/shortwave/default.nix b/pkgs/applications/audio/shortwave/default.nix
+index 4642565e678e..9fce777906bb 100644
+--- a/pkgs/applications/audio/shortwave/default.nix
++++ b/pkgs/applications/audio/shortwave/default.nix
+@@ -23,20 +23,20 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "shortwave";
+-  version = "3.0.0";
++  version = "3.1.0";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "World";
+     repo = "Shortwave";
+     rev = version;
+-    sha256 = "sha256-qwk63o9pfqpAm6l9ioj3RccacemQU8R6LF6El4yHkjQ";
++    sha256 = "sha256-N0ftIq0+sxkpo56IGHZYAK6MgRNW7T6C2jWEiJsYy/Y=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-YrB322nv9CgZqt5//VMvVwjWA51ePlX2PI6raRJGBxA=";
++    hash = "sha256-90JBN3cJKqIJX6DRq5FtEpIr5Isxf+jb1SlxGMbBwMQ=";
+   };
+ 
+   nativeBuildInputs = [
