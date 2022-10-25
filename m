@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-appservice-irc: 0.35.1 -> 0.36.0
-Date: Tue, 25 Oct 2022 14:08:28 +0000
-Message-ID: <197699.merged.1666706908@nixpkgs.nixlore.dev>
-In-Reply-To: <197699@nixpkgs.nixlore.dev>
-References: <197699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.jc: 1.22.0 -> 1.22.1
+Date: Tue, 25 Oct 2022 14:13:13 +0000
+Message-ID: <197670.merged.1666707193@nixpkgs.nixlore.dev>
+In-Reply-To: <197670@nixpkgs.nixlore.dev>
+References: <197670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197699
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197670
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66b289211a5295576edf4c3c0f00393c8cc43c3d.
+Merged into master as 6b6a0b710cbaac70d7a7eb05c820f62be9e5d52e.
