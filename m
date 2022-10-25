@@ -1,41 +1,39 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jami: don't use main package's patches, mark with knownVulnerabilities
-Date: Tue, 25 Oct 2022 19:27:51 +0000
-Message-ID: <197782.patch.f6369651e563@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pjsip: add patches for CVE-2022-39269 & CVE-2022-39244
+Date: Tue, 25 Oct 2022 19:27:52 +0000
+Message-ID: <197782.patch.91a37f5d6df6@nixpkgs.nixlore.dev>
 In-Reply-To: <197782@nixpkgs.nixlore.dev>
 References: <197782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197782/commits/f6369651e563eef04a1485c7d9046b1563b3b638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197782/commits/91a37f5d6df6e1dbbda2dfe788a2d305bad11eb4
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the patches for CVE-2022-39269 & CVE-2022-39244 won't apply to
-jami's pinned version of pjsip, upstream don't seem to be on
-top of this either
 ---
- .../networking/instant-messengers/jami/default.nix          | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/pjsip/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/applications/networking/instant-messengers/jami/default.nix b/pkgs/applications/networking/instant-messengers/jami/default.nix
-index 690f6534e938..5982b9b0dded 100644
---- a/pkgs/applications/networking/instant-messengers/jami/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/jami/default.nix
-@@ -71,10 +71,14 @@ rec {
-         sha256 = "sha256-ENRfQh/HCXqInTV0tu8tGQO7+vTbST6XXpptERXMACE=";
-       };
+diff --git a/pkgs/applications/networking/pjsip/default.nix b/pkgs/applications/networking/pjsip/default.nix
+index 612c6bd0bc3e..f134474006ec 100644
+--- a/pkgs/applications/networking/pjsip/default.nix
++++ b/pkgs/applications/networking/pjsip/default.nix
+@@ -13,6 +13,16 @@ stdenv.mkDerivation rec {
  
--      patches = old.patches ++ (map (x: patch-src + x) (readLinesToList ./config/pjsip_patches));
-+      patches = (map (x: patch-src + x) (readLinesToList ./config/pjsip_patches));
+   patches = [
+     ./fix-aarch64.patch
++    (fetchpatch {
++      name = "CVE-2022-39269.patch";
++      url = "https://github.com/pjsip/pjproject/commit/d2acb9af4e27b5ba75d658690406cec9c274c5cc.patch";
++      sha256 = "sha256-bKE/MrRAqN1FqD2ubhxIOOf5MgvZluHHeVXPjbR12iQ=";
++    })
++    (fetchpatch {
++      name = "CVE-2022-39244.patch";
++      url = "https://github.com/pjsip/pjproject/commit/c4d34984ec92b3d5252a7d5cddd85a1d3a8001ae.patch";
++      sha256 = "sha256-hTUMh6bYAizn6GF+sRV1vjKVxSf9pnI+eQdPOqsdJI4=";
++    })
+   ];
  
-       configureFlags = (readLinesToList ./config/pjsip_args_common)
-         ++ lib.optionals stdenv.isLinux (readLinesToList ./config/pjsip_args_linux);
-+
-+      meta = {
-+        knownVulnerabilities = [ "CVE-2022-39269" "CVE-2022-39244" ];
-+      } // old.meta;
-     });
- 
-   opendht-jami = opendht.override {
+   buildInputs = [ openssl libsamplerate ]
