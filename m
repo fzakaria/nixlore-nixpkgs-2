@@ -1,65 +1,43 @@
-From: "alex-fu27" <alex-fu27@users.noreply.github.com>
+From: "MidAutumnMoon" <MidAutumnMoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: glXChooseFBConfig fails on non-NixOS
-Date: Tue, 25 Oct 2022 08:52:29 +0000
-Message-ID: <197695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/{shiori,nats,geoipupdate,prometheus-smartct,}: set proper SystemCallFilter
+Date: Tue, 25 Oct 2022 08:52:53 +0000
+Message-ID: <197696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197695
-X-GitHub-Login: alex-fu27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197696
+X-GitHub-Login: MidAutumnMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Programs installed with Nix on non-NixOS (Arch in this case) say they are unable to get information about the display, and as far as I can tell it is because `glXChooseFBConfig` returns a null pointer.
+###### Description of changes
 
-### Steps To Reproduce
-To reproduce the behavior, e.g.:
-```console
-$ nix-env -iA nixpkgs.prusa-slicer
-$ which prusa-slicer
-/home/alex/.nix-profile/bin/prusa-slicer
-$ prusa-slicer
-[2022-10-25 10:20:52.866820] [0x00007fdb022a5b40] [trace]   Initializing StaticPrintConfigs
-Gtk-Message: 10:20:52.879: Failed to load module "xapp-gtk3-module"
-Gtk-Message: 10:20:52.879: Failed to load module "canberra-gtk-module"
-./src/unix/glx11.cpp(626): assert ""Assert failure"" failed in InitVisual(): Failed to get a XVisualInfo for the requested attributes.
-```
-(An Error message window actually opens, so gtk works!)
+`shiori` failed the tests but this PR do fix the startup crash.
 
-### Expected behavior
-The error does not occur.
+Part of https://github.com/NixOS/nixpkgs/issues/197443.
 
-### Additional context
-The error occurs in wxWidgets' `InitVisual()`, which calls `glXChooseFBConfig`.
+###### Things done
 
-This problem occured to me with other programs, too: I wanted to build a program ([LDSO](https://github.com/tum-vision/LDSO)) in a pure nix-shell. It depends on `pangolin` which is in nixpkgs, and the program crashes with 
-```console
-terminate called after throwing an instance of 'std::runtime_error'
-  what():  Pangolin X11: Unable to retrieve framebuffer options
-Aborted (core dumped)
-```
-after calling `glXChooseFBConfig`, but I thought I just didn't configure my nix-shell correctly and built in on my Arch...
-
-### Notify maintainers
-@primeos for libglvnd where the function comes from and maybe @vcunat for libGL?
-
-### Metadata
-```console
-alex@alexnb ~> nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
-  /nix/store/q1drpnp5qifc38akiv4r169ll7cizisp-nix-info
-copying path '/nix/store/q1drpnp5qifc38akiv4r169ll7cizisp-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 6.0.1-arch2-1, Arch Linux, noversion, rolling`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.1`
- - channels(root): `"nixpkgs"`
- - channels(alex): `"home-manager"`
- - channels(mintech): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/197695
+GitHub: https://github.com/NixOS/nixpkgs/pull/197696
+base-commit: 4fffb0e5fe2015bdbf29a83ae486cd836ff1ce94
