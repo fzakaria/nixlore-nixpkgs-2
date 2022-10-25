@@ -1,37 +1,42 @@
-From: "Damien Cassou" <damien@cassou.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] iosevka-comfy: 1.0.0 -> 1.1.1
-Date: Tue, 25 Oct 2022 21:04:34 +0000
-Message-ID: <197794.patch.d1a518c1d3fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] argo: 3.4.1 -> 3.4.2
+Date: Tue, 25 Oct 2022 21:04:35 +0000
+Message-ID: <197794.patch.0d0251b5cefa@nixpkgs.nixlore.dev>
 In-Reply-To: <197794@nixpkgs.nixlore.dev>
 References: <197794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/d1a518c1d3fabb0f8686bac846744790b6ba48d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/0d0251b5cefa8434855315062e8e36596788f081
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/iosevka/comfy.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/cluster/argo/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/data/fonts/iosevka/comfy.nix b/pkgs/data/fonts/iosevka/comfy.nix
-index 2414a6f4aa14..d544c1624bca 100644
---- a/pkgs/data/fonts/iosevka/comfy.nix
-+++ b/pkgs/data/fonts/iosevka/comfy.nix
-@@ -15,12 +15,12 @@ let
-     "comfy-wide-fixed"
-     "comfy-wide-duo"
-   ];
--  version = "1.0.0";
-+  version = "1.1.0";
-   src = fetchFromSourcehut {
-     owner = "~protesilaos";
-     repo = "iosevka-comfy";
-     rev = version;
--    sha256 = "0psbz40hicv3v3x7yq26hy6nfbzml1kha24x6a88rfrncdp6bds7";
-+    sha256 = "1h72my1s9pvxww6yijrvhy7hj9dspnshya60i60p1wlzr6d18v3p";
+diff --git a/pkgs/applications/networking/cluster/argo/default.nix b/pkgs/applications/networking/cluster/argo/default.nix
+index 3fd45f3e9c28..cefe6b575be1 100644
+--- a/pkgs/applications/networking/cluster/argo/default.nix
++++ b/pkgs/applications/networking/cluster/argo/default.nix
+@@ -19,16 +19,16 @@ let
+ in
+ buildGoModule rec {
+   pname = "argo";
+-  version = "3.4.1";
++  version = "3.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "argoproj";
+     repo = "argo";
+     rev = "v${version}";
+-    sha256 = "sha256-bAfND84mbJulv0IO6JF2c+ZbwKeND8AVAJHmdMmhZ/s=";
++    sha256 = "sha256-ST5XVgij1h+4EWLlwdFmIYZ0RPSH5IoTw0YdP0a+Sa4=";
    };
-   privateBuildPlan = src.outPath + "/private-build-plans.toml";
-   overrideAttrs = (attrs: {
+ 
+-  vendorSha256 = "sha256-S4p56/OZpufpi71aueYTvPcM4LoZWyAhcAzUUUrUw4Q=";
++  vendorSha256 = "sha256-h6Ioy1wBOAOCGcqcLlPyqX5pyx22BIiHKx4ct0HmnyA=";
+ 
+   doCheck = false;
+ 
