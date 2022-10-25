@@ -1,26 +1,15 @@
-From: "pleshevskiy" <pleshevskiy@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonic-server: init at 1.4.0
-Date: Tue, 25 Oct 2022 18:37:38 +0000
-Message-ID: <196937.rc1004843798@nixpkgs.nixlore.dev>
-In-Reply-To: <196937.rc1002201988@nixpkgs.nixlore.dev>
-References: <196937@nixpkgs.nixlore.dev> <196937.rc1002201988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql80: 8.0.30 -> 8.0.31
+Date: Tue, 25 Oct 2022 19:14:05 +0000
+Message-ID: <196838.merged.1666725245@nixpkgs.nixlore.dev>
+In-Reply-To: <196838@nixpkgs.nixlore.dev>
+References: <196838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196937#discussion_r1004843798
-X-GitHub-Login: pleshevskiy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196838
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/search/sonic-server/default.nix b/pkgs/servers/search/sonic-server/default.nix
-> @@ -0,0 +1,61 @@
-> +{ lib
-> +, rustPlatform
-> +, llvmPackages
-> +, clang
-> +, fetchFromGitHub
-> +, withJemallocAllocator ? true
-> +, withChineseTokenizer ? true
-> +, ...
-
-I've removed these parameters as you suggested
+Merged into master as c46947a471d3863e87b0d4a4176614fe0f9a3221.
