@@ -1,71 +1,57 @@
-From: "Mark Sagi-Kazar" <mark.sagikazar@gmail.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] temporalite: init at 0.2.0
-Date: Tue, 25 Oct 2022 00:29:38 +0000
-Message-ID: <197636.patch.1752ed2cf4d3@nixpkgs.nixlore.dev>
-In-Reply-To: <197636@nixpkgs.nixlore.dev>
-References: <197636@nixpkgs.nixlore.dev>
+Subject: `python39Packages.apache-beam` build failure on x86_64-linux as of `eb8bbdc7`
+Date: Tue, 25 Oct 2022 00:30:16 +0000
+Message-ID: <197637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197636/commits/1752ed2cf4d3aa92b648b924f09074b0d6a213b7
-X-GitHub-Login: sagikazarmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197637
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Mark Sagi-Kazar <mark.sagikazar@gmail.com>
----
- .../cluster/temporalite/default.nix           | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/applications/networking/cluster/temporalite/default.nix
 
-diff --git a/pkgs/applications/networking/cluster/temporalite/default.nix b/pkgs/applications/networking/cluster/temporalite/default.nix
-new file mode 100644
-index 000000000000..6028c94098fe
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/temporalite/default.nix
-@@ -0,0 +1,31 @@
-+{ lib, fetchFromGitHub, buildGoModule }:
-+
-+buildGoModule rec {
-+  pname = "temporalite";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "temporalio";
-+    repo = "temporalite";
-+    rev = "v${version}";
-+    sha256 = "sha256-rLEkWg5LNVb7i/2IARKGuP9ugaVJA9pwYbKLm0QLmOc=";
-+  };
-+
-+  vendorSha256 = "sha256-vjuwh/HRRYfB6J49rfJxif12nYPnbBodWF9hTiGygS8=";
-+
-+  CGO_ENABLED = 0;
-+
-+  ldflags = [ "-s" "-w" "-X main.version=v${version}" ];
-+
-+  subPackages = [ "./cmd/temporalite" ];
-+
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "An experimental distribution of Temporal that runs as a single process";
-+    homepage = "https://temporal.io";
-+    changelog = "https://github.com/temporalio/temporalite/releases/tag/v${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ sagikazarmark ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4e7026855ab1..fc6d21bbe3a9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32108,6 +32108,8 @@ with pkgs;
- 
-   temporal-cli = callPackage ../applications/networking/cluster/temporal-cli { };
- 
-+  temporalite = callPackage ../applications/networking/cluster/temporalite { };
-+
-   tenacity = callPackage ../applications/audio/tenacity { };
- 
-   tendermint = callPackage ../tools/networking/tendermint { };
+## Issue description
+Build of `python39Packages.apache-beam` failed on x86_64-linux as of eb8bbdc773352d505c1d03c0aa69de5e872607d5. This is currently breaking `python39Packages.tensorflow-datasets`.
+```
+error: builder for '/nix/store/gl1xfjfq154m7h2irhgjfsr36s9hn8xn-python3.9-apache-beam-2.40.0.drv' failed with exit code 1;
+       last 10 log lines:
+       > Requirement already satisfied: requests<3.0.0,>=2.24.0 in /nix/store/zjcvcg8lrlghh9da4z0jx4djypg8c4qf-python3.9-requests-2.28.1/lib/python3.9/site-packages (from apache-beam==2.40.0) (2.28.1)
+       > Requirement already satisfied: fastavro<2,>=0.23.6 in /nix/store/31z4x044sar5nm66m2lfri9qmfhxgcf1-python3.9-fastavro-1.6.1/lib/python3.9/site-packages (from apache-beam==2.40.0) (1.6.1)
+       > Requirement already satisfied: dill in /nix/store/i73khpfc56dyjqgz8yysrrhm1rwpzx3y-python3.9-dill-0.3.5.1/lib/python3.9/site-packages (from apache-beam==2.40.0) (0.3.5.1)
+       > Requirement already satisfied: httplib2<0.21.0,>=0.8 in /nix/store/shyffr0bhs5ilhpc8kzc2zwam64gmywp-python3.9-httplib2-0.20.4/lib/python3.9/site-packages (from apache-beam==2.40.0) (0.20.4)
+       > Requirement already satisfied: crcmod<2.0,>=1.7 in /nix/store/3rnf8xv1kh77186idaw27wy42m1zl7qy-python3.9-crcmod-1.7/lib/python3.9/site-packages (from apache-beam==2.40.0) (1.7)
+       > Requirement already satisfied: pydot<2,>=1.2.0 in /nix/store/8v9g2nspdpg928wf735glgn7yqbwgmbd-python3.9-pydot-1.4.2/lib/python3.9/site-packages (from apache-beam==2.40.0) (1.4.2)
+       > Requirement already satisfied: pyarrow in /nix/store/pamgimzzpfpqmp3vyclzyl1v98skvh7p-python3.9-pyarrow-9.0.0/lib/python3.9/site-packages (from apache-beam==2.40.0) (9.0.0)
+       > ERROR: Could not find a version that satisfies the requirement protobuf<4,>=3.12.2 (from apache-beam) (from versions: none)
+       > ERROR: No matching distribution found for protobuf<4,>=3.12.2
+       > 
+       For full logs, run 'nix log /nix/store/gl1xfjfq154m7h2irhgjfsr36s9hn8xn-python3.9-apache-beam-2.40.0.drv'.
+error: 1 dependencies of derivation '/nix/store/7kaipj3h22998x2mkcrsvnn0sa9c4b5d-python3.9-tensorflow-datasets-4.6.0.drv' failed to build
+```
+[full build log](https://github.com/samuela/nixpkgs-upkeep/actions/runs/3317198370)
+
+python39Packages.tensorflow-datasets maintainers cc: @ndl
+python39Packages.apache-beam maintainers cc: @ndl
+Other cc: n/a
+
+### Steps to reproduce
+1. Checkout nixpkgs at commit eb8bbdc773352d505c1d03c0aa69de5e872607d5
+2. Run `nix-build -A python39Packages.apache-beam`
+
+## Technical details
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.0-1022-azure, Ubuntu, 20.04.5 LTS (Focal Fossa), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - nixpkgs: `/nix/store/xrlgak4wwry1qhl3irxqq7phr6jqmj72-source`
+```
+## Misc.
+This issue was automatically generated by [nixpkgs-upkeep](https://github.com/samuela/nixpkgs-upkeep).
+- [CI workflow](https://github.com/samuela/nixpkgs-upkeep/actions/runs/3317198370) that created this issue.
+- Internal tags: 7105511639611521474 6206314986005589282
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/197637
