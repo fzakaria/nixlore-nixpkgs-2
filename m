@@ -1,36 +1,19 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perf: add python.interpreter to PATH
-Date: Tue, 25 Oct 2022 13:00:33 +0000
-Message-ID: <197730.patch.1bac4d0f77c8@nixpkgs.nixlore.dev>
-In-Reply-To: <197730@nixpkgs.nixlore.dev>
-References: <197730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-appservice-irc: 0.35.1 -> 0.36.0
+Date: Tue, 25 Oct 2022 13:02:11 +0000
+Message-ID: <197699.c1290518111@nixpkgs.nixlore.dev>
+In-Reply-To: <197699@nixpkgs.nixlore.dev>
+References: <197699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197730/commits/1bac4d0f77c8d85e5fb49800a9615cf369bbbf20
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197699#issuecomment-1290518111
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/perf/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> `npm rebuild` only touches dependencies as far as I know, and `npm install` is the only command that runs the `prepare` script.
 
-diff --git a/pkgs/os-specific/linux/kernel/perf/default.nix b/pkgs/os-specific/linux/kernel/perf/default.nix
-index 5e0b5850f015..3693c9868df8 100644
---- a/pkgs/os-specific/linux/kernel/perf/default.nix
-+++ b/pkgs/os-specific/linux/kernel/perf/default.nix
-@@ -74,9 +74,11 @@ stdenv.mkDerivation {
-   installFlags = [ "install" "install-man" "ASCIIDOC8=1" "prefix=$(out)" ];
- 
-   preFixup = ''
--    # pull in 'objdump' into PATH to make annotations work
-+    # Pull in 'objdump' into PATH to make annotations work.
-+    # The embeded Python interpreter will search PATH to calculate the Python path configuration(Should be fixed by upstream).
-+    # Add python.interpreter to PATH for now.
-     wrapProgram $out/bin/perf \
--      --prefix PATH : "${binutils-unwrapped}/bin"
-+      --prefix PATH : ${lib.makeBinPath ([ binutils-unwrapped ] ++ (if (lib.versionAtLeast kernel.version "4.19") then [ python3 ] else [ python2 ]))}
-   '';
- 
-   meta = with lib; {
+Ah, good to know! (I probably thought I'd looked that up when I was mucking around with node2nix but never actually did.) I suppose if enough packages are broken from that, we could add a bit to run a few select scripts like `prepare` (if they exist) after rebuild but before install (but this is the first package I've heard about broken by that change)
+
+For this package, `npm run build` can be done in a `postRebuild` hook and does seem to make it work when testing that locally
