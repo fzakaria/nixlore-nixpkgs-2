@@ -1,27 +1,15 @@
-From: "miangraham" <miangraham@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile-sqlite3: init at 0.1.3
-Date: Tue, 25 Oct 2022 02:14:59 +0000
-Message-ID: <197555.rc1003929990@nixpkgs.nixlore.dev>
-In-Reply-To: <197555.rc1003694071@nixpkgs.nixlore.dev>
-References: <197555@nixpkgs.nixlore.dev> <197555.rc1003694071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] berry: 0.1.11 -> 0.1.12
+Date: Tue, 25 Oct 2022 02:37:47 +0000
+Message-ID: <197550.merged.1666665467@nixpkgs.nixlore.dev>
+In-Reply-To: <197550@nixpkgs.nixlore.dev>
+References: <197550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197555#discussion_r1003929990
-X-GitHub-Login: miangraham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197550
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/guile-modules/guile-sqlite3/default.nix b/pkgs/development/guile-modules/guile-sqlite3/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  ];
-> +
-> +  doCheck = true;
-> +  makeFlags = [ "GUILE_AUTO_COMPILE=0" ];
-> +  enableParallelBuilding = true;
-> +
-> +  meta = with lib; {
-> +    description = "Guile bindings for the SQLite3 database engine.";
-
-Good catch. Fixed!
+Merged into master as 340f71837bb12a8f1bb0c164eb41b1fbe5acf8c0.
