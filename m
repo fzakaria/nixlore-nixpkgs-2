@@ -1,19 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-appservice-irc: 0.35.1 -> 0.36.0
-Date: Tue, 25 Oct 2022 13:02:11 +0000
-Message-ID: <197699.c1290518111@nixpkgs.nixlore.dev>
-In-Reply-To: <197699@nixpkgs.nixlore.dev>
-References: <197699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luaPackages.luafilesystem: 1.7.0 -> 1.8.0
+Date: Tue, 25 Oct 2022 13:03:11 +0000
+Message-ID: <197701.c1290519293@nixpkgs.nixlore.dev>
+In-Reply-To: <197701@nixpkgs.nixlore.dev>
+References: <197701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197699#issuecomment-1290518111
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197701#issuecomment-1290519293
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `npm rebuild` only touches dependencies as far as I know, and `npm install` is the only command that runs the `prepare` script.
-
-Ah, good to know! (I probably thought I'd looked that up when I was mucking around with node2nix but never actually did.) I suppose if enough packages are broken from that, we could add a bit to run a few select scripts like `prepare` (if they exist) after rebuild but before install (but this is the first package I've heard about broken by that change)
-
-For this package, `npm run build` can be done in a `postRebuild` hook and does seem to make it work when testing that locally
+so I just noticed that many people are pinged by ofborg for the MR, I am not sure how. I have created a lua entry in maintainers/team-list.nix that references the github lua team so that may be why. Sorry for the unsollicited ping if that's due to my action. Not sure about the mechanism but if confirmed I can fix the issue.
