@@ -1,39 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python310Packages.jc: 1.22.0 -> 1.22.1
-Date: Tue, 25 Oct 2022 21:04:52 +0000
-Message-ID: <197794.patch.37a30e698bad@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] tidal-hifi: 4.3.0 -> 4.3.1
+Date: Tue, 25 Oct 2022 21:04:53 +0000
+Message-ID: <197794.patch.184c58fd4a44@nixpkgs.nixlore.dev>
 In-Reply-To: <197794@nixpkgs.nixlore.dev>
 References: <197794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/37a30e698badb555cc618cff0d781c1702105d2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/184c58fd4a446a70620688cd8938b8451ae7b612
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jc/default.nix | 4 ++--
+ pkgs/applications/audio/tidal-hifi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jc/default.nix b/pkgs/development/python-modules/jc/default.nix
-index f0c808459d2f..9c097335b2c3 100644
---- a/pkgs/development/python-modules/jc/default.nix
-+++ b/pkgs/development/python-modules/jc/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/applications/audio/tidal-hifi/default.nix b/pkgs/applications/audio/tidal-hifi/default.nix
+index f81854aec28f..8905351da533 100644
+--- a/pkgs/applications/audio/tidal-hifi/default.nix
++++ b/pkgs/applications/audio/tidal-hifi/default.nix
+@@ -37,11 +37,11 @@
  
- buildPythonPackage rec {
-   pname = "jc";
--  version = "1.22.0";
-+  version = "1.22.1";
-   disabled = pythonOlder "3.6";
+ stdenv.mkDerivation rec {
+   pname = "tidal-hifi";
+-  version = "4.3.0";
++  version = "4.3.1";
  
-   src = fetchFromGitHub {
-     owner = "kellyjonbrazil";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-cRa52rFZlSH0D5u9L7NcWbQGCNdOlRE2koRi8VgVpAo=";
-+    sha256 = "sha256-cD+Fzjtj2rqe6zCIBYmBiUGlZTkIvjM+Aw+/gE1bbRY=";
+   src = fetchurl {
+     url = "https://github.com/Mastermindzh/tidal-hifi/releases/download/${version}/tidal-hifi_${version}_amd64.deb";
+-    sha256 = "sha256-/ZESysxaDhMpyTKHjjoRMiLM7SMESA5VIfgWCqdyDck=";
++    sha256 = "sha256-Q+K8oF1VEsuhmhPH6K3as1+71vCfaKCdzRzCIxtiXvE=";
    };
  
-   propagatedBuildInputs = [ ruamel-yaml xmltodict pygments ];
+   nativeBuildInputs = [ autoPatchelfHook dpkg makeWrapper ];
