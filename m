@@ -1,41 +1,71 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_ocamlPackages.ounit2:_2.2.4_=E2=86=92_2.2.6?=
-Date: Tue, 25 Oct 2022 13:25:38 +0000
-Message-ID: <197734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ocamlPackages.ocaml_gettext: disable tests
+Date: Tue, 25 Oct 2022 13:25:39 +0000
+Message-ID: <197734.patch.6016ce0a5bdb@nixpkgs.nixlore.dev>
+In-Reply-To: <197734@nixpkgs.nixlore.dev>
+References: <197734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197734/commits/6016ce0a5bdb1ffc79a510b1d5462dd772f7f540
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Ready for OCaml 5: https://github.com/gildor478/ounit/blob/v2.2.6/CHANGES.md#v226---2022-02-08
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197734
-base-commit: 8ee9c8d3ed07609f36f9ffb1b399caf926301c28
+ pkgs/development/ocaml-modules/ocaml-gettext/camomile.nix | 2 +-
+ pkgs/development/ocaml-modules/ocaml-gettext/default.nix  | 7 +++----
+ pkgs/development/ocaml-modules/ocaml-gettext/stub.nix     | 2 +-
+ 3 files changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/ocaml-gettext/camomile.nix b/pkgs/development/ocaml-modules/ocaml-gettext/camomile.nix
+index d36063300196..4466234fdbc2 100644
+--- a/pkgs/development/ocaml-modules/ocaml-gettext/camomile.nix
++++ b/pkgs/development/ocaml-modules/ocaml-gettext/camomile.nix
+@@ -2,7 +2,7 @@
+ 
+ buildDunePackage {
+   pname = "gettext-camomile";
+-  inherit (ocaml_gettext) src version useDune2;
++  inherit (ocaml_gettext) src version;
+ 
+   propagatedBuildInputs = [ camomile ocaml_gettext ];
+ 
+diff --git a/pkgs/development/ocaml-modules/ocaml-gettext/default.nix b/pkgs/development/ocaml-modules/ocaml-gettext/default.nix
+index 26f932ff8d7c..481619ebd071 100644
+--- a/pkgs/development/ocaml-modules/ocaml-gettext/default.nix
++++ b/pkgs/development/ocaml-modules/ocaml-gettext/default.nix
+@@ -4,9 +4,7 @@ buildDunePackage rec {
+   pname = "gettext";
+   version = "0.4.2";
+ 
+-  minimumOCamlVersion = "4.03";
+-
+-  useDune2 = true;
++  minimalOCamlVersion = "4.03";
+ 
+   src = fetchurl {
+     url = "https://github.com/gildor478/ocaml-gettext/releases/download/v${version}/gettext-v${version}.tbz";
+@@ -17,7 +15,8 @@ buildDunePackage rec {
+ 
+   propagatedBuildInputs = [ gettext fileutils ];
+ 
+-  doCheck = true;
++  # Tests for version 0.4.2 are not compatible with OUnit 2.2.6
++  doCheck = false;
+ 
+   checkInputs = [ ounit ];
+ 
+diff --git a/pkgs/development/ocaml-modules/ocaml-gettext/stub.nix b/pkgs/development/ocaml-modules/ocaml-gettext/stub.nix
+index 950ac652e54d..75e739959c3c 100644
+--- a/pkgs/development/ocaml-modules/ocaml-gettext/stub.nix
++++ b/pkgs/development/ocaml-modules/ocaml-gettext/stub.nix
+@@ -4,7 +4,7 @@ buildDunePackage rec {
+ 
+   pname = "gettext-stub";
+ 
+-  inherit (ocaml_gettext) src version useDune2;
++  inherit (ocaml_gettext) src version;
+ 
+   buildInputs = [ dune-configurator ];
+ 
