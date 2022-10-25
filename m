@@ -1,27 +1,24 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "vbell0" <vbell0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coder: fix web frontend building
-Date: Tue, 25 Oct 2022 11:35:36 +0000
-Message-ID: <197613.rc1004373916@nixpkgs.nixlore.dev>
-In-Reply-To: <197613.rc1003810384@nixpkgs.nixlore.dev>
-References: <197613@nixpkgs.nixlore.dev> <197613.rc1003810384@nixpkgs.nixlore.dev>
+Subject: AWS Client VPN for Linux
+Date: Tue, 25 Oct 2022 11:38:21 +0000
+Message-ID: <197717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197613#discussion_r1004373916
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197717
+X-GitHub-Login: vbell0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/coder/default.nix b/pkgs/applications/misc/coder/default.nix
-> @@ -0,0 +1,76 @@
-> [...]
-> +  #   https://github.com/coder/coder/blob/075e891f287b27cdb481a48e129f20a1e6a7de12/scripts/build_go.sh#L89
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X github.com/coder/coder/buildinfo.tag=${version}"
-> +  ];
-> +
-> +  preBuild = ''
+**The following procedures show how to install the AWS provided client for Linux, and to establish a VPN connection using the AWS provided client.**
+_describe the project a little_
 
-The project uses go embedd to embedd the build JS files into their binary
+**Metadata**
+
+* homepage URL: https://docs.aws.amazon.com/vpn/latest/clientvpn-user/client-vpn-connect-linux.html
+* source URL:  https://d20adtppz83p9s.cloudfront.net/GTK/latest/awsvpnclient_amd64.deb
+* license: .
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/197717
