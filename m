@@ -1,38 +1,35 @@
-From: "Ingo Blechschmidt" <iblech@speicherleck.de>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] thonny: 3.3.14 -> 4.0.1
-Date: Tue, 25 Oct 2022 21:04:37 +0000
-Message-ID: <197794.patch.b9cdce459b8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] emacsPackages.irony: fix build on aarch64-darwin
+Date: Tue, 25 Oct 2022 21:04:38 +0000
+Message-ID: <197794.patch.f0d96ab473b0@nixpkgs.nixlore.dev>
 In-Reply-To: <197794@nixpkgs.nixlore.dev>
 References: <197794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/b9cdce459b8f12895b7d20921f73ffa15913d066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/f0d96ab473b06aa11ba1ac9ebe263f8f115cb7ae
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/thonny/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../editors/emacs/elisp-packages/melpa-packages.nix          | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/thonny/default.nix b/pkgs/applications/editors/thonny/default.nix
-index eb6ba73b2e0b..d859b5c88840 100644
---- a/pkgs/applications/editors/thonny/default.nix
-+++ b/pkgs/applications/editors/thonny/default.nix
-@@ -4,13 +4,13 @@ with python3.pkgs;
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+index 15efa5ae160a..ad3708d11b09 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+@@ -277,9 +277,10 @@ let
+             rm -rf $out/share/emacs/site-lisp/elpa/*/server
+           '';
+           dontUseCmakeBuildDir = true;
+-          doCheck = true;
++          doCheck = pkgs.stdenv.isLinux;
+           packageRequires = [ self.emacs ];
+-          nativeBuildInputs = [ pkgs.cmake pkgs.llvmPackages.llvm pkgs.llvmPackages.libclang ];
++          buildInputs = [ pkgs.llvmPackages.libclang self.emacs ];
++          nativeBuildInputs = [ pkgs.cmake pkgs.llvmPackages.llvm ];
+         });
  
- buildPythonApplication rec {
-   pname = "thonny";
--  version = "3.3.14";
-+  version = "4.0.1";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "13l8blq7y6p7a235x2lfiqml1bd4ba2brm3vfvs8wasjh3fvm9g5";
-+    sha256 = "sha256-VGP9JVw92rk1yXZDqTKcMzJt8t+T8YAg8zYxFaWxGr4=";
-   };
- 
-   nativeBuildInputs = [ copyDesktopItems ];
+         # tries to write a log file to $HOME
