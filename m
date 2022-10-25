@@ -1,17 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-appservice-irc: 0.35.1 -> 0.36.0
-Date: Tue, 25 Oct 2022 12:55:13 +0000
-Message-ID: <197699.c1290509662@nixpkgs.nixlore.dev>
-In-Reply-To: <197699@nixpkgs.nixlore.dev>
-References: <197699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luaPackages.luafilesystem: 1.7.0 -> 1.8.0
+Date: Tue, 25 Oct 2022 13:00:05 +0000
+Message-ID: <197701.c1290515533@nixpkgs.nixlore.dev>
+In-Reply-To: <197701@nixpkgs.nixlore.dev>
+References: <197701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197699#issuecomment-1290509662
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197701#issuecomment-1290515533
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The `npm rebuild` step should be running the `build` script (which is all the `prepare` script does), though, should it not?
-
-`npm rebuild` only touches dependencies as far as I know, and `npm install` is the only command that runs the `prepare` script.
+thanks. Could you drop the unrelated changes please ? The urls changing is a "bug" of the updater script, but I dont have time to fix it (https://github.com/nix-community/luarocks-nix/ if you want to have a look). Post a nixpkgs-review and we should be good
