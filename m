@@ -1,15 +1,17 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "alternateved" <alternateved@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] vscode, vscodium: fix/add insiders build
-Date: Tue, 25 Oct 2022 07:36:13 +0000
-Message-ID: <197584.c1290120643@nixpkgs.nixlore.dev>
-In-Reply-To: <197584@nixpkgs.nixlore.dev>
-References: <197584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tidal-hifi: 4.3.0 -> 4.3.1
+Date: Tue, 25 Oct 2022 07:43:10 +0000
+Message-ID: <197679.r1154294138@nixpkgs.nixlore.dev>
+In-Reply-To: <197679@nixpkgs.nixlore.dev>
+References: <197679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197584#issuecomment-1290120643
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197679#pullrequestreview-1154294138
+X-GitHub-Login: alternateved
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe replicate the integration test as well?
+Approved.
+
+Reviewed-by: alternateved <alternateved@users.noreply.github.com>
