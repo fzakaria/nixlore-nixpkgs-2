@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.black: 22.8.0 -> 22.10.0
-Date: Tue, 25 Oct 2022 16:02:04 +0000
-Message-ID: <194899.merged.1666713724@nixpkgs.nixlore.dev>
-In-Reply-To: <194899@nixpkgs.nixlore.dev>
-References: <194899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] libcoro: init version 0.6
+Date: Tue, 25 Oct 2022 17:11:02 +0000
+Message-ID: <194669.c1290881723@nixpkgs.nixlore.dev>
+In-Reply-To: <194669@nixpkgs.nixlore.dev>
+References: <194669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194899
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194669#issuecomment-1290881723
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0bb4ca047ecea8cf8b4588dfa461e7d9145107b5.
+Result of `nixpkgs-review pr 194669` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- libcoro
