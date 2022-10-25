@@ -1,55 +1,42 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] gnome.gnome-settings-daemon338: avoid libsoup2 symbols
-Date: Tue, 25 Oct 2022 21:04:55 +0000
-Message-ID: <197794.patch.5641fce009b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] uncover: 0.0.8 -> 0.0.9
+Date: Tue, 25 Oct 2022 21:04:56 +0000
+Message-ID: <197794.patch.b0a67023be5e@nixpkgs.nixlore.dev>
 In-Reply-To: <197794@nixpkgs.nixlore.dev>
 References: <197794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/5641fce009b1012f0e77d6165d64315a72a90159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/b0a67023be5e1d3ae840e60fa26e612f37a44a24
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gsd-datetime: "libsoup2 symbols detected. Using libsoup2 and libsoup3 in the same process is not supported."
 ---
- .../gnome/core/gnome-settings-daemon/3.38/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/tools/security/uncover/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-settings-daemon/3.38/default.nix b/pkgs/desktops/gnome/core/gnome-settings-daemon/3.38/default.nix
-index 8ab848a7dfa8..d9a67183e3c3 100644
---- a/pkgs/desktops/gnome/core/gnome-settings-daemon/3.38/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-settings-daemon/3.38/default.nix
-@@ -31,7 +31,7 @@
- , modemmanager
- , networkmanager
- , gnome-desktop
--, geocode-glib
-+, geocode-glib_2
- , docbook_xsl
- , wrapGAppsHook
- , python3
-@@ -93,6 +93,13 @@ stdenv.mkDerivation rec {
-       url = "https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/commit/f390e6e9d56ce7d3e3a725b8204d81c0b6240515.patch";
-       sha256 = "8mfnlhkSF9ogjVWE+IESzRQzrxHQSwUWsq5OLBM08iM=";
-     })
-+
-+    # Use geocode-glib_2 dependency
-+    # https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/merge_requests/300
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/commit/03739474621e579e10b72577960ff94b4001e7ff.patch";
-+      sha256 = "W4uD4ChNPZSsmQfmfmmXFA2Sm1RDkV7MqG8DmT4qeCY=";
-+    })
-   ];
+diff --git a/pkgs/tools/security/uncover/default.nix b/pkgs/tools/security/uncover/default.nix
+index 094f24069731..177e46b423a4 100644
+--- a/pkgs/tools/security/uncover/default.nix
++++ b/pkgs/tools/security/uncover/default.nix
+@@ -5,16 +5,16 @@
  
-   nativeBuildInputs = [
-@@ -126,7 +133,7 @@ stdenv.mkDerivation rec {
-     libgweather
-     nss
-     polkit
--    geocode-glib
-+    geocode-glib_2
-     geoclue2
-     systemd
-     libgudev
+ buildGoModule rec {
+   pname = "uncover";
+-  version = "0.0.8";
++  version = "0.0.9";
+ 
+   src = fetchFromGitHub {
+     owner = "projectdiscovery";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-euf6ufKVaDEJdaUCzjog32Gpoi7CPa3X22p60UgnOOQ=";
++    hash = "sha256-bYSqfxjJGue+7gPr8XgkcPF7UUuKWmLuQO07KCJp4jY=";
+   };
+ 
+-  vendorSha256 = "sha256-FePZWseFEbBhBIsojw67SCZufSJygekZjlk0d7aceak=";
++  vendorSha256 = "sha256-FG0pqzSoqT/KjTOjXidAGjSABMFWgChJJYOhBfyzM7w=";
+ 
+   meta = with lib; {
+     description = "API wrapper to search for exposed hosts";
