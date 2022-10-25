@@ -1,15 +1,15 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "s-ol" <s-ol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/{snowflake-proxy,yggdrasil,dex-oidc,prosody-filer}: set proper SystemCallFilter
-Date: Tue, 25 Oct 2022 09:29:34 +0000
-Message-ID: <197688.r1154459317@nixpkgs.nixlore.dev>
-In-Reply-To: <197688@nixpkgs.nixlore.dev>
-References: <197688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luaPackages.luafilesystem: 1.7.0 -> 1.8.0
+Date: Tue, 25 Oct 2022 09:31:08 +0000
+Message-ID: <197701.c1290261600@nixpkgs.nixlore.dev>
+In-Reply-To: <197701@nixpkgs.nixlore.dev>
+References: <197701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197688#pullrequestreview-1154459317
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197701#issuecomment-1290261600
+X-GitHub-Login: s-ol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+pinging maintainer @flosse and @teto
