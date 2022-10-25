@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eget: 1.2.0 -> 1.2.1
-Date: Mon, 24 Oct 2022 08:46:27 +0000
-Message-ID: <194531.merged.1666601187@nixpkgs.nixlore.dev>
-In-Reply-To: <194531@nixpkgs.nixlore.dev>
-References: <194531@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_=F0=9F=A6=9D_NixOS_22.11_-_Feature_Freeze_&_Release_Blocker?= =?utf-8?q?s?=
+Date: Tue, 25 Oct 2022 09:43:08 +0000
+Message-ID: <194208.c1290276763@nixpkgs.nixlore.dev>
+In-Reply-To: <194208@nixpkgs.nixlore.dev>
+References: <194208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194531
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194208#issuecomment-1290276763
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5679f85f4da8f0f29d5d8db5d990b9a3dfae3c40.
+- [x] I just found a crash in our acme service (lego), which looks like a release blocker to me: https://github.com/NixOS/nixpkgs/pull/197702
