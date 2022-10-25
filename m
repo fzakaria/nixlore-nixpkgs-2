@@ -1,62 +1,31 @@
-From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] nixos/unitGenerator: fix generation for nspawn files
-Date: Tue, 25 Oct 2022 21:04:28 +0000
-Message-ID: <197794.patch.c4e0d766b753@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python310Packages.playwright.drivers: fix mac hash
+Date: Tue, 25 Oct 2022 21:04:29 +0000
+Message-ID: <197794.patch.d0bf6d9d630f@nixpkgs.nixlore.dev>
 In-Reply-To: <197794@nixpkgs.nixlore.dev>
 References: <197794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/c4e0d766b75363e20c2beca5fbbaa61312911785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/d0bf6d9d630fa40f84bec9dc2047761d66116863
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/systemd-lib.nix          | 6 +++---
- nixos/tests/systemd-machinectl.nix | 3 +++
- 2 files changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/playwright/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/lib/systemd-lib.nix b/nixos/lib/systemd-lib.nix
-index 779dadece582..65356634655d 100644
---- a/nixos/lib/systemd-lib.nix
-+++ b/nixos/lib/systemd-lib.nix
-@@ -214,7 +214,7 @@ in rec {
-       ${concatStrings (mapAttrsToList (name: unit:
-           concatMapStrings (name2: ''
-             ln -sfn '${name}' $out/'${name2}'
--          '') unit.aliases) units)}
-+          '') (unit.aliases or [])) units)}
- 
-       # Create .wants and .requires symlinks from the wantedBy and
-       # requiredBy options.
-@@ -222,13 +222,13 @@ in rec {
-           concatMapStrings (name2: ''
-             mkdir -p $out/'${name2}.wants'
-             ln -sfn '../${name}' $out/'${name2}.wants'/
--          '') unit.wantedBy) units)}
-+          '') (unit.wantedBy or [])) units)}
- 
-       ${concatStrings (mapAttrsToList (name: unit:
-           concatMapStrings (name2: ''
-             mkdir -p $out/'${name2}.requires'
-             ln -sfn '../${name}' $out/'${name2}.requires'/
--          '') unit.requiredBy) units)}
-+          '') (unit.requiredBy or [])) units)}
- 
-       ${optionalString (type == "system") ''
-         # Stupid misc. symlinks.
-diff --git a/nixos/tests/systemd-machinectl.nix b/nixos/tests/systemd-machinectl.nix
-index 7a4888ab85f6..fa5c81599eb0 100644
---- a/nixos/tests/systemd-machinectl.nix
-+++ b/nixos/tests/systemd-machinectl.nix
-@@ -41,6 +41,9 @@ import ./make-test-python.nix ({ pkgs, ... }:
-       systemd.targets.machines.wants = [ "systemd-nspawn@${containerName}.service" ];
- 
-       virtualisation.additionalPaths = [ containerSystem ];
-+
-+      # not needed, but we want to test the nspawn file generation
-+      systemd.nspawn.${containerName} = { };
+diff --git a/pkgs/development/python-modules/playwright/default.nix b/pkgs/development/python-modules/playwright/default.nix
+index eff758b10a81..66a249a3d351 100644
+--- a/pkgs/development/python-modules/playwright/default.nix
++++ b/pkgs/development/python-modules/playwright/default.nix
+@@ -43,7 +43,7 @@ let
+       sha256 = {
+         x86_64-linux = "0x71b4kb8hlyacixipgfbgjgrbmhckxpbmrs2xk8iis7n5kg7539";
+         aarch64-linux = "125lih7g2gj91k7j196wy5a5746wyfr8idj3ng369yh5wl7lfcfv";
+-        x86_64-darwin = "sha256-TzprR95KHYBu9SruI4BgwCaqI7KKe3HuzgCO1A5YFiM=";
++        x86_64-darwin = "0z2kww4iby1izkwn6z2ai94y87bkjvwak8awdmjm8sgg00pa9l1a";
+         aarch64-darwin = "0qajh4ac5lr1sznb2c471r5c5g2r0dk2pyqz8vhvnbk36r524h1h";
+       }.${system} or throwSystem;
      };
- 
-     testScript = ''
