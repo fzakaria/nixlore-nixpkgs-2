@@ -1,17 +1,23 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "stnert" <stnert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromiumBeta: Fix the build
-Date: Tue, 25 Oct 2022 21:02:03 +0000
-Message-ID: <197791.c1291138448@nixpkgs.nixlore.dev>
-In-Reply-To: <197791@nixpkgs.nixlore.dev>
-References: <197791@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] default.nix -> libdeltachat bugfix
+Date: Tue, 25 Oct 2022 21:03:42 +0000
+Message-ID: <197794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197791#issuecomment-1291138448
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794
+X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`use_system_libwayland_server = true` should be enough to avoid the `libffi` dependency. I'll finalize the commit message if this works.
+This is my first commit, if you can give me some guidance, I would appreciate it. 
 
-https://github.com/primeos/nixpkgs/commit/e87e5318ff34da16301def4a377ec0ff8ae5c138 should fix building with a `libffi` dependency but the current approach should be preferred for now.
+Description of changes: https://github.com/stnert/My-Configuration-NixOS/blob/main/default.nix
+
+![Screenshot from 2022-10-25 17-36-12](https://user-images.githubusercontent.com/48295298/197879786-ae041086-3be1-443c-9c2b-23c240dde002.png)
+
+Support -> @thiagokokada
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/197794
+base-commit: 03a00f66fc4e893dccba1579df6d0c83852e1c2c
