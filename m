@@ -1,15 +1,17 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "alexbakker" <alexbakker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.irony: fix build on aarch64-darwin
-Date: Tue, 25 Oct 2022 10:42:47 +0000
-Message-ID: <197565.merged.1666694567@nixpkgs.nixlore.dev>
-In-Reply-To: <197565@nixpkgs.nixlore.dev>
-References: <197565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.google-re2: 0.2.20220601 -> 1.0
+Date: Tue, 25 Oct 2022 10:43:08 +0000
+Message-ID: <197667.r1154580621@nixpkgs.nixlore.dev>
+In-Reply-To: <197667@nixpkgs.nixlore.dev>
+References: <197667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197565
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197667#pullrequestreview-1154580621
+X-GitHub-Login: alexbakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5be39d680022fee1fd98b05a30c5fdd8d2b2f285.
+Approved.
+
+Reviewed-by: alexbakker <alexbakker@users.noreply.github.com>
