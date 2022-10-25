@@ -1,46 +1,38 @@
-From: "Gabriel Arazas" <foo.dogsquared@gmail.com>
+From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] shortwave: 3.0.0 -> 3.1.0
-Date: Tue, 25 Oct 2022 21:04:26 +0000
-Message-ID: <197794.patch.2f60b0e25e2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] paperless-ngx: remove unused build input
+Date: Tue, 25 Oct 2022 21:04:27 +0000
+Message-ID: <197794.patch.5b7d3d28ca4c@nixpkgs.nixlore.dev>
 In-Reply-To: <197794@nixpkgs.nixlore.dev>
 References: <197794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/2f60b0e25e2b2a3ea71eed61645d75a1768f28b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/5b7d3d28ca4c5cf991e36a870ea4a3be3ee2a491
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/shortwave/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Package `libmysqlclient` is required for MySQL support.
 
-diff --git a/pkgs/applications/audio/shortwave/default.nix b/pkgs/applications/audio/shortwave/default.nix
-index 4642565e678e..9fce777906bb 100644
---- a/pkgs/applications/audio/shortwave/default.nix
-+++ b/pkgs/applications/audio/shortwave/default.nix
-@@ -23,20 +23,20 @@
- 
- stdenv.mkDerivation rec {
-   pname = "shortwave";
--  version = "3.0.0";
-+  version = "3.1.0";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = "Shortwave";
-     rev = version;
--    sha256 = "sha256-qwk63o9pfqpAm6l9ioj3RccacemQU8R6LF6El4yHkjQ";
-+    sha256 = "sha256-N0ftIq0+sxkpo56IGHZYAK6MgRNW7T6C2jWEiJsYy/Y=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-YrB322nv9CgZqt5//VMvVwjWA51ePlX2PI6raRJGBxA=";
-+    hash = "sha256-90JBN3cJKqIJX6DRq5FtEpIr5Isxf+jb1SlxGMbBwMQ=";
-   };
- 
-   nativeBuildInputs = [
+Because it is not a Python package, adding it to
+`propagatedBuildInputs` has no effects on the build output.
+
+It could be added to `path` instead, but because we're only
+supporting and testing postgresql suppport in NixOS,
+we should leave it out.
+---
+ pkgs/applications/office/paperless-ngx/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
+index 6fa29c1dbbd7..e11b34e52bcf 100644
+--- a/pkgs/applications/office/paperless-ngx/default.nix
++++ b/pkgs/applications/office/paperless-ngx/default.nix
+@@ -115,7 +115,6 @@ python.pkgs.pythonPackages.buildPythonApplication rec {
+     inotifyrecursive
+     joblib
+     langdetect
+-    pkgs.libmysqlclient
+     lxml
+     msgpack
+     numpy
