@@ -1,41 +1,38 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] svtplay-dl: 4.13 -> 4.14
-Date: Tue, 25 Oct 2022 20:03:05 +0000
-Message-ID: <197786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] svtplay-dl: 4.13 -> 4.14
+Date: Tue, 25 Oct 2022 20:03:06 +0000
+Message-ID: <197786.patch.3bfc6f4bbb55@nixpkgs.nixlore.dev>
+In-Reply-To: <197786@nixpkgs.nixlore.dev>
+References: <197786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197786/commits/3bfc6f4bbb559ef0b1871f264347fe484dcd1f5d
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Bump svtplay-dl.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197786
-base-commit: 3689a76637f9b233529ec79d0927142ff28b0a5a
+ pkgs/tools/misc/svtplay-dl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/svtplay-dl/default.nix b/pkgs/tools/misc/svtplay-dl/default.nix
+index 23a7e7ad9564..77585db9cac7 100644
+--- a/pkgs/tools/misc/svtplay-dl/default.nix
++++ b/pkgs/tools/misc/svtplay-dl/default.nix
+@@ -9,13 +9,13 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "svtplay-dl";
+-  version = "4.13";
++  version = "4.14";
+ 
+   src = fetchFromGitHub {
+     owner = "spaam";
+     repo = "svtplay-dl";
+     rev = version;
+-    sha256 = "sha256-0Lqm6zN/H6yPIhkVvULmoQsV9SDG25LDiGWmtyiXHxI=";
++    sha256 = "sha256-jfrzgWlEoct8BJLkteWlYjXR/D4J+ShQhsNPBCN+zeQ=";
+   };
+ 
+   pythonPaths = [ cryptography pyyaml requests ];
