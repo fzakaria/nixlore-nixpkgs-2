@@ -1,42 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-codereview: 1.0.3 -> 1.2.0
-Date: Tue, 25 Oct 2022 01:41:48 +0000
-Message-ID: <197642.patch.63a8ac8c8145@nixpkgs.nixlore.dev>
-In-Reply-To: <197642@nixpkgs.nixlore.dev>
-References: <197642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Add support for gnuradio on darwin
+Date: Tue, 25 Oct 2022 01:47:38 +0000
+Message-ID: <197639.c1289868206@nixpkgs.nixlore.dev>
+In-Reply-To: <197639@nixpkgs.nixlore.dev>
+References: <197639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197642/commits/63a8ac8c8145b6b711d3a5a8940d886c3dccd6f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197639#issuecomment-1289868206
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../git-and-tools/git-codereview/default.nix                | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 197639` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-codereview/default.nix b/pkgs/applications/version-management/git-and-tools/git-codereview/default.nix
-index 43de62876858..af641d241b84 100644
---- a/pkgs/applications/version-management/git-and-tools/git-codereview/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-codereview/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "git-codereview";
--  version = "1.0.3";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "review";
-     rev = "v${version}";
--    sha256 = "sha256-Hyo2UWGlxxeSz3E73DeA0VoOnBJ1VedvpshnATJGbFo=";
-+    sha256 = "sha256-vh2XFzvGEMutlaHKNhpuYdlnNl49zoNPkLYNUA1lWwc=";
-   };
- 
--  vendorSha256 = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
-+  vendorSha256 = null;
- 
-   ldflags = [ "-s" "-w" ];
- 
+  3 packages marked as broken and skipped:
+
+- gplates
+- libsForQt512.qwt
+- libsForQt514.qwt
+
+  7 packages failed to build:
+
+- gnuradio3_8
+- gnuradio3_8Minimal
+- gnuradio3_8Packages.ais
+- gnuradio3_8Packages.gnuradio
+- gnuradio3_8Packages.grnet
+- gnuradio3_8Packages.osmosdr
+- gnuradio3_8Packages.rds
+
+  6 packages built:
+
+- gnuradio
+- gnuradio3_9
+- gnuradioMinimal (gnuradio3_9Minimal)
+- gnuradio3_9Packages.gnuradio
+- libsForQt5.qwt
+- testdisk-qt
