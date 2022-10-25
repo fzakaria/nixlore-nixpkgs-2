@@ -1,36 +1,34 @@
-From: "wucke13" <wucke13@gmail.com>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] inav-configurator: 4.1.0 -> 5.1.0
-Date: Tue, 25 Oct 2022 21:03:43 +0000
-Message-ID: <197794.patch.3eb83269ecef@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] RestSharp: 105.2.3 -> 106.12.0
+Date: Tue, 25 Oct 2022 21:03:44 +0000
+Message-ID: <197794.patch.eb9f3bd1b08c@nixpkgs.nixlore.dev>
 In-Reply-To: <197794@nixpkgs.nixlore.dev>
 References: <197794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/3eb83269ecef33a8874da777b9b9dcca86825bfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/eb9f3bd1b08c38135c239f465a9cd5433ab9a6bf
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+CVE-2021-27293
 ---
- .../science/robotics/inav-configurator/default.nix            | 4 ++--
+ pkgs/top-level/dotnet-packages.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/robotics/inav-configurator/default.nix b/pkgs/applications/science/robotics/inav-configurator/default.nix
-index a0b694f29541..9efb9163e5e0 100644
---- a/pkgs/applications/science/robotics/inav-configurator/default.nix
-+++ b/pkgs/applications/science/robotics/inav-configurator/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
+index 7d20bcbde9e5..cd064113599a 100644
+--- a/pkgs/top-level/dotnet-packages.nix
++++ b/pkgs/top-level/dotnet-packages.nix
+@@ -75,8 +75,8 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
  
- stdenv.mkDerivation rec {
-   pname = "inav-configurator";
--  version = "4.1.0";
-+  version = "5.1.0";
- 
-   src = fetchurl {
-     url = "https://github.com/iNavFlight/inav-configurator/releases/download/${version}/INAV-Configurator_linux64_${version}.tar.gz";
--    sha256 = "sha256-+rPzytnAQcNGbISFBHb4JS9Nqy0C2i36k+EPBvq/mso=";
-+    sha256 = "sha256-ZvZxQICa5fnJBTx0aW/hqQCuhQW9MkcVa2sOjPYaPXM=";
+   RestSharp = fetchNuGet {
+     pname = "RestSharp";
+-    version = "105.2.3";
+-    sha256 = "1br48124ppz80x92m84sfyil1gn23hxg2ml9i9hsd0lp86vlaa1m";
++    version = "106.12.0";
++    sha256 = "sha256-NGzveByJvCRtHlI2C8d/mLs3akyMm77NER8TUG6HiD4=";
+     outputFiles = [ "lib/*" ];
    };
  
-   icon = fetchurl {
