@@ -1,32 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonic-server: init at 1.4.0
-Date: Tue, 25 Oct 2022 14:02:25 +0000
-Message-ID: <196937.rc1004532470@nixpkgs.nixlore.dev>
-In-Reply-To: <196937.rc1002201988@nixpkgs.nixlore.dev>
-References: <196937@nixpkgs.nixlore.dev> <196937.rc1002201988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] evolution-data-server: add darwin support
+Date: Tue, 25 Oct 2022 14:09:09 +0000
+Message-ID: <196577.rc1004540787@nixpkgs.nixlore.dev>
+In-Reply-To: <196577.rc1002751522@nixpkgs.nixlore.dev>
+References: <196577@nixpkgs.nixlore.dev> <196577.rc1002751522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196937#discussion_r1004532470
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196577#discussion_r1004540787
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/search/sonic-server/default.nix b/pkgs/servers/search/sonic-server/default.nix
-> @@ -0,0 +1,61 @@
-> +{ lib
-> +, rustPlatform
-> +, llvmPackages
-> +, clang
-> +, fetchFromGitHub
-> +, withJemallocAllocator ? true
-> +, withChineseTokenizer ? true
-> +, ...
+> diff --git a/pkgs/desktops/gnome/core/evolution-data-server/default.nix b/pkgs/desktops/gnome/core/evolution-data-server/default.nix
+> @@ -32,6 +32,7 @@
+>  , ninja
+>  , libkrb5
+>  , openldap
+> +, enableOAuth2 ? lib.meta.availableOn stdenv.hostPlatform webkitgtk_4_1 && !webkitgtk_4_1.meta.broken
 
-> I haven't used these features on my server for three years.
-
-but what happens if those features are unused? If they just sit there and do nothing and have no significant impact on the closure size than having those options here is pointless.
-
->  but I don't understand where the boundary is in the parameters. Why in some cases we can do that and in some cases we can't.
-
-Ideally we want as little options as possible. Especially options which do not require extra dependencies and have little to no impact on the final output size are not valuable to add unless they disable features which have significant security impact.
+Done.
