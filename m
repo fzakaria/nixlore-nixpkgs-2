@@ -1,45 +1,61 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Revert "meson: expose python3 in passthru"
-Date: Tue, 25 Oct 2022 16:46:32 +0000
-Message-ID: <197760@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/2]_rizin:_Do_not_use_Meson=E2=80=99s_Python?=
+Date: Tue, 25 Oct 2022 16:46:33 +0000
+Message-ID: <197760.patch.c06a7086bfe5@nixpkgs.nixlore.dev>
+In-Reply-To: <197760@nixpkgs.nixlore.dev>
+References: <197760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197760/commits/c06a7086bfe5c50f2d04a811da046ff58b448e02
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+It is intentionally minimal and IMO should not be exposed at all.
 
-This should be fixed in rizin upstream, see https://github.com/NixOS/nixpkgs/pull/191582#issuecomment-1250134437
+This should be fixed in rizin upstream.
 
-This reverts commit 38f48cfc4f060ddfd4c03187ed3f75b702a114c3.
-
-cc @risicle
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The hack was introduced in commit 577d2454c2a2d2cf3876a232fd809337e0181ae4 and this patch fixes it more properly.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197760
-base-commit: 2f1adfc02f72f3effea1ba2b38d9b309135615a5
+ pkgs/development/tools/analysis/rizin/default.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/analysis/rizin/default.nix b/pkgs/development/tools/analysis/rizin/default.nix
+index 5f14a4017c52..dad7193dd25d 100644
+--- a/pkgs/development/tools/analysis/rizin/default.nix
++++ b/pkgs/development/tools/analysis/rizin/default.nix
+@@ -14,6 +14,7 @@
+ , lz4
+ , xxHash
+ , meson
++, python3
+ , cmake
+ , ninja
+ , capstone
+@@ -43,7 +44,9 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     pkg-config
+     meson
+-    meson.python3.pkgs.pyyaml
++    (python3.withPackages (pp: with pp; [
++      pyyaml
++    ]))
+     ninja
+     cmake
+   ];
+@@ -79,6 +82,14 @@ stdenv.mkDerivation rec {
+     xxHash
+   ];
+ 
++  postPatch = ''
++    # find_installation without arguments uses Meson’s Python interpreter,
++    # which does not have any extra modules.
++    # https://github.com/mesonbuild/meson/pull/9904
++    substituteInPlace meson.build \
++      --replace "import('python').find_installation()" "find_program('python3')"
++  '';
++
+   meta = {
+     description = "UNIX-like reverse engineering framework and command-line toolset.";
+     homepage = "https://rizin.re/";
