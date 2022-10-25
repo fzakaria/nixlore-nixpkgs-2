@@ -1,19 +1,27 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "miangraham" <miangraham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 15.4.2 -> 15.5.0
-Date: Tue, 25 Oct 2022 02:04:07 +0000
-Message-ID: <197470.c1289877311@nixpkgs.nixlore.dev>
-In-Reply-To: <197470@nixpkgs.nixlore.dev>
-References: <197470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-sqlite3: init at 0.1.3
+Date: Tue, 25 Oct 2022 02:14:34 +0000
+Message-ID: <197555.rc1003929775@nixpkgs.nixlore.dev>
+In-Reply-To: <197555.rc1003693855@nixpkgs.nixlore.dev>
+References: <197555@nixpkgs.nixlore.dev> <197555.rc1003693855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197470#issuecomment-1289877311
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197555#discussion_r1003929775
+X-GitHub-Login: miangraham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think the `update-pg.patch` can be removed again since they have bumped that dependency to 1.4.3.
+> diff --git a/pkgs/development/guile-modules/guile-sqlite3/default.nix b/pkgs/development/guile-modules/guile-sqlite3/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  enableParallelBuilding = true;
+> +
+> +  meta = with lib; {
+> +    description = "Guile bindings for the SQLite3 database engine.";
+> +    homepage = "https://notabug.org/guile-sqlite3/guile-sqlite3";
+> +    license = licenses.gpl3Plus;
+> +    maintainers = with maintainers; [ miangraham ];
+> +    platforms = platforms.linux;
 
-Correct -- guess I didn't notice the warning about it in my logs, somehow.
-
-The `gitlab:assets:compile_webpack_if_needed` Rake action was changed to just `gitlab:assets:compile` this release, it seems.
+Thanks for checking. Added.
