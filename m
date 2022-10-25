@@ -1,39 +1,72 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] safeeyes: add xprop runtime dependency
-Date: Tue, 25 Oct 2022 21:04:40 +0000
-Message-ID: <197794.patch.60a198228e5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] nvme-cli: 1.16 -> 2.1.2
+Date: Tue, 25 Oct 2022 21:04:41 +0000
+Message-ID: <197794.patch.fc4875649185@nixpkgs.nixlore.dev>
 In-Reply-To: <197794@nixpkgs.nixlore.dev>
 References: <197794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/60a198228e5e859bf07c1fb4da6beee36c110e8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/fc4875649185061c3b229629fda736d8f6587d4e
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/safeeyes/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/nvme-cli/default.nix | 32 +++++++++++++++------
+ 1 file changed, 23 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/misc/safeeyes/default.nix b/pkgs/applications/misc/safeeyes/default.nix
-index 3740946db85d..d3d875a5b401 100644
---- a/pkgs/applications/misc/safeeyes/default.nix
-+++ b/pkgs/applications/misc/safeeyes/default.nix
-@@ -8,6 +8,7 @@
- , wlrctl
- , gtk3
- , xprintidle
-+, xprop
- , wrapGAppsHook
- , babel
- , psutil
-@@ -58,7 +59,7 @@ buildPythonApplication rec {
-   preFixup = ''
-     makeWrapperArgs+=(
-       "''${gappsWrapperArgs[@]}"
--      --prefix PATH : ${lib.makeBinPath [ alsa-utils wlrctl xprintidle ]}
-+      --prefix PATH : ${lib.makeBinPath [ alsa-utils wlrctl xprintidle xprop ]}
-     )
-   '';
+diff --git a/pkgs/os-specific/linux/nvme-cli/default.nix b/pkgs/os-specific/linux/nvme-cli/default.nix
+index c7819afe3ef4..08d5f887762e 100644
+--- a/pkgs/os-specific/linux/nvme-cli/default.nix
++++ b/pkgs/os-specific/linux/nvme-cli/default.nix
+@@ -1,26 +1,40 @@
+ { lib, stdenv, fetchFromGitHub, pkg-config
++, meson
++, ninja
+ , libuuid
++, libnvme
++, json_c
++, zlib
++, python3
+ }:
  
+ stdenv.mkDerivation rec {
+   pname = "nvme-cli";
+-  version = "1.16";
++  version = "2.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "linux-nvme";
+     repo = "nvme-cli";
+     rev = "v${version}";
+-    sha256 = "sha256-/wDQxsN1sji56zfcvqx02iciYnyxjIbL85bNaRwrHYw=";
++    hash = "sha256-ZjgysgWMmBlN+aalI5u2vQ58XrtEbJlDPCqUN6avv08=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ libuuid ];
++  mesonFlags = [
++    "-Dversion-tag=${version}"
++  ];
+ 
+-  makeFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
+-
+-  # To omit the hostnqn and hostid files that are impure and should be unique
+-  # for each target host:
+-  installTargets = [ "install-spec" ];
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    python3.pkgs.nose2
++  ];
++  buildInputs = [
++    libuuid
++    libnvme
++    json_c
++    zlib
++  ];
+ 
+   meta = with lib; {
+     inherit (src.meta) homepage; # https://nvmexpress.org/
