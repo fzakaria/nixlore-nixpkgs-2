@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-settings-daemon338: avoid libsoup2 symbols
+Subject: Re: glXChooseFBConfig fails on non-NixOS
 Date: Tue, 25 Oct 2022 08:57:21 +0000
-Message-ID: <197681.r1154410048@nixpkgs.nixlore.dev>
-In-Reply-To: <197681@nixpkgs.nixlore.dev>
-References: <197681@nixpkgs.nixlore.dev>
+Message-ID: <197695.c1290218175@nixpkgs.nixlore.dev>
+In-Reply-To: <197695@nixpkgs.nixlore.dev>
+References: <197695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197681#pullrequestreview-1154410048
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197695#issuecomment-1290218175
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+I don't have bandwidth to really help with GL on non-NixOS.  (neither now nor longer-term)  The whole situation isn't easy, as there are dependencies between the HW, kernel drivers and user-space (e.g. libGL).
