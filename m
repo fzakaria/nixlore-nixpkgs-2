@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iterm2: fix on macOS 13
-Date: Tue, 25 Oct 2022 00:24:15 +0000
-Message-ID: <186549.c1289811414@nixpkgs.nixlore.dev>
-In-Reply-To: <186549@nixpkgs.nixlore.dev>
-References: <186549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: Add option to influence override strategies in systemd units
+Date: Tue, 25 Oct 2022 20:57:29 +0000
+Message-ID: <186314.c1291134285@nixpkgs.nixlore.dev>
+In-Reply-To: <186314@nixpkgs.nixlore.dev>
+References: <186314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186549#issuecomment-1289811414
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186314#issuecomment-1291134285
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nix-on-macos-ventura/22733/6
+@ofborg test systemd-machinectl
