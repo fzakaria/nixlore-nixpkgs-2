@@ -1,19 +1,15 @@
-From: "icewind1991" <icewind1991@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sunshine: init at 0.14.1
-Date: Tue, 25 Oct 2022 15:55:01 +0000
-Message-ID: <197413.r1155081865@nixpkgs.nixlore.dev>
-In-Reply-To: <197413@nixpkgs.nixlore.dev>
-References: <197413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.playwright: fix path to firefox
+Date: Tue, 25 Oct 2022 16:03:58 +0000
+Message-ID: <197291.merged.1666713838@nixpkgs.nixlore.dev>
+In-Reply-To: <197291@nixpkgs.nixlore.dev>
+References: <197291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197413#pullrequestreview-1155081865
-X-GitHub-Login: icewind1991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197291
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested including cuda (nvenc) support.
-
-Reviewed-by: icewind1991 <icewind1991@users.noreply.github.com>
+Merged into master as de7292e85ae2085e1c5b95d15ec4ce09edd0c55a.
