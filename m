@@ -1,52 +1,38 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Ingo Blechschmidt" <iblech@speicherleck.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] blueman: 2.3.2 -> 2.3.4
-Date: Tue, 25 Oct 2022 21:04:36 +0000
-Message-ID: <197794.patch.0b35b258aed6@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] thonny: 3.3.14 -> 4.0.1
+Date: Tue, 25 Oct 2022 21:04:37 +0000
+Message-ID: <197794.patch.b9cdce459b8f@nixpkgs.nixlore.dev>
 In-Reply-To: <197794@nixpkgs.nixlore.dev>
 References: <197794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/0b35b258aed68d2aac1924a583e11d8c4e11f54e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/b9cdce459b8f12895b7d20921f73ffa15913d066
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/blueman-project/blueman/compare/2.3.2...2.3.4
 ---
- pkgs/tools/bluetooth/blueman/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/applications/editors/thonny/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/bluetooth/blueman/default.nix b/pkgs/tools/bluetooth/blueman/default.nix
-index 1aa668d86f4d..27d4f2d7f1af 100644
---- a/pkgs/tools/bluetooth/blueman/default.nix
-+++ b/pkgs/tools/bluetooth/blueman/default.nix
-@@ -1,24 +1,23 @@
- { config, stdenv, lib, fetchurl, intltool, pkg-config, python3Packages, bluez, gtk3
- , obex_data_server, xdg-utils, dnsmasq, dhcp, libappindicator, iproute2
--, gnome, librsvg, wrapGAppsHook, gobject-introspection, autoreconfHook
--, networkmanager, withPulseAudio ? config.pulseaudio or stdenv.isLinux, libpulseaudio, fetchpatch }:
-+, gnome, librsvg, wrapGAppsHook, gobject-introspection
-+, networkmanager, withPulseAudio ? config.pulseaudio or stdenv.isLinux, libpulseaudio }:
+diff --git a/pkgs/applications/editors/thonny/default.nix b/pkgs/applications/editors/thonny/default.nix
+index eb6ba73b2e0b..d859b5c88840 100644
+--- a/pkgs/applications/editors/thonny/default.nix
++++ b/pkgs/applications/editors/thonny/default.nix
+@@ -4,13 +4,13 @@ with python3.pkgs;
  
- let
-   pythonPackages = python3Packages;
+ buildPythonApplication rec {
+   pname = "thonny";
+-  version = "3.3.14";
++  version = "4.0.1";
  
- in stdenv.mkDerivation rec {
-   pname = "blueman";
--  version = "2.3.2";
-+  version = "2.3.4";
- 
-   src = fetchurl {
-     url = "https://github.com/blueman-project/blueman/releases/download/${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-hM99f9Fzh1HHfgYF9y5M3UtyMHindo/j81MJmToDUK4=";
-+    sha256 = "sha256-wgYzghQ38yydPRkOzXDR4vclXXSn1pefInEb3C5WAVI=";
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "13l8blq7y6p7a235x2lfiqml1bd4ba2brm3vfvs8wasjh3fvm9g5";
++    sha256 = "sha256-VGP9JVw92rk1yXZDqTKcMzJt8t+T8YAg8zYxFaWxGr4=";
    };
  
-   nativeBuildInputs = [
-     gobject-introspection intltool pkg-config pythonPackages.cython
-     pythonPackages.wrapPython wrapGAppsHook
--    autoreconfHook # drop when below patch is removed
-   ];
- 
-   buildInputs = [ bluez gtk3 pythonPackages.python librsvg
+   nativeBuildInputs = [ copyDesktopItems ];
