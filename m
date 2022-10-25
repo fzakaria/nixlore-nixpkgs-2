@@ -1,31 +1,37 @@
 From: "Austin Butler" <austinabutler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] python3Packages.requests-hawk: Update homepage
-Date: Tue, 25 Oct 2022 21:04:50 +0000
-Message-ID: <197794.patch.e6d2faa0e168@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] python3Packages.google-cloud-iam: 2.8.2 -> 2.9.0
+Date: Tue, 25 Oct 2022 21:04:51 +0000
+Message-ID: <197794.patch.92ffa1d783de@nixpkgs.nixlore.dev>
 In-Reply-To: <197794@nixpkgs.nixlore.dev>
 References: <197794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/e6d2faa0e1689fe8631b9ac2d3bd56f7e168a971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/92ffa1d783deda23f828fc10a2aa1a3af3d76d44
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/requests-hawk/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/google-cloud-iam/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/requests-hawk/default.nix b/pkgs/development/python-modules/requests-hawk/default.nix
-index c59cf9cd88ae..52790b5f2cc9 100644
---- a/pkgs/development/python-modules/requests-hawk/default.nix
-+++ b/pkgs/development/python-modules/requests-hawk/default.nix
-@@ -13,7 +13,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/google-cloud-iam/default.nix b/pkgs/development/python-modules/google-cloud-iam/default.nix
+index 8070d76d4148..21ca4ff099fe 100644
+--- a/pkgs/development/python-modules/google-cloud-iam/default.nix
++++ b/pkgs/development/python-modules/google-cloud-iam/default.nix
+@@ -12,12 +12,12 @@
  
-   meta = with lib; {
-     description = "Hawk authentication strategy for the requests python library.";
--    homepage = "https://github.com/sam-washington/requests-hawk";
-+    homepage = "https://github.com/mozilla-services/requests-hawk";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ austinbutler ];
+ buildPythonPackage rec {
+   pname = "google-cloud-iam";
+-  version = "2.8.2";
++  version = "2.9.0";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-QrMYsuj9BremQGxociZRGIm/4aQRDHC7dRz6uo1PzOI=";
++    sha256 = "sha256-/FPuPDJC+AuRNCtKv7pFrpsOlopPFEV/KggDWulRU8A=";
    };
+ 
+   propagatedBuildInputs = [ google-api-core libcst proto-plus ];
