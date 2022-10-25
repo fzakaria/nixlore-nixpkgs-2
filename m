@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvme-cli: 1.16 -> 2.1.2
-Date: Tue, 25 Oct 2022 12:59:25 +0000
-Message-ID: <194537.closed.1666702765@nixpkgs.nixlore.dev>
-In-Reply-To: <194537@nixpkgs.nixlore.dev>
-References: <194537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages: ensure all derivations provide python modules
+Date: Tue, 25 Oct 2022 13:40:28 +0000
+Message-ID: <194205.c1290581015@nixpkgs.nixlore.dev>
+In-Reply-To: <194205@nixpkgs.nixlore.dev>
+References: <194205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194537
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194205#issuecomment-1290581015
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+~Cross is broken with this change.~
