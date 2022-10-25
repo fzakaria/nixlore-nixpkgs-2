@@ -1,19 +1,17 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/doc: improve install instructions
-Date: Tue, 25 Oct 2022 21:14:02 +0000
-Message-ID: <175128.r1155506401@nixpkgs.nixlore.dev>
+Date: Tue, 25 Oct 2022 23:59:06 +0000
+Message-ID: <175128.c1291262760@nixpkgs.nixlore.dev>
 In-Reply-To: <175128@nixpkgs.nixlore.dev>
 References: <175128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175128#pullrequestreview-1155506401
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175128#issuecomment-1291262760
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@bobvanderlinden thank you very much!
 
-This does seem to be an improvement over what is currently in the manual. The instructions for Linux seem to be correct (which is the part I can currently verify). Seems fine to have this available in the manual already.
-
-Reviewed-by: bobvanderlinden <bobvanderlinden@users.noreply.github.com>
+I rebased and built it again. Can we get another review and merge it? I don't want to miss another release.
