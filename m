@@ -1,10 +1,12 @@
-From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
+From: "Sirio Balmelli" <sirio@b-ad.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.connexion: add missing dependency on 'packages'
-Date: Tue, 25 Oct 2022 04:48:28 +0000
-Message-ID: <197664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.connexion: add missing dependency on 'packages'
+Date: Tue, 25 Oct 2022 04:48:29 +0000
+Message-ID: <197664.patch.fd47630b8b6f@nixpkgs.nixlore.dev>
+In-Reply-To: <197664@nixpkgs.nixlore.dev>
+References: <197664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197664/commits/fd47630b8b6fb814af7768384dc9cdcfe7d69664
 X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,7 +31,27 @@ nix-info -m:
  - version: `nix-env (Nix) 2.10.3`
 
 Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197664
-base-commit: 9c53f134f0043b186741e357222c38bab9517193
+ pkgs/development/python-modules/connexion/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/connexion/default.nix b/pkgs/development/python-modules/connexion/default.nix
+index 77e47f07dc4c..2db1e11b271c 100644
+--- a/pkgs/development/python-modules/connexion/default.nix
++++ b/pkgs/development/python-modules/connexion/default.nix
+@@ -11,6 +11,7 @@
+ , inflection
+ , jsonschema
+ , openapi-spec-validator
++, packaging
+ , pytest-aiohttp
+ , pytestCheckHook
+ , pythonOlder
+@@ -43,6 +44,7 @@ buildPythonPackage rec {
+     inflection
+     jsonschema
+     openapi-spec-validator
++    packaging
+     pyyaml
+     requests
+     swagger-ui-bundle
