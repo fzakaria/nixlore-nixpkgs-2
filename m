@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] joker: 1.0.1 -> 1.0.2
-Date: Tue, 25 Oct 2022 17:39:38 +0000
-Message-ID: <197767.patch.b9c493616b37@nixpkgs.nixlore.dev>
-In-Reply-To: <197767@nixpkgs.nixlore.dev>
-References: <197767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Add support for gnuradio on darwin
+Date: Tue, 25 Oct 2022 17:41:40 +0000
+Message-ID: <197639.c1290922251@nixpkgs.nixlore.dev>
+In-Reply-To: <197639@nixpkgs.nixlore.dev>
+References: <197639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197767/commits/b9c493616b37cfd3859554a68e8207bcfca9e307
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197639#issuecomment-1290922251
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/joker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 197639` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/interpreters/joker/default.nix b/pkgs/development/interpreters/joker/default.nix
-index 85fba63f1597..6821fdffdb23 100644
---- a/pkgs/development/interpreters/joker/default.nix
-+++ b/pkgs/development/interpreters/joker/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "joker";
--  version = "1.0.1";
-+  version = "1.0.2";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     owner = "candid82";
-     repo = "joker";
--    sha256 = "sha256-yetHt8zrIEenb1Z5L3oUmgVGxWaYOu4Nk4pbJD6K3zA=";
-+    sha256 = "sha256-u8wxyFYlqKL+NsSh+rM634MA9XsR9aJUJ+OtQ61uAFo=";
-   };
- 
-   vendorSha256 = "sha256-AYoespfzFLP/jIIxbw5K653wc7sSfLY8K7di8GZ64wA=";
+  3 packages marked as broken and skipped:
+
+- gplates
+- libsForQt512.qwt
+- libsForQt514.qwt
+
+  19 packages built:
+
+- gnuradio
+- gnuradio3_8
+- gnuradio3_8Minimal
+- gnuradio3_8Packages.ais
+- gnuradio3_8Packages.gnuradio
+- gnuradio3_8Packages.grnet
+- gnuradio3_8Packages.osmosdr
+- gnuradio3_8Packages.rds
+- gnuradio3_9
+- gnuradioMinimal (gnuradio3_9Minimal)
+- gnuradio3_9Packages.gnuradio
+- gnuradio3_9Packages.grnet
+- gnuradioPackages.gnuradio
+- libad9361
+- libiio
+- libsForQt5.qwt
+- python310Packages.libiio
+- python39Packages.libiio
+- testdisk-qt
