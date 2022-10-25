@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.regenmaschine: 2022.09.2 -> 2022.10.0
-Date: Tue, 25 Oct 2022 21:33:31 +0000
-Message-ID: <197795.patch.41d6d4714662@nixpkgs.nixlore.dev>
-In-Reply-To: <197795@nixpkgs.nixlore.dev>
-References: <197795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icewm: 3.0.1 -> 3.1.0
+Date: Tue, 25 Oct 2022 21:37:24 +0000
+Message-ID: <197711.merged.1666733844@nixpkgs.nixlore.dev>
+In-Reply-To: <197711@nixpkgs.nixlore.dev>
+References: <197711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197795/commits/41d6d47146622554fc13f0b423cfbcccf90aa4b4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197711
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/regenmaschine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/regenmaschine/default.nix b/pkgs/development/python-modules/regenmaschine/default.nix
-index 0bcde131aa10..81f979ab0f85 100644
---- a/pkgs/development/python-modules/regenmaschine/default.nix
-+++ b/pkgs/development/python-modules/regenmaschine/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "regenmaschine";
--  version = "2022.09.2";
-+  version = "2022.10.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "bachya";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-lpmytE2WkZuLcONm/kvtmXnHaimzaKOre9S5hIqDNVE=";
-+    sha256 = "sha256-HJgAQnBhoGo7PDwDl0XNXpSVRM8L9SFHM90kycCK0rE=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as eba3c95e800b2ce71ddfe45421bf4a1b6676e7fb.
