@@ -1,19 +1,17 @@
-From: "mathiascode" <mathiascode@users.noreply.github.com>
+From: "zero-one01" <zero-one01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nicotine-plus: 3.2.4 -> 3.2.6
-Date: Mon, 24 Oct 2022 13:27:32 +0000
-Message-ID: <190262.c1289035091@nixpkgs.nixlore.dev>
-In-Reply-To: <190262@nixpkgs.nixlore.dev>
-References: <190262@nixpkgs.nixlore.dev>
+Subject: Re: MythTV: 31.0 -> 32.0
+Date: Tue, 25 Oct 2022 08:22:48 +0000
+Message-ID: <190082.c1290174432@nixpkgs.nixlore.dev>
+In-Reply-To: <190082@nixpkgs.nixlore.dev>
+References: <190082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190262#issuecomment-1289035091
-X-GitHub-Login: mathiascode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/190082#issuecomment-1290174432
+X-GitHub-Login: zero-one01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> From what I can tell some stupid initialization error is coming up out of GTK and Nicotine catches it and prints the string "Cannot find GTK 3, please install it". What is happening here is something is breaking and the Python developer is blaming the user and taking no responsibility.
+I'm happy to confirm that both routes work. for the one with the updated MythTV version I took the commit of the pull request @acarrico mentioned.
 
-These are the possible reasons PyGObject provides: https://github.com/GNOME/pygobject/blob/4b421597d1885c725cbcdd44c4d04277454bee85/gi/__init__.py#L114-L130
-
-Perhaps this is issue https://github.com/NixOS/nixpkgs/issues/56943? The solution is mentioned here: https://github.com/NixOS/nixpkgs/issues/56943#issuecomment-1241385532
+@acarrico would you be so kind and open a pull request for the version bump ?
