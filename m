@@ -1,39 +1,88 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] magnetico: 0.12.0 -> unstable-2022-08-10
-Date: Tue, 25 Oct 2022 13:21:57 +0000
-Message-ID: <197733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] magnetico: 0.12.0 -> unstable-2022-08-10
+Date: Tue, 25 Oct 2022 13:21:58 +0000
+Message-ID: <197733.patch.2813d781c5fc@nixpkgs.nixlore.dev>
+In-Reply-To: <197733@nixpkgs.nixlore.dev>
+References: <197733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197733/commits/2813d781c5fc6e24d48e0468f08d9a2747aa20e1
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Note: this switches a more recently update fork, https://github.com/ireun/magnetico
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197733
-base-commit: f994293d1eb8812f032e8919e10a594567cf6ef7
+ .../networking/p2p/magnetico/default.nix      | 27 ++++++++++++++-----
+ pkgs/top-level/all-packages.nix               |  5 +---
+ 2 files changed, 21 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/networking/p2p/magnetico/default.nix b/pkgs/applications/networking/p2p/magnetico/default.nix
+index 124e3492c8cd..f7130edf66a5 100644
+--- a/pkgs/applications/networking/p2p/magnetico/default.nix
++++ b/pkgs/applications/networking/p2p/magnetico/default.nix
+@@ -1,27 +1,40 @@
+-{ lib, fetchFromGitHub, buildGoModule, go-bindata }:
++{ lib
++, fetchFromGitHub
++, nixosTests
++, buildGoModule
++}:
+ 
+ buildGoModule rec {
+   pname = "magnetico";
+-  version = "0.12.0";
++  version = "unstable-2022-08-10";
+ 
+   src = fetchFromGitHub {
+-    owner  = "boramalper";
++    owner  = "ireun";
+     repo   = "magnetico";
+-    rev    = "v${version}";
+-    sha256 = "1avqnfn4llmc9xmpsjfc9ivki0cfvd8sljfzd9yac94xcj581s83";
++    rev    = "828e230d3b3c0759d3274e27f5a7b70400f4d6ea";
++    sha256 = "sha256-V1pBzillWTk9iuHAhFztxYaq4uLL3U3HYvedGk6ffbk=";
+   };
+ 
+-  vendorSha256 = "087kikj6sjhjxqymnj7bpxawfmwckihi6mbmi39w0bn2040aflx5";
++  vendorSha256 = "sha256-ngYkTtBEZSyYYnfBHi0VrotwKGvMOiowbrwigJnjsuU=";
+ 
+-  nativeBuildInputs = [ go-bindata ];
+   buildPhase = ''
++    runHook preBuild
++
+     make magneticow magneticod
++
++    runHook postBuild
+   '';
+ 
+   checkPhase = ''
++    runHook preBuild
++
+     make test
++
++    runHook postBuild
+   '';
+ 
++  passthru.tests = { inherit (nixosTests) magnetico; };
++
+   meta = with lib; {
+     description  = "Autonomous (self-hosted) BitTorrent DHT search engine suite";
+     homepage     = "https://github.com/boramalper/magnetico";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 05182417be43..940c77082afd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29996,10 +29996,7 @@ with pkgs;
+     electron = electron_9;
+   };
+ 
+-  magnetico = callPackage ../applications/networking/p2p/magnetico {
+-    # pinned due to build failure or vendoring problems. When unpinning double check with: nix-build -A $name.go-modules --rebuild
+-    buildGoModule = buildGo117Module;
+-  };
++  magnetico = callPackage ../applications/networking/p2p/magnetico { };
+ 
+   mastodon-bot = nodePackages.mastodon-bot;
+ 
