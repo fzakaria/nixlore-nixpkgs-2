@@ -1,79 +1,45 @@
-From: "Samuel Ainsworth" <skainsworth@gmail.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.apache-beam: relax protobuf dependency to fix build
-Date: Tue, 25 Oct 2022 03:18:05 +0000
-Message-ID: <197651.patch.f6dfe13ef930@nixpkgs.nixlore.dev>
-In-Reply-To: <197651@nixpkgs.nixlore.dev>
-References: <197651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Add support for gnuradio on darwin
+Date: Tue, 25 Oct 2022 03:34:45 +0000
+Message-ID: <197639.c1289931382@nixpkgs.nixlore.dev>
+In-Reply-To: <197639@nixpkgs.nixlore.dev>
+References: <197639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197651/commits/f6dfe13ef9305320d42d254561cb42022cde56a0
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197639#issuecomment-1289931382
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/apache-beam/default.nix    | 27 +++++++++++--------
- 1 file changed, 16 insertions(+), 11 deletions(-)
+`gnuradio3_8Packages.osmosdr` fails:
 
-diff --git a/pkgs/development/python-modules/apache-beam/default.nix b/pkgs/development/python-modules/apache-beam/default.nix
-index 508d6670c6d2..ec7555b22492 100644
---- a/pkgs/development/python-modules/apache-beam/default.nix
-+++ b/pkgs/development/python-modules/apache-beam/default.nix
-@@ -27,18 +27,20 @@
- , pymongo
- , pytestCheckHook
- , python
--, pythonAtLeast
- , python-dateutil
-+, pythonAtLeast
-+, pythonRelaxDepsHook
- , pytz
- , pyyaml
- , requests
- , requests-mock
-+, scikit-learn
- , setuptools
- , sqlalchemy
- , tenacity
--, typing-extensions
- , testcontainers
--, scikit-learn }:
-+, typing-extensions
-+}:
- 
- buildPythonPackage rec {
-   pname = "apache-beam";
-@@ -51,14 +53,16 @@ buildPythonPackage rec {
-     sha256 = "sha256-0S7Dj6PMSbZkEAY6ZLUpKVfe/tFxsq60TTAFj0Qhtv0=";
-   };
- 
--  # See https://github.com/NixOS/nixpkgs/issues/156957.
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "dill>=0.3.1.1,<0.3.2" "dill" \
--      --replace "pyarrow>=0.15.1,<8.0.0" "pyarrow" \
--      --replace "numpy>=1.14.3,<1.23.0" "numpy" \
--      --replace "pymongo>=3.8.0,<4.0.0" "pymongo"
--  '';
-+  pythonRelaxDeps = [
-+    # See https://github.com/NixOS/nixpkgs/issues/156957
-+    "dill"
-+    "numpy"
-+    "pyarrow"
-+    "pymongo"
-+
-+    # See https://github.com/NixOS/nixpkgs/issues/193613
-+    "protobuf"
-+  ];
- 
-   sourceRoot = "source/sdks/python";
- 
-@@ -66,6 +70,7 @@ buildPythonPackage rec {
-     cython
-     grpcio-tools
-     mypy-protobuf
-+    pythonRelaxDepsHook
-   ];
- 
-   propagatedBuildInputs = [
+```shell
+       last 10 log lines:
+       > 55 warnings generated.
+       > 56 warnings generated.
+       > 53 warnings generated.
+       > 48 warnings generated.
+       > [ 90%] Linking CXX shared library libgnuradio-osmosdr.dylib
+       > ld: file not found: /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit for architecture arm64
+       > clang-11: error: linker command failed with exit code 1 (use -v to see invocation)
+       > make[2]: *** [lib/CMakeFiles/gnuradio-osmosdr.dir/build.make:508: lib/libgnuradio-osmosdr.0.2.0.0.dylib] Error 1
+       > make[1]: *** [CMakeFiles/Makefile2:418: lib/CMakeFiles/gnuradio-osmosdr.dir/all] Error 2
+       > make: *** [Makefile:146: all] Error 2
+       For full logs, run 'nix log /nix/store/a6h8zf69cxzbdzv89y30i7gf5hs0p8ki-gr-osmosdr-0.2.3.drv'.
+```
+
+It is related to `-flat_namespace` and ld trying to access nonexistent file:
+
+```shell
+$ otool -L /nix/store/arcqgns45pbj3fkc8m4hq04gxr3l0v9s-libusb-1.0.26/lib/libusb-1.0.0.dylib
+/nix/store/arcqgns45pbj3fkc8m4hq04gxr3l0v9s-libusb-1.0.26/lib/libusb-1.0.0.dylib:
+        /nix/store/arcqgns45pbj3fkc8m4hq04gxr3l0v9s-libusb-1.0.26/lib/libusb-1.0.0.dylib (compatibility version 4.0.0, current version 4.0.0)
+        /usr/lib/libobjc.A.dylib (compatibility version 1.0.0, current version 228.0.0)
+        /System/Library/Frameworks/IOKit.framework/Versions/A/IOKit (compatibility version 1.0.0, current version 275.0.0)
+        /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 1770.255.0)
+        /System/Library/Frameworks/Security.framework/Versions/A/Security (compatibility version 1.0.0, current version 59754.60.13)
+        /usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1292.60.1)
+```
+
+As suggested by https://github.com/NixOS/nixpkgs/pull/146579/files, the fix is to add IOKit to bulidInputs.
