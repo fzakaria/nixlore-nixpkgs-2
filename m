@@ -1,40 +1,19 @@
-From: "Alex Martens" <alex@thinglab.org>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.flake8-bugbear: 22.9.23 -> 22.10.25
-Date: Mon, 24 Oct 2022 23:42:31 +0000
-Message-ID: <197634.patch.f30cb3a6c084@nixpkgs.nixlore.dev>
-In-Reply-To: <197634@nixpkgs.nixlore.dev>
-References: <197634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vscode, vscodium: fix/add insiders build
+Date: Tue, 25 Oct 2022 00:18:20 +0000
+Message-ID: <197584.c1289807415@nixpkgs.nixlore.dev>
+In-Reply-To: <197584@nixpkgs.nixlore.dev>
+References: <197584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197634/commits/f30cb3a6c0843d882adade917cdcb762cefaaa5b
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197584#issuecomment-1289807415
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/flake8-bugbear/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Apparently it was broken for a long time.
 
-diff --git a/pkgs/development/python-modules/flake8-bugbear/default.nix b/pkgs/development/python-modules/flake8-bugbear/default.nix
-index 3bd384c413cd..40e611ca8b86 100644
---- a/pkgs/development/python-modules/flake8-bugbear/default.nix
-+++ b/pkgs/development/python-modules/flake8-bugbear/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "flake8-bugbear";
--  version = "22.9.23";
-+  version = "22.10.25";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "PyCQA";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-LI8NnAB87Iel5aTVb2BIwHUB6KVtHzLvu+pJnFI3nw0=";
-+    hash = "sha256-+eE9MY1k9JN0l3g8/wWOfbhkoSZLYG+wPKvl63R1n3o=";
-   };
- 
-   propagatedBuildInputs = [
+Hi! Actually there is some previous discussion in https://github.com/NixOS/nixpkgs/issues/92565 and I think it should still applies here (i.e. `https://update.code.visualstudio.com/${version}/${plat}/insider` is likely not a stable url for insider builds and gets update 1-4 times a day so we didn't expose it to all-packages previously and expect folks to override the source in their overlays and auto-bump it with some CI).
+
+Edit: I guess hash mismatch is already happening :-)
