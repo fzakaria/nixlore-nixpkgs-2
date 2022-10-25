@@ -1,97 +1,52 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "Occhioverde" <Occhioverde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cgal-swig-bindings: init at unstable-2022-03-28
-Date: Tue, 25 Oct 2022 19:35:24 +0000
-Message-ID: <197784.patch.46296882a8a5@nixpkgs.nixlore.dev>
-In-Reply-To: <197784@nixpkgs.nixlore.dev>
-References: <197784@nixpkgs.nixlore.dev>
+Subject: LanguageTool builder fails with exit code 141
+Date: Tue, 25 Oct 2022 19:46:11 +0000
+Message-ID: <197785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197784/commits/46296882a8a560f97e7e64627298016af2afd79e
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197785
+X-GitHub-Login: Occhioverde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cgal-swig-bindings/default.nix            | 58 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/cgal-swig-bindings/default.nix
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Add `languagetool.enable = true;` to your system module's `services`
+2. Rebuild your system
+3. See the error in log
 
-diff --git a/pkgs/development/python-modules/cgal-swig-bindings/default.nix b/pkgs/development/python-modules/cgal-swig-bindings/default.nix
-new file mode 100644
-index 000000000000..395eab1d1f41
---- /dev/null
-+++ b/pkgs/development/python-modules/cgal-swig-bindings/default.nix
-@@ -0,0 +1,58 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, boost
-+, cgal_5
-+, cmake
-+, eigen
-+, gmp
-+, mpfr
-+, numpy
-+, pytestCheckHook
-+, swig
-+, zlib
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "cgal-swig-bindings";
-+  version = "unstable-2022-03-28";
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "CGAL";
-+    repo = "cgal-swig-bindings";
-+    rev = "422c3e2a3230e478dd609e1dc44d6529e2bc963d";
-+    hash = "sha256-OBPm/VCeqGskmpkgaYWHuGhaDycOOTyWDhPt1Bi8Zns=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    numpy
-+    swig
-+  ];
-+  buildInputs = [
-+    boost
-+    cgal_5
-+    eigen
-+    gmp
-+    mpfr
-+    zlib
-+  ];
-+
-+  dontUseCmakeConfigure = true;
-+
-+  pythonImportsCheck = [
-+    "CGAL.CGAL_Kernel"
-+    "CGAL.CGAL_Triangulation_3"
-+  ];
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  meta = with lib; {
-+    description = "CGAL bindings using SWIG";
-+    homepage = "https://github.com/CGAL/cgal-swig-bindings";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ veprbl ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ac7aea67d2e7..d2018bcf3daf 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1745,6 +1745,8 @@ in {
- 
-   cftime = callPackage ../development/python-modules/cftime { };
- 
-+  cgal-swig-bindings = callPackage ../development/python-modules/cgal-swig-bindings { };
-+
-   cgen = callPackage ../development/python-modules/cgen { };
- 
-   cgroup-utils = callPackage ../development/python-modules/cgroup-utils { };
+### Build log
+```console
+root@Ricky-First-Laptop /e/nixos# nixos-rebuild switch
+building the system configuration...
+error: builder for '/nix/store/1cvd7xgpdc94kkwxk2vqdbr37snhacic-languagetool.conf.drv' failed with exit code 141
+error: 1 dependencies of derivation '/nix/store/dsrvvhrhalr8li1i9vq0r2xmb52ywcnk-unit-languagetool.service.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/9w66lswkz6bxh6h06vfaf59clvc9ysmy-system-units.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/3z6f7snlqnwv4xc1ribq8kfwhw91sfzj-etc.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/b56bdlln9b5s30qyz8qk0a4x4pk51yl4-nixos-system-Ricky-First-Laptop-22.11.20221025.f994293.drv' failed to build
+```
+
+### Additional context
+The Nix Flake is locked on Nixpkgs Unstable rev. f994293d1eb8812f032e8919e10a594567cf6ef7
+
+### Notify maintainers
+@edwtjo
+@fedeinthemix
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+root@Ricky-First-Laptop /e/nixos# nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.19.12-zen1, NixOS, 22.11 (Raccoon), 22.11.20221013.ba187fb`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `"nixos-22.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/197785
