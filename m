@@ -1,40 +1,46 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@gitea.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arkade: 0.8.47 -> 0.8.48
-Date: Tue, 25 Oct 2022 20:56:23 +0000
-Message-ID: <197792@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arkade: 0.8.47 -> 0.8.48
+Date: Tue, 25 Oct 2022 20:56:24 +0000
+Message-ID: <197792.patch.4a63622bd1d5@nixpkgs.nixlore.dev>
+In-Reply-To: <197792@nixpkgs.nixlore.dev>
+References: <197792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197792/commits/4a63622bd1d5ffdf6f50bc55c8219c22cc715009
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/alexellis/arkade/releases/tag/0.8.48
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197792
-base-commit: d236f69f4d33520cb58add018fa47798ac366ab9
+ pkgs/applications/networking/cluster/arkade/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/arkade/default.nix b/pkgs/applications/networking/cluster/arkade/default.nix
+index b60a88da5c23..204465bba08d 100644
+--- a/pkgs/applications/networking/cluster/arkade/default.nix
++++ b/pkgs/applications/networking/cluster/arkade/default.nix
+@@ -7,20 +7,20 @@
+ 
+ buildGoModule rec {
+   pname = "arkade";
+-  version = "0.8.47";
++  version = "0.8.48";
+ 
+   src = fetchFromGitHub {
+     owner = "alexellis";
+     repo = "arkade";
+     rev = version;
+-    sha256 = "sha256-vKP/bexxXbhyJEa6ojLFw7ebDS+NYsZgq2jKtimbE3A=";
++    sha256 = "sha256-3yYbuVx2dZsMefFFNVGivAR4wwXJwsr9XqGiyUKNAMo=";
+   };
+ 
+   CGO_ENABLED = 0;
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+-  vendorSha256 = "sha256-TUaCqHbPEwhB2xS8RSoF7RCSkKFJzQKbuV1PbxApyMQ=";
++  vendorSha256 = "sha256-Kr6m1qhVTiXllm5xaxXKsWAtWbnsDwbwWH0iqc0sKfM=";
+ 
+   # Exclude pkg/get: tests downloading of binaries which fail when sandbox=true
+   subPackages = [
