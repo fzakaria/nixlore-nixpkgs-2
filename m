@@ -1,17 +1,19 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tangram won't work properly due to bwrap issues
-Date: Tue, 25 Oct 2022 01:57:06 +0000
-Message-ID: <197085.c1289873314@nixpkgs.nixlore.dev>
-In-Reply-To: <197085@nixpkgs.nixlore.dev>
-References: <197085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 15.4.2 -> 15.5.0
+Date: Tue, 25 Oct 2022 02:04:07 +0000
+Message-ID: <197470.c1289877311@nixpkgs.nixlore.dev>
+In-Reply-To: <197470@nixpkgs.nixlore.dev>
+References: <197470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197085#issuecomment-1289873314
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197470#issuecomment-1289877311
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also https://github.com/NixOS/nixpkgs/issues/169201.
+> I think the `update-pg.patch` can be removed again since they have bumped that dependency to 1.4.3.
 
-That's still unresolved for me on `Linux 6.0.2, NixOS, 22.11 (Raccoon), 22.11pre418904.db25c4da285`. @jtojnar do you know of any in-progress work to address this?
+Correct -- guess I didn't notice the warning about it in my logs, somehow.
+
+The `gitlab:assets:compile_webpack_if_needed` Rake action was changed to just `gitlab:assets:compile` this release, it seems.
