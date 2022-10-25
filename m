@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dpausp" <dpausp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages: ensure all derivations provide python modules
-Date: Tue, 25 Oct 2022 13:40:28 +0000
-Message-ID: <194205.c1290581015@nixpkgs.nixlore.dev>
-In-Reply-To: <194205@nixpkgs.nixlore.dev>
-References: <194205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] elk6: remove
+Date: Tue, 25 Oct 2022 16:27:20 +0000
+Message-ID: <194420.c1290832679@nixpkgs.nixlore.dev>
+In-Reply-To: <194420@nixpkgs.nixlore.dev>
+References: <194420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194205#issuecomment-1290581015
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194420#issuecomment-1290832679
+X-GitHub-Login: dpausp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~Cross is broken with this change.~
+> Anyone willing to package up OpenSearch then? How about Graylog 4.3? Let's not drop the ball here.
+
+I have OpenSearch 2.3.0 running here, draft PR will follow later today.
