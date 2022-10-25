@@ -1,17 +1,16 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-stage-control: 1.18.3 -> 1.19.2
-Date: Tue, 25 Oct 2022 10:24:22 +0000
-Message-ID: <197644.c1290323708@nixpkgs.nixlore.dev>
-In-Reply-To: <197644@nixpkgs.nixlore.dev>
-References: <197644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acme: add missing setrlimit call for lego
+Date: Tue, 25 Oct 2022 10:26:44 +0000
+Message-ID: <197702.c1290326546@nixpkgs.nixlore.dev>
+In-Reply-To: <197702@nixpkgs.nixlore.dev>
+References: <197702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197644#issuecomment-1290323708
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197702#issuecomment-1290326546
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, I guess the update script shouldn't unconditionally regenerate node-packages.nix
-
-I've opened #197708 to fix this
+You are right. I think https://github.com/NixOS/nixpkgs/pull/197544/commits/f2831a98b7fc3401c85033b834228725dbcb1511
+should also fixes it. I did not had this commit on the machine, where I saw the error.
