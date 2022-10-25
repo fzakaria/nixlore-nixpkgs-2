@@ -1,25 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "alternateved" <alternateved@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tbb: fix cross compile to aarch64
+Subject: Re: [PATCH 0/1] tidal-hifi: 4.3.0 -> 4.3.1
 Date: Tue, 25 Oct 2022 07:31:15 +0000
-Message-ID: <197676.rc1004105892@nixpkgs.nixlore.dev>
-In-Reply-To: <197676.patch.57ad558d1762@nixpkgs.nixlore.dev>
-References: <197676@nixpkgs.nixlore.dev> <197676.patch.57ad558d1762@nixpkgs.nixlore.dev>
+Message-ID: <197679.c1290115455@nixpkgs.nixlore.dev>
+In-Reply-To: <197679@nixpkgs.nixlore.dev>
+References: <197679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197676#discussion_r1004105892
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197679#issuecomment-1290115455
+X-GitHub-Login: alternateved
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tbb/default.nix b/pkgs/development/libraries/tbb/default.nix
-> @@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
->  
->    makeFlags = lib.optionals stdenv.cc.isClang [
->      "compiler=clang"
-> -  ];
-> +  ] ++ (lib.optional ((stdenv.buildPlatform != stdenv.hostPlatform) && stdenv.hostPlatform.isAarch64) "arch=arm64");
+Result of `nixpkgs-review pr 197679` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  ] ++ [ "arch=${stdenv.hostPlatform.linuxArch}" ];
-```
+  1 package built:
+
+- tidal-hifi
