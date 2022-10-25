@@ -1,39 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flexget: 3.3.39 -> 3.4.0
-Date: Tue, 25 Oct 2022 10:18:37 +0000
-Message-ID: <197707.patch.b942daaf3f8b@nixpkgs.nixlore.dev>
-In-Reply-To: <197707@nixpkgs.nixlore.dev>
-References: <197707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] open-stage-control: only regen node deps when version changes
+Date: Tue, 25 Oct 2022 10:24:09 +0000
+Message-ID: <197708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197707/commits/b942daaf3f8bd0a4a042dba82014f738bc43e8fd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197708
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/flexget/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/flexget/default.nix b/pkgs/applications/networking/flexget/default.nix
-index 0ab6032d2e80..3e7d11dfe51d 100644
---- a/pkgs/applications/networking/flexget/default.nix
-+++ b/pkgs/applications/networking/flexget/default.nix
-@@ -5,14 +5,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "flexget";
--  version = "3.3.39";
-+  version = "3.4.0";
- 
-   # Fetch from GitHub in order to use `requirements.in`
-   src = fetchFromGitHub {
-     owner = "flexget";
-     repo = "flexget";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-UJOV/KRJgy4r7iKWdlA8k51OLzMcfMHgFSvII/D5erA=";
-+    hash = "sha256-Q6VXGkNs5x/B4xGc0ugaVtFOfTukoUNrbUzBbdyPk6A=";
-   };
- 
-   postPatch = ''
+@r-ryantm opened a PR (#197644) from the open-stage-control updateScript where the only thing that changed were node dependencies deep in the dependency tree
+
+This is not particularly necessary (and an artifact of upstream not providing a package-lock.json), so this PR makes the node-packages.nix regeneration conditional on whether the version actually updated first
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/197708
+base-commit: 03a00f66fc4e893dccba1579df6d0c83852e1c2c
