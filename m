@@ -1,39 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.mypy-boto3-s3: 1.24.94 -> 1.25.0
-Date: Tue, 25 Oct 2022 11:13:51 +0000
-Message-ID: <197714.patch.a476d129861e@nixpkgs.nixlore.dev>
-In-Reply-To: <197714@nixpkgs.nixlore.dev>
-References: <197714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmlto: add w3m to wrapped PATH
+Date: Tue, 25 Oct 2022 11:15:31 +0000
+Message-ID: <197703.reopened.1666696531@nixpkgs.nixlore.dev>
+In-Reply-To: <197703@nixpkgs.nixlore.dev>
+References: <197703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197714/commits/a476d129861e035bf336120fb699fb8f3c67e160
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197703
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mypy-boto3-s3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/mypy-boto3-s3/default.nix b/pkgs/development/python-modules/mypy-boto3-s3/default.nix
-index 8a2aa8302583..1c48a6afae77 100644
---- a/pkgs/development/python-modules/mypy-boto3-s3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3-s3/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "mypy-boto3-s3";
--  version = "1.24.94";
-+  version = "1.25.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-CQffewwDqMFY19CPyzwlVQXvyog0ciRCWo/Gh+RZb6E=";
-+    hash = "sha256-aJd/dEzjucQgiEZ/9m4z55HKPyew3FXztVApjwPqGm8=";
-   };
- 
-   propagatedBuildInputs = [
+Reopened.
