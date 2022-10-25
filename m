@@ -1,73 +1,84 @@
-From: "Samuel Ainsworth" <skainsworth@gmail.com>
+From: "Martino Fontana" <tinozzo123@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] python3Packages.flax: 0.6.0 -> 0.6.1
-Date: Tue, 25 Oct 2022 21:04:44 +0000
-Message-ID: <197794.patch.9714106447e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] rare: 1.8.9 -> 1.9.2
+Date: Tue, 25 Oct 2022 21:04:45 +0000
+Message-ID: <197794.patch.00b57fb2c097@nixpkgs.nixlore.dev>
 In-Reply-To: <197794@nixpkgs.nixlore.dev>
 References: <197794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/9714106447e4dca5f6b2f7655742732db49c398a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197794/commits/00b57fb2c09774fa376b3f5935af78b7b981d9fa
 X-GitHub-Login: stnert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flax/default.nix           | 30 +++++++++++--------
- 1 file changed, 18 insertions(+), 12 deletions(-)
+ pkgs/games/rare/default.nix        | 17 +++++++----------
+ pkgs/games/rare/fix-instance.patch | 10 ++++++++++
+ 2 files changed, 17 insertions(+), 10 deletions(-)
+ create mode 100644 pkgs/games/rare/fix-instance.patch
 
-diff --git a/pkgs/development/python-modules/flax/default.nix b/pkgs/development/python-modules/flax/default.nix
-index ebdb3ac898ad..d9171d14e41d 100644
---- a/pkgs/development/python-modules/flax/default.nix
-+++ b/pkgs/development/python-modules/flax/default.nix
-@@ -17,25 +17,15 @@
+diff --git a/pkgs/games/rare/default.nix b/pkgs/games/rare/default.nix
+index d23645242fdf..5392062585c7 100644
+--- a/pkgs/games/rare/default.nix
++++ b/pkgs/games/rare/default.nix
+@@ -1,16 +1,15 @@
+ { lib, fetchFromGitHub, buildPythonApplication, qt5
+-, psutil, pypresence, pyqt5, python, qtawesome, requests }:
++, legendary-gl, pypresence, pyqt5, python, qtawesome, requests, typing-extensions }:
  
- buildPythonPackage rec {
-   pname = "flax";
--  version = "0.6.0";
-+  version = "0.6.1";
+ buildPythonApplication rec {
+   pname = "rare";
+-  version = "1.8.9";
++  version = "1.9.2";
  
    src = fetchFromGitHub {
-     owner = "google";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-egTYYFZxhE/Kk7jXRi1HmjCjyFia2LoRigH042isDu0=";
-+    sha256 = "sha256-fZiODo+izOwGjCCTvi11GvUG/VQL1DV9bNXKjvIIw4A=";
+     owner = "Dummerle";
+     repo = "Rare";
+     rev = version;
+-    sha256 = "sha256-2l8Id+bA5Ugb8+3ioiZ78dUtDusU8cvZEAMhmYBcJFc=";
+-    fetchSubmodules = true;
++    sha256 = "sha256-mL23tq5Fvd/kXAr7PZ+le5lRXwV3rKG/s8GuXE+S11M=";
    };
  
--  patches = [
--    # Bump rich dependency, should be fixed in releases after 0.6.0
--    # https://github.com/google/flax/pull/2407
--    (fetchpatch {
--      url = "https://github.com/google/flax/commit/72189153f9779022b97858ae747c23fbaf571e3d.patch";
--      sha256 = "sha256-hKOn/M7qpBM6R1RIJpnXpRoZgIHqkwQZApN4L0fBzIE=";
--      name = "bump_rich_dependency.patch";
--    })
--  ];
--
-   buildInputs = [ jaxlib ];
- 
-   propagatedBuildInputs = [
-@@ -76,6 +66,22 @@ buildPythonPackage rec {
-     "examples/*"
+   nativeBuildInputs = [
+@@ -18,19 +17,17 @@ buildPythonApplication rec {
    ];
  
-+  disabledTests = [
-+    # See https://github.com/google/flax/issues/2554.
-+    "test_async_save_checkpoints"
-+    "test_jax_array0"
-+    "test_jax_array1"
-+    "test_keep0"
-+    "test_keep1"
-+    "test_optimized_lstm_cell_matches_regular"
-+    "test_overwrite_checkpoints"
-+    "test_save_restore_checkpoints_target_empty"
-+    "test_save_restore_checkpoints_target_none"
-+    "test_save_restore_checkpoints_target_singular"
-+    "test_save_restore_checkpoints_w_float_steps"
-+    "test_save_restore_checkpoints"
-+  ];
-+
-   meta = with lib; {
-     description = "Neural network library for JAX";
-     homepage = "https://github.com/google/flax";
+   propagatedBuildInputs = [
+-    psutil
++    legendary-gl
+     pypresence
+     pyqt5
+     qtawesome
+     requests
++    typing-extensions
+   ];
+ 
+-  dontWrapQtApps = true;
++  patches = [ ./fix-instance.patch ];
+ 
+-  preBuild = ''
+-    # Solves "PermissionError: [Errno 13] Permission denied: '/homeless-shelter'"
+-    export HOME=$(mktemp -d)
+-  '';
++  dontWrapQtApps = true;
+ 
+   postInstall = ''
+     install -Dm644 misc/rare.desktop -t $out/share/applications/
+diff --git a/pkgs/games/rare/fix-instance.patch b/pkgs/games/rare/fix-instance.patch
+new file mode 100644
+index 000000000000..9f0ed0600d62
+--- /dev/null
++++ b/pkgs/games/rare/fix-instance.patch
+@@ -0,0 +1,10 @@
++diff --git a/rare/utils/misc.py b/rare/utils/misc.py
++index 4492074..5352dac 100644
++--- a/rare/utils/misc.py
+++++ b/rare/utils/misc.py
++@@ -190,6 +190,7 @@ def get_rare_executable() -> List[str]:
++         executable = [sys.executable]
++ 
++     executable[0] = os.path.abspath(executable[0])
+++    executable.pop(0)
++     return executable
