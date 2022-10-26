@@ -1,61 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pymemcache: 3.5.2 -> 4.0.0
-Date: Wed, 26 Oct 2022 08:13:25 +0000
-Message-ID: <197864.patch.2f054ca91006@nixpkgs.nixlore.dev>
-In-Reply-To: <197864@nixpkgs.nixlore.dev>
-References: <197864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kyverno: 1.8.0 -> 1.8.1
+Date: Wed, 26 Oct 2022 08:14:20 +0000
+Message-ID: <197771.r1156055245@nixpkgs.nixlore.dev>
+In-Reply-To: <197771@nixpkgs.nixlore.dev>
+References: <197771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197864/commits/2f054ca910062859398dc07753e083a96de67fa0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197771#pullrequestreview-1156055245
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymemcache/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pymemcache/default.nix b/pkgs/development/python-modules/pymemcache/default.nix
-index c9d3ef94d778..594964e66491 100644
---- a/pkgs/development/python-modules/pymemcache/default.nix
-+++ b/pkgs/development/python-modules/pymemcache/default.nix
-@@ -1,15 +1,17 @@
- { lib
- , buildPythonPackage
-+, faker
- , fetchFromGitHub
- , mock
- , six
- , pytestCheckHook
- , pythonOlder
-+, zstd
- }:
- 
- buildPythonPackage rec {
-   pname = "pymemcache";
--  version = "3.5.2";
-+  version = "4.0.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +20,7 @@ buildPythonPackage rec {
-     owner = "pinterest";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-bsiFWZHGJO/07w6mFXzf0JwftJWClE2mTv86h8zT1K0=";
-+    hash = "sha256-WgtHhp7lE6StoOBfSy9+v3ODe/+zUC7lGrc2S4M68+M=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -26,8 +28,10 @@ buildPythonPackage rec {
-   ];
- 
-   checkInputs = [
-+    faker
-     mock
-     pytestCheckHook
-+    zstd
-   ];
- 
-   postPatch = ''
+Did not tested but diff and ofborg LGTM.
+
+Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
