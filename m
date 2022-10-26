@@ -1,43 +1,53 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "piegames" <git@piegames.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_npins:_0.1.0_=E2=86=92_0.2.0?=
-Date: Wed, 26 Oct 2022 14:06:54 +0000
-Message-ID: <197910@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_npins:_0.1.0_=E2=86=92_0.2.0?=
+Date: Wed, 26 Oct 2022 14:06:55 +0000
+Message-ID: <197910.patch.67cd3c6b65c4@nixpkgs.nixlore.dev>
+In-Reply-To: <197910@nixpkgs.nixlore.dev>
+References: <197910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197910/commits/67cd3c6b65c4890966229125887c262da5878cf3
 X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-CC @andir
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197910
-base-commit: fc1a9217eb163182d3048502bbca80872aae1c69
+ pkgs/tools/nix/npins/default.nix  |  2 +-
+ pkgs/tools/nix/npins/sources.json | 10 +++++-----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/nix/npins/default.nix b/pkgs/tools/nix/npins/default.nix
+index 8324a2d89007..aff959f3d5a8 100644
+--- a/pkgs/tools/nix/npins/default.nix
++++ b/pkgs/tools/nix/npins/default.nix
+@@ -21,7 +21,7 @@ in rustPlatform.buildRustPackage rec {
+   version = src.version;
+   src = passthru.mkSource sources.npins;
+ 
+-  cargoSha256 = "0rwnzkmx91cwcz9yw0rbbqv73ba6ggim9f4qgz5pgy6h696ld2k8";
++  cargoSha256 = "sha256-NDu4nl4Os7Mgal8gBHC6bsZ2Z+Fqt0PlGdLHiPd/8T4=";
+ 
+   buildInputs = lib.optional stdenv.isDarwin (with darwin.apple_sdk.frameworks; [ Security ]);
+   nativeBuildInputs = [ makeWrapper ];
+diff --git a/pkgs/tools/nix/npins/sources.json b/pkgs/tools/nix/npins/sources.json
+index 0481abe3f97b..00858a2147e8 100644
+--- a/pkgs/tools/nix/npins/sources.json
++++ b/pkgs/tools/nix/npins/sources.json
+@@ -9,11 +9,11 @@
+       },
+       "pre_releases": false,
+       "version_upper_bound": null,
+-      "version": "0.1.0",
+-      "revision": "5c9253ff6010f435ab73fbe1e50ae0fdca0ec07b",
+-      "url": "https://api.github.com/repos/andir/npins/tarball/0.1.0",
+-      "hash": "019fr9xsirld8kap75k18in3krkikqhjn4mglpy3lyhbhc5n1kh6"
++      "version": "0.2.0",
++      "revision": "1205a5c7ff9c05fa2607220345eefcb539429419",
++      "url": "https://api.github.com/repos/andir/npins/tarball/0.2.0",
++      "hash": "0knk20ygz4id8hw38fd61d70hm44gzjskrs1ij2ghkqcw02pcq1j"
+     }
+   },
+-  "version": 2
++  "version": 3
+ }
