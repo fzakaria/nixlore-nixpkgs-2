@@ -1,27 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teleirc, nixos/teleirc: init
-Date: Wed, 19 Oct 2022 08:51:32 +0000
-Message-ID: <150771.rc999142816@nixpkgs.nixlore.dev>
-In-Reply-To: <150771.patch.b2041b00c405@nixpkgs.nixlore.dev>
-References: <150771@nixpkgs.nixlore.dev> <150771.patch.b2041b00c405@nixpkgs.nixlore.dev>
+Subject: Re: building package with bazel and clang fails due to C++ headers not found
+Date: Wed, 26 Oct 2022 02:06:19 +0000
+Message-ID: <150655.c1291393638@nixpkgs.nixlore.dev>
+In-Reply-To: <150655@nixpkgs.nixlore.dev>
+References: <150655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/150771#discussion_r999142816
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/150655#issuecomment-1291393638
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/teleirc.nix b/nixos/modules/services/networking/teleirc.nix
-> @@ -0,0 +1,127 @@
-> [...]
-> +
-> +  # Implementation
-> +  config = mkIf (cfg.bridges != {}) {
-> +    users.users.teleirc = {
-> +      description = "TeleIRC service user";
-> +      isSystemUser = true;
-> +      group = "teleirc";
-> +    };
-
-note to self: use DynamicUser
+Hit by the same issue when trying to package [workerd](https://github.com/cloudflare/workerd) on linux, indeed we need a bazel specific cc-wrapper or file an upstream issue.
