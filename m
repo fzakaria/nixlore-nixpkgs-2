@@ -1,54 +1,34 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] doc/nixos/postgress: Mention extensions in upgrading
-Date: Wed, 26 Oct 2022 13:27:13 +0000
-Message-ID: <197906.patch.04e85da1c079@nixpkgs.nixlore.dev>
-In-Reply-To: <197906@nixpkgs.nixlore.dev>
-References: <197906@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_2.1.6_=E2=86=92_2.1.7-staging?=
+Date: Wed, 26 Oct 2022 13:31:53 +0000
+Message-ID: <197898.rc1005687883@nixpkgs.nixlore.dev>
+In-Reply-To: <197898.patch.d89cbdcbe438@nixpkgs.nixlore.dev>
+References: <197898@nixpkgs.nixlore.dev> <197898.patch.d89cbdcbe438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197906/commits/04e85da1c07995d156f2e86d6c012c5fd15beaa9
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197898#discussion_r1005687883
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-analyze_new_cluster script is not available in PostgreSQL 14+:
+> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+> @@ -227,17 +228,17 @@ in {
+> [...]
+> 
+>      # this package should point to a version / git revision compatible with the latest kernel release
+>      # IMPORTANT: Always use a tagged release candidate or commits from the
+>      # zfs-<version>-staging branch, because this is tested by the OpenZFS
+>      # maintainers.
+> -    version = "2.1.6";
+> -    # rev = "0000000000000000000000000000000000000000";
+> +    version = "2.1.7";
 
-https://github.com/postgres/postgres/commit/8f113698b63b15a4e0a4b15d3ee37238c1d1821d
----
- .../modules/services/databases/postgresql.xml | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/modules/services/databases/postgresql.xml b/nixos/modules/services/databases/postgresql.xml
-index a442008db8a0..e48c578e6ce6 100644
---- a/nixos/modules/services/databases/postgresql.xml
-+++ b/nixos/modules/services/databases/postgresql.xml
-@@ -131,12 +131,25 @@ Type "help" for help.
-    </listitem>
-    <listitem>
-     <para>
--     After the upgrade it's advisable to analyze the new cluster (as <literal>su -l postgres</literal> in the
--     <xref linkend="opt-services.postgresql.dataDir" />, in this example <filename>/var/lib/postgresql/13</filename>):
-+     After the upgrade it's advisable to analyze the new cluster.
-+    </para>
-+    <itemizedlist>
-+     <listitem>
-+      <para>
-+       For PostgreSQL ≥ 14, use the <literal>vacuumdb</literal> command printed by the upgrades script.
-+      </para>
-+     </listitem>
-+     <listitem>
-+       <para>
-+        For PostgreSQL &lt; 14, run (as <literal>su -l postgres</literal> in the <xref linkend="opt-services.postgresql.dataDir" />, in this example <filename>/var/lib/postgresql/13</filename>):
- <programlisting>
- <prompt>$ </prompt>./analyze_new_cluster.sh
- </programlisting>
--     <warning><para>The next step removes the old state-directory!</para></warning>
-+       </para>
-+     </listitem>
-+    </itemizedlist>
-+    <para>
-+      <warning><para>The next step removes the old state-directory!</para></warning>
- <programlisting>
- <prompt>$ </prompt>./delete_old_cluster.sh
- </programlisting>
+Personally I don't mind, because `version` doesn't really have a meaning beyond the store path name, but some people prefer this
+```suggestion
+    version = "unstable-2021-10-21";
+```
+or maybe this might also be a good middle ground
+```suggestion
+    version = "2.1.7-staging-2021-10-21";
+```
