@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.python-keycloak: 0.27.0 -> 2.6.0
-Date: Wed, 26 Oct 2022 20:23:41 +0000
-Message-ID: <197892.r1157238891@nixpkgs.nixlore.dev>
-In-Reply-To: <197892@nixpkgs.nixlore.dev>
-References: <197892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pjsip: add patches for CVE-2022-39269 & CVE-2022-39244
+Date: Wed, 26 Oct 2022 20:24:23 +0000
+Message-ID: <197782.c1292612977@nixpkgs.nixlore.dev>
+In-Reply-To: <197782@nixpkgs.nixlore.dev>
+References: <197782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197892#pullrequestreview-1157238891
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197782#issuecomment-1292612977
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Done. Thanks for the quick response @linsui .
