@@ -1,13 +1,13 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ncdu: fix cpu impurity
-Date: Wed, 26 Oct 2022 11:27:29 +0000
-Message-ID: <197046.rc1005557004@nixpkgs.nixlore.dev>
-In-Reply-To: <197046.patch.6674d1f42002@nixpkgs.nixlore.dev>
-References: <197046@nixpkgs.nixlore.dev> <197046.patch.6674d1f42002@nixpkgs.nixlore.dev>
+Date: Wed, 26 Oct 2022 11:36:39 +0000
+Message-ID: <197046.rc1005565028@nixpkgs.nixlore.dev>
+In-Reply-To: <197046.rc1005557004@nixpkgs.nixlore.dev>
+References: <197046@nixpkgs.nixlore.dev> <197046.rc1005557004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197046#discussion_r1005557004
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197046#discussion_r1005565028
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +  # Avoid CPU feature impurity, see https://github.com/NixOS/nixpkgs/issues/169461
 > +  ZIG_FLAGS = "-Drelease-safe -Dcpu=baseline";
 
-Why is release-safe required, instead of just setting the CPU to baseline?
+It's probably not required, but building with a "release" [mode](https://ziglang.org/documentation/master/#Build-Mode) seems reasonable for nixpkgs (mostly for reproducible builds), and `release-safe` is the one that's used [in most other places](https://github.com/NixOS/nixpkgs/issues/185665#issuecomment-1240555770) so I went with that one.
 
-Or is that not required to fix this issue, but just to enable optimizations (which I guess aren't enabled when not setting this flag due to ncdu's build script)?
+Which release mode to enable is a discussion that should be had when the zig setup hook is created.
