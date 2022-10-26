@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flexget: 3.3.39 -> 3.4.0
-Date: Wed, 26 Oct 2022 10:17:58 +0000
-Message-ID: <197707.merged.1666779478@nixpkgs.nixlore.dev>
-In-Reply-To: <197707@nixpkgs.nixlore.dev>
-References: <197707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chain-bench: 0.1.4 -> 0.1.6
+Date: Wed, 26 Oct 2022 10:18:17 +0000
+Message-ID: <197879.c1291813666@nixpkgs.nixlore.dev>
+In-Reply-To: <197879@nixpkgs.nixlore.dev>
+References: <197879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197707
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197879#issuecomment-1291813666
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c28f423dae08c4f98bda3b74b897275ccc250374.
+Result of `nixpkgs-review pr 197879` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- chain-bench
