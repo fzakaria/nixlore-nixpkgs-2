@@ -1,37 +1,81 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/doc/rl-2211: document nsncd option
-Date: Wed, 26 Oct 2022 22:51:30 +0000
-Message-ID: <197986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/doc/rl-2211: document nsncd option
+Date: Wed, 26 Oct 2022 22:51:31 +0000
+Message-ID: <197986.patch.83807f3aaa4e@nixpkgs.nixlore.dev>
+In-Reply-To: <197986@nixpkgs.nixlore.dev>
+References: <197986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197986/commits/83807f3aaa4ea9a835709015e6b51bedb86c1f9a
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197986
-base-commit: d473811bd236aa1e4920597cc9e4580d0d1b3093
+ .../from_md/release-notes/rl-2211.section.xml | 26 +++++++++++++++++++
+ .../manual/release-notes/rl-2211.section.md   | 14 ++++++++++
+ 2 files changed, 40 insertions(+)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+index 126f650250c8..100b93bea4be 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+@@ -77,6 +77,32 @@
+           with any supported NixOS release.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <literal>nscd</literal> functionality, necessary to provide
++          non-glibc-builtin NSS modules (such as
++          <literal>nss_systemd</literal> or <literal>nss_ldap</literal>)
++          can now be provided by <literal>nsncd</literal>, by setting
++          <literal>services.nscd.enableNsncd</literal> to
++          <literal>true</literal>.
++        </para>
++        <para>
++          The <literal>nscd</literal> daemon provided by glibc, which is
++          currently used by NixOS isn’t very reliable. For example, it’s
++          <link xlink:href="https://github.com/NixOS/nixpkgs/issues/135888">not
++          fully possible to disable caching functionality</link>,
++          causing various issues and failed lookups.
++        </para>
++        <para>
++          In contrast to nscd’s behavior of caching module responses on
++          its own, nsncd merely forwards requests to NSS modules, which
++          might cache or not.
++        </para>
++        <para>
++          We plan to use <literal>nsncd</literal> by default in NixOS
++          23.05.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           <literal>emacs</literal> enables native compilation which
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+index 64f1e089a41c..81043a72d04a 100644
+--- a/nixos/doc/manual/release-notes/rl-2211.section.md
++++ b/nixos/doc/manual/release-notes/rl-2211.section.md
+@@ -38,6 +38,20 @@ In addition to numerous new and upgraded packages, this release has the followin
+   for a transition period so that in time the ecosystem can switch without
+   breaking compatibility with any supported NixOS release.
+ 
++- `nscd` functionality, necessary to provide non-glibc-builtin NSS
++  modules (such as `nss_systemd` or `nss_ldap`) can now be provided by
++  `nsncd`, by setting `services.nscd.enableNsncd` to `true`.
++
++  The `nscd` daemon provided by glibc, which is currently used by NixOS isn't
++  very reliable. For example, it's [not fully possible to disable caching
++  functionality](https://github.com/NixOS/nixpkgs/issues/135888), causing
++  various issues and failed lookups.
++
++  In contrast to nscd's behavior of caching module responses on its own,
++  nsncd merely forwards requests to NSS modules, which might cache or not.
++
++  We plan to use `nsncd` by default in NixOS 23.05.
++
+ - `emacs` enables native compilation which means:
+   - emacs packages from nixpkgs, builtin or not, will do native compilation ahead of time so you can enjoy the benefit of native compilation without compiling them on you machine;
+   - emacs packages from somewhere else, e.g. `package-install`, will do asynchronously deferred native compilation. If you do not want this, maybe to avoid CPU consumption for compilation, you can use `(setq native-comp-deferred-compilation nil)` to disable it while still enjoy the benefit of native compilation for packages from nixpkgs.
