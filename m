@@ -1,37 +1,32 @@
-From: "thrifty-txt" <thrifty-txt@users.noreply.github.com>
+From: "Ali Abdel-Qader" <abdelqaderali@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-fhs: add lttng-ust to FHS env
-Date: Wed, 26 Oct 2022 15:56:10 +0000
-Message-ID: <197932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-fhs: add lttng-ust to FHS env
+Date: Wed, 26 Oct 2022 15:56:11 +0000
+Message-ID: <197932.patch.e51b3e39d7ae@nixpkgs.nixlore.dev>
+In-Reply-To: <197932@nixpkgs.nixlore.dev>
+References: <197932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197932/commits/e51b3e39d7ae666b66c25e3558f1b43b2d6a3a23
 X-GitHub-Login: thrifty-txt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Microsoft CSharp extension requires this library for the Razor language server to run without patching.
-
-- Built on platform(s)
-  - [*] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [*] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [*] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The Microsoft CSharp extension requires this library for the Razor
+language server to run without patching.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197932
-base-commit: 8ad3176fbabe870f472c7cd5ca6bce9b006a2e29
+ pkgs/applications/editors/vscode/generic.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+index 59910c89428b..1d7d2daaf4c6 100644
+--- a/pkgs/applications/editors/vscode/generic.nix
++++ b/pkgs/applications/editors/vscode/generic.nix
+@@ -162,6 +162,7 @@ let
+       icu
+       libunwind
+       libuuid
++      lttng-ust
+       openssl
+       zlib
+ 
