@@ -1,30 +1,31 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/16] sharedown: remove myself from maintainers
-Date: Wed, 26 Oct 2022 18:57:42 +0000
-Message-ID: <197958.patch.f3eaad0cb2da@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/16] gnomeExtensions.sound-output-device-chooser: remove myself from maintainers
+Date: Wed, 26 Oct 2022 18:57:43 +0000
+Message-ID: <197958.patch.c65cfb6ad6af@nixpkgs.nixlore.dev>
 In-Reply-To: <197958@nixpkgs.nixlore.dev>
 References: <197958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197958/commits/f3eaad0cb2dae8ef3184573f1d937e07781b860a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197958/commits/c65cfb6ad6af28fee033b4f3de4a9d73aaffddc2
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/sharedown/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ .../gnome/extensions/sound-output-device-chooser/default.nix    | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/sharedown/default.nix b/pkgs/tools/misc/sharedown/default.nix
-index da61b00527a7..8a0fdd719d86 100644
---- a/pkgs/tools/misc/sharedown/default.nix
-+++ b/pkgs/tools/misc/sharedown/default.nix
-@@ -117,7 +117,6 @@ stdenvNoCC.mkDerivation rec {
-     homepage = "https://github.com/kylon/Sharedown";
+diff --git a/pkgs/desktops/gnome/extensions/sound-output-device-chooser/default.nix b/pkgs/desktops/gnome/extensions/sound-output-device-chooser/default.nix
+index 72b4ef744fb7..71deb73c2990 100644
+--- a/pkgs/desktops/gnome/extensions/sound-output-device-chooser/default.nix
++++ b/pkgs/desktops/gnome/extensions/sound-output-device-chooser/default.nix
+@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "GNOME Shell extension adding audio device chooser to panel";
      license = licenses.gpl3Plus;
-     maintainers = with maintainers; [
--      jtojnar
-     ];
-     platforms = platforms.unix;
+-    maintainers = with maintainers; [ jtojnar ];
++    maintainers = with maintainers; [ ];
+     homepage = "https://github.com/kgshank/gse-sound-output-device-chooser";
    };
+ }
