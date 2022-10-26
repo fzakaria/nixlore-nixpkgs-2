@@ -1,20 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rdkit: 2022.03.5 -> 2022.09.1
-Date: Wed, 26 Oct 2022 10:37:17 +0000
-Message-ID: <197873.c1291833970@nixpkgs.nixlore.dev>
-In-Reply-To: <197873@nixpkgs.nixlore.dev>
-References: <197873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] GNOME: clean up old packages
+Date: Wed, 26 Oct 2022 10:38:17 +0000
+Message-ID: <197884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197873#issuecomment-1291833970
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197884
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 197873` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python310Packages.rdkit
-- python39Packages.rdkit
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/197884
+base-commit: 2aad050c9f6aa846c4ce269f573eba1e664fe6fd
