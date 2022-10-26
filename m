@@ -1,17 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python310Packages.elastic-apm: 6.13.0 -> 6.13.0
-Date: Wed, 26 Oct 2022 21:32:22 +0000
-Message-ID: <197974@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_polkit:_121_=E2=86=92_122?=
+Date: Wed, 26 Oct 2022 21:33:16 +0000
+Message-ID: <197975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197974
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197975
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ###### Description of changes
-https://github.com/elastic/apm-agent-python/releases/tag/v6.13.0
+
+https://gitlab.freedesktop.org/polkit/polkit/-/compare/121...122
 
 ###### Things done
 
@@ -33,8 +34,8 @@ https://github.com/elastic/apm-agent-python/releases/tag/v6.13.0
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
   - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197974
-base-commit: d234320d2773eaa83c36ee1551f29d3c0faa88a6
+GitHub: https://github.com/NixOS/nixpkgs/pull/197975
+base-commit: 6958a3d3a2f54c2f23414a9d24484233c6f3278b
