@@ -1,17 +1,17 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "lelgenio" <lelgenio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/borgbackup: fix env vars not being passed verbatim in job wrappers
-Date: Sun, 23 Oct 2022 17:01:18 +0000
-Message-ID: <179899.r1152335987@nixpkgs.nixlore.dev>
-In-Reply-To: <179899@nixpkgs.nixlore.dev>
-References: <179899@nixpkgs.nixlore.dev>
+Subject: Re: add a mpvpaper ,please
+Date: Wed, 26 Oct 2022 23:08:13 +0000
+Message-ID: <179656.c1292759700@nixpkgs.nixlore.dev>
+In-Reply-To: <179656@nixpkgs.nixlore.dev>
+References: <179656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179899#pullrequestreview-1152335987
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179656#issuecomment-1292759700
+X-GitHub-Login: lelgenio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Blind-packaged [here](https://github.com/wegank/nur-packages/blob/main/pkgs/applications/graphics/mpvpaper/default.nix). Could you test if it works?
 
-Reviewed-by: pennae <pennae@users.noreply.github.com>
+Works great with sway :+1:
