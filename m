@@ -1,15 +1,27 @@
-From: "codablock" <codablock@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kluctl: init at 2.16.0
-Date: Wed, 26 Oct 2022 08:58:35 +0000
-Message-ID: <191560.c1291719689@nixpkgs.nixlore.dev>
-In-Reply-To: <191560@nixpkgs.nixlore.dev>
-References: <191560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/grafana: refactor for RFC42
+Date: Wed, 26 Oct 2022 11:55:15 +0000
+Message-ID: <191768.rc1005581086@nixpkgs.nixlore.dev>
+In-Reply-To: <191768.rc996044504@nixpkgs.nixlore.dev>
+References: <191768@nixpkgs.nixlore.dev> <191768.rc996044504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191560#issuecomment-1291719689
-X-GitHub-Login: codablock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191768#discussion_r1005581086
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@netthier Ah sorry, I've seen that you opened #187888 so I assumed you use NixOS :) Then let's hope someone is able to test it. If someone can give me a pointer on how to install this (not yet merged) package from inside docker, I'll may be able to test it by myself.
+> diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
+> @@ -301,71 +189,74 @@ let
+> [...]
+> +    (mkRenamedOptionModule [ "services" "grafana" "auth" "google" "clientId" ] [ "services" "grafana" "settings" "auth" "google" "client_id" ])
+> +    (mkRenamedOptionModule [ "services" "grafana" "analytics" "reporting" "enable" ] [ "services" "grafana" "settings" "analytics" "reporting_enabled" ])
+> +
+> +    (mkRemovedOptionModule [ "services" "grafana" "database" "passwordFile" ] ''
+> +      This option was deprecated. Please look at the documentation for 'services.grafana.settings.database.password' instead.
+> +    '')
+> +    (mkRemovedOptionModule [ "services" "grafana" "security" "adminPasswordFile" ] ''
+> +      This option was deprecated. Please look at the documentation for 'services.grafana.settings.security.admin_password' instead.
+
+I think there's an issue with the way the warning is done, I have `security.admin_password = "$__file{${passwordFile}}";` and the module issues a warning about storing a secret in the nix store.
