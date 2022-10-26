@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Xray package, mostly a copy of v2ray, but with better UDP support
-Date: Wed, 26 Oct 2022 14:19:43 +0000
-Message-ID: <197072.c1292127019@nixpkgs.nixlore.dev>
-In-Reply-To: <197072@nixpkgs.nixlore.dev>
-References: <197072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wallabag: 2.5.1 -> 2.5.2
+Date: Wed, 26 Oct 2022 14:53:22 +0000
+Message-ID: <197111.rc1005796260@nixpkgs.nixlore.dev>
+In-Reply-To: <197111.patch.f3d6070f25c3@nixpkgs.nixlore.dev>
+References: <197111@nixpkgs.nixlore.dev> <197111.patch.f3d6070f25c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197072#issuecomment-1292127019
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197111#discussion_r1005796260
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR is automatically closed by GitHub if the author force push the source branch and all commits on source branch are on target branch, it looks like you can only re-open when you don't force push and took away existing commits on the source branch at the point the PR is closed :thinking:
+> diff --git a/pkgs/servers/web-apps/wallabag/default.nix b/pkgs/servers/web-apps/wallabag/default.nix
+> @@ -15,15 +15,15 @@
+> [...]
+>    inherit pname version;
+>  
+> -  # GitHub distribution does not include vendored files
+> +  # Release tarball includes vendored files
+>    src = fetchurl {
+> -    url = "https://static.wallabag.org/releases/wallabag-release-${version}.tar.gz";
+> -    hash = "sha256-vurjWI5Sh/SFPtxd5cHaaw7edcAzNub/duhOUF+Wshk=";
+> +    url = "https://github.com/wallabag/wallabag/releases/download/${version}/wallabag-${version}.tar.gz";
+
+Why not continue using the static page?
