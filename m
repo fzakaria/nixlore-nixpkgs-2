@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.wxPython_4_0: fix build on aarch64-darwin
-Date: Wed, 26 Oct 2022 13:14:36 +0000
-Message-ID: <195670.c1292017286@nixpkgs.nixlore.dev>
-In-Reply-To: <195670@nixpkgs.nixlore.dev>
-References: <195670@nixpkgs.nixlore.dev>
+Date: Wed, 26 Oct 2022 18:12:09 +0000
+Message-ID: <195670.rc1006027410@nixpkgs.nixlore.dev>
+In-Reply-To: <195670.patch.75b49c1fcada@nixpkgs.nixlore.dev>
+References: <195670@nixpkgs.nixlore.dev> <195670.patch.75b49c1fcada@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195670#issuecomment-1292017286
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195670#discussion_r1006027410
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/libraries/wxwidgets/wxGTK30.nix b/pkgs/development/libraries/wxwidgets/wxGTK30.nix
+> @@ -1,29 +1,37 @@
+>  { lib
+>  , stdenv
+> +, expat
+>  , fetchFromGitHub
+>  , gst_all_1
+> +, withGtk2 ? true
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1310
+Can we drop this?
