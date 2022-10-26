@@ -1,25 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "DGollings" <DGollings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Unbreak kafka
-Date: Wed, 26 Oct 2022 12:13:16 +0000
-Message-ID: <197865.rc1005597695@nixpkgs.nixlore.dev>
-In-Reply-To: <197865.patch.425e707bb211@nixpkgs.nixlore.dev>
-References: <197865@nixpkgs.nixlore.dev> <197865.patch.425e707bb211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] playwright: fix firefox
+Date: Wed, 26 Oct 2022 12:13:24 +0000
+Message-ID: <197899.c1291941093@nixpkgs.nixlore.dev>
+In-Reply-To: <197899@nixpkgs.nixlore.dev>
+References: <197899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197865#discussion_r1005597695
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197899#issuecomment-1291941093
+X-GitHub-Login: DGollings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/apache-kafka/default.nix b/pkgs/servers/apache-kafka/default.nix
-> @@ -83,5 +83,7 @@ stdenv.mkDerivation rec {
->      maintainers = [ maintainers.ragge ];
->      platforms = platforms.unix;
->    };
-> -  passthru = { inherit jdk17_headless; };
-> +  passthru = {
-> +    inherit jre; # Used by the NixOS module to select the supported jre
-> +  };
+Opened this PR as requested by @SuperSandro2000, this fixes the currently broken firefox binary. But be warned, I have a very basic understanding of Nix, feedback welcome
 
-Please move this straight above meta.
+EDIT: I'm also not entirely sure why it fixes Firefox, I think the Playwright maintainers run some patches in order to enable remote control
