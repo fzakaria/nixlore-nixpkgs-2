@@ -1,17 +1,22 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: davinci-resolve: error while loading shared libraries: libc++.so.1
-Date: Wed, 26 Oct 2022 18:55:40 +0000
-Message-ID: <193750.c1292469658@nixpkgs.nixlore.dev>
-In-Reply-To: <193750@nixpkgs.nixlore.dev>
-References: <193750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/polkit: Add debug option
+Date: Wed, 26 Oct 2022 20:22:36 +0000
+Message-ID: <194036.rc1006151751@nixpkgs.nixlore.dev>
+In-Reply-To: <194036.rc1002711389@nixpkgs.nixlore.dev>
+References: <194036@nixpkgs.nixlore.dev> <194036.rc1002711389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193750#issuecomment-1292469658
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194036#discussion_r1006151751
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have this issue on unstable, so i don't know if we should fix this only on stable. We will soon have a new release and one can easily use the version from unstable.
+> diff --git a/nixos/modules/security/polkit.nix b/nixos/modules/security/polkit.nix
+> @@ -14,13 +14,16 @@ in
+>  
+>      security.polkit.enable = mkEnableOption (lib.mdDoc "polkit");
+>  
+> +    security.polkit.debug = mkEnableOption (lib.mdDoc "debug logs from polkit. This is required in order to see log messages from rule definitions.");
 
-We could mark it as broken, so people don't build it just to find out it does not start.
+yeah right
