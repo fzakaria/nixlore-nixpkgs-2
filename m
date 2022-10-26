@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ventoy-bin-full: 1.0.80 -> 1.0.81
+Subject: [PATCH 1/1] ventoy-bin: 1.0.80 -> 1.0.81
 Date: Wed, 26 Oct 2022 06:18:27 +0000
-Message-ID: <197839.patch.90fcb623ce6b@nixpkgs.nixlore.dev>
-In-Reply-To: <197839@nixpkgs.nixlore.dev>
-References: <197839@nixpkgs.nixlore.dev>
+Message-ID: <197840.patch.9c0adb711f1e@nixpkgs.nixlore.dev>
+In-Reply-To: <197840@nixpkgs.nixlore.dev>
+References: <197840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197839/commits/90fcb623ce6b84a751c7675498d3e8b614ae9702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197840/commits/9c0adb711f1ef13185611f5379e292e63ab71c79
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
