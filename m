@@ -1,45 +1,103 @@
-From: "acarrico" <acarrico@users.noreply.github.com>
+From: "zero_one" <zero_one_01@outlook.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] MythTV: 31.0 -> 32.0
-Date: Wed, 26 Oct 2022 15:49:12 +0000
-Message-ID: <197930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bumped mythtv version to 32.0
+Date: Wed, 26 Oct 2022 15:49:13 +0000
+Message-ID: <197930.patch.0df309aa832b@nixpkgs.nixlore.dev>
+In-Reply-To: <197930@nixpkgs.nixlore.dev>
+References: <197930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197930/commits/0df309aa832b140eac20fc82d110d941c734dea3
 X-GitHub-Login: acarrico
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-MythTV version bump as discussed in [issue 190082](https://github.com/NixOS/nixpkgs/issues/190082).
-
-###### Things done
-
-Version bump and disable-os-detection patch update by @zero-one01, [fix-qmake-var-syntax patch](https://github.com/MythTV/mythtv/issues/549) by @acarrico applied here and [merged](https://github.com/MythTV/mythtv/pull/550) upstream.
-
-@zero-one01, did you build on x86_64-linux?
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197930
-base-commit: f9adc060fdbfb0062552bbd1dffd36f1844d0b5d
+ pkgs/applications/video/mythtv/default.nix    |  8 ++--
+ .../video/mythtv/disable-os-detection.patch   | 42 ++++++-------------
+ 2 files changed, 17 insertions(+), 33 deletions(-)
+
+diff --git a/pkgs/applications/video/mythtv/default.nix b/pkgs/applications/video/mythtv/default.nix
+index cf307f0da34e..e70f560d651c 100644
+--- a/pkgs/applications/video/mythtv/default.nix
++++ b/pkgs/applications/video/mythtv/default.nix
+@@ -1,18 +1,18 @@
+ { lib, mkDerivation, fetchFromGitHub, which, qtbase, qtwebkit, qtscript, xlibsWrapper
+ , libpulseaudio, fftwSinglePrec , lame, zlib, libGLU, libGL, alsa-lib, freetype
+ , perl, pkg-config , libsamplerate, libbluray, lzo, libX11, libXv, libXrandr, libXvMC, libXinerama, libXxf86vm
+-, libXmu , yasm, libuuid, taglib, libtool, autoconf, automake, file, exiv2, linuxHeaders
++, libXmu , yasm, libuuid, taglib, libtool, autoconf, automake, file, exiv2, linuxHeaders, soundtouch, libzip
+ }:
+ 
+ mkDerivation rec {
+   pname = "mythtv";
+-  version = "31.0";
++  version = "32.0";
+ 
+   src = fetchFromGitHub {
+     owner = "MythTV";
+     repo = "mythtv";
+     rev = "v${version}";
+-    sha256 = "092w5kvc1gjz6jd2lk2jhcazasz2h3xh0i5iq80k8x3znyp4i6v5";
++    sha256 = "0i4fs3rbk1jggh62wflpa2l03na9i1ihpz2vsdic9vfahqqjxff1";
+   };
+ 
+   patches = [
+@@ -25,7 +25,7 @@ mkDerivation rec {
+   buildInputs = [
+     freetype qtbase qtwebkit qtscript lame zlib xlibsWrapper libGLU libGL
+     perl libsamplerate libbluray lzo alsa-lib libpulseaudio fftwSinglePrec libX11 libXv libXrandr libXvMC
+-    libXmu libXinerama libXxf86vm libXmu libuuid taglib exiv2
++    libXmu libXinerama libXxf86vm libXmu libuuid taglib exiv2 soundtouch libzip
+   ];
+   nativeBuildInputs = [ pkg-config which yasm libtool autoconf automake file ];
+ 
+diff --git a/pkgs/applications/video/mythtv/disable-os-detection.patch b/pkgs/applications/video/mythtv/disable-os-detection.patch
+index 09ce6f6ca4f8..fb4dc686af6a 100644
+--- a/pkgs/applications/video/mythtv/disable-os-detection.patch
++++ b/pkgs/applications/video/mythtv/disable-os-detection.patch
+@@ -1,31 +1,15 @@
+---- a/configure	2020-07-21 20:50:58.653989766 +0200
+-+++ b/configure	2020-07-21 20:52:21.236610586 +0200
+-@@ -6537,17 +6537,17 @@
+-                 }
++--- a/configure
+++++ b/configure
++@@ -5894,9 +5894,9 @@ else
++     die "ERROR: cannot find soundtouch 1.8.0 or later."
++ fi
+  
+- enable enforce_wshadow
+--case $target_os in
+--    android)
+--        disable enforce_wshadow
+--        ;;
+--    linux)
+--        . /etc/os-release
+--        if test $ID = "centos"; then
+--            disable enforce_wshadow
+--        fi
+--        ;;
+--esac
+-+#case $target_os in
+-+#    android)
+-+#        disable enforce_wshadow
+-+#        ;;
+-+#    linux)
+-+#        . /etc/os-release
+-+#        if test $ID = "centos"; then
+-+#            disable enforce_wshadow
+-+#        fi
+-+#        ;;
+-+#esac
++-if [ $target_os = "linux" ] ; then
++-    . /etc/os-release
++-fi
+++# if [ $target_os = "linux" ] ; then
+++#     . /etc/os-release
+++# fi
+  
+- if $(pkg-config --exists Qt5WebKit) || $(pkg-config --exists QtWebKit) ; then
+-     enable qtwebkit
++ # libudfread
++ if enabled system_libudfread ; then
