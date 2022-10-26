@@ -1,27 +1,15 @@
 From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporal-cli: 1.16.2 -> 1.17.0
-Date: Wed, 26 Oct 2022 04:32:36 +0000
-Message-ID: <197810.rc1005211953@nixpkgs.nixlore.dev>
-In-Reply-To: <197810.patch.30f14e841db7@nixpkgs.nixlore.dev>
-References: <197810@nixpkgs.nixlore.dev> <197810.patch.30f14e841db7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svd2rust: 0.27.0 -> 0.27.1
+Date: Wed, 26 Oct 2022 04:34:18 +0000
+Message-ID: <197805.merged.1666758858@nixpkgs.nixlore.dev>
+In-Reply-To: <197805@nixpkgs.nixlore.dev>
+References: <197805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197810#discussion_r1005211953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197805
 X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/temporal-cli/default.nix b/pkgs/applications/networking/cluster/temporal-cli/default.nix
-> @@ -1,23 +1,23 @@
-> [...]
->    };
->  
-> -  vendorSha256 = "sha256-kczmoP32/V0HHeC3Mr+giuMB+McVTNeC2F+t1ohY4/U=";
-> +  vendorSha256 = "sha256-9bgovXVj+qddfDSI4DTaNYH4H8Uc4DZqeVYG5TWXTNw=";
->  
->    ldflags = [ "-s" "-w" ];
->  
-> -  passthru.tests.version = testers.testVersion {
-
-why not keep the check?
+Merged into master as fe5e0b9c017587dbe0c2514573ad393f2d40f655.
