@@ -1,21 +1,23 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "paroxp" <paroxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloat: unstable-2022-09-23 -> unstable-2022-10-25
-Date: Wed, 26 Oct 2022 09:27:45 +0000
-Message-ID: <197836.r1156170498@nixpkgs.nixlore.dev>
-In-Reply-To: <197836@nixpkgs.nixlore.dev>
-References: <197836@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/sonarr: add package option
+Date: Wed, 26 Oct 2022 09:38:05 +0000
+Message-ID: <197872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197836#pullrequestreview-1156170498
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197872
+X-GitHub-Login: paroxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Description of changes
 
-Works well, but it's a breaking change, needs a changelog entry:
+At the moment when Sonarr service is enabled on the system, we get the default package available for that system version. This commit introduces an option to override the package, giving the ability to pinpoint to a specific version of the software.
 
-https://git.freesoftwareextremist.com/bloat/commit/?id=887ed241d64ba5db3fd3d87194fb5595e5ad7d73
+###### Things done
 
-> This is a breaking change, all the existing sessions will stop working.
+Didn't get to testing. Based of a different package.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/197872
+base-commit: b4c2ae10f9aeeae09aa56c35402529ec2b8f7c99
