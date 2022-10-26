@@ -1,16 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Virtual devices created in pipewire do not show up as audio inputs in qtwebengine-based browsers
-Date: Wed, 26 Oct 2022 02:19:21 +0000
-Message-ID: <197728.c1291405152@nixpkgs.nixlore.dev>
-In-Reply-To: <197728@nixpkgs.nixlore.dev>
-References: <197728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20220914-1 -> 20221025
+Date: Wed, 26 Oct 2022 02:20:55 +0000
+Message-ID: <197820.c1291407028@nixpkgs.nixlore.dev>
+In-Reply-To: <197820@nixpkgs.nixlore.dev>
+References: <197820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197728#issuecomment-1291405152
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197820#issuecomment-1291407028
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should, I think it's safe to say qtwebengine is pretty much maintained for qutebrowser alone.
-I don't use pipewire/pulse but I think @nrdxp does.
+Result of `nixpkgs-review pr 197820` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- signalbackup-tools
