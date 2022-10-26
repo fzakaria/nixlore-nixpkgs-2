@@ -1,17 +1,15 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/proxmox-image: allow building UEFI images
-Date: Wed, 26 Oct 2022 05:47:41 +0000
-Message-ID: <182759.r1155871745@nixpkgs.nixlore.dev>
-In-Reply-To: <182759@nixpkgs.nixlore.dev>
-References: <182759@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_plymouth:_unstable-2021-10-18_=E2=86=92_22.02.1?= =?utf-8?q?22?=
+Date: Wed, 26 Oct 2022 21:15:52 +0000
+Message-ID: <183024.c1292661338@nixpkgs.nixlore.dev>
+In-Reply-To: <183024@nixpkgs.nixlore.dev>
+References: <183024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182759#pullrequestreview-1155871745
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183024#issuecomment-1292661338
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been trying to find time to do this myself. Thanks! I tried building and booting different combinations of bios and partitionTableType. Looks good.
-
-In addition to the (optional) changes in this review, please mention this change in the release notes.
+Good catch, should be fixed now. Thanks.
