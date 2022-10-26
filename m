@@ -1,17 +1,28 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: denoPackages: init
-Date: Wed, 26 Oct 2022 13:09:50 +0000
-Message-ID: <196124.c1292010975@nixpkgs.nixlore.dev>
-In-Reply-To: <196124@nixpkgs.nixlore.dev>
-References: <196124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pkg-config: set pkg-config-rs-compatible env vars
+Date: Wed, 26 Oct 2022 15:24:50 +0000
+Message-ID: <196333.rc1005835254@nixpkgs.nixlore.dev>
+In-Reply-To: <196333.rc996622891@nixpkgs.nixlore.dev>
+References: <196333@nixpkgs.nixlore.dev> <196333.rc996622891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196124#issuecomment-1292010975
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196333#discussion_r1005835254
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've got some stuff that's maybe 70% done for vendoring lockfiles etc that I've left on the backburner for ages. Might be able to adopt some parts from deno2nix
+> diff --git a/pkgs/build-support/pkg-config-wrapper/setup-hook.sh b/pkgs/build-support/pkg-config-wrapper/setup-hook.sh
+> @@ -25,5 +25,11 @@ addEnvHooks "$targetOffset" pkgConfigWrapper_addPkgConfigPath
+>  
+>  export PKG_CONFIG${role_post}=@targetPrefix@@baseBinName@
+>  
+> +# The Rust pkg-config crate does not support prefixed pkg-config executables[1],
+> +# but it does support checking these idiosyncratic PKG_CONFIG_${TRIPLE}
+> +# environment variables.
+> +# [1]: https://github.com/rust-lang/pkg-config-rs/issues/53
+> +export PKG_CONFIG_@rustTarget@=@targetPrefix@@baseBinName@
 
-As a note I would have totally missed this if I wasn't randomly scrolling through issues. In the future you should tag package maintainers
+I agree it doesn't go here.
+
+We can have a separate setup hook that Rust. `buildRustCrate`, `buildRustPackage`, etc. all use.
