@@ -1,15 +1,30 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python39Packages.apache-beam` build failure on x86_64-linux as of `671fabc9`
-Date: Wed, 26 Oct 2022 17:40:37 +0000
-Message-ID: <193613.closed.1666806037@nixpkgs.nixlore.dev>
-In-Reply-To: <193613@nixpkgs.nixlore.dev>
-References: <193613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.lifelines: init at 0.27.4
+Date: Wed, 26 Oct 2022 18:09:51 +0000
+Message-ID: <193990.rc1006024904@nixpkgs.nixlore.dev>
+In-Reply-To: <193990.patch.1ed35fd27d55@nixpkgs.nixlore.dev>
+References: <193990@nixpkgs.nixlore.dev> <193990.patch.1ed35fd27d55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193613
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193990#discussion_r1006024904
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/lifelines/default.nix b/pkgs/development/python-modules/lifelines/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  meta = {
+> +    homepage = "";
+> +    description = " Survival analysis in Python";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ swflint ];
+> +  };
+> +
+> +}
+
+```suggestion
+  };
+}
+```
