@@ -1,23 +1,15 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Add support for gnuradio on darwin
-Date: Wed, 26 Oct 2022 06:23:01 +0000
-Message-ID: <197639.rc1005266415@nixpkgs.nixlore.dev>
-In-Reply-To: <197639.rc1004880973@nixpkgs.nixlore.dev>
-References: <197639@nixpkgs.nixlore.dev> <197639.rc1004880973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtsp-simple-server: 0.20.0 -> 0.20.1
+Date: Wed, 26 Oct 2022 06:26:12 +0000
+Message-ID: <197826.merged.1666765572@nixpkgs.nixlore.dev>
+In-Reply-To: <197826@nixpkgs.nixlore.dev>
+References: <197826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197639#discussion_r1005266415
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197826
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libad9361/default.nix b/pkgs/development/libraries/libad9361/default.nix
-> @@ -15,11 +15,19 @@ stdenv.mkDerivation rec {
->  
->    buildInputs = [ libiio ];
->  
-> +  postPatch = ''
-> +    # Fix iio include path on darwin
-
-Done.
+Merged into master as 2f1adfc02f72f3effea1ba2b38d9b309135615a5.
