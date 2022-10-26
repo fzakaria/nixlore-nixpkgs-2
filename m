@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualglLib: 2.6.5 -> 3.0.2
-Date: Wed, 26 Oct 2022 19:36:19 +0000
-Message-ID: <195608.c1292550094@nixpkgs.nixlore.dev>
-In-Reply-To: <195608@nixpkgs.nixlore.dev>
-References: <195608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.wxPython_4_0: fix build on aarch64-darwin
+Date: Wed, 26 Oct 2022 19:38:00 +0000
+Message-ID: <195670.rc1006113745@nixpkgs.nixlore.dev>
+In-Reply-To: <195670.rc1006027410@nixpkgs.nixlore.dev>
+References: <195670@nixpkgs.nixlore.dev> <195670.rc1006027410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195608#issuecomment-1292550094
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195670#discussion_r1006113745
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/libraries/wxwidgets/wxGTK30.nix b/pkgs/development/libraries/wxwidgets/wxGTK30.nix
+> @@ -1,29 +1,37 @@
+>  { lib
+>  , stdenv
+> +, expat
+>  , fetchFromGitHub
+>  , gst_all_1
+> +, withGtk2 ? true
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1314
+GTK2 is pretty EOL and already removed from many places. I would guess that wxGTK30 is used by accident and really we want to use the gtk3 variant in almost all places.
