@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "miangraham" <miangraham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urlhunter: 0.1.1 -> 0.1.2
-Date: Wed, 26 Oct 2022 08:07:39 +0000
-Message-ID: <197326.merged.1666771659@nixpkgs.nixlore.dev>
-In-Reply-To: <197326@nixpkgs.nixlore.dev>
-References: <197326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-sqlite3: init at 0.1.3
+Date: Wed, 26 Oct 2022 08:39:42 +0000
+Message-ID: <197555.c1291695321@nixpkgs.nixlore.dev>
+In-Reply-To: <197555@nixpkgs.nixlore.dev>
+References: <197555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197326
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197555#issuecomment-1291695321
+X-GitHub-Login: miangraham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44129dbd7f6239112356be9edf16016777d98846.
+Thanks for the help!
