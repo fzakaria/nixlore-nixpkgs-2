@@ -1,15 +1,20 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-manager: 2022-04-17 -> 2022-10-25
-Date: Wed, 26 Oct 2022 15:17:58 +0000
-Message-ID: <197735.merged.1666797478@nixpkgs.nixlore.dev>
-In-Reply-To: <197735@nixpkgs.nixlore.dev>
-References: <197735@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] nixos/mastodon: fix start services
+Date: Wed, 26 Oct 2022 15:18:22 +0000
+Message-ID: <197924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197735
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197924
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca37f69ab9bc8e46905111189595a58216b6a0cf.
+Bot-based backport to `release-22.05`, triggered by a label in #197893.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/197924
+base-commit: cd787f111ba1ec043b2a1f871ca74beebb52fa6d
