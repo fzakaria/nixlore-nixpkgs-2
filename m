@@ -1,17 +1,24 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] GNOME: clean up old packages
-Date: Wed, 26 Oct 2022 13:45:48 +0000
-Message-ID: <197884.c1292075678@nixpkgs.nixlore.dev>
-In-Reply-To: <197884@nixpkgs.nixlore.dev>
-References: <197884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Add support for gnuradio on darwin
+Date: Wed, 26 Oct 2022 13:46:35 +0000
+Message-ID: <197639.rc1005707446@nixpkgs.nixlore.dev>
+In-Reply-To: <197639.rc1004875369@nixpkgs.nixlore.dev>
+References: <197639@nixpkgs.nixlore.dev> <197639.rc1004875369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197884#issuecomment-1292075678
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197639#discussion_r1005707446
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package removals LGTM, not sure if we could mention the attr path in the throw message though :thinking: (I am addressing this [here](https://github.com/NixOS/nixpkgs/pull/196511/files#diff-19d3fba14ade9534ceea0c8a39fa74a41ed3ec2941fa2d420d57f1205f3ef10c), it looks not that easy to understand if we don't `--show-trace`)
+> diff --git a/pkgs/top-level/gnuradio-packages.nix b/pkgs/top-level/gnuradio-packages.nix
+> @@ -37,7 +38,9 @@ in {
+>    inherit gnuradio;
+>    inherit (gnuradio) python;
+>  
+> -  osmosdr = callPackage ../development/gnuradio-modules/osmosdr/default.nix { };
+> +  osmosdr = callPackage ../development/gnuradio-modules/osmosdr/default.nix {
+> +    inherit darwin;
 
-https://user-images.githubusercontent.com/20080233/198041765-ed0d9535-89c0-4c45-b4c2-85b781d25d1b.png
+Yes, you are right, the lines are not needed.
