@@ -1,41 +1,75 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.python-keycloak: 0.27.0 -> 2.6.0
-Date: Wed, 26 Oct 2022 11:39:06 +0000
-Message-ID: <197892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.python-keycloak: 0.27.0 -> 2.6.0
+Date: Wed, 26 Oct 2022 11:39:07 +0000
+Message-ID: <197892.patch.3d6feffdc461@nixpkgs.nixlore.dev>
+In-Reply-To: <197892@nixpkgs.nixlore.dev>
+References: <197892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197892/commits/3d6feffdc4611a657e3d7a4d62e94bcf81f320cd
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-There's been quite a few releases since the last one in nixpkgs. Projects switched from setuptools to poetry.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197892
-base-commit: ef67e87878fc9ef7b02be567b3e8e2313c0bbfe9
+ .../python-keycloak/default.nix               | 31 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-keycloak/default.nix b/pkgs/development/python-modules/python-keycloak/default.nix
+index 0d2be6a4d145..d39e1085c78f 100644
+--- a/pkgs/development/python-modules/python-keycloak/default.nix
++++ b/pkgs/development/python-modules/python-keycloak/default.nix
+@@ -2,32 +2,41 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , requests
++, requests-toolbelt
++, urllib3
+ , python-jose
+-, httmock
+-, unittestCheckHook
++, poetry-core
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "python-keycloak";
+-  version = "0.27.0";
++  version = "2.6.0";
++  format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "marcospereirampj";
+     repo = "python-keycloak";
+-    rev = version;
+-    sha256 = "sha256-XCOfzzUs0K5/peprgpEXY2pX6wYOF7hg9ec1XPEYHCI=";
++    rev = "v${version}";
++    sha256 = "sha256-cuj0gJlZDkbJ2HRSMcQvO4nxpjw65CKGEpWCL5sucvg=";
+   };
+ 
+-  propagatedBuildInputs = [
+-    requests
+-    python-jose
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace 'version = "0.0.0"' 'version = "${version}"'
++  '';
++
++  buildInputs = [
++    poetry-core
+   ];
+ 
+-  checkInputs = [
+-    unittestCheckHook
+-    httmock
++  propagatedBuildInputs = [
++    python-jose
++    urllib3
++    requests
++    requests-toolbelt
+   ];
+ 
++  doTest = false;  # test fixtures require a running keycloak instance
+   pythonImportsCheck = [ "keycloak" ];
+ 
+   meta = with lib; {
