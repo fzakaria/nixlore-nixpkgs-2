@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pjsip: add patches for CVE-2022-39269 & CVE-2022-39244
-Date: Wed, 26 Oct 2022 23:04:16 +0000
-Message-ID: <197782.r1157390577@nixpkgs.nixlore.dev>
-In-Reply-To: <197782@nixpkgs.nixlore.dev>
-References: <197782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf: fix build on aarch64-linux by upstream patch
+Date: Wed, 26 Oct 2022 23:10:54 +0000
+Message-ID: <197849.r1157394985@nixpkgs.nixlore.dev>
+In-Reply-To: <197849@nixpkgs.nixlore.dev>
+References: <197849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197782#pullrequestreview-1157390577
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197849#pullrequestreview-1157394985
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Looks good. Thanks for the fix for extraPatches as well.
+
+Reviewed-by: squalus <squalus@users.noreply.github.com>
