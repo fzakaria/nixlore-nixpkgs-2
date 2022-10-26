@@ -1,43 +1,104 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Markus S. Wamser" <github-dev@mail2013.wamser.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bundlewrap: init at 4.15.0
-Date: Wed, 26 Oct 2022 13:01:22 +0000
-Message-ID: <197904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bundlewrap: init at 4.15.0
+Date: Wed, 26 Oct 2022 13:01:23 +0000
+Message-ID: <197904.patch.64645b2863c4@nixpkgs.nixlore.dev>
+In-Reply-To: <197904@nixpkgs.nixlore.dev>
+References: <197904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197904/commits/64645b2863c4759af7ae5a6c8cc51945152bf8ce
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add https://bundlewrap.org/, a (semi) declarative config-management tool with a low learning curve.
-I've been maintaining it in my personal NUR for some years and use it with a small Debian VPS.
-The tool is now mature enough (e.g. update frequency is low enough) to move this to nixpkgs.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [Y] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197904
-base-commit: 45d1ffb078dff0c893c109f5c47c750f26b786de
+ .../python-modules/bundlewrap/default.nix     | 51 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bundlewrap/default.nix
+
+diff --git a/pkgs/development/python-modules/bundlewrap/default.nix b/pkgs/development/python-modules/bundlewrap/default.nix
+new file mode 100644
+index 000000000000..dcae94cbaf99
+--- /dev/null
++++ b/pkgs/development/python-modules/bundlewrap/default.nix
+@@ -0,0 +1,51 @@
++{ lib
++, fetchFromGitHub
++, buildPythonPackage
++, pythonOlder
++, cryptography
++, jinja2
++, Mako
++, passlib
++, pytest
++, pyyaml
++, requests
++, rtoml
++, setuptools
++, tomlkit
++, librouteros
++}:
++
++buildPythonPackage rec {
++  pname = "bundlewrap";
++  version = "4.15.0";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "bundlewrap";
++    repo = "bundlewrap";
++    rev = "${version}";
++    sha256 = "sha256-O31lh43VyaFnd/IUkx44wsgxkWubZKzjsKXzHwcGox0";
++  };
++
++  propagatedBuildInputs = [
++    cryptography jinja2 Mako passlib pyyaml requests setuptools tomlkit librouteros
++  ] ++ lib.optional (pythonOlder "3.11") [ rtoml ];
++
++  pythonImportsCheck = [ pname ];
++
++  checkInputs = [ pytest ];
++
++  checkPhase = ''
++    # only unit tests as integration tests need a OpenSSH client/server setup
++    py.test tests/unit
++  '';
++
++  meta = with lib; {
++    homepage = "https://bundlewrap.org/";
++    description = "Easy, Concise and Decentralized Config management with Python";
++    license = [ licenses.gpl3 ] ;
++    maintainers = with maintainers; [ wamserma ];
++    platforms = platforms.linux ++ platforms.darwin;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8dba9defae36..c1aabb929d4b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16386,6 +16386,8 @@ with pkgs;
+   # until more issues are fixed default to libbpf 0.x
+   libbpf = libbpf_0;
+ 
++  bundlewrap = with python3.pkgs; toPythonApplication bundlewrap;
++
+   bpftools = callPackage ../os-specific/linux/bpftools { };
+ 
+   bcc = callPackage ../os-specific/linux/bcc {
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index aa2f29d61ef0..2298e35d71eb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1583,6 +1583,8 @@ in {
+ 
+   bunch = callPackage ../development/python-modules/bunch { };
+ 
++  bundlewrap = callPackage ../development/python-modules/bundlewrap { };
++
+   bx-python = callPackage ../development/python-modules/bx-python { };
+ 
+   bwapy = callPackage ../development/python-modules/bwapy { };
