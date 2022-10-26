@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mypy-boto3-s3: 1.24.94 -> 1.25.0
-Date: Wed, 26 Oct 2022 07:02:05 +0000
-Message-ID: <197700.merged.1666767725@nixpkgs.nixlore.dev>
-In-Reply-To: <197700@nixpkgs.nixlore.dev>
-References: <197700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyskyqremote: 0.3.16 -> 0.3.17
+Date: Wed, 26 Oct 2022 07:02:53 +0000
+Message-ID: <197749.r1155960789@nixpkgs.nixlore.dev>
+In-Reply-To: <197749@nixpkgs.nixlore.dev>
+References: <197749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197749#pullrequestreview-1155960789
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 206a3c334480b5a95b0473f9ad8d7073723e4607.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
