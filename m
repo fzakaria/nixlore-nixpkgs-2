@@ -1,15 +1,17 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcloud CLI
-Date: Wed, 26 Oct 2022 15:20:34 +0000
-Message-ID: <197909.c1292214544@nixpkgs.nixlore.dev>
-In-Reply-To: <197909@nixpkgs.nixlore.dev>
-References: <197909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 11.5.4 -> 11.5.5
+Date: Wed, 26 Oct 2022 15:24:16 +0000
+Message-ID: <197921.r1156748928@nixpkgs.nixlore.dev>
+In-Reply-To: <197921@nixpkgs.nixlore.dev>
+References: <197921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197909#issuecomment-1292214544
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197921#pullrequestreview-1156748928
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All of those are already packaged (`google-cloud-sdk`).
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
