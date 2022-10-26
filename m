@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Xray package, mostly a copy of v2ray, but with better UDP support
-Date: Wed, 26 Oct 2022 12:14:47 +0000
-Message-ID: <197876.c1291942670@nixpkgs.nixlore.dev>
-In-Reply-To: <197876@nixpkgs.nixlore.dev>
-References: <197876@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_2.1.6_=E2=86=92_2.1.7-staging?=
+Date: Wed, 26 Oct 2022 12:19:10 +0000
+Message-ID: <197898.r1156397989@nixpkgs.nixlore.dev>
+In-Reply-To: <197898@nixpkgs.nixlore.dev>
+References: <197898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197876#issuecomment-1291942670
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197898#pullrequestreview-1156397989
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash the xray review commit into the init one. Same for the service.
+Approved.
+
+Reviewed-by: hmenke <hmenke@users.noreply.github.com>
