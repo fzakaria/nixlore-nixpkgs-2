@@ -1,31 +1,31 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/16] spot: remove myself from maintainers
-Date: Wed, 26 Oct 2022 18:57:52 +0000
-Message-ID: <197958.patch.561ee34df0f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/16] xxe-pe: remove myself from maintainers
+Date: Wed, 26 Oct 2022 18:57:53 +0000
+Message-ID: <197958.patch.16d6e2d5cc51@nixpkgs.nixlore.dev>
 In-Reply-To: <197958@nixpkgs.nixlore.dev>
 References: <197958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197958/commits/561ee34df0f59ca37266a5898790226c6b7b8cbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197958/commits/16d6e2d5cc51809f5b3ee06435560b00977dea65
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/spot/default.nix | 2 +-
+ pkgs/applications/editors/xxe-pe/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/audio/spot/default.nix b/pkgs/applications/audio/spot/default.nix
-index af1dfb01e9ae..31724eff9dc3 100644
---- a/pkgs/applications/audio/spot/default.nix
-+++ b/pkgs/applications/audio/spot/default.nix
-@@ -81,7 +81,7 @@ stdenv.mkDerivation rec {
-     description = "Native Spotify client for the GNOME desktop";
-     homepage = "https://github.com/xou816/spot";
-     license = licenses.mit;
--    maintainers = with maintainers; [ jtojnar tomfitzhenry ];
-+    maintainers = with maintainers; [ tomfitzhenry ];
-     platforms = platforms.linux;
+diff --git a/pkgs/applications/editors/xxe-pe/default.nix b/pkgs/applications/editors/xxe-pe/default.nix
+index 1f592b7320c7..6df56b9773bd 100644
+--- a/pkgs/applications/editors/xxe-pe/default.nix
++++ b/pkgs/applications/editors/xxe-pe/default.nix
+@@ -71,7 +71,7 @@ stdenv.mkDerivation rec {
+     description = "Strictly validating, near WYSIWYG, XML editor with DocBook support";
+     homepage = "https://www.xmlmind.com/xmleditor/";
+     license = licenses.unfree;
+-    maintainers = [ maintainers.jtojnar ];
++    maintainers = [ ];
+     platforms = [ "x86_64-linux" ];
    };
  }
