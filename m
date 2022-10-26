@@ -1,67 +1,40 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_polkit:_121_=E2=86=92_122?=
-Date: Wed, 26 Oct 2022 21:33:17 +0000
-Message-ID: <197975.patch.84394f885dc6@nixpkgs.nixlore.dev>
-In-Reply-To: <197975@nixpkgs.nixlore.dev>
-References: <197975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python310Packages.faraday-plugins: 1.7.0 -> 1.8.0, python310Packages.faraday-agent-parameters-types: 1.0.4 -> 1.1.0
+Date: Wed, 26 Oct 2022 21:36:33 +0000
+Message-ID: <197976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197975/commits/84394f885dc6939ffcca62716614850923e96559
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197976
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.freedesktop.org/polkit/polkit/-/compare/121...122
+###### Description of changes
+https://github.com/infobyte/faraday_plugins/releases/tag/1.8.0
 
-Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/polkit/default.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
-index b035df88e66d..69247b82ed22 100644
---- a/pkgs/development/libraries/polkit/default.nix
-+++ b/pkgs/development/libraries/polkit/default.nix
-@@ -37,7 +37,7 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "polkit";
--  version = "121";
-+  version = "122";
- 
-   outputs = [ "bin" "dev" "out" ]; # small man pages in $bin
- 
-@@ -47,7 +47,7 @@ stdenv.mkDerivation rec {
-     owner = "polkit";
-     repo = "polkit";
-     rev = version;
--    sha256 = "Lj7KSGILc6CBsNqPO0G0PNt6ClikbRG45E8FZbb46yY=";
-+    sha256 = "fLY8i8h4McAnwVt8dLOqbyHM7v3SkbWqATz69NkUudU=";
-   };
- 
-   patches = [
-@@ -57,14 +57,6 @@ stdenv.mkDerivation rec {
-       url = "https://gitlab.freedesktop.org/polkit/polkit/-/commit/7ba07551dfcd4ef9a87b8f0d9eb8b91fabcb41b3.patch";
-       sha256 = "ebbLILncq1hAZTBMsLm+vDGw6j0iQ0crGyhzyLZQgKA=";
-     })
--    # Make netgroup support optional (musl does not have it)
--    # Upstream MR: https://gitlab.freedesktop.org/polkit/polkit/merge_requests/10
--    # NOTE: Remove after the next release
--    (fetchpatch {
--      name = "make-innetgr-optional.patch";
--      url = "https://gitlab.freedesktop.org/polkit/polkit/-/commit/b57deee8178190a7ecc75290fa13cf7daabc2c66.patch";
--      sha256 = "8te6gatT9Fp+fIT05fQBym5mEwHeHfaUNUNEMfSbtLc=";
--    })
-   ];
- 
-   depsBuildBuild = [
-@@ -119,7 +111,7 @@ stdenv.mkDerivation rec {
-   mesonFlags = [
-     "--datadir=${system}/share"
-     "--sysconfdir=/etc"
--    "-Dsystemdsystemunitdir=${placeholder "out"}/etc/systemd/system"
-+    "-Dsystemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
-     "-Dpolkitd_user=polkituser" #TODO? <nixos> config.ids.uids.polkituser
-     "-Dos_type=redhat" # only affects PAM includes
-     "-Dtests=${lib.boolToString doCheck}"
+GitHub: https://github.com/NixOS/nixpkgs/pull/197976
+base-commit: d234320d2773eaa83c36ee1551f29d3c0faa88a6
