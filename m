@@ -1,40 +1,29 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "kulabun" <kulabun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_gdk-pixbuf:_2.42.9_=E2=86=92_2.42.10?=
-Date: Wed, 26 Oct 2022 07:22:35 +0000
-Message-ID: <197850.patch.c6821d461fce@nixpkgs.nixlore.dev>
-In-Reply-To: <197850@nixpkgs.nixlore.dev>
-References: <197850@nixpkgs.nixlore.dev>
+Subject: Re: vscode-extensions: update_installed_exts.sh generates invalid hashes
+Date: Wed, 26 Oct 2022 07:23:14 +0000
+Message-ID: <197682.c1291608719@nixpkgs.nixlore.dev>
+In-Reply-To: <197682@nixpkgs.nixlore.dev>
+References: <197682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197850/commits/c6821d461fce63189c5e4db1618a8fbce2a5c52d
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197682#issuecomment-1291608719
+X-GitHub-Login: kulabun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gdk-pixbuf/-/compare/2.42.9...2.42.10
----
- pkgs/development/libraries/gdk-pixbuf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+A solved a problem for myself by changing a format `extensions.nix` file use. I think fixing URL is a right way to do it as fetching it by version only doesn't guarantee consistent result. 
 
-diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
-index ae7d7460487a..87d3285e64bc 100644
---- a/pkgs/development/libraries/gdk-pixbuf/default.nix
-+++ b/pkgs/development/libraries/gdk-pixbuf/default.nix
-@@ -23,14 +23,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gdk-pixbuf";
--  version = "2.42.9";
-+  version = "2.42.10";
- 
-   outputs = [ "out" "dev" "man" "devdoc" ]
-     ++ lib.optional (stdenv.buildPlatform == stdenv.hostPlatform) "installedTests";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "KPeVjnvymjLU6WNVbSQdCkGmeGWC/2pa0RZl4DR/yWI=";
-+    sha256 = "7ptsddE7oJaQei48aye2G80X9cfr6rWltDnS8uOf5Es=";
-   };
- 
-   patches = [
+```
+    {
+      name = "rust-lang-rust-analyzer-0.4.1260";
+      src = {
+        url = "https://rust-lang.gallerycdn.vsassets.io/extensions/rust-lang/rust-analyzer/0.4.1260/1666745150870/Microsoft.VisualStudio.Services.VSIXPackage";
+        sha256 = "0c62ww08ayl6k9zg73lgvs8kzgp0vbq5zinplkbnsmvpmv04xvpw";
+        name = "rust-analyzer-rust-lang.zip";
+      };
+      vscodeExtUniqueId = "rust-lang.rust-analyzer";
+    }
+```
+
+[Here is how I get the URLs](https://github.com/kulabun/nixconf/blob/main/modules/home-manager/vscode/update-extensions.sh#L46). For extensions that require to provide architecture, I use a hard-coded one. I am not sure how architecture is resolved for the link used in original script and nixpkgs. I will be happy to create MR, but want to get some feedback on my findings and format change(it can prefer URL and fallback to current syntax) proposal before I jump into that.
