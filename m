@@ -1,17 +1,19 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mesa: 22.2.1 -> 22.2.2
-Date: Wed, 26 Oct 2022 00:57:19 +0000
-Message-ID: <197092.r1155719162@nixpkgs.nixlore.dev>
-In-Reply-To: <197092@nixpkgs.nixlore.dev>
-References: <197092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/uvesafb: init
+Date: Wed, 26 Oct 2022 01:47:14 +0000
+Message-ID: <197229.r1155749881@nixpkgs.nixlore.dev>
+In-Reply-To: <197229@nixpkgs.nixlore.dev>
+References: <197229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197092#pullrequestreview-1155719162
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197229#pullrequestreview-1155749881
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: nrdxp <nrdxp@users.noreply.github.com>
+Merging now
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
