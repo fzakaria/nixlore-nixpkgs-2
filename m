@@ -1,12 +1,12 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pkg-config: set pkg-config-rs-compatible env vars
-Date: Wed, 26 Oct 2022 22:55:14 +0000
-Message-ID: <196333.rc1006255033@nixpkgs.nixlore.dev>
+Date: Wed, 26 Oct 2022 23:00:08 +0000
+Message-ID: <196333.rc1006257447@nixpkgs.nixlore.dev>
 In-Reply-To: <196333.rc996622891@nixpkgs.nixlore.dev>
 References: <196333@nixpkgs.nixlore.dev> <196333.rc996622891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196333#discussion_r1006255033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196333#discussion_r1006257447
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,6 @@ Content-Transfer-Encoding: 8bit
 > +# [1]: https://github.com/rust-lang/pkg-config-rs/issues/53
 > +export PKG_CONFIG_@rustTarget@=@targetPrefix@@baseBinName@
 
-I don't want more setup hooks that have to be manually added to a build — it makes it too complicated for package authors to do the right thing, especially when it's not obvious they need to do it, like in this case where only cross-compilation is affected.  So what package could bring this in, if not for pkg-config?  cargo?  This env var is even less related to cargo than it is to pkg-config.
+And what's the justification for letting `PKG_CONFIG_FOR_BUILD` be set here but not the pkg-config-rs environment variables?
+
+`PKG_CONFIG_FOR_BUILD` doesn't come from the pkg-config package either, at least as far as I can tell.  It's an autoconf/Meson/etc thing, so if we were to treat it as you're suggesting we do the pkg-config-rs variables, we'd have to move it into some other setup hook too.
