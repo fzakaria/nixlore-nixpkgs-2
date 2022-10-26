@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eddy: 1.2.1 -> 3.0
-Date: Thu, 22 Sep 2022 22:59:17 +0000
-Message-ID: <117175.closed.1663887557@nixpkgs.nixlore.dev>
-In-Reply-To: <117175@nixpkgs.nixlore.dev>
-References: <117175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/mastodon: fix init db on remote postgresql
+Date: Wed, 26 Oct 2022 15:41:46 +0000
+Message-ID: <117126.c1292242911@nixpkgs.nixlore.dev>
+In-Reply-To: <117126@nixpkgs.nixlore.dev>
+References: <117126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117175
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117126#issuecomment-1292242911
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@erictapen please check and review PR.
