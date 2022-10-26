@@ -1,15 +1,27 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: fix start services
-Date: Wed, 26 Oct 2022 14:35:24 +0000
-Message-ID: <197893.merged.1666794924@nixpkgs.nixlore.dev>
-In-Reply-To: <197893@nixpkgs.nixlore.dev>
-References: <197893@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_2.1.6_=E2=86=92_2.1.7-staging?=
+Date: Wed, 26 Oct 2022 14:37:21 +0000
+Message-ID: <197898.rc1005770770@nixpkgs.nixlore.dev>
+In-Reply-To: <197898.rc1005687883@nixpkgs.nixlore.dev>
+References: <197898@nixpkgs.nixlore.dev> <197898.rc1005687883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197893
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197898#discussion_r1005770770
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2bb8cc27bdeddcbbf0664845784756791e832094.
+> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+> @@ -227,17 +228,17 @@ in {
+> [...]
+> 
+>      # this package should point to a version / git revision compatible with the latest kernel release
+>      # IMPORTANT: Always use a tagged release candidate or commits from the
+>      # zfs-<version>-staging branch, because this is tested by the OpenZFS
+>      # maintainers.
+> -    version = "2.1.6";
+> -    # rev = "0000000000000000000000000000000000000000";
+> +    version = "2.1.7";
+
+ah... that name does make sense
