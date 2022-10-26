@@ -1,35 +1,19 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: fix start services
-Date: Wed, 26 Oct 2022 12:42:02 +0000
-Message-ID: <197893.c1291975051@nixpkgs.nixlore.dev>
-In-Reply-To: <197893@nixpkgs.nixlore.dev>
-References: <197893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.switchboard-plug-security-privacy: 2.4.0 -> 2.4.1
+Date: Wed, 26 Oct 2022 12:43:35 +0000
+Message-ID: <197895.c1291976750@nixpkgs.nixlore.dev>
+In-Reply-To: <197895@nixpkgs.nixlore.dev>
+References: <197895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197893#issuecomment-1291975051
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197895#issuecomment-1291976750
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Error with this variant:
-```diff
-@@ -537,12 +534,11 @@ in {
-     systemd.services.mastodon-web = {
-       after = [ "network.target" "mastodon-init-dirs.service" ]
-         ++ (if databaseActuallyCreateLocally then [ "postgresql.service" ] else [])
--        ++ (if cfg.automaticMigrations then [ "mastodon-init-db.service" ] else []);
-+        ++ (lib.optional cfg.automaticMigrations [ "mastodon-init-db.service" ]);
-       requires = [ "mastodon-init-dirs.service" ]
-         ++ (if databaseActuallyCreateLocally then [ "postgresql.service" ] else [])
-         ++ (if cfg.automaticMigrations then [ "mastodon-init-db.service" ] else []);
-```
-```
-error: A definition for option `nodes.server.systemd.services.mastodon-web.after."[definition 1-entry 4]"' is not of type `string matching the pattern [a-zA-Z0-9@%:_.\-]+[.](service|socket|device|mount|automount|swap|target|path|timer|scope|slice)'. Definition values:
-       - In `/home/user/works/src-nix/nixpkgs/nixos/modules/services/web-apps/mastodon.nix':
-           [
-             "mastodon-init-db.service"
-           ]
-(use '--show-trace' to show detailed location information)
+Quite trivial change:
 
-```
+- [x] [`AppChooser: cleanup (#139)`](https://github.com/elementary/switchboard-plug-security-privacy/commit/52cd64d4d4f19721f26f29d6ba61054baee03b5b)
+- [x] [`Update io.elementary.switchboard.security-privacy.appdata.xml.in`](https://github.com/elementary/switchboard-plug-security-privacy/commit/c9033db5346daa5652c440e10e1f0244eb6c7f09)
+- [x] [`Release 2.4.1 (#140)`](https://github.com/elementary/switchboard-plug-security-privacy/commit/8d30ede20a01f1197aa9b5ccc0d135b1c122124a)
