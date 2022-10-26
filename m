@@ -1,17 +1,22 @@
-From: "atemp" <atemp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ddnet: 16.4 -> 16.5
-Date: Wed, 26 Oct 2022 20:17:20 +0000
-Message-ID: <197929.c1292605042@nixpkgs.nixlore.dev>
-In-Reply-To: <197929@nixpkgs.nixlore.dev>
-References: <197929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.connexion: add missing dependency on 'packages'
+Date: Wed, 26 Oct 2022 20:18:33 +0000
+Message-ID: <197664.c1292606131@nixpkgs.nixlore.dev>
+In-Reply-To: <197664@nixpkgs.nixlore.dev>
+References: <197664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197929#issuecomment-1292605042
-X-GitHub-Login: atemp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197664#issuecomment-1292606131
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you please remove `-DCMAKE_BUILD_TYPE=Release` and `-GNinja` from `cmakeFlags`, they are implicitly set by cmake hook.
+Result of `nixpkgs-review pr 197664` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-thanks, done!
+  4 packages built:
+
+- apache-airflow (python310Packages.apache-airflow)
+- python310Packages.connexion
+- python39Packages.apache-airflow
+- python39Packages.connexion
