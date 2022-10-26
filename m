@@ -1,12 +1,12 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pkg-config: set pkg-config-rs-compatible env vars
-Date: Wed, 26 Oct 2022 15:24:50 +0000
-Message-ID: <196333.rc1005835254@nixpkgs.nixlore.dev>
+Date: Wed, 26 Oct 2022 15:38:54 +0000
+Message-ID: <196333.rc1005852097@nixpkgs.nixlore.dev>
 In-Reply-To: <196333.rc996622891@nixpkgs.nixlore.dev>
 References: <196333@nixpkgs.nixlore.dev> <196333.rc996622891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196333#discussion_r1005835254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196333#discussion_r1005852097
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +# [1]: https://github.com/rust-lang/pkg-config-rs/issues/53
 > +export PKG_CONFIG_@rustTarget@=@targetPrefix@@baseBinName@
 
-I agree it doesn't go here.
-
-We can have a separate setup hook that Rust. `buildRustCrate`, `buildRustPackage`, etc. all use.
+https://github.com/rust-lang/pkg-config-rs/issues/139 Also, I opened an issue in the relevant package `build.rs` file use, so we can nip this in the bud.
