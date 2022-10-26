@@ -1,17 +1,19 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tbls: 1.56.3 -> 1.56.4
-Date: Wed, 26 Oct 2022 07:05:52 +0000
-Message-ID: <197831.r1155964178@nixpkgs.nixlore.dev>
-In-Reply-To: <197831@nixpkgs.nixlore.dev>
-References: <197831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytest-testmon: 1.3.7 -> 1.4.0
+Date: Wed, 26 Oct 2022 07:07:48 +0000
+Message-ID: <197764.r1155966297@nixpkgs.nixlore.dev>
+In-Reply-To: <197764@nixpkgs.nixlore.dev>
+References: <197764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197831#pullrequestreview-1155964178
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197764#pullrequestreview-1155966297
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: azahi <azahi@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
