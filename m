@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubberband: 3.0.0 -> 3.1.0
-Date: Wed, 26 Oct 2022 10:26:37 +0000
-Message-ID: <193802.merged.1666779997@nixpkgs.nixlore.dev>
-In-Reply-To: <193802@nixpkgs.nixlore.dev>
-References: <193802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.lifelines: init at 0.27.4
+Date: Wed, 26 Oct 2022 15:50:57 +0000
+Message-ID: <193990.c1292255764@nixpkgs.nixlore.dev>
+In-Reply-To: <193990@nixpkgs.nixlore.dev>
+References: <193990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193802
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193990#issuecomment-1292255764
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 694c8c193838e3682d92bfb00ceeaa5eb1c1bafd.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1311
