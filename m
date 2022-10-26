@@ -1,19 +1,48 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20220914-1 -> 20221025
-Date: Wed, 26 Oct 2022 02:22:57 +0000
-Message-ID: <197820.c1291408254@nixpkgs.nixlore.dev>
-In-Reply-To: <197820@nixpkgs.nixlore.dev>
-References: <197820@nixpkgs.nixlore.dev>
+Subject: davinci-resolve: error while loading shared libraries: libcrypt.so.1
+Date: Wed, 26 Oct 2022 02:52:48 +0000
+Message-ID: <197821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197820#issuecomment-1291408254
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197821
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 197820` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
 
-  1 package built:
+it does not start anymore
 
-- signalbackup-tools
+```
+[davidak@gaming:~]$ davinci-resolve 
+/nix/store/aww22wz1z6mzy46dd27q2620sjhh52wn-davinci-resolve-17.4.3/bin/resolve: error while loading shared libraries: libcrypt.so.1: cannot open shared object file: No such file or directory
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install davinci-resolve
+2. Run davinci-resolve
+
+### Expected behavior
+Working Program.
+
+### Additional context
+
+### Notify maintainers
+@jshcmpbll
+
+### Metadata
+
+Installed from unstable 22.11pre420742.f994293d1eb.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.0.3, NixOS, 22.05 (Quokka), 22.05.3767.6107f97012a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"home-manager-22.05.tar.gz, nixos-22.05, nixos-hardware, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/197821
