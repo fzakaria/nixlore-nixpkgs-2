@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixpkgs documentation fails to build on `x86_64-darwin`
-Date: Wed, 26 Oct 2022 02:58:51 +0000
-Message-ID: <195346.closed.1666753131@nixpkgs.nixlore.dev>
-In-Reply-To: <195346@nixpkgs.nixlore.dev>
-References: <195346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dex-oidc: 2.35.1 -> 2.35.3
+Date: Wed, 26 Oct 2022 22:47:45 +0000
+Message-ID: <195310.c1292746382@nixpkgs.nixlore.dev>
+In-Reply-To: <195310@nixpkgs.nixlore.dev>
+References: <195310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195346
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195310#issuecomment-1292746382
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is probably because of a recent go bump which needs extra syscalls.
