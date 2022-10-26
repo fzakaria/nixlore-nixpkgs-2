@@ -1,15 +1,15 @@
-From: "Panadestein" <Panadestein@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.dbus-next fails to build
-Date: Wed, 26 Oct 2022 19:32:27 +0000
-Message-ID: <197408.c1292542230@nixpkgs.nixlore.dev>
-In-Reply-To: <197408@nixpkgs.nixlore.dev>
-References: <197408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prismlauncher: add qt6 build, move legacy qt5 build to prismlauncher-qt5
+Date: Wed, 26 Oct 2022 19:56:29 +0000
+Message-ID: <197150.merged.1666814189@nixpkgs.nixlore.dev>
+In-Reply-To: <197150@nixpkgs.nixlore.dev>
+References: <197150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197408#issuecomment-1292542230
-X-GitHub-Login: Panadestein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197150
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Somehow, the overlay proposed by @arjan-s worked. This reaches about the limits of my Nix knowledge, but maybe `python3Packages` is required instead of simply `python3`? Is the only difference I can notice.
+Merged into master as 45d1ffb078dff0c893c109f5c47c750f26b786de.
