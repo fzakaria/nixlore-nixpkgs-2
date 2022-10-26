@@ -1,37 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kulabun" <kulabun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rpcs3: 0.0.24-14289-0da81d22d -> 0.0.24-14337-5210df688
-Date: Wed, 26 Oct 2022 03:22:29 +0000
-Message-ID: <197824.patch.b28847a12665@nixpkgs.nixlore.dev>
-In-Reply-To: <197824@nixpkgs.nixlore.dev>
-References: <197824@nixpkgs.nixlore.dev>
+Subject: Re: vscode-extensions: update_installed_exts.sh generates invalid hashes
+Date: Wed, 26 Oct 2022 03:25:58 +0000
+Message-ID: <197682.c1291446719@nixpkgs.nixlore.dev>
+In-Reply-To: <197682@nixpkgs.nixlore.dev>
+References: <197682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197824/commits/b28847a1266501edc8732be8801fb3397026633b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197682#issuecomment-1291446719
+X-GitHub-Login: kulabun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/rpcs3/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+I found that some packages are platform specific and some are not. Nix [adds arch suffix in the end](https://github.com/NixOS/nixpkgs/blob/dc111d84f0745c720cc27a0295d46fb03e69ba75/pkgs/applications/editors/vscode/extensions/mktplcExtRefToFetchArgs.nix#L6), but [update_installed_exts.sh](https://raw.githubusercontent.com/NixOS/nixpkgs/master/pkgs/applications/editors/vscode/extensions/update_installed_exts.sh) don't.
 
-diff --git a/pkgs/applications/emulators/rpcs3/default.nix b/pkgs/applications/emulators/rpcs3/default.nix
-index 88c0ced4a249..f1432d8db558 100644
---- a/pkgs/applications/emulators/rpcs3/default.nix
-+++ b/pkgs/applications/emulators/rpcs3/default.nix
-@@ -9,10 +9,10 @@
- 
- let
-   # Keep these separate so the update script can regex them
--  rpcs3GitVersion = "14289-0da81d22d";
--  rpcs3Version = "0.0.24-14289-0da81d22d";
--  rpcs3Revision = "0da81d22d340dca1ac098a9de5274641bdc77869";
--  rpcs3Sha256 = "0qblfsdyngj8bb7g49am0q0mq5llwx3g4x4gi6h0jynk0d9j0ir0";
-+  rpcs3GitVersion = "14337-5210df688";
-+  rpcs3Version = "0.0.24-14337-5210df688";
-+  rpcs3Revision = "5210df688262ec7fd8c21230d30e568d98724c8f";
-+  rpcs3Sha256 = "1m0j53xl6g01s27bi2p9j23m724gq7a3hss7kqhc239a5m9akqdg";
- 
-   ittapi = fetchFromGitHub {
-     owner = "intel";
+**This one don't have platform specific versions:**
+https://marketplace.visualstudio.com/items?itemName=asvetliakov.vscode-neovim#version-history
+
+**This one have platform specific versions:**
+https://marketplace.visualstudio.com/items?itemName=hashicorp.terraform#version-history
