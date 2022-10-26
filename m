@@ -1,15 +1,15 @@
-From: "miangraham" <miangraham@users.noreply.github.com>
+From: "iopq" <iopq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile-sqlite3: init at 0.1.3
-Date: Wed, 26 Oct 2022 08:39:42 +0000
-Message-ID: <197555.c1291695321@nixpkgs.nixlore.dev>
-In-Reply-To: <197555@nixpkgs.nixlore.dev>
-References: <197555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Xray package, mostly a copy of v2ray, but with better UDP support
+Date: Wed, 26 Oct 2022 09:45:30 +0000
+Message-ID: <197072.closed.1666777530@nixpkgs.nixlore.dev>
+In-Reply-To: <197072@nixpkgs.nixlore.dev>
+References: <197072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197555#issuecomment-1291695321
-X-GitHub-Login: miangraham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197072
+X-GitHub-Login: iopq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the help!
+Closed without merging.
