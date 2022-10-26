@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.regenmaschine: 2022.09.2 -> 2022.10.0
-Date: Wed, 26 Oct 2022 07:12:15 +0000
-Message-ID: <197795.merged.1666768335@nixpkgs.nixlore.dev>
-In-Reply-To: <197795@nixpkgs.nixlore.dev>
-References: <197795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.types-redis: 4.3.21.2 -> 4.3.21.3
+Date: Wed, 26 Oct 2022 07:12:42 +0000
+Message-ID: <197816.r1155972002@nixpkgs.nixlore.dev>
+In-Reply-To: <197816@nixpkgs.nixlore.dev>
+References: <197816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197816#pullrequestreview-1155972002
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fb368cf4d6d7a717434051f990d3e23a21355b7.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
