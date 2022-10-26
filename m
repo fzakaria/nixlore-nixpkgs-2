@@ -1,17 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-manager: 2022-04-17 -> 2022-10-25
-Date: Wed, 26 Oct 2022 14:20:13 +0000
-Message-ID: <197735.r1156611042@nixpkgs.nixlore.dev>
-In-Reply-To: <197735@nixpkgs.nixlore.dev>
-References: <197735@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_npins:_0.1.0_=E2=86=92_0.2.0?=
+Date: Wed, 26 Oct 2022 14:21:35 +0000
+Message-ID: <197910.r1156613558@nixpkgs.nixlore.dev>
+In-Reply-To: <197910@nixpkgs.nixlore.dev>
+References: <197910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197735#pullrequestreview-1156611042
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197910#pullrequestreview-1156613558
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+please squash the second commit
