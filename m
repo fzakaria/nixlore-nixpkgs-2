@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chickenPackages.egg2nix: fix build on aarch64-darwin
-Date: Wed, 26 Oct 2022 11:09:20 +0000
-Message-ID: <197448.merged.1666782560@nixpkgs.nixlore.dev>
-In-Reply-To: <197448@nixpkgs.nixlore.dev>
-References: <197448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] initrd-ssh: allow empty hostKeys
+Date: Wed, 26 Oct 2022 11:47:43 +0000
+Message-ID: <197382.c1291911137@nixpkgs.nixlore.dev>
+In-Reply-To: <197382@nixpkgs.nixlore.dev>
+References: <197382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197448
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197382#issuecomment-1291911137
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7257bc973301c9fd4d2e4587e82e819cd99ffceb.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1309
