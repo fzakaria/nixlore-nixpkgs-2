@@ -1,22 +1,17 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dm-sans: init at 1.002
-Date: Wed, 26 Oct 2022 11:24:16 +0000
-Message-ID: <194771.rc1005554059@nixpkgs.nixlore.dev>
-In-Reply-To: <194771.rc1005046910@nixpkgs.nixlore.dev>
-References: <194771@nixpkgs.nixlore.dev> <194771.rc1005046910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] vscode-extensions.elixir-lsp.vscode-elixir-ls: 0.8.0 -> 0.11.0
+Date: Wed, 26 Oct 2022 16:41:17 +0000
+Message-ID: <194743.r1156923272@nixpkgs.nixlore.dev>
+In-Reply-To: <194743@nixpkgs.nixlore.dev>
+References: <194743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194771#discussion_r1005554059
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194743#pullrequestreview-1156923272
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/dm-sans/default.nix b/pkgs/data/fonts/dm-sans/default.nix
-> @@ -0,0 +1,28 @@
-> +{ stdenvNoCC, lib, fetchzip }:
-> +
-> +stdenvNoCC.mkDerivation rec {
+Approved.
 
-FYI, You can using `fetchzip` like this:
-https://github.com/zendo/nixpkgs/blob/703878418fd940d0770954ba8188f4184340f66f/pkgs/data/fonts/lxgw-wenkai/default.nix
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
