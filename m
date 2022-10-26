@@ -1,12 +1,12 @@
 From: "ghuntley" <ghuntley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] coder: fix web frontend building
-Date: Wed, 26 Oct 2022 19:48:46 +0000
-Message-ID: <197613.rc1006122416@nixpkgs.nixlore.dev>
-In-Reply-To: <197613.patch.56ecab709a5a@nixpkgs.nixlore.dev>
-References: <197613@nixpkgs.nixlore.dev> <197613.patch.56ecab709a5a@nixpkgs.nixlore.dev>
+Date: Wed, 26 Oct 2022 19:49:31 +0000
+Message-ID: <197613.rc1006123074@nixpkgs.nixlore.dev>
+In-Reply-To: <197613.rc1006122416@nixpkgs.nixlore.dev>
+References: <197613@nixpkgs.nixlore.dev> <197613.rc1006122416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197613#discussion_r1006122416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197613#discussion_r1006123074
 X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,6 +19,5 @@ Content-Transfer-Encoding: 8bit
 > +  meta = with pkgs.lib.maintainers; {
 > +    maintainers = [ shyim ];
 
-```suggestion
-    maintainers = [ shyim ghuntley ];
-```
+Currently at KubeCon right now so haven't had time to properly review but thank you for digging into this. 
+Can you please add myself @ghuntley as a maintainer of the package.
