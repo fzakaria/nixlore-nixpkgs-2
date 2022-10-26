@@ -1,41 +1,39 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libvgm: unstable-2022-06-18 -> unstable-2022-08-02
-Date: Wed, 26 Oct 2022 18:13:03 +0000
-Message-ID: <197953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libvgm: unstable-2022-06-18 -> unstable-2022-08-02
+Date: Wed, 26 Oct 2022 18:13:04 +0000
+Message-ID: <197953.patch.35ebc8d19390@nixpkgs.nixlore.dev>
+In-Reply-To: <197953@nixpkgs.nixlore.dev>
+References: <197953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197953/commits/35ebc8d19390c686bf1858c9c280b70edaf2c49e
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Nothing too interesting commits-wise, but might as well give it another bump.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197953
-base-commit: 662a4b8e477e99b138e27d764ea71fdf3e381a3f
+ pkgs/development/libraries/libvgm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/libvgm/default.nix b/pkgs/development/libraries/libvgm/default.nix
+index 43b145be62bf..f7c85b292a66 100644
+--- a/pkgs/development/libraries/libvgm/default.nix
++++ b/pkgs/development/libraries/libvgm/default.nix
+@@ -42,13 +42,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "libvgm";
+-  version = "unstable-2022-06-18";
++  version = "unstable-2022-08-02";
+ 
+   src = fetchFromGitHub {
+     owner = "ValleyBell";
+     repo = "libvgm";
+-    rev = "001ca758538ca3f82403dff654d82342730b215d";
+-    sha256 = "O3jvEEW1M0cwZoG6j2ndmuQW4jP0dvt6gGp2BS4VD5s=";
++    rev = "0e349256338144205303a1495ddc788a854be1eb";
++    sha256 = "FNNPiIfBUxkwgEbiFebPGn6ZIxv3ypDefcOzC6r94hE=";
+   };
+ 
+   outputs = [
