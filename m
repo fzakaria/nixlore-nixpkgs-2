@@ -1,34 +1,15 @@
-From: "genofire" <genofire@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Android-Tools outdated
-Date: Wed, 26 Oct 2022 16:46:41 +0000
-Message-ID: <197939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 20.10.20 -> 20.10.21
+Date: Wed, 26 Oct 2022 16:53:26 +0000
+Message-ID: <197928.merged.1666803206@nixpkgs.nixlore.dev>
+In-Reply-To: <197928@nixpkgs.nixlore.dev>
+References: <197928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197939
-X-GitHub-Login: genofire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197928
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
-
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: android-tools
-
-current version: 31.0.x
-desired version: 33.0.x
-
-###### Notify maintainers
-
-maintainers: @primeos
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/197939
+Merged into master as b5383e8d0255cf0c3b8dfeb70581b476d8d69be2.
