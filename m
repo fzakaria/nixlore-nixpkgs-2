@@ -1,15 +1,21 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pytibber: 0.25.4 -> 0.25.6
-Date: Wed, 26 Oct 2022 07:08:20 +0000
-Message-ID: <197773.merged.1666768100@nixpkgs.nixlore.dev>
-In-Reply-To: <197773@nixpkgs.nixlore.dev>
-References: <197773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pytest-qt: 4.1.0 -> 4.2.0
+Date: Wed, 26 Oct 2022 07:10:08 +0000
+Message-ID: <197763.c1291596080@nixpkgs.nixlore.dev>
+In-Reply-To: <197763@nixpkgs.nixlore.dev>
+References: <197763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197763#issuecomment-1291596080
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7efcbe854c27888f179f6cbe6924496a40408cd3.
+Result of `nixpkgs-review pr 197763` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- python310Packages.pytest-qt
+- python39Packages.pytest-qt
+- vorta
