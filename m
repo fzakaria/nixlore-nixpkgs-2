@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: home-manager is severly out of date / unmaintained in nixpkgs
-Date: Wed, 26 Oct 2022 14:02:15 +0000
-Message-ID: <197907.c1292101117@nixpkgs.nixlore.dev>
-In-Reply-To: <197907@nixpkgs.nixlore.dev>
-References: <197907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svd2rust: 0.27.0 -> 0.27.1
+Date: Wed, 26 Oct 2022 14:04:19 +0000
+Message-ID: <197830.c1292104127@nixpkgs.nixlore.dev>
+In-Reply-To: <197830@nixpkgs.nixlore.dev>
+References: <197830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197907#issuecomment-1292101117
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197830#issuecomment-1292104127
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/197735
+Dupe of #197805
