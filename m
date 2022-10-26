@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapi-generator-cli: 6.1.0 -> 6.2.0
-Date: Wed, 26 Oct 2022 10:28:34 +0000
-Message-ID: <192909.merged.1666780114@nixpkgs.nixlore.dev>
-In-Reply-To: <192909@nixpkgs.nixlore.dev>
-References: <192909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] librevisa: remove because its source is gone
+Date: Wed, 26 Oct 2022 12:24:40 +0000
+Message-ID: <192647.c1291954265@nixpkgs.nixlore.dev>
+In-Reply-To: <192647@nixpkgs.nixlore.dev>
+References: <192647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192909
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192647#issuecomment-1291954265
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 300d55feb93652a1443df43511fe83f295387e33.
+I would have appreciated a warning instead, this broke my code.
