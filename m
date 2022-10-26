@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-{,bin-}unwrapped: 106.0.1 -> 106.0.2
-Date: Wed, 26 Oct 2022 15:01:28 +0000
-Message-ID: <197845.c1292187419@nixpkgs.nixlore.dev>
-In-Reply-To: <197845@nixpkgs.nixlore.dev>
-References: <197845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: 0.0.24-14289-0da81d22d -> 0.0.24-14337-5210df688
+Date: Wed, 26 Oct 2022 15:01:38 +0000
+Message-ID: <197824.c1292187634@nixpkgs.nixlore.dev>
+In-Reply-To: <197824@nixpkgs.nixlore.dev>
+References: <197824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197845#issuecomment-1292187419
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197824#issuecomment-1292187634
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actual backport happened in #197918
+Result of `nixpkgs-review pr 197824` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- rpcs3
