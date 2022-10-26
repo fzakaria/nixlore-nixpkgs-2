@@ -1,23 +1,22 @@
-From: "ghuntley" <ghuntley@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coder: fix web frontend building
-Date: Wed, 26 Oct 2022 19:49:31 +0000
-Message-ID: <197613.rc1006123074@nixpkgs.nixlore.dev>
-In-Reply-To: <197613.rc1006122416@nixpkgs.nixlore.dev>
-References: <197613@nixpkgs.nixlore.dev> <197613.rc1006122416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bundlewrap: init at 4.15.0
+Date: Wed, 26 Oct 2022 19:53:55 +0000
+Message-ID: <197904.rc1006127238@nixpkgs.nixlore.dev>
+In-Reply-To: <197904.rc1006117657@nixpkgs.nixlore.dev>
+References: <197904@nixpkgs.nixlore.dev> <197904.rc1006117657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197613#discussion_r1006123074
-X-GitHub-Login: ghuntley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197904#discussion_r1006127238
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/coder.nix b/nixos/tests/coder.nix
-> @@ -0,0 +1,38 @@
-> +import ./make-test-python.nix ({ pkgs, ... }: {
-> +  name = "coder";
-> +  meta = with pkgs.lib.maintainers; {
-> +    maintainers = [ shyim ];
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -1583,6 +1583,8 @@ in {
+>  
+>    bunch = callPackage ../development/python-modules/bunch { };
+>  
+> +  bundlewrap = callPackage ../development/python-modules/bundlewrap { };
 
-Currently at KubeCon right now so haven't had time to properly review but thank you for digging into this. 
-Can you please add myself @ghuntley as a maintainer of the package.
+It is mainly intended for CLI use, but I can imagine people bypassing the CLI and directly hooking into bundlewrap from their CD scripts.
