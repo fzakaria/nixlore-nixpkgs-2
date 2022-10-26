@@ -1,29 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "573" <573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] licenses: remove fdl aliases
-Date: Wed, 26 Oct 2022 10:29:51 +0000
-Message-ID: <196007.rc1005507585@nixpkgs.nixlore.dev>
-In-Reply-To: <196007@nixpkgs.nixlore.dev>
-References: <196007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: make usage of luaPackages less confusing
+Date: Wed, 26 Oct 2022 12:44:52 +0000
+Message-ID: <195732.c1291978492@nixpkgs.nixlore.dev>
+In-Reply-To: <195732@nixpkgs.nixlore.dev>
+References: <195732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196007#discussion_r1005507585
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195732#issuecomment-1291978492
+X-GitHub-Login: 573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/devtools/gnome-devel-docs/default.nix b/pkgs/desktops/gnome/devtools/gnome-devel-docs/default.nix
-> @@ -17,10 +17,10 @@ stdenv.mkDerivation rec {
-> [...]
->  
->    meta = with lib; {
-> -    homepage = "https://github.com/GNOME/gnome-devel-docs";
-> +    homepage = "https://gitlab.gnome.org/Archive/gnome-devel-docs";
->      description = "Developer documentation for GNOME";
->      maintainers = teams.gnome.members;
-> -    license = licenses.fdl12;
-> +    license = licenses.fdl11Plus;
+To clarify, when I just override unstable neovim [like in this code](https://github.com/573/nix-config-1/commit/cc92b690eddde50bf040ead0db5cd0739b67ed78#diff-f1549809793017aa9fd0a51bcaab8d550c5db8d4379f68f9da11a51ae4d189bdR114) using it in my packages list [as to be seen here](https://github.com/573/nix-config-1/commit/cc92b690eddde50bf040ead0db5cd0739b67ed78#diff-1fcfa110ff2c29ddcc490f0018692cf47d4854fb4ac10ab68e255386bdd44376R71) I get at least v0.8 neovim with the cmp* plugins I wish to use as of currently.
 
-Looks good, though some parts of the package [use CC instead](https://gitlab.gnome.org/Archive/gnome-devel-docs/-/blob/master/COPYING). But I would not bother, we should remove this package anyway, as it is no longer relevant to the GNOME platform.
-
-**Edit:** Opened #197884.
+How to now use the neovim-nightly provided by neovim-nightly-overlay is obviously (now for me) another topic, sorry for the noise.
