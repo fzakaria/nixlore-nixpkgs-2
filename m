@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] wallabag: 2.5.1 -> 2.5.2
-Date: Wed, 26 Oct 2022 18:16:56 +0000
-Message-ID: <197111.rc1006032452@nixpkgs.nixlore.dev>
-In-Reply-To: <197111.rc1005967264@nixpkgs.nixlore.dev>
-References: <197111@nixpkgs.nixlore.dev> <197111.rc1005967264@nixpkgs.nixlore.dev>
+Date: Wed, 26 Oct 2022 18:20:59 +0000
+Message-ID: <197111.c1292428601@nixpkgs.nixlore.dev>
+In-Reply-To: <197111@nixpkgs.nixlore.dev>
+References: <197111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197111#discussion_r1006032452
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197111#issuecomment-1292428601
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/wallabag/default.nix b/pkgs/servers/web-apps/wallabag/default.nix
-> @@ -15,15 +15,18 @@
-> [...]
-> +    urls = [
-> +      "https://static.wallabag.org/releases/wallabag-release-${version}.tar.gz"
-> +      "https://github.com/wallabag/wallabag/releases/download/${version}/wallabag-${version}.tar.gz"
-> +    ];
-> +    hash = "sha256-Q989SorGPm3KBuQhGAinYU6HGIa9RrhtRPvwGALU6jk=";
->    };
->  
->    patches = [
-
-Done.
+Typo in the commit message.
