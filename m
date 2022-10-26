@@ -1,15 +1,29 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] Remove myself from maintainers in packages I do not use
-Date: Wed, 26 Oct 2022 19:40:41 +0000
-Message-ID: <197958.merged.1666813241@nixpkgs.nixlore.dev>
-In-Reply-To: <197958@nixpkgs.nixlore.dev>
-References: <197958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bundlewrap: init at 4.15.0
+Date: Wed, 26 Oct 2022 19:40:57 +0000
+Message-ID: <197904.rc1006116090@nixpkgs.nixlore.dev>
+In-Reply-To: <197904.patch.21a214fa9e8c@nixpkgs.nixlore.dev>
+References: <197904@nixpkgs.nixlore.dev> <197904.patch.21a214fa9e8c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197958
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197904#discussion_r1006116090
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd6a57b27df985ba2c2acf582eef37bba2e95858.
+> diff --git a/pkgs/development/python-modules/bundlewrap/default.nix b/pkgs/development/python-modules/bundlewrap/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  version = "4.15.0";
+> +
+> +  disabled = pythonOlder "3.7";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "bundlewrap";
+> +    repo = "bundlewrap";
+> +    rev = "${version}";
+
+```suggestion
+    rev = version;
+```
