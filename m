@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.chacha20poly1305: init at 0.0.3
-Date: Wed, 26 Oct 2022 07:38:20 +0000
-Message-ID: <197852.c1291623655@nixpkgs.nixlore.dev>
-In-Reply-To: <197852@nixpkgs.nixlore.dev>
-References: <197852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure: 1.11.1.1177 -> 1.11.1.1182
+Date: Wed, 26 Oct 2022 07:39:53 +0000
+Message-ID: <197841.r1156006456@nixpkgs.nixlore.dev>
+In-Reply-To: <197841@nixpkgs.nixlore.dev>
+References: <197841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197852#issuecomment-1291623655
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197841#pullrequestreview-1156006456
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 197852` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- python310Packages.chacha20poly1305
-- python39Packages.chacha20poly1305
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
