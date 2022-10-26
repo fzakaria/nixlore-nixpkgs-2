@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcloud CLI
-Date: Wed, 26 Oct 2022 16:06:00 +0000
-Message-ID: <197909.closed.1666800360@nixpkgs.nixlore.dev>
-In-Reply-To: <197909@nixpkgs.nixlore.dev>
-References: <197909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: Automatically generate lib.filesytem docs
+Date: Wed, 26 Oct 2022 16:11:32 +0000
+Message-ID: <197905.merged.1666800692@nixpkgs.nixlore.dev>
+In-Reply-To: <197905@nixpkgs.nixlore.dev>
+References: <197905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197909
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197905
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as c0c3c3f1c4e48b931495dce98a7f43f068ad4392.
