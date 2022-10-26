@@ -1,17 +1,29 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_2.1.6_=E2=86=92_2.1.7-staging?=
-Date: Wed, 26 Oct 2022 12:19:10 +0000
-Message-ID: <197898.r1156397989@nixpkgs.nixlore.dev>
-In-Reply-To: <197898@nixpkgs.nixlore.dev>
-References: <197898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: fix start services
+Date: Wed, 26 Oct 2022 12:19:21 +0000
+Message-ID: <197893.r1156395611@nixpkgs.nixlore.dev>
+In-Reply-To: <197893@nixpkgs.nixlore.dev>
+References: <197893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197898#pullrequestreview-1156397989
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197893#pullrequestreview-1156395611
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: hmenke <hmenke@users.noreply.github.com>
+Could you replace all occurences of
+
+```nix
+if bool then [ "bla" ] else []
+```
+
+with
+
+```nix
+lib.optional bool "bla"
+```
+
+?
