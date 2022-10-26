@@ -1,21 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dm-sans: init at 1.002
-Date: Tue, 25 Oct 2022 23:09:24 +0000
-Message-ID: <194771.rc1005046910@nixpkgs.nixlore.dev>
-In-Reply-To: <194771.patch.6054e49c0228@nixpkgs.nixlore.dev>
-References: <194771@nixpkgs.nixlore.dev> <194771.patch.6054e49c0228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal-cli: 1.16.2 -> 1.16.3
+Date: Wed, 26 Oct 2022 00:49:50 +0000
+Message-ID: <194859.c1291290391@nixpkgs.nixlore.dev>
+In-Reply-To: <194859@nixpkgs.nixlore.dev>
+References: <194859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194771#discussion_r1005046910
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194859#issuecomment-1291290391
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/dm-sans/default.nix b/pkgs/data/fonts/dm-sans/default.nix
-> @@ -0,0 +1,28 @@
-> +{ stdenvNoCC, lib, fetchzip }:
-> +
-> +stdenvNoCC.mkDerivation rec {
-
-We are not compiling anything so we can use fetchzip and postFetch
+Closing in favor of #197810
