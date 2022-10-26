@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracee: 0.8.3 -> 0.9.2
-Date: Wed, 26 Oct 2022 10:12:01 +0000
-Message-ID: <197880.c1291806422@nixpkgs.nixlore.dev>
-In-Reply-To: <197880@nixpkgs.nixlore.dev>
-References: <197880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] protobuf: 3.19.5 -> 3.19.6, 3.20.2 -> 3.20.3, 3.21.6 -> 3.21.8
+Date: Wed, 26 Oct 2022 10:15:36 +0000
+Message-ID: <197662.merged.1666779336@nixpkgs.nixlore.dev>
+In-Reply-To: <197662@nixpkgs.nixlore.dev>
+References: <197662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197880#issuecomment-1291806422
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197662
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 197880` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- tracee
+Merged into staging as dafaa4c332dcc933d4e4ef2d210206fda66e9db3.
