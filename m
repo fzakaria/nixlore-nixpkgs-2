@@ -1,15 +1,15 @@
-From: "codablock" <codablock@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kluctl: init at 2.16.0
-Date: Wed, 26 Oct 2022 06:34:23 +0000
-Message-ID: <191560.c1291566275@nixpkgs.nixlore.dev>
-In-Reply-To: <191560@nixpkgs.nixlore.dev>
-References: <191560@nixpkgs.nixlore.dev>
+Subject: Re: tests fail for python3Packages.dask-jobqueue
+Date: Wed, 26 Oct 2022 08:25:04 +0000
+Message-ID: <191677.c1291674204@nixpkgs.nixlore.dev>
+In-Reply-To: <191677@nixpkgs.nixlore.dev>
+References: <191677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191560#issuecomment-1291566275
-X-GitHub-Login: codablock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191677#issuecomment-1291674204
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@netthier maybe you are able to test it?
+Close this issue since `python3Packages.dask-jobqueue` builds at https://hydra.nixos.org/eval/1784059 hydra evaluation
