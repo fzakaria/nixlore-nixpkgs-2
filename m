@@ -1,19 +1,17 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] isabelle: 2021-1 -> 2022
-Date: Wed, 26 Oct 2022 19:56:54 +0000
-Message-ID: <191966.rc1006129745@nixpkgs.nixlore.dev>
-In-Reply-To: <191966.rc1006121698@nixpkgs.nixlore.dev>
-References: <191966@nixpkgs.nixlore.dev> <191966.rc1006121698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kluctl: init at 2.16.0
+Date: Wed, 26 Oct 2022 20:14:20 +0000
+Message-ID: <191560.c1292602418@nixpkgs.nixlore.dev>
+In-Reply-To: <191560@nixpkgs.nixlore.dev>
+References: <191560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191966#discussion_r1006129745
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191560#issuecomment-1292602418
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/isabelle/default.nix b/pkgs/applications/science/logic/isabelle/default.nix
-> @@ -57,6 +63,12 @@ in stdenv.mkDerivation rec {
->      sourceRoot=${dirname}
+> Looks like in 2.16.0 python binary works without patchelf. Maybe something changed in our Go infrastructure.
 
-what do you mean by that?
+I don't think something significant changed.
