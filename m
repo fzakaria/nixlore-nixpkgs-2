@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tristanpemble" <tristanpemble@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildNpmPackage: init
-Date: Tue, 25 Oct 2022 20:11:38 +0000
-Message-ID: <189539.c1291081745@nixpkgs.nixlore.dev>
-In-Reply-To: <189539@nixpkgs.nixlore.dev>
-References: <189539@nixpkgs.nixlore.dev>
+Subject: Re: mysql80: failing to build on aarch64-linux
+Date: Wed, 26 Oct 2022 04:22:39 +0000
+Message-ID: <189333.c1291477130@nixpkgs.nixlore.dev>
+In-Reply-To: <189333@nixpkgs.nixlore.dev>
+References: <189333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189539#issuecomment-1291081745
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189333#issuecomment-1291477130
+X-GitHub-Login: tristanpemble
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> @tristanpemble did you find any workaround for this?
 
-https://discourse.nixos.org/t/2022-10-26-nixpkgs-architecture-team-meeting-15/22759/1
+no, unfortunately. I've tried to debug this on my own and it's more involved than I am capable of. we are just pinning an older version of nixpkgs right now.
+
+@orivej any chance you can take a look at this?
