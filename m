@@ -1,16 +1,22 @@
-From: "otopetrik" <otopetrik@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/proxmox-image: allow building UEFI images
-Date: Tue, 25 Oct 2022 23:59:30 +0000
-Message-ID: <182759.c1291262962@nixpkgs.nixlore.dev>
-In-Reply-To: <182759@nixpkgs.nixlore.dev>
-References: <182759@nixpkgs.nixlore.dev>
+Date: Wed, 26 Oct 2022 05:08:35 +0000
+Message-ID: <182759.rc1005229057@nixpkgs.nixlore.dev>
+In-Reply-To: <182759.patch.4729d5d7f62a@nixpkgs.nixlore.dev>
+References: <182759@nixpkgs.nixlore.dev> <182759.patch.4729d5d7f62a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182759#issuecomment-1291262962
-X-GitHub-Login: otopetrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182759#discussion_r1005229057
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @illustris, it looks like you have committed the latest change to this file and authored almost all the changes since this pull request was created.
-Could you please merge it or provide feedback ? Thanks.
+> diff --git a/nixos/modules/virtualisation/proxmox-image.nix b/nixos/modules/virtualisation/proxmox-image.nix
+> @@ -99,6 +106,16 @@ with lib;
+>          Additional options appended to qemu-server.conf
+>        '';
+>      };
+> +    diskPartitioning = mkOption {
+
+Why not just call this `partitionTableType` and drop `partitionTableType = cfg.diskPartitioning;` at line 142?
