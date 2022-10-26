@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: antlr-runtime-cpp build issue affecting nixos rebuild
-Date: Wed, 26 Oct 2022 22:42:26 +0000
-Message-ID: <197985.c1292742383@nixpkgs.nixlore.dev>
-In-Reply-To: <197985@nixpkgs.nixlore.dev>
-References: <197985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtasn1: add some key reverse dependencies to `passthru.tests`
+Date: Wed, 26 Oct 2022 22:47:00 +0000
+Message-ID: <197984.r1157379916@nixpkgs.nixlore.dev>
+In-Reply-To: <197984@nixpkgs.nixlore.dev>
+References: <197984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197985#issuecomment-1292742383
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197984#pullrequestreview-1157379916
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to #191299
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
