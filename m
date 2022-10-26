@@ -1,28 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "mlyxshi" <mlyxshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/console: move enable option out of let in
-Date: Wed, 26 Oct 2022 19:08:42 +0000
-Message-ID: <197867.rc1006087338@nixpkgs.nixlore.dev>
-In-Reply-To: <197867.rc1005660249@nixpkgs.nixlore.dev>
-References: <197867@nixpkgs.nixlore.dev> <197867.rc1005660249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix podman-auto-update
+Date: Wed, 26 Oct 2022 19:26:10 +0000
+Message-ID: <197950.closed.1666812370@nixpkgs.nixlore.dev>
+In-Reply-To: <197950@nixpkgs.nixlore.dev>
+References: <197950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197867#discussion_r1006087338
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197950
+X-GitHub-Login: mlyxshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/console.nix b/nixos/modules/config/console.nix
-> @@ -34,14 +34,17 @@ let
-> [...]
-> -  setVconsole = !config.boot.isContainer;
->  in
->  
->  {
->    ###### interface
->  
->    options.console  = {
-> +    enable = mkEnableOption (lib.mdDoc "vconsole") // {
-
-I know what it does, I wrote the module.
-I'm telling you the description "enable vconsole" is next to useless.
+Closed without merging.
