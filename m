@@ -1,15 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/scripts/update.nix: Fix deduplication for unstableGitUpdater
-Date: Sun, 23 Oct 2022 02:16:30 +0000
-Message-ID: <160453.merged.1666491390@nixpkgs.nixlore.dev>
-In-Reply-To: <160453@nixpkgs.nixlore.dev>
-References: <160453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/postgresql: correct manual
+Date: Wed, 26 Oct 2022 12:50:55 +0000
+Message-ID: <160380.c1291986107@nixpkgs.nixlore.dev>
+In-Reply-To: <160380@nixpkgs.nixlore.dev>
+References: <160380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160453
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160380#issuecomment-1291986107
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ab4b4a18336b57ffea012f026e9dd3589fdc2ad.
+> I don't understand. Do people generally update `stateVersion`?
+
+Yes, I have seen it quite often on Matrix or Discourse – people might have gotten their config from somewhere other then `nixos-generate-config`. Or they might have just missed or misunderstood the comment.
