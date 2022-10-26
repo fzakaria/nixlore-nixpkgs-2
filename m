@@ -1,28 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/console: move enable option out of let in
-Date: Wed, 26 Oct 2022 13:12:34 +0000
-Message-ID: <197867.rc1005660249@nixpkgs.nixlore.dev>
-In-Reply-To: <197867.patch.5f03b6ddfc27@nixpkgs.nixlore.dev>
-References: <197867@nixpkgs.nixlore.dev> <197867.patch.5f03b6ddfc27@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: fix start services
+Date: Wed, 26 Oct 2022 13:16:17 +0000
+Message-ID: <197893.rc1005664546@nixpkgs.nixlore.dev>
+In-Reply-To: <197893.rc1005645790@nixpkgs.nixlore.dev>
+References: <197893@nixpkgs.nixlore.dev> <197893.rc1005645790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197867#discussion_r1005660249
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197893#discussion_r1005664546
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/console.nix b/nixos/modules/config/console.nix
-> @@ -34,14 +34,17 @@ let
+> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+> @@ -529,11 +532,13 @@ in {
 > [...]
-> -  setVconsole = !config.boot.isContainer;
->  in
->  
->  {
->    ###### interface
->  
->    options.console  = {
-> +    enable = mkEnableOption (lib.mdDoc "vconsole") // {
+> +        ++ (if databaseActuallyCreateLocally then [ "postgresql.service" ] else [])
+> +        ++ (if cfg.automaticMigrations then [ "mastodon-init-db.service" ] else []);
+> +      requires = [ "mastodon-init-dirs.service" ]
+>          ++ (if databaseActuallyCreateLocally then [ "postgresql.service" ] else [])
+> -        ++ (if cfg.automaticMigrations then [ "mastodon-init-db.service" ] else [ "mastodon-init-dirs.service" ]);
+> +        ++ (if cfg.automaticMigrations then [ "mastodon-init-db.service" ] else []);
+>        description = "Mastodon web";
+> -      wantedBy = [ "multi-user.target" ];
 
-Some description of what this module does exactly wouldn't hurt.
-Like "Enable configuration of the Linux virtual console".
+Thanks, fixed.
