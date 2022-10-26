@@ -1,12 +1,12 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] gnome.gnome-books: remove
-Date: Wed, 26 Oct 2022 10:38:21 +0000
-Message-ID: <197884.patch.514adf455def@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] gnome.gnome-documents: remove
+Date: Wed, 26 Oct 2022 10:38:22 +0000
+Message-ID: <197884.patch.e84c8d685df2@nixpkgs.nixlore.dev>
 In-Reply-To: <197884@nixpkgs.nixlore.dev>
 References: <197884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197884/commits/514adf455def08dcc8fd1a793b86ff3ccc0e0da8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197884/commits/e84c8d685df21f5b9bffe6ab6c9cd156a3759b6f
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 The package is broken and abandoned.
 ---
- .../gnome/apps/gnome-books/default.nix        | 98 -------------------
- pkgs/desktops/gnome/default.nix               |  3 +-
- 2 files changed, 1 insertion(+), 100 deletions(-)
- delete mode 100644 pkgs/desktops/gnome/apps/gnome-books/default.nix
+ .../gnome/apps/gnome-documents/default.nix    | 127 ------------------
+ pkgs/desktops/gnome/default.nix               |   3 +-
+ 2 files changed, 1 insertion(+), 129 deletions(-)
+ delete mode 100644 pkgs/desktops/gnome/apps/gnome-documents/default.nix
 
-diff --git a/pkgs/desktops/gnome/apps/gnome-books/default.nix b/pkgs/desktops/gnome/apps/gnome-books/default.nix
+diff --git a/pkgs/desktops/gnome/apps/gnome-documents/default.nix b/pkgs/desktops/gnome/apps/gnome-documents/default.nix
 deleted file mode 100644
-index ad815fca918a..000000000000
---- a/pkgs/desktops/gnome/apps/gnome-books/default.nix
+index 3f7ac34696bf..000000000000
+--- a/pkgs/desktops/gnome/apps/gnome-documents/default.nix
 +++ /dev/null
-@@ -1,98 +0,0 @@
--{ stdenv
--, lib
+@@ -1,127 +0,0 @@
+-{ lib, stdenv
 -, meson
 -, ninja
 -, gettext
@@ -39,37 +38,42 @@ index ad815fca918a..000000000000
 -, glib
 -, tracker
 -, tracker-miners
+-, itstool
 -, libxslt
 -, webkitgtk
+-, libgdata
 -, gnome-desktop
+-, libzapojit
 -, libgepub
 -, gnome
 -, gdk-pixbuf
--, gsettings-desktop-schemas
--, adwaita-icon-theme
--, docbook-xsl-nons
+-, libsoup
+-, docbook_xsl
 -, docbook_xml_dtd_42
--, desktop-file-utils
--, python3
 -, gobject-introspection
+-, inkscape
+-, poppler_utils
+-, desktop-file-utils
 -, wrapGAppsHook
+-, python3
+-, appstream-glib
+-, gsettings-desktop-schemas
 -}:
 -
 -stdenv.mkDerivation rec {
--  pname = "gnome-books";
--  version = "40.0";
+-  pname = "gnome-documents";
+-  version = "3.34.0";
 -
 -  src = fetchurl {
--    url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "0c41l8m2di8h39bmk2fnhpwglwp6qhljmwqqbihzp4ay9976zrc5";
+-    url = "mirror://gnome/sources/gnome-documents/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "1qph567mapg3s1a26k7b8y57g9bklhj2mh8xm758z9zkms20xafq";
 -  };
 -
 -  patches = [
--    # Fix build with meson 0.61
--    # https://gitlab.gnome.org/GNOME/gnome-books/-/merge_requests/62
+-    # Fix inkscape 1.0 usage
 -    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/gnome-books/-/commit/2663dcdaaaa71f067a4c2d0005eecc0fdf940bf5.patch";
--      sha256 = "v2mLzrxSWrkJ0N6seR8jNXX14FsneEPuE9ELLVUe6+E=";
+-      url = "https://gitlab.gnome.org/GNOME/gnome-documents/commit/0f55a18c40a61e6ae4ec4652604775f139892350.diff";
+-      sha256 = "1yrisq69dl1dn7639drlbza20a5ic6xg04ksr9iq4sxdx3xj3d8s";
 -    })
 -  ];
 -
@@ -78,12 +82,18 @@ index ad815fca918a..000000000000
 -    ninja
 -    pkg-config
 -    gettext
+-    itstool
 -    libxslt
 -    desktop-file-utils
--    docbook-xsl-nons
+-    docbook_xsl
 -    docbook_xml_dtd_42
 -    wrapGAppsHook
 -    python3
+-    appstream-glib
+-
+-    # building getting started
+-    inkscape
+-    poppler_utils
 -  ];
 -
 -  buildInputs = [
@@ -91,15 +101,24 @@ index ad815fca918a..000000000000
 -    glib
 -    gsettings-desktop-schemas
 -    gdk-pixbuf
--    adwaita-icon-theme
+-    gnome.adwaita-icon-theme
 -    evince
+-    libsoup
 -    webkitgtk
 -    gjs
 -    gobject-introspection
 -    tracker
 -    tracker-miners
+-    libgdata
 -    gnome-desktop
+-    libzapojit
 -    libgepub
+-  ];
+-
+-  doCheck = true;
+-
+-  mesonFlags = [
+-    "-Dgetting_started=true"
 -  ];
 -
 -  postPatch = ''
@@ -107,40 +126,50 @@ index ad815fca918a..000000000000
 -    patchShebangs meson_post_install.py
 -  '';
 -
+-  preFixup = ''
+-    substituteInPlace $out/bin/gnome-documents --replace gapplication "${glib.bin}/bin/gapplication"
+-  '';
+-
+-  preConfigure =
+-    # To silence inkscape warnings regarding profile directory
+-  ''
+-    export INKSCAPE_PROFILE_DIR="$(mktemp -d)"
+-  '';
+-
 -  passthru = {
 -    updateScript = gnome.updateScript {
--      packageName = "gnome-books";
--      attrPath = "gnome.gnome-books";
+-      packageName = pname;
+-      attrPath = "gnome.${pname}";
 -    };
 -  };
 -
 -  meta = with lib; {
--    broken = true; # won't build with current meson; upstream is dead/archived
--    homepage = "https://wiki.gnome.org/Apps/Books";
--    description = "An e-book manager application for GNOME";
+-    broken = true; # Tracker 3 not supported and it cannot start Tracker 2.
+-    homepage = "https://wiki.gnome.org/Apps/Documents";
+-    description = "Document manager application designed to work with GNOME 3";
 -    maintainers = teams.gnome.members;
--    license = licenses.gpl2Plus;
+-    license = licenses.gpl2;
 -    platforms = platforms.linux;
 -  };
 -}
 diff --git a/pkgs/desktops/gnome/default.nix b/pkgs/desktops/gnome/default.nix
-index 2be226b40db2..f099d9637362 100644
+index f099d9637362..5d5e0a215a26 100644
 --- a/pkgs/desktops/gnome/default.nix
 +++ b/pkgs/desktops/gnome/default.nix
-@@ -152,8 +152,6 @@ lib.makeScope pkgs.newScope (self: with self; {
+@@ -160,8 +160,6 @@ lib.makeScope pkgs.newScope (self: with self; {
  
-   ghex = callPackage ./apps/ghex { };
+   gnome-clocks = callPackage ./apps/gnome-clocks { };
  
--  gnome-books = callPackage ./apps/gnome-books { };
+-  gnome-documents = callPackage ./apps/gnome-documents { };
 -
-   gnome-boxes = callPackage ./apps/gnome-boxes { };
+   gnome-logs = callPackage ./apps/gnome-logs { };
  
-   gnome-calendar = callPackage ./apps/gnome-calendar { };
-@@ -268,6 +266,7 @@ lib.makeScope pkgs.newScope (self: with self; {
-   gnome-todo = pkgs.endeavour; # added 2022-07-30
+   gnome-maps = callPackage ./apps/gnome-maps { };
+@@ -267,6 +265,7 @@ lib.makeScope pkgs.newScope (self: with self; {
    libgnome-games-support = throw "The ‘gnome.libgnome-games-support’ alias was removed. Please use ‘pkgs.libgnome-games-support’ directly."; # converted to throw on 2022-10-26
  
-+  gnome-books = throw "The ‘gnome.gnome-books’ package was removed as it is broken and abandoned."; # added 2022-10-26
+   gnome-books = throw "The ‘gnome.gnome-books’ package was removed as it is broken and abandoned."; # added 2022-10-26
++  gnome-documents = throw "The ‘gnome.gnome-documents’ package was removed as it is broken and abandoned."; # added 2022-10-26
    gnome-devel-docs = throw "The ‘gnome.gnome-devel-docs’ package was removed as it is outdated and no longer relevant."; # added 2022-10-26
  
  }
