@@ -1,42 +1,71 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.chacha20poly1305: init at 0.0.3
-Date: Wed, 26 Oct 2022 07:35:48 +0000
-Message-ID: <197852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.chacha20poly1305: init at 0.0.3
+Date: Wed, 26 Oct 2022 07:35:49 +0000
+Message-ID: <197852.patch.30bd6d0b94e9@nixpkgs.nixlore.dev>
+In-Reply-To: <197852@nixpkgs.nixlore.dev>
+References: <197852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197852/commits/30bd6d0b94e98ad09df37985bf7f1c15ab9a142c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Module that implements ChaCha20Poly1305
-
-https://github.com/ph4r05/py-chacha20poly1305
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/197852
-base-commit: 91e84c6c86d1a31a62c0c2c7141ad50ce04df840
+ .../chacha20poly1305/default.nix              | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/chacha20poly1305/default.nix
+
+diff --git a/pkgs/development/python-modules/chacha20poly1305/default.nix b/pkgs/development/python-modules/chacha20poly1305/default.nix
+new file mode 100644
+index 000000000000..d4f88b0a7349
+--- /dev/null
++++ b/pkgs/development/python-modules/chacha20poly1305/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "chacha20poly1305";
++  version = "0.0.3";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-8vAFx89GOP+k/wbALHh0gGi2QpFnlcbRbHzF41XnDt8=";
++  };
++
++  # Module has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "chacha20poly1305"
++  ];
++
++  meta = with lib; {
++    description = "Module that implements ChaCha20Poly1305";
++    homepage = "https://github.com/ph4r05/py-chacha20poly1305";
++    license = licenses.mit;
++    maintainers = with maintainers; [ wolfangaukang ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e293253b127b..ba504006a6b1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1749,6 +1749,8 @@ in {
+ 
+   cgroup-utils = callPackage ../development/python-modules/cgroup-utils { };
+ 
++  chacha20poly1305 = callPackage ../development/python-modules/chacha20poly1305 { };
++
+   chacha20poly1305-reuseable = callPackage ../development/python-modules/chacha20poly1305-reuseable { };
+ 
+   chai = callPackage ../development/python-modules/chai { };
