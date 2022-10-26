@@ -1,27 +1,19 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_2.1.6_=E2=86=92_2.1.7-staging?=
-Date: Wed, 26 Oct 2022 14:37:21 +0000
-Message-ID: <197898.rc1005770770@nixpkgs.nixlore.dev>
-In-Reply-To: <197898.rc1005687883@nixpkgs.nixlore.dev>
-References: <197898@nixpkgs.nixlore.dev> <197898.rc1005687883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tracee: 0.8.3 -> 0.9.2
+Date: Wed, 26 Oct 2022 14:38:51 +0000
+Message-ID: <197880.c1292154814@nixpkgs.nixlore.dev>
+In-Reply-To: <197880@nixpkgs.nixlore.dev>
+References: <197880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197898#discussion_r1005770770
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197880#issuecomment-1292154814
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-> @@ -227,17 +228,17 @@ in {
-> [...]
-> 
->      # this package should point to a version / git revision compatible with the latest kernel release
->      # IMPORTANT: Always use a tagged release candidate or commits from the
->      # zfs-<version>-staging branch, because this is tested by the OpenZFS
->      # maintainers.
-> -    version = "2.1.6";
-> -    # rev = "0000000000000000000000000000000000000000";
-> +    version = "2.1.7";
+Result of `nixpkgs-review pr 197880` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-ah... that name does make sense
+  1 package built:
+
+- tracee
