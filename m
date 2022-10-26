@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python310Packages.cle: 9.2.23 -> 9.2.24
-Date: Wed, 26 Oct 2022 07:38:18 +0000
-Message-ID: <197854.patch.0ae04eb315a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python310Packages.angr: 9.2.23 -> 9.2.24
+Date: Wed, 26 Oct 2022 07:38:19 +0000
+Message-ID: <197854.patch.6caa27d630d5@nixpkgs.nixlore.dev>
 In-Reply-To: <197854@nixpkgs.nixlore.dev>
 References: <197854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197854/commits/0ae04eb315a5831a1fda980ca77ca18cb7076f54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197854/commits/6caa27d630d5feb833c0484b813742c261653658
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cle/default.nix | 4 ++--
+ pkgs/development/python-modules/angr/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cle/default.nix b/pkgs/development/python-modules/cle/default.nix
-index 3cc83b2a9ba9..fc8674232698 100644
---- a/pkgs/development/python-modules/cle/default.nix
-+++ b/pkgs/development/python-modules/cle/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
+index c709c0538651..38d82f156eea 100644
+--- a/pkgs/development/python-modules/angr/default.nix
++++ b/pkgs/development/python-modules/angr/default.nix
+@@ -46,7 +46,7 @@ in
  
- let
-   # The binaries are following the argr projects release cycle
+ buildPythonPackage rec {
+   pname = "angr";
 -  version = "9.2.23";
 +  version = "9.2.24";
+   format = "pyproject";
  
-   # Binary files from https://github.com/angr/binaries (only used for testing and only here)
-   binaries = fetchFromGitHub {
-@@ -38,7 +38,7 @@ buildPythonPackage rec {
-     owner = "angr";
+   disabled = pythonOlder "3.8";
+@@ -55,7 +55,7 @@ buildPythonPackage rec {
+     owner = pname;
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-fuKBmJcH8h2oM7M0XYdLcGbLI/sm51nKM4d8099MKnw=";
-+    hash = "sha256-xCU/9V+rncJxpv5MnalpyKSLr85K3y+CYEqvAN9ixt0=";
+-    hash = "sha256-qI/KKfbr2M46Bn8+4qbB6NCmaTF4nHzm+dZ3AJrsD2o=";
++    hash = "sha256-STFNKFI35PpdlZ5537G2+6RBRJDsrEb1MQNLLQnhiB8=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
