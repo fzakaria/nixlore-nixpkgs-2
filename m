@@ -1,27 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/grafana: refactor for RFC42
-Date: Wed, 26 Oct 2022 11:58:26 +0000
-Message-ID: <191768.rc1005584037@nixpkgs.nixlore.dev>
-In-Reply-To: <191768.rc996044504@nixpkgs.nixlore.dev>
-References: <191768@nixpkgs.nixlore.dev> <191768.rc996044504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] isabelle: 2021-1 -> 2022
+Date: Wed, 26 Oct 2022 12:29:33 +0000
+Message-ID: <191966.c1291960232@nixpkgs.nixlore.dev>
+In-Reply-To: <191966@nixpkgs.nixlore.dev>
+References: <191966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191768#discussion_r1005584037
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191966#issuecomment-1291960232
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
-> @@ -301,71 +189,74 @@ let
-> [...]
-> +    (mkRenamedOptionModule [ "services" "grafana" "auth" "google" "clientId" ] [ "services" "grafana" "settings" "auth" "google" "client_id" ])
-> +    (mkRenamedOptionModule [ "services" "grafana" "analytics" "reporting" "enable" ] [ "services" "grafana" "settings" "analytics" "reporting_enabled" ])
-> +
-> +    (mkRemovedOptionModule [ "services" "grafana" "database" "passwordFile" ] ''
-> +      This option was deprecated. Please look at the documentation for 'services.grafana.settings.database.password' instead.
-> +    '')
-> +    (mkRemovedOptionModule [ "services" "grafana" "security" "adminPasswordFile" ] ''
-> +      This option was deprecated. Please look at the documentation for 'services.grafana.settings.security.admin_password' instead.
-
-Turns out this [was already noted elsewhere](https://github.com/NixOS/nixpkgs/pull/197585#issuecomment-1290171832).
+@SuperSandro2000 @gebner The new isabelle version was just released, I've been running the RC for the last few weeks and adjusted it now for the release. Tested it and it works just like the RC
