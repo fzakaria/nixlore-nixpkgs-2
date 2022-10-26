@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rare: 1.8.9 -> 1.9.2
-Date: Tue, 25 Oct 2022 13:22:55 +0000
-Message-ID: <192118.merged.1666704175@nixpkgs.nixlore.dev>
-In-Reply-To: <192118@nixpkgs.nixlore.dev>
-References: <192118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.azure-identity: 1.10.0 -> 1.11.0
+Date: Wed, 26 Oct 2022 10:27:16 +0000
+Message-ID: <192109.merged.1666780036@nixpkgs.nixlore.dev>
+In-Reply-To: <192109@nixpkgs.nixlore.dev>
+References: <192109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192118
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192109
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ee9c8d3ed07609f36f9ffb1b399caf926301c28.
+Merged into master as 3793dd91e632db97c399a04c4f280a97bba77486.
