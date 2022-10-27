@@ -1,17 +1,16 @@
-From: "KFearsoff" <KFearsoff@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grafana: add default value back to settings.server.socket
-Date: Thu, 27 Oct 2022 07:55:22 +0000
-Message-ID: <197987.c1293135834@nixpkgs.nixlore.dev>
-In-Reply-To: <197987@nixpkgs.nixlore.dev>
-References: <197987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hip: fix cmake installation directories
+Date: Thu, 27 Oct 2022 08:03:46 +0000
+Message-ID: <197838.c1293144785@nixpkgs.nixlore.dev>
+In-Reply-To: <197838@nixpkgs.nixlore.dev>
+References: <197838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197987#issuecomment-1293135834
-X-GitHub-Login: KFearsoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197838#issuecomment-1293144785
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The reason I have removed the default value was because Grafana default for `server.socket1 is `/tmp/grafana.sock`, which I think is not particularly useful, so I felt that by removing the default value outright I give the user a need to choose.
-
-That said, I don't know much about sockets and I don't feel strongly about that default, so LGTM.
+The only real change is making sure the symlinks in ${hip}/hip correctly point to their corresponding directories in the root folder.
+In other words, it's _probably_ fine. It does work I know for sure with my other PRs using hip.
