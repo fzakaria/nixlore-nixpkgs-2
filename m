@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.switchboard-plug-sound: 2.3.1 -> 2.3.2
-Date: Thu, 27 Oct 2022 18:28:13 +0000
-Message-ID: <198110.patch.e7aff2b01862@nixpkgs.nixlore.dev>
-In-Reply-To: <198110@nixpkgs.nixlore.dev>
-References: <198110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.crownstone-core: 3.1.1 -> 3.2.0, python310Packages.crownstone-uart: 2.5.0 -> 2.6.0
+Date: Thu, 27 Oct 2022 18:31:38 +0000
+Message-ID: <198108.c1293913162@nixpkgs.nixlore.dev>
+In-Reply-To: <198108@nixpkgs.nixlore.dev>
+References: <198108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198110/commits/e7aff2b018621df88344ad5d99d23088cbb7df69
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198108#issuecomment-1293913162
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pantheon/apps/switchboard-plugs/sound/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 198108` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/desktops/pantheon/apps/switchboard-plugs/sound/default.nix b/pkgs/desktops/pantheon/apps/switchboard-plugs/sound/default.nix
-index ed258623ab24..b421648e05a2 100644
---- a/pkgs/desktops/pantheon/apps/switchboard-plugs/sound/default.nix
-+++ b/pkgs/desktops/pantheon/apps/switchboard-plugs/sound/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "switchboard-plug-sound";
--  version = "2.3.1";
-+  version = "2.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-hyBmo9P68XSXRUuLw+baEAetba2QdqOwUti64geH6xc=";
-+    sha256 = "sha256-a3GYtV0f+I9grnwndGI782/shpUWpR6GrRRD380Q6+o=";
-   };
- 
-   nativeBuildInputs = [
+  5 packages built:
+
+- home-assistant-component-tests.crownstone
+- python310Packages.crownstone-core
+- python310Packages.crownstone-uart
+- python39Packages.crownstone-core
+- python39Packages.crownstone-uart
