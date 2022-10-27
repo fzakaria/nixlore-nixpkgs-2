@@ -1,23 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc/rl-2211: document nsncd option
-Date: Thu, 27 Oct 2022 16:01:23 +0000
-Message-ID: <197986.c1293750184@nixpkgs.nixlore.dev>
-In-Reply-To: <197986@nixpkgs.nixlore.dev>
-References: <197986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: adding a cc-wrapper-hook to the cc-wrapper
+Date: Thu, 27 Oct 2022 16:03:39 +0000
+Message-ID: <197937.c1293752917@nixpkgs.nixlore.dev>
+In-Reply-To: <197937@nixpkgs.nixlore.dev>
+References: <197937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197986#issuecomment-1293750184
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197937#issuecomment-1293752917
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think the main issue I want to address with this note is _why_ we're switching to this alternate implementation. I know you left a note about glibc's impl not being able to disable caching, but like... I don't know.
-> 
-> I want to give you a clearer suggestion here, but I would like some more info first.
-> 
-> Why did we decide to switch? Are other distributions using this implementation? If not, what justification do we have for being on the bleeding edge by eventually making this the default?
-> 
-> I think that context would help me figure out what to say and how to say it.
-
-https://github.com/NixOS/nixpkgs/issues/135888 should give some context. I still plan to publish some longer horror story somewhere;-)
+Can you link the PR where post link hook was added?
