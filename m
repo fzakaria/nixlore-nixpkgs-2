@@ -1,24 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pongo1231" <pongo1231@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lf: fix panic error on systems where user is not in /etc/passwd
-Date: Wed, 26 Oct 2022 20:22:42 +0000
-Message-ID: <196614.rc1006151871@nixpkgs.nixlore.dev>
-In-Reply-To: <196614.rc1006148954@nixpkgs.nixlore.dev>
-References: <196614@nixpkgs.nixlore.dev> <196614.rc1006148954@nixpkgs.nixlore.dev>
+Subject: Re: qtcreator is too old
+Date: Thu, 27 Oct 2022 01:47:31 +0000
+Message-ID: <197006.c1292858630@nixpkgs.nixlore.dev>
+In-Reply-To: <197006@nixpkgs.nixlore.dev>
+References: <197006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196614#discussion_r1006151871
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197006#issuecomment-1292858630
+X-GitHub-Login: pongo1231
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/file-managers/lf/default.nix b/pkgs/applications/file-managers/lf/default.nix
-> @@ -17,6 +21,10 @@ buildGoModule rec {
->  
->    ldflags = [ "-s" "-w" "-X main.gVersion=r${version}" ];
->  
-> +  # Force the use of the pure-go implementation of the os/user library.
-> +  # Relevant issue: https://github.com/gokcehan/lf/issues/191
-> +  tags = lib.optionals (! stdenv.isDarwin) [ "osusergo" ];
-
-done !
+#189504
