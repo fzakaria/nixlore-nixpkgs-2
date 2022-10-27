@@ -1,15 +1,15 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pahole: 1.23 -> 1.24
-Date: Thu, 27 Oct 2022 12:44:30 +0000
-Message-ID: <194551.c1293472454@nixpkgs.nixlore.dev>
-In-Reply-To: <194551@nixpkgs.nixlore.dev>
-References: <194551@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_=F0=9F=A6=9D_NixOS_22.11_-_Feature_Freeze_&_Release_Blocker?= =?utf-8?q?s?=
+Date: Thu, 27 Oct 2022 13:31:56 +0000
+Message-ID: <194208.c1293532323@nixpkgs.nixlore.dev>
+In-Reply-To: <194208@nixpkgs.nixlore.dev>
+References: <194208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194551#issuecomment-1293472454
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194208#issuecomment-1293532323
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, then I'll just re-open (a copy of) this PR after 5.10 got updated upstream and we've picked it up, and that should be good.
+NixOS tests: All good, there are no blockers.
