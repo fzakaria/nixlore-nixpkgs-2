@@ -1,39 +1,32 @@
 From: "maralorn" <mail@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/25] haskell-language-server: Tune overrides to increase dependency sharing
-Date: Thu, 27 Oct 2022 19:50:23 +0000
-Message-ID: <198127.patch.fc886ef1fc62@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/25] haskellPackages.implicit-hie: Remove assertion to fix eval on ghc 9.4
+Date: Thu, 27 Oct 2022 19:50:24 +0000
+Message-ID: <198127.patch.ed531547ffbd@nixpkgs.nixlore.dev>
 In-Reply-To: <198127@nixpkgs.nixlore.dev>
 References: <198127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198127/commits/fc886ef1fc62693029222d610388c6dfee5845c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198127/commits/ed531547ffbd66342f6c6224191046e54577bcbc
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Cabal-syntax is a core package from 9.4 on, so self.Cabal-syntax is then null.
 ---
- .../haskell-modules/configuration-common.nix           | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 53cff0dc04e9..c8ef4f5e97ad 100644
+index c8ef4f5e97ad..7e0c06cd8115 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1557,6 +1557,16 @@ self: super: {
-     hlint = enableCabalFlag "ghc-lib" lself.hlint_3_4_1;
-     ghc-lib-parser-ex = self.ghc-lib-parser-ex_9_2_0_4;
-     ghc-lib-parser = lself.ghc-lib-parser_9_2_4_20220729;
-+    # For most ghc versions, we overrideScope Cabal in the configuration-ghc-???.nix,
-+    # because some packages, like ormolu, need a newer Cabal version.
-+    # ghc-paths is special because it depends on Cabal for building
-+    # its Setup.hs, and therefor declares a Cabal dependency, but does
-+    # not actually use it as a build dependency.
-+    # That means ghc-paths can just use the ghc included Cabal version,
-+    # without causing package-db incoherence and we should do that because
-+    # otherwise we have different versions of ghc-paths
-+    # around with have the same abi-hash, which can lead to confusions and conflicts.
-+    ghc-paths = lsuper.ghc-paths.override { Cabal = null; };
-   });
+@@ -1604,7 +1604,7 @@ self: super: {
+   hls-refactor-plugin = dontCheck super.hls-refactor-plugin;
  
-   hls-hlint-plugin = super.hls-hlint-plugin.overrideScope (lself: lsuper: {
+   # 2022-10-27: implicit-hie 0.1.3.0 needs a newer version of Cabal-syntax.
+-  implicit-hie = assert self.Cabal-syntax.version == "3.6.0.0"; super.implicit-hie.override {
++  implicit-hie = super.implicit-hie.override {
+     Cabal-syntax = self.Cabal-syntax_3_8_1_0;
+   };
+ 
