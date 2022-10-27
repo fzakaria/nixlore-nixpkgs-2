@@ -1,17 +1,17 @@
-From: "tanshihaj" <tanshihaj@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter: add aarch64-darwin support
-Date: Thu, 27 Oct 2022 09:12:53 +0000
-Message-ID: <196133.c1293226903@nixpkgs.nixlore.dev>
-In-Reply-To: <196133@nixpkgs.nixlore.dev>
-References: <196133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ardour: 6.9 -> 7.1
+Date: Thu, 27 Oct 2022 11:44:48 +0000
+Message-ID: <196290.r1158115033@nixpkgs.nixlore.dev>
+In-Reply-To: <196290@nixpkgs.nixlore.dev>
+References: <196290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196133#issuecomment-1293226903
-X-GitHub-Login: tanshihaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196290#pullrequestreview-1158115033
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@justinmoon, great! If you have macos:
-- x86_64: Checkout this branch and add to the `pkgs/development/compilers/flutter/default.nix` missing dart and flutter soruces for `x86_64-darwin`. Then try to build some simple hello word project using this flutter.
-- aarch64: You do not need any changes on this branch, just try to run hello world project using flutter built from this branch.
+Approved.
+
+Reviewed-by: yu-re-ka <yu-re-ka@users.noreply.github.com>
