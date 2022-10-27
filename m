@@ -1,65 +1,32 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/25] taffybar: build using GHC 9.0
-Date: Thu, 27 Oct 2022 19:50:20 +0000
-Message-ID: <198127.patch.37e9e677d636@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/25] haskell.packages.ghc942.co-log-core: ignore bounds on base, doctest
+Date: Thu, 27 Oct 2022 19:50:21 +0000
+Message-ID: <198127.patch.5e906acf263d@nixpkgs.nixlore.dev>
 In-Reply-To: <198127@nixpkgs.nixlore.dev>
 References: <198127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198127/commits/37e9e677d6366ef97d9d0753f403e001f47a3f90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198127/commits/5e906acf263d067de3df83c3fd6f13adf490624e
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 4.0.0 release brought support for the our default GHC version.
+Needed for HLS and implicit-hie-cradle.
 ---
- .../haskell-modules/configuration-hackage2nix/broken.yaml   | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix       | 2 --
- pkgs/top-level/all-packages.nix                             | 6 ++----
- 3 files changed, 2 insertions(+), 7 deletions(-)
+ pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 5c916e0ecc49..0f574b7ae6d2 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -5007,7 +5007,6 @@ broken-packages:
-   - Tablify
-   - tabloid
-   - tabs
--  - taffybar
-   - tag-bits
-   - tagged-exception-core
-   - tagged-timers
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 5dc0d17ffd68..b24e20f1f825 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -278302,10 +278302,8 @@ self: {
-        description = "A desktop bar similar to xmobar, but with more GUI";
-        license = lib.licenses.bsd3;
-        badPlatforms = lib.platforms.darwin;
--       hydraPlatforms = lib.platforms.none;
-        mainProgram = "taffybar";
-        maintainers = [ lib.maintainers.rvl ];
--       broken = true;
-      }) {inherit (pkgs) gtk3;};
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+index 44a5f7acfcf8..0147410eb928 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
+@@ -84,6 +84,8 @@ in {
+   lucid = jailbreakForCurrentVersion super.lucid "2.11.1";
+   invariant = jailbreakForCurrentVersion super.invariant "0.5.6";
+   implicit-hie-cradle = jailbreakForCurrentVersion super.implicit-hie-cradle "0.5.0.0";
++  # https://github.com/co-log/co-log-core/pull/22#issuecomment-1294040208
++  co-log-core = jailbreakForCurrentVersion super.co-log-core "0.3.1.0";
  
-   "tag-bits" = callPackage
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0da9a1876e62..9887cd19390b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31968,10 +31968,8 @@ with pkgs;
-     # customConfig = builtins.readFile ./tabbed.config.h;
-   };
+   haskell-src-meta = doJailbreak super.haskell-src-meta;
  
--  # Use GHC 9.0 when this asserts starts to fire
--  taffybar = assert haskellPackages.taffybar.version == "3.3.0";
--  callPackage ../applications/window-managers/taffybar {
--    inherit (haskell.packages.ghc810) ghcWithPackages taffybar;
-+  taffybar = callPackage ../applications/window-managers/taffybar {
-+    inherit (haskellPackages) ghcWithPackages taffybar;
-   };
- 
-   tagainijisho = libsForQt5.callPackage ../applications/office/tagainijisho {};
