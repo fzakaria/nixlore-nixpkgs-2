@@ -1,15 +1,27 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [22.05] mysql80: 8.0.29 -> 8.0.31
-Date: Thu, 27 Oct 2022 15:31:29 +0000
-Message-ID: <197964.merged.1666884689@nixpkgs.nixlore.dev>
-In-Reply-To: <197964@nixpkgs.nixlore.dev>
-References: <197964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc/rl-2211: document nsncd option
+Date: Thu, 27 Oct 2022 15:42:52 +0000
+Message-ID: <197986.rc1007070452@nixpkgs.nixlore.dev>
+In-Reply-To: <197986.rc1006317292@nixpkgs.nixlore.dev>
+References: <197986@nixpkgs.nixlore.dev> <197986.rc1006317292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197964
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197986#discussion_r1007070452
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as fabec68ab2c2e63e972204e6fc016a965d3ac834.
+> diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+> @@ -38,6 +38,17 @@ In addition to numerous new and upgraded packages, this release has the followin
+> [...]
+> +  `nsncd`, by setting `services.nscd.enableNsncd` to `true`.
+> +
+> +  The glibc-provided `nscd` daemon wasn't very reliable, and it was not fully
+> +  possible to disable caching functionality, causing various issues and stuck
+> +  lookups.
+> +
+> +  The plan is to switch from `glibc-nscd` to `nsncd` by default for the release
+> +  after this.
+
+Makes sense. Updated.
