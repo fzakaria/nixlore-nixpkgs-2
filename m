@@ -1,25 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Smona" <Smona@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtiff: add patches for CVE-2022-3626, CVE-2022-3627, CVE-2022-3597, CVE-2022-3598 & CVE-2022-3570
-Date: Wed, 26 Oct 2022 23:11:53 +0000
-Message-ID: <197357.c1292761851@nixpkgs.nixlore.dev>
-In-Reply-To: <197357@nixpkgs.nixlore.dev>
-References: <197357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yarn2nix: Handle lockfile entries with multiple integrity hashes
+Date: Thu, 27 Oct 2022 00:33:14 +0000
+Message-ID: <197185.c1292810986@nixpkgs.nixlore.dev>
+In-Reply-To: <197185@nixpkgs.nixlore.dev>
+References: <197185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197357#issuecomment-1292761851
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197185#issuecomment-1292810986
+X-GitHub-Login: Smona
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-22.05`, because it was unable to cherry-pick the commit(s).
+Thanks! Commit messages are fixed; I've gotten too used to the squash merge with copied PR description workflow.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin staging-22.05
-git worktree add -d .worktree/backport-197357-to-staging-22.05 origin/staging-22.05
-cd .worktree/backport-197357-to-staging-22.05
-git checkout -b backport-197357-to-staging-22.05
-ancref=$(git merge-base 183b0a03e51bbd2b6afa1e4ce94513a7d6994c1b 3e01fa1496014fb74dfa311ee9307b43a9c5ea9b)
-git cherry-pick -x $ancref..3e01fa1496014fb74dfa311ee9307b43a9c5ea9b
-```
+Thanks also for the nudge towards correctness. Rather than naively picking the last digest, this now uses the [official Standard Subresource Integrity package](https://www.npmjs.com/package/ssri) to parse the integrity and choose the best algorithm. I re-ran my test case (and dogfooded the local yarn2nix generation) and it still works.
+
+I also ran the formatting script for my changes, but it caught a bunch of other formatting issues. I figured it would be best to include that.
