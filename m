@@ -1,15 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper/setup-hook.sh: remove duplicate flags in NIX_CFLAGS_COMPILE
-Date: Thu, 27 Oct 2022 07:17:13 +0000
-Message-ID: <191724.c1293096674@nixpkgs.nixlore.dev>
-In-Reply-To: <191724@nixpkgs.nixlore.dev>
-References: <191724@nixpkgs.nixlore.dev>
+Subject: Re: trace that stateVersion is not set, but it is?
+Date: Thu, 27 Oct 2022 07:20:19 +0000
+Message-ID: <191622.c1293099700@nixpkgs.nixlore.dev>
+In-Reply-To: <191622@nixpkgs.nixlore.dev>
+References: <191622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191724#issuecomment-1293096674
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191622#issuecomment-1293099700
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually yes, we could `grep -q -F ":$1/include:"` in `:$PATH:`
+I think I should link related issues because these might interfere with this issue:
+
+* #176295
+* #65314
