@@ -1,15 +1,23 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ungoogled-chromium: 106.0.5249.119 -> 107.0.5304.68
-Date: Thu, 27 Oct 2022 22:00:01 +0000
-Message-ID: <198069.merged.1666908001@nixpkgs.nixlore.dev>
-In-Reply-To: <198069@nixpkgs.nixlore.dev>
-References: <198069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] haskellPackages: update stackage and hackage
+Date: Thu, 27 Oct 2022 22:04:00 +0000
+Message-ID: <198127.rc1007418785@nixpkgs.nixlore.dev>
+In-Reply-To: <198127.rc1007396760@nixpkgs.nixlore.dev>
+References: <198127@nixpkgs.nixlore.dev> <198127.rc1007396760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198069
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198127#discussion_r1007418785
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57e66d69758c6992c6f91c7fc397338810107dd9.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1593,6 +1593,11 @@ self: super: {
+>    # 2022-09-19: https://github.com/haskell/haskell-language-server/issues/3200
+>    hls-refactor-plugin = dontCheck super.hls-refactor-plugin;
+>  
+> +  # 2022-10-27: implicit-hie 0.1.3.0 needs a newer version of Cabal-syntax.
+> +  implicit-hie = assert self.Cabal-syntax.version == "3.6.0.0"; super.implicit-hie.override {
+
+Yeah, already noticed and decided that I don‘t care enough about the assertion.
