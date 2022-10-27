@@ -1,17 +1,15 @@
-From: "Alejandro-Villa" <Alejandro-Villa@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: starsector
-Date: Thu, 27 Oct 2022 12:53:29 +0000
-Message-ID: <193852.c1293483069@nixpkgs.nixlore.dev>
-In-Reply-To: <193852@nixpkgs.nixlore.dev>
-References: <193852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rauc: 1.7 -> 1.8
+Date: Thu, 27 Oct 2022 13:15:19 +0000
+Message-ID: <193768.merged.1666876519@nixpkgs.nixlore.dev>
+In-Reply-To: <193768@nixpkgs.nixlore.dev>
+References: <193768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193852#issuecomment-1293483069
-X-GitHub-Login: Alejandro-Villa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193768
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same issue, looking at how the `starsector.sh` and `.starsector.sh-wrapped` work I suspect that the argument `-Dcom.fs.starfarer.settings.paths.logs=.` is the main problem because the nix store is read-only and the game tries to write to a log file.
-
-I will try to submit a patch but I leave the probable cause here just in case someone else has the same issue.
+Merged into master as 5aadc7785dad8e55df2d6343a78c68ecd8946eb3.
