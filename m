@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awscli2: 2.8.5 -> 2.8.6
-Date: Thu, 27 Oct 2022 02:03:53 +0000
-Message-ID: <197998.patch.3ad589b9df30@nixpkgs.nixlore.dev>
-In-Reply-To: <197998@nixpkgs.nixlore.dev>
-References: <197998@nixpkgs.nixlore.dev>
+Subject: Re: junction window is slow
+Date: Thu, 27 Oct 2022 02:11:13 +0000
+Message-ID: <197908.c1292870795@nixpkgs.nixlore.dev>
+In-Reply-To: <197908@nixpkgs.nixlore.dev>
+References: <197908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197998/commits/3ad589b9df304a0b03d816b6107da9a2d0d7cbb8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197908#issuecomment-1292870795
+X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/awscli2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'm using plasma on unstable and I experience normal app delay. (1-2 seconds). `/nix/store/b58zd02jvalgx9ab0w13qgbg36fxzsii-junction-1.5.0/bin/re.sonny.Junction` (Maybe one or two iterations old). 
 
-diff --git a/pkgs/tools/admin/awscli2/default.nix b/pkgs/tools/admin/awscli2/default.nix
-index f5d909d25259..a43cbcb72c21 100644
---- a/pkgs/tools/admin/awscli2/default.nix
-+++ b/pkgs/tools/admin/awscli2/default.nix
-@@ -32,14 +32,14 @@ let
- in
- with py.pkgs; buildPythonApplication rec {
-   pname = "awscli2";
--  version = "2.8.5"; # N.B: if you change this, check if overrides are still up-to-date
-+  version = "2.8.6"; # N.B: if you change this, check if overrides are still up-to-date
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-cli";
-     rev = version;
--    sha256 = "sha256-il5vUTHRTb1Y2ofu5z8W/8S39KRmRgKXVZs1f1T8YAg=";
-+    sha256 = "sha256-bobQru6pI5PTmUPfF5TaUO8kkdn53U7W4OGt3q9o/uE=";
-   };
- 
-   nativeBuildInputs = [
+There is https://github.com/sonnyp/Junction/issues/45; however, I do not know how applicable it is. I tried to follow the steps using a shell based on the derivation (plus blueprint-compiler) but I encounter the following error
+
+```
+❯ time ./re.sonny.Junction --terminate_after_init
+
+(re.sonny.Junction:184189): Gjs-WARNING **: 22:07:47.547: JS ERROR: TypeError: source is null
+_init@resource:///org/gnome/gjs/modules/core/overrides/Gio.js:705:1
+@resource:///re/sonny/Junction/common.js:3:25
+@file:///home/joshua/kde/src/Junction/re.sonny.Junction:49:6
+
+```
+(will try again tomorrow)
+
+PS: Also thanks, I didnt realize that I needed to update junction to 1.6 (I'll try to do it soon™, .... but its a javascript dependency)
