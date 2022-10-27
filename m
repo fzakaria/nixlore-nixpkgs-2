@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graalvm-ce: 22.2.0 -> 22.3.0
-Date: Thu, 27 Oct 2022 10:32:38 +0000
-Message-ID: <198033.c1293324526@nixpkgs.nixlore.dev>
-In-Reply-To: <198033@nixpkgs.nixlore.dev>
-References: <198033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eduke32: fix build by removing explicit header paths
+Date: Thu, 27 Oct 2022 10:34:02 +0000
+Message-ID: <198019.merged.1666866842@nixpkgs.nixlore.dev>
+In-Reply-To: <198019@nixpkgs.nixlore.dev>
+References: <198019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198033#issuecomment-1293324526
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198019
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build babashka clojure-lsp clk-kondo jet zprint
+Merged into master as bac254b3dc77056e797bc1c22bb163f312980fa4.
