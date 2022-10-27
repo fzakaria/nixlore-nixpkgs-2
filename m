@@ -1,34 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "gp2112" <gp2112@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-tools: add darwin support
-Date: Thu, 27 Oct 2022 13:50:10 +0000
-Message-ID: <197959.rc1006901152@nixpkgs.nixlore.dev>
-In-Reply-To: <197959.rc1006864245@nixpkgs.nixlore.dev>
-References: <197959@nixpkgs.nixlore.dev> <197959.rc1006864245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.telegraph: 2.1.0 -> 2.2.0
+Date: Thu, 27 Oct 2022 14:03:04 +0000
+Message-ID: <197990.rc1006918099@nixpkgs.nixlore.dev>
+In-Reply-To: <197990.rc1006403504@nixpkgs.nixlore.dev>
+References: <197990@nixpkgs.nixlore.dev> <197990.rc1006403504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197959#discussion_r1006901152
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197990#discussion_r1006918099
+X-GitHub-Login: gp2112
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/android-tools/default.nix b/pkgs/tools/misc/android-tools/default.nix
-> @@ -28,13 +28,30 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/python-modules/telegraph/default.nix b/pkgs/development/python-modules/telegraph/default.nix
+> @@ -9,14 +9,14 @@
 > [...]
-> +  NIX_CFLAGS_COMPILE = lib.optionals stdenv.isDarwin [
-> +    "-D_DARWIN_C_SOURCE"
-> +  ];
-> +
-> +  NIX_LDFLAGS = lib.optionals stdenv.isDarwin [
-> +    "-framework CoreFoundation"
-> +    "-framework IOKit"
-> +  ];
+>  
+>    src = fetchFromGitHub {
+>      repo = "telegraph";
+>      owner = "python273";
+> -    sha256 = "ChlQJu4kHkXUf4gOtW5HS+ThP3eQL7LsyANeS/10pLo=";
+> -    rev = "da629de7c00c3b8b0c7ab8ef4bf23caf419a3c6c";
+> +    sha256 = "xARX8lSOftNVYY4InR5vU4OiguCJJJZv/W76G9eLgNY=";
+> +    rev = "c1d7fe015c8945744583e145fcfa207652599546";
 
-Because these frameworks are not explicitly linked and without which
-
-```
-Undefined symbols for architecture arm64:
-  "_IOCreatePlugInInterfaceForService", referenced from:
-      usb_open(int (*)(usb_ifc_info*), unsigned int) in usb_osx.cpp.o
-  ...
-```
+Not really.. I've just changed to the tag name, thank you
