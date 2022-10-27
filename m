@@ -1,35 +1,15 @@
-From: "Birdthatcantfly" <Birdthatcantfly@users.noreply.github.com>
+From: "sweenu" <sweenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Upgade request: portmod: 2.1.0 -> 2.4.2
-Date: Thu, 27 Oct 2022 18:26:49 +0000
-Message-ID: <198109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybar(MediaPlayer): use python 3.10
+Date: Thu, 27 Oct 2022 18:27:02 +0000
+Message-ID: <198072.c1293908114@nixpkgs.nixlore.dev>
+In-Reply-To: <198072@nixpkgs.nixlore.dev>
+References: <198072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198109
-X-GitHub-Login: Birdthatcantfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198072#issuecomment-1293908114
+X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
-
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: portmod
-
-current version: 2.1.0
-desired version: 2.4.2
-
-###### Notify maintainers
-@marius851000
-
-maintainers:
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/198109
+Ah perfect, let's merge yours then.
