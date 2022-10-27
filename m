@@ -1,12 +1,12 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/doc/rl-2211: document nsncd option
-Date: Thu, 27 Oct 2022 15:42:52 +0000
-Message-ID: <197986.rc1007070452@nixpkgs.nixlore.dev>
-In-Reply-To: <197986.rc1006317292@nixpkgs.nixlore.dev>
-References: <197986@nixpkgs.nixlore.dev> <197986.rc1006317292@nixpkgs.nixlore.dev>
+Date: Thu, 27 Oct 2022 15:43:01 +0000
+Message-ID: <197986.rc1007070640@nixpkgs.nixlore.dev>
+In-Reply-To: <197986.rc1006318398@nixpkgs.nixlore.dev>
+References: <197986@nixpkgs.nixlore.dev> <197986.rc1006318398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197986#discussion_r1007070452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197986#discussion_r1007070640
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  The plan is to switch from `glibc-nscd` to `nsncd` by default for the release
 > +  after this.
 
-Makes sense. Updated.
+Suggestion applied, thanks!
