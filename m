@@ -1,28 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lf: fix panic error on systems where user is not in /etc/passwd
-Date: Thu, 27 Oct 2022 11:56:46 +0000
-Message-ID: <196614.rc1006776244@nixpkgs.nixlore.dev>
-In-Reply-To: <196614.patch.9252229990ff@nixpkgs.nixlore.dev>
-References: <196614@nixpkgs.nixlore.dev> <196614.patch.9252229990ff@nixpkgs.nixlore.dev>
+Date: Thu, 27 Oct 2022 11:57:23 +0000
+Message-ID: <196614.merged.1666871843@nixpkgs.nixlore.dev>
+In-Reply-To: <196614@nixpkgs.nixlore.dev>
+References: <196614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196614#discussion_r1006776244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196614
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/file-managers/lf/default.nix b/pkgs/applications/file-managers/lf/default.nix
-> @@ -1,4 +1,9 @@
-> -{ buildGoModule, fetchFromGitHub, lib, installShellFiles }:
-> +{ lib
-> +, stdenv
-> +,buildGoModule
-> +,fetchFromGitHub
-> +,installShellFiles
-
-```suggestion
-, buildGoModule
-, fetchFromGitHub
-, installShellFiles
-```
+Merged into master as 1d3d61b344df147288b4598e870a5ce0c9b008b6.
