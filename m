@@ -1,21 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] antlr4_x.runtime.cpp: fix build error due to sourceRoot missing source prefix
-Date: Thu, 27 Oct 2022 05:09:18 +0000
-Message-ID: <198002.r1157605559@nixpkgs.nixlore.dev>
-In-Reply-To: <198002@nixpkgs.nixlore.dev>
-References: <198002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyinfra: 2.4 -> 2.5.1
+Date: Thu, 27 Oct 2022 05:11:44 +0000
+Message-ID: <197655.merged.1666847504@nixpkgs.nixlore.dev>
+In-Reply-To: <197655@nixpkgs.nixlore.dev>
+References: <197655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198002#pullrequestreview-1157605559
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197655
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Much better, thanks.
-
-Waiting on OfBorg.
-
-Reviewed-by: winterqt <winterqt@users.noreply.github.com>
+Merged into master as 13c8b5b38e6fbf40d5185bd7735d95e29a35bc78.
