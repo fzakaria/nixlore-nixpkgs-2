@@ -1,16 +1,15 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.0.83 -> 0.0.86
-Date: Thu, 27 Oct 2022 04:56:30 +0000
-Message-ID: <197935.c1292998357@nixpkgs.nixlore.dev>
-In-Reply-To: <197935@nixpkgs.nixlore.dev>
-References: <197935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.webdav4: 0.9.7 -> 0.9.8
+Date: Thu, 27 Oct 2022 04:57:47 +0000
+Message-ID: <197978.r1157596536@nixpkgs.nixlore.dev>
+In-Reply-To: <197978@nixpkgs.nixlore.dev>
+References: <197978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197935#issuecomment-1292998357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197978#pullrequestreview-1157596536
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Second time I've seen this failure today 🙃
-@ofborg eval
+Please fix the commit message to reflect the previous version.
