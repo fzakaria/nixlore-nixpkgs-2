@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.faraday:_0.8.1_=E2=86=92_0.8.2?=
-Date: Thu, 27 Oct 2022 13:50:42 +0000
-Message-ID: <196958.merged.1666878642@nixpkgs.nixlore.dev>
-In-Reply-To: <196958@nixpkgs.nixlore.dev>
-References: <196958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-devedition-bin-unwrapped: 106.0b9 -> 107.0b5
+Date: Thu, 27 Oct 2022 13:59:39 +0000
+Message-ID: <196724.merged.1666879179@nixpkgs.nixlore.dev>
+In-Reply-To: <196724@nixpkgs.nixlore.dev>
+References: <196724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196958
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196724
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94d8b98b7e12c6eb24a905b1ffe346a60c1e3573.
+Merged into master as 2cf41e4a66ae91c7e2aef7b94d84925cb64aee84.
