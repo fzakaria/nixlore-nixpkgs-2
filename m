@@ -1,43 +1,44 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deltachat-desktop: fix build of libdeltachat
-Date: Thu, 27 Oct 2022 18:49:45 +0000
-Message-ID: <198114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deltachat-desktop: fix build of libdeltachat
+Date: Thu, 27 Oct 2022 18:49:46 +0000
+Message-ID: <198114.patch.50aa979591bf@nixpkgs.nixlore.dev>
+In-Reply-To: <198114@nixpkgs.nixlore.dev>
+References: <198114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198114/commits/50aa979591bf7e32112b612815cced0e4a20ccb0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-fixes https://github.com/NixOS/nixpkgs/issues/195741
-closes https://github.com/NixOS/nixpkgs/issues/197796
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @stnert @hugosenari @link2xt
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198114
-base-commit: b9a643f139e73ef95d3bd131cb4d8ee6dd7d8d23
+ .../instant-messengers/deltachat-desktop/default.nix      | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
+index d39ce483ec45..3e0e0362f200 100644
+--- a/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/deltachat-desktop/default.nix
+@@ -4,6 +4,7 @@
+ , buildGoModule
+ , esbuild
+ , fetchFromGitHub
++, fetchpatch
+ , libdeltachat
+ , makeDesktopItem
+ , makeWrapper
+@@ -31,6 +32,13 @@ let
+       name = "${old.pname}-${version}";
+       hash = "sha256-4rpoDQ3o0WdWg/TmazTI+J0hL/MxwHcNMXWMq7GE7Tk=";
+     };
++    patches = [
++      (fetchpatch {
++        name = "turn-off-hard-errors-for-lints.patch";
++        url = "https://github.com/deltachat/deltachat-core-rust/commit/7598c50dbaa2abcbd417d96a02743269f666597b.patch";
++        hash = "sha256-Xss44v6Wf6mL3FK9hH+oFYZ0fBA9rSh4wDrr7nSUibQ=";
++      })
++    ];
+   });
+   esbuild' = esbuild.override {
+     buildGoModule = args: buildGoModule (args // rec {
