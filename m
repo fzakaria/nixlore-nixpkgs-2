@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rage: 0.8.1 -> 0.9.0
-Date: Thu, 27 Oct 2022 21:28:28 +0000
-Message-ID: <198141.patch.a167a657a560@nixpkgs.nixlore.dev>
-In-Reply-To: <198141@nixpkgs.nixlore.dev>
-References: <198141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] haskellPackages: update stackage and hackage
+Date: Thu, 27 Oct 2022 21:29:01 +0000
+Message-ID: <198127.rc1007396760@nixpkgs.nixlore.dev>
+In-Reply-To: <198127.patch.502531cb2dbf@nixpkgs.nixlore.dev>
+References: <198127@nixpkgs.nixlore.dev> <198127.patch.502531cb2dbf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198141/commits/a167a657a5609c26ec06d0fe2d0a2bcd9ab450e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198127#discussion_r1007396760
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/rage/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -1593,6 +1593,11 @@ self: super: {
+>    # 2022-09-19: https://github.com/haskell/haskell-language-server/issues/3200
+>    hls-refactor-plugin = dontCheck super.hls-refactor-plugin;
+>  
+> +  # 2022-10-27: implicit-hie 0.1.3.0 needs a newer version of Cabal-syntax.
+> +  implicit-hie = assert self.Cabal-syntax.version == "3.6.0.0"; super.implicit-hie.override {
 
-diff --git a/pkgs/tools/security/rage/default.nix b/pkgs/tools/security/rage/default.nix
-index 1d23209a3b1b..897c990d6fed 100644
---- a/pkgs/tools/security/rage/default.nix
-+++ b/pkgs/tools/security/rage/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rage";
--  version = "0.8.1";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "str4d";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-FexplUdn56TanxAKC+a8uWoR3soJT1/1qi9t2tw19Vw=";
-+    sha256 = "sha256-/qrhD7AqVGMBi6PyvYww5PxukUU//KrttKqnPS0OYPc=";
-   };
- 
--  cargoSha256 = "sha256-xlpi6UQTL1p9JSLENKrLjG2DF9mYiV+E8bfjHQtqOyY=";
-+  cargoSha256 = "sha256-hVjtjeaIyySAHm3v0kFQ387THqYU1s+nGdBUwzIzBjg=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+This is going to break in 9.4 (and 9.2?) where `Cabal-syntax` is bundled with GHC.
