@@ -1,22 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python310Packages.pyskyqremote: 0.3.16 -> 0.3.17
-Date: Thu, 27 Oct 2022 18:04:14 +0000
-Message-ID: <198104@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] [22.05] Prepare for backporting Chromium M107
+Date: Thu, 27 Oct 2022 18:06:41 +0000
+Message-ID: <198105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198104
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198105
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ###### Description of changes
-https://github.com/RogerSelwyn/skyq_remote/releases/tag/0.3.17
 
 ###### Things done
 
 - Built on platform(s)
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -33,8 +32,8 @@ https://github.com/RogerSelwyn/skyq_remote/releases/tag/0.3.17
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
   - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198104
-base-commit: cb445d527ba74e7e99fd6cbb21cda7bba9e30dfa
+GitHub: https://github.com/NixOS/nixpkgs/pull/198105
+base-commit: fabec68ab2c2e63e972204e6fc016a965d3ac834
