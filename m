@@ -1,15 +1,24 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] hydrus: 503 -> 519, switch to qt6
-Date: Thu, 27 Oct 2022 03:23:40 +0000
-Message-ID: <197991.c1292921215@nixpkgs.nixlore.dev>
-In-Reply-To: <197991@nixpkgs.nixlore.dev>
-References: <197991@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] terraform-providers: update 2022-10-27
+Date: Thu, 27 Oct 2022 03:45:11 +0000
+Message-ID: <198003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197991#issuecomment-1292921215
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198003
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Until we get pyside6 in nixpkgs I'll hold off on the qt upgrade. (switching to pyqt6 didn't recognize qtcharts and seemed to be a little crashy)
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
+
+https://github.com/NixOS/nixpkgs/actions/runs/3334294578
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/198003
+base-commit: 1c6eb4876f71e8903ae9f73e6adf45fdbebc0292
