@@ -1,15 +1,25 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] linuxKernel.kernels: update
-Date: Thu, 27 Oct 2022 11:09:52 +0000
-Message-ID: <197944.merged.1666868992@nixpkgs.nixlore.dev>
-In-Reply-To: <197944@nixpkgs.nixlore.dev>
-References: <197944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosh: 1.3.2 -> 1.4.0
+Date: Thu, 27 Oct 2022 11:10:26 +0000
+Message-ID: <198021.rc1006733646@nixpkgs.nixlore.dev>
+In-Reply-To: <198021.patch.c902c12e412d@nixpkgs.nixlore.dev>
+References: <198021@nixpkgs.nixlore.dev> <198021.patch.c902c12e412d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197944
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198021#discussion_r1006733646
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2f9611f443d89a51316a030a3b2312aa98e29a6.
+> diff --git a/pkgs/tools/networking/mosh/default.nix b/pkgs/tools/networking/mosh/default.nix
+> @@ -4,11 +4,11 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "mosh";
+> -  version = "1.3.2";
+> +  version = "1.4.0";
+>  
+>    src = fetchurl {
+
+Why not switch to `fetchFromGitHub` instead?
