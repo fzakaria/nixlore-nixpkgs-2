@@ -1,13 +1,13 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.scapy: build with libpcap
-Date: Wed, 26 Oct 2022 20:32:28 +0000
-Message-ID: <186349.rc1006160330@nixpkgs.nixlore.dev>
+Date: Thu, 27 Oct 2022 04:53:09 +0000
+Message-ID: <186349.rc1006401324@nixpkgs.nixlore.dev>
 In-Reply-To: <186349.rc944907482@nixpkgs.nixlore.dev>
 References: <186349@nixpkgs.nixlore.dev> <186349.rc944907482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186349#discussion_r1006160330
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186349#discussion_r1006401324
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  patches = [
 > +    ./find-library.patch
 
-The lib will always exist and the patch will fail to apply.
+?
