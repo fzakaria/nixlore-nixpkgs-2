@@ -1,24 +1,34 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "CyborgPotato" <CyborgPotato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aioshutil: 1.1 -> 1.2
-Date: Thu, 27 Oct 2022 17:33:15 +0000
-Message-ID: <198085.c1293852100@nixpkgs.nixlore.dev>
-In-Reply-To: <198085@nixpkgs.nixlore.dev>
-References: <198085@nixpkgs.nixlore.dev>
+Subject: Neuron (Simulator) Out of Date
+Date: Thu, 27 Oct 2022 17:36:10 +0000
+Message-ID: <198090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198085#issuecomment-1293852100
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198090
+X-GitHub-Login: CyborgPotato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 198085` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Checklist
 
-  6 packages built:
+- [X] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
 
-- home-assistant-component-tests.unifiprotect
-- python310Packages.aioshutil
-- python310Packages.pyunifiprotect
-- python39Packages.aioshutil
-- python39Packages.pyunifiprotect
-- unifi-protect-backup
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: neuron
+
+current version: 7.5
+desired version: 8.2.1
+
+###### Notify maintainers
+
+maintainers: [Adrien Devresse](https://github.com/adevress) <[adev@adev.name](mailto:adev@adev.name)>
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/198090
