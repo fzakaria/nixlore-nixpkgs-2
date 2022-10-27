@@ -1,25 +1,22 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "sbruder" <sbruder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-devedition-bin-unwrapped: 106.0b9 -> 107.0b5
-Date: Thu, 27 Oct 2022 14:07:12 +0000
-Message-ID: <196724.c1293580389@nixpkgs.nixlore.dev>
-In-Reply-To: <196724@nixpkgs.nixlore.dev>
-References: <196724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invidious: unstable-2022-08-13 -> unstable-2022-11-02
+Date: Thu, 27 Oct 2022 14:10:14 +0000
+Message-ID: <196821.r1158353868@nixpkgs.nixlore.dev>
+In-Reply-To: <196821@nixpkgs.nixlore.dev>
+References: <196821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196724#issuecomment-1293580389
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196821#pullrequestreview-1158353868
+X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.05
-git worktree add -d .worktree/backport-196724-to-release-22.05 origin/release-22.05
-cd .worktree/backport-196724-to-release-22.05
-git checkout -b backport-196724-to-release-22.05
-ancref=$(git merge-base dd4897bda9595bc59f18feb85e90665052257d13 0d93ef82bbd1c8ba2e80050cc17ff04baff2d3f5)
-git cherry-pick -x $ancref..0d93ef82bbd1c8ba2e80050cc17ff04baff2d3f5
-```
+Sorry for not replying sooner, I didn’t really have the time lately.
+This looks good and works from what I tested, thanks!
+
+One thing that is not ideal is that invidious logs many instances of `WARNING: Unsupported BIO ctrl call (73)` and `WARNING: Unsupported BIO ctrl call (76)`, which probably is a bug in crystal fixed by https://github.com/crystal-lang/crystal/pull/12034, so it should get fixed by https://github.com/NixOS/nixpkgs/pull/195606.
+
+Reviewed-by: sbruder <sbruder@users.noreply.github.com>
