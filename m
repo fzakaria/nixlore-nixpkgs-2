@@ -1,191 +1,265 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] phpPackages.composer2nix: init at 0.0.6
-Date: Thu, 27 Oct 2022 09:10:04 +0000
-Message-ID: <198032.patch.a3613ed0a768@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] build-support/build-composer: Init buildComposerEnv
+Date: Thu, 27 Oct 2022 09:10:05 +0000
+Message-ID: <198032.patch.d63091d40326@nixpkgs.nixlore.dev>
 In-Reply-To: <198032@nixpkgs.nixlore.dev>
 References: <198032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198032/commits/a3613ed0a7680a07531056dc1c10ce744d3e2969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198032/commits/d63091d40326e3ae756f2686faa8b58cbba0900b
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../php-packages/composer2nix/composer.json   |  5 ++
- .../php-packages/composer2nix/composer.lock   | 60 +++++++++++++++++++
- .../php-packages/composer2nix/default.nix     | 32 ++++++++++
- .../composer2nix/php-packages.nix             | 29 +++++++++
- pkgs/top-level/php-packages.nix               |  4 ++
- 5 files changed, 130 insertions(+)
- create mode 100644 pkgs/development/php-packages/composer2nix/composer.json
- create mode 100644 pkgs/development/php-packages/composer2nix/composer.lock
- create mode 100644 pkgs/development/php-packages/composer2nix/default.nix
- create mode 100644 pkgs/development/php-packages/composer2nix/php-packages.nix
+ pkgs/build-support/build-composer/default.nix | 222 ++++++++++++++++++
+ pkgs/top-level/php-packages.nix               |   6 +
+ 2 files changed, 228 insertions(+)
+ create mode 100644 pkgs/build-support/build-composer/default.nix
 
-diff --git a/pkgs/development/php-packages/composer2nix/composer.json b/pkgs/development/php-packages/composer2nix/composer.json
+diff --git a/pkgs/build-support/build-composer/default.nix b/pkgs/build-support/build-composer/default.nix
 new file mode 100644
-index 000000000000..a715b245c466
+index 000000000000..8befd5d0808e
 --- /dev/null
-+++ b/pkgs/development/php-packages/composer2nix/composer.json
-@@ -0,0 +1,5 @@
-+{
-+    "require": {
-+        "svanderburg/composer2nix": "^0.0.6"
-+    }
-+}
-diff --git a/pkgs/development/php-packages/composer2nix/composer.lock b/pkgs/development/php-packages/composer2nix/composer.lock
-new file mode 100644
-index 000000000000..ffa73c64042e
---- /dev/null
-+++ b/pkgs/development/php-packages/composer2nix/composer.lock
-@@ -0,0 +1,60 @@
-+{
-+    "_readme": [
-+        "This file locks the dependencies of your project to a known state",
-+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
-+        "This file is @generated automatically"
-+    ],
-+    "content-hash": "2a17273f833d79f19743b3e5eebbb95b",
-+    "packages": [
++++ b/pkgs/build-support/build-composer/default.nix
+@@ -0,0 +1,222 @@
++# This file originates from composer2nix
++
++{ stdenv, lib, makeWrapper, writeTextFile, fetchurl, php, unzip, composer }:
++
++let
++  buildZipPackage = { name, src }:
++    stdenv.mkDerivation {
++      inherit name src;
++      buildInputs = [ unzip ];
++      buildCommand = ''
++        unzip $src
++        baseDir=$(find . -type d -mindepth 1 -maxdepth 1)
++        cd $baseDir
++        mkdir -p $out
++        mv * $out
++      '';
++    };
++
++  buildPackage =
++    { pname
++    , src
++    , packages ? {}
++    , devPackages ? {}
++    , buildInputs ? []
++    , symlinkDependencies ? false
++    , executable ? false
++    , removeComposerArtifacts ? false
++    , postInstall ? ""
++    , noDev ? false
++    , unpackPhase ? "true"
++    , buildPhase ? "true"
++    , ...}@args:
++
++    let
++      reconstructInstalled = writeTextFile {
++        name = "reconstructinstalled.php";
++        executable = true;
++        text = ''
++          #! ${php}/bin/php
++          <?php
++          if (file_exists($argv[1])) {
++              $composerLockStr = file_get_contents($argv[1]);
++
++              if ($composerLockStr === false) {
++                  fwrite(STDERR, "Cannot open composer.lock contents\n");
++                  exit(1);
++              }
++
++              $config = json_decode($composerLockStr, true);
++
++              $allPackages = array_key_exists("packages", $config) ? $config["packages"] : array();
++
++              ${lib.optionalString (!noDev) ''
++              if (array_key_exists("packages-dev", $config)) {
++                  $allPackages = array_merge($allPackages, $config["packages-dev"]);
++              }
++              ''}
++
++              echo json_encode($allPackages, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
++          } else {
++              echo "[]";
++          }
++        '';
++      };
++
++      constructBin = writeTextFile {
++        name = "constructbin.php";
++        executable = true;
++        text = ''
++          #! ${php}/bin/php
++          <?php
++          $composerJSONStr = file_get_contents($argv[1]);
++
++          if ($composerJSONStr === false) {
++              fwrite(STDERR, 'Cannot open composer.json contents'.PHP_EOL);
++              exit(1);
++          }
++
++          $config = json_decode($composerJSONStr, true);
++
++          $binDir = array_key_exists('bin-dir', $config) ? $config['bin-dir'] : 'bin';
++
++          if (array_key_exists('bin', $config)) {
++              if (!file_exists('vendor/'.$binDir)) {
++                  mkdir('vendor/'.$binDir);
++              }
++
++              foreach ($config['bin'] as $bin) {
++                  symlink('../../'.$bin, 'vendor/'.$binDir.'/'.basename($bin));
++              }
++          }
++        '';
++      };
++
++      bundleDependencies = dependencies:
++        lib.concatMapStrings (dependencyName:
++          let
++            dependency = dependencies.${dependencyName};
++          in
++          ''
++            ${if dependency.targetDir == "" then ''
++              vendorDir="$(dirname ${dependencyName})"
++              mkdir -p "$vendorDir"
++              ${if symlinkDependencies then
++                ''ln -s "${dependency.src}" "$vendorDir/$(basename "${dependencyName}")"''
++                else
++                ''cp -av "${dependency.src}" "$vendorDir/$(basename "${dependencyName}")"''
++              }
++            '' else ''
++              namespaceDir="${dependencyName}/$(dirname "${dependency.targetDir}")"
++              mkdir -p "$namespaceDir"
++              ${if symlinkDependencies then
++                ''ln -s "${dependency.src}" "$namespaceDir/$(basename "${dependency.targetDir}")"''
++              else
++                ''cp -av "${dependency.src}" "$namespaceDir/$(basename "${dependency.targetDir}")"''
++              }
++            ''}
++          '') (builtins.attrNames dependencies);
++
++      extraArgs = removeAttrs args [ "name" "packages" "devPackages" "buildInputs" ];
++    in
++    stdenv.mkDerivation ({
++      pname = "composer-${pname}";
++      buildInputs = [ php composer ] ++ buildInputs;
++
++      inherit unpackPhase buildPhase;
++
++      installPhase = ''
++        ${if executable then ''
++          mkdir -p $out/share/php
++          cp -av $src $out/share/php/$name
++          chmod -R u+w $out/share/php/$name
++          cd $out/share/php/$name
++        '' else ''
++          cp -av $src $out
++          chmod -R u+w $out
++          cd $out
++        ''}
++
++        # Remove unwanted files
++        rm -f *.nix
++
++        export HOME=$TMPDIR
++
++        # Remove the provided vendor folder if it exists
++        rm -Rf vendor
++
++        # If there is no composer.lock file, compose a dummy file.
++        # Otherwise, composer attempts to download the package.json file from
++        # the registry which we do not want.
++        if [ ! -f composer.lock ]
++        then
++            cat > composer.lock <<EOF
 +        {
-+            "name": "svanderburg/pndp",
-+            "version": "v0.0.4",
-+            "source": {
-+                "type": "git",
-+                "url": "https://github.com/svanderburg/pndp.git",
-+                "reference": "bc795b341d95c24bb577e0d7a4a37fde98b1cce8"
-+            },
-+            "dist": {
-+                "type": "zip",
-+                "url": "https://api.github.com/repos/svanderburg/pndp/zipball/bc795b341d95c24bb577e0d7a4a37fde98b1cce8",
-+                "reference": "bc795b341d95c24bb577e0d7a4a37fde98b1cce8",
-+                "shasum": ""
-+            },
-+            "bin": [
-+                "bin/pndp-build"
-+            ],
-+            "type": "library",
-+            "autoload": {
-+                "psr-4": {
-+                    "PNDP\\": "src/PNDP"
-+                }
-+            },
-+            "notification-url": "https://packagist.org/downloads/",
-+            "license": [
-+                "MIT"
-+            ],
-+            "authors": [
-+                {
-+                    "name": "Sander van der Burg",
-+                    "email": "svanderburg@gmail.com",
-+                    "homepage": "http://sandervanderburg.nl"
-+                }
-+            ],
-+            "description": "PNDP: An internal DSL for Nix in PHP",
-+            "support": {
-+                "issues": "https://github.com/svanderburg/pndp/issues",
-+                "source": "https://github.com/svanderburg/pndp/tree/v0.0.4"
-+            },
-+            "time": "2022-02-26T22:15:06+00:00"
++            "packages": []
 +        }
-+    ],
-+    "packages-dev": [],
-+    "aliases": [],
-+    "minimum-stability": "stable",
-+    "stability-flags": [],
-+    "prefer-stable": false,
-+    "prefer-lowest": false,
-+    "platform": [],
-+    "platform-dev": [],
-+    "plugin-api-version": "2.1.0"
-+}
-diff --git a/pkgs/development/php-packages/composer2nix/default.nix b/pkgs/development/php-packages/composer2nix/default.nix
-new file mode 100644
-index 000000000000..d4b1af1c9855
---- /dev/null
-+++ b/pkgs/development/php-packages/composer2nix/default.nix
-@@ -0,0 +1,32 @@
-+{ pkgs, buildComposerEnv, php, noDev ? true }:
++        EOF
++        fi
 +
-+let
-+  composer2nixPkg = import ./php-packages.nix {
-+    composerEnv = buildComposerEnv;
-+    inherit (pkgs) fetchurl fetchgit fetchhg fetchsvn;
-+  };
-+in buildComposerEnv.buildPackage rec {
-+  inherit noDev;
-+  inherit (composer2nixPkg) packages devPackages;
++        # Reconstruct the installed.json file from the lock file
++        mkdir -p vendor/composer
++        ${reconstructInstalled} composer.lock > vendor/composer/installed.json
 +
-+  pname = "composer2nix";
-+  version = "0.0.6";
++        # Copy or symlink the provided dependencies
++        cd vendor
++        ${bundleDependencies packages}
++        ${lib.optionalString (!noDev) (bundleDependencies devPackages)}
++        cd ..
 +
-+  src = ./.;
++        # Reconstruct autoload scripts
++        # We use the optimize feature because Nix packages cannot change after they have been built
++        # Using the dynamic loader for a Nix package is useless since there is nothing to dynamically reload.
++        composer dump-autoload --optimize ${lib.optionalString noDev "--no-dev"}
 +
-+  executable = true;
-+  symlinkDependencies = false;
++        # Run the install step as a validation to confirm that everything works out as expected
++        composer install --optimize-autoloader ${lib.optionalString noDev "--no-dev"}
 +
-+  # Patch the php file to look for the autoload in the expected place
-+  #postInstall = ''
-+  #  substituteInPlace $out/bin/composer2nix \
-+  #    --replace 'dirname(__FILE__)."/../vendor/autoload.php"' \"$out/share/php/composer2nix-${version}/vendor/autoload.php\"
-+  #'';
++        ${lib.optionalString executable ''
++          # Reconstruct the bin/ folder if we deploy an executable project
++          ${constructBin} composer.json
++          ln -s $(pwd)/vendor/bin $out/bin
++        ''}
 +
-+  meta = with pkgs.lib; {
-+    description = "Generate nix expressions to build PHP packages";
-+    license = licenses.mit;
-+    homepage = "https://github.com/svanderburg/composer2nix";
-+    maintainers = with maintainers; [ onny ];
-+  };
-+}
-diff --git a/pkgs/development/php-packages/composer2nix/php-packages.nix b/pkgs/development/php-packages/composer2nix/php-packages.nix
-new file mode 100644
-index 000000000000..3fa563618402
---- /dev/null
-+++ b/pkgs/development/php-packages/composer2nix/php-packages.nix
-@@ -0,0 +1,29 @@
-+{ composerEnv, fetchurl, fetchgit ? null, fetchhg ? null, fetchsvn ? null }:
++        ${lib.optionalString (!symlinkDependencies) ''
++          # Patch the shebangs if possible
++          if [ -d $(pwd)/vendor/bin ]
++          then
++              # Look for all executables in bin/
++              for i in $(pwd)/vendor/bin/*
++              do
++                  # Look for their location
++                  realFile=$(readlink -f "$i")
 +
-+let
-+  packages = {
-+    "svanderburg/composer2nix" = {
-+      targetDir = "";
-+      src = composerEnv.buildZipPackage {
-+        name = "svanderburg-composer2nix-299caca4aac42d7639a42eb4dde951c010f6e91c";
-+        src = fetchurl {
-+          url = https://api.github.com/repos/svanderburg/composer2nix/zipball/299caca4aac42d7639a42eb4dde951c010f6e91c;
-+          sha256 = "sha256-wHPovTvCFXzUNtQ5eOZldL202YNnF0b+Vwl9oz7BZ20=";
-+        };
-+      };
-+    };
-+    "svanderburg/pndp" = {
-+      targetDir = "";
-+      src = composerEnv.buildZipPackage {
-+        name = "svanderburg-pndp-bc795b341d95c24bb577e0d7a4a37fde98b1cce8";
-+        src = fetchurl {
-+          url = https://api.github.com/repos/svanderburg/pndp/zipball/bc795b341d95c24bb577e0d7a4a37fde98b1cce8;
-+          sha256 = "sha256-kYjVSck6eLtWbMye7LsCT2d27uJ0rsCC3rNxyZjmhvg=";
-+        };
-+      };
-+    };
-+  };
-+  devPackages = {};
++                  # Restore write permissions
++                  chmod u+wx "$(dirname "$realFile")"
++                  chmod u+w "$realFile"
++
++                  # Patch shebang
++                  sed -e "s|#!/usr/bin/php|#!${php}/bin/php|" \
++                      -e "s|#!/usr/bin/env php|#!${php}/bin/php|" \
++                      "$realFile" > tmp
++                  mv tmp "$realFile"
++                  chmod u+x "$realFile"
++              done
++          fi
++        ''}
++
++        if [ "$removeComposerArtifacts" = "1" ]
++        then
++            # Remove composer stuff
++            rm -f composer.json composer.lock
++        fi
++
++        # Execute post install hook
++        runHook postInstall
++    '';
++  } // extraArgs);
 +in {
-+  inherit packages devPackages;
++  composer = stdenv.lib.makeOverridable composer;
++  buildZipPackage = lib.makeOverridable buildZipPackage;
++  buildPackage = lib.makeOverridable buildPackage;
 +}
 diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index e5eb38c32e44..8d8870e1c67f 100644
+index 8d8870e1c67f..904a46922e3b 100644
 --- a/pkgs/top-level/php-packages.nix
 +++ b/pkgs/top-level/php-packages.nix
-@@ -163,6 +163,10 @@ lib.makeScope pkgs.newScope (self: with self; {
+@@ -54,6 +54,12 @@ lib.makeScope pkgs.newScope (self: with self; {
+     inherit (pkgs) stdenv autoreconfHook fetchurl re2c;
+   };
  
-     composer = callPackage ../development/php-packages/composer { };
- 
-+    composer2nix = pkgs.callPackage ../development/php-packages/composer2nix {
-+      inherit php buildComposerEnv;
-+    };
++  buildComposerEnv = import ../build-support/build-composer {
++    inherit php lib;
++    inherit (pkgs) stdenv makeWrapper writeTextFile fetchurl unzip;
++    inherit (pkgs.php81Packages) composer;
++  };
 +
-     deployer = callPackage ../development/php-packages/deployer { };
- 
-     grumphp = callPackage ../development/php-packages/grumphp { };
+   # Wrap mkDerivation to prepend pname with "php-" to make names consistent
+   # with how buildPecl does it and make the file easier to overview.
+   mkDerivation = { pname, ... }@args: pkgs.stdenv.mkDerivation (args // {
