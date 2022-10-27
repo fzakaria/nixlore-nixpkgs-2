@@ -1,15 +1,19 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "anmonteiro" <anmonteiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Collision between pandoc-crossref and haskell-language-server (libHShaddock)
-Date: Thu, 27 Oct 2022 22:05:47 +0000
-Message-ID: <197389.c1294145901@nixpkgs.nixlore.dev>
-In-Reply-To: <197389@nixpkgs.nixlore.dev>
-References: <197389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocaml: Migrate to integrated assembler for Darwin
+Date: Thu, 27 Oct 2022 22:11:35 +0000
+Message-ID: <197367.r1159102743@nixpkgs.nixlore.dev>
+In-Reply-To: <197367@nixpkgs.nixlore.dev>
+References: <197367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197389#issuecomment-1294145901
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197367#pullrequestreview-1159102743
+X-GitHub-Login: anmonteiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hope this is fixed by fc886ef1fc62693029222d610388c6dfee5845c7, we will see how it goes.
+Approved.
+
+looks correct
+
+Reviewed-by: anmonteiro <anmonteiro@users.noreply.github.com>
