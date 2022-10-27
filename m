@@ -1,15 +1,19 @@
-From: "voidus" <voidus@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.cffi: patch failing test
-Date: Thu, 27 Oct 2022 15:30:44 +0000
-Message-ID: <198077.c1293709847@nixpkgs.nixlore.dev>
-In-Reply-To: <198077@nixpkgs.nixlore.dev>
-References: <198077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] naabu: 2.1.0 -> 2.1.1
+Date: Thu, 27 Oct 2022 15:33:19 +0000
+Message-ID: <198065.r1158548017@nixpkgs.nixlore.dev>
+In-Reply-To: <198065@nixpkgs.nixlore.dev>
+References: <198065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198077#issuecomment-1293709847
-X-GitHub-Login: voidus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198065#pullrequestreview-1158548017
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed again with a better commit message
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
