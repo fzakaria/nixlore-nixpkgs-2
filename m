@@ -1,47 +1,39 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] enlightenment.terminology: add update script
-Date: Thu, 27 Oct 2022 13:44:22 +0000
-Message-ID: <198067.patch.1eda920aed51@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] pythonPackages.pythonefl: add update script
+Date: Thu, 27 Oct 2022 13:44:23 +0000
+Message-ID: <198067.patch.cd0ea3fea654@nixpkgs.nixlore.dev>
 In-Reply-To: <198067@nixpkgs.nixlore.dev>
 References: <198067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198067/commits/1eda920aed5136555f1fe34c04bfe89b4c3122af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198067/commits/cd0ea3fea654d67d3a9f38e8bf17e271b3996551
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../desktops/enlightenment/terminology/default.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/python-efl/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/desktops/enlightenment/terminology/default.nix b/pkgs/desktops/enlightenment/terminology/default.nix
-index e676e8543ee5..12289f2fb2ad 100644
---- a/pkgs/desktops/enlightenment/terminology/default.nix
-+++ b/pkgs/desktops/enlightenment/terminology/default.nix
-@@ -1,4 +1,14 @@
--{ lib, stdenv, fetchurl, meson, ninja, pkg-config, python3, efl, nixosTests }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, meson
-+, ninja
-+, pkg-config
-+, python3
-+, efl
-+, nixosTests
+diff --git a/pkgs/development/python-modules/python-efl/default.nix b/pkgs/development/python-modules/python-efl/default.nix
+index beca9b848944..847c167fa20b 100644
+--- a/pkgs/development/python-modules/python-efl/default.nix
++++ b/pkgs/development/python-modules/python-efl/default.nix
+@@ -6,6 +6,7 @@
+ , dbus-python
+ , packaging
+ , enlightenment
 +, directoryListingUpdater
-+}:
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "terminology";
-@@ -26,6 +36,8 @@ stdenv.mkDerivation rec {
+ # Should be bumped along with EFL!
+@@ -39,6 +40,8 @@ buildPythonPackage rec {
  
-   passthru.tests.test = nixosTests.terminal-emulators.terminology;
+   doCheck = false;
  
 +  passthru.updateScript = directoryListingUpdater { };
 +
    meta = with lib; {
-     description = "Powerful terminal emulator based on EFL";
-     homepage = "https://www.enlightenment.org/about-terminology";
+     description = "Python bindings for Enlightenment Foundation Libraries";
+     homepage = "https://github.com/DaveMDS/python-efl";
