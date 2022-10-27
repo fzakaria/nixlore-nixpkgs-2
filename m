@@ -1,68 +1,43 @@
-From: "zendo" <linzway@qq.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] termscp: 0.9.0 -> 0.10.0
-Date: Thu, 27 Oct 2022 01:41:21 +0000
-Message-ID: <197995.patch.1713bda2bff7@nixpkgs.nixlore.dev>
-In-Reply-To: <197995@nixpkgs.nixlore.dev>
-References: <197995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-canary: 0.0.140 -> 0.0.141
+Date: Thu, 27 Oct 2022 01:42:38 +0000
+Message-ID: <197994.c1292856285@nixpkgs.nixlore.dev>
+In-Reply-To: <197994@nixpkgs.nixlore.dev>
+References: <197994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197995/commits/1713bda2bff74cec11a2d47979b9e554c5e5d5c0
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197994#issuecomment-1292856285
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/termscp/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+`strace -f` can be useful for debugging but the output isn't very friendly
 
-diff --git a/pkgs/tools/networking/termscp/default.nix b/pkgs/tools/networking/termscp/default.nix
-index 70e164319940..35d76009f380 100644
---- a/pkgs/tools/networking/termscp/default.nix
-+++ b/pkgs/tools/networking/termscp/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , dbus
- , fetchFromGitHub
--, libssh
- , openssl
- , pkg-config
- , rustPlatform
-@@ -14,16 +13,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "termscp";
--  version = "0.9.0";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "veeso";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-iazp3Qx2AivuL+S1Ma/64BLJtE46tc33dq5qsgw+a6Q=";
-+    hash = "sha256-AyDENQj73HzNh1moO/KJl7OG80w65XiYmIl8d9/iAtE=";
-   };
- 
--  cargoSha256 = "sha256-FBW3Hl67Efnc/sNGM1LQw6msWHCYRj3KwfmSD2lpbUc=";
-+  cargoHash = "sha256-NgBQvWtwkAvp0V7zWGw+lNAcVqqDMAeNC0KNIBrwjEE=";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -31,7 +30,6 @@ rustPlatform.buildRustPackage rec {
- 
-   buildInputs = [
-     dbus
--    libssh
-     openssl
-   ] ++ lib.optionals stdenv.isDarwin [
-     AppKit
-@@ -40,6 +38,9 @@ rustPlatform.buildRustPackage rec {
-     Security
-   ];
- 
-+  # Needed to get openssl-sys to use pkg-config.
-+  OPENSSL_NO_VENDOR = 1;
-+
-   NIX_CFLAGS_COMPILE = lib.optionals stdenv.isDarwin [
-     "-framework" "AppKit"
-   ];
+there's this but that could have been happening before since we dont have chrome_crashpad_handler at that location
+```
+[pid 1182537] execve("/nix/store/cgn42klrqdz6qj3gbisgh9lcr5hnlr4h-discord-canary-0.0.141/opt/DiscordCanary/chrome_crashpad_handler", ["/nix/store/cgn42klrqdz6qj3gbisgh"..., "--monitor-self-annotation=ptype="..., "
+--no-rate-limit", "--database=/home/artturin/review"..., "--url=https://sentry.io/api/1463"..., "--annotation=_companyName=Discor"..., "--annotation=_productName=Discor"..., "--annotation=_version=0.0.141", "--ann
+otation=prod=Electron", "--annotation=ver=17.4.9", "--initial-client-fd=45", "--shared-client-connection"], 0x8e60032c800 /* 186 vars */) = -1 ENOENT (No such file or directory)
+[pid 1182537] exit_group(127)           = ?
+[pid 1182537] +++ exited with 127 +++
+[pid 1182536] <... clone3 resumed>)     = 1182537
+[pid 1182536] wait4(1182537, NULL, 0, NULL) = 1182537
+[pid 1182536] munmap(0x7fac3516e000, 36864) = 0
+[pid 1182536] rt_sigprocmask(SIG_SETMASK, [], NULL, 8) = 0
+[pid 1182536] --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=1182537, si_uid=1000, si_status=127, si_utime=0, si_stime=0} ---
+[pid 1182536] getpid()                  = 1182536
+[pid 1182536] futex(0x5635cf123bb8, FUTEX_WAKE_PRIVATE, 2147483647) = 0
+[pid 1182536] openat(AT_FDCWD, "/nix/store/g8d5bnh9mh1364x17mjyc731fsi9a61m-glibc-2.35-163/share/locale/locale.alias", O_RDONLY|O_CLOEXEC) = 3
+[pid 1182536] newfstatat(3, "", {st_mode=S_IFREG|0444, st_size=2998, ...}, AT_EMPTY_PATH) = 0
+[pid 1182536] read(3, "# Locale name alias data base.\n#"..., 3072) = 2998
+[pid 1182536] read(3, "", 3072)         = 0
+[pid 1182536] close(3)                  = 0
+[pid 1182536] openat(AT_FDCWD, "/nix/store/g8d5bnh9mh1364x17mjyc731fsi9a61m-glibc-2.35-163/share/locale/en_US.UTF-8/LC_MESSAGES/libc.mo", O_RDONLY) = -1 ENOENT (No such file or directory)
+[pid 1182536] openat(AT_FDCWD, "/nix/store/g8d5bnh9mh1364x17mjyc731fsi9a61m-glibc-2.35-163/share/locale/en_US.utf8/LC_MESSAGES/libc.mo", O_RDONLY) = -1 ENOENT (No such file or directory)
+[pid 1182536] openat(AT_FDCWD, "/nix/store/g8d5bnh9mh1364x17mjyc731fsi9a61m-glibc-2.35-163/share/locale/en_US/LC_MESSAGES/libc.mo", O_RDONLY) = -1 ENOENT (No such file or directory)
+[pid 1182536] openat(AT_FDCWD, "/nix/store/g8d5bnh9mh1364x17mjyc731fsi9a61m-glibc-2.35-163/share/locale/en.UTF-8/LC_MESSAGES/libc.mo", O_RDONLY) = -1 ENOENT (No such file or directory)
+[pid 1182536] openat(AT_FDCWD, "/nix/store/g8d5bnh9mh1364x17mjyc731fsi9a61m-glibc-2.35-163/share/locale/en.utf8/LC_MESSAGES/libc.mo", O_RDONLY) = -1 ENOENT (No such file or directory)
+[pid 1182536] openat(AT_FDCWD, "/nix/store/g8d5bnh9mh1364x17mjyc731fsi9a61m-glibc-2.35-163/share/locale/en/LC_MESSAGES/libc.mo", O_RDONLY) = -1 ENOENT (No such file or directory)
+[pid 1182536] write(2, "[1182536:1027/043546.647542:FATA"..., 101[1182536:1027/043546.647542:FATAL:fork_and_spawn.cc(196)] posix_spawn: No such file or directory (2)
+```
