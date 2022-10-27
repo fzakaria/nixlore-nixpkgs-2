@@ -1,27 +1,25 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "laalsaas" <laalsaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocamline: init at 1.2
-Date: Thu, 27 Oct 2022 08:31:29 +0000
-Message-ID: <198020.rc1006562773@nixpkgs.nixlore.dev>
-In-Reply-To: <198020.patch.e091b8ebb8b7@nixpkgs.nixlore.dev>
-References: <198020@nixpkgs.nixlore.dev> <198020.patch.e091b8ebb8b7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosh: 1.3.2 -> 1.4.0
+Date: Thu, 27 Oct 2022 08:34:26 +0000
+Message-ID: <198021.rc1006566377@nixpkgs.nixlore.dev>
+In-Reply-To: <198021.patch.c902c12e412d@nixpkgs.nixlore.dev>
+References: <198021@nixpkgs.nixlore.dev> <198021.patch.c902c12e412d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198020#discussion_r1006562773
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198021#discussion_r1006566377
+X-GitHub-Login: laalsaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/ocamline/default.nix b/pkgs/development/ocaml-modules/ocamline/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  version = "1.2";
-> +  src = fetchFromGitHub {
-> +    owner = "chrisnevers";
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "Sljm/Bfr2Eo0d75tmJRuWUkkfHUYQ0g27+FzXBePnVg=";
-> +  };
-> +  useDune2 = true;
+> diff --git a/pkgs/tools/networking/mosh/default.nix b/pkgs/tools/networking/mosh/default.nix
+> @@ -4,11 +4,11 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "mosh";
+> -  version = "1.3.2";
+> +  version = "1.4.0";
+>  
+>    src = fetchurl {
 
-This line is redundant (and `useDune2` is deprecated).
+Is there a reason you use `fetchurl` instead of `fetchFromGitHub`?
