@@ -1,25 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mosh: 1.3.2 -> 1.4.0
-Date: Thu, 27 Oct 2022 11:10:26 +0000
-Message-ID: <198021.rc1006733646@nixpkgs.nixlore.dev>
-In-Reply-To: <198021.patch.c902c12e412d@nixpkgs.nixlore.dev>
-References: <198021@nixpkgs.nixlore.dev> <198021.patch.c902c12e412d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temporal-cli: 1.16.2 -> 1.17.0
+Date: Thu, 27 Oct 2022 11:20:04 +0000
+Message-ID: <197810.merged.1666869604@nixpkgs.nixlore.dev>
+In-Reply-To: <197810@nixpkgs.nixlore.dev>
+References: <197810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198021#discussion_r1006733646
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197810
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/mosh/default.nix b/pkgs/tools/networking/mosh/default.nix
-> @@ -4,11 +4,11 @@
->  
->  stdenv.mkDerivation rec {
->    pname = "mosh";
-> -  version = "1.3.2";
-> +  version = "1.4.0";
->  
->    src = fetchurl {
-
-Why not switch to `fetchFromGitHub` instead?
+Merged into master as 2001e2b31c565bcdf7bc13062b8d7cfccaca05b8.
