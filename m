@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mojave-gtk-theme: 2022-06-07 -> 2022-10-21
-Date: Thu, 27 Oct 2022 13:48:25 +0000
-Message-ID: <197052.c1293554223@nixpkgs.nixlore.dev>
-In-Reply-To: <197052@nixpkgs.nixlore.dev>
-References: <197052@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.faraday:_0.8.1_=E2=86=92_0.8.2?=
+Date: Thu, 27 Oct 2022 13:50:42 +0000
+Message-ID: <196958.merged.1666878642@nixpkgs.nixlore.dev>
+In-Reply-To: <196958@nixpkgs.nixlore.dev>
+References: <196958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197052#issuecomment-1293554223
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196958
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1318
+Merged into master as 94d8b98b7e12c6eb24a905b1ffe346a60c1e3573.
