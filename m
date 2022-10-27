@@ -1,44 +1,100 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goodvibes: init at 0.7.5
-Date: Thu, 27 Oct 2022 10:39:45 +0000
-Message-ID: <198043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goodvibes: init at 0.7.5
+Date: Thu, 27 Oct 2022 10:39:46 +0000
+Message-ID: <198043.patch.9982f34c8932@nixpkgs.nixlore.dev>
+In-Reply-To: <198043@nixpkgs.nixlore.dev>
+References: <198043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198043/commits/9982f34c8932b6b38beee3634506efcb913ce25d
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Goodvibes is a lightweight internet radio player for GNU/Linux. Save your
-favorite stations, play it, that's it.
-
-https://gitlab.com/goodvibes/goodvibes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198043
-base-commit: b212028df2e924144585be2e9cb82919681f25f8
+ pkgs/applications/audio/goodvibes/default.nix | 61 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/applications/audio/goodvibes/default.nix
+
+diff --git a/pkgs/applications/audio/goodvibes/default.nix b/pkgs/applications/audio/goodvibes/default.nix
+new file mode 100644
+index 000000000000..1f09d99c8889
+--- /dev/null
++++ b/pkgs/applications/audio/goodvibes/default.nix
+@@ -0,0 +1,61 @@
++{ lib
++, stdenv
++, fetchFromGitLab
++, meson
++, ninja
++, pkg-config
++, glib
++, gtk3
++, libsoup
++, keybinder3
++, gst_all_1
++, wrapGAppsHook
++, appstream-glib
++, desktop-file-utils
++}:
++
++stdenv.mkDerivation rec {
++  pname = "goodvibes";
++  version = "0.7.5";
++
++  src = fetchFromGitLab {
++    owner = pname;
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-CE9f0GnXr7wSpp8jyW0ZxGKx16r6tOaObzQXKcy5nPY=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    wrapGAppsHook
++    appstream-glib
++    desktop-file-utils
++  ];
++
++  buildInputs = [
++    glib
++    gtk3
++    libsoup
++    keybinder3
++  ] ++ (with gst_all_1; [
++    gstreamer
++    gst-plugins-base
++    gst-plugins-good
++    gst-plugins-bad
++    gst-plugins-ugly
++  ]);
++
++  postPatch = ''
++    patchShebangs scripts
++  '';
++
++  meta = with lib; {
++    description = "A lightweight internet radio player";
++    homepage = "https://gitlab.com/goodvibes/goodvibes";
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ zendo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 05182417be43..4aec2a169caf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28846,6 +28846,8 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) AppKit AudioToolbox;
+   };
+ 
++  goodvibes = callPackage ../applications/audio/goodvibes { };
++
+   googleearth-pro = libsForQt5.callPackage ../applications/misc/googleearth-pro { };
+ 
+   google-chrome = callPackage ../applications/networking/browsers/google-chrome { };
