@@ -1,15 +1,15 @@
-From: "mgttlinger" <mgttlinger@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyperfine: add runtime dependency on bash.out
-Date: Thu, 27 Oct 2022 06:02:53 +0000
-Message-ID: <197531.c1293035215@nixpkgs.nixlore.dev>
-In-Reply-To: <197531@nixpkgs.nixlore.dev>
-References: <197531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lifecycled: 3.2.0 -> 3.3.0
+Date: Thu, 27 Oct 2022 06:34:17 +0000
+Message-ID: <197112.merged.1666852457@nixpkgs.nixlore.dev>
+In-Reply-To: <197112@nixpkgs.nixlore.dev>
+References: <197112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197531#issuecomment-1293035215
-X-GitHub-Login: mgttlinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197112
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I mostly mentioned this as motivation for the change as you usually don't run into these kinds of issues. What I was doing is bundling `mkShell` equivalents where _only_ the dependencies are in PATH and hence not `sh` if nothing directly depends on `bash.out`.
+Merged into master as 36576ebbc67a89bc72369ab2cd91c50f177a889a.
