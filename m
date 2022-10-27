@@ -1,15 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cloud-init: need update to 22.3.4
-Date: Thu, 27 Oct 2022 06:07:50 +0000
-Message-ID: <195966.closed.1666850870@nixpkgs.nixlore.dev>
-In-Reply-To: <195966@nixpkgs.nixlore.dev>
-References: <195966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/containers: now uses nixpkgs.hostPlatform
+Date: Thu, 27 Oct 2022 15:52:34 +0000
+Message-ID: <195681.r1158583597@nixpkgs.nixlore.dev>
+In-Reply-To: <195681@nixpkgs.nixlore.dev>
+References: <195681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195966
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195681#pullrequestreview-1158583597
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>
