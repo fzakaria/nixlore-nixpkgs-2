@@ -1,27 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add opensearch package and module
+Subject: Re: [PATCH 0/1] libsForQt5.qtstyleplugin-kvantum: 1.0.5 -> 1.0.6
 Date: Thu, 27 Oct 2022 21:44:59 +0000
-Message-ID: <197800.rc1007407694@nixpkgs.nixlore.dev>
-In-Reply-To: <197800.patch.1c8d7fcedc71@nixpkgs.nixlore.dev>
-References: <197800@nixpkgs.nixlore.dev> <197800.patch.1c8d7fcedc71@nixpkgs.nixlore.dev>
+Message-ID: <197999.merged.1666907099@nixpkgs.nixlore.dev>
+In-Reply-To: <197999@nixpkgs.nixlore.dev>
+References: <197999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197800#discussion_r1007407694
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197999
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/search/opensearch.nix b/nixos/modules/services/search/opensearch.nix
-> @@ -0,0 +1,221 @@
-> [...]
-> +      default = 9200;
-> +      type = types.int;
-> +    };
-> +
-> +    tcp_port = mkOption {
-> +      description = lib.mdDoc "OpenSearch port for the node to node communication.";
-> +      default = 9300;
-> +      type = types.int;
-
-`types.port`.
+Merged into master as 20d4c61c4cde7a5392efeb379b5c867f97492895.
