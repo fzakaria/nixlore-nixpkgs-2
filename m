@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waybar: 0.9.13 -> 0.9.14
-Date: Thu, 27 Oct 2022 11:03:46 +0000
-Message-ID: <198023.merged.1666868626@nixpkgs.nixlore.dev>
-In-Reply-To: <198023@nixpkgs.nixlore.dev>
-References: <198023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chart-testing: add runtimeInputs
+Date: Thu, 27 Oct 2022 11:05:20 +0000
+Message-ID: <198048.c1293359775@nixpkgs.nixlore.dev>
+In-Reply-To: <198048@nixpkgs.nixlore.dev>
+References: <198048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198023
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198048#issuecomment-1293359775
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9268544771dae8e7e33692aad78067ce5009cf00.
+cc @AtkinsChang (maintainer)
