@@ -1,17 +1,19 @@
-From: "davegallant" <davegallant@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.8.5 -> 2.8.6
-Date: Thu, 27 Oct 2022 11:09:00 +0000
-Message-ID: <197998.r1158069513@nixpkgs.nixlore.dev>
-In-Reply-To: <197998@nixpkgs.nixlore.dev>
-References: <197998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosh: 1.3.2 -> 1.4.0
+Date: Thu, 27 Oct 2022 11:09:06 +0000
+Message-ID: <198021.c1293364096@nixpkgs.nixlore.dev>
+In-Reply-To: <198021@nixpkgs.nixlore.dev>
+References: <198021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197998#pullrequestreview-1158069513
-X-GitHub-Login: davegallant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198021#issuecomment-1293364096
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 198021` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: davegallant <davegallant@users.noreply.github.com>
+  1 package built:
+
+- mosh
