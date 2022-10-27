@@ -1,30 +1,15 @@
 From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.dbus-next: Ignore tcp_connection_with_forwarding test
-Date: Thu, 27 Oct 2022 19:14:12 +0000
-Message-ID: <197968.c1293956235@nixpkgs.nixlore.dev>
+Date: Thu, 27 Oct 2022 19:16:09 +0000
+Message-ID: <197968.r1158923855@nixpkgs.nixlore.dev>
 In-Reply-To: <197968@nixpkgs.nixlore.dev>
 References: <197968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197968#issuecomment-1293956235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197968#pullrequestreview-1158923855
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 197968` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  12 packages built:
-
-- maestral (python310Packages.maestral)
-- maestral-gui
-- moonraker
-- pass-secret-service
-- python310Packages.bless
-- python310Packages.dbus-next
-- python310Packages.desktop-notifier
-- python39Packages.bless
-- python39Packages.dbus-next
-- python39Packages.desktop-notifier
-- python39Packages.maestral
-- qtile
+Since I don't expect `# test_peer_interface hits a timeout` to change, I would make the least invasive change now and just revert it later.
