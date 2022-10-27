@@ -1,41 +1,55 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mmtc: 0.2.15 -> 0.3.0
-Date: Thu, 27 Oct 2022 16:24:56 +0000
-Message-ID: <198082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mmtc: 0.2.15 -> 0.3.0
+Date: Thu, 27 Oct 2022 16:24:57 +0000
+Message-ID: <198082.patch.37cf42736abe@nixpkgs.nixlore.dev>
+In-Reply-To: <198082@nixpkgs.nixlore.dev>
+References: <198082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198082/commits/37cf42736abe9d84d3c5f5931b6a1f5987eb37d0
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/figsoda/mmtc/compare/v0.2.15...v0.3.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198082
-base-commit: f92984a1b2fa3dfa4999f64e8431690d9f41eb9f
+ pkgs/applications/audio/mmtc/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/audio/mmtc/default.nix b/pkgs/applications/audio/mmtc/default.nix
+index e1cb2a1eb230..db6e0d27be75 100644
+--- a/pkgs/applications/audio/mmtc/default.nix
++++ b/pkgs/applications/audio/mmtc/default.nix
+@@ -2,25 +2,25 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "mmtc";
+-  version = "0.2.15";
++  version = "0.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "figsoda";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-GQ1SoZE74o8fsXHVdjdEMbdUeefyPb4FXxidcHCy180=";
++    sha256 = "sha256-fWd349IDlN6XNv7MrqJeLwkmevZoKXLSz8a09YWsNcI=";
+   };
+ 
+-  cargoSha256 = "sha256-2IcOwjYTRl2tCB/YAuDACpgaRKZ/21IKWpVs+koYH3k=";
++  cargoSha256 = "sha256-WrEC3zWwY1plOn8DrspbJFI3R/fE6yDQT2u2lVubbQU=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+-  preFixup = ''
+-    completions=($releaseDir/build/mmtc-*/out/completions)
+-    installShellCompletion $completions/mmtc.{bash,fish} --zsh $completions/_mmtc
++  postInstall = ''
++    installManPage artifacts/mmtc.1
++    installShellCompletion artifacts/mmtc.{bash,fish} --zsh artifacts/_mmtc
+   '';
+ 
+-  GEN_COMPLETIONS = 1;
++  GEN_ARTIFACTS = "artifacts";
+ 
+   meta = with lib; {
+     description = "Minimal mpd terminal client that aims to be simple yet highly configurable";
