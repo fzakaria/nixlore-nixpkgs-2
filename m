@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qgroundcontrol: 4.2.3 -> 4.2.4
-Date: Thu, 27 Oct 2022 13:19:32 +0000
-Message-ID: <197148.merged.1666876772@nixpkgs.nixlore.dev>
-In-Reply-To: <197148@nixpkgs.nixlore.dev>
-References: <197148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] ocamlPackages: add update script to some packages I maintain
+Date: Thu, 27 Oct 2022 13:48:26 +0000
+Message-ID: <197363.c1293554235@nixpkgs.nixlore.dev>
+In-Reply-To: <197363@nixpkgs.nixlore.dev>
+References: <197363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197148
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197363#issuecomment-1293554235
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11cca3460899074fb9ed30a1fd3973582e7f52d2.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1318
