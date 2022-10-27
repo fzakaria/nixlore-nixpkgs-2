@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "anpin" <anpin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add a couple new Jane Street ocaml packages at 0.15
-Date: Thu, 27 Oct 2022 08:59:20 +0000
-Message-ID: <198009.merged.1666861160@nixpkgs.nixlore.dev>
-In-Reply-To: <198009@nixpkgs.nixlore.dev>
-References: <198009@nixpkgs.nixlore.dev>
+Subject: Re: omnisharp-roslyn fails to build
+Date: Thu, 27 Oct 2022 08:59:55 +0000
+Message-ID: <197894.c1293211351@nixpkgs.nixlore.dev>
+In-Reply-To: <197894@nixpkgs.nixlore.dev>
+References: <197894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198009
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197894#issuecomment-1293211351
+X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d329b17193a9d39ab8851b74ec8dce07d4a07d2.
+I'm on https://github.com/NixOS/nixpkgs/commit/f994293d1eb8812f032e8919e10a594567cf6ef7 which should be latest commit for unstable branch
