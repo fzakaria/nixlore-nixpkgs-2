@@ -1,43 +1,47 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_coconut:_1.6.0_=E2=86=92_2.1.0?=
-Date: Thu, 27 Oct 2022 22:04:45 +0000
-Message-ID: <198155@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_coconut:_1.6.0_=E2=86=92_2.1.0?=
+Date: Thu, 27 Oct 2022 22:04:46 +0000
+Message-ID: <198155.patch.865fdea4110b@nixpkgs.nixlore.dev>
+In-Reply-To: <198155@nixpkgs.nixlore.dev>
+References: <198155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198155/commits/865fdea4110b7565e2be8c20b4e08a911f2482ce
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/evhub/coconut/releases/tag/v2.0.0
-
-https://github.com/evhub/coconut/releases/tag/v2.1.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198155
-base-commit: 57e66d69758c6992c6f91c7fc397338810107dd9
+ pkgs/development/python-modules/coconut/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/coconut/default.nix b/pkgs/development/python-modules/coconut/default.nix
+index dec024fa8385..848fb80ff093 100644
+--- a/pkgs/development/python-modules/coconut/default.nix
++++ b/pkgs/development/python-modules/coconut/default.nix
+@@ -14,13 +14,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "coconut";
+-  version = "1.6.0";
++  version = "2.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "evhub";
+     repo = "coconut";
+     rev = "v${version}";
+-    sha256 = "/397YGV6QWWmKfqr5hSvqRoPOu7Hx1Pak6rVPR3etzw=";
++    sha256 = "sha256-TkMwOE/Jug1zKjR1048o/Jmn8o9/oQPNqzwXYakwpgs=";
+   };
+ 
+   propagatedBuildInputs = [ cpyparsing ipykernel mypy pygments prompt-toolkit watchdog ];
+@@ -29,7 +29,7 @@ buildPythonPackage rec {
+ 
+   # Currently most tests have performance issues
+   pytestFlagsArray = [
+-    "tests/constants_test.py"
++    "coconut/tests/constants_test.py"
+   ];
+ 
+   pythonImportsCheck = [ "coconut" ];
