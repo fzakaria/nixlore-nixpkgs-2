@@ -1,40 +1,37 @@
-From: "Michael Adler" <therisen06@gmail.com>
+From: "jdupak" <jdupak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obsidian: 1.0.0 -> 1.0.3
-Date: Thu, 27 Oct 2022 11:34:00 +0000
-Message-ID: <198054.patch.a87f7b698b25@nixpkgs.nixlore.dev>
-In-Reply-To: <198054@nixpkgs.nixlore.dev>
-References: <198054@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] QtRVSim: 0.9.3 -> 0.9.4
+Date: Thu, 27 Oct 2022 11:35:37 +0000
+Message-ID: <198055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198054/commits/a87f7b698b25eef18d879db22c3f21f1f344dbf9
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198055
+X-GitHub-Login: jdupak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/obsidian/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
-index 2ef17f9c1cdf..85ef0c436691 100644
---- a/pkgs/applications/misc/obsidian/default.nix
-+++ b/pkgs/applications/misc/obsidian/default.nix
-@@ -12,7 +12,7 @@
- let
-   inherit (stdenv.hostPlatform) system;
-   pname = "obsidian";
--  version = "1.0.0";
-+  version = "1.0.3";
-   appname = "Obsidian";
-   meta = with lib; {
-     description = "A powerful knowledge base that works on top of a local folder of plain text Markdown files";
-@@ -25,7 +25,7 @@ let
-   filename = if stdenv.isDarwin then "Obsidian-${version}-universal.dmg" else "obsidian-${version}.tar.gz";
-   src = fetchurl {
-     url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/${filename}";
--    sha256 = if stdenv.isDarwin then "sha256-KVWqdXzbQT93Dj4yesdnfFwAdYin1vfpPsj/ur1AGA0=" else "sha256-H1Cl9SBz/mwN8gezFkcV4KxI7+xVjQV2AtyLKyjVpI8=";
-+    sha256 = if stdenv.isDarwin then "sha256-DYF9fEpZaP4tD/eeZAegDahR7UZyroqNB9bn2U7sgXs=" else "sha256-MpQk5g4184ZkCAjLU5Ug0ReWgVADskS1QuMcnPdNofs=";
-   };
- 
-   icon = fetchurl {
+Bump to a new release.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/198055
+base-commit: 2001e2b31c565bcdf7bc13062b8d7cfccaca05b8
