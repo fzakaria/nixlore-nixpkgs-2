@@ -1,32 +1,43 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "maralorn" <mail@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/25] haskell.packages.ghc942.co-log-core: ignore bounds on base, doctest
-Date: Thu, 27 Oct 2022 19:50:21 +0000
-Message-ID: <198127.patch.5e906acf263d@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/25] haskellPackages.implici-hie: Override dependency to fix build
+Date: Thu, 27 Oct 2022 19:50:22 +0000
+Message-ID: <198127.patch.09cf8c3f30a9@nixpkgs.nixlore.dev>
 In-Reply-To: <198127@nixpkgs.nixlore.dev>
 References: <198127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198127/commits/5e906acf263d067de3df83c3fd6f13adf490624e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198127/commits/09cf8c3f30a9f548c27beaa1ac9ca1ac72305577
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed for HLS and implicit-hie-cradle.
 ---
- pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-index 44a5f7acfcf8..0147410eb928 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-@@ -84,6 +84,8 @@ in {
-   lucid = jailbreakForCurrentVersion super.lucid "2.11.1";
-   invariant = jailbreakForCurrentVersion super.invariant "0.5.6";
-   implicit-hie-cradle = jailbreakForCurrentVersion super.implicit-hie-cradle "0.5.0.0";
-+  # https://github.com/co-log/co-log-core/pull/22#issuecomment-1294040208
-+  co-log-core = jailbreakForCurrentVersion super.co-log-core "0.3.1.0";
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 3fa372ddb03e..53cff0dc04e9 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1593,6 +1593,11 @@ self: super: {
+   # 2022-09-19: https://github.com/haskell/haskell-language-server/issues/3200
+   hls-refactor-plugin = dontCheck super.hls-refactor-plugin;
  
-   haskell-src-meta = doJailbreak super.haskell-src-meta;
++  # 2022-10-27: implicit-hie 0.1.3.0 needs a newer version of Cabal-syntax.
++  implicit-hie = assert self.Cabal-syntax.version == "3.6.0.0"; super.implicit-hie.override {
++    Cabal-syntax = self.Cabal-syntax_3_8_1_0;
++  };
++
+   # 2021-03-21: Test hangs
+   # https://github.com/haskell/haskell-language-server/issues/1562
+   # 2021-11-13: Too strict upper bound on implicit-hie-cradle
+@@ -2417,7 +2422,7 @@ self: super: {
+   csv = overrideCabal (drv: { preCompileBuildDriver = "rm Setup.hs"; }) super.csv;
+ 
+   cabal-fmt = doJailbreak (super.cabal-fmt.override {
+-    # Needs newer Cabal-syntex version.
++    # Needs newer Cabal-syntax version.
+     Cabal-syntax = self.Cabal-syntax_3_8_1_0;
+   });
  
