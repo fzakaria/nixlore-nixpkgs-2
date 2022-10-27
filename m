@@ -1,27 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hip: fix cmake installation directories
-Date: Thu, 27 Oct 2022 10:05:36 +0000
-Message-ID: <197838.rc1006672204@nixpkgs.nixlore.dev>
-In-Reply-To: <197838.rc1006537286@nixpkgs.nixlore.dev>
-References: <197838@nixpkgs.nixlore.dev> <197838.rc1006537286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: 2.8.5 -> 2.8.6
+Date: Thu, 27 Oct 2022 10:07:01 +0000
+Message-ID: <197998.c1293295363@nixpkgs.nixlore.dev>
+In-Reply-To: <197998@nixpkgs.nixlore.dev>
+References: <197998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197838#discussion_r1006672204
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197998#issuecomment-1293295363
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/hip/default.nix b/pkgs/development/compilers/hip/default.nix
-> @@ -154,6 +154,9 @@ stdenv.mkDerivation rec {
->      "-DHIP_COMMON_DIR=${hip}"
->      "-DROCCLR_PATH=${rocclr}"
->      "-DHIP_VERSION_BUILD_ID=0"
-> +    "-DCMAKE_INSTALL_BINDIR=bin"
+Result of `nixpkgs-review pr 197998` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Hip, they are making incorrect assumptions:
+  1 package marked as broken and skipped:
 
-- https://github.com/ROCm-Developer-Tools/hipamd/blob/928684dfed0fb4a8a14c6d5d79014324f3218d82/CMakeLists.txt#L44
-- https://github.com/ROCm-Developer-Tools/hipamd/blob/928684dfed0fb4a8a14c6d5d79014324f3218d82/CMakeLists.txt#L280-L282
-- https://github.com/ROCm-Developer-Tools/hipamd/blob/928684dfed0fb4a8a14c6d5d79014324f3218d82/CMakeLists.txt#L363-L364
-- https://github.com/ROCm-Developer-Tools/hipamd/blob/928684dfed0fb4a8a14c6d5d79014324f3218d82/CMakeLists.txt#L475
+- liquidsoap
+
+  1 package built:
+
+- awscli2
