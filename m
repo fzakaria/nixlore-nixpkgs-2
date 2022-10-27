@@ -1,15 +1,17 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "davegallant" <davegallant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chart-testing: add runtimeInputs
-Date: Thu, 27 Oct 2022 11:05:20 +0000
-Message-ID: <198048.c1293359775@nixpkgs.nixlore.dev>
-In-Reply-To: <198048@nixpkgs.nixlore.dev>
-References: <198048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: 2.8.5 -> 2.8.6
+Date: Thu, 27 Oct 2022 11:09:00 +0000
+Message-ID: <197998.r1158069513@nixpkgs.nixlore.dev>
+In-Reply-To: <197998@nixpkgs.nixlore.dev>
+References: <197998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198048#issuecomment-1293359775
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197998#pullrequestreview-1158069513
+X-GitHub-Login: davegallant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @AtkinsChang (maintainer)
+Approved.
+
+Reviewed-by: davegallant <davegallant@users.noreply.github.com>
