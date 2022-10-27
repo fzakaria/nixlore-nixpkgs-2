@@ -1,47 +1,50 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "Michael Adler" <therisen06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ungoogled-chromium: 106.0.5249.119 -> 107.0.5304.68
-Date: Thu, 27 Oct 2022 14:22:48 +0000
-Message-ID: <198069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ungoogled-chromium: 106.0.5249.119 -> 107.0.5304.68
+Date: Thu, 27 Oct 2022 14:22:49 +0000
+Message-ID: <198069.patch.8b6f333ce247@nixpkgs.nixlore.dev>
+In-Reply-To: <198069@nixpkgs.nixlore.dev>
+References: <198069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198069/commits/8b6f333ce247886454ab80bae236e156948431ef
 X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patches apply and build starts:
-```
-patchPhase completed in 37 seconds
-configuring
-Done. Made 17560 targets from 2895 files in 4071ms
-building
-ninja: Entering directory `out/Release'
-```
-Fingers crossed ;)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198069
-base-commit: 93a2ebf4cdf544d4e9ab7697f9fcd4e9410ba9b9
+ .../browsers/chromium/upstream-info.json         | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 5ee976c449c3..974bbeba8fcd 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -45,19 +45,19 @@
+     }
+   },
+   "ungoogled-chromium": {
+-    "version": "106.0.5249.119",
+-    "sha256": "14niglj8q6mfkmgbbjhaipmyhv6vryx93crswb1xa871a14in28g",
+-    "sha256bin64": "1kcf8l6ivqzx6qaiy7vx2l6mhfqn4lq93dkgcx1bdadikwcpq0dd",
++    "version": "107.0.5304.68",
++    "sha256": "0k5qrmby1k2gw3lj96x3qag20kka61my578pv0zyrqqj5sdz3i5a",
++    "sha256bin64": "1x9svz5s8fm2zhnpzjpqckzfp37hjni3nf3pm63rwnvbd06y48ja",
+     "deps": {
+       "gn": {
+-        "version": "2022-08-11",
++        "version": "2022-09-14",
+         "url": "https://gn.googlesource.com/gn",
+-        "rev": "0bcd37bd2b83f1a9ee17088037ebdfe6eab6d31a",
+-        "sha256": "13zks2z65kg7fzzsysq4mswd4bhhy3h7ycdrpxfilcvixx2n2gac"
++        "rev": "fff29c1b3f9703ea449f720fe70fa73575ef24e5",
++        "sha256": "1c0dvpp4im1hf277bs5w7rgqxz3g2bax266i2g6smi3pl7a8jpnp"
+       },
+       "ungoogled-patches": {
+-        "rev": "106.0.5249.119-1",
+-        "sha256": "0mgyakq0g3v24b1qn76zblhjf9zzbiv1fq95w7w42nv3fvxfrxr2"
++        "rev": "107.0.5304.68-1",
++        "sha256": "0rjdi2lr71xjjf4x27183ys87fc95m85yp5x3kk6i39ppksvsj6b"
+       }
+     }
+   }
