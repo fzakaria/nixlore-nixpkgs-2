@@ -1,15 +1,15 @@
 From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipe-rename: 1.5.0 -> 1.6.0
-Date: Thu, 27 Oct 2022 16:26:42 +0000
-Message-ID: <197952.merged.1666888002@nixpkgs.nixlore.dev>
-In-Reply-To: <197952@nixpkgs.nixlore.dev>
-References: <197952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.text-case-nvim: init at 2022-10-08
+Date: Thu, 27 Oct 2022 16:26:52 +0000
+Message-ID: <197954.merged.1666888012@nixpkgs.nixlore.dev>
+In-Reply-To: <197954@nixpkgs.nixlore.dev>
+References: <197954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197954
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7cace285d219ddfffd72529fabc16888594e920d.
+Merged into master as d9f85adc84fbeaefa5e4fc437ef0e29e6ee51230.
