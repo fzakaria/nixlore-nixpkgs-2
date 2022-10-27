@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.geopandas: 0.11.1 -> 0.12.0
-Date: Thu, 27 Oct 2022 07:48:24 +0000
-Message-ID: <197658.merged.1666856904@nixpkgs.nixlore.dev>
-In-Reply-To: <197658@nixpkgs.nixlore.dev>
-References: <197658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fheroes2: 0.9.20 -> fheroes2-android
+Date: Thu, 27 Oct 2022 07:53:22 +0000
+Message-ID: <198000.c1293133569@nixpkgs.nixlore.dev>
+In-Reply-To: <198000@nixpkgs.nixlore.dev>
+References: <198000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197658
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198000#issuecomment-1293133569
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a51ed9044ef74d66543c38e5d85a2da6297345d5.
+Looks like we want to fix the update script (e.g use gitUpdater) and ignore some tags like https://github.com/ihhub/fheroes2/blob/1a44dba/.github/workflows/android.yml#L53 :thinking: /cc @trofi
