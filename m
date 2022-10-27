@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.azure-mgmt-netapp: 9.0.0 -> 9.0.1
-Date: Thu, 27 Oct 2022 21:59:17 +0000
-Message-ID: <198153.patch.5ea7160b0bc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.azure-mgmt-netapp: update disabled
+Date: Thu, 27 Oct 2022 21:59:18 +0000
+Message-ID: <198153.patch.95e2539058a3@nixpkgs.nixlore.dev>
 In-Reply-To: <198153@nixpkgs.nixlore.dev>
 References: <198153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198153/commits/5ea7160b0bc5273f83165aefb69f18d6a0f3726e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198153/commits/95e2539058a32f43666455daf8dc992865a26f1e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/azure-mgmt-netapp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/azure-mgmt-netapp/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/azure-mgmt-netapp/default.nix b/pkgs/development/python-modules/azure-mgmt-netapp/default.nix
-index 38eb003b8eb8..6b4e4eea298c 100644
+index 6b4e4eea298c..ccb6c311492b 100644
 --- a/pkgs/development/python-modules/azure-mgmt-netapp/default.nix
 +++ b/pkgs/development/python-modules/azure-mgmt-netapp/default.nix
-@@ -10,13 +10,13 @@
- 
+@@ -11,8 +11,9 @@
  buildPythonPackage rec {
    pname = "azure-mgmt-netapp";
--  version = "9.0.0";
-+  version = "9.0.1";
+   version = "9.0.1";
++  format = "setuptools";
  
-   disabled = pythonOlder "3.6";
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-OJ4rKfpHri9bnKOPZ7X1obOOM7RUxj554JxllNitKFw=";
-+    hash = "sha256-PYRMOWaJUXrRgqW3+pLBY+L6HvU1WlPvaatFe4O7RY8=";
-     extension = "zip";
-   };
- 
