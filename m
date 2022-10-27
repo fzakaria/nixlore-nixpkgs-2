@@ -1,44 +1,129 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_mozillavpn:_2.9.0_=E2=86=92_2.10.1?=
-Date: Thu, 27 Oct 2022 21:39:53 +0000
-Message-ID: <198147@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_mozillavpn:_2.9.0_=E2=86=92_2.10.1?=
+Date: Thu, 27 Oct 2022 21:39:54 +0000
+Message-ID: <198147.patch.d3b690da9b7a@nixpkgs.nixlore.dev>
+In-Reply-To: <198147@nixpkgs.nixlore.dev>
+References: <198147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198147/commits/d3b690da9b7a75dcd6c7d589e37a8c28845c12d8
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upgrade the Mozilla VPN client from 2.9.0 to 2.10.1.
-
-https://github.com/mozilla-mobile/mozilla-vpn-client/releases/tag/v2.10.0
-https://github.com/mozilla-mobile/mozilla-vpn-client/releases/tag/v2.10.1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198147
-base-commit: 1f79ff1e64d06f32b64fca4733d4e03e55ec7200
+ pkgs/tools/networking/mozillavpn/default.nix | 57 ++++++++++++++++----
+ 1 file changed, 46 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/tools/networking/mozillavpn/default.nix b/pkgs/tools/networking/mozillavpn/default.nix
+index 4b7f63855bb2..d8641cb29d94 100644
+--- a/pkgs/tools/networking/mozillavpn/default.nix
++++ b/pkgs/tools/networking/mozillavpn/default.nix
+@@ -21,26 +21,38 @@
+ 
+ let
+   pname = "mozillavpn";
+-  version = "2.9.0";
++  version = "2.10.1";
+   src = fetchFromGitHub {
+     owner = "mozilla-mobile";
+     repo = "mozilla-vpn-client";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-arz8hTgQfPFSZesSddcnZoyLfoLQsQT8LIsl+3ZfA0M=";
++    hash = "sha256-am2acceDig7tjhkO5GiWfvkq0Mabyxedbc8mR49SXBU=";
+   };
+ 
+   netfilter-go-modules = (buildGoModule {
+     inherit pname version src;
+-    vendorSha256 = "KFYMim5U8WlJHValvIBQgEN+17SDv0JVbH03IiyfDc0=";
+     modRoot = "linux/netfilter";
++    vendorHash = "sha256-Cmo0wnl0z5r1paaEf1MhCPbInWeoMhGjnxCxGh0cyO8=";
+   }).go-modules;
+ 
+-  cargoRoot = "extension/bridge";
++  extensionBridgeDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}-extension-bridge";
++    preBuild = "cd extension/bridge";
++    hash = "sha256-sw6iylh3SgCDA1z/xvwNGWrCU2xr7IVPUL4fdOi43lc=";
++  };
++
++  signatureDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}-signature";
++    preBuild = "cd signature";
++    hash = "sha256-gBJIzTTo6i415aHwUsBriokUt2K/r55QCpC6Tv8GXh4=";
++  };
+ 
+ in
+ stdenv.mkDerivation {
+-  inherit pname version src cargoRoot;
++  inherit pname version src;
+ 
+   buildInputs = [
+     polkit
+@@ -65,12 +77,18 @@ stdenv.mkDerivation {
+     wrapQtAppsHook
+   ];
+ 
+-  cargoDeps = rustPlatform.fetchCargoTarball {
+-    inherit src;
+-    name = "${pname}-${version}";
+-    preBuild = "cd ${cargoRoot}";
+-    hash = "sha256-lJfDLyoVDSFiZyWcBTI085MorWHPcNW4i7ua1+Ip3rA=";
+-  };
++  postUnpack = ''
++    pushd source/extension/bridge
++    cargoDeps='${extensionBridgeDeps}' cargoSetupPostUnpackHook
++    extensionBridgeDepsCopy="$cargoDepsCopy"
++    popd
++
++    pushd source/signature
++    cargoDeps='${signatureDeps}' cargoSetupPostUnpackHook
++    signatureDepsCopy="$cargoDepsCopy"
++    popd
++  '';
++  dontCargoSetupPostUnpack = true;
+ 
+   postPatch = ''
+     for file in linux/*.service linux/extra/*.desktop src/platforms/linux/daemon/*.service; do
+@@ -82,12 +100,28 @@ stdenv.mkDerivation {
+       --replace 'rcc = os.path.join(qtbinpath, rcc_bin)' 'rcc = "${qtbase.dev}/libexec/rcc"'
+ 
+     substituteInPlace src/cmake/linux.cmake \
++      --replace '/etc/xdg/autostart' "$out/etc/xdg/autostart" \
++      --replace '${"$"}{POLKIT_POLICY_DIR}' "$out/share/polkit-1/actions" \
++      --replace '/usr/share/dbus-1' "$out/share/dbus-1" \
+       --replace '${"$"}{SYSTEMD_UNIT_DIR}' "$out/lib/systemd/system"
+ 
++    substituteInPlace extension/CMakeLists.txt \
++      --replace '/etc' "$out/etc"
++
+     substituteInPlace src/connectionbenchmark/benchmarktaskdownload.cpp \
+       --replace 'QT_VERSION >= 0x060400' 'false'
+ 
+     ln -s '${netfilter-go-modules}' linux/netfilter/vendor
++
++    pushd extension/bridge
++    cargoDepsCopy="$extensionBridgeDepsCopy" cargoSetupPostPatchHook
++    popd
++
++    pushd signature
++    cargoDepsCopy="$signatureDepsCopy" cargoSetupPostPatchHook
++    popd
++
++    cargoSetupPostPatchHook() { true; }
+   '';
+ 
+   cmakeFlags = [
+@@ -95,6 +129,7 @@ stdenv.mkDerivation {
+     "-DQT_LUPDATE_EXECUTABLE=${qttools.dev}/bin/lupdate"
+     "-DQT_LRELEASE_EXECUTABLE=${qttools.dev}/bin/lrelease"
+   ];
++  dontFixCmake = true;
+ 
+   qtWrapperArgs =
+     [ "--prefix" "PATH" ":" (lib.makeBinPath [ wireguard-tools ]) ];
