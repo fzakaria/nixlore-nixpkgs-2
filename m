@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-tools: add darwin support
-Date: Thu, 27 Oct 2022 16:53:01 +0000
-Message-ID: <197959.rc1007142071@nixpkgs.nixlore.dev>
-In-Reply-To: <197959.rc1006864245@nixpkgs.nixlore.dev>
-References: <197959@nixpkgs.nixlore.dev> <197959.rc1006864245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord-canary: 0.0.140 -> 0.0.141
+Date: Thu, 27 Oct 2022 17:05:52 +0000
+Message-ID: <197994.c1293822736@nixpkgs.nixlore.dev>
+In-Reply-To: <197994@nixpkgs.nixlore.dev>
+References: <197994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197959#discussion_r1007142071
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197994#issuecomment-1293822736
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/android-tools/default.nix b/pkgs/tools/misc/android-tools/default.nix
-> @@ -28,13 +28,30 @@ stdenv.mkDerivation rec {
-> [...]
-> +  NIX_CFLAGS_COMPILE = lib.optionals stdenv.isDarwin [
-> +    "-D_DARWIN_C_SOURCE"
-> +  ];
-> +
-> +  NIX_LDFLAGS = lib.optionals stdenv.isDarwin [
-> +    "-framework CoreFoundation"
-> +    "-framework IOKit"
-> +  ];
-
-Yes. Should I add them to `buildInputs` in addition?
+`Not initializing crash reporter because ELECTRON_ENABLE_STACK_DUMPING is set.`
