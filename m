@@ -1,21 +1,18 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "ryoku-cha" <ryoku-cha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwarfs: 0.6.1 -> 0.6.2
-Date: Thu, 27 Oct 2022 19:53:35 +0000
-Message-ID: <197592.r1158966634@nixpkgs.nixlore.dev>
-In-Reply-To: <197592@nixpkgs.nixlore.dev>
-References: <197592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.jnoortheen.nix-ide: 0.1.23 -> 0.2.1
+Date: Thu, 27 Oct 2022 19:57:39 +0000
+Message-ID: <198007.c1293999380@nixpkgs.nixlore.dev>
+In-Reply-To: <198007@nixpkgs.nixlore.dev>
+References: <198007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197592#pullrequestreview-1158966634
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198007#issuecomment-1293999380
+X-GitHub-Login: ryoku-cha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@SuperSamus thanks for the hint.
+I just tried it. There was no Output, not sure if it did something. The Extension did not show up in VS Code afterwards. But that's probably because of my current lack of understanding how NixOS works and how exactly I have to define it.
 
-To be clear, I've just now confirmed that it builds, passes tests, and works on `x86_64-linux` and `aarch64-linux`. But I don't have permission to merge it myself.
-
-FWIW there are lots of PRs and not many people with such permission. I don't consider calling attention to my PRs (e.g. posting on Discourse) unless it's been at least a week or so with no interaction.
-
-Reviewed-by: tpwrules <tpwrules@users.noreply.github.com>
+I need some Rest and then learn more about NixOS and try again ...
