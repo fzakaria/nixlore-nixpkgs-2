@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trunk-io: init at 1.2.2
-Date: Thu, 27 Oct 2022 11:53:33 +0000
-Message-ID: <194895.c1293413591@nixpkgs.nixlore.dev>
-In-Reply-To: <194895@nixpkgs.nixlore.dev>
-References: <194895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] minetestWithPackages,minetestPackages: init (minetest bundled with mods and games, package set generated from ContentDB)
+Date: Thu, 27 Oct 2022 12:10:36 +0000
+Message-ID: <194749.c1293433028@nixpkgs.nixlore.dev>
+In-Reply-To: <194749@nixpkgs.nixlore.dev>
+References: <194749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194895#issuecomment-1293413591
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194749#issuecomment-1293433028
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1316
+The generated file is just twice some node-packages.nix file. Not a fan of these either since they just download, unzip and symlink things.
