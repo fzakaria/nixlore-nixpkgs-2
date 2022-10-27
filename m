@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssh_hpn: 9.0p1 -> 9.1p1
-Date: Thu, 27 Oct 2022 05:03:22 +0000
-Message-ID: <197881.merged.1666847002@nixpkgs.nixlore.dev>
-In-Reply-To: <197881@nixpkgs.nixlore.dev>
-References: <197881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] antlr4_x.runtime.cpp: fix build error due to sourceRoot missing source prefix
+Date: Thu, 27 Oct 2022 05:05:24 +0000
+Message-ID: <198002.c1293002591@nixpkgs.nixlore.dev>
+In-Reply-To: <198002@nixpkgs.nixlore.dev>
+References: <198002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197881
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198002#issuecomment-1293002591
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9dc68ef7eb77be87ae811f5db40a2ad579ef009.
+Reworded first commit @winterqt
