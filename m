@@ -1,15 +1,17 @@
-From: "thrifty-txt" <thrifty-txt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-fhs: add lttng-ust to FHS env
-Date: Thu, 27 Oct 2022 17:16:40 +0000
-Message-ID: <197932.c1293834914@nixpkgs.nixlore.dev>
-In-Reply-To: <197932@nixpkgs.nixlore.dev>
-References: <197932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.webdav4: 0.9.7 -> 0.9.8
+Date: Thu, 27 Oct 2022 17:22:22 +0000
+Message-ID: <197978.c1293840643@nixpkgs.nixlore.dev>
+In-Reply-To: <197978@nixpkgs.nixlore.dev>
+References: <197978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197932#issuecomment-1293834914
-X-GitHub-Login: thrifty-txt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197978#issuecomment-1293840643
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is my first PR on nixpkgs so I'm not sure that I've done everything right, please let me know!
+> Please fix the commit message to reflect the previous version.
+
+Thanks for your feedback. Fixed.
