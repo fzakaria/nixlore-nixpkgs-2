@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "KFearsoff" <KFearsoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fheroes2: 0.9.20 -> fheroes2-android
-Date: Thu, 27 Oct 2022 07:53:22 +0000
-Message-ID: <198000.c1293133569@nixpkgs.nixlore.dev>
-In-Reply-To: <198000@nixpkgs.nixlore.dev>
-References: <198000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/grafana: add default value back to settings.server.socket
+Date: Thu, 27 Oct 2022 07:55:22 +0000
+Message-ID: <197987.c1293135834@nixpkgs.nixlore.dev>
+In-Reply-To: <197987@nixpkgs.nixlore.dev>
+References: <197987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198000#issuecomment-1293133569
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197987#issuecomment-1293135834
+X-GitHub-Login: KFearsoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like we want to fix the update script (e.g use gitUpdater) and ignore some tags like https://github.com/ihhub/fheroes2/blob/1a44dba/.github/workflows/android.yml#L53 :thinking: /cc @trofi
+The reason I have removed the default value was because Grafana default for `server.socket1 is `/tmp/grafana.sock`, which I think is not particularly useful, so I felt that by removing the default value outright I give the user a need to choose.
+
+That said, I don't know much about sockets and I don't feel strongly about that default, so LGTM.
