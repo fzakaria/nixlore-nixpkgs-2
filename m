@@ -1,20 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hip: fix cmake installation directories
-Date: Thu, 27 Oct 2022 00:10:50 +0000
-Message-ID: <197838.c1292795707@nixpkgs.nixlore.dev>
-In-Reply-To: <197838@nixpkgs.nixlore.dev>
-References: <197838@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_libxml2:_2.10.2_=E2=86=92_2.10.3?=
+Date: Thu, 27 Oct 2022 00:20:36 +0000
+Message-ID: <197973.c1292803904@nixpkgs.nixlore.dev>
+In-Reply-To: <197973@nixpkgs.nixlore.dev>
+References: <197973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197838#issuecomment-1292795707
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197973#issuecomment-1292803904
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 197838` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Cherry-picked to master for testing
 
-  2 packages built:
-
-- blender-hip
-- hip
+This is targeted at master already. Going to get some sleep before i'll think about that.
