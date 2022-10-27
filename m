@@ -1,39 +1,22 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] pythonPackages.pythonefl: add update script
-Date: Thu, 27 Oct 2022 13:44:23 +0000
-Message-ID: <198067.patch.cd0ea3fea654@nixpkgs.nixlore.dev>
-In-Reply-To: <198067@nixpkgs.nixlore.dev>
-References: <198067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pypamtest: use toPythonModule for bindings
+Date: Thu, 27 Oct 2022 13:46:34 +0000
+Message-ID: <198066.c1293551647@nixpkgs.nixlore.dev>
+In-Reply-To: <198066@nixpkgs.nixlore.dev>
+References: <198066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198067/commits/cd0ea3fea654d67d3a9f38e8bf17e271b3996551
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198066#issuecomment-1293551647
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-efl/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Result of `nixpkgs-review pr 198066` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/python-efl/default.nix b/pkgs/development/python-modules/python-efl/default.nix
-index beca9b848944..847c167fa20b 100644
---- a/pkgs/development/python-modules/python-efl/default.nix
-+++ b/pkgs/development/python-modules/python-efl/default.nix
-@@ -6,6 +6,7 @@
- , dbus-python
- , packaging
- , enlightenment
-+, directoryListingUpdater
- }:
- 
- # Should be bumped along with EFL!
-@@ -39,6 +40,8 @@ buildPythonPackage rec {
- 
-   doCheck = false;
- 
-+  passthru.updateScript = directoryListingUpdater { };
-+
-   meta = with lib; {
-     description = "Python bindings for Enlightenment Foundation Libraries";
-     homepage = "https://github.com/DaveMDS/python-efl";
+  4 packages built:
+
+- fprintd
+- fprintd-tod
+- python310Packages.pypamtest
+- python39Packages.pypamtest
