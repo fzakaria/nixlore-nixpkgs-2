@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-crt-cpp: 0.17.32 -> 0.18.7
-Date: Wed, 26 Oct 2022 22:07:39 +0000
-Message-ID: <190207.merged.1666822059@nixpkgs.nixlore.dev>
-In-Reply-To: <190207@nixpkgs.nixlore.dev>
-References: <190207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services/garage: init
+Date: Thu, 27 Oct 2022 00:12:15 +0000
+Message-ID: <190181.r1157426537@nixpkgs.nixlore.dev>
+In-Reply-To: <190181@nixpkgs.nixlore.dev>
+References: <190181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190207
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190181#pullrequestreview-1157426537
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4544c015acbe5a7b78ca16c3be965a1991c4321e.
+Approved.
+
+I think we should merge this so we can get some usage, the tests are more than good enough. I know I want to use this module.
+
+Reviewed-by: MatthewCroughan <MatthewCroughan@users.noreply.github.com>
