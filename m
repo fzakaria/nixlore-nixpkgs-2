@@ -1,21 +1,17 @@
-From: "lorenz" <lorenz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NetworkManager's nm-online kills nixos-rebuild
-Date: Mon, 10 Oct 2022 21:14:38 +0000
-Message-ID: <180175.c1273827251@nixpkgs.nixlore.dev>
-In-Reply-To: <180175@nixpkgs.nixlore.dev>
-References: <180175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoscope: init at unstable-2022-08-01
+Date: Thu, 27 Oct 2022 11:54:15 +0000
+Message-ID: <180186.c1293414292@nixpkgs.nixlore.dev>
+In-Reply-To: <180186@nixpkgs.nixlore.dev>
+References: <180186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180175#issuecomment-1273827251
-X-GitHub-Login: lorenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180186#issuecomment-1293414292
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW I've "fixed" this by setting
-```nix
-# udev 250 doesn't reliably reinitialize devices after restart
-systemd.services.systemd-udevd.restartIfChanged = false;
-```
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-But this is really an upstream systemd bug.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1317
