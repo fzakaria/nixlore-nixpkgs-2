@@ -1,46 +1,41 @@
-From: "sweenu" <sweenu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot build python38packages.pycairo on unstable
-Date: Thu, 27 Oct 2022 09:36:09 +0000
-Message-ID: <198036@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] phpExtensions: little cleanup
+Date: Thu, 27 Oct 2022 09:41:59 +0000
+Message-ID: <198037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198036
-X-GitHub-Login: sweenu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198037
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. nix build ".#python38Packages.pycairo"
+###### Description of changes
 
-### Build log
-```
-error: builder for '/nix/store/ndgm8jqasbassscs48zd5fh2d4a86x83-python3.8-pycairo-1.21.0.drv' failed with exit code 1;
-       last 10 log lines:
-       > compilation terminated.
-       > [16/21] Compiling C object cairo/_cairo.cpython-38-x86_64-linux-gnu.so.p/bufferproxy.c.o
-       > FAILED: cairo/_cairo.cpython-38-x86_64-linux-gnu.so.p/bufferproxy.c.o
-       > gcc -Icairo/_cairo.cpython-38-x86_64-linux-gnu.so.p -Icairo -I../cairo -I/nix/store/vc95a7ahizgj62q8kfbrfhah7c8b481b-python3-3.8.15/include/python3.8 -I/nix/store/3x7jx65ygxzbkq226n8vd3b1jii6a23x-cairo-1.16.0-dev/include/cairo -I/nix/store/y2qjg1g3ngwmm28ys05g7pkk0nw2jxgh-freetype-2.12.1-dev/include/freetype2 -I/nix/store/y2qjg1g3ngwmm28ys05g7pkk0nw2jxgh-freetype-2.12.1-dev/include -fdiagnostics-color=always -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -fPIC -DPYCAIRO_VERSION_MAJOR=1 -DPYCAIRO_VERSION_MINOR=21 -DPYCAIRO_VERSION_MICRO=0 -Wall -Warray-bounds -Wcast-align -Wconversion -Wextra -Wformat=2 -Wformat-nonliteral -Wformat-security -Wimplicit-function-declaration -Winit-self -Winline -Wmissing-format-attribute -Wmissing-noreturn -Wnested-externs -Wold-style-definition -Wpacked -Wpointer-arith -Wreturn-type -Wshadow -Wsign-compare -Wstrict-aliasing -Wundef -Wunused-but-set-variable -Wswitch-default -Wno-missing-field-initializers -Wno-unused-parameter -fno-strict-aliasing -fvisibility=hidden -MD -MQ cairo/_cairo.cpython-38-x86_64-linux-gnu.so.p/bufferproxy.c.o -MF cairo/_cairo.cpython-38-x86_64-linux-gnu.so.p/bufferproxy.c.o.d -o cairo/_cairo.cpython-38-x86_64-linux-gnu.so.p/bufferproxy.c.o -c ../cairo/bufferproxy.c
-       > In file included from ../cairo/bufferproxy.c:32:
-       > /nix/store/vc95a7ahizgj62q8kfbrfhah7c8b481b-python3-3.8.15/include/python3.8/Python.h:44:10: fatal error: crypt.h: No such file or directory
-       >    44 | #include <crypt.h>
-       >       |          ^~~~~~~~~
-       > compilation terminated.
-       > ninja: build stopped: subcommand failed.
-       For full logs, run 'nix log /nix/store/ndgm8jqasbassscs48zd5fh2d4a86x83-python3.8-pycairo-1.21.0.drv'.
-```
-### Notify maintainers
-There is not maintainer. You made the last commit @mweinelt.
+While searching for a good example to base my php-systemd PR on I found some things to cleanup.
 
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 6.0.0, NixOS, 22.11 (Raccoon), 22.11.20221008.c592415`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(sweenu): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/198036
+GitHub: https://github.com/NixOS/nixpkgs/pull/198037
+base-commit: 483197f61bf5a94d8dc790c25ca2b595187eba5c
