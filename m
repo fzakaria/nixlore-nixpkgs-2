@@ -1,15 +1,15 @@
-From: "mstone" <mstone@users.noreply.github.com>
+From: "cideM" <cideM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: `pkgsCross.aarch64-multiplatform.gcc` is broken on `aarch64-darwin`
-Date: Tue, 18 Oct 2022 14:01:39 +0000
-Message-ID: <137877.c1282449271@nixpkgs.nixlore.dev>
+Date: Thu, 27 Oct 2022 12:10:17 +0000
+Message-ID: <137877.c1293432636@nixpkgs.nixlore.dev>
 In-Reply-To: <137877@nixpkgs.nixlore.dev>
 References: <137877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137877#issuecomment-1282449271
-X-GitHub-Login: mstone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137877#issuecomment-1293432636
+X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow, thanks @zhaofengli for this amazing and persistent debugging — it will be really exciting to have this fixed, pending merging and testing!
+For what it's worth, I used the branch on my M1 MacBook Pro to build https://github.com/cideM/nix-docker which is GNU Hello World put in a Docker container using cross compilation It Just Worked™ @zhaofengli
