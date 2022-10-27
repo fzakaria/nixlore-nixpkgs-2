@@ -1,21 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hackgen-font: init at 2.7.1
-Date: Thu, 27 Oct 2022 21:05:54 +0000
-Message-ID: <196848.rc1007376349@nixpkgs.nixlore.dev>
-In-Reply-To: <196848.patch.d7ce65a977a0@nixpkgs.nixlore.dev>
-References: <196848@nixpkgs.nixlore.dev> <196848.patch.d7ce65a977a0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doctest 0.20.1 is unbroken
+Date: Thu, 27 Oct 2022 21:06:28 +0000
+Message-ID: <196627.c1294062000@nixpkgs.nixlore.dev>
+In-Reply-To: <196627@nixpkgs.nixlore.dev>
+References: <196627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196848#discussion_r1007376349
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196627#issuecomment-1294062000
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/hackgen/default.nix b/pkgs/data/fonts/hackgen/default.nix
-> @@ -0,0 +1,23 @@
-> +{ lib
-> +, fetchzip
-> +}:
-
-For now, add a blank line after this line here...
+Done in 26ec809a99c306268b7d12bd71b823832c8de0bd.
