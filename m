@@ -1,41 +1,77 @@
-From: "maaslalani" <maaslalani@users.noreply.github.com>
+From: "Maas Lalani" <maas@lalani.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vhs: init at 0.1.1
-Date: Thu, 27 Oct 2022 18:36:47 +0000
-Message-ID: <198112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vhs: init at 0.1.1
+Date: Thu, 27 Oct 2022 18:36:48 +0000
+Message-ID: <198112.patch.5da1fe16f564@nixpkgs.nixlore.dev>
+In-Reply-To: <198112@nixpkgs.nixlore.dev>
+References: <198112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198112/commits/5da1fe16f564323fea07295e50f599a1f1e52537
 X-GitHub-Login: maaslalani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Init VHS at `v0.1.1`
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198112
-base-commit: 610fcf1243fef570261c3255e8150b87b11c9604
+ pkgs/applications/misc/vhs/default.nix | 38 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/applications/misc/vhs/default.nix
+
+diff --git a/pkgs/applications/misc/vhs/default.nix b/pkgs/applications/misc/vhs/default.nix
+new file mode 100644
+index 000000000000..5ea0a82c850e
+--- /dev/null
++++ b/pkgs/applications/misc/vhs/default.nix
+@@ -0,0 +1,38 @@
++{ lib, buildGoModule, installShellFiles, fetchFromGitHub, ffmpeg, ttyd, makeWrapper }:
++
++buildGoModule rec {
++  pname = "vhs";
++  version = "0.1.1";
++
++  src = fetchFromGitHub {
++    owner = "charmbracelet";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-wcOLUA/U+xRwo7slnACCURQO7D0F3pFP2/SHDfEHeTA=";
++  };
++
++  vendorHash = "sha256-f8EHDxu+NWAFJx9ujzsiDhNymdEzExmdreP11gV56AI=";
++
++  nativeBuildInputs = [ installShellFiles makeWrapper ];
++  buildInputs = [ ttyd ffmpeg ];
++
++  ldflags = [ "-s" "-w" "-X=main.Version=${version}" ];
++
++  postInstall = ''
++    wrapProgram $out/bin/vhs --prefix PATH : ${lib.makeBinPath [ ffmpeg ttyd ]}
++    $out/bin/vhs man > vhs.1
++    installManPage vhs.1
++    installShellCompletion --cmd vhs \
++      --bash <($out/bin/vhs completion bash) \
++      --fish <($out/bin/vhs completion fish) \
++      --zsh <($out/bin/vhs completion zsh)
++  '';
++
++  meta = with lib; {
++    description = "A tool for generating terminal GIFs with code";
++    homepage = "https://github.com/charmbracelet/vhs";
++    changelog = "https://github.com/charmbracelet/vhs/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ maaslalani ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 280a19e09888..2085a91b9f79 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -37201,6 +37201,8 @@ with pkgs;
+ 
+   vazir-fonts = callPackage ../data/fonts/vazir-fonts { };
+ 
++  vhs = callPackage ../applications/misc/vhs { };
++
+   vgmstream = callPackage ../applications/audio/vgmstream { };
+ 
+   viddy = callPackage ../tools/misc/viddy { };
