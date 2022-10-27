@@ -1,23 +1,29 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scapy: build with libpcap
-Date: Thu, 27 Oct 2022 04:53:09 +0000
-Message-ID: <186349.rc1006401324@nixpkgs.nixlore.dev>
-In-Reply-To: <186349.rc944907482@nixpkgs.nixlore.dev>
-References: <186349@nixpkgs.nixlore.dev> <186349.rc944907482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: Add option to influence override strategies in systemd units
+Date: Thu, 27 Oct 2022 10:25:01 +0000
+Message-ID: <186314.c1293316134@nixpkgs.nixlore.dev>
+In-Reply-To: <186314@nixpkgs.nixlore.dev>
+References: <186314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186349#discussion_r1006401324
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186314#issuecomment-1293316134
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scapy/default.nix b/pkgs/development/python-modules/scapy/default.nix
-> @@ -24,8 +25,20 @@ buildPythonPackage rec {
->      sha256 = "0nxci1v32h5517gl9ic6zjq8gc8drwr0n5pz04c91yl97xznnw94";
->    };
->  
-> +  patches = [
-> +    ./find-library.patch
+The test now fails to build:
 
-?
+```
+❯ nix-build nixos/tests/systemd-machinectl.nix
+error: attribute 'overrideStrategy' missing
+
+       at /home/flokli/dev/nixos/nixpkgs/nixos/lib/systemd-lib.nix:197:35:
+
+          196|           (n: v: v.unit)
+          197|           (lib.filterAttrs (n: v: v.overrideStrategy == "asDropinIfExists") units))}; do
+             |                                   ^
+          198|         fn=$(basename $i/*)
+(use '--show-trace' to show detailed location information)
+
+```
