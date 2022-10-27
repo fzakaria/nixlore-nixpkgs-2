@@ -1,87 +1,55 @@
-From: =?utf-8?q?Anselm_Sch=C3=BCler?= <mail@anselmschueler.com>
+From: "Sintrastes" <Sintrastes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions: add extensions for ruby, flutter and dart
-Date: Thu, 27 Oct 2022 22:24:59 +0000
-Message-ID: <198160.patch.a8d93c006a69@nixpkgs.nixlore.dev>
-In-Reply-To: <198160@nixpkgs.nixlore.dev>
-References: <198160@nixpkgs.nixlore.dev>
+Subject: nix-build fails to build gdal from source on WSL, nixpkgs 22.05
+Date: Thu, 27 Oct 2022 22:27:47 +0000
+Message-ID: <198161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198160/commits/a8d93c006a69953d4d04affe22756596696e4a50
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198161
+X-GitHub-Login: Sintrastes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix     | 44 +++++++++++++++++++
- 1 file changed, 44 insertions(+)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 01e80d1f3e6a..3d44429005de 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -350,6 +350,28 @@ let
-         };
-       };
- 
-+      dart-code.flutter = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "flutter";
-+          publisher = "dart-code";
-+          version = "3.50.0";
-+          sha256 = "sha256-2Mi0BWXfO73BBIZIRJMaQyml+jXBI9d7By+vx9Rg+pE=";
-+        };
-+
-+        meta.license = lib.licenses.mit;
-+      };
-+
-+      dart-code.dart-code = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "dart-code";
-+          publisher = "dart-code";
-+          version = "3.50.0";
-+          sha256 = "sha256-vdECvW4BfuT3H6GD2cH7lVW0f5591pKjXsWyJzzpHYA=";
-+        };
-+
-+        meta.license = lib.licenses.mit;
-+      };
-+
-       ms-python.vscode-pylance = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "vscode-pylance";
-@@ -2082,6 +2104,17 @@ let
-         };
-       };
- 
-+      rebornix.ruby = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "ruby";
-+          publisher = "rebornix";
-+          version = "0.28.1";
-+          sha256 = "sha256-HAUdv+2T+neJ5aCGiQ37pCO6x6r57HIUnLm4apg9L50=";
-+        };
-+
-+        meta.license = lib.licenses.mit;
-+      };
-+
-       richie5um2.snake-trail = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "snake-trail";
-@@ -2758,6 +2791,17 @@ let
- 
-       WakaTime.vscode-wakatime = callPackage ./wakatime { };
- 
-+      wingrunr21.vscode-ruby = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "vscode-ruby";
-+          publisher = "wingrunr21";
-+          version = "0.28.0";
-+          sha256 = "sha256-H3f1+c31x+lgCzhgTb0uLg9Bdn3pZyJGPPwfpCYrS70=";
-+        };
-+
-+        meta.license = lib.licenses.mit;
-+      };
-+
-       wholroyd.jinja = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "jinja";
+### Steps To Reproduce
+
+1. Download the [default.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/gdal/default.nix) for gdal on the 22.05 tag.
+2. Build with `nix-build -E 'with import <nixpkgs> {}; callPackage ./default.nix {}'`
+
+Expected: The package builds successfully.
+
+Actual: The build fails.
+
+### Build log
+
+https://gist.github.com/Sintrastes/912480e075fb7818345f80e4f4ddeebb
+
+### Additional context
+
+I am attempting to build a variant of gdal from source, as the only gdal packages I could find on nixpkgs do not include the java bindings, which I need.
+
+Thus, I downloaded the `default.nix` for building gdal from [here](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/gdal/default.nix) on the 22.05 tag (which is the same as the version of nixpkgs I am using), and attempted to modify it to include the java bindings I need.
+
+However, it seems that for some reason I am unable to build this `default.nix` on my machine even without any modifications.
+
+### Notify maintainers
+
+@risicle
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/jkv35nzx1nh8g0d5p94k8i4zjg8j8i37-nix-info
+copying path '/nix/store/jkv35nzx1nh8g0d5p94k8i4zjg8j8i37-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.16.3-microsoft-standard-WSL2, Ubuntu, 20.04 LTS (Focal Fossa), nobuild`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.1`
+ - channels(bedelln): `"nixpkgs-22.05"`
+ - nixpkgs: `/home/bedelln/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/198161
