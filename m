@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "arcuru" <arcuru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: deltachat-desktop: build fails
-Date: Thu, 27 Oct 2022 18:03:06 +0000
-Message-ID: <195741.c1293883485@nixpkgs.nixlore.dev>
-In-Reply-To: <195741@nixpkgs.nixlore.dev>
-References: <195741@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/mullvad-vpn:_add_cross-platform_availabil?= =?utf-8?q?ity_announcement_to_re=E2=80=A6?=
+Date: Thu, 27 Oct 2022 19:05:26 +0000
+Message-ID: <195594.c1293947614@nixpkgs.nixlore.dev>
+In-Reply-To: <195594@nixpkgs.nixlore.dev>
+References: <195594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195741#issuecomment-1293883485
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195594#issuecomment-1293947614
+X-GitHub-Login: arcuru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any reason to use 1.86 version of lib while pkgs.libdetachat is at 1.97.0?
-
-1.86.0 is what version 1.30.1 of deltachat-desktop is compatible with: https://github.com/deltachat/deltachat-desktop/blob/v1.30.1/package.json#L87
+I realized that this change does not make sense without #198116
