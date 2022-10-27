@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-22.05] libtasn1: 4.18.0 -> 4.19.0
-Date: Wed, 26 Oct 2022 23:51:29 +0000
-Message-ID: <197591.merged.1666828289@nixpkgs.nixlore.dev>
-In-Reply-To: <197591@nixpkgs.nixlore.dev>
-References: <197591@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_libxml2:_2.10.2_=E2=86=92_2.10.3?=
+Date: Thu, 27 Oct 2022 00:01:33 +0000
+Message-ID: <197973.c1292789710@nixpkgs.nixlore.dev>
+In-Reply-To: <197973@nixpkgs.nixlore.dev>
+References: <197973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197591
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197973#issuecomment-1292789710
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-22.05 as ae221f0a105485f96a5d826faf355dc22a81f93d.
+Cherry-picked to master for testing, successfully built `python310Packages.lxml`, `postgresql_14` (tests enabled), `libxmlxx`, `glib`, `xmlsec`, `perlPackages.XMLLibXML` on macos 10.15.
