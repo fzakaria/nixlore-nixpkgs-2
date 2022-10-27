@@ -1,15 +1,27 @@
-From: "L-as" <L-as@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsa-lib: 1.2.7.2 -> 1.2.8
-Date: Thu, 27 Oct 2022 13:19:42 +0000
-Message-ID: <197911.c1293516723@nixpkgs.nixlore.dev>
-In-Reply-To: <197911@nixpkgs.nixlore.dev>
-References: <197911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-tools: add darwin support
+Date: Thu, 27 Oct 2022 13:20:08 +0000
+Message-ID: <197959.rc1006864245@nixpkgs.nixlore.dev>
+In-Reply-To: <197959.patch.f5c5d4250420@nixpkgs.nixlore.dev>
+References: <197959@nixpkgs.nixlore.dev> <197959.patch.f5c5d4250420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197911#issuecomment-1293516723
-X-GitHub-Login: L-as
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197959#discussion_r1006864245
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haven't tested this yet
+> diff --git a/pkgs/tools/misc/android-tools/default.nix b/pkgs/tools/misc/android-tools/default.nix
+> @@ -28,13 +28,30 @@ stdenv.mkDerivation rec {
+> [...]
+> +  NIX_CFLAGS_COMPILE = lib.optionals stdenv.isDarwin [
+> +    "-D_DARWIN_C_SOURCE"
+> +  ];
+> +
+> +  NIX_LDFLAGS = lib.optionals stdenv.isDarwin [
+> +    "-framework CoreFoundation"
+> +    "-framework IOKit"
+> +  ];
+
+Was there a reason these went here instead of `buildInputs`?
