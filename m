@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubectl-tree: 0.4.2 -> 0.4.3
-Date: Thu, 27 Oct 2022 11:49:56 +0000
-Message-ID: <198058.patch.64a3c0169c1f@nixpkgs.nixlore.dev>
-In-Reply-To: <198058@nixpkgs.nixlore.dev>
-References: <198058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nixpkgs.nix: Fix assertion when nixpkgs.pkgs is set
+Date: Thu, 27 Oct 2022 11:58:11 +0000
+Message-ID: <198056.merged.1666871891@nixpkgs.nixlore.dev>
+In-Reply-To: <198056@nixpkgs.nixlore.dev>
+References: <198056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198058/commits/64a3c0169c1f9b586543af87e391e80a12d6d3b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198056
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/kubectl-tree/default.nix             | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/kubectl-tree/default.nix b/pkgs/applications/networking/cluster/kubectl-tree/default.nix
-index 0ee6c44ba072..5a6d0efc0584 100644
---- a/pkgs/applications/networking/cluster/kubectl-tree/default.nix
-+++ b/pkgs/applications/networking/cluster/kubectl-tree/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kubectl-tree";
--  version = "0.4.2";
-+  version = "0.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "ahmetb";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-tE3ujknd7GDjTPIzZaL1Ynm6F9tJI/R1u2l0nCttjrI=";
-+    sha256 = "sha256-J4/fiTECcTE0N2E+MPrQKE9Msvvm8DLdvLbnDUnUo74=";
-   };
- 
--  vendorSha256 = "sha256-EQEsOJ/IZoR+9CjfFtQmBGeUXgmtACDvvpKCgnep+go=";
-+  vendorSha256 = "sha256-iblEfpYOvTjd3YXQ3Mmj5XckivHoXf4336H+F7NEfBA=";
- 
-   meta = with lib; {
-     description = "kubectl plugin to browse Kubernetes object hierarchies as a tree";
+Merged into master as 948fd41c777c6c9eb061773ef9c394ee4d43546d.
