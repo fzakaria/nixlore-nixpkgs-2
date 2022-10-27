@@ -1,37 +1,39 @@
 From: "Aaron L. Zeng" <me@bcc32.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] ocamlPackages.fzf: init at 0.15.0
-Date: Thu, 27 Oct 2022 05:43:10 +0000
-Message-ID: <198009.patch.1adcc30ff9b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ocamlPackages.ppx_jsonaf_conv: init at 0.15.1
+Date: Thu, 27 Oct 2022 05:43:11 +0000
+Message-ID: <198009.patch.c88055e30220@nixpkgs.nixlore.dev>
 In-Reply-To: <198009@nixpkgs.nixlore.dev>
 References: <198009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198009/commits/1adcc30ff9b85d4bd85aae85c73275aae7b4c905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198009/commits/c88055e302201283824218e553d482cd75b44cd4
 X-GitHub-Login: bcc32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/janestreet/0.15.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/ocaml-modules/janestreet/0.15.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/development/ocaml-modules/janestreet/0.15.nix b/pkgs/development/ocaml-modules/janestreet/0.15.nix
-index 24e27d24e8d1..b922acc6885c 100644
+index b922acc6885c..200adde31d39 100644
 --- a/pkgs/development/ocaml-modules/janestreet/0.15.nix
 +++ b/pkgs/development/ocaml-modules/janestreet/0.15.nix
-@@ -362,6 +362,14 @@ with self;
-     propagatedBuildInputs = [ core ppx_jane ];
+@@ -656,6 +656,16 @@ with self;
+     propagatedBuildInputs = [ base_quickcheck ppx_bin_prot ppx_disable_unused_warnings ppx_expect ppx_fixed_literal ppx_ignore_instrumentation ppx_log ppx_module_timer ppx_optcomp ppx_optional ppx_pipebang ppx_stable ppx_string ppx_typerep_conv ppx_variants_conv ];
    };
  
-+  fzf = janePackage {
-+    pname = "fzf";
++  ppx_jsonaf_conv = janePackage {
++    pname = "ppx_jsonaf_conv";
++    version = "0.15.1";
++    hash = "0wprs7qmscklyskj4famhaqqisi6jypy414aqba14qdyi43w0cv3";
 +    minimumOCamlVersion = "4.08";
-+    hash = "1ha0i6dx5bgwzbdi4rn98wjwi2imv5p2i7qs7hy0c6cmg88xbdry";
-+    meta.description = "A library for running the fzf command line tool";
-+    propagatedBuildInputs = [ async core_kernel ppx_jane ];
++    meta.description =
++      "[@@deriving] plugin to generate Jsonaf conversion functions";
++    propagatedBuildInputs = [ base jsonaf ppx_jane ppxlib ];
 +  };
 +
-   higher_kinded = janePackage {
-     pname = "higher_kinded";
-     minimumOCamlVersion = "4.09";
+   ppx_js_style = janePackage {
+     pname = "ppx_js_style";
+     hash = "0q2p9pvmlncgv0hprph95xiv7s6q44ynvp4yl4dckf1qx68rb3ba";
