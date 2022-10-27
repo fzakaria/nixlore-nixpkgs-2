@@ -1,23 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-font: 2017-03-30 -> 2.010
-Date: Thu, 27 Oct 2022 17:35:26 +0000
-Message-ID: <196705.rc1007179636@nixpkgs.nixlore.dev>
-In-Reply-To: <196705.rc1006703655@nixpkgs.nixlore.dev>
-References: <196705@nixpkgs.nixlore.dev> <196705.rc1006703655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: rewrite customizing-packages section
+Date: Thu, 27 Oct 2022 18:17:41 +0000
+Message-ID: <196955.c1293898583@nixpkgs.nixlore.dev>
+In-Reply-To: <196955@nixpkgs.nixlore.dev>
+References: <196955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196705#discussion_r1007179636
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196955#issuecomment-1293898583
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/go-font/default.nix b/pkgs/data/fonts/go-font/default.nix
-> @@ -1,11 +1,11 @@
->  { lib, fetchgit }:
->  
->  let
-> -  version = "2017-03-30";
-> +  version = "2022-06-17";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I'm in favor! I think you forgot to update the version string in the expression, though.
+https://discourse.nixos.org/t/customizing-packages-in-nix/22523/6
