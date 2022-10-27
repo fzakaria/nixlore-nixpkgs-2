@@ -1,39 +1,39 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signalbackup-tools: use new `--config` option in build script
-Date: Thu, 27 Oct 2022 17:53:20 +0000
-Message-ID: <198099.patch.b31f3ce2c483@nixpkgs.nixlore.dev>
-In-Reply-To: <198099@nixpkgs.nixlore.dev>
-References: <198099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainer: add github name and id to laalsaas
+Date: Thu, 27 Oct 2022 17:53:27 +0000
+Message-ID: <198100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198099/commits/b31f3ce2c483decbf5ed8e17dabb7a4f63749e21
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198100
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/signalbackup-tools/default.nix     | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-index 34514b5dcd46..f47d5ee1fd11 100644
---- a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
-@@ -17,15 +17,9 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ openssl sqlite ];
- 
--  # Manually define `CXXFLAGS` and `LDFLAGS` on Darwin since the build scripts includes flags
--  # that don't work on Darwin.
-   buildPhase = ''
-     runHook preBuild
--  '' + lib.optionalString stdenv.isDarwin ''
--    export CXXFLAGS="-Wall -Wextra -Wshadow -Wold-style-cast -Woverloaded-virtual -pedantic -O3"
--    export LDFLAGS="-Wall -Wextra -O3"
--  '' + ''
--    ./BUILDSCRIPT_MULTIPROC.bash44
-+    ./BUILDSCRIPT_MULTIPROC.bash44${lib.optionalString stdenv.isDarwin " --config nixpkgs-darwin"}
-     runHook postBuild
-   '';
- 
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/198100
+base-commit: d10e09d6d70b892b906dd040613bed48863b7d02
