@@ -1,60 +1,84 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/25] haskellPackages.extensions: remove stale override and unbreak
-Date: Thu, 27 Oct 2022 19:50:27 +0000
-Message-ID: <198127.patch.94da83f419af@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/25] haskellPackages.citeproc: enable executable installed to bin output
+Date: Thu, 27 Oct 2022 19:50:28 +0000
+Message-ID: <198127.patch.6451493ab523@nixpkgs.nixlore.dev>
 In-Reply-To: <198127@nixpkgs.nixlore.dev>
 References: <198127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198127/commits/94da83f419af2380db922991e78f6b73e8d48708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198127/commits/6451493ab523743825c6df08f70d3e74d7b1a6a9
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix      | 3 ---
- .../haskell-modules/configuration-hackage2nix/broken.yaml      | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix          | 2 --
- 3 files changed, 6 deletions(-)
+ .../configuration-hackage2nix/main.yaml            |  1 +
+ .../haskell-modules/configuration-nix.nix          | 14 ++++++++++++++
+ .../haskell-modules/hackage-packages.nix           |  2 ++
+ 3 files changed, 17 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 7e0c06cd8115..d9662276de08 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1916,9 +1916,6 @@ self: super: {
-   # 2021-04-02: Outdated optparse-applicative bound is fixed but not realeased on upstream.
-   trial-optparse-applicative = assert super.trial-optparse-applicative.version == "0.0.0.0"; doJailbreak super.trial-optparse-applicative;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index ca5decb685b5..51e58be7f3d7 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -416,6 +416,7 @@ package-maintainers:
+     - rel8
+     - regex-rure
+     - jacinda
++    - citeproc
+     # owothia
+     - irc-client
+     - chatter
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 651000b30716..98de2cca6156 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -27,6 +27,10 @@
+ # If you have an override of this kind, see configuration-common.nix instead.
+ { pkgs, haskellLib }:
  
--  # 2021-04-02: Outdated optparse-applicative bound is fixed but not realeased on upstream.
--  extensions = assert super.extensions.version == "0.0.0.1"; doJailbreak super.extensions;
--
-   # 2021-04-02: iCalendar is basically unmaintained.
-   # There are PRs for bumping the bounds: https://github.com/chrra/iCalendar/pull/46
-   iCalendar = overrideCabal {
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 0f574b7ae6d2..9cdda695b1c9 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -1391,7 +1391,6 @@ broken-packages:
-   - extended-containers
-   - extensible-effects-concurrent
-   - extensible-skeleton
--  - extensions
-   - Extra
-   - extractelf
-   - ez3
++let
++  inherit (pkgs) lib;
++in
++
+ with haskellLib;
+ 
+ # All of the overrides in this set should look like:
+@@ -788,6 +792,16 @@ self: super: builtins.intersectAttrs super {
+   # Tests access internet
+   prune-juice = dontCheck super.prune-juice;
+ 
++  citeproc = lib.pipe super.citeproc [
++    enableSeparateBinOutput
++    # Enable executable being built and add missing dependencies
++    (enableCabalFlag "executable")
++    (addBuildDepends [ self.aeson-pretty ])
++    # TODO(@sternenseemann): we may want to enable that for improved performance
++    # Is correctness good enough since 0.5?
++    (disableCabalFlag "icu")
++  ];
++
+   # based on https://github.com/gibiansky/IHaskell/blob/aafeabef786154d81ab7d9d1882bbcd06fc8c6c4/release.nix
+   ihaskell = overrideCabal (drv: {
+     # ihaskell's cabal file forces building a shared executable, which we need
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index b24e20f1f825..5190f34178d7 100644
+index 5190f34178d7..590122de2dff 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -95388,9 +95388,7 @@ self: {
+@@ -58840,6 +58840,7 @@ self: {
         ];
-        description = "Parse Haskell Language Extensions";
-        license = lib.licenses.mpl20;
--       hydraPlatforms = lib.platforms.none;
-        mainProgram = "extensions";
--       broken = true;
+        description = "Generates citations and bibliography from CSL styles";
+        license = lib.licenses.bsd2;
++       maintainers = [ lib.maintainers.sternenseemann ];
       }) {};
  
-   "external-sort" = callPackage
+   "citeproc_0_8_0_2" = callPackage
+@@ -58867,6 +58868,7 @@ self: {
+        description = "Generates citations and bibliography from CSL styles";
+        license = lib.licenses.bsd2;
+        hydraPlatforms = lib.platforms.none;
++       maintainers = [ lib.maintainers.sternenseemann ];
+      }) {};
+ 
+   "citeproc-hs" = callPackage
