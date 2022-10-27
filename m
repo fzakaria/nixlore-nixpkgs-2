@@ -1,39 +1,45 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waybox: fix cross compilation by adding wayland-scanner
-Date: Thu, 27 Oct 2022 06:41:55 +0000
-Message-ID: <198015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waybox: fix cross compilation by adding wayland-scanner
+Date: Thu, 27 Oct 2022 06:41:56 +0000
+Message-ID: <198015.patch.c3e23153b567@nixpkgs.nixlore.dev>
+In-Reply-To: <198015@nixpkgs.nixlore.dev>
+References: <198015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198015/commits/c3e23153b56761498c7812c3c18e47639f0e7ba4
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (cross)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198015
-base-commit: 36576ebbc67a89bc72369ab2cd91c50f177a889a
+ pkgs/applications/window-managers/waybox/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/window-managers/waybox/default.nix b/pkgs/applications/window-managers/waybox/default.nix
+index ad3028b4ac03..4fab49544113 100644
+--- a/pkgs/applications/window-managers/waybox/default.nix
++++ b/pkgs/applications/window-managers/waybox/default.nix
+@@ -6,6 +6,7 @@
+ , ninja
+ , libxkbcommon
+ , wayland
++, wayland-scanner
+ , wayland-protocols
+ , wlroots
+ , pixman
+@@ -25,7 +26,13 @@ stdenv.mkDerivation rec {
+     hash = "sha256-G32cGmOwmnuVlj1hCq9NRti6plJbkAktfzM4aYzQ+k8=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config meson ninja ];
++  nativeBuildInputs = [
++    pkg-config
++    meson
++    ninja
++    wayland-scanner
++  ];
++
+   buildInputs = [
+     libxkbcommon
+     wayland
