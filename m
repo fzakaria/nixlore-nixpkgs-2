@@ -1,13 +1,13 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "dukc" <dukc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ldc: bump; dmd: bump, fix on Darwin, cleanup
-Date: Wed, 26 Oct 2022 17:01:22 +0000
-Message-ID: <185507.rc1005951681@nixpkgs.nixlore.dev>
+Date: Thu, 27 Oct 2022 18:04:59 +0000
+Message-ID: <185507.rc1007204746@nixpkgs.nixlore.dev>
 In-Reply-To: <185507.rc1004618427@nixpkgs.nixlore.dev>
 References: <185507@nixpkgs.nixlore.dev> <185507.rc1004618427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185507#discussion_r1005951681
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185507#discussion_r1007204746
+X-GitHub-Login: dukc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  patchPhase = ''
 > +    runHook prePatch
 
-I've moved the patches from manual patch calls with `--directory` arguments into `patches` with the `fetchpatch`-equivalent options (`stripLen` & `extraPrefix`), tested by building 2.087.0. I hope the comment was just about how to fetch & apply these with the way the `srcs` are composited (or rather not-composited), because I can't think of anything else that would require such a weird handling.
+Yes the comment was about that. I was not aware of the `extraPrefix`/`stripLen` options. Thanks - this is indeed better.
