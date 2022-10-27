@@ -1,15 +1,24 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] ungoogled-chromium: 106.0.5249.103 -> 106.0.5249.119
-Date: Thu, 27 Oct 2022 01:26:09 +0000
-Message-ID: <195711.merged.1666833969@nixpkgs.nixlore.dev>
-In-Reply-To: <195711@nixpkgs.nixlore.dev>
-References: <195711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.wxPython_4_0: fix build on aarch64-darwin
+Date: Thu, 27 Oct 2022 01:31:59 +0000
+Message-ID: <195670.rc1006322072@nixpkgs.nixlore.dev>
+In-Reply-To: <195670.rc1006027410@nixpkgs.nixlore.dev>
+References: <195670@nixpkgs.nixlore.dev> <195670.rc1006027410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195711
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195670#discussion_r1006322072
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 4479e24f2f20170709845c050aad710272272c26.
+> diff --git a/pkgs/development/libraries/wxwidgets/wxGTK30.nix b/pkgs/development/libraries/wxwidgets/wxGTK30.nix
+> @@ -1,29 +1,37 @@
+>  { lib
+>  , stdenv
+> +, expat
+>  , fetchFromGitHub
+>  , gst_all_1
+> +, withGtk2 ? true
+
+In the meantime, I'm pretty sure that we can drop GTK2 from wxGTK31 after #194682.
