@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ptcollab: 0.6.3.0 -> 0.6.4.1
-Date: Thu, 27 Oct 2022 13:09:18 +0000
-Message-ID: <196741.merged.1666876158@nixpkgs.nixlore.dev>
-In-Reply-To: <196741@nixpkgs.nixlore.dev>
-References: <196741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mojave-gtk-theme: 2022-06-07 -> 2022-10-21
+Date: Thu, 27 Oct 2022 13:48:25 +0000
+Message-ID: <197052.c1293554223@nixpkgs.nixlore.dev>
+In-Reply-To: <197052@nixpkgs.nixlore.dev>
+References: <197052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196741
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197052#issuecomment-1293554223
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ff9721f6ef9b3605647364a0026743cca5e2582.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1318
