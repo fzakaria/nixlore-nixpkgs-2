@@ -1,27 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.telegraph: 2.1.0 -> 2.2.0
-Date: Fri, 28 Oct 2022 16:46:30 +0000
-Message-ID: <197990.rc1008263220@nixpkgs.nixlore.dev>
-In-Reply-To: <197990.rc1008151779@nixpkgs.nixlore.dev>
-References: <197990@nixpkgs.nixlore.dev> <197990.rc1008151779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: 1.25.2+k3s1 -> 1.25.3+k3s1
+Date: Fri, 28 Oct 2022 17:32:41 +0000
+Message-ID: <197871.c1295268578@nixpkgs.nixlore.dev>
+In-Reply-To: <197871@nixpkgs.nixlore.dev>
+References: <197871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197990#discussion_r1008263220
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197871#issuecomment-1295268578
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/telegraph/default.nix b/pkgs/development/python-modules/telegraph/default.nix
-> @@ -9,14 +9,14 @@
-> [...]
->    disabled = pythonOlder "3.6";
->  
->    src = fetchFromGitHub {
->      repo = "telegraph";
->      owner = "python273";
-> -    sha256 = "ChlQJu4kHkXUf4gOtW5HS+ThP3eQL7LsyANeS/10pLo=";
-> -    rev = "da629de7c00c3b8b0c7ab8ef4bf23caf419a3c6c";
-> +    sha256 = "xARX8lSOftNVYY4InR5vU4OiguCJJJZv/W76G9eLgNY=";
+I'm not sure if bot runs passthru tests because test was broken for multi-node (#198316) and still opened this PR. What happened?
 
-You can stuff the whole thing including the `sha256-` prefix into `hash` instead of using `sha256`.
+Failed evaluation on CI too:
+https://logs.nix.ci/?key=nixos/nixpkgs.197871&attempt_id=1c3d5df9-b300-42df-a747-bfe195ef126c
+
+(This problem is fixed at #198316 still not merged.)
