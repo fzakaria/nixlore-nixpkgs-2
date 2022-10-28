@@ -1,49 +1,76 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/47] python310Packages.pylint: rename GitPython
-Date: Fri, 28 Oct 2022 09:35:30 +0000
-Message-ID: <198244.patch.11661145664a@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/47] opentimestamps-client: update style
+Date: Fri, 28 Oct 2022 09:35:31 +0000
+Message-ID: <198244.patch.b8ee16d6c7b2@nixpkgs.nixlore.dev>
 In-Reply-To: <198244@nixpkgs.nixlore.dev>
 References: <198244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/11661145664ac214c3d61c3a32b5ce403c19021b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/b8ee16d6c7b2ed407f0cbb15fadb9c5cd90b91b1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- enable tests
+- specify license
+- add pythonImportsCheck
+- add changelog to meta
 ---
- pkgs/development/python-modules/pylint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../misc/opentimestamps-client/default.nix    | 31 +++++++++++++------
+ 1 file changed, 22 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
-index 3bc20493dd64..ae06a5001617 100644
---- a/pkgs/development/python-modules/pylint/default.nix
-+++ b/pkgs/development/python-modules/pylint/default.nix
-@@ -12,7 +12,7 @@
- , tomli
- , tomlkit
- , typing-extensions
--, GitPython
-+, gitpython
- , pytest-timeout
- , pytest-xdist
- , pytestCheckHook
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "PyCQA";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-JTFGplqIA6WavwzKOkrm1rHBKNRrplBPvAdEkb/fTlI=";
-+    hash = "sha256-JTFGplqIA6WavwzKOkrm1rHBKNRrplBPvAdEkb/fTlI=";
+diff --git a/pkgs/tools/misc/opentimestamps-client/default.nix b/pkgs/tools/misc/opentimestamps-client/default.nix
+index 6c17cf62a640..93c10530697f 100644
+--- a/pkgs/tools/misc/opentimestamps-client/default.nix
++++ b/pkgs/tools/misc/opentimestamps-client/default.nix
+@@ -1,27 +1,40 @@
+-{ lib, buildPythonApplication, fetchFromGitHub, isPy3k
+-, opentimestamps, appdirs, GitPython, pysocks, fetchpatch, git
++{ lib
++, fetchFromGitHub
++, python3
+ }:
+ 
+-buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "opentimestamps-client";
+   version = "0.7.1";
+-  disabled = (!isPy3k);
++  format = "setuptools";
+ 
+-  # We can't use the pypi source because it doesn't include README.md which is
+-  # needed in setup.py
+   src = fetchFromGitHub {
+     owner = "opentimestamps";
+     repo = "opentimestamps-client";
+     rev = "refs/tags/opentimestamps-client-v${version}";
+-    sha256 = "sha256-0dWaXetRlF1MveBdJ0sAdqJ5HCdn08gkbX+nen/ygsQ=";
++    hash = "sha256-0dWaXetRlF1MveBdJ0sAdqJ5HCdn08gkbX+nen/ygsQ=";
    };
  
-   nativeBuildInputs = [
-@@ -56,7 +56,7 @@ buildPythonPackage rec {
-   '';
- 
-   checkInputs = [
--    GitPython
+-  propagatedBuildInputs = [ opentimestamps appdirs GitPython pysocks ];
++  propagatedBuildInputs = with python3.pkgs; [
++    appdirs
 +    gitpython
-     # https://github.com/PyCQA/pylint/blob/main/requirements_test_min.txt
-     pytest-timeout
-     pytest-xdist
++    opentimestamps
++    pysocks
++  ];
++
++  checkInputs = with python3.pkgs; [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "otsclient"
++  ];
+ 
+   meta = with lib; {
+     description = "Command-line tool to create and verify OpenTimestamps proofs";
+     homepage = "https://github.com/opentimestamps/opentimestamps-client";
+-    license = licenses.lgpl3;
++    changelog = "https://github.com/opentimestamps/opentimestamps-client/releases/tag/opentimestamps-client-v${version}";
++    license = licenses.lgpl3Only;
+     maintainers = with maintainers; [ erikarvstedt ];
+   };
+ }
