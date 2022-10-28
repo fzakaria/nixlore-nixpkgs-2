@@ -1,27 +1,17 @@
-From: "GRBurst" <GRBurst@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcwd: 2019-05-09 -> 1.0
-Date: Fri, 28 Oct 2022 09:43:43 +0000
-Message-ID: <197339.rc1007873052@nixpkgs.nixlore.dev>
-In-Reply-To: <197339.rc1007757846@nixpkgs.nixlore.dev>
-References: <197339@nixpkgs.nixlore.dev> <197339.rc1007757846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.plv8: use default V8
+Date: Fri, 28 Oct 2022 10:29:21 +0000
+Message-ID: <197161.c1294828072@nixpkgs.nixlore.dev>
+In-Reply-To: <197161@nixpkgs.nixlore.dev>
+References: <197161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197339#discussion_r1007873052
-X-GitHub-Login: GRBurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197161#issuecomment-1294828072
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/xcwd/default.nix b/pkgs/tools/X11/xcwd/default.nix
-> @@ -1,14 +1,14 @@
-> [...]
->    pname = "xcwd";
->  
->    src = fetchFromGitHub {
->      owner   = "schischi";
->      repo    = "xcwd";
-> -    rev     = "99738e1176acf3f39c2e709236c3fd87b806f2ed";
-> -    sha256  = "1wvhj5x8ysi1q73f9cw1f6znvp2zivd8pp6z1p3znw732h4zlv6v";
-> +    rev     = "9d0553cd0e3ff6fcb89b6c7e9c25429d1fbafb72";
+Please use `postgresqlPackages.plv8` in the commit message so that ofborg can build it automatically.
 
-good point :+1:
+@ofborg build postgresqlPackages.plv8 postgresqlPackages.plv8.tests postgresql13Packages.plv8.tests
