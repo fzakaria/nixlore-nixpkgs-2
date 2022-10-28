@@ -1,43 +1,39 @@
-From: "K900" <me@0upti.me>
+From: "ehamberg" <ehamberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/plasma5: make kpackage able to resolve dependencies
-Date: Fri, 28 Oct 2022 14:27:00 +0000
-Message-ID: <198287.patch.9a48ce4fb2aa@nixpkgs.nixlore.dev>
-In-Reply-To: <198287@nixpkgs.nixlore.dev>
-References: <198287@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] idris2: 0.5.1 -> 0.6.0
+Date: Fri, 28 Oct 2022 14:28:31 +0000
+Message-ID: <198288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198287/commits/9a48ce4fb2aaae9febcec4bb8ea76d37b0c18964
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198288
+X-GitHub-Login: ehamberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Horrible horrible hack, but what can you do.
----
- .../services/x11/desktop-managers/plasma5.nix       | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-index 44faa19bc22a..5d23ea0f98e9 100644
---- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
-+++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-@@ -391,7 +391,18 @@ in
- 
-       environment.etc."X11/xkb".source = xcfg.xkbDir;
- 
--      environment.sessionVariables.PLASMA_USE_QT_SCALING = mkIf cfg.useQtScaling "1";
-+      environment.sessionVariables = {
-+        PLASMA_USE_QT_SCALING = mkIf cfg.useQtScaling "1";
-+
-+        # Needed for things that depend on other store.kde.org packages to install correctly,
-+        # notably Plasma look-and-feel packages (a.k.a. Global Themes)
-+        #
-+        # FIXME: this is annoyingly impure and should really be fixed at source level somehow,
-+        # but kpackage is a library so we can't just wrap the one thing invoking it and be done.
-+        # This also means things won't work for people not on Plasma, but at least this way it
-+        # works for SOME people.
-+        KPACKAGE_DEP_RESOLVERS_PATH = "${pkgs.plasma5Packages.frameworkintegration.out}/libexec/kf5/kpackagehandlers";
-+      };
- 
-       # Enable GTK applications to load SVG icons
-       services.xserver.gdk-pixbuf.modulePackages = [ pkgs.librsvg ];
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/198288
+base-commit: 1e8348a3ad4f0840afe11e289367f04e4e332270
