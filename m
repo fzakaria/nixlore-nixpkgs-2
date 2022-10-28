@@ -1,18 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: sync nginx configuration with upstream's recommendation
-Date: Fri, 28 Oct 2022 20:12:52 +0000
-Message-ID: <198130.c1295420011@nixpkgs.nixlore.dev>
-In-Reply-To: <198130@nixpkgs.nixlore.dev>
-References: <198130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.yuck-vim: init at 2021-08-09
+Date: Fri, 28 Oct 2022 20:17:02 +0000
+Message-ID: <198278.merged.1666988222@nixpkgs.nixlore.dev>
+In-Reply-To: <198278@nixpkgs.nixlore.dev>
+References: <198278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198130#issuecomment-1295420011
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198278
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd wait with review until the upstream PR is merged.
-
-~~Guess it won't be soon :(~~
-PR with Brotli compression hanging open for a very long time.
+Merged into master as f915e72b6d6284a8bb33c33336de5358d30859b9.
