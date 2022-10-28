@@ -1,46 +1,31 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "Astro" <astro@spaceboyz.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] direwolf: unbreak by bumping GPSD_API_MAJOR_VERSION patch to 14
-Date: Fri, 28 Oct 2022 02:54:24 +0000
-Message-ID: <198195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] direwolf: unbreak by bumping GPSD_API_MAJOR_VERSION patch to 14
+Date: Fri, 28 Oct 2022 02:54:25 +0000
+Message-ID: <198195.patch.eaf6b64c7c08@nixpkgs.nixlore.dev>
+In-Reply-To: <198195@nixpkgs.nixlore.dev>
+References: <198195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198195/commits/eaf6b64c7c08f1ed4a35f55fda380a001d63e9c0
 X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Solves this FTBS:
-```
-/build/source/src/dwgpsd.c:64:2: error: #error libgps API version might be incompatible.
-   64 | #error libgps API version might be incompatible.
-      |  ^~~~~
-make[2]: *** [src/CMakeFiles/direwolf.dir/build.make:916: src/CMakeFiles/direwolf.dir/dwgpsd.c.o] Error 1
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198195
-base-commit: 498ebaf86df2a5fc4ec461acd6778b766528232d
+ pkgs/applications/radio/direwolf/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/radio/direwolf/default.nix b/pkgs/applications/radio/direwolf/default.nix
+index 46303d9c92ab..d3c01aff7695 100644
+--- a/pkgs/applications/radio/direwolf/default.nix
++++ b/pkgs/applications/radio/direwolf/default.nix
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+       --replace 'Terminal=false' 'Terminal=true' \
+       --replace 'Exec=@APPLICATION_DESKTOP_EXEC@' 'Exec=direwolf'
+     substituteInPlace src/dwgpsd.c \
+-      --replace 'GPSD_API_MAJOR_VERSION > 11' 'GPSD_API_MAJOR_VERSION > 12'
++      --replace 'GPSD_API_MAJOR_VERSION > 11' 'GPSD_API_MAJOR_VERSION > 14'
+   '';
+ 
+   meta = {
