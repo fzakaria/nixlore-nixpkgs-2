@@ -1,111 +1,35 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] retroarch,libretro: general improvements
-Date: Fri, 28 Oct 2022 18:51:23 +0000
-Message-ID: <198271.c1295342962@nixpkgs.nixlore.dev>
-In-Reply-To: <198271@nixpkgs.nixlore.dev>
-References: <198271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.cython: restrict patch to python versions where the API exists
+Date: Fri, 28 Oct 2022 18:52:10 +0000
+Message-ID: <198302.rc1008356188@nixpkgs.nixlore.dev>
+In-Reply-To: <198302.patch.ef5beda91c59@nixpkgs.nixlore.dev>
+References: <198302@nixpkgs.nixlore.dev> <198302.patch.ef5beda91c59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198271#issuecomment-1295342962
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198302#discussion_r1008356188
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 198271` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/Cython/default.nix b/pkgs/development/python-modules/Cython/default.nix
+> @@ -48,8 +48,14 @@ in buildPythonPackage rec {
+> [...]
+>      (fetchpatch {
+>        name = "trashcan.patch";
+> -      url = "https://git.sagemath.org/sage.git/plain/build/pkgs/cython/patches/trashcan.patch?id=4569a839f070a1a38d5dbce2a4d19233d25aeed2";
+> -      sha256 = "sha256-+pOF1XNTEtNseLpqPzrc1Jfwt5hGx7doUoccIhNneYY=";
+> +      url = "https://github.com/cython/cython/commit/f781880b6780117660b2026caadf4a6d7905722f.patch";
+> +      sha256 = "sha256-SnjaJdBZxm3O5gJ5Dxut6+eeVtZv+ygUUNwAwgoiFxg=";
+> +    })
+> +    # This disables the functionality again for >=3.8 because the features have been upstreamed
 
-  93 packages built:
-
-- kodiPackages.libretro-genplus
-- kodiPackages.libretro-mgba
-- kodiPackages.libretro-snes9x
-- libretro.atari800
-- libretro.beetle-gba
-- libretro.beetle-lynx
-- libretro.beetle-ngp
-- libretro.beetle-pce-fast
-- libretro.beetle-pcfx
-- libretro.beetle-psx
-- libretro.beetle-psx-hw
-- libretro.beetle-saturn
-- libretro.beetle-snes
-- libretro.beetle-supafaust
-- libretro.beetle-supergrafx
-- libretro.beetle-vb
-- libretro.beetle-wswan
-- libretro.blastem
-- libretro.bluemsx
-- libretro.bsnes
-- libretro.bsnes-hd
-- libretro.bsnes-mercury
-- libretro.bsnes-mercury-balanced
-- libretro.bsnes-mercury-performance
-- libretro.citra
-- libretro.desmume
-- libretro.desmume2015
-- libretro.dolphin
-- libretro.dosbox
-- libretro.eightyone
-- libretro.fbalpha2012
-- libretro.fbneo
-- libretro.fceumm
-- libretro.flycast
-- libretro.fmsx
-- libretro.freeintv
-- libretro.gambatte
-- libretro.genesis-plus-gx
-- libretro.gpsp
-- libretro.gw
-- libretro.handy
-- libretro.hatari
-- libretro.mame
-- libretro.mame2000
-- libretro.mame2003
-- libretro.mame2003-plus
-- libretro.mame2010
-- libretro.mame2015
-- libretro.mame2016
-- libretro.melonds
-- libretro.mesen
-- libretro.mesen-s
-- libretro.meteor
-- libretro.mgba
-- libretro.mupen64plus
-- libretro.neocd
-- libretro.nestopia
-- libretro.np2kai
-- libretro.nxengine
-- libretro.o2em
-- libretro.opera
-- libretro.parallel-n64
-- libretro.pcsx-rearmed
-- libretro.pcsx2
-- libretro.picodrive
-- libretro.play
-- libretro.ppsspp
-- libretro.prboom
-- libretro.prosystem
-- libretro.puae
-- libretro.quicknes
-- libretro.sameboy
-- libretro.scummvm
-- libretro.smsplus-gx
-- libretro.snes9x
-- libretro.snes9x2002
-- libretro.snes9x2005
-- libretro.snes9x2005-plus
-- libretro.snes9x2010
-- libretro.stella
-- libretro.stella2014
-- libretro.swanstation
-- libretro.tgbdual
-- libretro.thepowdertoy
-- libretro.tic80
-- libretro.vba-m
-- libretro.vba-next
-- libretro.vecx
-- libretro.virtualjaguar
-- libretro.yabause
-- retroarch
-- retroarchBare
-- retroarchFull
+```suggestion
+    # The above commit introduces custom trashcan macros, as well as
+    # compiler changes to use them in Cython-emitted code. The latter
+    # change is still useful, but the former has been upstreamed as of
+    # Python 3.8, and the patch below makes Cython use the upstream
+    # trashcan macros whenever available. This is needed for Python
+    # 3.11 support, because the API used in Cython's implementation
+    # changed: https://github.com/cython/cython/pull/4475
+```
