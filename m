@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "TheOPtimal" <TheOPtimal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages: ensure all derivations provide python modules
-Date: Fri, 28 Oct 2022 17:20:23 +0000
-Message-ID: <194205.c1295256379@nixpkgs.nixlore.dev>
-In-Reply-To: <194205@nixpkgs.nixlore.dev>
-References: <194205@nixpkgs.nixlore.dev>
+Subject: Re: openrazer-daemon: Move application out of python package set
+Date: Fri, 28 Oct 2022 18:44:43 +0000
+Message-ID: <194095.c1295337148@nixpkgs.nixlore.dev>
+In-Reply-To: <194095@nixpkgs.nixlore.dev>
+References: <194095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194205#issuecomment-1295256379
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194095#issuecomment-1295337148
+X-GitHub-Login: TheOPtimal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This seems to have broken `neovim-remote` on the `stdenv` call in `doCheck`.
-
-https://github.com/NixOS/nixpkgs/issues/198281
+yup, my configuration has stopped builing because of this
