@@ -1,42 +1,52 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openrazer-daemon: fix build
-Date: Fri, 28 Oct 2022 22:57:28 +0000
-Message-ID: <198358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openrazer-daemon: fix build
+Date: Fri, 28 Oct 2022 22:57:29 +0000
+Message-ID: <198358.patch.9b95fdf2297d@nixpkgs.nixlore.dev>
+In-Reply-To: <198358@nixpkgs.nixlore.dev>
+References: <198358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198358/commits/9b95fdf2297d0676f44ec965cd9a4db38d348a78
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-After a recent breaking change things built with `buildPythonApplication` can no longer be a part of the python package set.
-
-To be honest, the openrazer-daemon package doesn't really belong in the python package set anyway and should probably be moved out.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198358
-base-commit: 35ca1946064b3a0aba96aca316ed5cdba82b7513
+ pkgs/development/python-modules/openrazer/daemon.nix | 4 ++--
+ pkgs/top-level/all-packages.nix                      | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/openrazer/daemon.nix b/pkgs/development/python-modules/openrazer/daemon.nix
+index 616d69d389b8..4c551bc7150f 100644
+--- a/pkgs/development/python-modules/openrazer/daemon.nix
++++ b/pkgs/development/python-modules/openrazer/daemon.nix
+@@ -1,5 +1,5 @@
+ { lib
+-, buildPythonApplication
++, buildPythonPackage
+ , isPy3k
+ , daemonize
+ , dbus-python
+@@ -16,7 +16,7 @@
+ let
+   common = import ./common.nix { inherit lib fetchFromGitHub; };
+ in
+-buildPythonApplication (common // rec {
++buildPythonPackage (common // rec {
+   pname = "openrazer_daemon";
+ 
+   disabled = !isPy3k;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5e55b57c40d4..c84993867a2b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30883,7 +30883,7 @@ with pkgs;
+ 
+   libopenmpt-modplug = callPackage ../development/libraries/audio/libopenmpt-modplug { };
+ 
+-  openrazer-daemon = with python3Packages; toPythonApplication openrazer-daemon;
++  openrazer-daemon = python3Packages.toPythonApplication python3Packages.openrazer-daemon;
+ 
+   opusfile = callPackage ../applications/audio/opusfile { };
+ 
