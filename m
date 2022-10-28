@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_libxml2:_2.10.2_=E2=86=92_2.10.3?=
-Date: Fri, 28 Oct 2022 08:52:41 +0000
-Message-ID: <197973.c1294720101@nixpkgs.nixlore.dev>
-In-Reply-To: <197973@nixpkgs.nixlore.dev>
-References: <197973@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_2.1.6_=E2=86=92_2.1.7-staging?=
+Date: Fri, 28 Oct 2022 08:55:34 +0000
+Message-ID: <197898.rc1007824014@nixpkgs.nixlore.dev>
+In-Reply-To: <197898.rc1007800077@nixpkgs.nixlore.dev>
+References: <197898@nixpkgs.nixlore.dev> <197898.rc1007800077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197973#issuecomment-1294720101
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197898#discussion_r1007824014
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The changelog looks quite minimal.
+> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+> @@ -17,6 +17,7 @@
+>  
+>  # for determining the latest compatible linuxPackages
+>  , linuxPackages_5_19 ? pkgs.linuxKernel.packages.linux_5_19
+> +, linuxPackages_6_0 ? pkgs.linuxKernel.packages.linux_5_20
+
+Ouch. Good catch.
