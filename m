@@ -1,82 +1,100 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/47] python310Packages.cccolutils: rename GitPython
-Date: Fri, 28 Oct 2022 09:35:26 +0000
-Message-ID: <198244.patch.0ade4c5f538a@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/47] python310Packages.py-desmume: rename GitPython
+Date: Fri, 28 Oct 2022 09:35:27 +0000
+Message-ID: <198244.patch.3c97a66e91b0@nixpkgs.nixlore.dev>
 In-Reply-To: <198244@nixpkgs.nixlore.dev>
 References: <198244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/0ade4c5f538af4c2aa709fd29ab74eb706d97598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/3c97a66e91b0e122e134d95b990835f1e8836e70
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add pythonImportsCheck
-- switch to pytestCheckHook
 ---
- .../python-modules/cccolutils/default.nix     | 42 +++++++++++++++----
- 1 file changed, 34 insertions(+), 8 deletions(-)
+ .../python-modules/py-desmume/default.nix     | 55 +++++++++++++++----
+ 1 file changed, 45 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cccolutils/default.nix b/pkgs/development/python-modules/cccolutils/default.nix
-index e231624e40f8..4c7dfe0de3b2 100644
---- a/pkgs/development/python-modules/cccolutils/default.nix
-+++ b/pkgs/development/python-modules/cccolutils/default.nix
-@@ -1,23 +1,49 @@
--{ lib, buildPythonPackage, fetchPypi, isPy3k, krb5Full, nose, GitPython, mock, git }:
+diff --git a/pkgs/development/python-modules/py-desmume/default.nix b/pkgs/development/python-modules/py-desmume/default.nix
+index 0c700151f694..def4ad62e007 100644
+--- a/pkgs/development/python-modules/py-desmume/default.nix
++++ b/pkgs/development/python-modules/py-desmume/default.nix
+@@ -1,32 +1,67 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, GitPython
+-, libpcap, meson, ninja, pillow, pkg-config, pygobject3, SDL2
+-, alsa-lib, soundtouch, openal
 +{ lib
++, alsa-lib
 +, buildPythonPackage
-+, fetchPypi
-+, git
++, fetchFromGitHub
 +, gitpython
-+, krb5Full
-+, mock
-+, pytestCheckHook
-+, pythonOlder
-+}:
++, libpcap
++, meson
++, ninja
++, openal
++, pillow
++, pkg-config
++, pygobject3
++, SDL2
++, soundtouch
+ }:
  
  buildPythonPackage rec {
--  pname = "CCColUtils";
-+  pname = "cccolutils";
-   version = "1.5";
+   pname = "py-desmume";
+   version = "0.0.4.post2";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
--    inherit pname version;
--    sha256 = "1gwcq4xan9as1j3q9k2zqrywxp46qx0ljwxbck9id2fvilds6ck3";
-+    pname = "CCColUtils";
-+    inherit version;
-+    hash = "sha256-YzKjG43biRbTZKtzSUHHhtzOfcZfzISHDFolqzrBjL8=";
+   src = fetchFromGitHub {
+     owner = "SkyTemple";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-a819+K/Ovnz53ViDKpUGGjeblWvrAO5ozt/tizdLKCY=";
++    hash = "sha256-a819+K/Ovnz53ViDKpUGGjeblWvrAO5ozt/tizdLKCY=";
+     fetchSubmodules = true;
    };
  
--  buildInputs = [ krb5Full ];
--  propagatedBuildInputs = [ nose GitPython mock git ];
+-  buildInputs = [ GitPython libpcap SDL2 alsa-lib soundtouch openal ];
+-  nativeBuildInputs = [ meson ninja pkg-config ];
+-  propagatedBuildInputs = [ pillow pygobject3 ];
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++  ];
++
 +  buildInputs = [
-+    krb5Full
++    alsa-lib
++    gitpython
++    libpcap
++    openal
++    SDL2
++    soundtouch
 +  ];
 +
 +  propagatedBuildInputs = [
-+    git
-+    gitpython
-+    mock
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
++    pillow
++    pygobject3
 +  ];
  
--  doCheck = isPy3k; # needs unpackaged module to run tests on python2
+-  hardeningDisable = [ "format" ];
++  hardeningDisable = [
++    "format"
++  ];
+ 
+   doCheck = false; # there are no tests
+-  pythonImportsCheck = [ "desmume" ];
++
 +  pythonImportsCheck = [
-+    "cccolutils"
++    "desmume"
 +  ];
  
    meta = with lib; {
-     description = "Python Kerberos 5 Credential Cache Collection Utilities";
-     homepage = "https://pagure.io/cccolutils";
--    license = licenses.gpl2;
-+    license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ disassembler ];
+-    homepage = "https://github.com/SkyTemple/py-desmume";
+     description = "Python library to interface with DeSmuME, the Nintendo DS emulator";
++    homepage = "https://github.com/SkyTemple/py-desmume";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ xfix ];
    };
- }
