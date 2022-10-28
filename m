@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] python3X: backport all old releases
-Date: Fri, 28 Oct 2022 14:11:36 +0000
-Message-ID: <198246.c1295050424@nixpkgs.nixlore.dev>
-In-Reply-To: <198246@nixpkgs.nixlore.dev>
-References: <198246@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_obs-studio-plugins.obs-hyperion:_fix_Function_c?= =?utf-8?q?alled_without_required=E2=80=A6?=
+Date: Fri, 28 Oct 2022 14:17:12 +0000
+Message-ID: <198198.rc1008118095@nixpkgs.nixlore.dev>
+In-Reply-To: <198198.rc1007965442@nixpkgs.nixlore.dev>
+References: <198198@nixpkgs.nixlore.dev> <198198.rc1007965442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198246#issuecomment-1295050424
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198198#discussion_r1008118095
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not because we recurse into python310Packages?
+> diff --git a/pkgs/applications/video/obs-studio/plugins/obs-hyperion/default.nix b/pkgs/applications/video/obs-studio/plugins/obs-hyperion/default.nix
+> @@ -1,20 +1,26 @@
+> [...]
+> -  src = fetchFromGitLab {
+> +  src = fetchFromGitHub {
+>      owner = "hyperion-project";
+>      repo = "hyperion-obs-plugin";
+> -    rev = "v${version}";
+> -    sha256 = "sha256-Si+TGYWpNPtUUFT+M571lCYslPyeYX92MdYV2EGgcyQ=";
+> +    rev = version;
+> +    sha256 = "sha256-pfWfJWuIoa+74u5J76/GE+OuHkksbwOAPfsR9OGX3L4=";
+
+Thanks
