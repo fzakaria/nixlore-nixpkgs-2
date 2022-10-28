@@ -1,12 +1,12 @@
 From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] vimPlugins.telescope_hoogle: init at 2022-10-27
-Date: Fri, 28 Oct 2022 12:33:31 +0000
-Message-ID: <198275.patch.ac9ce9fd81a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] vimPlugins.nvim-luadev: init at 2022-01-26
+Date: Fri, 28 Oct 2022 12:33:32 +0000
+Message-ID: <198275.patch.050831ed4954@nixpkgs.nixlore.dev>
 In-Reply-To: <198275@nixpkgs.nixlore.dev>
 References: <198275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198275/commits/ac9ce9fd81a55794390f0b8f2c49f9ff1c27924a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198275/commits/050831ed4954a9ed097c337bdda7067ee3feab4b
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 50086a3311ba..8e759e66e3d6 100644
+index 8e759e66e3d6..7b4bb66cdf6e 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -7901,6 +7901,18 @@ final: prev:
-     meta.homepage = "https://github.com/nvim-telescope/telescope.nvim/";
+@@ -5854,6 +5854,18 @@ final: prev:
+     meta.homepage = "https://github.com/RishabhRD/nvim-lsputils/";
    };
  
-+  telescope_hoogle = buildVimPluginFrom2Nix {
-+    pname = "telescope_hoogle";
-+    version = "2022-10-27";
++  nvim-luadev = buildVimPluginFrom2Nix {
++    pname = "nvim-luadev";
++    version = "2022-01-26";
 +    src = fetchFromGitHub {
-+      owner = "luc-tielen";
-+      repo = "telescope_hoogle";
-+      rev = "6322f74655a2773974377a8fc8d170c00f24938f";
-+      sha256 = "1pjq5bwnrxb3qhvvqd9v996hqfkbg5ah7qmbzrq1287h13m5jy2n";
++      owner = "bfredl";
++      repo = "nvim-luadev";
++      rev = "2a2c242bd751c289cfc1bc27f357925f68eba098";
++      sha256 = "0prwzxgg6fqkfmqqs41c1c81lch2x4qrs7287l5b104rz3alcinn";
 +    };
-+    meta.homepage = "https://github.com/luc-tielen/telescope_hoogle/";
++    meta.homepage = "https://github.com/bfredl/nvim-luadev/";
 +  };
 +
-   template-string-nvim = buildVimPluginFrom2Nix {
-     pname = "template-string.nvim";
-     version = "2022-08-18";
+   nvim-luapad = buildVimPluginFrom2Nix {
+     pname = "nvim-luapad";
+     version = "2022-10-26";
 diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index fe2726c29e74..776e267e1e12 100644
+index 776e267e1e12..6650e74ce48b 100644
 --- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
 +++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -662,6 +662,7 @@ https://github.com/tom-anders/telescope-vim-bookmarks.nvim/,,
- https://github.com/nvim-telescope/telescope-z.nvim/,,
- https://github.com/jvgrootveld/telescope-zoxide/,,
- https://github.com/nvim-telescope/telescope.nvim/,,
-+https://github.com/luc-tielen/telescope_hoogle/,HEAD,
- https://github.com/axelvc/template-string.nvim/,HEAD,
- https://github.com/jacoborus/tender.vim/,,
- https://github.com/wincent/terminus/,,
+@@ -492,6 +492,7 @@ https://github.com/mfussenegger/nvim-lint/,,
+ https://github.com/jose-elias-alvarez/nvim-lsp-ts-utils/,,
+ https://github.com/neovim/nvim-lspconfig/,,
+ https://github.com/RishabhRD/nvim-lsputils/,,
++https://github.com/bfredl/nvim-luadev/,HEAD,
+ https://github.com/rafcamlet/nvim-luapad/,,
+ https://github.com/scalameta/nvim-metals/,,
+ https://github.com/gpanders/nvim-moonwalk/,,
