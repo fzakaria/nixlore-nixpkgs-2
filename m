@@ -1,62 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/47] transifex-client: rename GitPython
-Date: Fri, 28 Oct 2022 09:35:57 +0000
-Message-ID: <198244.patch.71b77c863073@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/47] python310Packages.scmrepo: rename GitPython
+Date: Fri, 28 Oct 2022 09:35:58 +0000
+Message-ID: <198244.patch.969af5605d2f@nixpkgs.nixlore.dev>
 In-Reply-To: <198244@nixpkgs.nixlore.dev>
 References: <198244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/71b77c86307337d45dbff0c13643b12d3a7e59f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/969af5605d2fd9d8a50b5263a264d0c3ef9ebfbe
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/transifex-client/default.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/scmrepo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/text/transifex-client/default.nix b/pkgs/tools/text/transifex-client/default.nix
-index ae23e5775592..07a49c3d4505 100644
---- a/pkgs/tools/text/transifex-client/default.nix
-+++ b/pkgs/tools/text/transifex-client/default.nix
-@@ -6,7 +6,7 @@
- , urllib3
- , six
- , setuptools
+diff --git a/pkgs/development/python-modules/scmrepo/default.nix b/pkgs/development/python-modules/scmrepo/default.nix
+index 4c3dffd0f80f..873073e105cd 100644
+--- a/pkgs/development/python-modules/scmrepo/default.nix
++++ b/pkgs/development/python-modules/scmrepo/default.nix
+@@ -5,7 +5,7 @@
+ , fetchFromGitHub
+ , fsspec
+ , funcy
 -, GitPython
 +, gitpython
- , pythonRelaxDepsHook
- }:
- 
-@@ -20,11 +20,16 @@ buildPythonApplication rec {
-   };
- 
-   # https://github.com/transifex/transifex-client/issues/323
--  nativeBuildInputs = [ pythonRelaxDepsHook ];
--  pythonRelaxDeps = [ "python-slugify" ];
-+  nativeBuildInputs = [
-+    pythonRelaxDepsHook
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "python-slugify"
-+  ];
- 
-   propagatedBuildInputs = [
+ , pathspec
+ , pygit2
+ , pygtrie
+@@ -42,7 +42,7 @@ buildPythonPackage rec {
+     dulwich
+     fsspec
+     funcy
 -    GitPython
 +    gitpython
-     python-slugify
-     requests
-     setuptools
-@@ -36,9 +41,9 @@ buildPythonApplication rec {
-   doCheck = false;
- 
-   meta = with lib; {
-+    description = "Transifex translation service client";
-     homepage = "https://www.transifex.com/";
-     license = licenses.gpl2Only;
--    description = "Transifex translation service client";
-     maintainers = with maintainers; [ sikmir ];
-   };
- }
+     pathspec
+     pygit2
+     pygtrie
