@@ -1,76 +1,62 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/47] opentimestamps-client: update style
-Date: Fri, 28 Oct 2022 09:35:31 +0000
-Message-ID: <198244.patch.b8ee16d6c7b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/47] truffleHog: rename GitPython
+Date: Fri, 28 Oct 2022 09:35:32 +0000
+Message-ID: <198244.patch.fdbefaab1d08@nixpkgs.nixlore.dev>
 In-Reply-To: <198244@nixpkgs.nixlore.dev>
 References: <198244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/b8ee16d6c7b2ed407f0cbb15fadb9c5cd90b91b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/fdbefaab1d0890c5f2448c9df65dc9e3a5754a06
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- enable tests
-- specify license
-- add pythonImportsCheck
-- add changelog to meta
 ---
- .../misc/opentimestamps-client/default.nix    | 31 +++++++++++++------
- 1 file changed, 22 insertions(+), 9 deletions(-)
+ pkgs/tools/security/trufflehog/default.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/misc/opentimestamps-client/default.nix b/pkgs/tools/misc/opentimestamps-client/default.nix
-index 6c17cf62a640..93c10530697f 100644
---- a/pkgs/tools/misc/opentimestamps-client/default.nix
-+++ b/pkgs/tools/misc/opentimestamps-client/default.nix
-@@ -1,27 +1,40 @@
--{ lib, buildPythonApplication, fetchFromGitHub, isPy3k
--, opentimestamps, appdirs, GitPython, pysocks, fetchpatch, git
+diff --git a/pkgs/tools/security/trufflehog/default.nix b/pkgs/tools/security/trufflehog/default.nix
+index 57f49988e75b..27574241576a 100644
+--- a/pkgs/tools/security/trufflehog/default.nix
++++ b/pkgs/tools/security/trufflehog/default.nix
+@@ -1,4 +1,6 @@
+-{ lib, python3Packages }:
 +{ lib
-+, fetchFromGitHub
-+, python3
- }:
++, python3Packages
++}:
  
--buildPythonApplication rec {
-+python3.pkgs.buildPythonApplication rec {
-   pname = "opentimestamps-client";
-   version = "0.7.1";
--  disabled = (!isPy3k);
-+  format = "setuptools";
+ let
+   truffleHogRegexes = python3Packages.buildPythonPackage rec {
+@@ -16,7 +18,7 @@ in
  
--  # We can't use the pypi source because it doesn't include README.md which is
--  # needed in setup.py
-   src = fetchFromGitHub {
-     owner = "opentimestamps";
-     repo = "opentimestamps-client";
-     rev = "refs/tags/opentimestamps-client-v${version}";
--    sha256 = "sha256-0dWaXetRlF1MveBdJ0sAdqJ5HCdn08gkbX+nen/ygsQ=";
-+    hash = "sha256-0dWaXetRlF1MveBdJ0sAdqJ5HCdn08gkbX+nen/ygsQ=";
-   };
+     src = python3Packages.fetchPypi {
+       inherit pname version;
+-      sha256 = "sha256-fw0JyM2iqQrkL4FAXllEozJdkKWELS3eAURx5NZcceQ=";
++      hash = "sha256-fw0JyM2iqQrkL4FAXllEozJdkKWELS3eAURx5NZcceQ=";
+     };
  
--  propagatedBuildInputs = [ opentimestamps appdirs GitPython pysocks ];
-+  propagatedBuildInputs = with python3.pkgs; [
-+    appdirs
-+    gitpython
-+    opentimestamps
-+    pysocks
-+  ];
-+
-+  checkInputs = with python3.pkgs; [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "otsclient"
-+  ];
+     # Relax overly restricted version constraint
+@@ -24,15 +26,18 @@ in
+       substituteInPlace setup.py --replace "GitPython ==" "GitPython >= "
+     '';
  
-   meta = with lib; {
-     description = "Command-line tool to create and verify OpenTimestamps proofs";
-     homepage = "https://github.com/opentimestamps/opentimestamps-client";
--    license = licenses.lgpl3;
-+    changelog = "https://github.com/opentimestamps/opentimestamps-client/releases/tag/opentimestamps-client-v${version}";
-+    license = licenses.lgpl3Only;
-     maintainers = with maintainers; [ erikarvstedt ];
-   };
- }
+-    propagatedBuildInputs = [ python3Packages.GitPython truffleHogRegexes ];
++    propagatedBuildInputs = [
++      python3Packages.gitpython
++      truffleHogRegexes
++    ];
+ 
+     # Test cases run git clone and require network access
+     doCheck = false;
+ 
+-    meta = {
++    meta = with lib; {
+       homepage = "https://github.com/dxa4481/truffleHog";
+       description = "Searches through git repositories for high entropy strings and secrets, digging deep into commit history";
+-      license = with lib.licenses; [ gpl2 ];
+-      maintainers = with lib.maintainers; [ bhipple ];
++      license = with licenses; [ gpl2 ];
++      maintainers = with maintainers; [ bhipple ];
+     };
+   }
