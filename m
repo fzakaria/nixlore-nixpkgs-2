@@ -1,40 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libnvme: 1.1 -> 1.2
-Date: Fri, 28 Oct 2022 21:05:50 +0000
-Message-ID: <198348.patch.f1c26267faad@nixpkgs.nixlore.dev>
-In-Reply-To: <198348@nixpkgs.nixlore.dev>
-References: <198348@nixpkgs.nixlore.dev>
+Subject: TerosHDL
+Date: Fri, 28 Oct 2022 21:06:43 +0000
+Message-ID: <198349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198348/commits/f1c26267faadb6077184d0ba588fc78f9d7af77e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198349
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/libnvme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
+The goal of TerosHDL is to provide an open source IDE for HDL developers with functionalities commonly used by software developers. The IDE consist of a bunch of tools and on top of them is the VS Code plugin. Some tools are developed by Teros Technology organization and others come from open source projects. All the tools are organized in different backends and exposed to the GUI with the plugin.
 
-diff --git a/pkgs/os-specific/linux/libnvme/default.nix b/pkgs/os-specific/linux/libnvme/default.nix
-index 6c2ece4b8cb1..5a6d3c864150 100644
---- a/pkgs/os-specific/linux/libnvme/default.nix
-+++ b/pkgs/os-specific/linux/libnvme/default.nix
-@@ -14,7 +14,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libnvme";
--  version = "1.1";
-+  version = "1.2";
- 
-   outputs = [ "out" "man" ];
- 
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-     owner = "linux-nvme";
-     repo = "libnvme";
-     rev = "v${version}";
--    sha256 = "EPAPWY6/Bh8I1eLslKJAofLn0IAizmGn00Q5PJPtdRw=";
-+    sha256 = "sha256-U9Fj3OcBe32C0PKhI05eF/6jikHAvdyvXH16IY0rWxI=";
-   };
- 
-   postPatch = ''
+**Metadata**
+
+* homepage URL: https://terostechnology.github.io/
+* source URL: https://github.com/TerosTechnology/vscode-terosHDL.git
+* license: gpl3
+* platforms: ?
+
+I'm actually not interested in this. The reason I'm making this issue, is that I tried making it myself anyway because I was bored. So, if anyone **is** actually interested in this, they can get a head start from my branch.
+https://github.com/SuperSamus/nixpkgs/tree/vscode-teroshdl
+
+Things missing:
+- `vunit-hdl` doesn't pass tests
+- The extension needs work in general
+- Every new app should be a separate commit
+- Some of these should be `buildPythonApplication`, not `buildPythonPackage`, and in a different path
+- The VS Code extension needs to be modified to not use a hardcoded read-only path (I put a comment pointing to it in the source code)
+- Technically `wasmtime-py` should be at version 2.0.0, but the other packages right now ask for a smaller version
+
+The extension technically builds and appears in VS Code, though it doesn't work.
+To test (assuming that `pwd` is your local nixpkgs with the changes):
+```bash
+nix-shell -p "(vscode-with-extensions.override {vscodeExtensions = with vscode-extensions; [ teros-technology.teroshdl ]; })" -I nixpkgs=.
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/198349
