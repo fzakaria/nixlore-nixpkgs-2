@@ -1,40 +1,53 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.aiosmtplib: 1.1.7 -> 2.0.0
-Date: Fri, 28 Oct 2022 13:58:36 +0000
-Message-ID: <198285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.aiosmtplib: 1.1.7 -> 2.0.0
+Date: Fri, 28 Oct 2022 13:58:37 +0000
+Message-ID: <198285.patch.971b57a8cdc2@nixpkgs.nixlore.dev>
+In-Reply-To: <198285@nixpkgs.nixlore.dev>
+References: <198285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198285/commits/971b57a8cdc2d1f9c1da7f1d3d331f9f07de54de
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/cole/aiosmtplib/releases/tag/v2.0.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198285
-base-commit: f03f529febbaab7326e9e9b76babca20c73ea445
+ pkgs/development/python-modules/aiosmtplib/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiosmtplib/default.nix b/pkgs/development/python-modules/aiosmtplib/default.nix
+index d54718d77efa..699425233e12 100644
+--- a/pkgs/development/python-modules/aiosmtplib/default.nix
++++ b/pkgs/development/python-modules/aiosmtplib/default.nix
+@@ -7,11 +7,12 @@
+ , pytest-asyncio
+ , pytestCheckHook
+ , pythonOlder
++, trustme
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aiosmtplib";
+-  version = "1.1.7";
++  version = "2.0.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+@@ -20,7 +21,7 @@ buildPythonPackage rec {
+     owner = "cole";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-ZVNYMVg2qeMoSojmPllvJLv2Xm5IYN9h5N13oHPFXSk=";
++    hash = "sha256-NdGap6sl+3tqr/8jhDSDsun/4SiuznfqLf1banIp9EQ=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -32,6 +33,7 @@ buildPythonPackage rec {
+     hypothesis
+     pytest-asyncio
+     pytestCheckHook
++    trustme
+   ];
+ 
+   pythonImportsCheck = [
