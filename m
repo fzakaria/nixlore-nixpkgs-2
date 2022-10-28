@@ -1,23 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "kolaente" <kolaente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] wxGTK30: remove occurrences in all-packages.nix
-Date: Fri, 28 Oct 2022 13:00:48 +0000
-Message-ID: <198185.rc1008039447@nixpkgs.nixlore.dev>
-In-Reply-To: <198185.rc1007971215@nixpkgs.nixlore.dev>
-References: <198185@nixpkgs.nixlore.dev> <198185.rc1007971215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vikunja-frontend: 0.19.1 -> 0.20.2
+Date: Fri, 28 Oct 2022 13:05:30 +0000
+Message-ID: <198266.rc1008043718@nixpkgs.nixlore.dev>
+In-Reply-To: <198266.rc1008018226@nixpkgs.nixlore.dev>
+References: <198266@nixpkgs.nixlore.dev> <198266.rc1008018226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198185#discussion_r1008039447
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198266#discussion_r1008043718
+X-GitHub-Login: kolaente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wxsqliteplus/default.nix b/pkgs/development/libraries/wxsqliteplus/default.nix
-> @@ -11,6 +11,10 @@ stdenv.mkDerivation rec {
->      sha256 = "0mgfq813pli56mar7pdxlhwjf5k10j196rs3jd0nc8b6dkzkzlnf";
->    };
->  
-> +  postPatch = ''
-> +    sed -i '/WX_CLEAR_ARRAY/s/$/;/' src/{createtable,sqlite3table}.cpp
+> diff --git a/pkgs/servers/web-apps/vikunja/frontend.nix b/pkgs/servers/web-apps/vikunja/frontend.nix
+> @@ -2,10 +2,10 @@
+> [...]
+>  stdenv.mkDerivation rec {
+>    pname = "vikunja-frontend";
+> -  version = "0.19.1";
+> +  version = "0.20.0";
+>    src = fetchurl {
+>      url = "https://dl.vikunja.io/frontend/${pname}-${version}.zip";
+> -    sha256 = "sha256-Kf55M1m/NBQhgaul/4seDMdPFU8jhgOwTNAzdgVg2OQ=";
+> +    sha256 = "sha256-1dZ02kFnOPrT6YfKdo8u3Buc0y9pFAVgb/b2tT+EL3c=";
 
-Nope, it finds every occurrence of `WX_CLEAR_ARRAY`, and adds a `;` at the end of each of those lines. The reason is that `WX_CLEAR_ARRAY` is an inline function instead of a macro in wxGTK 3.1.2+.
+That's... interesting. I'll push a fix.
