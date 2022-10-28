@@ -1,27 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "lasandell" <lasandell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] spice: darwin support
-Date: Fri, 28 Oct 2022 11:27:08 +0000
-Message-ID: <198257.rc1007960314@nixpkgs.nixlore.dev>
-In-Reply-To: <198257.patch.f732634150eb@nixpkgs.nixlore.dev>
-References: <198257@nixpkgs.nixlore.dev> <198257.patch.f732634150eb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] direwolf: unbreak by bumping GPSD_API_MAJOR_VERSION patch to 14
+Date: Fri, 28 Oct 2022 11:28:30 +0000
+Message-ID: <198195.r1159908829@nixpkgs.nixlore.dev>
+In-Reply-To: <198195@nixpkgs.nixlore.dev>
+References: <198195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198257#discussion_r1007960314
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198195#pullrequestreview-1159908829
+X-GitHub-Login: lasandell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/spice/remove-rt-on-darwin.patch b/pkgs/development/libraries/spice/remove-rt-on-darwin.patch
-> @@ -0,0 +1,18 @@
-> [...]
-> +   endforeach
-> +-else
-> ++elif host_machine.system() == 'windows'
-> +   foreach dep : ['ws2_32', 'shlwapi']
-> +     spice_server_deps += compiler.find_library(dep)
-> +   endforeach
-> +
-> +Diff finished.  Sun Oct 16 06:09:35 2022
+Approved.
 
-https://gitlab.freedesktop.org/spice/spice/-/issues/74
+Reviewed-by: lasandell <lasandell@users.noreply.github.com>
