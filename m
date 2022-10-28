@@ -1,29 +1,42 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_obs-studio-plugins.obs-hyperion:_fix_Function_c?= =?utf-8?q?alled_without_required=E2=80=A6?=
-Date: Fri, 28 Oct 2022 11:33:58 +0000
-Message-ID: <198198.rc1007965442@nixpkgs.nixlore.dev>
-In-Reply-To: <198198.patch.a34fb665ea4d@nixpkgs.nixlore.dev>
-References: <198198@nixpkgs.nixlore.dev> <198198.patch.a34fb665ea4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python310Packages.requests-cache: 0.9.7 -> 0.9.7, python310Packages.cattrs: 22.1.0 -> 22.2.0
+Date: Fri, 28 Oct 2022 11:35:17 +0000
+Message-ID: <198260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198198#discussion_r1007965442
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198260
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/obs-studio/plugins/obs-hyperion/default.nix b/pkgs/applications/video/obs-studio/plugins/obs-hyperion/default.nix
-> @@ -1,20 +1,26 @@
-> [...]
-> -  src = fetchFromGitLab {
-> +  src = fetchFromGitHub {
->      owner = "hyperion-project";
->      repo = "hyperion-obs-plugin";
-> -    rev = "v${version}";
-> -    sha256 = "sha256-Si+TGYWpNPtUUFT+M571lCYslPyeYX92MdYV2EGgcyQ=";
-> +    rev = version;
-> +    sha256 = "sha256-pfWfJWuIoa+74u5J76/GE+OuHkksbwOAPfsR9OGX3L4=";
+###### Description of changes
+- https://github.com/requests-cache/requests-cache/blob/main/HISTORY.md#097-2022-10-26
+- https://github.com/agronholm/exceptiongroup/blob/main/CHANGES.rst
+- https://cattrs.readthedocs.io/en/latest/history.html#id1
 
-Requires submodule see https://github.com/hyperion-project/hyperion-obs-plugin/issues/7
+###### Things done
 
-Preferred way would be to symlink our flatbuffers.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/198260
+base-commit: 2d228bfcade9afd91bc3a79bf06f38b2d7911b91
