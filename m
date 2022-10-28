@@ -1,40 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/47] python310Packages.mathlibtools: rename GitPython
-Date: Fri, 28 Oct 2022 09:35:39 +0000
-Message-ID: <198244.patch.0a7fafb92942@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/47] python310Packages.py-desmume: add missing input
+Date: Fri, 28 Oct 2022 09:35:40 +0000
+Message-ID: <198244.patch.d192be5adb78@nixpkgs.nixlore.dev>
 In-Reply-To: <198244@nixpkgs.nixlore.dev>
 References: <198244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/0a7fafb92942f94ae9c032b6c601738fe195d237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/d192be5adb78fab19b4ccad345c4d8c864b4c40b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mathlibtools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/py-desmume/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/mathlibtools/default.nix b/pkgs/development/python-modules/mathlibtools/default.nix
-index f913beb07ef1..02a6b5348ed4 100644
---- a/pkgs/development/python-modules/mathlibtools/default.nix
-+++ b/pkgs/development/python-modules/mathlibtools/default.nix
-@@ -3,7 +3,7 @@
- , buildPythonPackage
- , click
- , fetchPypi
--, GitPython
-+, gitpython
- , networkx
- , pydot
- , PyGithub
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     atomicwrites
-     click
--    GitPython
-+    gitpython
-     networkx
-     pydot
-     PyGithub
+diff --git a/pkgs/development/python-modules/py-desmume/default.nix b/pkgs/development/python-modules/py-desmume/default.nix
+index def4ad62e007..30631de36e52 100644
+--- a/pkgs/development/python-modules/py-desmume/default.nix
++++ b/pkgs/development/python-modules/py-desmume/default.nix
+@@ -10,6 +10,7 @@
+ , pillow
+ , pkg-config
+ , pygobject3
++, pythonOlder
+ , SDL2
+ , soundtouch
+ }:
