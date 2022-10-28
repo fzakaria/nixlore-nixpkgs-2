@@ -1,21 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.2.23 -> 6.2.24
-Date: Fri, 28 Oct 2022 16:47:13 +0000
-Message-ID: <198307.c1295226176@nixpkgs.nixlore.dev>
-In-Reply-To: <198307@nixpkgs.nixlore.dev>
-References: <198307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vhs: init at 0.1.1
+Date: Fri, 28 Oct 2022 16:50:11 +0000
+Message-ID: <198112.c1295228965@nixpkgs.nixlore.dev>
+In-Reply-To: <198112@nixpkgs.nixlore.dev>
+References: <198112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198307#issuecomment-1295226176
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198112#issuecomment-1295228965
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 198307` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Could it be due to setting the go.mod to 1.16 here?
 
-  3 packages built:
-
-- metasploit
-- msfpc
-- social-engineer-toolkit
+If a dependency requires Go 1.18+, how does it being set to 1.16 even work at all?
