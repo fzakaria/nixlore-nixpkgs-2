@@ -1,15 +1,15 @@
-From: "uvNikita" <uvNikita@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webex: Add libxcrypt for libcrypt.so.1
-Date: Fri, 28 Oct 2022 08:52:15 +0000
-Message-ID: <197497.c1294719593@nixpkgs.nixlore.dev>
-In-Reply-To: <197497@nixpkgs.nixlore.dev>
-References: <197497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlib: cleanup
+Date: Fri, 28 Oct 2022 08:57:05 +0000
+Message-ID: <197116.merged.1666947425@nixpkgs.nixlore.dev>
+In-Reply-To: <197116@nixpkgs.nixlore.dev>
+References: <197116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197497#issuecomment-1294719593
-X-GitHub-Login: uvNikita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197116
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 do you mind merging this PR? I check that it fixes webex start on master.
+Merged into staging as 40192db22083fd64a533da77bc2f53b2de22a65a.
