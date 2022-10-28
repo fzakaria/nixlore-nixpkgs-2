@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "D4ndellion" <D4ndellion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btrbk: 0.32.4 -> 0.32.5
-Date: Fri, 28 Oct 2022 00:24:43 +0000
-Message-ID: <197529.merged.1666916683@nixpkgs.nixlore.dev>
-In-Reply-To: <197529@nixpkgs.nixlore.dev>
-References: <197529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.05] hydrus: 501 -> 503
+Date: Fri, 28 Oct 2022 01:40:21 +0000
+Message-ID: <197139.c1294307870@nixpkgs.nixlore.dev>
+In-Reply-To: <197139@nixpkgs.nixlore.dev>
+References: <197139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197529
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197139#issuecomment-1294307870
+X-GitHub-Login: D4ndellion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b1ab2dbaca7db8f0d9249fb80d3f1fdf507186e.
+@OfBorg build hydrus
