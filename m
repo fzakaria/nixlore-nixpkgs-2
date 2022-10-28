@@ -1,30 +1,78 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/47] python310Packages.tern: add changelog to meta
-Date: Fri, 28 Oct 2022 09:35:22 +0000
-Message-ID: <198244.patch.b7947193243e@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/47] python310Packages.tilequant: rename GitPython
+Date: Fri, 28 Oct 2022 09:35:23 +0000
+Message-ID: <198244.patch.1275fda4a0e8@nixpkgs.nixlore.dev>
 In-Reply-To: <198244@nixpkgs.nixlore.dev>
 References: <198244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/b7947193243e45127eb8c205e3fe172919740456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/1275fda4a0e897718ae023b45ddad6b9b53c5978
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tern/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../python-modules/tilequant/default.nix      | 33 ++++++++++++++++---
+ 1 file changed, 28 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tern/default.nix b/pkgs/development/python-modules/tern/default.nix
-index 92ce7860e02e..4769dc64e7ab 100644
---- a/pkgs/development/python-modules/tern/default.nix
-+++ b/pkgs/development/python-modules/tern/default.nix
-@@ -62,6 +62,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/tilequant/default.nix b/pkgs/development/python-modules/tilequant/default.nix
+index 90caab8ebef8..a72802e2c7b3 100644
+--- a/pkgs/development/python-modules/tilequant/default.nix
++++ b/pkgs/development/python-modules/tilequant/default.nix
+@@ -1,4 +1,13 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, GitPython, click, ordered-set, pillow, sortedcollections }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, gitpython
++, click
++, ordered-set
++, pythonOlder
++, pillow
++, sortedcollections
++}:
+ 
+ let
+   aikku93-tilequant = fetchFromGitHub {
+@@ -11,6 +20,9 @@ in
+ buildPythonPackage rec {
+   pname = "tilequant";
+   version = "0.4.0.post0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "SkyTemple";
+@@ -23,15 +35,26 @@ buildPythonPackage rec {
+     cp -R --no-preserve=mode ${aikku93-tilequant} __aikku93_tilequant
+   '';
+ 
+-  buildInputs = [ GitPython ];
+-  propagatedBuildInputs = [ click ordered-set pillow sortedcollections ];
++  buildInputs = [
++    gitpython
++  ];
++
++  propagatedBuildInputs = [
++    click
++    ordered-set
++    pillow
++    sortedcollections
++  ];
+ 
+   doCheck = false; # there are no tests
+-  pythonImportsCheck = [ "skytemple_tilequant" ];
++
++  pythonImportsCheck = [
++    "skytemple_tilequant"
++  ];
+ 
    meta = with lib; {
-     description = "A software composition analysis tool and Python library that generates a Software Bill of Materials for container images and Dockerfiles";
-     homepage = "https://github.com/tern-tools/tern";
-+    changelog = "https://github.com/tern-tools/tern/releases/tag/v${version}";
-     license = licenses.bsd2;
-     maintainers = teams.determinatesystems.members;
+-    homepage = "https://github.com/SkyTemple/tilequant";
+     description = "Tool for quantizing image colors using tile-based palette restrictions";
++    homepage = "https://github.com/SkyTemple/tilequant";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ xfix ];
    };
