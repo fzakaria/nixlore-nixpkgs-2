@@ -1,77 +1,40 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-jsonnet: 0.18.0 -> 0.19.1
-Date: Fri, 28 Oct 2022 09:31:10 +0000
-Message-ID: <198243.patch.b2cf4eb0d533@nixpkgs.nixlore.dev>
-In-Reply-To: <198243@nixpkgs.nixlore.dev>
-References: <198243@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/47] python310Packages.GitPython: 3.1.27 -> 3.1.29
+Date: Fri, 28 Oct 2022 09:35:11 +0000
+Message-ID: <198244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198243/commits/b2cf4eb0d5336b294261a7630d3f264ec9d7e59d
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/go-jsonnet/default.nix          | 30 +++++++------------
- 1 file changed, 11 insertions(+), 19 deletions(-)
+###### Description of changes
+https://gitpython.readthedocs.io/en/stable/changes.html#id1
 
-diff --git a/pkgs/development/compilers/go-jsonnet/default.nix b/pkgs/development/compilers/go-jsonnet/default.nix
-index 0fb18de59f23..388059f2fc40 100644
---- a/pkgs/development/compilers/go-jsonnet/default.nix
-+++ b/pkgs/development/compilers/go-jsonnet/default.nix
-@@ -1,37 +1,30 @@
--{ lib
--, buildGoModule
--, fetchFromGitHub
--, fetchpatch
--, testers
--}:
-+{ lib, buildGoModule, fetchFromGitHub, fetchpatch, testers, go-jsonnet }:
- 
--let self = buildGoModule rec {
-+buildGoModule rec {
-   pname = "go-jsonnet";
--  version = "0.18.0";
-+  version = "0.19.1";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-o/IjXskGaMhvQmTsAS745anGBMI2bwHf/EOEp57H8LU=";
-+    hash = "sha256-FgQYnas0qkIedRAA8ApZXLzEylg6PS6+8zzl7j+yOeI=";
-   };
- 
-+  vendorSha256 = "sha256-j1fTOUpLx34TgzW94A/BctLrg9XoTtb3cBizhVJoEEI=";
-+
-   patches = [
-+    # See https://github.com/google/go-jsonnet/issues/653.
-     (fetchpatch {
--      name = "update-x-sys-for-go-1.18-on-aarch64-darwin.patch";
--      url = "https://github.com/google/go-jsonnet/commit/7032dd729f7e684dcfb2574f4fe99499165ef9cb.patch";
--      hash = "sha256-emUcuE9Q4qkXFXLyLvLHjzrKAaQhjcSWLNafABvHxhM=";
-+      url = "https://github.com/google/go-jsonnet/commit/5712f2ed2c8dfa685e4f1234eefc7690a580af6f.patch";
-+      hash = "sha256-/+6BlAaul4FoD7pq7yAy1xG78apEBuH2LC4fsfbugFQ=";
-     })
-   ];
- 
--  vendorHash = "sha256-H4vLVXpuPkECB15LHoS9N9IwUD7Fzccshwbo5hjeXXc=";
--
--  doCheck = false;
--
-   subPackages = [ "cmd/jsonnet*" ];
- 
-   passthru.tests.version = testers.testVersion {
--    package = self;
-+    package = go-jsonnet;
-     version = "v${version}";
-   };
- 
-@@ -42,5 +35,4 @@ let self = buildGoModule rec {
-     maintainers = with maintainers; [ nshalman aaronjheng ];
-     mainProgram = "jsonnet";
-   };
--};
--in self
-+}
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/198244
+base-commit: fe701a6c080c74673370d457a7e16e42965d2951
