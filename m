@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-22.05] ungoogled-chromium: 106.0.5249.119 -> 107.0.5304.68
-Date: Fri, 28 Oct 2022 05:24:49 +0000
-Message-ID: <198157.merged.1666934689@nixpkgs.nixlore.dev>
-In-Reply-To: <198157@nixpkgs.nixlore.dev>
-References: <198157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmfakecloud: 0.0.9 -> 0.0.10
+Date: Fri, 28 Oct 2022 05:25:23 +0000
+Message-ID: <198148.merged.1666934723@nixpkgs.nixlore.dev>
+In-Reply-To: <198148@nixpkgs.nixlore.dev>
+References: <198148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198148
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 170f54b653085557e7a7930e2eeb67434c7ac01c.
+Merged into master as b635d406506fddf55a89dd0316ab156aa055d7be.
