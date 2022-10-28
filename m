@@ -1,24 +1,26 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] rnote, poppler: update
-Date: Fri, 28 Oct 2022 11:05:22 +0000
-Message-ID: <194232.rc1007941567@nixpkgs.nixlore.dev>
-In-Reply-To: <194232.rc1007671492@nixpkgs.nixlore.dev>
-References: <194232@nixpkgs.nixlore.dev> <194232.rc1007671492@nixpkgs.nixlore.dev>
+Date: Fri, 28 Oct 2022 11:07:11 +0000
+Message-ID: <194232.rc1007942935@nixpkgs.nixlore.dev>
+In-Reply-To: <194232.rc1007672346@nixpkgs.nixlore.dev>
+References: <194232@nixpkgs.nixlore.dev> <194232.rc1007672346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194232#discussion_r1007941567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194232#discussion_r1007942935
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/scribus/default.nix b/pkgs/applications/office/scribus/default.nix
-> @@ -63,10 +64,15 @@ mkDerivation rec {
->        url = "https://github.com/scribusproject/scribus/commit/f2237b8f0b5cf7690e864a22ef7a63a6d769fa36.patch";
->        sha256 = "FXpLoX/a2Jy3GcfzrUUyVUfEAp5wAy2UfzfVA5lhwJw=";
+> diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
+> @@ -78,6 +79,12 @@ stdenv.mkDerivation rec {
+>        # e.g., those from the "Effects" menu.
+>        python3 = "${python3Env}/bin/python";
 >      })
-> +    # For Poppler 22.05
-> +    # Base off of https://github.com/scribusproject/scribus/commit/8acd29e97813b9132e3b51b2f05e8fac65819ed7.patch
-> +    ./poppler-22.09.0.patch
+> +    # Use the patch from the Arch Linux package repository to support
+> +    # Poppler 22.09.0.
+> +    (fetchpatch {
+> +      url = "https://raw.githubusercontent.com/archlinux/svntogit-packages/b2f65dfb60ae0c8cd6cd9affd3d71064082a6201/trunk/inkscape-1.2.1-poppler-22.09.0.patch";
+> +      sha256 = "sha256-pArvsS/qoCTMAisF8yj3agZKrb90zRFZkck1TX0KeGc=";
 
-Or better, pinned `https://github.com/archlinux/svntogit-community/raw/ea402a588c65d11973b148cf203b3463213431cf/trunk/scribus-1.5.8-poppler-22.09.0.patch`
+`https://github.com/archlinux/svntogit-packages/raw/b2f65dfb60ae0c8cd6cd9affd3d71064082a6201/trunk/inkscape-1.2.1-poppler-22.09.0.patch` makes it easier to go back to the git repo.
