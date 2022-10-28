@@ -1,39 +1,45 @@
-From: "Cole Mickens" <cole.mickens@gmail.com>
+From: "Giulio De Pasquale" <depasquale+git@giugl.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] wayland-protocols: 1.26 -> 1.27
-Date: Fri, 28 Oct 2022 09:05:02 +0000
-Message-ID: <198236.patch.e206a56eb1ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] llvmPackages_11.compiler-rt: Add i486, i586, i686 to X86 family. Expose ix86 family builtins.
+Date: Fri, 28 Oct 2022 09:05:03 +0000
+Message-ID: <198236.patch.5989c9d76c59@nixpkgs.nixlore.dev>
 In-Reply-To: <198236@nixpkgs.nixlore.dev>
 References: <198236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198236/commits/e206a56eb1ffa0f879e0a9600b1cb247ad28cf12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198236/commits/5989c9d76c59adb877183f64c1788a8a93219ab1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: John Ericson <git@JohnEricson.me>
 ---
- pkgs/development/libraries/wayland/protocols.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../development/compilers/llvm/11/compiler-rt/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/libraries/wayland/protocols.nix b/pkgs/development/libraries/wayland/protocols.nix
-index 5fca71ebf0c1..34b5d4ff3c6e 100644
---- a/pkgs/development/libraries/wayland/protocols.nix
-+++ b/pkgs/development/libraries/wayland/protocols.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/development/compilers/llvm/11/compiler-rt/default.nix b/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
+index 4968c8bcfbd8..aed79034e6f1 100644
+--- a/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/11/compiler-rt/default.nix
+@@ -74,6 +74,8 @@ stdenv.mkDerivation {
+   postPatch = lib.optionalString (!stdenv.isDarwin) ''
+     substituteInPlace cmake/builtin-config-ix.cmake \
+       --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
++    substituteInPlace cmake/config-ix.cmake \
++      --replace 'set(X86 i386)' 'set(X86 i386 i486 i586 i686)'
+   '' + lib.optionalString stdenv.isDarwin ''
+     substituteInPlace cmake/builtin-config-ix.cmake \
+       --replace 'foreach(arch ''${ARM64})' 'foreach(arch)'
+@@ -96,6 +98,12 @@ stdenv.mkDerivation {
+     ln -s $out/lib/*/clang_rt.crtend-*.o $out/lib/crtend.o
+     ln -s $out/lib/*/clang_rt.crtbegin_shared-*.o $out/lib/crtbeginS.o
+     ln -s $out/lib/*/clang_rt.crtend_shared-*.o $out/lib/crtendS.o
++  ''
++  # See https://reviews.llvm.org/D37278 for why android exception
++  + lib.optionalString (stdenv.hostPlatform.isx86_32 && !stdenv.hostPlatform.isAndroid) ''
++    for f in $out/lib/*/*builtins-i?86*; do
++      ln -s "$f" $(echo "$f" | sed -e 's/builtins-i.86/builtins-i386/')
++    done
+   '';
  
- stdenv.mkDerivation rec {
-   pname = "wayland-protocols";
--  version = "1.26";
-+  version = "1.27";
- 
-   doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
- 
-   src = fetchurl {
--    url = "https://wayland.freedesktop.org/releases/${pname}-${version}.tar.xz";
--    sha256 = "04vgllmpmrv14x3x64ns01vgwx4hriljayjkz9idgbv83i63hly5";
-+    url = "https://gitlab.freedesktop.org/wayland/${pname}/-/releases/${version}/downloads/${pname}-${version}.tar.xz";
-+    hash = "sha256-kEbxCkJdTioAlloDrPtrP7V1pWUDrHLCuGghxpZTN1w=";
-   };
- 
-   postPatch = lib.optionalString doCheck ''
+   meta = llvm_meta // {
