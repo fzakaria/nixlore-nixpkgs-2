@@ -1,49 +1,44 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/47] git-up: rename GitPython
-Date: Fri, 28 Oct 2022 09:35:50 +0000
-Message-ID: <198244.patch.40ab86df5ebd@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/47] legit: rename GitPython
+Date: Fri, 28 Oct 2022 09:35:51 +0000
+Message-ID: <198244.patch.60a6c602f73a@nixpkgs.nixlore.dev>
 In-Reply-To: <198244@nixpkgs.nixlore.dev>
 References: <198244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/40ab86df5ebd7f1fd08ec5542642d4a46c35ca51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/60a6c602f73ad916af3242e41b9050bd1fedfb74
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../git-and-tools/git-up/default.nix             | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ .../version-management/git-and-tools/legit/default.nix     | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-up/default.nix b/pkgs/applications/version-management/git-and-tools/git-up/default.nix
-index 0a366827e40d..71ae40e25d35 100644
---- a/pkgs/applications/version-management/git-and-tools/git-up/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-up/default.nix
-@@ -1,4 +1,7 @@
--{ lib, pythonPackages, git }:
+diff --git a/pkgs/applications/version-management/git-and-tools/legit/default.nix b/pkgs/applications/version-management/git-and-tools/legit/default.nix
+index df2866527115..33efad77f908 100644
+--- a/pkgs/applications/version-management/git-and-tools/legit/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/legit/default.nix
+@@ -1,8 +1,11 @@
+-{ lib, python3Packages }:
 +{ lib
-+, pythonPackages
-+, git
++, python3Packages
 +}:
  
- pythonPackages.buildPythonApplication rec {
-   pname = "git-up";
-@@ -10,7 +13,16 @@ pythonPackages.buildPythonApplication rec {
-   };
- 
-   # git should be on path for tool to work correctly
--  propagatedBuildInputs = [ git ] ++ (with pythonPackages; [ click colorama docopt GitPython six termcolor ]);
-+  propagatedBuildInputs = [
-+    git
-+  ] ++ (with pythonPackages; [
-+    click
-+    colorama
-+    docopt
+ python3Packages.buildPythonApplication rec {
+   pname = "legit";
+   version = "1.2.0";
++
+   src = python3Packages.fetchPypi {
+     inherit pname version;
+     sha256 = "0ngh3ar6v15516f52j21k6qz7hykmxfjadhb2rakvl27b5xvjy1c";
+@@ -12,7 +15,7 @@ python3Packages.buildPythonApplication rec {
+     click
+     clint
+     crayons
+-    GitPython
 +    gitpython
-+    six
-+    termcolor
-+  ]);
+     six
+   ];
  
-   checkInputs = [ git pythonPackages.nose ]; # git needs to be on path
-   # 1. git fails to run as it cannot detect the email address, so we set it
