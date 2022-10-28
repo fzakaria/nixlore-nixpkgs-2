@@ -1,41 +1,59 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-node-exporter: drop already-applied patch on darwin
-Date: Fri, 28 Oct 2022 16:38:16 +0000
-Message-ID: <198306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-node-exporter: drop already-applied patch on darwin
+Date: Fri, 28 Oct 2022 16:38:17 +0000
+Message-ID: <198306.patch.109714a9cb0f@nixpkgs.nixlore.dev>
+In-Reply-To: <198306@nixpkgs.nixlore.dev>
+References: <198306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198306/commits/109714a9cb0f7efeeeef7e8b939b9978e374edb2
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/NixOS/nixpkgs/pull/193108 didn't drop the already-applied patch.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198306
-base-commit: b55878739b443e773cf86d2898da089ec3d4c23b
+ .../monitoring/prometheus/node-exporter.nix     |  5 -----
+ .../node-exporter/node-exporter-darwin.patch    | 17 -----------------
+ 2 files changed, 22 deletions(-)
+ delete mode 100644 pkgs/servers/monitoring/prometheus/node-exporter/node-exporter-darwin.patch
+
+diff --git a/pkgs/servers/monitoring/prometheus/node-exporter.nix b/pkgs/servers/monitoring/prometheus/node-exporter.nix
+index 4fa5476e7d4c..15116c10235b 100644
+--- a/pkgs/servers/monitoring/prometheus/node-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/node-exporter.nix
+@@ -21,11 +21,6 @@ buildGoModule rec {
+   doCheck = false;
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ CoreFoundation IOKit ];
+-  # upstream currently doesn't work with the version of the macOS SDK
+-  # we're building against in nix-darwin without a patch.
+-  # this patch has been submitted upstream at https://github.com/prometheus/node_exporter/pull/2327
+-  # and only needs to be carried until it lands in a new release.
+-  patches = lib.optionals stdenv.isDarwin [ ./node-exporter/node-exporter-darwin.patch ];
+ 
+   excludedPackages = [ "docs/node-mixin" ];
+ 
+diff --git a/pkgs/servers/monitoring/prometheus/node-exporter/node-exporter-darwin.patch b/pkgs/servers/monitoring/prometheus/node-exporter/node-exporter-darwin.patch
+deleted file mode 100644
+index 8077bbc47511..000000000000
+--- a/pkgs/servers/monitoring/prometheus/node-exporter/node-exporter-darwin.patch
++++ /dev/null
+@@ -1,17 +0,0 @@
+-diff --git a/collector/powersupplyclass_darwin.go b/collector/powersupplyclass_darwin.go
+-index a070f64..01d7f18 100644
+---- a/collector/powersupplyclass_darwin.go
+-+++ b/collector/powersupplyclass_darwin.go
+-@@ -18,9 +18,11 @@ package collector
+- 
+- /*
+- #cgo LDFLAGS: -framework IOKit -framework CoreFoundation
+-+#include <CoreFoundation/CFNumber.h>
+-+#include <CoreFoundation/CFRunLoop.h>
+-+#include <CoreFoundation/CFString.h>
+- #include <IOKit/ps/IOPowerSources.h>
+- #include <IOKit/ps/IOPSKeys.h>
+--#include <CoreFoundation/CFArray.h>
+- 
+- // values collected from IOKit Power Source APIs
+- // Functions documentation available at
