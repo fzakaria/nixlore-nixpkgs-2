@@ -1,17 +1,27 @@
-From: "aarmn" <aarmn@users.noreply.github.com>
+From: "damhiya" <damhiya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KWinFT
-Date: Fri, 28 Oct 2022 15:34:37 +0000
-Message-ID: <197356.c1295143639@nixpkgs.nixlore.dev>
-In-Reply-To: <197356@nixpkgs.nixlore.dev>
-References: <197356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcwd: 2019-05-09 -> 1.0
+Date: Fri, 28 Oct 2022 16:37:28 +0000
+Message-ID: <197339.rc1008255602@nixpkgs.nixlore.dev>
+In-Reply-To: <197339.rc1007757846@nixpkgs.nixlore.dev>
+References: <197339@nixpkgs.nixlore.dev> <197339.rc1007757846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197356#issuecomment-1295143639
-X-GitHub-Login: aarmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197339#discussion_r1008255602
+X-GitHub-Login: damhiya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think there's already #158827?
+> diff --git a/pkgs/tools/X11/xcwd/default.nix b/pkgs/tools/X11/xcwd/default.nix
+> @@ -1,14 +1,14 @@
+> [...]
+>    pname = "xcwd";
+>  
+>    src = fetchFromGitHub {
+>      owner   = "schischi";
+>      repo    = "xcwd";
+> -    rev     = "99738e1176acf3f39c2e709236c3fd87b806f2ed";
+> -    sha256  = "1wvhj5x8ysi1q73f9cw1f6znvp2zivd8pp6z1p3znw732h4zlv6v";
+> +    rev     = "9d0553cd0e3ff6fcb89b6c7e9c25429d1fbafb72";
 
-I checked from [nixpkgs search](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=kwinft) on unstable channel, if its being followed up there, I close this issue
+Thanks to the suggestion!
