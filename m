@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mepo: 0.4.2 -> 1.1, init module
-Date: Fri, 28 Oct 2022 11:45:16 +0000
-Message-ID: <197275.c1294897246@nixpkgs.nixlore.dev>
-In-Reply-To: <197275@nixpkgs.nixlore.dev>
-References: <197275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cxxtest: use python3
+Date: Fri, 28 Oct 2022 12:15:59 +0000
+Message-ID: <197060.merged.1666959359@nixpkgs.nixlore.dev>
+In-Reply-To: <197060@nixpkgs.nixlore.dev>
+References: <197060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197275#issuecomment-1294897246
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197060
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please don't merge master into PRs. This can make fixing merge conflicts while rebasing almost impossible. Rather rebase on master and force push.
+Merged into master as 294da2c1673f84e6ecaf043ba07c5da59d34824b.
