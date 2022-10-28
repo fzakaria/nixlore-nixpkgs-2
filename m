@@ -1,17 +1,25 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] privacyidea: 3.7.3 -> 3.7.4
-Date: Fri, 28 Oct 2022 06:16:54 +0000
-Message-ID: <198132.c1294512484@nixpkgs.nixlore.dev>
-In-Reply-To: <198132@nixpkgs.nixlore.dev>
-References: <198132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: remove setuptools_rust from runtime dependencies
+Date: Fri, 28 Oct 2022 06:19:39 +0000
+Message-ID: <198189.c1294514237@nixpkgs.nixlore.dev>
+In-Reply-To: <198189@nixpkgs.nixlore.dev>
+References: <198189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198132#issuecomment-1294512484
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198189#issuecomment-1294514237
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see it in the log from 3.7.3 to 3.7.4 though: https://github.com/privacyidea/privacyidea/commits/v3.7.4
+Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
 
-Also, privacyidea is building fine for me and I guess applying the patch twice should've caused the package to fail in `buildPhase`, correct?
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.05
+git worktree add -d .worktree/backport-198189-to-release-22.05 origin/release-22.05
+cd .worktree/backport-198189-to-release-22.05
+git checkout -b backport-198189-to-release-22.05
+ancref=$(git merge-base 4c81ed6ef95450f8b49cb7c26971b5dba4275a2a a7a59fe459e4f1dfccfd300ed503a7d6baaf5d01)
+git cherry-pick -x $ancref..a7a59fe459e4f1dfccfd300ed503a7d6baaf5d01
+```
