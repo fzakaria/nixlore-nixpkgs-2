@@ -1,33 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "samdoshi" <samdoshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.chispa: disable tests and adjust inputs
-Date: Fri, 28 Oct 2022 13:27:27 +0000
-Message-ID: <198273.c1295000469@nixpkgs.nixlore.dev>
-In-Reply-To: <198273@nixpkgs.nixlore.dev>
-References: <198273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] squeezelite: 1.9.9.1403 -> 1.9.9.1411
+Date: Fri, 28 Oct 2022 13:27:39 +0000
+Message-ID: <198139.c1295000688@nixpkgs.nixlore.dev>
+In-Reply-To: <198139@nixpkgs.nixlore.dev>
+References: <198139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198273#issuecomment-1295000469
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198139#issuecomment-1295000688
+X-GitHub-Login: samdoshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 198273` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Yes, I can be a maintainer. Do you want to stay in the list @samdoshi, or should I remove you?
 
-  4 packages failed to build:
-
-- python310Packages.gradient
-- python310Packages.gradient-utils
-- python39Packages.gradient
-- python39Packages.gradient-utils
-
-  8 packages built:
-
-- python310Packages.chispa
-- python310Packages.hyperopt
-- python310Packages.pyspark
-- python310Packages.shap
-- python39Packages.chispa
-- python39Packages.hyperopt
-- python39Packages.pyspark
-- python39Packages.shap
+You should probably remove me as it's hard for me to test changes as I no longer use Squeezebox.
