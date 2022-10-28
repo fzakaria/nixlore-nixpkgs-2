@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] python3X: backport all old releases
-Date: Fri, 28 Oct 2022 10:07:50 +0000
-Message-ID: <198246.c1294806114@nixpkgs.nixlore.dev>
-In-Reply-To: <198246@nixpkgs.nixlore.dev>
-References: <198246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update http3 libraries
+Date: Fri, 28 Oct 2022 10:08:35 +0000
+Message-ID: <198240.c1294806850@nixpkgs.nixlore.dev>
+In-Reply-To: <198240@nixpkgs.nixlore.dev>
+References: <198240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198246#issuecomment-1294806114
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198240#issuecomment-1294806850
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was one breaking change in these updates, but I don't exactly remember what it was. Was the original reason I stopped backporting them.
-
-Guess i'll have to dig into it.
+Rebased PR.
