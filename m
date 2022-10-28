@@ -1,31 +1,57 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/47] vim: rename GitPython
-Date: Fri, 28 Oct 2022 09:35:43 +0000
-Message-ID: <198244.patch.7d151228af1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/47] terraform-compliance: rename GitPython
+Date: Fri, 28 Oct 2022 09:35:44 +0000
+Message-ID: <198244.patch.06cc63538579@nixpkgs.nixlore.dev>
 In-Reply-To: <198244@nixpkgs.nixlore.dev>
 References: <198244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/7d151228af1e271d0bec1af83ef2f86439114207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/06cc6353857978127bff3317cf1e3e3f7f0d3ed5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/update-shell.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../networking/cluster/terraform-compliance/default.nix  | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/update-shell.nix b/pkgs/applications/editors/vim/plugins/update-shell.nix
-index 52a9e741af21..eae7db7f53ec 100644
---- a/pkgs/applications/editors/vim/plugins/update-shell.nix
-+++ b/pkgs/applications/editors/vim/plugins/update-shell.nix
-@@ -3,7 +3,7 @@
- # Ideally, pkgs points to default.nix file of Nixpkgs official tree
- with pkgs;
- let
--  pyEnv = python3.withPackages (ps: [ ps.GitPython ]);
-+  pyEnv = python3.withPackages (ps: [ ps.gitpython ]);
- in
+diff --git a/pkgs/applications/networking/cluster/terraform-compliance/default.nix b/pkgs/applications/networking/cluster/terraform-compliance/default.nix
+index e60c4f14e306..b386aeb7421c 100644
+--- a/pkgs/applications/networking/cluster/terraform-compliance/default.nix
++++ b/pkgs/applications/networking/cluster/terraform-compliance/default.nix
+@@ -1,5 +1,5 @@
+ { lib
+-, GitPython
++, gitpython
+ , buildPythonApplication
+ , emoji
+ , fetchFromGitHub
+@@ -18,7 +18,6 @@ buildPythonApplication rec {
+   pname = "terraform-compliance";
+   version = "1.2.11";
  
- mkShell {
+-  # No tests in Pypi package
+   src = fetchFromGitHub {
+     owner = "eerkunt";
+     repo = pname;
+@@ -31,7 +30,9 @@ buildPythonApplication rec {
+       --replace "IPython==7.16.1" "IPython"
+   '';
+ 
+-  checkInputs = [ pytestCheckHook ];
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+   disabledTests = [
+     "test_which_success"
+@@ -39,7 +40,7 @@ buildPythonApplication rec {
+   ];
+ 
+   propagatedBuildInputs = [
+-    GitPython
++    gitpython
+     emoji
+     filetype
+     ipython
