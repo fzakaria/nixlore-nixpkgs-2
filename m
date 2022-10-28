@@ -1,15 +1,19 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_2.1.6_=E2=86=92_2.1.7-staging?=
-Date: Fri, 28 Oct 2022 08:30:10 +0000
-Message-ID: <197898.r1159674948@nixpkgs.nixlore.dev>
-In-Reply-To: <197898@nixpkgs.nixlore.dev>
-References: <197898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] func: init at 1.7.0
+Date: Fri, 28 Oct 2022 08:31:30 +0000
+Message-ID: <197996.r1159669612@nixpkgs.nixlore.dev>
+In-Reply-To: <197996@nixpkgs.nixlore.dev>
+References: <197996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197898#pullrequestreview-1159674948
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197996#pullrequestreview-1159669612
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes requested.
+
+Welcome aboard! Awesome work, thank you :D
+
+Overall, LGTM but may need to fix a few nitpicks.
