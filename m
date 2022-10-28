@@ -1,23 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aiofile: disable failing test
-Date: Fri, 28 Oct 2022 20:59:32 +0000
-Message-ID: <197420.c1295461401@nixpkgs.nixlore.dev>
-In-Reply-To: <197420@nixpkgs.nixlore.dev>
-References: <197420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mepo: 0.4.2 -> 1.1, init module
+Date: Fri, 28 Oct 2022 21:05:07 +0000
+Message-ID: <197275.c1295465921@nixpkgs.nixlore.dev>
+In-Reply-To: <197275@nixpkgs.nixlore.dev>
+References: <197275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197420#issuecomment-1295461401
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197275#issuecomment-1295465921
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 197420` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Sorry for the dumb question, how do you test the module (without setting the global channel to this branch)?
 
-  5 packages built:
-
-- home-assistant-component-tests.bmw_connected_drive
-- python310Packages.aiofile
-- python310Packages.bimmer-connected
-- python39Packages.aiofile
-- python39Packages.bimmer-connected
+Also mepo 1.1 has just been released, support for menu systems other than zenity can be dropped now I suppose.
