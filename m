@@ -1,164 +1,123 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] bochs: unbreak on darwin
-Date: Fri, 28 Oct 2022 01:18:17 +0000
-Message-ID: <198185.patch.a166b351107d@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] mmex: 1.3.3 -> 1.6.0
+Date: Fri, 28 Oct 2022 01:18:18 +0000
+Message-ID: <198185.patch.79ef3dc28b15@nixpkgs.nixlore.dev>
 In-Reply-To: <198185@nixpkgs.nixlore.dev>
 References: <198185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198185/commits/a166b351107d297e76a945e627b0aa56c7cfdc63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198185/commits/79ef3dc28b158b5b328123337e4395db88621864
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/bochs/default.nix | 65 +++++++++++--------
- pkgs/top-level/all-packages.nix               |  3 +-
- 2 files changed, 41 insertions(+), 27 deletions(-)
+ pkgs/applications/office/mmex/default.nix | 60 +++++++++++++++++++----
+ pkgs/top-level/all-packages.nix           |  4 +-
+ 2 files changed, 52 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/applications/emulators/bochs/default.nix b/pkgs/applications/emulators/bochs/default.nix
-index 8b7cc9fad067..3bfbf08c185c 100644
---- a/pkgs/applications/emulators/bochs/default.nix
-+++ b/pkgs/applications/emulators/bochs/default.nix
-@@ -1,21 +1,26 @@
- { lib
- , stdenv
- , fetchurl
--, SDL2
--, curl
- , docbook_xml_dtd_45
- , docbook_xsl
--, gtk2
-+, libtool
+diff --git a/pkgs/applications/office/mmex/default.nix b/pkgs/applications/office/mmex/default.nix
+index 14b97a0b7adb..53d4dc4261ef 100644
+--- a/pkgs/applications/office/mmex/default.nix
++++ b/pkgs/applications/office/mmex/default.nix
+@@ -1,33 +1,73 @@
+-{ lib, stdenv, fetchFromGitHub, sqlite, wxGTK30, gettext, wrapGAppsHook }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, gettext
++, git
++, makeWrapper
++, lsb-release
 +, pkg-config
++, wrapGAppsHook
 +, curl
-+, readline
-+, wget
-+, libobjc
-+, enableX11 ? !stdenv.isDarwin
- , libGL
- , libGLU
- , libX11
- , libXpm
--, libtool
-+, enableSdl2 ? true
-+, SDL2
-+, enableTerm ? true
- , ncurses
--, pkg-config
--, readline
--, wget
-+, enableWx ? !stdenv.isDarwin
- , wxGTK
++, sqlite
++, wxGTK
 +, gtk3
- }:
++, libobjc
++}:
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -35,23 +40,26 @@ stdenv.mkDerivation (finalAttrs: {
+ stdenv.mkDerivation rec {
+   pname = "money-manager-ex";
+-  version = "1.3.3";
++  version = "1.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "moneymanagerex";
+     repo = "moneymanagerex";
+-    rev = "refs/tags/v${version}";
+-    sha256 = "sha256-5NgkP9gY4eDBoKSC/IaXiHoiz+ZdU4c/iGAzPf5IlmQ=";
++    rev = "v${version}";
++    fetchSubmodules = true;
++    sha256 = "sha256-ADhTz6OMntgDg3TcAlf3lGBFb+fdZ0Lw7+UYYY1RD8M=";
+   };
+ 
++  postPatch = lib.optionalString (stdenv.isDarwin && stdenv.isx86_64) ''
++    substituteInPlace src/platfdep_mac.mm \
++      --replace "appearance.name == NSAppearanceNameDarkAqua" "NO"
++  '';
++
+   nativeBuildInputs = [
++    cmake
++    gettext
++    git
++    makeWrapper
++    pkg-config
+     wrapGAppsHook
++  ] ++ lib.optionals stdenv.isLinux [
++    lsb-release
    ];
  
    buildInputs = [
--    SDL2
-     curl
--    gtk2
-+    readline
-+    wget
+-    gettext
++    curl
+     sqlite
+-    wxGTK30
+-    wxGTK30.gtk
++    wxGTK
++    gtk3
 +  ] ++ lib.optionals stdenv.isDarwin [
 +    libobjc
-+  ] ++ lib.optionals enableX11 [
-     libGL
-     libGLU
-     libX11
-     libXpm
-+  ] ++ lib.optionals enableSdl2 [
-+    SDL2
-+  ] ++ lib.optionals enableTerm [
-     ncurses
--    readline
--    wget
-+  ] ++ lib.optionals enableWx [
-     wxGTK
-+    gtk3
    ];
  
-   configureFlags = [
--    "--with-x=yes"
--    "--with-x11=yes"
--
-     "--with-rfb=no"
-     "--with-vncsrv=no"
-     "--with-nogui"
-@@ -84,8 +92,6 @@ stdenv.mkDerivation (finalAttrs: {
-     "--enable-cpu-level=6" # from 3 to 6
-     "--enable-debugger" #conflicts with gdb-stub option
-     "--enable-debugger-gui"
--    "--enable-e1000"
--    "--enable-es1370"
-     "--enable-evex"
-     "--enable-fpu"
-     "--enable-gdb-stub=no" # conflicts with debugger option
-@@ -94,12 +100,8 @@ stdenv.mkDerivation (finalAttrs: {
-     "--enable-iodebug"
-     "--enable-large-ramfile"
-     "--enable-largefile"
--    "--enable-ne2000"
-     "--enable-pci"
--    "--enable-plugins=yes"
--    "--enable-pnic"
-     "--enable-repeat-speedups"
--    "--enable-sb16"
-     "--enable-show-ips"
-     "--enable-smp"
-     "--enable-vmx=2"
-@@ -112,11 +114,23 @@ stdenv.mkDerivation (finalAttrs: {
-     "--enable-voodoo"
-     "--enable-x86-64"
-     "--enable-x86-debugger"
--  ]
--  # Boolean flags
--  ++ lib.optionals (SDL2 != null) [ "--with-sdl2" ]
--  ++ lib.optionals (ncurses != null) [ "--with-term" ]
--  ++ lib.optionals (gtk2 != null && wxGTK != null) [ "--with-wx" ];
-+  ] ++ lib.optionals (!stdenv.isDarwin) [
-+    "--enable-e1000"
-+    "--enable-es1370"
-+    "--enable-ne2000"
-+    "--enable-plugins"
-+    "--enable-pnic"
-+    "--enable-sb16"
-+  ] ++ lib.optionals enableX11 [
-+    "--with-x"
-+    "--with-x11"
-+  ] ++ lib.optionals enableSdl2 [
-+    "--with-sdl2"
-+  ] ++ lib.optionals enableTerm [
-+    "--with-term"
-+  ] ++ lib.optionals enableWx [
-+    "--with-wx"
-+  ];
- 
-   enableParallelBuilding = true;
- 
-@@ -131,7 +145,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = licenses.lgpl2Plus;
-     maintainers = with maintainers; [ AndersonTorres ];
-     platforms = platforms.unix;
--    broken = stdenv.isDarwin;
++  NIX_CFLAGS_COMPILE = toString (lib.optionals stdenv.cc.isClang [
++    "-Wno-old-style-cast"
++  ]);
++
++  postInstall = lib.optionalString stdenv.isDarwin ''
++    mkdir -p $out/{Applications,bin}
++    mv $out/mmex.app $out/Applications
++    makeWrapper $out/{Applications/mmex.app/Contents/MacOS,bin}/mmex
++  '';
++
+   meta = {
+     description = "Easy-to-use personal finance software";
+     homepage = "https://www.moneymanagerex.org/";
+     license = lib.licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [viric];
+-    platforms = with lib.platforms; linux;
+-    broken = true; # at 2022-11-23
++    maintainers = with lib.maintainers; [ viric ];
++    platforms = with lib.platforms; unix;
++    mainProgram = "mmex";
    };
- })
- # TODO: a better way to organize the options
+ }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4f4e672994a5..c3c9c67492fd 100644
+index c3c9c67492fd..f75ac073ef86 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1489,7 +1489,8 @@ with pkgs;
-   basiliskii = callPackage ../applications/emulators/basiliskii { };
+@@ -30154,9 +30154,9 @@ with pkgs;
+   MMA = callPackage ../applications/audio/MMA { };
  
-   bochs = callPackage ../applications/emulators/bochs {
--    wxGTK = wxGTK30;
+   mmex = callPackage ../applications/office/mmex {
+-    wxGTK30 = wxGTK30.override {
 +    inherit (darwin) libobjc;
-+    wxGTK = wxGTK32;
++    wxGTK = wxGTK32.override {
+       withWebKit = true;
+-      withGtk2 = false;
+     };
    };
  
-   box64 = callPackage ../applications/emulators/box64 { };
