@@ -1,35 +1,66 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] polkit: mark as linux-only
-Date: Fri, 28 Oct 2022 09:06:24 +0000
-Message-ID: <198236.patch.56aaee0ad976@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] zlib: cleanup
+Date: Fri, 28 Oct 2022 09:06:25 +0000
+Message-ID: <198236.patch.401544bcacae@nixpkgs.nixlore.dev>
 In-Reply-To: <198236@nixpkgs.nixlore.dev>
 References: <198236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198236/commits/56aaee0ad9767359689a1c25950fc62c7751a81e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198236/commits/401544bcacae7714c4969b2589e9f60ffd3ecddc
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While polkit is supposedly cross-platform, the test suite requires
-a Linux-specific package (to test the D-Bus functionality). Since the
-build fails when disabling the test, this effectively limits the
-platform to just Linux.
 ---
- pkgs/development/libraries/polkit/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/zlib/default.nix | 20 ++++++++------------
+ 1 file changed, 8 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
-index b035df88e66d..32571d9e9abc 100644
---- a/pkgs/development/libraries/polkit/default.nix
-+++ b/pkgs/development/libraries/polkit/default.nix
-@@ -188,7 +188,7 @@ stdenv.mkDerivation rec {
-     homepage = "http://www.freedesktop.org/wiki/Software/polkit";
-     description = "A toolkit for defining and handling the policy that allows unprivileged processes to speak to privileged processes";
-     license = licenses.lgpl2Plus;
--    platforms = platforms.unix;
-+    platforms = platforms.linux;
-     maintainers = teams.freedesktop.members ++ (with maintainers; [ ]);
+diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
+index a51fec31c14a..7835a571c556 100644
+--- a/pkgs/development/libraries/zlib/default.nix
++++ b/pkgs/development/libraries/zlib/default.nix
+@@ -21,7 +21,7 @@ assert shared || static;
+ 
+ assert splitStaticOutput -> static;
+ 
+-stdenv.mkDerivation (rec {
++stdenv.mkDerivation rec {
+   pname = "zlib";
+   version = "1.2.12";
+ 
+@@ -57,6 +57,12 @@ stdenv.mkDerivation (rec {
+   setOutputFlags = false;
+   outputDoc = "dev"; # single tiny man3 page
+ 
++  dontConfigure = stdenv.hostPlatform.libc == "msvcrt";
++
++  preConfigure = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
++    export CHOST=${stdenv.hostPlatform.config}
++  '';
++
+   # For zlib's ./configure (as of verion 1.2.11), the order
+   # of --static/--shared flags matters!
+   # `--shared --static` builds only static libs, while
+@@ -128,20 +134,10 @@ stdenv.mkDerivation (rec {
+     "SHARED_MODE=1"
+   ];
+ 
+-  passthru = {
+-    inherit version;
+-  };
+-
+   meta = with lib; {
+     homepage = "https://zlib.net";
+     description = "Lossless data-compression library";
+     license = licenses.zlib;
+     platforms = platforms.all;
    };
- }
+-} // lib.optionalAttrs (stdenv.hostPlatform != stdenv.buildPlatform) {
+-  preConfigure = ''
+-    export CHOST=${stdenv.hostPlatform.config}
+-  '';
+-} // lib.optionalAttrs (stdenv.hostPlatform.libc == "msvcrt") {
+-  dontConfigure = true;
+-})
++}
