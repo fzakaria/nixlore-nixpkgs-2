@@ -1,40 +1,75 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/47] python310Packages.dateparser: rename GitPython
-Date: Fri, 28 Oct 2022 09:35:20 +0000
-Message-ID: <198244.patch.914539a5c3bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/47] python310Packages.tern: rename GitPython
+Date: Fri, 28 Oct 2022 09:35:21 +0000
+Message-ID: <198244.patch.911735a39936@nixpkgs.nixlore.dev>
 In-Reply-To: <198244@nixpkgs.nixlore.dev>
 References: <198244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/914539a5c3bb3cd3210c18413d99584749f309e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/911735a399366cce4b9b198e525ef5939159b913
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dateparser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/tern/default.nix           | 28 +++++++++++--------
+ 1 file changed, 16 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dateparser/default.nix b/pkgs/development/python-modules/dateparser/default.nix
-index 7db2e1d15b74..950afaabb8dc 100644
---- a/pkgs/development/python-modules/dateparser/default.nix
-+++ b/pkgs/development/python-modules/dateparser/default.nix
-@@ -13,7 +13,7 @@
- , langdetect
- , parameterized
- , pytestCheckHook
+diff --git a/pkgs/development/python-modules/tern/default.nix b/pkgs/development/python-modules/tern/default.nix
+index 635733149504..92ce7860e02e 100644
+--- a/pkgs/development/python-modules/tern/default.nix
++++ b/pkgs/development/python-modules/tern/default.nix
+@@ -1,28 +1,32 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
+-, pyyaml
++, debian-inspector
+ , docker
+ , dockerfile-parse
+-, requests
+-, stevedore
+-, pbr
+-, debian-inspector
+-, license-expression
+-, regex
 -, GitPython
+-, prettytable
++, fetchPypi
 +, gitpython
- , parsel
- , requests
- , ruamel-yaml
-@@ -50,7 +50,7 @@ buildPythonPackage rec {
-   checkInputs = [
-     parameterized
-     pytestCheckHook
+ , idna
++, license-expression
+ , packageurl-python
++, pbr
++, prettytable
++, pythonOlder
++, pyyaml
++, regex
++, requests
++, stevedore
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "tern";
+   version = "2.10.1";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-MMsq8/Obe3ogQSjiP8EebYseUJGcchMOczUrxE9jht4=";
++    hash = "sha256-MMsq8/Obe3ogQSjiP8EebYseUJGcchMOczUrxE9jht4=";
+   };
+ 
+   preBuild = ''
+@@ -42,7 +46,7 @@ buildPythonPackage rec {
+     stevedore
+     debian-inspector
+     regex
 -    GitPython
 +    gitpython
-     parsel
-     requests
-     ruamel-yaml
+     prettytable
+     idna
+     packageurl-python
