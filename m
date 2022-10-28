@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "anpin" <anpin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-tools: add darwin support
-Date: Fri, 28 Oct 2022 05:11:31 +0000
-Message-ID: <197959.rc1007630565@nixpkgs.nixlore.dev>
-In-Reply-To: <197959.rc1007527285@nixpkgs.nixlore.dev>
-References: <197959@nixpkgs.nixlore.dev> <197959.rc1007527285@nixpkgs.nixlore.dev>
+Subject: Re: omnisharp-roslyn fails to build
+Date: Fri, 28 Oct 2022 05:20:14 +0000
+Message-ID: <197894.c1294471572@nixpkgs.nixlore.dev>
+In-Reply-To: <197894@nixpkgs.nixlore.dev>
+References: <197894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197959#discussion_r1007630565
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197894#issuecomment-1294471572
+X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2029,9 +2029,11 @@ with pkgs;
-> [...]
-> -  android-tools = lowPrio (callPackage ../tools/misc/android-tools {
-> -    stdenv = if stdenv.targetPlatform.isAarch64 then gcc10Stdenv else stdenv;
-> -  });
-> +  android-tools = lowPrio (darwin.apple_sdk_11_0.callPackage ../tools/misc/android-tools
-> +    (lib.optionalAttrs (stdenv.targetPlatform.isAarch64 && stdenv.targetPlatform.isLinux) {
-> +      stdenv = gcc10Stdenv;
-> +    }));
-> +
-
-Done. For the formatting, that's what nixpkgs-fmt gave me...
+I can do `nix build` on the flake without any error, but still can't do `nix-shell -p omnisharp-roslyn`
