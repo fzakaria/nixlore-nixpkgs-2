@@ -1,17 +1,23 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "bdd" <bdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: remove setuptools_rust from runtime dependencies
-Date: Thu, 27 Oct 2022 22:42:39 +0000
-Message-ID: <197028.c1294202624@nixpkgs.nixlore.dev>
-In-Reply-To: <197028@nixpkgs.nixlore.dev>
-References: <197028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-font: 2017-03-30 -> 2.010
+Date: Fri, 28 Oct 2022 00:13:36 +0000
+Message-ID: <196705.rc1007475156@nixpkgs.nixlore.dev>
+In-Reply-To: <196705.rc1006703655@nixpkgs.nixlore.dev>
+References: <196705@nixpkgs.nixlore.dev> <196705.rc1006703655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197028#issuecomment-1294202624
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196705#discussion_r1007475156
+X-GitHub-Login: bdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, I have no idea what's going on...
+> diff --git a/pkgs/data/fonts/go-font/default.nix b/pkgs/data/fonts/go-font/default.nix
+> @@ -1,11 +1,11 @@
+>  { lib, fetchgit }:
+>  
+>  let
+> -  version = "2017-03-30";
+> +  version = "2022-06-17";
 
-@NickCao Could I ask you to close this PR and open a brand new one and see if that works? I don't currently have the bandwidth to debug why GitHub is being obnoxious at the moment. :bow:
+git amend alias mistake. fixed.
