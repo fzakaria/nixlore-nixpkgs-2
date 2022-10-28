@@ -1,15 +1,24 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_=F0=9F=A6=9D_NixOS_22.11_-_Feature_Freeze_&_Release_Blocker?= =?utf-8?q?s?=
-Date: Fri, 28 Oct 2022 09:05:14 +0000
-Message-ID: <194208.c1294733212@nixpkgs.nixlore.dev>
-In-Reply-To: <194208@nixpkgs.nixlore.dev>
-References: <194208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rnote, poppler: update
+Date: Fri, 28 Oct 2022 11:05:22 +0000
+Message-ID: <194232.rc1007941567@nixpkgs.nixlore.dev>
+In-Reply-To: <194232.rc1007671492@nixpkgs.nixlore.dev>
+References: <194232@nixpkgs.nixlore.dev> <194232.rc1007671492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194208#issuecomment-1294733212
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194232#discussion_r1007941567
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] This maybe useful https://github.com/NixOS/nixpkgs/pull/171680 for a "better safe than sorry" approach around ZFS and hibernation. Feedback is welcome.
+> diff --git a/pkgs/applications/office/scribus/default.nix b/pkgs/applications/office/scribus/default.nix
+> @@ -63,10 +64,15 @@ mkDerivation rec {
+>        url = "https://github.com/scribusproject/scribus/commit/f2237b8f0b5cf7690e864a22ef7a63a6d769fa36.patch";
+>        sha256 = "FXpLoX/a2Jy3GcfzrUUyVUfEAp5wAy2UfzfVA5lhwJw=";
+>      })
+> +    # For Poppler 22.05
+> +    # Base off of https://github.com/scribusproject/scribus/commit/8acd29e97813b9132e3b51b2f05e8fac65819ed7.patch
+> +    ./poppler-22.09.0.patch
+
+Or better, pinned `https://github.com/archlinux/svntogit-community/raw/ea402a588c65d11973b148cf203b3463213431cf/trunk/scribus-1.5.8-poppler-22.09.0.patch`
