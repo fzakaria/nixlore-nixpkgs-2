@@ -1,15 +1,35 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] Merge staging-next into staging
-Date: Fri, 28 Oct 2022 09:06:05 +0000
-Message-ID: <198236.patch.77ae25ce807c@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] gtk-doc: use prefixed pkg-config if needed
+Date: Fri, 28 Oct 2022 09:06:06 +0000
+Message-ID: <198236.patch.36abd4f59305@nixpkgs.nixlore.dev>
 In-Reply-To: <198236@nixpkgs.nixlore.dev>
 References: <198236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198236/commits/77ae25ce807ca038c2f1720950e7962e6e884669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198236/commits/36abd4f59305aec39504001f1d2d1f699e1af16a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 77ae25ce807ca038c2f1720950e7962e6e884669 is a merge and has no patch of its own.]
+Needed for the change where we always prefix pkg-config.
+---
+ pkgs/development/tools/documentation/gtk-doc/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/tools/documentation/gtk-doc/default.nix b/pkgs/development/tools/documentation/gtk-doc/default.nix
+index 5951c8d71fd5..18d53e51da43 100644
+--- a/pkgs/development/tools/documentation/gtk-doc/default.nix
++++ b/pkgs/development/tools/documentation/gtk-doc/default.nix
+@@ -32,6 +32,11 @@ python3.pkgs.buildPythonApplication rec {
+     passthru.respect_xml_catalog_files_var_patch
+   ];
+ 
++  postPatch = ''
++    substituteInPlace meson.build \
++      --replace "pkg-config" "$PKG_CONFIG"
++  '';
++
+   strictDeps = true;
+ 
+   depsBuildBuild = [
