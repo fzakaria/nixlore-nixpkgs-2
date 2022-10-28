@@ -1,37 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] python310: 3.10.7 -> 3.10.8
-Date: Fri, 28 Oct 2022 09:56:39 +0000
-Message-ID: <198246.patch.0901b8548d8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] python37: 3.7.13 -> 3.7.14
+Date: Fri, 28 Oct 2022 09:56:40 +0000
+Message-ID: <198246.patch.816b65bb51d7@nixpkgs.nixlore.dev>
 In-Reply-To: <198246@nixpkgs.nixlore.dev>
 References: <198246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198246/commits/0901b8548d8cf2b4b7af180bda21c5317f373f22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198246/commits/816b65bb51d75ef1fbdfa58a27285f2efd8dd774
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.python.org/release/3.10.8/whatsnew/changelog.html
-(cherry picked from commit a88ce6dc0b54e1ed3f5f73de8912e8dfbf571937)
+https://pythoninsider.blogspot.com/2022/09/python-releases-3107-3914-3814-and-3714.html
+
+Fixes: CVE-2020-10735
+(cherry picked from commit 0f91504e4787a10428e17a22bdc2f6ef8a60d26f)
 ---
  pkgs/development/interpreters/python/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 0cbbee84872f..f6ca76aaab58 100644
+index f6ca76aaab58..c4edf3361841 100644
 --- a/pkgs/development/interpreters/python/default.nix
 +++ b/pkgs/development/interpreters/python/default.nix
-@@ -133,10 +133,10 @@ with pkgs;
-       sourceVersion = {
-         major = "3";
-         minor = "10";
--        patch = "7";
-+        patch = "8";
-         suffix = "";
-       };
--      sha256 = "sha256-bu2EFbdRb7LyYJBttdSN1MBqzAyySn1swVKWpgTc3Eg=";
-+      sha256 = "sha256-ajDs3lnEcEgBPrWmWMm13sJ3ID0nk2Z/V433Zx9/A/M=";
+@@ -160,10 +160,10 @@ in {
+     sourceVersion = {
+       major = "3";
+       minor = "7";
+-      patch = "13";
++      patch = "14";
+       suffix = "";
      };
+-    sha256 = "sha256-mfEGJ134iZw+jLnXwBzmhsIC7ydZUzAUJxlGk95b74Q=";
++    sha256 = "sha256-QVeuMeuBrxnoHDaIJhBJGw+49Q4A+ooXsJXIiQi5xFw=";
+     inherit (darwin) configd;
+     inherit passthruFun;
    };
- 
