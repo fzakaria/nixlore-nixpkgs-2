@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] traefik: 2.9.1 -> 2.9.4
-Date: Fri, 28 Oct 2022 00:16:11 +0000
-Message-ID: <198176.patch.ca819a0dbd9f@nixpkgs.nixlore.dev>
-In-Reply-To: <198176@nixpkgs.nixlore.dev>
-References: <198176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.32.1 -> 1.32.2
+Date: Fri, 28 Oct 2022 00:17:47 +0000
+Message-ID: <198061.merged.1666916267@nixpkgs.nixlore.dev>
+In-Reply-To: <198061@nixpkgs.nixlore.dev>
+References: <198061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198176/commits/ca819a0dbd9fbad1597289097729598f0d306527
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198061
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/traefik/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/traefik/default.nix b/pkgs/servers/traefik/default.nix
-index 812d0cfb99de..9abfa13c6031 100644
---- a/pkgs/servers/traefik/default.nix
-+++ b/pkgs/servers/traefik/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "traefik";
--  version = "2.9.1";
-+  version = "2.9.4";
- 
-   # Archive with static assets for webui
-   src = fetchzip {
-     url = "https://github.com/traefik/traefik/releases/download/v${version}/traefik-v${version}.src.tar.gz";
--    sha256 = "sha256-wo1V1anBlIHtMf5ajNs5rLR2uyolCFJTHFIzqJJjwug=";
-+    sha256 = "sha256-tz4B9QgnExv8Je9o4T88WTFmOczQRrybBsdqKZ65f/g=";
-     stripRoot = false;
-   };
- 
--  vendorSha256 = "sha256-nAWWnH2ZN+icFPBRaIEATug1jdtRhuiT7CZlYCfzDaY=";
-+  vendorSha256 = "sha256-olYsWMTaRwRnDPwy4ewKnks5d8p+vmPTQKaXZSlG8co=";
- 
-   subPackages = [ "cmd/traefik" ];
- 
+Merged into master as f437917679ee91edf41afc629ee80494345867dd.
