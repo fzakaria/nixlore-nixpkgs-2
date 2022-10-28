@@ -1,15 +1,24 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whitebophir: 1.17.0 -> 1.19.1
-Date: Thu, 27 Oct 2022 22:51:20 +0000
-Message-ID: <194093.merged.1666911080@nixpkgs.nixlore.dev>
-In-Reply-To: <194093@nixpkgs.nixlore.dev>
-References: <194093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rnote, poppler: update
+Date: Fri, 28 Oct 2022 06:05:07 +0000
+Message-ID: <194232.rc1007671492@nixpkgs.nixlore.dev>
+In-Reply-To: <194232.patch.969a4732ff03@nixpkgs.nixlore.dev>
+References: <194232@nixpkgs.nixlore.dev> <194232.patch.969a4732ff03@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194093
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194232#discussion_r1007671492
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06c742915372221b51256cbd729408607b73ecb8.
+> diff --git a/pkgs/applications/office/scribus/default.nix b/pkgs/applications/office/scribus/default.nix
+> @@ -63,10 +64,15 @@ mkDerivation rec {
+>        url = "https://github.com/scribusproject/scribus/commit/f2237b8f0b5cf7690e864a22ef7a63a6d769fa36.patch";
+>        sha256 = "FXpLoX/a2Jy3GcfzrUUyVUfEAp5wAy2UfzfVA5lhwJw=";
+>      })
+> +    # For Poppler 22.05
+> +    # Base off of https://github.com/scribusproject/scribus/commit/8acd29e97813b9132e3b51b2f05e8fac65819ed7.patch
+> +    ./poppler-22.09.0.patch
+
+Why not use https://github.com/archlinux/svntogit-community/blob/packages/scribus/trunk/scribus-1.5.8-poppler-22.09.0.patch?
