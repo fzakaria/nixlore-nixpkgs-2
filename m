@@ -1,104 +1,15 @@
-From: "lucasew" <lucas59356@gmail.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/dotd: add option to emulate behavior of .d folders
-Date: Fri, 28 Oct 2022 17:27:00 +0000
-Message-ID: <198317.patch.60c696e31b14@nixpkgs.nixlore.dev>
-In-Reply-To: <198317@nixpkgs.nixlore.dev>
-References: <198317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/misc/documentation.nix: Don't use toString on a path
+Date: Fri, 28 Oct 2022 17:28:13 +0000
+Message-ID: <198294.c1295264298@nixpkgs.nixlore.dev>
+In-Reply-To: <198294@nixpkgs.nixlore.dev>
+References: <198294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198317/commits/60c696e31b14797a346241e4f553399d92ba2b69
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198294#issuecomment-1295264298
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: lucasew <lucas59356@gmail.com>
----
- nixos/modules/config/dotd.nix | 66 +++++++++++++++++++++++++++++++++++
- nixos/modules/module-list.nix |  1 +
- 2 files changed, 67 insertions(+)
- create mode 100644 nixos/modules/config/dotd.nix
-
-diff --git a/nixos/modules/config/dotd.nix b/nixos/modules/config/dotd.nix
-new file mode 100644
-index 000000000000..2a0f77ec62b4
---- /dev/null
-+++ b/nixos/modules/config/dotd.nix
-@@ -0,0 +1,66 @@
-+{ config, pkgs, lib, utils, ... }:
-+let
-+  inherit (utils) escapeSystemdPath;
-+  inherit (lib) mdDoc mkOption mkMerge mkIf mkEnableOption types;
-+  cfg = config.environment.dotd;
-+in {
-+  options = {
-+    environment.dotd = mkOption {
-+      description = mdDoc "Module to create .d like directories and special files that when read get the contents of the files in the .d folder in sort order";
-+      default = {};
-+      example = {
-+        "nix/machines".enable = true;
-+        "i3/config".enable = true;
-+      };
-+      type = types.attrsOf (types.submodule {
-+        options = {
-+          enable = mkEnableOption (mdDoc "Create this file, create it's .d folder and the required stuff to make the file get the contents from the files inside the .d folder");
-+        };
-+      });
-+    };
-+  };
-+  config.systemd = let
-+      dotdKeys = builtins.attrNames cfg;
-+  in mkMerge  (builtins.map (key: let
-+      item = cfg.${key};
-+      normalizedKey = escapeSystemdPath key;
-+    in {
-+      tmpfiles.rules = [
-+        "p+ \"${key}\" 0644 root root" # recreate the named pipe
-+        "d \"${key}.d\" 0755 root root" # create the .d folder but don't clean it periodically
-+      ];
-+      paths."dotd-${normalizedKey}-watcher" = {
-+        inherit (item) enable;
-+        wantedBy = [ "default.target" ];
-+        pathConfig = {
-+          PathChanged = "${key}.d";
-+        };
-+      };
-+      services = {
-+        "dotd-${normalizedKey}-watcher" = {
-+          inherit (item) enable;
-+          script = ''
-+            echo "Reacting to file change..."
-+            systemctl restart "dotd-${normalizedKey}"
-+          '';
-+        };
-+        "dotd-${normalizedKey}" = {
-+          inherit (item) enable;
-+          restartIfChanged = true;
-+          wantedBy = [ "default.target" ];
-+          environment = {
-+            DOTD_FILE = "${key}";
-+            DOTD_FOLDER = "${key}.d";
-+          };
-+          script = ''
-+            while true; do
-+              echo Someone accessed the named pipe >&2
-+              ls -1 "$DOTD_FOLDER" | sort | while read file; do
-+                cat "$DOTD_FOLDER/$file"
-+              done > "$DOTD_FILE"
-+            done
-+          '';
-+        };
-+      };
-+    }) dotdKeys);
-+}
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index ad0679d6165e..57d521ae8975 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1,5 +1,6 @@
- [
-   ./config/debug-info.nix
-+  ./config/dotd.nix
-   ./config/fonts/fontconfig.nix
-   ./config/fonts/fontdir.nix
-   ./config/fonts/fonts.nix
+I'm confused: `toString` should be actually preventing the copying of the path; it's the basis of several secrets handling mechanisms like https://github.com/NixOS/nixpkgs/pull/78640. Does this mean that `toString` will change with the lazy-tree Nix?
