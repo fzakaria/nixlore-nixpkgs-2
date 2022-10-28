@@ -1,43 +1,44 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/nginx: add proxyCache options
-Date: Fri, 28 Oct 2022 17:16:42 +0000
-Message-ID: <198314@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nginx: change temp path location
+Date: Fri, 28 Oct 2022 17:16:43 +0000
+Message-ID: <198314.patch.544c526393f1@nixpkgs.nixlore.dev>
+In-Reply-To: <198314@nixpkgs.nixlore.dev>
+References: <198314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198314/commits/544c526393f15c946a77ed0f6f11f5d3b90e50b8
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
- - Changed default paths for temporary files to `/tmp/nginx_*`.
- - Added proxyCache options.
-
-cc @dasJ @ajs124 @SuperSandro2000
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Parameters `http-log-path`, `http-client-body-temp-path`, `http-proxy-temp-path`,
+`http-fastcgi-temp-path`, `http-uwsgi-temp-path` and `http-scgi-temp-path`
+point to location of nginx temporary files, not cache files.
+To change specify location of cache files needed use other parameters
+in nginx.conf configuration file.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198314
-base-commit: e29f5841abe2f9c16bccc764dbb443a91a148a57
+ pkgs/servers/http/nginx/generic.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
+index f3c4a31bc855..c4fe7f892051 100644
+--- a/pkgs/servers/http/nginx/generic.nix
++++ b/pkgs/servers/http/nginx/generic.nix
+@@ -79,11 +79,11 @@ stdenv.mkDerivation {
+     "--http-log-path=/var/log/nginx/access.log"
+     "--error-log-path=/var/log/nginx/error.log"
+     "--pid-path=/var/log/nginx/nginx.pid"
+-    "--http-client-body-temp-path=/var/cache/nginx/client_body"
+-    "--http-proxy-temp-path=/var/cache/nginx/proxy"
+-    "--http-fastcgi-temp-path=/var/cache/nginx/fastcgi"
+-    "--http-uwsgi-temp-path=/var/cache/nginx/uwsgi"
+-    "--http-scgi-temp-path=/var/cache/nginx/scgi"
++    "--http-client-body-temp-path=/tmp/nginx_client_body"
++    "--http-proxy-temp-path=/tmp/nginx_proxy"
++    "--http-fastcgi-temp-path=/tmp/nginx_fastcgi"
++    "--http-uwsgi-temp-path=/tmp/nginx_uwsgi"
++    "--http-scgi-temp-path=/tmp/nginx_scgi"
+   ] ++ optionals withDebug [
+     "--with-debug"
+   ] ++ optionals withKTLS [
