@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] recoll: fix no/bad configuration error on darwin
-Date: Fri, 28 Oct 2022 11:02:14 +0000
-Message-ID: <186368.c1294858222@nixpkgs.nixlore.dev>
-In-Reply-To: <186368@nixpkgs.nixlore.dev>
-References: <186368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: Add option to influence override strategies in systemd units
+Date: Fri, 28 Oct 2022 15:56:49 +0000
+Message-ID: <186314.merged.1666972609@nixpkgs.nixlore.dev>
+In-Reply-To: <186314@nixpkgs.nixlore.dev>
+References: <186314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186368#issuecomment-1294858222
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186314
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/658
+Merged into master as eec71f9dee36802f8f5e93c29621ef935231317c.
