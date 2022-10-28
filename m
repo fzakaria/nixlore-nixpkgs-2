@@ -1,51 +1,76 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/15] python311: 3.11.0a7 -> 3.11.0b1
-Date: Fri, 28 Oct 2022 09:56:29 +0000
-Message-ID: <198246.patch.57ac426ce6bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/15] python311: 3.11.0b1 -> 3.11.0b3
+Date: Fri, 28 Oct 2022 09:56:30 +0000
+Message-ID: <198246.patch.c8fa0280cb2f@nixpkgs.nixlore.dev>
 In-Reply-To: <198246@nixpkgs.nixlore.dev>
 References: <198246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198246/commits/57ac426ce6bdf52551d30545a82d05decf9c511d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198246/commits/c8fa0280cb2f04aa41b6e2573cd0ac3ef6541d52
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.python.org/downloads/release/python-3110b1/
-https://blog.python.org/2022/05/python-3110b1-is-now-available.html
-(cherry picked from commit 85dfb11907c220c042f1372a2f411520e1efe235)
----
- pkgs/development/interpreters/python/cpython/default.nix | 2 +-
- pkgs/development/interpreters/python/default.nix         | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+https://www.python.org/downloads/release/python-3110b2/
+https://pythoninsider.blogspot.com/2022/05/python-3110b2-is-now-available.html
 
+With updated darwin-libutil.patch provided by Randy Eckenrode.
+
+Co-Authored-By: Randy Eckenrode <randy@largeandhighquality.com>
+(cherry picked from commit a5c5302ddd7b5c62e54a33d56f99bbca50ffd867)
+---
+ .../python/cpython/3.11/darwin-libutil.patch        | 13 +++++++++++++
+ .../interpreters/python/cpython/default.nix         |  2 ++
+ pkgs/development/interpreters/python/default.nix    |  4 ++--
+ 3 files changed, 17 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/interpreters/python/cpython/3.11/darwin-libutil.patch
+
+diff --git a/pkgs/development/interpreters/python/cpython/3.11/darwin-libutil.patch b/pkgs/development/interpreters/python/cpython/3.11/darwin-libutil.patch
+new file mode 100644
+index 000000000000..92b846be0002
+--- /dev/null
++++ b/pkgs/development/interpreters/python/cpython/3.11/darwin-libutil.patch
+@@ -0,0 +1,13 @@
++diff --git a/Modules/posixmodule.c b/Modules/posixmodule.c
++index 40229bce0f..3cc604930e 100644
++--- a/Modules/posixmodule.c
+++++ b/Modules/posixmodule.c
++@@ -7258,7 +7258,7 @@ os_sched_getaffinity_impl(PyObject *module, pid_t pid)
++ #ifdef HAVE_UTMP_H
++ #include <utmp.h>
++ #endif /* HAVE_UTMP_H */
++-#elif defined(HAVE_LIBUTIL_H)
+++#elif defined(HAVE_LIBUTIL_H) && !defined(__APPLE__)
++ #include <libutil.h>
++ #elif defined(HAVE_UTIL_H)
++ #include <util.h>
 diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index d79c685414df..0ab6b3e68076 100644
+index 0ab6b3e68076..273fbae6f123 100644
 --- a/pkgs/development/interpreters/python/cpython/default.nix
 +++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -229,7 +229,7 @@ in with passthru; stdenv.mkDerivation {
-     # * https://bugs.python.org/issue35523
-     # * https://github.com/python/cpython/commit/e6b247c8e524
-     ./3.7/no-win64-workaround.patch
--  ] ++ optionals (pythonAtLeast "3.7") [
-+  ] ++ optionals (pythonAtLeast "3.7" && pythonOlder "3.11") [
+@@ -232,6 +232,8 @@ in with passthru; stdenv.mkDerivation {
+   ] ++ optionals (pythonAtLeast "3.7" && pythonOlder "3.11") [
      # Fix darwin build https://bugs.python.org/issue34027
      ./3.7/darwin-libutil.patch
++  ] ++ optionals (pythonAtLeast "3.11") [
++    ./3.11/darwin-libutil.patch
    ] ++ optionals (pythonOlder "3.8") [
+     # Backport from CPython 3.8 of a good list of tests to run for PGO.
+     (
 diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 0a907f72f74e..b0f61ff2e46f 100644
+index b0f61ff2e46f..434c252e8cdc 100644
 --- a/pkgs/development/interpreters/python/default.nix
 +++ b/pkgs/development/interpreters/python/default.nix
 @@ -199,9 +199,9 @@ in {
        major = "3";
        minor = "11";
        patch = "0";
--      suffix = "a7";
-+      suffix = "b1";
+-      suffix = "b1";
++      suffix = "b3";
      };
--    sha256 = "sha256-t8Vt10wvRy1Ja1qNNWvWrZ75sD8mKIwyN9P/aYqwPXQ=";
-+    sha256 = "sha256-3MrJsD3T/lzRC8VHV56wvoGh2JcewqhmsD3sU5H1rSU=";
+-    sha256 = "sha256-3MrJsD3T/lzRC8VHV56wvoGh2JcewqhmsD3sU5H1rSU=";
++    sha256 = "sha256-ybmfUxXqMPjp/LzmgHo3Oeh1SA0pEk5tmUD2+ry3yQI=";
      inherit (darwin) configd;
      inherit passthruFun;
    };
