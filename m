@@ -1,55 +1,49 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/47] git-repo-updater: rename GitPython
-Date: Fri, 28 Oct 2022 09:35:49 +0000
-Message-ID: <198244.patch.80fbc24e341d@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/47] git-up: rename GitPython
+Date: Fri, 28 Oct 2022 09:35:50 +0000
+Message-ID: <198244.patch.40ab86df5ebd@nixpkgs.nixlore.dev>
 In-Reply-To: <198244@nixpkgs.nixlore.dev>
 References: <198244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/80fbc24e341daa0eff166775385e26f83e711d6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/40ab86df5ebd7f1fd08ec5542642d4a46c35ca51
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../git-and-tools/git-repo-updater/default.nix   | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ .../git-and-tools/git-up/default.nix             | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-repo-updater/default.nix b/pkgs/applications/version-management/git-and-tools/git-repo-updater/default.nix
-index d78972aa07bd..ebea57c1552a 100644
---- a/pkgs/applications/version-management/git-and-tools/git-repo-updater/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-repo-updater/default.nix
-@@ -1,5 +1,9 @@
--{ lib, buildPythonApplication, fetchPypi
--, colorama, GitPython }:
+diff --git a/pkgs/applications/version-management/git-and-tools/git-up/default.nix b/pkgs/applications/version-management/git-and-tools/git-up/default.nix
+index 0a366827e40d..71ae40e25d35 100644
+--- a/pkgs/applications/version-management/git-and-tools/git-up/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/git-up/default.nix
+@@ -1,4 +1,7 @@
+-{ lib, pythonPackages, git }:
 +{ lib
-+, buildPythonApplication
-+, colorama
-+, fetchPypi
-+, gitpython
++, pythonPackages
++, git
 +}:
  
- buildPythonApplication rec {
-   pname = "gitup";
-@@ -10,7 +14,10 @@ buildPythonApplication rec {
-     sha256 = "1pa612rcc94nc461zs9sag9p46sycc214622b06gdn35rmwp0y2g";
+ pythonPackages.buildPythonApplication rec {
+   pname = "git-up";
+@@ -10,7 +13,16 @@ pythonPackages.buildPythonApplication rec {
    };
  
--  propagatedBuildInputs = [ colorama GitPython ];
+   # git should be on path for tool to work correctly
+-  propagatedBuildInputs = [ git ] ++ (with pythonPackages; [ click colorama docopt GitPython six termcolor ]);
 +  propagatedBuildInputs = [
++    git
++  ] ++ (with pythonPackages; [
++    click
 +    colorama
++    docopt
 +    gitpython
-+  ];
++    six
++    termcolor
++  ]);
  
-   # no tests
-   doCheck = false;
-@@ -19,7 +26,6 @@ buildPythonApplication rec {
-     description = "Easily update multiple Git repositories at once";
-     homepage = "https://github.com/earwig/git-repo-updater";
-     license = licenses.mit;
--    maintainers = [ maintainers.bdesham ];
--    platforms = platforms.all;
-+    maintainers = with maintainers; [bdesham ];
-   };
- }
+   checkInputs = [ git pythonPackages.nose ]; # git needs to be on path
+   # 1. git fails to run as it cannot detect the email address, so we set it
