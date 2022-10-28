@@ -1,17 +1,27 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssl: cherry-pick upstream fix for for mips64*-linux-*abin32
-Date: Thu, 27 Oct 2022 22:46:47 +0000
-Message-ID: <193843.c1294205287@nixpkgs.nixlore.dev>
-In-Reply-To: <193843@nixpkgs.nixlore.dev>
-References: <193843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slade: 3.1.1.5 -> 3.2.1
+Date: Fri, 28 Oct 2022 01:22:35 +0000
+Message-ID: <193973.rc1007508452@nixpkgs.nixlore.dev>
+In-Reply-To: <193973.rc986595908@nixpkgs.nixlore.dev>
+References: <193973@nixpkgs.nixlore.dev> <193973.rc986595908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193843#issuecomment-1294205287
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193973#discussion_r1007508452
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will probably be part of OpenSSL 3.0.7 due next Tuesday (https://www.openwall.com/lists/oss-security/2022/10/25/4), right?
+> diff --git a/pkgs/applications/misc/slade/default.nix b/pkgs/applications/misc/slade/default.nix
+> @@ -1,18 +1,26 @@
+> [...]
+>  
+>    nativeBuildInputs = [ cmake pkg-config zip ];
+> -  buildInputs = [ wxGTK gtk2 sfml fluidsynth curl freeimage ftgl glew ];
+> +  buildInputs =
+> +    [ wxGTK gtk2 sfml fluidsynth curl freeimage ftgl glew lua mpg123 ];
+> +
+> +  cmakeFlags = [
+> +    "-DwxWidgets_CONFIG_EXECUTABLE=${wxGTK}/bin/wx-config"
 
-Idk if they'll also do a 1.1.1 release then.
+In fact, we only have to add `which` in `nativeBuildInputs`, see [here](https://github.com/sirjuddington/SLADE/blob/master/src/CMakeLists.txt#L20).
