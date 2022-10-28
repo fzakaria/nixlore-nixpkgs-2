@@ -1,17 +1,17 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwarfs: 0.6.1 -> 0.6.2
-Date: Fri, 28 Oct 2022 02:49:58 +0000
-Message-ID: <197592.c1294379317@nixpkgs.nixlore.dev>
-In-Reply-To: <197592@nixpkgs.nixlore.dev>
-References: <197592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/console: move enable option out of let in
+Date: Fri, 28 Oct 2022 02:56:42 +0000
+Message-ID: <197867.c1294383386@nixpkgs.nixlore.dev>
+In-Reply-To: <197867@nixpkgs.nixlore.dev>
+References: <197867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197592#issuecomment-1294379317
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197867#issuecomment-1294383386
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think it hurts, especially since when I'm calling attention to PRs in their threads, it's because I'm willing to help if things are stunted. Though, it could be annoying to people, in that case, I apologize if it is.
+Ok, that makes sense.
 
-My comment was in reference to the posting of this PR in the "ready for review" Discourse thread, not your comment in this GitHub thread.
+I think if this goes in it either needs a doc change like you asked for, or to also toggle the getty service so it does what the current docs imply.
