@@ -1,17 +1,21 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "maaslalani" <maaslalani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.cython: restrict patch to python versions where the API exists
-Date: Fri, 28 Oct 2022 16:06:57 +0000
-Message-ID: <198302.c1295177428@nixpkgs.nixlore.dev>
-In-Reply-To: <198302@nixpkgs.nixlore.dev>
-References: <198302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vhs: init at 0.1.1
+Date: Fri, 28 Oct 2022 16:11:36 +0000
+Message-ID: <198112.c1295182703@nixpkgs.nixlore.dev>
+In-Reply-To: <198112@nixpkgs.nixlore.dev>
+References: <198112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198302#issuecomment-1295177428
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198112#issuecomment-1295182703
+X-GitHub-Login: maaslalani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, the original patch (the one that would be removed if this PR were merged right now) was committed as https://github.com/cython/cython/commit/f781880b6780117660b2026caadf4a6d7905722f. I'm pointing this out because the patch is currently fetched from Sage's repository, which might make code archaeology unnecessarily hard.
+> > vendor/golang.org/x/sys/unix/syscall.go:83:16: unsafe.Slice requires go1.17 or later (-lang was set to go1.16; check go.mod)
+> 
+> It just seems so weird -- why would it be set to 1.16...?
 
-Since the 2019 date on the above commit may be surprising, note that both patches were committed to Cython master, which eventually will become Cython 3.0. Since November 2018, Cython releases come from the `0.29.x` branch.
+Could it be due to setting the go.mod to 1.16 here?
+
+https://github.com/charmbracelet/vhs/blob/main/go.mod#L3
