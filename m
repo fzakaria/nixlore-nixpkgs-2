@@ -1,41 +1,60 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netease-cloud-music-gtk: 2.0.2 -> 2.0.3
-Date: Fri, 28 Oct 2022 12:14:58 +0000
-Message-ID: <198270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netease-cloud-music-gtk: 2.0.2 -> 2.0.3
+Date: Fri, 28 Oct 2022 12:14:59 +0000
+Message-ID: <198270.patch.090eea3b4a77@nixpkgs.nixlore.dev>
+In-Reply-To: <198270@nixpkgs.nixlore.dev>
+References: <198270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198270/commits/090eea3b4a77fed5dfdfb23174e38e49897823f3
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/gmg137/netease-cloud-music-gtk/compare/2.0.2...2.0.3
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198270
-base-commit: 77230193fcf9f9389f82889bd3420f8ba8bcb13d
+ .../audio/netease-cloud-music-gtk/default.nix   | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/audio/netease-cloud-music-gtk/default.nix b/pkgs/applications/audio/netease-cloud-music-gtk/default.nix
+index 7811125bd245..524f89a26ac3 100644
+--- a/pkgs/applications/audio/netease-cloud-music-gtk/default.nix
++++ b/pkgs/applications/audio/netease-cloud-music-gtk/default.nix
+@@ -1,6 +1,5 @@
+ { lib
+ , stdenv
+-, fetchpatch
+ , fetchFromGitHub
+ , rustPlatform
+ , meson
+@@ -22,26 +21,18 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "netease-cloud-music-gtk";
+-  version = "2.0.2";
++  version = "2.0.3";
+ 
+   src = fetchFromGitHub {
+     owner = "gmg137";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-0pmuzdRQBdUS4ORh3zJQWb/hbhk7SY3P4QMwoy4Mgp8=";
++    hash = "sha256-A3mvf6TZ3+aiWA6rg9G5NMaDKvO0VQzwIM1t0MaTpTc=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "add-cargo-lock-for-2.0.2.patch";
+-      url = "https://github.com/gmg137/netease-cloud-music-gtk/commit/21b5d40d49e661fe7bd35ed10bb8b883ef7fcd9f.patch";
+-      hash = "sha256-pSgc+yJQMNyLPYUMc1Kp/Kr+++2tH8srIM5PgVeoZ+E=";
+-    })
+-  ];
+-
+   cargoDeps = rustPlatform.fetchCargoTarball {
+-    inherit src patches;
+-    hash = "sha256-7Z5i5Xqtk4ZbBXSVYg1e05ENa2swC88Ctd2paE60Yyo=";
++    inherit src;
++    hash = "sha256-Y7rZTbg0zd/eoo6E8TmV8JJPs1N0bLlBjvB6W07Kelg=";
+   };
+ 
+   nativeBuildInputs = [
