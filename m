@@ -1,37 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/15] python37: 3.7.14 -> 3.7.15
-Date: Fri, 28 Oct 2022 09:56:41 +0000
-Message-ID: <198246.patch.7d51de150c8b@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] python38: 3.8.13 -> 3.8.14
+Date: Fri, 28 Oct 2022 09:56:42 +0000
+Message-ID: <198246.patch.3512a9c8ef7c@nixpkgs.nixlore.dev>
 In-Reply-To: <198246@nixpkgs.nixlore.dev>
 References: <198246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198246/commits/7d51de150c8beb06a1b9f2a4c0ee774b002e15cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198246/commits/3512a9c8ef7cac62d6051ed22c3ad5cb24bb615c
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.python.org/release/3.7.15/whatsnew/changelog.html
-(cherry picked from commit 87761da9347020e1beb55cfcb45c73e757715cfa)
+https://pythoninsider.blogspot.com/2022/09/python-releases-3107-3914-3814-and-3714.html
+
+Fixes: CVE-2020-10735
+(cherry picked from commit d1633b506b536cc298f04cb1a2e5fbdfc49442d7)
 ---
  pkgs/development/interpreters/python/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index c4edf3361841..89122d17d91c 100644
+index 89122d17d91c..42e492ea5698 100644
 --- a/pkgs/development/interpreters/python/default.nix
 +++ b/pkgs/development/interpreters/python/default.nix
-@@ -160,10 +160,10 @@ in {
+@@ -173,10 +173,10 @@ in {
      sourceVersion = {
        major = "3";
-       minor = "7";
--      patch = "14";
-+      patch = "15";
+       minor = "8";
+-      patch = "13";
++      patch = "14";
        suffix = "";
      };
--    sha256 = "sha256-QVeuMeuBrxnoHDaIJhBJGw+49Q4A+ooXsJXIiQi5xFw=";
-+    sha256 = "sha256-WRFHWgesK1PXRuiKBxavbStHNJQZGRNuoNM/ucdblxQ=";
+-    sha256 = "sha256-bzCQdwEgQKo5/o8MYduMD6HEUTZ2MpnTdcnldW8Jz1c=";
++    sha256 = "sha256-XXfieCcbqAPpkJpBpPO6ygBhgck62mgqXl/o3EokxfM=";
      inherit (darwin) configd;
      inherit passthruFun;
    };
