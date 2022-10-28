@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GRBurst" <GRBurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mepo: 0.4.2 -> 1.1, init module
-Date: Fri, 28 Oct 2022 19:01:46 +0000
-Message-ID: <197275.r1160505418@nixpkgs.nixlore.dev>
-In-Reply-To: <197275@nixpkgs.nixlore.dev>
-References: <197275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcwd: 2019-05-09 -> 1.0
+Date: Fri, 28 Oct 2022 19:08:35 +0000
+Message-ID: <197339.r1160521374@nixpkgs.nixlore.dev>
+In-Reply-To: <197339@nixpkgs.nixlore.dev>
+References: <197339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197275#pullrequestreview-1160505418
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197339#pullrequestreview-1160521374
+X-GitHub-Login: GRBurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: GRBurst <GRBurst@users.noreply.github.com>
