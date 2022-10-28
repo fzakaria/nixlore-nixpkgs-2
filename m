@@ -1,21 +1,15 @@
-From: "maaslalani" <maaslalani@users.noreply.github.com>
+From: "voidus" <voidus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vhs: init at 0.1.1
-Date: Fri, 28 Oct 2022 16:11:36 +0000
-Message-ID: <198112.c1295182703@nixpkgs.nixlore.dev>
-In-Reply-To: <198112@nixpkgs.nixlore.dev>
-References: <198112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.cython: restrict patch to python versions where the API exists
+Date: Fri, 28 Oct 2022 16:11:49 +0000
+Message-ID: <198302.c1295182913@nixpkgs.nixlore.dev>
+In-Reply-To: <198302@nixpkgs.nixlore.dev>
+References: <198302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198112#issuecomment-1295182703
-X-GitHub-Login: maaslalani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198302#issuecomment-1295182913
+X-GitHub-Login: voidus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > vendor/golang.org/x/sys/unix/syscall.go:83:16: unsafe.Slice requires go1.17 or later (-lang was set to go1.16; check go.mod)
-> 
-> It just seems so weird -- why would it be set to 1.16...?
-
-Could it be due to setting the go.mod to 1.16 here?
-
-https://github.com/charmbracelet/vhs/blob/main/go.mod#L3
+I thought it was uppercase `Cython` for some reason, maybe we need to trigger a rebuild? I'm not sure how ofborg works.
