@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tfswitch: 0.13.1288 -> 0.13.1300
-Date: Fri, 28 Oct 2022 00:04:05 +0000
-Message-ID: <198174.patch.af7f108edd3f@nixpkgs.nixlore.dev>
-In-Reply-To: <198174@nixpkgs.nixlore.dev>
-References: <198174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages.idris2-mode: init at 1.1
+Date: Fri, 28 Oct 2022 00:04:16 +0000
+Message-ID: <198162.rc1007471836@nixpkgs.nixlore.dev>
+In-Reply-To: <198162.patch.db7ebddc7f9b@nixpkgs.nixlore.dev>
+References: <198162@nixpkgs.nixlore.dev> <198162.patch.db7ebddc7f9b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198174/commits/af7f108edd3fe6b752233bea084613f1a137e889
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198162#discussion_r1007471836
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/tfswitch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/idris2-mode/default.nix b/pkgs/applications/editors/emacs/elisp-packages/idris2-mode/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    emacs
+> +  ] ++ propagatedUserEnvPkgs;
+> +
+> +  propagatedUserEnvPkgs = with emacs.pkgs; [
+> +    prop-menu
+> +  ];
 
-diff --git a/pkgs/applications/networking/cluster/tfswitch/default.nix b/pkgs/applications/networking/cluster/tfswitch/default.nix
-index 9449c5931b4c..8719ebebb768 100644
---- a/pkgs/applications/networking/cluster/tfswitch/default.nix
-+++ b/pkgs/applications/networking/cluster/tfswitch/default.nix
-@@ -1,13 +1,13 @@
- { buildGoModule, lib, fetchFromGitHub }:
- buildGoModule rec {
-   pname = "tfswitch";
--  version = "0.13.1288";
-+  version = "0.13.1300";
- 
-   src = fetchFromGitHub {
-     owner = "warrensbox";
-     repo = "terraform-switcher";
-     rev = version;
--    sha256 = "sha256-nGFIzYThcuWpcwUahwMPIURubXpOj+ygoDbSnNYkACI=";
-+    sha256 = "sha256-btvoFllCfwQJNpRWdAB05Cu4JYmT1xynJxDbzO/6LDs=";
-   };
- 
-   vendorSha256 = "sha256-NX+vzI/Fa/n9ZQjpESes4fNVAmKlA1rqPwSKsL2GEUY=";
+Please use callPackage style dependency injection and not `with emacs.pkgs; ...`.
