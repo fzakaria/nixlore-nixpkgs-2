@@ -1,22 +1,15 @@
-From: "Maxwell-lt" <Maxwell-lt@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] func: init at 1.7.0
-Date: Fri, 28 Oct 2022 10:27:29 +0000
-Message-ID: <197996.rc1007911861@nixpkgs.nixlore.dev>
-In-Reply-To: <197996.rc1007799769@nixpkgs.nixlore.dev>
-References: <197996@nixpkgs.nixlore.dev> <197996.rc1007799769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql11Packages.plv8: Fix build on crypt
+Date: Fri, 28 Oct 2022 11:03:14 +0000
+Message-ID: <197874.c1294859162@nixpkgs.nixlore.dev>
+In-Reply-To: <197874@nixpkgs.nixlore.dev>
+References: <197874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197996#discussion_r1007911861
-X-GitHub-Login: Maxwell-lt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197874#issuecomment-1294859162
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -16773,6 +16773,8 @@ with pkgs;
->  
->    funnelweb = callPackage ../development/tools/literate-programming/funnelweb { };
->  
-> +  func = callPackage ../applications/networking/cluster/func { };
-
-Thanks, fixed
+This has been fixed by #197161.
