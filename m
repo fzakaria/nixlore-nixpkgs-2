@@ -1,15 +1,20 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] isabelle: 2021-1 -> 2022
-Date: Fri, 28 Oct 2022 15:29:30 +0000
-Message-ID: <191966.c1295138169@nixpkgs.nixlore.dev>
-In-Reply-To: <191966@nixpkgs.nixlore.dev>
-References: <191966@nixpkgs.nixlore.dev>
+Subject: Re: SuperMicro IPMI seems to be incompatible with NixOS installer's UEFI bootloader
+Date: Fri, 28 Oct 2022 20:54:20 +0000
+Message-ID: <191999.c1295457091@nixpkgs.nixlore.dev>
+In-Reply-To: <191999@nixpkgs.nixlore.dev>
+References: <191999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191966#issuecomment-1295138169
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191999#issuecomment-1295457091
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-messed up the rebase at first, but now everything builds and it works
+I'm having the same issue, and I've had the same issue before.
+@mystica555  are you using IPMI to install NixOS? ie. Using the remote console part?
+
+I've been sitting with this issue for 1-2 hours now, and remember it's something to do with the resolution set by the NixOS installer on UEFI (I am not 100% sure), which screws with the IPMI video, and it basically crashes the server.
+
+Works 100% fine without UEFI.
