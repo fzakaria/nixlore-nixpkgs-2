@@ -1,29 +1,26 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcwd: 2019-05-09 -> 1.0
-Date: Fri, 28 Oct 2022 07:46:30 +0000
-Message-ID: <197339.rc1007757846@nixpkgs.nixlore.dev>
-In-Reply-To: <197339.patch.419a8c3943f3@nixpkgs.nixlore.dev>
-References: <197339@nixpkgs.nixlore.dev> <197339.patch.419a8c3943f3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.soco: 0.28.0 -> 0.28.1
+Date: Fri, 28 Oct 2022 08:43:12 +0000
+Message-ID: <197282.c1294709971@nixpkgs.nixlore.dev>
+In-Reply-To: <197282@nixpkgs.nixlore.dev>
+References: <197282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197339#discussion_r1007757846
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197282#issuecomment-1294709971
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/xcwd/default.nix b/pkgs/tools/X11/xcwd/default.nix
-> @@ -1,14 +1,14 @@
-> [...]
->    pname = "xcwd";
->  
->    src = fetchFromGitHub {
->      owner   = "schischi";
->      repo    = "xcwd";
-> -    rev     = "99738e1176acf3f39c2e709236c3fd87b806f2ed";
-> -    sha256  = "1wvhj5x8ysi1q73f9cw1f6znvp2zivd8pp6z1p3znw732h4zlv6v";
-> +    rev     = "9d0553cd0e3ff6fcb89b6c7e9c25429d1fbafb72";
+Result of `nixpkgs-review pr 197282` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    rev     = "v${version}";
-```
+  8 packages built:
+
+- beets (beetsPackages.beets ,beetsPackages.beets-stable)
+- beets-unstable (beetsPackages.beets-unstable)
+- home-assistant-component-tests.sonos
+- python310Packages.soco
+- python39Packages.soco
+- quodlibet-full
+- quodlibet-xine-full
+- soco-cli
