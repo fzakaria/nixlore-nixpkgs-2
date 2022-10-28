@@ -1,75 +1,45 @@
-From: "Candy Cloud" <candyc1oud@outlook.com>
+From: "voidus" <voidus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fcitx5-material-color: init at 0.2.1
-Date: Fri, 28 Oct 2022 14:44:29 +0000
-Message-ID: <198291.patch.acd35fc93ddc@nixpkgs.nixlore.dev>
-In-Reply-To: <198291@nixpkgs.nixlore.dev>
-References: <198291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python311Packages.pytest-subtests: patch failing tests
+Date: Fri, 28 Oct 2022 14:48:31 +0000
+Message-ID: <198292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198291/commits/acd35fc93ddc555ed0b090ba0ae1b0e820e48592
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198292
+X-GitHub-Login: voidus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../fcitx5/fcitx5-material-color.nix          | 36 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/tools/inputmethods/fcitx5/fcitx5-material-color.nix
+Python3.11 broke the tests and there has been a fix upstream, but it hasnt been released yet
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-material-color.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-material-color.nix
-new file mode 100644
-index 000000000000..e54409a95c21
---- /dev/null
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-material-color.nix
-@@ -0,0 +1,36 @@
-+{ lib, stdenvNoCC, fetchFromGitHub }:
-+
-+stdenvNoCC.mkDerivation rec {
-+  pname = "fcitx5-material-color";
-+  version = "0.2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "hosxy";
-+    repo = "Fcitx5-Material-Color";
-+    rev = version;
-+    sha256 = "sha256-i9JHIJ+cHLTBZUNzj9Ujl3LIdkCllTWpO1Ta4OT1LTc=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm644 arrow.png radio.png -t $out/share/fcitx5-material-color/
-+    for _variant in black blue brown deepPurple indigo orange pink red sakuraPink teal; do
-+      _variant_name=Material-Color-$(echo $_variant | sed 's/\b[a-z]/\U&/g')
-+      install -dm755 $out/share/fcitx5/themes/$_variant_name/
-+      ln -s $out/share/fcitx5-material-color/arrow.png $out/share/fcitx5/themes/$_variant_name/
-+      ln -s $out/share/fcitx5-material-color/radio.png $out/share/fcitx5/themes/$_variant_name/
-+      install -Dm644 theme-$_variant.conf $out/share/fcitx5/themes/$_variant_name/theme.conf
-+      sed -i "s/^Name=.*/Name=$_variant_name/" $out/share/fcitx5/themes/$_variant_name/theme.conf
-+    done
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Material color theme for fcitx5";
-+    homepage = "https://github.com/hosxy/Fcitx5-Material-Color";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ candyc1oud ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 368a2ddb9f75..635956115d76 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6476,6 +6476,8 @@ with pkgs;
- 
-   fcitx5-chinese-addons = libsForQt5.callPackage ../tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix { };
- 
-+  fcitx5-material-color = callPackage ../tools/inputmethods/fcitx5/fcitx5-material-color.nix { };
-+
-   fcitx5-mozc = libsForQt5.callPackage ../tools/inputmethods/fcitx5/fcitx5-mozc.nix {
-     abseil-cpp = abseil-cpp.override {
-       cxxStandard = "17";
+###### Description of changes
+
+Found upstream fix, fetch the relevant patch (filtered by the file because otherwise the patch doesn't apply cleanly)
+
+@fabaff pinging you as maintainer
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/198292
+base-commit: dd86663a262ab8150c1b7c6e5cf2a573cd35a9f8
