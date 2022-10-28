@@ -1,30 +1,82 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/47] python310Packages.versionfinder: add changelog to meta
-Date: Fri, 28 Oct 2022 09:35:25 +0000
-Message-ID: <198244.patch.5626551cbb2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/47] python310Packages.cccolutils: rename GitPython
+Date: Fri, 28 Oct 2022 09:35:26 +0000
+Message-ID: <198244.patch.0ade4c5f538a@nixpkgs.nixlore.dev>
 In-Reply-To: <198244@nixpkgs.nixlore.dev>
 References: <198244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/5626551cbb2fa352e5018f167d2c089b9bbe09d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/0ade4c5f538af4c2aa709fd29ab74eb706d97598
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- add pythonImportsCheck
+- switch to pytestCheckHook
 ---
- pkgs/development/python-modules/versionfinder/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../python-modules/cccolutils/default.nix     | 42 +++++++++++++++----
+ 1 file changed, 34 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/versionfinder/default.nix b/pkgs/development/python-modules/versionfinder/default.nix
-index dddf6ce14c35..5ca8d7649901 100644
---- a/pkgs/development/python-modules/versionfinder/default.nix
-+++ b/pkgs/development/python-modules/versionfinder/default.nix
-@@ -49,6 +49,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Find the version of another package, whether installed via pip, setuptools or git";
-     homepage = "https://github.com/jantman/versionfinder";
-+    changelog = "https://github.com/jantman/versionfinder/blob/${version}/CHANGES.rst";
-     license = licenses.agpl3Plus;
-     maintainers = with maintainers; [ zakame ];
+diff --git a/pkgs/development/python-modules/cccolutils/default.nix b/pkgs/development/python-modules/cccolutils/default.nix
+index e231624e40f8..4c7dfe0de3b2 100644
+--- a/pkgs/development/python-modules/cccolutils/default.nix
++++ b/pkgs/development/python-modules/cccolutils/default.nix
+@@ -1,23 +1,49 @@
+-{ lib, buildPythonPackage, fetchPypi, isPy3k, krb5Full, nose, GitPython, mock, git }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, git
++, gitpython
++, krb5Full
++, mock
++, pytestCheckHook
++, pythonOlder
++}:
+ 
+ buildPythonPackage rec {
+-  pname = "CCColUtils";
++  pname = "cccolutils";
+   version = "1.5";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "1gwcq4xan9as1j3q9k2zqrywxp46qx0ljwxbck9id2fvilds6ck3";
++    pname = "CCColUtils";
++    inherit version;
++    hash = "sha256-YzKjG43biRbTZKtzSUHHhtzOfcZfzISHDFolqzrBjL8=";
    };
+ 
+-  buildInputs = [ krb5Full ];
+-  propagatedBuildInputs = [ nose GitPython mock git ];
++  buildInputs = [
++    krb5Full
++  ];
++
++  propagatedBuildInputs = [
++    git
++    gitpython
++    mock
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+-  doCheck = isPy3k; # needs unpackaged module to run tests on python2
++  pythonImportsCheck = [
++    "cccolutils"
++  ];
+ 
+   meta = with lib; {
+     description = "Python Kerberos 5 Credential Cache Collection Utilities";
+     homepage = "https://pagure.io/cccolutils";
+-    license = licenses.gpl2;
++    license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ disassembler ];
+   };
+ }
