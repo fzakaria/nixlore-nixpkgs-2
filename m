@@ -1,36 +1,62 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Giulio De Pasquale" <depasquale+git@giugl.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python39: 3.9.14 -> 3.9.15
-Date: Fri, 28 Oct 2022 09:05:08 +0000
-Message-ID: <198236.patch.997b80d632ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] llvmPackages.compiler-rt: Backported X86 support
+Date: Fri, 28 Oct 2022 09:05:09 +0000
+Message-ID: <198236.patch.e89499406d07@nixpkgs.nixlore.dev>
 In-Reply-To: <198236@nixpkgs.nixlore.dev>
 References: <198236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198236/commits/997b80d632ad6d4c27e4093fac59e6cd3b7fd3c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198236/commits/e89499406d072f1c959ce2553b18528fb60a337a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://docs.python.org/release/3.9.15/whatsnew/changelog.html
+patch from LLVM11
 ---
- pkgs/development/interpreters/python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../compiler-rt/X86-support-extension.patch   | 23 +++++++++++++++++++
+ .../compilers/llvm/10/compiler-rt/default.nix |  1 +
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/compilers/llvm/10/compiler-rt/X86-support-extension.patch
 
-diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 7dd57cc7b9e0..096edbf4d790 100644
---- a/pkgs/development/interpreters/python/default.nix
-+++ b/pkgs/development/interpreters/python/default.nix
-@@ -131,10 +131,10 @@ with pkgs;
-       sourceVersion = {
-         major = "3";
-         minor = "9";
--        patch = "14";
-+        patch = "15";
-         suffix = "";
-       };
--      sha256 = "sha256-ZRME0hbIID/grfGoCvRy2OksOw4KeJIiKuTZ865N688=";
-+      sha256 = "sha256-Etr/aAlSjZ9hVCFpUEI8njDw5HM2y1fGqgtDh91etLI=";
-     };
-     python310 = {
-       sourceVersion = {
+diff --git a/pkgs/development/compilers/llvm/10/compiler-rt/X86-support-extension.patch b/pkgs/development/compilers/llvm/10/compiler-rt/X86-support-extension.patch
+new file mode 100644
+index 000000000000..f6f9336ad5ad
+--- /dev/null
++++ b/pkgs/development/compilers/llvm/10/compiler-rt/X86-support-extension.patch
+@@ -0,0 +1,23 @@
++diff --git a/lib/builtins/CMakeLists.txt b/lib/builtins/CMakeLists.txt
++index 3a66dd9c3fb..7efc85d9f9f 100644
++--- a/lib/builtins/CMakeLists.txt
+++++ b/lib/builtins/CMakeLists.txt
++@@ -301,6 +301,10 @@ if (NOT MSVC)
++     i386/umoddi3.S
++   )
++ 
+++  set(i486_SOURCES ${i386_SOURCES})
+++  set(i586_SOURCES ${i386_SOURCES})
+++  set(i686_SOURCES ${i386_SOURCES})
+++
++   if (WIN32)
++     set(i386_SOURCES
++       ${i386_SOURCES}
++@@ -608,6 +612,7 @@ else ()
++   endif()
++ 
++   foreach (arch ${BUILTIN_SUPPORTED_ARCH})
+++      message("arch: ${arch}")
++     if (CAN_TARGET_${arch})
++       # For ARM archs, exclude any VFP builtins if VFP is not supported
++       if (${arch} MATCHES "^(arm|armhf|armv7|armv7s|armv7k|armv7m|armv7em)$")
+diff --git a/pkgs/development/compilers/llvm/10/compiler-rt/default.nix b/pkgs/development/compilers/llvm/10/compiler-rt/default.nix
+index 91a09560626e..a126537f2aeb 100644
+--- a/pkgs/development/compilers/llvm/10/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/10/compiler-rt/default.nix
+@@ -56,6 +56,7 @@ stdenv.mkDerivation {
+     ./find-darwin-sdk-version.patch # don't test for macOS being >= 10.15
+     ./gnu-install-dirs.patch
+     ../../common/compiler-rt/libsanitizer-no-cyclades-11.patch
++    ./X86-support-extension.patch # backported from LLVM 11
+   ] ++ lib.optional stdenv.hostPlatform.isAarch32 ./armv7l.patch;
+ 
+   # TSAN requires XPC on Darwin, which we have no public/free source files for. We can depend on the Apple frameworks
