@@ -1,129 +1,63 @@
-From: "Azat Bahawi" <azat@bahawi.net>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] re2: switch to CMake
-Date: Fri, 28 Oct 2022 09:05:33 +0000
-Message-ID: <198236.patch.d4ca1b8a899d@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] rustc: add missing xz dependency
+Date: Fri, 28 Oct 2022 09:05:34 +0000
+Message-ID: <198236.patch.ada5320ea36e@nixpkgs.nixlore.dev>
 In-Reply-To: <198236@nixpkgs.nixlore.dev>
 References: <198236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198236/commits/d4ca1b8a899d6614ef06eea5bd18b734987c209e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198236/commits/ada5320ea36e6db415c0c0f53283f4b05d7863bd
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The "bootstrap" and "installer" crates depend on lzma-sys, which will
+build its own version of xz if it can't find the liblzma.pc through
+pkg-config.  Even though it's used as a library, xz here is a native
+build input, as it is used by the build system rather than the end
+product.
 ---
- pkgs/development/libraries/re2/default.nix | 79 +++++++++++-----------
- 1 file changed, 41 insertions(+), 38 deletions(-)
+ pkgs/development/compilers/rust/rustc.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/re2/default.nix b/pkgs/development/libraries/re2/default.nix
-index 2e163a79d596..857da102bb8c 100644
---- a/pkgs/development/libraries/re2/default.nix
-+++ b/pkgs/development/libraries/re2/default.nix
-@@ -1,16 +1,13 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, nix-update-script
--
--# for passthru.tests
--, bazel
-+, cmake
-+, ninja
- , chromium
- , grpc
- , haskellPackages
- , mercurial
--, ninja
--, python3
-+, python3Packages
- }:
+diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+index e3c20bebd499..668046ac12bc 100644
+--- a/pkgs/development/compilers/rust/rustc.nix
++++ b/pkgs/development/compilers/rust/rustc.nix
+@@ -2,7 +2,7 @@
+ , llvmShared, llvmSharedForBuild, llvmSharedForHost, llvmSharedForTarget, llvmPackages
+ , fetchurl, file, python3
+ , darwin, cmake, rust, rustPlatform
+-, pkg-config, openssl
++, pkg-config, openssl, xz
+ , libiconv
+ , which, libffi
+ , withBundledLLVM ? false
+@@ -41,6 +41,13 @@ in stdenv.mkDerivation rec {
+   # See: https://github.com/NixOS/nixpkgs/pull/56540#issuecomment-471624656
+   stripDebugList = [ "bin" ];
  
- stdenv.mkDerivation rec {
-@@ -21,48 +18,54 @@ stdenv.mkDerivation rec {
-     owner = "google";
-     repo = "re2";
-     rev = version;
--    sha256 = "sha256-UontAjOXpnPcOgoFHjf+1WSbCR7h58/U7nn4meT200Y=";
-+    hash = "sha256-UontAjOXpnPcOgoFHjf+1WSbCR7h58/U7nn4meT200Y=";
-   };
- 
--  preConfigure = ''
--    substituteInPlace Makefile --replace "/usr/local" "$out"
--    # we're using gnu sed, even on darwin
--    substituteInPlace Makefile  --replace "SED_INPLACE=sed -i '''" "SED_INPLACE=sed -i"
--  '';
-+  outputs = [ "out" "dev" ];
- 
--  buildFlags = lib.optionals stdenv.hostPlatform.isStatic [ "static" ];
-+  nativeBuildInputs = [ cmake ninja ];
- 
--  enableParallelBuilding = true;
-+  postPatch = ''
-+    substituteInPlace re2Config.cmake.in \
-+      --replace "\''${PACKAGE_PREFIX_DIR}/" ""
-+  '';
- 
--  preCheck = "patchShebangs runtests";
--  doCheck = true;
--  checkTarget = if stdenv.hostPlatform.isStatic then "static-test" else "test";
-+  # Needed for case-insensitive filesystems (i.e. MacOS) because a file named
-+  # BUILD already exists.
-+  cmakeBuildDir = "build_dir";
++  # The Rust pkg-config crate does not support prefixed pkg-config executables[1],
++  # but it does support checking these idiosyncratic PKG_CONFIG_${TRIPLE}
++  # environment variables.
++  # [1]: https://github.com/rust-lang/pkg-config-rs/issues/53
++  "PKG_CONFIG_${builtins.replaceStrings ["-"] ["_"] (rust.toRustTarget stdenv.buildPlatform)}" =
++    "${pkgsBuildHost.stdenv.cc.targetPrefix}pkg-config";
 +
-+  cmakeFlags = lib.optional (!stdenv.hostPlatform.isStatic) "-DBUILD_SHARED_LIBS:BOOL=ON";
+   NIX_LDFLAGS = toString (
+        # when linking stage1 libstd: cc: undefined reference to `__cxa_begin_catch'
+        optional (stdenv.isLinux && !withBundledLLVM) "--push-state --as-needed -lstdc++ --pop-state"
+@@ -148,9 +155,11 @@ in stdenv.mkDerivation rec {
+   # use it for the normal build. This disables cmake in Nix.
+   dontUseCmakeConfigure = true;
  
--  installTargets = lib.optionals stdenv.hostPlatform.isStatic [ "static-install" ];
-+  # This installs a pkg-config definition.
-+  postInstall = ''
-+    pushd "$src"
-+    make common-install prefix="$dev" SED_INPLACE="sed -i"
-+    popd
-+  '';
++  depsBuildBuild = [ pkg-config ];
++
+   nativeBuildInputs = [
+     file python3 rustPlatform.rust.rustc cmake
+-    which libffi removeReferencesTo pkg-config
++    which libffi removeReferencesTo pkg-config xz
+   ];
  
--  doInstallCheck = true;
--  installCheckTarget = if stdenv.hostPlatform.isStatic then "static-testinstall" else "testinstall";
-+  doCheck = true;
- 
--  passthru = {
--    updateScript = nix-update-script {
--      attrPath = pname;
--    };
--    tests = {
--      inherit
--        chromium
--        grpc
--        mercurial;
--      inherit (python3.pkgs)
--        fb-re2
--        google-re2;
--      haskellPackages-re2 = haskellPackages.re2;
--    };
-+  passthru.tests = {
-+    inherit
-+      chromium
-+      grpc
-+      mercurial;
-+    inherit (python3Packages)
-+      fb-re2
-+      google-re2;
-+    haskell-re2 = haskellPackages.re2;
-   };
- 
--  meta = {
-+  meta = with lib; {
-+    description = "A regular expression library";
-+    longDescription = ''
-+      RE2 is a fast, safe, thread-friendly alternative to backtracking regular
-+      expression engines like those used in PCRE, Perl, and Python. It is a C++
-+      library.
-+    '';
-+    license = licenses.bsd3;
-     homepage = "https://github.com/google/re2";
--    description = "An efficient, principled regular expression library";
--    license = lib.licenses.bsd3;
--    platforms = with lib.platforms; all;
-+    maintainers = with maintainers; [ azahi ];
-+    platforms = platforms.all;
-   };
- }
+   buildInputs = [ openssl ]
