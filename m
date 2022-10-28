@@ -1,82 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/47] python310Packages.nbdime: rename GitPython
-Date: Fri, 28 Oct 2022 09:35:34 +0000
-Message-ID: <198244.patch.be06709e6510@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/47] python310Packages.mlflow: rename GitPython
+Date: Fri, 28 Oct 2022 09:35:35 +0000
+Message-ID: <198244.patch.9e7da918e4b5@nixpkgs.nixlore.dev>
 In-Reply-To: <198244@nixpkgs.nixlore.dev>
 References: <198244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/be06709e65101b69eb124c64ecb92bf4dd728636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/9e7da918e4b55f0a0ad22f8cca2972360d6dc3c6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nbdime/default.nix         | 20 +++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/mlflow/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nbdime/default.nix b/pkgs/development/python-modules/nbdime/default.nix
-index da00ff3702dd..78cb915b29e6 100644
---- a/pkgs/development/python-modules/nbdime/default.nix
-+++ b/pkgs/development/python-modules/nbdime/default.nix
-@@ -1,7 +1,7 @@
- { lib
- , buildPythonPackage
+diff --git a/pkgs/development/python-modules/mlflow/default.nix b/pkgs/development/python-modules/mlflow/default.nix
+index cc5abbdd3d2f..76faccebb6e4 100644
+--- a/pkgs/development/python-modules/mlflow/default.nix
++++ b/pkgs/development/python-modules/mlflow/default.nix
+@@ -9,7 +9,7 @@
+ , fetchpatch
  , fetchPypi
--, isPy3k
-+, pythonOlder
- , hypothesis
- , setuptools-scm
- , six
-@@ -19,7 +19,7 @@
- , pygments
- , tornado
- , requests
+ , flask
 -, GitPython
 +, gitpython
- , jupyter-server-mathjax
- , notebook
- , jinja2
-@@ -28,14 +28,18 @@
- buildPythonPackage rec {
-   pname = "nbdime";
-   version = "3.1.1";
--  disabled = !isPy3k;
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "67767320e971374f701a175aa59abd3a554723039d39fae908e72d16330d648b";
-+    hash = "sha256-Z3ZzIOlxN09wGhdapZq9OlVHIwOdOfrpCOctFjMNZIs=";
-   };
- 
--  nativeBuildInputs = [ setuptools-scm ];
-+  nativeBuildInputs = [
-+    setuptools-scm
-+  ];
- 
-   propagatedBuildInputs = [
-     attrs
-@@ -48,7 +52,7 @@ buildPythonPackage rec {
-     pygments
-     tornado
-     requests
+ , gorilla
+ , gunicorn
+ , importlib-metadata
+@@ -50,7 +50,7 @@ buildPythonPackage rec {
+     docker
+     entrypoints
+     flask
 -    GitPython
 +    gitpython
-     notebook
-     jinja2
-   ];
-@@ -78,6 +82,10 @@ buildPythonPackage rec {
- 
-   __darwinAllowLocalNetworking = true;
- 
-+  pythonImportsCheck = [
-+    "nbdime"
-+  ];
-+
-   meta = with lib; {
-     homepage = "https://github.com/jupyter/nbdime";
-     description = "Tools for diffing and merging of Jupyter notebooks.";
+     gorilla
+     gunicorn
+     importlib-metadata
