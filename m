@@ -1,27 +1,25 @@
-From: "wuyoli" <wuyoli@users.noreply.github.com>
+From: "aarmn" <aarmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsPackages.idris2-mode: init at 1.1
-Date: Fri, 28 Oct 2022 15:29:43 +0000
-Message-ID: <198162.rc1008192226@nixpkgs.nixlore.dev>
-In-Reply-To: <198162.rc1007471836@nixpkgs.nixlore.dev>
-References: <198162@nixpkgs.nixlore.dev> <198162.rc1007471836@nixpkgs.nixlore.dev>
+Subject: slidev: Presentation Slides for Developers
+Date: Fri, 28 Oct 2022 15:32:18 +0000
+Message-ID: <198297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198162#discussion_r1008192226
-X-GitHub-Login: wuyoli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198297
+X-GitHub-Login: aarmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/idris2-mode/default.nix b/pkgs/applications/editors/emacs/elisp-packages/idris2-mode/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +  buildInputs = [
-> +    emacs
-> +  ] ++ propagatedUserEnvPkgs;
-> +
-> +  propagatedUserEnvPkgs = with emacs.pkgs; [
-> +    prop-menu
-> +  ];
+**Project description**
+Presentation Slides for Developers 
 
-Did you mean like this?
+**Metadata**
+It's a npm package, I guess that would make it easier to package, but its a tool, not a lib, so i think it should be package like poetry directly under nixpkgs and not nodePackages
+
+* homepage URL: https://sli.dev/
+* source URL: https://github.com/slidevjs/slidev
+* license: mit
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/198297
