@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metal-cli: 0.10.3 -> 0.11.0
-Date: Fri, 28 Oct 2022 21:49:38 +0000
-Message-ID: <198353.patch.be033245871e@nixpkgs.nixlore.dev>
-In-Reply-To: <198353@nixpkgs.nixlore.dev>
-References: <198353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/rl-2211: add new option overrideStrategy
+Date: Fri, 28 Oct 2022 21:54:29 +0000
+Message-ID: <198336.rc1008527185@nixpkgs.nixlore.dev>
+In-Reply-To: <198336.patch.fa269d4e0d2a@nixpkgs.nixlore.dev>
+References: <198336@nixpkgs.nixlore.dev> <198336.patch.fa269d4e0d2a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198353/commits/be033245871e6297b181f4d7a1501a006b34c8ce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198336#discussion_r1008527185
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/metal-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+> @@ -279,6 +279,11 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
+>  
+>  - The `networking.wireguard` module now can set the mtu on interfaces and tag its packets with an fwmark.
+>  
+> +- The option `overrideStrategy` was added to systemd unit definition to allow systemd template instance definition in NixOS.
+> +  If set to `asDropin` the unit definition is stored as drop-in file instead of a unit file.
+> +  So you are able to specify e.g. following service `systemd-nspawn@machine` as an extention to the service `systemd-nspawn@`.
+> +  See also example in fixed issue (NixOS's systemd abstraction doesn't work with systemd template units)[https://github.com/NixOS/nixpkgs/issues/80933].
 
-diff --git a/pkgs/development/tools/metal-cli/default.nix b/pkgs/development/tools/metal-cli/default.nix
-index 005d5d746d81..e373ecd9ef26 100644
---- a/pkgs/development/tools/metal-cli/default.nix
-+++ b/pkgs/development/tools/metal-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "metal-cli";
--  version = "0.10.3";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "equinix";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-8T5GzdzKYkdzE5Lq6q9L/OoZkJ7y7s4i2GNcLzdGYMg=";
-+    sha256 = "sha256-tbnG/MF83cAnsG2LOqdQSGF2XT+UWSzIpxVbkolzEQQ=";
-   };
- 
-   vendorSha256 = "sha256-drsNZXLNUWICLI8D+IvJE4X8GmWrP9U3dmpf9HnKCWw=";
+```suggestion
+- The option `overrideStrategy` was added to the different systemd unit options (`systemd.services.<name>`, `systemd.sockets.<name>`, …) to allow enforcing the creation of a dropin file, rather than the main unit file, by setting it to `asDropin`.
+- This is useful in cases where the existence of the main unit file is not known to Nix at evaluation time, for example when the main unit file is provided by adding a package to `systemd.packages`.
+- See the fix proposed in [NixOS's systemd abstraction doesn't work with systemd template units](https://github.com/NixOS/nixpkgs/issues/135557#issuecomment-1295392470) for an example.
