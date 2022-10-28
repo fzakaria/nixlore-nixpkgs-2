@@ -1,158 +1,43 @@
-From: "Jacob Greenleaf" <jacob@jacobgreenleaf.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/borgbackup: Add option for inhibiting sleep
-Date: Fri, 28 Oct 2022 09:20:16 +0000
-Message-ID: <198239.patch.0111e9547e85@nixpkgs.nixlore.dev>
-In-Reply-To: <198239@nixpkgs.nixlore.dev>
-References: <198239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update http3 libraries
+Date: Fri, 28 Oct 2022 09:23:01 +0000
+Message-ID: <198240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198239/commits/0111e9547e857021a3cdab7ac5ba85707cccd654
-X-GitHub-Login: jacob-pascual
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198240
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a new option for backup jobs `inhibitsSleep` which prevents
-the system from going to sleep while a backup is in progress.
-Uses `systemd-inhibit`, which holds a "lock" that prevents the
-system from sleeping while the process it invokes is running.
+###### Description of changes
+Updating http3 libraries:
+- nghttp3: 0.7.0 -> 0.7.1
+- ngtcp2: 0.9.0 -> 0.10.0
 
-This did require wrapping the existing backup script using
-`writeShellScript` so that it could be run by `systemd-inhibit`.
+cc @SuperSandro2000 @vcunat
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../from_md/release-notes/rl-2305.section.xml |  8 ++++++
- .../manual/release-notes/rl-2305.section.md   |  2 ++
- nixos/modules/services/backup/borgbackup.nix  | 25 ++++++++++++++++---
- nixos/tests/borgbackup.nix                    | 20 +++++++++++++++
- 4 files changed, 51 insertions(+), 4 deletions(-)
-
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
-index 757a719bfefd..a7ae088d0303 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2305.section.xml
-@@ -44,6 +44,14 @@
-           instead.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          <literal>borgbackup</literal> module now has an option for
-+          inhibiting system sleep while backups are running, defaulting
-+          to off (not inhibiting sleep), available as
-+          <link linkend="opt-services.borgbackup.jobs._name_.inhibitsSleep"><literal>services.borgbackup.jobs.&lt;name&gt;.inhibitsSleep</literal></link>.
-+        </para>
-+      </listitem>
-       <listitem>
-         <para>
-           The EC2 image module no longer fetches instance metadata in
-diff --git a/nixos/doc/manual/release-notes/rl-2305.section.md b/nixos/doc/manual/release-notes/rl-2305.section.md
-index 1b105fdd1f3f..34220141cca1 100644
---- a/nixos/doc/manual/release-notes/rl-2305.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2305.section.md
-@@ -22,6 +22,8 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- - `carnix` and `cratesIO` has been removed due to being unmaintained, use alternatives such as [naersk](https://github.com/nix-community/naersk) and [crate2nix](https://github.com/kolloch/crate2nix) instead.
- 
-+- `borgbackup` module now has an option for inhibiting system sleep while backups are running, defaulting to off (not inhibiting sleep), available as [`services.borgbackup.jobs.<name>.inhibitsSleep`](#opt-services.borgbackup.jobs._name_.inhibitsSleep). 
-+
- - The EC2 image module no longer fetches instance metadata in stage-1. This results in a significantly smaller initramfs, since network drivers no longer need to be included, and faster boots, since metadata fetching can happen in parallel with startup of other services.
-   This breaks services which rely on metadata being present by the time stage-2 is entered. Anything which reads EC2 metadata from `/etc/ec2-metadata` should now have an `after` dependency on `fetch-ec2-metadata.service`
- 
-diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-index 7b29eb41e72a..1d582c7da1c1 100644
---- a/nixos/modules/services/backup/borgbackup.nix
-+++ b/nixos/modules/services/backup/borgbackup.nix
-@@ -19,7 +19,8 @@ let
-     concatStringsSep " "
-       (mapAttrsToList (x: y: "--keep-${x}=${toString y}") cfg.prune.keep);
- 
--  mkBackupScript = cfg: ''
-+  mkBackupScript = name: cfg: pkgs.writeShellScript "${name}-script" (''
-+    set -e
-     on_exit()
-     {
-       exitStatus=$?
-@@ -61,7 +62,7 @@ let
-       ${optionalString (cfg.prune.prefix != null) "--prefix ${escapeShellArg cfg.prune.prefix} \\"}
-       $extraPruneArgs
-     ${cfg.postPrune}
--  '';
-+  '');
- 
-   mkPassEnv = cfg: with cfg.encryption;
-     if passCommand != null then
-@@ -73,12 +74,19 @@ let
-   mkBackupService = name: cfg:
-     let
-       userHome = config.users.users.${cfg.user}.home;
--    in nameValuePair "borgbackup-job-${name}" {
-+      backupJobName = "borgbackup-job-${name}";
-+      backupScript = mkBackupScript backupJobName cfg;
-+    in nameValuePair backupJobName {
-       description = "BorgBackup job ${name}";
-       path = with pkgs; [
-         borgbackup openssh
-       ];
--      script = mkBackupScript cfg;
-+      script = "exec " + optionalString cfg.inhibitsSleep ''\
-+        ${pkgs.systemd}/bin/systemd-inhibit \
-+            --who="borgbackup" \
-+            --what="sleep" \
-+            --why="Scheduled backup" \
-+        '' + backupScript;
-       serviceConfig = {
-         User = cfg.user;
-         Group = cfg.group;
-@@ -341,6 +349,15 @@ in {
-             '';
-           };
- 
-+          inhibitsSleep = mkOption {
-+            default = false;
-+            type = types.bool;
-+            example = true;
-+            description = lib.mdDoc ''
-+              Prevents the system from sleeping while backing up.
-+            '';
-+          };
-+
-           user = mkOption {
-             type = types.str;
-             description = lib.mdDoc ''
-diff --git a/nixos/tests/borgbackup.nix b/nixos/tests/borgbackup.nix
-index d3cd6c66bfeb..9afe4d537da4 100644
---- a/nixos/tests/borgbackup.nix
-+++ b/nixos/tests/borgbackup.nix
-@@ -99,6 +99,18 @@ in {
-           environment.BORG_RSH = "ssh -oStrictHostKeyChecking=no -i /root/id_ed25519";
-         };
- 
-+        sleepInhibited = {
-+          inhibitsSleep = true;
-+          # Blocks indefinitely while "backing up" so that we can try to suspend the local system while it's hung
-+          dumpCommand = pkgs.writeScript "sleepInhibited" ''
-+            cat /dev/zero
-+          '';
-+          repo = remoteRepo;
-+          encryption.mode = "none";
-+          startAt = [ ];
-+          environment.BORG_RSH = "ssh -oStrictHostKeyChecking=no -i /root/id_ed25519";
-+        };
-+
-       };
-     };
- 
-@@ -204,5 +216,13 @@ in {
-         client.wait_for_unit("network.target")
-         client.systemctl("start --wait borgbackup-job-commandFail")
-         client.succeed("systemctl is-failed borgbackup-job-commandFail")
-+
-+    with subtest("sleepInhibited"):
-+        server.wait_for_unit("sshd.service")
-+        client.wait_for_unit("network.target")
-+        client.fail("systemd-inhibit --list | grep -q borgbackup")
-+        client.systemctl("start borgbackup-job-sleepInhibited")
-+        client.wait_until_succeeds("systemd-inhibit --list | grep -q borgbackup")
-+        client.systemctl("stop borgbackup-job-sleepInhibited")
-   '';
- })
+GitHub: https://github.com/NixOS/nixpkgs/pull/198240
+base-commit: 48b960ad922783a436524d569420ea74c216f226
