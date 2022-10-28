@@ -1,29 +1,19 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] android-tools: add darwin support
-Date: Fri, 28 Oct 2022 14:40:17 +0000
-Message-ID: <197959.rc1008142522@nixpkgs.nixlore.dev>
-In-Reply-To: <197959.rc1007527285@nixpkgs.nixlore.dev>
-References: <197959@nixpkgs.nixlore.dev> <197959.rc1007527285@nixpkgs.nixlore.dev>
+Date: Fri, 28 Oct 2022 14:40:32 +0000
+Message-ID: <197959.r1160181691@nixpkgs.nixlore.dev>
+In-Reply-To: <197959@nixpkgs.nixlore.dev>
+References: <197959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197959#discussion_r1008142522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197959#pullrequestreview-1160181691
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2029,9 +2029,11 @@ with pkgs;
-> [...]
-> -  android-tools = lowPrio (callPackage ../tools/misc/android-tools {
-> -    stdenv = if stdenv.targetPlatform.isAarch64 then gcc10Stdenv else stdenv;
-> -  });
-> +  android-tools = lowPrio (darwin.apple_sdk_11_0.callPackage ../tools/misc/android-tools
-> +    (lib.optionalAttrs (stdenv.targetPlatform.isAarch64 && stdenv.targetPlatform.isLinux) {
-> +      stdenv = gcc10Stdenv;
-> +    }));
-> +
+Approved.
 
-Huh, weird. Guess it doesn't matter too much, that file is a mess anyways.
+Thanks a lot!
 
-*wishes for RFC 101*
+Reviewed-by: winterqt <winterqt@users.noreply.github.com>
