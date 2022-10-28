@@ -1,17 +1,41 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "cleeyv" <cleeyv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.cython: restrict patch to python versions where the API exists
-Date: Fri, 28 Oct 2022 16:02:48 +0000
-Message-ID: <198302.c1295173219@nixpkgs.nixlore.dev>
-In-Reply-To: <198302@nixpkgs.nixlore.dev>
-References: <198302@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Update of all Jitsi Meet components
+Date: Fri, 28 Oct 2022 16:06:30 +0000
+Message-ID: <198303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198302#issuecomment-1295173219
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198303
+X-GitHub-Login: cleeyv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you apply https://github.com/cython/cython/commit/e337825cdcf5e94d38ba06a0cb0188e99ce0cc92 atop the currently-applied patch instead of removing it? It effectively reverts the changes in `Cython/Utility/ExtensionTypes.c` (because they were upstreamed to Python 3.8+) but does not revert the `Cython/Compiler/*` changes, meaning that Cython will still use trashcan support (the upstream version now). Thanks!
+###### Description of changes
 
-The observable effect of removing the patch would be stack overflows when running Sage tests, with backtraces similar to the one in https://trac.sagemath.org/ticket/27267.
+This updates all of the Jitsi Meet components in nixpkgs to their latest stable versions. I have done a basic test deployment of these updated versions (including jibri) and everything seemed to work well!
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/198303
+base-commit: eec71f9dee36802f8f5e93c29621ef935231317c
