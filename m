@@ -1,40 +1,105 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/47] python310Packages.GitPython: 3.1.27 -> 3.1.29
-Date: Fri, 28 Oct 2022 09:35:11 +0000
-Message-ID: <198244@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/47] python310Packages.GitPython: 3.1.27 -> 3.1.29
+Date: Fri, 28 Oct 2022 09:35:12 +0000
+Message-ID: <198244.patch.e75cfd2174f2@nixpkgs.nixlore.dev>
+In-Reply-To: <198244@nixpkgs.nixlore.dev>
+References: <198244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/e75cfd2174f24a133ed513e0d5facfbe1c3decb6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://gitpython.readthedocs.io/en/stable/changes.html#id1
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198244
-base-commit: fe701a6c080c74673370d457a7e16e42965d2951
+ .../python-modules/GitPython/default.nix      | 31 ++++++++++---------
+ .../GitPython/hardcode-git-path.patch         | 13 --------
+ 2 files changed, 17 insertions(+), 27 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/GitPython/hardcode-git-path.patch
+
+diff --git a/pkgs/development/python-modules/GitPython/default.nix b/pkgs/development/python-modules/GitPython/default.nix
+index 8d89c1af8d0c..e577a1e508a4 100644
+--- a/pkgs/development/python-modules/GitPython/default.nix
++++ b/pkgs/development/python-modules/GitPython/default.nix
+@@ -1,44 +1,47 @@
+ { lib
+ , buildPythonPackage
++, ddt
+ , fetchFromGitHub
+-, substituteAll
+-, git
+ , gitdb
+-, ddt
++, pkgs
+ , pythonOlder
++, substituteAll
+ , typing-extensions
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "gitpython";
+-  version = "3.1.27";
++  version = "3.1.29";
++  format = "setuptools";
++
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "gitpython-developers";
+     repo = "GitPython";
+     rev = version;
+-    sha256 = "sha256-RA+6JFXHUQoXGErV8+aYuJPsfXzNSZK3kTm6eMbQIss=";
++    hash = "sha256-RNDBoGWnkirPZjxn5oqH3zwYqVFLedNrSRpZOHU0j+w=";
+   };
+ 
+-  patches = [
+-    (substituteAll {
+-      src = ./hardcode-git-path.patch;
+-      inherit git;
+-    })
+-  ];
+-
+   propagatedBuildInputs = [
+-    gitdb
+     ddt
++    gitdb
++    pkgs.gitMinimal
+   ] ++ lib.optionals (pythonOlder "3.10") [
+     typing-extensions
+   ];
+ 
++  postPatch = ''
++    substituteInPlace git/cmd.py \
++      --replace 'git_exec_name = "git"' 'git_exec_name = "${pkgs.gitMinimal}/bin/git"'
++  '';
++
+   # Tests require a git repo
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "git" ];
++  pythonImportsCheck = [
++    "git"
++  ];
+ 
+   meta = with lib; {
+     description = "Python Git Library";
+diff --git a/pkgs/development/python-modules/GitPython/hardcode-git-path.patch b/pkgs/development/python-modules/GitPython/hardcode-git-path.patch
+deleted file mode 100644
+index 937479959926..000000000000
+--- a/pkgs/development/python-modules/GitPython/hardcode-git-path.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/git/cmd.py b/git/cmd.py
+-index a4faefe..51ad442 100644
+---- a/git/cmd.py
+-+++ b/git/cmd.py
+-@@ -175,7 +175,7 @@ class Git(LazyMixin):
+- 
+-     # CONFIGURATION
+- 
+--    git_exec_name = "git"           # default that should work on linux and windows
+-+    git_exec_name = "@git@/bin/git"
+- 
+-     # Enables debugging of GitPython's git commands
+-     GIT_PYTHON_TRACE = os.environ.get("GIT_PYTHON_TRACE", False)
