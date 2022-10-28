@@ -1,40 +1,90 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/47] python310Packages.angr: rename GitPython
-Date: Fri, 28 Oct 2022 09:35:14 +0000
-Message-ID: <198244.patch.332bc23944d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/47] python310Packages.bandit: rename GitPython
+Date: Fri, 28 Oct 2022 09:35:15 +0000
+Message-ID: <198244.patch.cffbf91bb642@nixpkgs.nixlore.dev>
 In-Reply-To: <198244@nixpkgs.nixlore.dev>
 References: <198244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/332bc23944d918a70a847b4c566b8e4b8aae311b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/cffbf91bb6426f763f90c281cd051b4ab80561d4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/angr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/bandit/default.nix         | 40 +++++++++++--------
+ 1 file changed, 23 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/angr/default.nix b/pkgs/development/python-modules/angr/default.nix
-index f592ba98e390..f8f155a64156 100644
---- a/pkgs/development/python-modules/angr/default.nix
-+++ b/pkgs/development/python-modules/angr/default.nix
-@@ -11,7 +11,7 @@
- , cppheaderparser
- , dpkt
- , fetchFromGitHub
+diff --git a/pkgs/development/python-modules/bandit/default.nix b/pkgs/development/python-modules/bandit/default.nix
+index cf1bbd9c54aa..51d6ed342659 100644
+--- a/pkgs/development/python-modules/bandit/default.nix
++++ b/pkgs/development/python-modules/bandit/default.nix
+@@ -1,31 +1,35 @@
+-{ buildPythonPackage
++{ lib
++, buildPythonPackage
+ , fetchPypi
+-, lib
+ , isPy3k
+-
+-# pythonPackages
 -, GitPython
++, pythonOlder
 +, gitpython
- , itanium-demangler
- , mulpyplexer
- , nampa
-@@ -53,7 +53,7 @@ buildPythonPackage rec {
-     cle
-     cppheaderparser
-     dpkt
+ , pbr
+ , pyyaml
+-, six
++, rich
+ , stevedore
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "bandit";
+   version = "1.7.4";
+-  disabled = !isPy3k;
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-LWOoxXNBe64ziWLUubBvvGCA907NlVoJKEnh5lxxe9I=";
++    hash = "sha256-LWOoxXNBe64ziWLUubBvvGCA907NlVoJKEnh5lxxe9I=";
+   };
+ 
+-  propagatedBuildInputs = [
 -    GitPython
++  nativeBuildInputs = [
+     pbr
++  ];
++
++  propagatedBuildInputs = [
 +    gitpython
-     itanium-demangler
-     mulpyplexer
-     nampa
+     pyyaml
+-    six
++    rich
+     stevedore
+   ];
+ 
+@@ -33,12 +37,14 @@ buildPythonPackage rec {
+   #   and this requires Network Connectivity
+   doCheck = false;
+ 
+-  meta = {
++  pythonImportsCheck = [
++    "bandit"
++  ];
++
++  meta = with lib; {
+     description = "Security oriented static analyser for python code";
+-    homepage = "https://bandit.readthedocs.io/en/latest/";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [
+-      kamadorueda
+-    ];
++    homepage = "https://bandit.readthedocs.io/";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ kamadorueda ];
+   };
+ }
