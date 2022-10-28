@@ -1,40 +1,49 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/47] freecad: rename GitPython
-Date: Fri, 28 Oct 2022 09:35:37 +0000
-Message-ID: <198244.patch.e08ac7c24697@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/47] python310Packages.jupytext: rename GitPython
+Date: Fri, 28 Oct 2022 09:35:38 +0000
+Message-ID: <198244.patch.cea835630c78@nixpkgs.nixlore.dev>
 In-Reply-To: <198244@nixpkgs.nixlore.dev>
 References: <198244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/e08ac7c24697cc9dbf66b16d598ae8b2c1352201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/cea835630c78262fa366e115c93dab98a957dcbf
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/freecad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/jupytext/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
-index 0cc93bbbe8ab..995fcdade1a4 100644
---- a/pkgs/applications/graphics/freecad/default.nix
-+++ b/pkgs/applications/graphics/freecad/default.nix
-@@ -4,7 +4,7 @@
+diff --git a/pkgs/development/python-modules/jupytext/default.nix b/pkgs/development/python-modules/jupytext/default.nix
+index dabbe303e161..dc5b56c3c010 100644
+--- a/pkgs/development/python-modules/jupytext/default.nix
++++ b/pkgs/development/python-modules/jupytext/default.nix
+@@ -3,7 +3,7 @@
+ , buildPythonPackage
  , fetchFromGitHub
- , cmake
- , ninja
+ , fetchpatch
 -, GitPython
 +, gitpython
- , boost
- , coin3d
- , eigen
-@@ -68,7 +68,7 @@ mkDerivation rec {
+ , isort
+ , jupyter-client
+ , jupyter-packaging
+@@ -29,7 +29,7 @@ buildPythonPackage rec {
+     owner = "mwouts";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-DDF4aTLkhEl4xViYh/E0/y6swcwZ9KbeS0qKm+HdFz8=";
++    hash = "sha256-DDF4aTLkhEl4xViYh/E0/y6swcwZ9KbeS0qKm+HdFz8=";
+   };
+ 
+   patches = [
+@@ -53,7 +53,7 @@ buildPythonPackage rec {
    ];
  
-   buildInputs = [
--    GitPython # for addon manager
-+    gitpython # for addon manager
-     boost
-     coin3d
-     eigen
+   checkInputs = [
+-    GitPython
++    gitpython
+     isort
+     jupyter-client
+     notebook
