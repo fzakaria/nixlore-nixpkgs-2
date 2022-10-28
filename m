@@ -1,57 +1,68 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/47] terraform-compliance: rename GitPython
-Date: Fri, 28 Oct 2022 09:35:44 +0000
-Message-ID: <198244.patch.06cc63538579@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/47] streamlit: rename GitPython
+Date: Fri, 28 Oct 2022 09:35:45 +0000
+Message-ID: <198244.patch.49dc2b7042c2@nixpkgs.nixlore.dev>
 In-Reply-To: <198244@nixpkgs.nixlore.dev>
 References: <198244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/06cc6353857978127bff3317cf1e3e3f7f0d3ed5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/49dc2b7042c2e9c42c129200c4304cd014b2a3d6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-compliance/default.nix  | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ .../machine-learning/streamlit/default.nix    | 20 ++++++++-----------
+ 1 file changed, 8 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-compliance/default.nix b/pkgs/applications/networking/cluster/terraform-compliance/default.nix
-index e60c4f14e306..b386aeb7421c 100644
---- a/pkgs/applications/networking/cluster/terraform-compliance/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform-compliance/default.nix
-@@ -1,5 +1,5 @@
- { lib
+diff --git a/pkgs/applications/science/machine-learning/streamlit/default.nix b/pkgs/applications/science/machine-learning/streamlit/default.nix
+index 90830ae9ffca..189c4cf97d3b 100755
+--- a/pkgs/applications/science/machine-learning/streamlit/default.nix
++++ b/pkgs/applications/science/machine-learning/streamlit/default.nix
+@@ -1,21 +1,18 @@
+-{
+-  # Nix
+-  lib
+-, buildPythonApplication
+-, fetchPypi
+-, # Build inputs
+-  altair
++{ lib
++, altair
+ , blinker
+-, click
++, buildPythonApplication
+ , cachetools
 -, GitPython
++, click
++, fetchPypi
 +, gitpython
- , buildPythonApplication
- , emoji
- , fetchFromGitHub
-@@ -18,7 +18,6 @@ buildPythonApplication rec {
-   pname = "terraform-compliance";
-   version = "1.2.11";
+ , importlib-metadata
+ , jinja2
+ , pillow
++, protobuf3
+ , pyarrow
+ , pydeck
+ , pympler
+-, protobuf3
+ , requests
+ , rich
+ , semver
+@@ -25,7 +22,6 @@
+ , tzlocal
+ , validators
+ , watchdog
+-,
+ }:
  
--  # No tests in Pypi package
-   src = fetchFromGitHub {
-     owner = "eerkunt";
-     repo = pname;
-@@ -31,7 +30,9 @@ buildPythonApplication rec {
-       --replace "IPython==7.16.1" "IPython"
-   '';
- 
--  checkInputs = [ pytestCheckHook ];
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
-   disabledTests = [
-     "test_which_success"
-@@ -39,7 +40,7 @@ buildPythonApplication rec {
-   ];
- 
-   propagatedBuildInputs = [
+ buildPythonApplication rec {
+@@ -43,7 +39,7 @@ buildPythonApplication rec {
+     blinker
+     cachetools
+     click
 -    GitPython
 +    gitpython
-     emoji
-     filetype
-     ipython
+     importlib-metadata
+     jinja2
+     pillow
