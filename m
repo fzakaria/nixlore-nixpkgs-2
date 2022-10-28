@@ -1,15 +1,17 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pytorch / pytorch-bin behave diffrently wrt cuda
-Date: Thu, 27 Oct 2022 00:51:46 +0000
-Message-ID: <189372.closed.1666831906@nixpkgs.nixlore.dev>
-In-Reply-To: <189372@nixpkgs.nixlore.dev>
-References: <189372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-hyperion: init at 1.0.1
+Date: Fri, 28 Oct 2022 03:43:12 +0000
+Message-ID: <189521.c1294412537@nixpkgs.nixlore.dev>
+In-Reply-To: <189521@nixpkgs.nixlore.dev>
+References: <189521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189372
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189521#issuecomment-1294412537
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+this was broken in various way
+https://github.com/NixOS/nixpkgs/pull/198198
+and it still doesn't build
