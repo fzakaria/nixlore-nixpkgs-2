@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.39 -> 0.9.40
-Date: Fri, 28 Oct 2022 13:09:26 +0000
-Message-ID: <198214.merged.1666962566@nixpkgs.nixlore.dev>
-In-Reply-To: <198214@nixpkgs.nixlore.dev>
-References: <198214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fheroes2: switch to gitUpdater to avoid non-version tags
+Date: Fri, 28 Oct 2022 13:24:53 +0000
+Message-ID: <198115.merged.1666963493@nixpkgs.nixlore.dev>
+In-Reply-To: <198115@nixpkgs.nixlore.dev>
+References: <198115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198214
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198115
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2d94ba2989802347d0c0fd6f639d4673ab9292e.
+Merged into master as 38164d1660dcc24b41a5a22f1e9ef075a8e26714.
