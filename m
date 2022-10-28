@@ -1,48 +1,43 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] retroarch,libretro: general improvements
-Date: Fri, 28 Oct 2022 12:15:06 +0000
-Message-ID: <198271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] retroarch: use libretroCoreInfo version v1.12.0
+Date: Fri, 28 Oct 2022 12:15:07 +0000
+Message-ID: <198271.patch.323487fa8758@nixpkgs.nixlore.dev>
+In-Reply-To: <198271@nixpkgs.nixlore.dev>
+References: <198271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198271/commits/323487fa87583606f44c3b0b1e1ec05a534aa2be
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Some improvements and clean-ups:
-- Update `libretro-core-info` to version 1.12.0. Upstream did take a time to release it, but finally it is here
-- Unbundle some dependencies from `retroarch`
-- Refactor `mkLibretroCore` function
-- Refactor RetroArch's wrapper to use `symlinkJoin`
-- Drop all Darwin related code. See the reasoning in the commit message. I still kept the code related to multi-platform (like support for other shared library extensions) to make it easier in the future if someone wants to do this task
-- ~Drop patch in favor of using a custom config file and adding it to the wrapper using `--appendconfig` flag~
-- Add `libretro-core-info` as a separate derivation, and simplify `retroarch` patch
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198271
-base-commit: afddc087d9d24eac691bb9875659d3bb4dc02cdd
+ pkgs/applications/emulators/retroarch/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/emulators/retroarch/default.nix b/pkgs/applications/emulators/retroarch/default.nix
+index a8a20682afd4..c3a63c78d51f 100644
+--- a/pkgs/applications/emulators/retroarch/default.nix
++++ b/pkgs/applications/emulators/retroarch/default.nix
+@@ -41,9 +41,8 @@ let
+   libretroCoreInfo = fetchFromGitHub {
+     owner = "libretro";
+     repo = "libretro-core-info";
+-    sha256 = "sha256-9Sfp/JkMJIe34YGNRxf93fONOBuQxR2pduoJU+xtuF0=";
+-    # Upstream didn't tag a new libretro-core-info in 1.12.0 release
+-    rev = "v1.11.1";
++    hash = "sha256-ByATDM0V40UJxigqVLyTWkHY5tiCC2dvZebksl8GsUI=";
++    rev = "v${version}";
+   };
+   runtimeLibs =
+     lib.optional withVulkan vulkan-loader ++
+@@ -56,7 +55,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "libretro";
+     repo = "RetroArch";
+-    sha256 = "sha256-doLWNA8aTAllxx3zABtvZaegBQEPIi8276zbytPSdBU=";
++    hash = "sha256-doLWNA8aTAllxx3zABtvZaegBQEPIi8276zbytPSdBU=";
+     rev = "v${version}";
+   };
+ 
