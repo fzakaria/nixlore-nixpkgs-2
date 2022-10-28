@@ -1,15 +1,15 @@
-From: "anpin" <anpin@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: omnisharp-roslyn fails to build
-Date: Fri, 28 Oct 2022 05:20:14 +0000
-Message-ID: <197894.c1294471572@nixpkgs.nixlore.dev>
-In-Reply-To: <197894@nixpkgs.nixlore.dev>
-References: <197894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.colorama: 0.4.5 -> 0.4.6
+Date: Fri, 28 Oct 2022 05:21:22 +0000
+Message-ID: <197660.merged.1666934482@nixpkgs.nixlore.dev>
+In-Reply-To: <197660@nixpkgs.nixlore.dev>
+References: <197660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197894#issuecomment-1294471572
-X-GitHub-Login: anpin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197660
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can do `nix build` on the flake without any error, but still can't do `nix-shell -p omnisharp-roslyn`
+Merged into staging as e841aeedc6cb7873fca1d314d9f350090111c822.
