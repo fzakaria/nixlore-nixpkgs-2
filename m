@@ -1,74 +1,56 @@
 From: "Juan Ibiapina" <juanibiapina@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ruby: refactor move patches related code into one file
-Date: Fri, 28 Oct 2022 10:15:14 +0000
-Message-ID: <198249.patch.143f6304ad6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ruby: refactor choice of patches to apply
+Date: Fri, 28 Oct 2022 10:15:15 +0000
+Message-ID: <198249.patch.b254418617b3@nixpkgs.nixlore.dev>
 In-Reply-To: <198249@nixpkgs.nixlore.dev>
 References: <198249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198249/commits/143f6304ad6b9429db4d5fc6feb8719dab4bff8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198249/commits/b254418617b33d135f912676a40e6ff21b93a871
 X-GitHub-Login: juanibiapina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Now instead of always fetching the `head` patches for a `majMin`
+version, we fetch patches specific to a `majMinTiny` version. At the
+current commit of `rvm-patchsets` and current ruby versions, these are
+exactly the same patches.
+
+This doesn't change any behavior, but the checksum for the ruby
+artifacts changes. I think it's because the patch files timestamps are
+different.
+
+This allows `mkRuby` to build many more versions of ruby instead of just
+the latest patch.
 ---
- pkgs/development/interpreters/ruby/default.nix       | 3 +--
- pkgs/development/interpreters/ruby/patchsets.nix     | 8 +++++++-
- pkgs/development/interpreters/ruby/rvm-patchsets.nix | 8 --------
- 3 files changed, 8 insertions(+), 11 deletions(-)
- delete mode 100644 pkgs/development/interpreters/ruby/rvm-patchsets.nix
+ pkgs/development/interpreters/ruby/default.nix   | 2 +-
+ pkgs/development/interpreters/ruby/patchsets.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index f3eec8ffc255..a5f9334878e6 100644
+index a5f9334878e6..6ae1e42093a6 100644
 --- a/pkgs/development/interpreters/ruby/default.nix
 +++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -11,7 +11,6 @@ let
-   op = lib.optional;
-   ops = lib.optionals;
-   opString = lib.optionalString;
--  patchSet = import ./rvm-patchsets.nix { inherit fetchFromGitHub; };
-   config = import ./config.nix { inherit fetchFromSavannah; };
-   rubygems = import ./rubygems { inherit stdenv lib fetchurl; };
- 
-@@ -93,7 +92,7 @@ let
-         patches =
+@@ -93,7 +93,7 @@ let
            (ops useRailsExpress
              (import ./patchsets.nix {
--              inherit patchSet;
-+              inherit fetchFromGitHub;
-               version = ver.majMin;
+               inherit fetchFromGitHub;
+-              version = ver.majMin;
++              version = ver.majMinTiny;
              })
            )
+           ++ op (lib.versionOlder ver.majMin "3.1") ./do-not-regenerate-revision.h.patch
 diff --git a/pkgs/development/interpreters/ruby/patchsets.nix b/pkgs/development/interpreters/ruby/patchsets.nix
-index 8dd6530a9fbb..01a45982c640 100644
+index 01a45982c640..abf078ab38ac 100644
 --- a/pkgs/development/interpreters/ruby/patchsets.nix
 +++ b/pkgs/development/interpreters/ruby/patchsets.nix
-@@ -1,6 +1,12 @@
--{ patchSet, version }:
-+{ version, fetchFromGitHub }:
- 
- let
-+  patchSet = fetchFromGitHub {
-+    owner  = "skaes";
-+    repo   = "rvm-patchsets";
-+    rev    = "a6429bb1a7fb9b5798c22f43338739a6c192b42d";
-+    sha256 = "sha256-NpSa+uGQA1rfHNcLzPNTK65J+Wk9ZlzhHFePDA4uuo0=";
-+  };
-   directory = "${patchSet}/patches/ruby/${version}/head/railsexpress";
+@@ -7,7 +7,7 @@ let
+     rev    = "a6429bb1a7fb9b5798c22f43338739a6c192b42d";
+     sha256 = "sha256-NpSa+uGQA1rfHNcLzPNTK65J+Wk9ZlzhHFePDA4uuo0=";
+   };
+-  directory = "${patchSet}/patches/ruby/${version}/head/railsexpress";
++  directory = "${patchSet}/patches/ruby/${version}/railsexpress";
    files = builtins.attrNames (builtins.readDir directory);
    patches = map (file: "${directory}/${file}") files;
-diff --git a/pkgs/development/interpreters/ruby/rvm-patchsets.nix b/pkgs/development/interpreters/ruby/rvm-patchsets.nix
-deleted file mode 100644
-index 51c0a9a7dfb3..000000000000
---- a/pkgs/development/interpreters/ruby/rvm-patchsets.nix
-+++ /dev/null
-@@ -1,8 +0,0 @@
--{ fetchFromGitHub }:
--
--fetchFromGitHub {
--  owner  = "skaes";
--  repo   = "rvm-patchsets";
--  rev    = "a6429bb1a7fb9b5798c22f43338739a6c192b42d";
--  sha256 = "sha256-NpSa+uGQA1rfHNcLzPNTK65J+Wk9ZlzhHFePDA4uuo0=";
--}
+ in
