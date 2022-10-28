@@ -1,40 +1,19 @@
-From: "Simon Kohlmeyer" <simon.kohlmeyer@gmail.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytest-subtests: 0.8.0 -> 0.9.0
-Date: Fri, 28 Oct 2022 14:48:32 +0000
-Message-ID: <198292.patch.9f11933b1eb6@nixpkgs.nixlore.dev>
-In-Reply-To: <198292@nixpkgs.nixlore.dev>
-References: <198292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vhs: init at 0.1.1
+Date: Fri, 28 Oct 2022 14:52:10 +0000
+Message-ID: <198112.c1295097172@nixpkgs.nixlore.dev>
+In-Reply-To: <198112@nixpkgs.nixlore.dev>
+References: <198112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198292/commits/9f11933b1eb65c276aeead6f0280ab9037e27675
-X-GitHub-Login: voidus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198112#issuecomment-1295097172
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytest-subtests/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hmm.
 
-diff --git a/pkgs/development/python-modules/pytest-subtests/default.nix b/pkgs/development/python-modules/pytest-subtests/default.nix
-index 4b88991bb741..8ada20dce8f5 100644
---- a/pkgs/development/python-modules/pytest-subtests/default.nix
-+++ b/pkgs/development/python-modules/pytest-subtests/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-subtests";
--  version = "0.8.0";
-+  version = "0.9.0";
-   format = "setuptools";
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-Rus3YCLpJpUIFszCNQLeMnetzBOWZS3bMyjOAokFLE0=";
-+    sha256 = "sha256-wDF81fal6z6Vfonb5PwzIqmv3botuEFDVe0qLLkahE4=";
-   };
- 
-   nativeBuildInputs = [
+If you run `go mod vendor` from this tag just like, on your dev machine (not in a Nix build), does it succeed?
+
+Also: where's that hash from, then?
