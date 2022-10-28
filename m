@@ -1,19 +1,15 @@
-From: "mirrexagon" <mirrexagon@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cava: 0.7.4 -> 0.8.2
-Date: Fri, 28 Oct 2022 06:52:03 +0000
-Message-ID: <198052.r1159547088@nixpkgs.nixlore.dev>
-In-Reply-To: <198052@nixpkgs.nixlore.dev>
-References: <198052@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_2.1.6_=E2=86=92_2.1.7-staging?=
+Date: Fri, 28 Oct 2022 06:58:33 +0000
+Message-ID: <197898.c1294546625@nixpkgs.nixlore.dev>
+In-Reply-To: <197898@nixpkgs.nixlore.dev>
+References: <197898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198052#pullrequestreview-1159547088
-X-GitHub-Login: mirrexagon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197898#issuecomment-1294546625
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Compiles and runs fine on my machine (NixOS, Alacritty, PipeWire).
-
-Reviewed-by: mirrexagon <mirrexagon@users.noreply.github.com>
+@hmenke I rebased with `master` a couple of times as there were updates that affected kernels. I also included the latest patch added as well as fixing the date year (I put "2021").
