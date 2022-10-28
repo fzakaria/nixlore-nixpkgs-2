@@ -1,34 +1,39 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "jupblb" <jupblb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: fix python module override example
-Date: Fri, 28 Oct 2022 13:44:21 +0000
-Message-ID: <198280.patch.f5f046b9e424@nixpkgs.nixlore.dev>
-In-Reply-To: <198280@nixpkgs.nixlore.dev>
-References: <198280@nixpkgs.nixlore.dev>
+Subject: neovim-remote: regression due to change in nixpkgs Python packaging
+Date: Fri, 28 Oct 2022 13:45:45 +0000
+Message-ID: <198281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198280/commits/f5f046b9e4245114a061aceeeb6702e9ef57bcbf
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198281
+X-GitHub-Login: jupblb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/python.section.md | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
+Just build [neovim-remote](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/neovim/neovim-remote.nix).
 
-diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index fa7aa3ec924e..1723a1337e52 100644
---- a/doc/languages-frameworks/python.section.md
-+++ b/doc/languages-frameworks/python.section.md
-@@ -1670,9 +1670,9 @@ If you need to change a package's attribute(s) from `configuration.nix` you coul
- 
- ```nix
-   nixpkgs.config.packageOverrides = super: {
--    python = super.python.override {
-+    python3 = super.python3.override {
-       packageOverrides = python-self: python-super: {
--        twisted = python-super.twisted.overrideAttrs (oldAttrs: {
-+        twisted = python-super.twisted.overridePythonAttrs (oldAttrs: {
-           src = super.fetchPypi {
-             pname = "twisted";
-             version = "19.10.0";
+### Build log
+https://pastebin.com/xaR4rL2X
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+@FRidh 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 21.6.0, macOS 10.16`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.14`
+ - channels(jupblb): `"darwin, nixpkgs-22.11pre421626.f44ba1be526"`
+ - nixpkgs: `/Users/jupblb/.nix-defexpr/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/198281
