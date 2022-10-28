@@ -1,41 +1,43 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-c: 0.9.2 -> 0.9.13
-Date: Fri, 28 Oct 2022 17:04:16 +0000
-Message-ID: <198309@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-c: 0.9.2 -> 0.9.13
+Date: Fri, 28 Oct 2022 17:04:17 +0000
+Message-ID: <198309.patch.146a4e352ef6@nixpkgs.nixlore.dev>
+In-Reply-To: <198309@nixpkgs.nixlore.dev>
+References: <198309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198309/commits/146a4e352ef683b849c7bdcdd20f62ace94e11e6
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This release of cargo-c ships with upstream changes in the cargo crate submitted by @alyssais, which will be needed to fix pkg-config when cross-compiling
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198309
-base-commit: d166d59c9c3b1fc554cf453066c552b0ba91b52a
+ pkgs/development/tools/rust/cargo-c/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-c/default.nix b/pkgs/development/tools/rust/cargo-c/default.nix
+index 0b82c1b5a366..e478f909a243 100644
+--- a/pkgs/development/tools/rust/cargo-c/default.nix
++++ b/pkgs/development/tools/rust/cargo-c/default.nix
+@@ -12,16 +12,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-c";
+-  version = "0.9.2";
++  version = "0.9.13";
+ 
+   src = fetchCrate {
+     inherit pname;
+     # this version may need to be updated along with package version
+-    version = "${version}+cargo-0.55";
+-    sha256 = "sha256-yh5vAtKlBvoSlJBsW2RSduSK6T8aOssM84WQMNjLZqA=";
++    version = "${version}+cargo-0.65";
++    sha256 = "sha256-f/p+ZIvDe9JQ8GM82SEud7sRTlimNs/ADPevfdkhsfg=";
+   };
+ 
+-  cargoSha256 = "sha256-YikTjAeroaHyNe3ygUWRHSXJwdm2BSBV7RgIDN4suZ4=";
++  cargoSha256 = "sha256-JrlEWgKbTqQG/JYFqBR53eB58fa29c/+vIdSNGoS5Y0=";
+ 
+   nativeBuildInputs = [ pkg-config (lib.getDev curl) ];
+   buildInputs = [ openssl curl ] ++ lib.optionals stdenv.isDarwin [
