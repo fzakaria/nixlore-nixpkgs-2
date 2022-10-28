@@ -1,35 +1,36 @@
 From: "Cleeyv" <cleeyv@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] jitsi-videobridge: 2.2-22 -> 2.2-45
-Date: Fri, 28 Oct 2022 16:06:34 +0000
-Message-ID: <198303.patch.1483e9a2a530@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] jitsi-meet: 1.0.6600 -> 1.0.6644
+Date: Fri, 28 Oct 2022 16:06:35 +0000
+Message-ID: <198303.patch.e71879ae975a@nixpkgs.nixlore.dev>
 In-Reply-To: <198303@nixpkgs.nixlore.dev>
 References: <198303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198303/commits/1483e9a2a5309056df4d2b2262bbd7139fe5f478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198303/commits/e71879ae975a0a9b7815af44a688fcff75edf199
 X-GitHub-Login: cleeyv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/jitsi-videobridge/default.nix | 4 ++--
+ pkgs/servers/web-apps/jitsi-meet/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/jitsi-videobridge/default.nix b/pkgs/servers/jitsi-videobridge/default.nix
-index 53db8b7303a8..d1041f6bc936 100644
---- a/pkgs/servers/jitsi-videobridge/default.nix
-+++ b/pkgs/servers/jitsi-videobridge/default.nix
-@@ -2,10 +2,10 @@
+diff --git a/pkgs/servers/web-apps/jitsi-meet/default.nix b/pkgs/servers/web-apps/jitsi-meet/default.nix
+index 133fa4801dbc..6ea75ee7a9c0 100644
+--- a/pkgs/servers/web-apps/jitsi-meet/default.nix
++++ b/pkgs/servers/web-apps/jitsi-meet/default.nix
+@@ -2,11 +2,11 @@
  
- let
-   pname = "jitsi-videobridge2";
--  version = "2.2-22-g42bc1b99";
-+  version = "2.2-45-ge8b20f06";
+ stdenv.mkDerivation rec {
+   pname = "jitsi-meet";
+-  version = "1.0.6600";
++  version = "1.0.6644";
+ 
    src = fetchurl {
-     url = "https://download.jitsi.org/stable/${pname}_${version}-1_all.deb";
--    sha256 = "ZiIeD5NXHMurcoyVnD8RCGuOKRiUDU1AMH57A0s4tAs=";
-+    sha256 = "fbSpjLdx9xbLdp7vzHTW9B/cDf3DahpwuI4IcqEqpas=";
+     url = "https://download.jitsi.org/jitsi-meet/src/jitsi-meet-${version}.tar.bz2";
+-    sha256 = "KrmpEGMLTy9p/MGgFKR+NGhryjwp3W95gIQrOYm3iTI=";
++    sha256 = "y1oI3nxIu7breYNPhdX7PU5GfnCyxdEbAYlyZmif2Uo=";
    };
- in
- stdenv.mkDerivation {
+ 
+   dontBuild = true;
