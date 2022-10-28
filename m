@@ -1,15 +1,55 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] Merge pull request #195915 from marsam/update-nodejs
-Date: Fri, 28 Oct 2022 09:04:59 +0000
-Message-ID: <198236.patch.f61d6179fab7@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python3.pkgs.watchdog: backport upstream fix for broken test on musl (#195698)
+Date: Fri, 28 Oct 2022 09:05:00 +0000
+Message-ID: <198236.patch.cede056bdd8c@nixpkgs.nixlore.dev>
 In-Reply-To: <198236@nixpkgs.nixlore.dev>
 References: <198236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198236/commits/f61d6179fab75849c811d0b00aa1a2329c45b770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198236/commits/cede056bdd8cedd42d2de6420ff12a71a7ee81e5
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f61d6179fab75849c811d0b00aa1a2329c45b770 is a merge and has no patch of its own.]
+---
+ pkgs/development/python-modules/watchdog/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/watchdog/default.nix b/pkgs/development/python-modules/watchdog/default.nix
+index d77f0d5db1f0..f38b732f9ebb 100644
+--- a/pkgs/development/python-modules/watchdog/default.nix
++++ b/pkgs/development/python-modules/watchdog/default.nix
+@@ -8,6 +8,7 @@
+ , pytest-timeout
+ , pytestCheckHook
+ , CoreServices
++, fetchpatch
+ }:
+ 
+ buildPythonPackage rec {
+@@ -22,6 +23,12 @@ buildPythonPackage rec {
+ 
+   patches = lib.optionals (stdenv.isDarwin && !stdenv.isAarch64) [
+     ./force-kqueue.patch
++  ] ++ [
++    (fetchpatch {
++      url = "https://github.com/gorakhargosh/watchdog/commit/255d1e45c17929dd5ba8a6f91aa28771109931cd.patch";
++      sha256 = "sha256-gGgEGuB/0g+4Pv1dXMvIdObjqKruWKkxtufS/dzSlY8=";
++      excludes = [ "changelog.rst" ];
++    })
+   ];
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
+@@ -41,11 +48,6 @@ buildPythonPackage rec {
+     substituteInPlace setup.cfg \
+       --replace "--cov=watchdog" "" \
+       --replace "--cov-report=term-missing" ""
+-  '' + lib.optionalString stdenv.hostPlatform.isMusl
+-  # https://github.com/gorakhargosh/watchdog/issues/920
+-  ''
+-    substituteInPlace tests/test_inotify_c.py \
+-      --replace "Unknown error -1" "No error information"
+   '';
+ 
+   disabledTests = [
