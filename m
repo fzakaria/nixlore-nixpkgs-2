@@ -1,43 +1,38 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_6_0_hardened: init at 6.0.5-hardened
-Date: Fri, 28 Oct 2022 15:55:15 +0000
-Message-ID: <198301@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_6_0_hardened: init at 6.0.5-hardened
+Date: Fri, 28 Oct 2022 15:55:16 +0000
+Message-ID: <198301.patch.7bbd9bc29f06@nixpkgs.nixlore.dev>
+In-Reply-To: <198301@nixpkgs.nixlore.dev>
+References: <198301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198301/commits/7bbd9bc29f06c3761aa4479e47a4aa5658786ae1
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-6.0.5 was already on the patchsets but the top-level alias was absent
-
-https://github.com/NixOS/nixpkgs/blob/4de981408f68879e46d58b6c4a0ee21c11f22136/pkgs/os-specific/linux/kernel/hardened/patches.json#L62-L71
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198301
-base-commit: 4de981408f68879e46d58b6c4a0ee21c11f22136
+ pkgs/top-level/linux-kernels.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 2b690422ecd5..766edb74b5e8 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -249,6 +249,7 @@ in {
+     linux_5_15_hardened = hardenedKernelFor kernels.linux_5_15 { };
+     linux_5_18_hardened = throw "linux 5.18 was removed because it has reached its end of life upstream";
+     linux_5_19_hardened = hardenedKernelFor kernels.linux_5_19 { };
++    linux_6_0_hardened = hardenedKernelFor kernels.linux_6_0 { };
+ 
+   }));
+   /*  Linux kernel modules are inherently tied to a specific kernel.  So
+@@ -575,6 +576,7 @@ in {
+     linux_5_15_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_5_15 { });
+     linux_5_18_hardened = throw "linux 5.18 was removed because it has reached its end of life upstream";
+     linux_5_19_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_5_19 { });
++    linux_6_0_hardened = recurseIntoAttrs (hardenedPackagesFor kernels.linux_6_0 { });
+ 
+     linux_zen = recurseIntoAttrs (packagesFor kernels.linux_zen);
+     linux_lqx = recurseIntoAttrs (packagesFor kernels.linux_lqx);
