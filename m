@@ -1,44 +1,90 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/47] legit: rename GitPython
-Date: Fri, 28 Oct 2022 09:35:51 +0000
-Message-ID: <198244.patch.60a6c602f73a@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/47] portmod: rename Gitpython
+Date: Fri, 28 Oct 2022 09:35:52 +0000
+Message-ID: <198244.patch.3d2cdabd1a55@nixpkgs.nixlore.dev>
 In-Reply-To: <198244@nixpkgs.nixlore.dev>
 References: <198244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/60a6c602f73ad916af3242e41b9050bd1fedfb74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/3d2cdabd1a55201f64311a0495fd36882e8ac3b7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/git-and-tools/legit/default.nix     | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/games/portmod/default.nix | 35 +++++++++++++++++++++++++---------
+ 1 file changed, 26 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/legit/default.nix b/pkgs/applications/version-management/git-and-tools/legit/default.nix
-index df2866527115..33efad77f908 100644
---- a/pkgs/applications/version-management/git-and-tools/legit/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/legit/default.nix
-@@ -1,8 +1,11 @@
--{ lib, python3Packages }:
+diff --git a/pkgs/games/portmod/default.nix b/pkgs/games/portmod/default.nix
+index 27e00a746486..3ae372a0a8c5 100644
+--- a/pkgs/games/portmod/default.nix
++++ b/pkgs/games/portmod/default.nix
+@@ -1,6 +1,21 @@
+-{ lib, callPackage, python3Packages, fetchFromGitLab, cacert
+-, rustPlatform, bubblewrap, git, perlPackages, imagemagick, fetchurl, fetchzip
+-, jre, makeWrapper, tr-patcher, tes3cmd, openmw }:
 +{ lib
++, bubblewrap
++, cacert
++, callPackage
++, fetchFromGitLab
++, fetchurl
++, fetchzip
++, git
++, imagemagick
++, jre
++, makeWrapper
++, openmw
++, perlPackages
 +, python3Packages
++, rustPlatform
++, tes3cmd
++, tr-patcher
 +}:
  
- python3Packages.buildPythonApplication rec {
-   pname = "legit";
-   version = "1.2.0";
-+
-   src = python3Packages.fetchPypi {
-     inherit pname version;
-     sha256 = "0ngh3ar6v15516f52j21k6qz7hykmxfjadhb2rakvl27b5xvjy1c";
-@@ -12,7 +15,7 @@ python3Packages.buildPythonApplication rec {
-     click
-     clint
-     crayons
+ let
+   version = "2.1.0";
+@@ -9,7 +24,7 @@ let
+     owner = "portmod";
+     repo = "Portmod";
+     rev = "v${version}";
+-    sha256 = "sha256-b/ENApFovMPNUMbJhwY+TZCnSzpr1e/IKJ/5XAGTQjE=";
++    hash = "sha256-b/ENApFovMPNUMbJhwY+TZCnSzpr1e/IKJ/5XAGTQjE=";
+   };
+ 
+   portmod-rust = rustPlatform.buildRustPackage rec {
+@@ -18,7 +33,9 @@ let
+ 
+     cargoHash = "sha256-3EfMMpSWSYsB3nXaoGGDuKQ9duyCKzbrT6oeATnzqLE=";
+ 
+-    nativeBuildInputs = [ python3Packages.python ];
++    nativeBuildInputs = [
++      python3Packages.python
++    ];
+ 
+     doCheck = false;
+   };
+@@ -56,7 +73,7 @@ python3Packages.buildPythonApplication rec {
+     colorama
+     restrictedpython
+     appdirs
 -    GitPython
 +    gitpython
-     six
-   ];
+     progressbar2
+     python-sat
+     redbaron
+@@ -94,10 +111,10 @@ python3Packages.buildPythonApplication rec {
+       "--prefix" "PATH" ":" "${lib.makeBinPath bin-programs }")
+   '';
  
+-  meta = {
++  meta = with lib; {
+     description = "mod manager for openMW based on portage";
+     homepage = "https://gitlab.com/portmod/portmod";
+-    license = lib.licenses.gpl3;
+-    maintainers = with lib.maintainers; [ marius851000 ];
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ marius851000 ];
+   };
+ }
