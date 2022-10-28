@@ -1,38 +1,53 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Luna Nova" <git@lunnova.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] python3Packages.sqlalchemy: 1.4.41 -> 1.4.42
-Date: Fri, 28 Oct 2022 09:05:45 +0000
-Message-ID: <198236.patch.998572e105fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] mesa: add vulkanLayers option and default it to device-select, overlay
+Date: Fri, 28 Oct 2022 09:05:46 +0000
+Message-ID: <198236.patch.33a5279d6206@nixpkgs.nixlore.dev>
 In-Reply-To: <198236@nixpkgs.nixlore.dev>
 References: <198236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198236/commits/998572e105fc0915829e0da1dda22cb913592c28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198236/commits/33a5279d6206426983cee0a8a98814e5030c9631
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_1_4_42
+Fixes #196086
 ---
- pkgs/development/python-modules/sqlalchemy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/mesa/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
-index 4b13f996e954..283ebeb60573 100644
---- a/pkgs/development/python-modules/sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy/default.nix
-@@ -39,12 +39,12 @@
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 0fbc3f0c2164..6173e22c1d27 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -9,6 +9,7 @@
+ , galliumDrivers ? ["auto"]
+ , vulkanDrivers ? ["auto"]
+ , eglPlatforms ? [ "x11" ] ++ lib.optionals stdenv.isLinux [ "wayland" ]
++, vulkanLayers ? [ "device-select" "overlay" ]
+ , OpenGL, Xplugin
+ , withValgrind ? lib.meta.availableOn stdenv.hostPlatform valgrind-light && !valgrind-light.meta.broken, valgrind-light
+ , enableGalliumNine ? stdenv.isLinux
+@@ -119,7 +120,8 @@ self = stdenv.mkDerivation {
+     "-Dgallium-opencl=icd" # Enable the gallium OpenCL frontend
+     "-Dclang-libdir=${llvmPackages.clang-unwrapped.lib}/lib"
+   ] ++ optional enablePatentEncumberedCodecs
+-    "-Dvideo-codecs=h264dec,h264enc,h265dec,h265enc,vc1dec";
++    "-Dvideo-codecs=h264dec,h264enc,h265dec,h265enc,vc1dec"
++  ++ optional (vulkanLayers != []) "-D vulkan-layers=${builtins.concatStringsSep "," vulkanLayers}";
  
- buildPythonPackage rec {
-   pname = "SQLAlchemy";
--  version = "1.4.41";
-+  version = "1.4.42";
-   disabled = pythonOlder "3.7";
+   buildInputs = with xorg; [
+     expat llvmPackages.libllvm libglvnd xorgproto
+@@ -195,6 +197,11 @@ self = stdenv.mkDerivation {
+     # move libOSMesa to $osmesa, as it's relatively big
+     mkdir -p $osmesa/lib
+     mv -t $osmesa/lib/ $out/lib/libOSMesa*
++  '' + lib.optionalString (vulkanLayers != []) ''
++    mv -t $drivers/lib $out/lib/libVkLayer*
++    for js in $drivers/share/vulkan/{im,ex}plicit_layer.d/*.json; do
++      substituteInPlace "$js" --replace '"libVkLayer_' '"'"$drivers/lib/libVkLayer_"
++    done
+   '';
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ApL3DReX48VOhi5vMK5HQBRki8nHI+FKL9pzCtsKl5E=";
-+    hash = "sha256-F35BkUxHbtHht3/QWWbqiMCUBT4XqFMDxM4Af4jv82M=";
-   };
- 
-   nativeBuildInputs = lib.optionals (!isPyPy) [
+   postFixup = optionalString stdenv.isLinux ''
