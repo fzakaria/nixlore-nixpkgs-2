@@ -1,25 +1,30 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Daniel Olsen" <daniel.olsen99@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2022-10-28
-Date: Fri, 28 Oct 2022 09:04:52 +0000
-Message-ID: <198236@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] libaom: specify meta.outputsToInstall
+Date: Fri, 28 Oct 2022 09:04:53 +0000
+Message-ID: <198236.patch.394cc59062da@nixpkgs.nixlore.dev>
+In-Reply-To: <198236@nixpkgs.nixlore.dev>
+References: <198236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198236/commits/394cc59062dae911dcfdccd194949601fd136f8c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- workflow docs: https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/195862
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198236
-base-commit: c020d94ff9b568ab494e6f0438b724b8a5948a26
+ pkgs/development/libraries/libaom/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/libraries/libaom/default.nix b/pkgs/development/libraries/libaom/default.nix
+index 2578126d3aba..9bee726e5003 100644
+--- a/pkgs/development/libraries/libaom/default.nix
++++ b/pkgs/development/libraries/libaom/default.nix
+@@ -75,6 +75,7 @@ stdenv.mkDerivation rec {
+     changelog   = "https://aomedia.googlesource.com/aom/+/refs/tags/v${version}/CHANGELOG";
+     maintainers = with maintainers; [ primeos kiloreux dandellion ];
+     platforms   = platforms.all;
++    outputsToInstall = [ "bin" ];
+     license = licenses.bsd2;
+   };
+ }
