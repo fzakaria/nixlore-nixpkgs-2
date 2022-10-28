@@ -1,15 +1,43 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Giulio De Pasquale" <depasquale+git@giugl.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] Merge pull request #187658 from SuperSandro2000/kernel-postpatch
-Date: Fri, 28 Oct 2022 09:05:22 +0000
-Message-ID: <198236.patch.91fe9fa60fd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] libvorbis: Remove flags not recognized by clang
+Date: Fri, 28 Oct 2022 09:05:23 +0000
+Message-ID: <198236.patch.fe552f1979aa@nixpkgs.nixlore.dev>
 In-Reply-To: <198236@nixpkgs.nixlore.dev>
 References: <198236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198236/commits/91fe9fa60fd83fb96b9763cbbde0aa11d7762e00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198236/commits/fe552f1979aa4601f8b682fc7fcda6d980d16abf
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 91fe9fa60fd83fb96b9763cbbde0aa11d7762e00 is a merge and has no patch of its own.]
+---
+ pkgs/development/libraries/libvorbis/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libvorbis/default.nix b/pkgs/development/libraries/libvorbis/default.nix
+index 281c7744a339..be9414c1bffb 100644
+--- a/pkgs/development/libraries/libvorbis/default.nix
++++ b/pkgs/development/libraries/libvorbis/default.nix
+@@ -5,7 +5,8 @@ stdenv.mkDerivation rec {
+   version = "1.3.7";
+ 
+   src = fetchurl {
+-    url = "http://downloads.xiph.org/releases/vorbis/${pname}-${version}.tar.xz";
++    url =
++      "http://downloads.xiph.org/releases/vorbis/${pname}-${version}.tar.xz";
+     sha256 = "0jwmf87x5sdis64rbv0l87mdpah1rbilkkxszipbzg128f9w8g5k";
+   };
+ 
+@@ -16,6 +17,10 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = true;
+ 
++  preConfigure = lib.optionalString (stdenv.cc.isClang or false) ''
++    sed s/\-mno\-ieee\-fp// -i {configure,configure.ac}
++  '';
++
+   meta = with lib; {
+     description = "Vorbis audio compression reference implementation";
+     homepage = "https://xiph.org/vorbis/";
