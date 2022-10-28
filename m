@@ -1,53 +1,69 @@
-From: "jojosch" <jojosch@users.noreply.github.com>
+From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dbeaver: 22.2.2 -> 22.2.4
-Date: Fri, 28 Oct 2022 07:16:40 +0000
-Message-ID: <198222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dbeaver: 22.2.2 -> 22.2.3
+Date: Fri, 28 Oct 2022 07:16:41 +0000
+Message-ID: <198222.patch.04ce92072fb9@nixpkgs.nixlore.dev>
+In-Reply-To: <198222@nixpkgs.nixlore.dev>
+References: <198222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198222/commits/04ce92072fb935aa9351ea6e21f9af8725a947a2
 X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/dbeaver/dbeaver/releases/tag/22.2.3
-https://github.com/dbeaver/dbeaver/releases/tag/22.2.4
-
------------------------------------------
-
-Also removed the jdk override for `dbeaver` and `maven`, since `dbeaver` now uses Version 17 by default:
-
-`1 error: org/eclipse/tycho/p2maven/repository/P2ArtifactRepositoryLayout has been compiled by a more recent version of the Java Runtime (class file version 61.0), this version of the Java Runtime only recognizes class file versions up to 55.0`
-
-https://github.com/dbeaver/dbeaver/commit/53988da10572b2a6bcb7f0577987ba61bae15ad8
-https://github.com/dbeaver/dbeaver/tree/22.2.3#prerequisites
-
------------------------------------------
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198222
-base-commit: fbb042bc87bc92fc5296b8b151e36970dd996c64
+ pkgs/applications/misc/dbeaver/default.nix | 10 ++++------
+ pkgs/top-level/all-packages.nix            | 10 +---------
+ 2 files changed, 5 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
+index ceb1b9833c92..e50d3e934d90 100644
+--- a/pkgs/applications/misc/dbeaver/default.nix
++++ b/pkgs/applications/misc/dbeaver/default.nix
+@@ -19,20 +19,18 @@
+ , javaPackages
+ }:
+ 
+-(javaPackages.mavenfod.override {
+-  inherit maven; # use overridden maven version (see dbeaver's entry in all-packages.nix)
+-}) rec {
++javaPackages.mavenfod rec {
+   pname = "dbeaver";
+-  version = "22.2.2"; # When updating also update mvnSha256
++  version = "22.2.3"; # When updating also update mvnSha256
+ 
+   src = fetchFromGitHub {
+     owner = "dbeaver";
+     repo = "dbeaver";
+     rev = version;
+-    sha256 = "sha256-TUdtrhQ1JzqZx+QNauNA1P/+WDSSeOGIgGX3SdS0JTI=";
++    sha256 = "sha256-CY3Er+EmHA7fpOzwbo9vbcqkGW2AwLSB31RiEpRciaw=";
+   };
+ 
+-  mvnSha256 = "uu7UNRIuAx2GOh4+YxxoGRcV5QO8C72q32e0ynJdgFo=";
++  mvnSha256 = "4O8Tc3OhrHOtMpAOkvj75OwsVvw+OrOtnQOqks7nO3o=";
+   mvnParameters = "-P desktop,all-platforms";
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 97a851414018..8ffb1a464269 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5700,15 +5700,7 @@ with pkgs;
+ 
+   davfs2 = callPackage ../tools/filesystems/davfs2 { };
+ 
+-  dbeaver = callPackage ../applications/misc/dbeaver {
+-    jdk = jdk11; # AlgorithmId.md5WithRSAEncryption_oid was removed in jdk15
+-
+-    # TODO: remove once maven uses JDK 11
+-    # error: org/eclipse/tycho/core/p2/P2ArtifactRepositoryLayout has been compiled by a more recent version of the Java Runtime (class file version 55.0), this version of the Java Runtime only recognizes class file versions up to 52.0
+-    maven = maven.override {
+-      jdk = jdk11;
+-    };
+-  };
++  dbeaver = callPackage ../applications/misc/dbeaver { };
+ 
+   dbench = callPackage ../development/tools/misc/dbench { };
+ 
