@@ -1,19 +1,21 @@
-From: "laalsaas" <laalsaas@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mepo: 0.4.2 -> 1.1, init module
-Date: Fri, 28 Oct 2022 21:46:08 +0000
-Message-ID: <197275.c1295497335@nixpkgs.nixlore.dev>
-In-Reply-To: <197275@nixpkgs.nixlore.dev>
-References: <197275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] EBTKS: mark as broken on aarch64-darwin
+Date: Fri, 28 Oct 2022 22:26:43 +0000
+Message-ID: <197068.c1295556314@nixpkgs.nixlore.dev>
+In-Reply-To: <197068@nixpkgs.nixlore.dev>
+References: <197068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197275#issuecomment-1295497335
-X-GitHub-Login: laalsaas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197068#issuecomment-1295556314
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@McSinyx This works for me:
-`NIX_PATH=nixos=.:nixpkgs=.:nixos-config=/etc/nixos/configuration.nix nixos-rebuild switch --use-remote-sudo`
-You have to be in the nixpkgs tree with the corresponding commits. You may rebase them onto nixos-unstable, so you don't have to rebuild that much.
+Why not add, as mentioned in the PR,
 
-Regarding Mepo 1.1: I'll take care of this.
+```nix
+  NIX_CFLAGS_COMPILE = lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) "-Dfinite=isfinite";
+```
+
+?
