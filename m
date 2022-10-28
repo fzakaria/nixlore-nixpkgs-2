@@ -1,39 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] python38: 3.8.13 -> 3.8.14
-Date: Fri, 28 Oct 2022 09:56:42 +0000
-Message-ID: <198246.patch.3512a9c8ef7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] python38: 3.8.14 -> 3.8.15
+Date: Fri, 28 Oct 2022 09:56:43 +0000
+Message-ID: <198246.patch.1c6678572a16@nixpkgs.nixlore.dev>
 In-Reply-To: <198246@nixpkgs.nixlore.dev>
 References: <198246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198246/commits/3512a9c8ef7cac62d6051ed22c3ad5cb24bb615c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198246/commits/1c6678572a1628d5a7159ee1d3061b4263bfd868
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://pythoninsider.blogspot.com/2022/09/python-releases-3107-3914-3814-and-3714.html
-
-Fixes: CVE-2020-10735
-(cherry picked from commit d1633b506b536cc298f04cb1a2e5fbdfc49442d7)
+http://docs.python.org/release/3.8.15/whatsnew/changelog.html
+(cherry picked from commit 8444183652601a2057abaab2428b042898c65f32)
 ---
  pkgs/development/interpreters/python/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
-index 89122d17d91c..42e492ea5698 100644
+index 42e492ea5698..a289bd6dadc8 100644
 --- a/pkgs/development/interpreters/python/default.nix
 +++ b/pkgs/development/interpreters/python/default.nix
 @@ -173,10 +173,10 @@ in {
      sourceVersion = {
        major = "3";
        minor = "8";
--      patch = "13";
-+      patch = "14";
+-      patch = "14";
++      patch = "15";
        suffix = "";
      };
--    sha256 = "sha256-bzCQdwEgQKo5/o8MYduMD6HEUTZ2MpnTdcnldW8Jz1c=";
-+    sha256 = "sha256-XXfieCcbqAPpkJpBpPO6ygBhgck62mgqXl/o3EokxfM=";
+-    sha256 = "sha256-XXfieCcbqAPpkJpBpPO6ygBhgck62mgqXl/o3EokxfM=";
++    sha256 = "sha256-URT8eRiipeIOtarGlrMMNvQSxu8ksT9cnrngVpgtlVA=";
      inherit (darwin) configd;
      inherit passthruFun;
    };
