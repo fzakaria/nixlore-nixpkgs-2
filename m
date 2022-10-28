@@ -1,35 +1,31 @@
 From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] gtk-doc: use prefixed pkg-config if needed
-Date: Fri, 28 Oct 2022 09:06:06 +0000
-Message-ID: <198236.patch.36abd4f59305@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] ffmpeg: use prefixed pkg-config if needed
+Date: Fri, 28 Oct 2022 09:06:07 +0000
+Message-ID: <198236.patch.390d78cc2396@nixpkgs.nixlore.dev>
 In-Reply-To: <198236@nixpkgs.nixlore.dev>
 References: <198236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198236/commits/36abd4f59305aec39504001f1d2d1f699e1af16a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198236/commits/390d78cc2396a5ae650426bb89757c9316b6d2b3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed for the change where we always prefix pkg-config.
+Helpful for when we introduce an always prefixed pkg-config.
 ---
- pkgs/development/tools/documentation/gtk-doc/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/libraries/ffmpeg/generic.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/tools/documentation/gtk-doc/default.nix b/pkgs/development/tools/documentation/gtk-doc/default.nix
-index 5951c8d71fd5..18d53e51da43 100644
---- a/pkgs/development/tools/documentation/gtk-doc/default.nix
-+++ b/pkgs/development/tools/documentation/gtk-doc/default.nix
-@@ -32,6 +32,11 @@ python3.pkgs.buildPythonApplication rec {
-     passthru.respect_xml_catalog_files_var_patch
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace meson.build \
-+      --replace "pkg-config" "$PKG_CONFIG"
-+  '';
-+
-   strictDeps = true;
- 
-   depsBuildBuild = [
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 594adc046306..709a5f3e0734 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -71,6 +71,7 @@ stdenv.mkDerivation rec {
+   configureFlags = filter (v: v != null) ([
+       "--arch=${stdenv.hostPlatform.parsed.cpu.name}"
+       "--target_os=${stdenv.hostPlatform.parsed.kernel.name}"
++      "--pkg-config=${pkg-config.targetPrefix}pkg-config"
+     # License
+       "--enable-gpl"
+       "--enable-version3"
