@@ -1,24 +1,25 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] rnote, poppler: update
-Date: Fri, 28 Oct 2022 06:05:07 +0000
-Message-ID: <194232.rc1007671492@nixpkgs.nixlore.dev>
-In-Reply-To: <194232.patch.969a4732ff03@nixpkgs.nixlore.dev>
-References: <194232@nixpkgs.nixlore.dev> <194232.patch.969a4732ff03@nixpkgs.nixlore.dev>
+Date: Fri, 28 Oct 2022 06:05:43 +0000
+Message-ID: <194232.rc1007672121@nixpkgs.nixlore.dev>
+In-Reply-To: <194232.patch.085e1f9e3f1c@nixpkgs.nixlore.dev>
+References: <194232@nixpkgs.nixlore.dev> <194232.patch.085e1f9e3f1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194232#discussion_r1007671492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194232#discussion_r1007672121
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/scribus/default.nix b/pkgs/applications/office/scribus/default.nix
-> @@ -63,10 +64,15 @@ mkDerivation rec {
->        url = "https://github.com/scribusproject/scribus/commit/f2237b8f0b5cf7690e864a22ef7a63a6d769fa36.patch";
->        sha256 = "FXpLoX/a2Jy3GcfzrUUyVUfEAp5wAy2UfzfVA5lhwJw=";
+> diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
+> @@ -78,6 +79,12 @@ stdenv.mkDerivation rec {
+>        # e.g., those from the "Effects" menu.
+>        python3 = "${python3Env}/bin/python";
 >      })
-> +    # For Poppler 22.05
-> +    # Base off of https://github.com/scribusproject/scribus/commit/8acd29e97813b9132e3b51b2f05e8fac65819ed7.patch
-> +    ./poppler-22.09.0.patch
+> +    # Use the patch from the Arch Linux package repository to support
+> +    # Poppler 22.09.0.
 
-Why not use https://github.com/archlinux/svntogit-community/blob/packages/scribus/trunk/scribus-1.5.8-poppler-22.09.0.patch?
+```suggestion
+```
+This information is already provided by the URL.
