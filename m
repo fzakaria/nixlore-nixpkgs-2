@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos: escape mount options
-Date: Fri, 28 Oct 2022 03:12:17 +0000
-Message-ID: <197254.c1294393333@nixpkgs.nixlore.dev>
-In-Reply-To: <197254@nixpkgs.nixlore.dev>
-References: <197254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocsparse: init at 2.3.2-5.3.1
+Date: Fri, 28 Oct 2022 03:25:54 +0000
+Message-ID: <197455.c1294401633@nixpkgs.nixlore.dev>
+In-Reply-To: <197455@nixpkgs.nixlore.dev>
+References: <197455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197254#issuecomment-1294393333
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197455#issuecomment-1294401633
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Before not all tests were passing after I ran it longer because ``${rocsparse.test}`` was missing the generated matrices directory. That is fixed now.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1320
+```console
+[----------] Global test environment tear-down
+[==========] 282847 tests from 328 test suites ran. (9524521 ms total)
+[  PASSED  ] 282847 tests.
+```
