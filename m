@@ -1,90 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/47] python310Packages.bandit: rename GitPython
-Date: Fri, 28 Oct 2022 09:35:15 +0000
-Message-ID: <198244.patch.cffbf91bb642@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/47] python310Packages.bandit: add changelog to meta
+Date: Fri, 28 Oct 2022 09:35:16 +0000
+Message-ID: <198244.patch.ce5ee4b2bbaa@nixpkgs.nixlore.dev>
 In-Reply-To: <198244@nixpkgs.nixlore.dev>
 References: <198244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/cffbf91bb6426f763f90c281cd051b4ab80561d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/ce5ee4b2bbaa89d171a221148886ca46e16cca51
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bandit/default.nix         | 40 +++++++++++--------
- 1 file changed, 23 insertions(+), 17 deletions(-)
+ pkgs/development/python-modules/bandit/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/bandit/default.nix b/pkgs/development/python-modules/bandit/default.nix
-index cf1bbd9c54aa..51d6ed342659 100644
+index 51d6ed342659..73de9a4688d0 100644
 --- a/pkgs/development/python-modules/bandit/default.nix
 +++ b/pkgs/development/python-modules/bandit/default.nix
-@@ -1,31 +1,35 @@
--{ buildPythonPackage
-+{ lib
-+, buildPythonPackage
- , fetchPypi
--, lib
- , isPy3k
--
--# pythonPackages
--, GitPython
-+, pythonOlder
-+, gitpython
- , pbr
- , pyyaml
--, six
-+, rich
- , stevedore
- }:
- 
- buildPythonPackage rec {
-   pname = "bandit";
-   version = "1.7.4";
--  disabled = !isPy3k;
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-LWOoxXNBe64ziWLUubBvvGCA907NlVoJKEnh5lxxe9I=";
-+    hash = "sha256-LWOoxXNBe64ziWLUubBvvGCA907NlVoJKEnh5lxxe9I=";
-   };
- 
--  propagatedBuildInputs = [
--    GitPython
-+  nativeBuildInputs = [
-     pbr
-+  ];
-+
-+  propagatedBuildInputs = [
-+    gitpython
-     pyyaml
--    six
-+    rich
-     stevedore
-   ];
- 
-@@ -33,12 +37,14 @@ buildPythonPackage rec {
-   #   and this requires Network Connectivity
-   doCheck = false;
- 
--  meta = {
-+  pythonImportsCheck = [
-+    "bandit"
-+  ];
-+
-+  meta = with lib; {
+@@ -44,6 +44,7 @@ buildPythonPackage rec {
+   meta = with lib; {
      description = "Security oriented static analyser for python code";
--    homepage = "https://bandit.readthedocs.io/en/latest/";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [
--      kamadorueda
--    ];
-+    homepage = "https://bandit.readthedocs.io/";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ kamadorueda ];
+     homepage = "https://bandit.readthedocs.io/";
++    changelog = "https://github.com/PyCQA/bandit/releases/tag/${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ kamadorueda ];
    };
- }
