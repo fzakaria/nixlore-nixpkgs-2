@@ -1,50 +1,15 @@
-From: =?utf-8?q?Sebastian_Reu=C3=9Fe?= <seb@schattenkopie.de>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/shells: support defining aliases beginning with a dash or plus
-Date: Fri, 28 Oct 2022 06:41:32 +0000
-Message-ID: <198217.patch.5764782921cd@nixpkgs.nixlore.dev>
-In-Reply-To: <198217@nixpkgs.nixlore.dev>
-References: <198217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: allow changing logType
+Date: Fri, 28 Oct 2022 06:42:37 +0000
+Message-ID: <198142.c1294532353@nixpkgs.nixlore.dev>
+In-Reply-To: <198142@nixpkgs.nixlore.dev>
+References: <198142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198217/commits/5764782921cdf941226f206e650936e95f6dded6
-X-GitHub-Login: eigengrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198142#issuecomment-1294532353
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both Zsh and Bash support aliases that begin with characters also used to
-indicate options to the “alias” built-in command, as long as the alias
-definition is preceeded by a double dash.
-
-This allows, e.g, for “alias -- +x=chmod +x”.
----
- nixos/modules/programs/bash/bash.nix | 2 +-
- nixos/modules/programs/zsh/zsh.nix   | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/programs/bash/bash.nix b/nixos/modules/programs/bash/bash.nix
-index 249e99ddc472..286faeadc489 100644
---- a/nixos/modules/programs/bash/bash.nix
-+++ b/nixos/modules/programs/bash/bash.nix
-@@ -12,7 +12,7 @@ let
-   cfg = config.programs.bash;
- 
-   bashAliases = concatStringsSep "\n" (
--    mapAttrsFlatten (k: v: "alias ${k}=${escapeShellArg v}")
-+    mapAttrsFlatten (k: v: "alias -- ${k}=${escapeShellArg v}")
-       (filterAttrs (k: v: v != null) cfg.shellAliases)
-   );
- 
-diff --git a/nixos/modules/programs/zsh/zsh.nix b/nixos/modules/programs/zsh/zsh.nix
-index 29790e0dd759..cb55717b588a 100644
---- a/nixos/modules/programs/zsh/zsh.nix
-+++ b/nixos/modules/programs/zsh/zsh.nix
-@@ -12,7 +12,7 @@ let
-   opt = options.programs.zsh;
- 
-   zshAliases = concatStringsSep "\n" (
--    mapAttrsFlatten (k: v: "alias ${k}=${escapeShellArg v}")
-+    mapAttrsFlatten (k: v: "alias -- ${k}=${escapeShellArg v}")
-       (filterAttrs (k: v: v != null) cfg.shellAliases)
-   );
- 
+Curious: what's the use-case behind that? With `syslog` we simply get everything in the journal of `phpfpm` which seems perfectly fine to me.
