@@ -1,40 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "DGollings" <DGollings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.requests-cache: 0.9.7 -> 0.9.7
-Date: Fri, 28 Oct 2022 11:35:20 +0000
-Message-ID: <198260.patch.31e379c2bbcc@nixpkgs.nixlore.dev>
-In-Reply-To: <198260@nixpkgs.nixlore.dev>
-References: <198260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sqlboiler-crbd: init at unstable-2022-06-12
+Date: Fri, 28 Oct 2022 11:37:49 +0000
+Message-ID: <198261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198260/commits/31e379c2bbcc1ae6e6343d9374fdd68d72c25681
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198261
+X-GitHub-Login: DGollings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/requests-cache/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+…f340
 
-diff --git a/pkgs/development/python-modules/requests-cache/default.nix b/pkgs/development/python-modules/requests-cache/default.nix
-index 45b03feb461d..21648484b2f6 100644
---- a/pkgs/development/python-modules/requests-cache/default.nix
-+++ b/pkgs/development/python-modules/requests-cache/default.nix
-@@ -26,7 +26,7 @@
- 
- buildPythonPackage rec {
-   pname = "requests-cache";
--  version = "0.9.6";
-+  version = "0.9.7";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-     owner = "requests-cache";
-     repo = "requests-cache";
-     rev = "v${version}";
--    hash = "sha256-oFI5Rv/MAiPHiZts0PrNS+YMDFD/RxnMJ6deTxZNkSM=";
-+    hash = "sha256-HSYu4jOEMXI/zGuWI7invYVvVeeM5+dDlc+9h8TOGms=";
-   };
- 
-   nativeBuildInputs = [
+###### Description of changes
+
+This is the CockroachDB code generator plugin/component for SQLBoiler, has been used by myself for a couple weeks and I consider it stable
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/198261
+base-commit: 7ce0abe77d2ace6d6fc43ff7077019e62a77e741
