@@ -1,79 +1,62 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/47] fdroidserver: rename GitPython
-Date: Fri, 28 Oct 2022 09:35:56 +0000
-Message-ID: <198244.patch.91b4118cd45a@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/47] transifex-client: rename GitPython
+Date: Fri, 28 Oct 2022 09:35:57 +0000
+Message-ID: <198244.patch.71b77c863073@nixpkgs.nixlore.dev>
 In-Reply-To: <198244@nixpkgs.nixlore.dev>
 References: <198244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/91b4118cd45aebb68c06511d82b06b449dc34084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198244/commits/71b77c86307337d45dbff0c13643b12d3a7e59f8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/tools/fdroidserver/default.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ pkgs/tools/text/transifex-client/default.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/fdroidserver/default.nix b/pkgs/development/tools/fdroidserver/default.nix
-index 69c4e9907804..07448b21bb80 100644
---- a/pkgs/development/tools/fdroidserver/default.nix
-+++ b/pkgs/development/tools/fdroidserver/default.nix
-@@ -1,12 +1,12 @@
--{ fetchFromGitLab
-+{ lib
-+, fetchFromGitLab
- , python
--, lib
- , apksigner
+diff --git a/pkgs/tools/text/transifex-client/default.nix b/pkgs/tools/text/transifex-client/default.nix
+index ae23e5775592..07a49c3d4505 100644
+--- a/pkgs/tools/text/transifex-client/default.nix
++++ b/pkgs/tools/text/transifex-client/default.nix
+@@ -6,7 +6,7 @@
+ , urllib3
+ , six
+ , setuptools
+-, GitPython
++, gitpython
+ , pythonRelaxDepsHook
  }:
  
- python.pkgs.buildPythonApplication rec {
--  version = "2.1.1";
-   pname = "fdroidserver";
-+  version = "2.1.1";
- 
-   src = fetchFromGitLab {
-     owner = "fdroid";
-@@ -16,24 +16,28 @@ python.pkgs.buildPythonApplication rec {
+@@ -20,11 +20,16 @@ buildPythonApplication rec {
    };
  
-   postPatch = ''
--    substituteInPlace fdroidserver/common.py --replace "FDROID_PATH = os.path.realpath(os.path.join(os.path.dirname(__file__), '..'))" "FDROID_PATH = '$out/bin'"
-+    substituteInPlace fdroidserver/common.py \
-+      --replace "FDROID_PATH = os.path.realpath(os.path.join(os.path.dirname(__file__), '..'))" "FDROID_PATH = '$out/bin'"
-   '';
- 
-   preConfigure = ''
-     ${python.interpreter} setup.py compile_catalog
-   '';
+   # https://github.com/transifex/transifex-client/issues/323
+-  nativeBuildInputs = [ pythonRelaxDepsHook ];
+-  pythonRelaxDeps = [ "python-slugify" ];
++  nativeBuildInputs = [
++    pythonRelaxDepsHook
++  ];
 +
-   postInstall = ''
-     patchShebangs gradlew-fdroid
-     install -m 0755 gradlew-fdroid $out/bin
-   '';
- 
--  buildInputs = [ python.pkgs.babel ];
-+  buildInputs = with python.pkgs; [
-+    babel
++  pythonRelaxDeps = [
++    "python-slugify"
 +  ];
  
-   propagatedBuildInputs = with python.pkgs; [
-     androguard
-     clint
-     defusedxml
+   propagatedBuildInputs = [
 -    GitPython
 +    gitpython
-     libcloud
-     mwclient
-     paramiko
-@@ -59,7 +63,7 @@ python.pkgs.buildPythonApplication rec {
-     homepage = "https://f-droid.org";
-     description = "Server and tools for F-Droid, the Free Software repository system for Android";
-     license = licenses.agpl3;
--    maintainers = [ lib.maintainers.obfusk ];
-+    maintainers = with maintainers; [ obfusk ];
-   };
+     python-slugify
+     requests
+     setuptools
+@@ -36,9 +41,9 @@ buildPythonApplication rec {
+   doCheck = false;
  
+   meta = with lib; {
++    description = "Transifex translation service client";
+     homepage = "https://www.transifex.com/";
+     license = licenses.gpl2Only;
+-    description = "Transifex translation service client";
+     maintainers = with maintainers; [ sikmir ];
+   };
  }
