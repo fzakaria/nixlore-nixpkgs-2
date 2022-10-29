@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zotero: 6.0.12 -> 6.0.15
-Date: Sat, 29 Oct 2022 21:33:56 +0000
-Message-ID: <198402.merged.1667079236@nixpkgs.nixlore.dev>
-In-Reply-To: <198402@nixpkgs.nixlore.dev>
-References: <198402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mautrix-facebook: add new required config option
+Date: Sat, 29 Oct 2022 21:38:34 +0000
+Message-ID: <198525.c1295990270@nixpkgs.nixlore.dev>
+In-Reply-To: <198525@nixpkgs.nixlore.dev>
+References: <198525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198402
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198525#issuecomment-1295990270
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fe05f4f1cf67e54f3eb4d59cb799c7f8e919a43.
+There's not been a bump since April -- why is this suddenly needed?
