@@ -1,24 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.nettigo-air-monitor: add changelog to meta
-Date: Sat, 29 Oct 2022 19:24:41 +0000
-Message-ID: <198514.c1295945392@nixpkgs.nixlore.dev>
-In-Reply-To: <198514@nixpkgs.nixlore.dev>
-References: <198514@nixpkgs.nixlore.dev>
+Subject: Re: `libseccomp` tests fail on `armv7l-linux`
+Date: Sat, 29 Oct 2022 19:29:03 +0000
+Message-ID: <198515.c1295946774@nixpkgs.nixlore.dev>
+In-Reply-To: <198515@nixpkgs.nixlore.dev>
+References: <198515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198514#issuecomment-1295945392
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198515#issuecomment-1295946774
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 198514` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- home-assistant-component-tests.nam
-
-  2 packages built:
-
-- python310Packages.nettigo-air-monitor
-- python39Packages.nettigo-air-monitor
+Related discussion here: https://github.com/seccomp/libseccomp/pull/197#issuecomment-590927629 However, the kernel I'm running (the NixOS default) does have `CONFIG_SECCOMP_FILTER=y`.
