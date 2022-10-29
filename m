@@ -1,16 +1,17 @@
-From: "red-hood" <red-hood@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/keycloak: fix missing quotes for admin password
-Date: Fri, 28 Oct 2022 23:14:11 +0000
-Message-ID: <195142.c1295630503@nixpkgs.nixlore.dev>
-In-Reply-To: <195142@nixpkgs.nixlore.dev>
-References: <195142@nixpkgs.nixlore.dev>
+Subject: Re: lutris: overwatch 2 - Nvidia X Error: Overflow with BadValue (MIT-SHM).
+Date: Sat, 29 Oct 2022 03:47:16 +0000
+Message-ID: <195126.c1295715720@nixpkgs.nixlore.dev>
+In-Reply-To: <195126@nixpkgs.nixlore.dev>
+References: <195126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195142#issuecomment-1295630503
-X-GitHub-Login: red-hood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195126#issuecomment-1295715720
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the delay, but it took some time to dig deeper and understand the layers of nix, python and shell used in the tests. I created the changes necessary to support arbitrary combination of quotes on a separate branch: https://github.com/NixOS/nixpkgs/compare/master...red-hood:nixpkgs:feat_keycloak_pwquote
-I personally think that the combination of string templating in layers of three different languages makes these changes quite hard to read and to maintain. I would therefore opt for just quoting the variable in single quotes and add a statement in the documentation not to use any single quotes in the password.
+The SHM issues were also occuring for me with the default lutris wine version, AMD GPU/CPU.
+
+I opened #198384 to add the unshare = false options for lutris, but it looks like it does not completely resolve this issue, only part of it.
