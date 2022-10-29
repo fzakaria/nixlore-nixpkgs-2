@@ -1,8 +1,8 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] k3s: fix multi-node test
-Date: Sat, 29 Oct 2022 04:16:12 +0000
-Message-ID: <198316.reopened.1667016972@nixpkgs.nixlore.dev>
+Date: Sat, 29 Oct 2022 04:17:28 +0000
+Message-ID: <198316.closed.1667017048@nixpkgs.nixlore.dev>
 In-Reply-To: <198316@nixpkgs.nixlore.dev>
 References: <198316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
