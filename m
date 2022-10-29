@@ -1,27 +1,17 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] Add pixelfed module
-Date: Sat, 29 Oct 2022 23:09:09 +0000
-Message-ID: <191092.rc1008767921@nixpkgs.nixlore.dev>
-In-Reply-To: <191092.patch.19dc1f3f99ff@nixpkgs.nixlore.dev>
-References: <191092@nixpkgs.nixlore.dev> <191092.patch.19dc1f3f99ff@nixpkgs.nixlore.dev>
+Date: Sat, 29 Oct 2022 23:09:37 +0000
+Message-ID: <191092.r1161046271@nixpkgs.nixlore.dev>
+In-Reply-To: <191092@nixpkgs.nixlore.dev>
+References: <191092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191092#discussion_r1008767921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191092#pullrequestreview-1161046271
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/pixelfed.nix b/nixos/modules/services/web-apps/pixelfed.nix
-> @@ -0,0 +1,366 @@
-> [...]
-> +
-> +
-> +        chown -R ${user}:${group} '${cfg.dataDir}'/. # change user/group to pixelfed user and nginx group
-> +        chmod -R 755 ${cfg.dataDir}
-> +      '';
-> +    };
-> +
-> +    systemd.tmpfiles.rules = [
+Changes requested.
 
-it seems like a nice `map` use case here
+Thank you a lot for this PR, I'm really interested into getting Pixelfed into NixOS, would you like some help on that?
