@@ -1,19 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "amesgen" <amesgen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mautrix-facebook: add new required config option
-Date: Sat, 29 Oct 2022 23:43:55 +0000
-Message-ID: <198525.c1296023694@nixpkgs.nixlore.dev>
-In-Reply-To: <198525@nixpkgs.nixlore.dev>
-References: <198525@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud-client segfaults at startup
+Date: Sat, 29 Oct 2022 23:45:53 +0000
+Message-ID: <198535.c1296024273@nixpkgs.nixlore.dev>
+In-Reply-To: <198535@nixpkgs.nixlore.dev>
+References: <198535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198525#issuecomment-1296023694
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198535#issuecomment-1296024273
+X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I force-pushed to fix the commit message, but looking at it now, this shouldn't be required.
+My nextcloud-client also segfaults/core dumps on startup, and it continues doing so across multiple reboots on multiple machines. @bjornfor Did you change anything about your setup since you got these errors?
 
-Mautrix defaults to `standard`, see https://github.com/mautrix/python/blob/690f4702cbdf1145646a6deebd21946a6338854c/mautrix/bridge/user.py#L131.
-
-What error do you get when this option isn't set?
+FTR: This is my startup log: https://gist.github.com/amesgen/a18d2454a91ad0122c724bd696577b75
