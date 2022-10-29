@@ -1,39 +1,108 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] tikz-pgf updates
-Date: Sat, 29 Oct 2022 18:33:21 +0000
-Message-ID: <198508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] pgf-1.x: use github source
+Date: Sat, 29 Oct 2022 18:33:22 +0000
+Message-ID: <198508.patch.c482175b0337@nixpkgs.nixlore.dev>
+In-Reply-To: <198508@nixpkgs.nixlore.dev>
+References: <198508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198508/commits/c482175b033703b8ebfd38694db0a257164a6a12
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198508
-base-commit: 3fc1cf0d0f29211ddc0c3c46437c753cb68d16c5
+ .../typesetting/tex/pgf-tikz/pgf-1.x.nix      | 37 +++++++++++++++++++
+ pkgs/tools/typesetting/tex/pgf/1.x.nix        | 24 ------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 38 insertions(+), 25 deletions(-)
+ create mode 100644 pkgs/tools/typesetting/tex/pgf-tikz/pgf-1.x.nix
+ delete mode 100644 pkgs/tools/typesetting/tex/pgf/1.x.nix
+
+diff --git a/pkgs/tools/typesetting/tex/pgf-tikz/pgf-1.x.nix b/pkgs/tools/typesetting/tex/pgf-tikz/pgf-1.x.nix
+new file mode 100644
+index 000000000000..6f5dddf7b5df
+--- /dev/null
++++ b/pkgs/tools/typesetting/tex/pgf-tikz/pgf-1.x.nix
+@@ -0,0 +1,37 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "pgf";
++  version = "1.18";
++
++  src = fetchFromGitHub {
++    owner = "pgf-tikz";
++    repo = "pgf";
++    rev = "refs/tags/version-${lib.replaceChars ["."] ["-"] finalAttrs.version}";
++    hash = "sha256-WZ/191iEDd5VK1bnV9JZx2BZfACUeAUhAqrlyx+ZvA4=";
++  };
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/texmf-nix
++    cp -prd context doc generic latex plain $out/share/texmf-nix/
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/pgf-tikz/pgf";
++    description = "A Portable Graphic Format for TeX - version ${finalAttrs.version}";
++    branch = lib.versions.major version;
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ AndersonTorres ];
++    platforms = platforms.unix;
++  };
++})
+diff --git a/pkgs/tools/typesetting/tex/pgf/1.x.nix b/pkgs/tools/typesetting/tex/pgf/1.x.nix
+deleted file mode 100644
+index 618f936d8bf8..000000000000
+--- a/pkgs/tools/typesetting/tex/pgf/1.x.nix
++++ /dev/null
+@@ -1,24 +0,0 @@
+-{ lib, stdenv, fetchurl }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "pgf";
+-  version = "1.18";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/pgf/pgf-${version}.tar.gz";
+-    sha256 = "0s6b8rx9yfxcjjg18vx1mphnwbd28fl5lnq0dasjz40pp3ypwdjv";
+-  };
+-
+-  dontBuild = true;
+-
+-  installPhase = "
+-    mkdir -p $out/share/texmf-nix
+-    cp -prd * $out/share/texmf-nix
+-  ";
+-
+-  meta = with lib; {
+-    branch = "1";
+-    platforms = platforms.unix;
+-    license = licenses.gpl2;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bc9750804988..d96f6bc4d401 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4043,7 +4043,7 @@ with pkgs;
+ 
+   # Keep the old PGF since some documents don't render properly with
+   # the new one.
+-  pgf1 = callPackage ../tools/typesetting/tex/pgf/1.x.nix { };
++  pgf1 = callPackage ../tools/typesetting/tex/pgf-tikz/pgf-1.x.nix { };
+ 
+   pgf2 = callPackage ../tools/typesetting/tex/pgf/2.x.nix { };
+ 
