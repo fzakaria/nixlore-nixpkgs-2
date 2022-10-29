@@ -1,38 +1,25 @@
-From: "fingolfin" <fingolfin@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gap: 4.11.1 -> 4.12.1
-Date: Fri, 28 Oct 2022 21:53:49 +0000
-Message-ID: <192548.rc1008523832@nixpkgs.nixlore.dev>
-In-Reply-To: <192548.rc992824942@nixpkgs.nixlore.dev>
-References: <192548@nixpkgs.nixlore.dev> <192548.rc992824942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dotnet-sdk_5: 5.0.403 -> 5.0.408
+Date: Sat, 29 Oct 2022 12:53:51 +0000
+Message-ID: <192258.c1295828469@nixpkgs.nixlore.dev>
+In-Reply-To: <192258@nixpkgs.nixlore.dev>
+References: <192258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192548#discussion_r1008523832
-X-GitHub-Login: fingolfin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192258#issuecomment-1295828469
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/gap/default.nix b/pkgs/applications/science/math/gap/default.nix
-> @@ -104,34 +123,25 @@ stdenv.mkDerivation rec {
-> [...]
-> -    # Install config.h, which is not currently handled by `make install-headers`
-> -    cp gen/config.h "$out/include/gap"
-> -
-> -    mkdir -p "$out/bin" "$out/share/gap/"
-> -
-> -    echo "Copying files to target directory"
-> -    cp -ar . "$out/share/gap/build-dir"
-> +    # make install creates an empty pkg dir. make check requires a tst dir.
+> From https://logs.nix.ci/?key=nixos/nixpkgs.192258&attempt_id=9d61e7eb-ee28-4827-a3d4-581dc9abb18a:
+> 
+> ```
+> /build/source/src/Tools/Source/CompilerGeneratorTools/Source/CSharpSyntaxGenerator/CSharpSyntaxGenerator.csproj : error NU1100: Unable to resolve 'Microsoft.NETCore.App.Host.linux-arm64 (= 3.1.25)' for '.NETCoreApp,Version=v3.1'. [/build/source/src/NuGet/Microsoft.Net.Compilers.Toolset/Microsoft.Net.Compilers.Toolset.Package.csproj]
+> /build/source/src/Interactive/csi/csi.csproj : error NU1100: Unable to resolve 'Microsoft.NETCore.App.Host.linux-arm64 (= 3.1.25)' for '.NETCoreApp,Version=v3.1'. [/build/source/src/NuGet/Microsoft.Net.Compilers.Toolset/Microsoft.Net.Compilers.Toolset.Package.csproj]
+>   Restored /build/source/src/Compilers/VisualBasic/Portable/Microsoft.CodeAnalysis.VisualBasic.vbproj (in 567 ms).
+> ```
+> 
+> not sure why it tries to find aarch64-linux runtime for dotnet 3.1
 
-Sure, it's not urgent.
-
-BTW regarding space, you could `gzip` some data files esp. in large packages, too reduce this a bit. E.g. for the [termux package](https://github.com/termux/termux-packages/pull/12555) I suggested something like this to them:
-```
-	# To get them to be small enough, could gzip them in place
- 	# (GAP transparently allows read access to those)
- 	gzip -n pkg/primgrp/data/*.g
- 	gzip -n pkg/transgrp/data/*.grp
- 	gzip -n -f pkg/smallgrp/id*/*.*
- 	gzip -n -f pkg/smallgrp/small*/*.*
-```
-This was only for the required packages primgrp, transgrp, smallgrp; it could be applied to more (e.g. `irredsol/data/*.grp`, `ctbllib/data/*.tbl`, `sglppow/lib/3hoch8/rank*`). I will also look into modifying at least those three packages to ship with pre-compressed files. (I've also used `-9` / `--best` in the past but mostly the savings don't seem to justify the slow performance. YMMV)
+Yeah, there was a problem when regenerating dependencies. Let's hope someone ports roslyn soon to `buildDotnetModule` (https://github.com/NixOS/nixpkgs/issues/146257), which has a lot better dependency generation script.
