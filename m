@@ -1,52 +1,60 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] cargo: run libcurl link test when cross-compiling
-Date: Sat, 29 Oct 2022 06:58:19 +0000
-Message-ID: <198410.patch.60e1814946aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] cargo: add missing zlib build dependency
+Date: Sat, 29 Oct 2022 06:58:20 +0000
+Message-ID: <198410.patch.ab29bae3fc4e@nixpkgs.nixlore.dev>
 In-Reply-To: <198410@nixpkgs.nixlore.dev>
 References: <198410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198410/commits/60e1814946aadf64fb05c82847185db683cf9c65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198410/commits/ab29bae3fc4eaa293b1bce236dc06ffccd4bf510
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not possible to run installCheckPhase when cross-compiling, so we
-have to tack this on to postInstall instead.
+This fixes cross-compilation.
 ---
- pkgs/development/compilers/rust/cargo.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ pkgs/development/compilers/rust/cargo.nix | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
-index 2c9a3b1af472..3e6dee8350d7 100644
+index 3e6dee8350d7..14b9ac3cf354 100644
 --- a/pkgs/development/compilers/rust/cargo.nix
 +++ b/pkgs/development/compilers/rust/cargo.nix
-@@ -50,6 +50,12 @@ rustPlatform.buildRustPackage {
-       src/tools/cargo/src/etc/cargo.bashcomp.sh
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, pkgsHostHost
++{ lib, stdenv, fetchpatch, pkgsHostHost
+ , file, curl, pkg-config, python3, openssl, cmake, zlib
+ , installShellFiles, makeWrapper, cacert, rustPlatform, rustc
+ , libiconv, CoreFoundation, Security
+@@ -8,6 +8,18 @@ rustPlatform.buildRustPackage {
+   pname = "cargo";
+   inherit (rustc) version src;
  
-     installShellCompletion --zsh src/tools/cargo/src/etc/_cargo
-+  '' + lib.optionalString (!stdenv.hostPlatform.isStatic &&
-+    stdenv.hostPlatform.parsed.kernel.execFormat == lib.systems.parse.execFormats.elf) ''
-+    # Check that it didn't build its own static libcurl.  This isn't an
-+    # installCheck because it should be run even when cross compiling.
-+    echo Checking libcurl is dynamically linked...
-+    $READELF -a $out/bin/.cargo-wrapped | grep -F 'Shared library: [libcurl.so'
-   '';
++  patches = [
++    # Update the pkg-config crate so it supports the cross-compilation
++    # environment variables exported by the pkg-config setup hook.
++    # Fortunately, the new version of the crate is already present in
++    # the vendor directory, as it was already updated for the
++    # "bootstrap" crate that implements the build system for rustc.
++    (fetchpatch {
++      url = "https://github.com/rust-lang/rust/commit/b3b6fbc8341a008347cad370af1210aa4efa3080.patch";
++      sha256 = "09xcfladpdrd7lmncai5160f47yibg5x1n9p6xsfpvh2cnaci3c5";
++    })
++  ];
++
+   # the rust source tarball already has all the dependencies vendored, no need to fetch them again
+   cargoVendorDir = "vendor";
+   buildAndTestSubdir = "src/tools/cargo";
+@@ -20,8 +32,10 @@ rustPlatform.buildRustPackage {
+   # changes hash of vendor directory otherwise
+   dontUpdateAutotoolsGnuConfigScripts = true;
  
-   checkPhase = ''
-@@ -61,14 +67,6 @@ rustPlatform.buildRustPackage {
-   # Disable check phase as there are failures (4 tests fail)
-   doCheck = false;
- 
--  doInstallCheck = !stdenv.hostPlatform.isStatic &&
--    stdenv.hostPlatform.parsed.kernel.execFormat == lib.systems.parse.execFormats.elf;
--  installCheckPhase = ''
--    runHook preInstallCheck
--    readelf -a $out/bin/.cargo-wrapped | grep -F 'Shared library: [libcurl.so'
--    runHook postInstallCheck
--  '';
--
-   meta = with lib; {
-     homepage = "https://crates.io";
-     description = "Downloads your Rust project's dependencies and builds your project";
++  depsBuildBuild = [ pkg-config ];
++
+   nativeBuildInputs = [
+-    pkg-config cmake installShellFiles makeWrapper
++    pkg-config cmake installShellFiles makeWrapper zlib
+     (lib.getDev pkgsHostHost.curl)
+   ];
+   buildInputs = [ cacert file curl python3 openssl zlib ]
