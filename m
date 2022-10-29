@@ -1,64 +1,43 @@
-From: "Harrison Thorne" <harrisonthorne@protonmail.com>
+From: "erdnaxe" <erdnaxe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] palapeli: init at 22.08.2
-Date: Sat, 29 Oct 2022 05:15:37 +0000
-Message-ID: <198396.patch.4af0feab9ec4@nixpkgs.nixlore.dev>
-In-Reply-To: <198396@nixpkgs.nixlore.dev>
-References: <198396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rgbds: 0.5.2 -> 0.6.0
+Date: Sat, 29 Oct 2022 05:19:00 +0000
+Message-ID: <198397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198396/commits/4af0feab9ec40691d9da488ca8f8489e1ace7f0d
-X-GitHub-Login: muni-corn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198397
+X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding palapeli because I couldn't find a jigsaw puzzle game in nixpkgs.
-Didn't find that anyone on [Reddit](https://www.reddit.com/r/NixOS/comments/yf7h2e/any_packages_for_jigsaw_puzzle_apps/) knew of one, either.
+###### Description of changes
 
-Behold, palapeli in nixpkgs!
+**Motivation**: rgbds 0.6.0 is required to build pokeyellow.
+
+https://github.com/NixOS/nixpkgs/pull/194446 breaks sameboy. I propose to add a patch to sameboy to fix this.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/kde/default.nix  |  1 +
- pkgs/applications/kde/palapeli.nix | 22 ++++++++++++++++++++++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/applications/kde/palapeli.nix
-
-diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-index 8414db45d59a..b3fd37bcbd9c 100644
---- a/pkgs/applications/kde/default.nix
-+++ b/pkgs/applications/kde/default.nix
-@@ -222,6 +222,7 @@ let
-       messagelib = callPackage ./messagelib.nix {};
-       minuet = callPackage ./minuet.nix {};
-       okular = callPackage ./okular.nix {};
-+      palapeli = callPackage ./palapeli.nix {};
-       picmi = callPackage ./picmi.nix {};
-       pim-data-exporter = callPackage ./pim-data-exporter.nix {};
-       pim-sieve-editor = callPackage ./pim-sieve-editor.nix {};
-diff --git a/pkgs/applications/kde/palapeli.nix b/pkgs/applications/kde/palapeli.nix
-new file mode 100644
-index 000000000000..13aa24df27d4
---- /dev/null
-+++ b/pkgs/applications/kde/palapeli.nix
-@@ -0,0 +1,22 @@
-+{ lib
-+, mkDerivation
-+, extra-cmake-modules
-+, shared-mime-info
-+, kconfig
-+, kdoctools
-+, kio
-+, ktextwidgets
-+, libkdegames
-+}:
-+
-+mkDerivation {
-+  pname = "palapeli";
-+  nativeBuildInputs = [ extra-cmake-modules kdoctools shared-mime-info ];
-+  buildInputs = [ libkdegames kio ktextwidgets ];
-+  meta = {
-+    homepage = "https://apps.kde.org/palapeli/";
-+    description = "A single-player jigsaw puzzle game";
-+    license = with lib.licenses; [ gpl2 ];
-+    maintainers = with lib.maintainers; [ harrisonthorne ];
-+  };
-+}
+GitHub: https://github.com/NixOS/nixpkgs/pull/198397
+base-commit: 222f94ac3f062308f9b508be6eaa3f6fc36b200b
