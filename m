@@ -1,18 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "Shados" <Shados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nginx: add recommended brotli settings
-Date: Sat, 29 Oct 2022 09:11:07 +0000
-Message-ID: <188002.c1295778953@nixpkgs.nixlore.dev>
-In-Reply-To: <188002@nixpkgs.nixlore.dev>
-References: <188002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] lua-packages.nix: use makeScopeWithSplicing
+Date: Sat, 29 Oct 2022 11:38:43 +0000
+Message-ID: <187934.rc1008685665@nixpkgs.nixlore.dev>
+In-Reply-To: <187934.patch.39571bd6fa6d@nixpkgs.nixlore.dev>
+References: <187934@nixpkgs.nixlore.dev> <187934.patch.39571bd6fa6d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188002#issuecomment-1295778953
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187934#discussion_r1008685665
+X-GitHub-Login: Shados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased PR and drop changes nginx modules.
-Now we can merged PR?
+> diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
+> @@ -5,140 +5,123 @@
+> [...]
+> +
+> +self:
+>  
+>  let
+> -  packages = (self:
+> -
+> -    let
+> -      callPackage = pkgs.newScope self;
 
-cc @SuperSandro2000
+@Artturin this previously made a scoped `callPackage` available, which was useful for defining lua `packageOverrides`. Was dropping it intentional...?
