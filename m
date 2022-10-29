@@ -1,21 +1,19 @@
 From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zotero: 6.0.12 -> 6.0.15
-Date: Sat, 29 Oct 2022 13:27:48 +0000
-Message-ID: <198402.c1295836966@nixpkgs.nixlore.dev>
+Date: Sat, 29 Oct 2022 13:28:19 +0000
+Message-ID: <198402.r1160986344@nixpkgs.nixlore.dev>
 In-Reply-To: <198402@nixpkgs.nixlore.dev>
 References: <198402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198402#issuecomment-1295836966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198402#pullrequestreview-1160986344
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+Approved.
 
-Result of `nixpkgs-review pr 198402` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+LGTM
 
-1 package built:
-
-- zotero
+Reviewed-by: gador <gador@users.noreply.github.com>
