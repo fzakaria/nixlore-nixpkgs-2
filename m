@@ -1,76 +1,45 @@
 From: "jo!" <me@j0.lol>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] paper-note: refactor build deps, symlink
-Date: Sat, 29 Oct 2022 01:12:08 +0000
-Message-ID: <198370.patch.1272ac7a524d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] paper-note: refactor, removed redundant nativeBuildInputs
+Date: Sat, 29 Oct 2022 01:12:09 +0000
+Message-ID: <198370.patch.04debedbb124@nixpkgs.nixlore.dev>
 In-Reply-To: <198370@nixpkgs.nixlore.dev>
 References: <198370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198370/commits/1272ac7a524db6f7aac1332c82f9e8b664f365cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198370/commits/04debedbb12453830af4db2915cd7a259b99998c
 X-GitHub-Login: j0lol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-moved most dependencies to nativeBuildInputs, symlink creation was typo'd.
 ---
- .../office/paper-note/default.nix             | 19 ++++++++-----------
- 1 file changed, 8 insertions(+), 11 deletions(-)
+ pkgs/applications/office/paper-note/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
 diff --git a/pkgs/applications/office/paper-note/default.nix b/pkgs/applications/office/paper-note/default.nix
-index 17b2ef1dd449..b1b8b38e56bd 100644
+index b1b8b38e56bd..6530c3f80069 100644
 --- a/pkgs/applications/office/paper-note/default.nix
 +++ b/pkgs/applications/office/paper-note/default.nix
-@@ -8,7 +8,6 @@
- , python3
+@@ -3,11 +3,8 @@
+ , fetchFromGitLab
+ , meson
+ , ninja
+-, cmake
+ , pkg-config
+-, python3
  , vala
- , glib
--, gtk3
+-, glib
  , gtk4
  , libgee
  , libadwaita
-@@ -32,35 +31,33 @@ stdenv.mkDerivation rec {
+@@ -31,10 +28,8 @@ stdenv.mkDerivation rec {
  
    nativeBuildInputs = [
      meson
-+    glib
+-    glib
      ninja
      vala
-+    python3
+-    python3
      pkg-config
      wrapGAppsHook4
      appstream-glib
-     desktop-file-utils
--  ];
--
--  buildInputs = [
--    cmake
--    glib
--    python3
--    gtk3
--    gtk4
-     libadwaita
-     libgee
-     gtksourceview5
-     blueprint-compiler
-   ];
- 
-+  buildInputs = [
-+    gtk4
-+  ];
-+
-   postInstall = ''
--    ln -s $out/bin/io.posidon.paper $out/bin/paper
-+    ln -s $out/bin/io.posidon.Paper $out/bin/paper
-   '';
- 
-   meta = with lib; {
-     description = "Take notes in Markdown";
-     homepage = "https://posidon.io/paper/";
-     license = licenses.gpl3;
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-     maintainers = with maintainers; [ j0lol ];
-   };
- }
-\ No newline at end of file
