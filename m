@@ -1,21 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "soupglasses" <soupglasses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vikunja-desktop: init at 0.24.6
-Date: Sat, 29 Oct 2022 13:15:02 +0000
-Message-ID: <195231.c1295833743@nixpkgs.nixlore.dev>
-In-Reply-To: <195231@nixpkgs.nixlore.dev>
-References: <195231@nixpkgs.nixlore.dev>
+Subject: Re: lutris: overwatch 2 - Nvidia X Error: Overflow with BadValue (MIT-SHM).
+Date: Sat, 29 Oct 2022 15:04:20 +0000
+Message-ID: <195126.c1295863848@nixpkgs.nixlore.dev>
+In-Reply-To: <195126@nixpkgs.nixlore.dev>
+References: <195126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195231#issuecomment-1295833743
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195126#issuecomment-1295863848
+X-GitHub-Login: soupglasses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The deployment still uses 0.19.1.
-
-> Vikunja frontend version 0.19.1
-
-The redirect url is way off.
-
-https://accounts.darmstadt.ccc.de/api/oidc/authorization?client_id=vikunja&redirect_uri=http://127.0.0.1:45735/auth/openid/sso&response_type=code&scope=openid%20email%20profile&state=whrvtu3tmwj
+Yeah this looks pretty much like my WIP patch. And working with upstream `wine-tkg` I have also now solved the `shell32.dll.SHGetDesktopFolder` which came from a faulty `fshack` patch not reading the sandbox correctly (or at least that is my understanding from it, see https://github.com/Frogging-Family/wine-tkg-git/issues/874#issuecomment-1279958668 for a better explanation).
