@@ -1,39 +1,19 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xine-ui: drop unused xlibsWrapper
-Date: Sat, 29 Oct 2022 09:21:33 +0000
-Message-ID: <198438.patch.356dee30b3d8@nixpkgs.nixlore.dev>
-In-Reply-To: <198438@nixpkgs.nixlore.dev>
-References: <198438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] istioctl: 1.15.2 -> 1.15.3
+Date: Sat, 29 Oct 2022 09:28:21 +0000
+Message-ID: <198337.r1160953546@nixpkgs.nixlore.dev>
+In-Reply-To: <198337@nixpkgs.nixlore.dev>
+References: <198337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198438/commits/356dee30b3d86555b1e73faafdf96008216bea4c
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198337#pullrequestreview-1160953546
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested as no material change in `out` output with `diffoscope`.
----
- pkgs/applications/video/xine-ui/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/video/xine-ui/default.nix b/pkgs/applications/video/xine-ui/default.nix
-index d88172a592bd..7fd00ec66d03 100644
---- a/pkgs/applications/video/xine-ui/default.nix
-+++ b/pkgs/applications/video/xine-ui/default.nix
-@@ -12,7 +12,6 @@
- , readline
- , shared-mime-info
- , xine-lib
--, xlibsWrapper
- , xorg
- }:
- 
-@@ -47,7 +46,6 @@ stdenv.mkDerivation rec {
-     ncurses
-     readline
-     xine-lib
--    xlibsWrapper
-   ] ++ (with xorg; [
-     libXext
-     libXft
+Did not tested but diff, changelog and ofborg LGTM,
+
+Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
