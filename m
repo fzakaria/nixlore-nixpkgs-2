@@ -1,72 +1,40 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wolfssl: 5.5.1 -> 5.5.2
-Date: Sat, 29 Oct 2022 23:31:03 +0000
-Message-ID: <198558.patch.7e8b8cee6434@nixpkgs.nixlore.dev>
-In-Reply-To: <198558@nixpkgs.nixlore.dev>
-References: <198558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.aioambient: 2021.12.0 -> 2022.10.0
+Date: Sat, 29 Oct 2022 23:32:12 +0000
+Message-ID: <198559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198558/commits/7e8b8cee64346de784d8bb1cc2f89debcec04c51
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198559
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wolfSSL/wolfssl/releases/tag/v5.5.2-stable
-Also includes a fix for CVE-2022-42905, the build option needed
-for the vulnerability does not seem to be enabled in the derivation.
----
- pkgs/development/libraries/wolfssl/default.nix | 6 ++++--
- pkgs/top-level/all-packages.nix                | 4 +++-
- 2 files changed, 7 insertions(+), 3 deletions(-)
+###### Description of changes
+https://github.com/bachya/aioambient/releases/tag/2022.10.0
 
-diff --git a/pkgs/development/libraries/wolfssl/default.nix b/pkgs/development/libraries/wolfssl/default.nix
-index eddcf008787c..0b6045884270 100644
---- a/pkgs/development/libraries/wolfssl/default.nix
-+++ b/pkgs/development/libraries/wolfssl/default.nix
-@@ -1,19 +1,20 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, Security
- , autoreconfHook
- , openssl
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "wolfssl";
--  version = "5.5.1";
-+  version = "5.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "wolfSSL";
-     repo = "wolfssl";
-     rev = "v${version}-stable";
--    sha256 = "sha256-gDY5uEvV5nNPObrar5Fq2UTW30UZ71CooUwQVJkq4l8=";
-+    sha256 = "sha256-d8DDyEsK35WK7c0udZI5HxQLO+mbod8hlbSoa3IWWS0=";
-   };
- 
-   postPatch = ''
-@@ -42,6 +43,7 @@ stdenv.mkDerivation rec {
-     "out"
-   ];
- 
-+  propagatedBuildInputs = [ ] ++ lib.optionals stdenv.isDarwin [ Security ];
-   nativeBuildInputs = [
-     autoreconfHook
-   ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f923ae0d2456..c7813e9d790d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21535,7 +21535,9 @@ with pkgs;
- 
-   boringssl = callPackage ../development/libraries/boringssl { };
- 
--  wolfssl = callPackage ../development/libraries/wolfssl { };
-+  wolfssl = callPackage ../development/libraries/wolfssl {
-+    inherit (darwin.apple_sdk.frameworks) Security;
-+  };
- 
-   openssl = openssl_3;
- 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/198559
+base-commit: e6e6bad81b7e11f37d893ef39712ce8918ae2338
