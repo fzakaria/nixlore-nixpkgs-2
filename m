@@ -1,136 +1,82 @@
 From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] google-cloud-cpp: 1.38.0 -> 2.4.0
-Date: Sat, 29 Oct 2022 14:19:00 +0000
-Message-ID: <198469.patch.c8825268d2a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] grpc: build with `CMAKE_CXX_STANDARD=17`
+Date: Sat, 29 Oct 2022 14:19:01 +0000
+Message-ID: <198469.patch.a05f2f20537e@nixpkgs.nixlore.dev>
 In-Reply-To: <198469@nixpkgs.nixlore.dev>
 References: <198469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198469/commits/c8825268d2a691f1a0d19ebbe7c212bd58bad743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198469/commits/a05f2f20537e07f6e8f0d7cdef450f0a41e401ae
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/google-cloud-cpp/default.nix    | 20 +++++++------------
- .../google-cloud-cpp/skipped_tests.toml       |  8 +++++++-
- pkgs/top-level/all-packages.nix               |  4 +---
- 3 files changed, 15 insertions(+), 17 deletions(-)
+ pkgs/development/libraries/grpc/default.nix | 36 ++++++++++++---------
+ pkgs/top-level/all-packages.nix             |  4 +--
+ 2 files changed, 22 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/libraries/google-cloud-cpp/default.nix b/pkgs/development/libraries/google-cloud-cpp/default.nix
-index fb2929a72f16..f5d741e3fc9d 100644
---- a/pkgs/development/libraries/google-cloud-cpp/default.nix
-+++ b/pkgs/development/libraries/google-cloud-cpp/default.nix
-@@ -18,37 +18,31 @@
- , staticOnly ? stdenv.hostPlatform.isStatic
- }:
- let
--  googleapisRev = "d4f3468ef85278428005ed555b3a85db91551ee6";
-+  googleapisRev = "13d5b3f3f9412f38427c8ad48068f04ad1ee9808";
-   googleapis = fetchFromGitHub {
-+    name = "googleapis-src";
-     owner = "googleapis";
-     repo = "googleapis";
-     rev = googleapisRev;
--    hash = "sha256-sIQVFQhE3Ae6ia45apzdgtwzglMM4hFZ8efNAhMO5ZY=";
-+    hash = "sha256-SiU7N1EQ/7LWhUwgf4c0CBfUzNGiLe4sSbbJmJF3sao=";
-   };
-   excludedTests = builtins.fromTOML (builtins.readFile ./skipped_tests.toml);
- in
- stdenv.mkDerivation rec {
-   pname = "google-cloud-cpp";
--  version = "1.38.0";
-+  version = "2.4.0";
+diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
+index 56f3cf0e7abd..744f9652378f 100644
+--- a/pkgs/development/libraries/grpc/default.nix
++++ b/pkgs/development/libraries/grpc/default.nix
+@@ -54,22 +54,26 @@ stdenv.mkDerivation rec {
+   buildInputs = [ openssl protobuf ]
+     ++ lib.optionals stdenv.isLinux [ libnsl ];
  
-   src = fetchFromGitHub {
-     owner = "googleapis";
-     repo = "google-cloud-cpp";
-     rev = "v${version}";
--    sha256 = "sha256-kobOkohWIDTQaaihhoh/25tZUNv+CjKFwj2xQqO52bA=";
-+    sha256 = "sha256-o8aURM8fvxn0FZjuqJGclq9Brss8LOFZzD0FV2j/lUc=";
-   };
+-  cmakeFlags = [
+-    "-DgRPC_ZLIB_PROVIDER=package"
+-    "-DgRPC_CARES_PROVIDER=package"
+-    "-DgRPC_RE2_PROVIDER=package"
+-    "-DgRPC_SSL_PROVIDER=package"
+-    "-DgRPC_PROTOBUF_PROVIDER=package"
+-    "-DgRPC_ABSL_PROVIDER=package"
+-    "-DBUILD_SHARED_LIBS=ON"
+-  ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+-    "-D_gRPC_PROTOBUF_PROTOC_EXECUTABLE=${buildPackages.protobuf}/bin/protoc"
+-  ] ++ lib.optionals ((stdenv.hostPlatform.useLLVM or false) && lib.versionOlder stdenv.cc.cc.version "11.0") [
+-    # Needs to be compiled with -std=c++11 for clang < 11. Interestingly this is
+-    # only an issue with the useLLVM stdenv, not the darwin stdenv…
+-    # https://github.com/grpc/grpc/issues/26473#issuecomment-860885484
+-    "-DCMAKE_CXX_STANDARD=11"
+-  ];
++  cmakeFlags =
++    let
++      # Needs to be compiled with -std=c++11 for clang < 11. Interestingly this is
++      # only an issue with the useLLVM stdenv, not the darwin stdenv…
++      # https://github.com/grpc/grpc/issues/26473#issuecomment-860885484
++      useLLVMAndOldCC = (stdenv.hostPlatform.useLLVM or false) && lib.versionOlder stdenv.cc.cc.version "11.0";
++      cxxStandard = if useLLVMAndOldCC then "11" else "17";
++    in
++    [
++      "-DgRPC_ZLIB_PROVIDER=package"
++      "-DgRPC_CARES_PROVIDER=package"
++      "-DgRPC_RE2_PROVIDER=package"
++      "-DgRPC_SSL_PROVIDER=package"
++      "-DgRPC_PROTOBUF_PROVIDER=package"
++      "-DgRPC_ABSL_PROVIDER=package"
++      "-DBUILD_SHARED_LIBS=ON"
++      "-DCMAKE_CXX_STANDARD=${cxxStandard}"
++    ] ++ lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
++      "-D_gRPC_PROTOBUF_PROTOC_EXECUTABLE=${buildPackages.protobuf}/bin/protoc"
++    ];
  
-   postPatch = ''
-     substituteInPlace external/googleapis/CMakeLists.txt \
--      --replace "https://github.com/googleapis/googleapis/archive/\''${GOOGLE_CLOUD_CPP_GOOGLEAPIS_COMMIT_SHA}.tar.gz" "file://${googleapis}"
--
--    # https://github.com/googleapis/google-cloud-cpp/issues/8992
--    for file in external/googleapis/config.pc.in google/cloud/{,*/}config.pc.in; do
--      substituteInPlace "$file" \
--        --replace '$'{prefix}/@CMAKE_INSTALL_LIBDIR@ @CMAKE_INSTALL_FULL_LIBDIR@ \
--        --replace '$'{prefix}/@CMAKE_INSTALL_INCLUDEDIR@ @CMAKE_INSTALL_FULL_INCLUDEDIR@ \
--        --replace '$'{prefix}/@CMAKE_INSTALL_BINDIR@ @CMAKE_INSTALL_FULL_BINDIR@
--    done
-+      --replace "https://github.com/googleapis/googleapis/archive/\''${_GOOGLE_CLOUD_CPP_GOOGLEAPIS_COMMIT_SHA}.tar.gz" "file://${googleapis}"
-+    sed -i '/https:\/\/storage.googleapis.com\/cloud-cpp-community-archive\/com_google_googleapis/d' external/googleapis/CMakeLists.txt
-   '';
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/development/libraries/google-cloud-cpp/skipped_tests.toml b/pkgs/development/libraries/google-cloud-cpp/skipped_tests.toml
-index 8cbe766862b2..71529bfb4550 100644
---- a/pkgs/development/libraries/google-cloud-cpp/skipped_tests.toml
-+++ b/pkgs/development/libraries/google-cloud-cpp/skipped_tests.toml
-@@ -13,6 +13,7 @@ whole = [
-   "bigtable_read_sync_vs_async_benchmark",
-   "bigtable_scan_throughput_benchmark",
-   "bigtable_table_sample_rows_integration_test",
-+  "common_grpc_utils_internal_grpc_impersonate_service_account_integration_test",
-   "iam_iam_credentials_integration_test",
-   "iam_iam_integration_test",
-   "logging_quickstart",
-@@ -48,6 +49,7 @@ whole = [
-   "storage_curl_request_integration_test",
-   "storage_curl_resumable_upload_session_integration_test",
-   "storage_curl_sign_blob_integration_test",
-+  "storage_decompressive_transcoding_integration_test",
-   "storage_grpc_integration_test",
-   "storage_key_file_integration_test",
-   "storage_minimal_iam_credentials_rest_integration_test",
-@@ -84,13 +86,13 @@ whole = [
-   "storage_throughput_experiment_test",
-   "storage_tracing_integration_test",
-   "storage_unified_credentials_integration_test",
--  "common_grpc_utils_internal_grpc_impersonate_service_account_integration_test"
- ]
- cases = [
-   "BackupExtraIntegrationTest.CreateBackupWithExpiredVersionTime",
-   "BackupExtraIntegrationTest.BackupWithExpiredVersionTime",
-   "BackupExtraIntegrationTest.BackupWithFutureVersionTime",
-   "BackupExtraIntegrationTest.CreateBackupWithFutureVersionTime",
-+  "BlockingPublisherIntegrationTest.Basic",
-   "DatabaseAdminClientTest.CreateWithEncryptionKey",
-   "DatabaseAdminClientTest.CreateWithNonexistentEncryptionKey",
-   "DatabaseAdminClientTest.DatabaseBasicCRUD",
-@@ -98,12 +100,16 @@ cases = [
-   "DatabaseAdminClientTest.VersionRetentionPeriodCreateFailure",
-   "DatabaseAdminClientTest.VersionRetentionPeriodUpdate",
-   "DatabaseAdminClientTest.VersionRetentionPeriodUpdateFailure",
-+  "ErrorParsingIntegrationTest.FailureContainsErrorInfo",
-+  "GrpcServiceAccountIntegrationTest.GetServiceAccount",
-+  "GrpcBucketMetadataIntegrationTest.ObjectMetadataCRUD",
-   "InstanceAdminClientTest.InstanceConfig",
-   "InstanceAdminClientTest.InstanceIam",
-   "InstanceAdminClientTest.InstanceReadOperations",
-   "LoggingIntegrationTest.ListMonitoredResourceDescriptors",
-   "LoggingIntegrationTest.WriteLogEntries",
-   "ObjectFileMultiThreadedTest.Download",
-+  "ObjectReadLargeIntegrationTest.LimitedMemoryGrowth",
-   "SubscriberIntegrationTest.FireAndForget",
-   "SubscriberIntegrationTest.PublishOrdered",
-   "SubscriberIntegrationTest.PublishPullAck",
+   # CMake creates a build directory by default, this conflicts with the
+   # basel BUILD file on case-insensitive filesystems.
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 54de60646995..246ae2201eff 100644
+index 246ae2201eff..094cd87fa67f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7585,9 +7585,7 @@ with pkgs;
+@@ -19468,9 +19468,9 @@ with pkgs;
+   grilo-plugins = callPackage ../development/libraries/grilo-plugins { };
  
-   google-guest-oslogin = callPackage ../tools/virtualization/google-guest-oslogin { };
- 
--  google-cloud-cpp = callPackage ../development/libraries/google-cloud-cpp {
--    openssl = openssl_1_1;
--  };
-+  google-cloud-cpp = callPackage ../development/libraries/google-cloud-cpp { };
- 
-   google-java-format = callPackage ../development/tools/google-java-format { };
+   grpc = callPackage ../development/libraries/grpc {
+-    # grpc builds with c++14 so abseil must also be built that way
++    # grpc builds with c++17 so abseil must also be built that way
+     abseil-cpp = abseil-cpp_202206.override {
+-      cxxStandard = "14";
++      cxxStandard = "17";
+     };
+   };
  
