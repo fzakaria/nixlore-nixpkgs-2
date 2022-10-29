@@ -1,41 +1,82 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.scramp: 1.4.1 -> 1.4.3, python310Packages.pg8000: 1.29.2 -> 1.29.3
-Date: Sat, 29 Oct 2022 08:27:34 +0000
-Message-ID: <198430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.scramp: 1.4.1 -> 1.4.3
+Date: Sat, 29 Oct 2022 08:27:35 +0000
+Message-ID: <198430.patch.c9711faf63ab@nixpkgs.nixlore.dev>
+In-Reply-To: <198430@nixpkgs.nixlore.dev>
+References: <198430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198430/commits/c9711faf63ab9cfd9d8ec12dc1815c1b3a280f86
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/tlocke/scramp#version-143-2022-10-26
-https://github.com/tlocke/pg8000#version-1293-2022-10-26
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198430
-base-commit: 8b2b03db27fc5697e19b81c6130ba3849e380e6d
+ .../python-modules/scramp/default.nix         | 29 ++++++++++++++++---
+ 1 file changed, 25 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/scramp/default.nix b/pkgs/development/python-modules/scramp/default.nix
+index 30e728940230..1b30bbfc6027 100644
+--- a/pkgs/development/python-modules/scramp/default.nix
++++ b/pkgs/development/python-modules/scramp/default.nix
+@@ -2,26 +2,35 @@
+ , asn1crypto
+ , buildPythonPackage
+ , fetchFromGitHub
++, importlib-metadata
+ , pytest-mock
+ , pytestCheckHook
+ , pythonOlder
++, setuptools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "scramp";
+-  version = "1.4.1";
++  version = "1.4.3";
++  format = "pyproject";
+ 
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "tlocke";
+     repo = "scramp";
+     rev = version;
+-    sha256 = "sha256-HEt2QxNHX9Oqx+o0++ZtS61SVHra3nLAqv7NbQWVV+E=";
++    hash = "sha256-BKZam2zLS/SK6rqiUkoeFpQ0bO4pU8CKVNhOM1fv10Y=";
+   };
+ 
++  nativeBuildInputs = [
++    setuptools
++  ];
++
+   propagatedBuildInputs = [
+     asn1crypto
++  ] ++ lib.optionals (pythonOlder "3.8") [
++    importlib-metadata
+   ];
+ 
+   checkInputs = [
+@@ -29,7 +38,19 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  pythonImportsCheck = [ "scramp" ];
++  postPatch = ''
++    # Upstream uses versioningit to set the version
++    sed -i '/^name =.*/a version = "${version}"' pyproject.toml
++    sed -i "/dynamic =/d" pyproject.toml
++  '';
++
++  pythonImportsCheck = [
++    "scramp"
++  ];
++
++  disabledTests = [
++    "test_readme"
++  ];
+ 
+   meta = with lib; {
+     description = "Implementation of the SCRAM authentication protocol";
