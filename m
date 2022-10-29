@@ -1,40 +1,23 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "ifurther" <ifurther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xautolock: use xorg.* packages directly instead of xlibsWrapper indirection
-Date: Sat, 29 Oct 2022 15:51:56 +0000
-Message-ID: <198485.patch.1c510962a580@nixpkgs.nixlore.dev>
-In-Reply-To: <198485@nixpkgs.nixlore.dev>
-References: <198485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvme-cli: 2.1 -> 2.2.1 and libnvme: 1.1 -> 1.2
+Date: Sat, 29 Oct 2022 15:52:09 +0000
+Message-ID: <198471.rc1008721375@nixpkgs.nixlore.dev>
+In-Reply-To: <198471.rc1008712884@nixpkgs.nixlore.dev>
+References: <198471@nixpkgs.nixlore.dev> <198471.rc1008712884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198485/commits/1c510962a58071a0e695fb00aed5f895bf12ec90
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198471#discussion_r1008721375
+X-GitHub-Login: ifurther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested as no material change in `out` output with `diffoscope`.
----
- pkgs/misc/screensavers/xautolock/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/os-specific/linux/nvme-cli/default.nix b/pkgs/os-specific/linux/nvme-cli/default.nix
+> @@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+>      owner = "linux-nvme";
+>      repo = "nvme-cli";
+>      rev = "v${version}";
+> -    hash = "sha256-15mmyrhh0mc9symm57nrw9gbl2fwif1jd9pan708f9n3wq09l36p=";
+> +    sha256 = "sha256-15mmyrhh0mc9symm57nrw9gbl2fwif1jd9pan708f9n3wq09l36p=";
 
-diff --git a/pkgs/misc/screensavers/xautolock/default.nix b/pkgs/misc/screensavers/xautolock/default.nix
-index cdb12b554647..fc87290da69a 100644
---- a/pkgs/misc/screensavers/xautolock/default.nix
-+++ b/pkgs/misc/screensavers/xautolock/default.nix
-@@ -1,5 +1,5 @@
--{ lib, stdenv, fetchFromGitHub, xlibsWrapper
--, imake, gccmakedep, libXScrnSaver, xorgproto
-+{ lib, stdenv, fetchFromGitHub
-+, imake, gccmakedep, libX11, libXext, libXScrnSaver, xorgproto
- }:
- 
- stdenv.mkDerivation rec {
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ imake gccmakedep ];
--  buildInputs = [ xlibsWrapper libXScrnSaver xorgproto ];
-+  buildInputs = [ libX11 libXext libXScrnSaver xorgproto ];
- 
-   makeFlags = [
-     "BINDIR=$(out)/bin"
+I rollback it.
