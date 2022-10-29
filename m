@@ -1,18 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dropbear: 2020.81 -> 2022.82
-Date: Sat, 29 Oct 2022 23:12:28 +0000
-Message-ID: <198528.c1296015654@nixpkgs.nixlore.dev>
-In-Reply-To: <198528@nixpkgs.nixlore.dev>
-References: <198528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-22.05] php: bump to 8.0.25 and 8.1.12
+Date: Sat, 29 Oct 2022 23:17:24 +0000
+Message-ID: <198491.merged.1667085444@nixpkgs.nixlore.dev>
+In-Reply-To: <198491@nixpkgs.nixlore.dev>
+References: <198491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198528#issuecomment-1296015654
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198491
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The changelog seems maybe a bit large for backporting the bump. Things like `Removed Twofish cipher` could possibly break some existing stuff (but maybe that's a good thing in this case :sweat_smile: ).
-The CVE references this PR https://github.com/mkj/dropbear/pull/128 which could possibly be backported.
-
-I have no strong opinion either way.
+Merged into release-22.05 as 15093c384e8a099930d966232c79359b14adcb5a.
