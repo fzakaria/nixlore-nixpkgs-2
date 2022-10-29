@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skaffold: 2.0.0 -> 2.0.1
-Date: Sat, 29 Oct 2022 04:04:53 +0000
-Message-ID: <198388.patch.7405652da089@nixpkgs.nixlore.dev>
-In-Reply-To: <198388@nixpkgs.nixlore.dev>
-References: <198388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s: fix multi-node test
+Date: Sat, 29 Oct 2022 04:06:39 +0000
+Message-ID: <198316.rc1008626453@nixpkgs.nixlore.dev>
+In-Reply-To: <198316.patch.26a1bc4a49d8@nixpkgs.nixlore.dev>
+References: <198316@nixpkgs.nixlore.dev> <198316.patch.26a1bc4a49d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198388/commits/7405652da089c77651263f3f84119d86e51d4963
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198316#discussion_r1008626453
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/skaffold/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/tests/k3s/multi-node.nix b/nixos/tests/k3s/multi-node.nix
+> @@ -142,11 +142,9 @@ import ../make-test-python.nix ({ pkgs, lib, ... }:
+> [...]
+>  
+>        for m in machines:
+> -      '' # Fix-Me: Tests fail for 'aarch64-linux' as: "CONFIG_CGROUP_FREEZER: missing (fail)"
+> -      + lib.optionalString (!pkgs.stdenv.isAarch64) ''m.succeed("k3s check-config")'' + ''
+> -          m.succeed(
+> -              "${pauseImage} | k3s ctr image import -"
+> -          )
+> +          ${ # Fix-Me: Tests fail for 'aarch64-linux' as: "CONFIG_CGROUP_FREEZER: missing (fail)"
 
-diff --git a/pkgs/development/tools/skaffold/default.nix b/pkgs/development/tools/skaffold/default.nix
-index 19e73caa205a..28e9010c4458 100644
---- a/pkgs/development/tools/skaffold/default.nix
-+++ b/pkgs/development/tools/skaffold/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "skaffold";
--  version = "2.0.0";
-+  version = "2.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "GoogleContainerTools";
-     repo = "skaffold";
-     rev = "v${version}";
--    sha256 = "sha256-/EqEr7X/bsX4y2yXFxJYH/ujGU4br7qg6bCNx2FTva8=";
-+    sha256 = "sha256-6e5gfm6KhLvJTmD9+UESwkmM8o9FLL57krCnfvIFMH0=";
-   };
- 
-   vendorSha256 = "sha256-TbHqnj/H5WCBnsk5zbMXPMaWpm5eRmaWWoxJH8YqOts=";
+I think this reads better if we add a python variable instead.
+
+See https://github.com/euank/nixpkgs/commit/9d477c37ac1e05195d192a4b746f9c3764816930
+
+I wrote up that commit before seeing that you already had a PR; please feel free to take those changes or modify what you've got here as you see fit!
