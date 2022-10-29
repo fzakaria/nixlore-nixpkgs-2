@@ -1,31 +1,15 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] file: fix doCheck conditional for pkgsMusl.pkgsCross.gnu64
-Date: Sat, 29 Oct 2022 06:48:49 +0000
-Message-ID: <198409.patch.a45dae19bfa5@nixpkgs.nixlore.dev>
-In-Reply-To: <198409@nixpkgs.nixlore.dev>
-References: <198409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.influxdb-client: 1.33.0 -> 1.34.0
+Date: Sat, 29 Oct 2022 06:53:09 +0000
+Message-ID: <198403.merged.1667026389@nixpkgs.nixlore.dev>
+In-Reply-To: <198403@nixpkgs.nixlore.dev>
+References: <198403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198409/commits/a45dae19bfa59e077b5af3ded08fd46a25037f6d
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198403
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/file/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/tools/misc/file/default.nix b/pkgs/tools/misc/file/default.nix
-index 980502a269a4..03be0c8b3be3 100644
---- a/pkgs/tools/misc/file/default.nix
-+++ b/pkgs/tools/misc/file/default.nix
-@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
-     ++ lib.optional stdenv.hostPlatform.isWindows libgnurx;
- 
-   # https://bugs.astron.com/view.php?id=382
--  doCheck = !stdenv.hostPlatform.isMusl;
-+  doCheck = !stdenv.buildPlatform.isMusl;
- 
-   makeFlags = lib.optional stdenv.hostPlatform.isWindows "FILE_COMPILE=file";
- 
+Merged into master as 323786dc2b28bc80b7f3970ec69b4f32b01aead6.
