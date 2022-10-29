@@ -1,17 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lutris: overwatch 2 - Nvidia X Error: Overflow with BadValue (MIT-SHM).
-Date: Sat, 29 Oct 2022 03:47:16 +0000
-Message-ID: <195126.c1295715720@nixpkgs.nixlore.dev>
-In-Reply-To: <195126@nixpkgs.nixlore.dev>
-References: <195126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/keycloak: fix missing quotes for admin password
+Date: Sat, 29 Oct 2022 11:23:41 +0000
+Message-ID: <195142.c1295807968@nixpkgs.nixlore.dev>
+In-Reply-To: <195142@nixpkgs.nixlore.dev>
+References: <195142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195126#issuecomment-1295715720
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195142#issuecomment-1295807968
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The SHM issues were also occuring for me with the default lutris wine version, AMD GPU/CPU.
-
-I opened #198384 to add the unshare = false options for lutris, but it looks like it does not completely resolve this issue, only part of it.
+I would absolutely prefer to go with the solution suggested by @alyssais. Here is my complete solution to the python double escaping problem: https://github.com/talyz/nixpkgs/commit/afa8533be32517b0d476f2ebea58af9e7bf79b57, i.e. read from a file instead of splicing in the actual password.
