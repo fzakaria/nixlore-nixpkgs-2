@@ -1,41 +1,196 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mysql57: remove derivation files
-Date: Sat, 29 Oct 2022 16:05:36 +0000
-Message-ID: <198488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mysql57: remove derivation files
+Date: Sat, 29 Oct 2022 16:05:37 +0000
+Message-ID: <198488.patch.42b5fa9e3b65@nixpkgs.nixlore.dev>
+In-Reply-To: <198488@nixpkgs.nixlore.dev>
+References: <198488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198488/commits/42b5fa9e3b6537c290c755440bb370afe8ed526a
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-`mysql57` was dropped in a5c9290979cc03b30284f02e7002a35f2c609cd1 but the derivation files were kept (I'm guessing to avoid a conflict with #194274). They can now be removed.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+`mysql57` was dropped in a5c9290979cc03b30284f02e7002a35f2c609cd1 but
+the derivation files were kept. They can now be removed.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198488
-base-commit: 64dd5afe00d93b505cb2f9d2be5baa047727bdfd
+ pkgs/servers/sql/mysql/5.7.x.nix              | 94 -------------------
+ .../mysql-5.7-add-protobuf-3.8+-support.patch | 66 -------------
+ 2 files changed, 160 deletions(-)
+ delete mode 100644 pkgs/servers/sql/mysql/5.7.x.nix
+ delete mode 100644 pkgs/servers/sql/mysql/mysql-5.7-add-protobuf-3.8+-support.patch
+
+diff --git a/pkgs/servers/sql/mysql/5.7.x.nix b/pkgs/servers/sql/mysql/5.7.x.nix
+deleted file mode 100644
+index ea8842c5695f..000000000000
+--- a/pkgs/servers/sql/mysql/5.7.x.nix
++++ /dev/null
+@@ -1,94 +0,0 @@
+-{ lib, stdenv, fetchurl, cmake, bison, pkg-config, nukeReferences
+-, boost, libedit, libevent, lz4, ncurses, openssl, protobuf, readline, zlib, perl
+-, cctools, CoreServices, developer_cmds
+-, libtirpc, rpcsvc-proto, nixosTests
+-}:
+-
+-# Note: zlib is not required; MySQL can use an internal zlib.
+-
+-let
+-self = stdenv.mkDerivation rec {
+-  pname = "mysql";
+-  version = "5.7.39";
+-
+-  src = fetchurl {
+-    url = "mirror://mysql/MySQL-5.7/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-ERw6ypGJfkUwOds5GkdSZeAg/ZIcuXMHwACEqI5NYQQ=";
+-  };
+-
+-  patches = [
+-    ./mysql-5.7-add-protobuf-3.8+-support.patch
+-  ];
+-
+-  preConfigure = lib.optionalString stdenv.isDarwin ''
+-    ln -s /bin/ps $TMPDIR/ps
+-    export PATH=$PATH:$TMPDIR
+-  '';
+-
+-  nativeBuildInputs = [ bison cmake pkg-config nukeReferences ]
+-    ++ lib.optionals (!stdenv.isDarwin) [ rpcsvc-proto ];
+-
+-  buildInputs = [ boost libedit libevent lz4 ncurses openssl protobuf readline zlib ]
+-     ++ lib.optionals stdenv.isDarwin [ perl cctools CoreServices developer_cmds ]
+-     ++ lib.optionals stdenv.isLinux [ libtirpc ];
+-
+-  outputs = [ "out" "static" ];
+-
+-  cmakeFlags = [
+-    "-DWITH_SSL=yes"
+-    "-DWITH_EMBEDDED_SERVER=yes"
+-    "-DWITH_UNIT_TESTS=no"
+-    "-DWITH_EDITLINE=system"
+-    "-DWITH_LIBEVENT=system"
+-    "-DWITH_LZ4=system"
+-    "-DWITH_PROTOBUF=system"
+-    "-DWITH_ZLIB=system"
+-    "-DWITH_ARCHIVE_STORAGE_ENGINE=yes"
+-    "-DWITH_BLACKHOLE_STORAGE_ENGINE=yes"
+-    "-DWITH_FEDERATED_STORAGE_ENGINE=yes"
+-    "-DHAVE_IPV6=yes"
+-    "-DMYSQL_UNIX_ADDR=/run/mysqld/mysqld.sock"
+-    "-DMYSQL_DATADIR=/var/lib/mysql"
+-    "-DINSTALL_INFODIR=share/mysql/docs"
+-    "-DINSTALL_MANDIR=share/man"
+-    "-DINSTALL_PLUGINDIR=lib/mysql/plugin"
+-    "-DINSTALL_SCRIPTDIR=bin"
+-    "-DINSTALL_INCLUDEDIR=include/mysql"
+-    "-DINSTALL_DOCREADMEDIR=share/mysql"
+-    "-DINSTALL_SUPPORTFILESDIR=share/mysql"
+-    "-DINSTALL_MYSQLSHAREDIR=share/mysql"
+-    "-DINSTALL_MYSQLTESTDIR="
+-    "-DINSTALL_DOCDIR=share/mysql/docs"
+-    "-DINSTALL_SHAREDIR=share/mysql"
+-  ];
+-
+-  CXXFLAGS = "-fpermissive -std=c++11";
+-  NIX_LDFLAGS = lib.optionalString stdenv.isLinux "-lgcc_s";
+-
+-  prePatch = ''
+-    sed -i -e "s|/usr/bin/libtool|libtool|" cmake/merge_archives.cmake.in
+-  '';
+-  postInstall = ''
+-    nuke-refs "$out/share/mysql/docs/INFO_BIN"
+-    moveToOutput "lib/*.a" $static
+-    ln -s libmysqlclient${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/libmysqlclient_r${stdenv.hostPlatform.extensions.sharedLibrary}
+-  '';
+-
+-  passthru = {
+-    client = self;
+-    connector-c = self;
+-    server = self;
+-    mysqlVersion = "5.7";
+-    tests = nixosTests.mysql.mysql57;
+-  };
+-
+-  meta = with lib; {
+-    homepage = "https://www.mysql.com/";
+-    description = "The world's most popular open source database";
+-    platforms = platforms.unix;
+-    license = with licenses; [
+-      artistic1 bsd0 bsd2 bsd3 bsdOriginal
+-      gpl2 lgpl2 lgpl21 mit publicDomain licenses.zlib
+-    ];
+-  };
+-}; in self
+diff --git a/pkgs/servers/sql/mysql/mysql-5.7-add-protobuf-3.8+-support.patch b/pkgs/servers/sql/mysql/mysql-5.7-add-protobuf-3.8+-support.patch
+deleted file mode 100644
+index 99c90ebd33bc..000000000000
+--- a/pkgs/servers/sql/mysql/mysql-5.7-add-protobuf-3.8+-support.patch
++++ /dev/null
+@@ -1,66 +0,0 @@
+-diff --git a/cmake/build_configurations/compiler_options.cmake b/cmake/build_configurations/compiler_options.cmake
+-index a935227e523..b4ebd61c5c1 100644
+---- a/cmake/build_configurations/compiler_options.cmake
+-+++ b/cmake/build_configurations/compiler_options.cmake
+-@@ -43,7 +43,7 @@ IF(UNIX)
+- 
+-   # Default GCC flags
+-   IF(CMAKE_COMPILER_IS_GNUCC)
+--    SET(COMMON_C_FLAGS "-fabi-version=2 -fno-omit-frame-pointer -fno-strict-aliasing")
+-+    SET(COMMON_C_FLAGS "-fno-omit-frame-pointer -fno-strict-aliasing")
+-     # Disable inline optimizations for valgrind testing to avoid false positives
+-     IF(WITH_VALGRIND)
+-       STRING_PREPEND(COMMON_C_FLAGS "-fno-inline ")
+-@@ -68,7 +68,7 @@ IF(UNIX)
+-     ENDIF()
+-   ENDIF()
+-   IF(CMAKE_COMPILER_IS_GNUCXX)
+--    SET(COMMON_CXX_FLAGS               "-fabi-version=2 -fno-omit-frame-pointer -fno-strict-aliasing")
+-+    SET(COMMON_CXX_FLAGS               "-fno-omit-frame-pointer -fno-strict-aliasing")
+-     # GCC 6 has C++14 as default, set it explicitly to the old default.
+-     EXECUTE_PROCESS(COMMAND ${CMAKE_CXX_COMPILER} -dumpversion
+-                     OUTPUT_VARIABLE GXX_VERSION)
+-diff --git a/rapid/plugin/x/mysqlxtest_src/mysqlxtest.cc b/rapid/plugin/x/mysqlxtest_src/mysqlxtest.cc
+-index 5dc91ba269c..3a45284859f 100644
+---- a/rapid/plugin/x/mysqlxtest_src/mysqlxtest.cc
+-+++ b/rapid/plugin/x/mysqlxtest_src/mysqlxtest.cc
+-@@ -629,12 +629,12 @@ class ErrorDumper : public ::google::protobuf::io::ErrorCollector
+-   std::stringstream m_out;
+- 
+- public:
+--  virtual void AddError(int line, int column, const string & message)
+-+  virtual void AddError(int line, int column, const std::string & message)
+-   {
+-     m_out << "ERROR in message: line " << line+1 << ": column " << column << ": " << message<<"\n";
+-   }
+- 
+--  virtual void AddWarning(int line, int column, const string & message)
+-+  virtual void AddWarning(int line, int column, const std::string & message)
+-   {
+-     m_out << "WARNING in message: line " << line+1 << ": column " << column << ": " << message<<"\n";
+-   }
+-diff --git a/rapid/plugin/x/ngs/include/ngs_common/protocol_protobuf.h b/rapid/plugin/x/ngs/include/ngs_common/protocol_protobuf.h
+-index 90f7cc77a39..cf6c607a818 100644
+---- a/rapid/plugin/x/ngs/include/ngs_common/protocol_protobuf.h
+-+++ b/rapid/plugin/x/ngs/include/ngs_common/protocol_protobuf.h
+-@@ -36,7 +36,6 @@
+- #include <google/protobuf/io/tokenizer.h>
+- #include <google/protobuf/io/zero_copy_stream.h>
+- #include <google/protobuf/wire_format_lite.h>
+--#include <google/protobuf/wire_format_lite_inl.h>
+- #include <google/protobuf/dynamic_message.h>
+- 
+- #include "mysqlx_connection.pb.h"
+-diff --git a/rapid/plugin/x/ngs/src/protocol_decoder.cc b/rapid/plugin/x/ngs/src/protocol_decoder.cc
+-index 298b6a6884c..fae21d18f78 100644
+---- a/rapid/plugin/x/ngs/src/protocol_decoder.cc
+-+++ b/rapid/plugin/x/ngs/src/protocol_decoder.cc
+-@@ -123,7 +123,7 @@ Error_code Message_decoder::parse(Request &request)
+-     google::protobuf::io::CodedInputStream stream(reinterpret_cast<const uint8_t*>(request.buffer()),
+-                                                   static_cast<int>(request.buffer_size()));
+-     // variable 'mysqlx_max_allowed_packet' has been checked when buffer was filling by data
+--    stream.SetTotalBytesLimit(static_cast<int>(request.buffer_size()), -1 /*no warnings*/);
+-+    stream.SetTotalBytesLimit(static_cast<int>(request.buffer_size()));
+-     // Protobuf limits the number of nested objects when decoding messages
+-     // lets set the value in explicit way (to ensure that is set accordingly with
+-     // out stack size)
+\ No newline at end of file
