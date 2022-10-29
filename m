@@ -1,15 +1,17 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "stehessel" <stehessel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wireshark: 3.6.5 -> 4.0.1
-Date: Sat, 29 Oct 2022 16:09:40 +0000
-Message-ID: <198120.c1295885555@nixpkgs.nixlore.dev>
-In-Reply-To: <198120@nixpkgs.nixlore.dev>
-References: <198120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odo: 3.0.0 -> 3.1.0
+Date: Sat, 29 Oct 2022 16:10:34 +0000
+Message-ID: <198364.r1161010370@nixpkgs.nixlore.dev>
+In-Reply-To: <198364@nixpkgs.nixlore.dev>
+References: <198364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198120#issuecomment-1295885555
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198364#pullrequestreview-1161010370
+X-GitHub-Login: stehessel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@esclear so do you think it is worth waiting for the upstream fix for `pyshark` before updating `wireshark`?
+Approved.
+
+Reviewed-by: stehessel <stehessel@users.noreply.github.com>
