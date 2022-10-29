@@ -1,106 +1,56 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ica-securestore: init at 6.3.3
-Date: Sat, 29 Oct 2022 18:42:14 +0000
-Message-ID: <198511.patch.5f74a7905520@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/ica-securestore: init
+Date: Sat, 29 Oct 2022 18:42:15 +0000
+Message-ID: <198511.patch.5f5007c693ad@nixpkgs.nixlore.dev>
 In-Reply-To: <198511@nixpkgs.nixlore.dev>
 References: <198511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198511/commits/5f74a7905520fdf66adce92cfce6a09bf5f024df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198511/commits/5f5007c693adbeddb63908b63434074fe9e8de5d
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../security/ica-securestore/default.nix      | 67 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 69 insertions(+)
- create mode 100644 pkgs/tools/security/ica-securestore/default.nix
+ nixos/modules/module-list.nix              |  1 +
+ nixos/modules/programs/ica-securestore.nix | 18 ++++++++++++++++++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 nixos/modules/programs/ica-securestore.nix
 
-diff --git a/pkgs/tools/security/ica-securestore/default.nix b/pkgs/tools/security/ica-securestore/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index ad0679d6165e..11e9ad7c01a9 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -174,6 +174,7 @@
+   ./programs/haguichi.nix
+   ./programs/hamster.nix
+   ./programs/htop.nix
++  ./programs/ica-securestore.nix
+   ./programs/iftop.nix
+   ./programs/iotop.nix
+   ./programs/java.nix
+diff --git a/nixos/modules/programs/ica-securestore.nix b/nixos/modules/programs/ica-securestore.nix
 new file mode 100644
-index 000000000000..7e53c7d1a9b4
+index 000000000000..a3de727534f8
 --- /dev/null
-+++ b/pkgs/tools/security/ica-securestore/default.nix
-@@ -0,0 +1,67 @@
-+{ stdenv
-+, fetchurl
-+, lib
-+, dpkg
-+, makeWrapper
-+, autoPatchelfHook
-+, ica-securestore-pkcs11
-+, libsForQt5
-+, curl
-+, pcsclite
-+}:
++++ b/nixos/modules/programs/ica-securestore.nix
+@@ -0,0 +1,18 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ica-securestore";
-+  version = "6.3.3";
++{
++  meta.maintainers = with lib.maintainers; [ jtojnar ];
 +
-+  src = fetchurl {
-+    url = "http://ca.ica.cz/pub/SecureStore/linux/ica-securestore_${finalAttrs.version}-1_amd64.deb";
-+    sha256 = "m/pP6J2OrPPnm0C4hsUZnA+FDYFO+c7LAjbddRAt6zE=";
++  options = {
++    programs.ica-securestore = {
++      enable = lib.mkEnableOption (lib.mdDoc "I.CA SecureStore smart card manager");
++    };
 +  };
 +
-+  nativeBuildInputs = [
-+    dpkg
-+    makeWrapper
-+    autoPatchelfHook
-+  ];
-+
-+  buildInputs = [
-+    libsForQt5.qtbase
-+    libsForQt5.qtgraphicaleffects
-+    libsForQt5.wrapQtAppsHook
-+    curl
-+    pcsclite
-+  ];
-+
-+  unpackPhase = ''
-+    runHook preUnpack
-+
-+    dpkg-deb -x "$src" .
-+
-+    runHook postUnpack
-+  '';
-+
-+  postPatch = ''
-+    substituteInPlace etc/ICA/cz.ica.SecureStore.ini \
-+      --replace "/usr/lib/pkcs11/libICASecureStorePkcs11.so" "${ica-securestore-pkcs11}/lib/pkcs11/libICASecureStorePkcs11.so"
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p "$out/bin"
-+    cp -ar usr/share "$out/share"
-+    cp -ar etc "$out/etc"
-+    cp opt/ICASecureStore/bin/SecureStore "$out/bin/ICASecureStore"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Manager for I.CA Starcos smart cards";
-+    homepage = "https://ica.cz";
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ jtojnar ];
-+    platforms = [ "x86_64-linux" ];
++  config = lib.mkIf config.programs.ica-securestore.enable {
++    environment.systemPackages = [
++      pkgs.ica-securestore
++    ];
++    environment.etc."ICA/cz.ica.SecureStore.ini".source = "${pkgs.ica-securestore}/etc/ICA/cz.ica.SecureStore.ini";
 +  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e8bda8a6fd68..09603d1c86d2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7838,6 +7838,8 @@ with pkgs;
- 
-   ibniz = callPackage ../tools/graphics/ibniz { };
- 
-+  ica-securestore = callPackage ../tools/security/ica-securestore { };
-+
-   ica-securestore-pkcs11 = callPackage ../tools/security/ica-securestore/pkcs11.nix { };
- 
-   icecast = callPackage ../servers/icecast { };
++}
