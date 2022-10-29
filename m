@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.0.88 -> 0.0.89
-Date: Sat, 29 Oct 2022 20:53:26 +0000
-Message-ID: <198520.c1295971668@nixpkgs.nixlore.dev>
-In-Reply-To: <198520@nixpkgs.nixlore.dev>
-References: <198520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] b2sum: unstable-2018-06-11 -> 20190724
+Date: Sat, 29 Oct 2022 20:54:40 +0000
+Message-ID: <198456.r1161038784@nixpkgs.nixlore.dev>
+In-Reply-To: <198456@nixpkgs.nixlore.dev>
+References: <198456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198520#issuecomment-1295971668
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198456#pullrequestreview-1161038784
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 198520` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- ruff
+Reviewed-by: trofi <trofi@users.noreply.github.com>
