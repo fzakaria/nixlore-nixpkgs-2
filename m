@@ -1,40 +1,112 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glances: 3.2.7 -> 3.3.0
-Date: Sat, 29 Oct 2022 10:46:33 +0000
-Message-ID: <198445.patch.3d0ad187479b@nixpkgs.nixlore.dev>
-In-Reply-To: <198445@nixpkgs.nixlore.dev>
-References: <198445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] retroarch,libretro: general improvements
+Date: Sat, 29 Oct 2022 10:55:49 +0000
+Message-ID: <198271.c1295802249@nixpkgs.nixlore.dev>
+In-Reply-To: <198271@nixpkgs.nixlore.dev>
+References: <198271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198445/commits/3d0ad187479b81a9df3dee394e3d04954f13e05b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198271#issuecomment-1295802249
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/system/glances/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 198271` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/system/glances/default.nix b/pkgs/applications/system/glances/default.nix
-index 495d236b3528..f4ec3126976e 100644
---- a/pkgs/applications/system/glances/default.nix
-+++ b/pkgs/applications/system/glances/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonApplication rec {
-   pname = "glances";
--  version = "3.2.7";
-+  version = "3.3.0";
-   disabled = isPyPy;
- 
-   src = fetchFromGitHub {
-     owner = "nicolargo";
-     repo = "glances";
--    rev = "v${version}";
--    sha256 = "sha256-WZDvC95Y6Xc7dOuPJJlJLI4PCZR76pYPl8NGtmxe91o=";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-4EZjr8oW5759U20YS6eWVZ0pelTCDj75FBc7IkAzd3M=";
-   };
- 
-   # On Darwin this package segfaults due to mismatch of pure and impure
+  94 packages built:
+
+- kodiPackages.libretro-genplus
+- kodiPackages.libretro-mgba
+- kodiPackages.libretro-snes9x
+- libretro-core-info
+- libretro.atari800
+- libretro.beetle-gba
+- libretro.beetle-lynx
+- libretro.beetle-ngp
+- libretro.beetle-pce-fast
+- libretro.beetle-pcfx
+- libretro.beetle-psx
+- libretro.beetle-psx-hw
+- libretro.beetle-saturn
+- libretro.beetle-snes
+- libretro.beetle-supafaust
+- libretro.beetle-supergrafx
+- libretro.beetle-vb
+- libretro.beetle-wswan
+- libretro.blastem
+- libretro.bluemsx
+- libretro.bsnes
+- libretro.bsnes-hd
+- libretro.bsnes-mercury
+- libretro.bsnes-mercury-balanced
+- libretro.bsnes-mercury-performance
+- libretro.citra
+- libretro.desmume
+- libretro.desmume2015
+- libretro.dolphin
+- libretro.dosbox
+- libretro.eightyone
+- libretro.fbalpha2012
+- libretro.fbneo
+- libretro.fceumm
+- libretro.flycast
+- libretro.fmsx
+- libretro.freeintv
+- libretro.gambatte
+- libretro.genesis-plus-gx
+- libretro.gpsp
+- libretro.gw
+- libretro.handy
+- libretro.hatari
+- libretro.mame
+- libretro.mame2000
+- libretro.mame2003
+- libretro.mame2003-plus
+- libretro.mame2010
+- libretro.mame2015
+- libretro.mame2016
+- libretro.melonds
+- libretro.mesen
+- libretro.mesen-s
+- libretro.meteor
+- libretro.mgba
+- libretro.mupen64plus
+- libretro.neocd
+- libretro.nestopia
+- libretro.np2kai
+- libretro.nxengine
+- libretro.o2em
+- libretro.opera
+- libretro.parallel-n64
+- libretro.pcsx-rearmed
+- libretro.pcsx2
+- libretro.picodrive
+- libretro.play
+- libretro.ppsspp
+- libretro.prboom
+- libretro.prosystem
+- libretro.puae
+- libretro.quicknes
+- libretro.sameboy
+- libretro.scummvm
+- libretro.smsplus-gx
+- libretro.snes9x
+- libretro.snes9x2002
+- libretro.snes9x2005
+- libretro.snes9x2005-plus
+- libretro.snes9x2010
+- libretro.stella
+- libretro.stella2014
+- libretro.swanstation
+- libretro.tgbdual
+- libretro.thepowdertoy
+- libretro.tic80
+- libretro.vba-m
+- libretro.vba-next
+- libretro.vecx
+- libretro.virtualjaguar
+- libretro.yabause
+- retroarch
+- retroarchBare
+- retroarchFull
