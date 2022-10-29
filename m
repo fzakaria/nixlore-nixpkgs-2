@@ -1,20 +1,24 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lutris: set unshareIpc and unsharePid to false
-Date: Sat, 29 Oct 2022 03:47:10 +0000
-Message-ID: <198384.c1295715690@nixpkgs.nixlore.dev>
-In-Reply-To: <198384@nixpkgs.nixlore.dev>
-References: <198384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] terraform-providers: update 2022-10-29
+Date: Sat, 29 Oct 2022 03:49:30 +0000
+Message-ID: <198385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198384#issuecomment-1295715690
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198385
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 198384` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-  2 packages built:
+https://github.com/NixOS/nixpkgs/actions/runs/3349887873
 
-- lutris
-- lutris-free
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/198385
+base-commit: ec821ad312e6bf707541d842606e548f6f1ad38e
