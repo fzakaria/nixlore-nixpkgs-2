@@ -1,27 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xdg-utils,nixos/xdg/portal: implement workaround for opening programs from FHS envs or wrappers reliably
-Date: Sat, 29 Oct 2022 15:31:19 +0000
-Message-ID: <197118.rc1008718417@nixpkgs.nixlore.dev>
-In-Reply-To: <197118.rc1008707635@nixpkgs.nixlore.dev>
-References: <197118@nixpkgs.nixlore.dev> <197118.rc1008707635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tengine: 2.3.3 -> 2.3.4
+Date: Sat, 29 Oct 2022 17:02:09 +0000
+Message-ID: <197483.r1161017060@nixpkgs.nixlore.dev>
+In-Reply-To: <197483@nixpkgs.nixlore.dev>
+References: <197483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197118#discussion_r1008718417
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197483#pullrequestreview-1161017060
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/xdg/portal.nix b/nixos/modules/config/xdg/portal.nix
-> @@ -61,6 +61,17 @@ in
-> [...]
->        '';
->      };
-> +
-> +    xdgOpenUsePortal = mkOption {
-> +      type = types.bool;
-> +      default = false;
-> +      description = lib.mdDoc ''
-> +        Sets environment variable `XDG_OPEN_USE_PORTAL` to `1`
+Approved.
 
-Prefix added.
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
