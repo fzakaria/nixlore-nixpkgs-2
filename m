@@ -1,23 +1,15 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squeekboard: 1.17 -> 1.20
-Date: Mon, 24 Oct 2022 12:36:37 +0000
-Message-ID: <184813.r1153066327@nixpkgs.nixlore.dev>
-In-Reply-To: <184813@nixpkgs.nixlore.dev>
-References: <184813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] guestfs-tools: init at 1.48.2
+Date: Sat, 29 Oct 2022 04:13:48 +0000
+Message-ID: <185029.c1295726382@nixpkgs.nixlore.dev>
+In-Reply-To: <185029@nixpkgs.nixlore.dev>
+References: <185029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184813#pullrequestreview-1153066327
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185029#issuecomment-1295726382
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 184813` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- squeekboard
-
-Reviewed-by: chuangzhu <chuangzhu@users.noreply.github.com>
+Superceded by #194457
