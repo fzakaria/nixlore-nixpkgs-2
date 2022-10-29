@@ -1,42 +1,102 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.nasdaq-data-link: init at 1.0.4
-Date: Sat, 29 Oct 2022 20:44:14 +0000
-Message-ID: <198527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.nasdaq-data-link: init at 1.0.4
+Date: Sat, 29 Oct 2022 20:44:15 +0000
+Message-ID: <198527.patch.ad826d15b6e6@nixpkgs.nixlore.dev>
+In-Reply-To: <198527@nixpkgs.nixlore.dev>
+References: <198527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198527/commits/ad826d15b6e66d71b6b0bed7bc3cadb01d2e3d1b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Library for Nasdaq Data Link's RESTful API
-
-https://github.com/Nasdaq/data-link-python
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198527
-base-commit: 83733b5537f348d5b0d86271a08a2662d965b220
+ .../nasdaq-data-link/default.nix              | 63 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/python-modules/nasdaq-data-link/default.nix
+
+diff --git a/pkgs/development/python-modules/nasdaq-data-link/default.nix b/pkgs/development/python-modules/nasdaq-data-link/default.nix
+new file mode 100644
+index 000000000000..ac1141af34ef
+--- /dev/null
++++ b/pkgs/development/python-modules/nasdaq-data-link/default.nix
+@@ -0,0 +1,63 @@
++{ lib
++, buildPythonPackage
++, factory_boy
++, fetchFromGitHub
++, httpretty
++, inflection
++, jsondate
++, mock
++, more-itertools
++, numpy
++, pandas
++, parameterized
++, pytestCheckHook
++, python-dateutil
++, pythonOlder
++, requests
++, six
++}:
++
++buildPythonPackage rec {
++  pname = "nasdaq-data-link";
++  version = "1.0.4";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "Nasdaq";
++    repo = "data-link-python";
++    rev = "refs/tags/${version}";
++    hash = "sha256-Q3Ay9FpJsvSVu0WU2bxFyo3ODKP/ZUo3SqsBtOGrIIE=";
++  };
++
++  propagatedBuildInputs = [
++    inflection
++    more-itertools
++    numpy
++    pandas
++    python-dateutil
++    requests
++    six
++  ];
++
++  checkInputs = [
++    factory_boy
++    httpretty
++    jsondate
++    mock
++    parameterized
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "nasdaqdatalink"
++  ];
++
++  meta = with lib; {
++    description = "Library for Nasdaq Data Link's RESTful API";
++    homepage = "https://github.com/Nasdaq/data-link-python";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c4714ffe9a52..0e14fd5f403c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5987,6 +5987,8 @@ self: super: with self; {
+ 
+   napari-svg = callPackage ../development/python-modules/napari-svg { };
+ 
++  nasdaq-data-link = callPackage ../development/python-modules/nasdaq-data-link { };
++
+   nats-py = callPackage ../development/python-modules/nats-py { };
+ 
+   nats-python = callPackage ../development/python-modules/nats-python { };
