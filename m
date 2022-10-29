@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rmfakecloud: 0.0.10 -> 0.0.11
-Date: Sat, 29 Oct 2022 03:07:03 +0000
-Message-ID: <198383.patch.51901d0479af@nixpkgs.nixlore.dev>
-In-Reply-To: <198383@nixpkgs.nixlore.dev>
-References: <198383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add package paper-note
+Date: Sat, 29 Oct 2022 03:07:36 +0000
+Message-ID: <198370.rc1008616489@nixpkgs.nixlore.dev>
+In-Reply-To: <198370.rc1008603704@nixpkgs.nixlore.dev>
+References: <198370@nixpkgs.nixlore.dev> <198370.rc1008603704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198383/commits/51901d0479afcfbe9a7ef8fd44a9f0d6fe17d154
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198370#discussion_r1008616489
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/rmfakecloud/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/office/paper-note/default.nix b/pkgs/applications/office/paper-note/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +    pkg-config
+> +    wrapGAppsHook4
+> +    appstream-glib
+> +    desktop-file-utils
+> +  ];
+> +
+> +  buildInputs = [
+> +    cmake
 
-diff --git a/pkgs/servers/rmfakecloud/default.nix b/pkgs/servers/rmfakecloud/default.nix
-index b9b160a18bb9..417419c9f7ad 100644
---- a/pkgs/servers/rmfakecloud/default.nix
-+++ b/pkgs/servers/rmfakecloud/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "rmfakecloud";
--  version = "0.0.10";
-+  version = "0.0.11";
- 
-   src = fetchFromGitHub {
-     owner = "ddvk";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-/y3BHWCErBZT3u/Es44nxkDDsin8XN4P5MAMuixd2KM=";
-+    sha256 = "sha256-TkVwhKRTe0W5IHnxJyhW5DM8B8zU2rPUz61K7KlnJN0=";
-   };
- 
-   vendorSha256 = "sha256-NwDaPpjkQogXE37RGS3zEALlp3NuXP9RW//vbwM6y0A=";
+I guess this is https://github.com/jtojnar/nixpkgs-hammering/blob/main/explanations/meson-cmake.md, and can be removed as long as the package builds :thinking:
