@@ -1,17 +1,15 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbmc: 5.69.0 -> 5.69.1
-Date: Sat, 29 Oct 2022 15:39:19 +0000
-Message-ID: <198463.r1161006150@nixpkgs.nixlore.dev>
-In-Reply-To: <198463@nixpkgs.nixlore.dev>
-References: <198463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.launchpadlib: 1.10.17 -> 1.10.18
+Date: Sat, 29 Oct 2022 15:42:53 +0000
+Message-ID: <198481.c1295876788@nixpkgs.nixlore.dev>
+In-Reply-To: <198481@nixpkgs.nixlore.dev>
+References: <198481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198463#pullrequestreview-1161006150
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198481#issuecomment-1295876788
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jiegec <jiegec@users.noreply.github.com>
+@GrahamcOfBorg build breezy
