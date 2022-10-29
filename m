@@ -1,17 +1,15 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud: feature request for extraConfig option
-Date: Tue, 11 Oct 2022 08:27:51 +0000
-Message-ID: <103320.c1274300745@nixpkgs.nixlore.dev>
-In-Reply-To: <103320@nixpkgs.nixlore.dev>
-References: <103320@nixpkgs.nixlore.dev>
+Subject: Re: k3s: Service starts up before network; and doesn't shutdown properly
+Date: Sat, 29 Oct 2022 11:00:13 +0000
+Message-ID: <103158.c1295803022@nixpkgs.nixlore.dev>
+In-Reply-To: <103158@nixpkgs.nixlore.dev>
+References: <103158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103320#issuecomment-1274300745
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103158#issuecomment-1295803022
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is this fixed by https://github.com/NixOS/nixpkgs/pull/118093 ?
-
-Should fix my use cases, at least.
+Looks like this has been backported to the 1.5 branch: https://github.com/containerd/containerd/pull/6509
