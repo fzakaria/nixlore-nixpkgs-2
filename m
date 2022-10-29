@@ -1,43 +1,57 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] patchelf_0_9: drop
-Date: Sat, 29 Oct 2022 17:49:33 +0000
-Message-ID: <198504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] patchelf_0_9: drop
+Date: Sat, 29 Oct 2022 17:49:34 +0000
+Message-ID: <198504.patch.7a1914356e6a@nixpkgs.nixlore.dev>
+In-Reply-To: <198504@nixpkgs.nixlore.dev>
+References: <198504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198504/commits/7a1914356e6ab0c0e8a7a4ba06ec891f78301281
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the commit messages in 2020 it's not clear why this package was added back. But since there are no consumers, let's drop it.
-
-cc @vcunat
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+From the commit messages in 2020 it's not clear why this package was
+added back. But since there are no consumers, let's drop it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198504
-base-commit: 1cecfb5488df12e96b313a4ef09c24a97da1c49a
+ pkgs/development/tools/misc/patchelf/0.9.nix | 17 -----------------
+ pkgs/top-level/all-packages.nix              |  1 -
+ 2 files changed, 18 deletions(-)
+ delete mode 100644 pkgs/development/tools/misc/patchelf/0.9.nix
+
+diff --git a/pkgs/development/tools/misc/patchelf/0.9.nix b/pkgs/development/tools/misc/patchelf/0.9.nix
+deleted file mode 100644
+index 142e6b0d7603..000000000000
+--- a/pkgs/development/tools/misc/patchelf/0.9.nix
++++ /dev/null
+@@ -1,17 +0,0 @@
+-{ stdenv, fetchurl, patchelf }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "patchelf";
+-  version = "0.9";
+-
+-  src = fetchurl {
+-    url = "https://nixos.org/releases/patchelf/patchelf-${version}/patchelf-${version}.tar.bz2";
+-    sha256 = "a0f65c1ba148890e9f2f7823f4bedf7ecad5417772f64f994004f59a39014f83";
+-  };
+-
+-  setupHook = [ ./setup-hook.sh ];
+-
+-  doCheck = false; # fails 8 out of 24 tests, problems when loading libc.so.6
+-
+-  inherit (patchelf) meta;
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bc9750804988..1d72bd0113b0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17334,7 +17334,6 @@ with pkgs;
+     patchelf_0_13
+   else
+     patchelf_0_14;
+-  patchelf_0_9 = callPackage ../development/tools/misc/patchelf/0.9.nix { };
+   patchelf_0_13 = callPackage ../development/tools/misc/patchelf/0.13.nix {
+     patchelf = patchelf_0_14;
+   };
