@@ -1,44 +1,65 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "Infinidoge" <infinidoge@doge-inc.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] frei: init at 0.1.0
-Date: Sat, 29 Oct 2022 20:04:13 +0000
-Message-ID: <198521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] frei: init at 0.1.0
+Date: Sat, 29 Oct 2022 20:04:14 +0000
+Message-ID: <198521.patch.566fb969874e@nixpkgs.nixlore.dev>
+In-Reply-To: <198521@nixpkgs.nixlore.dev>
+References: <198521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198521/commits/566fb969874e342598a8d81bc2b30c08344ff21a
 X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-It's something I've had in my local setup for a little while, so thought to finally upstream it.
-
-Adds `frei` to nixpkgs at its current version, `0.1.0`
-`frei` is a version of `free` written in Go which displays the memory/swap usage in a nice bar graph.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198521
-base-commit: 6d8e48a00b9f5ee1835e2e6265bc2dd7dbb4a960
+ pkgs/tools/misc/frei/default.nix | 26 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix  |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/tools/misc/frei/default.nix
+
+diff --git a/pkgs/tools/misc/frei/default.nix b/pkgs/tools/misc/frei/default.nix
+new file mode 100644
+index 000000000000..62a3c1f0614c
+--- /dev/null
++++ b/pkgs/tools/misc/frei/default.nix
+@@ -0,0 +1,26 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "frei";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "alexcoder04";
++    repo = "frei";
++    rev = "v${version}";
++    sha256 = "sha256-9CV6B7fRHXl73uI2JRv3RiaFczLHHBOd7/8UoCAwK6w=";
++  };
++
++  vendorSha256 = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
++
++  meta = with lib; {
++    description = "Modern replacement for free";
++    homepage = "https://github.com/alexcoder04/frei";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ infinidoge ];
++    mainProgram = "frei";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cd2d5ab061be..b83b3b7c12d4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4019,6 +4019,8 @@ with pkgs;
+ 
+   frawk = callPackage ../tools/text/frawk { };
+ 
++  frei = callPackage ../tools/misc/frei { };
++
+   fselect = callPackage ../tools/misc/fselect { };
+ 
+   fsmon = callPackage ../tools/misc/fsmon { };
