@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tor-browser-bundle-bin: 11.5.5 -> 11.5.6
-Date: Sat, 29 Oct 2022 18:44:48 +0000
-Message-ID: <198126.merged.1667069088@nixpkgs.nixlore.dev>
-In-Reply-To: <198126@nixpkgs.nixlore.dev>
-References: <198126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mujoco: init at 2.3.0
+Date: Sat, 29 Oct 2022 18:47:32 +0000
+Message-ID: <198145.merged.1667069252@nixpkgs.nixlore.dev>
+In-Reply-To: <198145@nixpkgs.nixlore.dev>
+References: <198145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198126
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198145
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5900ddf8fd34df61e353e9fa4a7ada5a2f8d712.
+Merged into master as b647155e5b0418d23a69281c6602cf063926e63c.
