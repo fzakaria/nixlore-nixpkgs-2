@@ -1,30 +1,20 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] audacity: build in release mode
-Date: Sat, 29 Oct 2022 16:23:36 +0000
-Message-ID: <198490.patch.e749a38eba5f@nixpkgs.nixlore.dev>
-In-Reply-To: <198490@nixpkgs.nixlore.dev>
-References: <198490@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.05] php: bump to 8.0.25 and 8.1.12
+Date: Sat, 29 Oct 2022 16:27:11 +0000
+Message-ID: <198491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198490/commits/e749a38eba5f77b3423eb6862aa77448670abf19
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198491
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/audacity/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-22.05`, triggered by a label in #198406.
 
-diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
-index 733368c115c4..5e583bf64727 100644
---- a/pkgs/applications/audio/audacity/default.nix
-+++ b/pkgs/applications/audio/audacity/default.nix
-@@ -147,6 +147,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   cmakeFlags = [
-+    "-DAUDACITY_BUILD_LEVEL=2"
-     "-DAUDACITY_REV_LONG=nixpkgs"
-     "-DAUDACITY_REV_TIME=nixpkgs"
-     "-DDISABLE_DYNAMIC_LOADING_FFMPEG=ON"
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/198491
+base-commit: b62e0c1523295ac3316a9bc514f013173e5ad7ba
