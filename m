@@ -1,15 +1,20 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asn2quickder: 1.3.0 -> 1.7.1
-Date: Sat, 29 Oct 2022 02:42:55 +0000
-Message-ID: <196383.merged.1667011375@nixpkgs.nixlore.dev>
-In-Reply-To: <196383@nixpkgs.nixlore.dev>
-References: <196383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pkg-config: set pkg-config-rs-compatible env vars
+Date: Sat, 29 Oct 2022 06:54:10 +0000
+Message-ID: <196333.r1160934221@nixpkgs.nixlore.dev>
+In-Reply-To: <196333@nixpkgs.nixlore.dev>
+References: <196333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196383
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196333#pullrequestreview-1160934221
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ed2fc37e6e51ebf2be1cca2a9e91486687dfd8e.
+Approved.
+
+The first time I looked at this, it was not obvious that `PKG_CONFIG_FOR_BUILD` is set directly above the newly added code, and that it is autoconf/meson specific.
+I now think this might be fine, but would give @Ericson2314 the last word (to change their mind or explain why this is still a bad idea)
+
+Reviewed-by: yu-re-ka <yu-re-ka@users.noreply.github.com>
