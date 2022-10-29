@@ -1,36 +1,39 @@
-From: "Andrew Barchuk" <andrew@raindev.io>
+From: "ehllie" <ehllie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/syncthing: keep manually added dirs/devices
-Date: Sat, 29 Oct 2022 21:08:46 +0000
-Message-ID: <198532.patch.43bc09e03794@nixpkgs.nixlore.dev>
-In-Reply-To: <198532@nixpkgs.nixlore.dev>
-References: <198532@nixpkgs.nixlore.dev>
+Subject: python311Packages.httpx fails to build
+Date: Sat, 29 Oct 2022 21:13:30 +0000
+Message-ID: <198533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198532/commits/43bc09e03794f3aa4585a1a39925dca5e90a2c14
-X-GitHub-Login: raindev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198533
+X-GitHub-Login: ehllie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If folders and devices are not configured explicitly, do not wipe the
-changes done via the web GUI. Currently the list of devices or folders
-will be reset unless overrideFolders/overrideDevices is disabled.
----
- nixos/modules/services/networking/syncthing.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
+`nix build --no-link github:nixos/nixpkgs/3fc1cf0d0f29211ddc0c3c46437c753cb68d16c5#python311Packages.httpx`
+### Build log
+https://gist.github.com/ehllie/62bdb677dfdc57edd5dab05f1a1a15d8
 
-diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-index 0876007a6e73..ea87e5695f87 100644
---- a/nixos/modules/services/networking/syncthing.nix
-+++ b/nixos/modules/services/networking/syncthing.nix
-@@ -55,8 +55,8 @@ let
- 
-     # generate the new config by merging with the NixOS config options
-     new_cfg=$(printf '%s\n' "$old_cfg" | ${pkgs.jq}/bin/jq -c '. * {
--        "devices": (${builtins.toJSON devices}${optionalString (! cfg.overrideDevices) " + .devices"}),
--        "folders": (${builtins.toJSON folders}${optionalString (! cfg.overrideFolders) " + .folders"})
-+        "devices": (${builtins.toJSON devices}${optionalString (cfg.devices == {} || ! cfg.overrideDevices) " + .devices"}),
-+        "folders": (${builtins.toJSON folders}${optionalString (cfg.folders == {} || ! cfg.overrideFolders) " + .folders"})
-     } * ${builtins.toJSON cfg.extraOptions}')
- 
-     # send the new config
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+```console
+~
+[I] ➜ nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/gjnkgybhp1g6zzcmhv1mmvpp5g4m15c7-nix-info
+copying path '/nix/store/gjnkgybhp1g6zzcmhv1mmvpp5g4m15c7-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.74, NixOS, 22.11 (Raccoon), 22.11.20221023.0e6df35`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/198533
