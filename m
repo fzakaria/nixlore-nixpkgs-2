@@ -1,16 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inetutils: 2.3 -> 2.4
-Date: Sat, 29 Oct 2022 17:04:22 +0000
-Message-ID: <198498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inetutils: 2.3 -> 2.4
+Date: Sat, 29 Oct 2022 17:04:23 +0000
+Message-ID: <198498.patch.6e44bfc738d6@nixpkgs.nixlore.dev>
+In-Reply-To: <198498@nixpkgs.nixlore.dev>
+References: <198498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198498/commits/6e44bfc738d6c41aa0624a02eb53b2e96587d07e
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 ```
 GNU inetutils NEWS -- history of user-visible changes.
 
@@ -58,28 +59,41 @@ Reported by AiDai in
 ** Various bugs fixes, internal improvements and clean ups.
 Update of gnulib and build fixes for C23.
 ```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198498
-base-commit: d9246eabc6853a1bc8b1250555b8725e046c91f5
+ pkgs/tools/networking/inetutils/default.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/networking/inetutils/default.nix b/pkgs/tools/networking/inetutils/default.nix
+index c6362f544691..57ed93d8130e 100644
+--- a/pkgs/tools/networking/inetutils/default.nix
++++ b/pkgs/tools/networking/inetutils/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, lib, fetchurl, ncurses, perl, help2man
+-, apparmorRulesFromClosure, fetchpatch
++, apparmorRulesFromClosure
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "inetutils";
+-  version = "2.3";
++  version = "2.4";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-CwG7COKWI8TjuUDyM8lhRR2a+MUGYwGt12pSqV1Rdyw=";
++    sha256 = "sha256-F4nWsbGlff4qere1M+6fXf2cv1tZuxuzwmEu0I0PaLI=";
+   };
+ 
+   outputs = ["out" "apparmor"];
+@@ -16,11 +16,6 @@ stdenv.mkDerivation rec {
+   patches = [
+     # https://git.congatec.com/yocto/meta-openembedded/commit/3402bfac6b595c622e4590a8ff5eaaa854e2a2a3
+     ./inetutils-1_9-PATH_PROCNET_DEV.patch
+-    (fetchpatch {
+-      name = "CVE-2022-39028.patch";
+-      url = "https://sources.debian.org/data/main/i/inetutils/2%3A2.3-5/debian/patches/inetutils-telnetd-EC_EL_null_deref.patch";
+-      sha256 = "sha256-NYNDbEk3q3EhQdJaR12JBbnjJIRRpOcKLBF/EJJPiGU=";
+-    })
+   ];
+ 
+   nativeBuildInputs = [ help2man perl /* for `whois' */ ];
