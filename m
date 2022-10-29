@@ -1,38 +1,29 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] soxt: use xorg.* packages directly instead of xlibsWrapper indirection
-Date: Sat, 29 Oct 2022 21:15:10 +0000
-Message-ID: <198534.patch.8ca4e658132f@nixpkgs.nixlore.dev>
-In-Reply-To: <198534@nixpkgs.nixlore.dev>
-References: <198534@nixpkgs.nixlore.dev>
+Subject: nextcloud-client segfaults at startup
+Date: Sat, 29 Oct 2022 21:16:43 +0000
+Message-ID: <198535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198534/commits/8ca4e658132f8e8fea846a8066ca49ad4df51516
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198535
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested as no material change in `out` output with `diffoscope`.
----
- pkgs/development/libraries/soxt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+Since 2868077cdc900cc66ea642e3f088edefe765579b (on nixos-22.05), nextcloud-client segfaults at startup. (I bisected it.)
 
-diff --git a/pkgs/development/libraries/soxt/default.nix b/pkgs/development/libraries/soxt/default.nix
-index 5ea23aae8791..4e155f496ec2 100644
---- a/pkgs/development/libraries/soxt/default.nix
-+++ b/pkgs/development/libraries/soxt/default.nix
-@@ -1,4 +1,4 @@
--{ fetchhg, lib, stdenv, cmake, coin3d, motif, xlibsWrapper, libXmu, libGLU, libGL }:
-+{ fetchhg, lib, stdenv, cmake, coin3d, motif, libXext, libXmu, libGLU, libGL }:
- 
- stdenv.mkDerivation {
-   pname = "soxt";
-@@ -12,7 +12,7 @@ stdenv.mkDerivation {
-   };
- 
-   nativeBuildInputs = [ cmake ];
--  buildInputs = [ coin3d motif xlibsWrapper libGLU libGL libXmu ];
-+  buildInputs = [ coin3d motif libGLU libGL libXext libXmu ];
- 
-   meta = with lib; {
-     homepage = "https://bitbucket.org/Coin3D/coin/wiki/Home";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `git checkout 2868077cdc900cc66ea642e3f088edefe765579b`
+2. `nix-build -A nextcloud-client && ./result/bin/nextcloud`
+3. Watch it fail to start with a segfault.
+
+### Expected behavior
+Application starts, no segfault.
+
+### Metadata
+NixOS 22.05
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/198535
