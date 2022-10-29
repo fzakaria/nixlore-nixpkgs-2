@@ -1,57 +1,17 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] patchelf_0_9: drop
-Date: Sat, 29 Oct 2022 17:49:34 +0000
-Message-ID: <198504.patch.7a1914356e6a@nixpkgs.nixlore.dev>
-In-Reply-To: <198504@nixpkgs.nixlore.dev>
-References: <198504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blueprint-compiler: python3 should be nativeBuildInputs (cross fix)
+Date: Sat, 29 Oct 2022 17:55:29 +0000
+Message-ID: <198502.c1295918497@nixpkgs.nixlore.dev>
+In-Reply-To: <198502@nixpkgs.nixlore.dev>
+References: <198502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198504/commits/7a1914356e6ab0c0e8a7a4ba06ec891f78301281
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198502#issuecomment-1295918497
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the commit messages in 2020 it's not clear why this package was
-added back. But since there are no consumers, let's drop it.
----
- pkgs/development/tools/misc/patchelf/0.9.nix | 17 -----------------
- pkgs/top-level/all-packages.nix              |  1 -
- 2 files changed, 18 deletions(-)
- delete mode 100644 pkgs/development/tools/misc/patchelf/0.9.nix
+OK, having looked at this again (I wrote this PR initially yesterday evening...) I'm reasonably convinced that this is currently fine when used as a nativeBuildInputs dependency of another package, which should be the common case.
 
-diff --git a/pkgs/development/tools/misc/patchelf/0.9.nix b/pkgs/development/tools/misc/patchelf/0.9.nix
-deleted file mode 100644
-index 142e6b0d7603..000000000000
---- a/pkgs/development/tools/misc/patchelf/0.9.nix
-+++ /dev/null
-@@ -1,17 +0,0 @@
--{ stdenv, fetchurl, patchelf }:
--
--stdenv.mkDerivation rec {
--  pname = "patchelf";
--  version = "0.9";
--
--  src = fetchurl {
--    url = "https://nixos.org/releases/patchelf/patchelf-${version}/patchelf-${version}.tar.bz2";
--    sha256 = "a0f65c1ba148890e9f2f7823f4bedf7ecad5417772f64f994004f59a39014f83";
--  };
--
--  setupHook = [ ./setup-hook.sh ];
--
--  doCheck = false; # fails 8 out of 24 tests, problems when loading libc.so.6
--
--  inherit (patchelf) meta;
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bc9750804988..1d72bd0113b0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17334,7 +17334,6 @@ with pkgs;
-     patchelf_0_13
-   else
-     patchelf_0_14;
--  patchelf_0_9 = callPackage ../development/tools/misc/patchelf/0.9.nix { };
-   patchelf_0_13 = callPackage ../development/tools/misc/patchelf/0.13.nix {
-     patchelf = patchelf_0_14;
-   };
+It however doesn't cross-build itself because its meson build file is looking for a host python3 install when really I think it should be looking for a target python3 install? This is more involved to fix and not necessary to unblock dependents of this package so I'll just close this for now until someone really wants to use this as a leaf package on a cross-built system, probably never :-) Sorry for the noise.
