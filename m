@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Pin actions to a full length commit SHA
-Date: Wed, 26 Oct 2022 23:11:51 +0000
-Message-ID: <140301.closed.1666825911@nixpkgs.nixlore.dev>
-In-Reply-To: <140301@nixpkgs.nixlore.dev>
-References: <140301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libsmu: init at 1.0.3
+Date: Sat, 29 Oct 2022 22:12:30 +0000
+Message-ID: <140185.c1295999528@nixpkgs.nixlore.dev>
+In-Reply-To: <140185@nixpkgs.nixlore.dev>
+References: <140185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140301
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/140185#issuecomment-1295999528
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+upstream is a bit messed up, working on 1.0.4, will make a new PR if i get that working
