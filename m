@@ -1,45 +1,30 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] cargoSetupHook: set crt-static flag for host and build platforms separately
-Date: Sat, 29 Oct 2022 06:58:16 +0000
-Message-ID: <198410.patch.e80212676539@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] cargo: no longer broken on musl
+Date: Sat, 29 Oct 2022 06:58:17 +0000
+Message-ID: <198410.patch.deab9411126c@nixpkgs.nixlore.dev>
 In-Reply-To: <198410@nixpkgs.nixlore.dev>
 References: <198410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198410/commits/e802126765398157fbe0215d83e140ecadb57279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198410/commits/deab9411126cc1493c7265230e7e491820ac9d01
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/rust/hooks/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/development/compilers/rust/cargo.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/build-support/rust/hooks/default.nix b/pkgs/build-support/rust/hooks/default.nix
-index 652b074c3020..2f905d4a8534 100644
---- a/pkgs/build-support/rust/hooks/default.nix
-+++ b/pkgs/build-support/rust/hooks/default.nix
-@@ -70,13 +70,17 @@ in {
- 
-         # Target platform
-         rustTarget = ''
--          [target."${rust.toRustTarget stdenv.buildPlatform}"]
-+          [host."${rust.toRustTarget stdenv.buildPlatform}"]
-           "linker" = "${ccForBuild}"
--          ${lib.optionalString (stdenv.buildPlatform.config != stdenv.hostPlatform.config) ''
--            [target."${shortTarget}"]
--            "linker" = "${ccForHost}"
--          ''}
-+          "rustflags" = [ "-C", "target-feature=${if stdenv.buildPlatform.isStatic then "+" else "-"}crt-static" ]
-+
-+          [target."${rust.toRustTarget stdenv.hostPlatform}"]
-+          "linker" = "${ccForHost}"
-           "rustflags" = [ "-C", "target-feature=${if stdenv.hostPlatform.isStatic then "+" else "-"}crt-static" ]
-+
-+          [unstable]
-+          host-config = true
-+          target-applies-to-host = true
-         '';
-       };
-     } ./cargo-setup-hook.sh) {};
+diff --git a/pkgs/development/compilers/rust/cargo.nix b/pkgs/development/compilers/rust/cargo.nix
+index 6a4d01de5ef4..2c9a3b1af472 100644
+--- a/pkgs/development/compilers/rust/cargo.nix
++++ b/pkgs/development/compilers/rust/cargo.nix
+@@ -75,7 +75,5 @@ rustPlatform.buildRustPackage {
+     maintainers = with maintainers; [ retrry ];
+     license = [ licenses.mit licenses.asl20 ];
+     platforms = platforms.unix;
+-    # weird segfault in a build script
+-    broken = stdenv.targetPlatform.isMusl && !stdenv.targetPlatform.isStatic;
+   };
+ }
