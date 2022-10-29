@@ -1,41 +1,40 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openrw: use xorg.* packages directly instead of xlibsWrapper indirection
-Date: Sat, 29 Oct 2022 23:24:00 +0000
-Message-ID: <198553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openrw: use xorg.* packages directly instead of xlibsWrapper indirection
+Date: Sat, 29 Oct 2022 23:24:01 +0000
+Message-ID: <198553.patch.33a97001015b@nixpkgs.nixlore.dev>
+In-Reply-To: <198553@nixpkgs.nixlore.dev>
+References: <198553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198553/commits/33a97001015ba605425156fef1d178ca82245628
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Tested as no material change in `out` output with `diffoscope`.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198553
-base-commit: e6e6bad81b7e11f37d893ef39712ce8918ae2338
+ pkgs/games/openrw/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/games/openrw/default.nix b/pkgs/games/openrw/default.nix
+index 95ec3d64cfb4..cd7d9cc1ae03 100644
+--- a/pkgs/games/openrw/default.nix
++++ b/pkgs/games/openrw/default.nix
+@@ -8,7 +8,6 @@
+ , bullet
+ , glm
+ , libmad
+-, xlibsWrapper
+ , openal
+ , SDL2
+ , boost
+@@ -36,7 +35,7 @@ stdenv.mkDerivation {
+   nativeBuildInputs = [ cmake ];
+ 
+   buildInputs = [
+-    sfml libGLU libGL bullet glm libmad xlibsWrapper openal SDL2 boost ffmpeg
++    sfml libGLU libGL bullet glm libmad openal SDL2 boost ffmpeg
+   ] ++ lib.optionals stdenv.isDarwin [ OpenAL Cocoa ];
+ 
+   meta = with lib; {
