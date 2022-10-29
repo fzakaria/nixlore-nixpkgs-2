@@ -1,35 +1,21 @@
-From: "yswtrue" <yswtrue@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libfprint: 1.94.4 -> 1.94.5
-Date: Sat, 29 Oct 2022 20:57:22 +0000
-Message-ID: <198530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsonnet: 0.19.0 -> 0.19.1
+Date: Sat, 29 Oct 2022 20:59:17 +0000
+Message-ID: <198341.c1295973331@nixpkgs.nixlore.dev>
+In-Reply-To: <198341@nixpkgs.nixlore.dev>
+References: <198341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198530
-X-GitHub-Login: yswtrue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198341#issuecomment-1295973331
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+Result of `nixpkgs-review pr 198341` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+  3 packages built:
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: libfprint
-
-current version: 1.94.4
-desired version: 1.94.5
-
-###### Notify maintainers
-
-maintainers:
-abbradar
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/198530
+- jsonnet
+- python310Packages.jsonnet
+- python39Packages.jsonnet
