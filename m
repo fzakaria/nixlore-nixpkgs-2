@@ -1,42 +1,37 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Allow to specify order of pam modules
-Date: Sat, 29 Oct 2022 02:39:21 +0000
-Message-ID: <198379@nixpkgs.nixlore.dev>
+Subject: boot.plymouth.theme available options missing
+Date: Sat, 29 Oct 2022 02:41:22 +0000
+Message-ID: <198380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198379
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198380
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
 
-nixos/modules/security/pam.nix doesn't support specifying order of pam modules.
+Here you see all official themes: https://gitlab.freedesktop.org/plymouth/plymouth/-/tree/main/themes
 
 ### Steps To Reproduce
-
-N/A
+Steps to reproduce the behavior:
+1. ...
+2. ...
+3. ...
 
 ### Expected behavior
-
-We can specify a partial order to pam modules and toposort them.
+A clear and concise description of what you expected to happen.
 
 ### Screenshots
-
-N/A
+![Screenshot from 2022-10-29 04-39-14](https://user-images.githubusercontent.com/91113/198782622-6fe1cf2f-ff48-4c81-8a99-2ed03b290d45.png)
 
 ### Additional context
-
-Sometimes I need to specify the order of pam modules. For example, I want u2f to have higher priority than sshAgentAuth. Otherwise I'll be locked out when unlocking screen with yubikey since sshAgentAuth needs me to input pin. Now I have to patch nixos/modules/security/pam.nix to adjust the order.
+Add any other context about the problem here.
 
 ### Notify maintainers
 
-@stigtsp @Lassulus 
-
 ### Metadata
 
-N/A
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/198379
+GitHub: https://github.com/NixOS/nixpkgs/issues/198380
