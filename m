@@ -1,15 +1,15 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenJDK 19
-Date: Fri, 28 Oct 2022 20:38:50 +0000
-Message-ID: <195638.c1295443461@nixpkgs.nixlore.dev>
-In-Reply-To: <195638@nixpkgs.nixlore.dev>
-References: <195638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workrave: 1.10.31 -> 1.10.50
+Date: Sat, 29 Oct 2022 02:38:36 +0000
+Message-ID: <195930.merged.1667011116@nixpkgs.nixlore.dev>
+In-Reply-To: <195930@nixpkgs.nixlore.dev>
+References: <195930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195638#issuecomment-1295443461
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195930
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a build that works locally at https://github.com/jerith666/nixpkgs/compare/home-alpha-i9...jerith666:nixpkgs:openjdk-19.  Haven't done anything for Darwin, tested it much beyond a brief `jshell` session, or tested any of the adoptopenjdk stuff, though.
+Merged into master as 4f63bbc7fbfc272dabb9c0a4886f21a386690ef5.
