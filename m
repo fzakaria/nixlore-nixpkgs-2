@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.launchpadlib: 1.10.17 -> 1.10.18
-Date: Sat, 29 Oct 2022 15:42:53 +0000
-Message-ID: <198481.c1295876788@nixpkgs.nixlore.dev>
-In-Reply-To: <198481@nixpkgs.nixlore.dev>
-References: <198481@nixpkgs.nixlore.dev>
+Subject: Re: Audacity on `unstable` is the alpha version
+Date: Sat, 29 Oct 2022 15:44:02 +0000
+Message-ID: <198439.c1295877158@nixpkgs.nixlore.dev>
+In-Reply-To: <198439@nixpkgs.nixlore.dev>
+References: <198439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198481#issuecomment-1295876788
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198439#issuecomment-1295877158
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build breezy
+Wait, I don't think I set the rev wrong in #194937. ~What should it be other than `Audacity-3.2.1`?~
+
+According to https://github.com/archlinux/svntogit-community/commit/e75759ddb40682af3e95f53201dfe059763a29cb the flag `-DAUDACITY_BUILD_LEVEL=2` must be set for the build will be marked as release. I'll make a PR for this, but I still think it is pretty unrelated to the bugs.
