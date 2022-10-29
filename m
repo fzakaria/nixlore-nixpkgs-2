@@ -1,48 +1,33 @@
 From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] teensy-loader-cli: Prefer finalAttrs to rec
-Date: Sat, 29 Oct 2022 13:30:56 +0000
-Message-ID: <198461.patch.ecded186fe7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] teensy-loader-cli: Hardcode name for documentation locations
+Date: Sat, 29 Oct 2022 13:30:57 +0000
+Message-ID: <198461.patch.dd9e76c1af4e@nixpkgs.nixlore.dev>
 In-Reply-To: <198461@nixpkgs.nixlore.dev>
 References: <198461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198461/commits/ecded186fe7e3a36c13c8feb2ab4b65e013e79e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198461/commits/dd9e76c1af4e369d63485bee141973e1d30c9f95
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Came up in review of PR #198461 and should make overriding more consistent.
-
-Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
 ---
- pkgs/development/embedded/teensy-loader-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/embedded/teensy-loader-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/embedded/teensy-loader-cli/default.nix b/pkgs/development/embedded/teensy-loader-cli/default.nix
-index 93b35c73c672..f7b94a8929b5 100644
+index f7b94a8929b5..e8445a9955f2 100644
 --- a/pkgs/development/embedded/teensy-loader-cli/default.nix
 +++ b/pkgs/development/embedded/teensy-loader-cli/default.nix
-@@ -6,14 +6,14 @@
- , libusb-compat-0_1
- }:
+@@ -30,8 +30,8 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook preInstall
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "teensy-loader-cli";
-   version = "2.2";
+     install -Dm555 teensy_loader_cli $out/bin/teensy-loader-cli
+-    install -Dm444 -t $out/share/doc/${pname} *.md *.txt
+-    go-md2man -in README.md -out ${pname}.1
++    install -Dm444 -t $out/share/doc/teensy-loader-cli *.md *.txt
++    go-md2man -in README.md -out teensy-loader-cli.1
+     installManPage *.1
  
-   src = fetchFromGitHub {
-     owner = "PaulStoffregen";
-     repo = "teensy_loader_cli";
--    rev = "${version}";
-+    rev = finalAttrs.version;
-     sha256 = "sha256-C9Qhd6LhAES7X0sh4rofjAM+gxwuosahVQHeR76LyIo=";
-   };
- 
-@@ -43,4 +43,4 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl3Only;
-     platforms = platforms.unix;
-   };
--}
-+})
+     runHook postInstall
