@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cava: 0.7.4 -> 0.8.2
-Date: Sat, 29 Oct 2022 02:40:45 +0000
-Message-ID: <198052.c1295696840@nixpkgs.nixlore.dev>
-In-Reply-To: <198052@nixpkgs.nixlore.dev>
-References: <198052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdigger: 1.4.0 -> 1.5.0
+Date: Sat, 29 Oct 2022 03:00:59 +0000
+Message-ID: <198047.merged.1667012459@nixpkgs.nixlore.dev>
+In-Reply-To: <198047@nixpkgs.nixlore.dev>
+References: <198047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198052#issuecomment-1295696840
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198047
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since https://github.com/karlstav/cava/issues/398 and https://github.com/karlstav/cava/issues/419 are fixed in this update, it will be nice to revisit all `substituteInPlace` and cleanup the staled ones.
+Merged into master as c35367a21b2d0ab29292aebead46e10ea97e7f72.
