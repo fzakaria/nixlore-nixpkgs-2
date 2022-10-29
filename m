@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: add default listen port options
-Date: Sat, 29 Oct 2022 21:21:04 +0000
-Message-ID: <198529.c1295979652@nixpkgs.nixlore.dev>
-In-Reply-To: <198529@nixpkgs.nixlore.dev>
-References: <198529@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud-client segfaults at startup
+Date: Sat, 29 Oct 2022 21:21:34 +0000
+Message-ID: <198535.c1295979780@nixpkgs.nixlore.dev>
+In-Reply-To: <198535@nixpkgs.nixlore.dev>
+References: <198535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198529#issuecomment-1295979652
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198535#issuecomment-1295979780
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Personally I feel like there are too many tiny little options like this that overly complicate the code... but meh 🤷‍♂️
-
-`services.nginx.virtualHosts.<name>.listen` really isn't doing it for you?
+Ugh, it must have been something related to the runtime environment of my system, as I'm unable to reproduce it anymore :shrug:
