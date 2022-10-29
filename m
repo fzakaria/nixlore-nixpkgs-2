@@ -1,12 +1,12 @@
 From: "Rotaerk" <Rotaerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] godot3: refactor, rename from godot, and add mono builds
-Date: Sat, 22 Oct 2022 20:11:24 +0000
-Message-ID: <177578.rc1002571695@nixpkgs.nixlore.dev>
+Date: Sat, 29 Oct 2022 01:27:24 +0000
+Message-ID: <177578.rc1008602981@nixpkgs.nixlore.dev>
 In-Reply-To: <177578.rc1002525484@nixpkgs.nixlore.dev>
 References: <177578@nixpkgs.nixlore.dev> <177578.rc1002525484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177578#discussion_r1002571695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177578#discussion_r1008602981
 X-GitHub-Login: Rotaerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "pulseaudio=true"
 > +    "udev=true"
 
-Oh, and as for whether they should be disabled for headless ... given that they're on by default and the headless build instructions don't _say_ to disable them, I would guess it's not needed.  Maybe if platform = server, it just ignores these features completely.
+I just removed these three lines.  `"blah=false"`can always be appended in an overrideAttrs if needed.  Flag attributes can be added in the future to control these if it turns out there's good reason to do so...
