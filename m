@@ -1,19 +1,25 @@
-From: "derekcollison" <derekcollison@users.noreply.github.com>
+From: "aarmn" <aarmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nats-server: 2.9.3 -> 2.9.4
-Date: Sat, 29 Oct 2022 00:41:35 +0000
-Message-ID: <198360.r1160872407@nixpkgs.nixlore.dev>
-In-Reply-To: <198360@nixpkgs.nixlore.dev>
-References: <198360@nixpkgs.nixlore.dev>
+Subject: ACross: A simple and mordern client for v2ray
+Date: Sat, 29 Oct 2022 00:59:04 +0000
+Message-ID: <198367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198360#pullrequestreview-1160872407
-X-GitHub-Login: derekcollison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198367
+X-GitHub-Login: aarmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+A simple and mordern client for v2ray
 
-LGTM
+**Metadata**
+flake builds are also available
 
-Reviewed-by: derekcollison <derekcollison@users.noreply.github.com>
+* homepage URL: https://wiki.arktoria.org
+* source URL: https://github.com/ArkToria/ACross
+* license: gpl3
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/198367
