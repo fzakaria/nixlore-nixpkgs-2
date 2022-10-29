@@ -1,29 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nextcloud-client segfaults at startup
-Date: Sat, 29 Oct 2022 21:16:43 +0000
-Message-ID: <198535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: add default listen port options
+Date: Sat, 29 Oct 2022 21:21:04 +0000
+Message-ID: <198529.c1295979652@nixpkgs.nixlore.dev>
+In-Reply-To: <198529@nixpkgs.nixlore.dev>
+References: <198529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198535
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198529#issuecomment-1295979652
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Since 2868077cdc900cc66ea642e3f088edefe765579b (on nixos-22.05), nextcloud-client segfaults at startup. (I bisected it.)
+Personally I feel like there are too many tiny little options like this that overly complicate the code... but meh 🤷‍♂️
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `git checkout 2868077cdc900cc66ea642e3f088edefe765579b`
-2. `nix-build -A nextcloud-client && ./result/bin/nextcloud`
-3. Watch it fail to start with a segfault.
-
-### Expected behavior
-Application starts, no segfault.
-
-### Metadata
-NixOS 22.05
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/198535
+`services.nginx.virtualHosts.<name>.listen` really isn't doing it for you?
