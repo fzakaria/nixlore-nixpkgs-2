@@ -1,43 +1,67 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] arangodb_3_3: drop, arangodb_3_4, arangodb_3_5: mark vulnerable to CVE-2021-25938
-Date: Sat, 29 Oct 2022 22:47:22 +0000
-Message-ID: <198549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] arangodb_3_3: drop
+Date: Sat, 29 Oct 2022 22:47:23 +0000
+Message-ID: <198549.patch.bf57cc767359@nixpkgs.nixlore.dev>
+In-Reply-To: <198549@nixpkgs.nixlore.dev>
+References: <198549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198549/commits/bf57cc767359b961f6e702e306dd90c39308d9de
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-ArangoDB 3.3 is broken and not supported upstream anymore.
-3.4 and 3.5 are also not supported anymore but at least they build.
-Upgrading to 3.10 seems to require some additional work so for the time being the contribution removes the broken package and mark the remaining as vulnerable.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+ArangoDB 3.3 is broken and no more supported upstream.
+3.4 and 3.5 are not supported anymore but at least they build.
+Upgrading to 3.10 seems to require some additional work.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198549
-base-commit: 535abb755ed4f0b912bb70d2834371a358185ce8
+ pkgs/servers/nosql/arangodb/default.nix | 5 +----
+ pkgs/top-level/aliases.nix              | 1 +
+ pkgs/top-level/all-packages.nix         | 2 +-
+ 3 files changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/nosql/arangodb/default.nix b/pkgs/servers/nosql/arangodb/default.nix
+index d9f1892beca9..3fc601a233ef 100644
+--- a/pkgs/servers/nosql/arangodb/default.nix
++++ b/pkgs/servers/nosql/arangodb/default.nix
+@@ -50,13 +50,10 @@ let
+       license = licenses.asl20;
+       platforms = platforms.linux;
+       maintainers = [ maintainers.flosse ];
++      
+     };
+   };
+ in {
+-  arangodb_3_3 = common {
+-    version = "3.3.24";
+-    sha256 = "18175789j4y586qvpcsaqxmw7d6vc3s29qm1fja5c7wzimx6ilyp";
+-  };
+   arangodb_3_4 = common {
+     version = "3.4.8";
+     sha256 = "0vm94lf1i1vvs04vy68bkkv9q43rsaf1y3kfs6s3jcrs3ay0h0jn";
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index f892c5de4af0..e14125a60415 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -83,6 +83,7 @@ mapAliases ({
+   antimicro = throw "antimicro has been removed as it was broken, see antimicrox instead"; # Added 2020-08-06
+   antimicroX = antimicrox; # Added 2021-10-31
+   apple-music-electron = throw "'apple-music-electron' is end of life and has been removed, you can use 'cider' instead"; # Added 2022-10-02
++  arangodb_3_3 = throw "arangodb_3_3 has been removed as it was broken and not supported upstream since 2020-02-29"; # Added 2022-10-30
+   ardour_5 = throw "ardour_5 has been removed. see https://github.com/NixOS/nixpkgs/issues/139549"; # Added 2021-09-28
+   arduino_core = throw "'arduino_core' has been renamed to/replaced by 'arduino-core'"; # Converted to throw 2022-02-22
+   arora = throw "arora has been removed"; # Added 2020-09-09
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f923ae0d2456..580436e2e4c4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2088,7 +2088,7 @@ with pkgs;
+ 
+   inherit (callPackages ../servers/nosql/arangodb {
+     stdenv = gcc8Stdenv;
+-  }) arangodb_3_3 arangodb_3_4 arangodb_3_5;
++  }) arangodb_3_4 arangodb_3_5;
+   arangodb = arangodb_3_4;
+ 
+   # arcanist currently crashes with some workflows on php8.1, use 8.0
