@@ -1,15 +1,15 @@
-From: "NULLx76" <NULLx76@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prowlarr: 0.4.6.1969 -> 0.4.7.2016
-Date: Sat, 29 Oct 2022 12:27:01 +0000
-Message-ID: <196450.c1295822072@nixpkgs.nixlore.dev>
-In-Reply-To: <196450@nixpkgs.nixlore.dev>
-References: <196450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sqlalchemy: 1.4.41 -> 1.4.42
+Date: Sat, 29 Oct 2022 14:11:45 +0000
+Message-ID: <196318.c1295848287@nixpkgs.nixlore.dev>
+In-Reply-To: <196318@nixpkgs.nixlore.dev>
+References: <196318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196450#issuecomment-1295822072
-X-GitHub-Login: NULLx76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196318#issuecomment-1295848287
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been running this for a week now and all seems stable
+I reverted this one in python-,updates. Haven't checked the patch yet.
