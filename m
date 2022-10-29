@@ -1,37 +1,42 @@
 From: "Alexandre Iooss" <erdnaxe@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rgbds: 0.5.2 -> 0.6.0
-Date: Sat, 29 Oct 2022 05:19:01 +0000
-Message-ID: <198397.patch.3802a1d38b5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sameboy: add rgbds 0.6 compatibility
+Date: Sat, 29 Oct 2022 05:19:02 +0000
+Message-ID: <198397.patch.bfd9577640a6@nixpkgs.nixlore.dev>
 In-Reply-To: <198397@nixpkgs.nixlore.dev>
 References: <198397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198397/commits/3802a1d38b5e524f26f893674995f46e15fbaca8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198397/commits/bfd9577640a6da76f18a4946c43ee531c6c7072e
 X-GitHub-Login: erdnaxe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/rgbds/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/emulators/sameboy/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/rgbds/default.nix b/pkgs/development/compilers/rgbds/default.nix
-index 0d076f0cfae3..955635d3f84c 100644
---- a/pkgs/development/compilers/rgbds/default.nix
-+++ b/pkgs/development/compilers/rgbds/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/applications/emulators/sameboy/default.nix b/pkgs/applications/emulators/sameboy/default.nix
+index 26555acb61cb..6ae3d141b399 100644
+--- a/pkgs/applications/emulators/sameboy/default.nix
++++ b/pkgs/applications/emulators/sameboy/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, gtk3, rgbds, SDL2, wrapGAppsHook, glib }:
++{ lib, stdenv, fetchpatch, fetchFromGitHub, gtk3, rgbds, SDL2, wrapGAppsHook, glib }:
  
  stdenv.mkDerivation rec {
-   pname = "rgbds";
--  version = "0.5.2";
-+  version = "0.6.0";
-   src = fetchFromGitHub {
-     owner = "gbdev";
-     repo = "rgbds";
-     rev = "v${version}";
--    sha256 = "sha256-/GjxdB3Nt+XuKKQWjU12mS91U4FFoeP+9t0L+HsB/o8=";
-+    sha256 = "sha256-2nyjI6z6W959/Yc8EwdQVmGnG0PKwsndPLmeDlNpj18=";
-   };
-   nativeBuildInputs = [ bison flex pkg-config ];
-   buildInputs = [ libpng ];
+   pname = "sameboy";
+@@ -16,6 +16,13 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ rgbds glib wrapGAppsHook ];
+   buildInputs = [ SDL2 ];
+ 
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/LIJI32/SameBoy/commit/c0966ceebaf1cf2518427ffa3c0189d8f96ab5aa.patch";
++      hash = "sha256-2o/aWimtAKqay7SGq5Q9vLDcQKqV6Bn2xJtnjACrLUw=";
++    })
++  ];
++
+   makeFlags = [
+     "CONF=release"
+     "FREEDESKTOP=true"
