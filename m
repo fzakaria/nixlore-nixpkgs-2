@@ -1,93 +1,84 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] pgf-3.x: 3.0.0 -> 3.1.9a
-Date: Sat, 29 Oct 2022 18:33:24 +0000
-Message-ID: <198508.patch.782fca13fe10@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] pgfplots: 1.5.1 -> 1.18.1
+Date: Sat, 29 Oct 2022 18:33:25 +0000
+Message-ID: <198508.patch.1a821b629bfb@nixpkgs.nixlore.dev>
 In-Reply-To: <198508@nixpkgs.nixlore.dev>
 References: <198508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198508/commits/782fca13fe1090528eea2eec39bf76f975bc72fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198508/commits/1a821b629bfb71c69ab64459b9dbe65fa2e3da93
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../typesetting/tex/pgf-tikz/pgf-3.x.nix      | 37 +++++++++++++++++++
- pkgs/tools/typesetting/tex/pgf/3.x.nix        | 33 -----------------
+ .../typesetting/tex/pgf-tikz/pgfplots.nix     | 33 +++++++++++++++++++
+ .../typesetting/tex/pgfplots/default.nix      | 29 ----------------
  pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 38 insertions(+), 34 deletions(-)
- create mode 100644 pkgs/tools/typesetting/tex/pgf-tikz/pgf-3.x.nix
- delete mode 100644 pkgs/tools/typesetting/tex/pgf/3.x.nix
+ 3 files changed, 34 insertions(+), 30 deletions(-)
+ create mode 100644 pkgs/tools/typesetting/tex/pgf-tikz/pgfplots.nix
+ delete mode 100644 pkgs/tools/typesetting/tex/pgfplots/default.nix
 
-diff --git a/pkgs/tools/typesetting/tex/pgf-tikz/pgf-3.x.nix b/pkgs/tools/typesetting/tex/pgf-tikz/pgf-3.x.nix
+diff --git a/pkgs/tools/typesetting/tex/pgf-tikz/pgfplots.nix b/pkgs/tools/typesetting/tex/pgf-tikz/pgfplots.nix
 new file mode 100644
-index 000000000000..c40e54a41332
+index 000000000000..1e4c5c2d2fa5
 --- /dev/null
-+++ b/pkgs/tools/typesetting/tex/pgf-tikz/pgf-3.x.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/tools/typesetting/tex/pgf-tikz/pgfplots.nix
+@@ -0,0 +1,33 @@
 +{ lib
 +, stdenvNoCC
 +, fetchFromGitHub
 +}:
 +
 +stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "pgf";
-+  version = "3.1.9a";
++  pname = "pgfplots";
++  version = "1.18.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "pgf-tikz";
-+    repo = "pgf";
++    repo = "pgfplots";
 +    rev = "refs/tags/${finalAttrs.version}";
-+    hash = "sha256-7FBaDEaCpiiLMcHWGv5AnUNc5AFqtm5o/R9bJePIomk=";
++    hash = "sha256-cTfOMasBptm0lydKeNHPnjdEyFjEb88awYPn8S2m73c=";
 +  };
-+
-+  dontConfigure = true;
-+  dontBuild = true;
 +
 +  installPhase = ''
 +    runHook preInstall
 +
 +    mkdir -p $out/share/texmf-nix
-+    cp -prd doc source tex/{context,generic,latex,plain} $out/share/texmf-nix/
++    cp -prd doc tex/{context,generic,latex,plain} $out/share/texmf-nix/
 +
 +    runHook postInstall
 +  '';
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/pgf-tikz/pgf";
-+    description = "A Portable Graphic Format for TeX - version ${finalAttrs.version}";
-+    branch = lib.versions.major version;
-+    license = licenses.gpl2Plus;
++    homepage = "http://pgfplots.sourceforge.net";
++    description = "TeX package to draw plots directly in TeX in two and three dimensions";
++    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ AndersonTorres ];
 +    platforms = platforms.unix;
 +  };
 +})
-diff --git a/pkgs/tools/typesetting/tex/pgf/3.x.nix b/pkgs/tools/typesetting/tex/pgf/3.x.nix
+diff --git a/pkgs/tools/typesetting/tex/pgfplots/default.nix b/pkgs/tools/typesetting/tex/pgfplots/default.nix
 deleted file mode 100644
-index 9af41ff1f43f..000000000000
---- a/pkgs/tools/typesetting/tex/pgf/3.x.nix
+index 0a2667f284e9..000000000000
+--- a/pkgs/tools/typesetting/tex/pgfplots/default.nix
 +++ /dev/null
-@@ -1,33 +0,0 @@
--{ lib, stdenv, fetchurl, unzip }:
+@@ -1,29 +0,0 @@
+-{lib, stdenv, fetchurl, unzip}:
 -
 -stdenv.mkDerivation rec {
--  pname = "pgf";
--  version = "3.0.0";
+-  pname = "pgfplots";
+-  version = "1.5.1";
 -
 -  src = fetchurl {
--    url = "mirror://sourceforge/project/pgf/pgf/version%20${version}/pgf_${version}.tds.zip";
--    sha256 = "0kj769hyp4z2zmdv3f8xv443wcfqn5nkkbzxzqgfxjizlz81aav7";
+-    url = "mirror://sourceforge/pgfplots/pgfplots_${version}.tds.zip";
+-    sha256 = "1xajrmq35i0qlsfwydy5zzg6f1jg88hqqh5b3xsmglzrarnllbdi";
 -  };
 -
 -  nativeBuildInputs = [ unzip ];
 -
--  # Multiple files problem
--  unpackPhase = ''
--    mkdir pgf
--    cd pgf
--    unzip $src
--  '';
+-  unpackPhase = "unzip $src";
 -
 -  dontBuild = true;
 -
@@ -97,21 +88,22 @@ index 9af41ff1f43f..000000000000
 -  ";
 -
 -  meta = with lib; {
--    branch = "3";
+-    description = "TeX package to draw plots directly in TeX in two and three dimensions";
+-    homepage = "http://pgfplots.sourceforge.net";
 -    platforms = platforms.unix;
--    license = licenses.gpl2;
+-    license = licenses.gpl3Plus;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index db22c5db697e..d0b0a766dc56 100644
+index d0b0a766dc56..0a4e2fa734f3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -4047,7 +4047,7 @@ with pkgs;
- 
-   pgf2 = callPackage ../tools/typesetting/tex/pgf-tikz/pgf-2.x.nix { };
- 
--  pgf3 = callPackage ../tools/typesetting/tex/pgf/3.x.nix { };
-+  pgf3 = callPackage ../tools/typesetting/tex/pgf-tikz/pgf-3.x.nix { };
+@@ -4051,7 +4051,7 @@ with pkgs;
  
    pgf = pgf2;
+ 
+-  pgfplots = callPackage ../tools/typesetting/tex/pgfplots { };
++  pgfplots = callPackage ../tools/typesetting/tex/pgf-tikz/pgfplots.nix { };
+ 
+   pplatex = callPackage ../tools/typesetting/tex/pplatex { };
  
