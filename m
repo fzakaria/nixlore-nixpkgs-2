@@ -1,17 +1,21 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.dbus-next: Ignore tcp_connection_with_forwarding test
-Date: Sat, 29 Oct 2022 15:46:07 +0000
-Message-ID: <197968.c1295877856@nixpkgs.nixlore.dev>
-In-Reply-To: <197968@nixpkgs.nixlore.dev>
-References: <197968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nanomq: init at 0.13.0
+Date: Sat, 29 Oct 2022 16:46:36 +0000
+Message-ID: <198051.c1295897977@nixpkgs.nixlore.dev>
+In-Reply-To: <198051@nixpkgs.nixlore.dev>
+References: <198051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197968#issuecomment-1295877856
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198051#issuecomment-1295897977
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry to be a pain, maybe just add a comment as well saying why we ignore this test now.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-Yeah, sure, np <3
+Result of `nixpkgs-review pr 198051` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- nanomq
