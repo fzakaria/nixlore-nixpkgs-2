@@ -1,41 +1,79 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] wxGTK30-gtk2: migrate most packages to wxGTK{32,30-gtk3}
-Date: Sat, 29 Oct 2022 23:11:36 +0000
-Message-ID: <198552@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] odamex: migrate to wxGTK32
+Date: Sat, 29 Oct 2022 23:11:37 +0000
+Message-ID: <198552.patch.906c2a94866b@nixpkgs.nixlore.dev>
+In-Reply-To: <198552@nixpkgs.nixlore.dev>
+References: <198552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198552/commits/906c2a94866bb8685100f040fcd5c549fc5f7e63
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-As in the title.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198552
-base-commit: 6fd104a8adccfc7095faaf55941546955d123226
+ pkgs/games/odamex/default.nix | 42 ++++++++++++++++++++++++++++++-----
+ 1 file changed, 37 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/games/odamex/default.nix b/pkgs/games/odamex/default.nix
+index 7905cfaa3855..5fc1b57be5dc 100644
+--- a/pkgs/games/odamex/default.nix
++++ b/pkgs/games/odamex/default.nix
+@@ -1,4 +1,14 @@
+-{ lib, stdenv, cmake, fetchurl, pkg-config, SDL, SDL_mixer, SDL_net, wxGTK30 }:
++{ lib
++, stdenv
++, fetchurl
++, cmake
++, pkg-config
++, makeWrapper
++, SDL
++, SDL_mixer
++, SDL_net
++, wxGTK32
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "odamex";
+@@ -9,14 +19,36 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-WBqO5fWzemw1kYlY192v0nnZkbIEVuWmjWYMy+1ODPQ=";
+   };
+ 
+-  nativeBuildInputs = [ cmake pkg-config ];
+-  buildInputs = [ SDL SDL_mixer SDL_net wxGTK30 ];
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    makeWrapper
++  ];
++
++  buildInputs = [
++    SDL
++    SDL_mixer
++    SDL_net
++    wxGTK32
++  ];
++
++  installPhase = ''
++    runHook preInstall
++  '' + (if stdenv.isDarwin then ''
++    mkdir -p $out/{Applications,bin}
++    mv odalaunch/odalaunch.app $out/Applications
++    makeWrapper $out/{Applications/odalaunch.app/Contents/MacOS,bin}/odalaunch
++  '' else ''
++    make install
++  '') + ''
++    runHook postInstall
++  '';
+ 
+   meta = {
+     homepage = "http://odamex.net/";
+     description = "A client/server port for playing old-school Doom online";
+-    license = lib.licenses.gpl2;
+-    platforms = lib.platforms.linux;
++    license = lib.licenses.gpl2Only;
++    platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ MP2E ];
+   };
+ }
