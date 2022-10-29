@@ -1,45 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] oneko: use xorg.* packages directly instead of xlibsWrapper indirection
-Date: Sat, 29 Oct 2022 23:27:26 +0000
-Message-ID: <198555.patch.5fb78354f66a@nixpkgs.nixlore.dev>
-In-Reply-To: <198555@nixpkgs.nixlore.dev>
-References: <198555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvme-cli: 2.1 -> 2.2.1 and libnvme: 1.1 -> 1.2
+Date: Sat, 29 Oct 2022 23:40:44 +0000
+Message-ID: <198471.c1296022871@nixpkgs.nixlore.dev>
+In-Reply-To: <198471@nixpkgs.nixlore.dev>
+References: <198471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198555/commits/5fb78354f66a34902d708903f78977494c85238b
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198471#issuecomment-1296022871
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested as no material change in `out` output with `diffoscope`.
----
- pkgs/applications/misc/oneko/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/oneko/default.nix b/pkgs/applications/misc/oneko/default.nix
-index e8399aeb098f..17a94511e3fc 100644
---- a/pkgs/applications/misc/oneko/default.nix
-+++ b/pkgs/applications/misc/oneko/default.nix
-@@ -1,4 +1,11 @@
--{ lib, stdenv, fetchFromGitHub, imake, gccmakedep, xlibsWrapper }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, imake
-+, gccmakedep
-+, libX11
-+, libXext
-+}:
- 
- stdenv.mkDerivation rec {
-   version_name = "1.2.hanami.6";
-@@ -11,7 +18,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0vx12v5fm8ar3f1g6jbpmd3b1q652d32nc67ahkf28djbqjgcbnc";
-   };
-   nativeBuildInputs = [ imake gccmakedep ];
--  buildInputs = [ xlibsWrapper ];
-+  buildInputs = [ libX11 libXext ];
- 
-   makeFlags = [ "BINDIR=$(out)/bin" "MANPATH=$(out)/share/man" ];
-   installTargets = [ "install" "install.man" ];
+@ajs124 can you report an upstream issue for it, please?
