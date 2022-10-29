@@ -1,51 +1,17 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] arangodb_3_4, arangodb_3_5: mark vulnerable to CVE-2021-25938
-Date: Sat, 29 Oct 2022 22:47:24 +0000
-Message-ID: <198549.patch.4b9d1b984693@nixpkgs.nixlore.dev>
-In-Reply-To: <198549@nixpkgs.nixlore.dev>
-References: <198549@nixpkgs.nixlore.dev>
+Subject: Re: OpenSSL 3 planned critical bugfix coming Tuesday (2022-11-01)
+Date: Sat, 29 Oct 2022 22:49:26 +0000
+Message-ID: <198505.c1296009214@nixpkgs.nixlore.dev>
+In-Reply-To: <198505@nixpkgs.nixlore.dev>
+References: <198505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198549/commits/4b9d1b9846934b7bc8867c63491e46afa7d8d8e4
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198505#issuecomment-1296009214
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/arangodb/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+My availability during the release time frame sadly won't be great, but I'll see what I can do.
 
-diff --git a/pkgs/servers/nosql/arangodb/default.nix b/pkgs/servers/nosql/arangodb/default.nix
-index 3fc601a233ef..f049a4a85aa2 100644
---- a/pkgs/servers/nosql/arangodb/default.nix
-+++ b/pkgs/servers/nosql/arangodb/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, fetchFromGitHub, openssl, zlib, cmake, python2, perl, snappy, lzo, which, catch2, catch }:
- 
- let
--  common = { version, sha256 }: stdenv.mkDerivation {
-+  common = { version, sha256, knownVulnerabilities ? [] }: stdenv.mkDerivation {
-     pname = "arangodb";
-     inherit version;
- 
-@@ -50,16 +50,18 @@ let
-       license = licenses.asl20;
-       platforms = platforms.linux;
-       maintainers = [ maintainers.flosse ];
--      
-+      inherit knownVulnerabilities;
-     };
-   };
- in {
-   arangodb_3_4 = common {
-     version = "3.4.8";
-     sha256 = "0vm94lf1i1vvs04vy68bkkv9q43rsaf1y3kfs6s3jcrs3ay0h0jn";
-+    knownVulnerabilities = [ "CVE-2021-25938" "Upstream support ended on 2020-12-31" ];
-   };
-   arangodb_3_5 = common {
-     version = "3.5.1";
-     sha256 = "1jw3j7vaq3xgkxiqg0bafn4b2169jq7f3y0l7mrpnrpijn77rkrv";
-+    knownVulnerabilities = [ "CVE-2021-25938" "Upstream support ended on 2020-06-21" ];
-   };
- }
+The changes to our openssl3 ktls patch from 0c743ca36f22e962e9b7ab85cc10b1339c0a3e1a, which were later reverted, because 3.0.6 got withdrawn, might come in handy to whoever will be doing the update, assuming it's not going to be me.
