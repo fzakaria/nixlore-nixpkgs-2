@@ -1,41 +1,52 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fox: use xorg.* packages directly instead of xlibsWrapper indirection
-Date: Sat, 29 Oct 2022 21:41:43 +0000
-Message-ID: <198538@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fox: use xorg.* packages directly instead of xlibsWrapper indirection
+Date: Sat, 29 Oct 2022 21:41:44 +0000
+Message-ID: <198538.patch.e5b0d53559c7@nixpkgs.nixlore.dev>
+In-Reply-To: <198538@nixpkgs.nixlore.dev>
+References: <198538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198538/commits/e5b0d53559c72dfd586fa051ae19219c6234a305
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Tested as no material change in `out` output with `diffoscope`.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198538
-base-commit: 0fe05f4f1cf67e54f3eb4d59cb799c7f8e919a43
+ pkgs/development/libraries/fox/default.nix | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/fox/default.nix b/pkgs/development/libraries/fox/default.nix
+index 14233488844d..2eda944048ab 100644
+--- a/pkgs/development/libraries/fox/default.nix
++++ b/pkgs/development/libraries/fox/default.nix
+@@ -1,5 +1,17 @@
+-{ lib, stdenv, fetchurl, xlibsWrapper, libpng, libjpeg, libtiff, zlib, bzip2, libXcursor, libXrandr, libXft
+-, CoreServices ? null }:
++{ lib
++, stdenv
++, fetchurl
++, libpng
++, libjpeg
++, libtiff
++, zlib
++, bzip2
++, libXcursor
++, libXext
++, libXrandr
++, libXft
++, CoreServices ? null
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "fox";
+@@ -12,7 +24,7 @@ stdenv.mkDerivation rec {
+ 
+   patches = [ ./clang.patch ];
+ 
+-  buildInputs = [ libpng xlibsWrapper libjpeg libtiff zlib bzip2 libXcursor libXrandr libXft ]
++  buildInputs = [ libpng libjpeg libtiff zlib bzip2 libXcursor libXext libXrandr libXft ]
+     ++ lib.optional stdenv.isDarwin CoreServices;
+ 
+   doCheck = true;
