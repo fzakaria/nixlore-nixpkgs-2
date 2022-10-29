@@ -1,41 +1,43 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-font: avoid .gitignore and .gitattributes in output
-Date: Sat, 29 Oct 2022 13:44:01 +0000
-Message-ID: <198462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-font: avoid .gitignore and .gitattributes in output
+Date: Sat, 29 Oct 2022 13:44:02 +0000
+Message-ID: <198462.patch.81f7902be450@nixpkgs.nixlore.dev>
+In-Reply-To: <198462@nixpkgs.nixlore.dev>
+References: <198462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198462/commits/81f7902be45055c9272b606e4ddb532cb0ef3420
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These were previously left over in $out, as they weren't matched by `$out/*`.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+These were previously left over in $out, as they weren't matched by
+`$out/*`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198462
-base-commit: fdebb81f45a1ba2c4afca5fd9f526e1653ad0949
+ pkgs/data/fonts/go-font/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/fonts/go-font/default.nix b/pkgs/data/fonts/go-font/default.nix
+index 91ecfd291001..02e90ff1c408 100644
+--- a/pkgs/data/fonts/go-font/default.nix
++++ b/pkgs/data/fonts/go-font/default.nix
+@@ -8,14 +8,16 @@ in (fetchgit {
+   rev = "41969df76e82aeec85fa3821b1e24955ea993001";
+ 
+   postFetch = ''
+-    mv $out/* .
++    mv $out source
++    cd source
++
+     mkdir -p $out/share/fonts/truetype
+     mkdir -p $out/share/doc/go-font
+     cp font/gofont/ttfs/* $out/share/fonts/truetype
+     mv $out/share/fonts/truetype/README $out/share/doc/go-font/LICENSE
+   '';
+ 
+-  sha256 = "dteUL/4ZUq3ybL6HaLYqu2Tslx3q8VvELIY3tVC+ODo=";
++  sha256 = "175jwq16qjnd2k923n9gcbjizchy7yv4n41dm691sjwrhbl0b13x";
+ }) // {
+   meta = with lib; {
+     homepage = "https://blog.golang.org/go-fonts";
