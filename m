@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pacman: add missing PATHs
-Date: Sat, 29 Oct 2022 09:16:23 +0000
-Message-ID: <192896.merged.1667034983@nixpkgs.nixlore.dev>
-In-Reply-To: <192896@nixpkgs.nixlore.dev>
-References: <192896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] junit-report-merger: init at 4.0.0
+Date: Sat, 29 Oct 2022 12:42:22 +0000
+Message-ID: <193031.c1295825895@nixpkgs.nixlore.dev>
+In-Reply-To: <193031@nixpkgs.nixlore.dev>
+References: <193031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192896
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193031#issuecomment-1295825895
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19f597b8cc2dd2ab41ae77a4ad607876007a7da8.
+Closing this since updating this branch is too cumbersome, let's hope a better way to package node programs comes soon.
