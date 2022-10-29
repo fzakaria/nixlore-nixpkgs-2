@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runitor: 0.10.1 -> 1.0.0
-Date: Sat, 29 Oct 2022 01:26:49 +0000
-Message-ID: <197300.c1295677672@nixpkgs.nixlore.dev>
-In-Reply-To: <197300@nixpkgs.nixlore.dev>
-References: <197300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcwd: 2019-05-09 -> 1.0
+Date: Sat, 29 Oct 2022 02:30:36 +0000
+Message-ID: <197339.merged.1667010636@nixpkgs.nixlore.dev>
+In-Reply-To: <197339@nixpkgs.nixlore.dev>
+References: <197339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197300#issuecomment-1295677672
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197339
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #198371 for `release-22.05`.
+Merged into master as cdcd1c21205320ce0f7608456a04be13d0a65df0.
