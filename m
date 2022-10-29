@@ -1,15 +1,17 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyeight: 0.3.1 -> 0.3.2
-Date: Sat, 29 Oct 2022 09:53:08 +0000
-Message-ID: <198434.merged.1667037188@nixpkgs.nixlore.dev>
-In-Reply-To: <198434@nixpkgs.nixlore.dev>
-References: <198434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 224 -> 225
+Date: Sat, 29 Oct 2022 09:57:17 +0000
+Message-ID: <198428.r1160956913@nixpkgs.nixlore.dev>
+In-Reply-To: <198428@nixpkgs.nixlore.dev>
+References: <198428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198428#pullrequestreview-1160956913
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfb60e72b962bf51eb66050cf894c27dad9442b2.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
