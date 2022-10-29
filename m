@@ -1,15 +1,26 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediaelch: 2.8.16 -> 2.8.18
-Date: Sat, 29 Oct 2022 08:45:08 +0000
-Message-ID: <198352.merged.1667033108@nixpkgs.nixlore.dev>
-In-Reply-To: <198352@nixpkgs.nixlore.dev>
-References: <198352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python310Packages.aiopyarr: 22.9.0 -> 22.10.0
+Date: Sat, 29 Oct 2022 08:46:02 +0000
+Message-ID: <198433.c1295774501@nixpkgs.nixlore.dev>
+In-Reply-To: <198433@nixpkgs.nixlore.dev>
+References: <198433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198352
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198433#issuecomment-1295774501
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee8942702a0b7b8413fc75e20a07068002632819.
+Result of `nixpkgs-review pr 198433` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- home-assistant-component-tests.radarr
+
+  4 packages built:
+
+- home-assistant-component-tests.lidarr
+- home-assistant-component-tests.sonarr
+- python310Packages.aiopyarr
+- python39Packages.aiopyarr
