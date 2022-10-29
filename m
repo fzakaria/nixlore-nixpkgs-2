@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python310Packages.aiomysensors: 0.3.0 -> 0.3.1
-Date: Sat, 29 Oct 2022 18:27:15 +0000
-Message-ID: <190315.c1295928216@nixpkgs.nixlore.dev>
+Date: Sat, 29 Oct 2022 19:08:51 +0000
+Message-ID: <190315.c1295940761@nixpkgs.nixlore.dev>
 In-Reply-To: <190315@nixpkgs.nixlore.dev>
 References: <190315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190315#issuecomment-1295928216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190315#issuecomment-1295940761
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,22 +25,18 @@ Result of `nixpkgs-review pr 190315` run on x86_64-linux [1](https://github.com/
 - python39Packages.pytest-ansible
 - python39Packages.pytest-sanic
 
-  12 packages failed to build:
+  8 packages failed to build:
 
 - home-assistant-component-tests.daikin
 - home-assistant-component-tests.iaqualink
 - home-assistant-component-tests.yeelight
 - home-assistant-component-tests.zha
-- python310Packages.datasette-template-sql
 - python310Packages.gradient
-- python310Packages.openapi-core
 - python310Packages.sunpy
-- python39Packages.datasette-template-sql
 - python39Packages.gradient
-- python39Packages.openapi-core
 - python39Packages.sunpy
 
-  822 packages built:
+  826 packages built:
 
 - ansible
 - ansible-later (python310Packages.ansible-later)
@@ -761,6 +757,7 @@ Result of `nixpkgs-review pr 190315` run on x86_64-linux [1](https://github.com/
 - python310Packages.caio
 - python310Packages.cirq
 - python310Packages.cirq-rigetti
+- python310Packages.datasette-template-sql
 - python310Packages.dependency-injector
 - python310Packages.dinghy
 - python310Packages.elastic-apm
@@ -779,6 +776,7 @@ Result of `nixpkgs-review pr 190315` run on x86_64-linux [1](https://github.com/
 - python310Packages.json-logging
 - python310Packages.matrix-nio
 - python310Packages.mocket
+- python310Packages.openapi-core
 - python310Packages.ormar
 - python310Packages.parfive
 - python310Packages.pyinsteon
@@ -818,6 +816,7 @@ Result of `nixpkgs-review pr 190315` run on x86_64-linux [1](https://github.com/
 - python39Packages.cirq
 - python39Packages.cirq-rigetti
 - python39Packages.datasette
+- python39Packages.datasette-template-sql
 - python39Packages.dependency-injector
 - python39Packages.dinghy
 - python39Packages.elastic-apm
@@ -837,6 +836,7 @@ Result of `nixpkgs-review pr 190315` run on x86_64-linux [1](https://github.com/
 - python39Packages.json-logging
 - python39Packages.matrix-nio
 - python39Packages.mocket
+- python39Packages.openapi-core
 - python39Packages.ormar
 - python39Packages.parfive
 - python39Packages.parsedmarc
