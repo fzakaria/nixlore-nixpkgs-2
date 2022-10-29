@@ -1,15 +1,20 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.build: 0.8.0 -> 0.9.0
-Date: Sat, 29 Oct 2022 01:24:19 +0000
-Message-ID: <198256.merged.1667006659@nixpkgs.nixlore.dev>
-In-Reply-To: <198256@nixpkgs.nixlore.dev>
-References: <198256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] runitor: 0.10.1 -> 1.0.0
+Date: Sat, 29 Oct 2022 01:26:48 +0000
+Message-ID: <198371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198256
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198371
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 89fb685c2b5d71c075cbe6fa805a2a0ae1420d50.
+Bot-based backport to `release-22.05`, triggered by a label in #197300.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/198371
+base-commit: 040c6d8374d090f46ab0e99f1f7c27a4529ecffd
