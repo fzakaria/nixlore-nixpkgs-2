@@ -1,15 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "j0lol" <j0lol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-packages.nix: reorder TeX toolsets
-Date: Sat, 29 Oct 2022 13:42:09 +0000
-Message-ID: <198455.merged.1667050929@nixpkgs.nixlore.dev>
-In-Reply-To: <198455@nixpkgs.nixlore.dev>
-References: <198455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add package paper-note
+Date: Sat, 29 Oct 2022 13:43:23 +0000
+Message-ID: <198370.rc1008702990@nixpkgs.nixlore.dev>
+In-Reply-To: <198370.rc1008702155@nixpkgs.nixlore.dev>
+References: <198370@nixpkgs.nixlore.dev> <198370.rc1008702155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198455
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198370#discussion_r1008702990
+X-GitHub-Login: j0lol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fdebb81f45a1ba2c4afca5fd9f526e1653ad0949.
+> diff --git a/pkgs/applications/office/paper-note/default.nix b/pkgs/applications/office/paper-note/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +    vala
+> +    pkg-config
+> +    wrapGAppsHook4
+> +    appstream-glib
+> +    desktop-file-utils
+> +    libadwaita
+> +    libgee
+> +    gtksourceview5
+
+pushed
