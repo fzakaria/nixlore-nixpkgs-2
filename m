@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kluctl
-Date: Wed, 26 Oct 2022 20:15:08 +0000
-Message-ID: <187888.closed.1666815308@nixpkgs.nixlore.dev>
-In-Reply-To: <187888@nixpkgs.nixlore.dev>
-References: <187888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/nginx: add recommended brotli settings
+Date: Sat, 29 Oct 2022 09:11:07 +0000
+Message-ID: <188002.c1295778953@nixpkgs.nixlore.dev>
+In-Reply-To: <188002@nixpkgs.nixlore.dev>
+References: <188002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187888
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188002#issuecomment-1295778953
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Rebased PR and drop changes nginx modules.
+Now we can merged PR?
+
+cc @SuperSandro2000
