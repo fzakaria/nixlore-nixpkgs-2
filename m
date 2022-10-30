@@ -1,39 +1,20 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] v4l2loopback: unstable-2021-07-13 -> unstable-2022-08-05
-Date: Sun, 30 Oct 2022 18:36:15 +0000
-Message-ID: <198697.patch.d07edf7bc0f8@nixpkgs.nixlore.dev>
-In-Reply-To: <198697@nixpkgs.nixlore.dev>
-References: <198697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-22.05] tzdata: 2022e -> 2022f
+Date: Sun, 30 Oct 2022 18:39:57 +0000
+Message-ID: <198698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198697/commits/d07edf7bc0f81fbdd5f1a4d61d1f7005a18541d4
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198698
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/v4l2loopback/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `staging-22.05`, triggered by a label in #198475.
 
-diff --git a/pkgs/os-specific/linux/v4l2loopback/default.nix b/pkgs/os-specific/linux/v4l2loopback/default.nix
-index 095d873e66cb..3bb1650e8c85 100644
---- a/pkgs/os-specific/linux/v4l2loopback/default.nix
-+++ b/pkgs/os-specific/linux/v4l2loopback/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "v4l2loopback";
--  version = "unstable-2021-07-13-${kernel.version}";
-+  version = "unstable-2022-08-05-${kernel.version}";
- 
-   src = fetchFromGitHub {
-     owner = "umlaeute";
-     repo = "v4l2loopback";
--    rev = "baf9de279afc7a7c7513e9c40a0c9ff88f456af4";
--    sha256 = "sha256-uglYTeqz81fgkKYYU9Cw8x9+S088jGxDEGkb3rmkhrw==";
-+    rev = "76434ab6f71d5ecbff8a218ff6bed91ea2bf73b8";
-+    sha256 = "sha256-TdZacRkFAO2HAEbljzXeJ241VcDqSwBECq3bnn7yvBY=";
-   };
- 
-   hardeningDisable = [ "format" "pic" ];
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/198698
+base-commit: 26738b2a1dc18e2404db77a710169b679d75caf0
