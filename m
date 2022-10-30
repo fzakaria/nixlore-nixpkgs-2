@@ -1,30 +1,15 @@
-From: "aarmn" <aarmn@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mypyc command (in mypy package) setuptools error
-Date: Sun, 30 Oct 2022 08:12:12 +0000
-Message-ID: <198614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.teamcity-messages: 1.31 -> 1.32
+Date: Sun, 30 Oct 2022 08:12:17 +0000
+Message-ID: <198565.merged.1667117537@nixpkgs.nixlore.dev>
+In-Reply-To: <198565@nixpkgs.nixlore.dev>
+References: <198565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198614
-X-GitHub-Login: aarmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198565
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-mypyc doesn't work
-
-### Steps To Reproduce
-1. add mypy in system pkgs (NixOS unstable) and rebuild
-2. run mypyc
-
-### Expected behavior
-not to, throwing an error
-
-### Screenshots
-![Screenshot_20221030_112559](https://user-images.githubusercontent.com/29726901/198868316-5efb47df-457c-44e5-b9a4-b56c691964c0.png)
-
-### Notify maintainers
-@martingms @lnl7 @SuperSandro2000
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/198614
+Merged into master as dd9d23371b69a67c318377fa2419d383dfcaa15f.
