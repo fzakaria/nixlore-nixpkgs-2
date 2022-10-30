@@ -1,59 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Zaechus" <Zaechus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.motor: update disabled
-Date: Sun, 30 Oct 2022 01:24:22 +0000
-Message-ID: <198580.patch.54cb67ac972a@nixpkgs.nixlore.dev>
-In-Reply-To: <198580@nixpkgs.nixlore.dev>
-References: <198580@nixpkgs.nixlore.dev>
+Subject: libopusfile not found on lutris
+Date: Sun, 30 Oct 2022 01:33:11 +0000
+Message-ID: <198581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198580/commits/54cb67ac972aebf45cf8bd6330d72fe6ba30fa38
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198581
+X-GitHub-Login: Zaechus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/motor/default.nix           | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+### Describe the bug
+Lutris on NixOS can't launch DOSBox games by itself.
 
-diff --git a/pkgs/development/python-modules/motor/default.nix b/pkgs/development/python-modules/motor/default.nix
-index c25070a7fa86..cd819a14a879 100644
---- a/pkgs/development/python-modules/motor/default.nix
-+++ b/pkgs/development/python-modules/motor/default.nix
-@@ -9,23 +9,31 @@
- buildPythonPackage rec {
-   pname = "motor";
-   version = "3.1.1";
--  disabled = pythonOlder "3.6";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "mongodb";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-PD41ZyUFY4fYaO4Fo7kiTWcn1a6LOd81K3PWAAagmr4=";
-+    hash = "sha256-PD41ZyUFY4fYaO4Fo7kiTWcn1a6LOd81K3PWAAagmr4=";
-   };
- 
--  propagatedBuildInputs = [ pymongo ];
-+  propagatedBuildInputs = [
-+    pymongo
-+  ];
- 
--  checkInputs = [ mockupdb ];
-+  checkInputs = [
-+    mockupdb
-+  ];
- 
-   # network connections
-   doCheck = false;
- 
--  pythonImportsCheck = [ "motor" ];
-+  pythonImportsCheck = [
-+    "motor"
-+  ];
- 
-   meta = with lib; {
-     description = "Non-blocking MongoDB driver for Tornado or asyncio";
+### Screenshots
+![image](https://user-images.githubusercontent.com/19353212/198858618-f0a765b3-e49f-4a3f-b310-095698f131ae.png)
+
+### Additional context
+Likely just needs the opusfile input
+
+### Metadata
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.75, NixOS, 22.11 (Raccoon), 22.11.20221025.f994293`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `"nixos-22.05"`
+ - channels(zaechus): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/198581
