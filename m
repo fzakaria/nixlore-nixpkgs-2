@@ -1,43 +1,91 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mmseqs2: init at 14-7e284
-Date: Sun, 30 Oct 2022 07:01:42 +0000
-Message-ID: <198609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mmseqs2: init at 14-7e284
+Date: Sun, 30 Oct 2022 07:01:43 +0000
+Message-ID: <198609.patch.ed7511ad0229@nixpkgs.nixlore.dev>
+In-Reply-To: <198609@nixpkgs.nixlore.dev>
+References: <198609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198609/commits/ed7511ad0229e8e84662693642e0831e2509dd73
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-MMseqs2 (Many-against-Many sequence searching) is a software suite to search and cluster huge protein and nucleotide sequence sets.
-
-https://github.com/soedinglab/mmseqs2
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198609
-base-commit: 06e2c42ae411d57087217096cacb409ade96ac74
+ .../science/biology/mmseqs2/default.nix       | 50 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/applications/science/biology/mmseqs2/default.nix
+
+diff --git a/pkgs/applications/science/biology/mmseqs2/default.nix b/pkgs/applications/science/biology/mmseqs2/default.nix
+new file mode 100644
+index 000000000000..253f4a43a81c
+--- /dev/null
++++ b/pkgs/applications/science/biology/mmseqs2/default.nix
+@@ -0,0 +1,50 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, xxd
++, perl
++, installShellFiles
++, enableAvx2 ? stdenv.hostPlatform.avx2Support
++, enableSse4_1 ? stdenv.hostPlatform.sse4_1Support
++, enableMpi ? false
++, mpi
++, openmp
++, zlib
++, bzip2
++}:
++
++stdenv.mkDerivation rec {
++  pname = "mmseqs2";
++  version = "14-7e284";
++
++  src = fetchFromGitHub {
++    owner = "soedinglab";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-pVryZGblgMEqJl5M20CHxav269yGY6Y4ci+Gxt6SHOU=";
++  };
++
++  nativeBuildInputs = [ cmake xxd perl installShellFiles ];
++  cmakeFlags =
++    lib.optional enableAvx2 "-DHAVE_AVX2=1"
++    ++ lib.optional enableSse4_1 "-DHAVE_SSE4_1=1"
++    ++ lib.optional enableMpi "-DHAVE_MPI=1";
++
++  buildInputs =
++    lib.optionals stdenv.cc.isClang [ openmp zlib bzip2 ]
++    ++ lib.optional enableMpi mpi;
++
++  postInstall = ''
++    installShellCompletion --bash --cmd mmseqs $out/util/bash-completion.sh
++    rm -r $out/util/
++  '';
++
++  meta = with lib; {
++    description = "Ultra fast and sensitive sequence search and clustering suite";
++    homepage = "https://mmseqs.com/";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ natsukium ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 69fff1388b2e..cc02ac4238ac 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35165,6 +35165,10 @@ with pkgs;
+ 
+   minimap2 = callPackage ../applications/science/biology/minimap2 { };
+ 
++  mmseqs2 = callPackage ../applications/science/biology/mmseqs2 {
++    inherit (llvmPackages) openmp;
++  };
++
+   mosdepth = callPackage ../applications/science/biology/mosdepth { };
+ 
+   niftyreg = callPackage ../applications/science/biology/niftyreg { };
