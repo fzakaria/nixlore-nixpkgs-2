@@ -1,19 +1,24 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nextcloud25: use openssl 1.1 as a PHP extension to fix RC4 encryption
-Date: Sun, 30 Oct 2022 08:27:34 +0000
-Message-ID: <198470.r1161078747@nixpkgs.nixlore.dev>
-In-Reply-To: <198470@nixpkgs.nixlore.dev>
-References: <198470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.enlighten: fix build
+Date: Sun, 30 Oct 2022 08:35:39 +0000
+Message-ID: <198550.c1296168082@nixpkgs.nixlore.dev>
+In-Reply-To: <198550@nixpkgs.nixlore.dev>
+References: <198550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198470#pullrequestreview-1161078747
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198550#issuecomment-1296168082
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 198550` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-:-1: from me. I'm pretty sure that this is not the only occurrence in the codebase where PHP's openssl extension is used. If that's the case I don't want to disable OpenSSL 3 for everyone using Nextcloud (just because some people have that security theatre enabled).
+  1 package failed to build:
 
-I'm fine with merging that, but only if the behavior is hidden behind a flag that's called e.g. `enableBrokenCiphersForSSE` (and yes, the option's name should reflect the fact that you're using broken ciphers IMHO).
+- toil
+
+  2 packages built:
+
+- python310Packages.enlighten
+- python39Packages.enlighten
