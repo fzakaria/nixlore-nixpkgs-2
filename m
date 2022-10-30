@@ -1,26 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mypyc command (in mypy package) setuptools error
-Date: Sun, 30 Oct 2022 18:28:43 +0000
-Message-ID: <198614.c1296321570@nixpkgs.nixlore.dev>
-In-Reply-To: <198614@nixpkgs.nixlore.dev>
-References: <198614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.nvim-treesitter: add tree sitter grammars
+Date: Sun, 30 Oct 2022 18:28:46 +0000
+Message-ID: <198606.rc1008907815@nixpkgs.nixlore.dev>
+In-Reply-To: <198606.patch.ca846a348f8a@nixpkgs.nixlore.dev>
+References: <198606@nixpkgs.nixlore.dev> <198606.patch.ca846a348f8a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198614#issuecomment-1296321570
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198606#discussion_r1008907815
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mypyc creates a build directory with a setup.py file that contains the following
+> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/update.py b/pkgs/applications/editors/vim/plugins/nvim-treesitter/update.py
+> @@ -0,0 +1,96 @@
+> [...]
+> +
+> +    sha256 = subprocess.run(
+> +        cmd, stdout=subprocess.PIPE, check=True, text=True
+> +    ).stdout.strip()
+> +
+> +    generated += f"""
+> +      rev = "{rev}";
+> +      sha256 = "{sha256}";
 
-```python
-from setuptools import setup
-from mypyc.build import mypycify
+```suggestion
+    hash = subprocess.run(
+        cmd, stdout=subprocess.PIPE, check=True, text=True
+    ).stdout.strip()
 
-setup(name='mypyc_output',
-      ext_modules=mypycify([], opt_level="3", debug_level="1"),
-)
+    generated += f"""
+      rev = "{rev}";
+      hash = "{hash}";
 ```
-
-For that to work we would need to leak setuptools into the user environment. Also I think mypyc is a build tool that you shouldn't normally execute like you did which means this is not a bug. You likely want to execute mypy or dmpypy.
