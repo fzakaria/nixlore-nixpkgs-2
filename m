@@ -1,13 +1,13 @@
-From: "yrd" <yrd@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] rnote, poppler: update
-Date: Sun, 30 Oct 2022 14:15:24 +0000
-Message-ID: <194232.rc1008872106@nixpkgs.nixlore.dev>
+Date: Sun, 30 Oct 2022 14:47:03 +0000
+Message-ID: <194232.rc1008877379@nixpkgs.nixlore.dev>
 In-Reply-To: <194232.rc1008870787@nixpkgs.nixlore.dev>
 References: <194232@nixpkgs.nixlore.dev> <194232.rc1008870787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194232#discussion_r1008872106
-X-GitHub-Login: yrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194232#discussion_r1008877379
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,5 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      alsa-lib
 > +    cmake
 
-It was when I was testing it. Some compile step moaned about an executable not being found while looking for cmake. Adding it to build inputs fixed it.
-I can try and reproduce the problem if you want…
+Meson prints that CMake is not found but it only looks for it in case it is needed, even thought that is not the case most of the time. If it is actually needed, it should go to `nativeBuildInputs`.
