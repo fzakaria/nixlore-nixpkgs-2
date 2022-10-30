@@ -1,19 +1,19 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sourcehut.dispatchsrht: remove
-Date: Sun, 30 Oct 2022 08:07:14 +0000
-Message-ID: <198592.r1161076394@nixpkgs.nixlore.dev>
-In-Reply-To: <198592@nixpkgs.nixlore.dev>
-References: <198592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.mss: 6.1.0 -> 7.0.1
+Date: Sun, 30 Oct 2022 08:08:35 +0000
+Message-ID: <198589.r1161076546@nixpkgs.nixlore.dev>
+In-Reply-To: <198589@nixpkgs.nixlore.dev>
+References: <198589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198592#pullrequestreview-1161076394
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198589#pullrequestreview-1161076546
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM, thanks!
+Change looks good to me.
 
-Reviewed-by: ju1m <ju1m@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
