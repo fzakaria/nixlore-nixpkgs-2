@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vtm: 0.9.6a -> 0.9.8g
-Date: Sun, 30 Oct 2022 08:24:31 +0000
-Message-ID: <198616.patch.26a86a89a23a@nixpkgs.nixlore.dev>
-In-Reply-To: <198616@nixpkgs.nixlore.dev>
-References: <198616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.motor: 3.1.0 -> 3.1.1
+Date: Sun, 30 Oct 2022 08:25:07 +0000
+Message-ID: <198580.r1161078443@nixpkgs.nixlore.dev>
+In-Reply-To: <198580@nixpkgs.nixlore.dev>
+References: <198580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198616/commits/26a86a89a23a899e636e49d1c7c5f986a0cd7f34
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198580#pullrequestreview-1161078443
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/vtm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/misc/vtm/default.nix b/pkgs/tools/misc/vtm/default.nix
-index f3582f3a0ea5..45a23b287070 100644
---- a/pkgs/tools/misc/vtm/default.nix
-+++ b/pkgs/tools/misc/vtm/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "vtm";
--  version = "0.9.6a";
-+  version = "0.9.8g";
- 
-   src = fetchFromGitHub {
-     owner = "netxs-group";
-     repo = "vtm";
-     rev = "v${version}";
--    sha256 = "sha256-rl/QktX8pUbfTpqNCqNrAYM/N+CaAAo8+5RRCmOr7H8=";
-+    sha256 = "sha256-Q+QPRIk7EtcSZBrm9RCxSbz9cgznZQBnPwm9Qm+gH24=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
