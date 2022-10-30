@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.python-box: 6.0.2 -> 6.10.0
-Date: Sun, 30 Oct 2022 18:28:55 +0000
-Message-ID: <198641.r1161174611@nixpkgs.nixlore.dev>
-In-Reply-To: <198641@nixpkgs.nixlore.dev>
-References: <198641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.nvim-treesitter: add tree sitter grammars
+Date: Sun, 30 Oct 2022 18:34:59 +0000
+Message-ID: <198606.rc1008908587@nixpkgs.nixlore.dev>
+In-Reply-To: <198606.patch.ca846a348f8a@nixpkgs.nixlore.dev>
+References: <198606@nixpkgs.nixlore.dev> <198606.patch.ca846a348f8a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198641#pullrequestreview-1161174611
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198606#discussion_r1008908587
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/update-shell.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/update-shell.nix
+> @@ -0,0 +1,18 @@
+> +{ pkgs ? import ../../../../../.. { } }:
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Please package `update.py` with Nix using `buildPythonApplication` or simply `writeScriptBin`, instead of a mkShell shell. ~And then we can define `nvim-treesitter.passthru.updateScript` to allow simpler auto-updating.~ I forgot that vim plugins are bulk-updated in another script. Not sure how to inject this script into that though.
