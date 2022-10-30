@@ -1,21 +1,23 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sourcehut: fix #198478
+Subject: Re: [PATCH 0/3] nixos/peertube: update configuration
 Date: Sun, 30 Oct 2022 22:46:02 +0000
-Message-ID: <198720.r1161203728@nixpkgs.nixlore.dev>
-In-Reply-To: <198720@nixpkgs.nixlore.dev>
-References: <198720@nixpkgs.nixlore.dev>
+Message-ID: <198724.rc1008939376@nixpkgs.nixlore.dev>
+In-Reply-To: <198724.rc1008934796@nixpkgs.nixlore.dev>
+References: <198724@nixpkgs.nixlore.dev> <198724.rc1008934796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198720#pullrequestreview-1161203728
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198724#discussion_r1008939376
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
+> @@ -370,7 +377,7 @@ in {
+>      systemd.services.peertube-init-db = lib.mkIf cfg.database.createLocally {
+>        description = "Initialization database for PeerTube daemon";
+>        after = [ "network.target" "postgresql.service" ];
+> -      wantedBy = [ "multi-user.target" ];
+> +      requires = [ "postgresql.service" ];
 
-Definitely the better option. I originally thought this wouldn't be feasible due to cross (and prior experience with propagation), but looks like this will work fine based on the documentation.
-
-Nit: would it be a good idea to specify which non-idempotent hook was being ran (`pythonOutputDistHook`), so it's clear in the history why this just started occurring (86ab83260fa002c3a0bab81d5965b6edff376759), or does that not really matter?
-
-Reviewed-by: winterqt <winterqt@users.noreply.github.com>
+Checking with nixos test and local virtual machine.I checked work using nixos test and on a local virtual machine.
