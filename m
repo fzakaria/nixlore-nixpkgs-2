@@ -1,18 +1,24 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "yrd" <yrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Introduce mkBinaryCache function
-Date: Sun, 30 Oct 2022 10:41:07 +0000
-Message-ID: <194345.r1161095724@nixpkgs.nixlore.dev>
-In-Reply-To: <194345@nixpkgs.nixlore.dev>
-References: <194345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rnote, poppler: update
+Date: Sun, 30 Oct 2022 13:05:55 +0000
+Message-ID: <194232.rc1008851290@nixpkgs.nixlore.dev>
+In-Reply-To: <194232.rc1007671492@nixpkgs.nixlore.dev>
+References: <194232@nixpkgs.nixlore.dev> <194232.rc1007671492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194345#pullrequestreview-1161095724
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194232#discussion_r1008851290
+X-GitHub-Login: yrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/office/scribus/default.nix b/pkgs/applications/office/scribus/default.nix
+> @@ -63,10 +64,15 @@ mkDerivation rec {
+>        url = "https://github.com/scribusproject/scribus/commit/f2237b8f0b5cf7690e864a22ef7a63a6d769fa36.patch";
+>        sha256 = "FXpLoX/a2Jy3GcfzrUUyVUfEAp5wAy2UfzfVA5lhwJw=";
+>      })
+> +    # For Poppler 22.05
+> +    # Base off of https://github.com/scribusproject/scribus/commit/8acd29e97813b9132e3b51b2f05e8fac65819ed7.patch
+> +    ./poppler-22.09.0.patch
 
-- [ ] Needs a test; perhaps a NixOS VM test?
- - [ ] Needs documentation in the Nixpkgs manual.
+Yup, seems to work
