@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "yrd" <yrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] rnote, poppler: update
-Date: Sun, 30 Oct 2022 14:11:47 +0000
-Message-ID: <194232.rc1008870787@nixpkgs.nixlore.dev>
-In-Reply-To: <194232.patch.30a7d57f6a6a@nixpkgs.nixlore.dev>
-References: <194232@nixpkgs.nixlore.dev> <194232.patch.30a7d57f6a6a@nixpkgs.nixlore.dev>
+Date: Sun, 30 Oct 2022 14:15:24 +0000
+Message-ID: <194232.rc1008872106@nixpkgs.nixlore.dev>
+In-Reply-To: <194232.rc1008870787@nixpkgs.nixlore.dev>
+References: <194232@nixpkgs.nixlore.dev> <194232.rc1008870787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194232#discussion_r1008870787
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194232#discussion_r1008872106
+X-GitHub-Login: yrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,5 @@ Content-Transfer-Encoding: 8bit
 >      alsa-lib
 > +    cmake
 
-Are you sure `cmake` is needed? Meson supports it for finding dependencies but typically, `pkg-config` will be sufficient. See <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/meson-cmake.md> for more info.
+It was when I was testing it. Some compile step moaned about an executable not being found while looking for cmake. Adding it to build inputs fixed it.
+I can try and reproduce the problem if you want…
