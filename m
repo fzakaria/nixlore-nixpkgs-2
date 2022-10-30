@@ -1,56 +1,52 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] iroh: darwin build
-Date: Sun, 30 Oct 2022 17:12:02 +0000
-Message-ID: <198678.patch.be6ca3b1b4cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] fixup! iroh: darwin build
+Date: Sun, 30 Oct 2022 17:12:03 +0000
+Message-ID: <198678.patch.01c62d9f2c14@nixpkgs.nixlore.dev>
 In-Reply-To: <198678@nixpkgs.nixlore.dev>
 References: <198678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198678/commits/be6ca3b1b4cb3a3154df558d516828f55feeefc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198678/commits/01c62d9f2c141712215b0a0cb06f884438b75ea8
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/iroh/default.nix | 6 +++++-
+ pkgs/applications/networking/iroh/default.nix | 2 ++
  pkgs/top-level/all-packages.nix               | 2 +-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/iroh/default.nix b/pkgs/applications/networking/iroh/default.nix
-index 9b7cbce179a6..515ed7e8f605 100644
+index 515ed7e8f605..3fdd92d79394 100644
 --- a/pkgs/applications/networking/iroh/default.nix
 +++ b/pkgs/applications/networking/iroh/default.nix
-@@ -7,6 +7,7 @@
- , llvmPackages
+@@ -8,6 +8,7 @@
  , rocksdb
  , Security
-+, DiskArbitration
+ , DiskArbitration
++, Foundation
  }:
  
  rustPlatform.buildRustPackage rec {
-@@ -32,7 +33,10 @@ rustPlatform.buildRustPackage rec {
-     llvmPackages.clang
+@@ -36,6 +37,7 @@ rustPlatform.buildRustPackage rec {
+   ] ++ lib.optionals stdenv.isDarwin [
+     Security
+     DiskArbitration
++    Foundation
    ];
-   buildInputs = [
--  ] ++ lib.optionals stdenv.isDarwin [ Security ];
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    Security
-+    DiskArbitration
-+  ];
  
    LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
- 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4cc9ac1306d7..392a480105f0 100644
+index 392a480105f0..c3a435ed3cb6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -14224,7 +14224,7 @@ with pkgs;
    intercal = callPackage ../development/compilers/intercal { };
  
    iroh = callPackage ../applications/networking/iroh {
--    inherit (darwin.apple_sdk.frameworks) Security;
-+    inherit (darwin.apple_sdk.frameworks) Security DiskArbitration;
+-    inherit (darwin.apple_sdk.frameworks) Security DiskArbitration;
++    inherit (darwin.apple_sdk.frameworks) Security DiskArbitration Foundation;
    };
  
    irony-server = callPackage ../development/tools/irony-server {
