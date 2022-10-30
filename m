@@ -1,115 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] python310Packages.spyder: update inputs
-Date: Sun, 30 Oct 2022 20:13:16 +0000
-Message-ID: <198709.patch.86e9b3ef8a53@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] python310Packages.arviz: 0.12.1 -> 0.13.0
+Date: Sun, 30 Oct 2022 20:13:17 +0000
+Message-ID: <198709.patch.4689b87f78bf@nixpkgs.nixlore.dev>
 In-Reply-To: <198709@nixpkgs.nixlore.dev>
 References: <198709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198709/commits/86e9b3ef8a536da6861c60c34209fb7768504b15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198709/commits/4689b87f78bf70281c63c382d3bc3606b8147306
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/spyder/default.nix         | 23 +++++++++----------
- 1 file changed, 11 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/arviz/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
-index 85fe9ed37e72..a5e11ebc6f00 100644
---- a/pkgs/development/python-modules/spyder/default.nix
-+++ b/pkgs/development/python-modules/spyder/default.nix
-@@ -41,21 +41,23 @@
- , textdistance
- , three-merge
- , watchdog
--, pytestCheckHook
- }:
+diff --git a/pkgs/development/python-modules/arviz/default.nix b/pkgs/development/python-modules/arviz/default.nix
+index 8cd1ae1b83da..eb5cbc90efa9 100644
+--- a/pkgs/development/python-modules/arviz/default.nix
++++ b/pkgs/development/python-modules/arviz/default.nix
+@@ -31,7 +31,7 @@
  
  buildPythonPackage rec {
-   pname = "spyder";
-   version = "5.3.3";
-+  format = "setuptools";
+   pname = "arviz";
+-  version = "0.12.1";
++  version = "0.13.0";
+   format = "setuptools";
  
    disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-vWhwn07zgHX7/7uAz0ekNwnAiKLECCBzBq47TtTaHfE=";
-+    hash = "sha256-vWhwn07zgHX7/7uAz0ekNwnAiKLECCBzBq47TtTaHfE=";
+@@ -40,7 +40,7 @@ buildPythonPackage rec {
+     owner = "arviz-devs";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-5P6EXXAAS1Q2eNQuj/5JrDg0lPHfA5K4WaYfKaaXm9s=";
++    hash = "sha256-DGTGUMnkEQcwGR44WhmBpTBMcRcAtVIpM4YVnnlakE8=";
    };
- 
--  nativeBuildInputs = [ pyqtwebengine.wrapQtAppsHook ];
-+  nativeBuildInputs = [
-+    pyqtwebengine.wrapQtAppsHook
-+  ];
  
    propagatedBuildInputs = [
-     atomicwrites
-@@ -63,19 +65,16 @@ buildPythonPackage rec {
-     cloudpickle
-     cookiecutter
-     diff-match-patch
--    flake8
-     intervaltree
-     jedi
-     jellyfish
-     keyring
-     matplotlib
--    mccabe
-     nbconvert
-     numpy
-     numpydoc
-     psutil
-     pygments
--    pylint
-     pyls-spyder
-     pyopengl
-     pyqtwebengine
-@@ -83,7 +82,6 @@ buildPythonPackage rec {
-     python-lsp-server
-     pyxdg
-     pyzmq
--    pycodestyle
-     qdarkstyle
-     qstylizer
-     qtawesome
-@@ -96,7 +94,7 @@ buildPythonPackage rec {
-     textdistance
-     three-merge
-     watchdog
--  ];
-+  ] ++ python-lsp-server.optional-dependencies.all;
+@@ -90,6 +90,10 @@ buildPythonPackage rec {
+     "test_plot_separation"
+     "test_plot_trace_legend"
+     "test_cov"
++    # countourpy is not available at the moment
++    "test_plot_kde"
++    "test_plot_kde_2d"
++    "test_plot_pair"
+   ];
  
-   # There is no test for spyder
-   doCheck = false;
-@@ -112,15 +110,16 @@ buildPythonPackage rec {
-   };
- 
-   postPatch = ''
--    # remove dependency on pyqtwebengine
--    # this is still part of the pyqt 5.11 version we have in nixpkgs
-+    # Remove dependency on pyqtwebengine
-+    # This is still part of the pyqt 5.11 version we have in nixpkgs
-     sed -i /pyqtwebengine/d setup.py
-     substituteInPlace setup.py \
-+      --replace "qdarkstyle>=3.0.2,<3.1.0" "qdarkstyle" \
-       --replace "ipython>=7.31.1,<8.0.0" "ipython"
-   '';
- 
-   postInstall = ''
--    # add Python libs to env so Spyder subprocesses
-+    # Add Python libs to env so Spyder subprocesses
-     # created to run compute kernels don't fail with ImportErrors
-     wrapProgram $out/bin/spyder --prefix PYTHONPATH : "$PYTHONPATH"
- 
-@@ -147,7 +146,7 @@ buildPythonPackage rec {
-     downloadPage = "https://github.com/spyder-ide/spyder/releases";
-     changelog = "https://github.com/spyder-ide/spyder/blob/master/CHANGELOG.md";
-     license = licenses.mit;
--    platforms = platforms.linux;
-     maintainers = with maintainers; [ gebner ];
-+    platforms = platforms.linux;
-   };
- }
+   pythonImportsCheck = [
