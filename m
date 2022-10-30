@@ -1,21 +1,17 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] google-cloud-cpp: 1.38.0 -> 2.4.0
-Date: Sun, 30 Oct 2022 10:23:45 +0000
-Message-ID: <198469.rc1008827926@nixpkgs.nixlore.dev>
-In-Reply-To: <198469.rc1008710227@nixpkgs.nixlore.dev>
-References: <198469@nixpkgs.nixlore.dev> <198469.rc1008710227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fox: use xorg.* packages directly instead of xlibsWrapper indirection
+Date: Sun, 30 Oct 2022 10:24:12 +0000
+Message-ID: <198538.r1161093722@nixpkgs.nixlore.dev>
+In-Reply-To: <198538@nixpkgs.nixlore.dev>
+References: <198538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198469#discussion_r1008827926
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198538#pullrequestreview-1161093722
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -7318,9 +7318,6 @@ with pkgs;
->  
->    google-cloud-cpp = callPackage ../development/libraries/google-cloud-cpp {
->      openssl = openssl_1_1;
+Approved.
 
-Dropped, thanks!
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
