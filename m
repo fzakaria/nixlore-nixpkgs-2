@@ -1,43 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.python-utils: 3.3.3 -> 3.4.5
-Date: Sun, 30 Oct 2022 19:40:00 +0000
-Message-ID: <198643.c1296335468@nixpkgs.nixlore.dev>
-In-Reply-To: <198643@nixpkgs.nixlore.dev>
-References: <198643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jekyll-favicon: init at 1.1.0
+Date: Sun, 30 Oct 2022 19:40:01 +0000
+Message-ID: <198600.c1296335475@nixpkgs.nixlore.dev>
+In-Reply-To: <198600@nixpkgs.nixlore.dev>
+References: <198600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198643#issuecomment-1296335468
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198600#issuecomment-1296335475
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 198643` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I didn't notice this PR was targeting `staging`
 
-  1 package marked as broken and skipped:
-
-- truvari
-
-  2 packages failed to build:
-
-- python310Packages.gradient
-- python39Packages.gradient
-
-  16 packages built:
-
-- cura
-- portmod
-- python310Packages.angr
-- python310Packages.angrcli
-- python310Packages.angrop
-- python310Packages.baselines
-- python310Packages.numpy-stl
-- python310Packages.progressbar2
-- python310Packages.python-utils
-- python39Packages.angr
-- python39Packages.angrcli
-- python39Packages.angrop
-- python39Packages.baselines
-- python39Packages.numpy-stl
-- python39Packages.progressbar2
-- python39Packages.python-utils
+Is that a problem? I thought new changes generally should target staging.
