@@ -1,19 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qt{5,6}: disable QML disk cache by default
-Date: Sun, 30 Oct 2022 17:26:54 +0000
-Message-ID: <197010.r1161167901@nixpkgs.nixlore.dev>
-In-Reply-To: <197010@nixpkgs.nixlore.dev>
-References: <197010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-lambda: init at 0.11.2
+Date: Sun, 30 Oct 2022 18:10:20 +0000
+Message-ID: <196701.merged.1667153420@nixpkgs.nixlore.dev>
+In-Reply-To: <196701@nixpkgs.nixlore.dev>
+References: <196701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197010#pullrequestreview-1161167901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196701
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Using this since a couple of days without problems
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 30a2cfdb50ecebb528344890647ba7db16a35afc.
