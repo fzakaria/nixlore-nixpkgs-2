@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] gdal: 3.4.2 -> 3.5.2
-Date: Sun, 30 Oct 2022 13:22:43 +0000
-Message-ID: <179406.c1296257906@nixpkgs.nixlore.dev>
-In-Reply-To: <179406@nixpkgs.nixlore.dev>
-References: <179406@nixpkgs.nixlore.dev>
+Subject: Re: bitcoin: broken on aarch64-darwin
+Date: Sun, 30 Oct 2022 17:02:50 +0000
+Message-ID: <179474.c1296302824@nixpkgs.nixlore.dev>
+In-Reply-To: <179474@nixpkgs.nixlore.dev>
+References: <179474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179406#issuecomment-1296257906
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179474#issuecomment-1296302824
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are `libheif` and/or `libjxl` not propagating their dependencies properly?
-
-Yes
+Still broken [on Hydra](https://hydra.nixos.org/job/nixpkgs/nixpkgs-unstable-aarch64-darwin/bitcoin.aarch64-darwin) with "Killed: 9". Looks like binaries are not signed before `checkPhase`.
