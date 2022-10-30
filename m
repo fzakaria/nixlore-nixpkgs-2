@@ -1,65 +1,27 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniupnpc_1: drop
-Date: Sun, 30 Oct 2022 16:52:48 +0000
-Message-ID: <198637.c1296300884@nixpkgs.nixlore.dev>
-In-Reply-To: <198637@nixpkgs.nixlore.dev>
-References: <198637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sourcehut: fix build
+Date: Sun, 30 Oct 2022 16:53:24 +0000
+Message-ID: <198586.rc1008895048@nixpkgs.nixlore.dev>
+In-Reply-To: <198586.rc1008788928@nixpkgs.nixlore.dev>
+References: <198586@nixpkgs.nixlore.dev> <198586.rc1008788928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198637#issuecomment-1296300884
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198586#discussion_r1008895048
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 198637` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/version-management/sourcehut/core.nix b/pkgs/applications/version-management/sourcehut/core.nix
+> @@ -92,6 +89,13 @@ buildPythonPackage rec {
+> [...]
+>    pythonImportsCheck = [ "srht" ];
+>  
+> +  # "actual" is a misnomer. We need to pass through these inputs to dependent services but we also don't want
+> +  # to pass through hooks, because we don't want hooks to run twice (when it's possible for them to do so).
+> +  passthru.actualNativeBuildInputs = [
+> +    sassc
+> +    nodejs
+> +  ];
 
-  4 packages failed to build:
-
-- pivx
-- pivxd
-- retroshare
-- swift-im
-
-  40 packages built:
-
-- aeon
-- aerc
-- bitcoin-abc
-- bitcoin-classic
-- bitcoin-unlimited
-- bitcoind-abc
-- bitcoind-classic
-- bitcoind-unlimited
-- dante
-- dogecoin
-- dolphin-emu
-- dolphin-emu-beta
-- dolphin-emu-primehack
-- drawpile
-- eiskaltdcpp
-- flycast
-- fragments
-- haven-cli
-- i2pd
-- libtransmission
-- litecoin
-- litecoind
-- lutris
-- lutris-free
-- masari
-- miniupnpc
-- monero-cli
-- monero-gui
-- namecoin
-- namecoind
-- pshs
-- qodem
-- sumokoin
-- swiften
-- torrential
-- transmission
-- transmission-gtk
-- transmission-qt
-- warzone2100
-- zeroadPackages.zeroad-unwrapped
+I think it's fine.
