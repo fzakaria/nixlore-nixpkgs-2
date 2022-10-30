@@ -1,15 +1,15 @@
 From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hysteria: 1.2.1 -> 1.2.2
-Date: Sun, 30 Oct 2022 21:41:11 +0000
-Message-ID: <197569.merged.1667166071@nixpkgs.nixlore.dev>
-In-Reply-To: <197569@nixpkgs.nixlore.dev>
-References: <197569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prl-tools: 18.0.2-53077 -> 18.0.3-53079
+Date: Sun, 30 Oct 2022 21:50:17 +0000
+Message-ID: <197993.merged.1667166617@nixpkgs.nixlore.dev>
+In-Reply-To: <197993@nixpkgs.nixlore.dev>
+References: <197993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197993
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8697606550df078a647132a63a2e9c85e0ab73c.
+Merged into master as bdfa46031dec0a0591ead277daa55bbb45ac9034.
