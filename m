@@ -1,15 +1,19 @@
-From: "svrana" <svrana@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctlptl: 0.8.10 -> 0.8.11
-Date: Sun, 30 Oct 2022 15:48:38 +0000
-Message-ID: <198468.c1296288632@nixpkgs.nixlore.dev>
-In-Reply-To: <198468@nixpkgs.nixlore.dev>
-References: <198468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.django_silk: 5.0.1 -> 5.0.2
+Date: Sun, 30 Oct 2022 16:06:30 +0000
+Message-ID: <198522.r1161158718@nixpkgs.nixlore.dev>
+In-Reply-To: <198522@nixpkgs.nixlore.dev>
+References: <198522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198468#issuecomment-1296288632
-X-GitHub-Login: svrana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198522#pullrequestreview-1161158718
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested with kind backend (which was the update here), works as expected.
+Approved.
+
+LGTM. `nixpkgs-review` happy, macos 10.15 & nixos x86_64.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
