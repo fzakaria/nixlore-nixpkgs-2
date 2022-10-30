@@ -1,15 +1,15 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mysql-shell: 8.0.30 -> 8.0.31
-Date: Sun, 30 Oct 2022 00:43:26 +0000
-Message-ID: <196770.reopened.1667090606@nixpkgs.nixlore.dev>
-In-Reply-To: <196770@nixpkgs.nixlore.dev>
-References: <196770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] grilo: add darwin support
+Date: Sun, 30 Oct 2022 03:42:22 +0000
+Message-ID: <196850.c1296090458@nixpkgs.nixlore.dev>
+In-Reply-To: <196850@nixpkgs.nixlore.dev>
+References: <196850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196770
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196850#issuecomment-1296090458
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@ofborg build grilo
