@@ -1,32 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/k3s: fix multi-node test
-Date: Sun, 30 Oct 2022 17:23:47 +0000
-Message-ID: <198390.rc1008898750@nixpkgs.nixlore.dev>
-In-Reply-To: <198390.rc1008858900@nixpkgs.nixlore.dev>
-References: <198390@nixpkgs.nixlore.dev> <198390.rc1008858900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plasma5: make kpackage able to resolve dependencies
+Date: Sun, 30 Oct 2022 17:27:58 +0000
+Message-ID: <198287.c1296308798@nixpkgs.nixlore.dev>
+In-Reply-To: <198287@nixpkgs.nixlore.dev>
+References: <198287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198390#discussion_r1008898750
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198287#issuecomment-1296308798
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/k3s/multi-node.nix b/nixos/tests/k3s/multi-node.nix
-> @@ -138,12 +138,15 @@ import ../make-test-python.nix ({ pkgs, lib, ... }:
-> [...]
-> +
->        # wait for the agent to show up
->        server.wait_until_succeeds("k3s kubectl get node agent")
->  
->        for m in machines:
-> -      '' # Fix-Me: Tests fail for 'aarch64-linux' as: "CONFIG_CGROUP_FREEZER: missing (fail)"
-> -      + lib.optionalString (!pkgs.stdenv.isAarch64) ''m.succeed("k3s check-config")'' + ''
-> +          # Fix-Me: Tests fail for 'aarch64-linux' as: "CONFIG_CGROUP_FREEZER: missing (fail)"
+Does not work for me and installs still fail.
 
-Will check. Patch was in previous version.
-
-Update: On removing branching, still errors, but as:
-> Exception: command `k3s check-config` failed (exit code 2)
-
-If someone has a fix, just propose a PR.
+```
+Installation of /tmp/OxYexI-com.github.vinceliuice.Layan.tar.xz failed: Could not install dependency: 'kns://colorschemes.knsrc/api.kde-look.org/1325239'
+```
