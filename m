@@ -1,26 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.add-trailing-comma: 2.2.3 -> 2.3.0
-Date: Sat, 29 Oct 2022 16:32:20 +0000
-Message-ID: <195195.rc1008726709@nixpkgs.nixlore.dev>
-In-Reply-To: <195195.rc990761322@nixpkgs.nixlore.dev>
-References: <195195@nixpkgs.nixlore.dev> <195195.rc990761322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nusmv: init at 2.6.0
+Date: Sun, 30 Oct 2022 19:03:23 +0000
+Message-ID: <195226.merged.1667156603@nixpkgs.nixlore.dev>
+In-Reply-To: <195226@nixpkgs.nixlore.dev>
+References: <195226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195195#discussion_r1008726709
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195226
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/add-trailing-comma/default.nix b/pkgs/development/python-modules/add-trailing-comma/default.nix
-> @@ -8,7 +8,7 @@
->  
->  buildPythonPackage rec {
->    pname = "add-trailing-comma";
-> -  version = "2.2.3";
-> +  version = "2.3.0";
->    format = "setuptools";
->  
->    disabled = pythonOlder "3.7";
-
-Ah, I just looked at the removed classifiers, you're right
+Merged into master as eb7b3043ff6a0e400468e4078325dfdf9d2f10aa.
