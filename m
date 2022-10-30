@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awsebcli: fixup, use colorama from nixpkgs
-Date: Sun, 30 Oct 2022 00:05:51 +0000
-Message-ID: <198400.merged.1667088351@nixpkgs.nixlore.dev>
-In-Reply-To: <198400@nixpkgs.nixlore.dev>
-References: <198400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mautrix-facebook: add new required config option
+Date: Sun, 30 Oct 2022 00:06:19 +0000
+Message-ID: <198525.c1296029854@nixpkgs.nixlore.dev>
+In-Reply-To: <198525@nixpkgs.nixlore.dev>
+References: <198525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198400
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198525#issuecomment-1296029854
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 3aab0da1c8fadc603e3d057a30ea501ef0ae0bf8.
+I got an explicit error that this open is required and not set. Away from the exact log right now but it was very clear.
