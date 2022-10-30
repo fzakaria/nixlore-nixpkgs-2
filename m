@@ -1,15 +1,15 @@
-From: "tmarkov" <tmarkov@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ulauncher: 5.12.1 -> 5.15.0
-Date: Sun, 30 Oct 2022 13:01:59 +0000
-Message-ID: <196410.c1296253411@nixpkgs.nixlore.dev>
-In-Reply-To: <196410@nixpkgs.nixlore.dev>
-References: <196410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING.md: "no squash merges"
+Date: Sun, 30 Oct 2022 15:38:17 +0000
+Message-ID: <196153.c1296286732@nixpkgs.nixlore.dev>
+In-Reply-To: <196153@nixpkgs.nixlore.dev>
+References: <196153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196410#issuecomment-1296253411
-X-GitHub-Login: tmarkov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196153#issuecomment-1296286732
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup, I can build and run it.
+I think this discussion is orthogonal to the proposed addition, since it only says that "we prefer not to use" squash merges?
