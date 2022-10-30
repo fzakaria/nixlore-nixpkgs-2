@@ -1,27 +1,15 @@
-From: "typetetris" <typetetris@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] timescaledb_toolkit: init at 1.14.0
-Date: Sun, 30 Oct 2022 15:27:01 +0000
-Message-ID: <186276.rc1008883173@nixpkgs.nixlore.dev>
-In-Reply-To: <186276.rc957067824@nixpkgs.nixlore.dev>
-References: <186276@nixpkgs.nixlore.dev> <186276.rc957067824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] recoll: fix no/bad configuration error on darwin
+Date: Sun, 30 Oct 2022 15:40:10 +0000
+Message-ID: <186368.merged.1667144410@nixpkgs.nixlore.dev>
+In-Reply-To: <186368@nixpkgs.nixlore.dev>
+References: <186368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186276#discussion_r1008883173
-X-GitHub-Login: typetetris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186368
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cargo-pgx/buildPgxExtension.nix b/pkgs/development/tools/rust/cargo-pgx/buildPgxExtension.nix
-> @@ -0,0 +1,177 @@
-> [...]
-> +      pkg-config
-> +      rustPlatform.bindgenHook
-> +    ];
-> +
-> +    postPatch = ''
-> +      ${args.postPatch or ""}
-> +      patchShebangs .
-> +    '';
-
-I think it is not necessary at all and if someone needs it, he can set `postPatch` himself. I will remove it.
+Merged into master as 575bb5a4a0fac1347d7e0f9aae6f8ef8b8085b8c.
