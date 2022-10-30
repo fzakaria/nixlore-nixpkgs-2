@@ -1,54 +1,42 @@
-From: "Zhaofeng Li" <hello@zhaofeng.li>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] rl-2211: Mention the cemu-ti rename
-Date: Sun, 30 Oct 2022 03:01:54 +0000
-Message-ID: <198590.patch.4f578293039a@nixpkgs.nixlore.dev>
-In-Reply-To: <198590@nixpkgs.nixlore.dev>
-References: <198590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boehmgc: disabled tests on powerpc64le-linux
+Date: Sun, 30 Oct 2022 03:13:14 +0000
+Message-ID: <198591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198590/commits/4f578293039ab1f2bc044c3005c62574a8107314
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198591
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The cemu-ti rename was done in #188939.
----
- .../manual/from_md/release-notes/rl-2211.section.xml   | 10 ++++++++++
- nixos/doc/manual/release-notes/rl-2211.section.md      |  2 ++
- 2 files changed, 12 insertions(+)
+###### Description of changes
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-index 0fc9bdba99b1..7bc0391c725c 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-@@ -714,6 +714,16 @@
-           instead.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          The
-+          <link xlink:href="https://ce-programming.github.io/CEmu">CEmu
-+          TI-84 Plus CE emulator</link> package has been renamed to
-+          <literal>cemu-ti</literal>. The
-+          <link xlink:href="https://cemu.info">Cemu Wii U
-+          emulator</link> is now packaged as <literal>cemu</literal>.
-+        </para>
-+      </listitem>
-       <listitem>
-         <para>
-           <literal>systemd-networkd</literal> v250 deprecated, renamed,
-diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-index a5d0b2dbcf9d..465ae72636b5 100644
---- a/nixos/doc/manual/release-notes/rl-2211.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2211.section.md
-@@ -233,6 +233,8 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
- 
- - The `aws` package has been removed due to being abandoned by the upstream. It is recommended to use `awscli` or `awscli2` instead.
- 
-+- The [CEmu TI-84 Plus CE emulator](https://ce-programming.github.io/CEmu) package has been renamed to `cemu-ti`. The [Cemu Wii U emulator](https://cemu.info) is now packaged as `cemu`.
-+
- - `systemd-networkd` v250 deprecated, renamed, and moved some sections and settings which leads to the following breaking module changes:
- 
-    * `systemd.network.networks.<name>.dhcpV6PrefixDelegationConfig` is renamed to `systemd.network.networks.<name>.dhcpPrefixDelegationConfig`.
+See https://github.com/ivmai/bdwgc/issues/376, the upstream bug has not been fixed.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] powerpc64le-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/198591
+base-commit: 2f74bf9ce86149f3094c86ee93d695864bad1b90
