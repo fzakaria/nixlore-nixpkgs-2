@@ -1,15 +1,17 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_xautolock:_use_xorg.*_packages_directly_instead?= =?utf-8?q?_of_xlibsWrapper_indir=E2=80=A6?=
-Date: Sun, 30 Oct 2022 10:35:20 +0000
-Message-ID: <198485.merged.1667126120@nixpkgs.nixlore.dev>
-In-Reply-To: <198485@nixpkgs.nixlore.dev>
-References: <198485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfe: use xorg.* packages directly instead of xlibsWrapper indirection
+Date: Sun, 30 Oct 2022 10:36:14 +0000
+Message-ID: <198483.r1161095148@nixpkgs.nixlore.dev>
+In-Reply-To: <198483@nixpkgs.nixlore.dev>
+References: <198483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198483#pullrequestreview-1161095148
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 229fa2fd6da968085fc3a4225c5ed84ab76fc02b.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
