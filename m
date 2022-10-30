@@ -1,48 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] python310Packages.aesara: 2.8.1 -> 2.8.4
-Date: Sun, 30 Oct 2022 20:13:11 +0000
-Message-ID: <198709.patch.86905139ba67@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] python310Packages.aeppl: 0.0.35 -> 0.0.38
+Date: Sun, 30 Oct 2022 20:13:12 +0000
+Message-ID: <198709.patch.79af3041e6e4@nixpkgs.nixlore.dev>
 In-Reply-To: <198709@nixpkgs.nixlore.dev>
 References: <198709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198709/commits/86905139ba6775102509822917610210e4107a89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198709/commits/79af3041e6e42209dcff1ea79879dfc5f6f0fc0b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aesara/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aeppl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aesara/default.nix b/pkgs/development/python-modules/aesara/default.nix
-index d4f3c1160517..968652d9adf6 100644
---- a/pkgs/development/python-modules/aesara/default.nix
-+++ b/pkgs/development/python-modules/aesara/default.nix
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/aeppl/default.nix b/pkgs/development/python-modules/aeppl/default.nix
+index 2edf88c4cf4a..bbd13871f676 100644
+--- a/pkgs/development/python-modules/aeppl/default.nix
++++ b/pkgs/development/python-modules/aeppl/default.nix
+@@ -11,7 +11,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "aeppl";
+-  version = "0.0.35";
++  version = "0.0.38";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
      owner = "aesara-devs";
-     repo = "aesara";
-     rev = "refs/tags/rel-${version}";
--    hash = "sha256-Mt1IweQkPqxv+ynezdFHTJXU/oTOwhPkY49GzFJpPaM=";
-+    hash = "sha256-xtnz+qKW2l8ze0EXdL9mkx0MzfAnmauC9042W2cVc5o=";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-HUcLa/9fTUBJYszo1SiG08t7DQiNSd8EsINkJpAeLsY=";
++    hash = "sha256-B9ZZEzGW4i0RRUaTAYiQ7+7pe4ArpSGcp/x4B6G7EYo=";
    };
  
-   nativeBuildInputs = [
-@@ -74,14 +74,15 @@ buildPythonPackage rec {
-     "tests/scan/"
-     "tests/tensor/"
-     "tests/sandbox/"
-+    "tests/sparse/sandbox/"
-   ];
- 
-   meta = with lib; {
--    broken = (stdenv.isLinux && stdenv.isAarch64);
-     description = "Python library to define, optimize, and efficiently evaluate mathematical expressions involving multi-dimensional arrays";
-     homepage = "https://github.com/aesara-devs/aesara";
-     changelog = "https://github.com/aesara-devs/aesara/releases";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ Etjean ];
-+    broken = (stdenv.isLinux && stdenv.isAarch64);
-   };
- }
+   propagatedBuildInputs = [
