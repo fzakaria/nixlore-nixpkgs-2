@@ -1,53 +1,27 @@
-From: "Elinvention" <Elinvention@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pipewire and clight don't play well together anymore: Setting Pixel Format: Device or resource busy
-Date: Sun, 30 Oct 2022 23:22:28 +0000
-Message-ID: <198732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cemu: init at 2.0-10
+Date: Sun, 30 Oct 2022 23:31:51 +0000
+Message-ID: <198590.rc1008945417@nixpkgs.nixlore.dev>
+In-Reply-To: <198590@nixpkgs.nixlore.dev>
+References: <198590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198732
-X-GitHub-Login: Elinvention
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198590#discussion_r1008945417
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I had a working setup of clight and pipewire. My last working generation was October the 8th. The next generation I built, dated October the 13th, does not work anymore. If I stop the pipewire service, clight can access the webcam again.
+> diff --git a/pkgs/development/libraries/cubeb/default.nix b/pkgs/development/libraries/cubeb/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +, speexdsp
+> +, lazyLoad ? true
+> +}:
+> +
+> +let
+> +  version = "unstable-2022-10-18";
+> +  rev = "27d2a102b0b75d9e49d43bc1ea516233fb87d778";
+> +  hash = "sha256-q+uz1dGU4LdlPogL1nwCR/KuOX4Oy3HhMdA6aJylBRk=";
 
-### Steps To Reproduce
-1. start clightd and clight with their respective systemd services
-2. run `busctl --expect-reply=false --user call org.clight.clight /org/clight/clight org.clight.clight Capture "bb" false false`
-
-### Expected behavior
-The webcam should blink for a second and then clight should update the monitor's backlight based on ambient brightness. This should work together with pipewire.
-Instead cligthd logs this:
-```
-Setting Pixel Format: Device or resource busy
-```
-and monitor backlight remains unaltered.
-
-### Screenshots
-
-### Additional context
-
-### Notify maintainers
-
-@eadwu
-@jtojnar
-@Kranzes
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.75, NixOS, 22.05 (Quokka), 22.05.3900.26eb67abc9a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(root): `"nixos-22.05, nixos-unstable"`
- - channels(elia): `"home-manager-22.05.tar.gz"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/198732
+Any reason for not defining those inside the `mkDerivation` attrset instead?
