@@ -1,24 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.python-box: 6.0.2 -> 6.10.0
-Date: Sun, 30 Oct 2022 18:26:17 +0000
-Message-ID: <198641.c1296321113@nixpkgs.nixlore.dev>
-In-Reply-To: <198641@nixpkgs.nixlore.dev>
-References: <198641@nixpkgs.nixlore.dev>
+Subject: Re: mypyc command (in mypy package) setuptools error
+Date: Sun, 30 Oct 2022 18:28:43 +0000
+Message-ID: <198614.c1296321570@nixpkgs.nixlore.dev>
+In-Reply-To: <198614@nixpkgs.nixlore.dev>
+References: <198614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198641#issuecomment-1296321113
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198614#issuecomment-1296321570
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 198641` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+mypyc creates a build directory with a setup.py file that contains the following
 
-  6 packages built:
+```python
+from setuptools import setup
+from mypyc.build import mypycify
 
-- python310Packages.pytenable
-- python310Packages.python-box
-- python310Packages.restfly
-- python39Packages.pytenable
-- python39Packages.python-box
-- python39Packages.restfly
+setup(name='mypyc_output',
+      ext_modules=mypycify([], opt_level="3", debug_level="1"),
+)
+```
+
+For that to work we would need to leak setuptools into the user environment. Also I think mypyc is a build tool that you shouldn't normally execute like you did which means this is not a bug. You likely want to execute mypy or dmpypy.
