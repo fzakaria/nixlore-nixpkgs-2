@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bundlewrap: init at 4.15.0
-Date: Sun, 30 Oct 2022 21:35:22 +0000
-Message-ID: <197904.merged.1667165722@nixpkgs.nixlore.dev>
-In-Reply-To: <197904@nixpkgs.nixlore.dev>
-References: <197904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hysteria: 1.2.1 -> 1.2.2
+Date: Sun, 30 Oct 2022 21:41:11 +0000
+Message-ID: <197569.merged.1667166071@nixpkgs.nixlore.dev>
+In-Reply-To: <197569@nixpkgs.nixlore.dev>
+References: <197569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197904
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197569
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 025ba5cc19af6ef8443ae27e684e8c60a0bbe5b1.
+Merged into master as a8697606550df078a647132a63a2e9c85e0ab73c.
