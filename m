@@ -1,19 +1,29 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.nvim-treesitter: add tree sitter grammars
-Date: Sun, 30 Oct 2022 19:29:38 +0000
-Message-ID: <198606.rc1008914981@nixpkgs.nixlore.dev>
-In-Reply-To: <198606.rc1008908587@nixpkgs.nixlore.dev>
-References: <198606@nixpkgs.nixlore.dev> <198606.rc1008908587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] iroh: init at 0.1.0
+Date: Sun, 30 Oct 2022 19:29:44 +0000
+Message-ID: <198678.rc1008914991@nixpkgs.nixlore.dev>
+In-Reply-To: <198678.patch.00c21a7528b2@nixpkgs.nixlore.dev>
+References: <198678@nixpkgs.nixlore.dev> <198678.patch.00c21a7528b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198606#discussion_r1008914981
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198678#discussion_r1008914991
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/update-shell.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/update-shell.nix
-> @@ -0,0 +1,18 @@
-> +{ pkgs ? import ../../../../../.. { } }:
+> diff --git a/pkgs/applications/networking/iroh/default.nix b/pkgs/applications/networking/iroh/default.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +        --replace 'use git_version::git_version;' ""
+> +    done
+> +  '';
+> +
+> +  checkFlags = [
+> +    "--skip=node::tests::test_fetch_providers_grpc_dht"
+> +    "--skip=node::tests::test_fetch_providers_mem_dht"
+> +    "--skip=node::tests::test_fetch_providers_uds_dht"
 
-imo just running the script here is simpler as opposed to having to `nix run` and "compie" the script. this is also what the vim update script is doing atm
+```suggestion
+    "--skip=node::tests::test_fetch_providers_"
+```
