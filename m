@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywlroots: 0.15.22 -> 0.15.24
-Date: Sun, 30 Oct 2022 03:37:25 +0000
-Message-ID: <198474.merged.1667101045@nixpkgs.nixlore.dev>
-In-Reply-To: <198474@nixpkgs.nixlore.dev>
-References: <198474@nixpkgs.nixlore.dev>
+Subject: Re: sourcehut.buildsrht fails to build
+Date: Sun, 30 Oct 2022 03:41:11 +0000
+Message-ID: <198478.c1296090189@nixpkgs.nixlore.dev>
+In-Reply-To: <198478@nixpkgs.nixlore.dev>
+References: <198478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198474
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198478#issuecomment-1296090189
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe41202cc46c8732279257b6d0a61aab405ced65.
+Thank you!
