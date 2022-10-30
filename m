@@ -1,15 +1,20 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.sphinxext-opengraph: 0.6.3 -> 0.7.0
-Date: Sun, 30 Oct 2022 14:21:53 +0000
-Message-ID: <198652.closed.1667139713@nixpkgs.nixlore.dev>
-In-Reply-To: <198652@nixpkgs.nixlore.dev>
-References: <198652@nixpkgs.nixlore.dev>
+Subject: request: `pkgs.formats.kdl` to support applications adopting KDL config language
+Date: Sun, 30 Oct 2022 14:24:21 +0000
+Message-ID: <198655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198652
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198655
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+**Project description**
+
+Zellij, for example, as adopted KDL as a config language/format.
+
+It would be nice if there was similar support for KDL like we have for JSON/YAML/etc.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/198655
