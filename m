@@ -1,33 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/peertube: update configuration
-Date: Sun, 30 Oct 2022 22:14:44 +0000
-Message-ID: <198724.rc1008935065@nixpkgs.nixlore.dev>
-In-Reply-To: <198724.patch.c4f9538875af@nixpkgs.nixlore.dev>
-References: <198724@nixpkgs.nixlore.dev> <198724.patch.c4f9538875af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: 0.0.424 -> 0.0.425
+Date: Sun, 30 Oct 2022 22:16:06 +0000
+Message-ID: <198710.merged.1667168166@nixpkgs.nixlore.dev>
+In-Reply-To: <198710@nixpkgs.nixlore.dev>
+References: <198710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198724#discussion_r1008935065
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198710
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
-> @@ -560,6 +583,13 @@ in {
-> [...]
-> +
-> +            ${lib.optionalString cfg.enableWebHttps ''
-> +              add_header Strict-Transport-Security      'max-age=63072000; includeSubDomains';
-> +            ''}
-> +            ${lib.optionalString config.services.nginx.virtualHosts.${cfg.localDomain}.http3 ''
-> +              add_header Alt-Svc                        'h3=":443"; ma=86400';
-> +            ''}
->            '';
-
-```suggestion
-          '' + lib.optionalString cfg.enableWebHttps ''
-            add_header Strict-Transport-Security      'max-age=63072000; includeSubDomains';
-          '' + lib.optionalString config.services.nginx.virtualHosts.${cfg.localDomain}.http3 ''
-            add_header Alt-Svc                        'h3=":443"; ma=86400';
-          '';
-```
+Merged into master as 897860d399742bdae2b8ee57cafed02138cc8cfb.
