@@ -1,17 +1,15 @@
-From: "typetetris" <typetetris@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] timescaledb_toolkit: init at 1.14.0
-Date: Sun, 30 Oct 2022 19:39:21 +0000
-Message-ID: <186276.c1296335332@nixpkgs.nixlore.dev>
-In-Reply-To: <186276@nixpkgs.nixlore.dev>
-References: <186276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scapy: build with libpcap
+Date: Sun, 30 Oct 2022 19:48:04 +0000
+Message-ID: <186349.c1296336934@nixpkgs.nixlore.dev>
+In-Reply-To: <186349@nixpkgs.nixlore.dev>
+References: <186349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186276#issuecomment-1296335332
-X-GitHub-Login: typetetris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186349#issuecomment-1296336934
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also please squash the review commits to follow the contributing guide.
-
-Partially done. Kept two different commits for cargo-pgx changes and adding timescaledb_toolkit. I would have done two pull requests, but the second one would bring the first tests for the first one, which seems awkward.
+There's no build regressions, landing. (The few packages that nixpkgs-review says fail to build fail already on master.)
