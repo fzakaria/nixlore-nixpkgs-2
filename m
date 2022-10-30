@@ -1,15 +1,15 @@
-From: "nthorne" <nthorne@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conan: 1.49.0 -> 1.53.0
-Date: Sat, 29 Oct 2022 09:57:08 +0000
-Message-ID: <196936.c1295789206@nixpkgs.nixlore.dev>
-In-Reply-To: <196936@nixpkgs.nixlore.dev>
-References: <196936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mysql-shell: 8.0.30 -> 8.0.31
+Date: Sun, 30 Oct 2022 00:43:26 +0000
+Message-ID: <196770.reopened.1667090606@nixpkgs.nixlore.dev>
+In-Reply-To: <196770@nixpkgs.nixlore.dev>
+References: <196770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196936#issuecomment-1295789206
-X-GitHub-Login: nthorne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196770
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Worked just fine on my NixOS x86_64 installation
+Reopened.
