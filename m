@@ -1,27 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mattermost: huge rewrite/refactor
-Date: Sun, 30 Oct 2022 21:16:37 +0000
-Message-ID: <198040.rc1008927594@nixpkgs.nixlore.dev>
-In-Reply-To: <198040.rc1008925976@nixpkgs.nixlore.dev>
-References: <198040@nixpkgs.nixlore.dev> <198040.rc1008925976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bundlewrap: init at 4.15.0
+Date: Sun, 30 Oct 2022 21:35:22 +0000
+Message-ID: <197904.merged.1667165722@nixpkgs.nixlore.dev>
+In-Reply-To: <197904@nixpkgs.nixlore.dev>
+References: <197904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198040#discussion_r1008927594
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197904
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mattermost.nix b/nixos/modules/services/web-apps/mattermost.nix
-> @@ -166,179 +131,103 @@ in
-> [...]
-> +        ${pkgs.jq}/bin/jq -s '.[0] * .[1]' ${cfg.package}/config/config.json ${mattermostConfJSON} > "${cfg.configDir}/config.json"
-> +      '' + lib.optionalString cfg.mutableConfig ''
-> +        if ! test -e "${cfg.configDir}/.initial-created"; then
-> +          ${pkgs.jq}/bin/jq -s '.[0] * .[1]' ${cfg.package}/config/config.json ${mattermostConfJSON} > "${cfg.configDir}/config.json"
-> +          touch "${cfg.configDir}/.initial-created"
-> +        fi
-> +      '' + lib.optionalString (cfg.mutableConfig && cfg.preferNixConfig) ''
-> +        echo $(${pkgs.jq}/bin/jq -s '.[0] * .[1]' "${cfg.configDir}/config.json" ${mattermostConfJSON}) > "${cfg.configDir}/config.json"
-
-done.
+Merged into master as 025ba5cc19af6ef8443ae27e684e8c60a0bbe5b1.
