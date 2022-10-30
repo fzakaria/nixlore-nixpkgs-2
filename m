@@ -1,53 +1,210 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jekyll-webmention_io: init at 3.3.6
-Date: Sun, 30 Oct 2022 05:35:25 +0000
-Message-ID: <198602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jekyll-webmention_io: init at 3.3.6
+Date: Sun, 30 Oct 2022 05:35:26 +0000
+Message-ID: <198602.patch.6ac6beaf83af@nixpkgs.nixlore.dev>
+In-Reply-To: <198602@nixpkgs.nixlore.dev>
+References: <198602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198602/commits/6ac6beaf83af64ab1460b935de75055c12b6c0b4
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Closes #198544.
-
-> **Project description**
-> > [S]uite of tools for managing webmentions in Jekyll, using the the webmention.io service.
-> 
-> **Metadata**
-> 
-> * [homepage](https://aarongustafson.github.io/jekyll-webmention_io/)
-> * [source](https://github.com/aarongustafson/jekyll-webmention_io)
-> * license: MIT
-> * platforms: Any
-
-I'm not sure whether the underscore should be hyphenated.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198602
-base-commit: f959ccac3e8b2849beb59a1f716dc59d9d942423
+ .../ruby-modules/with-packages/Gemfile        |   1 +
+ pkgs/top-level/ruby-packages.nix              | 105 ++++++++++++++++++
+ 2 files changed, 106 insertions(+)
+
+diff --git a/pkgs/development/ruby-modules/with-packages/Gemfile b/pkgs/development/ruby-modules/with-packages/Gemfile
+index f11828cb835e..479981419801 100644
+--- a/pkgs/development/ruby-modules/with-packages/Gemfile
++++ b/pkgs/development/ruby-modules/with-packages/Gemfile
+@@ -78,6 +78,7 @@ gem 'idn-ruby'
+ gem 'jbuilder'
+ gem 'jekyll'
+ gem 'jekyll-favicon'
++gem 'jekyll-webmention_io'
+ gem 'jmespath'
+ gem 'jwt'
+ gem 'kramdown-rfc2629'
+diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
+index bb25b2df7a08..d702c04dac15 100644
+--- a/pkgs/top-level/ruby-packages.nix
++++ b/pkgs/top-level/ruby-packages.nix
+@@ -1166,6 +1166,16 @@
+     };
+     version = "2.14.3";
+   };
++  htmlbeautifier = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1y55dx25l3wwc025mwl6jsbcsqrm30gs2d2pxnaxg07yh22ckq4x";
++      type = "gem";
++    };
++    version = "1.4.2";
++  };
+   http-accept = {
+     groups = ["default"];
+     platforms = [];
+@@ -1197,6 +1207,17 @@
+     };
+     version = "0.8.0";
+   };
++  httparty = {
++    dependencies = ["multi_xml"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1q42553gp8brkkrn97m7ah4yr6bqs7fsn8lg84yzx6dr6y02bj5i";
++      type = "gem";
++    };
++    version = "0.15.7";
++  };
+   httpclient = {
+     groups = ["default"];
+     platforms = [];
+@@ -1238,6 +1259,16 @@
+     };
+     version = "0.1.4";
+   };
++  ipaddr = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "13qd34nzpgp3fxfjbvaqg3dcnfr0cgl5vjvcqy0hfllbvfcklnbq";
++      type = "gem";
++    };
++    version = "1.2.4";
++  };
+   jaro_winkler = {
+     groups = ["default"];
+     platforms = [];
+@@ -1664,6 +1695,17 @@
+     };
+     version = "2.2.1";
+   };
++  jekyll-webmention_io = {
++    dependencies = ["htmlbeautifier" "jekyll" "json" "openssl" "string_inflection" "uglifier" "webmention"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "141bj7v068s6sdz3syhzrka47w3r6r9r69a6mhfxrzfyrkwqq8a1";
++      type = "gem";
++    };
++    version = "3.3.6";
++  };
+   jemoji = {
+     dependencies = ["gemoji" "html-pipeline" "jekyll"];
+     groups = ["default"];
+@@ -1768,6 +1810,16 @@
+     };
+     version = "3.2.4";
+   };
++  link_header = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1yamrdq4rywmnpdhbygnkkl9fdy249fg5r851nrkkxr97gj5rihm";
++      type = "gem";
++    };
++    version = "0.0.8";
++  };
+   liquid = {
+     groups = ["default"];
+     platforms = [];
+@@ -1954,6 +2006,16 @@
+     };
+     version = "1.15.0";
+   };
++  multi_xml = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0lmd4f401mvravi1i1yq7b2qjjli0yq7dfc4p1nj5nwajp7r6hyj";
++      type = "gem";
++    };
++    version = "0.6.0";
++  };
+   mustermann = {
+     dependencies = ["ruby2_keywords"];
+     groups = ["default"];
+@@ -2078,6 +2140,17 @@
+     };
+     version = "4.25.1";
+   };
++  openssl = {
++    dependencies = ["ipaddr"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0xx01in25q31rpxmq2qlimi44zarsp4px7046xnc6in0pa127xsk";
++      type = "gem";
++    };
++    version = "2.2.2";
++  };
+   optimist = {
+     groups = ["default"];
+     platforms = [];
+@@ -3015,6 +3088,16 @@
+     };
+     version = "1.5.3";
+   };
++  string_inflection = {
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0v57afc7rdr58xd6mayf9giifqgav3hqjr54kagi7iki3hn6vjag";
++      type = "gem";
++    };
++    version = "0.1.2";
++  };
+   syntax_tree = {
+     dependencies = ["prettier_print"];
+     groups = ["default"];
+@@ -3193,6 +3276,17 @@
+     };
+     version = "1.2.10";
+   };
++  uglifier = {
++    dependencies = ["execjs"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "0wgh7bzy68vhv9v68061519dd8samcy8sazzz0w3k8kqpy3g4s5f";
++      type = "gem";
++    };
++    version = "4.2.0";
++  };
+   unf = {
+     dependencies = ["unf_ext"];
+     groups = ["default"];
+@@ -3234,6 +3328,17 @@
+     };
+     version = "0.2.0";
+   };
++  webmention = {
++    dependencies = ["httparty" "json" "link_header" "nokogiri"];
++    groups = ["default"];
++    platforms = [];
++    source = {
++      remotes = ["https://rubygems.org"];
++      sha256 = "1s3p572rp1aifk7xxhnwvnpxwvn9sx8hx5zm0mz0ff4lgb2y4yq4";
++      type = "gem";
++    };
++    version = "0.1.6";
++  };
+   webrick = {
+     groups = ["default"];
+     platforms = [];
