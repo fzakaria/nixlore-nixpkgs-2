@@ -1,20 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolfssl: 5.5.1 -> 5.5.2
-Date: Sun, 30 Oct 2022 17:18:26 +0000
-Message-ID: <198558.c1296306671@nixpkgs.nixlore.dev>
-In-Reply-To: <198558@nixpkgs.nixlore.dev>
-References: <198558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mautrix-telegram: add new required config option
+Date: Sun, 30 Oct 2022 17:20:16 +0000
+Message-ID: <198579.merged.1667150416@nixpkgs.nixlore.dev>
+In-Reply-To: <198579@nixpkgs.nixlore.dev>
+References: <198579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198558#issuecomment-1296306671
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198579
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On macos 10.15:
-```
-src/ssl.c:172:11: fatal error: 'Security/SecTrustSettings.h' file not found
-# include <Security/SecTrustSettings.h>
-          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-```
+Merged into master as 4abe8dcd616ad752b20cffd29269948b1db4cf14.
