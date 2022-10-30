@@ -1,17 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_=F0=9F=A6=9D_NixOS_22.11_-_Release_schedule?=
-Date: Sun, 30 Oct 2022 15:29:47 +0000
-Message-ID: <193585.c1296285172@nixpkgs.nixlore.dev>
-In-Reply-To: <193585@nixpkgs.nixlore.dev>
-References: <193585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.lifelines: init at 0.27.4
+Date: Sun, 30 Oct 2022 21:34:01 +0000
+Message-ID: <193990.rc1008929931@nixpkgs.nixlore.dev>
+In-Reply-To: <193990.patch.30ed80066d9e@nixpkgs.nixlore.dev>
+References: <193990@nixpkgs.nixlore.dev> <193990.patch.30ed80066d9e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193585#issuecomment-1296285172
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193990#discussion_r1008929931
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- We will create a discourse post for the start of the zero hydra failures (ZHF) effort some time next week.
-- We don't control the Matrix room topics, will talk to the infra team to do the update
-- There will be a blog entry once we finish the release.
+> diff --git a/pkgs/development/python-modules/formulaic/default.nix b/pkgs/development/python-modules/formulaic/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +
+> +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
+> +
+> +  nativeBuildInputs = [
+> +    git
+> +  ];
+> +
+> +  buildInputs = [
+
+```suggestion
+```
+Do we really need git? Also hatchling is run at build time so we need it native.
