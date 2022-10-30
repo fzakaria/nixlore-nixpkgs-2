@@ -1,27 +1,19 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "shazow" <shazow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dotd: add option to emulate behavior of .d folders
-Date: Sun, 30 Oct 2022 12:56:12 +0000
-Message-ID: <198317.rc1008849808@nixpkgs.nixlore.dev>
-In-Reply-To: <198317.rc1008580241@nixpkgs.nixlore.dev>
-References: <198317@nixpkgs.nixlore.dev> <198317.rc1008580241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dwarf-fortress: misc cleanup
+Date: Sun, 30 Oct 2022 13:04:23 +0000
+Message-ID: <198083.r1161114309@nixpkgs.nixlore.dev>
+In-Reply-To: <198083@nixpkgs.nixlore.dev>
+References: <198083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198317#discussion_r1008849808
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198083#pullrequestreview-1161114309
+X-GitHub-Login: shazow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/dotd.nix b/nixos/modules/config/dotd.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +      });
-> +    };
-> +  };
-> +  config.systemd = mkMerge (let
-> +        keys = builtins.attrNames cfg;
-> +      in builtins.map (key: let
-> +        item = cfg.${key};
-> +        normalizedKey = builtins.replaceStrings ["/"] ["_"] key;
+Approved.
 
-It's in utils, but I found the function
+Haven't had a chance to run it but refactor looks good.
+
+Reviewed-by: shazow <shazow@users.noreply.github.com>
