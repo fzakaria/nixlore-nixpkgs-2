@@ -1,71 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.spotipy: disable on older Python releases
-Date: Sun, 30 Oct 2022 14:15:19 +0000
-Message-ID: <198653.patch.3df7f95b0dd3@nixpkgs.nixlore.dev>
-In-Reply-To: <198653@nixpkgs.nixlore.dev>
-References: <198653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.apsw: 3.39.3.0 -> 3.39.4.0
+Date: Sun, 30 Oct 2022 14:17:16 +0000
+Message-ID: <198654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198653/commits/3df7f95b0dd350288261b1edf404d63328ef08c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198654
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add missing input
----
- pkgs/development/python-modules/spotipy/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/spotipy/default.nix b/pkgs/development/python-modules/spotipy/default.nix
-index 3f0d44b18cba..e81183c02fb3 100644
---- a/pkgs/development/python-modules/spotipy/default.nix
-+++ b/pkgs/development/python-modules/spotipy/default.nix
-@@ -1,37 +1,44 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, pythonOlder
- , redis
- , requests
- , six
-+, urllib3
- }:
- 
- buildPythonPackage rec {
-   pname = "spotipy";
-   version = "2.21.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-YhFhqbWqAVaBwu4buIc87i7mtEDYQEDanSpXzWf31eU=";
-+    hash = "sha256-YhFhqbWqAVaBwu4buIc87i7mtEDYQEDanSpXzWf31eU=";
-   };
- 
-   propagatedBuildInputs = [
-     redis
-     requests
-     six
-+    urllib3
-   ];
- 
--  # tests want to access the spotify API
-+  # Tests want to access the spotify API
-   doCheck = false;
-+
-   pythonImportsCheck = [
-     "spotipy"
-     "spotipy.oauth2"
-   ];
- 
-   meta = with lib; {
-+    description = "Library for the Spotify Web API";
-     homepage = "https://spotipy.readthedocs.org/";
-     changelog = "https://github.com/plamere/spotipy/blob/${version}/CHANGELOG.md";
--    description = "A light weight Python library for the Spotify Web API";
-     license = licenses.mit;
-     maintainers = with maintainers; [ rvolosatovs ];
-   };
+https://rogerbinns.github.io/apsw/changes.html
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/198654
+base-commit: ae7bfd185854c8ccf7b29720b783d1c5e8433f34
