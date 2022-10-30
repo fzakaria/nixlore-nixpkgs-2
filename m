@@ -1,53 +1,106 @@
-From: "KFears" <kfearsoff@gmail.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/prometheus-node-exporter: fix netdev collect
-Date: Sun, 30 Oct 2022 11:20:49 +0000
-Message-ID: <198638.patch.b3782f29ff39@nixpkgs.nixlore.dev>
-In-Reply-To: <198638@nixpkgs.nixlore.dev>
-References: <198638@nixpkgs.nixlore.dev>
+Subject: systemd-networkd fails to configure extraVeth, probably due to a race condition
+Date: Sun, 30 Oct 2022 11:27:11 +0000
+Message-ID: <198639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198638/commits/b3782f29ff392796bf7502d53e956eefb97c001c
-X-GitHub-Login: KFearsoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198639
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Netdev collector needs AF_NETLINK permissions to work. It will fail with
-the message "couldn't get netstats: socket: address family is not
-supported by protocol" otherwise.
----
- .../services/monitoring/prometheus/exporters/node.nix     | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+In the following config example the container fails to configure `vb-test` interface:
 
-diff --git a/nixos/modules/services/monitoring/prometheus/exporters/node.nix b/nixos/modules/services/monitoring/prometheus/exporters/node.nix
-index ae69c29d0a51..dd8602e2c63d 100644
---- a/nixos/modules/services/monitoring/prometheus/exporters/node.nix
-+++ b/nixos/modules/services/monitoring/prometheus/exporters/node.nix
-@@ -4,6 +4,8 @@ with lib;
- 
- let
-   cfg = config.services.prometheus.exporters.node;
-+  collectorIsEnabled = final: any (collector: (final == collector)) cfg.enabledCollectors;
-+  collectorIsDisabled = final: any (collector: (final == collector)) cfg.disabledCollectors;
- in
- {
-   port = 9100;
-@@ -35,15 +37,15 @@ in
-           ${concatMapStringsSep " " (x: "--no-collector." + x) cfg.disabledCollectors} \
-           --web.listen-address ${cfg.listenAddress}:${toString cfg.port} ${concatStringsSep " " cfg.extraFlags}
-       '';
--      RestrictAddressFamilies = optionals (any (collector: (collector == "logind" || collector == "systemd")) cfg.enabledCollectors) [
-+      RestrictAddressFamilies = optionals (collectorIsEnabled "logind" || collectorIsEnabled "systemd") [
-         # needs access to dbus via unix sockets (logind/systemd)
-         "AF_UNIX"
--      ] ++ optionals (any (collector: (collector == "network_route" || collector == "wifi")) cfg.enabledCollectors) [
-+      ] ++ optionals (collectorIsEnabled "network_route" || collectorIsEnabled "wifi" || ! collectorIsDisabled "netdev") [
-         # needs netlink sockets for wireless collector
-         "AF_NETLINK"
-       ];
-       # The timex collector needs to access clock APIs
--      ProtectClock = any (collector: collector == "timex") cfg.disabledCollectors;
-+      ProtectClock = collectorIsDisabled "timex";
-       # Allow space monitoring under /home
-       ProtectHome = true;
-     };
+```
+{ config, pkgs, lib, ... }:
+
+{
+  containers.test = {
+    autoStart = true;
+    privateNetwork = true;
+    hostBridge = "br0";
+
+    extraVeths = {
+      "vb-test" = {
+        hostBridge = "br1";
+      };
+    };
+
+    config = { config, pkgs, ... }: {
+      networking = {
+        useNetworkd = true;
+        useHostResolvConf = false;
+      };
+
+      systemd.network = {
+        enable = true;
+
+        networks = {
+          "10-eth0" = {
+            name = "eth0";
+            DHCP = "ipv4";
+            linkConfig = { MACAddress = "00:16:3e:4c:aa:aa"; };
+            dhcpV4Config = {
+              SendHostname = true;
+              Hostname = "test.trusted.testnet";
+            };
+          };
+
+          "11-vb-test" = {
+            name = "vb-test";
+            DHCP = "ipv4";
+            linkConfig = { MACAddress = "00:16:3e:4c:aa:ab"; };
+            dhcpV4Config = {
+              SendHostname = true;
+              Hostname = "test.unsafe.testnet";
+            };
+          };
+        };
+      };
+
+      system.stateVersion = "22.11";
+    };
+  };
+}
+```
+
+The interface is getting stuck in "no-carrier/configuring" state. 
+```
+IDX LINK            TYPE     OPERATIONAL SETUP
+  1 lo             loopback carrier     unmanaged
+  2 eth0           ether    routable    configured
+  3 vb-test        ether    no-carrier  configuring
+```
+
+And after some time the container crashes with a log message like
+
+```
+Oct 30 00:13:06 vm systemd[1]: container@test.service: start operation timed out. Terminating.
+```
+
+It does not help to set `networkConfig = { ConfigureWithoutCarrier = "yes"; };` option.
+
+Though if I leave `vb-test` unmanaged, get into the container, manually create a file in `/etc/systemd/network` and restart `systemd-networkd` the interface gets configured properly. So, seems like there is some kind of a murky race condition somewhere (not even necessarily in NixOS scripts, that may be a systemd issue). Probably something breaks when host system adds the interface into the bridge.
+
+The file I use for the manual test is exactly the same as one generated by Nix:
+
+```ini
+[Match]
+Name=vb-test
+
+[Link]
+MACAddress=00:16:3e:4c:aa:ab
+
+[Network]
+DHCP=ipv4
+
+[DHCPv4]
+Hostname=test.unsafe.testnet
+SendHostname=true
+```
+
+See also #198636
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/198639
