@@ -1,42 +1,69 @@
-From: "jonasnick" <jonasnick@users.noreply.github.com>
+From: "Jonas Nick" <jonasd.nick@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wasabiwallet: 2.0.1.3 -> 2.0.2
-Date: Sun, 30 Oct 2022 22:03:19 +0000
-Message-ID: <198723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wasabiwallet: 2.0.1.3 -> 2.0.2
+Date: Sun, 30 Oct 2022 22:03:20 +0000
+Message-ID: <198723.patch.a4b30281b8fa@nixpkgs.nixlore.dev>
+In-Reply-To: <198723@nixpkgs.nixlore.dev>
+References: <198723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198723/commits/a4b30281b8fa156934fc4ee5a6f1fd8611b4dd3b
 X-GitHub-Login: jonasnick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixed version of automatic update (https://github.com/NixOS/nixpkgs/pull/186155)
-CC @mmahut
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198723
-base-commit: 65d82645b981593b6c2f941b4c34880541136a2e
+ .../blockchains/wasabiwallet/default.nix         | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/wasabiwallet/default.nix b/pkgs/applications/blockchains/wasabiwallet/default.nix
+index 70c67db31c99..c29d48ff78cf 100644
+--- a/pkgs/applications/blockchains/wasabiwallet/default.nix
++++ b/pkgs/applications/blockchains/wasabiwallet/default.nix
+@@ -8,6 +8,8 @@
+ , openssl
+ , xorg
+ , zlib
++, libICE
++, libSM
+ }:
+ 
+ let
+@@ -21,15 +23,17 @@ let
+     stdenv.cc.cc.lib
+     xorg.libX11
+     zlib
++    libICE
++    libSM
+   ];
+ in
+ stdenv.mkDerivation rec {
+   pname = "wasabiwallet";
+-  version = "2.0.1.3";
++  version = "2.0.2";
+ 
+   src = fetchurl {
+     url = "https://github.com/zkSNACKs/WalletWasabi/releases/download/v${version}/Wasabi-${version}.tar.gz";
+-    sha256 = "sha256-cATqg/n4/BDQtuCVjHAx3EfMLmlX5EjeQ01gavy/L8o=";
++    sha256 = "sha256-0DFl+UFxQckRM2qXFqDpKaRQ5sIMUbNj7l3zKPKAOnQ=";
+   };
+ 
+   dontBuild = true;
+@@ -48,11 +52,15 @@ stdenv.mkDerivation rec {
+     mkdir -p $out/opt/${pname} $out/bin $out/share/applications
+     cp -Rv . $out/opt/${pname}
+     cd $out/opt/${pname}
+-    for i in $(find . -type f -name '*.so') wassabee
++    BINARIES="wassabee \
++              Microservices/Binaries/lin64/Tor/tor \
++              Microservices/Binaries/lin64/bitcoind \
++              Microservices/Binaries/lin64/hwi"
++    for i in $(find . -type f -name '*.so') $BINARIES
+       do
+         patchelf --set-rpath ${libPath} $i
+       done
+-    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" wassabee
++    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $BINARIES
+     ln -s $out/opt/${pname}/wassabee $out/bin/${pname}
+     cp -v $desktopItem/share/applications/* $out/share/applications
+   '';
