@@ -1,15 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't get Zink working
-Date: Sun, 30 Oct 2022 15:13:24 +0000
-Message-ID: <187791.c1296282170@nixpkgs.nixlore.dev>
-In-Reply-To: <187791@nixpkgs.nixlore.dev>
-References: <187791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jd-cli: init at 1.2.1
+Date: Sun, 30 Oct 2022 17:49:35 +0000
+Message-ID: <187927.merged.1667152175@nixpkgs.nixlore.dev>
+In-Reply-To: <187927@nixpkgs.nixlore.dev>
+References: <187927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187791#issuecomment-1296282170
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187927
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does the version of mesa you're overriding in stable have it as an input yet? You probably need to add pkgs.glslang to nativeBuildInputs in your override.
+Merged into master as a8a8a9e2e74ee76495f56366492c2ab222b8dd2f.
