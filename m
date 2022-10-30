@@ -1,15 +1,33 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] ungoogled-chromium: 107.0.5304.68 -> 107.0.5304.88
-Date: Sun, 30 Oct 2022 22:06:47 +0000
-Message-ID: <198703.merged.1667167607@nixpkgs.nixlore.dev>
-In-Reply-To: <198703@nixpkgs.nixlore.dev>
-References: <198703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/peertube: update configuration
+Date: Sun, 30 Oct 2022 22:12:21 +0000
+Message-ID: <198724.rc1008934716@nixpkgs.nixlore.dev>
+In-Reply-To: <198724.patch.c4f9538875af@nixpkgs.nixlore.dev>
+References: <198724@nixpkgs.nixlore.dev> <198724.patch.c4f9538875af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198703
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198724#discussion_r1008934716
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 06bd61e4b92218e742ddd358908b5629952e554d.
+> diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
+> @@ -68,6 +68,13 @@ let
+> [...]
+>    nginxCommonHeaders = ''
+> +    ${lib.optionalString cfg.enableWebHttps ''
+> +      add_header Strict-Transport-Security    'max-age=63072000; includeSubDomains';
+> +    ''}
+> +    ${lib.optionalString config.services.nginx.virtualHosts.${cfg.localDomain}.http3 ''
+> +      add_header Alt-Svc                      'h3=":443"; ma=86400';
+> +    ''}
+> +
+
+```suggestion
+  nginxCommonHeaders = lib.optionalString cfg.enableWebHttps ''
+    add_header Strict-Transport-Security    'max-age=63072000; includeSubDomains';
+  '' + lib.optionalString config.services.nginx.virtualHosts.${cfg.localDomain}.http3 ''
+    add_header Alt-Svc                      'h3=":443"; ma=86400';
+  '' + ''
+```
