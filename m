@@ -1,22 +1,20 @@
 From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discocss: make discord target binary configurable
-Date: Sun, 30 Oct 2022 22:17:46 +0000
-Message-ID: <197788.rc1008935427@nixpkgs.nixlore.dev>
-In-Reply-To: <197788.rc1008934009@nixpkgs.nixlore.dev>
-References: <197788@nixpkgs.nixlore.dev> <197788.rc1008934009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mattermost: huge rewrite/refactor
+Date: Sun, 30 Oct 2022 22:23:05 +0000
+Message-ID: <198040.c1296364528@nixpkgs.nixlore.dev>
+In-Reply-To: <198040@nixpkgs.nixlore.dev>
+References: <198040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197788#discussion_r1008935427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198040#issuecomment-1296364528
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/discocss/default.nix b/pkgs/tools/misc/discocss/default.nix
-> @@ -17,6 +18,15 @@ stdenvNoCC.mkDerivation rec {
->      sha256 = "sha256-afmQCOOZ1MwQkbZZNHYfq2+IRv2eOtYBrGVHzDEbUHw=";
->    };
->  
-> +  patches = lib.optional discordAlias [
+These are our current options:
+- Run mattermost inside FHSUserEnv so we can install and use plugins directly from the marketplace
+- Patch Go code so we can populate our patchelfed plugins managed via Nix and it will be able to read them from the Nix store
+- Drop the current poorly implemented plugins "support" until we figure out the previous two options
 
-Sure, but why?
+I am personally in favor of the last option for now.
