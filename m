@@ -1,71 +1,58 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/peertube: add hsts header to nginx configuration
-Date: Sun, 30 Oct 2022 22:04:00 +0000
-Message-ID: <198724.patch.d4296648b504@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/peertube: add quic header to nginx configuration
+Date: Sun, 30 Oct 2022 22:04:01 +0000
+Message-ID: <198724.patch.15959cdc5f52@nixpkgs.nixlore.dev>
 In-Reply-To: <198724@nixpkgs.nixlore.dev>
 References: <198724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198724/commits/d4296648b504b77760025eae2daf1342f1f5bdc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198724/commits/15959cdc5f52889585b85abc16c23c17f3d2c73f
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/peertube.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ nixos/modules/services/web-apps/peertube.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
-index a42d1a1a932e..95dce42eba0e 100644
+index 95dce42eba0e..aea25af358b8 100644
 --- a/nixos/modules/services/web-apps/peertube.nix
 +++ b/nixos/modules/services/web-apps/peertube.nix
-@@ -67,7 +67,9 @@ let
-     node ~/dist/server/tools/peertube.js $@
-   '';
+@@ -69,6 +69,8 @@ let
  
--  nginxCommonHeaders = ''
-+  nginxCommonHeaders = lib.optionalString cfg.enableWebHttps ''
-+    add_header Strict-Transport-Security      'max-age=63072000; includeSubDomains';
-+  '' + ''
+   nginxCommonHeaders = lib.optionalString cfg.enableWebHttps ''
+     add_header Strict-Transport-Security      'max-age=63072000; includeSubDomains';
++  '' + lib.optionalString config.services.nginx.virtualHosts.${cfg.localDomain}.http3 ''
++    add_header Alt-Svc                        'h3=":443"; ma=86400';
+   '' + ''
      add_header Access-Control-Allow-Origin    '*';
      add_header Access-Control-Allow-Methods   'GET, OPTIONS';
-     add_header Access-Control-Allow-Headers   'Range,DNT,X-CustomHeader,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type';
-@@ -487,6 +489,8 @@ in {
-           extraConfig = ''
-             client_max_body_size                        12G;
+@@ -491,6 +493,8 @@ in {
              add_header X-File-Maximum-Size              8G always;
-+          '' + lib.optionalString cfg.enableWebHttps ''
-+            add_header Strict-Transport-Security        'max-age=63072000; includeSubDomains';
+           '' + lib.optionalString cfg.enableWebHttps ''
+             add_header Strict-Transport-Security        'max-age=63072000; includeSubDomains';
++          '' + lib.optionalString config.services.nginx.virtualHosts.${cfg.localDomain}.http3 ''
++            add_header Alt-Svc                          'h3=":443"; ma=86400';
            '';
          };
  
-@@ -497,6 +501,8 @@ in {
-           extraConfig = ''
-             client_max_body_size                        6M;
+@@ -503,6 +507,8 @@ in {
              add_header X-File-Maximum-Size              4M always;
-+          '' + lib.optionalString cfg.enableWebHttps ''
-+            add_header Strict-Transport-Security        'max-age=63072000; includeSubDomains';
+           '' + lib.optionalString cfg.enableWebHttps ''
+             add_header Strict-Transport-Security        'max-age=63072000; includeSubDomains';
++          '' + lib.optionalString config.services.nginx.virtualHosts.${cfg.localDomain}.http3 ''
++            add_header Alt-Svc                          'h3=":443"; ma=86400';
            '';
          };
  
-@@ -560,6 +566,8 @@ in {
-           priority = 1320;
-           extraConfig = ''
+@@ -568,6 +574,8 @@ in {
              add_header Cache-Control                    'public, max-age=604800, immutable';
-+          '' + lib.optionalString cfg.enableWebHttps ''
-+            add_header Strict-Transport-Security        'max-age=63072000; includeSubDomains';
+           '' + lib.optionalString cfg.enableWebHttps ''
+             add_header Strict-Transport-Security        'max-age=63072000; includeSubDomains';
++          '' + lib.optionalString config.services.nginx.virtualHosts.${cfg.localDomain}.http3 ''
++            add_header Alt-Svc                          'h3=":443"; ma=86400';
            '';
          };
- 
-@@ -718,6 +726,10 @@ in {
-             rewrite ^/static/webseed/(.*)$              /$1 break;
-           '';
-         };
-+
-+        extraConfig = lib.optionalString cfg.enableWebHttps ''
-+          add_header Strict-Transport-Security          'max-age=63072000; includeSubDomains';
-+        '';
-       };
-     };
  
