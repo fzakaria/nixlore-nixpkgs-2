@@ -1,15 +1,15 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hypothesis-auto: wheel/poetry/version-constraints (for streamdeck-ui)
-Date: Sun, 30 Oct 2022 03:07:43 +0000
-Message-ID: <197844.c1296081170@nixpkgs.nixlore.dev>
-In-Reply-To: <197844@nixpkgs.nixlore.dev>
-References: <197844@nixpkgs.nixlore.dev>
+Subject: Re: newsflash segfaults when clicking on any article
+Date: Sun, 30 Oct 2022 09:07:19 +0000
+Message-ID: <198031.c1296178227@nixpkgs.nixlore.dev>
+In-Reply-To: <198031@nixpkgs.nixlore.dev>
+References: <198031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197844#issuecomment-1296081170
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198031#issuecomment-1296178227
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like `hypothesis-auto` broke with https://github.com/NixOS/nixpkgs/pull/195862. That PR is full of mines that make it challenging to bisect fully.
+yes I can reproduce with the flatpak. I'll open an issue upstream.
