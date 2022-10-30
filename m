@@ -1,15 +1,15 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mautrix-facebook: add new required config option
-Date: Sun, 30 Oct 2022 00:59:36 +0000
-Message-ID: <198525.merged.1667091576@nixpkgs.nixlore.dev>
-In-Reply-To: <198525@nixpkgs.nixlore.dev>
-References: <198525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vhs: init at 0.1.1
+Date: Sun, 30 Oct 2022 01:12:45 +0000
+Message-ID: <198112.c1296048801@nixpkgs.nixlore.dev>
+In-Reply-To: <198112@nixpkgs.nixlore.dev>
+References: <198112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198112#issuecomment-1296048801
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 610fcf1243fef570261c3255e8150b87b11c9604.
+Force-pushed to address some formatting nits, as well as fix the commit message to correctly reflect the version:
