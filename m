@@ -1,15 +1,15 @@
-From: "schnusch" <schnusch@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] opentracker: add overridable build flags
-Date: Thu, 27 Oct 2022 10:52:04 +0000
-Message-ID: <156795.c1293345218@nixpkgs.nixlore.dev>
-In-Reply-To: <156795@nixpkgs.nixlore.dev>
-References: <156795@nixpkgs.nixlore.dev>
+Subject: Re: Arcmenu gnome shell extension problems
+Date: Sun, 30 Oct 2022 12:39:48 +0000
+Message-ID: <157003.c1296248510@nixpkgs.nixlore.dev>
+In-Reply-To: <157003@nixpkgs.nixlore.dev>
+References: <157003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156795#issuecomment-1293345218
-X-GitHub-Login: schnusch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/157003#issuecomment-1296248510
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased onto <https://github.com/NixOS/nixpkgs/pull/197405>.
+Closing as 22.05 has 30 and master has 37.
