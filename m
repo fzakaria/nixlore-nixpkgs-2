@@ -1,53 +1,79 @@
 From: "Majiir Paktu" <majiir@nabaal.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/generations-dir: symlink default to system generation
-Date: Sun, 30 Oct 2022 22:34:38 +0000
-Message-ID: <198728.patch.bb9b8f648708@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/generations-dir: add copyDefault option
+Date: Sun, 30 Oct 2022 22:34:39 +0000
+Message-ID: <198728.patch.0fd9962b3991@nixpkgs.nixlore.dev>
 In-Reply-To: <198728@nixpkgs.nixlore.dev>
 References: <198728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198728/commits/bb9b8f64870856f213e1f261244b5c0f6d496a6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198728/commits/0fd9962b39915dc34599f7fc5e5f07467531ba4e
 X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes it easier to quickly change the default boot profile. The
-contents of the 'default' directory are already symlinks, so anything
-that can follow symlinks currently should continue to do so.
+Adds an option to suppress the second full copy of the default profile
+files (kernel, initrd, init) made in /boot.
 ---
- .../generations-dir/generations-dir-builder.sh     | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ .../generations-dir-builder.sh                |  8 ++++---
+ .../generations-dir/generations-dir.nix       | 21 ++++++++++++++++++-
+ 2 files changed, 25 insertions(+), 4 deletions(-)
 
 diff --git a/nixos/modules/system/boot/loader/generations-dir/generations-dir-builder.sh b/nixos/modules/system/boot/loader/generations-dir/generations-dir-builder.sh
-index 1a23a659a86d..926709bd9195 100644
+index 926709bd9195..56830096a52f 100644
 --- a/nixos/modules/system/boot/loader/generations-dir/generations-dir-builder.sh
 +++ b/nixos/modules/system/boot/loader/generations-dir/generations-dir-builder.sh
-@@ -50,6 +50,7 @@ addEntry() {
-     local path="$1"
-     local generation="$2"
-     local outdir=/boot/system-$generation
-+    local defaultdir=/boot/default
+@@ -73,9 +73,11 @@ addEntry() {
+     ln -sf $extraLnArgs $kernel $outdir/kernel
  
-     if ! test -e $path/kernel -a -e $path/initrd; then
-         return
-@@ -76,12 +77,13 @@ addEntry() {
-       cp "$initrd" /boot/nixos-initrd
-       cp "$(readlink -f "$path/init")" /boot/nixos-init
- 
--      mkdir -p /boot/default
--      # ln -sfT: overrides target even if it exists.
--      ln -sfT $(readlink -f $path) /boot/default/system
--      ln -sfT $(readlink -f $path/init) /boot/default/init
--      ln -sfT $extraLnArgs $initrd /boot/default/initrd
--      ln -sfT $extraLnArgs $kernel /boot/default/kernel
-+      # Clean up the /boot/default directory created by earlier
-+      # versions of generations-dir.
-+      if test -d $defaultdir -a ! -L $defaultdir; then
-+        rm -Rf $defaultdir
+     if test $(readlink -f "$path") = "$default"; then
+-      cp "$kernel" /boot/nixos-kernel
+-      cp "$initrd" /boot/nixos-initrd
+-      cp "$(readlink -f "$path/init")" /boot/nixos-init
++      if test -n "@copyDefault@"; then
++        cp "$kernel" /boot/nixos-kernel
++        cp "$initrd" /boot/nixos-initrd
++        cp "$(readlink -f "$path/init")" /boot/nixos-init
 +      fi
-+
-+      ln -sfrT $outdir $defaultdir
-     fi
- }
  
+       # Clean up the /boot/default directory created by earlier
+       # versions of generations-dir.
+diff --git a/nixos/modules/system/boot/loader/generations-dir/generations-dir.nix b/nixos/modules/system/boot/loader/generations-dir/generations-dir.nix
+index 75d83d3190a3..360c9da34da4 100644
+--- a/nixos/modules/system/boot/loader/generations-dir/generations-dir.nix
++++ b/nixos/modules/system/boot/loader/generations-dir/generations-dir.nix
+@@ -19,7 +19,7 @@ let
+         pkgs.gnused
+         pkgs.gnugrep
+       ];
+-      inherit (config.boot.loader.generationsDir) copyKernels;
++      inherit (config.boot.loader.generationsDir) copyKernels copyDefault;
+     };
+   };
+ 
+@@ -58,6 +58,25 @@ in
+         '';
+       };
+ 
++      copyDefault = mkOption {
++        default = true;
++        type = types.bool;
++        description = ''
++          Whether to copy the default system profile boot files to a second set
++          of files in `/boot` (`nixos-kernel`, `nixos-initrd`, `nixos-init`).
++
++          Disable this option to save space on the `/boot` partition if your
++          boot loader can follow the `default` symlink.
++
++          If you previously enabled this option, you need to clean up the old
++          files manually:
++
++          ```
++          rm -vf /boot/nixos-{kernel,initrd,init}
++          ```
++        '';
++      };
++
+     };
+ 
+   };
