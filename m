@@ -1,15 +1,17 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_unclutter-xfixes:_use_xorg.*_packages_directly_?= =?utf-8?q?instead_of_xlibsWrappe=E2=80=A6?=
-Date: Sun, 30 Oct 2022 10:31:00 +0000
-Message-ID: <198523.merged.1667125860@nixpkgs.nixlore.dev>
-In-Reply-To: <198523@nixpkgs.nixlore.dev>
-References: <198523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] tor-browser-bundle-bin: 11.5.5 -> 11.5.6
+Date: Sun, 30 Oct 2022 10:32:29 +0000
+Message-ID: <198512.r1161094738@nixpkgs.nixlore.dev>
+In-Reply-To: <198512@nixpkgs.nixlore.dev>
+References: <198512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198512#pullrequestreview-1161094738
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d5f6e4c314662988aeb49680f431bfc5e23dea6.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
