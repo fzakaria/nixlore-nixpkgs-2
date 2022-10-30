@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.mcstatus: 9.3.0 -> 10.0.1
-Date: Mon, 24 Oct 2022 00:02:09 +0000
-Message-ID: <190449.c1288237126@nixpkgs.nixlore.dev>
+Date: Sun, 30 Oct 2022 00:43:01 +0000
+Message-ID: <190449.c1296041006@nixpkgs.nixlore.dev>
 In-Reply-To: <190449@nixpkgs.nixlore.dev>
 References: <190449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190449#issuecomment-1288237126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190449#issuecomment-1296041006
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -32,8 +32,8 @@ meta.changelog for python310Packages.mcstatus is: ""
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 10.0.0 with grep in /nix/store/qg0m3xg66zwwar8ryvmghzd9mvmil976-python3.10-mcstatus-10.0.0
-- found 10.0.0 in filename of file in /nix/store/qg0m3xg66zwwar8ryvmghzd9mvmil976-python3.10-mcstatus-10.0.0
+- found 10.0.1 with grep in /nix/store/d62s05xgxc8dgv4z9p5wrjrinq2b8pf2-python3.10-mcstatus-10.0.1
+- found 10.0.1 in filename of file in /nix/store/d62s05xgxc8dgv4z9p5wrjrinq2b8pf2-python3.10-mcstatus-10.0.1
 
 ---
 
@@ -54,7 +54,7 @@ python39Packages.mcstatus
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/qg0m3xg66zwwar8ryvmghzd9mvmil976-python3.10-mcstatus-10.0.0 \
+nix-store -r /nix/store/d62s05xgxc8dgv4z9p5wrjrinq2b8pf2-python3.10-mcstatus-10.0.1 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -66,12 +66,12 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A python310Packages.mcstatus https://github.com/r-ryantm/nixpkgs/archive/636ee08ae85b54d2bb55718ef94f7fcf858bcfbb.tar.gz
+nix-build -A python310Packages.mcstatus https://github.com/r-ryantm/nixpkgs/archive/44b82bbfa02ffa55164e2c547c6baeac8832f0be.tar.gz
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/qg0m3xg66zwwar8ryvmghzd9mvmil976-python3.10-mcstatus-10.0.0
-ls -la /nix/store/qg0m3xg66zwwar8ryvmghzd9mvmil976-python3.10-mcstatus-10.0.0/bin
+ls -la /nix/store/d62s05xgxc8dgv4z9p5wrjrinq2b8pf2-python3.10-mcstatus-10.0.1
+ls -la /nix/store/d62s05xgxc8dgv4z9p5wrjrinq2b8pf2-python3.10-mcstatus-10.0.1/bin
 ```
 ---
 
