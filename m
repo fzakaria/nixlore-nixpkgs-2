@@ -1,38 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "accelbread" <accelbread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proxmark3-rrg: 4.14831 -> 4.15864
-Date: Sun, 30 Oct 2022 04:56:36 +0000
-Message-ID: <198598.patch.3a97df3b5733@nixpkgs.nixlore.dev>
-In-Reply-To: <198598@nixpkgs.nixlore.dev>
-References: <198598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clightd: Add Yoctolight option
+Date: Sun, 30 Oct 2022 05:01:31 +0000
+Message-ID: <198599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198598/commits/3a97df3b573371a9824594fa7a6d52c81be286ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198599
+X-GitHub-Login: accelbread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/proxmark3/proxmark3-rrg.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/security/proxmark3/proxmark3-rrg.nix b/pkgs/tools/security/proxmark3/proxmark3-rrg.nix
-index c473ccf02a5c..a366dbf8224d 100644
---- a/pkgs/tools/security/proxmark3/proxmark3-rrg.nix
-+++ b/pkgs/tools/security/proxmark3/proxmark3-rrg.nix
-@@ -7,13 +7,13 @@
- 
- mkDerivation rec {
-   pname = "proxmark3-rrg";
--  version = "4.14831";
-+  version = "4.15864";
- 
-   src = fetchFromGitHub {
-     owner = "RfidResearchGroup";
-     repo = "proxmark3";
-     rev = "v${version}";
--    sha256 = "sha256-s0D04V6vlGW7SVkJwzMKaVfXQoT3Wi0lu7RC61Es89A=";
-+    sha256 = "sha256-vFebyXKC/vf8W8fGkTpSGTA0ZmfwnXSuuiOjV/u9240=";
-   };
- 
-   nativeBuildInputs = [ pkg-config gcc-arm-embedded ];
+The clightd package supports/enables all the available build options except for Yoctolight support. Yoctolight support requires no additional dependencies as libusb is already a dep. This enables Yoctolight support so that the package can be used on desktop systems with a Yoctolight module as the ALS.
+
+See https://github.com/FedeDP/Clightd/wiki/Build
+
+I have tested it and its working with my Yocto-light-v3.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/198599
+base-commit: 4fbac1297f16ed6a096ab982d99a33cd90ae3c07
