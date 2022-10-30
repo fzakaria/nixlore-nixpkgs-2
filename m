@@ -1,36 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnunet: 0.17.6 -> 0.19.4
-Date: Sun, 30 Oct 2022 06:31:20 +0000
-Message-ID: <198607.patch.9e93be16b667@nixpkgs.nixlore.dev>
-In-Reply-To: <198607@nixpkgs.nixlore.dev>
-References: <198607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] thunderbird, thunderbird-bin: fix desktop item
+Date: Sun, 30 Oct 2022 06:37:12 +0000
+Message-ID: <198608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198607/commits/9e93be16b6676add8911a81d37ce207893ca33e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198608
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/p2p/gnunet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Generate appropriate desktop item for Thunderbird.
 
-diff --git a/pkgs/applications/networking/p2p/gnunet/default.nix b/pkgs/applications/networking/p2p/gnunet/default.nix
-index 00c62b8665aa..030e1eac7837 100644
---- a/pkgs/applications/networking/p2p/gnunet/default.nix
-+++ b/pkgs/applications/networking/p2p/gnunet/default.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnunet";
--  version = "0.17.6";
-+  version = "0.19.4";
- 
-   src = fetchurl {
-     url = "mirror://gnu/gnunet/${pname}-${version}.tar.gz";
--    sha256 = "sha256-JJNY7zsQzpmBB4H+2uxSam6rlDwSDku6CWrt+Rwa/EA=";
-+    sha256 = "sha256-AKY99AjVmH9bqaUEQfKncYK9n7MvHjAq5WOslOesAJs=";
-   };
- 
-   enableParallelBuilding = true;
+Fixes #194851.
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+My KDE environment somehow shows Thunderbird as a default mail reader without this PR. `xdg-open mailto:text@example.org` also starts Thunderbird without this PR. So I could not test this. Just checked generated desktop files for `thunderbird-bin` and `firefox-bin`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/198608
+base-commit: 04abe7d80cad6613b75a8786ac27e5a402125b73
