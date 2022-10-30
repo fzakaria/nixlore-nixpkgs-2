@@ -1,27 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] cemu: init at 2.0-10
-Date: Sun, 30 Oct 2022 09:14:11 +0000
-Message-ID: <198590.rc1008818348@nixpkgs.nixlore.dev>
-In-Reply-To: <198590@nixpkgs.nixlore.dev>
-References: <198590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jekyll-favicon: init at 1.1.0
+Date: Sun, 30 Oct 2022 09:18:07 +0000
+Message-ID: <198600.merged.1667121487@nixpkgs.nixlore.dev>
+In-Reply-To: <198600@nixpkgs.nixlore.dev>
+References: <198600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198590#discussion_r1008818348
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198600
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/cemu-wiiu/default.nix b/pkgs/applications/emulators/cemu-wiiu/default.nix
-> @@ -0,0 +1,134 @@
-> [...]
-> +
-> +let
-> +  version = "unstable-2022-10-28";
-> +  rev = "e0aaf631c460cd893c3ec682a237891f2d1baa50";
-> +  hash = "sha256-GJA/lJJqShuHeYirBW1kyVsU44kMpmAn916PSGOnKkY=";
-> +
-> +  # TODO: Maybe put into a separate package? This is written by a Cemu
-> +  # developer and not really used outside Cemu.
-
-This package also has `zarchive` tool which could be used for creating `wua` files, which is not easy to do if this package is not exposed.
+Merged into staging as 4ad882c08434a8af41057c1d53d4906d7d672625.
