@@ -1,70 +1,15 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pipenv-poetry-migrate: 0.2.0 -> 0.2.1
-Date: Sun, 30 Oct 2022 13:44:35 +0000
-Message-ID: <198650.patch.e9384700049b@nixpkgs.nixlore.dev>
-In-Reply-To: <198650@nixpkgs.nixlore.dev>
-References: <198650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packer: 1.8.3 -> 1.8.4
+Date: Sun, 30 Oct 2022 13:45:21 +0000
+Message-ID: <198588.merged.1667137521@nixpkgs.nixlore.dev>
+In-Reply-To: <198588@nixpkgs.nixlore.dev>
+References: <198588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198650/commits/e9384700049b04cfcd79c3e890bf45111d3a917c
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198588
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/yhino/pipenv-poetry-migrate/releases/tag/v0.2.1
-
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
----
- .../pipenv-poetry-migrate/default.nix         | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix b/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix
-index 6f359d3bc9a7..7cbbb859e0ae 100644
---- a/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix
-+++ b/pkgs/development/python-modules/pipenv-poetry-migrate/default.nix
-@@ -2,31 +2,36 @@
- , buildPythonPackage
- , fetchFromGitHub
- , pytestCheckHook
-+, pythonOlder
- , poetry
--, rich
-+, typer
- , setuptools
- }:
- 
- buildPythonPackage rec {
--  version = "0.2.0";
-+  version = "0.2.1";
-   pname = "pipenv-poetry-migrate";
-   format = "pyproject";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "yhino";
-     repo = "pipenv-poetry-migrate";
--    rev = "v${version}";
--    hash = "sha256-2/e6uGwpUvzxXlz+51gUriE054bgNeJNyLDCIyiGflM=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-aP8bzWFUzAZrEsz8pYL2y5c7GaUjWG5GA+cc4/tGPZk=";
-   };
- 
-+    nativeBuildInputs = [
-+    setuptools
-+  ];
-+
-   propagatedBuildInputs = [
-     poetry
--    rich
--    setuptools
-+    typer
-   ];
- 
-   postPatch = ''
--  substituteInPlace pyproject.toml --replace 'rich = "^9.6.1"' 'rich = ">9"'
-+  substituteInPlace pyproject.toml --replace 'typer = "^0.4.0"' 'typer = ">=0.4"'
-   '';
- 
-   checkInputs = [
+Merged into master as 7321b97deb682690b0e334eb947faa7c2b0507b1.
