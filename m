@@ -1,95 +1,62 @@
 From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] cubeb: init at unstable-2022-10-18
-Date: Sun, 30 Oct 2022 03:01:50 +0000
-Message-ID: <198590.patch.5fb8428618da@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] zarchive: init at 0.1.2
+Date: Sun, 30 Oct 2022 03:01:51 +0000
+Message-ID: <198590.patch.73410c104322@nixpkgs.nixlore.dev>
 In-Reply-To: <198590@nixpkgs.nixlore.dev>
 References: <198590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198590/commits/5fb8428618daa55b395b87aab90b36fe2981e0f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198590/commits/73410c1043225a33a7fc6df6727d76ccdf3f80c2
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/audio/cubeb/default.nix         | 56 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/libraries/audio/cubeb/default.nix
+ pkgs/tools/archivers/zarchive/default.nix | 23 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/tools/archivers/zarchive/default.nix
 
-diff --git a/pkgs/development/libraries/audio/cubeb/default.nix b/pkgs/development/libraries/audio/cubeb/default.nix
+diff --git a/pkgs/tools/archivers/zarchive/default.nix b/pkgs/tools/archivers/zarchive/default.nix
 new file mode 100644
-index 000000000000..7fc7f87a20ae
+index 000000000000..442257779c89
 --- /dev/null
-+++ b/pkgs/development/libraries/audio/cubeb/default.nix
-@@ -0,0 +1,56 @@
-+{ lib, stdenv, fetchFromGitHub
-+, cmake
-+, pkg-config
-+, jack2
-+, pulseaudio
-+, sndio
-+, speexdsp
-+, lazyLoad ? true
-+}:
++++ b/pkgs/tools/archivers/zarchive/default.nix
+@@ -0,0 +1,23 @@
++{ lib, stdenv, fetchFromGitHub, cmake, zstd }:
 +
-+stdenv.mkDerivation {
-+  pname = "cubeb";
-+  version = "unstable-2022-10-18";
++stdenv.mkDerivation rec {
++  pname = "zarchive";
++  version = "0.1.2";
 +
 +  src = fetchFromGitHub {
-+    owner = "mozilla";
-+    repo = "cubeb";
-+    rev = "27d2a102b0b75d9e49d43bc1ea516233fb87d778";
-+    hash = "sha256-q+uz1dGU4LdlPogL1nwCR/KuOX4Oy3HhMdA6aJylBRk=";
++    owner = "Exzap";
++    repo = "ZArchive";
++    rev = "v${version}";
++    hash = "sha256-hX637O/mVLTzmG0a9swJu9w+3o26VHo+K/9RhMuf1lI=";
 +  };
 +
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    jack2
-+    pulseaudio
-+    sndio
-+    speexdsp
-+  ];
-+
-+  cmakeFlags = [
-+    "-DBUILD_SHARED_LIBS=ON"
-+    "-DBUILD_TESTS=OFF" # tests require an audio server
-+    "-DBUNDLE_SPEEX=OFF"
-+    "-DUSE_SANITIZERS=OFF"
-+
-+    # Whether to lazily load libraries with dlopen()
-+    "-DLAZY_LOAD_LIBS=${if lazyLoad then "ON" else "OFF"}"
-+  ];
-+
-+  passthru = {
-+    # For downstream users when lazyLoad is true
-+    backendLibs = [ jack2 pulseaudio sndio speexdsp ];
-+  };
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ zstd ];
 +
 +  meta = with lib; {
-+    description = "Cross platform audio library";
-+    homepage = "https://github.com/mozilla/cubeb";
-+    license = licenses.isc;
-+    platforms = platforms.linux;
++    description = "File archive format supporting random-access reads";
++    homepage = "https://github.com/Exzap/ZArchive";
++    license = licenses.mit0;
 +    maintainers = with maintainers; [ zhaofengli ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dc860b31194c..7923c374fb84 100644
+index 7923c374fb84..8e0347f2c42d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -18191,6 +18191,8 @@ with pkgs;
-   # justStaticExecutables is needed due to https://github.com/NixOS/nix/issues/2990
-   cachix = haskell.lib.compose.justStaticExecutables haskellPackages.cachix;
+@@ -13057,6 +13057,8 @@ with pkgs;
  
-+  cubeb = callPackage ../development/libraries/audio/cubeb { };
+   yj = callPackage ../development/tools/yj { };
+ 
++  zarchive = callPackage ../tools/archivers/zarchive { };
 +
-   hercules-ci-agent = callPackage ../development/tools/continuous-integration/hercules-ci-agent { };
+   zprint = callPackage ../development/tools/zprint { };
  
-   hci = callPackage ../development/tools/continuous-integration/hci { };
+   yle-dl = callPackage ../tools/misc/yle-dl {};
