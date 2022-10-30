@@ -1,39 +1,27 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.zstandard: 0.18.0 -> 0.19.0
-Date: Sun, 30 Oct 2022 21:09:10 +0000
-Message-ID: <198716.patch.b844200a4bcc@nixpkgs.nixlore.dev>
-In-Reply-To: <198716@nixpkgs.nixlore.dev>
-References: <198716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/firefox-syncserver: fix setup failure due to duplicate key
+Date: Sun, 30 Oct 2022 21:10:04 +0000
+Message-ID: <198706.rc1008926866@nixpkgs.nixlore.dev>
+In-Reply-To: <198706.rc1008922628@nixpkgs.nixlore.dev>
+References: <198706@nixpkgs.nixlore.dev> <198706.rc1008922628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198716/commits/b844200a4bccd39deb32a6079fc7e2362e52ee27
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198706#discussion_r1008926866
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zstandard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/firefox-syncserver.nix b/nixos/modules/services/networking/firefox-syncserver.nix
+> @@ -32,6 +32,44 @@ let
+> [...]
+> +            INSERT INTO `services` (`id`, `service`, `pattern`)
+> +              VALUES (1, 'sync-1.5', '{node}/1.5/{uid}')
+> +              ON DUPLICATE KEY UPDATE service='sync-1.5', pattern='{node}/1.5/{uid}';
+> +            INSERT INTO `nodes` (`id`, `service`, `node`, `available`, `current_load`,
+> +                                 `capacity`, `downed`, `backoff`)
+> +              VALUES (1, 1, '${cfg.singleNode.url}', ${toString cfg.singleNode.capacity},
+> +              0, ${toString cfg.singleNode.capacity}, 0, 0)
+> +              ON DUPLICATE KEY UPDATE node = '${cfg.singleNode.url}', available=${toString cfg.singleNode.capacity}, capacity=${toString cfg.singleNode.capacity};
 
-diff --git a/pkgs/development/python-modules/zstandard/default.nix b/pkgs/development/python-modules/zstandard/default.nix
-index ea832cec6f1b..bbcc6d67c8c9 100755
---- a/pkgs/development/python-modules/zstandard/default.nix
-+++ b/pkgs/development/python-modules/zstandard/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "zstandard";
--  version = "0.18.0";
-+  version = "0.19.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-CsA1eg2YW0/zGoVHRAQNe1dUOF0fmPcUXDDgLGhly28=";
-+    sha256 = "sha256-MdEvzZQt2Nv1LKX2sbvih/ROXVUaCBqYP/PqIIKGeGM=";
-   };
- 
-   propagatedNativeBuildInputs = [
+changed
