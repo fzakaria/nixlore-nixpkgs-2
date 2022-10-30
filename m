@@ -1,20 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.meshtastic: 1.3.43 -> 1.3.44
-Date: Sun, 30 Oct 2022 21:02:02 +0000
-Message-ID: <198713.c1296350141@nixpkgs.nixlore.dev>
-In-Reply-To: <198713@nixpkgs.nixlore.dev>
-References: <198713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/firefox-syncserver: fix setup failure due to duplicate key
+Date: Sun, 30 Oct 2022 21:09:09 +0000
+Message-ID: <198706.rc1008926743@nixpkgs.nixlore.dev>
+In-Reply-To: <198706.rc1008923122@nixpkgs.nixlore.dev>
+References: <198706@nixpkgs.nixlore.dev> <198706.rc1008923122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198713#issuecomment-1296350141
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198706#discussion_r1008926743
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 198713` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/networking/firefox-syncserver.nix b/nixos/modules/services/networking/firefox-syncserver.nix
+> @@ -32,6 +32,44 @@ let
+> [...]
+> +
+> +        update_config() {
+> +          mysql ${cfg.database.name} <<"EOF"
+> +            BEGIN;
+> +
+> +            INSERT INTO `services` (`id`, `service`, `pattern`)
+> +              VALUES (1, 'sync-1.5', '{node}/1.5/{uid}')
+> +              ON DUPLICATE KEY UPDATE service='sync-1.5', pattern='{node}/1.5/{uid}';
 
-  2 packages built:
-
-- python310Packages.meshtastic
-- python39Packages.meshtastic
+well that's exactly what I expect of a declarative configuration, tbh.
