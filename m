@@ -1,33 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/peertube: update configuration
-Date: Sun, 30 Oct 2022 22:14:16 +0000
-Message-ID: <198724.rc1008935000@nixpkgs.nixlore.dev>
-In-Reply-To: <198724.patch.c4f9538875af@nixpkgs.nixlore.dev>
-References: <198724@nixpkgs.nixlore.dev> <198724.patch.c4f9538875af@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] go-font: avoid .gitignore and .gitattributes in output
+Date: Sun, 30 Oct 2022 22:14:37 +0000
+Message-ID: <198725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198724#discussion_r1008935000
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198725
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
-> @@ -497,6 +513,13 @@ in {
-> [...]
-> +
-> +            ${lib.optionalString cfg.enableWebHttps ''
-> +              add_header Strict-Transport-Security      'max-age=63072000; includeSubDomains';
-> +            ''}
-> +            ${lib.optionalString config.services.nginx.virtualHosts.${cfg.localDomain}.http3 ''
-> +              add_header Alt-Svc                        'h3=":443"; ma=86400';
-> +            ''}
->            '';
+Bot-based backport to `release-22.05`, triggered by a label in #198462.
 
-```suggestion
-          '' + lib.optionalString cfg.enableWebHttps ''
-            add_header Strict-Transport-Security      'max-age=63072000; includeSubDomains';
-          '' + lib.optionalString config.services.nginx.virtualHosts.${cfg.localDomain}.http3 ''
-            add_header Alt-Svc                        'h3=":443"; ma=86400';
-          '';
-```
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/198725
+base-commit: 06bd61e4b92218e742ddd358908b5629952e554d
