@@ -1,37 +1,53 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "Elinvention" <Elinvention@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.imageio: 2.22.1 -> 2.22.4
-Date: Sun, 30 Oct 2022 23:01:27 +0000
-Message-ID: <198731.patch.51721c6b3873@nixpkgs.nixlore.dev>
-In-Reply-To: <198731@nixpkgs.nixlore.dev>
-References: <198731@nixpkgs.nixlore.dev>
+Subject: pipewire and clight don't play well together anymore: Setting Pixel Format: Device or resource busy
+Date: Sun, 30 Oct 2022 23:22:28 +0000
+Message-ID: <198732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198731/commits/51721c6b3873cd8d2506e5d766ab542c1574dc83
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198732
+X-GitHub-Login: Elinvention
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/imageio/imageio/releases/tag/v2.22.4
----
- pkgs/development/python-modules/imageio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+I had a working setup of clight and pipewire. My last working generation was October the 8th. The next generation I built, dated October the 13th, does not work anymore. If I stop the pipewire service, clight can access the webcam again.
 
-diff --git a/pkgs/development/python-modules/imageio/default.nix b/pkgs/development/python-modules/imageio/default.nix
-index 93d7a89d7156..bac544fc35af 100644
---- a/pkgs/development/python-modules/imageio/default.nix
-+++ b/pkgs/development/python-modules/imageio/default.nix
-@@ -16,11 +16,11 @@
- 
- buildPythonPackage rec {
-   pname = "imageio";
--  version = "2.22.1";
-+  version = "2.22.4";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
--    sha256 = "sha256-Rl7DX5GdU4kG0wI7Yczsdm2OdXX+Vfy9dmns5Vr7l8o=";
-+    sha256 = "sha256-D64Cet3wK8icc6VswVethFV/i4uEqhm0y3Bv78otiP8=";
-     inherit pname version;
-   };
- 
+### Steps To Reproduce
+1. start clightd and clight with their respective systemd services
+2. run `busctl --expect-reply=false --user call org.clight.clight /org/clight/clight org.clight.clight Capture "bb" false false`
+
+### Expected behavior
+The webcam should blink for a second and then clight should update the monitor's backlight based on ambient brightness. This should work together with pipewire.
+Instead cligthd logs this:
+```
+Setting Pixel Format: Device or resource busy
+```
+and monitor backlight remains unaltered.
+
+### Screenshots
+
+### Additional context
+
+### Notify maintainers
+
+@eadwu
+@jtojnar
+@Kranzes
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.75, NixOS, 22.05 (Quokka), 22.05.3900.26eb67abc9a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"nixos-22.05, nixos-unstable"`
+ - channels(elia): `"home-manager-22.05.tar.gz"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/198732
