@@ -1,42 +1,15 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/peertube: fix start services
-Date: Sun, 30 Oct 2022 22:04:02 +0000
-Message-ID: <198724.patch.c4f9538875af@nixpkgs.nixlore.dev>
-In-Reply-To: <198724@nixpkgs.nixlore.dev>
-References: <198724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] chromium: 107.0.5304.68 -> 107.0.5304.87
+Date: Sun, 30 Oct 2022 22:05:57 +0000
+Message-ID: <198702.merged.1667167557@nixpkgs.nixlore.dev>
+In-Reply-To: <198702@nixpkgs.nixlore.dev>
+References: <198702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198724/commits/c4f9538875af001e6173b192874e2826eab2a148
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198702
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/peertube.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
-index aea25af358b8..e3f8516d99c8 100644
---- a/nixos/modules/services/web-apps/peertube.nix
-+++ b/nixos/modules/services/web-apps/peertube.nix
-@@ -374,7 +374,7 @@ in {
-     systemd.services.peertube-init-db = lib.mkIf cfg.database.createLocally {
-       description = "Initialization database for PeerTube daemon";
-       after = [ "network.target" "postgresql.service" ];
--      wantedBy = [ "multi-user.target" ];
-+      requires = [ "postgresql.service" ];
- 
-       script = let
-         psqlSetupCommands = pkgs.writeText "peertube-init.sql" ''
-@@ -403,7 +403,9 @@ in {
-     systemd.services.peertube = {
-       description = "PeerTube daemon";
-       after = [ "network.target" ]
--        ++ lib.optionals cfg.redis.createLocally [ "redis.service" ]
-+        ++ lib.optional cfg.redis.createLocally "redis-peertube.service"
-+        ++ lib.optionals cfg.database.createLocally [ "postgresql.service" "peertube-init-db.service" ];
-+      requires = lib.optional cfg.redis.createLocally "redis-peertube.service"
-         ++ lib.optionals cfg.database.createLocally [ "postgresql.service" "peertube-init-db.service" ];
-       wantedBy = [ "multi-user.target" ];
- 
+Merged into release-22.05 as ed11c0bd751ed2f7b93752b54b2cff4a40115934.
