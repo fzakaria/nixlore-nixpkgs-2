@@ -1,17 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "NeverBehave" <NeverBehave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] qt5: 5.15.6 -> 5.15.7
-Date: Sun, 30 Oct 2022 03:46:31 +0000
-Message-ID: <198441.c1296091477@nixpkgs.nixlore.dev>
-In-Reply-To: <198441@nixpkgs.nixlore.dev>
-References: <198441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: add default listen port options
+Date: Sun, 30 Oct 2022 04:52:15 +0000
+Message-ID: <198529.c1296108172@nixpkgs.nixlore.dev>
+In-Reply-To: <198529@nixpkgs.nixlore.dev>
+References: <198529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198441#issuecomment-1296091477
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198529#issuecomment-1296108172
+X-GitHub-Login: NeverBehave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running locally, only testing packages on my system rather than rebuilding everything as that takes forever. May set off a review run overnight.
-
-Plasma desktop and apps I use often seem to be working fine.
+Encounter similar problems before, but not really large scale so I do let and copy paste. Still good to have this gadget if it is not overly complicated the module...
