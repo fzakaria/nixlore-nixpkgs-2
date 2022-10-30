@@ -1,117 +1,43 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderbird, thunderbird-bin: fix desktop item
-Date: Sun, 30 Oct 2022 06:37:13 +0000
-Message-ID: <198608.patch.aaa9a95e0215@nixpkgs.nixlore.dev>
-In-Reply-To: <198608@nixpkgs.nixlore.dev>
-References: <198608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mmseqs2: init at 14-7e284
+Date: Sun, 30 Oct 2022 07:01:42 +0000
+Message-ID: <198609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198608/commits/aaa9a95e0215eca74a8363bbd5d096dc6adabfdb
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198609
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generate appropriate desktop item for Thunderbird.
+###### Description of changes
 
-Fixes #194851.
+MMseqs2 (Many-against-Many sequence searching) is a software suite to search and cluster huge protein and nucleotide sequence sets.
+
+https://github.com/soedinglab/mmseqs2
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../networking/browsers/firefox/wrapper.nix   | 80 ++++++++++++-------
- 1 file changed, 53 insertions(+), 27 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index eeb72590df23..c52c7caef868 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -166,38 +166,64 @@ let
-     in stdenv.mkDerivation {
-       inherit pname version;
- 
--      desktopItem = makeDesktopItem {
-+      desktopItem = makeDesktopItem ({
-         name = applicationName;
-         exec = "${launcherName} %U";
-         inherit icon;
-         desktopName = "${desktopName}${nameSuffix}${lib.optionalString forceWayland " (Wayland)"}";
--        genericName = "Web Browser";
--        categories = [ "Network" "WebBrowser" ];
--        mimeTypes = [
--          "text/html"
--          "text/xml"
--          "application/xhtml+xml"
--          "application/vnd.mozilla.xul+xml"
--          "x-scheme-handler/http"
--          "x-scheme-handler/https"
--          "x-scheme-handler/ftp"
--        ];
-+        startupNotify = true;
-         startupWMClass = wmClass;
--        actions = {
--          new-window = {
--            name = "New Window";
--            exec = "${launcherName} --new-window %U";
--          };
--          new-private-window = {
--            name = "New Private Window";
--            exec = "${launcherName} --private-window %U";
--          };
--          profile-manager-window = {
--            name = "Profile Manager";
--            exec = "${launcherName} --ProfileManger";
--          };
--        };
--      };
-+        terminal = false;
-+      } // (if libName == "thunderbird"
-+            then {
-+              genericName = "Email Client";
-+              comment = "Read and write e-mails or RSS feeds, or manage tasks on calendars.";
-+              categories = [
-+                "Network" "Chat" "Email" "Feed" "GTK" "News"
-+              ];
-+              keywords = [
-+                "mail" "email" "e-mail" "messages" "rss" "calendar"
-+                "address book" "addressbook" "chat"
-+              ];
-+              mimeTypes = [
-+                "message/rfc822"
-+                "x-scheme-handler/mailto"
-+                "text/calendar"
-+                "text/x-vcard"
-+              ];
-+              actions = {
-+                profile-manager-window = {
-+                  name = "Profile Manager";
-+                  exec = "${launcherName} --ProfileManger";
-+                };
-+              };
-+            }
-+            else {
-+              genericName = "Web Browser";
-+              categories = [ "Network" "WebBrowser" ];
-+              mimeTypes = [
-+                "text/html"
-+                "text/xml"
-+                "application/xhtml+xml"
-+                "application/vnd.mozilla.xul+xml"
-+                "x-scheme-handler/http"
-+                "x-scheme-handler/https"
-+              ];
-+              actions = {
-+                new-window = {
-+                  name = "New Window";
-+                  exec = "${launcherName} --new-window %U";
-+                };
-+                new-private-window = {
-+                  name = "New Private Window";
-+                  exec = "${launcherName} --private-window %U";
-+                };
-+                profile-manager-window = {
-+                  name = "Profile Manager";
-+                  exec = "${launcherName} --ProfileManger";
-+                };
-+              };
-+            }));
- 
-       nativeBuildInputs = [ makeWrapper lndir jq ];
-       buildInputs = [ browser.gtk3 ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/198609
+base-commit: 06e2c42ae411d57087217096cacb409ade96ac74
