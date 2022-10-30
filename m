@@ -1,85 +1,41 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "KFearsoff" <KFearsoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-networkd fails to configure extraVeth, probably due to a race condition
-Date: Sun, 30 Oct 2022 12:26:31 +0000
-Message-ID: <198639.c1296244981@nixpkgs.nixlore.dev>
-In-Reply-To: <198639@nixpkgs.nixlore.dev>
-References: <198639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/grafana: suggest file provider for provision
+Date: Sun, 30 Oct 2022 12:37:06 +0000
+Message-ID: <198646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198639#issuecomment-1296244981
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198646
+X-GitHub-Login: KFearsoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a reasonable workaround which confirms my race condition theory:
+###### Description of changes
 
-On the host:
+This PR partly reverts #197940. It brings back the old warning that suggests using file provider. I mistakingly thought that file provider is not supported in provisioning because it is not documented. I was wrong, apparently it's supported (see [my Grafana PR for details](https://github.com/grafana/grafana/pull/57861)).
 
-```nix
-  systemd.network = {
-    enable = true;
+###### Things done
 
-    networks = {
-      "32-veth-untrusted-bridge-test" = {
-        name = "veth-u-br-test";
-        bridge = [ "br-untrusted" ];
-      };
-      "33-veth-untrusted-test" = {
-        name = "veth-u-test";
-        DHCP = "no";
-      };
-    };
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-    netdevs = {
-      "02-veth-untrusted-br-test" = {
-        netdevConfig = {
-          Kind = "veth";
-          Name = "veth-u-br-test";
-        };
-        peerConfig = { Name = "veth-u-test"; };
-      };
-    };
-  };
-```
-
-Inside the container:
-
-```nix
-    interfaces = [ "veth-u-test" ];
-
-    config = { config, pkgs, ... }: {
-      networking = {
-        useNetworkd = true;
-        useHostResolvConf = false;
-      };
-
-      systemd.network = {
-        enable = true;
-
-        networks = {
-          "10-eth0" = {
-            name = "eth0";
-            DHCP = "ipv4";
-            linkConfig = { MACAddress = "..."; };
-            dhcpV4Config = {
-              SendHostname = true;
-              Hostname = "...";
-            };
-          };
-
-          "11-vb-test-u" = {
-            name = "veth-u-test";
-            DHCP = "ipv4";
-            linkConfig = { MACAddress = "..."; };
-            dhcpV4Config = {
-              SendHostname = true;
-              Hostname = "...";
-            };
-          };
-        };
-      };
-
-...
-
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/198646
+base-commit: 4a9f9e03fcf2ad79c9383845acb9234e1c56b533
