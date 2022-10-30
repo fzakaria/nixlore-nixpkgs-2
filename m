@@ -1,54 +1,41 @@
-From: "xanderio" <xanderio@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vimPlugins.neotest-rust: init at 2022-10-31
-Date: Sun, 30 Oct 2022 14:54:03 +0000
-Message-ID: <198659.patch.39a0320b724c@nixpkgs.nixlore.dev>
-In-Reply-To: <198659@nixpkgs.nixlore.dev>
-References: <198659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.ibis-framework: don't test dask backend
+Date: Sun, 30 Oct 2022 14:55:26 +0000
+Message-ID: <198660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198659/commits/39a0320b724c9a867f32fe8ee2d9ac63502b7cec
-X-GitHub-Login: xanderio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198660
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
- .../editors/vim/plugins/vim-plugin-names             |  1 +
- 2 files changed, 13 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 039145f3db58..e4efa95ca341 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -5134,6 +5134,18 @@ final: prev:
-     meta.homepage = "https://github.com/MrcJkb/neotest-haskell/";
-   };
- 
-+  neotest-rust = buildVimPluginFrom2Nix {
-+    pname = "neotest-rust";
-+    version = "2022-10-31";
-+    src = fetchFromGitHub {
-+      owner = "rouge8";
-+      repo = "neotest-rust";
-+      rev = "8ed2537f013835b71a7deaba720f489e32fabc3f";
-+      sha256 = "0brx6k0z1visfhzkjdf3x523rbsxfrgbxrymmxd6zyjfpl8bhwx3";
-+    };
-+    meta.homepage = "https://github.com/rouge8/neotest-rust/";
-+  };
-+
-   neovim-ayu = buildVimPluginFrom2Nix {
-     pname = "neovim-ayu";
-     version = "2022-10-22";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index 919d74890701..87bdbfc4e918 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -430,6 +430,7 @@ https://github.com/kassio/neoterm/,,
- https://github.com/nvim-neotest/neotest/,HEAD,
- https://github.com/nvim-neotest/neotest/,HEAD,
- https://github.com/MrcJkb/neotest-haskell/,HEAD,
-+https://github.com/rouge8/neotest-rust/,HEAD,
- https://github.com/rose-pine/neovim/,main,rose-pine
- https://github.com/Shatur/neovim-ayu/,,
- https://github.com/cloudhead/neovim-fuzzy/,,
+This PR stops testing the dask backend with ibis-framework 3.2. There are [known issues](https://github.com/ibis-project/ibis/pull/4321) with this backend right now.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/198660
+base-commit: ae7bfd185854c8ccf7b29720b783d1c5e8433f34
