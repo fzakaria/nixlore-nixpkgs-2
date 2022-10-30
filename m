@@ -1,15 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mmseqs2: init at 14-7e284
-Date: Sun, 30 Oct 2022 22:34:41 +0000
-Message-ID: <198609.c1296366615@nixpkgs.nixlore.dev>
-In-Reply-To: <198609@nixpkgs.nixlore.dev>
-References: <198609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.editdistance: 0.6.0 -> 0.6.1
+Date: Sun, 30 Oct 2022 22:38:52 +0000
+Message-ID: <198714.merged.1667169532@nixpkgs.nixlore.dev>
+In-Reply-To: <198714@nixpkgs.nixlore.dev>
+References: <198714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198609#issuecomment-1296366615
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198714
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just tried this and there's an extra file installed for completions (`util/bash-completion.sh`) which should be handled in a better way (search for `installShellCompletion` for examples). You could delete / recreate it properly in postInstall.
+Merged into master as f927ea49df04bf210fa342b24dc41fe8c84d9197.
