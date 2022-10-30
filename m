@@ -1,58 +1,42 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/peertube: add quic header to nginx configuration
-Date: Sun, 30 Oct 2022 22:04:01 +0000
-Message-ID: <198724.patch.15959cdc5f52@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/peertube: fix start services
+Date: Sun, 30 Oct 2022 22:04:02 +0000
+Message-ID: <198724.patch.c4f9538875af@nixpkgs.nixlore.dev>
 In-Reply-To: <198724@nixpkgs.nixlore.dev>
 References: <198724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198724/commits/15959cdc5f52889585b85abc16c23c17f3d2c73f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198724/commits/c4f9538875af001e6173b192874e2826eab2a148
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/peertube.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ nixos/modules/services/web-apps/peertube.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
-index 95dce42eba0e..aea25af358b8 100644
+index aea25af358b8..e3f8516d99c8 100644
 --- a/nixos/modules/services/web-apps/peertube.nix
 +++ b/nixos/modules/services/web-apps/peertube.nix
-@@ -69,6 +69,8 @@ let
+@@ -374,7 +374,7 @@ in {
+     systemd.services.peertube-init-db = lib.mkIf cfg.database.createLocally {
+       description = "Initialization database for PeerTube daemon";
+       after = [ "network.target" "postgresql.service" ];
+-      wantedBy = [ "multi-user.target" ];
++      requires = [ "postgresql.service" ];
  
-   nginxCommonHeaders = lib.optionalString cfg.enableWebHttps ''
-     add_header Strict-Transport-Security      'max-age=63072000; includeSubDomains';
-+  '' + lib.optionalString config.services.nginx.virtualHosts.${cfg.localDomain}.http3 ''
-+    add_header Alt-Svc                        'h3=":443"; ma=86400';
-   '' + ''
-     add_header Access-Control-Allow-Origin    '*';
-     add_header Access-Control-Allow-Methods   'GET, OPTIONS';
-@@ -491,6 +493,8 @@ in {
-             add_header X-File-Maximum-Size              8G always;
-           '' + lib.optionalString cfg.enableWebHttps ''
-             add_header Strict-Transport-Security        'max-age=63072000; includeSubDomains';
-+          '' + lib.optionalString config.services.nginx.virtualHosts.${cfg.localDomain}.http3 ''
-+            add_header Alt-Svc                          'h3=":443"; ma=86400';
-           '';
-         };
- 
-@@ -503,6 +507,8 @@ in {
-             add_header X-File-Maximum-Size              4M always;
-           '' + lib.optionalString cfg.enableWebHttps ''
-             add_header Strict-Transport-Security        'max-age=63072000; includeSubDomains';
-+          '' + lib.optionalString config.services.nginx.virtualHosts.${cfg.localDomain}.http3 ''
-+            add_header Alt-Svc                          'h3=":443"; ma=86400';
-           '';
-         };
- 
-@@ -568,6 +574,8 @@ in {
-             add_header Cache-Control                    'public, max-age=604800, immutable';
-           '' + lib.optionalString cfg.enableWebHttps ''
-             add_header Strict-Transport-Security        'max-age=63072000; includeSubDomains';
-+          '' + lib.optionalString config.services.nginx.virtualHosts.${cfg.localDomain}.http3 ''
-+            add_header Alt-Svc                          'h3=":443"; ma=86400';
-           '';
-         };
+       script = let
+         psqlSetupCommands = pkgs.writeText "peertube-init.sql" ''
+@@ -403,7 +403,9 @@ in {
+     systemd.services.peertube = {
+       description = "PeerTube daemon";
+       after = [ "network.target" ]
+-        ++ lib.optionals cfg.redis.createLocally [ "redis.service" ]
++        ++ lib.optional cfg.redis.createLocally "redis-peertube.service"
++        ++ lib.optionals cfg.database.createLocally [ "postgresql.service" "peertube-init-db.service" ];
++      requires = lib.optional cfg.redis.createLocally "redis-peertube.service"
+         ++ lib.optionals cfg.database.createLocally [ "postgresql.service" "peertube-init-db.service" ];
+       wantedBy = [ "multi-user.target" ];
  
