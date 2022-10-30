@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] clutter: add darwin support
-Date: Sun, 30 Oct 2022 17:04:35 +0000
-Message-ID: <196849.c1296303157@nixpkgs.nixlore.dev>
-In-Reply-To: <196849@nixpkgs.nixlore.dev>
-References: <196849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qt{5,6}: disable QML disk cache by default
+Date: Sun, 30 Oct 2022 17:26:54 +0000
+Message-ID: <197010.r1161167901@nixpkgs.nixlore.dev>
+In-Reply-To: <197010@nixpkgs.nixlore.dev>
+References: <197010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196849#issuecomment-1296303157
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197010#pullrequestreview-1161167901
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/663
+Using this since a couple of days without problems
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
