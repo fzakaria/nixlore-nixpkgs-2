@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fan2go: init at 0.8.0
-Date: Sun, 30 Oct 2022 03:34:05 +0000
-Message-ID: <198582.c1296088407@nixpkgs.nixlore.dev>
-In-Reply-To: <198582@nixpkgs.nixlore.dev>
-References: <198582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] cemu: init at 2.0-10
+Date: Sun, 30 Oct 2022 03:40:07 +0000
+Message-ID: <198590.c1296089905@nixpkgs.nixlore.dev>
+In-Reply-To: <198590@nixpkgs.nixlore.dev>
+References: <198590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198582#issuecomment-1296088407
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198590#issuecomment-1296089905
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+> Perhaps we can rename it to `cemu` once #188939 is merged.
+
+I'll (try to) get this merged before this PR, so we can make it `cemu` from the start.
