@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "YaaZ" <YaaZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bitcoin: broken on aarch64-darwin
-Date: Sun, 30 Oct 2022 17:02:50 +0000
-Message-ID: <179474.reopened.1667149370@nixpkgs.nixlore.dev>
-In-Reply-To: <179474@nixpkgs.nixlore.dev>
-References: <179474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use system Freetype and Harfbuzz for OpenJDK 11-17
+Date: Sun, 30 Oct 2022 17:35:43 +0000
+Message-ID: <179058.c1296310488@nixpkgs.nixlore.dev>
+In-Reply-To: <179058@nixpkgs.nixlore.dev>
+References: <179058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179474
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179058#issuecomment-1296310488
+X-GitHub-Login: YaaZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Guys, this is still open
