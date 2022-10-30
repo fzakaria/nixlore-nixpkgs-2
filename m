@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cofob" <cofob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] recoll: fix no/bad configuration error on darwin
-Date: Sun, 30 Oct 2022 15:40:10 +0000
-Message-ID: <186368.merged.1667144410@nixpkgs.nixlore.dev>
-In-Reply-To: <186368@nixpkgs.nixlore.dev>
-References: <186368@nixpkgs.nixlore.dev>
+Subject: Re: proxmox-backup-client packaging request
+Date: Sun, 30 Oct 2022 17:07:35 +0000
+Message-ID: <186282.c1296303844@nixpkgs.nixlore.dev>
+In-Reply-To: <186282@nixpkgs.nixlore.dev>
+References: <186282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186368
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186282#issuecomment-1296303844
+X-GitHub-Login: cofob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 575bb5a4a0fac1347d7e0f9aae6f8ef8b8085b8c.
+> Hello, I packaged 2.2.1: https://git.frsqr.xyz/firesquare/nixos/src/branch/main/pkgs/proxmox-backup-client
+
+I moved this version to PR, thanks.
