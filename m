@@ -1,45 +1,41 @@
 From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] sourcehut: clean formatting
-Date: Sun, 30 Oct 2022 21:36:37 +0000
-Message-ID: <198720.patch.1eb91daab90a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] sourcehut: fix pagessrht
+Date: Sun, 30 Oct 2022 21:36:38 +0000
+Message-ID: <198720.patch.d9b0e1a9bb4d@nixpkgs.nixlore.dev>
 In-Reply-To: <198720@nixpkgs.nixlore.dev>
 References: <198720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198720/commits/1eb91daab90abbd272412390362487a101c3a356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198720/commits/d9b0e1a9bb4d910c9418d8e60b52e05de404ceca
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+pagessrht is not a Python application, it can no longer be
+in python's packageOverrides.
 ---
- pkgs/applications/version-management/sourcehut/lists.nix | 2 +-
- pkgs/applications/version-management/sourcehut/todo.nix  | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/version-management/sourcehut/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/sourcehut/lists.nix b/pkgs/applications/version-management/sourcehut/lists.nix
-index da35977b1507..e4b366b01ed6 100644
---- a/pkgs/applications/version-management/sourcehut/lists.nix
-+++ b/pkgs/applications/version-management/sourcehut/lists.nix
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     pname = "listssrht-api";
-     modRoot = "api";
-     vendorSha256 = "sha256-xnmMkRSokbhWD+kz0XQ9AinYdm6/50FRBISURPvlzD0=";
--  } // import ./fix-gqlgen-trimpath.nix { inherit unzip;});
-+  } // import ./fix-gqlgen-trimpath.nix { inherit unzip; });
+diff --git a/pkgs/applications/version-management/sourcehut/default.nix b/pkgs/applications/version-management/sourcehut/default.nix
+index d5c8a97a5f89..2189e54ce3ca 100644
+--- a/pkgs/applications/version-management/sourcehut/default.nix
++++ b/pkgs/applications/version-management/sourcehut/default.nix
+@@ -22,7 +22,6 @@ let
+       listssrht = self.callPackage ./lists.nix { };
+       mansrht = self.callPackage ./man.nix { };
+       metasrht = self.callPackage ./meta.nix { };
+-      pagessrht = self.callPackage ./pages.nix { };
+       pastesrht = self.callPackage ./paste.nix { };
+       todosrht = self.callPackage ./todo.nix { };
  
-   postPatch = ''
-     substituteInPlace Makefile \
-diff --git a/pkgs/applications/version-management/sourcehut/todo.nix b/pkgs/applications/version-management/sourcehut/todo.nix
-index c0b01981bf07..b6e4f8c33110 100644
---- a/pkgs/applications/version-management/sourcehut/todo.nix
-+++ b/pkgs/applications/version-management/sourcehut/todo.nix
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
-     pname = "todosrht-api";
-     modRoot = "api";
-     vendorSha256 = "sha256-LB1H4jwnvoEyaaYJ09NI/M6IkgZwRet/fkso6b9EPV0=";
--  } // import ./fix-gqlgen-trimpath.nix { inherit unzip;});
-+  } // import ./fix-gqlgen-trimpath.nix { inherit unzip; });
- 
-   propagatedBuildInputs = [
-     srht
+@@ -41,7 +40,7 @@ with python.pkgs; recurseIntoAttrs {
+   listssrht = toPythonApplication listssrht;
+   mansrht = toPythonApplication mansrht;
+   metasrht = toPythonApplication metasrht;
+-  pagessrht = pagessrht;
++  pagessrht = callPackage ./pages.nix { };
+   pastesrht = toPythonApplication pastesrht;
+   todosrht = toPythonApplication todosrht;
+   passthru.tests = {
