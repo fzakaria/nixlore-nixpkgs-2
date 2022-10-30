@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.trimesh: 3.15.7 -> 3.15.8
-Date: Sun, 30 Oct 2022 17:29:42 +0000
-Message-ID: <198663.merged.1667150982@nixpkgs.nixlore.dev>
-In-Reply-To: <198663@nixpkgs.nixlore.dev>
-References: <198663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pytest-mypy-plugins: 1.10.0 -> 1.10.1
+Date: Sun, 30 Oct 2022 17:32:58 +0000
+Message-ID: <198640.merged.1667151178@nixpkgs.nixlore.dev>
+In-Reply-To: <198640@nixpkgs.nixlore.dev>
+References: <198640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198663
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198640
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as edf4322c12ab2a0bd26bab1a20e61bc9914fafb6.
+Merged into master as 782bda746071f9858c2448dd39d538ad00029d50.
