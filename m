@@ -1,17 +1,15 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/proxmox-image: allow building UEFI images
-Date: Thu, 27 Oct 2022 18:37:02 +0000
-Message-ID: <182759.r1158846030@nixpkgs.nixlore.dev>
-In-Reply-To: <182759@nixpkgs.nixlore.dev>
-References: <182759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jenkins-job-builder: better defaults for accessUser/accessTokenFile
+Date: Sun, 30 Oct 2022 18:01:48 +0000
+Message-ID: <182936.merged.1667152908@nixpkgs.nixlore.dev>
+In-Reply-To: <182936@nixpkgs.nixlore.dev>
+References: <182936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182759#pullrequestreview-1158846030
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182936
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: illustris <illustris@users.noreply.github.com>
+Merged into master as fcf81f91a3a90c2ee009d180368d9ecdca178334.
