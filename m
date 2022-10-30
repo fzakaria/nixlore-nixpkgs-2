@@ -1,13 +1,13 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fix pkgsMusl.cargo via cargoSetupHook
-Date: Sun, 30 Oct 2022 08:58:03 +0000
-Message-ID: <198311.rc1008816023@nixpkgs.nixlore.dev>
-In-Reply-To: <198311.patch.bd5a9a3903ff@nixpkgs.nixlore.dev>
-References: <198311@nixpkgs.nixlore.dev> <198311.patch.bd5a9a3903ff@nixpkgs.nixlore.dev>
+Date: Sun, 30 Oct 2022 09:09:29 +0000
+Message-ID: <198311.rc1008817677@nixpkgs.nixlore.dev>
+In-Reply-To: <198311.rc1008816023@nixpkgs.nixlore.dev>
+References: <198311@nixpkgs.nixlore.dev> <198311.rc1008816023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198311#discussion_r1008816023
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198311#discussion_r1008817677
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +          host-config = true
 > +          target-applies-to-host = true
 
-I'm very puzzled as to why you set target-applies-to-host to true: the doc says
-> It requires the -Zhost-config and -Ztarget-applies-to-host command-line options to be set, and that target-applies-to-host = false is set in the Cargo configuration file.
+There is two things here:
 
-https://doc.rust-lang.org/nightly/cargo/reference/unstable.html#host-config
+- Is the target-applies-to-host _unstable feature_ enabled?
+- If yes, this unlocks a new target-applies-to-host _option_
+
+Also see, in the same section:
+
+> Setting -Zhost-config changes the default for target-applies-to-host to false from true.
