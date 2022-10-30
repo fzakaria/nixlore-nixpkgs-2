@@ -1,23 +1,21 @@
-From: "efim" <efim@users.noreply.github.com>
+From: "Tomahna" <Tomahna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] metals: 0.11.6 -> 0.11.7
-Date: Sat, 29 Oct 2022 22:50:18 +0000
-Message-ID: <182087.c1296009442@nixpkgs.nixlore.dev>
+Date: Sun, 30 Oct 2022 10:00:09 +0000
+Message-ID: <182087.c1296195328@nixpkgs.nixlore.dev>
 In-Reply-To: <182087@nixpkgs.nixlore.dev>
 References: <182087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182087#issuecomment-1296009442
-X-GitHub-Login: efim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182087#issuecomment-1296195328
+X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Tomahna could you help me figure out an issue I got with eglot configuration from Doom emacs?
+So, as far as I understand, the metals-emacs binary was just an artifact to detect the lsp client using metals. The wrapper was just adding the `-Dmetals.client=emacs` that should not be necessary anymore.
 
-I tried to enableit instead of 'lsp-mode' and got an error:
-`?\205\0\307\310\311 \")\207" [#<buffer build.sbt> (#0) eglot--managed-mode remove-hook post-command-hook nil buffer-live-p apply eglot--connect eglot--guess-contact] 4]): (file-missing "Searching for program" "No such file or directory" "metals-emacs")
-`
-It seems that it still tries to find "metals-emacs" binary which was removed with this MR
-and documentation on metals site https://scalameta.org/metals/docs/editors/emacs#eglot also references "metals-emacs"
+So there are two local fixes you can try first:
+- Add a simple `metals-emacs` symlink to the metals binary somewhere in your path
+- Try to override `eglot-server-programs` for scala-mode (defined [here](https://github.com/joaotavora/eglot/blob/e501275e06952889056268dabe08ccd0dbaf23e5/eglot.el#L215)) to use the metals binary (and then contribute the change upstream maybe) 
 
-My guess I could try to override metals package locally (in my nix shell) for it to add previously existing `metals-emacs` binary to the PATH, or read the article you linked and try to fix upstream eglot to learn to configure pure "metals" binary?
+I'm not opposed to restore the wrapper if needed but I think we can probably do without.
