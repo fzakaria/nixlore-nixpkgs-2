@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pytest-mypy-plugins: 1.10.0 -> 1.10.1
-Date: Sun, 30 Oct 2022 11:27:30 +0000
-Message-ID: <198640.patch.02a837322944@nixpkgs.nixlore.dev>
-In-Reply-To: <198640@nixpkgs.nixlore.dev>
-References: <198640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird, thunderbird-bin: fix desktop item
+Date: Sun, 30 Oct 2022 11:39:11 +0000
+Message-ID: <198608.rc1008838584@nixpkgs.nixlore.dev>
+In-Reply-To: <198608.patch.aaa9a95e0215@nixpkgs.nixlore.dev>
+References: <198608@nixpkgs.nixlore.dev> <198608.patch.aaa9a95e0215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198640/commits/02a8373229448a6df8c7318628b64816c2698318
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198608#discussion_r1008838584
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pytest-mypy-plugins/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+> @@ -166,38 +166,70 @@ let
+> [...]
+> +              mimeTypes = [
+> +                "text/html"
+> +                "text/xml"
+> +                "application/xhtml+xml"
+> +                "application/vnd.mozilla.xul+xml"
+> +                "x-scheme-handler/http"
+> +                "x-scheme-handler/https"
+> +                "x-scheme-handler/ftp"
 
-diff --git a/pkgs/development/python-modules/pytest-mypy-plugins/default.nix b/pkgs/development/python-modules/pytest-mypy-plugins/default.nix
-index b07ad237db2e..1424e6c48dca 100644
---- a/pkgs/development/python-modules/pytest-mypy-plugins/default.nix
-+++ b/pkgs/development/python-modules/pytest-mypy-plugins/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-mypy-plugins";
--  version = "1.10.0";
-+  version = "1.10.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "typeddjango";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-QvUh/vIvzCfEYNC0Y388qavGvbTg0yuT4j0SttUpUWs=";
-+    sha256 = "sha256-7Qow315zuZB6BNIIm6QR9ZMFH6E/VSp2vRBpONlqYhM=";
-   };
- 
-   buildInputs = [
+This is unrelated but Firefox no longer supports FTP: https://blog.mozilla.org/addons/2021/04/15/built-in-ftp-implementation-to-be-removed-in-firefox-90/
