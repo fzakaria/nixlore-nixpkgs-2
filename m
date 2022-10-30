@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.asyncmy: add setuptools
-Date: Sun, 30 Oct 2022 19:54:06 +0000
-Message-ID: <198707.c1296337904@nixpkgs.nixlore.dev>
-In-Reply-To: <198707@nixpkgs.nixlore.dev>
-References: <198707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wolfssl: 5.5.1 -> 5.5.2
+Date: Sun, 30 Oct 2022 19:57:38 +0000
+Message-ID: <198558.c1296338517@nixpkgs.nixlore.dev>
+In-Reply-To: <198558@nixpkgs.nixlore.dev>
+References: <198558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198707#issuecomment-1296337904
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198558#issuecomment-1296338517
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 198707` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python310Packages.asyncmy
-- python39Packages.asyncmy
+Ah, looks like it might need to be `propagatedBuildInputs`, as its dependents now also seem to need it.
