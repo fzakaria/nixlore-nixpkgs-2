@@ -1,40 +1,15 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metabase: 0.44.3 -> 0.44.5
-Date: Sun, 30 Oct 2022 17:24:06 +0000
-Message-ID: <198690.patch.a77b1b7c5e7e@nixpkgs.nixlore.dev>
-In-Reply-To: <198690@nixpkgs.nixlore.dev>
-References: <198690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wolfssl: 5.5.1 -> 5.5.2
+Date: Sun, 30 Oct 2022 17:28:37 +0000
+Message-ID: <198558.c1296308932@nixpkgs.nixlore.dev>
+In-Reply-To: <198558@nixpkgs.nixlore.dev>
+References: <198558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198690/commits/a77b1b7c5e7e354a0a4499c26f6e5c071dc43d60
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198558#issuecomment-1296308932
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-39358, CVE-2022-39359, CVE-2022-39360, CVE-2022-39361, CVE-2022-39362 and CVE-2022-43776.
-
-https://github.com/metabase/metabase/releases/tag/v0.44.5
-https://github.com/metabase/metabase/releases/tag/v0.44.4
----
- pkgs/servers/metabase/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/metabase/default.nix b/pkgs/servers/metabase/default.nix
-index ec248e45f3e2..879f2fa7d192 100644
---- a/pkgs/servers/metabase/default.nix
-+++ b/pkgs/servers/metabase/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "metabase";
--  version = "0.44.3";
-+  version = "0.44.5";
- 
-   src = fetchurl {
-     url = "https://downloads.metabase.com/v${version}/metabase.jar";
--    hash = "sha256-74/G0SJRvyBiIIsCgh9LlINF6MS5UrCKmnfTKPLIpr0=";
-+    hash = "sha256-YFFUPWFVHrHpY/QT0IlJv5PGtms6RuE5Wp17CQNG/Aw=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Looks like it just needs the `Security` framework.
