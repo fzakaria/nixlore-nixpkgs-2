@@ -1,41 +1,67 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/23] rocm-related: 5.3.0 -> 5.3.1 & aggregate
-Date: Mon, 31 Oct 2022 09:56:39 +0000
-Message-ID: <198770@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/23] hip: 5.3.0 -> 5.3.1
+Date: Mon, 31 Oct 2022 09:56:40 +0000
+Message-ID: <198770.patch.31be9bfcbcdd@nixpkgs.nixlore.dev>
+In-Reply-To: <198770@nixpkgs.nixlore.dev>
+References: <198770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198770/commits/31be9bfcbcdd91acf6f11fafcb2c539dbb55f70e
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Most hashes did not change, version bump to maintain compatibility.
-Tracking: #197885
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198770
-base-commit: 8973da1d91009ecf62d18a00a26e5cab70987647
+ pkgs/development/compilers/hip/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/compilers/hip/default.nix b/pkgs/development/compilers/hip/default.nix
+index dce3dab727f4..60400f38bb7d 100644
+--- a/pkgs/development/compilers/hip/default.nix
++++ b/pkgs/development/compilers/hip/default.nix
+@@ -14,6 +14,7 @@
+ , numactl
+ , perl
+ , python3
++, python3Packages
+ , rocclr
+ , rocm-comgr
+ , rocm-device-libs
+@@ -29,13 +30,13 @@
+ let
+   hip = stdenv.mkDerivation rec {
+     pname = "hip";
+-    version = "5.3.0";
++    version = "5.3.1";
+ 
+     src = fetchFromGitHub {
+       owner = "ROCm-Developer-Tools";
+       repo = "HIP";
+       rev = "rocm-${version}";
+-      hash = "sha256-UAodlVUiTU4n/EyvTIuQekTGh4izmBjKCRXOHXVKY4M=";
++      hash = "sha256-kmRvrwnT0h2dBMI+H9d1vmeW3TmDBD+qW4YYhaMV2dE=";
+     };
+ 
+     patches = [
+@@ -109,17 +110,17 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "hip";
+-  version = "5.3.0";
++  version = "5.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ROCm-Developer-Tools";
+     repo = "hipamd";
+     rev = "rocm-${version}";
+-    hash = "sha256-gZGZiDP/HbdmzLQkG9Jq9lyMP9hoD6UzTMiX9cUmQNA=";
++    hash = "sha256-i7hT/j+V0LT6Va2XcQyyKXF1guoIyhcOHvn842wCRx4=";
+   };
+ 
+   nativeBuildInputs = [ cmake python3 makeWrapper perl ];
+-  buildInputs = [ libxml2 numactl libglvnd libX11 ];
++  buildInputs = [ libxml2 numactl libglvnd libX11 python3Packages.cppheaderparser ];
+   propagatedBuildInputs = [
+     clang
+     llvm
