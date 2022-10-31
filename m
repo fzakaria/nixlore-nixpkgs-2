@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Smona" <Smona@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] yarn2nix: Handle lockfile entries with multiple integrity hashes
-Date: Sun, 30 Oct 2022 23:52:38 +0000
-Message-ID: <197185.rc1008948341@nixpkgs.nixlore.dev>
+Date: Mon, 31 Oct 2022 00:07:18 +0000
+Message-ID: <197185.rc1008950628@nixpkgs.nixlore.dev>
 In-Reply-To: <197185.rc1008681545@nixpkgs.nixlore.dev>
 References: <197185@nixpkgs.nixlore.dev> <197185.rc1008681545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197185#discussion_r1008948341
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197185#discussion_r1008950628
+X-GitHub-Login: Smona
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  fetchDepsSha256 = "k7G6jPJfxCCSuSucPfiXljCVJhmjl/BxWMCEjv2tfhA=";
 > +  fetchDepsSha256 = "jtPRgAFyoy2ILPQyHVVIzX2DZj30K6xnJei1P4SMtBc=";
 
-I would drop the oni2 change.
+done :heavy_check_mark:
