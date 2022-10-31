@@ -1,29 +1,24 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] linux_xanmod: update and drop obsolete
-Date: Mon, 31 Oct 2022 19:14:26 +0000
-Message-ID: <198818.rc1009773572@nixpkgs.nixlore.dev>
-In-Reply-To: <198818.patch.0b7786987ae9@nixpkgs.nixlore.dev>
-References: <198818@nixpkgs.nixlore.dev> <198818.patch.0b7786987ae9@nixpkgs.nixlore.dev>
+Date: Mon, 31 Oct 2022 19:15:25 +0000
+Message-ID: <198818.rc1009774637@nixpkgs.nixlore.dev>
+In-Reply-To: <198818.patch.83d02e230fb0@nixpkgs.nixlore.dev>
+References: <198818@nixpkgs.nixlore.dev> <198818.patch.83d02e230fb0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198818#discussion_r1009773572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198818#discussion_r1009774637
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-> @@ -3,28 +3,15 @@
-> [...]
-> -  };
-> -
-> -  nextVariant = {
-> -    version = "6.0.0";
-> -    hash = "sha256-E7T8eHwMKYShv4KWdCbHQmpn+54edJoKdimZY3GFbPU=";
-> -    variant = "next";
-> -  };
-> -
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -836,6 +836,10 @@ mapAliases ({
+>    linux_rpi2 = linuxKernel.kernels.linux_rpi2;
+>    linux_rpi3 = linuxKernel.kernels.linux_rpi3;
+>    linux_rpi4 = linuxKernel.kernels.linux_rpi4;
+> +  linux_xanmod_stable = throw "linux_xanmod_stable was removed because it has reached its end of life upstream";
+> +  linuxPackages_xanmod_stable = throw "linuxPackages_xanmod_stable was removed because it has reached its end of life upstream";
+> +  linux_xanmod_tt = throw "linux_xanmod_tt was removed because upstream no longer offers this option"; # Added 2022-11-01
 
-We might want to add an entry to the release notes for this.
-
-Note that we actually changed names twice since 22.05: https://github.com/NixOS/nixpkgs/blob/nixos-22.05/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+Those are not the actial reasons if I'm not mistaken? They're just renamed, aren't they?
