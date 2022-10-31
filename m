@@ -1,31 +1,31 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/23] rocsparse: init at 2.3.2-5.3.1
-Date: Mon, 31 Oct 2022 09:56:53 +0000
-Message-ID: <198770.patch.cc0fd062063e@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/23] hipsparse: init at 2.3.1-5.3.1
+Date: Mon, 31 Oct 2022 09:56:54 +0000
+Message-ID: <198770.patch.6901ec11e766@nixpkgs.nixlore.dev>
 In-Reply-To: <198770@nixpkgs.nixlore.dev>
 References: <198770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198770/commits/cc0fd062063e10f0352d5d1d8c2b01539c3277ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198770/commits/6901ec11e7669747e1f794652656f295c267b970
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/rocsparse/default.nix           | 148 ++++++++++++
- pkgs/development/libraries/rocsparse/deps.nix | 222 ++++++++++++++++++
+ .../libraries/hipsparse/default.nix           | 132 +++++++++++++
+ pkgs/development/libraries/hipsparse/deps.nix | 177 ++++++++++++++++++
  pkgs/top-level/all-packages.nix               |   2 +
- 3 files changed, 372 insertions(+)
- create mode 100644 pkgs/development/libraries/rocsparse/default.nix
- create mode 100644 pkgs/development/libraries/rocsparse/deps.nix
+ 3 files changed, 311 insertions(+)
+ create mode 100644 pkgs/development/libraries/hipsparse/default.nix
+ create mode 100644 pkgs/development/libraries/hipsparse/deps.nix
 
-diff --git a/pkgs/development/libraries/rocsparse/default.nix b/pkgs/development/libraries/rocsparse/default.nix
+diff --git a/pkgs/development/libraries/hipsparse/default.nix b/pkgs/development/libraries/hipsparse/default.nix
 new file mode 100644
-index 000000000000..f6321d4e08a3
+index 000000000000..cf3fab40cef8
 --- /dev/null
-+++ b/pkgs/development/libraries/rocsparse/default.nix
-@@ -0,0 +1,148 @@
++++ b/pkgs/development/libraries/hipsparse/default.nix
+@@ -0,0 +1,132 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
@@ -34,47 +34,41 @@ index 000000000000..f6321d4e08a3
 +, rocm-runtime
 +, rocm-device-libs
 +, rocm-comgr
-+, rocprim
++, rocsparse
 +, hip
 +, gfortran
 +, git
 +, fetchzip ? null
 +, gtest ? null
-+, boost ? null
-+, python3Packages ? null
 +, buildTests ? false
-+, buildBenchmarks ? false # Seems to depend on tests
 +}:
 +
-+assert (buildTests || buildBenchmarks) -> fetchzip != null;
-+assert (buildTests || buildBenchmarks) -> gtest != null;
-+assert (buildTests || buildBenchmarks) -> boost != null;
-+assert (buildTests || buildBenchmarks) -> python3Packages != null;
++assert buildTests -> fetchzip != null;
++assert buildTests -> gtest != null;
 +
++# This can also use cuSPARSE as a backend instead of rocSPARSE
 +let
-+  matrices = lib.optionalAttrs (buildTests || buildBenchmarks) import ./deps.nix {
++  matrices = lib.optionalAttrs buildTests import ./deps.nix {
 +    inherit fetchzip;
 +    mirror1 = "https://sparse.tamu.edu/MM";
 +    mirror2 = "https://www.cise.ufl.edu/research/sparse/MM";
 +  };
 +in stdenv.mkDerivation rec {
-+  pname = "rocsparse";
++  pname = "hipsparse";
 +  rocmVersion = "5.3.1";
-+  version = "2.3.2-${rocmVersion}";
++  version = "2.3.1-${rocmVersion}";
 +
 +  outputs = [
 +    "out"
-+  ] ++ lib.optionals (buildTests || buildBenchmarks) [
++  ] ++ lib.optionals buildTests [
 +    "test"
-+  ] ++ lib.optionals buildBenchmarks [
-+    "benchmark"
 +  ];
 +
 +  src = fetchFromGitHub {
 +    owner = "ROCmSoftwarePlatform";
-+    repo = "rocSPARSE";
++    repo = "hipSPARSE";
 +    rev = "rocm-${rocmVersion}";
-+    hash = "sha256-1069oBrIpZ4M9CAkzoQ9a5j3WlCXErirTbgTUZuT6b0=";
++    hash = "sha256-Phcihat774ZSAe1QetE/GSZzGlnCnvS9GwsHBHCaD4c=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -88,13 +82,10 @@ index 000000000000..f6321d4e08a3
 +    rocm-runtime
 +    rocm-device-libs
 +    rocm-comgr
-+    rocprim
++    rocsparse
 +    git
-+  ] ++ lib.optionals (buildTests || buildBenchmarks) [
++  ] ++ lib.optionals buildTests [
 +    gtest
-+    boost
-+    python3Packages.python
-+    python3Packages.pyyaml
 +  ];
 +
 +  cmakeFlags = [
@@ -104,16 +95,16 @@ index 000000000000..f6321d4e08a3
 +    "-DCMAKE_INSTALL_BINDIR=bin"
 +    "-DCMAKE_INSTALL_LIBDIR=lib"
 +    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+  ] ++ lib.optionals (buildTests || buildBenchmarks) [
++  ] ++ lib.optionals buildTests [
 +    "-DBUILD_CLIENTS_TESTS=ON"
-+    "-DCMAKE_MATRICES_DIR=/build/source/matrices"
-+    "-Dpython=python3"
-+  ] ++ lib.optionals buildBenchmarks [
-+    "-DBUILD_CLIENTS_BENCHMARKS=ON"
 +  ];
 +
 +  # We have to manually generate the matrices
-+  postPatch = lib.optionalString (buildTests || buildBenchmarks) ''
++  # CMAKE_MATRICES_DIR seems to be reset in clients/tests/CMakeLists.txt
++  postPatch = ''
++    substituteInPlace clients/common/utility.cpp \
++      --replace "#ifdef __cpp_lib_filesystem" " #if true"
++  '' + lib.optionalString buildTests ''
 +    mkdir -p matrices
 +
 +    ln -s ${matrices.matrix-01}/*.mtx matrices
@@ -135,11 +126,6 @@ index 000000000000..f6321d4e08a3
 +    ln -s ${matrices.matrix-17}/*.mtx matrices
 +    ln -s ${matrices.matrix-18}/*.mtx matrices
 +    ln -s ${matrices.matrix-19}/*.mtx matrices
-+    ln -s ${matrices.matrix-20}/*.mtx matrices
-+    ln -s ${matrices.matrix-21}/*.mtx matrices
-+    ln -s ${matrices.matrix-22}/*.mtx matrices
-+    ln -s ${matrices.matrix-23}/*.mtx matrices
-+    ln -s ${matrices.matrix-24}/*.mtx matrices
 +
 +    # Not used by the original cmake, causes an error
 +    rm matrices/*_b.mtx
@@ -148,38 +134,36 @@ index 000000000000..f6321d4e08a3
 +    hipcc deps/convert.cpp -O3 -o deps/mtx2csr
 +
 +    for mat in $(ls -1 matrices | cut -d "." -f 1); do
-+      echo "mtx2csr: $mat.mtx -> $mat.csr"
-+      deps/mtx2csr matrices/$mat.mtx matrices/$mat.csr
++      echo "mtx2csr: $mat.mtx -> $mat.bin"
++      deps/mtx2csr matrices/$mat.mtx matrices/$mat.bin
 +      unlink matrices/$mat.mtx
 +    done
++
++    substituteInPlace clients/tests/CMakeLists.txt \
++      --replace "\''${PROJECT_BINARY_DIR}/matrices" "/build/source/matrices"
 +  '';
 +
-+  postInstall = lib.optionalString buildBenchmarks ''
-+    mkdir -p $benchmark/bin
-+    cp -a $out/bin/* $benchmark/bin
-+    rm $benchmark/bin/rocsparse-test
-+  '' + lib.optionalString (buildTests || buildBenchmarks) ''
++  postInstall = lib.optionalString buildTests ''
 +    mkdir -p $test/bin
-+    mv $out/bin/* $test/bin
-+    rm $test/bin/rocsparse-bench || true
++    mv $out/bin/hipsparse-test $test/bin
 +    mv /build/source/matrices $test
 +    rmdir $out/bin
 +  '';
 +
 +  meta = with lib; {
-+    description = "ROCm SPARSE implementation";
-+    homepage = "https://github.com/ROCmSoftwarePlatform/rocSPARSE";
++    description = "ROCm SPARSE marshalling library";
++    homepage = "https://github.com/ROCmSoftwarePlatform/hipSPARSE";
 +    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ Madouura ];
 +    broken = rocmVersion != hip.version;
 +  };
 +}
-diff --git a/pkgs/development/libraries/rocsparse/deps.nix b/pkgs/development/libraries/rocsparse/deps.nix
+diff --git a/pkgs/development/libraries/hipsparse/deps.nix b/pkgs/development/libraries/hipsparse/deps.nix
 new file mode 100644
-index 000000000000..cef880ab3232
+index 000000000000..d70df67e2b78
 --- /dev/null
-+++ b/pkgs/development/libraries/rocsparse/deps.nix
-@@ -0,0 +1,222 @@
++++ b/pkgs/development/libraries/hipsparse/deps.nix
+@@ -0,0 +1,177 @@
 +{ fetchzip
 +, mirror1
 +, mirror2
@@ -356,62 +340,17 @@ index 000000000000..cef880ab3232
 +      "${mirror2}/DNVS/shipsec1.tar.gz"
 +    ];
 +  };
-+
-+  matrix-20 = fetchzip {
-+    sha256 = "sha256-f28Du/Urxsiq5NkRmRO10Zz9vvGRjEchquzHzbZpZ7U=";
-+
-+    urls = [
-+      "${mirror1}/Cote/mplate.tar.gz"
-+      "${mirror2}/Cote/mplate.tar.gz"
-+    ];
-+  };
-+
-+  matrix-21 = fetchzip {
-+    sha256 = "sha256-O+Wy0NfCU1hVUOfNR1dJpvDHLBwwa301IRJDrQJnhak=";
-+
-+    urls = [
-+      "${mirror1}/Bai/qc2534.tar.gz"
-+      "${mirror2}/Bai/qc2534.tar.gz"
-+    ];
-+  };
-+
-+  matrix-22 = fetchzip {
-+    sha256 = "sha256-oxMnt8U5Cf1ILWcBdU6W9jdSMMm+U6bIVl8nm3n3+OA=";
-+
-+    urls = [
-+      "${mirror1}/Chevron/Chevron2.tar.gz"
-+      "${mirror2}/Chevron/Chevron2.tar.gz"
-+    ];
-+  };
-+
-+  matrix-23 = fetchzip {
-+    sha256 = "sha256-MFD9BxFI/3IS7yatW121BAI04fbqrXpgYDT5UKjeKcU=";
-+
-+    urls = [
-+      "${mirror1}/Chevron/Chevron3.tar.gz"
-+      "${mirror2}/Chevron/Chevron3.tar.gz"
-+    ];
-+  };
-+
-+  matrix-24 = fetchzip {
-+    sha256 = "sha256-ikS8O51pe1nt3BNyhvfvqCbVL0+bg/da9bqGqeBDkTg=";
-+
-+    urls = [
-+      "${mirror1}/Chevron/Chevron4.tar.gz"
-+      "${mirror2}/Chevron/Chevron4.tar.gz"
-+    ];
-+  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9d503d3ae102..8f1151c2badb 100644
+index 8f1151c2badb..5e024086f90e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14881,6 +14881,8 @@ with pkgs;
+@@ -14851,6 +14851,8 @@ with pkgs;
  
-   rocprim = callPackage ../development/libraries/rocprim { };
+   hipcub = callPackage ../development/libraries/hipcub { };
  
-+  rocsparse = callPackage ../development/libraries/rocsparse { };
++  hipsparse = callPackage ../development/libraries/hipsparse { };
 +
-   rtags = callPackage ../development/tools/rtags {
-     inherit (darwin) apple_sdk;
-   };
+   rocm-cmake = callPackage ../development/tools/build-managers/rocm-cmake { };
+ 
+   rocm-comgr = callPackage ../development/libraries/rocm-comgr {
