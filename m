@@ -1,51 +1,41 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rsyslog: 8.2208.0 -> 8.2210.0
-Date: Mon, 31 Oct 2022 15:28:40 +0000
-Message-ID: <198794.patch.a1b87ebf3f2c@nixpkgs.nixlore.dev>
-In-Reply-To: <198794@nixpkgs.nixlore.dev>
-References: <198794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tektoncd-cli: 0.24.1 -> 0.27.1
+Date: Mon, 31 Oct 2022 15:31:24 +0000
+Message-ID: <198795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198794/commits/a1b87ebf3f2c530d4ad6b2625736643c72bc4fe9
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198795
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/rsyslog/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/system/rsyslog/default.nix b/pkgs/tools/system/rsyslog/default.nix
-index 94539c8bfddd..fdb7bba0a3eb 100644
---- a/pkgs/tools/system/rsyslog/default.nix
-+++ b/pkgs/tools/system/rsyslog/default.nix
-@@ -62,20 +62,24 @@
- 
- stdenv.mkDerivation rec {
-   pname = "rsyslog";
--  version = "8.2208.0";
-+  version = "8.2210.0";
- 
-   src = fetchurl {
-     url = "https://www.rsyslog.com/files/download/rsyslog/${pname}-${version}.tar.gz";
--    sha256 = "sha256-FN5o57jlqwxdc0+C4tyf/yLNf0cQrWkHJ+sQp7mz314=";
-+    hash = "sha256-ZD7ieROdaUoHyf8/8Q3FITvfh0mD0n03NSXpXgX6CU0=";
-   };
- 
--  nativeBuildInputs = [ pkg-config autoreconfHook ];
-+  nativeBuildInputs = [
-+    pkg-config
-+    autoreconfHook
-+    docutils
-+  ];
-+
-   buildInputs = [
-     fastJson
-     libestr
-     json_c
-     zlib
--    docutils
-   ] ++ lib.optional withKrb5 libkrb5
-   ++ lib.optional withJemalloc jemalloc
-   ++ lib.optional withPostgres postgresql
+Bump tekton cli to `0.27.0`
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/198795
+base-commit: a58a2df4161231ce8196ad3c17f232a61c780b3a
