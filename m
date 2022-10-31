@@ -1,15 +1,19 @@
-From: "razielgn" <razielgn@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zfs_exporter: init
-Date: Sun, 30 Oct 2022 11:19:57 +0000
-Message-ID: <186777.c1296222664@nixpkgs.nixlore.dev>
-In-Reply-To: <186777@nixpkgs.nixlore.dev>
-References: <186777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.murmurhash: 1.0.8 -> 1.0.9
+Date: Mon, 31 Oct 2022 23:13:39 +0000
+Message-ID: <186833.r1162662648@nixpkgs.nixlore.dev>
+In-Reply-To: <186833@nixpkgs.nixlore.dev>
+References: <186833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186777#issuecomment-1296222664
-X-GitHub-Login: razielgn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186833#pullrequestreview-1162662648
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rewrote the commit to fix the latest changes regarding markdown in docs.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
