@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linja-sike: init at 5.0
+Subject: Re: [PATCH 0/1] linja-pi-pu-lukin: init at unstable-2021-10-29
 Date: Mon, 31 Oct 2022 19:09:29 +0000
-Message-ID: <194819.c1297545243@nixpkgs.nixlore.dev>
-In-Reply-To: <194819@nixpkgs.nixlore.dev>
-References: <194819@nixpkgs.nixlore.dev>
+Message-ID: <194820.c1297545259@nixpkgs.nixlore.dev>
+In-Reply-To: <194820@nixpkgs.nixlore.dev>
+References: <194820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194819#issuecomment-1297545243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194820#issuecomment-1297545259
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
