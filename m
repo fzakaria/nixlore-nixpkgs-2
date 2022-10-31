@@ -1,47 +1,15 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "matklad" <matklad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] tor-browser-bundle-bin: add mirror for old versions
-Date: Mon, 31 Oct 2022 18:00:28 +0000
-Message-ID: <198814.patch.321d61df5732@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] Merge pull request #196319 from NixOS/backport-196306-to-release-22.05
+Date: Mon, 31 Oct 2022 18:00:29 +0000
+Message-ID: <198814.patch.82a2921aab8b@nixpkgs.nixlore.dev>
 In-Reply-To: <198814@nixpkgs.nixlore.dev>
 References: <198814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/321d61df57329548d835a1dd2ba0e7e36cb68228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/82a2921aab8bf6592d639bc92d58961eca048022
 X-GitHub-Login: matklad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The normal source download mirrors usually contain only the latest (or a
-few latest) release. Building a derivation for an old version can
-therefore sometimes fail, if the source tar file was removed from the
-mirror in the meantime.
-
-A mirror containing even the old TBB release files is added to fix this
-issue.
-
-(cherry picked from commit d941434947cd41e3334b8be576f44474dd67bd5b)
----
- .../networking/browsers/tor-browser-bundle-bin/default.nix      | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index 9b65f57d8d5f..ff95acdee770 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -95,6 +95,7 @@ let
-     x86_64-linux = fetchurl {
-       urls = [
-         "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-+        "https://archive.torproject.org/tor-package-archive/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-       ];
-@@ -104,6 +105,7 @@ let
-     i686-linux = fetchurl {
-       urls = [
-         "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-+        "https://archive.torproject.org/tor-package-archive/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-       ];
+[nixlore: commit 82a2921aab8bf6592d639bc92d58961eca048022 is a merge and has no patch of its own.]
