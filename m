@@ -1,40 +1,40 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] linux: 5.15.72 -> 5.15.74
-Date: Mon, 31 Oct 2022 17:59:49 +0000
-Message-ID: <198814.patch.db6735211482@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] linux: 5.19.14 -> 5.19.16
+Date: Mon, 31 Oct 2022 17:59:50 +0000
+Message-ID: <198814.patch.eb7d55cf4421@nixpkgs.nixlore.dev>
 In-Reply-To: <198814@nixpkgs.nixlore.dev>
 References: <198814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/db6735211482635b3468b3976531b63ce7dcacc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/eb7d55cf4421e35ddf9533ce9f474e00a5187991
 X-GitHub-Login: matklad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6981bd8fda6f1c059d979c2a754318b51a5e3b75)
+(cherry picked from commit e3bf36cdd37891a204339b69904055c32ddc0ff2)
 ---
- pkgs/os-specific/linux/kernel/linux-5.15.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-5.19.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-5.15.nix b/pkgs/os-specific/linux/kernel/linux-5.15.nix
-index 6696c2bd5712..dd11bfcfc640 100644
---- a/pkgs/os-specific/linux/kernel/linux-5.15.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-5.15.nix
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.19.nix b/pkgs/os-specific/linux/kernel/linux-5.19.nix
+index 06041ed9450f..4dc67c2b90ce 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.19.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.19.nix
 @@ -3,7 +3,7 @@
  with lib;
  
  buildLinux (args // rec {
--  version = "5.15.72";
-+  version = "5.15.74";
+-  version = "5.19.14";
++  version = "5.19.16";
  
    # modDirVersion needs to be x.y.z, will automatically add .0 if needed
    modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -15,6 +15,6 @@ buildLinux (args // rec {
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
  
    src = fetchurl {
      url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
--    sha256 = "1aq75z2spa1jvxv9m89gsaxza29n25k8j1f0pg9yj6j7bcxk5430";
-+    sha256 = "0ra2ijpw7w07gm3kjwyszlwfq2rbnmq84z50qhv5r0svz2i3j59c";
+-    sha256 = "1h8srn3fw4vw61qi0xxlk9fq0fqq4wl7fbrzz7sivdd8qkhjgv8x";
++    sha256 = "13g0c6ljxk3sd0ja39ndih5vrzp2ssj78qxaf8nswn8hgrkazsx1";
    };
  } // (args.argsOverride or { }))
