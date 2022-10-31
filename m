@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyfetch: 1.4.1 -> 1.4.2
-Date: Sun, 30 Oct 2022 23:32:09 +0000
-Message-ID: <194540.merged.1667172729@nixpkgs.nixlore.dev>
-In-Reply-To: <194540@nixpkgs.nixlore.dev>
-References: <194540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Introduce mkBinaryCache function
+Date: Mon, 31 Oct 2022 04:06:53 +0000
+Message-ID: <194345.rc1009013516@nixpkgs.nixlore.dev>
+In-Reply-To: <194345.rc986743956@nixpkgs.nixlore.dev>
+References: <194345@nixpkgs.nixlore.dev> <194345.rc986743956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194540
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194345#discussion_r1009013516
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41004f4e0ea36afca9b6edd88c8d23f7e2c3ac86.
+> diff --git a/pkgs/build-support/binary-cache.nix b/pkgs/build-support/binary-cache.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +    . .attrs.sh
+> +
+> +    export out=''${outputs[out]}
+> +
+> +    mkdir $out
+> +    mkdir $out/nar
+> +
+> +    python <<EOF
+
+Done
