@@ -1,27 +1,29 @@
-From: "somasis" <somasis@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunspell-dict-tok: init at 20220829
-Date: Mon, 31 Oct 2022 21:57:40 +0000
-Message-ID: <194339.rc1009906777@nixpkgs.nixlore.dev>
-In-Reply-To: <194339.rc1009806358@nixpkgs.nixlore.dev>
-References: <194339@nixpkgs.nixlore.dev> <194339.rc1009806358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wesher: init at 0.2.6
+Date: Mon, 31 Oct 2022 23:31:59 +0000
+Message-ID: <194169.rc1009954837@nixpkgs.nixlore.dev>
+In-Reply-To: <194169.patch.5cb30bdd97e7@nixpkgs.nixlore.dev>
+References: <194169@nixpkgs.nixlore.dev> <194169.patch.5cb30bdd97e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194339#discussion_r1009906777
-X-GitHub-Login: somasis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194169#discussion_r1009954837
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/hunspell/dictionaries.nix b/pkgs/development/libraries/hunspell/dictionaries.nix
-> @@ -856,4 +856,28 @@ rec {
+> diff --git a/pkgs/servers/wesher/default.nix b/pkgs/servers/wesher/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +  tok = mkDict rec {
-> +    pname = "hunspell-dict-tok";
-> +    version = "20220829";
-> +    dictFileName = "tok";
-> +    readmeFile = "README.en.adoc";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-EIajvcBhS5G9dJzRgXhnD1QKOAhmzngdyCU4L7itT8U=";
+> +  };
 > +
-> +    src = fetchzip {
-> +      url = "https://github.com/somasis/${pname}/releases/download/${version}/${pname}-${version}.tar.gz";
+> +  vendorSha256 = "sha256-BZzhBC4C0OoAxUEDROkggCQF35C9Z4+0/Jk0ZD8Hz1s=";
+> +
+> +  ldflags = [
+> +    "-X main.version=${version}"
 
-Apparently I didn't even bother to test these changes to the metadata after I made them originally! The GitHub repo name is `hunspell-tok`, not `hunspell-dict-tok`, whoops...
+```suggestion
+    "-s" "-w" "-X main.version=${version}"
+```
