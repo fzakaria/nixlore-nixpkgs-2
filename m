@@ -1,17 +1,15 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] keepassxc: 2.7.3 -> 2.7.4
-Date: Mon, 31 Oct 2022 08:53:46 +0000
-Message-ID: <198727.r1161518416@nixpkgs.nixlore.dev>
+Date: Mon, 31 Oct 2022 08:53:59 +0000
+Message-ID: <198727.merged.1667206439@nixpkgs.nixlore.dev>
 In-Reply-To: <198727@nixpkgs.nixlore.dev>
 References: <198727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198727#pullrequestreview-1161518416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198727
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Merged into master as d40132138b215d4562a116c63ec30ab499bbbb3f.
