@@ -1,15 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] passky-desktop: 5.0.0 -> 7.1.0
-Date: Sun, 30 Oct 2022 21:49:14 +0000
-Message-ID: <196292.merged.1667166554@nixpkgs.nixlore.dev>
-In-Reply-To: <196292@nixpkgs.nixlore.dev>
-References: <196292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: create reproducible .fmt files
+Date: Mon, 31 Oct 2022 04:20:03 +0000
+Message-ID: <196435.c1296520412@nixpkgs.nixlore.dev>
+In-Reply-To: <196435@nixpkgs.nixlore.dev>
+References: <196435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196292
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196435#issuecomment-1296520412
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04699c4766f5e004c6b882ff42e5d6ded2fab7e6.
+@raboof Should we revert for now? It might be worth exploring where the date is used in the source code. I've tried looking into that previously without success, but if we can patch it, it should be a simpler change, possibly even upstreamable.
