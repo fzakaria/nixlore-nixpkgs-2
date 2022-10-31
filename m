@@ -1,42 +1,81 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iproute2: 5.19.0 -> 6.0.0
-Date: Mon, 31 Oct 2022 16:02:37 +0000
-Message-ID: <198801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iproute2: 5.19.0 -> 6.0.0
+Date: Mon, 31 Oct 2022 16:02:38 +0000
+Message-ID: <198801.patch.a3303fee6f6c@nixpkgs.nixlore.dev>
+In-Reply-To: <198801@nixpkgs.nixlore.dev>
+References: <198801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198801/commits/a3303fee6f6ccdbd113cfddb8f38104d81616fd1
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-* iproute2: 5.19.0 -> 6.0.0
-  * See https://github.com/shemminger/iproute2/compare/v5.19.0...v6.0.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198801
-base-commit: d40fea9aeb8840fea0d377baa4b38e39b9582458
+ pkgs/os-specific/linux/iproute/default.nix | 26 +++++++++++-----------
+ 1 file changed, 13 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
+index 87c5c91ecea0..5abd581aa70e 100644
+--- a/pkgs/os-specific/linux/iproute/default.nix
++++ b/pkgs/os-specific/linux/iproute/default.nix
+@@ -6,11 +6,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "iproute2";
+-  version = "5.19.0";
++  version = "6.0.0";
++
++  outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/utils/net/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "JrejTWp/0vekLis5xakMthusUi0QlgZ//rGV5Wk9d5E=";
++    hash = "sha256-UjE56ecq7JljdPot50vkxT0t0FWJSIk00h/5e64ZWAo=";
+   };
+ 
+   patches = [
+@@ -27,12 +29,9 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
+-  preConfigure = ''
+-    # Don't try to create /var/lib/arpd:
+-    sed -e '/ARPDDIR/d' -i Makefile
+-  '';
+-
+-  outputs = [ "out" "dev" ];
++  depsBuildBuild = [ buildPackages.stdenv.cc ]; # netem requires $HOSTCC
++  nativeBuildInputs = [ bison flex pkg-config ];
++  buildInputs = [ db iptables libelf libmnl ];
+ 
+   makeFlags = [
+     "PREFIX=$(out)"
+@@ -49,12 +48,13 @@ stdenv.mkDerivation rec {
+     "CONFDIR=$(out)/etc/iproute2"
+   ];
+ 
+-  depsBuildBuild = [ buildPackages.stdenv.cc ]; # netem requires $HOSTCC
+-  nativeBuildInputs = [ bison flex pkg-config ];
+-  buildInputs = [ db iptables libelf libmnl ];
+-
+   enableParallelBuilding = true;
+ 
++  preConfigure = ''
++    # Don't try to create /var/lib/arpd:
++    sed -e '/ARPDDIR/d' -i Makefile
++  '';
++
+   passthru.updateScript = gitUpdater {
+     # No nicer place to find latest release.
+     url = "https://git.kernel.org/pub/scm/network/iproute2/iproute2.git";
+@@ -65,7 +65,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://wiki.linuxfoundation.org/networking/iproute2";
+     description = "A collection of utilities for controlling TCP/IP networking and traffic control in Linux";
+     platforms = platforms.linux;
+-    license = licenses.gpl2;
++    license = licenses.gpl2Only;
+     maintainers = with maintainers; [ primeos eelco fpletz globin ];
+   };
+ }
