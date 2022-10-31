@@ -1,36 +1,40 @@
-From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] lua: 5.4.3 -> 5.4.4
+Subject: [PATCH 9/9] linux/hardened/patches/6.0: 6.0.5-hardened1 -> 6.0.6-hardened1
 Date: Mon, 31 Oct 2022 17:59:14 +0000
-Message-ID: <198814.patch.f1326b138336@nixpkgs.nixlore.dev>
-In-Reply-To: <198814@nixpkgs.nixlore.dev>
-References: <198814@nixpkgs.nixlore.dev>
+Message-ID: <198815.patch.a959893b7995@nixpkgs.nixlore.dev>
+In-Reply-To: <198815@nixpkgs.nixlore.dev>
+References: <198815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/f1326b13833666e3c9014dcdca4142738db1e575
-X-GitHub-Login: matklad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198815/commits/a959893b799545b8691f476ba1bf49f3e282c459
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2021-44647, CVE-2021-44964, CVE-2021-43519
-
-(cherry picked from commit 5af1ad13f6263c9927917df64400c2888f10a78d)
+(cherry picked from commit e86a2ff7fed941ef8c0a7d124a617b65266c3bc9)
 ---
- pkgs/development/interpreters/lua-5/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/interpreters/lua-5/default.nix b/pkgs/development/interpreters/lua-5/default.nix
-index 97e444ded903..f17712544a8c 100644
---- a/pkgs/development/interpreters/lua-5/default.nix
-+++ b/pkgs/development/interpreters/lua-5/default.nix
-@@ -3,8 +3,8 @@
- 
- rec {
-   lua5_4 = callPackage ./interpreter.nix {
--    sourceVersion = { major = "5"; minor = "4"; patch = "3"; };
--    hash = "1yxvjvnbg4nyrdv10bq42gz6dr66pyan28lgzfygqfwy2rv24qgq";
-+    sourceVersion = { major = "5"; minor = "4"; patch = "4"; };
-+    hash = "sha256-Fkx4SWU7gK5nvsS3RzuIS/XMjS3KBWU0dewu0nuev2E=";
-     makeWrapper = makeBinaryWrapper;
- 
-     patches = lib.optional stdenv.isDarwin ./5.4.darwin.patch
+diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
+index 5018e153607c..713b566439eb 100644
+--- a/pkgs/os-specific/linux/kernel/hardened/patches.json
++++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
+@@ -62,11 +62,11 @@
+     "6.0": {
+         "patch": {
+             "extra": "-hardened1",
+-            "name": "linux-hardened-6.0.5-hardened1.patch",
+-            "sha256": "1iksmyf0n3jx97ssqfw4878gxk9fcdx934rqq1hy6dky5lz67kwl",
+-            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.0.5-hardened1/linux-hardened-6.0.5-hardened1.patch"
++            "name": "linux-hardened-6.0.6-hardened1.patch",
++            "sha256": "1p6l1ysxclp10bl3sd5kvzrp29kdqddk6hvy8dxydni1kysvf2j8",
++            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.0.6-hardened1/linux-hardened-6.0.6-hardened1.patch"
+         },
+-        "sha256": "13j1c25g48688fbgiw416d7svld7jrc9dyxbz880riak5gr2wcv1",
+-        "version": "6.0.5"
++        "sha256": "1akzfkwjbxki6r41gcnp5fml389i8ng9bid9c4ysg6w65nphajw6",
++        "version": "6.0.6"
+     }
+ }
