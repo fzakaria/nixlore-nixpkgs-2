@@ -1,24 +1,17 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmp: fix cross compile
-Date: Mon, 31 Oct 2022 15:28:38 +0000
-Message-ID: <197674.rc1009555719@nixpkgs.nixlore.dev>
-In-Reply-To: <197674.rc1009298344@nixpkgs.nixlore.dev>
-References: <197674@nixpkgs.nixlore.dev> <197674.rc1009298344@nixpkgs.nixlore.dev>
+Subject: Re: Virtual devices created in pipewire do not show up as audio inputs in qtwebengine-based browsers
+Date: Mon, 31 Oct 2022 18:03:43 +0000
+Message-ID: <197728.c1297469473@nixpkgs.nixlore.dev>
+In-Reply-To: <197728@nixpkgs.nixlore.dev>
+References: <197728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197674#discussion_r1009555719
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197728#issuecomment-1297469473
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/10/openmp/default.nix b/pkgs/development/compilers/llvm/10/openmp/default.nix
-> @@ -15,7 +16,9 @@ stdenv.mkDerivation rec {
->    src = fetch pname "0i4bn84lkpm5w3qkpvwm5z6jdj8fynp7d3bcasa1xyq4is6757yi";
->  
->    nativeBuildInputs = [ cmake perl ];
-> -  buildInputs = [ llvm ];
-> +  buildInputs = [
-> +    (if stdenv.buildPlatform == stdenv.hostPlatform then llvm else targetLlvm)
+I don't think so since the mic was working even when video capture is not (and the later does requre it).
 
-Here's why: if I simply use targetLlvm, then `pkgsCross.aarch64-multiplatform.buildPackages.llvmPackages_14.openmp` will result in a failed build. The "build" version of the llvm libraries is included instead of the expected "host" version.  I admit I'm not sure why this is the case. There may be a better way to model this.
+However there appears to have been a regression recently, I just bumped my `nixos-unstable` pin just yesterday and now my mic is not working at all in qutebrowser.
