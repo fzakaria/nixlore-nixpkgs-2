@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "typetetris" <typetetris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] timescaledb_toolkit: init at 1.14.0
-Date: Mon, 31 Oct 2022 00:49:06 +0000
-Message-ID: <186276.c1296408048@nixpkgs.nixlore.dev>
+Date: Mon, 31 Oct 2022 08:29:21 +0000
+Message-ID: <186276.c1296757940@nixpkgs.nixlore.dev>
 In-Reply-To: <186276@nixpkgs.nixlore.dev>
 References: <186276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186276#issuecomment-1296408048
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186276#issuecomment-1296757940
+X-GitHub-Login: typetetris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doing this in one PR is fine. The nixos test should also get its own commit.
+> The nixos test should also get its own commit.
 
-I think the changes look good from someone that has never worked with postgres plugins.
+Done.
+
+I also fixed the comment on `buildPgxExtension` which claimed `postgresql` was the only argument in addition to all the arguments for `buildRustPackage`.
