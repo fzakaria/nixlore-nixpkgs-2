@@ -1,46 +1,31 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] mautrix-whatsapp: 0.7.0 -> 0.7.1
-Date: Mon, 31 Oct 2022 18:00:22 +0000
-Message-ID: <198814.patch.98d785956cb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python3Packages.pytest-randomly: change hash after 25bafc8f1d6e8aa1fdfffbd6b49f95487a68c7d7
+Date: Mon, 31 Oct 2022 18:00:23 +0000
+Message-ID: <198814.patch.2667ea140e4c@nixpkgs.nixlore.dev>
 In-Reply-To: <198814@nixpkgs.nixlore.dev>
 References: <198814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/98d785956cb199e8dcaadd3dabd7dff5b5bda33f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/2667ea140e4c17e5f7b25bbeb21ee169064ff536
 X-GitHub-Login: matklad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/mautrix/whatsapp/releases/tag/v0.7.1
-(cherry picked from commit 487c3ebf7ebe049aac39db1f1818380e593a6fdd)
 ---
- pkgs/servers/mautrix-whatsapp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pytest-randomly/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/mautrix-whatsapp/default.nix b/pkgs/servers/mautrix-whatsapp/default.nix
-index 75d828ccf796..8995feba134a 100644
---- a/pkgs/servers/mautrix-whatsapp/default.nix
-+++ b/pkgs/servers/mautrix-whatsapp/default.nix
-@@ -2,18 +2,18 @@
- 
- buildGoModule rec {
-   pname = "mautrix-whatsapp";
--  version = "0.7.0";
-+  version = "0.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "whatsapp";
-     rev = "v${version}";
--    hash = "sha256-OUGFp25M8wn8eWMuQHDh8Zp67x+VHVbyvuBHq+UE+NY=";
-+    hash = "sha256-5wZtWFB5y695S4E1Cv8nTSPUy6rPQ/j91w6kI0DAkGs=";
+diff --git a/pkgs/development/python-modules/pytest-randomly/default.nix b/pkgs/development/python-modules/pytest-randomly/default.nix
+index 5aae59bc605f..ec409b2e9843 100644
+--- a/pkgs/development/python-modules/pytest-randomly/default.nix
++++ b/pkgs/development/python-modules/pytest-randomly/default.nix
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     repo = pname;
+     owner = "pytest-dev";
+     rev = version;
+-    hash = "sha256-NoYpMpFWz52Z0+KIUumUFp3xMPA1jGw8COojU+bsgHc=";
++    hash = "sha256-M9Z6IK5R1TDlVynZYo5K4nOz0qkx/wr3OAk59BLBT+o=";
    };
  
-   buildInputs = [ olm ];
- 
--  vendorSha256 = "sha256-9pOe7jHgyrFP1Sj8O1KEVxcEaUPEE0+41HUfQoPxa2E=";
-+  vendorSha256 = "sha256-v2Zf9nmAzal/nAtbQLunGJR/CUcdbwSUQ1077e7hVrQ=";
- 
-   doCheck = false;
- 
+   propagatedBuildInputs = lib.optionals (pythonOlder "3.10") [
