@@ -1,26 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] clutter: add darwin support
-Date: Mon, 31 Oct 2022 23:29:05 +0000
-Message-ID: <196849.rc1009953662@nixpkgs.nixlore.dev>
-In-Reply-To: <196849.patch.51e07dffd0dd@nixpkgs.nixlore.dev>
-References: <196849@nixpkgs.nixlore.dev> <196849.patch.51e07dffd0dd@nixpkgs.nixlore.dev>
+Date: Mon, 31 Oct 2022 23:29:44 +0000
+Message-ID: <196849.rc1009953913@nixpkgs.nixlore.dev>
+In-Reply-To: <196849.patch.6b93450a5c28@nixpkgs.nixlore.dev>
+References: <196849@nixpkgs.nixlore.dev> <196849.patch.6b93450a5c28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196849#discussion_r1009953662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196849#discussion_r1009953913
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/clutter/default.nix b/pkgs/development/libraries/clutter/default.nix
-> @@ -19,12 +39,34 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/libraries/clutter-gtk/default.nix b/pkgs/development/libraries/clutter-gtk/default.nix
+> @@ -19,6 +28,12 @@ stdenv.mkDerivation rec {
+>    propagatedBuildInputs = [ clutter gtk3 ];
+>    nativeBuildInputs = [ meson ninja pkg-config gobject-introspection ];
 >  
->    buildInputs = [ gtk3 ];
->    nativeBuildInputs = [ pkg-config gobject-introspection ];
-> -  propagatedBuildInputs =
-> -    [ libX11 libGL libGLU libXext libXfixes libXdamage libXcomposite libXi cogl pango
-> -      atk json-glib gobject-introspection libxcb libinput libgudev libxkbcommon
-> -    ];
-> +  propagatedBuildInputs = [
+> +  postPatch = ''
+> +    # ld: malformed 32-bit x.y.z version number: =1
 
-Do we really must propagate all of this?
+I have no clue what this comment is about. I assume it fixes some kind of error, right?
