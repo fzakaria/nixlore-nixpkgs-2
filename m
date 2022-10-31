@@ -1,39 +1,40 @@
-From: "squalus" <squalus@squalus.net>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librewolf: 106.0.1-1 -> 106.0.3-1
-Date: Mon, 31 Oct 2022 15:34:46 +0000
-Message-ID: <198796.patch.f7ef72305d75@nixpkgs.nixlore.dev>
-In-Reply-To: <198796@nixpkgs.nixlore.dev>
-References: <198796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mgba: don't create desktop file
+Date: Mon, 31 Oct 2022 15:35:40 +0000
+Message-ID: <198797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198796/commits/f7ef72305d7527d55996c41ffc74835c0c77063f
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198797
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/librewolf/src.json             | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Description of changes
+mGBA creates a desktop file by itself, no need to create it with `makeDesktopItem`.
 
-diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
-index 7beaff12a337..6cac0b4a5ab6 100644
---- a/pkgs/applications/networking/browsers/librewolf/src.json
-+++ b/pkgs/applications/networking/browsers/librewolf/src.json
-@@ -1,11 +1,11 @@
- {
--  "packageVersion": "106.0.1-1",
-+  "packageVersion": "106.0.3-1",
-   "source": {
--    "rev": "106.0.1-1",
--    "sha256": "0dg4dvpa4fqhaikqnyqvxmi84g4gw535rdxmax724d0m6ksjm5yh"
-+    "rev": "106.0.3-1",
-+    "sha256": "0f0nz7fbp9k1pz7i8lh3fq3218crwqw2fdy9ia9hi9nlnybh114f"
-   },
-   "firefox": {
--    "version": "106.0.1",
--    "sha512": "15f5a65a69e11dd0c463b358cafb5ad0f31db93619b9ec3f89e8c5e14d4d319d9423fe4dcd0dbbcbedc1ad444dcbd8e5e30e483220277f5b550bff6124b66519"
-+    "version": "106.0.3",
-+    "sha512": "226bde9082330abe134d1726cec59b473d4d6839ea55ca20faddb901f032d89eb9d2bd5d887ccd4ba515c6b1a44817420cfee2e9f4f8a79ed46a38287083d28d"
-   }
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/198797
+base-commit: a58a2df4161231ce8196ad3c17f232a61c780b3a
