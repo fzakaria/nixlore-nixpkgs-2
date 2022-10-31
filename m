@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linja-pi-pu-lukin: init at unstable-2021-10-29
-Date: Mon, 31 Oct 2022 19:55:01 +0000
-Message-ID: <194820.r1162459712@nixpkgs.nixlore.dev>
-In-Reply-To: <194820@nixpkgs.nixlore.dev>
-References: <194820@nixpkgs.nixlore.dev>
+Date: Mon, 31 Oct 2022 19:59:16 +0000
+Message-ID: <194820.rc1009810330@nixpkgs.nixlore.dev>
+In-Reply-To: <194820.patch.5d4321b70390@nixpkgs.nixlore.dev>
+References: <194820@nixpkgs.nixlore.dev> <194820.patch.5d4321b70390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194820#pullrequestreview-1162459712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194820#discussion_r1009810330
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/data/fonts/linja-pi-pu-lukin/default.nix b/pkgs/data/fonts/linja-pi-pu-lukin/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +let
+> +  pname = "linja-pi-pu-lukin";
+> +  version = "unstable-2021-10-29";
+> +in
+> +fetchurl {
+> +  name = "${pname}-${version}";
+> +  url = "https://jansa-tp.github.io/${pname}/PuLukin.otf";
+
+This is not a versioned download link and must go through web.archive.org.
