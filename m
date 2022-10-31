@@ -1,170 +1,132 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/23] miopengemm: init at 5.3.1
-Date: Mon, 31 Oct 2022 09:56:59 +0000
-Message-ID: <198770.patch.6cdf19083fb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/23] composable_kernel: init at unstable-2022-11-02
+Date: Mon, 31 Oct 2022 09:57:00 +0000
+Message-ID: <198770.patch.d147c1d5dd7c@nixpkgs.nixlore.dev>
 In-Reply-To: <198770@nixpkgs.nixlore.dev>
 References: <198770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198770/commits/6cdf19083fb545f5584b11a1f1a5fc8cdcda2ea9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198770/commits/d147c1d5dd7c2173b0b0de196e6c25f09cbeef5f
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/miopengemm/default.nix          | 129 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   4 +
- 2 files changed, 133 insertions(+)
- create mode 100644 pkgs/development/libraries/miopengemm/default.nix
+ .../libraries/composable_kernel/default.nix   | 91 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +
+ 2 files changed, 95 insertions(+)
+ create mode 100644 pkgs/development/libraries/composable_kernel/default.nix
 
-diff --git a/pkgs/development/libraries/miopengemm/default.nix b/pkgs/development/libraries/miopengemm/default.nix
+diff --git a/pkgs/development/libraries/composable_kernel/default.nix b/pkgs/development/libraries/composable_kernel/default.nix
 new file mode 100644
-index 000000000000..9330530389e9
+index 000000000000..9efb60814a8d
 --- /dev/null
-+++ b/pkgs/development/libraries/miopengemm/default.nix
-@@ -0,0 +1,129 @@
++++ b/pkgs/development/libraries/composable_kernel/default.nix
+@@ -0,0 +1,91 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
 +, cmake
 +, rocm-cmake
-+, rocm-opencl-runtime
-+, clang
-+, texlive ? null
-+, doxygen ? null
-+, sphinx ? null
-+, python3Packages ? null
-+, openblas ? null
-+, buildDocs ? false
++, hip
++, openmp
++, gtest ? null
 +, buildTests ? false
-+, buildBenchmarks ? false
++, buildExamples ? false
++, gpuTargets ? null # gpuTargets = [ "gfx803" "gfx900" "gfx1030" ... ]
 +}:
 +
-+assert buildDocs -> texlive != null;
-+assert buildDocs -> doxygen != null;
-+assert buildDocs -> sphinx != null;
-+assert buildDocs -> python3Packages != null;
-+assert buildTests -> openblas != null;
++assert buildTests -> gtest != null;
 +
-+let
-+  latex = lib.optionalAttrs buildDocs (texlive.combine {
-+    inherit (texlive) scheme-small
-+    latexmk
-+    tex-gyre
-+    fncychap
-+    wrapfig
-+    capt-of
-+    framed
-+    needspace
-+    tabulary
-+    varwidth
-+    titlesec;
-+  });
-+in stdenv.mkDerivation rec {
-+  pname = "miopengemm";
-+  rocmVersion = "5.3.1";
-+  version = rocmVersion;
++# Several tests seem to either not compile or have a race condition
++# Undefined reference to symbol '_ZTIN7testing4TestE'
++# Try removing this next update
++assert buildTests == false;
++
++stdenv.mkDerivation rec {
++  pname = "composable_kernel";
++  version = "unstable-2022-11-02";
 +
 +  outputs = [
 +    "out"
-+  ] ++ lib.optionals buildDocs [
-+    "docs"
 +  ] ++ lib.optionals buildTests [
 +    "test"
-+  ] ++ lib.optionals buildBenchmarks [
-+    "benchmark"
++  ] ++ lib.optionals buildExamples [
++    "example"
 +  ];
 +
 +  src = fetchFromGitHub {
 +    owner = "ROCmSoftwarePlatform";
-+    repo = "MIOpenGEMM";
-+    rev = "rocm-${rocmVersion}";
-+    hash = "sha256-AiRzOMYRA/0nbQomyq4oOEwNZdkPYWRA2W6QFlctvFc=";
++    repo = "composable_kernel";
++    rev = "79aa3fb1793c265c59d392e916baa851a55521c8";
++    hash = "sha256-vIfMdvRYCTqrjMGSb7gQfodzLw2wf3tGoCAa5jtfbvw=";
 +  };
 +
 +  nativeBuildInputs = [
 +    cmake
 +    rocm-cmake
-+    clang
++    hip
 +  ];
 +
 +  buildInputs = [
-+    rocm-opencl-runtime
-+  ] ++ lib.optionals buildDocs [
-+    latex
-+    doxygen
-+    sphinx
-+    python3Packages.sphinx_rtd_theme
-+    python3Packages.breathe
++    openmp
 +  ] ++ lib.optionals buildTests [
-+    openblas
++    gtest
 +  ];
 +
 +  cmakeFlags = [
-+    "-DCMAKE_C_COMPILER=clang"
-+    "-DCMAKE_CXX_COMPILER=clang++"
-+    # Manually define CMAKE_INSTALL_<DIR>
-+    # See: https://github.com/NixOS/nixpkgs/pull/197838
-+    "-DCMAKE_INSTALL_BINDIR=bin"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+  ] ++ lib.optionals buildTests [
-+    "-DOPENBLAS=ON"
-+  ] ++ lib.optionals buildBenchmarks [
-+    "-DAPI_BENCH_MIOGEMM=ON"
-+    # Needs https://github.com/CNugteren/CLBlast
-+    # "-DAPI_BENCH_CLBLAST=ON"
-+    # Needs https://github.com/openai/triton
-+    # "-DAPI_BENCH_ISAAC=ON"
++    "-DCMAKE_C_COMPILER=hipcc"
++    "-DCMAKE_CXX_COMPILER=hipcc"
++  ] ++ lib.optionals (gpuTargets != null) [
++    "-DGPU_TARGETS=${lib.strings.concatStringsSep ";" gpuTargets}"
 +  ];
 +
-+  # Unfortunately, it seems like we have to call make on these manually
-+  postBuild = lib.optionalString buildDocs ''
-+    export HOME=$(mktemp -d)
-+    make doc
++  # No flags to build selectively it seems...
++  postPatch = ''
++    substituteInPlace test/CMakeLists.txt \
++      --replace "include(googletest)" ""
++
++    substituteInPlace CMakeLists.txt \
++      --replace "enable_testing()" ""
++  '' + lib.optionalString (!buildTests) ''
++    substituteInPlace CMakeLists.txt \
++      --replace "add_subdirectory(test)" ""
++  '' + lib.optionalString (!buildExamples) ''
++    substituteInPlace CMakeLists.txt \
++      --replace "add_subdirectory(example)" ""
++  '';
++
++  postInstall = ''
++    mkdir -p $out/bin
++    mv bin/ckProfiler $out/bin
 +  '' + lib.optionalString buildTests ''
-+    make check
-+  '' + lib.optionalString buildBenchmarks ''
-+    make examples
-+  '';
-+
-+  postInstall = lib.optionalString buildTests ''
 +    mkdir -p $test/bin
-+    find tests -executable -type f -exec mv {} $test/bin \;
-+    patchelf --set-rpath ${lib.makeLibraryPath buildInputs}:$out/lib $test/bin/*
-+  '' + lib.optionalString buildBenchmarks ''
-+    mkdir -p $benchmark/bin
-+    find examples -executable -type f -exec mv {} $benchmark/bin \;
-+    patchelf --set-rpath ${lib.makeLibraryPath buildInputs}:$out/lib $benchmark/bin/*
-+  '';
-+
-+  postFixup = lib.optionalString buildDocs ''
-+    mkdir -p $docs/share/doc/miopengemm
-+    mv ../doc/html $docs/share/doc/miopengemm
-+    mv ../doc/pdf/miopengemm.pdf $docs/share/doc/miopengemm
++    mv bin/test_* $test/bin
++  '' + lib.optionalString buildExamples ''
++    mkdir -p $example/bin
++    mv bin/example_* $example/bin
 +  '';
 +
 +  meta = with lib; {
-+    description = "OpenCL general matrix multiplication API for ROCm";
-+    homepage = "https://github.com/ROCmSoftwarePlatform/MIOpenGEMM";
++    description = "Performance portable programming model for machine learning tensor operators";
++    homepage = "https://github.com/ROCmSoftwarePlatform/composable_kernel";
 +    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ Madouura ];
-+    broken = rocmVersion != clang.version;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index aadab7b25dfc..8eee4d2dead3 100644
+index 8eee4d2dead3..a0e95d64a025 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14895,6 +14895,10 @@ with pkgs;
-     inherit (llvmPackages_rocm) llvm;
-   };
+@@ -14841,6 +14841,10 @@ with pkgs;
  
-+  miopengemm = callPackage ../development/libraries/miopengemm {
-+    inherit (llvmPackages_rocm) clang;
+   rgbds = callPackage ../development/compilers/rgbds { };
+ 
++  composable_kernel = callPackage ../development/libraries/composable_kernel {
++    inherit (llvmPackages) openmp;
 +  };
 +
-   rtags = callPackage ../development/tools/rtags {
-     inherit (darwin) apple_sdk;
-   };
+   rgxg = callPackage ../tools/text/rgxg { };
+ 
+   rocclr = callPackage ../development/libraries/rocclr { };
