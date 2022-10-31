@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.seaborn: 0.12.0 -> 0.12.1
-Date: Mon, 31 Oct 2022 12:54:55 +0000
-Message-ID: <198041.c1297046515@nixpkgs.nixlore.dev>
-In-Reply-To: <198041@nixpkgs.nixlore.dev>
-References: <198041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hip: fix cmake installation directories
+Date: Mon, 31 Oct 2022 13:58:41 +0000
+Message-ID: <197838.r1161927648@nixpkgs.nixlore.dev>
+In-Reply-To: <197838@nixpkgs.nixlore.dev>
+References: <197838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198041#issuecomment-1297046515
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197838#pullrequestreview-1161927648
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1330
+LGTM, hip works for me with the patch and the dangling symlinks arer gone.
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
