@@ -1,21 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyopenuv: 2022.04.0 -> 2022.10.0
-Date: Mon, 31 Oct 2022 19:36:58 +0000
-Message-ID: <198822.c1297578275@nixpkgs.nixlore.dev>
-In-Reply-To: <198822@nixpkgs.nixlore.dev>
-References: <198822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlfluff: 1.3.2 -> 1.4.0
+Date: Mon, 31 Oct 2022 19:37:45 +0000
+Message-ID: <198788.r1162440539@nixpkgs.nixlore.dev>
+In-Reply-To: <198788@nixpkgs.nixlore.dev>
+References: <198788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198822#issuecomment-1297578275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198788#pullrequestreview-1162440539
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 198822` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+Change looks good to me.
 
-- home-assistant-component-tests.openuv
-- python310Packages.pyopenuv
-- python39Packages.pyopenuv
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
