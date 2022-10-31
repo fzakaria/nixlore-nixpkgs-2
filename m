@@ -1,15 +1,28 @@
-From: "quinn-dougherty" <quinn-dougherty@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.QURI.vscode-squiggle: init at 0.5.0
-Date: Mon, 31 Oct 2022 15:21:28 +0000
-Message-ID: <196277.c1297252718@nixpkgs.nixlore.dev>
-In-Reply-To: <196277@nixpkgs.nixlore.dev>
-References: <196277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ardour: 6.9 -> 7.1
+Date: Mon, 31 Oct 2022 20:25:05 +0000
+Message-ID: <196290.rc1009839680@nixpkgs.nixlore.dev>
+In-Reply-To: <196290.rc1008905164@nixpkgs.nixlore.dev>
+References: <196290@nixpkgs.nixlore.dev> <196290.rc1008905164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196277#issuecomment-1297252718
-X-GitHub-Login: quinn-dougherty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196290#discussion_r1009839680
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer are you the point person for vscode extensions? I followed the templates from the other extensions, is this gonna work?
+> diff --git a/pkgs/applications/audio/ardour/default.nix b/pkgs/applications/audio/ardour/default.nix
+> @@ -56,20 +58,39 @@
+> [...]
+> +  };
+> +
+> +  bundledContent = fetchzip {
+> +    url = "https://web.archive.org/web/20221026200824/http://stuff.ardour.org/loops/ArdourBundledMedia.zip";
+> +    hash = "sha256-IbPQWFeyMuvCoghFl1ZwZNNcSvLNsH84rGArXnw+t7A=";
+> +    # archive does not contain a single folder at the root
+> +    stripRoot = false;
+>    };
+
+@anoadragon453 Could you post (a link to) the full error?
+Run ``nix log /nix/store/bixsrrnilbcnx69lj6p8aks0w33pwjzd-ardour-7.0.drv``.
