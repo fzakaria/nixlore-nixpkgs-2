@@ -1,31 +1,23 @@
-From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.pyarrow: ignore cython compilation test on darwin
-Date: Mon, 31 Oct 2022 16:40:23 +0000
-Message-ID: <198805.patch.dddfe187ed47@nixpkgs.nixlore.dev>
-In-Reply-To: <198805@nixpkgs.nixlore.dev>
-References: <198805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] arrow-cpp: 9.0.0 -> 10.0.1
+Date: Mon, 31 Oct 2022 16:42:35 +0000
+Message-ID: <198805.rc1009635348@nixpkgs.nixlore.dev>
+In-Reply-To: <198805.patch.2e9e151ae18f@nixpkgs.nixlore.dev>
+References: <198805@nixpkgs.nixlore.dev> <198805.patch.2e9e151ae18f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198805/commits/dddfe187ed47df9e7f11edbc445d6238c45e4c35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198805#discussion_r1009635348
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyarrow/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/development/libraries/arrow-cpp/default.nix b/pkgs/development/libraries/arrow-cpp/default.nix
+> @@ -164,7 +166,7 @@ stdenv.mkDerivation rec {
+>      "-DARROW_BUILD_SHARED=${if enableShared then "ON" else "OFF"}"
+>      "-DARROW_BUILD_STATIC=${if enableShared then "OFF" else "ON"}"
+>      "-DARROW_BUILD_TESTS=ON"
+> -    "-DARROW_BUILD_INTEGRATION=ON"
+> +    "-DARROW_BUILD_INTEGRATION=OFF"
 
-diff --git a/pkgs/development/python-modules/pyarrow/default.nix b/pkgs/development/python-modules/pyarrow/default.nix
-index dd24ac368b7b..b6ec12ba3a90 100644
---- a/pkgs/development/python-modules/pyarrow/default.nix
-+++ b/pkgs/development/python-modules/pyarrow/default.nix
-@@ -120,6 +120,8 @@ buildPythonPackage rec {
-     "--deselect=pyarrow/tests/test_flight.py::test_large_descriptor"
-     "--deselect=pyarrow/tests/test_flight.py::test_large_metadata_client"
-     "--deselect=pyarrow/tests/test_flight.py::test_none_action_side_effect"
-+    # fails to compile
-+    "--deselect=pyarrow/tests/test_cython.py::test_cython_api"
-   ] ++ lib.optionals stdenv.isLinux [
-     # this test requires local networking
-     "--deselect=pyarrow/tests/test_fs.py::test_filesystem_from_uri_gcs"
+Need to turn this back on.
