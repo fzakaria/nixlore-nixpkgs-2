@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espeak-ng: 1.50 -> 1.51
-Date: Mon, 31 Oct 2022 20:54:08 +0000
-Message-ID: <193050.merged.1667249648@nixpkgs.nixlore.dev>
-In-Reply-To: <193050@nixpkgs.nixlore.dev>
-References: <193050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libphonenumber: fix cross-compilation
+Date: Mon, 31 Oct 2022 21:51:47 +0000
+Message-ID: <192661.r1162605564@nixpkgs.nixlore.dev>
+In-Reply-To: <192661@nixpkgs.nixlore.dev>
+References: <192661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193050
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192661#pullrequestreview-1162605564
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 648ba09a49b8dd53218128d2ca641f9251e32321.
+Approved.
+
+I tried normal compilation, also with strictDeps, without any issues. SInce tests are not executed when cross-compiling anyway it doesn't matter.
+
+I do suggest enabling doCheck to actually ensure tests are executed (during native compilation), but that can be in a follow-up IMO, since it's not that much in scope for this PR.
+
+Cross works too on my machine and I see ofborg looks happier now :).
+
+Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
