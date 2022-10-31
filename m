@@ -1,38 +1,23 @@
-From: "Jan Solanti" <jhs@psonet.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tauon: 7.4.2 -> 7.4.3
-Date: Mon, 31 Oct 2022 21:58:33 +0000
-Message-ID: <198845.patch.0faea3752b73@nixpkgs.nixlore.dev>
-In-Reply-To: <198845@nixpkgs.nixlore.dev>
-References: <198845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.griffe: 0.22.2 -> 0.23.0
+Date: Mon, 31 Oct 2022 21:59:33 +0000
+Message-ID: <198832.c1297737613@nixpkgs.nixlore.dev>
+In-Reply-To: <198832@nixpkgs.nixlore.dev>
+References: <198832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198845/commits/0faea3752b7313ac03b6f292747d8a04cfc5b785
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198832#issuecomment-1297737613
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/tauon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 198832` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/audio/tauon/default.nix b/pkgs/applications/audio/tauon/default.nix
-index 6c39fdcf5fc0..24c8e610a692 100644
---- a/pkgs/applications/audio/tauon/default.nix
-+++ b/pkgs/applications/audio/tauon/default.nix
-@@ -25,13 +25,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tauon";
--  version = "7.4.2";
-+  version = "7.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "Taiko2k";
-     repo = "TauonMusicBox";
-     rev = "v${version}";
--    sha256 = "sha256-fEEu7GqK1leOop3kd1Ci9BAH2bP31jvTOg3DEL8lIF4=";
-+    sha256 = "sha256-eB4fwW5UvylVslSEvDFdCVYcEK3M2H+8VJGHH13vvA0=";
-   };
- 
-   postUnpack = ''
+  5 packages built:
+
+- griffe (python310Packages.griffe)
+- netbox
+- python310Packages.mkdocstrings-python
+- python39Packages.griffe
+- python39Packages.mkdocstrings-python
