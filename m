@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "a99984b1799" <a99984b1799@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.confection: init at 0.0.3
-Date: Mon, 31 Oct 2022 23:15:12 +0000
-Message-ID: <198850.merged.1667258112@nixpkgs.nixlore.dev>
-In-Reply-To: <198850@nixpkgs.nixlore.dev>
-References: <198850@nixpkgs.nixlore.dev>
+Subject: Re: VeraCrypt is missing dependency `sudo`
+Date: Mon, 31 Oct 2022 23:17:39 +0000
+Message-ID: <198569.c1297804325@nixpkgs.nixlore.dev>
+In-Reply-To: <198569@nixpkgs.nixlore.dev>
+References: <198569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198850
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198569#issuecomment-1297804325
+X-GitHub-Login: a99984b1799
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d09321054006ab58293f4ecd8fcab7bb78c3690.
+Got it, I'll bring this up with the VeraCrypt maintainers instead. Thanks anyway.
