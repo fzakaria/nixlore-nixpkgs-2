@@ -1,117 +1,37 @@
-From: =?utf-8?q?Jean-Fran=C3=A7ois_Roche?= <jfroche@affinitic.be>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] nixos: add cachix watch-store service
-Date: Mon, 31 Oct 2022 18:00:38 +0000
-Message-ID: <198814.patch.93198593891f@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] clamav: 0.105.0 -> 0.105.1
+Date: Mon, 31 Oct 2022 18:00:39 +0000
+Message-ID: <198814.patch.d53da18c24cf@nixpkgs.nixlore.dev>
 In-Reply-To: <198814@nixpkgs.nixlore.dev>
 References: <198814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/93198593891f58f4e6b2a340af876f8712e43633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/d53da18c24cf1e60ba0c8d66069708b8880ab7ba
 X-GitHub-Login: matklad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Self hosted CI push built packages asynchronously to cachix using a service.
-
-Based on @Mic92 [code](https://github.com/cachix/cachix/issues/370#issuecomment-817081937)
-
-(cherry picked from commit dc529302fecd1a4cfec568524135da1a49f5640b)
+(cherry picked from commit cf04b73efcd97f1e2f57d6b965baaad6461a53a7)
 ---
- .../services/system/cachix-watch-store.nix    | 87 +++++++++++++++++++
- 1 file changed, 87 insertions(+)
- create mode 100644 nixos/modules/services/system/cachix-watch-store.nix
+ pkgs/tools/security/clamav/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/system/cachix-watch-store.nix b/nixos/modules/services/system/cachix-watch-store.nix
-new file mode 100644
-index 000000000000..ec73c0bcdcfe
---- /dev/null
-+++ b/nixos/modules/services/system/cachix-watch-store.nix
-@@ -0,0 +1,87 @@
-+{ config, pkgs, lib, ... }:
-+
-+with lib;
-+
-+let
-+  cfg = config.services.cachix-watch-store;
-+in
-+{
-+  meta.maintainers = [ lib.maintainers.jfroche lib.maintainers.domenkozar ];
-+
-+  options.services.cachix-watch-store = {
-+    enable = mkEnableOption (lib.mdDoc "Cachix Watch Store: https://docs.cachix.org");
-+
-+    cacheName = mkOption {
-+      type = types.str;
-+      description = lib.mdDoc "Cachix binary cache name";
-+    };
-+
-+    cachixTokenFile = mkOption {
-+      type = types.path;
-+      description = lib.mdDoc ''
-+        Required file that needs to contain the cachix auth token.
-+      '';
-+    };
-+
-+    compressionLevel = mkOption {
-+      type = types.nullOr types.int;
-+      description = lib.mdDoc "The compression level for XZ compression (between 0 and 9)";
-+      default = null;
-+    };
-+
-+    jobs = mkOption {
-+      type = types.nullOr types.int;
-+      description = lib.mdDoc "Number of threads used for pushing store paths";
-+      default = null;
-+    };
-+
-+    host = mkOption {
-+      type = types.nullOr types.str;
-+      default = null;
-+      description = lib.mdDoc "Cachix host to connect to";
-+    };
-+
-+    verbose = mkOption {
-+      type = types.bool;
-+      description = lib.mdDoc "Enable verbose output";
-+      default = false;
-+    };
-+
-+    package = mkOption {
-+      type = types.package;
-+      default = pkgs.cachix;
-+      defaultText = literalExpression "pkgs.cachix";
-+      description = lib.mdDoc "Cachix Client package to use.";
-+    };
-+
-+  };
-+
-+  config = mkIf cfg.enable {
-+    systemd.services.cachix-watch-store-agent = {
-+      description = "Cachix watch store Agent";
-+      after = [ "network-online.target" ];
-+      path = [ config.nix.package ];
-+      wantedBy = [ "multi-user.target" ];
-+      serviceConfig = {
-+        # we don't want to kill children processes as those are deployments
-+        KillMode = "process";
-+        Restart = "on-failure";
-+        DynamicUser = true;
-+        LoadCredential = [
-+          "cachix-token:${toString cfg.cachixTokenFile}"
-+        ];
-+      };
-+      script =
-+        let
-+          command = [ "${cfg.package}/bin/cachix" ]
-+            ++ (lib.optional cfg.verbose "--verbose") ++ (lib.optionals (cfg.host != null) [ "--host" cfg.host ])
-+            ++ [ "watch-store" ] ++ (lib.optionals (cfg.compressionLevel != null) [ "--compression-level" (toString cfg.compressionLevel) ])
-+            ++ (lib.optionals (cfg.jobs != null) [ "--jobs" (toString cfg.jobs) ]) ++ [ cfg.cacheName ];
-+        in
-+        ''
-+          export CACHIX_AUTH_TOKEN="$(<"$CREDENTIALS_DIRECTORY/cachix-token")"
-+          ${lib.escapeShellArgs command}
-+        '';
-+    };
-+  };
-+}
+diff --git a/pkgs/tools/security/clamav/default.nix b/pkgs/tools/security/clamav/default.nix
+index 86d729f95d61..eb27468b40fb 100644
+--- a/pkgs/tools/security/clamav/default.nix
++++ b/pkgs/tools/security/clamav/default.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "clamav";
+-  version = "0.105.0";
++  version = "0.105.1";
+ 
+   src = fetchurl {
+     url = "https://www.clamav.net/downloads/production/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-JwIDpUxFgEnbVPzZNoP/Wy2xkVHzY8SOgs7O/d4rNdQ=";
++    sha256 = "sha256-0rwWN024iablpqxA+MbnACVKA5rKpTaIWgnu6kuFKfY=";
+   };
+ 
+   patches = [
