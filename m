@@ -1,114 +1,90 @@
 From: "Pierre Bourdon" <delroth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] austin-tui: init at 1.2.1
-Date: Mon, 31 Oct 2022 18:38:04 +0000
-Message-ID: <198825.patch.f30f8232d847@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] austin: run tests as part of checkPhase
+Date: Mon, 31 Oct 2022 18:38:05 +0000
+Message-ID: <198825.patch.d8c6b21d9100@nixpkgs.nixlore.dev>
 In-Reply-To: <198825@nixpkgs.nixlore.dev>
 References: <198825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198825/commits/f30f8232d847f3406b3cd1c1a144bd83561d7f17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198825/commits/d8c6b21d9100fa8d855806ec2b14be5d84aaca22
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/austin-tui/default.nix     | 61 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 65 insertions(+)
- create mode 100644 pkgs/development/python-modules/austin-tui/default.nix
+ .../python-modules/austin-python/default.nix    | 11 ++++++++---
+ .../tools/profiling/austin/default.nix          | 17 ++++++++++++++---
+ 2 files changed, 22 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/austin-tui/default.nix b/pkgs/development/python-modules/austin-tui/default.nix
-new file mode 100644
-index 000000000000..54e994a3131f
---- /dev/null
-+++ b/pkgs/development/python-modules/austin-tui/default.nix
-@@ -0,0 +1,61 @@
-+{ lib
-+, buildPythonPackage
+diff --git a/pkgs/development/python-modules/austin-python/default.nix b/pkgs/development/python-modules/austin-python/default.nix
+index f59aaacb0129..6f6f0dd3995d 100644
+--- a/pkgs/development/python-modules/austin-python/default.nix
++++ b/pkgs/development/python-modules/austin-python/default.nix
+@@ -2,7 +2,7 @@
+ , lib
+ , buildPythonPackage
+ 
+-, austin
++, austin ? null  # Avoid circular dependency between austin / austin-python.
+ , fetchFromGitHub
+ , hatchling
+ , hatch-vcs
+@@ -33,8 +33,11 @@ buildPythonPackage rec {
+     # Fixup paths to dependencies usually found in PATH.
+     substituteInPlace austin/tools/resolve.py \
+       --replace '"addr2line"' '"${stdenv.cc.bintools}/bin/addr2line"'
+-    substituteInPlace austin/__init__.py \
+-      --replace 'return self.BINARY' 'return "${austin}/bin/austin"'
++    ${if austin == null then ""
++      else ''
++        substituteInPlace austin/__init__.py \
++          --replace 'return self.BINARY' 'return "${austin}/bin/austin"'
++      ''}
+   '';
+ 
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+@@ -56,6 +59,8 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
++  doCheck = austin != null;
 +
-+, austin-python
-+, fetchFromGitHub
-+, importlib-resources
-+, lxml
-+, poetry-core
-+, pytestCheckHook
-+, pythonOlder
-+, pythonRelaxDepsHook
-+}:
+   pythonRelaxDeps = [ "protobuf" ];
+ 
+   disabledTests = [
+diff --git a/pkgs/development/tools/profiling/austin/default.nix b/pkgs/development/tools/profiling/austin/default.nix
+index 32a9181f8c35..9765fd73e4ec 100644
+--- a/pkgs/development/tools/profiling/austin/default.nix
++++ b/pkgs/development/tools/profiling/austin/default.nix
+@@ -1,6 +1,7 @@
+ { stdenv, lib, fetchFromGitHub, fetchpatch, testers
+ , autoreconfHook, libbfd, libiberty, libunwind, zlib
+ , austin  # For testVersion
++, python3Packages  # For austin-python
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -36,9 +37,19 @@ stdenv.mkDerivation rec {
+     zlib
+   ];
+ 
+-  # TODO: run test suite in checkPhase. This requires currently unavailable
+-  # dependencies, and has some slightly annoying circular dependencies
+-  # (uses austin-python).
++  checkInputs = with python3Packages; [
++    (austin-python.override { austin = null; })
++    flaky
++    pycparser
++    pytest
++  ];
 +
-+buildPythonPackage rec {
-+  pname = "austin-tui";
-+  version = "1.2.1";
-+  format = "pyproject";
++  doCheck = true;
 +
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "p403n1x87";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-S8K+Ys1PnFs8/7h1Z013xpEUVCEwVhJdZrEk07k56/M=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace "poetry.masonry.api" "poetry.core.masonry.api" \
-+      --replace 'version = "0.0.0"' 'version = "${version}"' \
-+      --replace "^1.1.0*" "^1.1.0"
++  checkPhase = ''
++    NIX_HARDENING_ENABLE="" NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -fPIC" \
++      pytest -k "not test_cli_permissions"
 +  '';
-+
-+  nativeBuildInputs = [
-+    poetry-core
-+    pythonRelaxDepsHook
-+  ];
-+
-+  propagatedBuildInputs = [
-+    austin-python
-+    importlib-resources
-+    lxml
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonRelaxDeps = [ "importlib-resources" ];
-+
-+  pythonImportsCheck = [ "austin_tui" ];
-+
-+  meta = with lib; {
-+    description = "The top-like text-based user interface for Austin";
-+    homepage = "https://github.com/P403n1x87/austin-tui";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ delroth ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e5d7d19bf9cc..f44138f5f9e8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16311,6 +16311,8 @@ with pkgs;
  
-   austin = callPackage ../development/tools/profiling/austin { };
- 
-+  austin-tui = with python3Packages; toPythonApplication austin-tui;
-+
-   automaticcomponenttoolkit = callPackage ../development/tools/misc/automaticcomponenttoolkit { };
- 
-   aviator = callPackage ../development/tools/misc/aviator { };
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d1611d0af892..e5cc743df449 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -754,6 +754,8 @@ self: super: with self; {
- 
-   austin-python = callPackage ../development/python-modules/austin-python { };
- 
-+  austin-tui = callPackage ../development/python-modules/austin-tui { };
-+
-   autarco = callPackage ../development/python-modules/autarco { };
- 
-   auth0-python = callPackage ../development/python-modules/auth0-python { };
+   passthru = {
+     tests.austin-version = testers.testVersion {
