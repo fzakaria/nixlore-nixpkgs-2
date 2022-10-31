@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nasin-nanpa: init at 2.5.1
-Date: Mon, 31 Oct 2022 20:08:09 +0000
-Message-ID: <194817.rc1009824309@nixpkgs.nixlore.dev>
+Date: Mon, 31 Oct 2022 20:08:21 +0000
+Message-ID: <194817.rc1009824589@nixpkgs.nixlore.dev>
 In-Reply-To: <194817.patch.c5ec1baa8f23@nixpkgs.nixlore.dev>
 References: <194817@nixpkgs.nixlore.dev> <194817.patch.c5ec1baa8f23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194817#discussion_r1009824309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194817#discussion_r1009824589
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,14 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,46 @@
 > [...]
 > +
-> +  dontUnpack = true;
+> +  outputHashAlgo = "sha256";
+> +  outputHashMode = "recursive";
 > +
-> +  installPhase = ''
-> +    mkdir -p $out/share/fonts/opentype
-> +    for f in $srcs; do
-> +        n=$(stripHash $f)
-> +        cp $f $out/share/fonts/opentype/$n
+> +  meta = with lib; {
+> +    homepage = "https://github.com/ETBCOR/${pname}";
+> +    description =
+> +      "UCSUR OpenType monospaced font for the Toki Pona writing system, Sitelen Pona";
 
 ```suggestion
-    for src in $srcs; do
-      file=$(stripHash $src)
-      cp $src $out/share/fonts/opentype/$file
+    description = "UCSUR OpenType monospaced font for the Toki Pona writing system, Sitelen Pona";
 ```
