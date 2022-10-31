@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-web: add wrapper
-Date: Mon, 31 Oct 2022 06:00:46 +0000
-Message-ID: <196885.c1296578911@nixpkgs.nixlore.dev>
-In-Reply-To: <196885@nixpkgs.nixlore.dev>
-References: <196885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bottles: 2022.5.28-trento-3 -> 2022.10.14.1
+Date: Mon, 31 Oct 2022 09:27:44 +0000
+Message-ID: <196817.r1161566349@nixpkgs.nixlore.dev>
+In-Reply-To: <196817@nixpkgs.nixlore.dev>
+References: <196817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196885#issuecomment-1296578911
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196817#pullrequestreview-1161566349
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1327
+Reviewed-by: Tungsten842 <Tungsten842@users.noreply.github.com>
