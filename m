@@ -1,19 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bomber-go: int at 0.3.4
-Date: Mon, 31 Oct 2022 12:07:50 +0000
-Message-ID: <198779.c1296992206@nixpkgs.nixlore.dev>
-In-Reply-To: <198779@nixpkgs.nixlore.dev>
-References: <198779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.05] firefox-{,bin-}unwrapped: 106.0.2 -> 106.0.3
+Date: Mon, 31 Oct 2022 12:09:41 +0000
+Message-ID: <198780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198779#issuecomment-1296992206
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198780
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 198779` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-22.05`, triggered by a label in #198737.
 
-  1 package built:
+* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-- bomber-go
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/198780
+base-commit: 550e6993820c1f4ee5afa9b5e1c04d2ea0878a51
