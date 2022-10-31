@@ -1,37 +1,37 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strace: 5.19 -> 6.0
-Date: Mon, 31 Oct 2022 12:33:25 +0000
-Message-ID: <198781.patch.77670a200320@nixpkgs.nixlore.dev>
-In-Reply-To: <198781@nixpkgs.nixlore.dev>
-References: <198781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird, thunderbird-bin: fix desktop item
+Date: Mon, 31 Oct 2022 12:35:33 +0000
+Message-ID: <198608.rc1009363343@nixpkgs.nixlore.dev>
+In-Reply-To: <198608.rc1008841830@nixpkgs.nixlore.dev>
+References: <198608@nixpkgs.nixlore.dev> <198608.rc1008841830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198781/commits/77670a2003203fcfd750667b8a033b8b3761d876
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198608#discussion_r1009363343
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/strace/strace/releases/tag/v6.0
----
- pkgs/development/tools/misc/strace/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+> @@ -166,38 +166,70 @@ let
+> [...]
+> -      };
+> +        terminal = false;
+> +      } // (if libName == "thunderbird"
+> +            then {
+> +              genericName = "Email Client";
+> +              comment = "Read and write e-mails or RSS feeds, or manage tasks on calendars.";
+> +              categories = [
+> +                "Network" "Calendar" "Chat" "ContactManagement" "Email" "Feed"
 
-diff --git a/pkgs/development/tools/misc/strace/default.nix b/pkgs/development/tools/misc/strace/default.nix
-index 664bd9892d2a..351762233db5 100644
---- a/pkgs/development/tools/misc/strace/default.nix
-+++ b/pkgs/development/tools/misc/strace/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "strace";
--  version = "5.19";
-+  version = "6.0";
- 
-   src = fetchurl {
-     url = "https://strace.io/files/${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-qj3ByOYOT2/z05ZRSqJH88e/cZ2KjcTdT6eTvnhr7KM=";
-+    sha256 = "sha256-ktcgpmaFXp8cahFRL9bplnSoK7/hRCVXgV8s6OEpMzg=";
-   };
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+Adding `Office` to `Categories` results in the following message:
+
+```
+/nix/store/q5q7kzw09sczj0kjjzcvc7lp3xs9dsnz-thunderbird.desktop/share/applications/thunderbird.desktop: hint: value "Network;Calendar;Chat;ContactManagement;Email;Feed;GTK;News;Office" for key "Categories" in group "Desktop Entry" contains more than one main category; application might appear more than once in the application menu
+```
+
+We have three options:
+
+- A. Let Thunderbird appears under both `Network` and `Office`.
+- B. Remove `Calendar` and `ContactManagement` from the category.
+- C. Keep `Calendar` and `ContactManagement` without `Office`.
