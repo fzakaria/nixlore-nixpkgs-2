@@ -1,13 +1,13 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "anoadragon453" <anoadragon453@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] ardour: 6.9 -> 7.1
-Date: Mon, 31 Oct 2022 20:25:05 +0000
-Message-ID: <196290.rc1009839680@nixpkgs.nixlore.dev>
+Date: Mon, 31 Oct 2022 21:30:01 +0000
+Message-ID: <196290.rc1009889299@nixpkgs.nixlore.dev>
 In-Reply-To: <196290.rc1008905164@nixpkgs.nixlore.dev>
 References: <196290@nixpkgs.nixlore.dev> <196290.rc1008905164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196290#discussion_r1009839680
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196290#discussion_r1009889299
+X-GitHub-Login: anoadragon453
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    stripRoot = false;
 >    };
 
-@anoadragon453 Could you post (a link to) the full error?
-Run ``nix log /nix/store/bixsrrnilbcnx69lj6p8aks0w33pwjzd-ardour-7.0.drv``.
+Sure, you can see it at https://gist.github.com/anoadragon453/b4cafdeb3e32e926c8c3375394b79e1e.
