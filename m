@@ -1,40 +1,40 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] linux/hardened/patches/6.0: 6.0.5-hardened1 -> 6.0.6-hardened1
-Date: Mon, 31 Oct 2022 17:59:14 +0000
-Message-ID: <198815.patch.a959893b7995@nixpkgs.nixlore.dev>
-In-Reply-To: <198815@nixpkgs.nixlore.dev>
-References: <198815@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] avahi: add patch for CVE-2021-3468
+Date: Mon, 31 Oct 2022 17:59:15 +0000
+Message-ID: <198814.patch.4a7bf1fce12d@nixpkgs.nixlore.dev>
+In-Reply-To: <198814@nixpkgs.nixlore.dev>
+References: <198814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198815/commits/a959893b799545b8691f476ba1bf49f3e282c459
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/4a7bf1fce12d470a48a502bdefa1456a0b8079d2
+X-GitHub-Login: matklad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e86a2ff7fed941ef8c0a7d124a617b65266c3bc9)
+(cherry picked from commit 039e1a05f5db32f5e9ff9dfe13501d631b7001bf)
 ---
- pkgs/os-specific/linux/kernel/hardened/patches.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/avahi/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 5018e153607c..713b566439eb 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -62,11 +62,11 @@
-     "6.0": {
-         "patch": {
-             "extra": "-hardened1",
--            "name": "linux-hardened-6.0.5-hardened1.patch",
--            "sha256": "1iksmyf0n3jx97ssqfw4878gxk9fcdx934rqq1hy6dky5lz67kwl",
--            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.0.5-hardened1/linux-hardened-6.0.5-hardened1.patch"
-+            "name": "linux-hardened-6.0.6-hardened1.patch",
-+            "sha256": "1p6l1ysxclp10bl3sd5kvzrp29kdqddk6hvy8dxydni1kysvf2j8",
-+            "url": "https://github.com/anthraxx/linux-hardened/releases/download/6.0.6-hardened1/linux-hardened-6.0.6-hardened1.patch"
-         },
--        "sha256": "13j1c25g48688fbgiw416d7svld7jrc9dyxbz880riak5gr2wcv1",
--        "version": "6.0.5"
-+        "sha256": "1akzfkwjbxki6r41gcnp5fml389i8ng9bid9c4ysg6w65nphajw6",
-+        "version": "6.0.6"
-     }
- }
+diff --git a/pkgs/development/libraries/avahi/default.nix b/pkgs/development/libraries/avahi/default.nix
+index 1732b5df04e2..511ea4d1e4be 100644
+--- a/pkgs/development/libraries/avahi/default.nix
++++ b/pkgs/development/libraries/avahi/default.nix
+@@ -33,10 +33,16 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./no-mkdir-localstatedir.patch
++    # CVE-2021-36217 / CVE-2021-3502
+     (fetchpatch {
+       url = "https://github.com/lathiat/avahi/commit/9d31939e55280a733d930b15ac9e4dda4497680c.patch";
+       sha256 = "sha256-BXWmrLWUvDxKPoIPRFBpMS3T4gijRw0J+rndp6iDybU=";
+     })
++    # CVE-2021-3468
++    (fetchpatch {
++      url = "https://github.com/lathiat/avahi/commit/447affe29991ee99c6b9732fc5f2c1048a611d3b.patch";
++      sha256 = "sha256-qWaCU1ZkCg2PmijNto7t8E3pYRN/36/9FrG8okd6Gu8=";
++    })
+   ];
+ 
+   buildInputs = [ libdaemon dbus glib expat libiconv libevent ]
