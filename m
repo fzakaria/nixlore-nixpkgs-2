@@ -2,14 +2,14 @@ From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rocm-comgr: 5.3.0 -> 5.3.1
 Date: Mon, 31 Oct 2022 09:59:35 +0000
-Message-ID: <198687.c1296856641@nixpkgs.nixlore.dev>
+Message-ID: <198687.closed.1667210375@nixpkgs.nixlore.dev>
 In-Reply-To: <198687@nixpkgs.nixlore.dev>
 References: <198687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198687#issuecomment-1296856641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198687
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed in favor of #198770
+Closed without merging.
