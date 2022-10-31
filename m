@@ -1,39 +1,38 @@
 From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] libks: 1.7.0 -> 1.8.0
-Date: Mon, 31 Oct 2022 18:00:09 +0000
-Message-ID: <198814.patch.a49a987f0b77@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] freeswitch: 1.10.7 -> 1.10.8
+Date: Mon, 31 Oct 2022 18:00:10 +0000
+Message-ID: <198814.patch.d484d39c5ab8@nixpkgs.nixlore.dev>
 In-Reply-To: <198814@nixpkgs.nixlore.dev>
 References: <198814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/a49a987f0b77dd347f4244d4fc5be8fb8908fef3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/d484d39c5ab885bf2c9a5f7c808f37e85d3643df
 X-GitHub-Login: matklad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7d1d10dccf939eff89c7b837377b1b390513c0d3)
+(cherry picked from commit 4a9250a8b21f517d70d0565bc23e39dcc343ccc6)
 ---
- pkgs/development/libraries/libks/default.nix | 4 ++--
+ pkgs/servers/sip/freeswitch/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libks/default.nix b/pkgs/development/libraries/libks/default.nix
-index 77987362cb3f..f1b6d18a86b2 100644
---- a/pkgs/development/libraries/libks/default.nix
-+++ b/pkgs/development/libraries/libks/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/servers/sip/freeswitch/default.nix b/pkgs/servers/sip/freeswitch/default.nix
+index 66c294f5d4a8..07311004b660 100644
+--- a/pkgs/servers/sip/freeswitch/default.nix
++++ b/pkgs/servers/sip/freeswitch/default.nix
+@@ -88,12 +88,12 @@ in
  
  stdenv.mkDerivation rec {
-   pname = "libks";
--  version = "1.7.0";
-+  version = "1.8.0";
- 
+   pname = "freeswitch";
+-  version = "1.10.7";
++  version = "1.10.8";
    src = fetchFromGitHub {
      owner = "signalwire";
      repo = pname;
      rev = "v${version}";
--    sha256 = "1wvl8kzi1fx7pg58r5x1lw4gwkvrkljqajsn72yq6sbsd3iqn8wr";
-+    sha256 = "sha256-Bfp8+jqXu1utlaYuPewm+t3zHxaTWEw+cGZu1nFzkDk=";
+-    sha256 = "0npdvidvsi4dhwswdwilff4p3x04qmz7hgs9sdadiy2w83qb6alf";
++    sha256 = "sha256-66kwEN42LjTh/oEdFeOyXP2fU88tjR1K5ZWQJkKcDLQ=";
    };
  
-   patches = [
+   postPatch = ''
