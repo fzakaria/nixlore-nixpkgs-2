@@ -1,53 +1,50 @@
-From: "64z3r" <64z3r@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SIGSEGV when trying to open unstable VSCode/VSCodium in conda-shell environment
-Date: Mon, 31 Oct 2022 19:06:04 +0000
-Message-ID: <198829@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tsm-client: fix build with libxcrypt
+Date: Mon, 31 Oct 2022 19:09:14 +0000
+Message-ID: <198830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198829
-X-GitHub-Login: 64z3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198830
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-SIGSEGV when trying to open unstable VSCode/VSCodium in conda-shell environment.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Enter conda-shell environment.
-2. Run "codium ." (but also with "code .")
+Migration from glibc crypt to libxcrypt (https://github.com/NixOS/nixpkgs/pull/181764) broke `tsm-client`.  This pull request fixes the build.
 
-### Expected behavior
-Open VSCode/VSCodium without SIGSEGV (as in stable version).
+###### Things done
 
-### Additional context
-Only happens with unstable versions. Works as expected with the stable version of VSCode/VSCodium.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Notify maintainers
-@Synthetica9
-@turion
-@bobby285271 
-@eadwu
-@maxeaubrey 
+Both tests (cli and gui) pass.  Also successfully tested with a real tsm-server.
 
-### Metadata
+###### Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.06 MiB download, 0.30 MiB unpacked):
-  /nix/store/x8mymrkpsmpwyvqssjbwsq851kscf1kw-bash-interactive-5.1-p16-dev
-copying path '/nix/store/x8mymrkpsmpwyvqssjbwsq851kscf1kw-bash-interactive-5.1-p16-dev' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.75, NixOS, 22.05 (Quokka), 22.05.3900.26eb67abc9a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(root): `"nixos-22.05, nixos-unstable"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+  2 packages built:
 
-
-```
+- tsm-client
+- tsm-client-withGui
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/198829
+GitHub: https://github.com/NixOS/nixpkgs/pull/198830
+base-commit: 824a1239312e52f0fed65c24985a6c31d642e008
