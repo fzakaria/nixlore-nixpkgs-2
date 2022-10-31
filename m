@@ -1,17 +1,17 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Austin: Python frame stack sampler for CPython
-Date: Mon, 31 Oct 2022 16:08:55 +0000
-Message-ID: <198752.c1297324866@nixpkgs.nixlore.dev>
-In-Reply-To: <198752@nixpkgs.nixlore.dev>
-References: <198752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] pythonPackages.dbus-next: Ignore tcp_connection_with_forwarding test
+Date: Mon, 31 Oct 2022 16:09:43 +0000
+Message-ID: <198778.r1162150787@nixpkgs.nixlore.dev>
+In-Reply-To: <198778@nixpkgs.nixlore.dev>
+References: <198778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198752#issuecomment-1297324866
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198778#pullrequestreview-1162150787
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Soft-blocked on #198802 for `austin-python`.
+Approved.
 
-EDIT: also soft-blocked on https://github.com/P403n1x87/austin-python/issues/13
+Reviewed-by: SFrijters <SFrijters@users.noreply.github.com>
