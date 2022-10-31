@@ -1,17 +1,21 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] rocm-related: 5.3.0 -> 5.3.1 & aggregate
-Date: Mon, 31 Oct 2022 19:36:42 +0000
-Message-ID: <198770.r1162439338@nixpkgs.nixlore.dev>
-In-Reply-To: <198770@nixpkgs.nixlore.dev>
-References: <198770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyopenuv: 2022.04.0 -> 2022.10.0
+Date: Mon, 31 Oct 2022 19:36:58 +0000
+Message-ID: <198822.c1297578275@nixpkgs.nixlore.dev>
+In-Reply-To: <198822@nixpkgs.nixlore.dev>
+References: <198822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198770#pullrequestreview-1162439338
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198822#issuecomment-1297578275
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 198822` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: LunNova <LunNova@users.noreply.github.com>
+  3 packages built:
+
+- home-assistant-component-tests.openuv
+- python310Packages.pyopenuv
+- python39Packages.pyopenuv
