@@ -1,15 +1,29 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "swflint" <swflint@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python39Packages.tensorflow` build failure on x86_64-linux as of `671fabc9`
-Date: Sun, 30 Oct 2022 22:36:16 +0000
-Message-ID: <193616.closed.1667169376@nixpkgs.nixlore.dev>
-In-Reply-To: <193616@nixpkgs.nixlore.dev>
-References: <193616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python310Packages.lifelines: init at 0.27.4
+Date: Mon, 31 Oct 2022 15:41:15 +0000
+Message-ID: <193990.rc1009569507@nixpkgs.nixlore.dev>
+In-Reply-To: <193990.rc1008929931@nixpkgs.nixlore.dev>
+References: <193990@nixpkgs.nixlore.dev> <193990.rc1008929931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193616
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193990#discussion_r1009569507
+X-GitHub-Login: swflint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/formulaic/default.nix b/pkgs/development/python-modules/formulaic/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +
+> +  SETUPTOOLS_SCM_PRETEND_VERSION = version;
+> +
+> +  nativeBuildInputs = [
+> +    git
+> +  ];
+> +
+> +  buildInputs = [
+
+With SETUPTOOLS_SCM_PRETEND_VERSION set, git is no longer necessary.
+
+Thanks.
