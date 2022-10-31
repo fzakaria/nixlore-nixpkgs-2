@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "amesgen" <amesgen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frei: init at 0.1.0
-Date: Mon, 31 Oct 2022 15:44:54 +0000
-Message-ID: <198521.merged.1667231094@nixpkgs.nixlore.dev>
-In-Reply-To: <198521@nixpkgs.nixlore.dev>
-References: <198521@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud-client segfaults at startup
+Date: Mon, 31 Oct 2022 15:51:33 +0000
+Message-ID: <198535.c1297297473@nixpkgs.nixlore.dev>
+In-Reply-To: <198535@nixpkgs.nixlore.dev>
+References: <198535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198521
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198535#issuecomment-1297297473
+X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d40fea9aeb8840fea0d377baa4b38e39b9582458.
+> Deleting `~/.cache/Nextcloud/` fixed it for me.
+
+Thanks, that directly fixes it for me on a different machine! From my POV, this issue can be closed then.
