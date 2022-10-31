@@ -1,32 +1,15 @@
-From: "Tris Emmy Wilson" <tris@tris.fyi>
+From: "matklad" <matklad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] polymc: mark knownVulnerabilities OVE-20221017-0001
-Date: Mon, 31 Oct 2022 18:00:34 +0000
-Message-ID: <198814.patch.a772595d2b2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] Merge release-22.05 into staging-next-22.05
+Date: Mon, 31 Oct 2022 18:00:35 +0000
+Message-ID: <198814.patch.e0289214804d@nixpkgs.nixlore.dev>
 In-Reply-To: <198814@nixpkgs.nixlore.dev>
 References: <198814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/a772595d2b2e5432cc972f669852fe0770a0378b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/e0289214804dd217631cd4287ccae4690522613e
 X-GitHub-Login: matklad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see #196460, https://xeiaso.net/blog/OVE-20221017-0001
-
-(cherry picked from commit 9d27de8105d5f9493695711a574542bc051ae005)
----
- pkgs/games/polymc/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/games/polymc/default.nix b/pkgs/games/polymc/default.nix
-index 4bb749db59f0..862affd747b4 100644
---- a/pkgs/games/polymc/default.nix
-+++ b/pkgs/games/polymc/default.nix
-@@ -75,5 +75,6 @@ mkDerivation rec {
-     changelog = "https://github.com/PolyMC/PolyMC/releases/tag/${version}";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ cleverca22 starcraft66 ];
-+    knownVulnerabilities = [ "OVE-20221017-0001" ];
-   };
- }
+[nixlore: commit e0289214804dd217631cd4287ccae4690522613e is a merge and has no patch of its own.]
