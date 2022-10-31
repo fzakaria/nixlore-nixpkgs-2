@@ -1,175 +1,168 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/23] rocblas: init at 2.45.0-5.3.1
-Date: Mon, 31 Oct 2022 09:56:58 +0000
-Message-ID: <198770.patch.6aa9de9f719c@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/23] miopengemm: init at 5.3.1
+Date: Mon, 31 Oct 2022 09:56:59 +0000
+Message-ID: <198770.patch.6cdf19083fb5@nixpkgs.nixlore.dev>
 In-Reply-To: <198770@nixpkgs.nixlore.dev>
 References: <198770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198770/commits/6aa9de9f719cf404b95468b823319e976c82c11f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198770/commits/6cdf19083fb545f5584b11a1f1a5fc8cdcda2ea9
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/rocblas/default.nix | 136 ++++++++++++++++++
+ .../libraries/miopengemm/default.nix          | 129 ++++++++++++++++++
  pkgs/top-level/all-packages.nix               |   4 +
- 2 files changed, 140 insertions(+)
- create mode 100644 pkgs/development/libraries/rocblas/default.nix
+ 2 files changed, 133 insertions(+)
+ create mode 100644 pkgs/development/libraries/miopengemm/default.nix
 
-diff --git a/pkgs/development/libraries/rocblas/default.nix b/pkgs/development/libraries/rocblas/default.nix
+diff --git a/pkgs/development/libraries/miopengemm/default.nix b/pkgs/development/libraries/miopengemm/default.nix
 new file mode 100644
-index 000000000000..fd9b895c076c
+index 000000000000..9330530389e9
 --- /dev/null
-+++ b/pkgs/development/libraries/rocblas/default.nix
-@@ -0,0 +1,136 @@
++++ b/pkgs/development/libraries/miopengemm/default.nix
+@@ -0,0 +1,129 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
-+, fetchpatch
 +, cmake
 +, rocm-cmake
-+, rocm-runtime
-+, rocm-device-libs
-+, rocm-comgr
-+, hip
-+, python3
-+, tensile ? null
-+, msgpack ? null
-+, libxml2 ? null
-+, llvm ? null
++, rocm-opencl-runtime
++, clang
++, texlive ? null
++, doxygen ? null
++, sphinx ? null
 +, python3Packages ? null
-+, gtest ? null
-+, gfortran ? null
-+, buildTensile ? true
++, openblas ? null
++, buildDocs ? false
 +, buildTests ? false
 +, buildBenchmarks ? false
-+, tensileLogic ? "asm_full"
-+, tensileCOVersion ? "V3"
-+, tensileSepArch ? true
-+, tensileLazyLib ? true
-+, tensileLibFormat ? "msgpack"
-+, gpuTargets ? [ "all" ]
 +}:
 +
-+assert buildTensile -> tensile != null;
-+assert buildTensile -> msgpack != null;
-+assert buildTensile -> libxml2 != null;
-+assert buildTensile -> llvm != null;
-+assert buildTensile -> python3Packages != null;
-+assert buildTests -> gtest != null;
-+assert buildTests -> gfortran != null;
++assert buildDocs -> texlive != null;
++assert buildDocs -> doxygen != null;
++assert buildDocs -> sphinx != null;
++assert buildDocs -> python3Packages != null;
++assert buildTests -> openblas != null;
 +
-+# Tests and benchmarks are a can of worms that I will tackle in a different PR
-+# It involves completely rewriting the amd-blis derivation
-+assert buildTests == false;
-+assert buildBenchmarks == false;
-+
-+stdenv.mkDerivation rec {
-+  pname = "rocblas";
++let
++  latex = lib.optionalAttrs buildDocs (texlive.combine {
++    inherit (texlive) scheme-small
++    latexmk
++    tex-gyre
++    fncychap
++    wrapfig
++    capt-of
++    framed
++    needspace
++    tabulary
++    varwidth
++    titlesec;
++  });
++in stdenv.mkDerivation rec {
++  pname = "miopengemm";
 +  rocmVersion = "5.3.1";
-+  version = "2.45.0-${rocmVersion}";
++  version = rocmVersion;
++
++  outputs = [
++    "out"
++  ] ++ lib.optionals buildDocs [
++    "docs"
++  ] ++ lib.optionals buildTests [
++    "test"
++  ] ++ lib.optionals buildBenchmarks [
++    "benchmark"
++  ];
 +
 +  src = fetchFromGitHub {
 +    owner = "ROCmSoftwarePlatform";
-+    repo = "rocBLAS";
++    repo = "MIOpenGEMM";
 +    rev = "rocm-${rocmVersion}";
-+    hash = "sha256-GeeICEI1dNE6D+nUUlBtUncLkPowAa5n+bsy160EtaU=";
++    hash = "sha256-AiRzOMYRA/0nbQomyq4oOEwNZdkPYWRA2W6QFlctvFc=";
 +  };
-+
-+  # We currently need this patch due to faulty toolchain includes
-+  # See: https://github.com/ROCmSoftwarePlatform/rocBLAS/issues/1277
-+  patches = [
-+    (fetchpatch {
-+      name = "only-std_norm-from-rocblas_complex.patch";
-+      url = "https://github.com/ROCmSoftwarePlatform/rocBLAS/commit/44b99c6df26002139ca9ec68ee1fc8899c7b001f.patch";
-+      hash = "sha256-vSZkVYY951fqfOThKFqnYBasWMblS6peEJZ6sFMCk9k=";
-+    })
-+  ];
 +
 +  nativeBuildInputs = [
 +    cmake
 +    rocm-cmake
-+    hip
++    clang
 +  ];
 +
 +  buildInputs = [
-+    rocm-runtime
-+    rocm-device-libs
-+    rocm-comgr
-+    python3
-+  ] ++ lib.optionals buildTensile [
-+    msgpack
-+    libxml2
-+    llvm
-+    python3Packages.pyyaml
-+    python3Packages.msgpack
++    rocm-opencl-runtime
++  ] ++ lib.optionals buildDocs [
++    latex
++    doxygen
++    sphinx
++    python3Packages.sphinx_rtd_theme
++    python3Packages.breathe
 +  ] ++ lib.optionals buildTests [
-+    gtest
-+    gfortran
++    openblas
 +  ];
 +
 +  cmakeFlags = [
-+    "-DCMAKE_C_COMPILER=hipcc"
-+    "-DCMAKE_CXX_COMPILER=hipcc"
-+    "-Dpython=python3"
-+    "-DAMDGPU_TARGETS=${lib.strings.concatStringsSep ";" gpuTargets}"
-+    "-DBUILD_WITH_TENSILE=${if buildTensile then "ON" else "OFF"}"
++    "-DCMAKE_C_COMPILER=clang"
++    "-DCMAKE_CXX_COMPILER=clang++"
 +    # Manually define CMAKE_INSTALL_<DIR>
 +    # See: https://github.com/NixOS/nixpkgs/pull/197838
 +    "-DCMAKE_INSTALL_BINDIR=bin"
 +    "-DCMAKE_INSTALL_LIBDIR=lib"
 +    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+  ] ++ lib.optionals buildTensile [
-+    "-DVIRTUALENV_HOME_DIR=/build/source/tensile"
-+    "-DTensile_TEST_LOCAL_PATH=/build/source/tensile"
-+    "-DTensile_ROOT=/build/source/tensile/lib/python${python3.pythonVersion}/site-packages/Tensile"
-+    "-DTensile_LOGIC=${tensileLogic}"
-+    "-DTensile_CODE_OBJECT_VERSION=${tensileCOVersion}"
-+    "-DTensile_SEPARATE_ARCHITECTURES=${if tensileSepArch then "ON" else "OFF"}"
-+    "-DTensile_LAZY_LIBRARY_LOADING=${if tensileLazyLib then "ON" else "OFF"}"
-+    "-DTensile_LIBRARY_FORMAT=${tensileLibFormat}"
 +  ] ++ lib.optionals buildTests [
-+    "-DBUILD_CLIENTS_TESTS=ON"
++    "-DOPENBLAS=ON"
 +  ] ++ lib.optionals buildBenchmarks [
-+    "-DBUILD_CLIENTS_BENCHMARKS=ON"
++    "-DAPI_BENCH_MIOGEMM=ON"
++    # Needs https://github.com/CNugteren/CLBlast
++    # "-DAPI_BENCH_CLBLAST=ON"
++    # Needs https://github.com/openai/triton
++    # "-DAPI_BENCH_ISAAC=ON"
 +  ];
 +
-+  # Tensile REALLY wants to write to the nix directory if we include it normally
-+  # We need to manually fixup the path so tensile will generate .co and .dat files
-+  postPatch = lib.optionalString buildTensile ''
-+    export PATH=${llvm}/bin:$PATH
-+    cp -a ${tensile} tensile
-+    chmod +w -R tensile
++  # Unfortunately, it seems like we have to call make on these manually
++  postBuild = lib.optionalString buildDocs ''
++    export HOME=$(mktemp -d)
++    make doc
++  '' + lib.optionalString buildTests ''
++    make check
++  '' + lib.optionalString buildBenchmarks ''
++    make examples
++  '';
 +
-+    # Rewrap Tensile
-+    substituteInPlace tensile/bin/{.t*,.T*,*} \
-+      --replace "${tensile}" "/build/source/tensile"
++  postInstall = lib.optionalString buildTests ''
++    mkdir -p $test/bin
++    find tests -executable -type f -exec mv {} $test/bin \;
++    patchelf --set-rpath ${lib.makeLibraryPath buildInputs}:$out/lib $test/bin/*
++  '' + lib.optionalString buildBenchmarks ''
++    mkdir -p $benchmark/bin
++    find examples -executable -type f -exec mv {} $benchmark/bin \;
++    patchelf --set-rpath ${lib.makeLibraryPath buildInputs}:$out/lib $benchmark/bin/*
++  '';
 +
-+    substituteInPlace CMakeLists.txt \
-+      --replace "include(virtualenv)" "" \
-+      --replace "virtualenv_install(\''${Tensile_TEST_LOCAL_PATH})" ""
++  postFixup = lib.optionalString buildDocs ''
++    mkdir -p $docs/share/doc/miopengemm
++    mv ../doc/html $docs/share/doc/miopengemm
++    mv ../doc/pdf/miopengemm.pdf $docs/share/doc/miopengemm
 +  '';
 +
 +  meta = with lib; {
-+    description = "BLAS implementation for ROCm platform";
-+    homepage = "https://github.com/ROCmSoftwarePlatform/rocBLAS";
++    description = "OpenCL general matrix multiplication API for ROCm";
++    homepage = "https://github.com/ROCmSoftwarePlatform/MIOpenGEMM";
 +    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ Madouura ];
-+    broken = rocmVersion != hip.version;
++    broken = rocmVersion != clang.version;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 08f0ade2ebbe..aadab7b25dfc 100644
+index aadab7b25dfc..8eee4d2dead3 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14891,6 +14891,10 @@ with pkgs;
+@@ -14895,6 +14895,10 @@ with pkgs;
+     inherit (llvmPackages_rocm) llvm;
+   };
  
-   tensile = python3Packages.callPackage ../development/libraries/tensile { };
- 
-+  rocblas = callPackage ../development/libraries/rocblas {
-+    inherit (llvmPackages_rocm) llvm;
++  miopengemm = callPackage ../development/libraries/miopengemm {
++    inherit (llvmPackages_rocm) clang;
 +  };
 +
    rtags = callPackage ../development/tools/rtags {
