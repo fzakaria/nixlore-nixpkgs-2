@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sitelen-seli-kiwen: init at unstable-2022-06-28
-Date: Mon, 31 Oct 2022 19:09:28 +0000
-Message-ID: <194818.c1297545227@nixpkgs.nixlore.dev>
-In-Reply-To: <194818@nixpkgs.nixlore.dev>
-References: <194818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linja-sike: init at 5.0
+Date: Mon, 31 Oct 2022 19:09:29 +0000
+Message-ID: <194819.c1297545243@nixpkgs.nixlore.dev>
+In-Reply-To: <194819@nixpkgs.nixlore.dev>
+References: <194819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194818#issuecomment-1297545227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194819#issuecomment-1297545243
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
