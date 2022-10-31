@@ -1,17 +1,25 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "algorithmiker" <algorithmiker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] llvmPackages_15: init at `15.0.7`
-Date: Mon, 31 Oct 2022 11:09:22 +0000
-Message-ID: <194634.c1296932413@nixpkgs.nixlore.dev>
-In-Reply-To: <194634@nixpkgs.nixlore.dev>
-References: <194634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dm-sans: init at 1.002
+Date: Mon, 31 Oct 2022 13:47:57 +0000
+Message-ID: <194771.rc1009440005@nixpkgs.nixlore.dev>
+In-Reply-To: <194771.rc1008961002@nixpkgs.nixlore.dev>
+References: <194771@nixpkgs.nixlore.dev> <194771.rc1008961002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194634#issuecomment-1296932413
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194771#discussion_r1009440005
+X-GitHub-Login: algorithmiker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rrbutani Can you update the TODO list here?
+> diff --git a/pkgs/data/fonts/dm-sans/default.nix b/pkgs/data/fonts/dm-sans/default.nix
+> @@ -0,0 +1,23 @@
+> +{ lib, fetchzip }:
+> +
+> +fetchzip rec {
+> +  pname = "dm-sans";
+> +  version = "1.002";
+> +  url = "https://github.com/googlefonts/dm-fonts/releases/download/v${version}/DeepMindSans_v${version}.zip";
 
-What's needed before we can land this?
+thanks! due to an error on my side, at the time, I haven't been able to test it locally.
+I will correct it. Lets get this finally merged ! :)
