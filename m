@@ -1,12 +1,12 @@
 From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] discocss: make discord target binary configurable
-Date: Mon, 31 Oct 2022 00:48:03 +0000
-Message-ID: <197788.rc1008958094@nixpkgs.nixlore.dev>
+Date: Mon, 31 Oct 2022 00:48:24 +0000
+Message-ID: <197788.rc1008958156@nixpkgs.nixlore.dev>
 In-Reply-To: <197788.rc1008934009@nixpkgs.nixlore.dev>
 References: <197788@nixpkgs.nixlore.dev> <197788.rc1008934009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197788#discussion_r1008958094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197788#discussion_r1008958156
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  patches = lib.optional discordAlias [
 
-It wont. And the patch needs to be removed in the next update.
+Considering the PR will be merged for the next update that is.
