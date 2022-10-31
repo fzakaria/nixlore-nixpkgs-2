@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Smona" <Smona@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jami: 20220726.1515.da8d1da -> 20220825.0828.c10f01f
-Date: Mon, 31 Oct 2022 06:00:47 +0000
-Message-ID: <198068.c1296578923@nixpkgs.nixlore.dev>
-In-Reply-To: <198068@nixpkgs.nixlore.dev>
-References: <198068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oni2: python2 -> python3Minimal
+Date: Mon, 31 Oct 2022 06:22:17 +0000
+Message-ID: <198417.c1296593774@nixpkgs.nixlore.dev>
+In-Reply-To: <198417@nixpkgs.nixlore.dev>
+References: <198417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198068#issuecomment-1296578923
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198417#issuecomment-1296593774
+X-GitHub-Login: Smona
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1327
+No worries, I ran across this while working on #197185 and decided to just offer up the partial fix real quick. Feel free to take it or leave it, unfortunately I don't have any experience with either oni or C compilation to debug further.
