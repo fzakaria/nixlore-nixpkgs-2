@@ -1,15 +1,15 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wine{Unstable,Staging}: 7.17 -> 7.20
-Date: Mon, 31 Oct 2022 09:32:07 +0000
-Message-ID: <194215.c1296827433@nixpkgs.nixlore.dev>
-In-Reply-To: <194215@nixpkgs.nixlore.dev>
-References: <194215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Introduce mkBinaryCache function
+Date: Mon, 31 Oct 2022 12:16:23 +0000
+Message-ID: <194345.c1297001108@nixpkgs.nixlore.dev>
+In-Reply-To: <194345@nixpkgs.nixlore.dev>
+References: <194345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194215#issuecomment-1296827433
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194345#issuecomment-1297001108
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything missing for this to be merged?
+Okay, got a working VM test!
