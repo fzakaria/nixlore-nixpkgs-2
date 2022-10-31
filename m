@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aioesphomeapi: 11.2.0 -> 11.4.1
+Subject: Re: [PATCH 0/1] purescript: add aarch64-darwin to platforms list
 Date: Mon, 31 Oct 2022 19:16:36 +0000
-Message-ID: <198824.r1162414289@nixpkgs.nixlore.dev>
-In-Reply-To: <198824@nixpkgs.nixlore.dev>
-References: <198824@nixpkgs.nixlore.dev>
+Message-ID: <198827.r1162414300@nixpkgs.nixlore.dev>
+In-Reply-To: <198827@nixpkgs.nixlore.dev>
+References: <198827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198824#pullrequestreview-1162414289
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198827#pullrequestreview-1162414300
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
+LGTM
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: drupol <drupol@users.noreply.github.com>
