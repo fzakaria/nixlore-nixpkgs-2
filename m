@@ -1,44 +1,38 @@
-From: "liketechnik" <liketechnik@users.noreply.github.com>
+From: "Florian Warzecha" <liketechnik@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd-unit-options: document correct wantedBy default for user units
-Date: Mon, 31 Oct 2022 21:42:38 +0000
-Message-ID: <198839@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd-unit-options: document correct wantedBy default for user units
+Date: Mon, 31 Oct 2022 21:42:39 +0000
+Message-ID: <198839.patch.baa17fdea78d@nixpkgs.nixlore.dev>
+In-Reply-To: <198839@nixpkgs.nixlore.dev>
+References: <198839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198839/commits/baa17fdea78df5dca04544a550941d195c9078b0
 X-GitHub-Login: liketechnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Until this commit, the documentation suggested `multi-user.target` as `wantedBy` for all services.
-Since `multi-user.target` is not available for user services, propose a different default for those in the documentation.
-
-Fixes #143811
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Until this commit, the documentation suggested `multi-user.target`
+as `wantedBy` for all services.
+Since `multi-user.target` is not available for user services,
+propose a different default for those in the documentation.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198839
-base-commit: b37df78bfe96d0aff8489443bedcb6a69044f3ad
+ nixos/lib/systemd-unit-options.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/nixos/lib/systemd-unit-options.nix b/nixos/lib/systemd-unit-options.nix
+index 79c019217814..9c3b6c55d3be 100644
+--- a/nixos/lib/systemd-unit-options.nix
++++ b/nixos/lib/systemd-unit-options.nix
+@@ -89,6 +89,11 @@ in rec {
+         NixOS, setting this option instead causes the equivalent
+         inverse `.wants` symlink to be present,
+         establishing the same desired relationship in a stateless way.
++
++        Note that for user units (`systemd.user.<name>.*`)
++        the standard way to make a unit start by default
++        at login of the user `<name>`
++        is to set this option to `[ "default.target" ]`.
+       '';
+     };
+ 
