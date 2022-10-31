@@ -1,39 +1,15 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.wrapt: 1.13.3 -> 1.14.1
-Date: Mon, 31 Oct 2022 01:45:52 +0000
-Message-ID: <198741.patch.6bf318171bce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wrapt: 1.13.3 -> 1.14.1
+Date: Mon, 31 Oct 2022 02:02:51 +0000
+Message-ID: <198741.c1296442626@nixpkgs.nixlore.dev>
 In-Reply-To: <198741@nixpkgs.nixlore.dev>
 References: <198741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198741/commits/6bf318171bcea970cbc9d2ef9033b03298c18073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198741#issuecomment-1296442626
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/wrapt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/wrapt/default.nix b/pkgs/development/python-modules/wrapt/default.nix
-index b53c52d6098a..8074cf940c9b 100644
---- a/pkgs/development/python-modules/wrapt/default.nix
-+++ b/pkgs/development/python-modules/wrapt/default.nix
-@@ -6,14 +6,14 @@
- 
- buildPythonPackage rec {
-   pname = "wrapt";
--  version = "1.13.3";
-+  version = "1.14.1";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "GrahamDumpleton";
-     repo = pname;
-     rev = version;
--    hash = "sha256-kq3Ujkn4HzonzjuQfVnPNnQV+2Rnbr3ZfYmrnY3upxU=";
-+    hash = "sha256-nXwDuNo4yZxgjnkus9bVwIZltPaSH93D+PcZMGT2nGM=";
-   };
- 
-   checkInputs = [
+@ofborg build python39Packages.wrapt python310Packages.wrapt python python311Packages.wrapt
