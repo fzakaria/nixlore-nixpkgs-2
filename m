@@ -1,31 +1,30 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] maintainers: add bobby285271 to cinnamon maintainer
-Date: Mon, 31 Oct 2022 18:00:16 +0000
-Message-ID: <198814.patch.20f0a287ee49@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] hedgedoc: 1.9.0 -> 1.9.4 (#178129)
+Date: Mon, 31 Oct 2022 18:00:17 +0000
+Message-ID: <198814.patch.3de2496e60c4@nixpkgs.nixlore.dev>
 In-Reply-To: <198814@nixpkgs.nixlore.dev>
 References: <198814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/20f0a287ee494fd9c03d05607f193ca3fc7439d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/3de2496e60c4a258ed8929ceab64519d7cdddb8b
 X-GitHub-Login: matklad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 957b36c74f45d7430337b95282be9d27f1a9af27)
+(cherry picked from commit a174de16edfc6aa0893530b9a95d0bd0c2a952b7)
 ---
- maintainers/team-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/servers/web-apps/hedgedoc/package.json |   62 +-
+ pkgs/servers/web-apps/hedgedoc/pin.json     |    6 +-
+ pkgs/servers/web-apps/hedgedoc/update.sh    |    2 +-
+ pkgs/servers/web-apps/hedgedoc/yarn.lock    | 6161 ++++++++++---------
+ 4 files changed, 3182 insertions(+), 3049 deletions(-)
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 6c43cc877df8..01375947425b 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -93,6 +93,7 @@ with lib.maintainers; {
- 
-   cinnamon = {
-     members = [
-+      bobby285271
-       mkg20001
-     ];
-     scope = "Maintain Cinnamon desktop environment and applications made by the LinuxMint team.";
+[nixlore: this patch is 561696 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/servers/web-apps/hedgedoc/package.json b/pkgs/servers/web-apps/hedgedoc/package.json
+diff --git a/pkgs/servers/web-apps/hedgedoc/pin.json b/pkgs/servers/web-apps/hedgedoc/pin.json
+diff --git a/pkgs/servers/web-apps/hedgedoc/update.sh b/pkgs/servers/web-apps/hedgedoc/update.sh
+diff --git a/pkgs/servers/web-apps/hedgedoc/yarn.lock b/pkgs/servers/web-apps/hedgedoc/yarn.lock
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/3de2496e60c4a258ed8929ceab64519d7cdddb8b.patch
