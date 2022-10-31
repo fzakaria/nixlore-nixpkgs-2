@@ -1,22 +1,15 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neuron: 7.5 -> 8.2.1
-Date: Mon, 31 Oct 2022 09:42:00 +0000
-Message-ID: <198093.c1296838149@nixpkgs.nixlore.dev>
-In-Reply-To: <198093@nixpkgs.nixlore.dev>
-References: <198093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poetry2nix: 1.35.0 -> 1.36.0
+Date: Mon, 31 Oct 2022 09:50:42 +0000
+Message-ID: <198184.c1296847332@nixpkgs.nixlore.dev>
+In-Reply-To: <198184@nixpkgs.nixlore.dev>
+References: <198184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198093#issuecomment-1296838149
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198184#issuecomment-1296847332
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 198093` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- neuron
-- neuron-full (python310Packages.neuronpy)
-- neuron-mpi
-- python39Packages.neuronpy
+It seems to be still broken for me on master (dfb35cb5bd4542035df7a00faba885d6a2fbede2), the error message is the same.
