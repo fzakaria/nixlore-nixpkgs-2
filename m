@@ -1,45 +1,32 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] cinnamon.cinnamon-common: ensure xapp is available for cinnamon-desktop-editor
-Date: Mon, 31 Oct 2022 18:00:13 +0000
-Message-ID: <198814.patch.8ec26bcfa5b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] cinnamon.cinnamon-common: Fix upload-system-info path
+Date: Mon, 31 Oct 2022 18:00:14 +0000
+Message-ID: <198814.patch.1bc7436db1cd@nixpkgs.nixlore.dev>
 In-Reply-To: <198814@nixpkgs.nixlore.dev>
 References: <198814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/8ec26bcfa5b27e4e7d04b5be92582a4f10648b67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/1bc7436db1cd9b04973d4173e64df250c9691eb8
 X-GitHub-Login: matklad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #129946
-Closes #177041
-
-(cherry picked from commit d00b39e1747295b6be6b3dce7a64a80c6e3503da)
+(cherry picked from commit 6d36e7b05709eb5ec0049b33c09c6d7fde944f50)
 ---
- pkgs/desktops/cinnamon/cinnamon-common/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/desktops/cinnamon/cinnamon-common/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-index 331670299689..fc6363e62963 100644
+index fc6363e62963..1305f84be2f0 100644
 --- a/pkgs/desktops/cinnamon/cinnamon-common/default.nix
 +++ b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
-@@ -121,6 +121,7 @@ stdenv.mkDerivation rec {
-     wrapGAppsHook
-     intltool
-     gtk-doc
-+    python3.pkgs.wrapPython
-   ];
+@@ -138,7 +138,7 @@ stdenv.mkDerivation rec {
+     sed "s|/usr/share/sounds|/run/current-system/sw/share/sounds|g" -i ./files/usr/share/cinnamon/cinnamon-settings/bin/SettingsWidgets.py
  
-   # use locales from cinnamon-translations (not using --localedir because datadir is used)
-@@ -161,6 +162,10 @@ stdenv.mkDerivation rec {
-     gappsWrapperArgs+=(
-       --prefix XDG_DATA_DIRS : "${gnome.caribou}/share"
-     )
-+
-+    # https://github.com/NixOS/nixpkgs/issues/129946
-+    buildPythonPath "${python3.pkgs.xapp}"
-+    patchPythonScript $out/share/cinnamon/cinnamon-desktop-editor/cinnamon-desktop-editor.py
-   '';
+     sed "s|/usr/bin/upload-system-info|${xapps}/bin/upload-system-info|g" -i ./files/usr/share/cinnamon/cinnamon-settings/modules/cs_info.py
+-    sed "s|upload-system-info|${xapps}/bin/upload-system-info|g" -i ./files/usr/share/cinnamon/cinnamon-settings/modules/cs_info.py
++    sed "s|\"upload-system-info\"|\"${xapps}/bin/upload-system-info\"|g" -i ./files/usr/share/cinnamon/cinnamon-settings/modules/cs_info.py
  
-   passthru = {
+     sed "s|/usr/bin/cinnamon-control-center|${cinnamon-control-center}/bin/cinnamon-control-center|g" -i ./files/usr/bin/cinnamon-settings
+     # this one really IS optional
