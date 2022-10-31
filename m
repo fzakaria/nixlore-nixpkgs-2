@@ -1,29 +1,23 @@
 From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] merecat: init at 2.31
-Date: Mon, 31 Oct 2022 08:17:02 +0000
-Message-ID: <190325.rc1009135053@nixpkgs.nixlore.dev>
-In-Reply-To: <190325.rc966271813@nixpkgs.nixlore.dev>
-References: <190325@nixpkgs.nixlore.dev> <190325.rc966271813@nixpkgs.nixlore.dev>
+Date: Mon, 31 Oct 2022 08:27:28 +0000
+Message-ID: <190325.c1296755976@nixpkgs.nixlore.dev>
+In-Reply-To: <190325@nixpkgs.nixlore.dev>
+References: <190325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190325#discussion_r1009135053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190325#issuecomment-1296755976
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/merecat/default.nix b/pkgs/servers/http/merecat/default.nix
-> @@ -0,0 +1,32 @@
+> The packages fails to build
+
+> ```
+> checking for crypt in -lcrypt... no
 > [...]
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "merecat";
-> +  version = "2.31";
-> +
-> +  src = fetchzip {
-> +    url = "ftp://ftp.troglobit.com/merecat/merecat-${version}.tar.xz";
+> undefined reference to `crypt'
+> ```
 
-> I checked the repo and tarball with nix-diff, and since there is no difference between them
-
-I must have messed up the invocation... there _is_ a difference: the release tarball is already reconfigured. I had to add `autoreconfHook`.
+Looks like glibc was updated and it no longer supplies crypt stuff. Fixed by adding `libxcrypt`.
