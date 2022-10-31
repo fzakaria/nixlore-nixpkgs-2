@@ -1,46 +1,40 @@
-From: "YellowOnion" <YellowOnion@users.noreply.github.com>
+From: "Daniel Hill" <daniel@gluo.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] factorio: better mod support
-Date: Mon, 31 Oct 2022 20:00:16 +0000
-Message-ID: <198835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] factorio: make it easier to supply a custom versions.json
+Date: Mon, 31 Oct 2022 20:00:17 +0000
+Message-ID: <198835.patch.a1115f5ea5a8@nixpkgs.nixlore.dev>
+In-Reply-To: <198835@nixpkgs.nixlore.dev>
+References: <198835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198835/commits/a1115f5ea5a82c5758194e7ad72718237a85c1ba
 X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-1. Allow us to provide updated versions via a customJson file.
-2. Factorio fires an error message about unwritable mod settings as it's in the nix-store, this tweak lets us provide a dat file to allow custom settings.
-
-I also have an ugly script for building a mod listed here: https://github.com/YellowOnion/factorio-mods that I tested it against: https://github.com/YellowOnion/nixos-config/blob/factorio-testing/selene.nix
-
-@Baughn @elitak @erictapen @priegger @lukegb @leifhelm
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [] (Package updates) Added a release notes entry if the change is major or breaking
-  - [] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Daniel Hill <daniel@gluo.nz>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198835
-base-commit: 7c0572c1acb4cfcac8ac58e5a0cb84631d91f75a
+ pkgs/games/factorio/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/games/factorio/default.nix b/pkgs/games/factorio/default.nix
+index 17f9947b4982..f47eda65b6c1 100644
+--- a/pkgs/games/factorio/default.nix
++++ b/pkgs/games/factorio/default.nix
+@@ -3,6 +3,7 @@
+ , libSM, libICE, libXext, factorio-utils
+ , releaseType
+ , mods ? []
++, versionsJson ? ./versions.json
+ , username ? "", token ? "" # get/reset token at https://factorio.com/profile
+ , experimental ? false # true means to always use the latest branch
+ }:
+@@ -60,7 +61,7 @@ let
+ 
+   # NB `experimental` directs us to take the latest build, regardless of its branch;
+   # hence the (stable, experimental) pairs may sometimes refer to the same distributable.
+-  versions = importJSON ./versions.json;
++  versions = importJSON versionsJson;
+   binDists = makeBinDists versions;
+ 
+   actual = binDists.${stdenv.hostPlatform.system}.${releaseType}.${branch} or (throw "Factorio ${releaseType}-${branch} binaries for ${stdenv.hostPlatform.system} are not available for download.");
