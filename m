@@ -1,48 +1,20 @@
-From: "lukasngl" <lukasngl@users.noreply.github.com>
+From: "harvidsen" <harvidsen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: packDir still can't build with 2 variations of the same plugin
-Date: Mon, 31 Oct 2022 11:01:40 +0000
-Message-ID: <196145.c1296924104@nixpkgs.nixlore.dev>
-In-Reply-To: <196145@nixpkgs.nixlore.dev>
-References: <196145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asyncua: init at 1.0.0
+Date: Mon, 31 Oct 2022 11:33:16 +0000
+Message-ID: <196552.c1296957833@nixpkgs.nixlore.dev>
+In-Reply-To: <196552@nixpkgs.nixlore.dev>
+References: <196552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196145#issuecomment-1296924104
-X-GitHub-Login: lukasngl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196552#issuecomment-1296957833
+X-GitHub-Login: harvidsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+Result of `nixpkgs-review pr 196552` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Not related to the `vimUtils.packDir` issue generally, but to the specific instance you described;
-I had the same issue for my neovim config and solved it by overriding `name` and `pname` as seen below,
-although only overriding `pname` might be sufficient.
+  2 packages built:
 
-```nix
-      plugin = (nvim-treesitter.withPlugins (
-          plugins: with plugins; [
-            tree-sitter-bash
-            tree-sitter-c
-          ]
-        )).overrideAttrs
-        (prev: {
-          name = "${prev.name}-withPlugins";
-          pname = "${prev.pname}-withPlugins";
-        });
-```
-
-Consequently, shouldn't we just change `nvim-treesitter.withPlugins` function to override the `pname` attribute by default?
-
-```diff
---- a/pkgs/applications/editors/vim/plugins/overrides.nix                                                                                              
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix                                                                                              
-@@ -659,6 +659,8 @@ self: super: {                                                                                                                     
-   nvim-treesitter = super.nvim-treesitter.overrideAttrs (old: {                                                                                       
-     passthru.withPlugins =                                                                                                                            
-       grammarFn: self.nvim-treesitter.overrideAttrs (_: {                                                                                             
-+        pname = "${old.pname}-withPlugins";                                                                                                           
-+        name = "${old.name}-withPlugins";                                                                                                             
-         postPatch =                                                                                                                                   
-           let                                                                                                                                         
-             grammars = tree-sitter.withPlugins grammarFn;  
-```
+- python310Packages.asyncua
+- python39Packages.asyncua
