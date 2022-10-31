@@ -1,31 +1,16 @@
-From: "laalsaas" <laalsaas@systemli.org>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitignore: add emacs "swap files"
-Date: Mon, 31 Oct 2022 17:10:50 +0000
-Message-ID: <198810.patch.e691cae38e95@nixpkgs.nixlore.dev>
-In-Reply-To: <198810@nixpkgs.nixlore.dev>
-References: <198810@nixpkgs.nixlore.dev>
+Subject: Re: paperless-ngx pdf import not working
+Date: Mon, 31 Oct 2022 17:12:13 +0000
+Message-ID: <198787.c1297406213@nixpkgs.nixlore.dev>
+In-Reply-To: <198787@nixpkgs.nixlore.dev>
+References: <198787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198810/commits/e691cae38e954f8d90ae63f732f18fb3f387f81d
-X-GitHub-Login: laalsaas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198787#issuecomment-1297406213
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .gitignore | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/.gitignore b/.gitignore
-index e2df971a5289..b1018d44b833 100644
---- a/.gitignore
-+++ b/.gitignore
-@@ -2,6 +2,8 @@
- ,*
- .*.swp
- .*.swo
-+.\#*
-+\#*\#
- .idea/
- .vscode/
- outputs/
+I just tested it on the current `master` as well as `nixos-unstable`. Both work just fine.
+I suspect it has something to do with you runnung `22.05` and using a package from the `unstable` branch. I've seen weird errors when mixing those (e.g. with `pgadmin` [here](https://discourse.nixos.org/t/cant-install-pgadmin4-from-unstable/18068/9)).
