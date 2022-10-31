@@ -1,16 +1,44 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: paperless-ngx pdf import not working
-Date: Mon, 31 Oct 2022 17:12:13 +0000
-Message-ID: <198787.c1297406213@nixpkgs.nixlore.dev>
-In-Reply-To: <198787@nixpkgs.nixlore.dev>
-References: <198787@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_php.packages.psalm:_4.25.0_=E2=86=92_4.29.0?=
+Date: Mon, 31 Oct 2022 17:17:38 +0000
+Message-ID: <198811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198787#issuecomment-1297406213
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198811
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tested it on the current `master` as well as `nixos-unstable`. Both work just fine.
-I suspect it has something to do with you runnung `22.05` and using a package from the `unstable` branch. I've seen weird errors when mixing those (e.g. with `pgadmin` [here](https://discourse.nixos.org/t/cant-install-pgadmin4-from-unstable/18068/9)).
+###### Description of changes
+
+https://github.com/vimeo/psalm/releases/tag/4.26.0
+https://github.com/vimeo/psalm/releases/tag/4.27.0
+https://github.com/vimeo/psalm/releases/tag/4.28.0
+https://github.com/vimeo/psalm/releases/tag/4.29.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/198811
+base-commit: b7fddb65f4b695abc0a43b58effac5c45db59cf5
