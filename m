@@ -1,73 +1,102 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python310Packages.blis: allow later numpy releases
-Date: Mon, 31 Oct 2022 22:31:28 +0000
-Message-ID: <198848.patch.0350dfba7ae1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python310Packages.thinc: add confection
+Date: Mon, 31 Oct 2022 22:31:29 +0000
+Message-ID: <198848.patch.9150e891f6f2@nixpkgs.nixlore.dev>
 In-Reply-To: <198848@nixpkgs.nixlore.dev>
 References: <198848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198848/commits/0350dfba7ae153f4d4eb87d0d96fb756904091ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198848/commits/9150e891f6f2612c1c21a1c66dd0340e33c084fc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/blis/default.nix            | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ .../python-modules/thinc/default.nix          | 31 +++++++++----------
+ 1 file changed, 14 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/blis/default.nix b/pkgs/development/python-modules/blis/default.nix
-index c935c3728b01..68351bd82943 100644
---- a/pkgs/development/python-modules/blis/default.nix
-+++ b/pkgs/development/python-modules/blis/default.nix
-@@ -5,17 +5,27 @@
+diff --git a/pkgs/development/python-modules/thinc/default.nix b/pkgs/development/python-modules/thinc/default.nix
+index 6da1ae894450..334411fe26c9 100644
+--- a/pkgs/development/python-modules/thinc/default.nix
++++ b/pkgs/development/python-modules/thinc/default.nix
+@@ -1,27 +1,28 @@
+ { lib
+ , stdenv
+-, buildPythonPackage
+-, python
+-, fetchPypi
+-, pytestCheckHook
++, Accelerate
+ , blis
++, buildPythonPackage
+ , catalogue
+-, cymem
+-, cython
++, confection
+ , contextvars
+-, dataclasses
+-, Accelerate
+ , CoreFoundation
+ , CoreGraphics
+ , CoreVideo
++, cymem
++, cython
++, dataclasses
++, fetchPypi
  , hypothesis
+ , mock
+ , murmurhash
  , numpy
- , pytest
+ , plac
+-, pythonOlder
+ , preshed
+ , pydantic
++, pytestCheckHook
++, python
 +, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "blis";
-   version = "0.9.1";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
+ , srsly
+ , tqdm
+ , typing-extensions
+@@ -37,14 +38,9 @@ buildPythonPackage rec {
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-fOrEZoAfnZfss04Q3e2MJM9eCSfqfoNNocydLtP8Nm8=";
-+    hash = "sha256-fOrEZoAfnZfss04Q3e2MJM9eCSfqfoNNocydLtP8Nm8=";
+-    sha256 = "sha256-m5AoKYTzy6rJjgNn3xsa+eSDYjG8Bj361yQqnQ3VK80=";
++    hash = "sha256-m5AoKYTzy6rJjgNn3xsa+eSDYjG8Bj361yQqnQ3VK80=";
    };
  
-+  postPatch = ''
-+    # See https://github.com/numpy/numpy/issues/21079
-+    substituteInPlace blis/benchmark.py \
-+      --replace "numpy.__config__.blas_ilp64_opt_info" "numpy.__config__.blas_opt_info"
-+  '';
-+
-   nativeBuildInputs = [
-     cython
-   ];
-@@ -24,16 +34,20 @@ buildPythonPackage rec {
-     numpy
-   ];
- 
+-  postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace "pydantic>=1.7.4,!=1.8,!=1.8.1,<1.9.0" "pydantic"
+-  '';
 -
-   checkInputs = [
-     hypothesis
-     pytest
+   buildInputs = [
+     cython
+   ] ++ lib.optionals stdenv.isDarwin [
+@@ -57,14 +53,15 @@ buildPythonPackage rec {
+   propagatedBuildInputs = [
+     blis
+     catalogue
++    confection
+     cymem
+     murmurhash
+     numpy
+     plac
+     preshed
++    pydantic
+     srsly
+     tqdm
+-    pydantic
+     wasabi
+   ] ++ lib.optionals (pythonOlder "3.8") [
+     typing-extensions
+@@ -93,7 +90,7 @@ buildPythonPackage rec {
    ];
  
-+  pythonImportsCheck = [
-+    "blis"
-+  ];
-+
    meta = with lib; {
-     description = "BLAS-like linear algebra library";
-     homepage = "https://github.com/explosion/cython-blis";
-     license = licenses.bsd3;
-+    maintainers = with maintainers; [ ];
-     platforms = platforms.x86_64;
-   };
- }
+-    description = "Practical Machine Learning for NLP in Python";
++    description = "Library for NLP machine learning";
+     homepage = "https://github.com/explosion/thinc";
+     license = licenses.mit;
+     maintainers = with maintainers; [ aborsu ];
