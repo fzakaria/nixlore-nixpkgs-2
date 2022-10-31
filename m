@@ -1,23 +1,15 @@
-From: "Smona" <Smona@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yarn2nix: Handle lockfile entries with multiple integrity hashes
-Date: Mon, 31 Oct 2022 00:07:18 +0000
-Message-ID: <197185.rc1008950628@nixpkgs.nixlore.dev>
-In-Reply-To: <197185.rc1008681545@nixpkgs.nixlore.dev>
-References: <197185@nixpkgs.nixlore.dev> <197185.rc1008681545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tengine: 2.3.3 -> 2.3.4
+Date: Mon, 31 Oct 2022 03:23:44 +0000
+Message-ID: <197483.merged.1667186624@nixpkgs.nixlore.dev>
+In-Reply-To: <197483@nixpkgs.nixlore.dev>
+References: <197483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197185#discussion_r1008950628
-X-GitHub-Login: Smona
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197483
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/oni2/default.nix b/pkgs/applications/editors/oni2/default.nix
-> @@ -11,6 +11,6 @@ in mkOni2 rec {
->    version = "0.5.7";
->    rev = "v${version}";
->    sha256 = "NlN0Ntdwtx5XLjd1ltUzv/bjmJQR5eyRqtmicppP6YU=";
-> -  fetchDepsSha256 = "k7G6jPJfxCCSuSucPfiXljCVJhmjl/BxWMCEjv2tfhA=";
-> +  fetchDepsSha256 = "jtPRgAFyoy2ILPQyHVVIzX2DZj30K6xnJei1P4SMtBc=";
-
-done :heavy_check_mark:
+Merged into master as 54cf191a16f67d4904dacdce8a6722dfc86fe42a.
