@@ -1,27 +1,17 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "lucperkins" <lucperkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] linux_xanmod: update and drop obsolete
-Date: Mon, 31 Oct 2022 20:34:12 +0000
-Message-ID: <198818.rc1009846995@nixpkgs.nixlore.dev>
-In-Reply-To: <198818.rc1009771690@nixpkgs.nixlore.dev>
-References: <198818@nixpkgs.nixlore.dev> <198818.rc1009771690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] purescript: add aarch64-darwin to platforms list
+Date: Mon, 31 Oct 2022 20:35:36 +0000
+Message-ID: <198827.c1297652266@nixpkgs.nixlore.dev>
+In-Reply-To: <198827@nixpkgs.nixlore.dev>
+References: <198827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198818#discussion_r1009846995
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198827#issuecomment-1297652266
+X-GitHub-Login: lucperkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-> @@ -3,28 +3,15 @@
-> [...]
-> -    variant = "next";
-> -  };
-> -
-> -  ttVariant = {
-> -    version = "5.15.54";
-> -    suffix = "xanmod1-tt";
-> -    hash = "sha256-4ck9PAFuIt/TxA/U+moGlVfCudJnzSuAw7ooFG3OJis=";
-> -    variant = "tt";
+@justinwoo Not that I'm aware of. Plain old `nix-build -A purescript` works fine for me on `aarch64-darwin`.
 
-I only see 3 on the website, MAIN, RT (we don't have this), and LTS, and updates have stalled for it so I assume it's dropped.
+@cdepillabout That's a great question about what "platform support" ultimately means. Personally, I'm agnostic on that and would be happy to close this if platform support means something different from how I interpret it. For me, it's basically synonymous with "I can build and then run this on my machine." `nix-build -A purescript && ./result/bin/purs` works on my Mac M1, which satisfies my personal criterion. I suspect it could be because `x86_64-darwin` binaries typically run fine on Apple Silicon. But again, 100% happy to defer to others who are far closer to these issues than I am as a bystander!
