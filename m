@@ -1,17 +1,29 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-build fails to build gdal from source on WSL, nixpkgs 22.05
-Date: Mon, 31 Oct 2022 19:30:58 +0000
-Message-ID: <198161.c1297571129@nixpkgs.nixlore.dev>
-In-Reply-To: <198161@nixpkgs.nixlore.dev>
-References: <198161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neuron: 7.5 -> 8.2.1
+Date: Mon, 31 Oct 2022 20:21:05 +0000
+Message-ID: <198093.rc1009836221@nixpkgs.nixlore.dev>
+In-Reply-To: <198093.patch.77aed4002728@nixpkgs.nixlore.dev>
+References: <198093@nixpkgs.nixlore.dev> <198093.patch.77aed4002728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198161#issuecomment-1297571129
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198093#discussion_r1009836221
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd hold back on any PRs because the gdal PR we're getting ready to merge #179406 makes a lot of changes, and I have a feeling afterwards we may be able to enable the java bindings with the simple addition of a cmake flag or two.
+> diff --git a/pkgs/applications/science/biology/neuron/default.nix b/pkgs/applications/science/biology/neuron/default.nix
+> @@ -82,13 +112,10 @@ stdenv.mkDerivation rec {
+> [...]
+> -      binaryNativeCode  # "geometry3d" bundled libraries
+>      ];
+>      license     = licenses.bsd3;
+>      homepage    = "http://www.neuron.yale.edu/neuron";
+> -    maintainers = [ maintainers.adev ];
+> -    # source claims it's only tested for x86 and powerpc
+> -    platforms   = platforms.x86_64 ++ platforms.i686;
+> +    maintainers = [ maintainers.adev maintainers.davidcromp ];
 
-We can certainly add a `javaSupport`-style flag, the only issue with these is if there isn't a package that hydra builds that enables this flag it's liable to get broken as our tests won't exercise it. We could in theory add a `gdalWithJava` just for this purpose but we obviously can't do that for every possible option a package has.
+```suggestion
+    maintainers = with maintainers; [ adev davidcromp ];
+```
