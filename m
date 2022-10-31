@@ -1,34 +1,40 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] freeswitch: Fix build error
-Date: Mon, 31 Oct 2022 17:59:47 +0000
-Message-ID: <198814.patch.66e79da5942d@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] linux: 5.10.147 -> 5.10.148
+Date: Mon, 31 Oct 2022 17:59:48 +0000
+Message-ID: <198814.patch.59a06ab55930@nixpkgs.nixlore.dev>
 In-Reply-To: <198814@nixpkgs.nixlore.dev>
 References: <198814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/66e79da5942d798239dffe90f703d33072b7317d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/59a06ab55930f0c9acb128e63dd2405270aa5480
 X-GitHub-Login: matklad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 58ba28355501849635bc5d41c11bc07f55a3f9ab)
+(cherry picked from commit 9702319ec12985b817259fccad1d4e624750ed4b)
 ---
- pkgs/servers/sip/freeswitch/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/os-specific/linux/kernel/linux-5.10.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sip/freeswitch/default.nix b/pkgs/servers/sip/freeswitch/default.nix
-index c6c594ecaec8..66c294f5d4a8 100644
---- a/pkgs/servers/sip/freeswitch/default.nix
-+++ b/pkgs/servers/sip/freeswitch/default.nix
-@@ -125,6 +125,10 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.10.nix b/pkgs/os-specific/linux/kernel/linux-5.10.nix
+index febd66649568..be2e09bc6a3d 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.10.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.10.nix
+@@ -3,7 +3,7 @@
+ with lib;
  
-   NIX_CFLAGS_COMPILE = "-Wno-error";
+ buildLinux (args // rec {
+-  version = "5.10.147";
++  version = "5.10.148";
  
-+  # Using c++14 because of build error
-+  # gsm_at.h:94:32: error: ISO C++17 does not allow dynamic exception specifications
-+  CXXFLAGS = "-std=c++14";
-+
-   CFLAGS = "-D_ANSI_SOURCE";
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
  
-   hardeningDisable = [ "format" ];
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
+-    sha256 = "16pdpjmvrdml7am7s2kydrif1l7f4aq0wh4ak0xh3dby16zkl9c5";
++    sha256 = "0mp9qs8f50hxf72b6cgh8izkyjbhrrmij6slxja701i1w9mkylhj";
+   };
+ } // (args.argsOverride or {}))
