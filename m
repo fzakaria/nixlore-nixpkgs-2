@@ -1,52 +1,49 @@
 From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] xmr-stak: switch libmicrohttpd to 0.9.71
-Date: Mon, 31 Oct 2022 17:59:18 +0000
-Message-ID: <198814.patch.bb67c02a857a@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] libmicrohttpd_0_9_69: init at 0.9.69
+Date: Mon, 31 Oct 2022 17:59:19 +0000
+Message-ID: <198814.patch.04fb7f410472@nixpkgs.nixlore.dev>
 In-Reply-To: <198814@nixpkgs.nixlore.dev>
 References: <198814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/bb67c02a857a3771e1407baddd6ddd68b81a5771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/04fb7f410472a9760e75c92a3c001f3cc1a2e96f
 X-GitHub-Login: matklad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 342e2816248ac4a96093d123dd3582373c8b1508)
+(cherry picked from commit fe2d699e41317beadb4b075f8d1bb40309fe1a0d)
 ---
- pkgs/applications/misc/xmr-stak/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libmicrohttpd/0.9.69.nix | 10 ++++++++++
+ pkgs/top-level/all-packages.nix                     |  1 +
+ 2 files changed, 11 insertions(+)
+ create mode 100644 pkgs/development/libraries/libmicrohttpd/0.9.69.nix
 
-diff --git a/pkgs/applications/misc/xmr-stak/default.nix b/pkgs/applications/misc/xmr-stak/default.nix
-index 91c8c69fe930..e2ff2ad807cc 100644
---- a/pkgs/applications/misc/xmr-stak/default.nix
-+++ b/pkgs/applications/misc/xmr-stak/default.nix
-@@ -1,6 +1,7 @@
- { stdenv, stdenvGcc6, lib
--, fetchFromGitHub, cmake, libmicrohttpd_0_9_70, openssl
-+, fetchFromGitHub, cmake, libmicrohttpd, openssl
- , opencl-headers, ocl-icd, hwloc, cudatoolkit
-+, fetchpatch
- , devDonationLevel ? "0.0"
- , cudaSupport ? false
- , openclSupport ? true
-@@ -23,11 +24,18 @@ stdenv'.mkDerivation rec {
- 
-   NIX_CFLAGS_COMPILE = "-O3";
- 
-+  patches = [ (fetchpatch {
-+    name = "fix-libmicrohttpd-0-9-71.patch";
-+    url = "https://github.com/fireice-uk/xmr-stak/compare/06e08780eab54dbc025ce3f38c948e4eef2726a0...8adb208987f5881946992ab9cd9a45e4e2a4b870.patch";
-+    excludes = [ "CMakeLists.txt.user" ];
-+    hash = "sha256-Yv0U5EO1P5eikn1fKvUXEwemoUIjjeTjpP9p5J8pbC0=";
-+  }) ];
+diff --git a/pkgs/development/libraries/libmicrohttpd/0.9.69.nix b/pkgs/development/libraries/libmicrohttpd/0.9.69.nix
+new file mode 100644
+index 000000000000..866658c224f3
+--- /dev/null
++++ b/pkgs/development/libraries/libmicrohttpd/0.9.69.nix
+@@ -0,0 +1,10 @@
++{ callPackage, fetchurl }:
 +
-   cmakeFlags = lib.optional (!cudaSupport) "-DCUDA_ENABLE=OFF"
-     ++ lib.optional (!openclSupport) "-DOpenCL_ENABLE=OFF";
++callPackage ./generic.nix ( rec {
++  version = "0.9.69";
++
++  src = fetchurl {
++    url = "mirror://gnu/libmicrohttpd/libmicrohttpd-${version}.tar.gz";
++    sha256 = "sha256-+5trFIt4dJPmN9MINYhxHmXLy3JvoCzuLNVDxd4n434=";
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cf1d8b27343d..48ef159c6531 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19030,6 +19030,7 @@ with pkgs;
  
-   nativeBuildInputs = [ cmake ];
--  buildInputs = [ libmicrohttpd_0_9_70 openssl hwloc ]
-+  buildInputs = [ libmicrohttpd openssl hwloc ]
-     ++ lib.optional cudaSupport cudatoolkit
-     ++ lib.optionals openclSupport [ opencl-headers ocl-icd ];
+   libmemcached = callPackage ../development/libraries/libmemcached { };
  
++  libmicrohttpd_0_9_69 = callPackage ../development/libraries/libmicrohttpd/0.9.69.nix { };
+   libmicrohttpd_0_9_70 = callPackage ../development/libraries/libmicrohttpd/0.9.70.nix { };
+   libmicrohttpd_0_9_71 = callPackage ../development/libraries/libmicrohttpd/0.9.71.nix { };
+   libmicrohttpd_0_9_72 = callPackage ../development/libraries/libmicrohttpd/0.9.72.nix { };
