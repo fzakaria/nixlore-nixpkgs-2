@@ -1,17 +1,19 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] pythonPackages.dbus-next: Ignore tcp_connection_with_forwarding test
-Date: Mon, 31 Oct 2022 16:09:43 +0000
-Message-ID: <198778.r1162150787@nixpkgs.nixlore.dev>
-In-Reply-To: <198778@nixpkgs.nixlore.dev>
-References: <198778@nixpkgs.nixlore.dev>
+Subject: Re: grpc fails to cross build on armv7
+Date: Mon, 31 Oct 2022 16:12:53 +0000
+Message-ID: <198699.c1297330789@nixpkgs.nixlore.dev>
+In-Reply-To: <198699@nixpkgs.nixlore.dev>
+References: <198699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198778#pullrequestreview-1162150787
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198699#issuecomment-1297330789
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The x86_64-linux -> aarch64-linux cross build works for me on master @ d40fea9aeb8.
 
-Reviewed-by: SFrijters <SFrijters@users.noreply.github.com>
+ `nix-build -A pkgsCross.aarch64-multiplatform.grpc`.
+
+x86_64-linux -> armv7l-hf-multiplatform fails for me as well.
