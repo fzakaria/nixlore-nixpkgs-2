@@ -1,107 +1,32 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] yarn2nix: change yarnFlags to append by default
-Date: Mon, 31 Oct 2022 18:00:18 +0000
-Message-ID: <198814.patch.58abd5a8c817@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] hedgedoc: refactor to fix editor crashing, replace inactive maintainer with myself
+Date: Mon, 31 Oct 2022 18:00:19 +0000
+Message-ID: <198814.patch.92c9d6a02c1c@nixpkgs.nixlore.dev>
 In-Reply-To: <198814@nixpkgs.nixlore.dev>
 References: <198814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/58abd5a8c817a615ffe9ff3322b0555045ef73f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/92c9d6a02c1c1472e665f6fd3f07bf5e6676fffb
 X-GitHub-Login: matklad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The main usecase for this variable is to append --production to yarn
-which now got a whole lot easier because you no longer need to repeat
-the defaults.
-
-(cherry picked from commit 9bbc053f1abb8d0b2435a9768a2073bd1452ddd2)
+(cherry picked from commit 1653d2e3e20ee32dfb0888192806f54c93b3b187)
 ---
- pkgs/applications/editors/uivonim/default.nix               | 4 +---
- pkgs/applications/networking/browsers/vieb/default.nix      | 2 +-
- .../development/tools/yarn2nix-moretea/yarn2nix/default.nix | 6 +++---
- pkgs/tools/misc/sharedown/default.nix                       | 4 +---
- 4 files changed, 6 insertions(+), 10 deletions(-)
+ pkgs/servers/web-apps/hedgedoc/default.nix |    76 +-
+ pkgs/servers/web-apps/hedgedoc/pin.json    |     5 -
+ pkgs/servers/web-apps/hedgedoc/update.sh   |    18 +-
+ pkgs/servers/web-apps/hedgedoc/yarn.lock   | 11752 -------------------
+ 4 files changed, 25 insertions(+), 11826 deletions(-)
+ delete mode 100644 pkgs/servers/web-apps/hedgedoc/pin.json
+ delete mode 100644 pkgs/servers/web-apps/hedgedoc/yarn.lock
 
-diff --git a/pkgs/applications/editors/uivonim/default.nix b/pkgs/applications/editors/uivonim/default.nix
-index 0a04ddb7be5b..23d09cdc4ba3 100644
---- a/pkgs/applications/editors/uivonim/default.nix
-+++ b/pkgs/applications/editors/uivonim/default.nix
-@@ -35,8 +35,6 @@ mkYarnPackage rec {
-     name = "uivonim-build-${version}";
-     inherit version src packageJSON yarnLock yarnNix yarnPreBuild distPhase;
- 
--    yarnFlags = [ "--offline" ];
--
-     buildPhase = ''
-       yarn build:prod
-     '';
-@@ -47,7 +45,7 @@ mkYarnPackage rec {
-   };
- 
-   # The --production flag disables the devDependencies.
--  yarnFlags = [ "--offline" "--production" ];
-+  yarnFlags = [ "--production" ];
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
-diff --git a/pkgs/applications/networking/browsers/vieb/default.nix b/pkgs/applications/networking/browsers/vieb/default.nix
-index 40ae8502c762..29f3cbd0b13b 100644
---- a/pkgs/applications/networking/browsers/vieb/default.nix
-+++ b/pkgs/applications/networking/browsers/vieb/default.nix
-@@ -14,7 +14,7 @@ mkYarnPackage rec {
-   packageJSON = ./package.json;
-   yarnLock = ./yarn.lock;
-   yarnNix = ./yarn.nix;
--  yarnFlags = [ "--production" "--offline" ];
-+  yarnFlags = [ "--production" ];
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
-diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
-index 67c9b91594b9..6b1d960b371c 100644
---- a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
-+++ b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
-@@ -69,7 +69,7 @@ in rec {
-     yarnLock,
-     yarnNix ? mkYarnNix { inherit yarnLock; },
-     offlineCache ? importOfflineCache yarnNix,
--    yarnFlags ? defaultYarnFlags,
-+    yarnFlags ? [ ],
-     pkgConfig ? {},
-     preBuild ? "",
-     postBuild ? "",
-@@ -141,7 +141,7 @@ in rec {
- 
-         ${workspaceDependencyLinks}
- 
--        yarn install ${lib.escapeShellArgs yarnFlags}
-+        yarn install ${lib.escapeShellArgs (defaultYarnFlags ++ yarnFlags)}
- 
-         ${lib.concatStringsSep "\n" postInstall}
- 
-@@ -241,7 +241,7 @@ in rec {
-     yarnLock ? src + "/yarn.lock",
-     yarnNix ? mkYarnNix { inherit yarnLock; },
-     offlineCache ? importOfflineCache yarnNix,
--    yarnFlags ? defaultYarnFlags,
-+    yarnFlags ? [ ],
-     yarnPreBuild ? "",
-     yarnPostBuild ? "",
-     pkgConfig ? {},
-diff --git a/pkgs/tools/misc/sharedown/default.nix b/pkgs/tools/misc/sharedown/default.nix
-index c04a7c15b7f1..dd3f1144a23b 100644
---- a/pkgs/tools/misc/sharedown/default.nix
-+++ b/pkgs/tools/misc/sharedown/default.nix
-@@ -55,9 +55,7 @@ stdenvNoCC.mkDerivation rec {
-         name = "${pname}-modules-${version}";
-         inherit pname version;
- 
--        yarnFlags = yarn2nix-moretea.defaultYarnFlags ++ [
--          "--production"
--        ];
-+        yarnFlags = [ "--production" ];
- 
-         pkgConfig = {
-           keytar = {
+[nixlore: this patch is 549458 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/servers/web-apps/hedgedoc/default.nix b/pkgs/servers/web-apps/hedgedoc/default.nix
+diff --git a/pkgs/servers/web-apps/hedgedoc/pin.json b/pkgs/servers/web-apps/hedgedoc/pin.json
+diff --git a/pkgs/servers/web-apps/hedgedoc/update.sh b/pkgs/servers/web-apps/hedgedoc/update.sh
+diff --git a/pkgs/servers/web-apps/hedgedoc/yarn.lock b/pkgs/servers/web-apps/hedgedoc/yarn.lock
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/92c9d6a02c1c1472e665f6fd3f07bf5e6676fffb.patch
