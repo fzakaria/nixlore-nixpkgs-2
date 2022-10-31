@@ -1,24 +1,16 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.system-monitor: Patch for GNOME 43 compatibility
-Date: Mon, 31 Oct 2022 18:34:34 +0000
-Message-ID: <198351.rc1009740623@nixpkgs.nixlore.dev>
-In-Reply-To: <198351.rc1009156511@nixpkgs.nixlore.dev>
-References: <198351@nixpkgs.nixlore.dev> <198351.rc1009156511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: sync nginx configuration with upstream's recommendation
+Date: Mon, 31 Oct 2022 18:35:43 +0000
+Message-ID: <198130.c1297507542@nixpkgs.nixlore.dev>
+In-Reply-To: <198130@nixpkgs.nixlore.dev>
+References: <198130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198351#discussion_r1009740623
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198130#issuecomment-1297507542
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/system-monitor/default.nix b/pkgs/desktops/gnome/extensions/system-monitor/default.nix
-> @@ -17,6 +17,11 @@ stdenv.mkDerivation rec {
->    ];
->  
->    patches = [
-> +    # GNOME 43 compatibility
-> +    (fetchpatch {
-> +      url = "https://github.com/paradoxxxzero/gnome-shell-system-monitor-applet/pull/754/commits/3b3a617f78c5e9bbce0aa2864b3989335edb37b7.patch";
-
-As far as I know, by default yes.
+Added missing proxy headers.
+It seems that all errors have been corrected. Checked on a working instance.
