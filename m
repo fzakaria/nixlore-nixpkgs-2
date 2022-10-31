@@ -1,21 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyipp: 0.12.0 -> 0.12.1
-Date: Mon, 31 Oct 2022 22:01:21 +0000
-Message-ID: <198843.c1297739357@nixpkgs.nixlore.dev>
-In-Reply-To: <198843@nixpkgs.nixlore.dev>
-References: <198843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.srp: 1.0.19 -> 1.0.20
+Date: Mon, 31 Oct 2022 22:04:10 +0000
+Message-ID: <198799.r1162617030@nixpkgs.nixlore.dev>
+In-Reply-To: <198799@nixpkgs.nixlore.dev>
+References: <198799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198843#issuecomment-1297739357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198799#pullrequestreview-1162617030
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 198843` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+CHange looks good to me.
 
-- home-assistant-component-tests.ipp
-- python310Packages.pyipp
-- python39Packages.pyipp
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
