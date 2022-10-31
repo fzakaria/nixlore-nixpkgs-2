@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ngspice: add darwin to platforms
-Date: Mon, 31 Oct 2022 05:26:37 +0000
-Message-ID: <198374.merged.1667193997@nixpkgs.nixlore.dev>
-In-Reply-To: <198374@nixpkgs.nixlore.dev>
-References: <198374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jami: 20220726.1515.da8d1da -> 20220825.0828.c10f01f
+Date: Mon, 31 Oct 2022 06:00:47 +0000
+Message-ID: <198068.c1296578923@nixpkgs.nixlore.dev>
+In-Reply-To: <198068@nixpkgs.nixlore.dev>
+References: <198068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198374
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198068#issuecomment-1296578923
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 015979436c2cccb84a0deb792dc243c25dc38f64.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1327
