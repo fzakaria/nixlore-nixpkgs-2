@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kernel: replace boot.isContainer with boot.kernel.enable
-Date: Mon, 31 Oct 2022 09:59:23 +0000
-Message-ID: <197917.r1161610179@nixpkgs.nixlore.dev>
-In-Reply-To: <197917@nixpkgs.nixlore.dev>
-References: <197917@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] ROCm packages
+Date: Mon, 31 Oct 2022 10:04:42 +0000
+Message-ID: <197885.c1296862137@nixpkgs.nixlore.dev>
+In-Reply-To: <197885@nixpkgs.nixlore.dev>
+References: <197885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197917#pullrequestreview-1161610179
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197885#issuecomment-1296862137
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Done.  #198770
