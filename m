@@ -1,15 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.py-cpuinfo: 8.0.0 -> 9.0.0
-Date: Mon, 31 Oct 2022 07:00:55 +0000
-Message-ID: <198458.merged.1667199655@nixpkgs.nixlore.dev>
-In-Reply-To: <198458@nixpkgs.nixlore.dev>
-References: <198458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashrom: Drop unneeded dependencies
+Date: Mon, 31 Oct 2022 07:04:35 +0000
+Message-ID: <198546.rc1009085157@nixpkgs.nixlore.dev>
+In-Reply-To: <198546.rc1008958481@nixpkgs.nixlore.dev>
+References: <198546@nixpkgs.nixlore.dev> <198546.rc1008958481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198458
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198546#discussion_r1009085157
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as dca52e305d6462daa059d53a03626af63fb562d8.
+> diff --git a/pkgs/tools/misc/flashrom/default.nix b/pkgs/tools/misc/flashrom/default.nix
+> @@ -21,8 +21,12 @@ stdenv.mkDerivation rec {
+>    };
+>  
+>    nativeBuildInputs = [ pkg-config installShellFiles ];
+> -  buildInputs = [ libftdi1 libusb1 pciutils ]
+> -    ++ lib.optional jlinkSupport libjaylink;
+> +  buildInputs = [
+> +    (libftdi1.override { cppSupport = false; pythonSupport = false; docSupport = false; })
+
+Honestly, I like this way more because it's more obvious for me how the package is configured. Like I never look into all-packages.nix, just this file. This file is also referenced on search.nixos.org.
