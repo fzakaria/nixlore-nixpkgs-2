@@ -1,45 +1,15 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "matklad" <matklad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] postgresql_jdbc: 42.2.20 -> 42.5.0
-Date: Mon, 31 Oct 2022 17:59:40 +0000
-Message-ID: <198814.patch.b69e4249b96e@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] Merge pull request #195718 from primeos/chromium-backport
+Date: Mon, 31 Oct 2022 17:59:41 +0000
+Message-ID: <198814.patch.38bf99162224@nixpkgs.nixlore.dev>
 In-Reply-To: <198814@nixpkgs.nixlore.dev>
 References: <198814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/b69e4249b96ea514bd28da3af33fd59584448268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/38bf99162224aff6e0e2470a509c2f98c096bead
 X-GitHub-Login: matklad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-31197 and CVE-2022-21724.
-
-https://jdbc.postgresql.org/changelogs/2021-10-18-42.3.0-release/
-https://jdbc.postgresql.org/changelogs/2022-06-09-42.4.0-release/
-https://jdbc.postgresql.org/changelogs/2022-08-03-42.4.1-release/
-https://jdbc.postgresql.org/changelogs/2022-08-17-42.4.2-release/
-https://jdbc.postgresql.org/changelogs/2022-08-24-42.5.0-release/
-(cherry picked from commit 6def56c5e7483724f5ac12880c698f8ca03bb955)
----
- pkgs/development/java-modules/postgresql_jdbc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/java-modules/postgresql_jdbc/default.nix b/pkgs/development/java-modules/postgresql_jdbc/default.nix
-index f58441beedbf..7c20e42d4cc9 100644
---- a/pkgs/development/java-modules/postgresql_jdbc/default.nix
-+++ b/pkgs/development/java-modules/postgresql_jdbc/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "postgresql-jdbc";
--  version = "42.2.20";
-+  version = "42.5.0";
- 
-   src = fetchMavenArtifact {
-     artifactId = "postgresql";
-     groupId = "org.postgresql";
--    sha256 = "0kjilsrz9shymfki48kg1q84la1870ixlh2lnfw347x8mqw2k2vh";
-+    sha256 = "sha256-pNGLWrGuuShaixezZfQk8mhEUinKv45BIRXbYVK33uM=";
-     inherit version;
-   };
- 
+[nixlore: commit 38bf99162224aff6e0e2470a509c2f98c096bead is a merge and has no patch of its own.]
