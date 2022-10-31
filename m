@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matklad" <matklad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] clamav: 0.105.0 -> 0.105.1
-Date: Mon, 31 Oct 2022 18:00:39 +0000
-Message-ID: <198814.patch.d53da18c24cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] Merge pull request #194723 from datafoo/backport-193938-to-release-22.05
+Date: Mon, 31 Oct 2022 18:00:40 +0000
+Message-ID: <198814.patch.5b6b18163894@nixpkgs.nixlore.dev>
 In-Reply-To: <198814@nixpkgs.nixlore.dev>
 References: <198814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/d53da18c24cf1e60ba0c8d66069708b8880ab7ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/5b6b18163894e469a96268c2226198a05b13b9ab
 X-GitHub-Login: matklad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cf04b73efcd97f1e2f57d6b965baaad6461a53a7)
----
- pkgs/tools/security/clamav/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/clamav/default.nix b/pkgs/tools/security/clamav/default.nix
-index 86d729f95d61..eb27468b40fb 100644
---- a/pkgs/tools/security/clamav/default.nix
-+++ b/pkgs/tools/security/clamav/default.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "clamav";
--  version = "0.105.0";
-+  version = "0.105.1";
- 
-   src = fetchurl {
-     url = "https://www.clamav.net/downloads/production/${pname}-${version}.tar.gz";
--    sha256 = "sha256-JwIDpUxFgEnbVPzZNoP/Wy2xkVHzY8SOgs7O/d4rNdQ=";
-+    sha256 = "sha256-0rwWN024iablpqxA+MbnACVKA5rKpTaIWgnu6kuFKfY=";
-   };
- 
-   patches = [
+[nixlore: commit 5b6b18163894e469a96268c2226198a05b13b9ab is a merge and has no patch of its own.]
