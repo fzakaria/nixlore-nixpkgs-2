@@ -1,29 +1,29 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/23] rocprim: init at 2.11.0-5.3.1
-Date: Mon, 31 Oct 2022 09:56:51 +0000
-Message-ID: <198770.patch.7d5ec3406990@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/23] hipcub: init at 2.12.0-5.3.1
+Date: Mon, 31 Oct 2022 09:56:52 +0000
+Message-ID: <198770.patch.5c4197b14c9c@nixpkgs.nixlore.dev>
 In-Reply-To: <198770@nixpkgs.nixlore.dev>
 References: <198770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198770/commits/7d5ec340699015a5541b224e8fed3ed6731d2680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198770/commits/5c4197b14c9c2061122d3cbed3218694eac66127
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/libraries/rocprim/default.nix | 85 +++++++++++++++++++
+ pkgs/development/libraries/hipcub/default.nix | 89 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 87 insertions(+)
- create mode 100644 pkgs/development/libraries/rocprim/default.nix
+ 2 files changed, 91 insertions(+)
+ create mode 100644 pkgs/development/libraries/hipcub/default.nix
 
-diff --git a/pkgs/development/libraries/rocprim/default.nix b/pkgs/development/libraries/rocprim/default.nix
+diff --git a/pkgs/development/libraries/hipcub/default.nix b/pkgs/development/libraries/hipcub/default.nix
 new file mode 100644
-index 000000000000..97b8daf8a7b1
+index 000000000000..facb890a3eb7
 --- /dev/null
-+++ b/pkgs/development/libraries/rocprim/default.nix
-@@ -0,0 +1,85 @@
++++ b/pkgs/development/libraries/hipcub/default.nix
+@@ -0,0 +1,89 @@
 +{ lib
 +, stdenv
 +, fetchFromGitHub
@@ -32,6 +32,7 @@ index 000000000000..97b8daf8a7b1
 +, rocm-runtime
 +, rocm-device-libs
 +, rocm-comgr
++, rocprim
 +, hip
 +, gtest ? null
 +, gbenchmark ? null
@@ -42,10 +43,11 @@ index 000000000000..97b8daf8a7b1
 +assert buildTests -> gtest != null;
 +assert buildBenchmarks -> gbenchmark != null;
 +
++# CUB can also be used as a backend instead of rocPRIM.
 +stdenv.mkDerivation rec {
-+  pname = "rocprim";
++  pname = "hipcub";
 +  rocmVersion = "5.3.1";
-+  version = "2.11.0-${rocmVersion}";
++  version = "2.12.0-${rocmVersion}";
 +
 +  outputs = [
 +    "out"
@@ -57,9 +59,9 @@ index 000000000000..97b8daf8a7b1
 +
 +  src = fetchFromGitHub {
 +    owner = "ROCmSoftwarePlatform";
-+    repo = "rocPRIM";
++    repo = "hipCUB";
 +    rev = "rocm-${rocmVersion}";
-+    hash = "sha256-aapvj9bwwlg7VJfnH1PVR8DulMcJh1xR6B4rPPGU6Q4=";
++    hash = "sha256-/GMZKbMD1sZQCM2FulM9jiJQ8ByYZinn0C8d/deFh0g=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -72,6 +74,7 @@ index 000000000000..97b8daf8a7b1
 +    rocm-runtime
 +    rocm-device-libs
 +    rocm-comgr
++    rocprim
 +  ] ++ lib.optionals buildTests [
 +    gtest
 +  ] ++ lib.optionals buildBenchmarks [
@@ -80,6 +83,7 @@ index 000000000000..97b8daf8a7b1
 +
 +  cmakeFlags = [
 +    "-DCMAKE_CXX_COMPILER=hipcc"
++    "-DHIP_ROOT_DIR=${hip}"
 +    # Manually define CMAKE_INSTALL_<DIR>
 +    # See: https://github.com/NixOS/nixpkgs/pull/197838
 +    "-DCMAKE_INSTALL_BINDIR=bin"
@@ -102,23 +106,23 @@ index 000000000000..97b8daf8a7b1
 +  '';
 +
 +  meta = with lib; {
-+    description = "ROCm parallel primitives";
-+    homepage = "https://github.com/ROCmSoftwarePlatform/rocPRIM";
-+    license = with licenses; [ mit ];
++    description = "Thin wrapper library on top of rocPRIM or CUB";
++    homepage = "https://github.com/ROCmSoftwarePlatform/hipCUB";
++    license = with licenses; [ bsd3 ];
 +    maintainers = with maintainers; [ Madouura ];
 +    broken = rocmVersion != hip.version;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0b826aad5436..c772e58389f3 100644
+index c772e58389f3..9d503d3ae102 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14877,6 +14877,8 @@ with pkgs;
- 
-   rocmlir = callPackage ../development/libraries/rocmlir { };
- 
-+  rocprim = callPackage ../development/libraries/rocprim { };
-+
-   rtags = callPackage ../development/tools/rtags {
-     inherit (darwin) apple_sdk;
+@@ -14849,6 +14849,8 @@ with pkgs;
+     inherit (llvmPackages_rocm) clang llvm;
    };
+ 
++  hipcub = callPackage ../development/libraries/hipcub { };
++
+   rocm-cmake = callPackage ../development/tools/build-managers/rocm-cmake { };
+ 
+   rocm-comgr = callPackage ../development/libraries/rocm-comgr {
