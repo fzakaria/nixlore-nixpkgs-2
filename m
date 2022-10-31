@@ -1,13 +1,13 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/30] llvmPackages_15: init at `15.0.7`
-Date: Mon, 31 Oct 2022 16:36:16 +0000
-Message-ID: <194634.rc1009628410@nixpkgs.nixlore.dev>
+Date: Mon, 31 Oct 2022 16:53:07 +0000
+Message-ID: <194634.rc1009646073@nixpkgs.nixlore.dev>
 In-Reply-To: <194634.rc999829893@nixpkgs.nixlore.dev>
 References: <194634@nixpkgs.nixlore.dev> <194634.rc999829893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194634#discussion_r1009628410
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194634#discussion_r1009646073
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    ++ lib.optional stdenv.hostPlatform.isDarwin ./darwin-targetconditionals.patch
 > +    ++ lib.optional stdenv.hostPlatform.isAarch32 ./armv7l.patch
 
-See also https://github.com/NixOS/nixpkgs/pull/150022#issuecomment-990825227
+https://github.com/NixOS/nixpkgs/pull/148602 and https://github.com/NixOS/nixpkgs/pull/187354
