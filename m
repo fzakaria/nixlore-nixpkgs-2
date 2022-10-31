@@ -1,21 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.nvim-treesitter: add tree sitter grammars
-Date: Mon, 31 Oct 2022 08:34:00 +0000
-Message-ID: <198606.r1161452020@nixpkgs.nixlore.dev>
-In-Reply-To: <198606@nixpkgs.nixlore.dev>
-References: <198606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hedgedoc: 1.9.4 -> 1.9.5
+Date: Mon, 31 Oct 2022 08:37:01 +0000
+Message-ID: <198754.c1296765602@nixpkgs.nixlore.dev>
+In-Reply-To: <198754@nixpkgs.nixlore.dev>
+References: <198754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198606#pullrequestreview-1161452020
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198754#issuecomment-1296765602
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-> I tried wrapping everything in current.futures.ThreadPoolExecutor.map and then concating the strings in the end, but I didn't see any performance gain, probably because the internal nix calls made by nix-prefetch are still single threaded due to locking
-
-I filed the bug to `nix-prefetch`. https://github.com/msteen/nix-prefetch/issues/46
-
-Well, we could still move the fetching&generating logic into a function, and leave a simple top-level for-statement. So that we can migrate to a threaded version easily when the bug is fixed.
+@GrahamcOfBorg build hedgedoc
