@@ -1,50 +1,44 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tsm-client: fix build with libxcrypt
-Date: Mon, 31 Oct 2022 19:09:14 +0000
-Message-ID: <198830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tsm-client: fix build with libxcrypt
+Date: Mon, 31 Oct 2022 19:09:15 +0000
+Message-ID: <198830.patch.db63f9cb66cc@nixpkgs.nixlore.dev>
+In-Reply-To: <198830@nixpkgs.nixlore.dev>
+References: <198830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198830/commits/db63f9cb66cc1dd3cecada8f756b49a203236a7d
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+After libcrypt support got dropped from `glibc`,
+`libxcrypt` needs to be added to packages that still require it.
 
-Migration from glibc crypt to libxcrypt (https://github.com/NixOS/nixpkgs/pull/181764) broke `tsm-client`.  This pull request fixes the build.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Both tests (cli and gui) pass.  Also successfully tested with a real tsm-server.
-
-###### Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- tsm-client
-- tsm-client-withGui
-
+References:
+https://github.com/NixOS/nixpkgs/pull/181764
+https://github.com/NixOS/nixpkgs/commit/ff30c899d8bd92d1a1c9f4d4e81455b04cb0868e
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198830
-base-commit: 824a1239312e52f0fed65c24985a6c31d642e008
+ pkgs/tools/backup/tsm-client/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/tools/backup/tsm-client/default.nix b/pkgs/tools/backup/tsm-client/default.nix
+index 6dc75978d4a5..0bb61b695a7f 100644
+--- a/pkgs/tools/backup/tsm-client/default.nix
++++ b/pkgs/tools/backup/tsm-client/default.nix
+@@ -5,6 +5,7 @@
+ , fetchurl
+ , autoPatchelfHook
+ , rpmextract
++, libxcrypt
+ , openssl
+ , zlib
+ , lvm2  # LVM image backup and restore functions (optional)
+@@ -119,6 +120,7 @@ let
+       rpmextract
+     ];
+     buildInputs = [
++      libxcrypt
+       openssl
+       stdenv.cc.cc
+       zlib
