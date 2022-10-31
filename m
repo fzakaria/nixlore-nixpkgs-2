@@ -1,15 +1,46 @@
-From: "matklad" <matklad@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] Merge pull request #196276 from NixOS/backport-196103-to-release-22.05
-Date: Mon, 31 Oct 2022 18:00:21 +0000
-Message-ID: <198814.patch.bf82ac1f931c@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] mautrix-whatsapp: 0.7.0 -> 0.7.1
+Date: Mon, 31 Oct 2022 18:00:22 +0000
+Message-ID: <198814.patch.98d785956cb1@nixpkgs.nixlore.dev>
 In-Reply-To: <198814@nixpkgs.nixlore.dev>
 References: <198814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/bf82ac1f931c11a551abef3cf022d2faeab500ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198814/commits/98d785956cb199e8dcaadd3dabd7dff5b5bda33f
 X-GitHub-Login: matklad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit bf82ac1f931c11a551abef3cf022d2faeab500ed is a merge and has no patch of its own.]
+ChangeLog: https://github.com/mautrix/whatsapp/releases/tag/v0.7.1
+(cherry picked from commit 487c3ebf7ebe049aac39db1f1818380e593a6fdd)
+---
+ pkgs/servers/mautrix-whatsapp/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/mautrix-whatsapp/default.nix b/pkgs/servers/mautrix-whatsapp/default.nix
+index 75d828ccf796..8995feba134a 100644
+--- a/pkgs/servers/mautrix-whatsapp/default.nix
++++ b/pkgs/servers/mautrix-whatsapp/default.nix
+@@ -2,18 +2,18 @@
+ 
+ buildGoModule rec {
+   pname = "mautrix-whatsapp";
+-  version = "0.7.0";
++  version = "0.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "mautrix";
+     repo = "whatsapp";
+     rev = "v${version}";
+-    hash = "sha256-OUGFp25M8wn8eWMuQHDh8Zp67x+VHVbyvuBHq+UE+NY=";
++    hash = "sha256-5wZtWFB5y695S4E1Cv8nTSPUy6rPQ/j91w6kI0DAkGs=";
+   };
+ 
+   buildInputs = [ olm ];
+ 
+-  vendorSha256 = "sha256-9pOe7jHgyrFP1Sj8O1KEVxcEaUPEE0+41HUfQoPxa2E=";
++  vendorSha256 = "sha256-v2Zf9nmAzal/nAtbQLunGJR/CUcdbwSUQ1077e7hVrQ=";
+ 
+   doCheck = false;
+ 
