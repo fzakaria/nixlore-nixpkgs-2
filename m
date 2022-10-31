@@ -1,33 +1,33 @@
 From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@inria.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vscode-extensions.ms-toolsai.jupyter: 2022.5.1001411044 -> 2022.9.1202862440
-Date: Mon, 31 Oct 2022 09:26:22 +0000
-Message-ID: <198765.patch.8e543ff00b9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vscode-extensions.ms-python.python: 2022.15.12711056 -> 2022.17.13011006
+Date: Mon, 31 Oct 2022 09:26:23 +0000
+Message-ID: <198765.patch.b99d2241fd77@nixpkgs.nixlore.dev>
 In-Reply-To: <198765@nixpkgs.nixlore.dev>
 References: <198765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198765/commits/8e543ff00b9c260f0a69c530ad6a9eb648960224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198765/commits/b99d2241fd775569e43507cb430cfeae3aaafe9a
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vscode/extensions/ms-toolsai-jupyter/default.nix  | 4 ++--
+ .../applications/editors/vscode/extensions/python/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-toolsai-jupyter/default.nix b/pkgs/applications/editors/vscode/extensions/ms-toolsai-jupyter/default.nix
-index ab3403852409..a427c1f8764a 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-toolsai-jupyter/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-toolsai-jupyter/default.nix
-@@ -7,8 +7,8 @@ in buildVscodeMarketplaceExtension {
+diff --git a/pkgs/applications/editors/vscode/extensions/python/default.nix b/pkgs/applications/editors/vscode/extensions/python/default.nix
+index e72c89511aed..00121d29a34f 100644
+--- a/pkgs/applications/editors/vscode/extensions/python/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/python/default.nix
+@@ -19,8 +19,8 @@ vscode-utils.buildVscodeMarketplaceExtension rec {
    mktplcRef = {
-     name = "jupyter";
-     publisher = "ms-toolsai";
--    version = "2022.5.1001411044";
--    sha256 = "0z6i7a5sba42yc2inp3yvw6lm6m0kings2iv18h4d6zyhm2lb61p";
-+    version = "2022.9.1202862440";
-+    sha256 = "sha256-0F6eTEXt0PJY0+1o/qZEuUcD9sjHSnUrI1OS4IO2WLc=";
+     name = "python";
+     publisher = "ms-python";
+-    version = "2022.15.12711056";
+-    sha256 = "sha256-bksUMN+ZdkmElVD8BC4ihklQyWlKkcpep2VOwUzISnQ=";
++    version = "2022.17.13011006";
++    sha256 = "sha256-f5vbXcqKwCnL+vsTcOX7rWUfoXNih5ZaWr3XUpCYB/M=";
    };
  
-   nativeBuildInputs = [
+   buildInputs = [ icu ];
