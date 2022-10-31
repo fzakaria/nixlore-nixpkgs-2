@@ -1,15 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.0.91 -> 0.0.92
-Date: Mon, 31 Oct 2022 06:02:10 +0000
-Message-ID: <198742.merged.1667196130@nixpkgs.nixlore.dev>
-In-Reply-To: <198742@nixpkgs.nixlore.dev>
-References: <198742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] sourcehut: fix #198478
+Date: Mon, 31 Oct 2022 06:25:52 +0000
+Message-ID: <198720.c1296596349@nixpkgs.nixlore.dev>
+In-Reply-To: <198720@nixpkgs.nixlore.dev>
+References: <198720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198742
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198720#issuecomment-1296596349
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b4698543fb5017ce55376e6b29280d0c416c1a8.
+- [X] Improve https://github.com/NixOS/nixpkgs/pull/198720/commits/7cc9cd884e1b3b35eb4e7cdd70602e41f80dd932 commit message
