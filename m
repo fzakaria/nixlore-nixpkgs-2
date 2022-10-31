@@ -1,21 +1,15 @@
-From: "an-empty-string" <an-empty-string@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cloudflared: 2022.8.2 -> 2022.11.1, add tests and additional platforms
-Date: Fri, 28 Oct 2022 15:11:01 +0000
-Message-ID: <189787.r1160228782@nixpkgs.nixlore.dev>
-In-Reply-To: <189787@nixpkgs.nixlore.dev>
-References: <189787@nixpkgs.nixlore.dev>
+Subject: Re: neovim wrapper fails to build for some plugins
+Date: Mon, 31 Oct 2022 03:21:46 +0000
+Message-ID: <189804.c1296487007@nixpkgs.nixlore.dev>
+In-Reply-To: <189804@nixpkgs.nixlore.dev>
+References: <189804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189787#pullrequestreview-1160228782
-X-GitHub-Login: an-empty-string
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189804#issuecomment-1296487007
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM from an x86_64-linux perspective - this builds + passes checkPhase fine, and cloudflared works with my usual helper scripts over here. I can't merge anything, but appreciate the PR :)
-
-We are up to 2022.10.3 now, though, so it may be worth bumping the version again. (I'd submit a new PR myself for this, but don't want to have too many open ones related to this package at a time)
-
-Reviewed-by: an-empty-string <an-empty-string@users.noreply.github.com>
+Still a problem on current master (83018dd5d795a7f0729c94c2d234986f2858c300, aarch64-darwin, x86_64-linux). Should I reopen this issue or open a new one with a nearly identical description?
