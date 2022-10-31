@@ -1,21 +1,20 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crosstool-ng: init at 1.25.0
-Date: Mon, 31 Oct 2022 08:49:39 +0000
-Message-ID: <198738.r1161513536@nixpkgs.nixlore.dev>
-In-Reply-To: <198738@nixpkgs.nixlore.dev>
-References: <198738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] atlassian-confluence: 7.18.1 -> 7.19.1
+Date: Mon, 31 Oct 2022 08:52:02 +0000
+Message-ID: <198760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198738#pullrequestreview-1161513536
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198760
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.05`, triggered by a label in #192130.
 
-LGTM.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-I wonder what use case this has though, given that nixpkgs has cross built-in cross compilation support. Is it to match the env of colleagues not using nixpkgs?
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/198760
+base-commit: c94d6447ca90875a10d2a16ec51680304c2f3bf4
