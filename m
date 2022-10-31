@@ -1,15 +1,28 @@
-From: "kfiz" <kfiz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/network-interfaces: reflect negative settings of `proxyARP`
-Date: Sun, 30 Oct 2022 22:09:34 +0000
-Message-ID: <194766.c1296361720@nixpkgs.nixlore.dev>
-In-Reply-To: <194766@nixpkgs.nixlore.dev>
-References: <194766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dm-sans: init at 1.002
+Date: Mon, 31 Oct 2022 01:02:22 +0000
+Message-ID: <194771.rc1008961002@nixpkgs.nixlore.dev>
+In-Reply-To: <194771.patch.6054e49c0228@nixpkgs.nixlore.dev>
+References: <194771@nixpkgs.nixlore.dev> <194771.patch.6054e49c0228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194766#issuecomment-1296361720
-X-GitHub-Login: kfiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194771#discussion_r1008961002
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good catch, indeed. Fine by me.
+> diff --git a/pkgs/data/fonts/dm-sans/default.nix b/pkgs/data/fonts/dm-sans/default.nix
+> @@ -0,0 +1,23 @@
+> +{ lib, fetchzip }:
+> +
+> +fetchzip rec {
+> +  pname = "dm-sans";
+> +  version = "1.002";
+> +  url = "https://github.com/googlefonts/dm-fonts/releases/download/v${version}/DeepMindSans_v${version}.zip";
+
+```suggestion
+  url = "https://github.com/googlefonts/dm-fonts/releases/download/v${version}/DeepMindSans_v${version}.zip";
+  stripRoot = false;
+```
+Apparently this is required but it was commented out so I suggested to remove it.
