@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] httm: 0.15.8 -> 0.16.5
-Date: Tue, 01 Nov 2022 21:22:01 +0000
-Message-ID: <199047.patch.8e7b785d5ef0@nixpkgs.nixlore.dev>
-In-Reply-To: <199047@nixpkgs.nixlore.dev>
-References: <199047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.nvim-treesitter: add tree sitter grammars
+Date: Tue, 01 Nov 2022 21:26:24 +0000
+Message-ID: <198606.rc1010917568@nixpkgs.nixlore.dev>
+In-Reply-To: <198606.rc1010913743@nixpkgs.nixlore.dev>
+References: <198606@nixpkgs.nixlore.dev> <198606.rc1010913743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199047/commits/8e7b785d5ef0d243d1e47d2d3fd440474df4f115
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198606#discussion_r1010917568
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/httm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
+> @@ -170,8 +170,8 @@ of precompiled grammars, you can use `nvim-treesitter.withPlugins` function:
+>        start = [
+>          (nvim-treesitter.withPlugins (
+>            plugins: with plugins; [
+> -            tree-sitter-nix
+> -            tree-sitter-python
+> +            nix
+> +            python
 
-diff --git a/pkgs/tools/filesystems/httm/default.nix b/pkgs/tools/filesystems/httm/default.nix
-index b1d7acafe359..703a4f09314f 100644
---- a/pkgs/tools/filesystems/httm/default.nix
-+++ b/pkgs/tools/filesystems/httm/default.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "httm";
--  version = "0.15.8";
-+  version = "0.16.5";
- 
-   src = fetchFromGitHub {
-     owner = "kimono-koans";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-CXQjQ+6COHDDYmThpIXIqW+LDsiysdpnyo4TvcsGHpU=";
-+    sha256 = "sha256-b5d4tjXOrVRhkSTaUYkPmeG1kOcqeIF2pBFZgLYbUR8=";
-   };
- 
--  cargoSha256 = "sha256-sfxoa3quMPaHc4pPInf1wnIwkWirnuGyCA76Ta7HDMU=";
-+  cargoSha256 = "sha256-QxLIUIigBDfpiuAN4UwXbDdrx4ImxMK5tsoP6OBBY58=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Yes, like I thought. If you are using ``with vimPlugins; []`` and do not notice this change (which I expect the majority will not) then the vimPlugins tree-sitter packages I linked in the above comment are used and currently you get all kinds of errors. Can we fix this better so that this mixing is not possible?
