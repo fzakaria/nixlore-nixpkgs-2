@@ -2,14 +2,14 @@ From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Nextcloud Client 3.6.1 doesn't start
 Date: Tue, 01 Nov 2022 13:42:28 +0000
-Message-ID: <198944.c1298527828@nixpkgs.nixlore.dev>
+Message-ID: <198944.closed.1667310148@nixpkgs.nixlore.dev>
 In-Reply-To: <198944@nixpkgs.nixlore.dev>
 References: <198944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198944#issuecomment-1298527828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198944
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See duplicate issue with workaround/solution here https://github.com/NixOS/nixpkgs/issues/198535#issuecomment-1297253963.
+Closed.
