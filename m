@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] spotify-unwrapped: add macOS builds
-Date: Tue, 01 Nov 2022 02:06:00 +0000
-Message-ID: <195473.c1297919761@nixpkgs.nixlore.dev>
+Date: Tue, 01 Nov 2022 11:27:45 +0000
+Message-ID: <195473.rc1010330868@nixpkgs.nixlore.dev>
 In-Reply-To: <195473@nixpkgs.nixlore.dev>
 References: <195473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195473#issuecomment-1297919761
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195473#discussion_r1010330868
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -31899,7 +31899,10 @@ with pkgs;
+>  
+>    spotify-unwrapped = callPackage ../applications/audio/spotify { };
+>  
+> -  spotify = callPackage ../applications/audio/spotify/wrapper.nix { };
+> +  spotify = if stdenv.isDarwin then
+> +    spotify-unwrapped
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1334
+This should be done one level higher.
