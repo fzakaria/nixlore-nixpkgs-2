@@ -1,27 +1,15 @@
-From: "CyborgPotato" <CyborgPotato@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neuron: 7.5 -> 8.2.1
-Date: Tue, 01 Nov 2022 14:52:37 +0000
-Message-ID: <198093.rc1010523937@nixpkgs.nixlore.dev>
-In-Reply-To: <198093.rc1010277084@nixpkgs.nixlore.dev>
-References: <198093@nixpkgs.nixlore.dev> <198093.rc1010277084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: sync nginx configuration with upstream's recommendation
+Date: Tue, 01 Nov 2022 15:05:37 +0000
+Message-ID: <198130.c1298650948@nixpkgs.nixlore.dev>
+In-Reply-To: <198130@nixpkgs.nixlore.dev>
+References: <198130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198093#discussion_r1010523937
-X-GitHub-Login: CyborgPotato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198130#issuecomment-1298650948
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/neuron/default.nix b/pkgs/applications/science/biology/neuron/default.nix
-> @@ -1,94 +1,103 @@
-> [...]
-> -  buildInputs = [ ncurses readline python iv ]
-> -    ++ lib.optional useMpi mpi;
-> -
-> +  pname = "neuron";
-> +  version = "8.2.1";
-> +  # format is for pythonModule conversion
-> +  format = "other";
-> +  propagatedBuildInputs = [
-
-I have now tested and adjusted, thank you for pointing it out.
+Removed `recommendedProxySettings`s option as it is no longer required. Also, this option could globally affect other sites.
