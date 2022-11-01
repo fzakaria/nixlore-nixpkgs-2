@@ -1,15 +1,15 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] arrow-cpp: 9.0.0 -> 10.0.1
-Date: Tue, 01 Nov 2022 04:47:17 +0000
-Message-ID: <198805.r1162818147@nixpkgs.nixlore.dev>
-In-Reply-To: <198805@nixpkgs.nixlore.dev>
-References: <198805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] terraform-providers: update 2022-11-01
+Date: Tue, 01 Nov 2022 04:51:51 +0000
+Message-ID: <198876.merged.1667278311@nixpkgs.nixlore.dev>
+In-Reply-To: <198876@nixpkgs.nixlore.dev>
+References: <198876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198805#pullrequestreview-1162818147
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198876
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for taking care of the update again.
+Merged into master as afcb9e9c281490ba555038cce367f06d154e653a.
