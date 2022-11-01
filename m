@@ -1,15 +1,19 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mariadb_107: drop ahead of 22.11 release
-Date: Tue, 01 Nov 2022 11:36:33 +0000
-Message-ID: <198914.merged.1667302593@nixpkgs.nixlore.dev>
-In-Reply-To: <198914@nixpkgs.nixlore.dev>
-References: <198914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] json-plot: init at 1.1.12
+Date: Tue, 01 Nov 2022 11:39:05 +0000
+Message-ID: <198923.rc1010337991@nixpkgs.nixlore.dev>
+In-Reply-To: <198923.patch.456fd57a05f6@nixpkgs.nixlore.dev>
+References: <198923@nixpkgs.nixlore.dev> <198923.patch.456fd57a05f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198914
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198923#discussion_r1010337991
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf8b7091ec0e51852408d652891513e24ff686fc.
+> diff --git a/pkgs/applications/graphics/json-plot/default.nix b/pkgs/applications/graphics/json-plot/default.nix
+> @@ -0,0 +1,28 @@
+> +{
+
+Please use nixpkgs-fmt
