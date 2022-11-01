@@ -1,13 +1,13 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "KiruyaMomochi" <KiruyaMomochi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cmake: check if NIX_CC exists before using it
-Date: Tue, 01 Nov 2022 18:12:50 +0000
-Message-ID: <192943.rc1010752166@nixpkgs.nixlore.dev>
-In-Reply-To: <192943.patch.5245e7324b18@nixpkgs.nixlore.dev>
-References: <192943@nixpkgs.nixlore.dev> <192943.patch.5245e7324b18@nixpkgs.nixlore.dev>
+Date: Tue, 01 Nov 2022 18:19:53 +0000
+Message-ID: <192943.rc1010757790@nixpkgs.nixlore.dev>
+In-Reply-To: <192943.rc1010752166@nixpkgs.nixlore.dev>
+References: <192943@nixpkgs.nixlore.dev> <192943.rc1010752166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192943#discussion_r1010752166
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192943#discussion_r1010757790
+X-GitHub-Login: KiruyaMomochi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > ++  else()
 > ++    set(_nix_cmake_libc @libc_lib@)
 
-This else-clause now doesn't hit if `NIX_CC` is not set. I'm not an expert oon CMake, but is it not possible to put the `DEFINED` check in the same if-statement?
+It may cause error before https://github.com/NixOS/nixpkgs/pull/192943/commits/7a9d47dea69555e7e3e7fd45895bd4f35be8e53d, but I think now it's fine!
