@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tektoncd-cli: 0.24.1 -> 0.27.0
-Date: Tue, 01 Nov 2022 11:51:43 +0000
-Message-ID: <198931.c1298403576@nixpkgs.nixlore.dev>
-In-Reply-To: <198931@nixpkgs.nixlore.dev>
-References: <198931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghcjs: build fixed
+Date: Tue, 01 Nov 2022 11:52:44 +0000
+Message-ID: <198889.merged.1667303564@nixpkgs.nixlore.dev>
+In-Reply-To: <198889@nixpkgs.nixlore.dev>
+References: <198889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198931#issuecomment-1298403576
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198889
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 198931` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- tektoncd-cli
+Merged into master as e0cec52d57ddb0b3ba2f2ad980facd0b65677856.
