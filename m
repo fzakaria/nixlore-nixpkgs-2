@@ -1,43 +1,125 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "Jiajie Chen" <c@jia.je>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nest: init at 3.3
-Date: Tue, 01 Nov 2022 02:51:37 +0000
-Message-ID: <198872@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nest: init at 3.3
+Date: Tue, 01 Nov 2022 02:51:38 +0000
+Message-ID: <198872.patch.fc2812a1f8a2@nixpkgs.nixlore.dev>
+In-Reply-To: <198872@nixpkgs.nixlore.dev>
+References: <198872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198872/commits/fc2812a1f8a2b74ce0ab9a36912e9298b2027bfe
 X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-NEST is a simulator for spiking neural network models that focuses on the dynamics, size and structure of neural systems rather than on the exact morphology of individual neurons.
-
-Homepage: https://www.nest-simulator.org/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198872
-base-commit: c588a77cd54fbdbe874ddd1e63656d5fd69c6ae6
+ .../science/biology/nest/default.nix          | 70 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 ++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 76 insertions(+)
+ create mode 100644 pkgs/applications/science/biology/nest/default.nix
+
+diff --git a/pkgs/applications/science/biology/nest/default.nix b/pkgs/applications/science/biology/nest/default.nix
+new file mode 100644
+index 000000000000..01874763901b
+--- /dev/null
++++ b/pkgs/applications/science/biology/nest/default.nix
+@@ -0,0 +1,70 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, testers
++, cmake
++, gsl
++, libtool
++, mpi
++, nest
++, pkg-config
++, python3
++, readline
++, autoPatchelfHook
++, withPython ? false
++, withMpi ? false
++}:
++
++stdenv.mkDerivation rec {
++  pname = "nest";
++  version = "3.3";
++
++  src = fetchFromGitHub {
++    owner = "nest";
++    repo = "nest-simulator";
++    rev = "v${version}";
++    sha256 = "sha256-wmn5LOOHlSuyPdV6O6v7j10dxdcvqpym6MfveZdL+dU=";
++  };
++
++  postPatch = ''
++    patchShebangs cmake/CheckFiles/check_return_val.sh
++    # fix PyNEST installation path
++    # it expects CMAKE_INSTALL_LIBDIR to be relative
++    substituteInPlace cmake/ProcessOptions.cmake \
++      --replace "\''${CMAKE_INSTALL_LIBDIR}/python" "lib/python"
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    autoPatchelfHook
++  ];
++
++  buildInputs = [
++    gsl
++    readline
++    libtool # libltdl
++  ] ++ lib.optionals withPython [
++    python3
++    python3.pkgs.cython
++  ] ++ lib.optional withMpi mpi;
++
++  cmakeFlags = [
++    "-Dwith-python=${if withPython then "ON" else "OFF"}"
++    "-Dwith-mpi=${if withMpi then "ON" else "OFF"}"
++    "-Dwith-openmp=${if stdenv.isDarwin then "OFF" else "ON"}"
++  ];
++
++  passthru.tests.version = testers.testVersion {
++    package = nest;
++    command = "nest --version";
++  };
++
++  meta = with lib; {
++    description = "NEST is a command line tool for simulating neural networks";
++    homepage = "https://www.nest-simulator.org/";
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ jiegec ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 70d0aa64c71c..e7f64ad78579 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35278,6 +35278,10 @@ with pkgs;
+ 
+   n3 = callPackage ../applications/science/biology/N3 { };
+ 
++  nest = callPackage ../applications/science/biology/nest { };
++
++  nest-mpi = callPackage ../applications/science/biology/nest { withMpi = true; };
++
+   neuron = callPackage ../applications/science/biology/neuron { python = null; };
+ 
+   neuron-mpi = neuron.override {useMpi = true; };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index af0c07084a9f..5c79953c8a5d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6069,6 +6069,8 @@ self: super: with self; {
+ 
+   nessclient = callPackage ../development/python-modules/nessclient { };
+ 
++  nest = toPythonModule(pkgs.nest-mpi.override { withPython = true; python3 = python; });
++
+   nest-asyncio = callPackage ../development/python-modules/nest-asyncio { };
+ 
+   nested-lookup = callPackage ../development/python-modules/nested-lookup { };
