@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2022-10-28
-Date: Tue, 01 Nov 2022 17:32:40 +0000
-Message-ID: <198236.c1298874760@nixpkgs.nixlore.dev>
-In-Reply-To: <198236@nixpkgs.nixlore.dev>
-References: <198236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: sync nginx configuration with upstream's recommendation
+Date: Tue, 01 Nov 2022 17:40:01 +0000
+Message-ID: <198130.c1298882816@nixpkgs.nixlore.dev>
+In-Reply-To: <198130@nixpkgs.nixlore.dev>
+References: <198130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198236#issuecomment-1298874760
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198130#issuecomment-1298882816
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-git update related fix for buf: https://github.com/NixOS/nixpkgs/pull/199015 (doesn't seem to have a lot (any?) reverse dependencies, so likely low priority).
+Added location and settings for sw.js.map file (mastodon ver 4.0.0rc1).
