@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dolibarr: 16.0.0 -> 16.0.1
-Date: Tue, 01 Nov 2022 13:12:17 +0000
-Message-ID: <197043.c1298489838@nixpkgs.nixlore.dev>
-In-Reply-To: <197043@nixpkgs.nixlore.dev>
-References: <197043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.demetriek: init at 0.4.0
+Date: Tue, 01 Nov 2022 13:18:59 +0000
+Message-ID: <196811.merged.1667308739@nixpkgs.nixlore.dev>
+In-Reply-To: <196811@nixpkgs.nixlore.dev>
+References: <196811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197043#issuecomment-1298489838
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196811
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Merged into master as 452469169464ad0c7ed3764a4ecc2f2518f3c5a1.
