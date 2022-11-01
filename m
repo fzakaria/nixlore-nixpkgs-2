@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] json-plot: init at 1.1.12
-Date: Tue, 01 Nov 2022 11:39:57 +0000
-Message-ID: <198923.rc1010338603@nixpkgs.nixlore.dev>
-In-Reply-To: <198923.patch.456fd57a05f6@nixpkgs.nixlore.dev>
-References: <198923@nixpkgs.nixlore.dev> <198923.patch.456fd57a05f6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunshine: 0.14.1 -> 0.15.0
+Date: Tue, 01 Nov 2022 11:41:22 +0000
+Message-ID: <198887.r1163203846@nixpkgs.nixlore.dev>
+In-Reply-To: <198887@nixpkgs.nixlore.dev>
+References: <198887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198923#discussion_r1010338603
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198887#pullrequestreview-1163203846
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/json-plot/default.nix b/pkgs/applications/graphics/json-plot/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    src = fetchFromGitHub {
-> +      inherit owner repo;
-> +      rev = version;
-> +      hash = "sha256-WWARAh/CF3lGli3VLRzAGaCA8xQyryPi8WcuwvdInjk=";
-> +    };
-> +
-> +    goPackagePath = "github.com/${owner}/${repo}";
-> +
+Approved.
 
-No longer required with buildGoModule
+Reviewed-by: devusb <devusb@users.noreply.github.com>
