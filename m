@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] lnd: 0.15.2-beta -> 0.15.4-beta
-Date: Tue, 01 Nov 2022 17:10:59 +0000
-Message-ID: <199010.merged.1667322659@nixpkgs.nixlore.dev>
-In-Reply-To: <199010@nixpkgs.nixlore.dev>
-References: <199010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxmox-backup-client: init at 2.2.1
+Date: Tue, 01 Nov 2022 17:11:49 +0000
+Message-ID: <198676.c1298850205@nixpkgs.nixlore.dev>
+In-Reply-To: <198676@nixpkgs.nixlore.dev>
+References: <198676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199010
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198676#issuecomment-1298850205
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as dc858036fea2e471499d80a40ff6d297a8b47ac2.
+What is the license on `Cargo.lock` ? Can you ask the copyright owners if they are OK with including it here verbatim?
