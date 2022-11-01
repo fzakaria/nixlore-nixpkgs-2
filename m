@@ -1,56 +1,27 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_vis:_0.7_=E2=86=92_0.8?=
-Date: Tue, 01 Nov 2022 17:14:25 +0000
-Message-ID: <199011.patch.7a89a160260b@nixpkgs.nixlore.dev>
-In-Reply-To: <199011@nixpkgs.nixlore.dev>
-References: <199011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] aspino, avy, glucose: fix build
+Date: Tue, 01 Nov 2022 17:14:38 +0000
+Message-ID: <198871.rc1010689134@nixpkgs.nixlore.dev>
+In-Reply-To: <198871.patch.c00ddaf144e8@nixpkgs.nixlore.dev>
+References: <198871@nixpkgs.nixlore.dev> <198871.patch.c00ddaf144e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199011/commits/7a89a160260b73eb5c77e3d5314d8bf088dfa942
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198871#discussion_r1010689134
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vis/default.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/applications/science/logic/aspino/default.nix b/pkgs/applications/science/logic/aspino/default.nix
+> @@ -23,7 +23,10 @@ stdenv.mkDerivation {
+> [...]
+>      substituteInPlace Makefile \
+>        --replace "GCC = g++" "GCC = c++"
+> -
+> +    substituteInPlace src/main.cc \
+> +      --replace "defined(__linux__)" "defined(__linux__) && defined(__x86_64__)"
+> +    substituteInPlace src/MaxSatSolver.cc \
+> +      --replace "occ[i][sign(softLiterals[j])] > 0" "occ[i][sign(softLiterals[j])] != 0"
+>      patchShebangs .
 
-diff --git a/pkgs/applications/editors/vis/default.nix b/pkgs/applications/editors/vis/default.nix
-index a05b0e48e0be..b8bcda8101b5 100644
---- a/pkgs/applications/editors/vis/default.nix
-+++ b/pkgs/applications/editors/vis/default.nix
-@@ -9,11 +9,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "vis";
--  version  = "0.7";
-+  version  = "0.8";
- 
-   src = fetchFromGitHub {
-     rev = "v${version}";
--    sha256 = "1g05ncsnk57kcqm9wsv6sz8b24kyzj8r5rfpa1wfwj8qkjzx3vji";
-+    hash = "sha256-XvWj6fZxzXeRA5oCAqIIwlfjrJcHnDrjeiPExEQKSkY=";
-     repo = "vis";
-     owner = "martanne";
-   };
-@@ -30,10 +30,6 @@ stdenv.mkDerivation rec {
-     libselinux
-   ];
- 
--  postPatch = ''
--    patchShebangs ./configure
--  '';
--
-   postInstall = ''
-     wrapProgram $out/bin/vis \
-       --prefix LUA_CPATH ';' "${luaEnv}/lib/lua/${lua.luaversion}/?.so" \
-@@ -58,7 +54,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   meta = with lib; {
--    description = "A vim like editor";
-+    description = "A vi-like editor based on Plan 9's structural regular expressions";
-     homepage = "https://github.com/martanne/vis";
-     license = licenses.isc;
-     maintainers = with maintainers; [ vrthra ramkromberg ];
+While we are at it: can we change this to a directory that needs patching?
