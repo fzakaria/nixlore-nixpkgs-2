@@ -1,42 +1,23 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fetchYarnDeps doesn't support proxy
-Date: Tue, 01 Nov 2022 09:07:13 +0000
-Message-ID: <198910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] various: add myself as maintainer
+Date: Tue, 01 Nov 2022 09:07:29 +0000
+Message-ID: <198911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198910
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198911
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-fetchYarnDeps uses js code to download and looks like proxy support is not considered.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Set httpProxy
-2. Download something behind the proxy
-3. See error
+See title.
 
-### Expected behavior
-It support proxy as other fetchers.
+###### Things done
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@yu-re-ka
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
+None.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/198910
+GitHub: https://github.com/NixOS/nixpkgs/pull/198911
+base-commit: ef2f213d9659a274985778bff4ca322f3ef3ac68
