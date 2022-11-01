@@ -1,27 +1,29 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "mgttlinger" <mgttlinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nginx: add proxyCache options
-Date: Tue, 01 Nov 2022 07:08:13 +0000
-Message-ID: <198314.rc1010142505@nixpkgs.nixlore.dev>
-In-Reply-To: <198314.rc1008935774@nixpkgs.nixlore.dev>
-References: <198314@nixpkgs.nixlore.dev> <198314.rc1008935774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] wxGTK30-gtk2: migrate most packages to wxGTK{32,30-gtk3}
+Date: Tue, 01 Nov 2022 07:25:54 +0000
+Message-ID: <198552.c1298126681@nixpkgs.nixlore.dev>
+In-Reply-To: <198552@nixpkgs.nixlore.dev>
+References: <198552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198314#discussion_r1010142505
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198552#issuecomment-1298126681
+X-GitHub-Login: mgttlinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -689,6 +693,71 @@ in
-> [...]
-> +
-> +            levels = mkOption {
-> +              type = types.str;
-> +              default = "1:2";
-> +              example = "1:2:2";
-> +              description = lib.mdDoc ''
-> +                The levels parameter defines hierarchy levels of a cache: from 1 to 3,
-> +                each level accepts values 1 or 2.
+> @mgttlinger Removed the Perl commit. However, I don't have `springLobby` failing on my side. Could you please test again?
 
-Update
+Yes, sadly it still fails:
+```
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/198552
+
+1 package failed to build:
+springLobby
+
+14 packages built:
+boinc dolphin-emu electricsheep fityk flamerobin lenmus lutris lutris-free odamex pwsafe sooperlooper urbackup-client xchm xylib
+```
+
+I'm using `nixpkgs-review` to review this.
