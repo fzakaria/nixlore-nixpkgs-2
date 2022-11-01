@@ -1,15 +1,25 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ansible-compat: remove myself from maintainers
-Date: Tue, 01 Nov 2022 19:33:09 +0000
-Message-ID: <198925.merged.1667331189@nixpkgs.nixlore.dev>
-In-Reply-To: <198925@nixpkgs.nixlore.dev>
-References: <198925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] arrow-cpp: 9.0.0 -> 10.0.1
+Date: Tue, 01 Nov 2022 19:40:01 +0000
+Message-ID: <198805.rc1010830750@nixpkgs.nixlore.dev>
+In-Reply-To: <198805.rc1010667003@nixpkgs.nixlore.dev>
+References: <198805@nixpkgs.nixlore.dev> <198805.rc1010667003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198925
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198805#discussion_r1010830750
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fe3556c48f684ed41d538058458ffb9ddbff68c.
+> diff --git a/pkgs/development/python-modules/pyarrow/default.nix b/pkgs/development/python-modules/pyarrow/default.nix
+> @@ -85,6 +98,27 @@ buildPythonPackage rec {
+>      export PYARROW_PARALLEL=$NIX_BUILD_CORES
+>    '';
+>  
+> +  postInstall = ''
+> +    # these are the steps that setting PYARROW_BUNDLE_ARROW_CPP_HEADERS=1 would
+> +    # take; doing it here allows us to avoid patching pyarrow's setup.py script to
+> +    # adjust the the permissions of pyarrow/include
+
+So, let's drop this `postInstall` and add (optionally) `ARROW_ BUNDLE_ARROW_CPP_HEADERS = 0`?
