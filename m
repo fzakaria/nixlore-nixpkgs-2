@@ -1,19 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.05] curl: add patches for multiple CVEs
-Date: Tue, 01 Nov 2022 22:24:09 +0000
-Message-ID: <198730.r1164127557@nixpkgs.nixlore.dev>
-In-Reply-To: <198730@nixpkgs.nixlore.dev>
-References: <198730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: use acme locations only on port 80
+Date: Tue, 01 Nov 2022 22:24:52 +0000
+Message-ID: <199033.r1164128111@nixpkgs.nixlore.dev>
+In-Reply-To: <199033@nixpkgs.nixlore.dev>
+References: <199033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198730#pullrequestreview-1164127557
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199033#pullrequestreview-1164128111
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-nix wise LGTM but if the C code is right I don't know
+Thanks for submitting this. It seems harmless enough, and the test suite is happy.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: m1cr0man <m1cr0man@users.noreply.github.com>
