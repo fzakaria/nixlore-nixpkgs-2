@@ -1,80 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.asdf: allow later jsonschema releases
-Date: Tue, 01 Nov 2022 13:24:36 +0000
-Message-ID: <198948.patch.4f4a63cbf8b7@nixpkgs.nixlore.dev>
-In-Reply-To: <198948@nixpkgs.nixlore.dev>
-References: <198948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zen-kernels: {5.19.16-lqx4,6.0.3-zen2} -> 6.0.6-{lqx1,zen1}
+Date: Tue, 01 Nov 2022 13:25:40 +0000
+Message-ID: <198949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198948/commits/4f4a63cbf8b7b6f8559c271ee7be8c8a446c00b5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198949
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/asdf/default.nix           | 35 ++++++++++++++++---
- 1 file changed, 31 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/python-modules/asdf/default.nix b/pkgs/development/python-modules/asdf/default.nix
-index ed5fad93244b..e12f3702a90a 100644
---- a/pkgs/development/python-modules/asdf/default.nix
-+++ b/pkgs/development/python-modules/asdf/default.nix
-@@ -3,7 +3,8 @@
- , asdf-transform-schemas
- , astropy
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
-+, fetchpatch
- , importlib-resources
- , jmespath
- , jsonschema
-@@ -25,11 +26,33 @@ buildPythonPackage rec {
- 
-   disabled = pythonOlder "3.8";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-MuKmmlPRcB/EYW6AD7Pa/4G7rYAYMqe/Vj47Ycn+Pf4=";
-+  src = fetchFromGitHub {
-+    owner = "asdf-format/";
-+    repo = pname;
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-u8e7ot5NDRqQFH0eLVnGinBQmQD73BlR5K9HVjA7SIg=";
-   };
- 
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  patches = [
-+    # Fix default validation, https://github.com/asdf-format/asdf/pull/1203
-+    (fetchpatch {
-+      name = "default-validation.patch";
-+      url = "https://github.com/asdf-format/asdf/commit/6f79f620b4632e20178d9bd53528702605d3e976.patch";
-+      sha256 = "sha256-h/dYhXRCf5oIIC+u6+8C91mJnmEzuNmlEzqc0UEhLy0=";
-+      excludes = [
-+          "CHANGES.rst"
-+      ];
-+    })
-+  ];
-+
-+  postPatch = ''
-+    # https://github.com/asdf-format/asdf/pull/1203
-+    substituteInPlace pyproject.toml \
-+      --replace "'jsonschema >=4.0.1, <4.10.0'," "'jsonschema >=4.0.1',"
-+  '';
-+
-   nativeBuildInputs = [
-     setuptools-scm
-   ];
-@@ -62,6 +85,10 @@ buildPythonPackage rec {
-     "asdf"
-   ];
- 
-+  disabledTests = [
-+    "config.rst"
-+  ];
-+
-   meta = with lib; {
-     description = "Python tools to handle ASDF files";
-     homepage = "https://github.com/asdf-format/asdf";
+Latest cut for latest kernel bumps.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/198949
+base-commit: 13743c8bcda0cefd85e61660ec8b9d7a964f7b11
