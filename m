@@ -1,56 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.oslo-log: 5.0.0 -> 5.0.1
-Date: Tue, 01 Nov 2022 14:39:42 +0000
-Message-ID: <198971.patch.6f95836eda35@nixpkgs.nixlore.dev>
-In-Reply-To: <198971@nixpkgs.nixlore.dev>
-References: <198971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] purescript: add aarch64-darwin to platforms list
+Date: Tue, 01 Nov 2022 14:40:05 +0000
+Message-ID: <198827.c1298607667@nixpkgs.nixlore.dev>
+In-Reply-To: <198827@nixpkgs.nixlore.dev>
+References: <198827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198971/commits/6f95836eda35a70c6c656494ef6e6421a47a7f45
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198827#issuecomment-1298607667
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oslo-log/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/oslo-log/default.nix b/pkgs/development/python-modules/oslo-log/default.nix
-index 4b9920c577d3..0e5850da05ae 100644
---- a/pkgs/development/python-modules/oslo-log/default.nix
-+++ b/pkgs/development/python-modules/oslo-log/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , buildPythonPackage
- , fetchPypi
-+, eventlet
- , oslo-config
- , oslo-context
- , oslo-serialization
-@@ -16,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "oslo-log";
--  version = "5.0.0";
-+  version = "5.0.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -24,7 +25,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "oslo.log";
-     inherit version;
--    hash = "sha256-c6tyNKii1QvfUmyHTfocsrEIO6+a2VvC64r1YkidTQE=";
-+    hash = "sha256-+2Xy+dJEI/pt1urY7NIfZlxi4P2fkL8xHkwVO1+Kt+o=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -39,6 +40,7 @@ buildPythonPackage rec {
-   ];
- 
-   checkInputs = [
-+    eventlet
-     oslotest
-     pytestCheckHook
-   ];
+If it’s not actually providing an aarch64-darwin binary, I don’t think the derivation should advertise support for that platform. One can pass `--system x86_64-darwin` to Nix to run the x86_64-darwin version instead. There’s also #161657, which will provide x86_64-darwin packages for use with Rosetta 2 on aarch64-darwin.
