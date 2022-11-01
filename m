@@ -1,16 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wine{Unstable,Staging}: 7.17 -> 7.20
-Date: Tue, 01 Nov 2022 16:48:45 +0000
-Message-ID: <194215.c1298821701@nixpkgs.nixlore.dev>
-In-Reply-To: <194215@nixpkgs.nixlore.dev>
-References: <194215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] invoiceplane: 1.5.11 -> 1.6-beta-1
+Date: Tue, 01 Nov 2022 18:49:17 +0000
+Message-ID: <194059.c1298962247@nixpkgs.nixlore.dev>
+In-Reply-To: <194059@nixpkgs.nixlore.dev>
+References: <194059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194215#issuecomment-1298821701
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194059#issuecomment-1298962247
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just because now it has to be reviewed / `nixpkgs-review`ed again, which will delay it even more.
-Please update the PR title to 7.20, I'll try to run a review but it takes a long time...
+Thank you @SuperSandro2000 , fixed it :)
