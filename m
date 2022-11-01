@@ -1,25 +1,31 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xivlauncher: 1.0.1.0 -> 1.0.2
-Date: Tue, 01 Nov 2022 21:49:13 +0000
-Message-ID: <197431.c1299258489@nixpkgs.nixlore.dev>
-In-Reply-To: <197431@nixpkgs.nixlore.dev>
-References: <197431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wapm-cli: 0.5.5 -> 0.5.6
+Date: Tue, 01 Nov 2022 21:55:58 +0000
+Message-ID: <197350.rc1010938822@nixpkgs.nixlore.dev>
+In-Reply-To: <197350.patch.5d1526336cae@nixpkgs.nixlore.dev>
+References: <197350@nixpkgs.nixlore.dev> <197350.patch.5d1526336cae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197431#issuecomment-1299258489
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197350#discussion_r1010938822
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/tools/package-management/wapm/cli/default.nix b/pkgs/tools/package-management/wapm/cli/default.nix
+> @@ -10,19 +11,19 @@
+> [...]
+>    };
+>  
+> -  cargoSha256 = "sha256-dv04AXOnzizjq/qx3qy524ylQHgE4gIBgeYI+2IRTug=";
+> +  cargoSha256 = "sha256-F4BvP1yMJ06QgocD6InwkfHtJIsEkOfxuaaalksJCew=";
+>  
+> -  buildInputs = [ libiconv openssl ]
+> -    ++ lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
+> +  buildInputs = lib.optionals stdenv.isLinux [ openssl pkg-config ]
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.05
-git worktree add -d .worktree/backport-197431-to-release-22.05 origin/release-22.05
-cd .worktree/backport-197431-to-release-22.05
-git checkout -b backport-197431-to-release-22.05
-ancref=$(git merge-base b39fd6e4edef83cb4a135ebef98751ce23becc33 0b9ef60d38ba4f2731be07c2b6fe700285cc189c)
-git cherry-pick -x $ancref..0b9ef60d38ba4f2731be07c2b6fe700285cc189c
+🤦🏼 pkg-config in buildInputs. What was I thinking.
+
+```suggestion
+  buildInputs = lib.optionals stdenv.isLinux [ openssl ]
 ```
