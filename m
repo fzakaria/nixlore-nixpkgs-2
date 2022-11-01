@@ -1,15 +1,25 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actionlint: 1.6.21 -> 1.6.22
-Date: Tue, 01 Nov 2022 19:15:32 +0000
-Message-ID: <199021.merged.1667330132@nixpkgs.nixlore.dev>
-In-Reply-To: <199021@nixpkgs.nixlore.dev>
-References: <199021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] arrow-cpp: 9.0.0 -> 10.0.1
+Date: Tue, 01 Nov 2022 19:16:09 +0000
+Message-ID: <198805.rc1010809271@nixpkgs.nixlore.dev>
+In-Reply-To: <198805.rc1010667003@nixpkgs.nixlore.dev>
+References: <198805@nixpkgs.nixlore.dev> <198805.rc1010667003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199021
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198805#discussion_r1010809271
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22ff65437b433dd310cd27eae75d5c690bc5e415.
+> diff --git a/pkgs/development/python-modules/pyarrow/default.nix b/pkgs/development/python-modules/pyarrow/default.nix
+> @@ -85,6 +98,27 @@ buildPythonPackage rec {
+>      export PYARROW_PARALLEL=$NIX_BUILD_CORES
+>    '';
+>  
+> +  postInstall = ''
+> +    # these are the steps that setting PYARROW_BUNDLE_ARROW_CPP_HEADERS=1 would
+> +    # take; doing it here allows us to avoid patching pyarrow's setup.py script to
+> +    # adjust the the permissions of pyarrow/include
+
+Right :)
