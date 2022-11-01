@@ -1,23 +1,15 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloud-init: 22.3.3 -> 22.3.4
-Date: Tue, 01 Nov 2022 11:13:09 +0000
-Message-ID: <198074.r1163176777@nixpkgs.nixlore.dev>
-In-Reply-To: <198074@nixpkgs.nixlore.dev>
-References: <198074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] commitizen: 2.35.0 -> 2.37.0
+Date: Tue, 01 Nov 2022 11:49:57 +0000
+Message-ID: <198338.merged.1667303397@nixpkgs.nixlore.dev>
+In-Reply-To: <198338@nixpkgs.nixlore.dev>
+References: <198338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198074#pullrequestreview-1163176777
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198338
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 198074` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- cloud-init
-
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+Merged into master as 9560b116e4598e295b1e5777371d0b223b089ecc.
