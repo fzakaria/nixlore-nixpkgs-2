@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncthing: keep manually added dirs/devices
-Date: Tue, 01 Nov 2022 21:42:29 +0000
-Message-ID: <198532.c1299244067@nixpkgs.nixlore.dev>
-In-Reply-To: <198532@nixpkgs.nixlore.dev>
-References: <198532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [22.05] netatalk: FreeBSD patchset 3.1.13_3, critical fix
+Date: Tue, 01 Nov 2022 21:42:30 +0000
+Message-ID: <198513.c1299244100@nixpkgs.nixlore.dev>
+In-Reply-To: <198513@nixpkgs.nixlore.dev>
+References: <198513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198532#issuecomment-1299244067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198513#issuecomment-1299244100
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
