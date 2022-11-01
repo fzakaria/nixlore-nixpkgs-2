@@ -1,62 +1,80 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.pytest-doctestplus: 0.11.2 -> 0.12.1
-Date: Tue, 01 Nov 2022 13:24:35 +0000
-Message-ID: <198948.patch.277bd868d96f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.asdf: allow later jsonschema releases
+Date: Tue, 01 Nov 2022 13:24:36 +0000
+Message-ID: <198948.patch.4f4a63cbf8b7@nixpkgs.nixlore.dev>
 In-Reply-To: <198948@nixpkgs.nixlore.dev>
 References: <198948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198948/commits/277bd868d96f50195b45dc2544bfbbb2d1d85cda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198948/commits/4f4a63cbf8b7b6f8559c271ee7be8c8a446c00b5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-doctestplus/default.nix  | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ .../python-modules/asdf/default.nix           | 35 ++++++++++++++++---
+ 1 file changed, 31 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-doctestplus/default.nix b/pkgs/development/python-modules/pytest-doctestplus/default.nix
-index 5752bca4f66f..9f722ca92836 100644
---- a/pkgs/development/python-modules/pytest-doctestplus/default.nix
-+++ b/pkgs/development/python-modules/pytest-doctestplus/default.nix
-@@ -1,6 +1,5 @@
- { lib
+diff --git a/pkgs/development/python-modules/asdf/default.nix b/pkgs/development/python-modules/asdf/default.nix
+index ed5fad93244b..e12f3702a90a 100644
+--- a/pkgs/development/python-modules/asdf/default.nix
++++ b/pkgs/development/python-modules/asdf/default.nix
+@@ -3,7 +3,8 @@
+ , asdf-transform-schemas
+ , astropy
  , buildPythonPackage
--, fetchpatch
- , fetchPypi
- , packaging
- , pytest
-@@ -11,14 +10,14 @@
+-, fetchPypi
++, fetchFromGitHub
++, fetchpatch
+ , importlib-resources
+ , jmespath
+ , jsonschema
+@@ -25,11 +26,33 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "pytest-doctestplus";
--  version = "0.11.2";
-+  version = "0.12.1";
-   format = "setuptools";
+   disabled = pythonOlder "3.8";
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "f393adf659709a5f111d6ca190871c61808a6f3611bd0a132e27e93b24dd3448";
-+    hash = "sha256-epeeS+mdkRbgesBmxfANRfOHZ319d5877zDG/6jHkYE=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-MuKmmlPRcB/EYW6AD7Pa/4G7rYAYMqe/Vj47Ycn+Pf4=";
++  src = fetchFromGitHub {
++    owner = "asdf-format/";
++    repo = pname;
++    rev = "refs/tags/${version}";
++    hash = "sha256-u8e7ot5NDRqQFH0eLVnGinBQmQD73BlR5K9HVjA7SIg=";
    };
  
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  patches = [
++    # Fix default validation, https://github.com/asdf-format/asdf/pull/1203
++    (fetchpatch {
++      name = "default-validation.patch";
++      url = "https://github.com/asdf-format/asdf/commit/6f79f620b4632e20178d9bd53528702605d3e976.patch";
++      sha256 = "sha256-h/dYhXRCf5oIIC+u6+8C91mJnmEzuNmlEzqc0UEhLy0=";
++      excludes = [
++          "CHANGES.rst"
++      ];
++    })
++  ];
++
++  postPatch = ''
++    # https://github.com/asdf-format/asdf/pull/1203
++    substituteInPlace pyproject.toml \
++      --replace "'jsonschema >=4.0.1, <4.10.0'," "'jsonschema >=4.0.1',"
++  '';
++
    nativeBuildInputs = [
-@@ -37,15 +36,6 @@ buildPythonPackage rec {
-     pytestCheckHook
+     setuptools-scm
+   ];
+@@ -62,6 +85,10 @@ buildPythonPackage rec {
+     "asdf"
    ];
  
--  patches = [
--    # Removal of distutils, https://github.com/astropy/pytest-doctestplus/pull/172
--    (fetchpatch {
--      name = "distutils-removal.patch";
--      url = "https://github.com/astropy/pytest-doctestplus/commit/ae2ee14cca0cde0fab355936995fa083529b00ff.patch";
--      sha256 = "sha256-uryKV7bWw2oz0glyh2lpGqtDPFvRTo8RmI1N1n15/d4=";
--    })
--  ];
--
-   disabledTests = [
-     # ERROR: usage: __main__.py [options] [file_or_dir] [file_or_dir] [...]
-     # __main__.py: error: unrecognized arguments: --remote-data
++  disabledTests = [
++    "config.rst"
++  ];
++
+   meta = with lib; {
+     description = "Python tools to handle ASDF files";
+     homepage = "https://github.com/asdf-format/asdf";
