@@ -1,40 +1,100 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.authlib: 1.0.1 -> 1.1.0
-Date: Tue, 01 Nov 2022 08:34:05 +0000
-Message-ID: <198906@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.authlib: 1.0.1 -> 1.1.0
+Date: Tue, 01 Nov 2022 08:34:06 +0000
+Message-ID: <198906.patch.e88df671f29d@nixpkgs.nixlore.dev>
+In-Reply-To: <198906@nixpkgs.nixlore.dev>
+References: <198906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198906/commits/e88df671f29df2a194b7051946db1c31730b173d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Update to latest upstream release 1.1.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198906
-base-commit: 95cb71b71b8ec97e687be40393b0807bf0103ba9
+ .../python-modules/authlib/default.nix        | 53 +++++++++++++++----
+ 1 file changed, 42 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/authlib/default.nix b/pkgs/development/python-modules/authlib/default.nix
+index c023c8d6920f..37ca7ebe7bdb 100644
+--- a/pkgs/development/python-modules/authlib/default.nix
++++ b/pkgs/development/python-modules/authlib/default.nix
+@@ -1,35 +1,66 @@
+ { lib
+ , buildPythonPackage
++, cachelib
++, cryptography
+ , fetchFromGitHub
+-, pytest
++, flask
++, flask-sqlalchemy
++, httpx
+ , mock
+-, cryptography
++, pytest-asyncio
++, pytestCheckHook
++, pythonOlder
+ , requests
++, starlette
++, werkzeug
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "1.0.1";
+   pname = "authlib";
++  version = "1.1.0";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "lepture";
+     repo = "authlib";
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-2uzb3rhEDMgH2QZ0yUdI1c4qLJT5XIDmOV/1mV/5lnc=";
++    hash = "sha256-UTsQRAgmYu4BwT0WWE6XOjTYyGWZIt8bMH9qJ8KLOWA=";
+   };
+ 
+-  propagatedBuildInputs = [ cryptography requests ];
++  propagatedBuildInputs = [
++    cryptography
++    requests
++  ];
+ 
+-  checkInputs = [ mock pytest ];
++  checkInputs = [
++    cachelib
++    flask
++    flask-sqlalchemy
++    httpx
++    mock
++    pytest-asyncio
++    pytestCheckHook
++    starlette
++    werkzeug
++  ];
+ 
+-  checkPhase = ''
+-    PYTHONPATH=$PWD:$PYTHONPATH pytest tests/{core,files}
+-  '';
++  pythonImportsCheck = [
++    "authlib"
++  ];
++  disabledTestPaths = [
++    # Django tests require a running instance
++    "tests/django/"
++    "tests/clients/test_django/"
++    # Unsupported encryption algorithm
++    "tests/jose/test_chacha20.py"
++  ];
+ 
+   meta = with lib; {
++    description = "Library for building OAuth and OpenID Connect servers";
+     homepage = "https://github.com/lepture/authlib";
+-    description = "The ultimate Python library in building OAuth and OpenID Connect servers. JWS,JWE,JWK,JWA,JWT included.";
+-    maintainers = with maintainers; [ flokli ];
+     license = licenses.bsd3;
++    maintainers = with maintainers; [ flokli ];
+   };
+ }
