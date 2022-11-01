@@ -1,15 +1,19 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use system Freetype and Harfbuzz for OpenJDK 11-17
-Date: Mon, 31 Oct 2022 16:06:30 +0000
-Message-ID: <179058.merged.1667232390@nixpkgs.nixlore.dev>
-In-Reply-To: <179058@nixpkgs.nixlore.dev>
-References: <179058@nixpkgs.nixlore.dev>
+Subject: Re: bitcoin: broken on aarch64-darwin
+Date: Tue, 01 Nov 2022 10:18:06 +0000
+Message-ID: <179474.c1298313713@nixpkgs.nixlore.dev>
+In-Reply-To: <179474@nixpkgs.nixlore.dev>
+References: <179474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179058
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/179474#issuecomment-1298313713
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 353371d98c96e1ad5561ee2f0e67773855cd9abe.
+> Still broken [on Hydra](https://hydra.nixos.org/job/nixpkgs/nixpkgs-unstable-aarch64-darwin/bitcoin.aarch64-darwin) with "Killed: 9". Looks like binaries are not signed before `checkPhase`.
+
+As can be seen here, the issue is intermittent and does not appear all the time: https://hydra.nixos.org/job/nixpkgs/nixpkgs-unstable-aarch64-darwin/bitcoin.aarch64-darwin
+
+This makes it harder to debug.
