@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jami: 20220726.1515.da8d1da -> 20220825.0828.c10f01f
-Date: Tue, 01 Nov 2022 10:41:20 +0000
-Message-ID: <198068.c1298337671@nixpkgs.nixlore.dev>
-In-Reply-To: <198068@nixpkgs.nixlore.dev>
-References: <198068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] google-cloud-cpp: 1.38.0 -> 2.4.0
+Date: Tue, 01 Nov 2022 11:02:48 +0000
+Message-ID: <198469.c1298357398@nixpkgs.nixlore.dev>
+In-Reply-To: <198469@nixpkgs.nixlore.dev>
+References: <198469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198068#issuecomment-1298337671
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198469#issuecomment-1298357398
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build jami-daemon jami-client-qt
+@tobim Any thoughts here? I'm not sure how to proceed. A bunch of the `failed to build` packages are failing on master, and some of them (👀 tensorflow) I can't reliably build on my (fairly beefy: 16-core-32-thread + 64GB) desktop.
