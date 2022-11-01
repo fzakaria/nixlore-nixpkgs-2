@@ -1,21 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] invoiceplane: 1.5.11 -> 1.6-beta-1
-Date: Tue, 01 Nov 2022 16:24:38 +0000
-Message-ID: <194059.rc1010632482@nixpkgs.nixlore.dev>
-In-Reply-To: <194059.patch.a6e8bd09f38f@nixpkgs.nixlore.dev>
-References: <194059@nixpkgs.nixlore.dev> <194059.patch.a6e8bd09f38f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wine{Unstable,Staging}: 7.17 -> 7.20
+Date: Tue, 01 Nov 2022 16:48:45 +0000
+Message-ID: <194215.c1298821701@nixpkgs.nixlore.dev>
+In-Reply-To: <194215@nixpkgs.nixlore.dev>
+References: <194215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194059#discussion_r1010632482
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194215#issuecomment-1298821701
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/invoiceplane.nix b/nixos/modules/services/web-apps/invoiceplane.nix
-> @@ -39,7 +39,7 @@ let
->      patchPhase = ''
-
-```suggestion
-    postPatch = ''
-```
+Just because now it has to be reviewed / `nixpkgs-review`ed again, which will delay it even more.
+Please update the PR title to 7.20, I'll try to run a review but it takes a long time...
