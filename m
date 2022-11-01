@@ -1,23 +1,19 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: use acme locations only on port 80
-Date: Tue, 01 Nov 2022 23:33:04 +0000
-Message-ID: <199033.rc1010994953@nixpkgs.nixlore.dev>
-In-Reply-To: <199033.rc1010993311@nixpkgs.nixlore.dev>
-References: <199033@nixpkgs.nixlore.dev> <199033.rc1010993311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/hedgedoc: update features note with hedgedoc
+Date: Tue, 01 Nov 2022 23:34:52 +0000
+Message-ID: <199053.r1164183947@nixpkgs.nixlore.dev>
+In-Reply-To: <199053@nixpkgs.nixlore.dev>
+References: <199053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199033#discussion_r1010994953
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199053#pullrequestreview-1164183947
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -307,7 +307,6 @@ let
->          server {
->            ${concatMapStringsSep "\n" listenString hostListen}
->            server_name ${vhost.serverName} ${concatStringsSep " " vhost.serverAliases};
-> -          ${acmeLocation}
->            ${optionalString (vhost.root != null) "root ${vhost.root};"}
+Approved.
 
-Lets not even complicate it further just to support this case. The PR should probably be dropped as a whole.
+:100:
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
