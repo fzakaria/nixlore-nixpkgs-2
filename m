@@ -1,27 +1,38 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] aspino, avy, glucose: fix build
-Date: Tue, 01 Nov 2022 17:33:06 +0000
-Message-ID: <198871.rc1010712260@nixpkgs.nixlore.dev>
-In-Reply-To: <198871.rc1010689134@nixpkgs.nixlore.dev>
-References: <198871@nixpkgs.nixlore.dev> <198871.rc1010689134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/transmission: add dhtBootstrapNodes option
+Date: Tue, 01 Nov 2022 17:35:38 +0000
+Message-ID: <199016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198871#discussion_r1010712260
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199016
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/aspino/default.nix b/pkgs/applications/science/logic/aspino/default.nix
-> @@ -23,7 +23,10 @@ stdenv.mkDerivation {
-> [...]
->      substituteInPlace Makefile \
->        --replace "GCC = g++" "GCC = c++"
-> -
-> +    substituteInPlace src/main.cc \
-> +      --replace "defined(__linux__)" "defined(__linux__) && defined(__x86_64__)"
-> +    substituteInPlace src/MaxSatSolver.cc \
-> +      --replace "occ[i][sign(softLiterals[j])] > 0" "occ[i][sign(softLiterals[j])] != 0"
->      patchShebangs .
+###### Description of changes
 
-Sorry I didn't get this: you mean move it to a patch file?
+If you are running both the Magnetico crawler and Transmission you really should be bootstrapping one from the other, because they aren't necessarily going to find each other.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/199016
+base-commit: b12db0624fe5b515afed7cc53ee45bbde436bb1b
