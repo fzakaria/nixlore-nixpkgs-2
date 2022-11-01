@@ -1,15 +1,19 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "msfjarvis" <msfjarvis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grcov: 0.8.12 -> 0.8.13
-Date: Tue, 01 Nov 2022 11:16:54 +0000
-Message-ID: <198821.merged.1667301414@nixpkgs.nixlore.dev>
-In-Reply-To: <198821@nixpkgs.nixlore.dev>
-References: <198821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maestro: init at 1.11.3
+Date: Tue, 01 Nov 2022 11:17:11 +0000
+Message-ID: <198844.r1163180707@nixpkgs.nixlore.dev>
+In-Reply-To: <198844@nixpkgs.nixlore.dev>
+References: <198844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198821
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198844#pullrequestreview-1163180707
+X-GitHub-Login: msfjarvis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f397f1cca64859ad8897cd66a891e6d6ea3134c.
+Approved.
+
+LGTM but this should probably be built from source if it's not too complicated.
+
+Reviewed-by: msfjarvis <msfjarvis@users.noreply.github.com>
