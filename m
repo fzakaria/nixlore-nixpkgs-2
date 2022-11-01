@@ -1,41 +1,41 @@
-From: "n0emis" <n0emis@users.noreply.github.com>
+From: "Ember Keske" <git@n0emis.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flexoptix-app: 5.12.2 -> 5.13.0
-Date: Tue, 01 Nov 2022 18:49:41 +0000
-Message-ID: <199026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flexoptix-app: 5.12.2 -> 5.13.0
+Date: Tue, 01 Nov 2022 18:49:42 +0000
+Message-ID: <199026.patch.409cff67c356@nixpkgs.nixlore.dev>
+In-Reply-To: <199026@nixpkgs.nixlore.dev>
+References: <199026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199026/commits/409cff67c356d42500bec13cc0d9c45d3ff1d364
 X-GitHub-Login: n0emis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-update flexoptix-app from 5.12.2 -> 5.13.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199026
-base-commit: 1d17382a79af09e2c1980f4ec5b3feef8c561693
+ pkgs/tools/misc/flexoptix-app/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/flexoptix-app/default.nix b/pkgs/tools/misc/flexoptix-app/default.nix
+index 3e61b15414f9..b86a6a992e18 100644
+--- a/pkgs/tools/misc/flexoptix-app/default.nix
++++ b/pkgs/tools/misc/flexoptix-app/default.nix
+@@ -1,15 +1,15 @@
+ { lib, appimageTools, fetchurl, nodePackages }: let
+   pname = "flexoptix-app";
+-  version = "5.12.2";
++  version = "5.13.0";
+ 
+   src = fetchurl {
+     name = "${pname}-${version}.AppImage";
+     url = "https://flexbox.reconfigure.me/download/electron/linux/x64/FLEXOPTIX%20App.${version}.AppImage";
+-    hash = "sha256-XVswjIXnuWLRiXFc38lDhSvxYTQtYjs4V/AGdiNLX0g=";
++    hash = "sha256-PUGxrGHjebCxtN7Q0N/crqOHTeunWqy3wmWTGqCFYTw=";
+   };
+ 
+   udevRules = fetchurl {
+-    url = "https://www.flexoptix.net/skin/udev_rules/99-tprogrammer.rules";
++    url = "https://www.flexoptix.net/static/frontend/Flexoptix/default/en_US/files/99-tprogrammer.rules";
+     hash = "sha256-OZe5dV50xq99olImbo7JQxPjRd7hGyBIVwFvtR9cIVc=";
+   };
+ 
