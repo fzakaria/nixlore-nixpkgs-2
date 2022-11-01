@@ -1,15 +1,15 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] isabelle: 2021-1 -> 2022
-Date: Mon, 31 Oct 2022 20:06:23 +0000
-Message-ID: <191966.c1297619053@nixpkgs.nixlore.dev>
-In-Reply-To: <191966@nixpkgs.nixlore.dev>
-References: <191966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcamera: fix IPA module signatures
+Date: Tue, 01 Nov 2022 02:44:17 +0000
+Message-ID: <191595.c1297946220@nixpkgs.nixlore.dev>
+In-Reply-To: <191595@nixpkgs.nixlore.dev>
+References: <191595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191966#issuecomment-1297619053
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191595#issuecomment-1297946220
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-done
+Based on some quick poking around with `bin/cam` from libcamera everything seems fine. I only have some logitech webcam though, no raspberry pi nor cameras made for it.
