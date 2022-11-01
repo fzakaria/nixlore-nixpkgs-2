@@ -1,25 +1,23 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.nvim-treesitter: add tree sitter grammars
-Date: Tue, 01 Nov 2022 22:32:54 +0000
-Message-ID: <198606.rc1010963278@nixpkgs.nixlore.dev>
-In-Reply-To: <198606.rc1010913743@nixpkgs.nixlore.dev>
-References: <198606@nixpkgs.nixlore.dev> <198606.rc1010913743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mgmt, nex: init at unstable
+Date: Tue, 01 Nov 2022 22:33:00 +0000
+Message-ID: <198963.rc1010963331@nixpkgs.nixlore.dev>
+In-Reply-To: <198963.patch.9025e3da4c14@nixpkgs.nixlore.dev>
+References: <198963@nixpkgs.nixlore.dev> <198963.patch.9025e3da4c14@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198606#discussion_r1010963278
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198963#discussion_r1010963331
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
-> @@ -170,8 +170,8 @@ of precompiled grammars, you can use `nvim-treesitter.withPlugins` function:
->        start = [
->          (nvim-treesitter.withPlugins (
->            plugins: with plugins; [
-> -            tree-sitter-nix
-> -            tree-sitter-python
-> +            nix
-> +            python
+> diff --git a/pkgs/development/tools/parsing/nex/default.nix b/pkgs/development/tools/parsing/nex/default.nix
+> @@ -0,0 +1,25 @@
+> +{ buildGoPackage, fetchFromGitHub, lib }:
+> +let
+> +  rev = "1a3320dab988372f8910ccc838a6a7a45c8980ff";
+> +in
+> +buildGoPackage rec {
 
-it was intended for existing configurations to not change, since the naming schemes are different, maybe we can add aliases to append `tree-sitter` and change `_` to `-` but I don't think it's possible to change the behavior of `nvim-treesitter.withPlugins (_: tree-sitter.allGrammars)`, which is what i was using and what i assume a lot of other people are using as well
+Please use buildGoModule
