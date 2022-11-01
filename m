@@ -1,23 +1,15 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] arrow-cpp: 9.0.0 -> 10.0.1
-Date: Tue, 01 Nov 2022 14:58:28 +0000
-Message-ID: <198805.rc1010530589@nixpkgs.nixlore.dev>
-In-Reply-To: <198805.rc1010062761@nixpkgs.nixlore.dev>
-References: <198805@nixpkgs.nixlore.dev> <198805.rc1010062761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive.combined.scheme-minimal: fix build
+Date: Tue, 01 Nov 2022 14:58:37 +0000
+Message-ID: <198892.c1298632491@nixpkgs.nixlore.dev>
+In-Reply-To: <198892@nixpkgs.nixlore.dev>
+References: <198892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198805#discussion_r1010530589
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198892#issuecomment-1298632491
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -19103,7 +19106,7 @@ with pkgs;
->    grpc = callPackage ../development/libraries/grpc {
->      # grpc builds with c++14 so abseil must also be built that way
->      abseil-cpp = abseil-cpp_202111.override {
-> -      cxxStandard = "14";
-> +      cxxStandard = "17";
-
-I removed the explicit passing of `cxxStandard` for arrow-cpp, grpc, and google-cloud-cpp
+Merged, though I made some mistake when rebasing the merge or something, apparently.
