@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nextcloud Client 3.6.1 doesn't start
-Date: Tue, 01 Nov 2022 13:42:28 +0000
-Message-ID: <198944.closed.1667310148@nixpkgs.nixlore.dev>
-In-Reply-To: <198944@nixpkgs.nixlore.dev>
-References: <198944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniupnpc_1: drop
+Date: Tue, 01 Nov 2022 13:42:37 +0000
+Message-ID: <198637.r1163358565@nixpkgs.nixlore.dev>
+In-Reply-To: <198637@nixpkgs.nixlore.dev>
+References: <198637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198944
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198637#pullrequestreview-1163358565
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+This makes sense and the changes look good :+1:
+
+Reviewed-by: bobvanderlinden <bobvanderlinden@users.noreply.github.com>
