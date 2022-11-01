@@ -1,21 +1,17 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "thrifty-txt" <thrifty-txt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-stage-control: 1.18.3 -> 1.19.2
-Date: Tue, 01 Nov 2022 14:44:55 +0000
-Message-ID: <197644.r1163460936@nixpkgs.nixlore.dev>
-In-Reply-To: <197644@nixpkgs.nixlore.dev>
-References: <197644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-fhs: add lttng-ust to FHS env
+Date: Tue, 01 Nov 2022 19:16:39 +0000
+Message-ID: <197932.c1298995550@nixpkgs.nixlore.dev>
+In-Reply-To: <197932@nixpkgs.nixlore.dev>
+References: <197932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197644#pullrequestreview-1163460936
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197932#issuecomment-1298995550
+X-GitHub-Login: thrifty-txt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Don't know how FHS env should be prioritized in terms of dependencies - otherwise you might as well add the whole world but the change itself is fine.
 
-The 1.19.2 update does seem to work fine (although the maintainer seems to have forgotten to bump the version number so it still shows 1.19.1 in the interface)
-
-It would be nice to get #197708 in with this, so that the bot doesn't try to open PRs for "updates" where the version doesn't actually change in the future
-
-Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
+An idea could be to add configuration options that add groups of libraries as dependencies. The groups could roughly correspond to the existing groups inside the comments for the dependencies right now: dotnet, mono, etc.
