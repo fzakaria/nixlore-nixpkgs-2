@@ -1,15 +1,20 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lnd: 0.15.2-beta -> 0.15.4-beta
-Date: Tue, 01 Nov 2022 17:04:39 +0000
-Message-ID: <199002.merged.1667322279@nixpkgs.nixlore.dev>
-In-Reply-To: <199002@nixpkgs.nixlore.dev>
-References: <199002@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] lnd: 0.15.2-beta -> 0.15.4-beta
+Date: Tue, 01 Nov 2022 17:10:10 +0000
+Message-ID: <199010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199002
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199010
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19104acf525a184a32b050a3f5eabf215a3d6ae5.
+Bot-based backport to `release-22.05`, triggered by a label in #199002.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/199010
+base-commit: b3a8f7ed267e0a7ed100eb7d716c9137ff120fe3
