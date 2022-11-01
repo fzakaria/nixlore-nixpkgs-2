@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] legitify: init at 0.1.5
-Date: Tue, 01 Nov 2022 15:43:34 +0000
-Message-ID: <198766.merged.1667317414@nixpkgs.nixlore.dev>
-In-Reply-To: <198766@nixpkgs.nixlore.dev>
-References: <198766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: 3.0.5 -> 3.0.7
+Date: Tue, 01 Nov 2022 15:44:02 +0000
+Message-ID: <198999.c1298732042@nixpkgs.nixlore.dev>
+In-Reply-To: <198999@nixpkgs.nixlore.dev>
+References: <198999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198766
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198999#issuecomment-1298732042
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 004193023e18fc0b2f03c807721c3d15ae4e1ed8.
+I reused the patch from the 3.0.6 bump and forgot to credit ajs124. The `Configure` script changed in 3.0.6 and the patch needed an update anyway.
