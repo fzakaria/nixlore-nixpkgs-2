@@ -1,15 +1,17 @@
-From: "sheldonneuberger-sc" <sheldonneuberger-sc@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: improve update_installed_exts.sh
-Date: Tue, 01 Nov 2022 19:50:46 +0000
-Message-ID: <192849.c1299044324@nixpkgs.nixlore.dev>
-In-Reply-To: <192849@nixpkgs.nixlore.dev>
-References: <192849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cmake: check if NIX_CC exists before using it
+Date: Tue, 01 Nov 2022 20:26:45 +0000
+Message-ID: <192943.r1163997701@nixpkgs.nixlore.dev>
+In-Reply-To: <192943@nixpkgs.nixlore.dev>
+References: <192943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192849#issuecomment-1299044324
-X-GitHub-Login: sheldonneuberger-sc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192943#pullrequestreview-1163997701
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still looking for a reviewer, maybe @bobby285271 ?
+Approved.
+
+Reviewed-by: stephank <stephank@users.noreply.github.com>
