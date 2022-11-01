@@ -1,15 +1,37 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "Hyperfae" <Hyperfae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildNpmPackage: init
-Date: Tue, 01 Nov 2022 15:24:40 +0000
-Message-ID: <189539.c1298700735@nixpkgs.nixlore.dev>
-In-Reply-To: <189539@nixpkgs.nixlore.dev>
-References: <189539@nixpkgs.nixlore.dev>
+Subject: Re: Unable to build gamescope
+Date: Tue, 01 Nov 2022 16:44:42 +0000
+Message-ID: <189464.c1298817192@nixpkgs.nixlore.dev>
+In-Reply-To: <189464@nixpkgs.nixlore.dev>
+References: <189464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189539#issuecomment-1298700735
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189464#issuecomment-1298817192
+X-GitHub-Login: Hyperfae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am super excited about this getting merged to nixpkgs. Thank you so much for this amazing work! How hard do you think it would be to write something like this but for the `pnpm` package manager (which uses a `pnpm-lock.yaml` lockfile)? I can try on my own if you have some pointers.
+I was having the same issue, and this patch seems to have resolved it:
+```patch
+diff --git a/pkgs/applications/window-managers/gamescope/default.nix b/pkgs/applications/window-managers/gamescope/default.nix
+index 7e4003c6..b8828bba 100644
+--- a/pkgs/applications/window-managers/gamescope/default.nix
++++ b/pkgs/applications/window-managers/gamescope/default.nix
+@@ -22,6 +22,7 @@
+ , wlroots
+ , libliftoff
+ , lib
++, cmake
+ , makeBinaryWrapper
+ }:
+ let
+@@ -45,6 +46,7 @@ stdenv.mkDerivation {
+     pkg-config
+     ninja
+     makeBinaryWrapper
++    cmake
+   ];
+ 
+   buildInputs = [
+```
