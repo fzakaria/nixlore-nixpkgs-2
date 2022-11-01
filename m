@@ -1,27 +1,21 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chart-testing: add runtimeInputs
-Date: Tue, 01 Nov 2022 11:49:53 +0000
-Message-ID: <198048.rc1010344812@nixpkgs.nixlore.dev>
-In-Reply-To: <198048.rc1010337464@nixpkgs.nixlore.dev>
-References: <198048@nixpkgs.nixlore.dev> <198048.rc1010337464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-stage-control: 1.18.3 -> 1.19.2
+Date: Tue, 01 Nov 2022 14:44:55 +0000
+Message-ID: <197644.r1163460936@nixpkgs.nixlore.dev>
+In-Reply-To: <197644@nixpkgs.nixlore.dev>
+References: <197644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198048#discussion_r1010344812
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197644#pullrequestreview-1163460936
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/helm/chart-testing/default.nix b/pkgs/applications/networking/cluster/helm/chart-testing/default.nix
-> @@ -36,8 +48,19 @@ buildGoModule rec {
-> [...]
->        --zsh <($out/bin/ct completion zsh) \
->        --fish <($out/bin/ct completion fish) \
-> +
-> +    wrapProgram $out/bin/ct --prefix PATH : ${lib.makeBinPath runtimeInputs}
->    '';
-> 
-> +  runtimeInputs = [
-> +    coreutils
+Approved.
 
-I borrowed this from https://github.com/NixOS/nixpkgs/blob/3357d39dc0c3ee6d4741a69c0921ae8957ea4ea1/pkgs/tools/networking/tinystatus/default.nix#L33, and this seems like the only sane way to allow customers to override `runtimeInputs` (say I need to provide a custom version of `kubectl`); is there a better way?
+The 1.19.2 update does seem to work fine (although the maintainer seems to have forgotten to bump the version number so it still shows 1.19.1 in the interface)
+
+It would be nice to get #197708 in with this, so that the bot doesn't try to open PRs for "updates" where the version doesn't actually change in the future
+
+Reviewed-by: lilyinstarlight <lilyinstarlight@users.noreply.github.com>
