@@ -1,42 +1,48 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neuron: 7.5 -> 8.2.1
-Date: Tue, 01 Nov 2022 15:11:37 +0000
-Message-ID: <198093.rc1010547917@nixpkgs.nixlore.dev>
-In-Reply-To: <198093.patch.77aed4002728@nixpkgs.nixlore.dev>
-References: <198093@nixpkgs.nixlore.dev> <198093.patch.77aed4002728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] spice: darwin support
+Date: Tue, 01 Nov 2022 15:20:27 +0000
+Message-ID: <198257.c1298693537@nixpkgs.nixlore.dev>
+In-Reply-To: <198257@nixpkgs.nixlore.dev>
+References: <198257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198093#discussion_r1010547917
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198257#issuecomment-1298693537
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/biology/neuron/default.nix b/pkgs/applications/science/biology/neuron/default.nix
-> @@ -1,94 +1,105 @@
-> [...]
-> +
-> +    license = licenses.bsd3;
-> +
-> +    homepage = "http://www.neuron.yale.edu/neuron";
-> +
-> +    maintainers = with maintainers; [ adev davidcromp ];
-> +
-> +    platforms = platforms.all;
+Result of `nixpkgs-review pr 198257` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    description = "Simulation environment for empirically-based simulations of neurons and networks of neurons";
-    longDescription = ''
-      NEURON is a simulation environment for developing and exercising models of
-      neurons and networks of neurons. It is particularly well-suited to problems where
-      cable properties of cells play an important role, possibly including extracellular
-      potential close to the membrane), and where cell membrane properties are complex,
-      involving many ion-specific channels, ion accumulation, and second messengers
-    '';
-    sourceProvenance = with sourceTypes; [ fromSource ];
-    license = licenses.bsd3;
-    homepage = "http://www.neuron.yale.edu/neuron";
-    maintainers = with maintainers; [ adev davidcromp ];
-    platforms = platforms.all;
-```
-meta is a bit of an exception and we condense it always.
+  14 packages marked as broken and skipped:
+
+- alpine-make-vm-image
+- cloud-init
+- cloud-utils
+- cot
+- python310Packages.cot
+- python310Packages.guestfs
+- python39Packages.cot
+- python39Packages.guestfs
+- qemu_full
+- qemu_xen
+- qemu_xen-light
+- qemu_xen_4_10
+- qemu_xen_4_10-light
+- zpool-auto-expand-partitions
+
+  1 package failed to build:
+
+- out-of-tree
+
+  9 packages built:
+
+- appvm
+- colima
+- libgovirt
+- lima
+- qemu
+- qemu-utils
+- qemu_kvm
+- spice
+- virt-viewer
