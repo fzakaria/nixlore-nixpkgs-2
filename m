@@ -1,23 +1,20 @@
-From: "thatsmydoing" <thatsmydoing@users.noreply.github.com>
+From: "sengaya" <sengaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarn2nix: allow running scripts
-Date: Tue, 01 Nov 2022 13:46:15 +0000
-Message-ID: <198950.rc1010448142@nixpkgs.nixlore.dev>
-In-Reply-To: <198950.patch.95567a1283e6@nixpkgs.nixlore.dev>
-References: <198950@nixpkgs.nixlore.dev> <198950.patch.95567a1283e6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible-lint: 6.8.2 -> 6.8.5
+Date: Tue, 01 Nov 2022 13:49:23 +0000
+Message-ID: <198945.r1163368736@nixpkgs.nixlore.dev>
+In-Reply-To: <198945@nixpkgs.nixlore.dev>
+References: <198945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198950#discussion_r1010448142
-X-GitHub-Login: thatsmydoing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198945#pullrequestreview-1163368736
+X-GitHub-Login: sengaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix b/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix
-> @@ -413,7 +413,7 @@ in rec {
->      # we import package.json from the unfiltered source
->      packageJSON = ./package.json;
->  
-> -    yarnFlags = defaultYarnFlags ++ ["--production=true"];
-> +    yarnFlags = defaultYarnFlags ++ [ "--ignore-scripts" "--production=true" ];
+Approved.
 
-This shouldn't be necessary since you default `ignoreScripts` to true.
+Looks good to me (tested on macos) and looks like this version of `ansible-lint` makes `pip` in `propagatedBuildInputs` obsolete (as proposed here: https://github.com/NixOS/nixpkgs/pull/198756/commits/bc71cd391c5c4a170bf06d7e6d73763e14dfc8c4).
+I'll close the older PRs.
+
+Reviewed-by: sengaya <sengaya@users.noreply.github.com>
