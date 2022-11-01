@@ -1,276 +1,49 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python310Packages.mezzanine: add missing extra dependency
-Date: Tue, 01 Nov 2022 16:13:09 +0000
-Message-ID: <198709.c1298772571@nixpkgs.nixlore.dev>
-In-Reply-To: <198709@nixpkgs.nixlore.dev>
-References: <198709@nixpkgs.nixlore.dev>
+Subject: nixos containers do not support cgroup hierarchy version customization and use v1/hybrid by default
+Date: Tue, 01 Nov 2022 16:15:27 +0000
+Message-ID: <199006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198709#issuecomment-1298772571
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199006
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 198709` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+By default systemd-nspawn mounts "hybrid" hierarchy and systemd inside the container complains about tainted system: `systemd[1]: System is tainted: cgroupsv1`. Tools like podman and docker dislike that very much too.
 
-  5 packages marked as broken and skipped:
+I'm not an expert in that but from what I understand, v1 hierarchy is a potential security risk too.
 
-- pgadmin
-- python310Packages.optuna
-- python310Packages.pymc3
-- python39Packages.optuna
-- python39Packages.pymc3
+There is a workaround for that though it's inconvenient and it's hard to find any documentation about that:
+```
+  systemd.services."container@name" = {
+    environment = {
+      SYSTEMD_NSPAWN_USE_CGNS = "0";
+      SYSTEMD_NSPAWN_UNIFIED_HIERARCHY = "1";
+    };
+  };
+```
+I think it may be a good idea to introduce a new option `container.<name>.cgroups = v1 | v2 | hybrid` and set these variables accordingly.
 
-  38 packages failed to build:
+It may also be a good idea to allow direct customization of the nspawn environment. There are at least these variables which affect it:
+```
+systemd-nspawn:
 
-- manim
-- python310Packages.qiskit
-- python310Packages.qiskit-aer
-- python310Packages.qiskit-finance
-- python310Packages.qiskit-ibmq-provider
-- python310Packages.qiskit-ignis
-- python310Packages.qiskit-machine-learning
-- python310Packages.qiskit-nature
-- python310Packages.qiskit-optimization
-- python310Packages.qiskit-terra
-- python310Packages.spacy
-- python310Packages.spacy-transformers
-- python310Packages.textacy
-- python39Packages.modeled
-- python39Packages.qiskit
-- python39Packages.qiskit-aer
-- python39Packages.qiskit-finance
-- python39Packages.qiskit-ibmq-provider
-- python39Packages.qiskit-ignis
-- python39Packages.qiskit-machine-learning
-- python39Packages.qiskit-nature
-- python39Packages.qiskit-optimization
-- python39Packages.qiskit-terra
-- python39Packages.robotframework-tools
-- python39Packages.spacy
-- python39Packages.spacy-transformers
-- python39Packages.textacy
-- sourcehut.buildsrht
-- sourcehut.dispatchsrht
-- sourcehut.gitsrht
-- sourcehut.hgsrht
-- sourcehut.hubsrht
-- sourcehut.listssrht
-- sourcehut.mansrht
-- sourcehut.metasrht
-- sourcehut.pastesrht
-- sourcehut.todosrht
-- wolfram-notebook
+    $SYSTEMD_NSPAWN_UNIFIED_HIERARCHY=1 — if set, force systemd-nspawn into unified cgroup hierarchy mode.
 
-  209 packages built:
+    $SYSTEMD_NSPAWN_API_VFS_WRITABLE=1 — if set, make /sys/, /proc/sys/, and friends writable in the container. If set to “network”, leave only /proc/sys/net/ writable.
 
-- apache-airflow (python310Packages.apache-airflow)
-- banking
-- check_systemd
-- dialect
-- dtrx
-- evdevremapkeys
-- home-assistant-component-tests.google_translate
-- ihaskell
-- isso
-- jupyter
-- keepkey_agent (python310Packages.keepkey_agent)
-- ledger_agent (python310Packages.ledger_agent)
-- luigi
-- mailman-web
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- mnemosyne
-- netbox
-- onlykey-agent
-- opsdroid
-- pgadmin4
-- pypiserver (python310Packages.pypiserver)
-- python310Packages.Nikola
-- python310Packages.Pweave
-- python310Packages.aeppl
-- python310Packages.aesara
-- python310Packages.ansible-kernel
-- python310Packages.ansible-runner
-- python310Packages.arviz
-- python310Packages.augmax
-- python310Packages.batchspawner
-- python310Packages.bleach
-- python310Packages.bleach-allowlist
-- python310Packages.cma
-- python310Packages.dalle-mini
-- python310Packages.datashader
-- python310Packages.dockerspawner
-- python310Packages.einops
-- python310Packages.elegy
-- python310Packages.fints
-- python310Packages.flask-security-too
-- python310Packages.folium
-- python310Packages.formbox
-- python310Packages.gtts
-- python310Packages.holoviews
-- python310Packages.hvplot
-- python310Packages.invocations
-- python310Packages.jupyter
-- python310Packages.jupyter-lsp
-- python310Packages.jupyter-server-mathjax
-- python310Packages.jupyter-sphinx
-- python310Packages.jupyter_server
-- python310Packages.jupyterhub
-- python310Packages.jupyterhub-ldapauthenticator
-- python310Packages.jupyterhub-systemdspawner
-- python310Packages.jupyterhub-tmpauthenticator
-- python310Packages.jupyterlab
-- python310Packages.jupyterlab-git
-- python310Packages.jupyterlab-lsp
-- python310Packages.jupyterlab_launcher
-- python310Packages.jupyterlab_server
-- python310Packages.jupytext
-- python310Packages.langcodes
-- python310Packages.language-data
-- python310Packages.libagent
-- python310Packages.livelossplot
-- python310Packages.marisa-trie
-- python310Packages.mezzanine
-- python310Packages.mkdocs-jupyter
-- python310Packages.nagiosplugin
-- python310Packages.nbclassic
-- python310Packages.nbconflux
-- python310Packages.nbconvert
-- python310Packages.nbdime
-- python310Packages.nbsmoke
-- python310Packages.nbsphinx
-- python310Packages.ndjson
-- python310Packages.nix-kernel
-- python310Packages.notebook
-- python310Packages.notebook-shim
-- python310Packages.notedown
-- python310Packages.oauthenticator
-- python310Packages.osmnx
-- python310Packages.panel
-- python310Packages.phik
-- python310Packages.pyls-flake8
-- python310Packages.pyls-isort
-- python310Packages.pyls-spyder
-- python310Packages.pylsp-mypy
-- python310Packages.pymc
-- python310Packages.pymoo
-- python310Packages.python-daemon
-- python310Packages.python-lsp-black
-- python310Packages.python-lsp-server
-- python310Packages.readme
-- python310Packages.readme_renderer
-- python310Packages.restview
-- python310Packages.salmon-mail
-- spyder (python310Packages.spyder)
-- python310Packages.textx
-- python310Packages.toggl-cli
-- python310Packages.treex
-- trezor_agent (python310Packages.trezor_agent)
-- twine (python310Packages.twine)
-- python310Packages.vega
-- python310Packages.wheel-inspect
-- python310Packages.wordfreq
-- python310Packages.xarray-einstats
-- python39Packages.Nikola
-- python39Packages.Pweave
-- python39Packages.aeppl
-- python39Packages.aesara
-- python39Packages.ansible-kernel
-- python39Packages.ansible-runner
-- python39Packages.apache-airflow
-- python39Packages.arviz
-- python39Packages.augmax
-- python39Packages.batchspawner
-- python39Packages.bleach
-- python39Packages.bleach-allowlist
-- python39Packages.cma
-- python39Packages.dalle-mini
-- python39Packages.datashader
-- python39Packages.dockerspawner
-- python39Packages.einops
-- python39Packages.elegy
-- python39Packages.fints
-- python39Packages.flask-security-too
-- python39Packages.folium
-- python39Packages.formbox
-- python39Packages.gtts
-- python39Packages.holoviews
-- python39Packages.hvplot
-- python39Packages.invocations
-- python39Packages.jupyter
-- python39Packages.jupyter-lsp
-- python39Packages.jupyter-server-mathjax
-- python39Packages.jupyter-sphinx
-- python39Packages.jupyter_server
-- python39Packages.jupyterhub
-- python39Packages.jupyterhub-ldapauthenticator
-- python39Packages.jupyterhub-systemdspawner
-- python39Packages.jupyterhub-tmpauthenticator
-- python39Packages.jupyterlab
-- python39Packages.jupyterlab-git
-- python39Packages.jupyterlab-lsp
-- python39Packages.jupyterlab_launcher
-- python39Packages.jupyterlab_server
-- python39Packages.jupytext
-- python39Packages.keepkey_agent
-- python39Packages.langcodes
-- python39Packages.language-data
-- python39Packages.ledger_agent
-- python39Packages.libagent
-- python39Packages.livelossplot
-- python39Packages.marisa-trie
-- python39Packages.mezzanine
-- python39Packages.mkdocs-jupyter
-- python39Packages.moretools
-- python39Packages.nagiosplugin
-- python39Packages.nbclassic
-- python39Packages.nbconflux
-- python39Packages.nbconvert
-- python39Packages.nbdime
-- python39Packages.nbsmoke
-- python39Packages.nbsphinx
-- python39Packages.ndjson
-- python39Packages.nix-kernel
-- python39Packages.notebook
-- python39Packages.notebook-shim
-- python39Packages.notedown
-- python39Packages.oauthenticator
-- python39Packages.osmnx
-- python39Packages.panel
-- python39Packages.phik
-- python39Packages.pyls-flake8
-- python39Packages.pyls-isort
-- python39Packages.pyls-spyder
-- python39Packages.pylsp-mypy
-- python39Packages.pymc
-- python39Packages.pymoo
-- python39Packages.pypiserver
-- python39Packages.python-daemon
-- python39Packages.python-lsp-black
-- python39Packages.python-lsp-server
-- python39Packages.readme
-- python39Packages.readme_renderer
-- python39Packages.restview
-- python39Packages.salmon-mail
-- python39Packages.spyder
-- python39Packages.textx
-- python39Packages.toggl-cli
-- python39Packages.treex
-- python39Packages.trezor_agent
-- python39Packages.twine
-- python39Packages.vega
-- python39Packages.wheel-inspect
-- python39Packages.wordfreq
-- python39Packages.xarray-einstats
-- python39Packages.zetup
-- quarto
-- sage
-- sageWithDoc
-- sourcehut.coresrht
-- strictdoc
-- sublime-music
-- tandoor-recipes
-- wlc
+    $SYSTEMD_NSPAWN_CONTAINER_SERVICE=… — override the “service” name nspawn uses to register with machined. If unset defaults to “nspawn”, but with this variable may be set to any other value.
+
+    $SYSTEMD_NSPAWN_USE_CGNS=0 — if set, do not use cgroup namespacing, even if it is available.
+
+    $SYSTEMD_NSPAWN_LOCK=0 — if set, do not lock container images when running.
+
+    $SYSTEMD_NSPAWN_TMPFS_TMP=0 — if set, do not overmount /tmp/ in the container with a tmpfs, but leave the directory from the image in place.
+
+    $SYSTEMD_SUPPRESS_SYNC=1 — if set, all disk synchronization syscalls are blocked to the container payload (e.g. sync(), fsync(), syncfs(), …) and the O_SYNC/O_DSYNC flags are made unavailable to open() and friends. This is equivalent to passing --suppress-sync=yes on the systemd-nspawn command line.
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/199006
