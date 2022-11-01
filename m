@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sunshine: 0.14.1 -> 0.15.0
-Date: Tue, 01 Nov 2022 07:23:00 +0000
-Message-ID: <198887.patch.2cd9eb8daf41@nixpkgs.nixlore.dev>
-In-Reply-To: <198887@nixpkgs.nixlore.dev>
-References: <198887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.dill: 0.3.5.1 -> 0.3.6
+Date: Tue, 01 Nov 2022 07:26:18 +0000
+Message-ID: <198883.rc1010160802@nixpkgs.nixlore.dev>
+In-Reply-To: <198883.patch.bba03d39a96f@nixpkgs.nixlore.dev>
+References: <198883@nixpkgs.nixlore.dev> <198883.patch.bba03d39a96f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198887/commits/2cd9eb8daf4173a14a35f05e6ad8dcba65ea2b9f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198883#discussion_r1010160802
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sunshine/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/dill/default.nix b/pkgs/development/python-modules/dill/default.nix
+> @@ -1,48 +1,35 @@
+> [...]
+> -    "test_importable"
+> -    "test_method_decorator"
+> -    "test_the_rest"
+> -    # test exception catching needs updating, can probably be removed with next update
+> -    "test_recursive_function"
+> -  ];
+> +  checkPhase = ''
+> +    python dill/tests/__main__.py
 
-diff --git a/pkgs/servers/sunshine/default.nix b/pkgs/servers/sunshine/default.nix
-index 583192019d34..93eccb74eab0 100644
---- a/pkgs/servers/sunshine/default.nix
-+++ b/pkgs/servers/sunshine/default.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sunshine";
--  version = "0.14.1";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "LizardByte";
-     repo = "Sunshine";
-     rev = "v${version}";
--    sha256 = "sha256-SB2DAOYf2izIwwRWEw2wt5L5oCDbb6YOqXw/z/PD1pQ=";
-+    sha256 = "sha256-/eekvpjopCivb2FJqh5W1G54GznLwdjk8ANOosdfuxw=";
-     fetchSubmodules = true;
-   };
- 
+```suggestion
+    ${python.interpreter} dill/tests/__main__.py
+```
+
+ALso, we should use the hooks.
+
+```nix
+  checkPhase = ''
+    runHook preCheck
+    ${python.interpreter} dill/tests/__main__.py
+    runHook postCheck
+  '';
+```
