@@ -1,30 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.av: 9.2.0 -> 10.0.0
-Date: Tue, 01 Nov 2022 23:29:16 +0000
-Message-ID: <199066.c1299353715@nixpkgs.nixlore.dev>
-In-Reply-To: <199066@nixpkgs.nixlore.dev>
-References: <199066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] verilator: update to 5.002
+Date: Tue, 01 Nov 2022 23:35:50 +0000
+Message-ID: <199068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199066#issuecomment-1299353715
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199068
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 199066` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  1 package failed to build:
+Update to 5.002 and enable the testsuite (based on a patch from @yangm2 in #109493)
 
-- home-assistant-component-tests.stream
+###### Things done
 
-  8 packages built:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested, as applicable
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- home-assistant-component-tests.alexa
-- home-assistant-component-tests.camera
-- home-assistant-component-tests.generic
-- home-assistant-component-tests.nest
-- python310Packages.av
-- python310Packages.stytra
-- python39Packages.av
-- python39Packages.stytra
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/199068
+base-commit: d28249cfd262baa408d840d91ff2b46d9578ce34
