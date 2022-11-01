@@ -1,43 +1,59 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Yorick van Pelt" <yorick@yorickvanpelt.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mariadb_107: drop ahead of 22.11 release
-Date: Tue, 01 Nov 2022 09:37:16 +0000
-Message-ID: <198914@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mariadb_107: drop ahead of 22.11 release
+Date: Tue, 01 Nov 2022 09:37:17 +0000
+Message-ID: <198914.patch.a089f7982355@nixpkgs.nixlore.dev>
+In-Reply-To: <198914@nixpkgs.nixlore.dev>
+References: <198914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198914/commits/a089f79823558cc33eb08d31ba47623ebf842019
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Supported until 2023-02, not long enough for 22.11.
-
-###### Description of changes
-
-Drop mariadb 10.0.7
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198914
-base-commit: 9346d33f4dacf203392a50f8e62307fbc9a7bb00
+ pkgs/servers/sql/mariadb/default.nix | 9 +--------
+ pkgs/top-level/all-packages.nix      | 1 -
+ 2 files changed, 1 insertion(+), 9 deletions(-)
+
+diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
+index 2796906fe03e..19a81db9a364 100644
+--- a/pkgs/servers/sql/mariadb/default.nix
++++ b/pkgs/servers/sql/mariadb/default.nix
+@@ -257,13 +257,6 @@ in
+       inherit (self.darwin) cctools;
+       inherit (self.darwin.apple_sdk.frameworks) CoreServices;
+     };
+-    mariadb_107 = self.callPackage generic {
+-      # Supported until 2023-02. TODO: remove ahead of 22.11 release.
+-      version = "10.7.6";
+-      hash = "sha256-erX7pDmQV33BdPG5a9NAszN8G9Rv48NmIgsJ0siNLqA=";
+-      inherit (self.darwin) cctools;
+-      inherit (self.darwin.apple_sdk.frameworks) CoreServices;
+-    };
+     mariadb_108 = self.callPackage generic {
+       # Supported until 2023-05
+       version = "10.8.5";
+@@ -272,7 +265,7 @@ in
+       inherit (self.darwin.apple_sdk.frameworks) CoreServices;
+     };
+     mariadb_109 = self.callPackage generic {
+-      # Supported until 2023-08(?)
++      # Supported until 2023-08
+       version = "10.9.3";
+       hash = "sha256-mh4imXL8zMgnDmM/aNP7gk2hUdz09T2h342UesqHa+4=";
+       inherit (self.darwin) cctools;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d08b09c37e3d..032fb2dc92b8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23983,7 +23983,6 @@ with pkgs;
+     mariadb_104
+     mariadb_105
+     mariadb_106
+-    mariadb_107
+     mariadb_108
+     mariadb_109
+   ;
