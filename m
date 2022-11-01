@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chart-testing: add runtimeInputs
-Date: Tue, 01 Nov 2022 10:09:49 +0000
-Message-ID: <198048.c1298304663@nixpkgs.nixlore.dev>
-In-Reply-To: <198048@nixpkgs.nixlore.dev>
-References: <198048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pianobooster: 0.7.2b -> 1.0.0
+Date: Tue, 01 Nov 2022 10:40:26 +0000
+Message-ID: <197900.merged.1667299226@nixpkgs.nixlore.dev>
+In-Reply-To: <197900@nixpkgs.nixlore.dev>
+References: <197900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198048#issuecomment-1298304663
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197900
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1338
+Merged into master as ddcd07f4a8ab984fe44016facb4b634c7cb3ba4b.
