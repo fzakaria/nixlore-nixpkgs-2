@@ -1,20 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.meshtastic: 1.3.44 -> 2.0.1
-Date: Tue, 01 Nov 2022 17:32:57 +0000
-Message-ID: <199003.c1298875051@nixpkgs.nixlore.dev>
-In-Reply-To: <199003@nixpkgs.nixlore.dev>
-References: <199003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] aspino, avy, glucose: fix build
+Date: Tue, 01 Nov 2022 17:33:06 +0000
+Message-ID: <198871.rc1010712260@nixpkgs.nixlore.dev>
+In-Reply-To: <198871.rc1010689134@nixpkgs.nixlore.dev>
+References: <198871@nixpkgs.nixlore.dev> <198871.rc1010689134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199003#issuecomment-1298875051
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198871#discussion_r1010712260
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 199003` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/science/logic/aspino/default.nix b/pkgs/applications/science/logic/aspino/default.nix
+> @@ -23,7 +23,10 @@ stdenv.mkDerivation {
+> [...]
+>      substituteInPlace Makefile \
+>        --replace "GCC = g++" "GCC = c++"
+> -
+> +    substituteInPlace src/main.cc \
+> +      --replace "defined(__linux__)" "defined(__linux__) && defined(__x86_64__)"
+> +    substituteInPlace src/MaxSatSolver.cc \
+> +      --replace "occ[i][sign(softLiterals[j])] > 0" "occ[i][sign(softLiterals[j])] != 0"
+>      patchShebangs .
 
-  2 packages built:
-
-- python310Packages.meshtastic
-- python39Packages.meshtastic
+Sorry I didn't get this: you mean move it to a patch file?
