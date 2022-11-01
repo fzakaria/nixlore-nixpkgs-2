@@ -1,54 +1,41 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vimPlugins: add tridactyl/vim-tridactyl
-Date: Tue, 01 Nov 2022 20:53:17 +0000
-Message-ID: <199042.patch.fbc52015b675@nixpkgs.nixlore.dev>
-In-Reply-To: <199042@nixpkgs.nixlore.dev>
-References: <199042@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fd: 8.4.0 -> 8.5.0
+Date: Tue, 01 Nov 2022 20:56:49 +0000
+Message-ID: <199043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199042/commits/fbc52015b6755e1f476467d7a526743c3baa6b55
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199043
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
- .../editors/vim/plugins/vim-plugin-names             |  1 +
- 2 files changed, 13 insertions(+)
+https://github.com/sharkdp/fd/releases/tag/v8.5.0
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index ba4bfa3fbd87..3282207ad797 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -12478,6 +12478,18 @@ final: prev:
-     meta.homepage = "https://github.com/bronson/vim-trailing-whitespace/";
-   };
- 
-+  vim-tridactyl = buildVimPluginFrom2Nix {
-+    pname = "vim-tridactyl";
-+    version = "2022-02-10";
-+    src = fetchFromGitHub {
-+      owner = "tridactyl";
-+      repo = "vim-tridactyl";
-+      rev = "f2eaa5d32614f6c35dad268dd4ed7ff33cae5070";
-+      sha256 = "139kl89k5alh8bpa4wywsmvjnxlxzsdbhxn2w8rvclhwgrhkzvgd";
-+    };
-+    meta.homepage = "https://github.com/tridactyl/vim-tridactyl/";
-+  };
-+
-   vim-tsx = buildVimPluginFrom2Nix {
-     pname = "vim-tsx";
-     version = "2017-03-16";
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index c9146135928f..a923677b7cfe 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -1047,6 +1047,7 @@ https://github.com/milkypostman/vim-togglelist/,,
- https://github.com/cespare/vim-toml/,,
- https://github.com/vimpostor/vim-tpipeline/,,
- https://github.com/bronson/vim-trailing-whitespace/,,
-+https://github.com/tridactyl/vim-tridactyl/,HEAD,
- https://github.com/ianks/vim-tsx/,,
- https://github.com/lumiliet/vim-twig/,,
- https://github.com/sodapopcan/vim-twiggy/,,
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/199043
+base-commit: 0377bdcfb4c3f817161addcc534538229985dafd
