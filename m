@@ -1,19 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] sourcehut: fix #198478
-Date: Tue, 01 Nov 2022 01:08:33 +0000
-Message-ID: <198720.c1297876759@nixpkgs.nixlore.dev>
-In-Reply-To: <198720@nixpkgs.nixlore.dev>
-References: <198720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metadata-cleaner: 2.2.3 -> 2.2.5
+Date: Tue, 01 Nov 2022 01:21:17 +0000
+Message-ID: <198758.merged.1667265677@nixpkgs.nixlore.dev>
+In-Reply-To: <198758@nixpkgs.nixlore.dev>
+References: <198758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198720#issuecomment-1297876759
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198758
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I do not know if this is still the case, but from my memory `propagatedNativeBuildInputs` will actually inject those dependencies into your runtime configuration.
-> 
-> If this is still the case you will be indirectly injecting conflicting versions of `sassc` and `node` - `sassc` is not as much of a problem but `node` might be a problem.
-
-This would only be at build time, AFAIK, where it's less likely to be a problem.
+Merged into master as 60426c0a356aba0d9a855e2edf4adc051810afc6.
