@@ -1,23 +1,46 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: add option mediaAutoRemove
-Date: Tue, 01 Nov 2022 21:48:50 +0000
-Message-ID: <199040.rc1010933993@nixpkgs.nixlore.dev>
-In-Reply-To: <199040.patch.dd272ce01f67@nixpkgs.nixlore.dev>
-References: <199040@nixpkgs.nixlore.dev> <199040.patch.dd272ce01f67@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pytest-doctestplus: 0.11.2 -> 0.12.1
+Date: Tue, 01 Nov 2022 21:49:15 +0000
+Message-ID: <198948.c1299258525@nixpkgs.nixlore.dev>
+In-Reply-To: <198948@nixpkgs.nixlore.dev>
+References: <198948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199040#discussion_r1010933993
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198948#issuecomment-1299258525
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -575,6 +583,38 @@ in {
->        path = with pkgs; [ file imagemagick ffmpeg ];
->      };
->  
-> +
-> +  systemd.services.mastodon-media-prune =
+Result of `nixpkgs-review pr 198948` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Please indent this at the same level as the surrounding context.
+  28 packages built:
+
+- python310Packages.aplpy
+- python310Packages.asdf
+- python310Packages.astropy-healpix
+- python310Packages.astroquery
+- python310Packages.drms
+- python310Packages.pyregion
+- python310Packages.pytest-astropy
+- python310Packages.pytest-doctestplus
+- python310Packages.pytest-filter-subpackage
+- python310Packages.pyvo
+- python310Packages.radio_beam
+- python310Packages.reproject
+- python310Packages.spectral-cube
+- python310Packages.sunpy
+- python39Packages.aplpy
+- python39Packages.asdf
+- python39Packages.astropy-healpix
+- python39Packages.astroquery
+- python39Packages.drms
+- python39Packages.pyregion
+- python39Packages.pytest-astropy
+- python39Packages.pytest-doctestplus
+- python39Packages.pytest-filter-subpackage
+- python39Packages.pyvo
+- python39Packages.radio_beam
+- python39Packages.reproject
+- python39Packages.spectral-cube
+- python39Packages.sunpy
