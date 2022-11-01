@@ -1,39 +1,56 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.oslo-log: 5.0.0 -> 5.0.1
-Date: Tue, 01 Nov 2022 14:39:41 +0000
-Message-ID: <198971@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.oslo-log: 5.0.0 -> 5.0.1
+Date: Tue, 01 Nov 2022 14:39:42 +0000
+Message-ID: <198971.patch.6f95836eda35@nixpkgs.nixlore.dev>
+In-Reply-To: <198971@nixpkgs.nixlore.dev>
+References: <198971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198971/commits/6f95836eda35a70c6c656494ef6e6421a47a7f45
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198971
-base-commit: 8a837a95ed519d667bda873eb3dfa9b5ec55858b
+ pkgs/development/python-modules/oslo-log/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/oslo-log/default.nix b/pkgs/development/python-modules/oslo-log/default.nix
+index 4b9920c577d3..0e5850da05ae 100644
+--- a/pkgs/development/python-modules/oslo-log/default.nix
++++ b/pkgs/development/python-modules/oslo-log/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , buildPythonPackage
+ , fetchPypi
++, eventlet
+ , oslo-config
+ , oslo-context
+ , oslo-serialization
+@@ -16,7 +17,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "oslo-log";
+-  version = "5.0.0";
++  version = "5.0.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
+@@ -24,7 +25,7 @@ buildPythonPackage rec {
+   src = fetchPypi {
+     pname = "oslo.log";
+     inherit version;
+-    hash = "sha256-c6tyNKii1QvfUmyHTfocsrEIO6+a2VvC64r1YkidTQE=";
++    hash = "sha256-+2Xy+dJEI/pt1urY7NIfZlxi4P2fkL8xHkwVO1+Kt+o=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -39,6 +40,7 @@ buildPythonPackage rec {
+   ];
+ 
+   checkInputs = [
++    eventlet
+     oslotest
+     pytestCheckHook
+   ];
