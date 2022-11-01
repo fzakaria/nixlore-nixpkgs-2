@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netatalk: FreeBSD patchset 3.1.13_3, critical fix
-Date: Tue, 01 Nov 2022 22:31:49 +0000
-Message-ID: <196933.rc1010962680@nixpkgs.nixlore.dev>
-In-Reply-To: <196933.patch.9e308ad4ea67@nixpkgs.nixlore.dev>
-References: <196933@nixpkgs.nixlore.dev> <196933.patch.9e308ad4ea67@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bottles: 2022.5.28-trento-3 -> 2022.10.14.1
+Date: Tue, 01 Nov 2022 22:39:00 +0000
+Message-ID: <196817.rc1010966263@nixpkgs.nixlore.dev>
+In-Reply-To: <196817.rc1004091302@nixpkgs.nixlore.dev>
+References: <196817@nixpkgs.nixlore.dev> <196817.rc1004091302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196933#discussion_r1010962680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196817#discussion_r1010966263
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/netatalk/default.nix b/pkgs/tools/filesystems/netatalk/default.nix
-> @@ -1,14 +1,15 @@
+> diff --git a/pkgs/applications/misc/bottles/vulkan_icd.patch b/pkgs/applications/misc/bottles/vulkan_icd.patch
+> @@ -0,0 +1,17 @@
 > [...]
-> +, fetchpatch }:
->  
->  stdenv.mkDerivation rec {
->    pname = "netatalk";
-> -  version = "3.1.13";
-> +  release = "3.1.13";
-> +  patch = "3";
-> +  version = "${release}_${patch}";
+> + class VulkanUtils:
+> +     __vk_icd_dirs = [
+> +-        "/usr/share/vulkan",
+> +-        "/etc/vulkan",
+> +-        "/usr/local/share/vulkan",
+> +-        "/usr/local/etc/vulkan"
+> ++        "/run/opengl-driver/share/vulkan/",
+> ++        "/run/opengl-driver-32/share/vulkan/",
 
-Why do we differentiate this? patch or version is never used, only release.
+Please keep the FHS paths otherwise the package is broken when nixpkgs is used on another distro.
