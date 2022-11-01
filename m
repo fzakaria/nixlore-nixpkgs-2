@@ -1,36 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.sqlmap: 1.6.10 -> 1.6.11
-Date: Tue, 01 Nov 2022 23:20:56 +0000
-Message-ID: <199067.patch.34685273731b@nixpkgs.nixlore.dev>
-In-Reply-To: <199067@nixpkgs.nixlore.dev>
-References: <199067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.av: 9.2.0 -> 10.0.0
+Date: Tue, 01 Nov 2022 23:29:16 +0000
+Message-ID: <199066.c1299353715@nixpkgs.nixlore.dev>
+In-Reply-To: <199066@nixpkgs.nixlore.dev>
+References: <199066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199067/commits/34685273731b7f841fb3aa3440b24fff3bb7f6a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199066#issuecomment-1299353715
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sqlmap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 199066` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/sqlmap/default.nix b/pkgs/development/python-modules/sqlmap/default.nix
-index 23a6de2c955a..791da716c56b 100644
---- a/pkgs/development/python-modules/sqlmap/default.nix
-+++ b/pkgs/development/python-modules/sqlmap/default.nix
-@@ -7,11 +7,11 @@
- 
- buildPythonPackage rec {
-   pname = "sqlmap";
--  version = "1.6.10";
-+  version = "1.6.11";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-gBDHRV+5N9dcsH/55I6AcguiJSIP57fUtQJ6sMGPzyg=";
-+    sha256 = "sha256-/zucBRLf5qnRURS0YS3Zv4jxRZYOIGtzPBepQ7a2nvs=";
-   };
- 
-   postPatch = ''
+  1 package failed to build:
+
+- home-assistant-component-tests.stream
+
+  8 packages built:
+
+- home-assistant-component-tests.alexa
+- home-assistant-component-tests.camera
+- home-assistant-component-tests.generic
+- home-assistant-component-tests.nest
+- python310Packages.av
+- python310Packages.stytra
+- python39Packages.av
+- python39Packages.stytra
