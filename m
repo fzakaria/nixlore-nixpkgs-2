@@ -1,15 +1,27 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbt: 1.7.2 -> 1.7.3
-Date: Tue, 01 Nov 2022 16:01:59 +0000
-Message-ID: <198879.merged.1667318519@nixpkgs.nixlore.dev>
-In-Reply-To: <198879@nixpkgs.nixlore.dev>
-References: <198879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apfel: fix build on aarch64-darwin
+Date: Tue, 01 Nov 2022 16:02:46 +0000
+Message-ID: <198947.rc1010608370@nixpkgs.nixlore.dev>
+In-Reply-To: <198947.patch.eb82321149ff@nixpkgs.nixlore.dev>
+References: <198947@nixpkgs.nixlore.dev> <198947.patch.eb82321149ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198879
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198947#discussion_r1010608370
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c79ecc1b3affcdbdaa527e75930b7ea09e38d01f.
+> diff --git a/pkgs/development/libraries/physics/apfel/default.nix b/pkgs/development/libraries/physics/apfel/default.nix
+> @@ -11,15 +20,31 @@ stdenv.mkDerivation rec {
+> [...]
+> +    lhapdf
+> +    swig
+> +    python3
+> +    zlib
+> +  ];
+> +
+> +  cmakeFlags = [
+> +    "-DPYTHON_SITE_PACKAGES=${placeholder "out"}/lib/${python3.libPrefix}/site-packages"
+
+How is this an aarch64-specific issue?
