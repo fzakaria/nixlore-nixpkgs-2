@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] irssi: 1.4.2 -> 1.4.3
-Date: Tue, 01 Nov 2022 07:28:21 +0000
-Message-ID: <198828.merged.1667287701@nixpkgs.nixlore.dev>
-In-Reply-To: <198828@nixpkgs.nixlore.dev>
-References: <198828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.dill: 0.3.5.1 -> 0.3.6
+Date: Tue, 01 Nov 2022 07:29:03 +0000
+Message-ID: <198883.rc1010163359@nixpkgs.nixlore.dev>
+In-Reply-To: <198883.rc1010160802@nixpkgs.nixlore.dev>
+References: <198883@nixpkgs.nixlore.dev> <198883.rc1010160802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198828
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198883#discussion_r1010163359
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2374834877a7a89b522ad2a06f3b2f0f2a2643a7.
+> diff --git a/pkgs/development/python-modules/dill/default.nix b/pkgs/development/python-modules/dill/default.nix
+> @@ -1,48 +1,35 @@
+> [...]
+> -    "test_importable"
+> -    "test_method_decorator"
+> -    "test_the_rest"
+> -    # test exception catching needs updating, can probably be removed with next update
+> -    "test_recursive_function"
+> -  ];
+> +  checkPhase = ''
+> +    python dill/tests/__main__.py
+
+I didn't know about `${python.interpreter}`. Thanks for teaching me about that and for catching the missing hooks.
