@@ -1,92 +1,254 @@
-From: "Jiajie Chen" <c@jia.je>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.brian2: init at 2.5.1
-Date: Tue, 01 Nov 2022 07:18:22 +0000
-Message-ID: <198885.patch.18d6f1352087@nixpkgs.nixlore.dev>
-In-Reply-To: <198885@nixpkgs.nixlore.dev>
-References: <198885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python310Packages.mezzanine: add missing extra dependency
+Date: Tue, 01 Nov 2022 07:19:07 +0000
+Message-ID: <198709.c1298121598@nixpkgs.nixlore.dev>
+In-Reply-To: <198709@nixpkgs.nixlore.dev>
+References: <198709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198885/commits/18d6f13520878b2b7f2fdc9b57b21b2ad925c38a
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198709#issuecomment-1298121598
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/brian2/default.nix         | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/brian2/default.nix
+Result of `nixpkgs-review pr 198709` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/brian2/default.nix b/pkgs/development/python-modules/brian2/default.nix
-new file mode 100644
-index 000000000000..52149b883060
---- /dev/null
-+++ b/pkgs/development/python-modules/brian2/default.nix
-@@ -0,0 +1,53 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, cython
-+, jinja2
-+, numpy
-+, pyparsing
-+, setuptools
-+, sympy
-+, pytest
-+, pytest-xdist
-+, python
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "brian2";
-+  version = "2.5.1";
-+
-+  src = fetchPypi {
-+    pname = "Brian2";
-+    inherit version;
-+    sha256 = "sha256-x1EcS7PFCsjPYsq3Lt87SJRW4J5DE/OfdFs3NuyHiLw=";
-+  };
-+
-+  propagatedBuildInputs = [
-+    cython
-+    jinja2
-+    numpy
-+    pyparsing
-+    setuptools
-+    sympy
-+  ];
-+
-+  checkInputs = [
-+    pytest
-+    pytest-xdist
-+  ];
-+
-+  checkPhase = ''
-+    runHook preCheck
-+    # Cython cache lies in home directory
-+    export HOME=$(mktemp -d)
-+    cd $HOME && ${python.interpreter} -c "import brian2;assert brian2.test()"
-+    runHook postCheck
-+  '';
-+
-+  meta = with lib; {
-+    description = "A clock-driven simulator for spiking neural networks";
-+    homepage = "https://briansimulator.org/";
-+    license = licenses.cecill21;
-+    maintainers = with maintainers; [ jiegec ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index af0c07084a9f..ad4f457442c0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1372,6 +1372,8 @@ self: super: with self; {
- 
-   brelpy = callPackage ../development/python-modules/brelpy { };
- 
-+  brian2 = callPackage ../development/python-modules/brian2 { };
-+
-   broadlink = callPackage ../development/python-modules/broadlink { };
- 
-   brother = callPackage ../development/python-modules/brother { };
+  1 package marked as broken and skipped:
+
+- zerobin
+
+  61 packages failed to build:
+
+- manim
+- python310Packages.arviz
+- python310Packages.augmax
+- python310Packages.batchspawner
+- python310Packages.dalle-mini
+- python310Packages.dockerspawner
+- python310Packages.elegy
+- python310Packages.jupyterhub
+- python310Packages.jupyterhub-ldapauthenticator
+- python310Packages.jupyterhub-systemdspawner
+- python310Packages.jupyterhub-tmpauthenticator
+- python310Packages.oauthenticator
+- python310Packages.pymc
+- python310Packages.pymoo
+- python310Packages.qiskit
+- python310Packages.qiskit-aer
+- python310Packages.qiskit-finance
+- python310Packages.qiskit-ibmq-provider
+- python310Packages.qiskit-ignis
+- python310Packages.qiskit-machine-learning
+- python310Packages.qiskit-nature
+- python310Packages.qiskit-optimization
+- python310Packages.qiskit-terra
+- python310Packages.spacy
+- python310Packages.spacy-transformers
+- spyder (python310Packages.spyder)
+- python310Packages.textacy
+- python310Packages.treex
+- python39Packages.arviz
+- python39Packages.augmax
+- python39Packages.dalle-mini
+- python39Packages.elegy
+- python39Packages.modeled
+- python39Packages.pymc
+- python39Packages.pymoo
+- python39Packages.qiskit
+- python39Packages.qiskit-aer
+- python39Packages.qiskit-finance
+- python39Packages.qiskit-ibmq-provider
+- python39Packages.qiskit-ignis
+- python39Packages.qiskit-machine-learning
+- python39Packages.qiskit-nature
+- python39Packages.qiskit-optimization
+- python39Packages.qiskit-terra
+- python39Packages.robotframework-tools
+- python39Packages.spacy
+- python39Packages.spacy-transformers
+- python39Packages.spyder
+- python39Packages.textacy
+- python39Packages.treex
+- sourcehut.buildsrht
+- sourcehut.dispatchsrht
+- sourcehut.gitsrht
+- sourcehut.hgsrht
+- sourcehut.hubsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sourcehut.metasrht
+- sourcehut.pastesrht
+- sourcehut.todosrht
+- wolfram-notebook
+
+  168 packages built:
+
+- apache-airflow (python310Packages.apache-airflow)
+- banking
+- check_systemd
+- dialect
+- dtrx
+- evdevremapkeys
+- home-assistant-component-tests.google_translate
+- ihaskell
+- isso
+- jupyter
+- keepkey_agent (python310Packages.keepkey_agent)
+- ledger_agent (python310Packages.ledger_agent)
+- luigi
+- mailman-web
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- mnemosyne
+- netbox
+- onlykey-agent
+- opsdroid
+- pgadmin4
+- pypiserver (python310Packages.pypiserver)
+- python310Packages.Nikola
+- python310Packages.Pweave
+- python310Packages.ansible-kernel
+- python310Packages.ansible-runner
+- python310Packages.bleach
+- python310Packages.bleach-allowlist
+- python310Packages.datashader
+- python310Packages.einops
+- python310Packages.fints
+- python310Packages.flask-security-too
+- python310Packages.folium
+- python310Packages.formbox
+- python310Packages.gtts
+- python310Packages.holoviews
+- python310Packages.hvplot
+- python310Packages.invocations
+- python310Packages.jupyter
+- python310Packages.jupyter-lsp
+- python310Packages.jupyter-server-mathjax
+- python310Packages.jupyter-sphinx
+- python310Packages.jupyter_server
+- python310Packages.jupyterlab
+- python310Packages.jupyterlab-git
+- python310Packages.jupyterlab-lsp
+- python310Packages.jupyterlab_launcher
+- python310Packages.jupyterlab_server
+- python310Packages.jupytext
+- python310Packages.langcodes
+- python310Packages.language-data
+- python310Packages.libagent
+- python310Packages.livelossplot
+- python310Packages.marisa-trie
+- python310Packages.mezzanine
+- python310Packages.mkdocs-jupyter
+- python310Packages.nagiosplugin
+- python310Packages.nbclassic
+- python310Packages.nbconflux
+- python310Packages.nbconvert
+- python310Packages.nbdime
+- python310Packages.nbsmoke
+- python310Packages.nbsphinx
+- python310Packages.ndjson
+- python310Packages.nix-kernel
+- python310Packages.notebook
+- python310Packages.notebook-shim
+- python310Packages.notedown
+- python310Packages.osmnx
+- python310Packages.panel
+- python310Packages.phik
+- python310Packages.python-daemon
+- python310Packages.readme
+- python310Packages.readme_renderer
+- python310Packages.restview
+- python310Packages.salmon-mail
+- python310Packages.textx
+- python310Packages.toggl-cli
+- trezor_agent (python310Packages.trezor_agent)
+- twine (python310Packages.twine)
+- python310Packages.vega
+- python310Packages.wheel-inspect
+- python310Packages.wordfreq
+- python310Packages.xarray-einstats
+- python39Packages.Nikola
+- python39Packages.Pweave
+- python39Packages.ansible-kernel
+- python39Packages.ansible-runner
+- python39Packages.apache-airflow
+- python39Packages.batchspawner
+- python39Packages.bleach
+- python39Packages.bleach-allowlist
+- python39Packages.datashader
+- python39Packages.dockerspawner
+- python39Packages.einops
+- python39Packages.fints
+- python39Packages.flask-security-too
+- python39Packages.folium
+- python39Packages.formbox
+- python39Packages.gtts
+- python39Packages.holoviews
+- python39Packages.hvplot
+- python39Packages.invocations
+- python39Packages.jupyter
+- python39Packages.jupyter-lsp
+- python39Packages.jupyter-server-mathjax
+- python39Packages.jupyter-sphinx
+- python39Packages.jupyter_server
+- python39Packages.jupyterhub
+- python39Packages.jupyterhub-ldapauthenticator
+- python39Packages.jupyterhub-systemdspawner
+- python39Packages.jupyterhub-tmpauthenticator
+- python39Packages.jupyterlab
+- python39Packages.jupyterlab-git
+- python39Packages.jupyterlab-lsp
+- python39Packages.jupyterlab_launcher
+- python39Packages.jupyterlab_server
+- python39Packages.jupytext
+- python39Packages.keepkey_agent
+- python39Packages.langcodes
+- python39Packages.language-data
+- python39Packages.ledger_agent
+- python39Packages.libagent
+- python39Packages.livelossplot
+- python39Packages.marisa-trie
+- python39Packages.mezzanine
+- python39Packages.mkdocs-jupyter
+- python39Packages.moretools
+- python39Packages.nagiosplugin
+- python39Packages.nbclassic
+- python39Packages.nbconflux
+- python39Packages.nbconvert
+- python39Packages.nbdime
+- python39Packages.nbsmoke
+- python39Packages.nbsphinx
+- python39Packages.ndjson
+- python39Packages.nix-kernel
+- python39Packages.notebook
+- python39Packages.notebook-shim
+- python39Packages.notedown
+- python39Packages.oauthenticator
+- python39Packages.osmnx
+- python39Packages.panel
+- python39Packages.phik
+- python39Packages.pypiserver
+- python39Packages.python-daemon
+- python39Packages.readme
+- python39Packages.readme_renderer
+- python39Packages.restview
+- python39Packages.salmon-mail
+- python39Packages.textx
+- python39Packages.toggl-cli
+- python39Packages.trezor_agent
+- python39Packages.twine
+- python39Packages.vega
+- python39Packages.wheel-inspect
+- python39Packages.wordfreq
+- python39Packages.xarray-einstats
+- python39Packages.zetup
+- quarto
+- sage
+- sageWithDoc
+- sourcehut.coresrht
+- strictdoc
+- sublime-music
+- tandoor-recipes
+- wlc
