@@ -1,17 +1,27 @@
-From: "rski" <rski@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopls: 0.9.5 -> 0.10.0
-Date: Tue, 01 Nov 2022 13:03:47 +0000
-Message-ID: <198924.r1163296222@nixpkgs.nixlore.dev>
-In-Reply-To: <198924@nixpkgs.nixlore.dev>
-References: <198924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.authlib: 1.0.1 -> 1.1.0
+Date: Tue, 01 Nov 2022 13:07:10 +0000
+Message-ID: <198906.rc1010405061@nixpkgs.nixlore.dev>
+In-Reply-To: <198906.patch.e88df671f29d@nixpkgs.nixlore.dev>
+References: <198906@nixpkgs.nixlore.dev> <198906.patch.e88df671f29d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198924#pullrequestreview-1163296222
-X-GitHub-Login: rski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198906#discussion_r1010405061
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/authlib/default.nix b/pkgs/development/python-modules/authlib/default.nix
+> @@ -1,35 +1,68 @@
+> [...]
+> +    cryptography
+> +    requests
+> +  ];
+>  
+> -  checkInputs = [ mock pytest ];
+> +  checkInputs = [
+> +    cachelib
+> +    django
 
-Reviewed-by: rski <rski@users.noreply.github.com>
+I don't think it's needed since you disable `tests/django`. All tests pass for me with the `django` check dep removed.
