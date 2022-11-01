@@ -1,70 +1,64 @@
 From: "Netali" <me@netali.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] libnss-mysql: init at 1.7.1
-Date: Tue, 01 Nov 2022 14:52:12 +0000
-Message-ID: <198984.patch.e1a02c658f06@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] pam_mysql: init at 1.0.0-beta2
+Date: Tue, 01 Nov 2022 14:52:13 +0000
+Message-ID: <198984.patch.19898fa6a546@nixpkgs.nixlore.dev>
 In-Reply-To: <198984@nixpkgs.nixlore.dev>
 References: <198984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198984/commits/e1a02c658f06ee62a2b5f8d3953a6570ebd830c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198984/commits/19898fa6a54609fcb50cce2462c074dfa197157e
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a2ac470fb209e5af789912ebd7c531b6bd32bbf7)
+(cherry picked from commit 5c2783bccba5e6c27c2e9456a79447864d48e97a)
 ---
- .../linux/libnss-mysql/default.nix            | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/os-specific/linux/libnss-mysql/default.nix
+ pkgs/os-specific/linux/pam_mysql/default.nix | 24 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/pam_mysql/default.nix
 
-diff --git a/pkgs/os-specific/linux/libnss-mysql/default.nix b/pkgs/os-specific/linux/libnss-mysql/default.nix
+diff --git a/pkgs/os-specific/linux/pam_mysql/default.nix b/pkgs/os-specific/linux/pam_mysql/default.nix
 new file mode 100644
-index 000000000000..77e629b03074
+index 000000000000..807899cf2b28
 --- /dev/null
-+++ b/pkgs/os-specific/linux/libnss-mysql/default.nix
-@@ -0,0 +1,30 @@
-+{ lib, stdenv, fetchFromGitHub, autoreconfHook, which, libmysqlclient }:
++++ b/pkgs/os-specific/linux/pam_mysql/default.nix
+@@ -0,0 +1,24 @@
++{ lib, stdenv, fetchFromGitHub, meson, ninja, pam, pkg-config, libmysqlclient, mariadb }:
 +
 +stdenv.mkDerivation rec {
-+  pname = "libnss-mysql";
-+  version = "1.7.1";
++  pname = "pam_mysql";
++  version = "1.0.0-beta2";
 +
 +  src = fetchFromGitHub {
-+    owner = "saknopper";
-+    repo = "libnss-mysql";
-+    rev = "v${version}";
-+    sha256 = "1fhsswa3h2nkhjkyjxxqnj07rlx6bmfvd8j521snimx2jba8h0d6";
++    owner = "NigelCunningham";
++    repo = "pam-MySQL";
++    rev = version;
++    sha256 = "07acf0hbhkd0kg49gnj4nb5ilnv3v4xx3dsggvzvjg8gi3cjmsap";
 +  };
 +
-+  nativeBuildInputs = [ autoreconfHook which ];
-+  buildInputs = [ libmysqlclient ];
-+
-+  configureFlags = [ "--sysconfdir=/etc" ];
-+  installFlags = [ "sysconfdir=$(out)/etc" ];
-+  postInstall = ''
-+    rm -r $out/etc
-+  '';
++  nativeBuildInputs = [ meson pkg-config ninja ];
++  buildInputs = [ pam libmysqlclient mariadb ];
 +
 +  meta = with lib; {
-+    description = "MySQL module for the Solaris Nameservice Switch (NSS)";
-+    homepage = "https://github.com/saknopper/libnss-mysql";
++    description = "PAM authentication module against a MySQL database";
++    homepage = "https://github.com/NigelCunningham/pam-MySQL";
 +    license = licenses.gpl2Plus;
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [ netali ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index de1cbb2c31d2..2bb2f8e4d97b 100644
+index 2bb2f8e4d97b..791c33b66a7e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -3859,6 +3859,8 @@ with pkgs;
+@@ -23703,6 +23703,8 @@ with pkgs;
  
-   libndtypes = callPackage ../development/libraries/libndtypes { };
+   pam_mount = callPackage ../os-specific/linux/pam_mount { };
  
-+  libnss-mysql = callPackage ../os-specific/linux/libnss-mysql { };
++  pam_mysql = callPackage ../os-specific/linux/pam_mysql { };
 +
-   libxnd = callPackage ../development/libraries/libxnd { };
+   pam_p11 = callPackage ../os-specific/linux/pam_p11 { };
  
-   lifeograph = callPackage ../applications/editors/lifeograph { };
+   pam_pgsql = callPackage ../os-specific/linux/pam_pgsql { };
