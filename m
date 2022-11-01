@@ -1,93 +1,43 @@
-From: =?utf-8?q?Jakub_Soko=C5=82owski?= <jakub@status.im>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxdeployqt: init at 20220821, 5fa79fa1
-Date: Tue, 01 Nov 2022 10:39:16 +0000
-Message-ID: <198922.patch.966f0bb6a4a5@nixpkgs.nixlore.dev>
-In-Reply-To: <198922@nixpkgs.nixlore.dev>
-References: <198922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] json-plot: init at 1.1.12
+Date: Tue, 01 Nov 2022 10:44:19 +0000
+Message-ID: <198923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198922/commits/966f0bb6a4a554f6045a5ce266caf3533b358b03
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198923
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes Linux applications self-contained by copying in the libraries and
-plugins that the application uses, and optionally generates an AppImage.
-Can be used for Qt and other applications.
+###### Description of changes
 
-Signed-off-by: Jakub Sokołowski <jakub@status.im>
+Dead simple terminal plots from JSON (or CSV) data. Bar charts, line charts, scatter plots, histograms and heatmaps are supported.
+
+Fixes #85479
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../tools/linuxdeployqt/default.nix           | 49 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/tools/linuxdeployqt/default.nix
-
-diff --git a/pkgs/development/tools/linuxdeployqt/default.nix b/pkgs/development/tools/linuxdeployqt/default.nix
-new file mode 100644
-index 000000000000..7b3f78c9494f
---- /dev/null
-+++ b/pkgs/development/tools/linuxdeployqt/default.nix
-@@ -0,0 +1,49 @@
-+{ lib, stdenv, fetchFromGitHub, cmake, qtbase }:
-+
-+# WARNING: Supported only for use with glibc version 2.27 or older.
-+# In order to use it with newer glibc you can use the following flags:
-+# -unsupported-allow-new-glibc and -unsupported-bundle-everything
-+# https://github.com/probonopd/linuxdeployqt/issues/340
-+stdenv.mkDerivation rec {
-+  pname = "linuxdeployqt";
-+  version = "20220821";
-+  commit = "5fa79fa1df0788b45ed04963d7478d4e68fda2f8c";
-+  name = "${pname}-${version}-${lib.substring 0 8 commit}";
-+
-+  src = fetchFromGitHub {
-+    owner = "probonopd";
-+    repo = "linuxdeployqt";
-+    rev = commit;
-+    sha256 = "sha256-HNReONrdDnJf+s48m/vxmrkuba+1KmRwYTjtj+QKioo=";
-+  };
-+
-+  cmakeFlags = [
-+    "-DGIT_COMMIT=${commit}"
-+    "-DGIT_TAG_NAME=${version}"
-+  ];
-+
-+  TRAVIS_BUILD_NUMBER = version;
-+
-+  dontWrapQtApps = true;
-+
-+  buildInputs = [ qtbase ];
-+  nativeBuildInputs = [ cmake ];
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp tools/linuxdeployqt/linuxdeployqt $out/bin
-+  '';
-+
-+  meta = with lib; {
-+    description = "Tool for bundling QT AppImages";
-+    longDescription = ''
-+      Makes Linux applications self-contained by copying in the libraries and
-+      plugins that the application uses, and optionally generates an AppImage.
-+      Can be used for Qt and other applications.
-+    '';
-+    homepage = "https://github.com/probonopd/linuxdeployqt";
-+    license = with licenses; [ gpl3 lgpl3 ];
-+    maintainers = with maintainers; [ jakubgs ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 550cbd3a9ddb..b95c5d311932 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1365,6 +1365,8 @@ with pkgs;
- 
-   license-generator = callPackage ../tools/misc/license-generator { };
- 
-+  linuxdeployqt = libsForQt5.callPackage ../development/tools/linuxdeployqt { };
-+
-   linux-router = callPackage ../tools/networking/linux-router { };
- 
-   linux-router-without-wifi = linux-router.override { useWifiDependencies = false; };
+GitHub: https://github.com/NixOS/nixpkgs/pull/198923
+base-commit: b6c3da4fc104651eeb93d639611d0f0d3c776e39
