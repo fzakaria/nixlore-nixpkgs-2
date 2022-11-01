@@ -1,40 +1,25 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_10/10]_terraform-providers.tls:_4.0.3_=E2=86=92_4.0.4?=
-Date: Tue, 01 Nov 2022 04:10:10 +0000
-Message-ID: <198876.patch.044717ac07a8@nixpkgs.nixlore.dev>
-In-Reply-To: <198876@nixpkgs.nixlore.dev>
-References: <198876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] arrow-cpp: 9.0.0 -> 10.0.1
+Date: Tue, 01 Nov 2022 04:36:35 +0000
+Message-ID: <198805.rc1010062761@nixpkgs.nixlore.dev>
+In-Reply-To: <198805.r1162818147@nixpkgs.nixlore.dev>
+References: <198805@nixpkgs.nixlore.dev> <198805.r1162818147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198876/commits/044717ac07a867cc5fddfeb07db578b26382597c
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198805#discussion_r1010062761
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -19103,7 +19106,7 @@ with pkgs;
+>    grpc = callPackage ../development/libraries/grpc {
+>      # grpc builds with c++14 so abseil must also be built that way
+>      abseil-cpp = abseil-cpp_202111.override {
+> -      cxxStandard = "14";
+> +      cxxStandard = "17";
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index e364bbbc5a7f..b32922be8a8d 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1165,13 +1165,13 @@
-     "version": "0.9.0"
-   },
-   "tls": {
--    "hash": "sha256-q3zt+5zd/bJ42sWbFwuE+rDyHHcZoVBZF4c61aJJkMs=",
-+    "hash": "sha256-DBOkfvT0+mlgaWiBHggZUKvHL8jLZjQjRi0xFZKgcoM=",
-     "owner": "hashicorp",
-     "provider-source-address": "registry.terraform.io/hashicorp/tls",
-     "repo": "terraform-provider-tls",
--    "rev": "v4.0.3",
--    "vendorHash": "sha256-tW4e+QETPSykMEosahs68VeagToqWWe4ZUQN49gpHHM=",
--    "version": "4.0.3"
-+    "rev": "v4.0.4",
-+    "vendorHash": "sha256-k7aW5ZD6pAtdT6tTXy8YaJlFS5WR5FzPd9eINgPBYJM=",
-+    "version": "4.0.4"
-   },
-   "triton": {
-     "deleteVendor": true,
+C++17 is the default standard of current `stdenv.cc` on linux and darwin. Passing it explicitly changes the derivation and installs a copy of abseil that is identical to the default version under a new path. It's probably not an issue, but still a bit weird.
+
+Also, the current [staging next PR](https://github.com/NixOS/nixpkgs/pull/198236) contains a grpc bump that changes the abseil version to `202206`.
