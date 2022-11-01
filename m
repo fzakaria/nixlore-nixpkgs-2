@@ -1,17 +1,31 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] purescript: add aarch64-darwin to platforms list
-Date: Tue, 01 Nov 2022 22:34:28 +0000
-Message-ID: <198827.r1164136774@nixpkgs.nixlore.dev>
-In-Reply-To: <198827@nixpkgs.nixlore.dev>
-References: <198827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mgmt, nex: init at unstable
+Date: Tue, 01 Nov 2022 22:34:30 +0000
+Message-ID: <198963.rc1010964126@nixpkgs.nixlore.dev>
+In-Reply-To: <198963.patch.bb0323856c99@nixpkgs.nixlore.dev>
+References: <198963@nixpkgs.nixlore.dev> <198963.patch.bb0323856c99@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198827#pullrequestreview-1164136774
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198963#discussion_r1010964126
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/system/mgmt/default.nix b/pkgs/applications/system/mgmt/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +buildGoModule rec {
+> +  pname = "mgmt";
+> +  version = "0.0.22-20221024063838-${builtins.substring 0 12 rev}";
+> +
+> +  src = fetchFromGitHub {
+> +    inherit rev;
+> +    owner = "purpleidea";
+> +    repo = pname;
 
-Yeah I'm against it as well for the same reasons. We can add it once upstream publishes `aarch64-darwin` binary packages.
+```suggestion
+    owner = "purpleidea";
+    repo = "mgmt";
+    inherit rev;
+```
