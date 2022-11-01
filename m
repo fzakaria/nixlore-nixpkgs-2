@@ -1,17 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wireshark: 3.6.5 -> 4.0.1
-Date: Tue, 01 Nov 2022 09:04:25 +0000
-Message-ID: <198120.c1298238862@nixpkgs.nixlore.dev>
-In-Reply-To: <198120@nixpkgs.nixlore.dev>
-References: <198120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plasma5: make kpackage able to resolve dependencies
+Date: Tue, 01 Nov 2022 09:04:41 +0000
+Message-ID: <198287.c1298239093@nixpkgs.nixlore.dev>
+In-Reply-To: <198287@nixpkgs.nixlore.dev>
+References: <198287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198120#issuecomment-1298238862
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198287#issuecomment-1298239093
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think that `credslayer` might be broken on `unstable` already.
-
-I marked it as `broken`: https://github.com/NixOS/nixpkgs/pull/198909
+There is no desktop file...
