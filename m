@@ -1,15 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.qcelemental: 0.25.0 -> 0.25.1
-Date: Tue, 01 Nov 2022 23:19:46 +0000
-Message-ID: <199031.merged.1667344786@nixpkgs.nixlore.dev>
-In-Reply-To: <199031@nixpkgs.nixlore.dev>
-References: <199031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.nvim-treesitter: add tree sitter grammars
+Date: Tue, 01 Nov 2022 23:21:21 +0000
+Message-ID: <198606.rc1010989314@nixpkgs.nixlore.dev>
+In-Reply-To: <198606.rc1010913743@nixpkgs.nixlore.dev>
+References: <198606@nixpkgs.nixlore.dev> <198606.rc1010913743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199031
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198606#discussion_r1010989314
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95cb71b71b8ec97e687be40393b0807bf0103ba9.
+> diff --git a/doc/languages-frameworks/vim.section.md b/doc/languages-frameworks/vim.section.md
+> @@ -170,8 +170,8 @@ of precompiled grammars, you can use `nvim-treesitter.withPlugins` function:
+>        start = [
+>          (nvim-treesitter.withPlugins (
+>            plugins: with plugins; [
+> -            tree-sitter-nix
+> -            tree-sitter-python
+> +            nix
+> +            python
+
+there are definitely ways but im not sure if this is going to be worth it, since there might still be reasons to use the grammars from tree-sitter for example if its not included in nvim-treesitter
