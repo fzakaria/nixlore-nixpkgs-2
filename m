@@ -1,40 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.dulwich: 0.20.46 -> 0.20.50
-Date: Tue, 01 Nov 2022 16:00:16 +0000
-Message-ID: <199005.patch.1b43857a8e64@nixpkgs.nixlore.dev>
-In-Reply-To: <199005@nixpkgs.nixlore.dev>
-References: <199005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniupnpc_1: drop
+Date: Tue, 01 Nov 2022 16:00:41 +0000
+Message-ID: <198637.rc1010606163@nixpkgs.nixlore.dev>
+In-Reply-To: <198637.rc1010446267@nixpkgs.nixlore.dev>
+References: <198637@nixpkgs.nixlore.dev> <198637.rc1010446267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199005/commits/1b43857a8e64cdc9738cfde4bd7b3baa47208dcd
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198637#discussion_r1010606163
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dulwich/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -912,6 +912,7 @@ mapAliases ({
+>    minetestclient_4 = throw "minetestclient_4 has been removed from Nixpkgs; current version is available at minetest or minetestclient"; # added 2022-02-01
+>    minetestserver_4 = throw "minetestserver_4 has been removed from Nixpkgs; current version is available at minetestserver"; # added 2022-02-01
+>    minetime = throw "minetime has been removed from nixpkgs, because it was discontinued 2021-06-22"; # Added 2021-10-14
+> +  miniupnpc_1 = throw "miniupnpc_1 has been removed"; # Added 2022-10-30
 
-diff --git a/pkgs/development/python-modules/dulwich/default.nix b/pkgs/development/python-modules/dulwich/default.nix
-index 412009cc637a..a79de8f96c01 100644
---- a/pkgs/development/python-modules/dulwich/default.nix
-+++ b/pkgs/development/python-modules/dulwich/default.nix
-@@ -18,7 +18,7 @@
- }:
- 
- buildPythonPackage rec {
--  version = "0.20.46";
-+  version = "0.20.50";
-   pname = "dulwich";
-   format = "setuptools";
- 
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Tw6I//9dsVI9k9kvFSX+X6FhMY/7qtUCwbmzvnoGcXI=";
-+    hash = "sha256-UKlBeWssZ1vjm+co1UDBa1t853654bP4VWUOzmgy0r4=";
-   };
- 
-   LC_ALL = "en_US.UTF-8";
+Adressed in d7788c73037f9eeb721e9ec587f5d6987490afc6
