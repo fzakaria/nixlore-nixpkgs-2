@@ -1,23 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "kcalvinalvin" <kcalvinalvin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/postgresql: correct manual
-Date: Wed, 26 Oct 2022 12:53:39 +0000
-Message-ID: <160380.rc1005639238@nixpkgs.nixlore.dev>
-In-Reply-To: <160380.patch.af5f4b4958c8@nixpkgs.nixlore.dev>
-References: <160380@nixpkgs.nixlore.dev> <160380.patch.af5f4b4958c8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.compdb: init at 0.2.0
+Date: Tue, 01 Nov 2022 06:50:19 +0000
+Message-ID: <160492.rc1010124479@nixpkgs.nixlore.dev>
+In-Reply-To: <160492.rc962735066@nixpkgs.nixlore.dev>
+References: <160492@nixpkgs.nixlore.dev> <160492.rc962735066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160380#discussion_r1005639238
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160492#discussion_r1010124479
+X-GitHub-Login: kcalvinalvin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgresql.xml b/nixos/modules/services/databases/postgresql.xml
-> @@ -26,7 +26,8 @@
->  <xref linkend="opt-services.postgresql.enable"/> = true;
->  <xref linkend="opt-services.postgresql.package"/> = pkgs.postgresql_11;
->  </programlisting>
-> -   Note that you are required to specify the desired version of PostgreSQL (e.g. <literal>pkgs.postgresql_11</literal>). Since upgrading your PostgreSQL version requires a database dump and reload (see below), NixOS cannot provide a default value for <xref linkend="opt-services.postgresql.package"/> such as the most recent release of PostgreSQL.
-> +   Note that unless specified manually, the version of PostgreSQL is tied to <link xlink:href="options.html#opt-system.stateVersion">stateVersion</link>. Since upgrading your PostgreSQL version requires a database dump and reload (see below), NixOS cannot update <xref linkend="opt-services.postgresql.package"/> automatically to the most recent release of PostgreSQL.
+> diff --git a/pkgs/development/python-modules/compdb/default.nix b/pkgs/development/python-modules/compdb/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "Sarcasm";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "0ssq26hp7590zpygxmbyx5z0mqbcajbk94rwlipymj9qsam9s8wy";
+> +  };
+> +
+> +  checkPhase = ''
 
-Also please use either `<xref linkend="opt-system.stateVersion"/>`, or `<link xlink:href="#opt-system.stateVersion">stateVersion</link>` so that the documentation system checks the link for consistency.
+Applied the suggestion!
