@@ -1,22 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GoogleBot42" <GoogleBot42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apfel: fix build on aarch64-darwin
-Date: Tue, 01 Nov 2022 18:43:51 +0000
-Message-ID: <198947.rc1010778195@nixpkgs.nixlore.dev>
-In-Reply-To: <198947.rc1010719695@nixpkgs.nixlore.dev>
-References: <198947@nixpkgs.nixlore.dev> <198947.rc1010719695@nixpkgs.nixlore.dev>
+Subject: Re: X-server crashes on updating xrandr config using muxless nvidia card with external screen
+Date: Tue, 01 Nov 2022 18:46:37 +0000
+Message-ID: <199024.c1298959473@nixpkgs.nixlore.dev>
+In-Reply-To: <199024@nixpkgs.nixlore.dev>
+References: <199024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198947#discussion_r1010778195
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199024#issuecomment-1298959473
+X-GitHub-Login: GoogleBot42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/physics/apfel/default.nix b/pkgs/development/libraries/physics/apfel/default.nix
-> @@ -11,13 +11,15 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-fRdJ+C92tEC75iUwP9Tmm/EswrlA52eUo5fBjfieH9o=";
->    };
->  
-> +  nativeBuildInputs = [ autoreconfHook ];
+Yes you are correct.  That xrandr command is turning on reverse prime sync.  the `G0` is specific to reverse prime. https://us.download.nvidia.com/XFree86/Linux-x86_64/515.57/README/primerenderoffload.html
 
-Done.
+If I remember right, it will be `NVIDIA-0` if it's not using reverse prime. (aka prime sync)
