@@ -1,42 +1,25 @@
-From: "Alvar Penning" <post@0x21.biz>
+From: "Tungsten842" <Tungsten842@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libressl_3_6: 3.6.0 -> 3.6.1
-Date: Tue, 01 Nov 2022 07:51:36 +0000
-Message-ID: <198894.patch.f8dddc684e02@nixpkgs.nixlore.dev>
-In-Reply-To: <198894@nixpkgs.nixlore.dev>
-References: <198894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] linux_xanmod: update and drop obsolete
+Date: Tue, 01 Nov 2022 07:51:49 +0000
+Message-ID: <198818.rc1010177706@nixpkgs.nixlore.dev>
+In-Reply-To: <198818.rc1009774637@nixpkgs.nixlore.dev>
+References: <198818@nixpkgs.nixlore.dev> <198818.rc1009774637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198894/commits/f8dddc684e0272a045db7e88df993e13930b7fd9
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198818#discussion_r1010177706
+X-GitHub-Login: Tungsten842
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://ftp.openbsd.org/pub/OpenBSD/LibreSSL/libressl-3.6.1-relnotes.txt
----
- pkgs/development/libraries/libressl/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -836,6 +836,10 @@ mapAliases ({
+>    linux_rpi2 = linuxKernel.kernels.linux_rpi2;
+>    linux_rpi3 = linuxKernel.kernels.linux_rpi3;
+>    linux_rpi4 = linuxKernel.kernels.linux_rpi4;
+> +  linux_xanmod_stable = throw "linux_xanmod_stable was removed because it has reached its end of life upstream";
+> +  linuxPackages_xanmod_stable = throw "linuxPackages_xanmod_stable was removed because it has reached its end of life upstream";
+> +  linux_xanmod_tt = throw "linux_xanmod_tt was removed because upstream no longer offers this option"; # Added 2022-11-01
 
-diff --git a/pkgs/development/libraries/libressl/default.nix b/pkgs/development/libraries/libressl/default.nix
-index 000678652cad..e9f1a2d4bbdf 100644
---- a/pkgs/development/libraries/libressl/default.nix
-+++ b/pkgs/development/libraries/libressl/default.nix
-@@ -104,16 +104,7 @@ in {
-   };
- 
-   libressl_3_6 = generic {
--    version = "3.6.0";
--    hash = "sha256-GxLe/Lvb2+2oaSnkIQAK8PQjM63UgX/SbA2aGuxHhAQ=";
--
--    patches = [
--      # Fix endianness detection on aarch64-darwin, issue #181187
--      (fetchpatch {
--        name = "fix-endian-header-detection.patch";
--        url = "https://patch-diff.githubusercontent.com/raw/libressl-portable/portable/pull/771.patch";
--        sha256 = "sha256-in5U6+sl0HB9qMAtUL6Py4X2rlv0HsqRMIQhhM1oThE=";
--      })
--    ];
-+    version = "3.6.1";
-+    hash = "sha256-rPrGExbpO5GcKNYtUwN8pzTehcRrTXA/Gf2Dlc8AZ3Q=";
-   };
- }
+Well, the main version is currently the stable version and the latest version at the same time so it is a rename from stable -> main.
+We could also keep both versions pointing to the main version in case upstream want's to introduce a "latest" version again.
