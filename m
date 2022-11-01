@@ -1,51 +1,54 @@
-From: "jojosch" <jojosch@users.noreply.github.com>
+From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jellyfin{,-web}: 10.8.6 -> 10.8.7
-Date: Tue, 01 Nov 2022 08:26:46 +0000
-Message-ID: <198905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jellyfin-web: 10.8.6 -> 10.8.7
+Date: Tue, 01 Nov 2022 08:26:47 +0000
+Message-ID: <198905.patch.c0f65ad02111@nixpkgs.nixlore.dev>
+In-Reply-To: <198905@nixpkgs.nixlore.dev>
+References: <198905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198905/commits/c0f65ad021115d0867f5ba00173bfee17d5492f2
 X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/jellyfin/jellyfin/releases/tag/v10.8.7
-https://github.com/jellyfin/jellyfin/compare/v10.8.6...v10.8.7
-https://github.com/jellyfin/jellyfin-web/compare/v10.8.6...v10.8.7
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- jellyfin
-- jellyfin-media-player
-- jellyfin-web
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/198905
-base-commit: 37c2766e1ef2c3744a78955e3c6d8aabff653e96
+ pkgs/servers/jellyfin/node-deps.nix | 4 ++--
+ pkgs/servers/jellyfin/web.nix       | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/jellyfin/node-deps.nix b/pkgs/servers/jellyfin/node-deps.nix
+index 8720f4e419e0..5f8cd76c9d13 100644
+--- a/pkgs/servers/jellyfin/node-deps.nix
++++ b/pkgs/servers/jellyfin/node-deps.nix
+@@ -11817,8 +11817,8 @@ let
+   args = {
+     name = "jellyfin-web";
+     packageName = "jellyfin-web";
+-    version = "10.8.6";
+-    src = ../../../../../../../nix/store/zk40h20vcx9jpz7kcc8fdcn5b9rbxs5p-source;
++    version = "10.8.7";
++    src = ../../../../../../../nix/store/krfjzr2qxxnvgafvq08if2lcf53asfxs-source;
+     dependencies = [
+       sources."@ampproject/remapping-2.1.2"
+       (sources."@apideck/better-ajv-errors-0.3.3" // {
+diff --git a/pkgs/servers/jellyfin/web.nix b/pkgs/servers/jellyfin/web.nix
+index 72470aa8de8e..a3f32c029e67 100644
+--- a/pkgs/servers/jellyfin/web.nix
++++ b/pkgs/servers/jellyfin/web.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "jellyfin-web";
+-  version = "10.8.6";
++  version = "10.8.7";
+ 
+   src = fetchFromGitHub {
+     owner = "jellyfin";
+     repo = "jellyfin-web";
+     rev = "v${version}";
+-    sha256 = "6g00UjQyPaiimHNJBout/omyerqe2hCGChNkmojELOA=";
++    sha256 = "8WHXgNB7yay/LgKZWNKuPo30vbS7SEM9s+EPUMyhN/g=";
+   };
+ 
+   nativeBuildInputs = [
