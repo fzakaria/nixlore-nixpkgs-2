@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jan Solanti" <jhs@psonet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] draco: 1.5.3 -> 1.5.5
-Date: Tue, 01 Nov 2022 00:37:56 +0000
-Message-ID: <198860.patch.ff30df57d1f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] draco: add meta.changelog
+Date: Tue, 01 Nov 2022 00:37:57 +0000
+Message-ID: <198860.patch.be60d9ad17fe@nixpkgs.nixlore.dev>
 In-Reply-To: <198860@nixpkgs.nixlore.dev>
 References: <198860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198860/commits/ff30df57d1f071972945570fb4d04b8636700f28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198860/commits/be60d9ad17fea45d407fa36f1150cfbd2db0a21d
 X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/draco/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/draco/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/libraries/draco/default.nix b/pkgs/development/libraries/draco/default.nix
-index dfce8765062f..a3cd2167cb76 100644
+index a3cd2167cb76..1d6a2b4da91c 100644
 --- a/pkgs/development/libraries/draco/default.nix
 +++ b/pkgs/development/libraries/draco/default.nix
-@@ -16,14 +16,14 @@ let
-   cmakeBool = b: if b then "ON" else "OFF";
- in
- stdenv.mkDerivation rec {
--  version = "1.5.3";
-+  version = "1.5.5";
-   pname = "draco";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "draco";
-     rev = version;
--    sha256 = "sha256-LbWtZtgvZQdgwAGHVsouH6cAIVXP+9Q5n8KjzaBRrBQ=";
-+    sha256 = "sha256-WYWEUfBPz/Pt7sE8snG3/LnOA3DEUm/SUVLtsH7zG5g=";
-     fetchSubmodules = true;
-   };
- 
+@@ -50,6 +50,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Library for compressing and decompressing 3D geometric meshes and point clouds";
+     homepage = "https://google.github.io/draco/";
++    changelog = "https://github.com/google/draco/releases/tag/${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ jansol ];
+     platforms = platforms.all;
