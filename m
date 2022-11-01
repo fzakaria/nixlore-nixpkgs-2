@@ -1,17 +1,27 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: use acme locations only on port 80
-Date: Tue, 01 Nov 2022 23:23:58 +0000
-Message-ID: <199033.c1299350396@nixpkgs.nixlore.dev>
-In-Reply-To: <199033@nixpkgs.nixlore.dev>
-References: <199033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.authlib: 1.0.1 -> 1.1.0
+Date: Tue, 01 Nov 2022 23:26:42 +0000
+Message-ID: <198906.rc1010991819@nixpkgs.nixlore.dev>
+In-Reply-To: <198906.rc1010405061@nixpkgs.nixlore.dev>
+References: <198906@nixpkgs.nixlore.dev> <198906.rc1010405061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199033#issuecomment-1299350396
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198906#discussion_r1010991819
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-HTTP-01 validation requires a server listening on port 80 to serve the acmeLocation to LetsEncrypt. If you `forceSSL = false`, the assumption is that you aren't serving on port 80 at all, and thus you can't use HTTP-01 validation. This is where the confusion lies I believe - looking over the Nginx module I suppose it's possible to `forceSSL = false` and still have a port 80 listener (via the `listen` option on the vhost submodule).
+> diff --git a/pkgs/development/python-modules/authlib/default.nix b/pkgs/development/python-modules/authlib/default.nix
+> @@ -1,35 +1,68 @@
+> [...]
+> +    cryptography
+> +    requests
+> +  ];
+>  
+> -  checkInputs = [ mock pytest ];
+> +  checkInputs = [
+> +    cachelib
+> +    django
 
-In an abundance of caution we could keep the acmeLocation where it is to cover this scenario. However, @izorkin, does this PR fix an issue that you encountered or was it only for the sake of clean up?
+Thanks, removed.
