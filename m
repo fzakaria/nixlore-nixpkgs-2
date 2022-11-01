@@ -1,37 +1,27 @@
-From: "kilianar" <mail@kilianar.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] logseq: 0.8.9 -> 0.8.10
-Date: Tue, 01 Nov 2022 13:51:27 +0000
-Message-ID: <198952.patch.09e02af555cf@nixpkgs.nixlore.dev>
-In-Reply-To: <198952@nixpkgs.nixlore.dev>
-References: <198952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.{fsspec,gcsfs,s3fs}: 2022.8.2 -> 2022.10.0
+Date: Tue, 01 Nov 2022 13:53:29 +0000
+Message-ID: <198908.rc1010455383@nixpkgs.nixlore.dev>
+In-Reply-To: <198908.patch.186bd9088465@nixpkgs.nixlore.dev>
+References: <198908@nixpkgs.nixlore.dev> <198908.patch.186bd9088465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198952/commits/09e02af555cfcfc218f9127e572ea0029d9ff096
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198908#discussion_r1010455383
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/logseq/logseq/releases/tag/0.8.10
----
- pkgs/applications/misc/logseq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/fsspec/default.nix b/pkgs/development/python-modules/fsspec/default.nix
+> @@ -13,20 +13,21 @@
+> [...]
+>  , tqdm
+> +, nix-update-script
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "fsspec";
+> -  version = "2022.8.2";
+> +  version = "2022.10.0";
 
-diff --git a/pkgs/applications/misc/logseq/default.nix b/pkgs/applications/misc/logseq/default.nix
-index c79b70968615..26d5c3b65a36 100644
---- a/pkgs/applications/misc/logseq/default.nix
-+++ b/pkgs/applications/misc/logseq/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "logseq";
--  version = "0.8.9";
-+  version = "0.8.10";
- 
-   src = fetchurl {
-     url = "https://github.com/logseq/logseq/releases/download/${version}/logseq-linux-x64-${version}.AppImage";
--    sha256 = "sha256-s9xG2SLkuaz8wRK47ywSw9JjsJlRjaMNeRmQY0ZnrK8=";
-+    sha256 = "sha256-n6uRMkV/+U2M0/FjQJx0LIDGgeIX6TY58j2sweSmlbc=";
-     name = "${pname}-${version}.AppImage";
-   };
- 
+It's usually required to update [gcsfs](https://github.com/fsspec/gcsfs/blob/2022.10.0/requirements.txt#L6), [s3fs](https://github.com/fsspec/s3fs/blob/2022.10.0/requirements.txt#L2) and perhaps others modules in the process.
