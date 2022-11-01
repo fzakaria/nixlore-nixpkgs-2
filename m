@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vdirsyncer: init
-Date: Wed, 26 Oct 2022 20:22:19 +0000
-Message-ID: <161640.merged.1666815739@nixpkgs.nixlore.dev>
-In-Reply-To: <161640@nixpkgs.nixlore.dev>
-References: <161640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgsx86Darwin: init
+Date: Tue, 01 Nov 2022 22:37:12 +0000
+Message-ID: <161657.rc1010965436@nixpkgs.nixlore.dev>
+In-Reply-To: <161657.patch.6a995fa92c89@nixpkgs.nixlore.dev>
+References: <161657@nixpkgs.nixlore.dev> <161657.patch.6a995fa92c89@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161640
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161657#discussion_r1010965436
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d1f158bf0c9ccdbce0b3ecf4c2cf2969f7b2b95.
+> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+> @@ -213,6 +213,18 @@ let
+>        };
+>      } else throw "i686 Linux package set can only be used with the x86 family.";
+>  
+> +    # x86_64-darwin packages for aarch64-darwin users to use with Rosetta for incompatible packages
+> +    pkgsx86Darwin = if stdenv.hostPlatform.isDarwin then nixpkgsFun {
+
+```suggestion
+    pkgsx86_64Darwin = if stdenv.hostPlatform.isDarwin then nixpkgsFun {
+```
