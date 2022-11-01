@@ -1,36 +1,39 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.google-auth: 2.11.0 -> 2.14.0
-Date: Tue, 01 Nov 2022 14:47:38 +0000
-Message-ID: <198980.patch.1390c5b92945@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.google-auth-oauthlib: 0.5.2 -> 0.7.0
+Date: Tue, 01 Nov 2022 14:47:39 +0000
+Message-ID: <198980.patch.8b1566487dc9@nixpkgs.nixlore.dev>
 In-Reply-To: <198980@nixpkgs.nixlore.dev>
 References: <198980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198980/commits/1390c5b92945a7da0a1a572a6dea78df267ced14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198980/commits/8b1566487dc93a4c4496288f3e4ddc6cc7184cc0
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/google-auth/default.nix | 4 ++--
+ .../python-modules/google-auth-oauthlib/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-auth/default.nix b/pkgs/development/python-modules/google-auth/default.nix
-index 8a4c8474adc2..2a411783fff3 100644
---- a/pkgs/development/python-modules/google-auth/default.nix
-+++ b/pkgs/development/python-modules/google-auth/default.nix
-@@ -27,11 +27,11 @@
+diff --git a/pkgs/development/python-modules/google-auth-oauthlib/default.nix b/pkgs/development/python-modules/google-auth-oauthlib/default.nix
+index d5e7848b3e46..9f70702883a0 100644
+--- a/pkgs/development/python-modules/google-auth-oauthlib/default.nix
++++ b/pkgs/development/python-modules/google-auth-oauthlib/default.nix
+@@ -12,14 +12,14 @@
  
  buildPythonPackage rec {
-   pname = "google-auth";
--  version = "2.11.0";
-+  version = "2.14.0";
+   pname = "google-auth-oauthlib";
+-  version = "0.5.2";
++  version = "0.7.0";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-7WXs+faBgyKY4pMo4e8KNnbjcysuVvQVMtRfcKIt4Ps=";
-+    sha256 = "sha256-zySBeFXYdO3i79BxqiISVEX1Vd4Whbc5qXgvz0CMKj0=";
+-    sha256 = "sha256-1emKcSAzMGmfkqJrwIhHqS6MOxuNgqAh8a80Fk2xQ64=";
++    sha256 = "sha256-2xG85LPv/Jm1GOwiopA0cOCFPAySvldpTjaE5zjSJRM=";
    };
  
    propagatedBuildInputs = [
