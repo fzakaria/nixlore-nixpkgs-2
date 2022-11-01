@@ -1,15 +1,16 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS containers ignore macAddress settings for virtual interfaces if systemd is not used
-Date: Tue, 01 Nov 2022 18:04:35 +0000
-Message-ID: <198636.c1298910609@nixpkgs.nixlore.dev>
-In-Reply-To: <198636@nixpkgs.nixlore.dev>
-References: <198636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buf: remove reliance of tests on git file transport
+Date: Tue, 01 Nov 2022 18:05:19 +0000
+Message-ID: <199015.c1298911523@nixpkgs.nixlore.dev>
+In-Reply-To: <199015@nixpkgs.nixlore.dev>
+References: <199015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198636#issuecomment-1298910609
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199015#issuecomment-1298911523
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why don't you just set the IPv6 address directly?
+If this is just a test failure due to a change in Git's behaviour can we just delete `private/pkg/git/git_test.go` in preCheck?
+Then we dont need this patch file. We dont run golangci-lint anyway so dont need that part
