@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surrealdb: init at 1.0.0-beta.7
-Date: Tue, 01 Nov 2022 09:43:17 +0000
-Message-ID: <191443.c1298277889@nixpkgs.nixlore.dev>
-In-Reply-To: <191443@nixpkgs.nixlore.dev>
-References: <191443@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 4 build of NixOS appears to be broken (boots to console and then black screen; green LED flashes twice intermittently)
+Date: Tue, 01 Nov 2022 10:51:22 +0000
+Message-ID: <191095.c1298346958@nixpkgs.nixlore.dev>
+In-Reply-To: <191095@nixpkgs.nixlore.dev>
+References: <191095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191443#issuecomment-1298277889
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191095#issuecomment-1298346958
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1337
+@ibootstrapper have you tried to use the second HDMI output as recommended above?
