@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_08/10]_terraform-providers.snowflake:_0.46.0_=E2=86=92_0?= =?utf-8?q?.49.0?=
-Date: Tue, 01 Nov 2022 04:10:08 +0000
-Message-ID: <198876.patch.6bfb419e365f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_09/10]_terraform-providers.spotinst:_1.85.1_=E2=86=92_1.?= =?utf-8?q?86.0?=
+Date: Tue, 01 Nov 2022 04:10:09 +0000
+Message-ID: <198876.patch.e94fde222c5e@nixpkgs.nixlore.dev>
 In-Reply-To: <198876@nixpkgs.nixlore.dev>
 References: <198876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198876/commits/6bfb419e365feb7bfc8e76c4b6aadad79bda2b79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198876/commits/e94fde222c5e6c47293a7bd7a6806ce7ea3c481d
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +17,24 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 54f6780aa68c..22d2b2aec74b 100644
+index 22d2b2aec74b..e364bbbc5a7f 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1066,13 +1066,13 @@
-     "version": "0.15.0"
+@@ -1084,13 +1084,13 @@
+     "version": "0.7.1"
    },
-   "snowflake": {
--    "hash": "sha256-i96scuSP7I8rcyncUkpBoxxM0D4zp9rNHqWwb9WLbhA=",
-+    "hash": "sha256-XjLsRS7n3p0lNVEPx6b+h5TCzK+1Kws/72FNgy3sVbE=",
-     "owner": "Snowflake-Labs",
-     "provider-source-address": "registry.terraform.io/Snowflake-Labs/snowflake",
-     "repo": "terraform-provider-snowflake",
--    "rev": "v0.46.0",
--    "vendorHash": "sha256-43q1SrV7tEt0x7iRUAgBFg1oh8+B9i1i59nlR8kbLIY=",
--    "version": "0.46.0"
-+    "rev": "v0.49.0",
-+    "vendorHash": "sha256-n6ov9eTlNF/jNDTDOZuuqyFfuv8lDZHKP/5jhFauwY8=",
-+    "version": "0.49.0"
+   "spotinst": {
+-    "hash": "sha256-D/cLkMAZwjJoaliUmfiLAn6uY1rNt1vu6QS5mQmBQ0s=",
++    "hash": "sha256-mcj16B7VM5mc5UUXSLdcGApPac6xPU86H0lgpeR1FMs=",
+     "owner": "spotinst",
+     "provider-source-address": "registry.terraform.io/spotinst/spotinst",
+     "repo": "terraform-provider-spotinst",
+-    "rev": "v1.85.1",
+-    "vendorHash": "sha256-BDYX/4D3R2A1w3k14mON/2KZUg2kPbwePXQQpVanqdU=",
+-    "version": "1.85.1"
++    "rev": "v1.86.0",
++    "vendorHash": "sha256-INJLhHiMs/bk3Y8/shtQaW10bUnuhCXdTa8wCNZf0+U=",
++    "version": "1.86.0"
    },
-   "sops": {
-     "hash": "sha256-6FuThi6iuuUGcMhswAk3Z6Lxth/2nuI57A02Xu2s+/U=",
+   "stackpath": {
+     "hash": "sha256-nTR9HgSmuNCt7wxE4qqIH2+HA2igzqVx0lLRx6FoKrE=",
