@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud-client segfaults at startup
-Date: Tue, 01 Nov 2022 15:59:11 +0000
-Message-ID: <198535.c1298754234@nixpkgs.nixlore.dev>
-In-Reply-To: <198535@nixpkgs.nixlore.dev>
-References: <198535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] google-cloud-cpp: 1.38.0 -> 2.4.0
+Date: Tue, 01 Nov 2022 16:00:37 +0000
+Message-ID: <198469.c1298755950@nixpkgs.nixlore.dev>
+In-Reply-To: <198469@nixpkgs.nixlore.dev>
+References: <198469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198535#issuecomment-1298754234
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198469#issuecomment-1298755950
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, I seem to remember seeing something about a Qt/QML cache fix in nixpkgs recently, like a more general fix than the above, but I can't seem to find it
-
-Here: https://github.com/NixOS/nixpkgs/pull/197010. (Landed to staging just now.)
+x86 builds are timing out too, not sure what to do about that either.
