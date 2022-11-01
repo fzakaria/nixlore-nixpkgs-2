@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: use acme locations only on port 80
-Date: Tue, 01 Nov 2022 23:27:24 +0000
-Message-ID: <199033.c1299352593@nixpkgs.nixlore.dev>
-In-Reply-To: <199033@nixpkgs.nixlore.dev>
-References: <199033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rpyc: disable checks on darwin, fix pwntools
+Date: Tue, 01 Nov 2022 23:28:18 +0000
+Message-ID: <199028.merged.1667345298@nixpkgs.nixlore.dev>
+In-Reply-To: <199028@nixpkgs.nixlore.dev>
+References: <199028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199033#issuecomment-1299352593
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199028
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An abundance of caution? I'm only talking about **not breaking existing setups** (those using `forceSSL = false;`).
+Merged into master as b9c15427991e8faf382cb2a8fe40a6d9f0c45934.
