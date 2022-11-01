@@ -1,25 +1,28 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] arrow-cpp: 9.0.0 -> 10.0.1
-Date: Tue, 01 Nov 2022 19:40:01 +0000
-Message-ID: <198805.rc1010830750@nixpkgs.nixlore.dev>
-In-Reply-To: <198805.rc1010667003@nixpkgs.nixlore.dev>
-References: <198805@nixpkgs.nixlore.dev> <198805.rc1010667003@nixpkgs.nixlore.dev>
+Subject: nixpkgs-review broken due to nixpkgs "linux_xanmod_tt: remove" commit
+Date: Tue, 01 Nov 2022 19:40:15 +0000
+Message-ID: <199030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198805#discussion_r1010830750
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199030
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyarrow/default.nix b/pkgs/development/python-modules/pyarrow/default.nix
-> @@ -85,6 +98,27 @@ buildPythonPackage rec {
->      export PYARROW_PARALLEL=$NIX_BUILD_CORES
->    '';
->  
-> +  postInstall = ''
-> +    # these are the steps that setting PYARROW_BUNDLE_ARROW_CPP_HEADERS=1 would
-> +    # take; doing it here allows us to avoid patching pyarrow's setup.py script to
-> +    # adjust the the permissions of pyarrow/include
+### Describe the bug
+`nixpkgs-review pr <PR>` fails for me now with `error: linux_xanmod_tt was removed because upstream no longer offers this option`.
 
-So, let's drop this `postInstall` and add (optionally) `ARROW_ BUNDLE_ARROW_CPP_HEADERS = 0`?
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `nixpkgs-review pr 198904`
+2. Watch it fail with `error: linux_xanmod_tt was removed because upstream no longer offers this option`
+
+### Expected behavior
+nixpkgs throws are made so that `nixpkgs-review` still works(?).
+
+### Additional context
+The problematic change was done a day ago: 0a242b15735b7375e9842d54545f3b8dd93c3ddf, cc @fortuneteller2k.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/199030
