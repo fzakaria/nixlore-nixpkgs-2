@@ -1,19 +1,27 @@
-From: "brianmcgee" <brianmcgee@users.noreply.github.com>
+From: "CyborgPotato" <CyborgPotato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubemq-community: 2.3.3 -> 2.3.4
-Date: Tue, 01 Nov 2022 14:26:07 +0000
-Message-ID: <198517.r1163429135@nixpkgs.nixlore.dev>
-In-Reply-To: <198517@nixpkgs.nixlore.dev>
-References: <198517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neuron: 7.5 -> 8.2.1
+Date: Tue, 01 Nov 2022 14:52:37 +0000
+Message-ID: <198093.rc1010523937@nixpkgs.nixlore.dev>
+In-Reply-To: <198093.rc1010277084@nixpkgs.nixlore.dev>
+References: <198093@nixpkgs.nixlore.dev> <198093.rc1010277084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198517#pullrequestreview-1163429135
-X-GitHub-Login: brianmcgee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198093#discussion_r1010523937
+X-GitHub-Login: CyborgPotato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/science/biology/neuron/default.nix b/pkgs/applications/science/biology/neuron/default.nix
+> @@ -1,94 +1,103 @@
+> [...]
+> -  buildInputs = [ ncurses readline python iv ]
+> -    ++ lib.optional useMpi mpi;
+> -
+> +  pname = "neuron";
+> +  version = "8.2.1";
+> +  # format is for pythonModule conversion
+> +  format = "other";
+> +  propagatedBuildInputs = [
 
-LGTM
-
-Reviewed-by: brianmcgee <brianmcgee@users.noreply.github.com>
+I have now tested and adjusted, thank you for pointing it out.
