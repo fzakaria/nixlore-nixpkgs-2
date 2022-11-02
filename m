@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fd: 8.5.0 -> 8.5.1
-Date: Wed, 02 Nov 2022 20:42:27 +0000
-Message-ID: <199187.merged.1667421747@nixpkgs.nixlore.dev>
-In-Reply-To: <199187@nixpkgs.nixlore.dev>
-References: <199187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ooniprobe-cli: 3.16.4 -> 3.16.5
+Date: Wed, 02 Nov 2022 20:43:32 +0000
+Message-ID: <199132.merged.1667421812@nixpkgs.nixlore.dev>
+In-Reply-To: <199132@nixpkgs.nixlore.dev>
+References: <199132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199187
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199132
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74ddb2da471b8f3563bd71974b69456d1581817e.
+Merged into master as 3db0fa106dc4dc66e1c6922260844a615c41b365.
