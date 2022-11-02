@@ -1,22 +1,41 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "bnikolic" <bnikolic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: replaceDependency can't be used in pure evaluation mode
-Date: Wed, 02 Nov 2022 13:39:09 +0000
-Message-ID: <199162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs: add tzdata as dependency and set tzdir env var
+Date: Wed, 02 Nov 2022 13:54:59 +0000
+Message-ID: <199163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199162
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199163
+X-GitHub-Login: bnikolic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As noticed by @yu-re-ka, trying to use `pkgs.replaceDependency` (or `system.replaceRuntimeDependencies` in NixOS) in pure evaluation mode results in an error because `builtins.storePath` is used.
+Emacs uses tzdata for up-to-date timezone information. Fixes e.g., https://discourse.nixos.org/t/home-manager-not-respecting-system-tz/12135
 
-From looking at the source, I couldn't figure out why we need `storePath` at all. It seems like manipulating context-discarded strings would be enough?
+###### Description of changes
 
-However I'm having trouble testing this because for some reason my `system.build.toplevel.outPath` is something like `/0apn2h3i9xvwfaac83238x97plr9dsn33pxlj7f5mdblc7f6bg9i` (which looks like the sort of string that `builtins.placeholder` produces) instead of an actual store path, so I just get a warning that the placeholder does not depend on `$oldDependency`. Any idea what's going on here?
+###### Things done
 
-ping @shlevy @roconnor
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/199162
+GitHub: https://github.com/NixOS/nixpkgs/pull/199163
+base-commit: 94b2d1bbff6cd8ce7d6eecff47d00fb19cbe7eb4
