@@ -1,15 +1,15 @@
-From: "solardiz" <solardiz@users.noreply.github.com>
+From: "Petemir" <Petemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lkrg: init at 0.9.5
-Date: Tue, 25 Oct 2022 21:26:40 +0000
-Message-ID: <159830.c1291162592@nixpkgs.nixlore.dev>
-In-Reply-To: <159830@nixpkgs.nixlore.dev>
-References: <159830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add dataFolder option to vaultwarden service
+Date: Wed, 02 Nov 2022 17:29:09 +0000
+Message-ID: <159973.c1300982074@nixpkgs.nixlore.dev>
+In-Reply-To: <159973@nixpkgs.nixlore.dev>
+References: <159973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159830#issuecomment-1291162592
-X-GitHub-Login: solardiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159973#issuecomment-1300982074
+X-GitHub-Login: Petemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chivay OK, then restricting to 5.10+ makes sense for NixOS kernels. Thanks.
+I am not sure if this helps, but I am also having problem with this service and the mentioned options (i.e. DATA_FOLDER), regardless of the patch (so I would say a "clean installation").
