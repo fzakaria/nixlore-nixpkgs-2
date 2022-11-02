@@ -1,17 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sourcehut.dispatchsrht: remove
-Date: Wed, 02 Nov 2022 02:06:18 +0000
-Message-ID: <198592.c1299459875@nixpkgs.nixlore.dev>
-In-Reply-To: <198592@nixpkgs.nixlore.dev>
-References: <198592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gmp: fixup license of v6
+Date: Wed, 02 Nov 2022 02:18:33 +0000
+Message-ID: <199052.c1299468864@nixpkgs.nixlore.dev>
+In-Reply-To: <199052@nixpkgs.nixlore.dev>
+References: <199052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198592#issuecomment-1299459875
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199052#issuecomment-1299468864
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added a changelog entry, as well as changed the wording on the removal messages. It used to say See <sourcehut blog post> for more information and alternatives," but we currently don't package those alternatives. Given this, I think it's better to just say "for more information," rather than mention something we don't provide.
-
-@ju1m, thoughts? (I know you're stepping away from maintaining SourceHut in Nixpkgs, but I figured I'd ask -- if you don't have an opinion, that's fine too. :)
+Ha, I missed that. Thank you.
+The GPL2 is explicitly the v2 and not the v3. As for the lgpl: https://gmplib.org/repo/gmp-6.2/file/tip/COPYING.LESSERv3
+it seems to be the case too.
