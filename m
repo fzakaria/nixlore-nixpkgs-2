@@ -1,22 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.asyncpg: disable tests on darwin
-Date: Wed, 02 Nov 2022 16:09:17 +0000
-Message-ID: <198078.rc1011999570@nixpkgs.nixlore.dev>
-In-Reply-To: <198078.rc1011995244@nixpkgs.nixlore.dev>
-References: <198078@nixpkgs.nixlore.dev> <198078.rc1011995244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2022-10-28
+Date: Wed, 02 Nov 2022 16:34:05 +0000
+Message-ID: <198236.merged.1667406845@nixpkgs.nixlore.dev>
+In-Reply-To: <198236@nixpkgs.nixlore.dev>
+References: <198236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198078#discussion_r1011999570
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198236
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/asyncpg/default.nix b/pkgs/development/python-modules/asyncpg/default.nix
-> @@ -18,6 +18,9 @@ buildPythonPackage rec {
->      hash = "sha256-d+aEok/uF7o+SHypgtAlntF7rhr2gAb0zyhLI7og6iw=";
->    };
->  
-> +  # https://github.com/NixOS/nixpkgs/issues/198495
-
-Done.
+Merged into master as 27eae99b3e4c61c8b60bf598b7c2bcd071a20c86.
