@@ -1,29 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/transmission: add dhtBootstrapNodes option
-Date: Wed, 02 Nov 2022 17:32:30 +0000
-Message-ID: <199016.rc1012096337@nixpkgs.nixlore.dev>
-In-Reply-To: <199016.rc1011851990@nixpkgs.nixlore.dev>
-References: <199016@nixpkgs.nixlore.dev> <199016.rc1011851990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: 0.0.24-14337-5210df688 -> 0.0.25-14358-a00f9e421
+Date: Wed, 02 Nov 2022 17:33:09 +0000
+Message-ID: <198722.r1165724292@nixpkgs.nixlore.dev>
+In-Reply-To: <198722@nixpkgs.nixlore.dev>
+References: <198722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199016#discussion_r1012096337
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198722#pullrequestreview-1165724292
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
-> @@ -249,6 +249,29 @@ in
-> [...]
-> +          listOf (submodule {
-> +            options = {
-> +              host = mkOption { type = str; description = "Hostname or IP address."; };
-> +              port = mkOption { type = port; description = "Port number."; };
-> +            };
-> +          });
-> +        default = [ ];
-> +        description = "List of nodes from which to bootstap into the DHT.";
+Approved.
 
-> yet mdDoc is required
+Makes the package usable for me for the first time.
 
-offtopic, but this migration looks crazy to me.
+Reviewed-by: astro <astro@users.noreply.github.com>
