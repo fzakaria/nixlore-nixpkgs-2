@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.coc-spell-checker: use a node package
-Date: Tue, 01 Nov 2022 21:31:48 +0000
-Message-ID: <189788.c1299220688@nixpkgs.nixlore.dev>
-In-Reply-To: <189788@nixpkgs.nixlore.dev>
-References: <189788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] swift: split build & Darwin support.
+Date: Wed, 02 Nov 2022 13:12:24 +0000
+Message-ID: <189977.rc1011743033@nixpkgs.nixlore.dev>
+In-Reply-To: <189977.patch.3c54a5dce611@nixpkgs.nixlore.dev>
+References: <189977@nixpkgs.nixlore.dev> <189977.patch.3c54a5dce611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189788#issuecomment-1299220688
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189977#discussion_r1011743033
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, please rebase and give me a ping for a quick merge. Maybe only commit the relevant lines to reduce the amount of noise and risk not another merge conflict?
+> diff --git a/pkgs/development/compilers/swift/libdispatch/disable-swift-overlay.patch b/pkgs/development/compilers/swift/libdispatch/disable-swift-overlay.patch
+> @@ -0,0 +1,35 @@
+> +Enabling Swift support is normally intended for building an overlay for a
+
+It's not obvious here why we `ENABLE_SWIFT`?
