@@ -1,17 +1,17 @@
-From: "x10an14" <x10an14@users.noreply.github.com>
+From: "sg2002" <sg2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kolide launcher
-Date: Wed, 02 Nov 2022 19:19:08 +0000
-Message-ID: <195965.c1301104095@nixpkgs.nixlore.dev>
-In-Reply-To: <195965@nixpkgs.nixlore.dev>
-References: <195965@nixpkgs.nixlore.dev>
+Subject: Re: KDE won't build on i686
+Date: Wed, 02 Nov 2022 20:51:33 +0000
+Message-ID: <195710.c1301226768@nixpkgs.nixlore.dev>
+In-Reply-To: <195710@nixpkgs.nixlore.dev>
+References: <195710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195965#issuecomment-1301104095
-X-GitHub-Login: x10an14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195710#issuecomment-1301226768
+X-GitHub-Login: sg2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am definitely interested in getting osquery back into nixpkgs for the purposes of kolide, so while my current capacity is reduced, I'm for sure interested in helping out/figuring it out/becoming a maintainer!
+The build log I've provided as an example of what's going on there in 22.05, the last stable version, trunk may or may not have some other issues on top of the ones present in 22.05, since it obviously changes all the time.
 
-Thanks to @ngerstle who pointed me to this issue!
+Since I'm commenting on this issue again, can someone elaborate on the existence of binary cache for i686? From what I could gather, even if we get Hydra jobs working correctly, the binary cache still wouldn't exist as it was disabled for the entire i686 architecture?
