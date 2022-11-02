@@ -1,39 +1,31 @@
-From: "jfroche" <jfroche@users.noreply.github.com>
+From: =?utf-8?q?Jean-Fran=C3=A7ois_Roche?= <jfroche@affinitic.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/cachix-watch-store: fix missing reference to the module
-Date: Wed, 02 Nov 2022 16:04:32 +0000
-Message-ID: <199182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/cachix-watch-store: fix missing reference to the module
+Date: Wed, 02 Nov 2022 16:04:33 +0000
+Message-ID: <199182.patch.7506fbd7f438@nixpkgs.nixlore.dev>
+In-Reply-To: <199182@nixpkgs.nixlore.dev>
+References: <199182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199182/commits/7506fbd7f438376c33eeca94010f35c85517e25b
 X-GitHub-Login: jfroche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 I forgot to add the module to the list when I have added the module (dc529302fecd1a4cfec568524135da1a49f5640b)
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199182
-base-commit: aaef5af8b94f27c9c94741f5a6ebe6ccc44c9bb3
+ nixos/modules/module-list.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 1e9298a6571d..7cb5ca944e6e 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1044,6 +1044,7 @@
+   ./services/security/vaultwarden/default.nix
+   ./services/security/yubikey-agent.nix
+   ./services/system/cachix-agent/default.nix
++  ./services/system/cachix-watch-store.nix
+   ./services/system/cloud-init.nix
+   ./services/system/dbus.nix
+   ./services/system/earlyoom.nix
