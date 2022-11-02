@@ -1,53 +1,58 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librewolf: build with `MOZ_REQUIRE_SIGNING = ""`
-Date: Wed, 02 Nov 2022 09:25:43 +0000
-Message-ID: <199134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librewolf: build with `MOZ_REQUIRE_SIGNING = ""`
+Date: Wed, 02 Nov 2022 09:25:44 +0000
+Message-ID: <199134.patch.6c8f82937fb4@nixpkgs.nixlore.dev>
+In-Reply-To: <199134@nixpkgs.nixlore.dev>
+References: <199134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199134/commits/6c8f82937fb433065945faa545883714677a7b4e
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this allows sideloading unsigned browser extensions (via the `nixExtensions` option in the [firefox-wrapper]). i believe librewolf is meant to allow unsigned sideloading, based on upstream discussions and this bit that already exists in [librewolf.nix]:
+this allows sideloading unsigned browser extensions (via the
+`nixExtensions` option in the [firefox-wrapper]). i believe librewolf
+is meant to allow unsigned sideloading, based on upstream discussions
+and this bit that already exists in ./librewolf.nix:
+
 ```nix
 extraConfigureFlags = [
     "--with-unsigned-addon-scopes=app,system"
     "--allow-addon-sideload"
 ];
 ```
-but Mozilla changed some defaults over the years. this `MOZ_REQUIRE_SIGNING` option is mentioned [upstream] and we can see that the arch [pkgbuild] clears it in a similar manner.
+
+but Mozilla changed some defaults over the years. this `MOZ_REQUIRE_SIGNING`
+option is mentioned [upstream] and we can see that the arch [[pkgbuild]]
+clears it in a similar manner.
 
 [upstream]: https://gitlab.com/librewolf-community/browser/arch/-/issues/49
 [pkgbuild]: https://gitlab.com/librewolf-community/browser/arch/-/blob/master/PKGBUILD#L95
-[firefox-wrapper]: https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/networking/browsers/firefox/wrapper.nix
-[librewolf.nix]:  https://github.com/NixOS/nixpkgs/tree/master/pkgs/applications/networking/browsers/librewolf/librewolf.nix
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+[firefox-wrapper]: pkgs/applications/networking/browsers/firefox/wrapper.nix
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199134
-base-commit: 894f2bfdcd57ef335e46b7a339108d12e5f1e6c1
+ pkgs/applications/networking/browsers/librewolf/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/librewolf/default.nix b/pkgs/applications/networking/browsers/librewolf/default.nix
+index 6e81450b22d1..b4068d5acfc2 100644
+--- a/pkgs/applications/networking/browsers/librewolf/default.nix
++++ b/pkgs/applications/networking/browsers/librewolf/default.nix
+@@ -3,7 +3,7 @@
+ let
+   librewolf-src = callPackage ./librewolf.nix { };
+ in
+-(buildMozillaMach rec {
++((buildMozillaMach rec {
+   pname = "librewolf";
+   applicationName = "LibreWolf";
+   binaryName = "librewolf";
+@@ -30,4 +30,6 @@ in
+   crashreporterSupport = false;
+   enableOfficialBranding = false;
+   pgoSupport = false; # Profiling gets stuck and doesn't terminate.
+-}
++}).overrideAttrs (prev: {
++  MOZ_REQUIRE_SIGNING = "";
++})
