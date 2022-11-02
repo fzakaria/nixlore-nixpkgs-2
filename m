@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitlab: 15.4.2 -> 15.4.4
-Date: Wed, 02 Nov 2022 23:22:59 +0000
-Message-ID: <197360.merged.1667431379@nixpkgs.nixlore.dev>
+Date: Wed, 02 Nov 2022 23:30:54 +0000
+Message-ID: <197360.c1301489962@nixpkgs.nixlore.dev>
 In-Reply-To: <197360@nixpkgs.nixlore.dev>
 References: <197360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197360
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197360#issuecomment-1301489962
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fab6b5116c0a245cbdda8afcee9ded7fac9cc8d.
+Successfully created backport PR #199256 for `release-22.05`.
