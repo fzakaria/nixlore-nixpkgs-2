@@ -1,39 +1,39 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/50] lokalise2-cli: fix build on aarch64-darwin
-Date: Wed, 02 Nov 2022 22:48:56 +0000
-Message-ID: <199243.patch.6f3642500ad8@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/50] mdr: fix build on aarch64-darwin
+Date: Wed, 02 Nov 2022 22:48:57 +0000
+Message-ID: <199243.patch.9a64c89ab6ac@nixpkgs.nixlore.dev>
 In-Reply-To: <199243@nixpkgs.nixlore.dev>
 References: <199243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199243/commits/6f3642500ad80f2b48627e0a3c7a9ab85100e6a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199243/commits/9a64c89ab6ac21c0d52e7793e633a7625c772659
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/lokalise2-cli/default.nix | 6 ++++--
+ pkgs/tools/misc/mdr/default.nix | 6 ++++--
  1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/lokalise2-cli/default.nix b/pkgs/tools/misc/lokalise2-cli/default.nix
-index cd569b8cc624..503f02c00676 100644
---- a/pkgs/tools/misc/lokalise2-cli/default.nix
-+++ b/pkgs/tools/misc/lokalise2-cli/default.nix
+diff --git a/pkgs/tools/misc/mdr/default.nix b/pkgs/tools/misc/mdr/default.nix
+index 095e7f35feba..2c92a8648030 100644
+--- a/pkgs/tools/misc/mdr/default.nix
++++ b/pkgs/tools/misc/mdr/default.nix
 @@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{ lib, buildGoModule, fetchFromGitHub, updateGolangSysHook }:
+-{ lib, fetchFromGitHub, buildGoModule }:
++{ lib, fetchFromGitHub, buildGoModule, updateGolangSysHook }:
  
  buildGoModule rec {
-   pname = "lokalise2-cli";
+   pname = "mdr";
 @@ -11,7 +11,9 @@ buildGoModule rec {
-     sha256 = "sha256-U8XN7cH64ICVxcjmIWBeelOT3qQlGt6MhOPgUWkCPF0=";
+     sha256 = "sha256-ibM3303pXnseAFP9qFTOzj0G/SxRPX+UeRfbJ+MCABk=";
    };
  
--  vendorSha256 = "sha256-PM3Jjgq6mbM6iVCXRos9UsqqFNaXOqq713GZ2R9tQww=";
+-  vendorSha256 = "sha256-5jzU4EybEGKoEXCFhnu7z4tFRS9fgf2wJXhkvigRM0E=";
 +  nativeBuildInputs = [ updateGolangSysHook ];
 +
-+  vendorSha256 = "sha256-XlOCB4BN1H/3nfoaB6I84q8F/6YAwklkEY6TwORnPv4=";
++  vendorSha256 = "sha256-PrakjpL7fTU3N/ujLvzEbnjc1yGFIJ6KvowPo+MIoWY=";
  
-   doCheck = false;
- 
+   ldflags = [
+     "-s"
