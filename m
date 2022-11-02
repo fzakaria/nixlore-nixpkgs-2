@@ -1,17 +1,34 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "ykis-0-0" <ykis-0-0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quictls: 3.0.5+quick_unstable-2022-07.05 -> 3.0.7+quic1
-Date: Wed, 02 Nov 2022 16:59:58 +0000
-Message-ID: <199184.c1300913188@nixpkgs.nixlore.dev>
-In-Reply-To: <199184@nixpkgs.nixlore.dev>
-References: <199184@nixpkgs.nixlore.dev>
+Subject: Package needs update: `weasyprint`
+Date: Wed, 02 Nov 2022 17:09:33 +0000
+Message-ID: <199195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199184#issuecomment-1300913188
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199195
+X-GitHub-Login: ykis-0-0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep sure, my comment was specifically about the `enable-ktls` flag since it was not defined in the OpenSSL package before :wink: 
+###### Checklist
 
-I opened the backport PR: see #199192
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: `weasyprint`
+
+current version: 54.3
+desired version: 57.0
+
+###### Notify maintainers
+
+maintainers: @elohmeier
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/199195
