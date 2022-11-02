@@ -1,36 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "KFearsoff" <KFearsoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] babashka: 1.0.164 -> 1.0.165
-Date: Wed, 02 Nov 2022 11:55:53 +0000
-Message-ID: <199153.patch.da44bf129dcf@nixpkgs.nixlore.dev>
-In-Reply-To: <199153@nixpkgs.nixlore.dev>
-References: <199153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] nixos/grafana: documentation/warning improvements after #191768
+Date: Wed, 02 Nov 2022 12:05:49 +0000
+Message-ID: <199150.rc1011651139@nixpkgs.nixlore.dev>
+In-Reply-To: <199150.patch.4a73fad51552@nixpkgs.nixlore.dev>
+References: <199150@nixpkgs.nixlore.dev> <199150.patch.4a73fad51552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199153/commits/da44bf129dcfbba27c5d12742db97f7f3ec367fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199150#discussion_r1011651139
+X-GitHub-Login: KFearsoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/clojure/babashka.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+> @@ -974,22 +974,129 @@
+> [...]
+> +                  <xref linkend="opt-services.grafana.provision.dashboards.settings.apiVersion" />).
+> +                </para>
+> +              </listitem>
+> +              <listitem>
+> +                <para>
+> +                  Instead of declaring datasources and dashboards in
+> +                  pure Nix, it’s also possible to specify configuration
+> +                  directories with YAML instead using
 
-diff --git a/pkgs/development/interpreters/clojure/babashka.nix b/pkgs/development/interpreters/clojure/babashka.nix
-index 5608cfd6be3b..22ec5806d5be 100644
---- a/pkgs/development/interpreters/clojure/babashka.nix
-+++ b/pkgs/development/interpreters/clojure/babashka.nix
-@@ -2,11 +2,11 @@
- 
- buildGraalvmNativeImage rec {
-   pname = "babashka";
--  version = "1.0.164";
-+  version = "1.0.165";
- 
-   src = fetchurl {
-     url = "https://github.com/babashka/${pname}/releases/download/v${version}/${pname}-${version}-standalone.jar";
--    sha256 = "sha256-ckC6QL8pCnenSWYCBKwEx0JrwOnmWAaQhFvw6qQFCv4=";
-+    sha256 = "sha256-sFLJVNyx0IFfPjxbYzSthRdF77sRHeNGFXHzKH22HfY=";
-   };
- 
-   executable = "bb";
+Actually, you don't *have to* specify directories. I'm not sure if you even **can** specify directories in this case, since directories will be named `datasources.yaml` and I'm not sure if Grafana checks if `*.yaml` is actually a file or not.
+It is probably a good idea to test what behaviours we support and what behaviours we don't support, and change either this changelog entry or the description of `path` options accordingly.
