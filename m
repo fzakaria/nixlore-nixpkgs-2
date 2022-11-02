@@ -1,55 +1,39 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xca: build with openssl 3.0
-Date: Wed, 02 Nov 2022 05:31:58 +0000
-Message-ID: <199109.patch.6c871c38be71@nixpkgs.nixlore.dev>
-In-Reply-To: <199109@nixpkgs.nixlore.dev>
-References: <199109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] amarok: build with openssl 3.0
+Date: Wed, 02 Nov 2022 05:41:15 +0000
+Message-ID: <199110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199109/commits/6c871c38be714c1cb4d5b7db6dd3a953cc6099e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199110
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/xca/default.nix | 8 +++++++-
- pkgs/top-level/all-packages.nix        | 2 +-
- 2 files changed, 8 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/xca/default.nix b/pkgs/applications/misc/xca/default.nix
-index 7b94af3b52a1..f5c8e90d2703 100644
---- a/pkgs/applications/misc/xca/default.nix
-+++ b/pkgs/applications/misc/xca/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, mkDerivation, lib, fetchFromGitHub, autoreconfHook, pkg-config
-+{ stdenv, mkDerivation, lib, fetchFromGitHub, fetchpatch, autoreconfHook, pkg-config
- , libtool, openssl, qtbase, qttools, sphinx }:
- 
- mkDerivation rec {
-@@ -12,6 +12,12 @@ mkDerivation rec {
-     sha256 = "04z0mmjsry72nvib4icmwh1717y4q9pf2gr68ljrzln4vv4ckpwk";
-   };
- 
-+  # Adaptions to stay OpenSSL 3.0 compatible
-+  patches = [ (fetchpatch {
-+    url = "https://github.com/chris2511/xca/commit/f5ac099e948ea354deac75ff9fa09d51453476e1.patch";
-+    hash = "sha256-4rRO2y9hZq879HTsgBgbXGRYEcgfG4niJKyK3l3PMZ8=";
-+  }) ];
-+
-   buildInputs = [ libtool openssl qtbase ];
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config qttools sphinx ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7784e256c1a0..d77ac7009966 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -32949,7 +32949,7 @@ with pkgs;
- 
-   kodi-cli = callPackage ../tools/misc/kodi-cli { };
- 
--  xca = libsForQt5_openssl_1_1.callPackage ../applications/misc/xca { };
-+  xca = libsForQt5.callPackage ../applications/misc/xca { };
- 
-   xcalib = callPackage ../tools/X11/xcalib { };
- 
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/199110
+base-commit: 23c102afc21d8a9f36378f11a0a17bf0ec687203
