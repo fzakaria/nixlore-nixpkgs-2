@@ -1,33 +1,49 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] nixos/tests/grafana: demonstrate how to use the file provider
-Date: Wed, 02 Nov 2022 11:36:02 +0000
-Message-ID: <199150.patch.febc8a43076c@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] nixos/doc: wording fix
+Date: Wed, 02 Nov 2022 11:36:03 +0000
+Message-ID: <199150.patch.b300ec349cf7@nixpkgs.nixlore.dev>
 In-Reply-To: <199150@nixpkgs.nixlore.dev>
 References: <199150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199150/commits/febc8a43076c247beb3c868662a14cbb98b55f68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199150/commits/b300ec349cf7ae63b3e2335cab673658b67c335e
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it's still a store path, but it's only for demonstration purposes.
-Also we now have fewer warnings in the provision test.
 ---
- nixos/tests/grafana/provision/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/doc/manual/from_md/release-notes/rl-2211.section.xml | 6 +++---
+ nixos/doc/manual/release-notes/rl-2211.section.md          | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/tests/grafana/provision/default.nix b/nixos/tests/grafana/provision/default.nix
-index 7ff7ed74a977..7ec1be6c4d1a 100644
---- a/nixos/tests/grafana/provision/default.nix
-+++ b/nixos/tests/grafana/provision/default.nix
-@@ -17,7 +17,7 @@ let
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+index dd3b974ff16d..4ee65193778d 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+@@ -1312,9 +1312,9 @@ services.github-runner.serviceOverrides.SupplementaryGroups = [
+               <listitem>
+                 <para>
+                   <xref linkend="opt-services.grafana.provision.notifiers" />
+-                  is not affected by this change because this feature
+-                  will is deprecated by Grafana and will probably
+-                  removed in Grafana 10. It’s recommended to use
++                  is not affected by this change because this feature is
++                  deprecated by Grafana and will probably removed in
++                  Grafana 10. It’s recommended to use
+                   <literal>services.grafana.provision.alerting.contactPoints</literal>
+                   instead.
+                 </para>
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+index 11e1117c22f6..969d62c7af1b 100644
+--- a/nixos/doc/manual/release-notes/rl-2211.section.md
++++ b/nixos/doc/manual/release-notes/rl-2211.section.md
+@@ -427,7 +427,7 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
+       deploy to NixOS.
  
-         security = {
-           admin_user = "testadmin";
--          admin_password = "snakeoilpwd";
-+          admin_password = "$__file{${pkgs.writeText "pwd" "snakeoilpwd"}}";
-         };
-       };
-     };
+     - [](#opt-services.grafana.provision.notifiers) is not affected by this change because
+-      this feature will is deprecated by Grafana and will probably removed in Grafana 10.
++      this feature is deprecated by Grafana and will probably removed in Grafana 10.
+       It's recommended to use `services.grafana.provision.alerting.contactPoints` instead.
+ 
+ - The `services.grafana.provision.alerting` option was added. It includes suboptions for every alerting-related objects (with the exception of `notifiers`), which means it's now possible to configure modern Grafana alerting declaratively.
