@@ -1,48 +1,44 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] libkrun: 1.4.6 -> 1.4.8
-Date: Wed, 02 Nov 2022 05:06:02 +0000
-Message-ID: <199104.patch.31065b01c6b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] krunvm: 0.2.2 -> 0.2.3
+Date: Wed, 02 Nov 2022 05:06:03 +0000
+Message-ID: <199104.patch.dfc876b50d95@nixpkgs.nixlore.dev>
 In-Reply-To: <199104@nixpkgs.nixlore.dev>
 References: <199104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199104/commits/31065b01c6b3c23ad69de4d3b8af3694a57f9580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199104/commits/dfc876b50d95b05579a125fe3a272f5911976ece
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libkrun/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/virtualization/krunvm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libkrun/default.nix b/pkgs/development/libraries/libkrun/default.nix
-index ec707e2cdd92..2f1b66116c7d 100644
---- a/pkgs/development/libraries/libkrun/default.nix
-+++ b/pkgs/development/libraries/libkrun/default.nix
-@@ -15,21 +15,21 @@
+diff --git a/pkgs/applications/virtualization/krunvm/default.nix b/pkgs/applications/virtualization/krunvm/default.nix
+index 7dcd8a083895..d96277604b5f 100644
+--- a/pkgs/applications/virtualization/krunvm/default.nix
++++ b/pkgs/applications/virtualization/krunvm/default.nix
+@@ -13,18 +13,18 @@
  
  stdenv.mkDerivation rec {
-   pname = "libkrun";
--  version = "1.4.6";
-+  version = "1.4.8";
+   pname = "krunvm";
+-  version = "0.2.2";
++  version = "0.2.3";
  
-   src = if stdenv.isLinux then fetchFromGitHub {
+   src = fetchFromGitHub {
      owner = "containers";
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-hy0qd5JMqaHUxM7rH7HOkIccMbWLnmwh3226yR1HWOM=";
-+    hash = "sha256-3oNsY91hgor1nZV10mcEZyEdhmHlozF8xXaCR4dvLYg=";
-   } else fetchurl {
-     url = "https://github.com/containers/libkrun/releases/download/v${version}/v${version}-with_macos_prebuilts.tar.gz";
--    hash = "sha256-Fvl3HnBEfN4umBBn0Jgyuky98eJURG0bUClfqcPCNVk=";
-+    hash = "sha256-eKjBUianpW4T8OeVwRSEyZFfDE10d3qogkPA4FUJ7rc=";
+-    hash = "sha256-OBrsXGMI+L47iqAT9v6A8S8LTnRiGHixmBTL8sRZoFc=";
++    hash = "sha256-IXofYsOmbrjq8Zq9+a6pvBYsvZFcKzN5IvCuHaxwazI=";
    };
  
    cargoDeps = rustPlatform.fetchCargoTarball {
      inherit src;
--    hash = "sha256-mnWySP4X1AWsCuobC3uGV81Xp1RckTzQf6EGXD4E608=";
-+    hash = "sha256-9v8UaBBpQDPZwHVurFJ1FaFMe6wywH3upKDjGcPYnuQ=";
+-    hash = "sha256-ZM5MyTuGJ0En4a6Z6EeBkqdzRmT1NVELh7qkApQReS0=";
++    hash = "sha256-Y0FNi/+HuN5SqexHTKjcW6lEaeis7xZDYc2/FOAANIA=";
    };
  
    nativeBuildInputs = with rustPlatform; [
