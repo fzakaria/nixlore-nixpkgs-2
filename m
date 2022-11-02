@@ -1,39 +1,39 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/50] kail: fix build on aarch64-darwin
-Date: Wed, 02 Nov 2022 22:48:51 +0000
-Message-ID: <199243.patch.a5ac8ba7733c@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/50] kpt: fix build on aarch64-darwin
+Date: Wed, 02 Nov 2022 22:48:52 +0000
+Message-ID: <199243.patch.21baf0c4e37c@nixpkgs.nixlore.dev>
 In-Reply-To: <199243@nixpkgs.nixlore.dev>
 References: <199243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199243/commits/a5ac8ba7733c5f56681cc59d4bfd204017e2713c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199243/commits/21baf0c4e37cdbd1e33e6b7b0030de66b0f7ef24
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/kail/default.nix | 6 ++++--
+ pkgs/applications/networking/cluster/kpt/default.nix | 6 ++++--
  1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/kail/default.nix b/pkgs/tools/networking/kail/default.nix
-index 7777c129dbf5..2c4c4a563845 100644
---- a/pkgs/tools/networking/kail/default.nix
-+++ b/pkgs/tools/networking/kail/default.nix
+diff --git a/pkgs/applications/networking/cluster/kpt/default.nix b/pkgs/applications/networking/cluster/kpt/default.nix
+index 31d869524dac..6259521fa257 100644
+--- a/pkgs/applications/networking/cluster/kpt/default.nix
++++ b/pkgs/applications/networking/cluster/kpt/default.nix
 @@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{ lib, buildGoModule, fetchFromGitHub, updateGolangSysHook }:
+-{ buildGoModule, fetchFromGitHub, lib }:
++{ buildGoModule, fetchFromGitHub, lib, updateGolangSysHook }:
  
  buildGoModule rec {
-   pname = "kail";
-@@ -17,7 +17,9 @@ buildGoModule rec {
-     sha256 = "0b4abzk8lc5qa04ywkl8b5hb9jmxhyi2dpgbl27gmw81525wjnj7";
+   pname = "kpt";
+@@ -11,7 +11,9 @@ buildGoModule rec {
+     sha256 = "sha256-PG4SzycXRguKyaQ7LDnTtxF3EgqcjfjeEWD5rROXBPI=";
    };
  
--  vendorSha256 = "09s7sq23hglcb2rsi9igzql39zs4238f3jfmvxz9a8v41da225np";
+-  vendorSha256 = "sha256-CoXlUX9hkP8gijA/vg19AS9030w95A2oKGD1wjzO8ak=";
 +  nativeBuildInputs = [ updateGolangSysHook ];
 +
-+  vendorSha256 = "sha256-YB1J8Kplo2jcDgCp3eTDAQOaIz8rwJdXWIBReGdY/Yc=";
++  vendorSha256 = "sha256-YViBjumSGOa7lRuKuZBUWJPa62U5eSi+mXtZWg/4fb4=";
  
-   meta = with lib; {
-     description = "Kubernetes log viewer";
+   subPackages = [ "." ];
+ 
