@@ -1,39 +1,40 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/50] webwormhole: fix build on aarch64-darwin
-Date: Wed, 02 Nov 2022 22:49:17 +0000
-Message-ID: <199243.patch.7e0dcbcd71b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/50] writefreely: fix build on aarch64-darwin
+Date: Wed, 02 Nov 2022 22:49:18 +0000
+Message-ID: <199243.patch.5b3591bc1a68@nixpkgs.nixlore.dev>
 In-Reply-To: <199243@nixpkgs.nixlore.dev>
 References: <199243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199243/commits/7e0dcbcd71b654f55a34bf82a58eb9e560aa0137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199243/commits/5b3591bc1a68b62c392ab347124ee893b348bd0a
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/webwormhole/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/writefreely/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/webwormhole/default.nix b/pkgs/tools/networking/webwormhole/default.nix
-index aed0b624d44a..f3177d2c8600 100644
---- a/pkgs/tools/networking/webwormhole/default.nix
-+++ b/pkgs/tools/networking/webwormhole/default.nix
+diff --git a/pkgs/applications/misc/writefreely/default.nix b/pkgs/applications/misc/writefreely/default.nix
+index 0f9631edbfaa..989ff5da5757 100644
+--- a/pkgs/applications/misc/writefreely/default.nix
++++ b/pkgs/applications/misc/writefreely/default.nix
 @@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{ lib, buildGoModule, fetchFromGitHub, updateGolangSysHook }:
+-{ lib, buildGoModule, fetchFromGitHub, go-bindata }:
++{ lib, buildGoModule, fetchFromGitHub, go-bindata, updateGolangSysHook }:
  
  buildGoModule rec {
-   pname = "webwormhole";
-@@ -11,7 +11,9 @@ buildGoModule rec {
-     sha256 = "D10xmBwmEbeR3nU4CmppFBzdeE4Pm2+o/Vb5Yd+pPtM=";
+   pname = "writefreely";
+@@ -11,9 +11,9 @@ buildGoModule rec {
+     sha256 = "sha256-qYceijC/u8G9vr7uhApWWyWD9P65pLJCTjePEvh+oXA=";
    };
  
--  vendorSha256 = "sha256-yK04gjDO6JSDcJULcbJBBuPBhx792JNn+B227lDUrWk=";
-+  nativeBuildInputs = [ updateGolangSysHook ];
-+
-+  vendorSha256 = "sha256-n1MgsOWeVkPTYhK5HUYvEcvf0rDEjkSd+Yyr7Nkh8hk=";
+-  vendorSha256 = "sha256-CBPvtc3K9hr1oEmC+yUe3kPSWx20k6eMRqoxsf3NfCE=";
++  vendorSha256 = "sha256-l65JlC+eUaabU5oSaWjqAARjdE0CfIcM/YERX8+5zO4=";
  
-   meta = with lib; {
-     description = "Send files using peer authenticated WebRTC";
+-  nativeBuildInputs = [ go-bindata ];
++  nativeBuildInputs = [ go-bindata updateGolangSysHook ];
+ 
+   preBuild = ''
+     make assets
