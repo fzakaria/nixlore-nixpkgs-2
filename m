@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpipeline: 1.5.4 -> 1.5.6
-Date: Wed, 28 Sep 2022 08:18:52 +0000
-Message-ID: <159488.merged.1664353132@nixpkgs.nixlore.dev>
-In-Reply-To: <159488@nixpkgs.nixlore.dev>
-References: <159488@nixpkgs.nixlore.dev>
+Subject: Re: Discord renders a black window on Wayland
+Date: Wed, 02 Nov 2022 16:25:06 +0000
+Message-ID: <159267.c1300827267@nixpkgs.nixlore.dev>
+In-Reply-To: <159267@nixpkgs.nixlore.dev>
+References: <159267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/159488
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159267#issuecomment-1300827267
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e3c138e8e4146384f5b2ef0e94df8535bffdc984.
+Discord recently updated its Electron version. Does the issue still persist?
