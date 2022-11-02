@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lstrojny" <lstrojny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wapm-cli: 0.5.5 -> 0.5.6
-Date: Tue, 01 Nov 2022 23:13:59 +0000
-Message-ID: <197350.c1299343387@nixpkgs.nixlore.dev>
-In-Reply-To: <197350@nixpkgs.nixlore.dev>
-References: <197350@nixpkgs.nixlore.dev>
+Subject: Re: ansible-lint crashes if ansible is present in the environment
+Date: Wed, 02 Nov 2022 01:10:32 +0000
+Message-ID: <197392.c1299416687@nixpkgs.nixlore.dev>
+In-Reply-To: <197392@nixpkgs.nixlore.dev>
+References: <197392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197350#issuecomment-1299343387
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197392#issuecomment-1299416687
+X-GitHub-Login: lstrojny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build wapm-cli
+Maybe (likely!) this is the same issue as https://github.com/NixOS/nixpkgs/issues/197213
