@@ -1,17 +1,27 @@
-From: "KFearsoff" <KFearsoff@users.noreply.github.com>
+From: "vlinkz" <vlinkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/grafana: refactor for RFC42
-Date: Wed, 02 Nov 2022 11:49:59 +0000
-Message-ID: <191768.c1300197456@nixpkgs.nixlore.dev>
-In-Reply-To: <191768@nixpkgs.nixlore.dev>
-References: <191768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kpmcore: patch trustedprefixes
+Date: Wed, 02 Nov 2022 18:04:59 +0000
+Message-ID: <191822.c1301027189@nixpkgs.nixlore.dev>
+In-Reply-To: <191822@nixpkgs.nixlore.dev>
+References: <191822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191768#issuecomment-1300197456
-X-GitHub-Login: KFearsoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191822#issuecomment-1301027189
+X-GitHub-Login: vlinkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I assume that this and #198113 need to go into master before branchoff and we're good or am I missing somethign else?
-
-The #198113 is a little bit in the air for me, but I don't mind it getting merged once the changes I requested I made. Otherwise, I think looks good?
+So for pushing our paths to trustedprefixes file, we would need to path this part of the code
+```
+    if (dirname == QStringLiteral("bin") || dirname == QStringLiteral("sbin")) {
+        prefix.cdUp();
+    }
+```
+To something maybe like
+```
+    if (dirname == QStringLiteral("bin") || dirname == QStringLiteral("sbin") || dirname <starts with long hash or something>) {
+        prefix.cdUp();
+    }
+```
+and then add `/nix/store` to trusted prefixes. I'm thinking the current implementation requires less patching and fewer modified files, so would probably be preferable.
