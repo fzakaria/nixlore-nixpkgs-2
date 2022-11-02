@@ -1,15 +1,20 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipcalc: add patch to disable tests failing in Darwin sandbox
-Date: Wed, 02 Nov 2022 08:56:09 +0000
-Message-ID: <199120.c1299877154@nixpkgs.nixlore.dev>
-In-Reply-To: <199120@nixpkgs.nixlore.dev>
-References: <199120@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] librewolf: 106.0.1-1 -> 106.0.3-1
+Date: Wed, 02 Nov 2022 08:56:17 +0000
+Message-ID: <199131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199120#issuecomment-1299877154
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199131
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for this but we need some comments to go in with the `patches` part so explain why we are doing this. Is there an upstream issue we can track?
+Bot-based backport to `release-22.05`, triggered by a label in #198796.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/199131
+base-commit: c9a1090e19f93cb30c205682aab2d0989f8de91f
