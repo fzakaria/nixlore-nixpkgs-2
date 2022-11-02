@@ -1,46 +1,40 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] nixos/cachix-watch-store: fix missing reference to the module
-Date: Wed, 02 Nov 2022 20:17:40 +0000
-Message-ID: <199193.c1301178688@nixpkgs.nixlore.dev>
-In-Reply-To: <199193@nixpkgs.nixlore.dev>
-References: <199193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] android-tools: 31.0.3p1 -> 33.0.3
+Date: Wed, 02 Nov 2022 20:26:14 +0000
+Message-ID: <199212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199193#issuecomment-1301178688
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199212
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am unable to rebuild NixOS since that commit:
+###### Description of changes
+Updated to latest release (see #196144 for discussions)
 
-`error: attribute 'mdDoc' missing`
+###### Things done
 
-```
-error: builder for '/nix/store/q5p9c2y8xr6m112l0ax5jskp7l22kwv2-lazy-options.json.drv' failed with exit code 1;
-       last 10 log lines:
-       >
-       >            15|       type = types.str;
-       >            16|       description = lib.mdDoc "Cachix binary cache name";
-       >              |       ^
-       >            17|     };
-       > Cacheable portion of option doc build failed.
-       > Usually this means that an option attribute that ends up in documentation (eg `default` or `description`) depends on the restricted module arguments `config` or `pkgs`.
-       >
-       > Rebuild your configuration with `--show-trace` to find the offending location. Remove the references to restricted arguments (eg by escaping their antiquotations or adding a `defaultText`) or disable the sandboxed build for the failing module by setting `meta.buildDocsInSandbox = false`.
-       >
-       For full logs, run 'nix log /nix/store/q5p9c2y8xr6m112l0ax5jskp7l22kwv2-lazy-options.json.drv'.
-error: 1 dependencies of derivation '/nix/store/zyqin8n7qbsvc9vaa45khp0ww3176d55-options.json.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/r0wdy7sdmmvqxx6q1pziaffs9gws60a1-options.xml.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/ia0i8jxcyvv670dcrqgdb7apk17v0wp5-options-docbook.xml.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/y36sx89s6a9qkpc1r6cslsqpha069lb2-generated-docbook.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/3cg81dg4xlbizrm1gmi3iyx335vgzzir-nixos-manual-combined.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/l6fk0v3p1ghp79k0z8zpz37g0w6hc808-nixos-manpages.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/1l6m0387gp05h9sahj914z3s3ksq18rp-nixos-manual-html.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/ivygx8x12lnjabfsrg029b4xq8z31v66-system-path.drv' failed to build
-error (ignored): error: cannot unlink '/tmp/nix-build-linux-6.0.6.drv-2/linux-6.0.6/arch': Directory not empty
-error: 1 dependencies of derivation '/nix/store/i1vyff28rd672s3rqflv76mn5yyhrk4s-nixos-system-assets-22.05pre-git.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/hswif75na4s3r7by4i2nnk9inw7wl7mv-deploy-assets.drv' failed to build
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-`lib.mdDoc` seems to be only present on master.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/199212
+base-commit: 23e9a37ebd4471e490e45d4d9ccda452f3e288f6
