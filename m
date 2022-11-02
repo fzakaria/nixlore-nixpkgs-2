@@ -1,41 +1,31 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/50] zgrab: fix build on aarch64-darwin
-Date: Wed, 02 Nov 2022 22:49:19 +0000
-Message-ID: <199243.patch.bf4608458c85@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/50] updateGolangSysHook: remove underscore
+Date: Wed, 02 Nov 2022 22:49:20 +0000
+Message-ID: <199243.patch.e363980f5a6b@nixpkgs.nixlore.dev>
 In-Reply-To: <199243@nixpkgs.nixlore.dev>
 References: <199243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199243/commits/bf4608458c85411ee7fddd9e4f06700feb56b8a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199243/commits/e363980f5a6b1f6bd081979a27495e942d54e3e6
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/zgrab2/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/build-support/setup-hooks/update-golang-sys-hook.sh | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/zgrab2/default.nix b/pkgs/tools/security/zgrab2/default.nix
-index b8863a6a94e4..e2c3c589cc8f 100644
---- a/pkgs/tools/security/zgrab2/default.nix
-+++ b/pkgs/tools/security/zgrab2/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildGoModule
- , fetchFromGitHub
-+, updateGolangSysHook
- }:
+diff --git a/pkgs/build-support/setup-hooks/update-golang-sys-hook.sh b/pkgs/build-support/setup-hooks/update-golang-sys-hook.sh
+index f6c5cca8321c..3a8e58390cfb 100644
+--- a/pkgs/build-support/setup-hooks/update-golang-sys-hook.sh
++++ b/pkgs/build-support/setup-hooks/update-golang-sys-hook.sh
+@@ -1,6 +1,6 @@
+-preConfigureHooks+=(_updateGolangSys)
++preConfigureHooks+=(updateGolangSys)
  
- buildGoModule rec {
-@@ -15,7 +16,9 @@ buildGoModule rec {
-     sha256 = "1hxk2jggj8lww97lwmks46i001p5ycnxnck8yya6d0fd3ayxvw2w";
-   };
- 
--  vendorSha256 = "1s0azy5b5hi5h24vs6a9f1n70l980vkid28ihqh10zq6ajmds2z3";
-+  nativeBuildInputs = [ updateGolangSysHook ];
-+
-+  vendorSha256 = "sha256-qJCIvwTcDPeb5/4BdssbuzAnny5ngbIyFS346HdDPYM=";
- 
-   subPackages = [ "cmd/zgrab2" ];
- 
+-_updateGolangSys() {
++updateGolangSys() {
+     sed -i '/golang.org\/x\/sys/d' go.mod
+     cat >>go.mod <<EOF
+ require (
