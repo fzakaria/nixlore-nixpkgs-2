@@ -1,34 +1,15 @@
-From: "ykis-0-0" <ykis-0-0@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package needs update: `weasyprint`
-Date: Wed, 02 Nov 2022 17:09:33 +0000
-Message-ID: <199195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] nixos/cachix-watch-store: fix missing reference to the module
+Date: Wed, 02 Nov 2022 17:11:10 +0000
+Message-ID: <199193.merged.1667409070@nixpkgs.nixlore.dev>
+In-Reply-To: <199193@nixpkgs.nixlore.dev>
+References: <199193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199195
-X-GitHub-Login: ykis-0-0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199193
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
-
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: `weasyprint`
-
-current version: 54.3
-desired version: 57.0
-
-###### Notify maintainers
-
-maintainers: @elohmeier
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/199195
+Merged into release-22.05 as 3e01e01ee3d002e412b66002220964e0b21341ad.
