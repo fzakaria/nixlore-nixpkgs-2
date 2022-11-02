@@ -1,15 +1,27 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_5_19: drop
-Date: Wed, 02 Nov 2022 12:48:53 +0000
-Message-ID: <198992.merged.1667393333@nixpkgs.nixlore.dev>
-In-Reply-To: <198992@nixpkgs.nixlore.dev>
-References: <198992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] arrow-cpp: 9.0.0 -> 10.0.1
+Date: Wed, 02 Nov 2022 13:15:55 +0000
+Message-ID: <198805.rc1011747850@nixpkgs.nixlore.dev>
+In-Reply-To: <198805@nixpkgs.nixlore.dev>
+References: <198805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198992
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198805#discussion_r1011747850
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c459a3638a5bbcd92f14d0b73338ceb1609a0a1d.
+> diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
+> @@ -54,22 +54,26 @@ stdenv.mkDerivation rec {
+> [...]
+> -  ];
+> +  cmakeFlags =
+> +    let
+> +      # Needs to be compiled with -std=c++11 for clang < 11. Interestingly this is
+> +      # only an issue with the useLLVM stdenv, not the darwin stdenv…
+> +      # https://github.com/grpc/grpc/issues/26473#issuecomment-860885484
+> +      useLLVMAndOldCC = (stdenv.hostPlatform.useLLVM or false) && lib.versionOlder stdenv.cc.cc.version "11.0";
+> +      cxxStandard = if useLLVMAndOldCC then "11" else "17";
+
+I think we can remove this bit https://github.com/NixOS/nixpkgs/pull/167129#issuecomment-1092835945
