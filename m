@@ -1,31 +1,23 @@
-From: "Georges Dubus" <georges.dubus@micropsi-industries.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cloud-init: remove madjar from maintainers
-Date: Wed, 02 Nov 2022 09:51:59 +0000
-Message-ID: <199138.patch.cfdce3b542b4@nixpkgs.nixlore.dev>
-In-Reply-To: <199138@nixpkgs.nixlore.dev>
-References: <199138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: disallow relative paths
+Date: Wed, 02 Nov 2022 10:06:43 +0000
+Message-ID: <199077.rc1011506313@nixpkgs.nixlore.dev>
+In-Reply-To: <199077.rc1011391494@nixpkgs.nixlore.dev>
+References: <199077@nixpkgs.nixlore.dev> <199077.rc1011391494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199138/commits/cfdce3b542b484ab57bd9eaf85bca51809a9e188
-X-GitHub-Login: madjar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199077#discussion_r1011506313
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/cloud-init/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+> @@ -213,7 +213,7 @@ in {
+>  
+>              path = mkOption {
+>                type = types.str;
+> -              default = name;
+> +              default = "~/${name}";
 
-diff --git a/pkgs/tools/virtualization/cloud-init/default.nix b/pkgs/tools/virtualization/cloud-init/default.nix
-index ed12f8101362..6a2d0fcdda70 100644
---- a/pkgs/tools/virtualization/cloud-init/default.nix
-+++ b/pkgs/tools/virtualization/cloud-init/default.nix
-@@ -118,7 +118,7 @@ python3.pkgs.buildPythonApplication rec {
-     homepage = "https://cloudinit.readthedocs.org";
-     description = "Provides configuration and customization of cloud instance";
-     license = with licenses; [ asl20 gpl3Plus ];
--    maintainers = with maintainers; [ madjar phile314 illustris ];
-+    maintainers = with maintainers; [ phile314 illustris ];
-     platforms = platforms.all;
-   };
- }
+Ah, duh, they're just relative to the current working directory, which is `/` by default. Maybe we should add `WorkingDirectory = "~";`? That would solve the problem without needing to mess with the default `path`.
