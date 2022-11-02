@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syft: 0.59.0 -> 0.60.2
-Date: Wed, 02 Nov 2022 14:38:21 +0000
-Message-ID: <199168.c1300552613@nixpkgs.nixlore.dev>
-In-Reply-To: <199168@nixpkgs.nixlore.dev>
-References: <199168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pahole: 1.23 -> 1.24
+Date: Wed, 02 Nov 2022 14:40:24 +0000
+Message-ID: <199155.c1300557704@nixpkgs.nixlore.dev>
+In-Reply-To: <199155@nixpkgs.nixlore.dev>
+References: <199155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199168#issuecomment-1300552613
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199155#issuecomment-1300557704
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 199168` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- syft
+I built all the normal kernels we maintain successfully, so I'll land this.
