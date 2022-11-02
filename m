@@ -1,35 +1,33 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/50] terraform-lsp: fix build on aarch64-darwin
-Date: Wed, 02 Nov 2022 22:49:11 +0000
-Message-ID: <199243.patch.1a1daee747e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/50] ultralist: fix build on aarch64-darwin
+Date: Wed, 02 Nov 2022 22:49:12 +0000
+Message-ID: <199243.patch.c673581bba19@nixpkgs.nixlore.dev>
 In-Reply-To: <199243@nixpkgs.nixlore.dev>
 References: <199243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199243/commits/1a1daee747e155bf084722ea2d2034891b440bee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199243/commits/c673581bba1913ca608658144911a44475d6b201
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/terraform-lsp/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/applications/misc/ultralist/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/terraform-lsp/default.nix b/pkgs/development/tools/misc/terraform-lsp/default.nix
-index 1f35f7696232..91f40581f028 100644
---- a/pkgs/development/tools/misc/terraform-lsp/default.nix
-+++ b/pkgs/development/tools/misc/terraform-lsp/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildGoModule
- , fetchFromGitHub
-+, updateGolangSysHook
- }:
+diff --git a/pkgs/applications/misc/ultralist/default.nix b/pkgs/applications/misc/ultralist/default.nix
+index af2b6be2b2ff..ac781053f5c4 100644
+--- a/pkgs/applications/misc/ultralist/default.nix
++++ b/pkgs/applications/misc/ultralist/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub, updateGolangSysHook }:
  
  buildGoModule rec {
-@@ -14,7 +15,11 @@ buildGoModule rec {
-     sha256 = "111350jbq0dp0qhk48j12hrlisd1fwzqpcv357igrbqf6ki7r78q";
+   pname = "ultralist";
+@@ -11,7 +11,11 @@ buildGoModule rec {
+     sha256 = "sha256-GGBW6rpwv1bVbLTD//cU8jNbq/27Ls0su7DymCJTSmY=";
    };
  
 -  vendorSha256 = null;
@@ -37,7 +35,7 @@ index 1f35f7696232..91f40581f028 100644
 +
 +  deleteVendor = true;
 +
-+  vendorSha256 = "sha256-tfJn4G5/m9onQxKIi71an20NddLKQUaw/rDScoYAH7g=";
++  vendorSha256 = "sha256-xmJSqeEo8dqbqVSoP7JasIJq9RUrKE0Cma2jSY4Gq+M=";
  
-   ldflags = [ "-s" "-w" "-X main.Version=${version}" "-X main.GitCommit=${src.rev}" ];
- 
+   meta = with lib; {
+     description = "Simple GTD-style todo list for the command line";
