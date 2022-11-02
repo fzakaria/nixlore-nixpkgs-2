@@ -1,44 +1,39 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/50] out-of-tree: fix build on aarch64-darwin
-Date: Wed, 02 Nov 2022 22:49:03 +0000
-Message-ID: <199243.patch.d5d73cede258@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/50] pixiecore: fix build on aarch64-darwin
+Date: Wed, 02 Nov 2022 22:49:04 +0000
+Message-ID: <199243.patch.9a56ede58de2@nixpkgs.nixlore.dev>
 In-Reply-To: <199243@nixpkgs.nixlore.dev>
 References: <199243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199243/commits/d5d73cede25819ce5102fb593f1ec26130ce3289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199243/commits/9a56ede58de267dbfdb7b533b567da297b8b1f0f
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/out-of-tree/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/pixiecore/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/out-of-tree/default.nix b/pkgs/development/tools/out-of-tree/default.nix
-index 597d680cc2bb..113b958f515b 100644
---- a/pkgs/development/tools/out-of-tree/default.nix
-+++ b/pkgs/development/tools/out-of-tree/default.nix
-@@ -1,10 +1,10 @@
--{ lib, buildGoModule, fetchgit, qemu, docker, which, makeWrapper }:
-+{ lib, buildGoModule, fetchgit, qemu, docker, which, makeWrapper, updateGolangSysHook }:
+diff --git a/pkgs/tools/networking/pixiecore/default.nix b/pkgs/tools/networking/pixiecore/default.nix
+index c8c5ca118dd4..4ca64abcffe0 100644
+--- a/pkgs/tools/networking/pixiecore/default.nix
++++ b/pkgs/tools/networking/pixiecore/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub, updateGolangSysHook }:
  
  buildGoModule rec {
-   pname = "out-of-tree";
-   version = "1.4.0";
- 
--  nativeBuildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [ makeWrapper updateGolangSysHook ];
- 
-   src = fetchgit {
-     rev = "refs/tags/v${version}";
-@@ -12,7 +12,7 @@ buildGoModule rec {
-     sha256 = "1rn824l3dzh3xjxsbzzj053qg1abhzjimc8l73r0n5qrl44k2qk2";
+   pname = "pixiecore";
+@@ -12,7 +12,9 @@ buildGoModule rec {
+     sha256 = "14dslmx3gk08h9gqfjw5y27x7d2c6r8ir7mjd7l9ybysagpzr02a";
    };
  
--  vendorSha256 = "0kg5c4h7xnwfcfshrh5n76xv98wzr73kxzr8q65iphsjimbxcpy3";
-+  vendorSha256 = "sha256-uUEx/4ea43Ri3i3tRh5IJBjIiKZmSOzVjuc/ixU7EDc=";
+-  vendorSha256 = "08n3m6fkwh8jmmzky3ygij4gxlcqidqk5ywi8ki8bkyzzs2lqaw7";
++  nativeBuildInputs = [ updateGolangSysHook ];
++
++  vendorSha256 = "sha256-fZ/+zB/STgXV5c63/PK8IEBJud2jOGP+LozAAnfegzE=";
  
    doCheck = false;
  
