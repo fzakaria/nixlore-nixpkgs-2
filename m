@@ -1,15 +1,15 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perf: remove trace binary
-Date: Wed, 02 Nov 2022 15:19:54 +0000
-Message-ID: <199158.c1300658995@nixpkgs.nixlore.dev>
-In-Reply-To: <199158@nixpkgs.nixlore.dev>
-References: <199158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ventoy-bin: fix VentoyPlugson
+Date: Wed, 02 Nov 2022 15:31:40 +0000
+Message-ID: <199103.merged.1667403100@nixpkgs.nixlore.dev>
+In-Reply-To: <199103@nixpkgs.nixlore.dev>
+References: <199103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199158#issuecomment-1300658995
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199103
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`trace` is the same as `perf`.
+Merged into master as b12db0624fe5b515afed7cc53ee45bbde436bb1b.
