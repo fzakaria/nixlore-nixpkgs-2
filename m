@@ -1,20 +1,17 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cpython dev headers
-Date: Wed, 02 Nov 2022 05:05:10 +0000
-Message-ID: <199037.c1299576421@nixpkgs.nixlore.dev>
-In-Reply-To: <199037@nixpkgs.nixlore.dev>
-References: <199037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxmox-backup-client: init at 2.2.1
+Date: Wed, 02 Nov 2022 05:20:53 +0000
+Message-ID: <198676.r1164471578@nixpkgs.nixlore.dev>
+In-Reply-To: <198676@nixpkgs.nixlore.dev>
+References: <198676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199037#issuecomment-1299576421
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198676#pullrequestreview-1164471578
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's where I was able to find them:
-```
-❯ nix build nixpkgs#python310
-❯ ls result/include/python3.10/
-```
-Is identifying where they build to enough for your use case, or do you want to use these in a nix derivation? If the latter, making the cpython derivation a [split derivation](https://nixos.org/manual/nixpkgs/stable/#sec-multiple-outputs-using-split-packages) seems like the best way to design this according to the documentation, but the cpython derivation is [not trivial](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/python/cpython/default.nix).
+Approved.
+
+Reviewed-by: balsoft <balsoft@users.noreply.github.com>
