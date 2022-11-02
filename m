@@ -1,53 +1,41 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "Revert "pahole: 1.23 -> 1.24""
-Date: Wed, 02 Nov 2022 12:50:31 +0000
-Message-ID: <199155.patch.69df0f15ccd7@nixpkgs.nixlore.dev>
-In-Reply-To: <199155@nixpkgs.nixlore.dev>
-References: <199155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ario: fix build on darwin
+Date: Wed, 02 Nov 2022 12:51:50 +0000
+Message-ID: <199156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199155/commits/69df0f15ccd720f4f51e045eb924816b87c6fa37
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199156
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit c0ab2d26a9129b6f9b5402c56a36044b87a3f214.
----
- pkgs/development/tools/misc/pahole/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                | 4 +++-
- 2 files changed, 5 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/misc/pahole/default.nix b/pkgs/development/tools/misc/pahole/default.nix
-index 7a60da1e53a3..ab4db7a8cc8c 100644
---- a/pkgs/development/tools/misc/pahole/default.nix
-+++ b/pkgs/development/tools/misc/pahole/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pahole";
--  version = "1.23";
-+  version = "1.24";
-   src = fetchgit {
-     url = "https://git.kernel.org/pub/scm/devel/pahole/pahole.git";
-     rev = "v${version}";
--    sha256 = "sha256-Dt3ZcUfjwdtTTv6qRFRgwK5GFWXdpN7fvb9KhpS1O94=";
-+    sha256 = "sha256-OPseVKt5kIKgK096+ufKrWMS1E/7Z0uxNqCMN6wKfKg=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6a45f2ded1ab..d69db99ae482 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17361,7 +17361,9 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
- 
--  pahole = callPackage ../development/tools/misc/pahole {};
-+  pahole = callPackage ../development/tools/misc/pahole {
-+    libbpf = libbpf_1;
-+  };
- 
-   panopticon = callPackage ../development/tools/analysis/panopticon {};
- 
+As in the title.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/199156
+base-commit: c459a3638a5bbcd92f14d0b73338ceb1609a0a1d
