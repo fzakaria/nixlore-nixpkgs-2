@@ -1,15 +1,19 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] emacs: integrate macport into generic drv
-Date: Mon, 17 Oct 2022 11:28:10 +0000
-Message-ID: <155360.c1280711287@nixpkgs.nixlore.dev>
-In-Reply-To: <155360@nixpkgs.nixlore.dev>
-References: <155360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/nixos-containers: add forceHostPath option for bindMounts
+Date: Wed, 02 Nov 2022 20:23:21 +0000
+Message-ID: <155486.r1165962302@nixpkgs.nixlore.dev>
+In-Reply-To: <155486@nixpkgs.nixlore.dev>
+References: <155486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155360#issuecomment-1280711287
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/155486#pullrequestreview-1165962302
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you all!
+Approved.
+
+i came across this issue as well today and the implementation looks fine to me.
+
+Reviewed-by: steveej <steveej@users.noreply.github.com>
