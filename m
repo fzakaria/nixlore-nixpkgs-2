@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchFromGitLab: support for private repositories
-Date: Wed, 02 Nov 2022 22:44:32 +0000
-Message-ID: <176950.rc1012358360@nixpkgs.nixlore.dev>
-In-Reply-To: <176950.rc1012244792@nixpkgs.nixlore.dev>
-References: <176950@nixpkgs.nixlore.dev> <176950.rc1012244792@nixpkgs.nixlore.dev>
+Date: Wed, 02 Nov 2022 23:21:24 +0000
+Message-ID: <176950.c1301484210@nixpkgs.nixlore.dev>
+In-Reply-To: <176950@nixpkgs.nixlore.dev>
+References: <176950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176950#discussion_r1012358360
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176950#issuecomment-1301484210
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgitlab/default.nix b/pkgs/build-support/fetchgitlab/default.nix
-> @@ -1,32 +1,62 @@
-> [...]
-> +{ lib, fetchgit, fetchzip }:
->  
->  # gitlab example
->  { owner, repo, rev, protocol ? "https", domain ? "gitlab.com", name ? "source", group ? null
-> -, fetchSubmodules ? false, leaveDotGit ? false, deepClone ? false
-> +, fetchSubmodules ? false, leaveDotGit ? false
-> +, deepClone ? false, forceFetchGit ? false
-> +, sparseCheckout ? ""
+~Hmm. I just discovered #43583 and wonder if it still makes sense to continue with this PR.~
 
-Then it should really be a list of strings rather than a multiline string.
+It makes sense to me to continue with this PR, since it is already implemented and it may still be useful in situations where fetchGit is not suitable.
