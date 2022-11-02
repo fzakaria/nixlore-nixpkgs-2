@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tokodon: init at 22.11.2
-Date: Tue, 01 Nov 2022 18:03:23 +0000
-Message-ID: <170466.c1298909210@nixpkgs.nixlore.dev>
-In-Reply-To: <170466@nixpkgs.nixlore.dev>
-References: <170466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.rtl8723ds: init at unstable-2022-10-20
+Date: Wed, 02 Nov 2022 07:02:33 +0000
+Message-ID: <170421.c1299671501@nixpkgs.nixlore.dev>
+In-Reply-To: <170421@nixpkgs.nixlore.dev>
+References: <170421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170466#issuecomment-1298909210
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170421#issuecomment-1299671501
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated for the 22.09 release, but the crash still exists.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/664
