@@ -1,31 +1,21 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/50] updateGolangSysHook: remove underscore
-Date: Wed, 02 Nov 2022 22:49:20 +0000
-Message-ID: <199243.patch.e363980f5a6b@nixpkgs.nixlore.dev>
-In-Reply-To: <199243@nixpkgs.nixlore.dev>
-References: <199243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.prayer-times-calculator: 0.0.6 -> 0.0.7
+Date: Wed, 02 Nov 2022 22:54:30 +0000
+Message-ID: <199241.c1301467207@nixpkgs.nixlore.dev>
+In-Reply-To: <199241@nixpkgs.nixlore.dev>
+References: <199241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199243/commits/e363980f5a6b1f6bd081979a27495e942d54e3e6
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199241#issuecomment-1301467207
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/setup-hooks/update-golang-sys-hook.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 199241` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/build-support/setup-hooks/update-golang-sys-hook.sh b/pkgs/build-support/setup-hooks/update-golang-sys-hook.sh
-index f6c5cca8321c..3a8e58390cfb 100644
---- a/pkgs/build-support/setup-hooks/update-golang-sys-hook.sh
-+++ b/pkgs/build-support/setup-hooks/update-golang-sys-hook.sh
-@@ -1,6 +1,6 @@
--preConfigureHooks+=(_updateGolangSys)
-+preConfigureHooks+=(updateGolangSys)
- 
--_updateGolangSys() {
-+updateGolangSys() {
-     sed -i '/golang.org\/x\/sys/d' go.mod
-     cat >>go.mod <<EOF
- require (
+  3 packages built:
+
+- home-assistant-component-tests.islamic_prayer_times
+- python310Packages.prayer-times-calculator
+- python39Packages.prayer-times-calculator
