@@ -1,44 +1,30 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] krunvm: 0.2.1 -> 0.2.2
-Date: Wed, 02 Nov 2022 05:05:59 +0000
-Message-ID: <199104.patch.fa61256115a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] libkrunfw: remove aarch64-linux from platforms
+Date: Wed, 02 Nov 2022 05:06:00 +0000
+Message-ID: <199104.patch.cee9caa1ccdb@nixpkgs.nixlore.dev>
 In-Reply-To: <199104@nixpkgs.nixlore.dev>
 References: <199104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199104/commits/fa61256115a584aa1460d67807045c01452527b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199104/commits/cee9caa1ccdbfb774dc9cd5a631d7c48f826e457
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/krunvm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/libkrunfw/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/virtualization/krunvm/default.nix b/pkgs/applications/virtualization/krunvm/default.nix
-index 8ee3d478497e..7dcd8a083895 100644
---- a/pkgs/applications/virtualization/krunvm/default.nix
-+++ b/pkgs/applications/virtualization/krunvm/default.nix
-@@ -13,18 +13,18 @@
- 
- stdenv.mkDerivation rec {
-   pname = "krunvm";
--  version = "0.2.1";
-+  version = "0.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-rR762L8P+7ebE0u4MVCJoXc5mmqXlDFfSas+lFBMVFQ=";
-+    hash = "sha256-OBrsXGMI+L47iqAT9v6A8S8LTnRiGHixmBTL8sRZoFc=";
+diff --git a/pkgs/development/libraries/libkrunfw/default.nix b/pkgs/development/libraries/libkrunfw/default.nix
+index 155632e53ee8..83041a4b1cc8 100644
+--- a/pkgs/development/libraries/libkrunfw/default.nix
++++ b/pkgs/development/libraries/libkrunfw/default.nix
+@@ -53,6 +53,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/containers/libkrunfw";
+     license = with licenses; [ lgpl2Only lgpl21Only ];
+     maintainers = with maintainers; [ nickcao ];
+-    platforms = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ];
++    platforms = [ "x86_64-linux" "aarch64-darwin" ];
    };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
--    hash = "sha256-3WiXm90XiQHpCbhlkigg/ZATQeDdUKTstN7hwcsKm4o=";
-+    hash = "sha256-ZM5MyTuGJ0En4a6Z6EeBkqdzRmT1NVELh7qkApQReS0=";
-   };
- 
-   nativeBuildInputs = with rustPlatform; [
+ }
