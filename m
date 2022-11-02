@@ -1,52 +1,35 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] arkpandora_ttf: add license
-Date: Wed, 02 Nov 2022 22:54:34 +0000
-Message-ID: <199244.patch.ad29005c504f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] dosemu_fonts: add license
+Date: Wed, 02 Nov 2022 22:54:35 +0000
+Message-ID: <199244.patch.6832d459b395@nixpkgs.nixlore.dev>
 In-Reply-To: <199244@nixpkgs.nixlore.dev>
 References: <199244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199244/commits/ad29005c504faeb34dac70ecd1bdac45138f44ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199244/commits/6832d459b395c05ce841efb0bb9c2bd5dabbf747
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/licenses.nix                       | 5 +++++
- pkgs/data/fonts/arkpandora/default.nix | 3 ++-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ pkgs/data/fonts/dosemu-fonts/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index 4cd65277771f..c84d5e8706df 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -109,6 +109,11 @@ in mkLicense lset) ({
-     fullName = "Apache License 2.0";
-   };
- 
-+  bitstreamVera = {
-+    spdxId = "Bitstream-Vera";
-+    fullName = "Bitstream Vera Font License";
-+  };
-+
-   bola11 = {
-     url = "https://blitiri.com.ar/p/bola/";
-     fullName = "Buena Onda License Agreement 1.1";
-diff --git a/pkgs/data/fonts/arkpandora/default.nix b/pkgs/data/fonts/arkpandora/default.nix
-index 827d7b0a5a44..259ac0141b2b 100644
---- a/pkgs/data/fonts/arkpandora/default.nix
-+++ b/pkgs/data/fonts/arkpandora/default.nix
+diff --git a/pkgs/data/fonts/dosemu-fonts/default.nix b/pkgs/data/fonts/dosemu-fonts/default.nix
+index 81a1b5649b36..7de0e6d06027 100644
+--- a/pkgs/data/fonts/dosemu-fonts/default.nix
++++ b/pkgs/data/fonts/dosemu-fonts/default.nix
 @@ -1,4 +1,4 @@
--{ fetchurl }:
-+{ lib, fetchurl }:
+-{ stdenv, fetchurl, bdftopcf, mkfontdir, mkfontscale }:
++{ lib, stdenv, fetchurl, bdftopcf, mkfontdir, mkfontscale }:
  
- let
-   version = "2.04";
-@@ -21,5 +21,6 @@ in fetchurl {
+ stdenv.mkDerivation rec {
+   pname = "dosemu-fonts";
+@@ -31,5 +31,6 @@ stdenv.mkDerivation rec {
  
    meta = {
-     description = "Font, metrically identical to Arial and Times New Roman";
-+    license = lib.licenses.bitstreamVera;
+     description = "Various fonts from the DOSEmu project";
++    license = lib.licenses.gpl2Only;
    };
  }
