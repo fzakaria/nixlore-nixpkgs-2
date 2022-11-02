@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tofi: 0.6.0 -> 0.7.0
-Date: Wed, 02 Nov 2022 16:23:28 +0000
-Message-ID: <199186.patch.11d8d4817b52@nixpkgs.nixlore.dev>
-In-Reply-To: <199186@nixpkgs.nixlore.dev>
-References: <199186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quictls: 3.0.5+quick_unstable-2022-07.05 -> 3.0.7+quic1
+Date: Wed, 02 Nov 2022 16:24:27 +0000
+Message-ID: <199184.c1300825607@nixpkgs.nixlore.dev>
+In-Reply-To: <199184@nixpkgs.nixlore.dev>
+References: <199184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199186/commits/11d8d4817b524f35a99a6c9f8c68b754e7c6a4a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199184#issuecomment-1300825607
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/tofi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/tofi/default.nix b/pkgs/applications/misc/tofi/default.nix
-index 1734afd6fae6..947b5c336bbf 100644
---- a/pkgs/applications/misc/tofi/default.nix
-+++ b/pkgs/applications/misc/tofi/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tofi";
--  version = "0.6.0";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "philj56";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-wF9gj1VNu+ik/dq5Q0l6rNfqU9kQXyLiAQvbU1OoHdg=";
-+    sha256 = "sha256-KLHZrfoQ6x3EeKWo/TMp30rEIqdq16i8YLr4zFHbnSc=";
-   };
- 
-   nativeBuildInputs = [ meson ninja pkg-config scdoc wayland-protocols ];
+For backporting 1ed8ae38c954e5b4b2607f50bf50831d9dddda13, 94ffbb4fdfd2e96e2a34885d13a647f6064b26e9 and 4f99d8e7089a310436342b3554a8ee649fe1d296 are also needed.
