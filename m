@@ -1,27 +1,40 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/transmission: add dhtBootstrapNodes option
-Date: Wed, 02 Nov 2022 16:01:19 +0000
-Message-ID: <199016.rc1011989548@nixpkgs.nixlore.dev>
-In-Reply-To: <199016.rc1011851990@nixpkgs.nixlore.dev>
-References: <199016@nixpkgs.nixlore.dev> <199016.rc1011851990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alice: init at 2.003
+Date: Wed, 02 Nov 2022 16:12:38 +0000
+Message-ID: <198964.rc1012003730@nixpkgs.nixlore.dev>
+In-Reply-To: <198964.patch.b4a893c23d4b@nixpkgs.nixlore.dev>
+References: <198964@nixpkgs.nixlore.dev> <198964.patch.b4a893c23d4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199016#discussion_r1011989548
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198964#discussion_r1012003730
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
-> @@ -249,6 +249,29 @@ in
+> diff --git a/pkgs/data/fonts/alice/default.nix b/pkgs/data/fonts/alice/default.nix
+> @@ -0,0 +1,34 @@
 > [...]
-> +          listOf (submodule {
-> +            options = {
-> +              host = mkOption { type = str; description = "Hostname or IP address."; };
-> +              port = mkOption { type = port; description = "Port number."; };
-> +            };
-> +          });
-> +        default = [ ];
-> +        description = "List of nodes from which to bootstap into the DHT.";
+> +stdenv.mkDerivation (attrs: {
+> +  pname = "Alice";
+> +  version = "2.003";
+> +
+> +  outputs = [ "out" "woff2" ];
+> +
+> +  src = fetchzip {
+> +    url = with attrs; "https://github.com/cyrealtype/${pname}/releases/download/v${version}/${pname}-v${version}.zip";
 
-@ehmry, yet `mdDoc` is required, have you seen the [manual build failure](https://github.com/NixOS/nixpkgs/actions/runs/3378990469/jobs/5609953849)? Same applies for `host` and `port` options.
+Well, I do not like to use `with`, so I suggest this below:
+
+```suggestion
+    url = let 
+      inherit (attrs) pname version;
+    in "https://github.com/cyrealtype/${pname}/releases/download/v${version}/${pname}-v${version}.zip";
+```
+
+Or maybe:
+
+```suggestion
+    url = with attrs;
+       "https://github.com/cyrealtype/${pname}/releases/download/v${version}/${pname}-v${version}.zip";
+```
