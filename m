@@ -1,15 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.coc-ltex: init at 13.1.0
-Date: Tue, 01 Nov 2022 21:21:57 +0000
-Message-ID: <192414.merged.1667337717@nixpkgs.nixlore.dev>
-In-Reply-To: <192414@nixpkgs.nixlore.dev>
-References: <192414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] akkoma: init at 3.5.0
+Date: Wed, 02 Nov 2022 17:48:17 +0000
+Message-ID: <192285.c1301009572@nixpkgs.nixlore.dev>
+In-Reply-To: <192285@nixpkgs.nixlore.dev>
+References: <192285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192414
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#issuecomment-1301009572
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78095a966eec0cf82137f3b55b18c0b35ecee111.
+Use the headless variant of ffmpeg:
+
+```diff
+diff --git a/nixos/modules/services/web-apps/akkoma.nix b/nixos/modules/services/web-apps/akkoma.nix
+index eafff1ce2b0..613a6adce89 100644
+--- a/nixos/modules/services/web-apps/akkoma.nix
++++ b/nixos/modules/services/web-apps/akkoma.nix
+@@ -836,7 +836,7 @@ in {
+     };
+ 
+     systemd.services.akkoma = let
+-      runtimeInputs = with pkgs; [ coreutils gawk gnused imagemagick ffmpeg exiftool ];
++      runtimeInputs = with pkgs; [ coreutils gawk gnused imagemagick ffmpeg-headless exiftool ];
+     in {
+       description = "Akkoma social network";
+       documentation = [ "https://docs.akkoma.dev/stable/" ];
+```
