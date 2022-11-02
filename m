@@ -1,33 +1,112 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/14] nixos/grafana: mark `services.grafana.extraOptions` as removed
-Date: Wed, 02 Nov 2022 11:35:58 +0000
-Message-ID: <199150.patch.25b582469606@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/14] nixos/grafana: re-add legacy notifiers test, mention notifiers in release notes
+Date: Wed, 02 Nov 2022 11:35:59 +0000
+Message-ID: <199150.patch.afd6199cff2d@nixpkgs.nixlore.dev>
 In-Reply-To: <199150@nixpkgs.nixlore.dev>
 References: <199150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199150/commits/25b582469606561ff47aeda84ca71ea572126a00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199150/commits/afd6199cff2d5b50c1b9458b0f3dcf35f63d16ae
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/monitoring/grafana.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../from_md/release-notes/rl-2211.section.xml | 10 +++++
+ .../manual/release-notes/rl-2211.section.md   |  4 ++
+ nixos/tests/grafana/provision/default.nix     | 39 +++++++++++++++++++
+ 3 files changed, 53 insertions(+)
 
-diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
-index 3ce52bc13e91..dc4fab28e864 100644
---- a/nixos/modules/services/monitoring/grafana.nix
-+++ b/nixos/modules/services/monitoring/grafana.nix
-@@ -284,6 +284,10 @@ in {
-     (mkRemovedOptionModule [ "services" "grafana" "auth" "google" "clientSecretFile" ] ''
-       This option has been removed. Use 'services.grafana.settings.google.client_secret' with file provider instead.
-     '')
-+    (mkRemovedOptionModule [ "services" "grafana" "extraOptions" ] ''
-+      This option has been removed. Use 'services.grafana.settings' instead. For a detailed migration guide, please
-+      review the release notes of NixOS 22.11.
-+    '')
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+index caeeae1aefa8..e308fb059cb4 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+@@ -1309,6 +1309,16 @@ services.github-runner.serviceOverrides.SupplementaryGroups = [
+                   deploy to NixOS.
+                 </para>
+               </listitem>
++              <listitem>
++                <para>
++                  <xref linkend="opt-services.grafana.provision.notifiers" />
++                  is not affected by this change because this feature
++                  will is deprecated by Grafana and will probably
++                  removed in Grafana 10. It’s recommended to use
++                  <literal>services.grafana.provision.alerting.contactPoints</literal>
++                  instead.
++                </para>
++              </listitem>
+             </itemizedlist>
+           </listitem>
+         </itemizedlist>
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+index 091377d74a6f..3ae9e341ee30 100644
+--- a/nixos/doc/manual/release-notes/rl-2211.section.md
++++ b/nixos/doc/manual/release-notes/rl-2211.section.md
+@@ -426,6 +426,10 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
+       provisioning files from non-NixOS Grafana instances that you also want to
+       deploy to NixOS.
  
-     (mkRemovedOptionModule [ "services" "grafana" "auth" "azuread" "tenantId" ] "This option has been deprecated upstream.")
-   ];
++    - [](#opt-services.grafana.provision.notifiers) is not affected by this change because
++      this feature will is deprecated by Grafana and will probably removed in Grafana 10.
++      It's recommended to use `services.grafana.provision.alerting.contactPoints` instead.
++
+ - The `services.grafana.provision.alerting` option was added. It includes suboptions for every alerting-related objects (with the exception of `notifiers`), which means it's now possible to configure modern Grafana alerting declaratively.
+ 
+ - Matrix Synapse now requires entries in the `state_group_edges` table to be unique, in order to prevent accidentally introducing duplicate information (for example, because a database backup was restored multiple times). If your Synapse database already has duplicate rows in this table, this could fail with an error and require manual remediation.
+diff --git a/nixos/tests/grafana/provision/default.nix b/nixos/tests/grafana/provision/default.nix
+index c4cb9a54daa5..7ff7ed74a977 100644
+--- a/nixos/tests/grafana/provision/default.nix
++++ b/nixos/tests/grafana/provision/default.nix
+@@ -28,6 +28,35 @@ let
+   };
+ 
+   extraNodeConfs = {
++    provisionLegacyNotifiers = {
++      services.grafana.provision = {
++        datasources.settings = {
++          apiVersion = 1;
++          datasources = [{
++            name = "Test Datasource";
++            type = "testdata";
++            access = "proxy";
++            uid = "test_datasource";
++          }];
++        };
++        dashboards.settings = {
++          apiVersion = 1;
++          providers = [{
++            name = "default";
++            options.path = "/var/lib/grafana/dashboards";
++          }];
++        };
++        notifiers = [{
++          uid = "test_notifiers";
++          name = "Test Notifiers";
++          type = "email";
++          settings = {
++            singleEmail = true;
++            addresses = "test@test.com";
++          };
++        }];
++      };
++    };
+     provisionNix = {
+       services.grafana.provision = {
+         datasources.settings = {
+@@ -191,5 +220,15 @@ in {
+             machine.succeed(
+                 "curl -sSfN -u testadmin:snakeoilpwd http://127.0.0.1:3000/api/v1/provisioning/mute-timings | grep Test\ Mute\ Timing"
+             )
++
++    with subtest("Successful notifiers provision"):
++        provisionLegacyNotifiers.wait_for_unit("grafana.service")
++        provisionLegacyNotifiers.wait_for_open_port(3000)
++        print(provisionLegacyNotifiers.succeed(
++            "curl -sSfN -u testadmin:snakeoilpwd http://127.0.0.1:3000/api/alert-notifications/uid/test_notifiers"
++        ))
++        provisionLegacyNotifiers.succeed(
++            "curl -sSfN -u testadmin:snakeoilpwd http://127.0.0.1:3000/api/alert-notifications/uid/test_notifiers | grep Test\ Notifiers"
++        )
+   '';
+ })
