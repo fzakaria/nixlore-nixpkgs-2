@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchFromGitLab: support for private repositories
-Date: Wed, 02 Nov 2022 20:02:07 +0000
-Message-ID: <176950.rc1012244792@nixpkgs.nixlore.dev>
-In-Reply-To: <176950.patch.2b5981c5c79b@nixpkgs.nixlore.dev>
-References: <176950@nixpkgs.nixlore.dev> <176950.patch.2b5981c5c79b@nixpkgs.nixlore.dev>
+Date: Wed, 02 Nov 2022 22:01:38 +0000
+Message-ID: <176950.rc1012334575@nixpkgs.nixlore.dev>
+In-Reply-To: <176950.rc1012244792@nixpkgs.nixlore.dev>
+References: <176950@nixpkgs.nixlore.dev> <176950.rc1012244792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176950#discussion_r1012244792
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176950#discussion_r1012334575
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +, deepClone ? false, forceFetchGit ? false
 > +, sparseCheckout ? ""
 
-This is a boolean option?
+I don't think so. It looks rather like a string with directories/files in it:
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchgit/tests.nix#L15
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchgit/nix-prefetch-git#L51
