@@ -1,39 +1,89 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mesa: 0.8.7 -> 1.1.1
-Date: Wed, 02 Nov 2022 07:09:39 +0000
-Message-ID: <199113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mesa: 0.8.7 -> 1.1.1
+Date: Wed, 02 Nov 2022 07:09:40 +0000
+Message-ID: <199113.patch.89867128a7b5@nixpkgs.nixlore.dev>
+In-Reply-To: <199113@nixpkgs.nixlore.dev>
+References: <199113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199113/commits/89867128a7b5127567d94436d718a476db189fe5
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199113
-base-commit: 3132bf5aa9c2d641bf2343cc3dd99fb3deba45c2
+ .../python-modules/mesa/default.nix           | 51 +++++++++++++++++--
+ 1 file changed, 46 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mesa/default.nix b/pkgs/development/python-modules/mesa/default.nix
+index aaf13a76530d..1a437b46ba41 100644
+--- a/pkgs/development/python-modules/mesa/default.nix
++++ b/pkgs/development/python-modules/mesa/default.nix
+@@ -1,10 +1,20 @@
+-{ lib, buildPythonPackage, fetchFromGitHub, isPy27
+-, cookiecutter, networkx , pandas, tornado, tqdm
+-, pytest }:
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, fetchurl
++, fetchzip
++, isPy27
++, cookiecutter
++, networkx
++, pandas
++, tornado
++, tqdm
++, pytest
++}:
+ 
+ buildPythonPackage rec {
+   pname = "mesa";
+-  version = "0.8.7";
++  version = "1.1.1";
+ 
+   # According to their docs, this library is for Python 3+.
+   disabled = isPy27;
+@@ -13,9 +23,40 @@ buildPythonPackage rec {
+     owner = "projectmesa";
+     repo = "mesa";
+     rev = "v${version}";
+-    sha256 = "0i1bpdqjrx4avgrzyqxpwxx86j11yhrq1j4kca854xahvhmwis19";
++    hash = "sha256-6EVxhRRR0qmwsKlFeD/U89uolfNxgXd66doDDTxsvS4=";
+   };
+ 
++  postPatch =
++    let
++      bootstrap_version = "5.1.3";
++      bootstrap = fetchzip {
++        url = "https://github.com/twbs/bootstrap/releases/download/v${bootstrap_version}/bootstrap-${bootstrap_version}-dist.zip";
++        hash = "sha256-eADXbCTyaVaFylZS86Ou/FwyhoqwHfJicpkyOfKfIG8=";
++      };
++      bootstrap_slider_version = "11.0.2";
++      bootstrap_slider = fetchzip {
++        url = "https://github.com/seiyria/bootstrap-slider/archive/refs/tags/v${bootstrap_slider_version}.zip";
++        hash = "sha256-8ekuRfxbEABVch3FvpYKzH8EYS9sENs7kfApxyi2V2Q=";
++      };
++      d3_version = "7.4.3";
++      d3 = fetchurl {
++        url = "https://cdnjs.cloudflare.com/ajax/libs/d3/${d3_version}/d3.min.js";
++        hash = "sha256-+MpQAOeqA18DtHk7JETZadE17KoMl0jCS89tlo6OWGM=";
++      };
++      chartjs_version = "3.6.1";
++      chartjs = fetchurl {
++        url = "https://cdn.jsdelivr.net/npm/chart.js@${chartjs_version}/dist/chart.min.js";
++        hash = "sha256-bj8JMRF/ShthPyTNKaHVG4LwnGL/KNnJ5CAASgZE99I=";
++      };
++    in
++    ''
++      mkdir -p mesa/visualization/templates/{,js/}external
++      cp -R ${bootstrap} mesa/visualization/templates/external/bootstrap-${bootstrap_version}-dist
++      cp -R ${bootstrap_slider} mesa/visualization/templates/external/bootstrap-slider-${bootstrap_slider_version}
++      cp ${d3} mesa/visualization/templates/js/external/d3-${d3_version}.min.js
++      cp ${chartjs} mesa/visualization/templates/js/external/chart-${chartjs_version}.min.js
++    '';
++
+   checkInputs = [ pytest ];
+ 
+   # Ignore test which tries to mkdir in unreachable location.
