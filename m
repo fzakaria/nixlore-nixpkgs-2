@@ -1,38 +1,43 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncthing: disallow relative paths
-Date: Wed, 02 Nov 2022 22:47:11 +0000
-Message-ID: <199077.rc1012359718@nixpkgs.nixlore.dev>
-In-Reply-To: <199077.rc1012138624@nixpkgs.nixlore.dev>
-References: <199077@nixpkgs.nixlore.dev> <199077.rc1012138624@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/50] updateGolangSysHook: init
+Date: Wed, 02 Nov 2022 22:48:30 +0000
+Message-ID: <199243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199077#discussion_r1012359718
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199243
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-> @@ -216,7 +216,9 @@ in {
->                default = name;
->                description = lib.mdDoc ''
->                  The path to the folder which should be shared.
-> -              '';
-> +                If it is not an absolute path, it is relative to
-> +                [dataDir](#opt-services.syncthing.dataDir).
-> +              '';  # because the working directory is set to `dataDir`
+###### Description of changes
 
-> It is a breaking change but I doubt that anyone who wanted to use `/foo` used a relative path
+~This PR adds a setup hook that updates `golang.org/x/sys` to a version that supports all Hydra platforms.~
 
-The problem is we don't know. We can't assume nobody uses a feature, even if it's a misfeature. Even if we don't get any reports from users about it breaking, there could be a lot of users we never ever hear from that get frustrated.
+Marked as a draft for its controversy. For all packages mentioned in this PR, anyone interested is encouraged to submit a patch upstream and then fetchPatch from the upstream PR.
 
-Note however that breaking changes are only frustrating if they're silent. If we properly deprecate something, we can do breaking changes smoothly. This should always be preferred over silent breakages whenever possible.
+###### Things done
 
-In this case, if we wanted to require `path` to be absolute it would look like this:
-- Warn when a relative path is passed, instructing the user to convert it to an absolute path by adding a `/` in front
-- Wait at least one release, after which the warning can be turned into an error
-- Wait at least one release, ideally more, before the error message is removed. At that point we may introduce relative paths again.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Assuming people update to every release, nobody will have a bad time like that.
-
-Of course, another way of specifying the relative path could also be introduced if that's worthwhile, like a `relativePath` option, which could be used in the transition period of the above. This would be overkill here imo, but it's good to think about these things.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/199243
+base-commit: a633c0e2e2fb88ed680cc0037eaedd2c71eb4a57
