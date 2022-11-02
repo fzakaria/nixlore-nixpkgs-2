@@ -1,15 +1,27 @@
-From: "GoogleBot42" <GoogleBot42@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: X-server crashes on updating xrandr config using muxless nvidia card with external screen
-Date: Wed, 02 Nov 2022 15:16:26 +0000
-Message-ID: <199024.c1300650034@nixpkgs.nixlore.dev>
-In-Reply-To: <199024@nixpkgs.nixlore.dev>
-References: <199024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/transmission: add dhtBootstrapNodes option
+Date: Wed, 02 Nov 2022 15:44:14 +0000
+Message-ID: <199016.rc1011967145@nixpkgs.nixlore.dev>
+In-Reply-To: <199016.rc1011851990@nixpkgs.nixlore.dev>
+References: <199016@nixpkgs.nixlore.dev> <199016.rc1011851990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199024#issuecomment-1300650034
-X-GitHub-Login: GoogleBot42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199016#discussion_r1011967145
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, the xorg config needs to be set in a specific way to configure the NVIDIA card.  In this case it's choosing to be ready for reverse prime.  I've read that which one it chooses by default is dependent on what BIOS wants.  Either way, I'm fairly confident you'll need to enable this option if you want to use prime sync. It configures xorg in the way that is necessary. https://search.nixos.org/options?channel=22.05&show=hardware.nvidia.prime.sync.enable&from=0&size=50&sort=relevance&type=packages&query=nvidia+sync
+> diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
+> @@ -249,6 +249,29 @@ in
+> [...]
+> +          listOf (submodule {
+> +            options = {
+> +              host = mkOption { type = str; description = "Hostname or IP address."; };
+> +              port = mkOption { type = port; description = "Port number."; };
+> +            };
+> +          });
+> +        default = [ ];
+> +        description = "List of nodes from which to bootstap into the DHT.";
+
+Those are just strings, not mddoc documents. I'd rather just wait for this "transition period" to pass.
