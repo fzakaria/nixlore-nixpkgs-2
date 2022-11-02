@@ -1,19 +1,19 @@
-From: "dschrempf" <dschrempf@users.noreply.github.com>
+From: "DavSanchez" <DavSanchez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.05] nextcloud25: init (non-breaking)
-Date: Wed, 02 Nov 2022 21:34:11 +0000
-Message-ID: <197514.c1301316966@nixpkgs.nixlore.dev>
-In-Reply-To: <197514@nixpkgs.nixlore.dev>
-References: <197514@nixpkgs.nixlore.dev>
+Subject: Re: Collision between pandoc-crossref and haskell-language-server (libHShaddock)
+Date: Wed, 02 Nov 2022 23:05:48 +0000
+Message-ID: <197389.c1301474639@nixpkgs.nixlore.dev>
+In-Reply-To: <197389@nixpkgs.nixlore.dev>
+References: <197389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197514#issuecomment-1301316966
-X-GitHub-Login: dschrempf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197389#issuecomment-1301474639
+X-GitHub-Login: DavSanchez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry but I have to disagree. I think my message is clear.
+Hi @maralorn, @Et7f3 !
 
-The problem was that the warning told me to update to nc25, while telling me at the same time that the latest available version is nc24. I quoted the relevant part of the warning.
+I can now build the two packages correctly without collisions. Thank you very much!
 
-Nothing serious, but something weird. I thought maybe it is just because I caught some inconsistent state between merging pull requests. No offense ment!
+Unless we are waiting for the changes to move from unstable to stable, I guess we can close this.
