@@ -1,45 +1,33 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] nixos/grafana: we only support single YAML files for provisioning
-Date: Wed, 02 Nov 2022 11:36:01 +0000
-Message-ID: <199150.patch.03b34e85d432@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] nixos/tests/grafana: demonstrate how to use the file provider
+Date: Wed, 02 Nov 2022 11:36:02 +0000
+Message-ID: <199150.patch.febc8a43076c@nixpkgs.nixlore.dev>
 In-Reply-To: <199150@nixpkgs.nixlore.dev>
 References: <199150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199150/commits/03b34e85d43249d6b990b28b99bf0e72e93302a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199150/commits/febc8a43076c247beb3c868662a14cbb98b55f68
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Yes, it's still a store path, but it's only for demonstration purposes.
+Also we now have fewer warnings in the provision test.
 ---
- nixos/doc/manual/from_md/release-notes/rl-2211.section.xml | 2 +-
- nixos/doc/manual/release-notes/rl-2211.section.md          | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/grafana/provision/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-index e308fb059cb4..dd3b974ff16d 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-@@ -1300,7 +1300,7 @@ services.github-runner.serviceOverrides.SupplementaryGroups = [
-                 <para>
-                   Instead of declaring datasources and dashboards in
-                   pure Nix, it’s also possible to specify configuration
--                  directories with YAML instead using
-+                  files with YAML instead using
-                   <xref linkend="opt-services.grafana.provision.datasources.path" />
-                   (or
-                   <xref linkend="opt-services.grafana.provision.dashboards.path" />.
-diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-index 3ae9e341ee30..11e1117c22f6 100644
---- a/nixos/doc/manual/release-notes/rl-2211.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2211.section.md
-@@ -420,7 +420,7 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
-       [](#opt-services.grafana.provision.dashboards.settings.apiVersion)).
+diff --git a/nixos/tests/grafana/provision/default.nix b/nixos/tests/grafana/provision/default.nix
+index 7ff7ed74a977..7ec1be6c4d1a 100644
+--- a/nixos/tests/grafana/provision/default.nix
++++ b/nixos/tests/grafana/provision/default.nix
+@@ -17,7 +17,7 @@ let
  
-     - Instead of declaring datasources and dashboards in pure Nix, it's also possible
--      to specify configuration directories with YAML instead using
-+      to specify configuration files with YAML instead using
-       [](#opt-services.grafana.provision.datasources.path) (or
-       [](#opt-services.grafana.provision.dashboards.path). This is useful when having
-       provisioning files from non-NixOS Grafana instances that you also want to
+         security = {
+           admin_user = "testadmin";
+-          admin_password = "snakeoilpwd";
++          admin_password = "$__file{${pkgs.writeText "pwd" "snakeoilpwd"}}";
+         };
+       };
+     };
