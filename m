@@ -1,18 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/grafana: drop insecure default secrets
-Date: Wed, 02 Nov 2022 22:58:51 +0000
-Message-ID: <198113.c1301469899@nixpkgs.nixlore.dev>
-In-Reply-To: <198113@nixpkgs.nixlore.dev>
-References: <198113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uwsgi: 2.0.20 -> 2.0.21
+Date: Wed, 02 Nov 2022 23:02:21 +0000
+Message-ID: <198465.rc1012367742@nixpkgs.nixlore.dev>
+In-Reply-To: <198465.patch.b8f236880580@nixpkgs.nixlore.dev>
+References: <198465@nixpkgs.nixlore.dev> <198465.patch.b8f236880580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198113#issuecomment-1301469899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198465#discussion_r1012367742
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @SuperSandro2000 would you agree with removing the assertions? Then it'd be fine by me.
+> diff --git a/pkgs/servers/uwsgi/default.nix b/pkgs/servers/uwsgi/default.nix
+> @@ -59,20 +60,21 @@ in
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "uwsgi";
+> -  version = "2.0.20";
+> +  version = "2.0.21";
+>  
+> -  src = fetchurl {
 
-I am not sure if the module then would error out or the default credentials are used implicitly. Either is fine for me as long as the default credentials are not used when the module is enabled.
-Feel free to pick this up in the other PR since I am not sure if I have time to test this in the next days.
+You forgot to remove fetchurl from line 1
