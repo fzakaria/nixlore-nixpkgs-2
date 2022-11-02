@@ -1,30 +1,17 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quictls: only set `enable-ktls` flag on Linux
-Date: Wed, 02 Nov 2022 16:45:47 +0000
-Message-ID: <199190.patch.09685474e92c@nixpkgs.nixlore.dev>
-In-Reply-To: <199190@nixpkgs.nixlore.dev>
-References: <199190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quictls: 3.0.5+quick_unstable-2022-07.05 -> 3.0.7+quic1
+Date: Wed, 02 Nov 2022 16:48:02 +0000
+Message-ID: <199184.c1300884044@nixpkgs.nixlore.dev>
+In-Reply-To: <199184@nixpkgs.nixlore.dev>
+References: <199184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199190/commits/09685474e92ceb43110263f1f7fdc3be84fe46e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199184#issuecomment-1300884044
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/quictls/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+I'm guessing it's broken on darwin? I do not have a env to test it.
 
-diff --git a/pkgs/development/libraries/quictls/default.nix b/pkgs/development/libraries/quictls/default.nix
-index cd0ae4d3eef4..5676f54d4f35 100644
---- a/pkgs/development/libraries/quictls/default.nix
-+++ b/pkgs/development/libraries/quictls/default.nix
-@@ -102,7 +102,6 @@ stdenv.mkDerivation rec {
-     "shared" # "shared" builds both shared and static libraries
-     "--libdir=lib"
-     "--openssldir=etc/ssl"
--    "enable-ktls"
-   ] ++ lib.optionals withCryptodev [
-     "-DHAVE_CRYPTODEV"
-     "-DUSE_CRYPTODEV_DIGESTS"
+I opened #199190 to fix it, it might be better to have the same behavior between the `openssl` package and this one anyway I guess.
