@@ -1,39 +1,33 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/50] gsctl: fix build on aarch64-darwin
-Date: Wed, 02 Nov 2022 22:48:38 +0000
-Message-ID: <199243.patch.2abd7dd4c17c@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/50] guardian-agent: fix build on aarch64-darwin
+Date: Wed, 02 Nov 2022 22:48:39 +0000
+Message-ID: <199243.patch.84beb9edd1f7@nixpkgs.nixlore.dev>
 In-Reply-To: <199243@nixpkgs.nixlore.dev>
 References: <199243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199243/commits/2abd7dd4c17c9fe5c077803e5fefeb64a0937277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199243/commits/84beb9edd1f7d8589eb0f12800f365b0a119598c
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/gsctl/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/guardian-agent/deps.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/gsctl/default.nix b/pkgs/applications/misc/gsctl/default.nix
-index a225c15a4d01..2642aae7bd80 100644
---- a/pkgs/applications/misc/gsctl/default.nix
-+++ b/pkgs/applications/misc/gsctl/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub, kubectl, stdenv }:
-+{ lib, buildGoModule, fetchFromGitHub, kubectl, stdenv, updateGolangSysHook }:
- 
- buildGoModule rec {
-   pname = "gsctl";
-@@ -11,7 +11,9 @@ buildGoModule rec {
-     sha256 = "sha256-eemPsrSFwgUR1Jz7283jjwMkoJR38QiaiilI9G0IQuo=";
-   };
- 
--  vendorSha256 = "sha256-6b4H8YAY8d/qIGnnGPYZoXne1LXHLsc0OEq0lCeqivo=";
-+  nativeBuildInputs = [ updateGolangSysHook ];
-+
-+  vendorSha256 = "sha256-x0NRkpKLNhX4qTRfxwrjPFUyJKytuHfI1fYIcr2zEgc=";
- 
-   ldflags = [
-     "-s" "-w"
+diff --git a/pkgs/tools/networking/guardian-agent/deps.nix b/pkgs/tools/networking/guardian-agent/deps.nix
+index 950a346ce8be..782180f97a61 100644
+--- a/pkgs/tools/networking/guardian-agent/deps.nix
++++ b/pkgs/tools/networking/guardian-agent/deps.nix
+@@ -32,8 +32,8 @@
+     fetch = {
+       type = "git";
+       url = "https://go.googlesource.com/sys";
+-      rev = "04f50cda93cbb67f2afa353c52f342100e80e625";
+-      sha256 = "0hmfsz9y1ingwsn482hlzzmzs7kr3cklm0ana0mbdk70isw2bxnw";
++      rev = "v0.1.0";
++      sha256 = "sha256-Lv7tHLADCIJTSyKGz+WQ05QSpXnZGSDeNixX8hiiF8Q=";
+     };
+   }
+   {
