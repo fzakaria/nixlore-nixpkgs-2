@@ -1,15 +1,25 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lightdm-mobile-greeter: init at 2022-10-30
-Date: Wed, 02 Nov 2022 13:17:05 +0000
-Message-ID: <199154.c1300392827@nixpkgs.nixlore.dev>
-In-Reply-To: <199154@nixpkgs.nixlore.dev>
-References: <199154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: disallow relative paths
+Date: Wed, 02 Nov 2022 13:20:31 +0000
+Message-ID: <199077.rc1011754074@nixpkgs.nixlore.dev>
+In-Reply-To: <199077.rc1011391494@nixpkgs.nixlore.dev>
+References: <199077@nixpkgs.nixlore.dev> <199077.rc1011391494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199154#issuecomment-1300392827
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199077#discussion_r1011754074
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are there any plans for upstream to bump their libhandy version? Actually `libhandy_0` is something I want to remove [as soon as fractal made a new version](https://github.com/NixOS/nixpkgs/pull/148088#issuecomment-1151062578) :see_no_evil:
+> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+> @@ -213,7 +213,7 @@ in {
+>  
+>              path = mkOption {
+>                type = types.str;
+> -              default = name;
+> +              default = "~/${name}";
+
+> I wonder if the folders should rather be placed in `services.syncthing.dataDir`?
+
+That's exactly what `~` refers to afaik.
