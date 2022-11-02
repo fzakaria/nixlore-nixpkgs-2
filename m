@@ -1,13 +1,13 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] foomatic-db ppd files
-Date: Tue, 01 Nov 2022 18:12:53 +0000
-Message-ID: <133537.rc1010752196@nixpkgs.nixlore.dev>
+Date: Wed, 02 Nov 2022 17:38:50 +0000
+Message-ID: <133537.rc1012103989@nixpkgs.nixlore.dev>
 In-Reply-To: <133537.rc1010101275@nixpkgs.nixlore.dev>
 References: <133537@nixpkgs.nixlore.dev> <133537.rc1010101275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133537#discussion_r1010752196
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133537#discussion_r1012103989
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,16 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +  # it might improve something in the final package:
 > +  # a2ps ghostscript
 
-Somehow yes.  If you put `a2ps` into `nativeBuildInputs`, the configure script will say something like
+`./configure` scripts looking up for `file` is a known harmless issue happening with all autotools based software, nothing I'd worry about.
 
-```
-checking for a2ps... /nix/store/fhp0m7anlcx4zpzz7qy0kkyilpag5j5n-a2ps-4.14/bin/a2ps
-```
+OTH, `foomatic-db-engine`'s README explains what is the usage of the `a2ps` and ghostscript and it seems to me, that they can be used during runtime as filters or something like that. It's not a reason to add them to `nativeBuildInputs`. As for the `buildInputs`, it would have been nice to track down what are the new features gained by adding `cups`, `cups-filter` etc.
 
-For `a2ps` specifically, I couln't find any usage inside the `foomatic-db-engine` sources, so it *might* be some kind of leftover, but I can't really be sure.
-
-This is similar to the list I put in another comment a few lines above: There are also packages that are referenced by the configure script if found, but they will also become a runtime dependency of the resulting `foomatic-db-engine` package in the end (in contrast to `a2ps` and `ghostscript` which will be "used" during the build process, but not be referenced by the result).
-
-The result works fine without any of those packages as build inputs.  On the other hand, the configure script demands certain build inputs (like the `file` utility), so I came to the conclusion that these packages are deliberately treated as optional inputs and can be omitted to avoid bloating the build and the closure.
-
-However, someday someone might be missing a feature that could be unlocked with one of those optional input packages and I hope these comments might point that someone into the right direction and save some debugging time.
+If I understand correctly, that most of `foomatic-db-engine`'s purpose is to help build `foomatic-db-ppds`, I trust you that most users will likely use the ppds and that the generated ppds are good. Still, perhaps it'd be best to add these inputs conditionally, defaulting to not adding them; and ideally, explain better in a comment above the `lib.optional` lines what is the feature gained by adding these dependencies. Perhaps permalinks to upstream's README is best.
