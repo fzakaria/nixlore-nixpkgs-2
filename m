@@ -1,29 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "red-hood" <red-hood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] json-plot: init at 1.1.12
-Date: Wed, 02 Nov 2022 22:43:37 +0000
-Message-ID: <198923.rc1012357948@nixpkgs.nixlore.dev>
-In-Reply-To: <198923.rc1010338188@nixpkgs.nixlore.dev>
-References: <198923@nixpkgs.nixlore.dev> <198923.rc1010338188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/keycloak: Escape initial admin password and database password properly
+Date: Wed, 02 Nov 2022 23:12:26 +0000
+Message-ID: <198820.rc1012372818@nixpkgs.nixlore.dev>
+In-Reply-To: <198820.rc1012142599@nixpkgs.nixlore.dev>
+References: <198820@nixpkgs.nixlore.dev> <198820.rc1012142599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198923#discussion_r1012357948
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198820#discussion_r1012372818
+X-GitHub-Login: red-hood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/json-plot/default.nix b/pkgs/applications/graphics/json-plot/default.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/nixos/modules/services/web-apps/keycloak.nix b/nixos/modules/services/web-apps/keycloak.nix
+> @@ -544,7 +544,12 @@ in
 > [...]
-> +  fetchFromGitHub,
-> +  buildGoPackage,
-> +}: let
-> +  repo = "jp";
-> +  version = "1.1.12";
-> +  owner = "sgreben";
-> +in
-> +  buildGoPackage {
+>              trap 'rm -f "$create_role"' EXIT
+> 
+> +            # Read the password from the credentials directory and
+> +            # escape any single quotes by adding additional single
+> +            # quotes after them.
+>              db_password="$(<"$CREDENTIALS_DIRECTORY/db_password")"
+> +            db_password="''${db_password//\'/\'\'}"
+> +
 
-> my understanding was that we should aim to mimic upstream dependency resolution as closely as possible to prevent "breaks on nix" issues?
-
-Yes and no. For go we do that but for example for python and most other things we ignore those if the package still works for practical reasons. But since upstream is pretty much dead we can use goPackagePath here.
+Thank you for the implementation, I did not have time so far to continue with the issue
