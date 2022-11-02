@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gdamjan" <gdamjan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] go2tv: init at 1.13.0
-Date: Wed, 02 Nov 2022 22:07:27 +0000
-Message-ID: <199231.rc1012337859@nixpkgs.nixlore.dev>
-In-Reply-To: <199231.patch.a4bdbb7073ee@nixpkgs.nixlore.dev>
-References: <199231@nixpkgs.nixlore.dev> <199231.patch.a4bdbb7073ee@nixpkgs.nixlore.dev>
+Date: Wed, 02 Nov 2022 22:13:06 +0000
+Message-ID: <199231.rc1012341042@nixpkgs.nixlore.dev>
+In-Reply-To: <199231.rc1012337859@nixpkgs.nixlore.dev>
+References: <199231@nixpkgs.nixlore.dev> <199231.rc1012337859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199231#discussion_r1012337859
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199231#discussion_r1012341042
+X-GitHub-Login: gdamjan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    xorg.libXi.dev
 > +    xorg.libXext.dev
 
-dev output should be choosen automatically
+removed `.dev`
