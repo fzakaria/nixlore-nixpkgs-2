@@ -1,42 +1,25 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gmailctl: 0.10.5 -> 0.10.6
-Date: Wed, 02 Nov 2022 23:03:07 +0000
-Message-ID: <199248.patch.4899641ee0b2@nixpkgs.nixlore.dev>
-In-Reply-To: <199248@nixpkgs.nixlore.dev>
-References: <199248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netatalk: cleanup, format
+Date: Wed, 02 Nov 2022 23:09:00 +0000
+Message-ID: <199056.rc1012371078@nixpkgs.nixlore.dev>
+In-Reply-To: <199056.rc1011402680@nixpkgs.nixlore.dev>
+References: <199056@nixpkgs.nixlore.dev> <199056.rc1011402680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199248/commits/4899641ee0b2c2e9bfe7dc686c7dc190f338c462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199056#discussion_r1012371078
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/gmailctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/filesystems/netatalk/default.nix b/pkgs/tools/filesystems/netatalk/default.nix
+> @@ -4,12 +4,10 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "netatalk";
+> -  release = "3.1.13";
+> -  patch = "3";
+> -  version = "${release}_${patch}";
+> +  version = "3.1.13";
 
-diff --git a/pkgs/applications/networking/gmailctl/default.nix b/pkgs/applications/networking/gmailctl/default.nix
-index be26e31c7e39..cce2b739e100 100644
---- a/pkgs/applications/networking/gmailctl/default.nix
-+++ b/pkgs/applications/networking/gmailctl/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "gmailctl";
--  version = "0.10.5";
-+  version = "0.10.6";
- 
-   src = fetchFromGitHub {
-     owner = "mbrt";
-     repo = "gmailctl";
-     rev = "v${version}";
--    sha256 = "sha256-H1Nuu/T55e5zWUmofKoyVSA4TaJBdK+JeZtw+G/sC54=";
-+    sha256 = "sha256-OpRkBHNWRrBhh6nGrV7dZT01xsSlbANCk+g7b8SidG0=";
-   };
- 
--  vendorSha256 = "sha256-ivkTtcvoH+i58iQM9T0xio0YUeMhNzDcmrCSuGFljEI=";
-+  vendorSha256 = "sha256-+r0WHrKARcxW1hUY1HwAXk0X6ZQrbgBj9+GjIJV5DS0=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+nix does not rely on version numbers to compare two packages and upgrade them so we do not need to modify them and introduce artificial ones. Regardless of the patches we apply, the upstream version is always used.
