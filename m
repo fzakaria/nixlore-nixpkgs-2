@@ -1,21 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.cryptg: 0.3.1 -> 0.4
-Date: Wed, 02 Nov 2022 07:14:20 +0000
-Message-ID: <199096.c1299680605@nixpkgs.nixlore.dev>
+Date: Wed, 02 Nov 2022 07:17:36 +0000
+Message-ID: <199096.r1164593070@nixpkgs.nixlore.dev>
 In-Reply-To: <199096@nixpkgs.nixlore.dev>
 References: <199096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199096#issuecomment-1299680605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199096#pullrequestreview-1164593070
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 199096` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+Change looks good to me.
 
-- mautrix-telegram
-- python310Packages.cryptg
-- python39Packages.cryptg
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
