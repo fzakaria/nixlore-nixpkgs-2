@@ -1,66 +1,138 @@
 From: "Grace Dinh" <git@contact.dinh.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] accelergy: init at unstable-2022-05-03
-Date: Wed, 02 Nov 2022 00:55:00 +0000
-Message-ID: <199078.patch.d3153abe7d4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] timeloop: init at unstable-2022-11-29
+Date: Wed, 02 Nov 2022 00:55:01 +0000
+Message-ID: <199078.patch.8a23ce4e6928@nixpkgs.nixlore.dev>
 In-Reply-To: <199078@nixpkgs.nixlore.dev>
 References: <199078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199078/commits/d3153abe7d4c6a59c98d05d293e28a0f15bfa601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199078/commits/8a23ce4e6928f0cbdebe3754910de0ee12e72390
 X-GitHub-Login: gdinh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../accelergy/default.nix                     | 27 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/applications/science/computer-architecture/accelergy/default.nix
+ .../timeloop/default.nix                      | 99 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 101 insertions(+)
+ create mode 100644 pkgs/applications/science/computer-architecture/timeloop/default.nix
 
-diff --git a/pkgs/applications/science/computer-architecture/accelergy/default.nix b/pkgs/applications/science/computer-architecture/accelergy/default.nix
+diff --git a/pkgs/applications/science/computer-architecture/timeloop/default.nix b/pkgs/applications/science/computer-architecture/timeloop/default.nix
 new file mode 100644
-index 000000000000..ec702d2b2906
+index 000000000000..e1ed24be7835
 --- /dev/null
-+++ b/pkgs/applications/science/computer-architecture/accelergy/default.nix
-@@ -0,0 +1,27 @@
-+{ lib, fetchFromGitHub, python3Packages, pkgs }:
++++ b/pkgs/applications/science/computer-architecture/timeloop/default.nix
+@@ -0,0 +1,99 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, scons
++, libconfig
++, boost
++, libyaml
++, libyamlcpp
++, ncurses
++, gpm
++, enableAccelergy ? true
++, enableISL ? false
++, accelergy
++}:
 +
-+python3Packages.buildPythonApplication rec {
-+  pname = "accelergy";
-+  version = "unstable-2022-05-03";
++stdenv.mkDerivation rec {
++  pname = "timeloop";
++  version = "unstable-2022-11-29";
 +
 +  src = fetchFromGitHub {
-+    owner = "Accelergy-Project";
-+    repo = "accelergy";
-+    rev = "34df8e87a889ae55cecba58992d4573466b40565";
-+    hash = "sha256-SRtt1EocHy5fKszpoumC+mOK/qhreoA2/Ff1wcu5WKo=";
++    owner = "NVlabs";
++    repo = "timeloop";
++    rev = "905ba953432c812772de935d57fd0a674a89d3c1";
++    hash = "sha256-EXiWXf8hdX4vFRNk9wbFSOsix/zVkwrafGUtFrsoAN0=";
 +  };
 +
-+  propagatedBuildInputs = with python3Packages; [
-+    pyyaml
-+    yamlordereddictloader
-+    pyfiglet
-+    setuptools
-+  ];
++  nativeBuildInputs = [ scons ];
++
++  buildInputs = [
++    libconfig
++    boost
++    libyaml
++    libyamlcpp
++    ncurses
++    accelergy
++   ] ++ lib.optionals stdenv.isLinux [ gpm ];
++
++  preConfigure = ''
++    cp -r ./pat-public/src/pat ./src/pat
++  '';
++
++  enableParallelBuilding = true;
++
++  #link-time optimization fails on darwin
++  #see https://github.com/NixOS/nixpkgs/issues/19098
++  NIX_CFLAGS_COMPILE = lib.optional stdenv.isDarwin "-fno-lto";
++
++  postPatch = ''
++    # use nix ar/ranlib
++    substituteInPlace ./SConstruct \
++      --replace "env.Replace(AR = \"gcc-ar\")" "" \
++      --replace "env.Replace(RANLIB = \"gcc-ranlib\")" ""
++    '' + lib.optionalString stdenv.isDarwin ''
++    # prevent clang from dying on errors that gcc is fine with
++    substituteInPlace ./src/SConscript --replace "-Werror" "-Wno-inconsistent-missing-override"
++
++    # disable LTO on macos
++    substituteInPlace ./src/SConscript --replace ", '-flto'" ""
++
++    # static builds on mac fail as no static libcrt is provided by apple
++    # see https://stackoverflow.com/questions/3801011/ld-library-not-found-for-lcrt0-o-on-osx-10-6-with-gcc-clang-static-flag
++    substituteInPlace ./src/SConscript \
++      --replace "'-static-libgcc', " "" \
++      --replace "'-static-libstdc++', " "" \
++      --replace "'-Wl,--whole-archive', '-static', " "" \
++      --replace ", '-Wl,--no-whole-archive'" ""
++
++    #remove hardcoding of gcc
++    sed -i '40i env.Replace(CC = "${stdenv.cc.targetPrefix}cc")' ./SConstruct
++    sed -i '40i env.Replace(CXX = "${stdenv.cc.targetPrefix}c++")' ./SConstruct
++
++    #gpm doesn't exist on darwin
++    substituteInPlace ./src/SConscript --replace ", 'gpm'" ""
++   '';
++
++  sconsFlags =
++    # will fail on clang/darwin on link without --static due to undefined extern
++    # however, will fail with static on linux as nixpkgs deps aren't static
++    lib.optional stdenv.isDarwin "--static"
++    ++ lib.optional enableAccelergy "--accelergy"
++    ++ lib.optional enableISL "--with-isl";
++
++
++  installPhase = ''
++    cp -r ./bin ./lib $out
++    mkdir -p $out/share
++    cp -r ./doc $out/share
++    mkdir -p $out/data
++    cp -r ./problem-shapes ./configs $out/data
++   '';
 +
 +  meta = with lib; {
-+    description = "An architecture-level energy/area estimator for accelerator designs";
-+    license = licenses.mit;
-+    homepage = "https://accelergy.mit.edu/";
++    description = "Chip modeling/mapping benchmarking framework";
++    homepage = "https://timeloop.csail.mit.edu";
++    license = licenses.bsd3;
++    platforms = platforms.unix;
 +    maintainers = with maintainers; [ gdinh ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eda66b2c2b23..f4c27dce752f 100644
+index f4c27dce752f..4699f660443d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1990,6 +1990,8 @@ with pkgs;
+@@ -36908,6 +36908,8 @@ with pkgs;
  
-   twine = with python3Packages; toPythonApplication twine;
+   shellz = callPackage ../tools/security/shellz { };
  
-+  accelergy = callPackage ../applications/science/computer-architecture/accelergy { };
++  timeloop = pkgs.darwin.apple_sdk_11_0.callPackage ../applications/science/computer-architecture/timeloop { };
 +
-   aldo = callPackage ../applications/radio/aldo { };
+   canon-cups-ufr2 = callPackage ../misc/cups/drivers/canon { };
  
-   alglib = callPackage ../development/libraries/alglib { };
+   hll2390dw-cups = callPackage ../misc/cups/drivers/hll2390dw-cups { };
