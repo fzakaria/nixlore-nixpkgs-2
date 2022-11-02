@@ -1,15 +1,15 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf: 106.0.1-1 -> 106.0.3-1
-Date: Wed, 02 Nov 2022 02:48:37 +0000
-Message-ID: <198796.c1299491622@nixpkgs.nixlore.dev>
-In-Reply-To: <198796@nixpkgs.nixlore.dev>
-References: <198796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jruby: 9.3.8.0 -> 9.3.9.0
+Date: Wed, 02 Nov 2022 02:49:36 +0000
+Message-ID: <199044.merged.1667357376@nixpkgs.nixlore.dev>
+In-Reply-To: <199044@nixpkgs.nixlore.dev>
+References: <199044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198796#issuecomment-1299491622
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199044
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Basic browsing tests pass on NixOS x86_64-linux. Ready to go. cc @mweinelt
+Merged into master as fdd9ddb34ca3fb387a835f796443dc945d44dae6.
