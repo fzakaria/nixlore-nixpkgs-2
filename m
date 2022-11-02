@@ -1,48 +1,41 @@
-From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/bitcoind: fix rare startup error
-Date: Wed, 02 Nov 2022 11:20:57 +0000
-Message-ID: <199147.patch.828cd4c89520@nixpkgs.nixlore.dev>
-In-Reply-To: <199147@nixpkgs.nixlore.dev>
-References: <199147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] organicmaps: 2022.09.22-3 -> 2022.11.02-2
+Date: Wed, 02 Nov 2022 11:23:07 +0000
+Message-ID: <199148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199147/commits/828cd4c89520f177158c7504af3f3aa092bd8e90
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199148
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, dhcpcd and bitcoind starting up in parallel could lead to
-the following error in bitcoind:
-```
-bitcoind: libevent: getaddrinfo: address family for nodename not supported
-bitcoind: Binding RPC on address 127.0.0.1 port 8332 failed.
-bitcoind: Unable to bind any endpoint for
-```
-After the initial failure, the bitcoind service would always restart successfully.
+###### Description of changes
 
-This race condition, where both applications were simultaneously
-manipulating network resources, was only triggered under specific
-hardware conditions.
+https://github.com/organicmaps/organicmaps/releases/tag/2022.11.02-2-android
 
-Fix it by running bitcoind after dhcp has started (by running after
-`network-online.target`).
-This bug and the fix only affect the default NixOS scripted
-networking backend.
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/networking/bitcoind.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/networking/bitcoind.nix b/nixos/modules/services/networking/bitcoind.nix
-index e8b0fb65ffcf..6df809a8b764 100644
---- a/nixos/modules/services/networking/bitcoind.nix
-+++ b/nixos/modules/services/networking/bitcoind.nix
-@@ -204,7 +204,7 @@ in
-         '';
-       in {
-         description = "Bitcoin daemon";
--        after = [ "network.target" ];
-+        after = [ "network-online.target" ];
-         wantedBy = [ "multi-user.target" ];
-         serviceConfig = {
-           User = cfg.user;
+GitHub: https://github.com/NixOS/nixpkgs/pull/199148
+base-commit: 238d1dbf62743cc99af63389a4f6352b4df84078
