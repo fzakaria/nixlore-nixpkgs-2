@@ -1,17 +1,19 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "Erik Arvstedt" <erik.arvstedt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/bitcoind: fix rare startup error
-Date: Wed, 02 Nov 2022 11:20:56 +0000
-Message-ID: <199147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/bitcoind: fix rare startup error
+Date: Wed, 02 Nov 2022 11:20:57 +0000
+Message-ID: <199147.patch.828cd4c89520@nixpkgs.nixlore.dev>
+In-Reply-To: <199147@nixpkgs.nixlore.dev>
+References: <199147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199147/commits/828cd4c89520f177158c7504af3f3aa092bd8e90
 X-GitHub-Login: erikarvstedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#### Copy of commit msg
-Previously, dhcpcd and bitcoind starting up in parallel could lead to the following error in bitcoind:
+Previously, dhcpcd and bitcoind starting up in parallel could lead to
+the following error in bitcoind:
 ```
 bitcoind: libevent: getaddrinfo: address family for nodename not supported
 bitcoind: Binding RPC on address 127.0.0.1 port 8332 failed.
@@ -19,29 +21,28 @@ bitcoind: Unable to bind any endpoint for
 ```
 After the initial failure, the bitcoind service would always restart successfully.
 
-This race condition, where both applications were simultaneously manipulating network resources, was only triggered under specific hardware conditions.
+This race condition, where both applications were simultaneously
+manipulating network resources, was only triggered under specific
+hardware conditions.
 
-Fix it by running bitcoind after dhcp has started (by running after `network-online.target`).
-This bug and the fix only affect the default NixOS scripted networking backend.
-
-#### Discussion
-
-[bitcoin/contrib/init/bitcoind.service](https://github.com/bitcoin/bitcoin/blob/39f026b1ec17ef8100457ef46a1e4980767c0fe2/contrib/init/bitcoind.service#L17) also uses `network-online.target`.
-
-To reproduce the bug, run the following:
-```bash
-git clone -b debug-bitcoind-startup https://github.com/erikarvstedt/nix-bitcoin
-# On faster desktop systems, this shows a failure rate of about 30%
-nix-bitcoin/test/test-bitcoind-startup.sh
-# Remove tmp dir
-rm /tmp/test-bitcoind-startup
-```
-The bug dissappears when adding `before = [ "dhcpcd.service" ];` or  `after = [ "dhcpcd.service" ];` to `systemd.services.bitcoind` in `nix-bitcoin/test/modules/bitcoind.nix`.
-
-#### Things done
-
-- [x] `nixosTests.bitcoind` succeeds on `x86_64-linux`
-
+Fix it by running bitcoind after dhcp has started (by running after
+`network-online.target`).
+This bug and the fix only affect the default NixOS scripted
+networking backend.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199147
-base-commit: 238d1dbf62743cc99af63389a4f6352b4df84078
+ nixos/modules/services/networking/bitcoind.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/bitcoind.nix b/nixos/modules/services/networking/bitcoind.nix
+index e8b0fb65ffcf..6df809a8b764 100644
+--- a/nixos/modules/services/networking/bitcoind.nix
++++ b/nixos/modules/services/networking/bitcoind.nix
+@@ -204,7 +204,7 @@ in
+         '';
+       in {
+         description = "Bitcoin daemon";
+-        after = [ "network.target" ];
++        after = [ "network-online.target" ];
+         wantedBy = [ "multi-user.target" ];
+         serviceConfig = {
+           User = cfg.user;
