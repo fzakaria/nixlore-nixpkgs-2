@@ -1,15 +1,23 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/udev: include upstream udev rules
-Date: Wed, 02 Nov 2022 10:43:53 +0000
-Message-ID: <198823.c1300021316@nixpkgs.nixlore.dev>
-In-Reply-To: <198823@nixpkgs.nixlore.dev>
-References: <198823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_5_19: drop
+Date: Wed, 02 Nov 2022 10:46:19 +0000
+Message-ID: <198992.rc1011548702@nixpkgs.nixlore.dev>
+In-Reply-To: <198992.rc1010803773@nixpkgs.nixlore.dev>
+References: <198992@nixpkgs.nixlore.dev> <198992.rc1010803773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198823#issuecomment-1300021316
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198992#discussion_r1011548702
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR does not affect https://github.com/NixOS/nixpkgs/issues/178345 in any way for me.
+> diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+> @@ -193,7 +188,7 @@ in {
+>         else testing;
+>  
+>      linux_testing_bcachefs = callPackage ../os-specific/linux/kernel/linux-testing-bcachefs.nix rec {
+> -      kernel = linux_5_19;
+> +      kernel = linux_6_0;
+
+cc. @davidak @Madouura
