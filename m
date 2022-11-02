@@ -1,38 +1,27 @@
-From: "techknowlogick" <techknowlogick@gitea.io>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cirrus-cli: 0.89.0 -> 0.91.0
-Date: Wed, 02 Nov 2022 22:04:07 +0000
-Message-ID: <199233.patch.d6c8de04a262@nixpkgs.nixlore.dev>
-In-Reply-To: <199233@nixpkgs.nixlore.dev>
-References: <199233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go2tv: init at 1.13.0
+Date: Wed, 02 Nov 2022 22:07:16 +0000
+Message-ID: <199231.rc1012337769@nixpkgs.nixlore.dev>
+In-Reply-To: <199231.patch.a4bdbb7073ee@nixpkgs.nixlore.dev>
+References: <199231@nixpkgs.nixlore.dev> <199231.patch.a4bdbb7073ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199233/commits/d6c8de04a26236864b807a4a536c372929c4ecb7
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199231#discussion_r1012337769
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/cirrus-cli/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/video/go2tv/default.nix b/pkgs/applications/video/go2tv/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    "-s" "-w"
+> +    "-linkmode=external"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Cast media files to UPnP/DLNA Media Renderers and Smart TVs";
+> +    homepage = "https://github.com/alexballas/go2tv";
+> +    license = licenses.mit;
 
-diff --git a/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix b/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix
-index 82d0359de964..605099c219c0 100644
---- a/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix
-+++ b/pkgs/development/tools/continuous-integration/cirrus-cli/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "cirrus-cli";
--  version = "0.89.0";
-+  version = "0.91.0";
- 
-   src = fetchFromGitHub {
-     owner = "cirruslabs";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-MsuLMEbOz68RNq0kLicTslSiucdmcOn7Y6Nhbxwyt+Q=";
-+    sha256 = "sha256-nJd7azn42IqIx8CXL7RHJFAZUaN0uq4FumHL3uGIx9U=";
-   };
- 
-   vendorSha256 = "sha256-Llq6siZn34sHsZFneT+MLXf2W9cXqi4DZwrH1R5laOY=";
+Missing meta.maintainers
