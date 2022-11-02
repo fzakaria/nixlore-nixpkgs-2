@@ -1,25 +1,15 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flashrom: Drop unneeded dependencies
-Date: Wed, 02 Nov 2022 09:14:39 +0000
-Message-ID: <198546.rc1011425468@nixpkgs.nixlore.dev>
-In-Reply-To: <198546.rc1008958481@nixpkgs.nixlore.dev>
-References: <198546@nixpkgs.nixlore.dev> <198546.rc1008958481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 2.4.15 -> 2.5.0
+Date: Wed, 02 Nov 2022 09:42:58 +0000
+Message-ID: <198191.c1299949592@nixpkgs.nixlore.dev>
+In-Reply-To: <198191@nixpkgs.nixlore.dev>
+References: <198191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198546#discussion_r1011425468
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198191#issuecomment-1299949592
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/flashrom/default.nix b/pkgs/tools/misc/flashrom/default.nix
-> @@ -21,8 +21,12 @@ stdenv.mkDerivation rec {
->    };
->  
->    nativeBuildInputs = [ pkg-config installShellFiles ];
-> -  buildInputs = [ libftdi1 libusb1 pciutils ]
-> -    ++ lib.optional jlinkSupport libjaylink;
-> +  buildInputs = [
-> +    (libftdi1.override { cppSupport = false; pythonSupport = false; docSupport = false; })
-
-Ah, now i see your point
+https://github.com/NixOS/nixpkgs/pull/199137
