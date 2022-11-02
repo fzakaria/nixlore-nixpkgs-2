@@ -1,27 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] arrow-cpp: 9.0.0 -> 10.0.1
-Date: Wed, 02 Nov 2022 13:15:55 +0000
-Message-ID: <198805.rc1011747850@nixpkgs.nixlore.dev>
-In-Reply-To: <198805@nixpkgs.nixlore.dev>
-References: <198805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: 0.0.24-14337-5210df688 -> 0.0.25-14358-a00f9e421
+Date: Wed, 02 Nov 2022 13:19:19 +0000
+Message-ID: <198722.r1165231666@nixpkgs.nixlore.dev>
+In-Reply-To: <198722@nixpkgs.nixlore.dev>
+References: <198722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198805#discussion_r1011747850
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198722#pullrequestreview-1165231666
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
-> @@ -54,22 +54,26 @@ stdenv.mkDerivation rec {
-> [...]
-> -  ];
-> +  cmakeFlags =
-> +    let
-> +      # Needs to be compiled with -std=c++11 for clang < 11. Interestingly this is
-> +      # only an issue with the useLLVM stdenv, not the darwin stdenv…
-> +      # https://github.com/grpc/grpc/issues/26473#issuecomment-860885484
-> +      useLLVMAndOldCC = (stdenv.hostPlatform.useLLVM or false) && lib.versionOlder stdenv.cc.cc.version "11.0";
-> +      cxxStandard = if useLLVMAndOldCC then "11" else "17";
+Approved.
 
-I think we can remove this bit https://github.com/NixOS/nixpkgs/pull/167129#issuecomment-1092835945
+Reviewed-by: vs49688 <vs49688@users.noreply.github.com>
