@@ -1,17 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocaml_sqlite3: 5.0.2 -> 5.1.0
-Date: Thu, 27 Oct 2022 00:39:50 +0000
-Message-ID: <165105.c1292815513@nixpkgs.nixlore.dev>
-In-Reply-To: <165105@nixpkgs.nixlore.dev>
-References: <165105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openjdk18: init at 18+37
+Date: Wed, 02 Nov 2022 19:39:24 +0000
+Message-ID: <165354.c1301129217@nixpkgs.nixlore.dev>
+In-Reply-To: <165354@nixpkgs.nixlore.dev>
+References: <165354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165105#issuecomment-1292815513
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/165354#issuecomment-1301129217
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @WolfangAukang have you merge right ?
-
-I don't have the permission to merge. I'm not a committer.
+#195638 is the official packaging request for OpenJDK 19.
