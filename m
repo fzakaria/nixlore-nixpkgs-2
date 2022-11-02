@@ -1,31 +1,20 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] quictls: only set `enable-ktls` flag on Linux
-Date: Wed, 02 Nov 2022 16:57:15 +0000
-Message-ID: <199192.patch.38217d776150@nixpkgs.nixlore.dev>
-In-Reply-To: <199192@nixpkgs.nixlore.dev>
-References: <199192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] nixos/cachix-watch-store: fix missing reference to the module
+Date: Wed, 02 Nov 2022 16:58:47 +0000
+Message-ID: <199193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199192/commits/38217d77615082f601694f8e7f64c816f4990e74
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199193
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 09685474e92ceb43110263f1f7fdc3be84fe46e6)
----
- pkgs/development/libraries/quictls/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+Bot-based backport to `release-22.05`, triggered by a label in #199182.
 
-diff --git a/pkgs/development/libraries/quictls/default.nix b/pkgs/development/libraries/quictls/default.nix
-index cd0ae4d3eef4..5676f54d4f35 100644
---- a/pkgs/development/libraries/quictls/default.nix
-+++ b/pkgs/development/libraries/quictls/default.nix
-@@ -102,7 +102,6 @@ stdenv.mkDerivation rec {
-     "shared" # "shared" builds both shared and static libraries
-     "--libdir=lib"
-     "--openssldir=etc/ssl"
--    "enable-ktls"
-   ] ++ lib.optionals withCryptodev [
-     "-DHAVE_CRYPTODEV"
-     "-DUSE_CRYPTODEV_DIGESTS"
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/199193
+base-commit: 3390a2b135554ea7ff3b6f26c006c3729a41df3b
