@@ -1,40 +1,40 @@
-From: "K900" <me@0upti.me>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pre-commit: skip tests broken with Git 2.38.1
-Date: Wed, 02 Nov 2022 20:34:21 +0000
-Message-ID: <199215.patch.d869913e9c3e@nixpkgs.nixlore.dev>
-In-Reply-To: <199215@nixpkgs.nixlore.dev>
-References: <199215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] panoply: 5.2.1 -> 5.2.2
+Date: Wed, 02 Nov 2022 20:40:55 +0000
+Message-ID: <199216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199215/commits/d869913e9c3e6b596dfc7b69d7bfdab32339512c
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199216
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/pre-commit/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+###### Description of changes
+Bugfix release.
 
-diff --git a/pkgs/tools/misc/pre-commit/default.nix b/pkgs/tools/misc/pre-commit/default.nix
-index 2e11679f4518..06efbbfff449 100644
---- a/pkgs/tools/misc/pre-commit/default.nix
-+++ b/pkgs/tools/misc/pre-commit/default.nix
-@@ -146,6 +146,17 @@ buildPythonPackage rec {
-     # Expects `git commit` to fail when `pre-commit` is not in the `$PATH`,
-     # but we use an absolute path so it's not an issue.
-     "test_environment_not_sourced"
-+
-+    # broken with Git 2.38.1, upstream issue filed at https://github.com/pre-commit/pre-commit/issues/2579
-+    "test_golang_with_recursive_submodule"
-+    "test_install_in_submodule_and_run"
-+    "test_is_in_merge_conflict_submodule"
-+    "test_get_conflicted_files_in_submodule"
-+    "test_sub_nothing_unstaged"
-+    "test_sub_something_unstaged"
-+    "test_sub_staged"
-+    "test_submodule_does_not_discard_changes"
-+    "test_submodule_does_not_discard_changes_recurse"
-   ];
- 
-   pythonImportsCheck = [
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/199216
+base-commit: 9616bc4dc55bf42bbbecaf72b93ee2aa8e71578e
