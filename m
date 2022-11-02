@@ -1,30 +1,34 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] vimPlugins.nvim-treesitter: add figsoda as a maintainer
-Date: Wed, 02 Nov 2022 01:13:17 +0000
-Message-ID: <199081.patch.94e35d1aa2ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nvim-treesitter: add comment on aliases
+Date: Wed, 02 Nov 2022 01:13:18 +0000
+Message-ID: <199081.patch.56e160ee612b@nixpkgs.nixlore.dev>
 In-Reply-To: <199081@nixpkgs.nixlore.dev>
 References: <199081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199081/commits/94e35d1aa2aca1eb91c42d2e6b8e13fa2e8cdc2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199081/commits/56e160ee612b3f6ab9fade147742440ecaef84e5
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vim/plugins/nvim-treesitter/overrides.nix           | 2 ++
- 1 file changed, 2 insertions(+)
+ .../editors/vim/plugins/nvim-treesitter/overrides.nix        | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
-index a2b70c785ff1..cdaba769ff52 100644
+index cdaba769ff52..2b8ba7616ae6 100644
 --- a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
 +++ b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
-@@ -49,5 +49,7 @@ in
+@@ -9,6 +9,11 @@ let
  
-     withAllGrammars = withPlugins (_: allGrammars);
-   };
-+
-+  meta.maintainers = with lib.maintainers; [ figsoda ];
- }
+   generatedDerivations = lib.filterAttrs (_: lib.isDerivation) generatedGrammars;
  
++  # add aliases so grammars from `tree-sitter` are overwritten in `withPlugins`
++  # for example, for ocaml_interface, the following aliases will be added
++  #   ocaml-interface
++  #   tree-sitter-ocaml-interface
++  #   tree-sitter-ocaml_interface
+   builtGrammars = generatedGrammars // lib.listToAttrs
+     (lib.concatLists (lib.mapAttrsToList
+       (k: v:
