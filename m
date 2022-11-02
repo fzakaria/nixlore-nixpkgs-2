@@ -1,15 +1,29 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] extra-container: 0.10 -> 0.11
-Date: Wed, 02 Nov 2022 08:01:43 +0000
-Message-ID: <198792.merged.1667376103@nixpkgs.nixlore.dev>
-In-Reply-To: <198792@nixpkgs.nixlore.dev>
-References: <198792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2022-10-24 -> 2022-10-31
+Date: Wed, 02 Nov 2022 08:12:56 +0000
+Message-ID: <198878.r1164666704@nixpkgs.nixlore.dev>
+In-Reply-To: <198878@nixpkgs.nixlore.dev>
+References: <198878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198792
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198878#pullrequestreview-1164666704
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79e682ad1b0aa5b2e669f59c44e2009a662827be.
+Approved.
+
+Works in my neovim LSP environment.
+
+---
+
+Result of `nixpkgs-review pr 198878` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- rust-analyzer
+- rust-analyzer-unwrapped
+- vscode-extensions.matklad.rust-analyzer (vscode-extensions.rust-lang.rust-analyzer)
+
+Reviewed-by: oxalica <oxalica@users.noreply.github.com>
