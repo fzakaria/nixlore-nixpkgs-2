@@ -1,57 +1,45 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] nixos/grafana: get rid of unnecessary `flatten` for warnings
-Date: Wed, 02 Nov 2022 11:36:00 +0000
-Message-ID: <199150.patch.45e1ce7e3a3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] nixos/grafana: we only support single YAML files for provisioning
+Date: Wed, 02 Nov 2022 11:36:01 +0000
+Message-ID: <199150.patch.03b34e85d432@nixpkgs.nixlore.dev>
 In-Reply-To: <199150@nixpkgs.nixlore.dev>
 References: <199150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199150/commits/45e1ce7e3a3a6c69762d1892382d2dabeec02726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199150/commits/03b34e85d43249d6b990b28b99bf0e72e93302a4
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/monitoring/grafana.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ nixos/doc/manual/from_md/release-notes/rl-2211.section.xml | 2 +-
+ nixos/doc/manual/release-notes/rl-2211.section.md          | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
-index dc4fab28e864..6019fad3ae56 100644
---- a/nixos/modules/services/monitoring/grafana.nix
-+++ b/nixos/modules/services/monitoring/grafana.nix
-@@ -1166,12 +1166,12 @@ in {
-   config = mkIf cfg.enable {
-     warnings = let
-       usesFileProvider = opt: defaultValue: builtins.match "^${defaultValue}$|^\\$__file\\{.*}$" opt != null;
--    in flatten [
-+    in
-       (optional (
-         ! usesFileProvider cfg.settings.database.password "" ||
-         ! usesFileProvider cfg.settings.security.admin_password "admin"
-       ) "Grafana passwords will be stored as plaintext in the Nix store! Use file provider instead.")
--      (optional (
-+      ++ (optional (
-         let
-           checkOpts = opt: any (x: x.password != null || x.basicAuthPassword != null || x.secureJsonData != null) opt;
-           datasourcesUsed = optionals (cfg.provision.datasources.settings != null) cfg.provision.datasources.settings.datasources;
-@@ -1181,16 +1181,15 @@ in {
-           It is not possible to use file provider in provisioning; please provision
-           datasources via `services.grafana.provision.datasources.path` instead.
-         '')
--      (optional (
-+      ++ (optional (
-         any (x: x.secure_settings != null) cfg.provision.notifiers
-       ) "Notifier secure settings will be stored as plaintext in the Nix store! Use file provider instead.")
--      (optional (
-+      ++ (optional (
-         cfg.provision.notifiers != []
-         ) ''
-             Notifiers are deprecated upstream and will be removed in Grafana 10.
-             Use `services.grafana.provision.alerting.contactPoints` instead.
--        '')
--    ];
-+        '');
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+index e308fb059cb4..dd3b974ff16d 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+@@ -1300,7 +1300,7 @@ services.github-runner.serviceOverrides.SupplementaryGroups = [
+                 <para>
+                   Instead of declaring datasources and dashboards in
+                   pure Nix, it’s also possible to specify configuration
+-                  directories with YAML instead using
++                  files with YAML instead using
+                   <xref linkend="opt-services.grafana.provision.datasources.path" />
+                   (or
+                   <xref linkend="opt-services.grafana.provision.dashboards.path" />.
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+index 3ae9e341ee30..11e1117c22f6 100644
+--- a/nixos/doc/manual/release-notes/rl-2211.section.md
++++ b/nixos/doc/manual/release-notes/rl-2211.section.md
+@@ -420,7 +420,7 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
+       [](#opt-services.grafana.provision.dashboards.settings.apiVersion)).
  
-     environment.systemPackages = [ cfg.package ];
- 
+     - Instead of declaring datasources and dashboards in pure Nix, it's also possible
+-      to specify configuration directories with YAML instead using
++      to specify configuration files with YAML instead using
+       [](#opt-services.grafana.provision.datasources.path) (or
+       [](#opt-services.grafana.provision.dashboards.path). This is useful when having
+       provisioning files from non-NixOS Grafana instances that you also want to
