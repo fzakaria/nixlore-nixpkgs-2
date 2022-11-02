@@ -1,15 +1,15 @@
-From: "i-am-logger" <i-am-logger@users.noreply.github.com>
+From: "lorenz" <lorenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 4 build of NixOS appears to be broken (boots to console and then black screen; green LED flashes twice intermittently)
-Date: Wed, 02 Nov 2022 13:46:18 +0000
-Message-ID: <191095.c1300429819@nixpkgs.nixlore.dev>
-In-Reply-To: <191095@nixpkgs.nixlore.dev>
-References: <191095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] u-boot: ROCK64 RAM init improvements
+Date: Wed, 02 Nov 2022 15:14:01 +0000
+Message-ID: <191538.c1300644006@nixpkgs.nixlore.dev>
+In-Reply-To: <191538@nixpkgs.nixlore.dev>
+References: <191538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191095#issuecomment-1300429819
-X-GitHub-Login: i-am-logger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191538#issuecomment-1300644006
+X-GitHub-Login: lorenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perfect, thank you
+Pinging @lopsided98 @dezgeg @samueldr
