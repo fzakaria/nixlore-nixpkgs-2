@@ -1,16 +1,77 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] openssl_3: enable KTLS only on Linux
-Date: Wed, 02 Nov 2022 08:31:31 +0000
-Message-ID: <199129.c1299813587@nixpkgs.nixlore.dev>
-In-Reply-To: <199129@nixpkgs.nixlore.dev>
-References: <199129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.fastapi: 0.85.1 -> 0.85.2
+Date: Wed, 02 Nov 2022 08:48:57 +0000
+Message-ID: <199126.c1299860253@nixpkgs.nixlore.dev>
+In-Reply-To: <199126@nixpkgs.nixlore.dev>
+References: <199126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199129#issuecomment-1299813587
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199126#issuecomment-1299860253
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opening just to get more verification from ofBorg.
-@OfBorg build openssl_3
+Result of `nixpkgs-review pr 199126` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- python310Packages.pytest-ansible
+- python39Packages.pytest-ansible
+
+  54 packages built:
+
+- ansible
+- ansible-later (python310Packages.ansible-later)
+- ansible-lint (python310Packages.ansible-lint)
+- ansible_2_13 (python310Packages.ansible-core)
+- dyndnsc
+- etebase-server (python310Packages.etebase-server)
+- home-assistant-component-tests.bmw_connected_drive
+- kargo
+- parsedmarc (python310Packages.parsedmarc)
+- python310Packages.aiofile
+- python310Packages.aiomisc
+- python310Packages.ansible
+- python310Packages.ansible-compat
+- python310Packages.ansible-kernel
+- python310Packages.ansible-runner
+- python310Packages.bimmer-connected
+- python310Packages.caio
+- python310Packages.dependency-injector
+- python310Packages.fastapi
+- python310Packages.fastapi-mail
+- python310Packages.geoip2
+- python310Packages.json-logging
+- python310Packages.mocket
+- python310Packages.ormar
+- python310Packages.slowapi
+- python310Packages.sopel
+- python310Packages.strawberry-graphql
+- ttp (python310Packages.ttp)
+- python39Packages.aiofile
+- python39Packages.aiomisc
+- python39Packages.ansible
+- python39Packages.ansible-compat
+- python39Packages.ansible-core
+- python39Packages.ansible-kernel
+- python39Packages.ansible-later
+- python39Packages.ansible-lint
+- python39Packages.ansible-runner
+- python39Packages.bimmer-connected
+- python39Packages.caio
+- python39Packages.dependency-injector
+- python39Packages.etebase-server
+- python39Packages.fastapi
+- python39Packages.fastapi-mail
+- python39Packages.geoip2
+- python39Packages.json-logging
+- python39Packages.mocket
+- python39Packages.ormar
+- python39Packages.parsedmarc
+- python39Packages.slowapi
+- python39Packages.sopel
+- python39Packages.strawberry-graphql
+- python39Packages.ttp
+- soco-cli
+- theharvester
