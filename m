@@ -1,31 +1,27 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] akkoma: init at 3.5.0
-Date: Wed, 02 Nov 2022 17:48:17 +0000
-Message-ID: <192285.c1301009572@nixpkgs.nixlore.dev>
-In-Reply-To: <192285@nixpkgs.nixlore.dev>
-References: <192285@nixpkgs.nixlore.dev>
+Date: Wed, 02 Nov 2022 22:33:33 +0000
+Message-ID: <192285.rc1012352736@nixpkgs.nixlore.dev>
+In-Reply-To: <192285.rc982806919@nixpkgs.nixlore.dev>
+References: <192285@nixpkgs.nixlore.dev> <192285.rc982806919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#issuecomment-1301009572
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#discussion_r1012352736
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use the headless variant of ffmpeg:
+> diff --git a/pkgs/servers/akkoma/default.nix b/pkgs/servers/akkoma/default.nix
+> @@ -0,0 +1,215 @@
+> [...]
+> +          rev = "08971a81e68686f9ac465cfb6661d51c5e4e1e7f";
+> +          hash = "sha256-sbo9Kcp2oT05o2GAF+IgziLPYmCkWgBfFMBCytmqg3Y=";
+> +        };
+> +
+> +        beamDeps = with final; [ nimble_parsec ];
+> +      };
+> +      temple = beamPackages.buildMix rec {
+> +        name = "temple";
 
-```diff
-diff --git a/nixos/modules/services/web-apps/akkoma.nix b/nixos/modules/services/web-apps/akkoma.nix
-index eafff1ce2b0..613a6adce89 100644
---- a/nixos/modules/services/web-apps/akkoma.nix
-+++ b/nixos/modules/services/web-apps/akkoma.nix
-@@ -836,7 +836,7 @@ in {
-     };
- 
-     systemd.services.akkoma = let
--      runtimeInputs = with pkgs; [ coreutils gawk gnused imagemagick ffmpeg exiftool ];
-+      runtimeInputs = with pkgs; [ coreutils gawk gnused imagemagick ffmpeg-headless exiftool ];
-     in {
-       description = "Akkoma social network";
-       documentation = [ "https://docs.akkoma.dev/stable/" ];
-```
+yeah, that should be updated though
