@@ -1,170 +1,80 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] miopengemm: init at 5.3.1
-Date: Thu, 03 Nov 2022 08:40:21 +0000
-Message-ID: <199312.patch.e2eaadf26d1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixosTests.miopengemm: init
+Date: Thu, 03 Nov 2022 08:40:22 +0000
+Message-ID: <199312.patch.2499cac8e0ba@nixpkgs.nixlore.dev>
 In-Reply-To: <199312@nixpkgs.nixlore.dev>
 References: <199312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199312/commits/e2eaadf26d1f99d96b675da852576933b1b20c91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199312/commits/2499cac8e0bad0c6be1e8cb08ca12edae45e5a24
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/miopengemm/default.nix          | 129 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   4 +
- 2 files changed, 133 insertions(+)
- create mode 100644 pkgs/development/libraries/miopengemm/default.nix
+ nixos/tests/all-tests.nix                      |  1 +
+ nixos/tests/miopengemm.nix                     | 18 ++++++++++++++++++
+ .../libraries/miopengemm/default.nix           |  5 +++++
+ 3 files changed, 24 insertions(+)
+ create mode 100644 nixos/tests/miopengemm.nix
 
-diff --git a/pkgs/development/libraries/miopengemm/default.nix b/pkgs/development/libraries/miopengemm/default.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index a3253339c035..23d2b3baba8e 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -377,6 +377,7 @@ in {
+   minidlna = handleTest ./minidlna.nix {};
+   miniflux = handleTest ./miniflux.nix {};
+   minio = handleTest ./minio.nix {};
++  miopengemm = handleTest ./miopengemm.nix {};
+   misc = handleTest ./misc.nix {};
+   mjolnir = handleTest ./matrix/mjolnir.nix {};
+   mod_perl = handleTest ./mod_perl.nix {};
+diff --git a/nixos/tests/miopengemm.nix b/nixos/tests/miopengemm.nix
 new file mode 100644
-index 000000000000..9330530389e9
+index 000000000000..3ed2068aa768
 --- /dev/null
++++ b/nixos/tests/miopengemm.nix
+@@ -0,0 +1,18 @@
++import ./make-test-python.nix ({ lib, pkgs, ... }:
++
++with lib;
++
++{
++  name = "miopengemm";
++  meta.maintainers = with maintainers; [ Madouura ];
++  nodes.machine = { };
++
++  # This will likely always fail due to this being a virtual machine with no gpu
++  testScript = ''
++    machine.wait_for_unit("default.target")
++    machine.succeed("find ${(pkgs.miopengemm.override { buildTests = true; }).test}/bin -maxdepth 1 -type f -executable > tests")
++
++    # We can do this directly with find, but can't get the command to fail
++    machine.succeed("for test in $(cat tests); do $test; done")
++  '';
++})
+diff --git a/pkgs/development/libraries/miopengemm/default.nix b/pkgs/development/libraries/miopengemm/default.nix
+index 9330530389e9..f518d3b4aba7 100644
+--- a/pkgs/development/libraries/miopengemm/default.nix
 +++ b/pkgs/development/libraries/miopengemm/default.nix
-@@ -0,0 +1,129 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, rocm-cmake
-+, rocm-opencl-runtime
-+, clang
-+, texlive ? null
-+, doxygen ? null
-+, sphinx ? null
-+, python3Packages ? null
-+, openblas ? null
-+, buildDocs ? false
-+, buildTests ? false
-+, buildBenchmarks ? false
-+}:
-+
-+assert buildDocs -> texlive != null;
-+assert buildDocs -> doxygen != null;
-+assert buildDocs -> sphinx != null;
-+assert buildDocs -> python3Packages != null;
-+assert buildTests -> openblas != null;
-+
-+let
-+  latex = lib.optionalAttrs buildDocs (texlive.combine {
-+    inherit (texlive) scheme-small
-+    latexmk
-+    tex-gyre
-+    fncychap
-+    wrapfig
-+    capt-of
-+    framed
-+    needspace
-+    tabulary
-+    varwidth
-+    titlesec;
-+  });
-+in stdenv.mkDerivation rec {
-+  pname = "miopengemm";
-+  rocmVersion = "5.3.1";
-+  version = rocmVersion;
-+
-+  outputs = [
-+    "out"
-+  ] ++ lib.optionals buildDocs [
-+    "docs"
-+  ] ++ lib.optionals buildTests [
-+    "test"
-+  ] ++ lib.optionals buildBenchmarks [
-+    "benchmark"
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "ROCmSoftwarePlatform";
-+    repo = "MIOpenGEMM";
-+    rev = "rocm-${rocmVersion}";
-+    hash = "sha256-AiRzOMYRA/0nbQomyq4oOEwNZdkPYWRA2W6QFlctvFc=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    rocm-cmake
-+    clang
-+  ];
-+
-+  buildInputs = [
-+    rocm-opencl-runtime
-+  ] ++ lib.optionals buildDocs [
-+    latex
-+    doxygen
-+    sphinx
-+    python3Packages.sphinx_rtd_theme
-+    python3Packages.breathe
-+  ] ++ lib.optionals buildTests [
-+    openblas
-+  ];
-+
-+  cmakeFlags = [
-+    "-DCMAKE_C_COMPILER=clang"
-+    "-DCMAKE_CXX_COMPILER=clang++"
-+    # Manually define CMAKE_INSTALL_<DIR>
-+    # See: https://github.com/NixOS/nixpkgs/pull/197838
-+    "-DCMAKE_INSTALL_BINDIR=bin"
-+    "-DCMAKE_INSTALL_LIBDIR=lib"
-+    "-DCMAKE_INSTALL_INCLUDEDIR=include"
-+  ] ++ lib.optionals buildTests [
-+    "-DOPENBLAS=ON"
-+  ] ++ lib.optionals buildBenchmarks [
-+    "-DAPI_BENCH_MIOGEMM=ON"
-+    # Needs https://github.com/CNugteren/CLBlast
-+    # "-DAPI_BENCH_CLBLAST=ON"
-+    # Needs https://github.com/openai/triton
-+    # "-DAPI_BENCH_ISAAC=ON"
-+  ];
-+
-+  # Unfortunately, it seems like we have to call make on these manually
-+  postBuild = lib.optionalString buildDocs ''
-+    export HOME=$(mktemp -d)
-+    make doc
-+  '' + lib.optionalString buildTests ''
-+    make check
-+  '' + lib.optionalString buildBenchmarks ''
-+    make examples
-+  '';
-+
-+  postInstall = lib.optionalString buildTests ''
-+    mkdir -p $test/bin
-+    find tests -executable -type f -exec mv {} $test/bin \;
-+    patchelf --set-rpath ${lib.makeLibraryPath buildInputs}:$out/lib $test/bin/*
-+  '' + lib.optionalString buildBenchmarks ''
-+    mkdir -p $benchmark/bin
-+    find examples -executable -type f -exec mv {} $benchmark/bin \;
-+    patchelf --set-rpath ${lib.makeLibraryPath buildInputs}:$out/lib $benchmark/bin/*
-+  '';
-+
-+  postFixup = lib.optionalString buildDocs ''
-+    mkdir -p $docs/share/doc/miopengemm
-+    mv ../doc/html $docs/share/doc/miopengemm
-+    mv ../doc/pdf/miopengemm.pdf $docs/share/doc/miopengemm
-+  '';
-+
-+  meta = with lib; {
-+    description = "OpenCL general matrix multiplication API for ROCm";
-+    homepage = "https://github.com/ROCmSoftwarePlatform/MIOpenGEMM";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ Madouura ];
-+    broken = rocmVersion != clang.version;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7e5ed41963f2..92ffd4fe405d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14859,6 +14859,10 @@ with pkgs;
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, nixosTests
+ , cmake
+ , rocm-cmake
+ , rocm-opencl-runtime
+@@ -119,6 +120,10 @@ in stdenv.mkDerivation rec {
+     mv ../doc/pdf/miopengemm.pdf $docs/share/doc/miopengemm
+   '';
  
-   rocminfo = callPackage ../development/tools/rocminfo { };
- 
-+  miopengemm = callPackage ../development/libraries/miopengemm {
-+    inherit (llvmPackages_rocm) clang;
++  passthru.tests = {
++    smoke-test = nixosTests.miopengemm;
 +  };
 +
-   rtags = callPackage ../development/tools/rtags {
-     inherit (darwin) apple_sdk;
-   };
+   meta = with lib; {
+     description = "OpenCL general matrix multiplication API for ROCm";
+     homepage = "https://github.com/ROCmSoftwarePlatform/MIOpenGEMM";
