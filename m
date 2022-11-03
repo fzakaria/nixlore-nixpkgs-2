@@ -1,29 +1,20 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.deploykit: init at 1.0.1
-Date: Thu, 03 Nov 2022 11:51:24 +0000
-Message-ID: <199257.rc1012801438@nixpkgs.nixlore.dev>
-In-Reply-To: <199257.patch.ca202f6c2594@nixpkgs.nixlore.dev>
-References: <199257@nixpkgs.nixlore.dev> <199257.patch.ca202f6c2594@nixpkgs.nixlore.dev>
+Date: Thu, 03 Nov 2022 11:55:10 +0000
+Message-ID: <199257.c1301990940@nixpkgs.nixlore.dev>
+In-Reply-To: <199257@nixpkgs.nixlore.dev>
+References: <199257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199257#discussion_r1012801438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199257#issuecomment-1301990940
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/deploykit/default.nix b/pkgs/development/python-modules/deploykit/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    hash = "sha256-mQgv373BIlyNbm2+F6BqqdJkkJn4Cy5FNwQNAyBb/h4=";
-> +  };
-> +
-> +  patches = [
-> +    (fetchpatch {
-> +      url = "https://github.com/numtide/deploykit/commit/44e3f12f2e65d11208e8809127dfe9a171a96db0.patch";
-> +      hash = "sha256-5Q9oRKhvVe3IrErHj/OTP3hKNsZCdRR0EV4XjdqA/us=";
-> +    })
+Result of `nixpkgs-review pr 199257` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-What's this patch for and should it be removed again at some point?
+  2 packages built:
 
-A comment would be helpful.
+- python310Packages.deploykit
+- python39Packages.deploykit
