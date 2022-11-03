@@ -1,27 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/manticore: init module
-Date: Thu, 03 Nov 2022 17:06:10 +0000
-Message-ID: <197193.rc1013188189@nixpkgs.nixlore.dev>
-In-Reply-To: <197193.patch.cf52591a0a17@nixpkgs.nixlore.dev>
-References: <197193@nixpkgs.nixlore.dev> <197193.patch.cf52591a0a17@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocprim: init at 2.11.0-5.3.1
+Date: Thu, 03 Nov 2022 18:03:07 +0000
+Message-ID: <197337.c1302484580@nixpkgs.nixlore.dev>
+In-Reply-To: <197337@nixpkgs.nixlore.dev>
+References: <197337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197193#discussion_r1013188189
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197337#issuecomment-1302484580
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/search/manticore.nix b/nixos/modules/services/search/manticore.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +in {
-> +
-> +  options = {
-> +    services.manticore = {
-> +
-> +      enable = mkEnableOption (mdDoc "Manticore Search full-text search solution");
-> +
-> +      configFile = mkOption {
-
-This should be a settings type if possible.
+@Flakebi That's gonna take some doing, and may be better suited to a bigger PR concerning rocm packages.
+Should we just remove the nixosTests commits for now and later on try that?
