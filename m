@@ -1,43 +1,67 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchCrate: rewrite in terms of fetchzip
-Date: Thu, 03 Nov 2022 16:54:31 +0000
-Message-ID: <199371@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchCrate: rewrite in terms of fetchzip
+Date: Thu, 03 Nov 2022 16:54:32 +0000
+Message-ID: <199371.patch.9508a4ac68b3@nixpkgs.nixlore.dev>
+In-Reply-To: <199371@nixpkgs.nixlore.dev>
+References: <199371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199371/commits/9508a4ac68b3818631ae644e9c0beea597fc9dcf
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-I hope this didn't break anything
-
-I started this as an attempt to fix (it doesn't) https://github.com/msteen/nix-prefetch/issues/20, but it looks like something needs to be done on `nix-prefetch`s end as it also has special cases for stuff like fetchFromGitHub
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199371
-base-commit: 8aa59fb1b0d18a653df53b57ca702488ef0bd7a3
+ pkgs/build-support/rust/fetchcrate.nix | 35 +++++---------------------
+ 1 file changed, 6 insertions(+), 29 deletions(-)
+
+diff --git a/pkgs/build-support/rust/fetchcrate.nix b/pkgs/build-support/rust/fetchcrate.nix
+index 4e6c38b032ce..53219b2d0629 100644
+--- a/pkgs/build-support/rust/fetchcrate.nix
++++ b/pkgs/build-support/rust/fetchcrate.nix
+@@ -1,38 +1,15 @@
+-{ lib, fetchurl, unzip }:
++{ lib, fetchzip }:
+ 
+ { crateName ? args.pname
+ , pname ? null
+ , version
+-, sha256
+-, ... } @ args:
++, ...
++} @ args:
+ 
+ assert pname == null || pname == crateName;
+ 
+-lib.overrideDerivation (fetchurl ({
+-
++fetchzip ({
+   name = "${crateName}-${version}.tar.gz";
+   url = "https://crates.io/api/v1/crates/${crateName}/${version}/download";
+-  recursiveHash = true;
+-
+-  downloadToTemp = true;
+-
+-  postFetch =
+-    ''
+-      export PATH=${unzip}/bin:$PATH
+-
+-      unpackDir="$TMPDIR/unpack"
+-      mkdir "$unpackDir"
+-      cd "$unpackDir"
+-
+-      renamed="$TMPDIR/${crateName}-${version}.tar.gz"
+-      mv "$downloadedFile" "$renamed"
+-      unpackFile "$renamed"
+-      fn=$(cd "$unpackDir" && echo *)
+-      if [ -f "$unpackDir/$fn" ]; then
+-        mkdir $out
+-      fi
+-      mv "$unpackDir/$fn" "$out"
+-    '';
+-} // removeAttrs args [ "crateName" "pname" "version" ]))
+-# Hackety-hack: we actually need unzip hooks, too
+-(x: {nativeBuildInputs = x.nativeBuildInputs++ [unzip];})
++  extension = "tar.gz";
++} // removeAttrs args [ "crateName" "pname" "version" ])
