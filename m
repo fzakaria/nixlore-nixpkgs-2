@@ -1,43 +1,70 @@
-From: "natto1784" <natto1784@users.noreply.github.com>
+From: "Amneesh Singh" <natto@weirdnatto.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages.swarm: fix broken package
-Date: Thu, 03 Nov 2022 14:38:31 +0000
-Message-ID: <199356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.brick: init brick-1.3 for swarm-0.1.1.0
+Date: Thu, 03 Nov 2022 14:38:32 +0000
+Message-ID: <199356.patch.dfce08b46f7a@nixpkgs.nixlore.dev>
+In-Reply-To: <199356@nixpkgs.nixlore.dev>
+References: <199356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199356/commits/dfce08b46f7addf788a14d7b8f58ef5d0f29ddaa
 X-GitHub-Login: natto1784
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Unbroke haskellPackages.swarm
-
-###### Things done
-- Jailbroke haskellPackage.swarm
-- Added brick 1.0 because the jailbreaking did not help with it
-- Jailbroke brick 1.0 because it would not build
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Amneesh Singh <natto@weirdnatto.in>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199356
-base-commit: 2a0350d496124bd14ba5159bb0cc520f174a2784
+ .../configuration-hackage2nix/main.yaml       |  1 +
+ .../haskell-modules/hackage-packages.nix      | 27 +++++++++++++++++++
+ 2 files changed, 28 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 51e58be7f3d7..aec54b5f706e 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -108,6 +108,7 @@ extra-packages:
+   - basement < 0.0.15                   # 2022-08-30: last version to support GHC < 8.10
+   - bower-json == 1.0.0.1               # 2022-05-21: Needed for spago 0.20.9
+   - brick == 0.70.*                     # 2022-08-13: needed by matterhorn-50200.17.0
++  - brick == 1.3                        # 2022-11-03: needed by swarm 0.1.1.0
+   - brittany == 0.13.1.2                # 2022-09-20: needed for hls on ghc 8.8
+   - cabal-install-parsers < 0.5         # 2022-08-31: required by haskell-ci 0.14.3
+   - clay < 0.14                         # 2022-03-20: Needed for neuron 1.0.0.0
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 8e0ca37c4a2a..55deb974f080 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -48431,6 +48431,33 @@ self: {
+        hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
++  "brick_1_3" = callPackage
++    ({ mkDerivation, base, bimap, bytestring, config-ini, containers
++     , contravariant, data-clist, deepseq, directory, exceptions
++     , filepath, microlens, microlens-mtl, microlens-th, mtl, QuickCheck
++     , stm, template-haskell, text, text-zipper, unix, vector, vty
++     , word-wrap
++     }:
++     mkDerivation {
++       pname = "brick";
++       version = "1.3";
++       sha256 = "0lpd6685ya0va0a6n7cw70f5b1s13y8ynzac0gkxyqb1ivzj0hsb";
++       isLibrary = true;
++       isExecutable = true;
++       libraryHaskellDepends = [
++         base bimap bytestring config-ini containers contravariant
++         data-clist deepseq directory exceptions filepath microlens
++         microlens-mtl microlens-th mtl stm template-haskell text
++         text-zipper unix vector vty word-wrap
++       ];
++       testHaskellDepends = [
++         base containers microlens QuickCheck vector vty
++       ];
++       description = "A declarative terminal user interface library";
++       license = lib.licenses.bsd3;
++       hydraPlatforms = lib.platforms.none;
++     }) {};
++
+   "brick_1_4" = callPackage
+     ({ mkDerivation, base, bimap, bytestring, config-ini, containers
+      , contravariant, data-clist, deepseq, directory, exceptions
