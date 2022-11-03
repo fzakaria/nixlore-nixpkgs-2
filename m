@@ -1,41 +1,177 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rocblas: init at 2.45.0-5.3.1
-Date: Thu, 03 Nov 2022 05:05:22 +0000
-Message-ID: <199303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rocblas: init at 2.45.0-5.3.1
+Date: Thu, 03 Nov 2022 05:05:23 +0000
+Message-ID: <199303.patch.9716c67b00ae@nixpkgs.nixlore.dev>
+In-Reply-To: <199303@nixpkgs.nixlore.dev>
+References: <199303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199303/commits/9716c67b00ae2b65cf47e61ec4742585495d17f6
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Not doing tests/benchmarks for now, since that's a whole other can of worms. Will revisit them in a later PR.
-Tracking:  #197885
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199303
-base-commit: 5e4062b90166efeb53b49221834e2d1c75c90088
+ .../development/libraries/rocblas/default.nix | 136 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   4 +
+ 2 files changed, 140 insertions(+)
+ create mode 100644 pkgs/development/libraries/rocblas/default.nix
+
+diff --git a/pkgs/development/libraries/rocblas/default.nix b/pkgs/development/libraries/rocblas/default.nix
+new file mode 100644
+index 000000000000..fd9b895c076c
+--- /dev/null
++++ b/pkgs/development/libraries/rocblas/default.nix
+@@ -0,0 +1,136 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, cmake
++, rocm-cmake
++, rocm-runtime
++, rocm-device-libs
++, rocm-comgr
++, hip
++, python3
++, tensile ? null
++, msgpack ? null
++, libxml2 ? null
++, llvm ? null
++, python3Packages ? null
++, gtest ? null
++, gfortran ? null
++, buildTensile ? true
++, buildTests ? false
++, buildBenchmarks ? false
++, tensileLogic ? "asm_full"
++, tensileCOVersion ? "V3"
++, tensileSepArch ? true
++, tensileLazyLib ? true
++, tensileLibFormat ? "msgpack"
++, gpuTargets ? [ "all" ]
++}:
++
++assert buildTensile -> tensile != null;
++assert buildTensile -> msgpack != null;
++assert buildTensile -> libxml2 != null;
++assert buildTensile -> llvm != null;
++assert buildTensile -> python3Packages != null;
++assert buildTests -> gtest != null;
++assert buildTests -> gfortran != null;
++
++# Tests and benchmarks are a can of worms that I will tackle in a different PR
++# It involves completely rewriting the amd-blis derivation
++assert buildTests == false;
++assert buildBenchmarks == false;
++
++stdenv.mkDerivation rec {
++  pname = "rocblas";
++  rocmVersion = "5.3.1";
++  version = "2.45.0-${rocmVersion}";
++
++  src = fetchFromGitHub {
++    owner = "ROCmSoftwarePlatform";
++    repo = "rocBLAS";
++    rev = "rocm-${rocmVersion}";
++    hash = "sha256-GeeICEI1dNE6D+nUUlBtUncLkPowAa5n+bsy160EtaU=";
++  };
++
++  # We currently need this patch due to faulty toolchain includes
++  # See: https://github.com/ROCmSoftwarePlatform/rocBLAS/issues/1277
++  patches = [
++    (fetchpatch {
++      name = "only-std_norm-from-rocblas_complex.patch";
++      url = "https://github.com/ROCmSoftwarePlatform/rocBLAS/commit/44b99c6df26002139ca9ec68ee1fc8899c7b001f.patch";
++      hash = "sha256-vSZkVYY951fqfOThKFqnYBasWMblS6peEJZ6sFMCk9k=";
++    })
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    rocm-cmake
++    hip
++  ];
++
++  buildInputs = [
++    rocm-runtime
++    rocm-device-libs
++    rocm-comgr
++    python3
++  ] ++ lib.optionals buildTensile [
++    msgpack
++    libxml2
++    llvm
++    python3Packages.pyyaml
++    python3Packages.msgpack
++  ] ++ lib.optionals buildTests [
++    gtest
++    gfortran
++  ];
++
++  cmakeFlags = [
++    "-DCMAKE_C_COMPILER=hipcc"
++    "-DCMAKE_CXX_COMPILER=hipcc"
++    "-Dpython=python3"
++    "-DAMDGPU_TARGETS=${lib.strings.concatStringsSep ";" gpuTargets}"
++    "-DBUILD_WITH_TENSILE=${if buildTensile then "ON" else "OFF"}"
++    # Manually define CMAKE_INSTALL_<DIR>
++    # See: https://github.com/NixOS/nixpkgs/pull/197838
++    "-DCMAKE_INSTALL_BINDIR=bin"
++    "-DCMAKE_INSTALL_LIBDIR=lib"
++    "-DCMAKE_INSTALL_INCLUDEDIR=include"
++  ] ++ lib.optionals buildTensile [
++    "-DVIRTUALENV_HOME_DIR=/build/source/tensile"
++    "-DTensile_TEST_LOCAL_PATH=/build/source/tensile"
++    "-DTensile_ROOT=/build/source/tensile/lib/python${python3.pythonVersion}/site-packages/Tensile"
++    "-DTensile_LOGIC=${tensileLogic}"
++    "-DTensile_CODE_OBJECT_VERSION=${tensileCOVersion}"
++    "-DTensile_SEPARATE_ARCHITECTURES=${if tensileSepArch then "ON" else "OFF"}"
++    "-DTensile_LAZY_LIBRARY_LOADING=${if tensileLazyLib then "ON" else "OFF"}"
++    "-DTensile_LIBRARY_FORMAT=${tensileLibFormat}"
++  ] ++ lib.optionals buildTests [
++    "-DBUILD_CLIENTS_TESTS=ON"
++  ] ++ lib.optionals buildBenchmarks [
++    "-DBUILD_CLIENTS_BENCHMARKS=ON"
++  ];
++
++  # Tensile REALLY wants to write to the nix directory if we include it normally
++  # We need to manually fixup the path so tensile will generate .co and .dat files
++  postPatch = lib.optionalString buildTensile ''
++    export PATH=${llvm}/bin:$PATH
++    cp -a ${tensile} tensile
++    chmod +w -R tensile
++
++    # Rewrap Tensile
++    substituteInPlace tensile/bin/{.t*,.T*,*} \
++      --replace "${tensile}" "/build/source/tensile"
++
++    substituteInPlace CMakeLists.txt \
++      --replace "include(virtualenv)" "" \
++      --replace "virtualenv_install(\''${Tensile_TEST_LOCAL_PATH})" ""
++  '';
++
++  meta = with lib; {
++    description = "BLAS implementation for ROCm platform";
++    homepage = "https://github.com/ROCmSoftwarePlatform/rocBLAS";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ Madouura ];
++    broken = rocmVersion != hip.version;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7e5ed41963f2..156f3fb2108c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14859,6 +14859,10 @@ with pkgs;
+ 
+   rocminfo = callPackage ../development/tools/rocminfo { };
+ 
++  rocblas = callPackage ../development/libraries/rocblas {
++    inherit (llvmPackages_rocm) llvm;
++  };
++
+   rtags = callPackage ../development/tools/rtags {
+     inherit (darwin) apple_sdk;
+   };
