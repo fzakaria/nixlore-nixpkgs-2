@@ -1,32 +1,33 @@
 From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] calculix: add blas, lapack, arpack ILP64 checks
-Date: Thu, 03 Nov 2022 12:05:31 +0000
-Message-ID: <199331.patch.8c3d2bab8336@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] igraph: add blas, lapack, arpack ILP64 checks
+Date: Thu, 03 Nov 2022 12:05:32 +0000
+Message-ID: <199331.patch.09a60c860b16@nixpkgs.nixlore.dev>
 In-Reply-To: <199331@nixpkgs.nixlore.dev>
 References: <199331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199331/commits/8c3d2bab83369227d810f9fd49be36765e2b8b2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199331/commits/09a60c860b16b83649c4970149504d8db4cd737b
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/math/calculix/default.nix | 4 ++++
+ pkgs/development/libraries/igraph/default.nix | 4 ++++
  1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/applications/science/math/calculix/default.nix b/pkgs/applications/science/math/calculix/default.nix
-index df943277a627..4b0ae6f8ac9d 100644
---- a/pkgs/applications/science/math/calculix/default.nix
-+++ b/pkgs/applications/science/math/calculix/default.nix
-@@ -1,5 +1,9 @@
- { lib, stdenv, fetchurl, gfortran, arpack, spooles, blas, lapack }:
+diff --git a/pkgs/development/libraries/igraph/default.nix b/pkgs/development/libraries/igraph/default.nix
+index 69778f034829..9381f1b9ea30 100644
+--- a/pkgs/development/libraries/igraph/default.nix
++++ b/pkgs/development/libraries/igraph/default.nix
+@@ -21,6 +21,10 @@
+ , xmlto
+ }:
  
 +assert (blas.isILP64 == lapack.isILP64 &&
 +        blas.isILP64 == arpack.isILP64 &&
 +        !blas.isILP64);
 +
  stdenv.mkDerivation rec {
-   pname = "calculix";
-   version = "2.19";
+   pname = "igraph";
+   version = "0.9.10";
