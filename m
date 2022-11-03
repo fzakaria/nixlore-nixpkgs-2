@@ -1,23 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "KFearsoff" <KFearsoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine-wayland: 7.0-rc2 -> 7.20
-Date: Thu, 03 Nov 2022 09:24:39 +0000
-Message-ID: <199295.rc1012661400@nixpkgs.nixlore.dev>
-In-Reply-To: <199295.patch.98550c8dfadf@nixpkgs.nixlore.dev>
-References: <199295@nixpkgs.nixlore.dev> <199295.patch.98550c8dfadf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] nixos/grafana: documentation/warning improvements after #191768
+Date: Thu, 03 Nov 2022 09:24:52 +0000
+Message-ID: <199150.rc1012661666@nixpkgs.nixlore.dev>
+In-Reply-To: <199150.patch.4a73fad51552@nixpkgs.nixlore.dev>
+References: <199150@nixpkgs.nixlore.dev> <199150.patch.4a73fad51552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199295#discussion_r1012661400
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199150#discussion_r1012661666
+X-GitHub-Login: KFearsoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/wine/base.nix b/pkgs/applications/emulators/wine/base.nix
-> @@ -107,7 +107,7 @@ stdenv.mkDerivation ((lib.optionalAttrs (buildScript != null) {
->       libX11 libXi libXcursor libXrandr libXrender libXxf86vm libXcomposite libXext
->    ])
->    ++ lib.optionals waylandSupport (with pkgs; [
-> -     wayland libxkbcommon wayland-protocols wayland.dev libxkbcommon.dev
-> +     wayland libxkbcommon wayland-protocols wayland.dev libxkbcommon.dev mesa.dev
+> diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+> @@ -974,22 +974,129 @@
+> [...]
+> +              <literal>&lt;INI section name&gt;_&lt;Key Name&gt;</literal>.
+> +              Further details are outlined in the
+> +              <link xlink:href="https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/#override-configuration-with-environment-variables">configuration
+> +              reference</link>.
+> +            </para>
+> +            <para>
+> +              Alternatively you can also set all your values from
+> +              <literal>extraOptions</literal> to
 
-Why is this required?
+We should probably add `extraOptions` to `mkRemovedOption`, actually.
