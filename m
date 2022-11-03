@@ -1,15 +1,15 @@
-From: "Madouura" <Madouura@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] ROCm packages
-Date: Thu, 03 Nov 2022 02:37:12 +0000
-Message-ID: <197885.c1301578998@nixpkgs.nixlore.dev>
-In-Reply-To: <197885@nixpkgs.nixlore.dev>
-References: <197885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: 5.2.0 -> 5.3.2
+Date: Thu, 03 Nov 2022 03:21:03 +0000
+Message-ID: <198016.c1301598861@nixpkgs.nixlore.dev>
+In-Reply-To: <198016@nixpkgs.nixlore.dev>
+References: <198016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197885#issuecomment-1301578998
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198016#issuecomment-1301598861
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#197838 is okay to merge again, see https://github.com/NixOS/nixpkgs/pull/197838#issuecomment-1301578778
+Ok, can't repro the failure locally, so I hope it's some transient issue or an issue with ofborg that won't manifest on hydra. The change looks good, and it seems like other people were ok with the previous PRs, so I'm going to merge this and we can see.
