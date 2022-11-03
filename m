@@ -1,45 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linode-cli: 5.24.0 -> 5.25.0
-Date: Thu, 03 Nov 2022 02:58:09 +0000
-Message-ID: <199290.patch.f44a61b05032@nixpkgs.nixlore.dev>
-In-Reply-To: <199290@nixpkgs.nixlore.dev>
-References: <199290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua-modules: unpin to openssl_1_1
+Date: Thu, 03 Nov 2022 03:00:04 +0000
+Message-ID: <199288.c1301587260@nixpkgs.nixlore.dev>
+In-Reply-To: <199288@nixpkgs.nixlore.dev>
+References: <199288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199290/commits/f44a61b050326cb661170e860634a72b612ffe11
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199288#issuecomment-1301587260
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/linode-cli/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 199288` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/virtualization/linode-cli/default.nix b/pkgs/tools/virtualization/linode-cli/default.nix
-index 02c7c5f0a473..e75541d5ee28 100644
---- a/pkgs/tools/virtualization/linode-cli/default.nix
-+++ b/pkgs/tools/virtualization/linode-cli/default.nix
-@@ -11,10 +11,10 @@
- }:
- 
- let
--  sha256 = "1xwfbfh25kwbv8q24mcxdv0h4iya5r56cc8d6d1ihp92i1k7ggk9";
-+  sha256 = "0lngwmb9j3nzwhkhq4r9sy82gwjry14lvjjgm8vfivbbakjdl7xp";
-   # specVersion taken from: https://www.linode.com/docs/api/openapi.yaml at `info.version`.
--  specVersion = "4.138.0";
--  specSha256 = "0gcfnrgp18r49pvpi5s7x8vmz7jmps99pqhq3maad3xcrryjjrj4";
-+  specVersion = "4.139.0";
-+  specSha256 = "1z050vm049gb8vynp34iz9jpxwbpmbf5vbs1jsirwqbfhr1skslz";
-   spec = fetchurl {
-     url = "https://raw.githubusercontent.com/linode/linode-api-docs/v${specVersion}/openapi.yaml";
-     sha256 = specSha256;
-@@ -24,7 +24,7 @@ in
- 
- buildPythonApplication rec {
-   pname = "linode-cli";
--  version = "5.24.0";
-+  version = "5.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "linode";
+  19 packages built:
+
+- knot-resolver
+- lua51Packages.cqueues
+- lua51Packages.http
+- lua51Packages.luaossl
+- lua51Packages.luasec
+- lua52Packages.cqueues
+- lua52Packages.http
+- lua52Packages.luaossl
+- lua52Packages.luasec
+- lua53Packages.cqueues
+- lua53Packages.http
+- lua53Packages.luaossl
+- lua53Packages.luasec
+- luajitPackages.cqueues
+- luajitPackages.http
+- luajitPackages.luaossl
+- luajitPackages.luasec
+- prosody
+- sile
