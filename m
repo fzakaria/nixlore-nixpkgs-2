@@ -1,61 +1,47 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Harfbuzz's CMake config uses the wrong path
-Date: Wed, 26 Oct 2022 18:48:55 +0000
-Message-ID: <180054.c1292458854@nixpkgs.nixlore.dev>
-In-Reply-To: <180054@nixpkgs.nixlore.dev>
-References: <180054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] doc/stdenv/cross-compilation.chapter.md: explain tuples
+Date: Thu, 03 Nov 2022 23:36:53 +0000
+Message-ID: <180030.rc1013488054@nixpkgs.nixlore.dev>
+In-Reply-To: <180030.patch.d1100977673b@nixpkgs.nixlore.dev>
+References: <180030@nixpkgs.nixlore.dev> <180030.patch.d1100977673b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/180054#issuecomment-1292458854
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180030#discussion_r1013488054
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While the last one didn't work, this one does but it's nowhere as clean. Oh well.
+> diff --git a/doc/stdenv/cross-compilation.chapter.md b/doc/stdenv/cross-compilation.chapter.md
+> @@ -44,7 +44,11 @@ The exact schema these fields follow is a bit ill-defined due to a long and conv
+>  
+>  `config`
+>  
+> -: This is a 3- or 4- component shorthand for the platform. Examples of this would be `x86_64-unknown-linux-gnu` and `aarch64-apple-darwin14`. This is a standard format called the "LLVM target triple", as they are pioneered by LLVM. In the 4-part form, this corresponds to `[cpu]-[vendor]-[os]-[abi]`. This format is strictly more informative than the "Nix host double", as the previous format could analogously be termed. This needs a better name than `config`!
+> +: This is a 3-, 4-, or 5- component shorthand for the platform.  Examples of this would be `x86_64-unknown-linux-gnux32`, `aarch64-apple-darwin14`, and `mips64el-unknown-linux-muslabin32`.  This is a standard format [pioneered by autoconf](https://www.gnu.org/software/autoconf/manual/autoconf-2.65/html_node/System-Type.html#System-Type) and [adopted by LLVM](https://clang.llvm.org/docs/CrossCompilation.html#target-triple).
+> +
+> +In the 5-part form, this corresponds to `[cpu]-[vendor]-[os]-[libc][abi]`; note that there is no hyphen separating the `[libc]` field from the `[abi]` field. This format is strictly more informative than the "Nix system double", the format used by the nix interpreter.  This needs a better name than `config`!
 
-```patch
-diff --git a/src/harfbuzz-config.cmake.in b/src/harfbuzz-config.cmake.in
-index 304410d9b..43c10a0e2 100644
---- a/src/harfbuzz-config.cmake.in
-+++ b/src/harfbuzz-config.cmake.in
-@@ -24,6 +24,7 @@ unset(_harfbuzz_libdir_iter)
- # Get the include subdir.
- set(_harfbuzz_includedir "@includedir@")
- string(REPLACE "${_harfbuzz_remove_string}/" "" _harfbuzz_includedir "${_harfbuzz_includedir}")
-+cmake_path(APPEND "${_harfbuzz_prefix}" "${_harfbuzz_includedir}" OUTPUT_VARIABLE _harfbuzz_includedir)
+```suggestion
+: This is a 3-, 4-, or 5-component shorthand for the platform.
  
- # Extract version information from libtool.
- set(_harfbuzz_version_info "@HB_LIBTOOL_VERSION_INFO@")
-@@ -48,18 +49,18 @@ endif ()
- # Add the libraries.
- add_library(harfbuzz::harfbuzz SHARED IMPORTED)
- set_target_properties(harfbuzz::harfbuzz PROPERTIES
--  INTERFACE_INCLUDE_DIRECTORIES "${_harfbuzz_prefix}/${_harfbuzz_includedir}/harfbuzz"
-+  INTERFACE_INCLUDE_DIRECTORIES "${_harfbuzz_includedir}/harfbuzz"
-   IMPORTED_LOCATION "${_harfbuzz_prefix}/${_harfbuzz_libdir}/libharfbuzz${_harfbuzz_lib_suffix}")
- 
- add_library(harfbuzz::icu SHARED IMPORTED)
- set_target_properties(harfbuzz::icu PROPERTIES
--  INTERFACE_INCLUDE_DIRECTORIES "${_harfbuzz_prefix}/${_harfbuzz_includedir}/harfbuzz"
-+  INTERFACE_INCLUDE_DIRECTORIES "${_harfbuzz_includedir}/harfbuzz"
-   INTERFACE_LINK_LIBRARIES "harfbuzz::harfbuzz"
-   IMPORTED_LOCATION "${_harfbuzz_prefix}/${_harfbuzz_libdir}/libharfbuzz-icu${_harfbuzz_lib_suffix}")
- 
- add_library(harfbuzz::subset SHARED IMPORTED)
- set_target_properties(harfbuzz::subset PROPERTIES
--  INTERFACE_INCLUDE_DIRECTORIES "${_harfbuzz_prefix}/${_harfbuzz_includedir}/harfbuzz"
-+  INTERFACE_INCLUDE_DIRECTORIES "${_harfbuzz_includedir}/harfbuzz"
-   INTERFACE_LINK_LIBRARIES "harfbuzz::harfbuzz"
-   IMPORTED_LOCATION "${_harfbuzz_prefix}/${_harfbuzz_libdir}/libharfbuzz-subset${_harfbuzz_lib_suffix}")
- 
-@@ -68,7 +69,7 @@ set(_harfbuzz_have_gobject "@have_gobject@")
- if (_harfbuzz_have_gobject)
-   add_library(harfbuzz::gobject SHARED IMPORTED)
-   set_target_properties(harfbuzz::gobject PROPERTIES
--    INTERFACE_INCLUDE_DIRECTORIES "${_harfbuzz_prefix}/${_harfbuzz_includedir}/harfbuzz"
-+    INTERFACE_INCLUDE_DIRECTORIES "${_harfbuzz_includedir}/harfbuzz"
-     INTERFACE_LINK_LIBRARIES "harfbuzz::harfbuzz"
-     IMPORTED_LOCATION "${_harfbuzz_prefix}/${_harfbuzz_libdir}/libharfbuzz-gobject${_harfbuzz_lib_suffix}")
- endif ()
+  Format:
+  
+  - `[cpu]-[vendor]-[os]`
+  - `[cpu]-[vendor]-[os]-[abi]`
+  - `[cpu]-[vendor]-[os]-[libc][abi]`
+
+  :::{.note}
+  There is no hyphen separating the `[libc]` field from the `[abi]` field.
+  :::  
+
+  Examples:
+  
+  - `aarch64-apple-darwin14`
+  - `x86_64-unknown-linux-gnux32`
+  - `mips64el-unknown-linux-muslabin32`
+  
+  This is a standard format [pioneered by autoconf](https://www.gnu.org/software/autoconf/manual/autoconf-2.65/html_node/System-Type.html#System-Type) and [adopted by LLVM](https://clang.llvm.org/docs/CrossCompilation.html#target-triple).
+  It is strictly more informative than the platform string `[cpu]-[os]` used by Nix.
+  <!-- TODO: link to a specification of the platform string used by Nix in the Nix manual, once such a thing exists -->
 ```
