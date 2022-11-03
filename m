@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 15.4.2 -> 15.4.4
-Date: Wed, 02 Nov 2022 23:30:54 +0000
-Message-ID: <197360.c1301489962@nixpkgs.nixlore.dev>
-In-Reply-To: <197360@nixpkgs.nixlore.dev>
-References: <197360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kestrel: init at 0.10.0
+Date: Thu, 03 Nov 2022 00:46:08 +0000
+Message-ID: <197541.c1301527847@nixpkgs.nixlore.dev>
+In-Reply-To: <197541@nixpkgs.nixlore.dev>
+References: <197541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197360#issuecomment-1301489962
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197541#issuecomment-1301527847
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #199256 for `release-22.05`.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1347
