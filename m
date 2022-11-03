@@ -1,15 +1,15 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/42] Merge master into haskell-updates
-Date: Thu, 03 Nov 2022 23:25:48 +0000
-Message-ID: <199424.patch.e31d3b19824b@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/42] Merge master into haskell-updates
+Date: Thu, 03 Nov 2022 23:25:49 +0000
+Message-ID: <199424.patch.de569f192185@nixpkgs.nixlore.dev>
 In-Reply-To: <199424@nixpkgs.nixlore.dev>
 References: <199424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199424/commits/e31d3b19824b3fed4ab84b21bb7f74e85883e465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199424/commits/de569f1921855ec20c25c9d464b8ba6317c7cc75
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e31d3b19824b3fed4ab84b21bb7f74e85883e465 is a merge and has no patch of its own.]
+[nixlore: commit de569f1921855ec20c25c9d464b8ba6317c7cc75 is a merge and has no patch of its own.]
