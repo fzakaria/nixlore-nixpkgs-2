@@ -1,15 +1,15 @@
-From: "cleeyv" <cleeyv@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Update of all Jitsi Meet components
-Date: Thu, 03 Nov 2022 21:10:34 +0000
-Message-ID: <198303.c1302666655@nixpkgs.nixlore.dev>
-In-Reply-To: <198303@nixpkgs.nixlore.dev>
-References: <198303@nixpkgs.nixlore.dev>
+Subject: Re: OpenSSL 3 planned critical bugfix coming Tuesday (2022-11-01)
+Date: Thu, 03 Nov 2022 21:49:37 +0000
+Message-ID: <198505.c1302715140@nixpkgs.nixlore.dev>
+In-Reply-To: <198505@nixpkgs.nixlore.dev>
+References: <198505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198303#issuecomment-1302666655
-X-GitHub-Login: cleeyv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198505#issuecomment-1302715140
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I saw the same test failure that you posted, and after some debugging realized that you had encountered the same problem in the jitsi-meet test earlier this year and fixed it by removing the log grep for an obsolete videobridge health check. I have made the same fix here and the test now completes successfully.
+Now `nixos-unstable` channel is there, too.  (just minutes ago)  Which concludes all `*-linux` stuff; `*-darwin` is generally slower and openssl is larger rebuild there, so perhaps those will take two more days.
