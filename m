@@ -1,58 +1,47 @@
 From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3Packages.chiapos: 1.0.10 -> 1.0.11
-Date: Thu, 03 Nov 2022 22:36:56 +0000
-Message-ID: <199417.patch.6eda801fccad@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python3Packages.clvm-tools-rs: 0.1.19 -> 0.1.24
+Date: Thu, 03 Nov 2022 22:36:57 +0000
+Message-ID: <199417.patch.e9eb56ab08cf@nixpkgs.nixlore.dev>
 In-Reply-To: <199417@nixpkgs.nixlore.dev>
 References: <199417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199417/commits/6eda801fccad63820bfa6fc1dd33e1efe663b722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199417/commits/e9eb56ab08cf8d438dfe4bdbe713f6f57b8fbc13
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/chiapos/default.nix           | 4 ++--
- .../python-modules/chiapos/dont_fetch_dependencies.patch      | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/clvm-tools-rs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/chiapos/default.nix b/pkgs/development/python-modules/chiapos/default.nix
-index 11452dee2ea5..f8f19e142fbd 100644
---- a/pkgs/development/python-modules/chiapos/default.nix
-+++ b/pkgs/development/python-modules/chiapos/default.nix
-@@ -16,12 +16,12 @@
+diff --git a/pkgs/development/python-modules/clvm-tools-rs/default.nix b/pkgs/development/python-modules/clvm-tools-rs/default.nix
+index 3d88084169a1..3a024faacf8d 100644
+--- a/pkgs/development/python-modules/clvm-tools-rs/default.nix
++++ b/pkgs/development/python-modules/clvm-tools-rs/default.nix
+@@ -7,7 +7,7 @@
  
  buildPythonPackage rec {
-   pname = "chiapos";
--  version = "1.0.10";
-+  version = "1.0.11";
+   pname = "clvm-tools-rs";
+-  version = "0.1.19";
++  version = "0.1.24";
    disabled = pythonOlder "3.7";
+   format = "pyproject";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-2SqWdGzSXs53PafXnCvTGQXNJqD+5gdJnaYi2O2ABLg=";
-+    sha256 = "sha256-TMRf9549z3IQzGt5c53Rk1Vq3tdrpZ3Pqc8jhj4AKzo=";
+@@ -15,13 +15,13 @@ buildPythonPackage rec {
+     owner = "Chia-Network";
+     repo = "clvm_tools_rs";
+     rev = version;
+-    sha256 = "sha256-LQbFBZBLUAjyqIAWIn+N8tUrBMskRoKvMMg5gfTyVU8=";
++    sha256 = "sha256-1pXbmurR94JUPEUMCw0oFc4D8zL+TMbDLilbHEVqpzU=";
    };
  
-   patches = [
-diff --git a/pkgs/development/python-modules/chiapos/dont_fetch_dependencies.patch b/pkgs/development/python-modules/chiapos/dont_fetch_dependencies.patch
-index 05bd212e9a6c..86dfad747d85 100644
---- a/pkgs/development/python-modules/chiapos/dont_fetch_dependencies.patch
-+++ b/pkgs/development/python-modules/chiapos/dont_fetch_dependencies.patch
-@@ -1,5 +1,5 @@
- diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 5d7862b..c2d06a1 100644
-+index d1dd25d..96abc65 100644
- --- a/CMakeLists.txt
- +++ b/CMakeLists.txt
- @@ -21,23 +21,20 @@ include(${CMAKE_INSTALL_PREFIX}/share/cmake/pybind11/pybind11Config.cmake)
-@@ -7,7 +7,7 @@ index 5d7862b..c2d06a1 100644
-  FetchContent_Declare(
-    pybind11-src
- -  GIT_REPOSITORY https://github.com/pybind/pybind11.git
---  GIT_TAG        v2.7.1
-+-  GIT_TAG        v2.10.0
- +  SOURCE_DIR @pybind11_src@
-  )
-  FetchContent_MakeAvailable(pybind11-src)
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    sha256 = "sha256-LcDWpMM+PUElsXO82H6QVOp338+NduC/j3pXQKSni3I=";
++    sha256 = "sha256-q7v4NY4EcKJ/LHoKM9BsitLnTfBpGc5p53FQ3CCL8Ls=";
+   };
+ 
+   nativeBuildInputs = with rustPlatform; [
