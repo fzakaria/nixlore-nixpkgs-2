@@ -1,25 +1,19 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: add option mediaAutoRemove
-Date: Thu, 03 Nov 2022 09:46:00 +0000
-Message-ID: <199040.rc1012682796@nixpkgs.nixlore.dev>
-In-Reply-To: <199040.rc1010929841@nixpkgs.nixlore.dev>
-References: <199040@nixpkgs.nixlore.dev> <199040.rc1010929841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yubikey-manager: 4.0.9 -> 5.0.0
+Date: Thu, 03 Nov 2022 10:12:32 +0000
+Message-ID: <198958.c1301882901@nixpkgs.nixlore.dev>
+In-Reply-To: <198958@nixpkgs.nixlore.dev>
+References: <198958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199040#discussion_r1012682796
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198958#issuecomment-1301882901
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -425,6 +425,14 @@ in {
->            Do automatic database migrations.
->          '';
->        };
-> +
-> +      mediaAutoRemove = lib.mkOption {
-> +        type = lib.types.bool;
-> +        default = true;
+Thanks for the quick response, @Lassulus.
 
-That makes sense, I suppose.
+I agree `yubikey-manager4` is good enough and yes, once `yubikey-manager-qt` is updated to support yubikey-manager 5.x the `yubikey-manager4` derivation should be removed.
+
+The changes in this PR have been updated accordingly to earlier comments and I look forward to your review and further comments :)
