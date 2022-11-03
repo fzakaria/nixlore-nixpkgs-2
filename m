@@ -1,54 +1,23 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.junos-eznc: 2.6.3 -> 2.6.5
-Date: Thu, 03 Nov 2022 09:35:37 +0000
-Message-ID: <199316.patch.7e31ce7a75d6@nixpkgs.nixlore.dev>
-In-Reply-To: <199316@nixpkgs.nixlore.dev>
-References: <199316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bb: fix build on aarch64-darwin
+Date: Thu, 03 Nov 2022 09:36:01 +0000
+Message-ID: <199282.rc1012672809@nixpkgs.nixlore.dev>
+In-Reply-To: <199282.patch.339f4e557937@nixpkgs.nixlore.dev>
+References: <199282@nixpkgs.nixlore.dev> <199282.patch.339f4e557937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199316/commits/7e31ce7a75d6b4530ccbd52ad3b1c68a21b46992
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199282#discussion_r1012672809
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/junos-eznc/default.nix       | 17 ++---------------
- 1 file changed, 2 insertions(+), 15 deletions(-)
+> diff --git a/pkgs/applications/misc/bb/default.nix b/pkgs/applications/misc/bb/default.nix
+> @@ -18,10 +18,13 @@ stdenv.mkDerivation rec {
+>      sed -i -e '/^#include <malloc.h>$/d' *.c
+>    '';
+> 
+> +  NIX_CFLAGS_COMPILE = lib.optionalString (stdenv.isDarwin && stdenv.isAarch64)
+> +    "-D__STRICT_ANSI__";
 
-diff --git a/pkgs/development/python-modules/junos-eznc/default.nix b/pkgs/development/python-modules/junos-eznc/default.nix
-index 9830d29789b5..2cd29ba4da4b 100644
---- a/pkgs/development/python-modules/junos-eznc/default.nix
-+++ b/pkgs/development/python-modules/junos-eznc/default.nix
-@@ -26,29 +26,16 @@
- 
- buildPythonPackage rec {
-   pname = "junos-eznc";
--  version = "2.6.3";
-+  version = "2.6.5";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "Juniper";
-     repo = "py-junos-eznc";
-     rev = version;
--    hash = "sha256-XhQJwtS518AzSwyaWE392nfNdYe9+iYHvXxQsjJfzI8=";
-+    hash = "sha256-BoHT6ejccInfREbYtW6psm3fvsQxLS1vpj/aPDqqpnY=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      # Fixes tests with lxml>=4.8.0; remove > 2.6.3
--      url = "https://github.com/Juniper/py-junos-eznc/commit/048f750bb7357b6f6b9db8ad64bea479298c74fb.patch";
--      hash = "sha256-DYVj0BNPwDSbxDrzHhaq4F4kz1bliXB6Au3I63mRauc=";
--    })
--  ];
--
--  postPatch = ''
--    substituteInPlace requirements.txt \
--      --replace "ncclient==0.6.9" "ncclient"
--  '';
--
-   propagatedBuildInputs = [
-     jinja2
-     lxml
+Why does this fix the build? Would be nice to have a little comment here.
