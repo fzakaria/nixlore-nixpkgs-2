@@ -1,27 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nixos/grafana: documentation/warning improvements after #191768
-Date: Thu, 03 Nov 2022 10:02:09 +0000
-Message-ID: <199150.rc1012699617@nixpkgs.nixlore.dev>
-In-Reply-To: <199150.rc1012661666@nixpkgs.nixlore.dev>
-References: <199150@nixpkgs.nixlore.dev> <199150.rc1012661666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asymptote: fix build on aarch64-darwin
+Date: Thu, 03 Nov 2022 10:03:29 +0000
+Message-ID: <199258.rc1012700920@nixpkgs.nixlore.dev>
+In-Reply-To: <199258.patch.4b107d3fe910@nixpkgs.nixlore.dev>
+References: <199258@nixpkgs.nixlore.dev> <199258.patch.4b107d3fe910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199150#discussion_r1012699617
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199258#discussion_r1012700920
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-> @@ -974,22 +974,129 @@
-> [...]
-> +              <literal>&lt;INI section name&gt;_&lt;Key Name&gt;</literal>.
-> +              Further details are outlined in the
-> +              <link xlink:href="https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/#override-configuration-with-environment-variables">configuration
-> +              reference</link>.
-> +            </para>
-> +            <para>
-> +              Alternatively you can also set all your values from
-> +              <literal>extraOptions</literal> to
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -2164,7 +2164,6 @@ with pkgs;
+>  
+>    asymptote = callPackage ../tools/graphics/asymptote {
+>      texLive = texlive.combine { inherit (texlive) scheme-small epsf cm-super texinfo media9 ocgx2; };
+> -    gsl = gsl_1;
 
-Fixed. Will look at the other comments later :)
+Why was this here and why isn't it required anymore? Would be good to have that info in the commit message.
