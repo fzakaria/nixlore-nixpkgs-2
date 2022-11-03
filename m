@@ -1,17 +1,30 @@
-From: "henkery" <henkery@users.noreply.github.com>
+From: "keks" <keks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine-wayland: 7.0-rc2 -> 7.20
-Date: Thu, 03 Nov 2022 08:15:24 +0000
-Message-ID: <199295.r1166445262@nixpkgs.nixlore.dev>
-In-Reply-To: <199295@nixpkgs.nixlore.dev>
-References: <199295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: Describe list arguments to submodule
+Date: Thu, 03 Nov 2022 08:21:25 +0000
+Message-ID: <199281.rc1012604010@nixpkgs.nixlore.dev>
+In-Reply-To: <199281.rc1012433554@nixpkgs.nixlore.dev>
+References: <199281@nixpkgs.nixlore.dev> <199281.rc1012433554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199295#pullrequestreview-1166445262
-X-GitHub-Login: henkery
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199281#discussion_r1012604010
+X-GitHub-Login: keks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/doc/manual/development/option-types.section.md b/nixos/doc/manual/development/option-types.section.md
+> @@ -200,9 +200,11 @@ Submodules are detailed in [Submodule](#section-option-types-submodule).
+> [...]
+> -    returning an attribute set, or a path to a file containing such a
+> -    value. Submodules are used in composed types to create modular
+> -    options. This is equivalent to
+> +    returning an attribute set, a list of attribute sets, or a path to a
+> +    file containing such a value. When the argument is a list, it is
+> +    equivalent to the argument being a set with the argument as the value
+> +    of the `imports` attribute. Submodules are used in composed types to
+> +    create modular options. This is equivalent to
 
-Reviewed-by: henkery <henkery@users.noreply.github.com>
+I agree that reads better. For me as a newcomer it seems hard to tell whether "a list of `imports`" refers to `imports` or `import`. I think I only get it based on our previous conversation. Maybe this could be clarified using
+> which then gets processed just like a list assigned to `imports`
+
+I have pushed your suggestion with my suggested tweak.
