@@ -1,15 +1,19 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 5.2.0 -> 5.3.2
-Date: Thu, 03 Nov 2022 03:22:16 +0000
-Message-ID: <198016.merged.1667445736@nixpkgs.nixlore.dev>
-In-Reply-To: <198016@nixpkgs.nixlore.dev>
-References: <198016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hip: fix cmake installation directories
+Date: Thu, 03 Nov 2022 07:38:07 +0000
+Message-ID: <197838.r1166406764@nixpkgs.nixlore.dev>
+In-Reply-To: <197838@nixpkgs.nixlore.dev>
+References: <197838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198016
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197838#pullrequestreview-1166406764
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0194224a0f8418cde2fdd077b467a32767cae5d2.
+Approved.
+
+Still LGTM
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
