@@ -1,55 +1,31 @@
 From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] arpack: add optional MPI support
-Date: Thu, 03 Nov 2022 12:05:28 +0000
-Message-ID: <199331.patch.2396201a3527@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] arpack: propagate isILP64 flag from BLAS
+Date: Thu, 03 Nov 2022 12:05:29 +0000
+Message-ID: <199331.patch.df19353be307@nixpkgs.nixlore.dev>
 In-Reply-To: <199331@nixpkgs.nixlore.dev>
 References: <199331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199331/commits/2396201a35276b40cacce65fbf683bec748f162d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199331/commits/df19353be30798911efe0189a3dd478e62ee74b0
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/science/math/arpack/default.nix     | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/science/math/arpack/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/libraries/science/math/arpack/default.nix b/pkgs/development/libraries/science/math/arpack/default.nix
-index 9d96368a4cda..a1152598aa62 100644
+index a1152598aa62..bdb386b9fe5c 100644
 --- a/pkgs/development/libraries/science/math/arpack/default.nix
 +++ b/pkgs/development/libraries/science/math/arpack/default.nix
-@@ -1,5 +1,13 @@
- { lib, stdenv, fetchFromGitHub, fetchpatch, cmake
--, gfortran, blas, lapack, eigen }:
-+, gfortran, blas, lapack, eigen
-+, useMpi ? false
-+, mpi
-+, openssh
-+}:
+@@ -56,6 +56,8 @@ stdenv.mkDerivation rec {
+     install_name_tool -change libblas.dylib ${blas}/lib/libblas.dylib $out/lib/libarpack.dylib
+   '';
+ 
++  passthru = { inherit (blas) isILP64; };
 +
-+# MPI version can only be built with LP64 interface.
-+# See https://github.com/opencollab/arpack-ng#readme
-+assert useMpi -> !blas.isILP64;
- 
- stdenv.mkDerivation rec {
-   pname = "arpack";
-@@ -27,13 +35,16 @@ stdenv.mkDerivation rec {
-     blas
-     lapack
-     eigen
--  ];
-+  ] ++ lib.optional useMpi mpi;
-+
-+  checkInputs = lib.optional useMpi openssh;
- 
-   doCheck = true;
- 
-   cmakeFlags = [
-     "-DBUILD_SHARED_LIBS=ON"
-     "-DINTERFACE64=${if blas.isILP64 then "1" else "0"}"
-+    "-DMPI=${if useMpi then "ON" else "OFF"}"
-   ];
- 
-   preCheck = ''
+   meta = {
+     homepage = "https://github.com/opencollab/arpack-ng";
+     description = ''
