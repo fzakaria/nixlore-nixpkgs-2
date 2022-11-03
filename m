@@ -1,15 +1,15 @@
-From: "aarmn" <aarmn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cppcheck: fix broken hash
-Date: Thu, 03 Nov 2022 22:08:35 +0000
-Message-ID: <198938.c1302730194@nixpkgs.nixlore.dev>
+Date: Thu, 03 Nov 2022 22:41:42 +0000
+Message-ID: <198938.c1302759720@nixpkgs.nixlore.dev>
 In-Reply-To: <198938@nixpkgs.nixlore.dev>
 References: <198938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198938#issuecomment-1302730194
-X-GitHub-Login: aarmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198938#issuecomment-1302759720
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When it would be available on unstable? I updated channels and used --upgrade flag, but I can't get it worked and keep on showing same issue, any hint?
+It should already be there https://nixpk.gs/pr-tracker.html?pr=198938
