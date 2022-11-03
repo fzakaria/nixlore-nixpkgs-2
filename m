@@ -1,22 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asymptote: fix build on aarch64-darwin
-Date: Thu, 03 Nov 2022 10:03:29 +0000
-Message-ID: <199258.rc1012700920@nixpkgs.nixlore.dev>
-In-Reply-To: <199258.patch.4b107d3fe910@nixpkgs.nixlore.dev>
-References: <199258@nixpkgs.nixlore.dev> <199258.patch.4b107d3fe910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syft: 0.59.0 -> 0.60.1
+Date: Thu, 03 Nov 2022 10:07:32 +0000
+Message-ID: <199178.c1301877092@nixpkgs.nixlore.dev>
+In-Reply-To: <199178@nixpkgs.nixlore.dev>
+References: <199178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199258#discussion_r1012700920
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199178#issuecomment-1301877092
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -2164,7 +2164,6 @@ with pkgs;
->  
->    asymptote = callPackage ../tools/graphics/asymptote {
->      texLive = texlive.combine { inherit (texlive) scheme-small epsf cm-super texinfo media9 ocgx2; };
-> -    gsl = gsl_1;
-
-Why was this here and why isn't it required anymore? Would be good to have that info in the commit message.
+Superseded by #199168
