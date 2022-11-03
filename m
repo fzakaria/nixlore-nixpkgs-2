@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitnuro: init at 1.1.0
-Date: Thu, 03 Nov 2022 00:46:09 +0000
-Message-ID: <198619.c1301527850@nixpkgs.nixlore.dev>
-In-Reply-To: <198619@nixpkgs.nixlore.dev>
-References: <198619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tagger: 2022.10.5 -> 2022.10.6
+Date: Thu, 03 Nov 2022 00:46:57 +0000
+Message-ID: <198888.r1166164412@nixpkgs.nixlore.dev>
+In-Reply-To: <198888@nixpkgs.nixlore.dev>
+References: <198888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198619#issuecomment-1301527850
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198888#pullrequestreview-1166164412
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1347
+Reviewed-by: zendo <zendo@users.noreply.github.com>
