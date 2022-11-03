@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.casbin: 1.17.3 -> 1.17.4
-Date: Thu, 03 Nov 2022 14:20:19 +0000
-Message-ID: <199351.patch.7be64963bfd6@nixpkgs.nixlore.dev>
-In-Reply-To: <199351@nixpkgs.nixlore.dev>
-References: <199351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: disallow relative paths
+Date: Thu, 03 Nov 2022 14:22:03 +0000
+Message-ID: <199077.rc1012971172@nixpkgs.nixlore.dev>
+In-Reply-To: <199077.rc1012138624@nixpkgs.nixlore.dev>
+References: <199077@nixpkgs.nixlore.dev> <199077.rc1012138624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199351/commits/7be64963bfd61700cec725078f6ab6448deec0db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199077#discussion_r1012971172
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/casbin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+> @@ -216,7 +216,9 @@ in {
+>                default = name;
+>                description = lib.mdDoc ''
+>                  The path to the folder which should be shared.
+> -              '';
+> +                If it is not an absolute path, it is relative to
+> +                [dataDir](#opt-services.syncthing.dataDir).
+> +              '';  # because the working directory is set to `dataDir`
 
-diff --git a/pkgs/development/python-modules/casbin/default.nix b/pkgs/development/python-modules/casbin/default.nix
-index 5f208793ab55..19444ee49f62 100644
---- a/pkgs/development/python-modules/casbin/default.nix
-+++ b/pkgs/development/python-modules/casbin/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "casbin";
--  version = "1.17.3";
-+  version = "1.17.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.6";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = "pycasbin";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-b/bA1ClBdj25aPoniszqRtNih+qzJuLMiGkNoV1cv7c=";
-+    hash = "sha256-idcqNWocy4dDh7zv3gz81wHp+9WX5PptXGHI9uqM69M=";
-   };
- 
-   propagatedBuildInputs = [
+> If it's neither (for example, path = "foo";), convert it to absolute path (path = "/foo";) and throw a warning
+
+If the goal is to avoid any silent breakage whatsoever, we also shouldn't do this. A user might have overriden `systemd.services.syncthing.serviceConfig.WorkingDirectory` to a more sensible value. If we're going to do a transition, ambiguous configurations should result in errors right away.
