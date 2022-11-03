@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hip: fix cmake installation directories
-Date: Thu, 03 Nov 2022 11:30:44 +0000
-Message-ID: <197838.merged.1667475044@nixpkgs.nixlore.dev>
-In-Reply-To: <197838@nixpkgs.nixlore.dev>
-References: <197838@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] ROCm packages
+Date: Thu, 03 Nov 2022 11:49:05 +0000
+Message-ID: <197885.c1301985134@nixpkgs.nixlore.dev>
+In-Reply-To: <197885@nixpkgs.nixlore.dev>
+References: <197885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197838
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197885#issuecomment-1301985134
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee419e44e3ad7a6488b0f558015aa813b8f5dab0.
+Updated all relevant PRs to note why we are manually defining ``CMAKE_INSTALL_<DIR>``.
