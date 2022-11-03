@@ -1,34 +1,17 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] austin, austin-python, austin-tui: init
-Date: Thu, 03 Nov 2022 07:27:24 +0000
-Message-ID: <198825.c1301730317@nixpkgs.nixlore.dev>
-In-Reply-To: <198825@nixpkgs.nixlore.dev>
-References: <198825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] code-server: 4.0.1 -> 4.8.3
+Date: Thu, 03 Nov 2022 07:57:58 +0000
+Message-ID: <198791.c1301751200@nixpkgs.nixlore.dev>
+In-Reply-To: <198791@nixpkgs.nixlore.dev>
+References: <198791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198825#issuecomment-1301730317
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198791#issuecomment-1301751200
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is staying in draft at least until the pythonRelaxDepsHook change
-makes it to master (i.e. next staging-next merge), then I have a few things
-to debug in terms of unit tests not passing on ofborg.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-On Thu, Nov 3, 2022, 07:54 Aarmn the limitless ***@***.***>
-wrote:
-
-> Still waiting for the merge, should we make it final? once I tried to
-> merge as well but usually drafts are ignored (as far as I know), If needed,
-> you can convert it back to draft
->
-> —
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/198825#issuecomment-1301709438>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AABRQLUUUMNR6HDXMVFWQIDWGNOSZANCNFSM6AAAAAARTLLNYU>
-> .
-> You are receiving this because you authored the thread.Message ID:
-> ***@***.***>
->
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1349
