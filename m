@@ -1,43 +1,52 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wine-wayland: 7.0-rc2 -> 7.20
-Date: Thu, 03 Nov 2022 03:48:32 +0000
-Message-ID: <199295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wine-wayland: 7.0-rc2 -> 7.20
+Date: Thu, 03 Nov 2022 03:48:33 +0000
+Message-ID: <199295.patch.98550c8dfadf@nixpkgs.nixlore.dev>
+In-Reply-To: <199295@nixpkgs.nixlore.dev>
+References: <199295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199295/commits/98550c8dfadfd12f263f80d8c924cd57d9c783b3
 X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://www.winehq.org/announce/7.20
-
-See also #194215.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199295
-base-commit: e94abaf9c28494a2d661f3189db59d41f118012e
+ pkgs/applications/emulators/wine/base.nix    | 1 +
+ pkgs/applications/emulators/wine/sources.nix | 7 ++++---
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/emulators/wine/base.nix b/pkgs/applications/emulators/wine/base.nix
+index d30fe6039ec1..699aa303462a 100644
+--- a/pkgs/applications/emulators/wine/base.nix
++++ b/pkgs/applications/emulators/wine/base.nix
+@@ -108,6 +108,7 @@ stdenv.mkDerivation ((lib.optionalAttrs (buildScript != null) {
+   ])
+   ++ lib.optionals waylandSupport (with pkgs; [
+      wayland libxkbcommon wayland-protocols wayland.dev libxkbcommon.dev
++     mesa # for libgbm
+   ])));
+ 
+   patches = [ ]
+diff --git a/pkgs/applications/emulators/wine/sources.nix b/pkgs/applications/emulators/wine/sources.nix
+index b90ac2d07a87..0841729026a4 100644
+--- a/pkgs/applications/emulators/wine/sources.nix
++++ b/pkgs/applications/emulators/wine/sources.nix
+@@ -70,12 +70,13 @@ in rec {
+   };
+ 
+   wayland = fetchFromGitLab rec {
+-    version = "7.0-rc2";
+-    sha256 = "sha256-FU9L8cyIIfFQ+8f/AUg7IT+RxTpyNTuSfL0zBnur0SA=";
++    # https://gitlab.collabora.com/alf/wine/-/tree/wayland
++    version = "7.20";
++    sha256 = "sha256-UrukAnlfrr6eeVwFSEOWSVSfyMHbMT1o1tfXxow61xY=";
+     domain = "gitlab.collabora.com";
+     owner = "alf";
+     repo = "wine";
+-    rev = "95f0154c96a4b7d81e783ee5ba2f5d9cc7cda351";
++    rev = "1dc9821ef0b6109c74d0c95cd5418caf7f9feaf1";
+ 
+     inherit (unstable) gecko32 gecko64;
+ 
