@@ -1,25 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/50] updateGolangSysHook: init
-Date: Thu, 03 Nov 2022 23:28:50 +0000
-Message-ID: <199243.c1302787837@nixpkgs.nixlore.dev>
-In-Reply-To: <199243@nixpkgs.nixlore.dev>
-References: <199243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Link to the manual name and version guidelines from the contribution guide
+Date: Thu, 03 Nov 2022 23:29:27 +0000
+Message-ID: <199420.c1302788211@nixpkgs.nixlore.dev>
+In-Reply-To: <199420@nixpkgs.nixlore.dev>
+References: <199420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199243#issuecomment-1302787837
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199420#issuecomment-1302788211
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The actual incentive here is to compile a list of packages that DO NEED fixing of this kind, which enables anyone interested in propagating the required changes upstream to do it in bulk with the provided list of items
-
-This can be done without this PR.
-
-> You could be that person too. 
-
-lol, thanks. I think I've already been doing enough go maintenance in nixpkgs the last couple of years.
-
->  So, where's the downside?
-
-The down side is the nixpkgs go maintainers getting stuck with a mess that needs to be cleaned up. Go packaging is bad enough as it is without adding another hack for a handful of packages.
+This is already implied by the relevant manual section. Duplication of information is a problem already, but maybe link to it, so that they don't become more disjointed. https://nixos.org/manual/nixpkgs/unstable/#sec-package-naming
