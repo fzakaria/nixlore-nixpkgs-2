@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazelisk: 1.14.0 -> 1.15.0
-Date: Thu, 03 Nov 2022 23:07:01 +0000
-Message-ID: <199421.patch.3d6b83c97359@nixpkgs.nixlore.dev>
-In-Reply-To: <199421@nixpkgs.nixlore.dev>
-References: <199421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/50] updateGolangSysHook: init
+Date: Thu, 03 Nov 2022 23:08:45 +0000
+Message-ID: <199243.c1302775622@nixpkgs.nixlore.dev>
+In-Reply-To: <199243@nixpkgs.nixlore.dev>
+References: <199243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199421/commits/3d6b83c97359cf8888b16a75a802cafef0c55012
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199243#issuecomment-1302775622
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/bazelisk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> The issue with sys must be bothering all MacOS ARM users since November 2020 and two years later nixpkgs master still doesn't have it fixed for many Go packages
 
-diff --git a/pkgs/development/tools/bazelisk/default.nix b/pkgs/development/tools/bazelisk/default.nix
-index 5c5e7c2d530b..fd8a78a1ac6b 100644
---- a/pkgs/development/tools/bazelisk/default.nix
-+++ b/pkgs/development/tools/bazelisk/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "bazelisk";
--  version = "1.14.0";
-+  version = "1.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "bazelbuild";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-y3DVU2xHYZGUqf+kXhBDpTHACloqOXiMFY9bWU/QfOg=";
-+    sha256 = "sha256-+JAAei783S9umDSMSQq50ovYm1MCID33W6dolTxBEvU=";
-   };
- 
-   vendorSha256 = "sha256-JJdFecRjPVmpYjDmz+ZBDmyT3Vj41An3BXvI2JzisIg=";
+Can't be much of an issue if it's been a problem for two years and they still haven't been patched in nixpkgs.
