@@ -1,20 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Vim tridactyl
-Date: Thu, 03 Nov 2022 22:44:23 +0000
-Message-ID: <199042.c1302761307@nixpkgs.nixlore.dev>
-In-Reply-To: <199042@nixpkgs.nixlore.dev>
-References: <199042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvpn: 2.5.6 -> 2.5.8
+Date: Thu, 03 Nov 2022 22:45:24 +0000
+Message-ID: <198902.c1302761886@nixpkgs.nixlore.dev>
+In-Reply-To: <198902@nixpkgs.nixlore.dev>
+References: <198902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199042#issuecomment-1302761307
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198902#issuecomment-1302761886
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * vimPlugins.flake8-vim
-> * vimPlugins.python-mode
-> * vimPlugins.tabnine-vim
+There appears to be an [v2.5.8](https://github.com/OpenVPN/openvpn/releases/tag/v2.5.8) from 7 days ago? (but idk anything about openvpn)
 
-If you take a look at the diff then all of those only changed hashes, not revs, so I assume the hash was unstable already before this.
-All of them have in common that they use submodules which can be a source for none reproducibility.
+Edit:
+Okay, according to https://openvpn.net/community-downloads/ it was released on the 2 November 2022.
