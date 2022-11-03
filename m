@@ -1,31 +1,31 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bandwidth: fix build on aarch64-darwin
-Date: Thu, 03 Nov 2022 00:42:21 +0000
-Message-ID: <199274.patch.4682bed77694@nixpkgs.nixlore.dev>
-In-Reply-To: <199274@nixpkgs.nixlore.dev>
-References: <199274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: disallow relative paths
+Date: Thu, 03 Nov 2022 00:44:00 +0000
+Message-ID: <199077.rc1012408639@nixpkgs.nixlore.dev>
+In-Reply-To: <199077.rc1012138624@nixpkgs.nixlore.dev>
+References: <199077@nixpkgs.nixlore.dev> <199077.rc1012138624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199274/commits/4682bed77694401679b35c857ab22a6770d5d641
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199077#discussion_r1012408639
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/bandwidth/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+> @@ -216,7 +216,9 @@ in {
+>                default = name;
+>                description = lib.mdDoc ''
+>                  The path to the folder which should be shared.
+> -              '';
+> +                If it is not an absolute path, it is relative to
+> +                [dataDir](#opt-services.syncthing.dataDir).
+> +              '';  # because the working directory is set to `dataDir`
 
-diff --git a/pkgs/tools/misc/bandwidth/default.nix b/pkgs/tools/misc/bandwidth/default.nix
-index af728e9749af..ea96b79fa34a 100644
---- a/pkgs/tools/misc/bandwidth/default.nix
-+++ b/pkgs/tools/misc/bandwidth/default.nix
-@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
-     sed -i 's,ar ,$(AR) ,g' OOC/Makefile
-     # Remove unnecessary -m32 for 32-bit targets
-     sed -i 's,-m32,,g' OOC/Makefile
-+    # Replace arm64 with aarch64
-+    sed -i 's#,arm64#,aarch64#g' Makefile
-     # Fix wrong comment character
-     sed -i 's,# 32,; 32,g' routines-x86-32bit.asm
-     # Fix missing symbol exports for macOS clang
+> The problem is we don't know. We can't assume nobody uses a feature, even if it's a misfeature. Even if we don't get any reports from users about it breaking, there could be a lot of users we never ever hear from that get frustrated.
+
+I think we all agree that the likelihood of anyone using this is negligable. That's why I think a changelog entry should be enough.
+
+> Note however that breaking changes are only frustrating if they're silent. If we properly deprecate something, we can do breaking changes smoothly. This should always be preferred over silent breakages whenever possible.
+
+The change wouldn't happen silently. We'd put it in the breaking changes section of the changelog. Its existence shows that breaking changes do happen once in a while and people know they are supposed to read the changelog.
