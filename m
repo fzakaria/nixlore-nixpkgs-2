@@ -1,38 +1,30 @@
-From: "ilkecan" <ilkecan@protonmail.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waybar: 0.9.14 -> 0.9.15
-Date: Thu, 03 Nov 2022 09:50:07 +0000
-Message-ID: <199317.patch.231e389e8ca6@nixpkgs.nixlore.dev>
-In-Reply-To: <199317@nixpkgs.nixlore.dev>
-References: <199317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] b2sum: fix build on aarch64 platforms
+Date: Thu, 03 Nov 2022 09:51:30 +0000
+Message-ID: <199261.rc1012688379@nixpkgs.nixlore.dev>
+In-Reply-To: <199261.patch.16943480e2a1@nixpkgs.nixlore.dev>
+References: <199261@nixpkgs.nixlore.dev> <199261.patch.16943480e2a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199317/commits/231e389e8ca6ace0b48ea6d1e6f645e4d5e771b5
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199261#discussion_r1012688379
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/waybar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/security/b2sum/default.nix b/pkgs/tools/security/b2sum/default.nix
+> @@ -13,6 +13,12 @@ stdenv.mkDerivation {
+>      sha256 = "E60M9oP/Sdfg/L3ZxUcDtUXhFz9oP72IybdtVUJh9Sk=";
+>    };
+>  
+> +  postPatch = lib.optionalString (!stdenv.hostPlatform.isx86) ''
+> +    substituteInPlace makefile \
+> +      --replace "#FILES=b2sum.c ../ref/" "FILES=b2sum.c ../ref/" \
+> +      --replace "FILES=b2sum.c ../sse/" "#FILES=b2sum.c ../sse/"
 
-diff --git a/pkgs/applications/misc/waybar/default.nix b/pkgs/applications/misc/waybar/default.nix
-index 80a2047b61f8..be770a3021e8 100644
---- a/pkgs/applications/misc/waybar/default.nix
-+++ b/pkgs/applications/misc/waybar/default.nix
-@@ -34,13 +34,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "waybar";
--  version = "0.9.14";
-+  version = "0.9.15";
- 
-   src = fetchFromGitHub {
-     owner = "Alexays";
-     repo = "Waybar";
-     rev = version;
--    sha256 = "sha256-1tnFBUB7/MjnrCkfKOR2SZ/GB5Ik115zsnwjkNMB05E=";
-+    sha256 = "sha256-u2nEMS0lJ/Kf09+mWYWQLji9MVgjYAfUi5bmPEfTfFc=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+    # Use the generic C implementation rather than the SSE optimised version on non-x86 platforms
+    substituteInPlace makefile \
+      --replace "#FILES=b2sum.c ../ref/" "FILES=b2sum.c ../ref/" \
+      --replace "FILES=b2sum.c ../sse/" "#FILES=b2sum.c ../sse/"
+```
