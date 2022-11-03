@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvchecker: 2.9 -> 2.10
-Date: Thu, 03 Nov 2022 02:01:30 +0000
-Message-ID: <199048.closed.1667440890@nixpkgs.nixlore.dev>
-In-Reply-To: <199048@nixpkgs.nixlore.dev>
-References: <199048@nixpkgs.nixlore.dev>
+Subject: Re: extraFlags in nixos containers can't handle values with spaces
+Date: Thu, 03 Nov 2022 02:02:54 +0000
+Message-ID: <198857.c1301562556@nixpkgs.nixlore.dev>
+In-Reply-To: <198857@nixpkgs.nixlore.dev>
+References: <198857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199048
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198857#issuecomment-1301562556
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This is the problem..
+
+https://github.com/NixOS/nixpkgs/blob/8c73cb0d741b8822ac9164f08df8186374a59b64/nixos/modules/virtualisation/nixos-containers.nix#L849-L851
