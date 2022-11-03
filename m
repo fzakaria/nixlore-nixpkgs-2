@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.zamg: init at 0.1.1
-Date: Thu, 03 Nov 2022 19:47:15 +0000
-Message-ID: <199390.c1302589652@nixpkgs.nixlore.dev>
-In-Reply-To: <199390@nixpkgs.nixlore.dev>
-References: <199390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.72.2 -> 1.73.0
+Date: Thu, 03 Nov 2022 19:47:26 +0000
+Message-ID: <199270.merged.1667504846@nixpkgs.nixlore.dev>
+In-Reply-To: <199270@nixpkgs.nixlore.dev>
+References: <199270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199390#issuecomment-1302589652
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199270
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 199390` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python310Packages.zamg
-- python39Packages.zamg
+Merged into master as 54d2dc74065f3dbc84463d6879d61ee11de54175.
