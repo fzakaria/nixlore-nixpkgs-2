@@ -1,15 +1,15 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "kekrby" <kekrby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chromium: added patch for declarative extension installation
-Date: Thu, 03 Nov 2022 07:05:46 +0000
-Message-ID: <188086.c1301715992@nixpkgs.nixlore.dev>
-In-Reply-To: <188086@nixpkgs.nixlore.dev>
-References: <188086@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/modules/config/gtk/gtk-icon-cache:_do_not?= =?utf-8?q?_generate_icon_caches_=E2=80=A6?=
+Date: Thu, 03 Nov 2022 16:04:53 +0000
+Message-ID: <188467.c1302334704@nixpkgs.nixlore.dev>
+In-Reply-To: <188467@nixpkgs.nixlore.dev>
+References: <188467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188086#issuecomment-1301715992
-X-GitHub-Login: michaeladler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188467#issuecomment-1302334704
+X-GitHub-Login: kekrby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@winterqt I would say that's it fine for local use (and I'm doing that for most of my extensions actually, I only switched one extension to a dynamically generated key, sort of as a PoC). On second thought, while I'm a proponent of reproducible builds, I guess it might be okay in this situation - even for nixpkgs, I don't see much of a problem. Even caching still works fine. My next step is to publish an example in my [overlay](https://github.com/michaeladler/nur-packages). Then I will try to get some feedback and see what people think.
+It looks like I missed this issue as it doesn't seem to happen with the `Adwaita` icon theme, which is the only one I have installed. Now, it should work correctly with the `oxygen` theme. Could you please test it again?
