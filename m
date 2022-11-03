@@ -1,41 +1,36 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Azat Bahawi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] howard-hinnant-date: fix CMake include path
-Date: Thu, 03 Nov 2022 10:58:34 +0000
-Message-ID: <199323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] howard-hinnant-date: fix CMake include path
+Date: Thu, 03 Nov 2022 10:58:35 +0000
+Message-ID: <199323.patch.3f11b382981e@nixpkgs.nixlore.dev>
+In-Reply-To: <199323@nixpkgs.nixlore.dev>
+References: <199323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199323/commits/3f11b382981e852638f22e9a2b610a22544d5a20
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes an [error](https://gist.github.com/azahi/75ddaa1ba7283da9fc7ba328ad3dfc11) when building via CMake. Relevant to #196070.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199323
-base-commit: 04a7bd14b8ae910f680a8aca8549a7bc87ec5d4d
+ pkgs/development/libraries/howard-hinnant-date/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/libraries/howard-hinnant-date/default.nix b/pkgs/development/libraries/howard-hinnant-date/default.nix
+index 13c3a4752e67..6c35126143ec 100644
+--- a/pkgs/development/libraries/howard-hinnant-date/default.nix
++++ b/pkgs/development/libraries/howard-hinnant-date/default.nix
+@@ -19,6 +19,13 @@ stdenv.mkDerivation rec {
+       url = "https://git.alpinelinux.org/aports/plain/community/date/538-output-date-pc-for-pkg-config.patch?id=11f6b4d4206b0648182e7b41cd57dcc9ccea0728";
+       sha256 = "1ma0586jsd89jgwbmd2qlvlc8pshs1pc4zk5drgxi3qvp8ai1154";
+     })
++    # Fix CMake include directory path.
++    # https://github.com/HowardHinnant/date/pull/753
++    (fetchpatch {
++      name = "fix-cmake-include-dir.patch";
++      url = "https://github.com/HowardHinnant/date/commit/8061b53c489b0c8676feedcb65049b27664327b5.patch";
++      hash = "sha256-weZUgu0SDad7EK7msUbVzk1zY4euI0Biafj/5jD4JV4=";
++    })
+     # Without this patch, this library will drop a `tzdata` directory into
+     # `~/Downloads` if it cannot find `/usr/share/zoneinfo`. Make the path it
+     # searches for `zoneinfo` be the one from the `tzdata` package.
