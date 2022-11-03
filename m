@@ -1,19 +1,15 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] factorio: better mod support
-Date: Thu, 03 Nov 2022 03:58:12 +0000
-Message-ID: <198835.r1166251336@nixpkgs.nixlore.dev>
-In-Reply-To: <198835@nixpkgs.nixlore.dev>
-References: <198835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.evil-markdown: cleanup
+Date: Thu, 03 Nov 2022 06:17:15 +0000
+Message-ID: <199012.merged.1667456235@nixpkgs.nixlore.dev>
+In-Reply-To: <199012@nixpkgs.nixlore.dev>
+References: <199012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198835#pullrequestreview-1166251336
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199012
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks fine to me. I am a bit curious how this would be used in practice, however; I change my mod setup far too often to bother freezing it.
-
-Reviewed-by: Baughn <Baughn@users.noreply.github.com>
+Merged into master as 60974988b3e1e5d61341a5ef0357e7ae99fcf7f1.
