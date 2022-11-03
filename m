@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-nats-exporter: 0.10.0 -> 0.10.1
-Date: Thu, 03 Nov 2022 22:06:12 +0000
-Message-ID: <199414.patch.f5e9068a37d8@nixpkgs.nixlore.dev>
-In-Reply-To: <199414@nixpkgs.nixlore.dev>
-References: <199414@nixpkgs.nixlore.dev>
+Subject: Re: Gitea v1.17.3: "159 bad syscall" when running systemd pre-exec script
+Date: Thu, 03 Nov 2022 22:07:23 +0000
+Message-ID: <199234.c1302729218@nixpkgs.nixlore.dev>
+In-Reply-To: <199234@nixpkgs.nixlore.dev>
+References: <199234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199414/commits/f5e9068a37d876d0ff617bde09e7a44cf6c161ff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199234#issuecomment-1302729218
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/nats-exporter.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This was a stupid error on my part.
 
-diff --git a/pkgs/servers/monitoring/prometheus/nats-exporter.nix b/pkgs/servers/monitoring/prometheus/nats-exporter.nix
-index 4a7b3507730d..e77921a6e2b2 100644
---- a/pkgs/servers/monitoring/prometheus/nats-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/nats-exporter.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "prometheus-nats-exporter";
--  version = "0.10.0";
-+  version = "0.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "nats-io";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-qUnlPGniqStU5jVg+5SR8aYO7BLo7+d+UWPPm13ov0I=";
-+    sha256 = "sha256-+qMhHmsvlUWjDhmSXv2TytuOPmJcXdSGBd7c5PdE9xI=";
-   };
- 
-   vendorSha256 = "sha256-hlC/s0pYhNHMv3i7Nmu4r6jnXGpc6raScv5dO32+tfQ=";
+The syscall that made the program crash was `160: setrlimit`, which is part of `@resources`, which was reallowed in #197472. I had configured the gitea package to be from nixpkgs unstable, but the `services.gitea` module itself was still from nixpkgs stable. As a consequence, the systemd unit for gitea still had `@resources` blacklisted.
+
+No action needed.
