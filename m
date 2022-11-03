@@ -1,40 +1,64 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python310Packages.mutagen: 1.45.1 -> 1.46.0
-Date: Thu, 03 Nov 2022 23:00:26 +0000
-Message-ID: <199419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python310Packages.mutagen: 1.45.1 -> 1.46.0
+Date: Thu, 03 Nov 2022 23:00:27 +0000
+Message-ID: <199419.patch.f0bb5dcb9b01@nixpkgs.nixlore.dev>
+In-Reply-To: <199419@nixpkgs.nixlore.dev>
+References: <199419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199419/commits/f0bb5dcb9b013888eb728d0de891fe746d096177
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://mutagen.readthedocs.io/en/latest/changelog.html#release-1-46-0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199419
-base-commit: 2dd8b1bebf1a418213fdcbf629fc1d4a7a21bc1b
+ .../python-modules/mutagen/default.nix            | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mutagen/default.nix b/pkgs/development/python-modules/mutagen/default.nix
+index 835a9d8861a2..78dbb73a00e1 100644
+--- a/pkgs/development/python-modules/mutagen/default.nix
++++ b/pkgs/development/python-modules/mutagen/default.nix
+@@ -15,14 +15,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "mutagen";
+-  version = "1.45.1";
++  version = "1.46.0";
+   format = "pyproject";
+ 
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "6397602efb3c2d7baebd2166ed85731ae1c1d475abca22090b7141ff5034b3e1";
++    hash = "sha256-bl+LqEg2uZ/mC+X7J/hL5K2Rm7trScqmroHnBYS1Xlg=";
+   };
+ 
+   outputs = [ "out" "doc" ];
+@@ -44,11 +44,13 @@ buildPythonPackage rec {
+   disabledTests = [
+     # Hypothesis produces unreliable results: Falsified on the first call but did not on a subsequent one
+     "test_test_fileobj_save"
++    "test_test_fileobj_load"
++    "test_test_fileobj_delete"
++    "test_mock_fileobj"
+   ];
+ 
+-  disabledTestPaths = [
+-    # we are not interested in code quality measurements
+-    "tests/quality/test_flake8.py"
++  pythonImportsCheck = [
++    "mutagen"
+   ];
+ 
+   meta = with lib; {
+@@ -66,5 +68,6 @@ buildPythonPackage rec {
+     homepage = "https://mutagen.readthedocs.io";
+     changelog = "https://mutagen.readthedocs.io/en/latest/changelog.html#release-${lib.replaceStrings [ "." ] [ "-" ] version}";
+     license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ ];
+   };
+ }
