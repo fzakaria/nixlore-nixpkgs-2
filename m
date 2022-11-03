@@ -1,27 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.deploykit: init at 1.0.1
-Date: Thu, 03 Nov 2022 12:44:44 +0000
-Message-ID: <199257.rc1012849696@nixpkgs.nixlore.dev>
-In-Reply-To: <199257.rc1012801438@nixpkgs.nixlore.dev>
-References: <199257@nixpkgs.nixlore.dev> <199257.rc1012801438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: fix build on darwin
+Date: Thu, 03 Nov 2022 12:45:08 +0000
+Message-ID: <199223.c1302044444@nixpkgs.nixlore.dev>
+In-Reply-To: <199223@nixpkgs.nixlore.dev>
+References: <199223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199257#discussion_r1012849696
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199223#issuecomment-1302044444
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/deploykit/default.nix b/pkgs/development/python-modules/deploykit/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    hash = "sha256-mQgv373BIlyNbm2+F6BqqdJkkJn4Cy5FNwQNAyBb/h4=";
-> +  };
-> +
-> +  patches = [
-> +    (fetchpatch {
-> +      url = "https://github.com/numtide/deploykit/commit/44e3f12f2e65d11208e8809127dfe9a171a96db0.patch";
-> +      hash = "sha256-5Q9oRKhvVe3IrErHj/OTP3hKNsZCdRR0EV4XjdqA/us=";
-> +    })
-
-@Mic92 thanks, updated
+@SuperSandro2000 Rebased to staging in #199338.
