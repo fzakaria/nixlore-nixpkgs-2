@@ -1,43 +1,63 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/wireguard: start new peers when they are added
-Date: Thu, 03 Nov 2022 22:23:26 +0000
-Message-ID: <199416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/wireguard: start new peers when they are added
+Date: Thu, 03 Nov 2022 22:23:27 +0000
+Message-ID: <199416.patch.c5df8359dffe@nixpkgs.nixlore.dev>
+In-Reply-To: <199416@nixpkgs.nixlore.dev>
+References: <199416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199416/commits/c5df8359dffe616b2d151a5514c4f4821911a002
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-when a new peer is added, it does not modify any active units, because the interface unit remains the same. therefore the new peer is not added until next reboot or manual action.
-
-cc @grahamc @asymmetric @ma27
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+when a new peer is added, it does not modify any active units, because
+the interface unit remains the same. therefore the new peer is not added
+until next reboot or manual action.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199416
-base-commit: 26ffd79fda7f4ccd9f4def4448b4c5107f8e357f
+ .../modules/services/networking/wireguard.nix  | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
+index 3f6fa3c86402..e3c3d3ba3c96 100644
+--- a/nixos/modules/services/networking/wireguard.nix
++++ b/nixos/modules/services/networking/wireguard.nix
+@@ -391,6 +391,19 @@ let
+         '';
+       };
+ 
++  # the target is required to start new peer units when they are added
++  generateInterfaceTarget = name: values:
++    let
++      mkPeerUnit = peer: (peerUnitServiceName name peer.publicKey (peer.dynamicEndpointRefreshSeconds != 0)) + ".service";
++    in
++    nameValuePair "wireguard-${name}"
++      rec {
++        description = "WireGuard Tunnel - ${name}";
++        wantedBy = [ "multi-user.target" ];
++        wants = [ "wireguard-${name}.service" ] ++ map mkPeerUnit values.peers;
++        after = wants;
++      };
++
+   generateInterfaceUnit = name: values:
+     # exactly one way to specify the private key must be set
+     #assert (values.privateKey != null) != (values.privateKeyFile != null);
+@@ -409,7 +422,6 @@ let
+         after = [ "network-pre.target" ];
+         wants = [ "network.target" ];
+         before = [ "network.target" ];
+-        wantedBy = [ "multi-user.target" ];
+         environment.DEVICE = name;
+         path = with pkgs; [ kmod iproute2 wireguard-tools ];
+ 
+@@ -540,6 +552,8 @@ in
+       // (mapAttrs' generateKeyServiceUnit
+       (filterAttrs (name: value: value.generatePrivateKeyFile) cfg.interfaces));
+ 
+-  });
++      systemd.targets = mapAttrs' generateInterfaceTarget cfg.interfaces;
++    }
++  );
+ 
+ }
