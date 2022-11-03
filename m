@@ -1,32 +1,23 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/50] updateGolangSysHook: init
-Date: Thu, 03 Nov 2022 11:05:40 +0000
-Message-ID: <199243.c1301939625@nixpkgs.nixlore.dev>
-In-Reply-To: <199243@nixpkgs.nixlore.dev>
-References: <199243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bftpd: fix build on aarch64-darwin
+Date: Thu, 03 Nov 2022 11:09:05 +0000
+Message-ID: <199283.rc1012763128@nixpkgs.nixlore.dev>
+In-Reply-To: <199283.rc1012663315@nixpkgs.nixlore.dev>
+References: <199283@nixpkgs.nixlore.dev> <199283.rc1012663315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199243#issuecomment-1301939625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199283#discussion_r1012763128
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@markus1189 Basically the same reason as in #184919: `golang.org/x/sys` is too old to build on aarch64-darwin.
+> diff --git a/pkgs/servers/ftp/bftpd/default.nix b/pkgs/servers/ftp/bftpd/default.nix
+> @@ -9,6 +9,10 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-lyHQYU4aXQ/muAyaigStqO/ULL393SOelagFmuKDqm8=";
+>    };
+>  
+> +  postPatch = lib.optionals (stdenv.isDarwin && stdenv.isAarch64) ''
+> +    sed -i 's/#ifdef HAVE_UTMP_H/#if 0/g' login.*
 
-The patch for Go 1.16 is always adding
-
-```nix
-golang.org/x/sys v0.0.0-20220731174439-a90be440212d // indirect
-```
-
-in `go.mod` and
-
-```nix
-golang.org/x/sys v0.0.0-20220731174439-a90be440212d h1:Sv5ogFZatcgIMMtBSTTAgMYsicp25MXBubjXNDKwm80=
-golang.org/x/sys v0.0.0-20220731174439-a90be440212d/go.mod h1:oPkhp1MJrh7nUepCBck5+mAzfO9JrbApNNgaTdGDITg=
-```
-
-in `go.sum`.
-
-~However, the patch may not apply for Go 1.17, to which the upstream has migrated.~ I ~therefore~ apply the patch indifferently on all platforms to not cause the regression on updates.
+Done.
