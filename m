@@ -1,18 +1,47 @@
-From: "pinn3" <pinn3@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs-ng: A new approach to Emacs
-Date: Thu, 03 Nov 2022 12:02:08 +0000
-Message-ID: <199329.c1301999488@nixpkgs.nixlore.dev>
-In-Reply-To: <199329@nixpkgs.nixlore.dev>
-References: <199329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] arpack: fix ILP64 checks and MPI support
+Date: Thu, 03 Nov 2022 12:05:27 +0000
+Message-ID: <199331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199329#issuecomment-1301999488
-X-GitHub-Login: pinn3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199331
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that they provide their own flake:
+###### Description of changes
+Add the `isILP64` flag to `arpack` to allow packages, which use it,
+to check that `blas`, `lapack` and `arpack` have a matching API.
+Allow building with optional MPI support.
 
-- https://github.com/emacs-ng/emacs-ng/blob/master/flake.nix
-- https://emacs-ng.github.io/emacs-ng/build/nix-develop/
+Added `isILP64` asserts to the following packages to automatically prevent mismatches:
+* `octopus`
+* `calculix`
+* `igraph`
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/199331
+base-commit: 100e2c666c239de84808c603ffcc30fe1a928fe2
