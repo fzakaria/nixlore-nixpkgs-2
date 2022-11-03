@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "No module named 'blib2to3'" running Black 22.10.0 with Python 3.9 with nixpkgs 22.05
-Date: Thu, 03 Nov 2022 11:23:57 +0000
-Message-ID: <199285.closed.1667474637@nixpkgs.nixlore.dev>
-In-Reply-To: <199285@nixpkgs.nixlore.dev>
-References: <199285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bacula: fix build on aarch64-darwin
+Date: Thu, 03 Nov 2022 11:23:59 +0000
+Message-ID: <199269.rc1012776205@nixpkgs.nixlore.dev>
+In-Reply-To: <199269.rc1012684489@nixpkgs.nixlore.dev>
+References: <199269@nixpkgs.nixlore.dev> <199269.rc1012684489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199285
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199269#discussion_r1012776205
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/tools/backup/bacula/default.nix b/pkgs/tools/backup/bacula/default.nix
+> @@ -11,6 +11,11 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-AZWgi81PV4rkqc4Nkff4ZzHGNNVrgQU0ci1yGyqe7Lc=";
+>    };
+>  
+> +  postPatch = lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) ''
+> +    substituteInPlace configure \
+> +      --replace "10.*)" "*)"
+
+Added comment.
