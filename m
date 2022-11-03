@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clj-kondo: 2022.10.14 -> 2022.11.02
-Date: Thu, 03 Nov 2022 00:38:55 +0000
-Message-ID: <199273.patch.f1099e95201b@nixpkgs.nixlore.dev>
-In-Reply-To: <199273@nixpkgs.nixlore.dev>
-References: <199273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] karlender: 0.6.2 -> 0.7.1
+Date: Thu, 03 Nov 2022 00:41:11 +0000
+Message-ID: <199072.merged.1667436071@nixpkgs.nixlore.dev>
+In-Reply-To: <199072@nixpkgs.nixlore.dev>
+References: <199072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199273/commits/f1099e95201bcf244a3935b56268aca043b9b47c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199072
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/clj-kondo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/clj-kondo/default.nix b/pkgs/development/tools/clj-kondo/default.nix
-index 282dce5cc19d..ea3d7669544d 100644
---- a/pkgs/development/tools/clj-kondo/default.nix
-+++ b/pkgs/development/tools/clj-kondo/default.nix
-@@ -2,11 +2,11 @@
- 
- buildGraalvmNativeImage rec {
-   pname = "clj-kondo";
--  version = "2022.10.14";
-+  version = "2022.11.02";
- 
-   src = fetchurl {
-     url = "https://github.com/clj-kondo/${pname}/releases/download/v${version}/${pname}-${version}-standalone.jar";
--    sha256 = "sha256-pLISiyrkHFii69KNlJc/csA4mpNACDWjfu05BL4bRVg=";
-+    sha256 = "sha256-FLnij5ff7+tP+SoBnB2zVEpuWRG2MYp9avTrh2q6g4k=";
-   };
- 
-   extraNativeImageBuildArgs = [
+Merged into master as 6b5e3c68fb9ede403681fa51318d6f13aa1d139c.
