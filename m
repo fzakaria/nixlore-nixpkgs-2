@@ -1,25 +1,17 @@
-From: "gdamjan" <gdamjan@users.noreply.github.com>
+From: "Diffumist" <Diffumist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uwsgi: 2.0.20 -> 2.0.21
-Date: Wed, 02 Nov 2022 23:12:55 +0000
-Message-ID: <198465.rc1012373042@nixpkgs.nixlore.dev>
-In-Reply-To: <198465.rc1012367742@nixpkgs.nixlore.dev>
-References: <198465@nixpkgs.nixlore.dev> <198465.rc1012367742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netease-cloud-music-gtk: 2.0.2 -> 2.0.3
+Date: Thu, 03 Nov 2022 02:04:28 +0000
+Message-ID: <198270.r1166203747@nixpkgs.nixlore.dev>
+In-Reply-To: <198270@nixpkgs.nixlore.dev>
+References: <198270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198465#discussion_r1012373042
-X-GitHub-Login: gdamjan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198270#pullrequestreview-1166203747
+X-GitHub-Login: Diffumist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/uwsgi/default.nix b/pkgs/servers/uwsgi/default.nix
-> @@ -59,20 +60,21 @@ in
->  
->  stdenv.mkDerivation rec {
->    pname = "uwsgi";
-> -  version = "2.0.20";
-> +  version = "2.0.21";
->  
-> -  src = fetchurl {
+Approved.
 
-indeed. fixed
+Reviewed-by: Diffumist <Diffumist@users.noreply.github.com>
