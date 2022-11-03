@@ -1,22 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonup-qt: init at 2.7.4
-Date: Thu, 03 Nov 2022 16:03:02 +0000
-Message-ID: <199294.rc1013108063@nixpkgs.nixlore.dev>
-In-Reply-To: <199294.patch.75fae935dc08@nixpkgs.nixlore.dev>
-References: <199294@nixpkgs.nixlore.dev> <199294.patch.75fae935dc08@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: fix build on darwin
+Date: Thu, 03 Nov 2022 16:03:18 +0000
+Message-ID: <199223.r1167237006@nixpkgs.nixlore.dev>
+In-Reply-To: <199223@nixpkgs.nixlore.dev>
+References: <199223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199294#discussion_r1013108063
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199223#pullrequestreview-1167237006
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -29189,6 +29189,8 @@ with pkgs;
->  
->    pixinsight = libsForQt5.callPackage ../applications/graphics/pixinsight { };
->  
-> +  protonup-qt = python3Packages.callPackage ../applications/misc/protonup-qt { };
+Approved.
 
-Should have -bin too?
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
