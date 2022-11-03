@@ -1,33 +1,33 @@
-From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] igraph: add blas, lapack, arpack ILP64 checks
-Date: Thu, 03 Nov 2022 12:05:32 +0000
-Message-ID: <199331.patch.09a60c860b16@nixpkgs.nixlore.dev>
-In-Reply-To: <199331@nixpkgs.nixlore.dev>
-References: <199331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Fix licenses in various packages
+Date: Thu, 03 Nov 2022 12:05:51 +0000
+Message-ID: <199244.rc1012813569@nixpkgs.nixlore.dev>
+In-Reply-To: <199244.patch.ad29005c504f@nixpkgs.nixlore.dev>
+References: <199244@nixpkgs.nixlore.dev> <199244.patch.ad29005c504f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199331/commits/09a60c860b16b83649c4970149504d8db4cd737b
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199244#discussion_r1012813569
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/igraph/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/lib/licenses.nix b/lib/licenses.nix
+> @@ -109,6 +109,11 @@ in mkLicense lset) ({
+>      fullName = "Apache License 2.0";
+>    };
+>  
+> +  bitstreamVera = {
+> +    spdxId = "Bitstream-Vera";
+> +    fullName = "Bitstream Vera Font License";
+> +  };
 
-diff --git a/pkgs/development/libraries/igraph/default.nix b/pkgs/development/libraries/igraph/default.nix
-index 69778f034829..9381f1b9ea30 100644
---- a/pkgs/development/libraries/igraph/default.nix
-+++ b/pkgs/development/libraries/igraph/default.nix
-@@ -21,6 +21,10 @@
- , xmlto
- }:
- 
-+assert (blas.isILP64 == lapack.isILP64 &&
-+        blas.isILP64 == arpack.isILP64 &&
-+        !blas.isILP64);
-+
- stdenv.mkDerivation rec {
-   pname = "igraph";
-   version = "0.9.10";
+Not sure we can declare this a free license as it explicitly restricts modification if you don't rename it.
+
+Normally this would be handled via trademarks, not the license (i.e. Rust), which would keep the license free but with a strict interpretation of the software freedoms, this could be considered unfree.
+
+The OSD does explicitly allow this however: 
+
+> The license may require derived works to carry a different name or version number from the original software.
+
+https://opensource.org/osd
