@@ -1,39 +1,63 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lua-modules: unpin to openssl_1_1
-Date: Thu, 03 Nov 2022 02:40:46 +0000
-Message-ID: <199288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lua-modules: unpin to openssl_1_1
+Date: Thu, 03 Nov 2022 02:40:47 +0000
+Message-ID: <199288.patch.7f36d671a126@nixpkgs.nixlore.dev>
+In-Reply-To: <199288@nixpkgs.nixlore.dev>
+References: <199288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199288/commits/7f36d671a126880a1c44f4ff1bc02cb199bc6fe8
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199288
-base-commit: 3494bb29fc4774c56b730d1c85943ce7b7d0e36c
+ pkgs/development/lua-modules/overrides.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index 5becc91699bf..c2e1cb518d6d 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -27,7 +27,7 @@
+ , mariadb
+ , mpfr
+ , neovim-unwrapped
+-, openssl_1_1
++, openssl
+ , pcre
+ , pkg-config
+ , postgresql
+@@ -73,8 +73,8 @@ with prev;
+ 
+   cqueues = (prev.luaLib.overrideLuarocks prev.cqueues (drv: {
+     externalDeps = [
+-      { name = "CRYPTO"; dep = openssl_1_1; }
+-      { name = "OPENSSL"; dep = openssl_1_1; }
++      { name = "CRYPTO"; dep = openssl; }
++      { name = "OPENSSL"; dep = openssl; }
+     ];
+     disabled = luaOlder "5.1" || luaAtLeast "5.4";
+   })).overrideAttrs (oa: rec {
+@@ -331,9 +331,8 @@ with prev;
+ 
+   luaossl = prev.luaLib.overrideLuarocks prev.luaossl (drv: {
+     externalDeps = [
+-      # https://github.com/wahern/luaossl/pull/199
+-      { name = "CRYPTO"; dep = openssl_1_1; }
+-      { name = "OPENSSL"; dep = openssl_1_1; }
++      { name = "CRYPTO"; dep = openssl; }
++      { name = "OPENSSL"; dep = openssl; }
+     ];
+   });
+ 
+@@ -345,7 +344,7 @@ with prev;
+ 
+   luasec = prev.luaLib.overrideLuarocks prev.luasec (drv: {
+     externalDeps = [
+-      { name = "OPENSSL"; dep = openssl_1_1; }
++      { name = "OPENSSL"; dep = openssl; }
+     ];
+   });
+ 
