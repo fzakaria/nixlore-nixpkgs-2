@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] foxotron: 2022-08-06 -> 2022-11-02
-Date: Thu, 03 Nov 2022 05:34:16 +0000
-Message-ID: <199305.patch.2b874d319aaf@nixpkgs.nixlore.dev>
-In-Reply-To: <199305@nixpkgs.nixlore.dev>
-References: <199305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustBuildCrate: properly handle cargo env pragmas with spaces
+Date: Thu, 03 Nov 2022 05:52:37 +0000
+Message-ID: <199300.c1301676659@nixpkgs.nixlore.dev>
+In-Reply-To: <199300@nixpkgs.nixlore.dev>
+References: <199300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199305/commits/2b874d319aafaa14c83bcbfe107fefa7453e5d61
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199300#issuecomment-1301676659
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/foxotron/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/graphics/foxotron/default.nix b/pkgs/applications/graphics/foxotron/default.nix
-index a51edc39556e..a16f408fb135 100644
---- a/pkgs/applications/graphics/foxotron/default.nix
-+++ b/pkgs/applications/graphics/foxotron/default.nix
-@@ -25,14 +25,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "foxotron";
--  version = "2022-08-06";
-+  version = "2022-11-02";
- 
-   src = fetchFromGitHub {
-     owner = "Gargaj";
-     repo = "Foxotron";
-     rev = version;
-     fetchSubmodules = true;
--    sha256 = "sha256-IGLoiUeHcTlQ+WJTot3o5/Q+jRJcY52I3xHDAT0zuIU=";
-+    sha256 = "sha256-WjsVvFhwVCzclHxA+Gu2YtR2yK0Opqhncwlg9FEhOLk=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config makeWrapper ];
+OK, _now_ I think it's ready. I made a derp with escaping myself so it didn't work if multiple lines were present. I addressed the issue.
