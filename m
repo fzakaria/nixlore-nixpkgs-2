@@ -1,15 +1,15 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tagger: 2022.10.5 -> 2022.10.6
-Date: Thu, 03 Nov 2022 15:18:08 +0000
-Message-ID: <198888.merged.1667488688@nixpkgs.nixlore.dev>
-In-Reply-To: <198888@nixpkgs.nixlore.dev>
-References: <198888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glooctl: 1.12.31 -> 1.12.33
+Date: Thu, 03 Nov 2022 15:35:02 +0000
+Message-ID: <198838.merged.1667489702@nixpkgs.nixlore.dev>
+In-Reply-To: <198838@nixpkgs.nixlore.dev>
+References: <198838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198838
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf71b7bfeb136a8657432028a1f9133097007d8b.
+Merged into master as 2c9c4d27d138abead6da04bf9052ce5323f2b208.
