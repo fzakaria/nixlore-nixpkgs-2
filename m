@@ -1,17 +1,168 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-tools: 31.0.3p1 -> 33.0.3
-Date: Thu, 03 Nov 2022 13:23:06 +0000
-Message-ID: <199212.r1166885475@nixpkgs.nixlore.dev>
-In-Reply-To: <199212@nixpkgs.nixlore.dev>
-References: <199212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.prometheus-client: 0.14.1 -> 0.15.0
+Date: Thu, 03 Nov 2022 13:30:37 +0000
+Message-ID: <199310.c1302119651@nixpkgs.nixlore.dev>
+In-Reply-To: <199310@nixpkgs.nixlore.dev>
+References: <199310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199212#pullrequestreview-1166885475
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199310#issuecomment-1302119651
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 199310` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Per https://github.com/NixOS/nixpkgs/pull/196144#discussion_r999897390, can you remove `fmt_7` as a dependency (since there's no option to disable it, and we may be better off to continue using Google's version)?
+  5 packages marked as broken and skipped:
+
+- prometheus-dmarc-exporter
+- python310Packages.prometheus_client
+- python310Packages.pymc3
+- python39Packages.prometheus_client
+- python39Packages.pymc3
+
+  24 packages failed to build:
+
+- manim
+- python310Packages.arviz
+- python310Packages.augmax
+- python310Packages.dalle-mini
+- python310Packages.einops
+- python310Packages.elegy
+- python310Packages.gradient
+- python310Packages.gradient-utils
+- python310Packages.pymc
+- python310Packages.treex
+- python310Packages.xarray-einstats
+- python39Packages.arviz
+- python39Packages.augmax
+- python39Packages.dalle-mini
+- python39Packages.einops
+- python39Packages.elegy
+- python39Packages.gradient
+- python39Packages.gradient-utils
+- python39Packages.pymc
+- python39Packages.treex
+- python39Packages.xarray-einstats
+- sage
+- sageWithDoc
+- wolfram-notebook
+
+  115 packages built:
+
+- datadog-agent
+- datadog-process-agent
+- dbx
+- dmarc-metrics-exporter
+- home-assistant-component-tests.prometheus
+- ihaskell
+- jupyter
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- mautrix-facebook
+- mautrix-signal
+- mautrix-telegram
+- mlflow-server
+- netbox
+- prometheus-bitcoin-exporter
+- prometheus-kea-exporter
+- prometheus-knot-exporter
+- prometheus-pve-exporter
+- prometheus-tor-exporter
+- prometheus-xmpp-alerts
+- python310Packages.Nikola
+- python310Packages.ansible-kernel
+- python310Packages.batchspawner
+- python310Packages.cairo-lang
+- python310Packages.django-prometheus
+- python310Packages.dockerspawner
+- python310Packages.finitude
+- python310Packages.flower
+- python310Packages.jupyter
+- python310Packages.jupyter-lsp
+- python310Packages.jupyter-server-mathjax
+- python310Packages.jupyter_server
+- python310Packages.jupyterhub
+- python310Packages.jupyterhub-ldapauthenticator
+- python310Packages.jupyterhub-systemdspawner
+- python310Packages.jupyterhub-tmpauthenticator
+- python310Packages.jupyterlab
+- python310Packages.jupyterlab-git
+- python310Packages.jupyterlab-lsp
+- python310Packages.jupyterlab_launcher
+- python310Packages.jupyterlab_server
+- python310Packages.jupytext
+- python310Packages.karton-dashboard
+- python310Packages.mkdocs-jupyter
+- python310Packages.mlflow
+- python310Packages.nbclassic
+- python310Packages.nbdime
+- python310Packages.nix-kernel
+- python310Packages.notebook
+- python310Packages.notebook-shim
+- python310Packages.notedown
+- python310Packages.oauthenticator
+- python310Packages.phik
+- python310Packages.prometheus-client
+- python310Packages.prometheus-flask-exporter
+- python310Packages.py-air-control-exporter
+- python310Packages.pymoo
+- python310Packages.ray
+- python310Packages.uptime-kuma-monitor
+- python310Packages.vega
+- python39Packages.Nikola
+- python39Packages.ansible-kernel
+- python39Packages.batchspawner
+- python39Packages.cairo-lang
+- python39Packages.django-prometheus
+- python39Packages.dockerspawner
+- python39Packages.finitude
+- python39Packages.flower
+- python39Packages.jupyter
+- python39Packages.jupyter-lsp
+- python39Packages.jupyter-server-mathjax
+- python39Packages.jupyter_server
+- python39Packages.jupyterhub
+- python39Packages.jupyterhub-ldapauthenticator
+- python39Packages.jupyterhub-systemdspawner
+- python39Packages.jupyterhub-tmpauthenticator
+- python39Packages.jupyterlab
+- python39Packages.jupyterlab-git
+- python39Packages.jupyterlab-lsp
+- python39Packages.jupyterlab_launcher
+- python39Packages.jupyterlab_server
+- python39Packages.jupytext
+- python39Packages.karton-dashboard
+- python39Packages.mkdocs-jupyter
+- python39Packages.mlflow
+- python39Packages.nbclassic
+- python39Packages.nbdime
+- python39Packages.nix-kernel
+- python39Packages.notebook
+- python39Packages.notebook-shim
+- python39Packages.notedown
+- python39Packages.oauthenticator
+- python39Packages.phik
+- python39Packages.prometheus-client
+- python39Packages.prometheus-flask-exporter
+- python39Packages.py-air-control-exporter
+- python39Packages.pymoo
+- python39Packages.ray
+- python39Packages.uptime-kuma-monitor
+- python39Packages.vega
+- quarto
+- sourcehut.buildsrht
+- sourcehut.coresrht
+- sourcehut.dispatchsrht
+- sourcehut.gitsrht
+- sourcehut.hgsrht
+- sourcehut.hubsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sourcehut.metasrht
+- sourcehut.pastesrht
+- sourcehut.todosrht
+- tandoor-recipes
+- xandikos
