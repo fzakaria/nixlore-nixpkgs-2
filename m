@@ -1,44 +1,20 @@
-From: "thblt" <thblt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: git hooks templates have store paths in their shebangs
-Date: Thu, 03 Nov 2022 15:31:10 +0000
-Message-ID: <199364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] sudo: apply patch for CVE-2022-43995
+Date: Thu, 03 Nov 2022 15:31:41 +0000
+Message-ID: <199365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199364
-X-GitHub-Login: thblt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199365
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-git hooks templates have store paths in their shebangs.
+Bot-based backport to `release-22.05`, triggered by a label in #199334.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. git init whatever
-2. cd whatever/.git/hooks
-3. observe shebang of *.sample files.  It looks like
-
-``` 
-#!/nix/store/p7bpdnxqd3i5hwm92mrscf7mvxk66404-bash-5.1-p16/bin/bash
-```
-
-### Expected behavior
-The shebang should be portable, like `#!/usr/bin/env bash`
-
-### Notify maintainers
-@primeos @wmertens @globin
-
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.75, NixOS, 22.11 (Raccoon), 22.11pre422248.412b9917cea`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(root): `"nixos"`
- - channels(thblt): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/199364
+GitHub: https://github.com/NixOS/nixpkgs/pull/199365
+base-commit: 4f09cfce9c1d54fb56b65125061a632849de1a49
