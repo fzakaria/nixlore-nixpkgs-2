@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/zfs: introduce option to control hibernation
-Date: Wed, 02 Nov 2022 17:56:32 +0000
-Message-ID: <171680.rc1012121653@nixpkgs.nixlore.dev>
+Date: Thu, 03 Nov 2022 03:24:53 +0000
+Message-ID: <171680.rc1012464599@nixpkgs.nixlore.dev>
 In-Reply-To: <171680.rc1012119837@nixpkgs.nixlore.dev>
 References: <171680@nixpkgs.nixlore.dev> <171680.rc1012119837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171680#discussion_r1012121653
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/171680#discussion_r1012464599
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +        # https://github.com/NixOS/nixpkgs/issues/106093
 > +        kernelParams = lib.optionals (!config.boot.zfs.allowHibernation) [ "nohibernate" ];
 
-We should also have another assertion which throws when ZFS is enabled and you have a swap file on a ZFS filesystem
+> Using swap with ZFS can corrupt data.
+
+Does this apply even for a swap partition that's not on a ZVOL or otherwise on ZFS?
