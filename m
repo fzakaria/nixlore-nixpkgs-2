@@ -1,64 +1,94 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.mutagen: 1.45.1 -> 1.46.0
-Date: Thu, 03 Nov 2022 23:00:27 +0000
-Message-ID: <199419.patch.f0bb5dcb9b01@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] puddletag: switch to pythonRelaxDepsHook
+Date: Thu, 03 Nov 2022 23:00:28 +0000
+Message-ID: <199419.patch.c7dd21dda233@nixpkgs.nixlore.dev>
 In-Reply-To: <199419@nixpkgs.nixlore.dev>
 References: <199419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199419/commits/f0bb5dcb9b013888eb728d0de891fe746d096177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199419/commits/c7dd21dda233bdf031b862344cbfd6df7f17056f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mutagen/default.nix            | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ pkgs/applications/audio/puddletag/default.nix | 42 +++++++++----------
+ 1 file changed, 21 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mutagen/default.nix b/pkgs/development/python-modules/mutagen/default.nix
-index 835a9d8861a2..78dbb73a00e1 100644
---- a/pkgs/development/python-modules/mutagen/default.nix
-+++ b/pkgs/development/python-modules/mutagen/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/applications/audio/puddletag/default.nix b/pkgs/applications/audio/puddletag/default.nix
+index 320b837ab878..3fa0ea533b26 100644
+--- a/pkgs/applications/audio/puddletag/default.nix
++++ b/pkgs/applications/audio/puddletag/default.nix
+@@ -1,4 +1,8 @@
+-{ lib, fetchFromGitHub, python3Packages, wrapQtAppsHook }:
++{ lib
++, fetchFromGitHub
++, python3
++, wrapQtAppsHook
++}:
  
- buildPythonPackage rec {
-   pname = "mutagen";
--  version = "1.45.1";
-+  version = "1.46.0";
-   format = "pyproject";
+ # As of 2.1, puddletag has started pinning versions of all dependencies that it
+ # was built against which is an issue as the chances of us having the exact same
+@@ -14,18 +18,11 @@
+ # ignoring the pinned versions, it's just something we will have to accept
+ # unless we want to vendor those versions.
  
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
+-let
+-  # NOTE: check if we can drop any of these overrides when bumping the version
+-  overrideVersions = [
+-    "lxml"
+-    "pyparsing"
+-    "pyqt5"
+-  ];
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "6397602efb3c2d7baebd2166ed85731ae1c1d475abca22090b7141ff5034b3e1";
-+    hash = "sha256-bl+LqEg2uZ/mC+X7J/hL5K2Rm7trScqmroHnBYS1Xlg=";
+-in
+-python3Packages.buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "puddletag";
+   version = "2.2.0";
++  format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "puddletag";
+@@ -34,26 +31,29 @@ python3Packages.buildPythonApplication rec {
+     hash = "sha256-KaFfpOWI9u2ZC/3kuCLneWOOKSmAaIuHPFHptkKMH/g=";
    };
  
-   outputs = [ "out" "doc" ];
-@@ -44,11 +44,13 @@ buildPythonPackage rec {
-   disabledTests = [
-     # Hypothesis produces unreliable results: Falsified on the first call but did not on a subsequent one
-     "test_test_fileobj_save"
-+    "test_test_fileobj_load"
-+    "test_test_fileobj_delete"
-+    "test_mock_fileobj"
-   ];
++  pythonRelaxDeps = true;
++
++  pythonRemoveDeps = [
++    "chromaprint"
++    "pyqt5-qt5"
++  ];
++
+   postPatch = ''
+     substituteInPlace setup.py \
+       --replace share/pixmaps share/icons
++  '';
  
--  disabledTestPaths = [
--    # we are not interested in code quality measurements
--    "tests/quality/test_flake8.py"
-+  pythonImportsCheck = [
-+    "mutagen"
-   ];
+-    cp requirements.in requirements.txt
+-    sed -i requirements.txt -e 's/^chromaprint$//'
+-  '' + lib.concatMapStringsSep "\n"
+-    (e: ''
+-      sed -i requirements.txt -e 's/^${e}.*/${e}/'
+-    '')
+-    overrideVersions;
+-
+-  nativeBuildInputs = [ wrapQtAppsHook ];
++  nativeBuildInputs = [
++    python3.pkgs.pythonRelaxDepsHook
++    wrapQtAppsHook
++  ];
  
-   meta = with lib; {
-@@ -66,5 +68,6 @@ buildPythonPackage rec {
-     homepage = "https://mutagen.readthedocs.io";
-     changelog = "https://mutagen.readthedocs.io/en/latest/changelog.html#release-${lib.replaceStrings [ "." ] [ "-" ] version}";
-     license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ ];
-   };
- }
+-  propagatedBuildInputs = with python3Packages; [
+-    pyacoustid
++  propagatedBuildInputs = with python3.pkgs; [
+     configobj
+     levenshtein
+     lxml
+     mutagen
++    pyacoustid
+     pyparsing
+     pyqt5
+     rapidfuzz
