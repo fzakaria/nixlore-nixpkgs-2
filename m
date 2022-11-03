@@ -1,50 +1,37 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stunnel: 5.66 -> 5.67
-Date: Thu, 03 Nov 2022 01:56:52 +0000
-Message-ID: <199284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stunnel: 5.66 -> 5.67
+Date: Thu, 03 Nov 2022 01:56:53 +0000
+Message-ID: <199284.patch.08e26823b8bf@nixpkgs.nixlore.dev>
+In-Reply-To: <199284@nixpkgs.nixlore.dev>
+References: <199284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199284/commits/08e26823b8bf41063063e8b01a6bb621c7974450
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
->Version 5.67, 2022.11.01, urgency: HIGH
-Security bugfixes
-OpenSSL DLLs updated to version 3.0.7.
-New features
-Provided a logging callback to custom engines.
-Bugfixes
-OpenSSL DLLs updated to version 3.0.6.
-Fixed "make cert" with OpenSSL older than 3.0.
-Fixed the code and the documentation to use concious language for SNI servers (thx to Clemens Lang).
-https://www.stunnel.org/NEWS.html
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199284
-base-commit: 54a06affe4adbb4c62dcd969b8e0bda5ec45bae7
+ pkgs/tools/networking/stunnel/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/stunnel/default.nix b/pkgs/tools/networking/stunnel/default.nix
+index c87db08e88a9..244dd3bbcdc0 100644
+--- a/pkgs/tools/networking/stunnel/default.nix
++++ b/pkgs/tools/networking/stunnel/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "stunnel";
+-  version = "5.66";
++  version = "5.67";
+ 
+   src = fetchurl {
+-    url    = "https://www.stunnel.org/downloads/${pname}-${version}.tar.gz";
+-    sha256 = "558178704d1aa5f6883aac6cc5d6bbf2a5714c8a0d2e91da0392468cee9f579c";
++    url    = "https://www.stunnel.org/archive/${lib.versions.major version}.x/${pname}-${version}.tar.gz";
++    sha256 = "3086939ee6407516c59b0ba3fbf555338f9d52f459bcab6337c0f00e91ea8456";
+     # please use the contents of "https://www.stunnel.org/downloads/stunnel-${version}.tar.gz.sha256",
+     # not the output of `nix-prefetch-url`
+   };
