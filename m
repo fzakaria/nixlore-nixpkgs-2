@@ -1,23 +1,25 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups: fix build on darwin
-Date: Thu, 03 Nov 2022 15:44:17 +0000
-Message-ID: <199254.r1167189851@nixpkgs.nixlore.dev>
-In-Reply-To: <199254@nixpkgs.nixlore.dev>
-References: <199254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: fix build on darwin
+Date: Thu, 03 Nov 2022 15:49:33 +0000
+Message-ID: <199223.rc1013087237@nixpkgs.nixlore.dev>
+In-Reply-To: <199223.rc1013032245@nixpkgs.nixlore.dev>
+References: <199223@nixpkgs.nixlore.dev> <199223.rc1013032245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199254#pullrequestreview-1167189851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199223#discussion_r1013087237
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -9,7 +9,7 @@
+>  , galliumDrivers ? ["auto"]
+>  , vulkanDrivers ? ["auto"]
+>  , eglPlatforms ? [ "x11" ] ++ lib.optionals stdenv.isLinux [ "wayland" ]
+> -, vulkanLayers ? [ "device-select" "overlay" ]
+> +, vulkanLayers ? lib.optionals stdenv.isLinux [ "device-select" "overlay" ]
 
-Result of `nixpkgs-review pr 199254` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- cups
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+```suggestion
+, vulkanLayers ? lib.optionals !stdenv.isDarwin [ "device-select" "overlay" ] # No Vulkan support on Darwin
+```
