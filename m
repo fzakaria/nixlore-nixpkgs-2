@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.bugsnag: 4.2.1 -> 4.3.0
-Date: Thu, 03 Nov 2022 14:14:09 +0000
-Message-ID: <199349.patch.449f637708c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.bugsnag: add optional dependencies
+Date: Thu, 03 Nov 2022 14:14:10 +0000
+Message-ID: <199349.patch.d5db4bbc289b@nixpkgs.nixlore.dev>
 In-Reply-To: <199349@nixpkgs.nixlore.dev>
 References: <199349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199349/commits/449f637708c091e5ffd2b6278843a2cf516a4ae1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199349/commits/d5db4bbc289bf540bc660e7f9052ab971109e4bd
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bugsnag/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/bugsnag/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/bugsnag/default.nix b/pkgs/development/python-modules/bugsnag/default.nix
-index fa2880fb0553..ae1011bdcb92 100644
+index ae1011bdcb92..23a31e389acb 100644
 --- a/pkgs/development/python-modules/bugsnag/default.nix
 +++ b/pkgs/development/python-modules/bugsnag/default.nix
-@@ -7,14 +7,14 @@
+@@ -1,6 +1,8 @@
+ { lib
++, blinker
+ , buildPythonPackage
+ , fetchPypi
++, flask
+ , pythonOlder
+ , webob
+ }:
+@@ -21,11 +23,18 @@ buildPythonPackage rec {
+     webob
+   ];
  
- buildPythonPackage rec {
-   pname = "bugsnag";
--  version = "4.2.1";
-+  version = "4.3.0";
-   format = "setuptools";
++  passthru.optional-dependencies = {
++    flask = [
++      blinker
++      flask
++    ];
++  };
++
+   pythonImportsCheck = [
+     "bugsnag"
+   ];
  
-   disabled = pythonOlder "3.5";
+-  # no tests
++  # Module ha no tests
+   doCheck = false;
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-PT6XaKz3QFAEhCmS7jXKK7xxscNlpbhGpCKQIRuSt6U=";
-+    hash = "sha256-9q6Cp/reUJJ3XGMT9BV+4z5AxJdP8izfzgjOpS84/Tc=";
-   };
- 
-   propagatedBuildInputs = [
+   meta = with lib; {
