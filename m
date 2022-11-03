@@ -1,25 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: fix build on darwin
-Date: Thu, 03 Nov 2022 15:49:33 +0000
-Message-ID: <199223.rc1013087237@nixpkgs.nixlore.dev>
-In-Reply-To: <199223.rc1013032245@nixpkgs.nixlore.dev>
-References: <199223@nixpkgs.nixlore.dev> <199223.rc1013032245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-deny: 0.13.2 -> 0.13.3
+Date: Thu, 03 Nov 2022 15:51:05 +0000
+Message-ID: <199177.merged.1667490665@nixpkgs.nixlore.dev>
+In-Reply-To: <199177@nixpkgs.nixlore.dev>
+References: <199177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199223#discussion_r1013087237
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199177
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -9,7 +9,7 @@
->  , galliumDrivers ? ["auto"]
->  , vulkanDrivers ? ["auto"]
->  , eglPlatforms ? [ "x11" ] ++ lib.optionals stdenv.isLinux [ "wayland" ]
-> -, vulkanLayers ? [ "device-select" "overlay" ]
-> +, vulkanLayers ? lib.optionals stdenv.isLinux [ "device-select" "overlay" ]
-
-```suggestion
-, vulkanLayers ? lib.optionals !stdenv.isDarwin [ "device-select" "overlay" ] # No Vulkan support on Darwin
-```
+Merged into master as 936a742b05dd70a0a6083c739b0cbc4a369a76f4.
