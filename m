@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monocraft: 1.2 -> 1.4
-Date: Thu, 03 Nov 2022 05:11:37 +0000
-Message-ID: <199117.merged.1667452297@nixpkgs.nixlore.dev>
-In-Reply-To: <199117@nixpkgs.nixlore.dev>
-References: <199117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustBuildCrate: properly handle cargo env pragmas with spaces
+Date: Thu, 03 Nov 2022 05:21:29 +0000
+Message-ID: <199300.c1301651122@nixpkgs.nixlore.dev>
+In-Reply-To: <199300@nixpkgs.nixlore.dev>
+References: <199300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199117
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199300#issuecomment-1301651122
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04da8dc6dd30712d12ea1f63a218d89df9ffcb9e.
+> Ah, this breaks on multiple variables being present: I guess splitting on spaces is what made it work before. I'll fix the patch.
+
+Aha, this patch actually prints empty line if nothing matches... Trying to figure out how to get it to work nicely while still producing escaped stuff...
