@@ -1,23 +1,25 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rust: `cargo` and `buildRustCrate` disagree on escaping of `rustc-env` directives (and probably more)
-Date: Thu, 03 Nov 2022 04:39:41 +0000
-Message-ID: <199298.c1301632773@nixpkgs.nixlore.dev>
-In-Reply-To: <199298@nixpkgs.nixlore.dev>
-References: <199298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonup-qt: init at 2.7.4
+Date: Thu, 03 Nov 2022 04:43:10 +0000
+Message-ID: <199294.rc1012489478@nixpkgs.nixlore.dev>
+In-Reply-To: <199294.rc1012487912@nixpkgs.nixlore.dev>
+References: <199294@nixpkgs.nixlore.dev> <199294.rc1012487912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199298#issuecomment-1301632773
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199294#discussion_r1012489478
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, actually, I was not quite correct! It doesn't run `export SHOULD_BE_THREE_WORDS=first second third`; it runs
+> diff --git a/pkgs/applications/misc/protonup-qt/default.nix b/pkgs/applications/misc/protonup-qt/default.nix
+> @@ -0,0 +1,21 @@
+> +{ appimageTools, fetchurl, lib }:
+> +let
+> +  pname = "protonup-qt-bin";
+> +  version = "2.7.4";
+> +in
+> +appimageTools.wrapType2 rec {
+> +  name = "protonup-qt";
 
-```
-export SHOULD_BE_THREE_WORDS=first 
-export second 
-export third
-```
-
-I believe tools like shellcheck catch this very common mistake but all the inline bash isn't checked.
+fixed
