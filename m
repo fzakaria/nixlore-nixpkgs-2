@@ -1,30 +1,19 @@
-From: "keks" <keks@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Describe list arguments to submodule
-Date: Thu, 03 Nov 2022 08:21:25 +0000
-Message-ID: <199281.rc1012604010@nixpkgs.nixlore.dev>
-In-Reply-To: <199281.rc1012433554@nixpkgs.nixlore.dev>
-References: <199281@nixpkgs.nixlore.dev> <199281.rc1012433554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.ansible-runner: 2.2.1 -> 2.3.0
+Date: Thu, 03 Nov 2022 08:27:32 +0000
+Message-ID: <199250.r1166459821@nixpkgs.nixlore.dev>
+In-Reply-To: <199250@nixpkgs.nixlore.dev>
+References: <199250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199281#discussion_r1012604010
-X-GitHub-Login: keks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199250#pullrequestreview-1166459821
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/option-types.section.md b/nixos/doc/manual/development/option-types.section.md
-> @@ -200,9 +200,11 @@ Submodules are detailed in [Submodule](#section-option-types-submodule).
-> [...]
-> -    returning an attribute set, or a path to a file containing such a
-> -    value. Submodules are used in composed types to create modular
-> -    options. This is equivalent to
-> +    returning an attribute set, a list of attribute sets, or a path to a
-> +    file containing such a value. When the argument is a list, it is
-> +    equivalent to the argument being a set with the argument as the value
-> +    of the `imports` attribute. Submodules are used in composed types to
-> +    create modular options. This is equivalent to
+Approved.
 
-I agree that reads better. For me as a newcomer it seems hard to tell whether "a list of `imports`" refers to `imports` or `import`. I think I only get it based on our previous conversation. Maybe this could be clarified using
-> which then gets processed just like a list assigned to `imports`
+Change looks good to me.
 
-I have pushed your suggestion with my suggested tweak.
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
