@@ -1,23 +1,17 @@
 From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: add option mediaAutoRemove
-Date: Thu, 03 Nov 2022 11:35:33 +0000
-Message-ID: <199040.rc1012786692@nixpkgs.nixlore.dev>
-In-Reply-To: <199040.rc1010933993@nixpkgs.nixlore.dev>
-References: <199040@nixpkgs.nixlore.dev> <199040.rc1010933993@nixpkgs.nixlore.dev>
+Subject: Re: Mastodon default settings not sensibly usable, mastodon not a login user
+Date: Thu, 03 Nov 2022 11:37:16 +0000
+Message-ID: <199029.c1301973270@nixpkgs.nixlore.dev>
+In-Reply-To: <199029@nixpkgs.nixlore.dev>
+References: <199029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199040#discussion_r1012786692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199029#issuecomment-1301973270
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -575,6 +583,38 @@ in {
->        path = with pkgs; [ file imagemagick ffmpeg ];
->      };
->  
-> +
-> +  systemd.services.mastodon-media-prune =
+> Other services like nextcloud include a wrapper that sudos to the right user. This should be added for mastodon, too.
 
-Also I'd like to have more consistency in regards to the naming here. "Prune" is not mentioned in the upstream docs, right? How about `mastodon-media-auto-remove`?
+Sounds like a good solution. Then we could make the `mastodon_env` command globally available.
