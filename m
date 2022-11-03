@@ -1,15 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bcachefs: 2022-09-28 -> 2022-10-12
-Date: Thu, 03 Nov 2022 22:48:18 +0000
-Message-ID: <196466.closed.1667515698@nixpkgs.nixlore.dev>
-In-Reply-To: <196466@nixpkgs.nixlore.dev>
-References: <196466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openscenegraph: migrate to wxGTK30-gtk3
+Date: Thu, 03 Nov 2022 23:56:16 +0000
+Message-ID: <196110.c1302803480@nixpkgs.nixlore.dev>
+In-Reply-To: <196110@nixpkgs.nixlore.dev>
+References: <196110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196466
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196110#issuecomment-1302803480
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1350
