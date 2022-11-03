@@ -1,20 +1,17 @@
-From: "Tungsten842" <Tungsten842@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Libreoffice fails to build on nixos-unstable
-Date: Thu, 03 Nov 2022 09:06:04 +0000
-Message-ID: <199314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stunnel: 5.66 -> 5.67
+Date: Thu, 03 Nov 2022 09:07:18 +0000
+Message-ID: <199284.c1301814217@nixpkgs.nixlore.dev>
+In-Reply-To: <199284@nixpkgs.nixlore.dev>
+References: <199284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199314
-X-GitHub-Login: Tungsten842
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199284#issuecomment-1301814217
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/eval/1784611?filter=libreoffice&compare=1784592&full=
-### Build log
-https://hydra.nixos.org/build/197381087
-### Notify maintainers
- @7c6f434c
+> OpenSSL DLLs updated to version 3.0.7.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/199314
+It sounds like no security fixes for us.
