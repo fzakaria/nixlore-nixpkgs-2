@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] odo: 3.1.0 -> 3.2.0
-Date: Thu, 03 Nov 2022 19:45:46 +0000
-Message-ID: <199391.patch.52790dd5519b@nixpkgs.nixlore.dev>
-In-Reply-To: <199391@nixpkgs.nixlore.dev>
-References: <199391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.zamg: init at 0.1.1
+Date: Thu, 03 Nov 2022 19:47:15 +0000
+Message-ID: <199390.c1302589652@nixpkgs.nixlore.dev>
+In-Reply-To: <199390@nixpkgs.nixlore.dev>
+References: <199390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199391/commits/52790dd5519b75922bbb5c678989149cd1701160
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199390#issuecomment-1302589652
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/odo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 199390` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/odo/default.nix b/pkgs/applications/networking/cluster/odo/default.nix
-index d1773827c76f..fb3dd4850506 100644
---- a/pkgs/applications/networking/cluster/odo/default.nix
-+++ b/pkgs/applications/networking/cluster/odo/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "odo";
--  version = "3.1.0";
-+  version = "3.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "redhat-developer";
-     repo = "odo";
-     rev = "v${version}";
--    sha256 = "sha256-+QLRm01JTV7nnMiIvitdkm38E08TsmU6EfrNTUCTddY=";
-+    sha256 = "sha256-nevwmw2d8HARRwOy8dPsjtjQj+W3psknphcmebRjrNE=";
-   };
- 
-   vendorSha256 = null;
+  2 packages built:
+
+- python310Packages.zamg
+- python39Packages.zamg
