@@ -1,30 +1,25 @@
-From: "sternenseemann" <sternenseemann@systemli.org>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/42] release-haskell.nix: test emanote
-Date: Thu, 03 Nov 2022 23:26:27 +0000
-Message-ID: <199424.patch.9f0750597db6@nixpkgs.nixlore.dev>
-In-Reply-To: <199424@nixpkgs.nixlore.dev>
-References: <199424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/50] updateGolangSysHook: init
+Date: Thu, 03 Nov 2022 23:28:50 +0000
+Message-ID: <199243.c1302787837@nixpkgs.nixlore.dev>
+In-Reply-To: <199243@nixpkgs.nixlore.dev>
+References: <199243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199424/commits/9f0750597db642ec9e3048d27a3c78c0f37c30a2
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199243#issuecomment-1302787837
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/release-haskell.nix | 1 +
- 1 file changed, 1 insertion(+)
+> The actual incentive here is to compile a list of packages that DO NEED fixing of this kind, which enables anyone interested in propagating the required changes upstream to do it in bulk with the provided list of items
 
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index b17f89cc0701..efef4c769435 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -180,6 +180,7 @@ let
-         dhall-nix
-         diagrams-builder
-         elm2nix
-+        emanote
-         fffuu
-         futhark
-         ghcid
+This can be done without this PR.
+
+> You could be that person too. 
+
+lol, thanks. I think I've already been doing enough go maintenance in nixpkgs the last couple of years.
+
+>  So, where's the downside?
+
+The down side is the nixpkgs go maintainers getting stuck with a mess that needs to be cleaned up. Go packaging is bad enough as it is without adding another hack for a handful of packages.
