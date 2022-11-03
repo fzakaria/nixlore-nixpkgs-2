@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.zeroconf: 0.39.3 -> 0.39.4
-Date: Thu, 03 Nov 2022 23:47:28 +0000
-Message-ID: <199405.c1302798742@nixpkgs.nixlore.dev>
-In-Reply-To: <199405@nixpkgs.nixlore.dev>
-References: <199405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libspiro: 20220722 -> 20221101
+Date: Thu, 03 Nov 2022 23:50:45 +0000
+Message-ID: <199369.merged.1667519445@nixpkgs.nixlore.dev>
+In-Reply-To: <199369@nixpkgs.nixlore.dev>
+References: <199369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199405#issuecomment-1302798742
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199369
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Similar failures as in #197378
+Merged into master as aed7e0cf916a59488cb04de3506561b59e0f4f41.
