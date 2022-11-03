@@ -1,15 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] write_stylus: update website and download url
-Date: Thu, 03 Nov 2022 19:47:12 +0000
-Message-ID: <195963.closed.1667504832@nixpkgs.nixlore.dev>
-In-Reply-To: <195963@nixpkgs.nixlore.dev>
-References: <195963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scorched3d: migrate to wxGTK32
+Date: Thu, 03 Nov 2022 23:56:13 +0000
+Message-ID: <195899.c1302803457@nixpkgs.nixlore.dev>
+In-Reply-To: <195899@nixpkgs.nixlore.dev>
+References: <195899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195963
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195899#issuecomment-1302803457
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1350
