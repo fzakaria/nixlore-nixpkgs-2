@@ -1,21 +1,27 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] twingate: init at 1.0.60
-Date: Thu, 03 Nov 2022 17:28:29 +0000
-Message-ID: <144455.c1302444460@nixpkgs.nixlore.dev>
-In-Reply-To: <144455@nixpkgs.nixlore.dev>
-References: <144455@nixpkgs.nixlore.dev>
+Date: Thu, 03 Nov 2022 22:12:46 +0000
+Message-ID: <144455.rc1013442176@nixpkgs.nixlore.dev>
+In-Reply-To: <144455.patch.acf17b3b4b2d@nixpkgs.nixlore.dev>
+References: <144455@nixpkgs.nixlore.dev> <144455.patch.acf17b3b4b2d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144455#issuecomment-1302444460
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/144455#discussion_r1013442176
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please break the commit into 3 commits:
+> diff --git a/nixos/modules/services/networking/twingate.nix b/nixos/modules/services/networking/twingate.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  options.services.twingate = {
+> +    enable = mkEnableOption (lib.mdDoc "Twingate Client daemon");
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +
+> +    networking.firewall.checkReversePath = lib.mkDefault false;
+> +    networking.networkmanager.enable = true;
 
-1. maintainers: add tonyshkurenko
-2. twingate: init at 1.0.60
-3. nixos/twingate: init module
-
-I will merge once the commits are rebased.
+This needs a proper assertion. You can enable networkd and networkmanager but if done incorrect it can break your networking setup and I wouldn't expect that twingate turns on networkmanager.
