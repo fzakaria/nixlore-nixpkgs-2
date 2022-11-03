@@ -1,17 +1,25 @@
-From: "aarmn" <aarmn@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs-ng: A new approach to Emacs
-Date: Thu, 03 Nov 2022 14:00:13 +0000
-Message-ID: <199329.c1302157946@nixpkgs.nixlore.dev>
-In-Reply-To: <199329@nixpkgs.nixlore.dev>
-References: <199329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmlir: init at 5.3.0
+Date: Thu, 03 Nov 2022 14:01:22 +0000
+Message-ID: <199324.rc1012942197@nixpkgs.nixlore.dev>
+In-Reply-To: <199324.patch.b0bd0b41ae15@nixpkgs.nixlore.dev>
+References: <199324@nixpkgs.nixlore.dev> <199324.patch.b0bd0b41ae15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199329#issuecomment-1302157946
-X-GitHub-Login: aarmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199324#discussion_r1012942197
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Isn't it better to add it directly to nixpkgs instead of hundreds of flakes hustle? its common enough to be in I guess, specially after moving to lucid as default emacs
+> diff --git a/pkgs/development/libraries/rocmlir/default.nix b/pkgs/development/libraries/rocmlir/default.nix
+> @@ -0,0 +1,43 @@
+> +{ lib
+> +, stdenv
+> +, fetchFromGitHub
+> +, cmake
+> +, hip
+> +, python3
+> +, rocmVersion ? "5.3.1" # rocMLIR depends on specific ROCm versions per-release
 
-btw, thanks for informing
+Same as on the other PRs, use `hip.version` directly.
