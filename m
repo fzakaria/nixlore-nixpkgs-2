@@ -1,23 +1,26 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "KFearsoff" <KFearsoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asymptote: fix build on aarch64-darwin
-Date: Thu, 03 Nov 2022 10:20:22 +0000
-Message-ID: <199258.r1166619449@nixpkgs.nixlore.dev>
-In-Reply-To: <199258@nixpkgs.nixlore.dev>
-References: <199258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] nixos/grafana: documentation/warning improvements after #191768
+Date: Thu, 03 Nov 2022 10:26:03 +0000
+Message-ID: <199150.rc1012722689@nixpkgs.nixlore.dev>
+In-Reply-To: <199150.patch.98cadbcf7004@nixpkgs.nixlore.dev>
+References: <199150@nixpkgs.nixlore.dev> <199150.patch.98cadbcf7004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199258#pullrequestreview-1166619449
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199150#discussion_r1012722689
+X-GitHub-Login: KFearsoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dependencies are broken on master.
+> diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
+> @@ -60,6 +48,26 @@ let
+>    # Get a submodule without any embedded metadata:
+>    _filter = x: filterAttrs (k: v: k != "_module") x;
+>  
+> +  # FIXME(@Ma27) remove before 23.05. This is just a helper-type
+> +  # because `mkRenamedOptionModule` doesn't work if `foo.bar` is renamed
+> +  # to `foo.bar.baz`.
+> +  submodule' = module: types.coercedTo
 
-Result of `nixpkgs-review pr 199258` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- asymptote
-
-I've let it draw something but Preview wasn't able to convert the postscript to a PDF.
+Doesn't that mean that we can remove the warning for `datasources` and `dashboards`?
+(I actually noticed that the warning for dashboards triggers on datasources instead. Sigh, could've sworn I've fixed it)
