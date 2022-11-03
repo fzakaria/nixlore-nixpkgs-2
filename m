@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpp-utilities: 5.19.0 -> 5.20.0
-Date: Thu, 03 Nov 2022 10:16:21 +0000
-Message-ID: <199321.patch.d3f040eb47fa@nixpkgs.nixlore.dev>
-In-Reply-To: <199321@nixpkgs.nixlore.dev>
-References: <199321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asymptote: fix build on aarch64-darwin
+Date: Thu, 03 Nov 2022 10:20:22 +0000
+Message-ID: <199258.r1166619449@nixpkgs.nixlore.dev>
+In-Reply-To: <199258@nixpkgs.nixlore.dev>
+References: <199258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199321/commits/d3f040eb47fa99d9feded13ecd5abdd11b3fbc43
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199258#pullrequestreview-1166619449
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cpp-utilities/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Dependencies are broken on master.
 
-diff --git a/pkgs/development/libraries/cpp-utilities/default.nix b/pkgs/development/libraries/cpp-utilities/default.nix
-index 7fe511373d8d..385cfb81a56d 100644
---- a/pkgs/development/libraries/cpp-utilities/default.nix
-+++ b/pkgs/development/libraries/cpp-utilities/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cpp-utilities";
--  version = "5.19.0";
-+  version = "5.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "Martchus";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-sygt30x5S2n24ONMBRzNyLZcnl4hM4tUFpX/Yx6ZSMM=";
-+    sha256 = "sha256-KOvRNo8qd8nXhh/f3uAN7jOsNMTX8dJRGUHJXP+FdEs=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Result of `nixpkgs-review pr 199258` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- asymptote
+
+I've let it draw something but Preview wasn't able to convert the postscript to a PDF.
