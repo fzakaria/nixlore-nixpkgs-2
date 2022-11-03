@@ -1,23 +1,21 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] barman: fix build on darwin
-Date: Thu, 03 Nov 2022 09:45:58 +0000
-Message-ID: <199276.rc1012682759@nixpkgs.nixlore.dev>
-In-Reply-To: <199276.patch.72d82c24d29d@nixpkgs.nixlore.dev>
-References: <199276@nixpkgs.nixlore.dev> <199276.patch.72d82c24d29d@nixpkgs.nixlore.dev>
+Date: Thu, 03 Nov 2022 09:46:01 +0000
+Message-ID: <199276.r1166568943@nixpkgs.nixlore.dev>
+In-Reply-To: <199276@nixpkgs.nixlore.dev>
+References: <199276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199276#discussion_r1012682759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199276#pullrequestreview-1166568943
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/barman/default.nix b/pkgs/tools/misc/barman/default.nix
-> @@ -34,6 +34,8 @@ python3Packages.buildPythonApplication rec {
->    ];
->  
->    disabledTests = [
-> +    # FsOperationFailed
-> +    "test_get_file_mode"
+Result of `nixpkgs-review pr 199276` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Only on Darwin? If so, only disable the check on Darwin.
+  1 package built:
+
+- barman
+
+Ran `barman --help`.
