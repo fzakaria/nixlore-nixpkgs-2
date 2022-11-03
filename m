@@ -1,23 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] barman: fix build on darwin
-Date: Thu, 03 Nov 2022 11:28:14 +0000
-Message-ID: <199276.rc1012779962@nixpkgs.nixlore.dev>
-In-Reply-To: <199276.rc1012682759@nixpkgs.nixlore.dev>
-References: <199276@nixpkgs.nixlore.dev> <199276.rc1012682759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] b2sum: fix build on aarch64 platforms
+Date: Thu, 03 Nov 2022 11:35:13 +0000
+Message-ID: <199261.r1166721465@nixpkgs.nixlore.dev>
+In-Reply-To: <199261@nixpkgs.nixlore.dev>
+References: <199261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199276#discussion_r1012779962
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199261#pullrequestreview-1166721465
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/barman/default.nix b/pkgs/tools/misc/barman/default.nix
-> @@ -34,6 +34,8 @@ python3Packages.buildPythonApplication rec {
->    ];
->  
->    disabledTests = [
-> +    # FsOperationFailed
-> +    "test_get_file_mode"
+Approved.
 
-Done.
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
