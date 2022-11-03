@@ -1,21 +1,23 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bb: fix build on aarch64-darwin
-Date: Thu, 03 Nov 2022 09:38:44 +0000
-Message-ID: <199282.r1166553176@nixpkgs.nixlore.dev>
-In-Reply-To: <199282@nixpkgs.nixlore.dev>
-References: <199282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: add tzdata as dependency and set tzdir env var
+Date: Thu, 03 Nov 2022 09:44:11 +0000
+Message-ID: <199163.c1301851743@nixpkgs.nixlore.dev>
+In-Reply-To: <199163@nixpkgs.nixlore.dev>
+References: <199163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199282#pullrequestreview-1166553176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199163#issuecomment-1301851743
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 199282` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> You can see the effect of missing tzdata by e.g. evaluating: (current-time-zone nil "America/New_York") . It should give current offset and timezone in New York (EDT at time of writing). In Nix emacs without the patch I get (0 "America"), so zero offset and incorrect timezone abbreviation.
 
-  1 package built:
+Could you add this explanation to the commit message?
 
-- bb
+On my NixOS machine though, `(current-time-zone nil "America/New_York")` evals to `(-14400 "EDT")`.
 
-Sucessfully ran the program (whatever this is :D)
+> Since the tzdata package is present in nixpkgs and in used in various derivations I assume there is a demand for the precise zoneinfo that it provides?
+
+I'm asking why it's in buildInputs. You're already wrapping emacs with the env var. buildInputs is for things that Emacs' build process uses.
