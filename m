@@ -1,26 +1,28 @@
-From: "KFearsoff" <KFearsoff@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nixos/grafana: documentation/warning improvements after #191768
-Date: Thu, 03 Nov 2022 10:26:03 +0000
-Message-ID: <199150.rc1012722689@nixpkgs.nixlore.dev>
-In-Reply-To: <199150.patch.98cadbcf7004@nixpkgs.nixlore.dev>
-References: <199150@nixpkgs.nixlore.dev> <199150.patch.98cadbcf7004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-font: Fetch only the installables instead of entire blobs repo
+Date: Thu, 03 Nov 2022 10:26:06 +0000
+Message-ID: <199307.c1301897519@nixpkgs.nixlore.dev>
+In-Reply-To: <199307@nixpkgs.nixlore.dev>
+References: <199307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199150#discussion_r1012722689
-X-GitHub-Login: KFearsoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199307#issuecomment-1301897519
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
-> @@ -60,6 +48,26 @@ let
->    # Get a submodule without any embedded metadata:
->    _filter = x: filterAttrs (k: v: k != "_module") x;
->  
-> +  # FIXME(@Ma27) remove before 23.05. This is just a helper-type
-> +  # because `mkRenamedOptionModule` doesn't work if `foo.bar` is renamed
-> +  # to `foo.bar.baz`.
-> +  submodule' = module: types.coercedTo
+```
+{ lib, fetchzip }:
 
-Doesn't that mean that we can remove the warning for `datasources` and `dashboards`?
-(I actually noticed that the warning for dashboards triggers on datasources instead. Sigh, could've sworn I've fixed it)
+fetchzip rec {
+  pname = "go-font";
+  version = "2.010";
+
+  rev = "41969df76e82aeec85fa3821b1e24955ea993001";
+  url = "https://go.googlesource.com/image/+archive/v${rev}/font/gofont/ttfs.tar.gz";
+
+  stripRoot = false;
+```
+
+It will look better.
