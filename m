@@ -1,17 +1,42 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Libreoffice fails to build on nixos-unstable
-Date: Thu, 03 Nov 2022 22:53:56 +0000
-Message-ID: <199314.c1302766558@nixpkgs.nixlore.dev>
-In-Reply-To: <199314@nixpkgs.nixlore.dev>
-References: <199314@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lemmy-help: init at 0.9.0
+Date: Thu, 03 Nov 2022 22:55:37 +0000
+Message-ID: <199418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199314#issuecomment-1302766558
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199418
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a temporary workaround, you can use `libreoffice-fresh` which builds fine.
+###### Description of changes
 
-The problem seems to come from the recent update to poppler 22.09.0 in https://github.com/NixOS/nixpkgs/commit/ca9eb8eee37736e4ae2d493136597e1edb3f813d, which contains [this commit](https://github.com/freedesktop/poppler/commit/c9c5eb782a8820f328dc32bcaf74d7f0b2cb6d7a) which changes the API for [`GfxState::getLineDash`](https://github.com/freedesktop/poppler/blob/a5952ab70716a2d4f792a943c2dcf3068f1d6885/poppler/GfxState.h#L1506).
+Add the package `lemmy-help` at version 0.9.0.
+I have tested this package as per the instructions in ["Submitting changes"](https://nixos.org/nixpkgs/manual/#chap-submitting-changes).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/199418
+base-commit: 00d58bc626725419b58c0524823f015f73d9c0e1
