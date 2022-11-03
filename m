@@ -1,20 +1,19 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openai: 0.24.0 -> 0.25.0
-Date: Thu, 03 Nov 2022 20:29:07 +0000
-Message-ID: <199392.c1302629165@nixpkgs.nixlore.dev>
-In-Reply-To: <199392@nixpkgs.nixlore.dev>
-References: <199392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.filetype: 1.1.0 -> 1.2.0
+Date: Thu, 03 Nov 2022 20:29:45 +0000
+Message-ID: <199380.r1167623298@nixpkgs.nixlore.dev>
+In-Reply-To: <199380@nixpkgs.nixlore.dev>
+References: <199380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199392#issuecomment-1302629165
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199380#pullrequestreview-1167623298
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 199392` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Change looks good to me.
 
-- openai (python310Packages.openai)
-- python39Packages.openai
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
