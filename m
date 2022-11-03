@@ -1,40 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.globus-sdk: 3.13.0 -> 3.14.0
-Date: Thu, 03 Nov 2022 19:16:54 +0000
-Message-ID: <199386.patch.3e1dafcd53ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.globus-sdk: remove six
+Date: Thu, 03 Nov 2022 19:16:55 +0000
+Message-ID: <199386.patch.ef9f302af911@nixpkgs.nixlore.dev>
 In-Reply-To: <199386@nixpkgs.nixlore.dev>
 References: <199386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199386/commits/3e1dafcd53eaa81180f3c4f4c505f109c4668699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199386/commits/ef9f302af9112e56430c8c7ab22a03a297da7d07
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/globus-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/globus-sdk/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/globus-sdk/default.nix b/pkgs/development/python-modules/globus-sdk/default.nix
-index 3eee938f9ee7..bcf6d91dbbf4 100644
+index bcf6d91dbbf4..addc372f8a7e 100644
 --- a/pkgs/development/python-modules/globus-sdk/default.nix
 +++ b/pkgs/development/python-modules/globus-sdk/default.nix
-@@ -14,7 +14,7 @@
+@@ -8,7 +8,6 @@
+ , pythonOlder
+ , requests
+ , responses
+-, six
+ , typing-extensions
+ }:
  
- buildPythonPackage rec {
-   pname = "globus-sdk";
--  version = "3.13.0";
-+  version = "3.14.0";
-   format = "setuptools";
+@@ -38,7 +37,6 @@ buildPythonPackage rec {
+     mypy
+     pytestCheckHook
+     responses
+-    six
+   ];
  
-   disabled = pythonOlder "3.6";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "globus";
-     repo = "globus-sdk-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-d8c/kMfDMz5Z9O7OtAz2hAXQHqTlJ8oKcL9Yk+6MsA4=";
-+    hash = "sha256-lCqiBlyf0cUqsmSlCmt+jXTBGsXyCioZ232zd5rVqiA=";
-   };
- 
-   propagatedBuildInputs = [
+   postPatch = ''
