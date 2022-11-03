@@ -1,72 +1,43 @@
-From: "quasigod-io" <quasigod-io@protonmail.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protonup-qt: init at 2.7.4
-Date: Thu, 03 Nov 2022 03:43:51 +0000
-Message-ID: <199294.patch.75fae935dc08@nixpkgs.nixlore.dev>
-In-Reply-To: <199294@nixpkgs.nixlore.dev>
-References: <199294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wine-wayland: 7.0-rc2 -> 7.20
+Date: Thu, 03 Nov 2022 03:48:32 +0000
+Message-ID: <199295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199294/commits/75fae935dc081f86bd0fff64d2b54fc7138117bb
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199295
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/misc/protonup-qt/default.nix | 33 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/applications/misc/protonup-qt/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/protonup-qt/default.nix b/pkgs/applications/misc/protonup-qt/default.nix
-new file mode 100644
-index 000000000000..50cb5c9cd003
---- /dev/null
-+++ b/pkgs/applications/misc/protonup-qt/default.nix
-@@ -0,0 +1,33 @@
-+{ appimageTools, fetchurl, lib }:
-+let
-+  pname = "protonup-qt";
-+  version = "2.7.4";
-+  src = fetchurl {
-+    url = "https://github.com/DavidoTek/ProtonUp-Qt/releases/download/v${version}/ProtonUp-Qt-${version}-x86_64.AppImage";
-+    sha256 = "yKc+KOQfqciqULnChVLf6y9npoSYM6Fmu7mYGEKmpkA=";
-+  };
-+  appimageContents = appimageTools.extractType2 { inherit pname version src; };
-+in
-+appimageTools.wrapType2 rec {
-+  inherit pname version src;
-+
-+  extraInstallCommands = ''
-+    mv $out/bin/{${pname}-${version},${pname}}
-+    mkdir -p $out/share/{applications,pixmaps}
-+    cp ${appimageContents}/net.davidotek.pupgui2.desktop $out/share/applications/${pname}.desktop
-+    cp ${appimageContents}/net.davidotek.pupgui2.png $out/share/pixmaps/${pname}.png
-+    substituteInPlace $out/share/applications/${pname}.desktop \
-+      --replace 'Exec=net.davidotek.pupgui2' 'Exec=${pname}' \
-+      --replace 'Icon=net.davidotek.pupgui2' 'Icon=${pname}'
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://davidotek.github.io/protonup-qt/";
-+    description = "Install and manage Proton-GE and Luxtorpeda for Steam and Wine-GE for Lutris with this graphical user interface.";
-+    license = licenses.gpl3;
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    mainProgram = "protonup-qt";
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = with maintainers; [ quasigod-io ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cda60e5f2dbc..6e40b3d8a098 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29189,6 +29189,8 @@ with pkgs;
- 
-   pixinsight = libsForQt5.callPackage ../applications/graphics/pixinsight { };
- 
-+  protonup-qt = python3Packages.callPackage ../applications/misc/protonup-qt { };
-+
-   pmbootstrap = python3Packages.callPackage ../tools/misc/pmbootstrap { };
- 
-   shepherd = nodePackages."@nerdwallet/shepherd";
+https://www.winehq.org/announce/7.20
+
+See also #194215.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/199295
+base-commit: e94abaf9c28494a2d661f3189db59d41f118012e
