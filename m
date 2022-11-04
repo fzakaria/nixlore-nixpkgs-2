@@ -1,49 +1,41 @@
-From: "Alain Zscheile" <zseri.devel@ytrizja.de>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libzbc: 5.12.0 -> 5.13.0
-Date: Fri, 04 Nov 2022 11:17:29 +0000
-Message-ID: <199503.patch.e54401a274a4@nixpkgs.nixlore.dev>
-In-Reply-To: <199503@nixpkgs.nixlore.dev>
-References: <199503@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rmem_max: fix multi module conflict
+Date: Fri, 04 Nov 2022 11:17:42 +0000
+Message-ID: <199504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199503/commits/e54401a274a45a67f3bfecfef26d09cfe214f264
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199504
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/libzbc/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/os-specific/linux/libzbc/default.nix b/pkgs/os-specific/linux/libzbc/default.nix
-index 5fa981a767f2..9c70d9a19b0a 100644
---- a/pkgs/os-specific/linux/libzbc/default.nix
-+++ b/pkgs/os-specific/linux/libzbc/default.nix
-@@ -1,6 +1,5 @@
- { lib
- , stdenv
--, autoconf-archive
- , autoreconfHook
- , fetchFromGitHub
- , gtk3
-@@ -11,17 +10,16 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libzbc";
--  version = "5.12.0";
-+  version = "5.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "westerndigitalcorporation";
-     repo = "libzbc";
-     rev = "v${version}";
--    sha256 = "qI09dkMCwMym3j1ELrFDNbNB5hW/CzwmFmZhUNDXsfI=";
-+    sha256 = "6xkA96bgQ2Ik1vEwkw7hwjMbjMSlopzv5ziTh60Mjx0=";
-   };
- 
-   nativeBuildInputs = [
--    autoconf-archive # this can be removed with the next release
-     autoreconfHook
-     libtool
-   ] ++ lib.optionals guiSupport [ pkg-config ];
+The rmem_max value gets set by multiple nixos modules and conflicts. I thought about using mkOverride to fix the conflict. I wanted to create a mkAtLeast function but wasn't sure it was the best idea. The current hacky way works but could be improved.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/199504
+base-commit: f0672db30b9cf0b784c8f86c19ff4b6146215572
