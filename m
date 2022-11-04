@@ -1,31 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lightdm-mobile-greeter: init at 2022-10-30
-Date: Fri, 04 Nov 2022 08:57:22 +0000
-Message-ID: <199154.rc1013764156@nixpkgs.nixlore.dev>
-In-Reply-To: <199154.patch.32b67fe06229@nixpkgs.nixlore.dev>
-References: <199154@nixpkgs.nixlore.dev> <199154.patch.32b67fe06229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.mutagen: 1.45.1 -> 1.46.0
+Date: Fri, 04 Nov 2022 09:00:57 +0000
+Message-ID: <199419.merged.1667552457@nixpkgs.nixlore.dev>
+In-Reply-To: <199419@nixpkgs.nixlore.dev>
+References: <199419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199154#discussion_r1013764156
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199419
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/display-managers/lightdm-mobile-greeter/default.nix b/pkgs/applications/display-managers/lightdm-mobile-greeter/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +
-> +  passthru.xgreeters = linkFarm "lightdm-mobile-greeter-xgreeters" [{
-> +    path = "${lightdm-mobile-greeter}/share/applications/lightdm-mobile-greeter.desktop";
-> +    name = "lightdm-mobile-greeter.desktop";
-> +  }];
-> +
-> +  meta = with lib; {
-> +    description = "A simple log in screen for use on touch screens.";
-
-https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#submitting-changes suggest that we can remove the trailing period
-
-```suggestion
-    description = "A simple log in screen for use on touch screens";
-```
+Merged into master as 7d09cc075f416997a8e547982b652ec2c7020a5f.
