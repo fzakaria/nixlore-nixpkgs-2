@@ -1,15 +1,19 @@
-From: "kflathers-chwy" <kflathers-chwy@users.noreply.github.com>
+From: "iopq" <iopq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing Nuitka from master can't find fuse library "(libfuse.so.x from fuse2, *not* fuse3)"
-Date: Thu, 03 Nov 2022 17:24:49 +0000
-Message-ID: <158154.c1302440119@nixpkgs.nixlore.dev>
-In-Reply-To: <158154@nixpkgs.nixlore.dev>
-References: <158154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] v2raya: init at unstable-2022-02-06
+Date: Fri, 04 Nov 2022 17:46:15 +0000
+Message-ID: <158554.c1303943243@nixpkgs.nixlore.dev>
+In-Reply-To: <158554@nixpkgs.nixlore.dev>
+References: <158554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/158154#issuecomment-1302440119
-X-GitHub-Login: kflathers-chwy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158554#issuecomment-1303943243
+X-GitHub-Login: iopq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has there been any update on this? I am running the into the same issue, and the binary can't be run on a Linux system
+https://github.com/NixOS/nixpkgs/pull/197876 the xray package is merged
+
+in my service I have a `package` argument that defaults to xray but can be changed to use a different package
+
+I suggest the service have the same option, so that v2ray is not installed by default
