@@ -1,41 +1,102 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rmem_max: fix multi module conflict
-Date: Fri, 04 Nov 2022 11:17:42 +0000
-Message-ID: <199504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rmem_max: define merge function
+Date: Fri, 04 Nov 2022 11:17:43 +0000
+Message-ID: <199504.patch.6cda60a297ab@nixpkgs.nixlore.dev>
+In-Reply-To: <199504@nixpkgs.nixlore.dev>
+References: <199504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199504/commits/6cda60a297ab038ce582d8a7794c01416353adc9
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The rmem_max value gets set by multiple nixos modules and conflicts. I thought about using mkOverride to fix the conflict. I wanted to create a mkAtLeast function but wasn't sure it was the best idea. The current hacky way works but could be improved.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199504
-base-commit: f0672db30b9cf0b784c8f86c19ff4b6146215572
+ .../from_md/release-notes/rl-2211.section.xml    |  8 ++++++++
+ .../doc/manual/release-notes/rl-2211.section.md  |  2 ++
+ nixos/modules/config/sysctl.nix                  | 16 +++++++++++++++-
+ nixos/modules/services/torrent/transmission.nix  |  2 +-
+ 4 files changed, 26 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+index 9600901537ff..c53474144d27 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+@@ -1336,6 +1336,14 @@
+           the npm install step prunes dev dependencies.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          boot.kernel.sysctl is defined as a freeformType and adds a
++          custom merge option for <quote>net.core.rmem_max</quote>
++          (taking the highest value defined to avoid conflicts between 2
++          services trying to set that value)
++        </para>
++      </listitem>
+     </itemizedlist>
+   </section>
+ </section>
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+index b3495063f39b..863bf95b55f3 100644
+--- a/nixos/doc/manual/release-notes/rl-2211.section.md
++++ b/nixos/doc/manual/release-notes/rl-2211.section.md
+@@ -395,4 +395,6 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
+ 
+ - The `nodePackages` package set now defaults to the LTS release in the `nodejs` package again, instead of being pinned to `nodejs-14_x`. Several updates to node2nix have been made for compatibility with newer Node.js and npm versions and a new `postRebuild` hook has been added for packages to perform extra build steps before the npm install step prunes dev dependencies.
+ 
++- boot.kernel.sysctl is defined as a freeformType and adds a custom merge option for "net.core.rmem_max" (taking the highest value defined to avoid conflicts between 2 services trying to set that value)
++
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/nixos/modules/config/sysctl.nix b/nixos/modules/config/sysctl.nix
+index b4b2d0452c4f..4346c88f7688 100644
+--- a/nixos/modules/config/sysctl.nix
++++ b/nixos/modules/config/sysctl.nix
+@@ -21,11 +21,24 @@ in
+   options = {
+ 
+     boot.kernel.sysctl = mkOption {
++      type = types.submodule {
++        freeformType = types.attrsOf sysctlOption;
++        options."net.core.rmem_max" = mkOption {
++          type = types.nullOr types.ints.unsigned // {
++            merge = loc: defs:
++              foldl
++                (a: b: if b.value == null then null else lib.max a b.value)
++                0
++                (filterOverrides defs);
++          };
++          default = null;
++          description = lib.mdDoc "The maximum socket receive buffer size. In case of conflicting values, the highest will be used.";
++        };
++      };
+       default = {};
+       example = literalExpression ''
+         { "net.ipv4.tcp_syncookies" = false; "vm.swappiness" = 60; }
+       '';
+-      type = types.attrsOf sysctlOption;
+       description = lib.mdDoc ''
+         Runtime parameters of the Linux kernel, as set by
+         {manpage}`sysctl(8)`.  Note that sysctl
+@@ -35,6 +48,7 @@ in
+         parameter may be a string, integer, boolean, or null
+         (signifying the option will not appear at all).
+       '';
++
+     };
+ 
+   };
+diff --git a/nixos/modules/services/torrent/transmission.nix b/nixos/modules/services/torrent/transmission.nix
+index 5e0d13211bcf..9b53f5de143d 100644
+--- a/nixos/modules/services/torrent/transmission.nix
++++ b/nixos/modules/services/torrent/transmission.nix
+@@ -431,7 +431,7 @@ in
+       # https://trac.transmissionbt.com/browser/trunk/libtransmission/tr-udp.c?rev=11956.
+       # at least up to the values hardcoded here:
+       (mkIf cfg.settings.utp-enabled {
+-        "net.core.rmem_max" = mkDefault "4194304"; # 4MB
++        "net.core.rmem_max" = mkDefault 4194304; # 4MB
+         "net.core.wmem_max" = mkDefault "1048576"; # 1MB
+       })
+       (mkIf cfg.performanceNetParameters {
