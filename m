@@ -1,44 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clojure-lsp: 2022.10.05-16.39.51 -> 2022.11.03-00.14.57
-Date: Fri, 04 Nov 2022 01:03:23 +0000
-Message-ID: <199437.patch.3e31d1b76f09@nixpkgs.nixlore.dev>
-In-Reply-To: <199437@nixpkgs.nixlore.dev>
-References: <199437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 5.62.0 -> 5.63.0
+Date: Fri, 04 Nov 2022 01:11:08 +0000
+Message-ID: <199402.merged.1667524268@nixpkgs.nixlore.dev>
+In-Reply-To: <199402@nixpkgs.nixlore.dev>
+References: <199402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199437/commits/3e31d1b76f09c04d0c3dd2cf40f8f82d260a3aad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199402
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/clojure-lsp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/tools/misc/clojure-lsp/default.nix b/pkgs/development/tools/misc/clojure-lsp/default.nix
-index 5334ea0df8a8..5d6d4c1583c4 100644
---- a/pkgs/development/tools/misc/clojure-lsp/default.nix
-+++ b/pkgs/development/tools/misc/clojure-lsp/default.nix
-@@ -2,18 +2,18 @@
- 
- buildGraalvmNativeImage rec {
-   pname = "clojure-lsp";
--  version = "2022.10.05-16.39.51";
-+  version = "2022.11.03-00.14.57";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-44GAG9PSLpeV6rBGnw6f0EvmQDwCGtrTbPrKWx5pP8Q=";
-+    sha256 = "sha256-NtvW0KT6d0k2oN//7xaTnBIoLKkc7zQFj3VdoFdgBWI=";
-   };
- 
-   jar = fetchurl {
-     url = "https://github.com/clojure-lsp/clojure-lsp/releases/download/${version}/clojure-lsp-standalone.jar";
--    sha256 = "7976ad30713ff0886421de42906622aa84d1409b37c8d603189059201daa4fb3";
-+    sha256 = "49e0a848dc32216a60f48eca68ff476cb69b999f6a79fb7310bf9fb2ffcaf4b6";
-   };
- 
-   extraNativeImageBuildArgs = [
+Merged into master as 39cc274424dedd846d8d7cf3b167f4b5ceacc5f0.
