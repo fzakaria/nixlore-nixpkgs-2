@@ -1,17 +1,19 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: update
-Date: Fri, 04 Nov 2022 09:12:34 +0000
-Message-ID: <199466.r1168176885@nixpkgs.nixlore.dev>
-In-Reply-To: <199466@nixpkgs.nixlore.dev>
-References: <199466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lightdm-mobile-greeter: init at 2022-10-30
+Date: Fri, 04 Nov 2022 09:13:25 +0000
+Message-ID: <199154.r1168154967@nixpkgs.nixlore.dev>
+In-Reply-To: <199154@nixpkgs.nixlore.dev>
+References: <199154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199466#pullrequestreview-1168176885
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199154#pullrequestreview-1168154967
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> i could take a stab at removing the libhandy_0 dep later this week & forward that upstream
 
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+Thanks for doing that!
+
+Did not test, but the diff mostly LGTM so far, some nits:
