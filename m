@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resilio-sync: fix build with libxcrypt
-Date: Thu, 03 Nov 2022 23:32:11 +0000
-Message-ID: <197678.merged.1667518331@nixpkgs.nixlore.dev>
-In-Reply-To: <197678@nixpkgs.nixlore.dev>
-References: <197678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goodvibes: init at 0.7.5
+Date: Fri, 04 Nov 2022 00:07:36 +0000
+Message-ID: <198043.merged.1667520456@nixpkgs.nixlore.dev>
+In-Reply-To: <198043@nixpkgs.nixlore.dev>
+References: <198043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197678
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198043
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d2e3ab6dfea445eb52b0ea4aff118bf39426897.
+Merged into master as e27653d7c21870da62047416880dac9321e60036.
