@@ -1,39 +1,67 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] strace-analyzer: init at 0.5.1
-Date: Fri, 04 Nov 2022 00:10:09 +0000
-Message-ID: <199428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] strace-analyzer: init at 0.5.1
+Date: Fri, 04 Nov 2022 00:10:10 +0000
+Message-ID: <199428.patch.0c5416604e86@nixpkgs.nixlore.dev>
+In-Reply-To: <199428@nixpkgs.nixlore.dev>
+References: <199428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199428/commits/0c5416604e86972c4e150238ae55d140ed2132fa
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199428
-base-commit: 1825beb050ef9429f9c9d8e4a5b35afa60fcf979
+ .../tools/misc/strace-analyzer/default.nix    | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/strace-analyzer/default.nix
+
+diff --git a/pkgs/development/tools/misc/strace-analyzer/default.nix b/pkgs/development/tools/misc/strace-analyzer/default.nix
+new file mode 100644
+index 000000000000..95b1a5cc12a8
+--- /dev/null
++++ b/pkgs/development/tools/misc/strace-analyzer/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, strace
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "strace-analyzer";
++  version = "0.5.1";
++
++  src = fetchFromGitHub {
++    owner = "wookietreiber";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-ICUXedWg7ZT2Uzk7ZLpFqoEXiG4AzvkwCndR2aHKjVI=";
++  };
++
++  cargoSha256 = "sha256-p/HYG/KaHtvgvAd+eg1fKmDnLoWCL+XiT66jRBU2xRE=";
++
++  checkInputs = [ strace ];
++
++  meta = with lib; {
++    description = "Analyzes strace output";
++    homepage = "https://github.com/wookietreiber/strace-analyzer";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ SuperSandro2000 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c07dc208d932..9b5f1c5040a0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17719,6 +17719,8 @@ with pkgs;
+ 
+   strace = callPackage ../development/tools/misc/strace { };
+ 
++  strace-analyzer = callPackage ../development/tools/misc/strace-analyzer { };
++
+   stylua = callPackage ../development/tools/stylua { };
+ 
+   summon = callPackage ../development/tools/summon { };
