@@ -1,49 +1,50 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 71/95] python3Packages.ansible-later: fix build
-Date: Fri, 04 Nov 2022 07:14:37 +0000
-Message-ID: <199470.patch.cee299a7c33d@nixpkgs.nixlore.dev>
+Subject: [PATCH 72/95] python3Packages.pyfftw: clean up expression
+Date: Fri, 04 Nov 2022 07:14:38 +0000
+Message-ID: <199470.patch.c50996a26ac2@nixpkgs.nixlore.dev>
 In-Reply-To: <199470@nixpkgs.nixlore.dev>
 References: <199470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199470/commits/cee299a7c33d63b205c849adaa4d0b672e792dfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199470/commits/c50996a26ac2e417f0888c340fb5c42e59b48eb5
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ansible-later/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/python-modules/pyfftw/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ansible-later/default.nix b/pkgs/development/python-modules/ansible-later/default.nix
-index b383453f7b92..f8d75413cb48 100644
---- a/pkgs/development/python-modules/ansible-later/default.nix
-+++ b/pkgs/development/python-modules/ansible-later/default.nix
-@@ -15,6 +15,7 @@
- , python-json-logger
- , pytestCheckHook
- , pythonOlder
-+, pythonRelaxDepsHook
- , pyyaml
- , toolz
- , unidiff
-@@ -49,6 +50,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/pyfftw/default.nix b/pkgs/development/python-modules/pyfftw/default.nix
+index 651ad1c439e3..85fc2ee2cad7 100644
+--- a/pkgs/development/python-modules/pyfftw/default.nix
++++ b/pkgs/development/python-modules/pyfftw/default.nix
+@@ -1,5 +1,5 @@
+ { lib, buildPythonPackage, fetchPypi
+-, fftw, fftwFloat, fftwLongDouble, numpy, scipy, cython, dask }:
++, fftw, fftwFloat, fftwLongDouble, numpy, cython }:
  
-   nativeBuildInputs = [
-     poetry-core
-+    pythonRelaxDepsHook
-   ];
+ buildPythonPackage rec {
+   version = "0.13.0";
+@@ -15,11 +15,18 @@ buildPythonPackage rec {
+     export CFLAGS="-I${fftw.dev}/include -I${fftwFloat.dev}/include -I${fftwLongDouble.dev}/include"
+   '';
  
-   propagatedBuildInputs = [
-@@ -73,6 +75,10 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  pythonRelaxDeps = [
-+    "colorama"
++  nativeBuildInputs = [
++    cython
 +  ];
 +
-   postInstall = ''
-     rm $out/lib/python*/site-packages/LICENSE
-   '';
+   buildInputs = [ fftw fftwFloat fftwLongDouble];
+ 
+-  propagatedBuildInputs = [ numpy scipy cython dask ];
++  propagatedBuildInputs = [ numpy ];
+ 
+-  # Tests cannot import pyfftw. pyfftw works fine though.
++  preCheck = ''
++    cd "$out"
++  '';
++  # No tests in sdist.
+   doCheck = false;
+   pythonImportsCheck = [ "pyfftw" ];
+ 
