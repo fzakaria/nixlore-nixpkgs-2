@@ -1,52 +1,27 @@
-From: "Phillip Cloud" <417981+cpcloud@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.scipy: fix build
-Date: Fri, 04 Nov 2022 11:20:15 +0000
-Message-ID: <199505.patch.fc29fad23a2c@nixpkgs.nixlore.dev>
-In-Reply-To: <199505@nixpkgs.nixlore.dev>
-References: <199505@nixpkgs.nixlore.dev>
+Subject: Packaging request: tuxedo-control-center
+Date: Fri, 04 Nov 2022 11:20:20 +0000
+Message-ID: <199506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199505/commits/fc29fad23a2c5406eeefef41c2c3418d95518f31
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199506
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scipy/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-index e791454b9018..f85121a39ac3 100644
---- a/pkgs/development/python-modules/scipy/default.nix
-+++ b/pkgs/development/python-modules/scipy/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , fetchPypi
- , python
-+, pythonOlder
- , buildPythonPackage
- , cython
- , gfortran
-@@ -14,6 +15,7 @@
- , pytest-xdist
- , numpy
- , pybind11
-+, libxcrypt
- }:
- 
- buildPythonPackage rec {
-@@ -28,7 +30,12 @@ buildPythonPackage rec {
- 
-   nativeBuildInputs = [ cython gfortran meson-python pythran pkg-config wheel ];
- 
--  buildInputs = [ numpy.blas pybind11 ];
-+  buildInputs = [
-+    numpy.blas
-+    pybind11
-+  ] ++ lib.optionals (pythonOlder "3.9") [
-+    libxcrypt
-+  ];
- 
-   propagatedBuildInputs = [ numpy ];
- 
+Tuxedo laptops are Linux laptops from Germany. From their web page:
+
+> The TUXEDO Control Center (short: TCC) gives TUXEDO laptop users full control over their hardware like CPU cores, fan speed and more. To get a more detailed description of features, plans and the ideas behind please check our press release ([english](https://www.tuxedocomputers.com/en/Infos/News/Everything-under-control-with-the-TUXEDO-Control-Center.tuxedo) | [german](https://www.tuxedocomputers.com/de/Infos/News/Alles-unter-Kontrolle-mit-dem-TUXEDO-Control-Center_1.tuxedo)) and info pages ([english](https://www.tuxedocomputers.com/en/TUXEDO-Control-Center.tuxedo#) | [german](https://www.tuxedocomputers.com/de/TUXEDO-Control-Center.tuxedo)).
+
+**Metadata**
+
+* homepage URL: https://github.com/tuxedocomputers/tuxedo-control-center
+* source URL: https://github.com/tuxedocomputers/tuxedo-control-center.git
+* license: GPL3
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/199506
