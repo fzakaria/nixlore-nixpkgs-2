@@ -1,10 +1,10 @@
 From: "kchibisov" <kchibisov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Won't boot when root on raid0 with `boot.initrd.systemd=true`
-Date: Fri, 04 Nov 2022 19:28:37 +0000
-Message-ID: <199551@nixpkgs.nixlore.dev>
+Subject: Doesn't boot with root on nvme on aarch64
+Date: Fri, 04 Nov 2022 19:42:10 +0000
+Message-ID: <199552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199552
 X-GitHub-Login: kchibisov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,35 +12,34 @@ Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
 
-The system doesn't boot being stuck at systemd looking for device by uuid. 
-My disks setup is relatively simple. I have 2 nvme disks in raid0 with ext4 on them.
-So nothing really special. The exact same config without `boot.initrd.systemd` works fine.
+I can't get to boot `aarch64` system on nvme (Tried explicitly putting nvme into initrd, different initrd options, ect, ect, nothing helps).
 
-### Steps To Reproduce
+The system is UEFI based (using Tow-Boot) with emmc and nvme drives attached to it.
+During boot it's getting stuck on finding (waiting for device timeouts) nvme drives and fails to do so.
 
-Do `boot.initrd.systemd.enable = true;` having root on software `mdadm` raid.
+The initramfs contains the modules for nvme, etc, etc. I see them being added when `initrd`
+builds and I also explicitly added them as modules. The kernel does provide the modules.
+Everything I use is from `nixpkgs`, the kernel is latest available.
 
-The systemd will stuck looking for the disk by uuid and won't be able to find it...
 
-### Expected behavior
+The same system boots fine and operates normally if I put root on `emmc` and
+the rest into `nvme` (swap and home particions). 
 
-It boots and the default initrd with systemd could figure out that I have root on raid0 (I see 
-it adding stuff related, maybe the order it starts things is weird?).
+The system is `Rock Pi 4B` with an nvme drive.
 
 ### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 
 ```console
 [user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.0.6, NixOS, 22.11 (Raccoon), 22.11pre423682.7d09cc075f4`
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.0.5, NixOS, 22.05 (Quokka), 22.05.3935.b3a8f7ed267`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(root): `"home-manager, nixos"`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"home-manager-22.05.tar.gz, nixos-22.05"`
+ - channels(kchibisov): `""`
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/199551
+GitHub: https://github.com/NixOS/nixpkgs/issues/199552
