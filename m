@@ -1,31 +1,31 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/23] wpa_supplicant.nix: rename networking.networkmanager to services.networkmanager
-Date: Fri, 04 Nov 2022 09:57:45 +0000
-Message-ID: <199494.patch.23369dcf44c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/23] cinnamon.nix: rename networking.networkmanager to services.networkmanager
+Date: Fri, 04 Nov 2022 09:57:46 +0000
+Message-ID: <199494.patch.e7e2c74509eb@nixpkgs.nixlore.dev>
 In-Reply-To: <199494@nixpkgs.nixlore.dev>
 References: <199494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199494/commits/23369dcf44c5396ebaa9b66f30fdb323714309d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199494/commits/e7e2c74509eb1795e3e9df9bd851de26c44821f2
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/wpa_supplicant.nix | 2 +-
+ nixos/modules/services/x11/desktop-managers/cinnamon.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
-index 119575bdddb4..3fdce1950b5c 100644
---- a/nixos/modules/services/networking/wpa_supplicant.nix
-+++ b/nixos/modules/services/networking/wpa_supplicant.nix
-@@ -488,7 +488,7 @@ in {
-       {
-         assertion = length cfg.interfaces > 1 -> !cfg.dbusControlled;
-         message =
--          let daemon = if config.networking.networkmanager.enable then "NetworkManager" else
-+          let daemon = if config.services.networkmanager.enable then "NetworkManager" else
-                        if config.services.connman.enable then "connman" else null;
-               n = toString (length cfg.interfaces);
-           in ''
+diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+index 3d79a3b8513b..354e668b6189 100644
+--- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
++++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+@@ -107,7 +107,7 @@ in
+       services.upower.enable = mkDefault config.powerManagement.enable;
+       services.xserver.libinput.enable = mkDefault true;
+       services.xserver.updateDbusEnvironment = true;
+-      networking.networkmanager.enable = mkDefault true;
++      services.networkmanager.enable = mkDefault true;
+ 
+       # Enable colord server
+       services.colord.enable = true;
