@@ -1,26 +1,17 @@
-From: "danielbarter" <danielbarter@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: New GCC packaging -- separating compilers from runtime libraries
-Date: Thu, 03 Nov 2022 23:40:14 +0000
-Message-ID: <132340.c1302794368@nixpkgs.nixlore.dev>
+Date: Fri, 04 Nov 2022 19:00:55 +0000
+Message-ID: <132340.c1304014421@nixpkgs.nixlore.dev>
 In-Reply-To: <132340@nixpkgs.nixlore.dev>
 References: <132340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132340#issuecomment-1302794368
-X-GitHub-Login: danielbarter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/132340#issuecomment-1304014421
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have been exploring this. After the `buildPhase` of `gcc.cc` as it currently exists, all the of the libraries are split apart:
+@danielbarter I would like to separate at build time too, because it makes rebuilding cheap. See https://github.com/NixOS/nixpkgs/pull/132343 I just need to get some other things off my plate so I can get back to it.
 
-```
-$ pwd
-/tmp/build/x86_64-unknown-linux-gnu
-$ ls
-libatomic  libgcc  libgomp  libitm  libquadmath  libsanitizer  libssp  libstdc++-v3  libvtv
-```
-
-If we are willing to accept having them all built together, then splitting them into separate components at install time wouldn't be hard. We could have each library as a separate output of `gcc.cc`. At the very least, this would be a step towards fixing a lot of the issues related to using `clang` with the GNU C++ standard library.
-
-Everything I said above seems kind of obvious, so there must be some reason why it isn't a great idea.
+(https://github.com/NixOS/nixpkgs/pull/82131 finally got fixed up, so there is hope for me finishing my TODO list :))
