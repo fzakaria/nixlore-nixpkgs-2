@@ -1,25 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "happyalu" <happyalu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icewm: 3.1.0 -> 3.2.0
-Date: Fri, 04 Nov 2022 01:37:56 +0000
-Message-ID: <199343.c1302854117@nixpkgs.nixlore.dev>
-In-Reply-To: <199343@nixpkgs.nixlore.dev>
-References: <199343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc-gateway: 2.12.0 -> 2.13.0
+Date: Fri, 04 Nov 2022 02:04:32 +0000
+Message-ID: <199342.r1167848525@nixpkgs.nixlore.dev>
+In-Reply-To: <199342@nixpkgs.nixlore.dev>
+References: <199342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199343#issuecomment-1302854117
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199342#pullrequestreview-1167848525
+X-GitHub-Login: happyalu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.05
-git worktree add -d .worktree/backport-199343-to-release-22.05 origin/release-22.05
-cd .worktree/backport-199343-to-release-22.05
-git checkout -b backport-199343-to-release-22.05
-ancref=$(git merge-base 5196625a158d6fd7ddd6701850a624bab55655a9 e1d491daf5eb9e6cb4f58b35233f23b5b31f062c)
-git cherry-pick -x $ancref..e1d491daf5eb9e6cb4f58b35233f23b5b31f062c
-```
+Reviewed-by: happyalu <happyalu@users.noreply.github.com>
