@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wireguard: start new peers when they are added
-Date: Fri, 04 Nov 2022 11:27:37 +0000
-Message-ID: <199416.c1303293106@nixpkgs.nixlore.dev>
-In-Reply-To: <199416@nixpkgs.nixlore.dev>
-References: <199416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.eve: 2.0.2 -> 2.0.3
+Date: Fri, 04 Nov 2022 11:29:04 +0000
+Message-ID: <199377.merged.1667561344@nixpkgs.nixlore.dev>
+In-Reply-To: <199377@nixpkgs.nixlore.dev>
+References: <199377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199416#issuecomment-1303293106
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199377
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't that mean that the VPN is down for a very short period of time when adding new peers? Shouldn't we make sure that the unit adding a new peer to a VPN is actually started after being added (i.e. deployed)?
+Merged into master as 4a743a532342e82aafdbdad9855336cf0862adb5.
