@@ -1,24 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.aiomysensors: 0.3.1 -> 0.3.2
-Date: Fri, 04 Nov 2022 23:22:20 +0000
-Message-ID: <199590.c1304332248@nixpkgs.nixlore.dev>
-In-Reply-To: <199590@nixpkgs.nixlore.dev>
-References: <199590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erigon: 2022.10.01 -> 2.29.0
+Date: Fri, 04 Nov 2022 23:22:25 +0000
+Message-ID: <199586.merged.1667604145@nixpkgs.nixlore.dev>
+In-Reply-To: <199586@nixpkgs.nixlore.dev>
+References: <199586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199590#issuecomment-1304332248
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199586
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 199590` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- python310Packages.aiomysensors
-- python310Packages.asyncio-mqtt
-- python310Packages.python-openzwave-mqtt
-- python39Packages.aiomysensors
-- python39Packages.asyncio-mqtt
-- python39Packages.python-openzwave-mqtt
+Merged into master as 8982f61dd3b58d5520705082069828d87e9fcefc.
