@@ -1,37 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/95] python3Packages.myst-docutils: 0.18.0 -> 0.18.1
-Date: Fri, 04 Nov 2022 07:14:02 +0000
-Message-ID: <199470.patch.335f55958ee5@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/95] python3Packages.nest_asyncio: 1.5.5 -> 1.5.6
+Date: Fri, 04 Nov 2022 07:14:03 +0000
+Message-ID: <199470.patch.70400893fa41@nixpkgs.nixlore.dev>
 In-Reply-To: <199470@nixpkgs.nixlore.dev>
 References: <199470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199470/commits/335f55958ee5d89e5e377610b13ee64c9f01b6ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199470/commits/70400893fa41c13e3fe3573e7fab3be509df298d
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/myst-docutils/default.nix | 4 ++--
+ pkgs/development/python-modules/nest-asyncio/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/myst-docutils/default.nix b/pkgs/development/python-modules/myst-docutils/default.nix
-index c7d9f7999bc7..6746b314c021 100644
---- a/pkgs/development/python-modules/myst-docutils/default.nix
-+++ b/pkgs/development/python-modules/myst-docutils/default.nix
-@@ -13,12 +13,12 @@
+diff --git a/pkgs/development/python-modules/nest-asyncio/default.nix b/pkgs/development/python-modules/nest-asyncio/default.nix
+index faa015d85f31..995641eb9253 100644
+--- a/pkgs/development/python-modules/nest-asyncio/default.nix
++++ b/pkgs/development/python-modules/nest-asyncio/default.nix
+@@ -5,13 +5,13 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "myst-docutils";
--  version = "0.18.0";
-+  version = "0.18.1";
-   format = "pyproject";
+-  version = "1.5.5";
++  version = "1.5.6";
+   pname = "nest_asyncio";
+   disabled = !(pythonAtLeast "3.5");
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-evyIuNLbBWR3KfQMv2lNw6fOgX1+/uMS5cHIbSTYDmA=";
-+    sha256 = "sha256-Dxg5TtQaK4plvRmXZa7AqPFIv/jvUOpV8M/BJohiXj0=";
+-    sha256 = "sha256-5EIpHNlCaYvmGYI6F6hqV1nqvh+GEwhHkN4Yn+nhbWU=";
++    sha256 = "sha256-0mfMH/eUQD999pKWTR0qP6lBj/6io/aFmkOf9IL+8pA=";
    };
  
-   nativeBuildInputs = [
+   # tests not packaged with source dist as of 1.3.2/1.3.2, and
