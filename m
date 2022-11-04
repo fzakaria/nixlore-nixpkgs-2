@@ -2,14 +2,14 @@ From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libsForQt5.qwt: 6.1.6 -> 6.2.0
 Date: Fri, 04 Nov 2022 20:59:30 +0000
-Message-ID: <137804.c1304255373@nixpkgs.nixlore.dev>
+Message-ID: <137804.closed.1667595570@nixpkgs.nixlore.dev>
 In-Reply-To: <137804@nixpkgs.nixlore.dev>
 References: <137804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137804#issuecomment-1304255373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137804
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed by #165335.
+Closed without merging.
