@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.toml-adapt: 0.2.8 -> 0.2.10
-Date: Fri, 04 Nov 2022 11:27:30 +0000
-Message-ID: <199477.merged.1667561250@nixpkgs.nixlore.dev>
-In-Reply-To: <199477@nixpkgs.nixlore.dev>
-References: <199477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wireguard: start new peers when they are added
+Date: Fri, 04 Nov 2022 11:27:37 +0000
+Message-ID: <199416.c1303293106@nixpkgs.nixlore.dev>
+In-Reply-To: <199416@nixpkgs.nixlore.dev>
+References: <199416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199477
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199416#issuecomment-1303293106
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0012eb3013571cd28d7499d5b6b38a7fb233907f.
+Doesn't that mean that the VPN is down for a very short period of time when adding new peers? Shouldn't we make sure that the unit adding a new peer to a VPN is actually started after being added (i.e. deployed)?
