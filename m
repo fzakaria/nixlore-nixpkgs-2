@@ -1,685 +1,86 @@
 From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] tree-sitter/update: move grammar definitions to grammars.toml
-Date: Fri, 04 Nov 2022 18:28:58 +0000
-Message-ID: <199547.patch.8bc700bf496d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] tree-sitter: add README.md
+Date: Fri, 04 Nov 2022 18:28:59 +0000
+Message-ID: <199547.patch.dbb3fc912217@nixpkgs.nixlore.dev>
 In-Reply-To: <199547@nixpkgs.nixlore.dev>
 References: <199547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199547/commits/8bc700bf496daeae33188468ad36a7545dd3dd67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199547/commits/dbb3fc9122174e78e0ec867171220af0fc00285d
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/parsing/tree-sitter/grammars.toml   | 270 ++++++++++++++
- .../tools/parsing/tree-sitter/update.nix      | 352 +-----------------
- 2 files changed, 274 insertions(+), 348 deletions(-)
- create mode 100644 pkgs/development/tools/parsing/tree-sitter/grammars.toml
+ .../tools/parsing/tree-sitter/README.md       | 41 +++++++++++++++++++
+ .../tools/parsing/tree-sitter/default.nix     |  7 +---
+ 2 files changed, 42 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/development/tools/parsing/tree-sitter/README.md
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars.toml b/pkgs/development/tools/parsing/tree-sitter/grammars.toml
+diff --git a/pkgs/development/tools/parsing/tree-sitter/README.md b/pkgs/development/tools/parsing/tree-sitter/README.md
 new file mode 100644
-index 000000000000..343db97a0cc8
+index 000000000000..5d4e5a2272a7
 --- /dev/null
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars.toml
-@@ -0,0 +1,270 @@
-+# Grammar list:
-+# https://github.com/tree-sitter/tree-sitter/blob/master/docs/index.md
++++ b/pkgs/development/tools/parsing/tree-sitter/README.md
+@@ -0,0 +1,41 @@
++# tree-sitter libraries, binaries & grammars
 +
-+# Grammars we want to fetch from the tree-sitter github orga
-+knownTreeSitterOrgGrammarRepos = [
-+  "tree-sitter-javascript",
-+  "tree-sitter-c",
-+  "tree-sitter-json",
-+  "tree-sitter-cpp",
-+  "tree-sitter-ruby",
-+  "tree-sitter-go",
-+  "tree-sitter-c-sharp",
-+  "tree-sitter-python",
-+  "tree-sitter-typescript",
-+  "tree-sitter-rust",
-+  "tree-sitter-bash",
-+  "tree-sitter-php",
-+  "tree-sitter-java",
-+  "tree-sitter-scala",
-+  "tree-sitter-ocaml",
-+  "tree-sitter-julia",
-+  "tree-sitter-agda",
-+  "tree-sitter-fluent",
-+  "tree-sitter-html",
-+  "tree-sitter-haskell",
-+  "tree-sitter-regex",
-+  "tree-sitter-css",
-+  "tree-sitter-verilog",
-+  "tree-sitter-jsdoc",
-+  "tree-sitter-ql",
-+  "tree-sitter-ql-dbscheme",
-+  "tree-sitter-embedded-template",
-+  "tree-sitter-tsq",
-+  "tree-sitter-toml",
-+]
-+# repos of the tree-sitter github orga we want to ignore (not grammars)
-+ignoredTreeSitterOrgRepos = [
-+  "tree-sitter",
-+  "tree-sitter-cli",
-+  # this is the haskell language bindings, tree-sitter-haskell is the grammar
-+  "haskell-tree-sitter",
-+  # this is the ruby language bindings, tree-sitter-ruby is the grammar
-+  "ruby-tree-sitter.old",
-+  # this is the (unmaintained) rust language bindings, tree-sitter-rust is the grammar
-+  "rust-tree-sitter",
-+  # this is the nodejs language bindings, tree-sitter-javascript is the grammar
-+  "node-tree-sitter",
-+  # this is the python language bindings, tree-sitter-python is the grammar
-+  "py-tree-sitter",
-+  # afl fuzzing for tree sitter
-+  "afl-tree-sitter",
-+  # archived
-+  "highlight-schema",
-+  # website
-+  "tree-sitter.github.io",
-+  # not maintained
-+  "tree-sitter-razor",
-+  # rust library for constructing arbitrary graph structures from source code
-+  "tree-sitter-graph",
-+  # abandoned
-+  "tree-sitter-swift",
-+]
++This packages tree sitter and its grammars.
 +
-+# Additional grammars that are not in the official github orga.
-+# If you need a grammar that already exists in the official orga,
-+# make sure to give it a different name.
-+[otherGrammars.tree-sitter-beancount]
-+orga = "polarmutex"
-+repo = "tree-sitter-beancount"
-+[otherGrammars.tree-sitter-clojure]
-+orga = "sogaiu"
-+repo = "tree-sitter-clojure"
-+[otherGrammars.tree-sitter-comment]
-+orga = "stsewd"
-+repo = "tree-sitter-comment"
-+[otherGrammars.tree-sitter-dart]
-+orga = "usernobody14"
-+repo = "tree-sitter-dart"
-+[otherGrammars.tree-sitter-elisp]
-+orga = "wilfred"
-+repo = "tree-sitter-elisp"
-+[otherGrammars.tree-sitter-nix]
-+orga = "cstrahan"
-+repo = "tree-sitter-nix"
-+[otherGrammars.tree-sitter-latex]
-+orga = "latex-lsp"
-+repo = "tree-sitter-latex"
-+[otherGrammars.tree-sitter-lua]
-+orga = "MunifTanjim"
-+repo = "tree-sitter-lua"
-+[otherGrammars.tree-sitter-fennel]
-+orga = "travonted"
-+repo = "tree-sitter-fennel"
-+[otherGrammars.tree-sitter-make]
-+orga = "alemuller"
-+repo = "tree-sitter-make"
-+[otherGrammars.tree-sitter-markdown]
-+orga = "MDeiml"
-+repo = "tree-sitter-markdown"
-+[otherGrammars.tree-sitter-rego]
-+orga = "FallenAngel97"
-+repo = "tree-sitter-rego"
-+[otherGrammars.tree-sitter-rst]
-+orga = "stsewd"
-+repo = "tree-sitter-rst"
-+[otherGrammars.tree-sitter-svelte]
-+orga = "Himujjal"
-+repo = "tree-sitter-svelte"
-+[otherGrammars.tree-sitter-sql]
-+orga = "m-novikov"
-+repo = "tree-sitter-sql"
-+[otherGrammars.tree-sitter-vim]
-+orga = "vigoux"
-+repo = "tree-sitter-viml"
-+[otherGrammars.tree-sitter-yaml]
-+orga = "ikatyang"
-+repo = "tree-sitter-yaml"
-+[otherGrammars.tree-sitter-zig]
-+orga = "maxxnino"
-+repo = "tree-sitter-zig"
-+[otherGrammars.tree-sitter-fish]
-+orga = "ram02z"
-+repo = "tree-sitter-fish"
-+[otherGrammars.tree-sitter-dot]
-+orga = "rydesun"
-+repo = "tree-sitter-dot"
-+[otherGrammars.tree-sitter-norg]
-+orga = "nvim-neorg"
-+repo = "tree-sitter-norg"
-+[otherGrammars.tree-sitter-commonlisp]
-+orga = "thehamsta"
-+repo = "tree-sitter-commonlisp"
-+[otherGrammars.tree-sitter-cuda]
-+orga = "thehamsta"
-+repo = "tree-sitter-cuda"
-+[otherGrammars.tree-sitter-glsl]
-+orga = "thehamsta"
-+repo = "tree-sitter-glsl"
-+[otherGrammars.tree-sitter-dockerfile]
-+orga = "camdencheek"
-+repo = "tree-sitter-dockerfile"
-+[otherGrammars.tree-sitter-ledger]
-+orga = "cbarrete"
-+repo = "tree-sitter-ledger"
-+[otherGrammars.tree-sitter-gomod]
-+orga = "camdencheek"
-+repo = "tree-sitter-go-mod"
-+[otherGrammars.tree-sitter-gowork]
-+orga = "omertuc"
-+repo = "tree-sitter-go-work"
-+[otherGrammars.tree-sitter-graphql]
-+orga = "bkegley"
-+repo = "tree-sitter-graphql"
-+[otherGrammars.tree-sitter-pgn]
-+orga = "rolandwalker"
-+repo = "tree-sitter-pgn"
-+[otherGrammars.tree-sitter-perl]
-+orga = "ganezdragon"
-+repo = "tree-sitter-perl"
-+[otherGrammars.tree-sitter-kotlin]
-+orga = "fwcd"
-+repo = "tree-sitter-kotlin"
-+[otherGrammars.tree-sitter-scss]
-+orga = "serenadeai"
-+repo = "tree-sitter-scss"
-+[otherGrammars.tree-sitter-erlang]
-+orga = "abstractmachineslab"
-+repo = "tree-sitter-erlang"
-+[otherGrammars.tree-sitter-elixir]
-+orga = "elixir-lang"
-+repo = "tree-sitter-elixir"
-+[otherGrammars.tree-sitter-surface]
-+orga = "connorlay"
-+repo = "tree-sitter-surface"
-+[otherGrammars.tree-sitter-heex]
-+orga = "connorlay"
-+repo = "tree-sitter-heex"
-+[otherGrammars.tree-sitter-supercollider]
-+orga = "madskjeldgaard"
-+repo = "tree-sitter-supercollider"
-+[otherGrammars.tree-sitter-tlaplus]
-+orga = "tlaplus-community"
-+repo = "tree-sitter-tlaplus"
-+[otherGrammars.tree-sitter-glimmer]
-+orga = "alexlafroscia"
-+repo = "tree-sitter-glimmer"
-+[otherGrammars.tree-sitter-pug]
-+orga = "zealot128"
-+repo = "tree-sitter-pug"
-+[otherGrammars.tree-sitter-vue]
-+orga = "ikatyang"
-+repo = "tree-sitter-vue"
-+[otherGrammars.tree-sitter-elm]
-+orga = "elm-tooling"
-+repo = "tree-sitter-elm"
-+[otherGrammars.tree-sitter-yang]
-+orga = "hubro"
-+repo = "tree-sitter-yang"
-+[otherGrammars.tree-sitter-query]
-+orga = "nvim-treesitter"
-+repo = "tree-sitter-query"
-+[otherGrammars.tree-sitter-sparql]
-+orga = "bonabeavis"
-+repo = "tree-sitter-sparql"
-+[otherGrammars.tree-sitter-gdscript]
-+orga = "prestonknopp"
-+repo = "tree-sitter-gdscript"
-+[otherGrammars.tree-sitter-godot-resource]
-+orga = "prestonknopp"
-+repo = "tree-sitter-godot-resource"
-+[otherGrammars.tree-sitter-turtle]
-+orga = "bonabeavis"
-+repo = "tree-sitter-turtle"
-+[otherGrammars.tree-sitter-devicetree]
-+orga = "joelspadin"
-+repo = "tree-sitter-devicetree"
-+[otherGrammars.tree-sitter-r]
-+orga = "r-lib"
-+repo = "tree-sitter-r"
-+[otherGrammars.tree-sitter-bibtex]
-+orga = "latex-lsp"
-+repo = "tree-sitter-bibtex"
-+[otherGrammars.tree-sitter-fortran]
-+orga = "stadelmanma"
-+repo = "tree-sitter-fortran"
-+[otherGrammars.tree-sitter-cmake]
-+orga = "uyha"
-+repo = "tree-sitter-cmake"
-+[otherGrammars.tree-sitter-janet-simple]
-+orga = "sogaiu"
-+repo = "tree-sitter-janet-simple"
-+[otherGrammars.tree-sitter-json5]
-+orga = "joakker"
-+repo = "tree-sitter-json5"
-+[otherGrammars.tree-sitter-pioasm]
-+orga = "leo60228"
-+repo = "tree-sitter-pioasm"
-+[otherGrammars.tree-sitter-hjson]
-+orga = "winston0410"
-+repo = "tree-sitter-hjson"
-+[otherGrammars.tree-sitter-llvm]
-+orga = "benwilliamgraham"
-+repo = "tree-sitter-llvm"
-+[otherGrammars.tree-sitter-http]
-+orga = "ntbbloodbath"
-+repo = "tree-sitter-http"
-+[otherGrammars.tree-sitter-prisma]
-+orga = "victorhqc"
-+repo = "tree-sitter-prisma"
-+[otherGrammars.tree-sitter-org-nvim]
-+orga = "milisims"
-+repo = "tree-sitter-org"
-+[otherGrammars.tree-sitter-hcl]
-+orga = "MichaHoffmann"
-+repo = "tree-sitter-hcl"
-+[otherGrammars.tree-sitter-scheme]
-+orga = "6cdh"
-+repo = "tree-sitter-scheme"
-+[otherGrammars.tree-sitter-tiger]
-+orga = "ambroisie"
-+repo = "tree-sitter-tiger"
-+[otherGrammars.tree-sitter-nickel]
-+orga = "nickel-lang"
-+repo = "tree-sitter-nickel"
-+[otherGrammars.tree-sitter-smithy]
-+orga = "indoorvivants"
-+repo = "tree-sitter-smithy"
-+[otherGrammars.tree-sitter-jsonnet]
-+orga = "sourcegraph"
-+repo = "tree-sitter-jsonnet"
-diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
-index ad62530ee31d..ff4f7feeb2da 100644
---- a/pkgs/development/tools/parsing/tree-sitter/update.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/update.nix
-@@ -9,350 +9,10 @@
- , xe
++The grammar descriptions can be found in [./grammars.toml]().
++
++## Updating tree-sitter
++
++1) change all hashes at the beginning of [./default.nix]().
++2) Update the grammars (see below)
++
++## Updating all grammars
++
++First you need a github Personal Access Token, otherwise it runs into rate limits.
++Go to https://github.com/settings/tokens and generate a classic token, copy the secret.
++
++You generate the update script and run it:
++
++```bash
++$ nix-build -A tree-sitter.updater.update-all-grammars
++$ env GITHUB_TOKEN=<secret token> ./result
++```
++
++This will prefetch all repos mentioned in [./grammars.toml]() and put their new hashes
++into the [./grammars]() directory.
++
++If a new repository was added to the `github.com/tree-sitter` organization,
++the update process will throw an error and you need to add the new repo to
++either `knownTreeSitterOrgGrammarRepos` (if it’s a grammar) or to
++`ignoredTreeSitterOrgRepos`.
++This is to make sure we always package every official grammar.
++
++## Adding a third-party grammar
++
++Add it to the `otherGrammars` section in [./grammars.toml]().
++The grammar name has to be unique among all grammars (upstream and third party).
++
++## Deleting a grammar
++
++In case a grammar needs to be removed, please remove the generated outputs
++in the [./grammar]() directory manually.
+diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
+index ce604fa19a7e..3c59e03db9e9 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/default.nix
+@@ -23,13 +23,8 @@
+ , extraGrammars ? { }
  }:
  
--# Grammar list:
--# https://github.com/tree-sitter/tree-sitter/blob/master/docs/index.md
- 
+-# TODO: move to carnix or https://github.com/kolloch/crate2nix
  let
--  # Grammars we want to fetch from the tree-sitter github orga
--  knownTreeSitterOrgGrammarRepos = [
--    "tree-sitter-javascript"
--    "tree-sitter-c"
--    "tree-sitter-json"
--    "tree-sitter-cpp"
--    "tree-sitter-ruby"
--    "tree-sitter-go"
--    "tree-sitter-c-sharp"
--    "tree-sitter-python"
--    "tree-sitter-typescript"
--    "tree-sitter-rust"
--    "tree-sitter-bash"
--    "tree-sitter-php"
--    "tree-sitter-java"
--    "tree-sitter-scala"
--    "tree-sitter-ocaml"
--    "tree-sitter-julia"
--    "tree-sitter-agda"
--    "tree-sitter-fluent"
--    "tree-sitter-html"
--    "tree-sitter-haskell"
--    "tree-sitter-regex"
--    "tree-sitter-css"
--    "tree-sitter-verilog"
--    "tree-sitter-jsdoc"
--    "tree-sitter-ql"
--    "tree-sitter-ql-dbscheme"
--    "tree-sitter-embedded-template"
--    "tree-sitter-tsq"
--    "tree-sitter-toml"
--  ];
--  knownTreeSitterOrgGrammarReposJson = jsonFile "known-tree-sitter-org-grammar-repos" knownTreeSitterOrgGrammarRepos;
-+  grammarsToml = builtins.fromTOML (builtins.readFile ./grammars.toml);
- 
--  # repos of the tree-sitter github orga we want to ignore (not grammars)
--  ignoredTreeSitterOrgRepos = [
--    "tree-sitter"
--    "tree-sitter-cli"
--    # this is the haskell language bindings, tree-sitter-haskell is the grammar
--    "haskell-tree-sitter"
--    # this is the ruby language bindings, tree-sitter-ruby is the grammar
--    "ruby-tree-sitter.old"
--    # this is the (unmaintained) rust language bindings, tree-sitter-rust is the grammar
--    "rust-tree-sitter"
--    # this is the nodejs language bindings, tree-sitter-javascript is the grammar
--    "node-tree-sitter"
--    # this is the python language bindings, tree-sitter-python is the grammar
--    "py-tree-sitter"
--    # afl fuzzing for tree sitter
--    "afl-tree-sitter"
--    # archived
--    "highlight-schema"
--    # website
--    "tree-sitter.github.io"
--    # not maintained
--    "tree-sitter-razor"
--    # rust library for constructing arbitrary graph structures from source code
--    "tree-sitter-graph"
--    # abandoned
--    "tree-sitter-swift"
--  ];
--  ignoredTreeSitterOrgReposJson = jsonFile "ignored-tree-sitter-org-repos" ignoredTreeSitterOrgRepos;
--
--  # Additional grammars that are not in the official github orga.
--  # If you need a grammar that already exists in the official orga,
--  # make sure to give it a different name.
--  otherGrammars = {
--    "tree-sitter-beancount" = {
--      orga = "polarmutex";
--      repo = "tree-sitter-beancount";
--    };
--    "tree-sitter-clojure" = {
--      orga = "sogaiu";
--      repo = "tree-sitter-clojure";
--    };
--    "tree-sitter-comment" = {
--      orga = "stsewd";
--      repo = "tree-sitter-comment";
--    };
--    "tree-sitter-dart" = {
--      orga = "usernobody14";
--      repo = "tree-sitter-dart";
--    };
--    "tree-sitter-elisp" = {
--      orga = "wilfred";
--      repo = "tree-sitter-elisp";
--    };
--    "tree-sitter-nix" = {
--      orga = "cstrahan";
--      repo = "tree-sitter-nix";
--    };
--    "tree-sitter-latex" = {
--      orga = "latex-lsp";
--      repo = "tree-sitter-latex";
--    };
--    "tree-sitter-lua" = {
--      orga = "MunifTanjim";
--      repo = "tree-sitter-lua";
--    };
--    "tree-sitter-fennel" = {
--      orga = "travonted";
--      repo = "tree-sitter-fennel";
--    };
--    "tree-sitter-make" = {
--      orga = "alemuller";
--      repo = "tree-sitter-make";
--    };
--    "tree-sitter-markdown" = {
--      orga = "MDeiml";
--      repo = "tree-sitter-markdown";
--    };
--    "tree-sitter-rego" = {
--      orga = "FallenAngel97";
--      repo = "tree-sitter-rego";
--    };
--    "tree-sitter-rst" = {
--      orga = "stsewd";
--      repo = "tree-sitter-rst";
--    };
--    "tree-sitter-svelte" = {
--      orga = "Himujjal";
--      repo = "tree-sitter-svelte";
--    };
--    "tree-sitter-sql" = {
--      orga = "m-novikov";
--      repo = "tree-sitter-sql";
--    };
--    "tree-sitter-vim" = {
--      orga = "vigoux";
--      repo = "tree-sitter-viml";
--    };
--    "tree-sitter-yaml" = {
--      orga = "ikatyang";
--      repo = "tree-sitter-yaml";
--    };
--    "tree-sitter-zig" = {
--      orga = "maxxnino";
--      repo = "tree-sitter-zig";
--    };
--    "tree-sitter-fish" = {
--      orga = "ram02z";
--      repo = "tree-sitter-fish";
--    };
--    "tree-sitter-dot" = {
--      orga = "rydesun";
--      repo = "tree-sitter-dot";
--    };
--    "tree-sitter-norg" = {
--      orga = "nvim-neorg";
--      repo = "tree-sitter-norg";
--    };
--    "tree-sitter-commonlisp" = {
--      orga = "thehamsta";
--      repo = "tree-sitter-commonlisp";
--    };
--    "tree-sitter-cuda" = {
--      orga = "thehamsta";
--      repo = "tree-sitter-cuda";
--    };
--    "tree-sitter-glsl" = {
--      orga = "thehamsta";
--      repo = "tree-sitter-glsl";
--    };
--    "tree-sitter-dockerfile" = {
--      orga = "camdencheek";
--      repo = "tree-sitter-dockerfile";
--    };
--    "tree-sitter-ledger" = {
--      orga = "cbarrete";
--      repo = "tree-sitter-ledger";
--    };
--    "tree-sitter-gomod" = {
--      orga = "camdencheek";
--      repo = "tree-sitter-go-mod";
--    };
--    "tree-sitter-gowork" = {
--      orga = "omertuc";
--      repo = "tree-sitter-go-work";
--    };
--    "tree-sitter-graphql" = {
--      orga = "bkegley";
--      repo = "tree-sitter-graphql";
--    };
--    "tree-sitter-pgn" = {
--      orga = "rolandwalker";
--      repo = "tree-sitter-pgn";
--    };
--    "tree-sitter-perl" = {
--      orga = "ganezdragon";
--      repo = "tree-sitter-perl";
--    };
--    "tree-sitter-kotlin" = {
--      orga = "fwcd";
--      repo = "tree-sitter-kotlin";
--    };
--    "tree-sitter-scss" = {
--      orga = "serenadeai";
--      repo = "tree-sitter-scss";
--    };
--    "tree-sitter-erlang" = {
--      orga = "abstractmachineslab";
--      repo = "tree-sitter-erlang";
--    };
--    "tree-sitter-elixir" = {
--      orga = "elixir-lang";
--      repo = "tree-sitter-elixir";
--    };
--    "tree-sitter-surface" = {
--      orga = "connorlay";
--      repo = "tree-sitter-surface";
--    };
--    "tree-sitter-heex" = {
--      orga = "connorlay";
--      repo = "tree-sitter-heex";
--    };
--    "tree-sitter-supercollider" = {
--      orga = "madskjeldgaard";
--      repo = "tree-sitter-supercollider";
--    };
--    "tree-sitter-tlaplus" = {
--      orga = "tlaplus-community";
--      repo = "tree-sitter-tlaplus";
--    };
--    "tree-sitter-glimmer" = {
--      orga = "alexlafroscia";
--      repo = "tree-sitter-glimmer";
--    };
--    "tree-sitter-pug" = {
--      orga = "zealot128";
--      repo = "tree-sitter-pug";
--    };
--    "tree-sitter-vue" = {
--      orga = "ikatyang";
--      repo = "tree-sitter-vue";
--    };
--    "tree-sitter-elm" = {
--      orga = "elm-tooling";
--      repo = "tree-sitter-elm";
--    };
--    "tree-sitter-yang" = {
--      orga = "hubro";
--      repo = "tree-sitter-yang";
--    };
--    "tree-sitter-query" = {
--      orga = "nvim-treesitter";
--      repo = "tree-sitter-query";
--    };
--    "tree-sitter-sparql" = {
--      orga = "bonabeavis";
--      repo = "tree-sitter-sparql";
--    };
--    "tree-sitter-gdscript" = {
--      orga = "prestonknopp";
--      repo = "tree-sitter-gdscript";
--    };
--    "tree-sitter-godot-resource" = {
--      orga = "prestonknopp";
--      repo = "tree-sitter-godot-resource";
--    };
--    "tree-sitter-turtle" = {
--      orga = "bonabeavis";
--      repo = "tree-sitter-turtle";
--    };
--    "tree-sitter-devicetree" = {
--      orga = "joelspadin";
--      repo = "tree-sitter-devicetree";
--    };
--    "tree-sitter-r" = {
--      orga = "r-lib";
--      repo = "tree-sitter-r";
--    };
--    "tree-sitter-bibtex" = {
--      orga = "latex-lsp";
--      repo = "tree-sitter-bibtex";
--    };
--    "tree-sitter-fortran" = {
--      orga = "stadelmanma";
--      repo = "tree-sitter-fortran";
--    };
--    "tree-sitter-cmake" = {
--      orga = "uyha";
--      repo = "tree-sitter-cmake";
--    };
--    "tree-sitter-janet-simple" = {
--      orga = "sogaiu";
--      repo = "tree-sitter-janet-simple";
--    };
--    "tree-sitter-json5" = {
--      orga = "joakker";
--      repo = "tree-sitter-json5";
--    };
--    "tree-sitter-pioasm" = {
--      orga = "leo60228";
--      repo = "tree-sitter-pioasm";
--    };
--    "tree-sitter-hjson" = {
--      orga = "winston0410";
--      repo = "tree-sitter-hjson";
--    };
--    "tree-sitter-llvm" = {
--      orga = "benwilliamgraham";
--      repo = "tree-sitter-llvm";
--    };
--    "tree-sitter-http" = {
--      orga = "ntbbloodbath";
--      repo = "tree-sitter-http";
--    };
--    "tree-sitter-prisma" = {
--      orga = "victorhqc";
--      repo = "tree-sitter-prisma";
--    };
--    "tree-sitter-org-nvim" = {
--      orga = "milisims";
--      repo = "tree-sitter-org";
--    };
--    "tree-sitter-hcl" = {
--      orga = "MichaHoffmann";
--      repo = "tree-sitter-hcl";
--    };
--    "tree-sitter-scheme" = {
--      orga = "6cdh";
--      repo = "tree-sitter-scheme";
--    };
--    "tree-sitter-tiger" = {
--      orga = "ambroisie";
--      repo = "tree-sitter-tiger";
--    };
--    "tree-sitter-nickel" = {
--      orga = "nickel-lang";
--      repo = "tree-sitter-nickel";
--    };
--    "tree-sitter-smithy" = {
--      orga = "indoorvivants";
--      repo = "tree-sitter-smithy";
--    };
--    "tree-sitter-jsonnet" = {
--      orga = "sourcegraph";
--      repo = "tree-sitter-jsonnet";
--    };
--  };
- 
-   allGrammars =
-     let
-@@ -366,10 +26,10 @@ let
-                 inherit repo;
-               };
-             })
--          knownTreeSitterOrgGrammarRepos);
-+          grammarsToml.knownTreeSitterOrgGrammarRepos);
- 
-     in
--    mergeAttrsUnique otherGrammars treeSitterOrgaGrammars;
-+    mergeAttrsUnique grammarsToml.otherGrammars treeSitterOrgaGrammars;
- 
-   # TODO: move to lib
-   mergeAttrsUnique = left: right:
-@@ -394,7 +54,7 @@ let
-         nix-prefetch-git = "${nix-prefetch-git}/bin/nix-prefetch-git";
-         printf = "${coreutils}/bin/printf";
-       };
--      inherit
-+      inherit (grammarsToml)
-         knownTreeSitterOrgGrammarRepos
-         ignoredTreeSitterOrgRepos
-         ;
-@@ -410,10 +70,6 @@ let
-       ${script} "$@"
-   '';
- 
--  foreachSh = attrs: f:
--    lib.concatMapStringsSep "\n" f
--      (lib.mapAttrsToList (k: v: { name = k; } // v) attrs);
--
-   jsonNewlines = lib.concatMapStringsSep "\n" (lib.generators.toJSON {});
- 
-   # Run the given script for each of the attr list.
+-  # to update:
+-  # 1) change all these hashes
+-  # 2) nix-build -A tree-sitter.updater.update-all-grammars
+-  # 3) Set GITHUB_TOKEN env variable to avoid api rate limit (Use a Personal Access Token from https://github.com/settings/tokens It does not need any permissions)
+-  # 4) run the ./result script that is output by that (it updates ./grammars)
++  # to update: see ./README.md
+   version = "0.20.7";
+   sha256 = "sha256-5ILiN5EfJ7WpeYBiXynfcLucdp8zmxVOj4gLkaFQYts=";
+   cargoSha256 = "sha256-V4frCaU5QzTx3ujdaplw7vNkosbzyXHQvE+T7ntVOtU=";
