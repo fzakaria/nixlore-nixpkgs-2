@@ -1,15 +1,25 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] arrow-cpp: 9.0.0 -> 10.0.1
-Date: Fri, 04 Nov 2022 12:40:31 +0000
-Message-ID: <198805.c1303454651@nixpkgs.nixlore.dev>
-In-Reply-To: <198805@nixpkgs.nixlore.dev>
-References: <198805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: add option mediaAutoRemove
+Date: Fri, 04 Nov 2022 12:43:02 +0000
+Message-ID: <199040.rc1013979284@nixpkgs.nixlore.dev>
+In-Reply-To: <199040.rc1010929841@nixpkgs.nixlore.dev>
+References: <199040@nixpkgs.nixlore.dev> <199040.rc1010929841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198805#issuecomment-1303454651
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199040#discussion_r1013979284
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tobim Added `sqlite` to `buildInputs` when `enableFlight = true`
+> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+> @@ -425,6 +425,14 @@ in {
+>            Do automatic database migrations.
+>          '';
+>        };
+> +
+> +      mediaAutoRemove = lib.mkOption {
+> +        type = lib.types.bool;
+> +        default = true;
+
+Fine like this?
