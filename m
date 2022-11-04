@@ -1,27 +1,29 @@
-From: "KFearsoff" <KFearsoff@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nixos/grafana: documentation/warning improvements after #191768
-Date: Fri, 04 Nov 2022 13:37:28 +0000
-Message-ID: <199150.rc1014031839@nixpkgs.nixlore.dev>
-In-Reply-To: <199150.patch.4a73fad51552@nixpkgs.nixlore.dev>
-References: <199150@nixpkgs.nixlore.dev> <199150.patch.4a73fad51552@nixpkgs.nixlore.dev>
+Subject: Re: minio: Module broken for existing users due to legacy `fs` backend no longer being supported
+Date: Fri, 04 Nov 2022 13:39:43 +0000
+Message-ID: <199318.c1303553180@nixpkgs.nixlore.dev>
+In-Reply-To: <199318@nixpkgs.nixlore.dev>
+References: <199318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199150#discussion_r1014031839
-X-GitHub-Login: KFearsoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199318#issuecomment-1303553180
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-> @@ -304,9 +304,65 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
-> [...]
-> +      provisioning files from non-NixOS Grafana instances that you also want to
-> +      deploy to NixOS.
-> +
-> +    - [](#opt-services.grafana.provision.notifiers) is not affected by this change because
-> +      this feature will is deprecated by Grafana and will probably removed in Grafana 10.
-> +      It's recommended to use `services.grafana.provision.alerting.contactPoints` instead.
-> +
-> +  - It's possible to configure Grafana's new alerting via `services.grafana.provision.alerting`.
+The problem is not `--config-dir`, it's only deprecated but still there.
 
-We have a duplicate doc entry two lines below.
+It seems there is a different issue, but it only affects users with existing data. That's why the test didn't catch it.
+
+From the [documentation](https://min.io/docs/minio/linux/operations/install-deploy-manage/deploy-minio-single-node-single-drive.html#deploy-minio-single-node-single-drive)
+
+> Important
+
+> [RELEASE.2022-10-29T06-21-33Z](https://github.com/minio/minio/releases/tag/RELEASE.2022-10-29T06-21-33Z) fully removes the [deprecated Gateway/Filesystem](https://blog.min.io/deprecation-of-the-minio-gateway/) backends. MinIO returns an error if it starts up and detects existing Filesystem backend files.
+
+> To migrate from an FS-backend deployment, use [mc mirror](https://min.io/docs/minio/linux/reference/minio-mc/mc-mirror.html#command-mc.mirror) or [mc cp](https://min.io/docs/minio/linux/reference/minio-mc/mc-cp.html#command-mc.cp) to copy your data over to a new MinIO SNSD deployment. You should also recreate any necessary users, groups, policies, and bucket configurations on the SNSD deployment.
+
+It seems there is no easy way except for the user to manually do the migration.
+
+Any ideas?
