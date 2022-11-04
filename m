@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] code-server: 4.0.1 -> 4.8.3
-Date: Fri, 04 Nov 2022 00:16:03 +0000
-Message-ID: <198791.r1167801090@nixpkgs.nixlore.dev>
-In-Reply-To: <198791@nixpkgs.nixlore.dev>
-References: <198791@nixpkgs.nixlore.dev>
+Subject: Re: cpython dev headers
+Date: Fri, 04 Nov 2022 00:36:29 +0000
+Message-ID: <199037.c1302824338@nixpkgs.nixlore.dev>
+In-Reply-To: <199037@nixpkgs.nixlore.dev>
+References: <199037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198791#pullrequestreview-1167801090
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199037#issuecomment-1302824338
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit message for the package should be ``code-server: 4.0.1 -> 4.8.1``
+If you provide a test project that exhibits a failure message due to not being able to find some files, I can try to help you use the building blocks that Sandro mentions.
