@@ -1,13 +1,13 @@
-From: "tu-maurice" <tu-maurice@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] btrbk: Use sudo or doas based on configuration
-Date: Fri, 04 Nov 2022 14:02:54 +0000
-Message-ID: <191974.rc1014059140@nixpkgs.nixlore.dev>
+Date: Fri, 04 Nov 2022 14:22:56 +0000
+Message-ID: <191974.rc1014082445@nixpkgs.nixlore.dev>
 In-Reply-To: <191974.rc1002765040@nixpkgs.nixlore.dev>
 References: <191974@nixpkgs.nixlore.dev> <191974.rc1002765040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191974#discussion_r1014059140
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191974#discussion_r1014082445
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    meta = with pkgs.lib; {
 > +      maintainers = with maintainers; [ symphorien tu-maurice ];
 
-What exactly are you asking about? the test? the name of the test? the fact that I've added myself as maintainer?
+You also added @symphorien as a maintainer. Just wanna double check if it's intentional.
