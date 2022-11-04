@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "booniepepper" <booniepepper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Gitlab tools
-Date: Fri, 04 Nov 2022 11:41:50 +0000
-Message-ID: <192813.merged.1667562110@nixpkgs.nixlore.dev>
-In-Reply-To: <192813@nixpkgs.nixlore.dev>
-References: <192813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] sigi: 3.4.2 -> 3.4.3
+Date: Fri, 04 Nov 2022 18:27:06 +0000
+Message-ID: <192745.r1169026346@nixpkgs.nixlore.dev>
+In-Reply-To: <192745@nixpkgs.nixlore.dev>
+References: <192745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192813
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192745#pullrequestreview-1169026346
+X-GitHub-Login: booniepepper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec3c2c40af076496058d201e00067717e01e5836.
+Approved.
+
+Reviewed-by: booniepepper <booniepepper@users.noreply.github.com>
