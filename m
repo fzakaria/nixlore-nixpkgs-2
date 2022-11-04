@@ -1,122 +1,86 @@
 From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] tree-sitter/update: move list construction to allGrammars & docs
-Date: Fri, 04 Nov 2022 21:01:04 +0000
-Message-ID: <199566.patch.93473a51b014@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] tree-sitter/update: only pass necessary data to final print command
+Date: Fri, 04 Nov 2022 21:01:05 +0000
+Message-ID: <199566.patch.87a1b06eb83e@nixpkgs.nixlore.dev>
 In-Reply-To: <199566@nixpkgs.nixlore.dev>
 References: <199566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199566/commits/93473a51b014b9adbecd133438c3f658763671ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199566/commits/87a1b06eb83ea0bb7c5d1e9c0d9d257205d3569e
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The allGrammars had to be patched at both use-sites, so let’s pull
-that into the original definition.
-
-Adds a few more docstrings.
+`repo` and `orga` are not required to print the `default.nix`. This
+will be relevant because `gitlab` is going to be added, which does not
+have these two fields.
 ---
- .../tools/parsing/tree-sitter/update.nix      | 46 ++++++++++++-------
- 1 file changed, 29 insertions(+), 17 deletions(-)
+ .../tools/parsing/tree-sitter/update.nix         | 10 ++++++----
+ .../tools/parsing/tree-sitter/update_impl.py     | 16 ++++------------
+ 2 files changed, 10 insertions(+), 16 deletions(-)
 
 diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
-index ff4f7feeb2da..a01ad36b34ae 100644
+index a01ad36b34ae..4d1d12e6edb9 100644
 --- a/pkgs/development/tools/parsing/tree-sitter/update.nix
 +++ b/pkgs/development/tools/parsing/tree-sitter/update.nix
-@@ -16,6 +16,7 @@ let
+@@ -118,10 +118,12 @@ let
  
-   allGrammars =
-     let
-+      # All grammars in the tree sitter orga we know of
-       treeSitterOrgaGrammars =
-         lib.listToAttrs (map
-           (repo:
-@@ -28,8 +29,18 @@ let
-             })
-           grammarsToml.knownTreeSitterOrgGrammarRepos);
- 
-+      merged =
-+        mergeAttrsUnique
-+          grammarsToml.otherGrammars
-+          treeSitterOrgaGrammars;
-     in
--    mergeAttrsUnique grammarsToml.otherGrammars treeSitterOrgaGrammars;
-+      # a list of {nixRepoAttrName, orga, repo}
-+      lib.mapAttrsToList
-+        (nixRepoAttrName: attrs: attrs // {
-+          inherit nixRepoAttrName;
-+        })
-+        merged;
-+
- 
-   # TODO: move to lib
-   mergeAttrsUnique = left: right:
-@@ -45,8 +56,6 @@ let
- 
- 
- 
--  jsonFile = name: val: (formats.json { }).generate name val;
--
-   # implementation of the updater
-   updateImpl = passArgs "updateImpl-with-args" {
-       binaries = {
-@@ -70,7 +79,11 @@ let
-       ${script} "$@"
-   '';
- 
-+  # a list of nix values as a newline-separated json string,
-+  # one entry per line
-   jsonNewlines = lib.concatMapStringsSep "\n" (lib.generators.toJSON {});
-+  # a pretty-printed value as json file
-+  jsonFile = name: val: (formats.json { }).generate name val;
- 
-   # Run the given script for each of the attr list.
-   # The attrs are passed to the script as a json value.
-@@ -83,9 +96,14 @@ let
-   # This will depend on your local environment, but that is intentional.
-   outputDir = "${toString ./.}/grammars";
- 
-+  # final script
-   update-all-grammars = writeShellScript "update-all-grammars.sh" ''
-     set -euo pipefail
--   ${updateImpl} fetch-and-check-tree-sitter-repos '{}'
-+
-+    # first make sure we know about all upsteam repos
-+    ${updateImpl} fetch-and-check-tree-sitter-repos '{}'
-+
-+    # Then write one json file for each prefetched repo, in parallel
-     echo "writing files to ${outputDir}" 1>&2
-     mkdir -p "${outputDir}"
-     ${forEachParallel
-@@ -93,23 +111,17 @@ let
-         (writeShellScript "fetch-repo" ''
-             ${updateImpl} fetch-repo "$1"
-         '')
--        (lib.mapAttrsToList
--          (nixRepoAttrName: attrs: attrs // {
--            inherit
--              nixRepoAttrName
--              outputDir;
--          })
-+        (map
-+          (grammar: grammar // { inherit outputDir; })
-           allGrammars)
-     }
-+
-+    # finally, write a default.nix that calls all grammars
+     # finally, write a default.nix that calls all grammars
      ${updateImpl} print-all-grammars-nix-file "$(< ${
-         jsonFile "all-grammars.json" {
--          allGrammars =
--            (lib.mapAttrsToList
--              (nixRepoAttrName: attrs: attrs // {
--                inherit nixRepoAttrName;
--              })
--              allGrammars);
--          inherit outputDir;
-+          inherit
-+            allGrammars
-+            outputDir;
+-        jsonFile "all-grammars.json" {
+-          inherit
+-            allGrammars
+-            outputDir;
++        jsonFile "repo-attr-names.json" {
++          repoAttrNames =
++            map
++              ({nixRepoAttrName, ...}: nixRepoAttrName)
++              allGrammars;
++          inherit outputDir;
          }
      })"
    '';
+diff --git a/pkgs/development/tools/parsing/tree-sitter/update_impl.py b/pkgs/development/tools/parsing/tree-sitter/update_impl.py
+index db470617ed9c..b4bd7b7bdf12 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/update_impl.py
++++ b/pkgs/development/tools/parsing/tree-sitter/update_impl.py
+@@ -3,7 +3,7 @@ import json
+ import subprocess as sub
+ import os
+ import sys
+-from typing import Iterator, Any, Literal, TypedDict
++from typing import Iterator, Any, Literal
+ from tempfile import NamedTemporaryFile
+ 
+ debug: bool = True if os.environ.get("DEBUG", False) else False
+@@ -166,26 +166,18 @@ def checkTreeSitterRepos(latest_github_repos: set[str]) -> None:
+         sys.exit(f"These repositories are neither known nor ignored:\n{unknown}")
+ 
+ 
+-Grammar = TypedDict(
+-    "Grammar",
+-    {
+-        "nixRepoAttrName": str,
+-        "orga": str,
+-        "repo": str
+-    }
+-)
++NixRepoAttrName = str
+ 
+ 
+ def printAllGrammarsNixFile() -> None:
+     """Print a .nix file that imports all grammars."""
+-    allGrammars: list[dict[str, Grammar]] = jsonArg["allGrammars"]
++    repoAttrNames: list[NixRepoAttrName] = jsonArg["repoAttrNames"]
+     outputDir: Dir = jsonArg["outputDir"]
+ 
+     def file() -> Iterator[str]:
+         yield "{ lib }:"
+         yield "{"
+-        for grammar in allGrammars:
+-            n = grammar["nixRepoAttrName"]
++        for n in repoAttrNames:
+             yield f"  {n} = lib.importJSON ./{n}.json;"
+         yield "}"
+         yield ""
