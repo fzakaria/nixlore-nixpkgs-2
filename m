@@ -1,27 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saga: 7.9.1 -> 8.4.0
-Date: Thu, 03 Nov 2022 23:27:33 +0000
-Message-ID: <198075.rc1013484253@nixpkgs.nixlore.dev>
-In-Reply-To: <198075.rc1013475640@nixpkgs.nixlore.dev>
-References: <198075@nixpkgs.nixlore.dev> <198075.rc1013475640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wireshark: 3.6.5 -> 4.0.1
+Date: Fri, 04 Nov 2022 00:36:45 +0000
+Message-ID: <198120.rc1013510048@nixpkgs.nixlore.dev>
+In-Reply-To: <198120.patch.735ab1984b84@nixpkgs.nixlore.dev>
+References: <198120@nixpkgs.nixlore.dev> <198120.patch.735ab1984b84@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198075#discussion_r1013484253
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198120#discussion_r1013510048
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/gis/saga/default.nix b/pkgs/applications/gis/saga/default.nix
-> @@ -31,32 +31,29 @@
-> [...]
-> -    sha256 = "sha256-Jq1LhBSeJuq9SlNl/ko5I8+jnjZnLMfGYNNUnzVWo7w=";
-> +    sha256 = "sha256-v6DPwV20fcsznrEaFJk0/ewU4z3cTjzYYuLkyMwSLV0=";
->    };
+> diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
+> @@ -44,7 +44,7 @@ in stdenv.mkDerivation {
+>    depsBuildBuild = [ buildPackages.stdenv.cc ];
 >  
-> +  sourceRoot = "saga-${version}/saga-gis";
-> +
->    nativeBuildInputs = [
->      # Upstream's gnerated ./configure is not reliable
+>    buildInputs = [
+> -    gettext pcre libpcap lua5 libssh nghttp2 openssl libgcrypt
+> +    gettext pcre pcre2 libpcap lua5 libssh nghttp2 openssl libgcrypt
 
-Removed.
+Seems like pcre is not required anymore.
