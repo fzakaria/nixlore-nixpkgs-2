@@ -1,25 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: add option mediaAutoRemove
-Date: Fri, 04 Nov 2022 14:34:00 +0000
-Message-ID: <199040.rc1014095129@nixpkgs.nixlore.dev>
-In-Reply-To: <199040.rc1010929841@nixpkgs.nixlore.dev>
-References: <199040@nixpkgs.nixlore.dev> <199040.rc1010929841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ibis-framework: don't test dask backend
+Date: Fri, 04 Nov 2022 14:36:48 +0000
+Message-ID: <198660.merged.1667572608@nixpkgs.nixlore.dev>
+In-Reply-To: <198660@nixpkgs.nixlore.dev>
+References: <198660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199040#discussion_r1014095129
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198660
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -425,6 +425,14 @@ in {
->            Do automatic database migrations.
->          '';
->        };
-> +
-> +      mediaAutoRemove = lib.mkOption {
-> +        type = lib.types.bool;
-> +        default = true;
-
-Yes, thank you!
+Merged into master as 77e9152bd1ca2534c1c7189b195419f17612801a.
