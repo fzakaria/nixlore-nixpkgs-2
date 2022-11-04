@@ -1,24 +1,35 @@
-From: "SuperSamus" <SuperSamus@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wine-wayland: 7.0-rc2 -> 7.20
-Date: Fri, 04 Nov 2022 14:53:09 +0000
-Message-ID: <199295.rc1014122871@nixpkgs.nixlore.dev>
-In-Reply-To: <199295.rc1012661400@nixpkgs.nixlore.dev>
-References: <199295@nixpkgs.nixlore.dev> <199295.rc1012661400@nixpkgs.nixlore.dev>
+Subject: Document support for <kbd> element
+Date: Fri, 04 Nov 2022 14:59:18 +0000
+Message-ID: <199531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199295#discussion_r1014122871
-X-GitHub-Login: SuperSamus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199531
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/wine/base.nix b/pkgs/applications/emulators/wine/base.nix
-> @@ -107,7 +107,7 @@ stdenv.mkDerivation ((lib.optionalAttrs (buildScript != null) {
->       libX11 libXi libXcursor libXrandr libXrender libXxf86vm libXcomposite libXext
->    ])
->    ++ lib.optionals waylandSupport (with pkgs; [
-> -     wayland libxkbcommon wayland-protocols wayland.dev libxkbcommon.dev
-> +     wayland libxkbcommon wayland-protocols wayland.dev libxkbcommon.dev mesa.dev
+## Problem
 
-Maybe you should put a comment on it.
-Also, a bit OT, searching though nixpkgs there are other packages that use `mesa` just for `gbm` (I found at least 15 of them thanks to comments), however they simply use `mesa` in `buildInputs` instead of `mesa.dev`. Should that be changed?
+(https://github.com/NixOS/nixpkgs/pull/175128/commits/fa285355ee3bc6ab6f776bc2aaced4c3d4cc3bd0) added support for ``` element, but it's not documented.
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+## Proposal
+
+Document it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/199531
