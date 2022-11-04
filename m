@@ -1,55 +1,87 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] procps: 3.3.16 -> 3.3.17
-Date: Fri, 04 Nov 2022 11:56:10 +0000
-Message-ID: <199513.patch.8c7c33237bb5@nixpkgs.nixlore.dev>
-In-Reply-To: <199513@nixpkgs.nixlore.dev>
-References: <199513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.deepdiff: 6.1.0 -> 6.2.1, python310Packages.pylitterbot: 2022.10.1 -> 2022.10.2
+Date: Fri, 04 Nov 2022 11:56:30 +0000
+Message-ID: <199408.c1303329970@nixpkgs.nixlore.dev>
+In-Reply-To: <199408@nixpkgs.nixlore.dev>
+References: <199408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199513/commits/8c7c33237bb551bb99ab604539d4596502fa13b7
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199408#issuecomment-1303329970
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/procps-ng/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+Result of `nixpkgs-review pr 199408` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/procps-ng/default.nix b/pkgs/os-specific/linux/procps-ng/default.nix
-index 1d19d9151175..503521b9a7a1 100644
---- a/pkgs/os-specific/linux/procps-ng/default.nix
-+++ b/pkgs/os-specific/linux/procps-ng/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchurl
--, fetchpatch
- , ncurses
- , pkg-config
- 
-@@ -19,22 +18,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "procps";
--  version = "3.3.16";
-+  version = "3.3.17";
- 
-   # The project's releases are on SF, but git repo on gitlab.
-   src = fetchurl {
-     url = "mirror://sourceforge/procps-ng/procps-ng-${version}.tar.xz";
--    sha256 = "1br0g93ysqhlv13i1k4lfbimsgxnpy5rgs4lxfc9rkzdbpbaqplj";
-+    sha256 = "sha256-RRiz56r9NOwH0AY9JQ/UdJmbILIAIYw65W9dIRPxQbQ=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      url = "https://gitlab.com/procps-ng/procps/-/commit/bb96fc42956c9ed926a1b958ab715f8b4a663dec.diff";
--      sha256 = "0fzsb6ns3fvrszyzsz28qvbmcn135ilr4nwh2z1a0vlpl2fw961z";
--      name = "sysconf-argmax-sanity.patch";
--    })
--  ];
--
-   buildInputs = [ ncurses ]
-     ++ lib.optional withSystemd systemd;
-   nativeBuildInputs = [ pkg-config ];
+  2 packages marked as broken and skipped:
+
+- python310Packages.pytest-ansible
+- python39Packages.pytest-ansible
+
+  4 packages failed to build:
+
+- ansible-later (python310Packages.ansible-later)
+- python39Packages.ansible-later
+- python39Packages.functorch
+- vimPlugins.YouCompleteMe
+
+  57 packages built:
+
+- ansible (ansible_2_12)
+- ansible-lint (python310Packages.ansible-lint)
+- ansible_2_13 (python310Packages.ansible-core)
+- appdaemon
+- commitizen
+- deepdiff (python310Packages.deepdiff)
+- home-assistant-component-tests.airnow
+- home-assistant-component-tests.apple_tv
+- home-assistant-component-tests.eafm
+- home-assistant-component-tests.litterrobot
+- kargo
+- poetry2conda
+- python310Packages.aioeafm
+- python310Packages.ansible
+- python310Packages.ansible-compat
+- python310Packages.ansible-kernel
+- python310Packages.ansible-runner
+- python310Packages.aria2p
+- python310Packages.atsim_potentials
+- python310Packages.elegy
+- python310Packages.expecttest
+- python310Packages.hypothesis-auto
+- python310Packages.jedi-language-server
+- python310Packages.pipenv-poetry-migrate
+- python310Packages.poetry
+- python310Packages.pyairnow
+- python310Packages.pyatv
+- python310Packages.pylitterbot
+- python310Packages.runway-python
+- python310Packages.strawberry-graphql
+- ttp (python310Packages.ttp)
+- python39Packages.aioeafm
+- python39Packages.ansible
+- python39Packages.ansible-compat
+- python39Packages.ansible-core
+- python39Packages.ansible-kernel
+- python39Packages.ansible-lint
+- python39Packages.ansible-runner
+- python39Packages.aria2p
+- python39Packages.atsim_potentials
+- python39Packages.deepdiff
+- python39Packages.elegy
+- python39Packages.expecttest
+- python39Packages.hypothesis-auto
+- python39Packages.jedi-language-server
+- python39Packages.pipenv-poetry-migrate
+- python39Packages.poetry
+- python39Packages.pyairnow
+- python39Packages.pyatv
+- python39Packages.pylitterbot
+- python39Packages.runway-python
+- python39Packages.strawberry-graphql
+- python39Packages.ttp
+- streamdeck-ui
+- sublime-music
+- vscode-extensions.ms-python.python
+- ycmd
