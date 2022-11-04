@@ -1,48 +1,58 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/top-level.nix: Remove workaround for #156533
-Date: Fri, 04 Nov 2022 23:41:52 +0000
-Message-ID: <199595.patch.37fa46a224ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/top-level.nix: Move configurationName to grub.nix
+Date: Fri, 04 Nov 2022 23:41:53 +0000
+Message-ID: <199595.patch.9299483604fa@nixpkgs.nixlore.dev>
 In-Reply-To: <199595@nixpkgs.nixlore.dev>
 References: <199595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199595/commits/37fa46a224eacf9010be8fd1525c173d819efb52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199595/commits/9299483604fa46c5de6614e5f643bcca8f5859ac
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The configuration-name file is grub specific, so it should not be
+in top-level.nix.
 ---
- nixos/modules/system/activation/top-level.nix | 12 +-----------
- 1 file changed, 1 insertion(+), 11 deletions(-)
+ nixos/modules/system/activation/top-level.nix  | 3 ---
+ nixos/modules/system/boot/loader/grub/grub.nix | 5 +++++
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-index e01bd7b7002d..5de7daaf845a 100644
+index 5de7daaf845a..2ff9acd3e2de 100644
 --- a/nixos/modules/system/activation/top-level.nix
 +++ b/nixos/modules/system/activation/top-level.nix
-@@ -125,16 +125,6 @@ let
-       pkgs.replaceDependency { inherit oldDependency newDependency drv; }
-     ) baseSystemAssertWarn config.system.replaceRuntimeDependencies;
+@@ -59,7 +59,6 @@ let
+       ln -s ${config.system.path} $out/sw
+       ln -s "$systemd" $out/systemd
  
--  /* Workaround until https://github.com/NixOS/nixpkgs/pull/156533
--     Call can be replaced by argument when that's merged.
--  */
--  tmpFixupSubmoduleBoundary = subopts:
--    lib.mkOption {
--      type = lib.types.submoduleWith {
--        modules = [ { options = subopts; } ];
--      };
--    };
+-      echo -n "$configurationName" > $out/configuration-name
+       echo -n "systemd ${toString config.systemd.package.interfaceVersion}" > $out/init-interface-version
+       echo -n "$nixosLabel" > $out/nixos-version
+       echo -n "${config.boot.kernelPackages.stdenv.hostPlatform.system}" > $out/system
+@@ -106,8 +105,6 @@ let
+     dryActivationScript = config.system.dryActivationScript;
+     nixosLabel = config.system.nixos.label;
+ 
+-    configurationName = config.boot.loader.grub.configurationName;
 -
- in
+     # Needed by switch-to-configuration.
+     perl = pkgs.perl.withPackages (p: with p; [ ConfigIniFiles FileSlurp ]);
+   } // config.system.systemBuilderArgs);
+diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
+index 1b075133ff40..a67b10608aa7 100644
+--- a/nixos/modules/system/boot/loader/grub/grub.nix
++++ b/nixos/modules/system/boot/loader/grub/grub.nix
+@@ -748,6 +748,11 @@ in
  
- {
-@@ -173,7 +163,7 @@ in
-       '';
-     };
+       boot.loader.supportsInitrdSecrets = true;
  
--    system.build = tmpFixupSubmoduleBoundary {
-+    system.build = {
-       installBootLoader = mkOption {
-         internal = true;
-         # "; true" => make the `$out` argument from switch-to-configuration.pl
++      system.systemBuilderArgs.configurationName = cfg.configurationName;
++      system.systemBuilderCommands = ''
++        echo -n "$configurationName" > $out/configuration-name
++      '';
++
+       system.build.installBootLoader =
+         let
+           install-grub-pl = pkgs.substituteAll {
