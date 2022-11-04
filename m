@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-c-sdkutils: 0.1.3 -> 0.1.4
-Date: Thu, 03 Nov 2022 23:58:41 +0000
-Message-ID: <199426.patch.c470e3da0c64@nixpkgs.nixlore.dev>
-In-Reply-To: <199426@nixpkgs.nixlore.dev>
-References: <199426@nixpkgs.nixlore.dev>
+Subject: Re: Libreoffice fails to build on nixos-unstable
+Date: Fri, 04 Nov 2022 00:08:08 +0000
+Message-ID: <199314.c1302809800@nixpkgs.nixlore.dev>
+In-Reply-To: <199314@nixpkgs.nixlore.dev>
+References: <199314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199426/commits/c470e3da0c64b13179099c47879ae0dc8ab21609
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199314#issuecomment-1302809800
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/aws-c-sdkutils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I will note that poppler [explicitly](https://github.com/freedesktop/poppler#stable-and-unstable-apis) makes no promises about the stability of that function:
 
-diff --git a/pkgs/development/libraries/aws-c-sdkutils/default.nix b/pkgs/development/libraries/aws-c-sdkutils/default.nix
-index 52a00229e979..22914b107b54 100644
---- a/pkgs/development/libraries/aws-c-sdkutils/default.nix
-+++ b/pkgs/development/libraries/aws-c-sdkutils/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "aws-c-sdkutils";
--  version = "0.1.3";
-+  version = "0.1.4";
- 
-   src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = "aws-c-sdkutils";
-     rev = "v${version}";
--    sha256 = "sha256-mbleTBNZegfYeaRgEup36+mAwYs/2FReA3gW2tp4ctk=";
-+    sha256 = "sha256-B7BTafeN60csYhhscuHsynI183AvCqLljQgm8NgE6xo=";
-   };
- 
-   nativeBuildInputs = [
+> **UNSTABLE, INTERNAL C++ API** to operate directly on Poppler's internal representation of PDF files. *If you use this API, you are on your own.* This API may change at any time, even among minor versions of Poppler!
+
+So if LibreOffice relies on this internal API that's something to look out for.
