@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudatext: 1.174.0 -> 1.175.0
+Subject: [PATCH 1/1] cudatext-qt: 1.174.0 -> 1.175.0
 Date: Fri, 04 Nov 2022 04:18:48 +0000
-Message-ID: <199463.patch.751b6c452b87@nixpkgs.nixlore.dev>
-In-Reply-To: <199463@nixpkgs.nixlore.dev>
-References: <199463@nixpkgs.nixlore.dev>
+Message-ID: <199464.patch.0d051fcf0cb7@nixpkgs.nixlore.dev>
+In-Reply-To: <199464@nixpkgs.nixlore.dev>
+References: <199464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199463/commits/751b6c452b873319f5a04f147fc983390b9fe6ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199464/commits/0d051fcf0cb7c043164685c4a28c0c66ae5c693b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
