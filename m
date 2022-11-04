@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `pkgsCross.aarch64-multiplatform.gcc` is broken on `aarch64-darwin`
-Date: Thu, 27 Oct 2022 12:18:29 +0000
-Message-ID: <137877.c1293441388@nixpkgs.nixlore.dev>
-In-Reply-To: <137877@nixpkgs.nixlore.dev>
-References: <137877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.qwt: 6.1.6 -> 6.2.0
+Date: Fri, 04 Nov 2022 20:59:30 +0000
+Message-ID: <137804.c1304255373@nixpkgs.nixlore.dev>
+In-Reply-To: <137804@nixpkgs.nixlore.dev>
+References: <137804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/137877#issuecomment-1293441388
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/137804#issuecomment-1304255373
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/cross-compilation-failing-with-nix-and-docker-on-macos/22169/4
+Closed by #165335.
