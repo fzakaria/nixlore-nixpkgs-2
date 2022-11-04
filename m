@@ -1,15 +1,15 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tart: init at 0.32.1
-Date: Tue, 18 Oct 2022 16:12:55 +0000
-Message-ID: <172380.c1282649583@nixpkgs.nixlore.dev>
-In-Reply-To: <172380@nixpkgs.nixlore.dev>
-References: <172380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] spidermonkey_91: remove platform restriction
+Date: Fri, 04 Nov 2022 15:30:40 +0000
+Message-ID: <172376.c1303766914@nixpkgs.nixlore.dev>
+In-Reply-To: <172376@nixpkgs.nixlore.dev>
+References: <172376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172380#issuecomment-1282649583
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/172376#issuecomment-1303766914
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`0.32.1` has been released, this PR has been bumped to that version.
+Closed by #185928.
