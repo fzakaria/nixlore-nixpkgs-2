@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beancount-ing-diba: init 0.5.0
-Date: Tue, 06 Sep 2022 12:36:52 +0000
-Message-ID: <151216.merged.1662467812@nixpkgs.nixlore.dev>
-In-Reply-To: <151216@nixpkgs.nixlore.dev>
-References: <151216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/stage1: shellcheck fixes
+Date: Fri, 04 Nov 2022 16:06:40 +0000
+Message-ID: <151143.closed.1667578000@nixpkgs.nixlore.dev>
+In-Reply-To: <151143@nixpkgs.nixlore.dev>
+References: <151143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151216
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/151143
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e942ab423f7a25ace5d854a60c93eeb16d387777.
+Closed without merging.
