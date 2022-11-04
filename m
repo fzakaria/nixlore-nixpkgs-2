@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Apparmor tools are broken (aa-genprof, aa-logprof, ...)
-Date: Thu, 03 Nov 2022 17:15:15 +0000
-Message-ID: <169056.c1302428323@nixpkgs.nixlore.dev>
-In-Reply-To: <169056@nixpkgs.nixlore.dev>
-References: <169056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart: Add ARM64 MacOS Support
+Date: Fri, 04 Nov 2022 15:09:15 +0000
+Message-ID: <169412.c1303713603@nixpkgs.nixlore.dev>
+In-Reply-To: <169412@nixpkgs.nixlore.dev>
+References: <169412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169056#issuecomment-1302428323
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169412#issuecomment-1303713603
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-potentially a duplicate of #66549
+Closed by #161093.
