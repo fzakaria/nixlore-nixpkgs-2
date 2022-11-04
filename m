@@ -1,40 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 63/95] python3Packages.tensorboard: 2.10.0 -> 2.10.1
-Date: Fri, 04 Nov 2022 07:14:29 +0000
-Message-ID: <199470.patch.988b8de7fa22@nixpkgs.nixlore.dev>
+Subject: [PATCH 64/95] python3Packages.tomlkit: 0.11.4 -> 0.11.5
+Date: Fri, 04 Nov 2022 07:14:30 +0000
+Message-ID: <199470.patch.939eebba7d67@nixpkgs.nixlore.dev>
 In-Reply-To: <199470@nixpkgs.nixlore.dev>
 References: <199470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199470/commits/988b8de7fa22934fefeea3ab729eebbc68a7f633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199470/commits/939eebba7d6715e6fb733498ea9570a1acc3f80c
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tensorboard/default.nix | 4 ++--
+ pkgs/development/python-modules/tomlkit/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tensorboard/default.nix b/pkgs/development/python-modules/tensorboard/default.nix
-index f42d1b3220b7..8da02a5a3440 100644
---- a/pkgs/development/python-modules/tensorboard/default.nix
-+++ b/pkgs/development/python-modules/tensorboard/default.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/development/python-modules/tomlkit/default.nix b/pkgs/development/python-modules/tomlkit/default.nix
+index 6bd461db75a2..a6b5019954d0 100644
+--- a/pkgs/development/python-modules/tomlkit/default.nix
++++ b/pkgs/development/python-modules/tomlkit/default.nix
+@@ -10,11 +10,11 @@
  
  buildPythonPackage rec {
-   pname = "tensorboard";
--  version = "2.10.0";
-+  version = "2.10.1";
-   format = "wheel";
-   disabled = pythonOlder "3.6" || pythonAtLeast "3.11";
+   pname = "tomlkit";
+-  version = "0.11.4";
++  version = "0.11.5";
  
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     inherit pname version format;
-     dist = "py3";
-     python = "py3";
--    hash = "sha256-dskaXolZzSIIzDLLF6DLACutq7ZqBqwq8Cp4EPSaWeM=";
-+    hash = "sha256-+5IiwXUOL6Ne8XDZmKHiKfYm7s7TAESUqISciMFdjBw=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-MjWpAQ+uVDI+cnw6wG+3IHUv5mNbNCbjedrsYPvUSoM=";
++    sha256 = "sha256-VxhU67terImry0ouR9fqJ7ib8p4Jw1OV2m8D3UriPRw=";
    };
  
-   postPatch = ''
+   propagatedBuildInputs =
