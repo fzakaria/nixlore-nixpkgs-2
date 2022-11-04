@@ -1,21 +1,25 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] rocm-related: 5.3.0 -> 5.3.1 & aggregate
-Date: Fri, 04 Nov 2022 14:20:06 +0000
-Message-ID: <198770.r1168612470@nixpkgs.nixlore.dev>
-In-Reply-To: <198770@nixpkgs.nixlore.dev>
-References: <198770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: add option mediaAutoRemove
+Date: Fri, 04 Nov 2022 14:34:00 +0000
+Message-ID: <199040.rc1014095129@nixpkgs.nixlore.dev>
+In-Reply-To: <199040.rc1010929841@nixpkgs.nixlore.dev>
+References: <199040@nixpkgs.nixlore.dev> <199040.rc1010929841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198770#pullrequestreview-1168612470
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199040#discussion_r1014095129
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+> @@ -425,6 +425,14 @@ in {
+>            Do automatic database migrations.
+>          '';
+>        };
+> +
+> +      mediaAutoRemove = lib.mkOption {
+> +        type = lib.types.bool;
+> +        default = true;
 
-LGTM
-
-Will wait on @Flakebi's review to merge
-
-Reviewed-by: lovesegfault <lovesegfault@users.noreply.github.com>
+Yes, thank you!
