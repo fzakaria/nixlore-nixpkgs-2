@@ -1,39 +1,92 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lsof: 4.95.0 -> 4.96.4
-Date: Fri, 04 Nov 2022 02:45:24 +0000
-Message-ID: <199449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lsof: 4.95.0 -> 4.96.4
+Date: Fri, 04 Nov 2022 02:45:25 +0000
+Message-ID: <199449.patch.e5bfecb949c5@nixpkgs.nixlore.dev>
+In-Reply-To: <199449@nixpkgs.nixlore.dev>
+References: <199449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199449/commits/e5bfecb949c582dd4b1399396eb58e6084c3d678
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199449
-base-commit: afbe7cc83568508f7f18d733678262f69b41eb3a
+ pkgs/development/tools/misc/lsof/default.nix | 36 +++++++-------------
+ 1 file changed, 13 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/lsof/default.nix b/pkgs/development/tools/misc/lsof/default.nix
+index 9cf752af5b8f..ac80fc471e06 100644
+--- a/pkgs/development/tools/misc/lsof/default.nix
++++ b/pkgs/development/tools/misc/lsof/default.nix
+@@ -1,37 +1,22 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, buildPackages, ncurses }:
++{ lib, stdenv, fetchFromGitHub, buildPackages, perl, which, ncurses }:
+ 
+-let dialect = with lib; last (splitString "-" stdenv.hostPlatform.system); in
++let
++  dialect = with lib; last (splitString "-" stdenv.hostPlatform.system);
++in
+ 
+ stdenv.mkDerivation rec {
+   pname = "lsof";
+-  version = "4.95.0";
+-
+-  depsBuildBuild = [ buildPackages.stdenv.cc ];
+-  buildInputs = [ ncurses ];
++  version = "4.96.4";
+ 
+   src = fetchFromGitHub {
+     owner = "lsof-org";
+     repo = "lsof";
+     rev = version;
+-    sha256 = "sha256-HgU7/HxLdUOfLU2E/dpusko6gBOoEKeWPJIFbBQGzFU=";
++    sha256 = "sha256-S+8KizjayqeiWsMySWjRoZQf7ODCjdMq5ULoetOdYiA=";
+   };
+ 
+   patches = [
+     ./no-build-info.patch
+-
+-    # Pull upstream fix for -fno-common toolchains:
+-    #   https://github.com/lsof-org/lsof/pull/226
+-    #   https://github.com/lsof-org/lsof/pull/233
+-    (fetchpatch {
+-      name = "add-extern.patch";
+-      url = "https://github.com/lsof-org/lsof/commit/180ffa29b0544f77cabbc54d7f77d50d33dd27d7.patch";
+-      sha256 = "sha256-zzcN9HrFYMTBeEekeAwi2RIcVukymgaqtpvFIBV6njU=";
+-    })
+-    (fetchpatch {
+-      name = "add-declaration.patch";
+-      url = "https://github.com/lsof-org/lsof/commit/8e47e1491636e8cf41baf834554391be45177b00.patch";
+-      sha256 = "sha256-kwkDQp7VApLenOLTPMY24Me+/xUhD56skHWRd4ZB1I4=";
+-    })
+   ];
+ 
+   postPatch = lib.optionalString stdenv.hostPlatform.isMusl ''
+@@ -40,9 +25,14 @@ stdenv.mkDerivation rec {
+     sed -i 's|lcurses|lncurses|g' Configure
+   '';
+ 
++  depsBuildBuild = [ buildPackages.stdenv.cc ];
++  nativeBuildInputs = [ perl which ];
++  buildInputs = [ ncurses ];
++
+   # Stop build scripts from searching global include paths
+   LSOF_INCLUDE = "${lib.getDev stdenv.cc.libc}/include";
+   configurePhase = "LINUX_CONF_CC=$CC_FOR_BUILD LSOF_CC=$CC LSOF_AR=\"$AR cr\" LSOF_RANLIB=$RANLIB ./Configure -n ${dialect}";
++
+   preBuild = ''
+     for filepath in $(find dialects/${dialect} -type f); do
+       sed -i "s,/usr/include,$LSOF_INCLUDE,g" $filepath
+@@ -67,8 +57,8 @@ stdenv.mkDerivation rec {
+       socket (IPv6/IPv4/UNIX local), or partition (by opening a file
+       from it).
+     '';
+-    maintainers = [ maintainers.dezgeg ];
+-    platforms = platforms.unix;
+     license = licenses.purdueBsd;
++    maintainers = with maintainers; [ dezgeg ];
++    platforms = platforms.unix;
+   };
+ }
