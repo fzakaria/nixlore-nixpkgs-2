@@ -1,104 +1,95 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.pytest-golden: init at 0.2.2
-Date: Fri, 04 Nov 2022 07:50:09 +0000
-Message-ID: <199476.patch.5d4b963e9426@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.ical: init at 4.1.0
+Date: Fri, 04 Nov 2022 07:50:10 +0000
+Message-ID: <199476.patch.b7ea5c90dab1@nixpkgs.nixlore.dev>
 In-Reply-To: <199476@nixpkgs.nixlore.dev>
 References: <199476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199476/commits/5d4b963e94260fe9b70017b582e9de197039bda2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199476/commits/b7ea5c90dab1d7d5cceb4e30606d2ed093c7d787
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-golden/default.nix  | 65 +++++++++++++++++++
+ .../python-modules/ical/default.nix           | 56 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 67 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-golden/default.nix
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ical/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-golden/default.nix b/pkgs/development/python-modules/pytest-golden/default.nix
+diff --git a/pkgs/development/python-modules/ical/default.nix b/pkgs/development/python-modules/ical/default.nix
 new file mode 100644
-index 000000000000..d6fd3fe5d2d0
+index 000000000000..d5ac5f4196ed
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-golden/default.nix
-@@ -0,0 +1,65 @@
++++ b/pkgs/development/python-modules/ical/default.nix
+@@ -0,0 +1,56 @@
 +{ lib
-+, atomicwrites
++, python-dateutil
 +, buildPythonPackage
 +, fetchFromGitHub
-+  #, hatchling
-+, ruamel-yaml
-+, poetry
-+, pytest
++, freezegun
++, tzdata
++, pyparsing
++, pydantic
 +, pytest-asyncio
++, pytest-benchmark
++, pytest-golden
 +, pytestCheckHook
 +, pythonOlder
-+, pythonRelaxDepsHook
-+, testfixtures
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-golden";
-+  version = "0.2.2";
-+  format = "pyproject";
++  pname = "ical";
++  version = "4.1.0";
++  format = "setuptools";
 +
-+  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.9";
 +
 +  src = fetchFromGitHub {
-+    owner = "oprypin";
++    owner = "allenporter";
 +    repo = pname;
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-l5fXWDK6gWJc3dkYFTokI9tWvawMRnF0td/lSwqkYXE=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-pZtjGWmEVcHSCgiVTKoEaRvec02cz3x93W+UXx3J8gE=";
 +  };
 +
-+  pythonRelaxDeps = [
-+    "testfixtures"
-+  ];
-+
-+  nativeBuildInputs = [
-+    # hatchling used for > 0.2.2
-+    poetry
-+    pythonRelaxDepsHook
-+  ];
-+
-+  buildInputs = [
-+    pytest
-+  ];
-+
 +  propagatedBuildInputs = [
-+    atomicwrites
-+    ruamel-yaml
-+    testfixtures
++    python-dateutil
++    tzdata
++    pydantic
++    pyparsing
 +  ];
 +
 +  checkInputs = [
++    freezegun
 +    pytest-asyncio
++    pytest-benchmark
++    pytest-golden
 +    pytestCheckHook
 +  ];
 +
 +  pythonImportsCheck = [
-+    "pytest_golden"
++    "ical"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Plugin for pytest that offloads expected outputs to data files";
-+    homepage = "https://github.com/oprypin/pytest-golden";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
++    description = "Library for handling iCalendar";
++    homepage = "https://github.com/allenporter/ical";
++    changelog = "https://github.com/allenporter/ical/releases/tag/${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5248321ec871..03ea41fcf6fa 100644
+index 03ea41fcf6fa..e852bebd6233 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8743,6 +8743,8 @@ self: super: with self; {
+@@ -4367,6 +4367,8 @@ self: super: with self; {
  
-   pytest-freezegun = callPackage ../development/python-modules/pytest-freezegun { };
+   ibm-watson = callPackage ../development/python-modules/ibm-watson { };
  
-+  pytest-golden = callPackage ../development/python-modules/pytest-golden { };
++  ical = callPackage ../development/python-modules/ical { };
 +
-   pytest-helpers-namespace = callPackage ../development/python-modules/pytest-helpers-namespace { };
+   icalendar = callPackage ../development/python-modules/icalendar { };
  
-   pytest-html = callPackage ../development/python-modules/pytest-html { };
+   icecream = callPackage ../development/python-modules/icecream { };
