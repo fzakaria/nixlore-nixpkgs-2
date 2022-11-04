@@ -1,91 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flent: 2.0.1 -> 2.1.1; fixes
-Date: Fri, 04 Nov 2022 21:11:57 +0000
-Message-ID: <199571.patch.11b9b7bf8678@nixpkgs.nixlore.dev>
-In-Reply-To: <199571@nixpkgs.nixlore.dev>
-References: <199571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nix-daemon: don't give daemon by default high io priority
+Date: Fri, 04 Nov 2022 21:11:59 +0000
+Message-ID: <199572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199571/commits/11b9b7bf86781e12342eab9ac15d3ac95a7c4c21
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199572
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manuel Mendez (4):
-      flent: format with alejandra
-      flent: Get python packages via python.pkgs
-             Less confusing this way.
-      flent: Add qtpy dependency
-             This has been a gui requirement since v2.0.0 circa Jan 2021!
-      flent: Ensure the gui tests are never skipped
-             We always build with the gui enabled and we want to make sure it works.
+According to https://www.freedesktop.org/software/systemd/man/systemd.exec.html#IOSchedulingClass= the default is 4
 
-R. RyanTM (1):
-      flent: 2.0.1 -> 2.1.1
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../applications/networking/flent/default.nix | 38 +++++++++++++------
- 1 file changed, 27 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/applications/networking/flent/default.nix b/pkgs/applications/networking/flent/default.nix
-index 8df990ec4fa5..008579ea54fa 100644
---- a/pkgs/applications/networking/flent/default.nix
-+++ b/pkgs/applications/networking/flent/default.nix
-@@ -1,23 +1,39 @@
--{ lib, buildPythonApplication, fetchPypi, matplotlib, procps, pyqt5, python
--, pythonPackages, qt5, sphinx, xvfb-run }:
--
-+{
-+  lib,
-+  buildPythonApplication,
-+  fetchPypi,
-+  procps,
-+  python,
-+  qt5,
-+  xvfb-run,
-+}:
- buildPythonApplication rec {
-   pname = "flent";
--  version = "2.0.1";
-+  version = "2.1.1";
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "300a09938dc2b4a0463c9144626f25e0bd736fd47806a9444719fa024d671796";
-+    sha256 = "sha256-21gd6sPYCZll3Q2O7kucTRhXvc5byXeQr50+1bZVT3M=";
-   };
- 
--  buildInputs = [ sphinx ];
--  nativeBuildInputs = [ qt5.wrapQtAppsHook ];
--  propagatedBuildInputs = [ matplotlib procps pyqt5 ];
--  checkInputs = [ procps pythonPackages.mock pyqt5 xvfb-run ];
-+  buildInputs = [python.pkgs.sphinx];
-+  nativeBuildInputs = [qt5.wrapQtAppsHook];
-+  propagatedBuildInputs = [
-+    procps
-+    python.pkgs.matplotlib
-+    python.pkgs.pyqt5
-+    python.pkgs.qtpy
-+  ];
-+  checkInputs = [
-+    python.pkgs.mock
-+    xvfb-run
-+  ];
- 
-   checkPhase = ''
-+    # we want the gui tests to always run
-+    sed -i 's|self.skip|pass; #&|' unittests/test_gui.py
-+
-     cat >test-runner <<EOF
-     #!/bin/sh
--
-     ${python.pythonForBuild.interpreter} nix_run_setup test
-     EOF
-     chmod +x test-runner
-@@ -34,6 +50,6 @@ buildPythonApplication rec {
-     homepage = "https://flent.org";
-     license = licenses.gpl3;
- 
--    maintainers = [ maintainers.mmlb ];
-+    maintainers = [maintainers.mmlb];
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/199572
+base-commit: 36e7b7f085eef35cb298c4770f0d019d6b877a70
