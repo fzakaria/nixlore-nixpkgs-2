@@ -1,43 +1,38 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "Solene Rapenne" <solene@perso.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rare: 1.9.2 -> 1.9.3
-Date: Fri, 04 Nov 2022 21:37:05 +0000
-Message-ID: <199576@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rare: 1.9.2 -> 1.9.3
+Date: Fri, 04 Nov 2022 21:37:06 +0000
+Message-ID: <199576.patch.797817d60116@nixpkgs.nixlore.dev>
+In-Reply-To: <199576@nixpkgs.nixlore.dev>
+References: <199576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199576/commits/797817d60116115ccb1c6943f8bcee0a0e4812b7
 X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-new version https://github.com/Dummerle/Rare/releases/tag/1.9.3 that fix #199544
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-ping @SuperSamus
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199576
-base-commit: 36e7b7f085eef35cb298c4770f0d019d6b877a70
+ pkgs/games/rare/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/rare/default.nix b/pkgs/games/rare/default.nix
+index 5392062585c7..fbd3f9512821 100644
+--- a/pkgs/games/rare/default.nix
++++ b/pkgs/games/rare/default.nix
+@@ -3,13 +3,13 @@
+ 
+ buildPythonApplication rec {
+   pname = "rare";
+-  version = "1.9.2";
++  version = "1.9.3";
+ 
+   src = fetchFromGitHub {
+     owner = "Dummerle";
+     repo = "Rare";
+     rev = version;
+-    sha256 = "sha256-mL23tq5Fvd/kXAr7PZ+le5lRXwV3rKG/s8GuXE+S11M=";
++    sha256 = "sha256-M+OMsyamh4WHIx7Pv2sLylOrnSmYrv1aEm3atqXrDaw=";
+   };
+ 
+   nativeBuildInputs = [
