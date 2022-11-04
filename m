@@ -1,40 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.nomadnet: 0.2.6 -> 0.2.7
-Date: Fri, 04 Nov 2022 20:43:44 +0000
-Message-ID: <199560.patch.aaf5b590a8c8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.rns: 0.4.0 -> 0.4.1, python310Packages.lxmf: 0.2.3 -> 0.2.4, python310Packages.nomadnet: 0.2.6 -> 0.2.7
+Date: Fri, 04 Nov 2022 20:46:43 +0000
+Message-ID: <199560.c1304226877@nixpkgs.nixlore.dev>
 In-Reply-To: <199560@nixpkgs.nixlore.dev>
 References: <199560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199560/commits/aaf5b590a8c8d108a57deaa2165acc0d7c567242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199560#issuecomment-1304226877
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nomadnet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 199560` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/nomadnet/default.nix b/pkgs/development/python-modules/nomadnet/default.nix
-index cf387164948e..075aebbd6b2e 100644
---- a/pkgs/development/python-modules/nomadnet/default.nix
-+++ b/pkgs/development/python-modules/nomadnet/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "nomadnet";
--  version = "0.2.6";
-+  version = "0.2.7";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "markqvist";
-     repo = "NomadNet";
-     rev = version;
--    hash = "sha256-IcWHqPVfqHYw2k/EtIYruhBC8nz4UgjTz0psaa5Ki4c=";
-+    hash = "sha256-ycQWvJnYvuNtXxNWjuLXD+TghscCIuOZMmch02M9C00=";
-   };
- 
-   propagatedBuildInputs = [
+  6 packages built:
+
+- python310Packages.lxmf
+- python310Packages.nomadnet
+- python310Packages.rns
+- python39Packages.lxmf
+- python39Packages.nomadnet
+- python39Packages.rns
