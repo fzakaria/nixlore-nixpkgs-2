@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mrmaxmeier" <Mrmaxmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ibis-framework: don't test dask backend
-Date: Fri, 04 Nov 2022 14:36:48 +0000
-Message-ID: <198660.merged.1667572608@nixpkgs.nixlore.dev>
-In-Reply-To: <198660@nixpkgs.nixlore.dev>
-References: <198660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hedgedoc: 1.9.4 -> 1.9.5
+Date: Fri, 04 Nov 2022 14:42:18 +0000
+Message-ID: <198754.c1303664795@nixpkgs.nixlore.dev>
+In-Reply-To: <198754@nixpkgs.nixlore.dev>
+References: <198754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198660
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198754#issuecomment-1303664795
+X-GitHub-Login: Mrmaxmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77e9152bd1ca2534c1c7189b195419f17612801a.
+I've just ran into a data loss issue with v1.9.5 (https://github.com/hedgedoc/hedgedoc/issues/2809), so let's skip this version bump for the stable channels until the maintainers figure out a fix.
+
+Applying [this patch](https://github.com/hedgedoc/hedgedoc/issues/2809#issuecomment-1303624876) without waiting for a patched release might also be worth it.
