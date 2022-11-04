@@ -1,18 +1,27 @@
-From: "KFearsoff" <KFearsoff@users.noreply.github.com>
+From: "tu-maurice" <tu-maurice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/grafana: refactor for RFC42
-Date: Fri, 04 Nov 2022 14:02:07 +0000
-Message-ID: <191768.c1303601885@nixpkgs.nixlore.dev>
-In-Reply-To: <191768@nixpkgs.nixlore.dev>
-References: <191768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] btrbk: Use sudo or doas based on configuration
+Date: Fri, 04 Nov 2022 14:02:54 +0000
+Message-ID: <191974.rc1014059140@nixpkgs.nixlore.dev>
+In-Reply-To: <191974.rc1002765040@nixpkgs.nixlore.dev>
+References: <191974@nixpkgs.nixlore.dev> <191974.rc1002765040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191768#issuecomment-1303601885
-X-GitHub-Login: KFearsoff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191974#discussion_r1014059140
+X-GitHub-Login: tu-maurice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I guess `settings.analytics.check_for_updates` should be set to `false` by default since updates are NixOS' responsability. But I may be wrong, I don't know grafana well enough.
+> diff --git a/nixos/tests/btrbk-doas.nix b/nixos/tests/btrbk-doas.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +    publicKey = ''
+> +      ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHHxQHThDpD9/AMWNqQer3Tg9gXMb2lTZMn0pelo8xyv
+> +    '';
+> +  in
+> +  {
+> +    name = "btrbk-doas";
+> +    meta = with pkgs.lib; {
+> +      maintainers = with maintainers; [ symphorien tu-maurice ];
 
-As far as I can tell, the option should be pretty harmless since it only polls if there's an update, never tries to update anything, as stated in the docs: https://grafana.com/docs/grafana/latest/setup-grafana/configure-grafana/#check_for_updates .
-I guess we might as well turn it off (why poll Github when we can, like, not do that?), but I'm not sure. For the time being, I'd like to play it safe and leave as much settings as possible to match defaults.
+What exactly are you asking about? the test? the name of the test? the fact that I've added myself as maintainer?
