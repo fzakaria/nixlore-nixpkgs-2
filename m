@@ -1,27 +1,15 @@
-From: "avanov" <avanov@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/50] updateGolangSysHook: init
-Date: Fri, 04 Nov 2022 01:27:08 +0000
-Message-ID: <199243.c1302848259@nixpkgs.nixlore.dev>
-In-Reply-To: <199243@nixpkgs.nixlore.dev>
-References: <199243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icewm: 3.1.0 -> 3.2.0
+Date: Fri, 04 Nov 2022 01:31:42 +0000
+Message-ID: <199343.merged.1667525502@nixpkgs.nixlore.dev>
+In-Reply-To: <199343@nixpkgs.nixlore.dev>
+References: <199343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199243#issuecomment-1302848259
-X-GitHub-Login: avanov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199343
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> They don't need to accept them, they just need to be submitted upstream and then the patches can be fetchpatched here.
-
-that's not a definition of upstreaming contributions as the submissions would only exist in forked instances of the upstream repositories with unclear userbase, repository lifetime, and discoverability by a larger community of users outside nixpkgs.
-
-> IIRC this is the third or fourth "patch go.{mod,sum}" PR submitted in the last couple of years and it's always been the same answer.
-
-> Not wasting any more time debating this.
-
-you haven't answered any of the questions on point, there was hardly a debate, only unsubstantiated opinions and hampering contributors.
-
-> IIRC this is the third or fourth "patch go.{mod,sum}" PR submitted in the last couple of years and it's always been the same answer.
-
-What a nice metric for a maintainer to be proud about: done nothing about the issue, blocked others 3 to 4 times in the last couple of years.
+Merged into master as f4d7b3810e5a1262af772b95a7d139fa58d7d619.
