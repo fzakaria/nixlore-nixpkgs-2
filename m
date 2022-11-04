@@ -1,38 +1,27 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mimalloc: 2.0.6 -> 2.0.7
-Date: Fri, 04 Nov 2022 09:03:48 +0000
-Message-ID: <199488.patch.71dfadbeb299@nixpkgs.nixlore.dev>
-In-Reply-To: <199488@nixpkgs.nixlore.dev>
-References: <199488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lightdm-mobile-greeter: init at 2022-10-30
+Date: Fri, 04 Nov 2022 09:09:53 +0000
+Message-ID: <199154.rc1013775528@nixpkgs.nixlore.dev>
+In-Reply-To: <199154.patch.32b67fe06229@nixpkgs.nixlore.dev>
+References: <199154@nixpkgs.nixlore.dev> <199154.patch.32b67fe06229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199488/commits/71dfadbeb299f9c341a402815b4b1b1a3009a5e5
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199154#discussion_r1013775528
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mimalloc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/display-managers/lightdm-mobile-greeter/default.nix b/pkgs/applications/display-managers/lightdm-mobile-greeter/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +      $out/share/applications/lightdm-mobile-greeter.desktop \
+> +      --replace lightdm-mobile-greeter $out/bin/lightdm-mobile-greeter
+> +  '';
+> +
+> +  passthru.xgreeters = linkFarm "lightdm-mobile-greeter-xgreeters" [{
+> +    path = "${lightdm-mobile-greeter}/share/applications/lightdm-mobile-greeter.desktop";
+> +    name = "lightdm-mobile-greeter.desktop";
+> +  }];
 
-diff --git a/pkgs/development/libraries/mimalloc/default.nix b/pkgs/development/libraries/mimalloc/default.nix
-index 6dcf1978edcf..3a15f6b1aaf3 100644
---- a/pkgs/development/libraries/mimalloc/default.nix
-+++ b/pkgs/development/libraries/mimalloc/default.nix
-@@ -7,13 +7,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname   = "mimalloc";
--  version = "2.0.6";
-+  version = "2.0.7";
- 
-   src = fetchFromGitHub {
-     owner  = "microsoft";
-     repo   = pname;
-     rev    = "v${version}";
--    sha256 = "sha256-u2ITXABBN/dwU+mCIbL3tN1f4c17aBuSdNTV+Adtohc=";
-+    sha256 = "sha256-h3+awCdlZaGCkavBeQfJsKgOZX4MHB3quPIfTlj6pDw=";
-   };
- 
-   doCheck = true;
+Is it possible to follow upstream's [Makefile](https://git.raatty.club/raatty/lightdm-mobile-greeter/src/commit/8c8d6dfce62799307320c8c5a1f0dd5c8c18e4d3/Makefile#L11) and install the desktop files in `$out/share/xgreeters` instead? That sounds like a more commonly used path for lightdm greeters.
