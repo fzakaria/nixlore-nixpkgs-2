@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "MGenerowicz" <MGenerowicz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/hedgedoc: update features note with hedgedoc
-Date: Fri, 04 Nov 2022 15:19:25 +0000
-Message-ID: <199053.r1168738499@nixpkgs.nixlore.dev>
-In-Reply-To: <199053@nixpkgs.nixlore.dev>
-References: <199053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Ledger live desktop
+Date: Fri, 04 Nov 2022 15:21:56 +0000
+Message-ID: <198629.c1303753644@nixpkgs.nixlore.dev>
+In-Reply-To: <198629@nixpkgs.nixlore.dev>
+References: <198629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199053#pullrequestreview-1168738499
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198629#issuecomment-1303753644
+X-GitHub-Login: MGenerowicz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+No problem, i am happy to see you provide updates too
