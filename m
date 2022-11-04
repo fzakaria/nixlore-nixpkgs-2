@@ -1,42 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "srid" <srid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alfis: 0.8.2 -> 0.8.3
-Date: Fri, 04 Nov 2022 02:43:56 +0000
-Message-ID: <199447.patch.5ac65a02a040@nixpkgs.nixlore.dev>
-In-Reply-To: <199447@nixpkgs.nixlore.dev>
-References: <199447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emanote: init at 0.8.0.0
+Date: Fri, 04 Nov 2022 02:44:42 +0000
+Message-ID: <199442.c1302885768@nixpkgs.nixlore.dev>
+In-Reply-To: <199442@nixpkgs.nixlore.dev>
+References: <199442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199447/commits/5ac65a02a040f5f000fb2a30c35e340a98f17319
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199442#issuecomment-1302885768
+X-GitHub-Login: srid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/alfis/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Testing it on M1:
 
-diff --git a/pkgs/applications/blockchains/alfis/default.nix b/pkgs/applications/blockchains/alfis/default.nix
-index 62f21dff30f3..677915066eb0 100644
---- a/pkgs/applications/blockchains/alfis/default.nix
-+++ b/pkgs/applications/blockchains/alfis/default.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "alfis";
--  version = "0.8.2";
-+  version = "0.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "Revertron";
-     repo = "Alfis";
-     rev = "v${version}";
--    sha256 = "sha256-E0n1keNk5jNnErNvYhb8oe26kK9Opl+IJ5zpsvrqS84=";
-+    sha256 = "sha256-QOKFnre5MW9EvrKrKBHWpOxi2fBKTDMhzCDX3ISd2cQ=";
-   };
- 
--  cargoSha256 = "sha256-kbo3OMLYA/5xctz/YhQNd8IYlyCQB7D/8rCHZwjvlMI=";
-+  cargoSha256 = "sha256-D+3HIyj1zbs5m8hwLpITS25u/wrRM5GfnwlUUuLX8DQ=";
- 
-   checkFlags = [
-     # these want internet access, disable them
+```
+❯ nix run github:maralorn/nixpkgs/emanote#emanote
+error: builder for '/nix/store/wsf1bmysn8prwd03b2263nn4s71ix99x-http2-3.0.3.drv' failed with exit code 1;
+       last 10 log lines:
+       >
+       > Frame
+       >   decodeFrame and encodeFrame
+       >     decodes test cases well
+       >
+       > Finished in 0.0403 seconds
+       > 1 example, 0 failures
+       > Test suite frame: PASS
+       > Test suite logged to: dist/test/http2-3.0.3-frame.log
+       > 2 of 3 test suites (2 of 3 test cases) passed.
+       For full logs, run 'nix log /nix/store/wsf1bmysn8prwd03b2263nn4s71ix99x-http2-3.0.3.drv'.
+error: 1 dependencies of derivation '/nix/store/sn2kc7kkiwjl83n3mc48j67zm34gchr2-wai-extra-3.1.12.1.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/fx4rfbx0crmhvgfdzrv99v0s244ghywn-warp-3.3.21.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/js9fr96irvg7lvrfdsphgx4nfjqpgfsd-ema-0.8.2.0.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/g3mw262bz6675qww3iij528ghln9k807-emanote-0.8.0.0.drv' failed to build
+```
+
+I thought `dontCheck` on http2 is required [only in ghc92](https://github.com/EmaApps/ema/blob/master/flake.nix#L56).
