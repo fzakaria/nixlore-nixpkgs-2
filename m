@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] signal-desktop: 5.62.0 -> 5.63.0
-Date: Fri, 04 Nov 2022 08:21:53 +0000
-Message-ID: <199439.merged.1667550113@nixpkgs.nixlore.dev>
-In-Reply-To: <199439@nixpkgs.nixlore.dev>
-References: <199439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] volk: disable flaky tests
+Date: Fri, 04 Nov 2022 08:23:46 +0000
+Message-ID: <199454.r1168115446@nixpkgs.nixlore.dev>
+In-Reply-To: <199454@nixpkgs.nixlore.dev>
+References: <199454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199439
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199454#pullrequestreview-1168115446
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as bf8564890dfbc86aee93c080470389b00a57d498.
+Approved.
+
+Reviewed-by: jiegec <jiegec@users.noreply.github.com>
