@@ -1,17 +1,15 @@
-From: "dmivankov" <dmivankov@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bazel: 5.2.0 -> 5.3.2
-Date: Fri, 04 Nov 2022 08:12:09 +0000
-Message-ID: <198016.c1303099630@nixpkgs.nixlore.dev>
+Date: Fri, 04 Nov 2022 10:13:46 +0000
+Message-ID: <198016.c1303214263@nixpkgs.nixlore.dev>
 In-Reply-To: <198016@nixpkgs.nixlore.dev>
 References: <198016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198016#issuecomment-1303099630
-X-GitHub-Login: dmivankov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198016#issuecomment-1303214263
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So then all `fetchAttrs` in `buildBazelPackage` using `bazel_5` should've been updated?
-Also do they need to first be replaced with `lib.fakeHash` to force rebuilds? I remember testing `tensorflow` build on several platforms (fails on darwin due to other issues though).
-And should `nixpkgs-review` be reporting those packages? Here again I tried it before and `jaxlib` wasn't listed
+Yeah they should all be updated, both for linux and for darwin, I can help you fill in the darwin ones if you don't have access to a darwin machine. I'm surprised `nixpkgs-review` didn't catch that, I think it should, but I haven't used it too much, so I'm not sure if it's a misunderstanding on my part of how it works, a known issue, or a bug we should report.
