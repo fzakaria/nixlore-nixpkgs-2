@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.streetsidesoftware.code-spell-checker: 2.10.1 -> 2.11.0
-Date: Fri, 04 Nov 2022 11:22:53 +0000
-Message-ID: <199478.merged.1667560973@nixpkgs.nixlore.dev>
-In-Reply-To: <199478@nixpkgs.nixlore.dev>
-References: <199478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.scipy: fix build
+Date: Fri, 04 Nov 2022 11:23:09 +0000
+Message-ID: <199505.c1303289295@nixpkgs.nixlore.dev>
+In-Reply-To: <199505@nixpkgs.nixlore.dev>
+References: <199505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199478
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199505#issuecomment-1303289295
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 423a5c72fd2a50c4024b163b04751450c258d2ca.
+Result of `nixpkgs-review pr 199505` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
