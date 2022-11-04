@@ -1,29 +1,19 @@
-From: "natecraddock" <natecraddock@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zf: init at 0.7.0
-Date: Wed, 02 Nov 2022 14:18:50 +0000
-Message-ID: <187403.rc1011835969@nixpkgs.nixlore.dev>
-In-Reply-To: <187403.rc1002463949@nixpkgs.nixlore.dev>
-References: <187403@nixpkgs.nixlore.dev> <187403.rc1002463949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] displaycal: init at 3.9.10
+Date: Fri, 04 Nov 2022 07:28:48 +0000
+Message-ID: <187303.c1303068628@nixpkgs.nixlore.dev>
+In-Reply-To: <187303@nixpkgs.nixlore.dev>
+References: <187303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187403#discussion_r1011835969
-X-GitHub-Login: natecraddock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187303#issuecomment-1303068628
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/zf/default.nix b/pkgs/tools/misc/zf/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    sha256 = "sha256-df7fK3aYoMP4x0XWscYb9xrHl0tl8L9GcgCDQ6lTTnc=";
-> +  };
-> +
-> +  buildInputs = [ zig ];
-> +
-> +  buildPhase = ''
-> +    export HOME="$(mktemp -d)"
-> +    zig build -Drelease-fast=true
+Since then, 3.9.8 https://github.com/eoyilmaz/displaycal-py3/releases/tag/3.9.8
 
-@McSinyx is correct. Zig release modes are mutually exclusive.
+The new hash: `sha256-fT+WFzbGegdvIX4khpAmtO4qpgjxorZw1ai1NCdYL/4=`
 
-I recommend `-Drelease-fast` because it will crash on most errors either way, but in a fast release the fuzzy finder is much more useful. (I'm the creator of zf, and I use it daily and haven't seen a crash in months anyway)
+I have tested it locally and it successfully measured and built me a new ICC profile.
