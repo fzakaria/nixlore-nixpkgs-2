@@ -1,44 +1,38 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/fish: use a local version of runCommand for babelfishTranslate
-Date: Fri, 04 Nov 2022 07:24:16 +0000
-Message-ID: <199471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/fish: use a local version of runCommand for babelfishTranslate
+Date: Fri, 04 Nov 2022 07:24:17 +0000
+Message-ID: <199471.patch.5abf184812af@nixpkgs.nixlore.dev>
+In-Reply-To: <199471@nixpkgs.nixlore.dev>
+References: <199471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199471/commits/5abf184812afda4241ec8feb8d8a42213eca3015
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Building etc."fish/setEnvironment.fish" needs
-config.system.build.setEnvironment, which can be very large. And what babelfishTranslate does is to translate env vars exported by bash syntax, which does not need much computing power.
+config.system.build.setEnvironment, which can be very large. And what
+babelfishTranslate does is to translate env vars exported by bash
+syntax, which does not need much computing power.
 
-This patch can reduce the network traffic when using remote builders with almost no harm.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This patch can reduce the network traffic when using remote builders
+with almost no harm.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199471
-base-commit: 00d58bc626725419b58c0524823f015f73d9c0e1
+ nixos/modules/programs/fish.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
+index 357105c3e79b..160adc0cad6d 100644
+--- a/nixos/modules/programs/fish.nix
++++ b/nixos/modules/programs/fish.nix
+@@ -35,7 +35,7 @@ let
+     '';
+ 
+   babelfishTranslate = path: name:
+-    pkgs.runCommand "${name}.fish" {
++    pkgs.runCommandLocal "${name}.fish" {
+       nativeBuildInputs = [ pkgs.babelfish ];
+     } "${pkgs.babelfish}/bin/babelfish < ${path} > $out;";
+ 
