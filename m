@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.dulwich: 0.20.46 -> 0.20.50
-Date: Fri, 04 Nov 2022 23:01:21 +0000
-Message-ID: <199005.merged.1667602881@nixpkgs.nixlore.dev>
-In-Reply-To: <199005@nixpkgs.nixlore.dev>
-References: <199005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.bsblan: 0.5.6 -> 0.5.7
+Date: Fri, 04 Nov 2022 23:09:54 +0000
+Message-ID: <198842.closed.1667603394@nixpkgs.nixlore.dev>
+In-Reply-To: <198842@nixpkgs.nixlore.dev>
+References: <198842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199005
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198842
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16d97ba7660ddc91ee572c6dac34b62175670208.
+Closed without merging.
