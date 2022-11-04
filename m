@@ -1,15 +1,24 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE partition manager does not work
-Date: Fri, 04 Nov 2022 02:38:36 +0000
-Message-ID: <196280.c1302882992@nixpkgs.nixlore.dev>
-In-Reply-To: <196280@nixpkgs.nixlore.dev>
-References: <196280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caddy: module: rmem_max default
+Date: Fri, 04 Nov 2022 07:48:56 +0000
+Message-ID: <196311.c1303082235@nixpkgs.nixlore.dev>
+In-Reply-To: <196311@nixpkgs.nixlore.dev>
+References: <196311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196280#issuecomment-1302882992
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196311#issuecomment-1303082235
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I’ve tried both enabling the module and adding both packages to systemPackages and the one to dbus, but they still result in the program not detecting any drives and the same error from the terminal.
+I hit the conflict with transmission:
+
+```console
+error: The option `boot.kernel.sysctl."net.core.rmem_max"' is defined multiple times.
+
+       Definition values:
+       - In `/nix/store/xpqh7cjhrb479xlngki7pkg4msrg6w66-source/nixos/modules/services/web-servers/caddy/default.nix': 2500000
+       - In `/nix/store/xpqh7cjhrb479xlngki7pkg4msrg6w66-source/nixos/modules/services/torrent/transmission.nix': "4194304"
+(use '--show-trace' to show detailed location information)
+```
