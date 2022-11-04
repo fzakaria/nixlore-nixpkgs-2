@@ -1,15 +1,15 @@
-From: "raindev" <raindev@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git: git-promp.sh is not sourced
-Date: Fri, 04 Nov 2022 09:23:59 +0000
-Message-ID: <199046.c1303163812@nixpkgs.nixlore.dev>
-In-Reply-To: <199046@nixpkgs.nixlore.dev>
-References: <199046@nixpkgs.nixlore.dev>
+Subject: Re: nix.settings.max-jobs defaults to auto which doesn't match nix's default
+Date: Fri, 04 Nov 2022 09:45:02 +0000
+Message-ID: <198668.c1303184201@nixpkgs.nixlore.dev>
+In-Reply-To: <198668@nixpkgs.nixlore.dev>
+References: <198668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199046#issuecomment-1303163812
-X-GitHub-Login: raindev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198668#issuecomment-1303184201
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries, thanks for your help so far :) I might eventually give it a shot myself.
+I created a PR to set default from auto to 1, see https://github.com/NixOS/nixpkgs/pull/199491
