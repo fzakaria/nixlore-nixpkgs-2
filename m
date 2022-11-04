@@ -1,38 +1,38 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] calcmysky: 0.1.0 -> 0.2.1
-Date: Fri, 04 Nov 2022 14:41:47 +0000
-Message-ID: <199530.patch.b105efc145b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] stellarium: 1.0 -> 1.1
+Date: Fri, 04 Nov 2022 14:41:48 +0000
+Message-ID: <199530.patch.74fd5f0cbab5@nixpkgs.nixlore.dev>
 In-Reply-To: <199530@nixpkgs.nixlore.dev>
 References: <199530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199530/commits/b105efc145b59730b9f62b422fd9d4e7ee992481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199530/commits/74fd5f0cbab50f850b5005433102655bf6e04fa2
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/astronomy/calcmysky/default.nix | 4 ++--
+ pkgs/applications/science/astronomy/stellarium/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/astronomy/calcmysky/default.nix b/pkgs/applications/science/astronomy/calcmysky/default.nix
-index 528fc74394f8..83d98590828d 100644
---- a/pkgs/applications/science/astronomy/calcmysky/default.nix
-+++ b/pkgs/applications/science/astronomy/calcmysky/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/applications/science/astronomy/stellarium/default.nix b/pkgs/applications/science/astronomy/stellarium/default.nix
+index cabb281551d7..37d5a15f7ac6 100644
+--- a/pkgs/applications/science/astronomy/stellarium/default.nix
++++ b/pkgs/applications/science/astronomy/stellarium/default.nix
+@@ -19,13 +19,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "calcmysky";
--  version = "0.1.0";
-+  version = "0.2.1";
+   pname = "stellarium";
+-  version = "1.0";
++  version = "1.1";
  
    src = fetchFromGitHub {
-     owner = "10110111";
-     repo = "CalcMySky";
+     owner = "Stellarium";
+     repo = "stellarium";
      rev = "v${version}";
--    hash = "sha256-0tHxHek4wqJKLl54zF7wDYN+UPL2y35/YAb6Dtg4k48=";
-+    hash = "sha256-7Yj6OlZ7weenekXYGhK5EWcME20oCHiLPOxz5KEuKy4=";
+-    sha256 = "sha256-6EAykJ0yWeU1EBR5+7JjWGUVBE1DKW+W8yJOt0smkaE=";
++    sha256 = "sha256-ellfBZWOkvlRauuwug96C7P/WjQ6dXiDnT0b3KH5zRM=";
    };
  
-   nativeBuildInputs = [ cmake wrapQtAppsHook ];
+   nativeBuildInputs = [
