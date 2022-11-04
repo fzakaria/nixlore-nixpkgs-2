@@ -1,27 +1,21 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: (Pop!_OS) COSMIC Epoch Desktop Environment
-Date: Fri, 04 Nov 2022 20:56:54 +0000
-Message-ID: <199563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.p1monitor: 2.1.0 -> 2.1.1
+Date: Fri, 04 Nov 2022 20:58:03 +0000
+Message-ID: <199562.c1304251768@nixpkgs.nixlore.dev>
+In-Reply-To: <199562@nixpkgs.nixlore.dev>
+References: <199562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199563
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199562#issuecomment-1304251768
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-COSMIC is a Rust-based desktop environment by System76 created for their distro Pop!_OS, consisting of a [set](https://github.com/search?q=org%3Apop-os+cosmic) of packages.
+Result of `nixpkgs-review pr 199562` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Metadata**
+  3 packages built:
 
-* homepage URL: https://news.itsfoss.com/pop-os-cosmic-rust/ (external announcement)
-* source URL: https://github.com/pop-os/cosmic (over-arching repo?)
-* license: gpl-3.0
-* platforms: linux
-
-note there has been an earlier effort over at #144411, though that PR was abandoned.
-that PR erroneously stated it corresponded to request #92769, though that request had a smaller scope, that has since been addressed.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/199563
+- home-assistant-component-tests.p1_monitor
+- python310Packages.p1monitor
+- python39Packages.p1monitor
