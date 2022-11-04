@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolfssl: 5.5.1 -> 5.5.2
-Date: Fri, 04 Nov 2022 21:17:52 +0000
-Message-ID: <198558.c1304268329@nixpkgs.nixlore.dev>
-In-Reply-To: <198558@nixpkgs.nixlore.dev>
-References: <198558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.dulwich: 0.20.46 -> 0.20.50
+Date: Fri, 04 Nov 2022 23:01:21 +0000
+Message-ID: <199005.merged.1667602881@nixpkgs.nixlore.dev>
+In-Reply-To: <199005@nixpkgs.nixlore.dev>
+References: <199005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198558#issuecomment-1304268329
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199005
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-22.05 with exitcode 1
+Merged into master as 16d97ba7660ddc91ee572c6dac34b62175670208.
