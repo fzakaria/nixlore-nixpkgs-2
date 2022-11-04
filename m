@@ -1,43 +1,62 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eclipses.plugins.embed-cdt: 3.1.1 -> 6.3.1
-Date: Fri, 04 Nov 2022 15:16:08 +0000
-Message-ID: <199533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eclipses.plugins.embed-cdt: 3.1.1 -> 6.3.1
+Date: Fri, 04 Nov 2022 15:16:09 +0000
+Message-ID: <199533.patch.1932223eb48a@nixpkgs.nixlore.dev>
+In-Reply-To: <199533@nixpkgs.nixlore.dev>
+References: <199533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199533/commits/1932223eb48a4262796e5b0da4e21cf602e26e3c
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 * Rename from gnuarmeclipse.
 * Version bump.
 * Update meta.
 * Alias the old name, for backwards compat.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199533
-base-commit: 9eb63516744fe913cc556b23439fe36db9c9c306
+ pkgs/applications/editors/eclipse/plugins.nix | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/editors/eclipse/plugins.nix b/pkgs/applications/editors/eclipse/plugins.nix
+index 1d1406160c79..8c9189466c83 100644
+--- a/pkgs/applications/editors/eclipse/plugins.nix
++++ b/pkgs/applications/editors/eclipse/plugins.nix
+@@ -433,25 +433,26 @@ rec {
+     };
+   };
+ 
+-  gnuarmeclipse = buildEclipseUpdateSite rec {
+-    name = "gnuarmeclipse-${version}";
+-    version = "3.1.1-201606210758";
++  embed-cdt = buildEclipseUpdateSite rec {
++    name = "embed-cdt-${version}";
++    version = "6.3.1";
+ 
+     src = fetchzip {
+-      stripRoot = false;
+-      url = "https://github.com/gnuarmeclipse/plug-ins/releases/download/v${version}/ilg.gnuarmeclipse.repository-${version}.zip";
+-      sha256 = "1g77jlhfa3csaxxps1z5lasrd9l2p5ajnddnq9ra5syw8ggkdc2h";
++      stripRoot = true;
++      url = "https://github.com/eclipse-embed-cdt/eclipse-plugins/archive/v${version}.zip";
++      sha256 = "sha256-0wHRIls48NGDQzD+wuX79Thgiax+VVYVPJw2Z6NEzsg=";
+     };
+ 
+     meta = with lib; {
+-      homepage = "http://gnuarmeclipse.livius.net/";
+-      description = "GNU ARM Eclipse Plug-ins";
++      homepage = "https://github.com/eclipse-embed-cdt/eclipse-plugins";
++      description = "Embedded C/C++ Development Tools (formerly GNU MCU/ARM Eclipse)";
+       sourceProvenance = with sourceTypes; [ binaryBytecode ];
+-      license = licenses.epl10;
++      license = licenses.epl20;
+       platforms = platforms.all;
+       maintainers = [ maintainers.bjornfor ];
+     };
+   };
++  gnuarmeclipse = embed-cdt; # backward compat alias, added 2022-11-04
+ 
+   jsonedit = buildEclipsePlugin rec {
+     name = "jsonedit-${version}";
