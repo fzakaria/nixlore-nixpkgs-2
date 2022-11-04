@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmlcopyeditor: 1.2.1.3 -> 1.3.1.0
-Date: Thu, 03 Nov 2022 23:56:17 +0000
-Message-ID: <195877.c1302803485@nixpkgs.nixlore.dev>
-In-Reply-To: <195877@nixpkgs.nixlore.dev>
-References: <195877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scorched3d: migrate to wxGTK32
+Date: Fri, 04 Nov 2022 00:19:17 +0000
+Message-ID: <195899.merged.1667521157@nixpkgs.nixlore.dev>
+In-Reply-To: <195899@nixpkgs.nixlore.dev>
+References: <195899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195877#issuecomment-1302803485
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195899
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1350
+Merged into master as 3821db7ad7fd927b676269339a6a1f1c3203f06f.
