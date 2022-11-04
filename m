@@ -1,86 +1,122 @@
 From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] tree-sitter: add README.md
-Date: Fri, 04 Nov 2022 18:28:59 +0000
-Message-ID: <199547.patch.dbb3fc912217@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] tree-sitter/update: move list construction to allGrammars & docs
+Date: Fri, 04 Nov 2022 18:29:00 +0000
+Message-ID: <199547.patch.93473a51b014@nixpkgs.nixlore.dev>
 In-Reply-To: <199547@nixpkgs.nixlore.dev>
 References: <199547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199547/commits/dbb3fc9122174e78e0ec867171220af0fc00285d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199547/commits/93473a51b014b9adbecd133438c3f658763671ba
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/parsing/tree-sitter/README.md       | 41 +++++++++++++++++++
- .../tools/parsing/tree-sitter/default.nix     |  7 +---
- 2 files changed, 42 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/development/tools/parsing/tree-sitter/README.md
+The allGrammars had to be patched at both use-sites, so let’s pull
+that into the original definition.
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/README.md b/pkgs/development/tools/parsing/tree-sitter/README.md
-new file mode 100644
-index 000000000000..5d4e5a2272a7
---- /dev/null
-+++ b/pkgs/development/tools/parsing/tree-sitter/README.md
-@@ -0,0 +1,41 @@
-+# tree-sitter libraries, binaries & grammars
-+
-+This packages tree sitter and its grammars.
-+
-+The grammar descriptions can be found in [./grammars.toml]().
-+
-+## Updating tree-sitter
-+
-+1) change all hashes at the beginning of [./default.nix]().
-+2) Update the grammars (see below)
-+
-+## Updating all grammars
-+
-+First you need a github Personal Access Token, otherwise it runs into rate limits.
-+Go to https://github.com/settings/tokens and generate a classic token, copy the secret.
-+
-+You generate the update script and run it:
-+
-+```bash
-+$ nix-build -A tree-sitter.updater.update-all-grammars
-+$ env GITHUB_TOKEN=<secret token> ./result
-+```
-+
-+This will prefetch all repos mentioned in [./grammars.toml]() and put their new hashes
-+into the [./grammars]() directory.
-+
-+If a new repository was added to the `github.com/tree-sitter` organization,
-+the update process will throw an error and you need to add the new repo to
-+either `knownTreeSitterOrgGrammarRepos` (if it’s a grammar) or to
-+`ignoredTreeSitterOrgRepos`.
-+This is to make sure we always package every official grammar.
-+
-+## Adding a third-party grammar
-+
-+Add it to the `otherGrammars` section in [./grammars.toml]().
-+The grammar name has to be unique among all grammars (upstream and third party).
-+
-+## Deleting a grammar
-+
-+In case a grammar needs to be removed, please remove the generated outputs
-+in the [./grammar]() directory manually.
-diff --git a/pkgs/development/tools/parsing/tree-sitter/default.nix b/pkgs/development/tools/parsing/tree-sitter/default.nix
-index ce604fa19a7e..3c59e03db9e9 100644
---- a/pkgs/development/tools/parsing/tree-sitter/default.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/default.nix
-@@ -23,13 +23,8 @@
- , extraGrammars ? { }
- }:
+Adds a few more docstrings.
+---
+ .../tools/parsing/tree-sitter/update.nix      | 46 ++++++++++++-------
+ 1 file changed, 29 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
+index ff4f7feeb2da..a01ad36b34ae 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/update.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/update.nix
+@@ -16,6 +16,7 @@ let
  
--# TODO: move to carnix or https://github.com/kolloch/crate2nix
- let
--  # to update:
--  # 1) change all these hashes
--  # 2) nix-build -A tree-sitter.updater.update-all-grammars
--  # 3) Set GITHUB_TOKEN env variable to avoid api rate limit (Use a Personal Access Token from https://github.com/settings/tokens It does not need any permissions)
--  # 4) run the ./result script that is output by that (it updates ./grammars)
-+  # to update: see ./README.md
-   version = "0.20.7";
-   sha256 = "sha256-5ILiN5EfJ7WpeYBiXynfcLucdp8zmxVOj4gLkaFQYts=";
-   cargoSha256 = "sha256-V4frCaU5QzTx3ujdaplw7vNkosbzyXHQvE+T7ntVOtU=";
+   allGrammars =
+     let
++      # All grammars in the tree sitter orga we know of
+       treeSitterOrgaGrammars =
+         lib.listToAttrs (map
+           (repo:
+@@ -28,8 +29,18 @@ let
+             })
+           grammarsToml.knownTreeSitterOrgGrammarRepos);
+ 
++      merged =
++        mergeAttrsUnique
++          grammarsToml.otherGrammars
++          treeSitterOrgaGrammars;
+     in
+-    mergeAttrsUnique grammarsToml.otherGrammars treeSitterOrgaGrammars;
++      # a list of {nixRepoAttrName, orga, repo}
++      lib.mapAttrsToList
++        (nixRepoAttrName: attrs: attrs // {
++          inherit nixRepoAttrName;
++        })
++        merged;
++
+ 
+   # TODO: move to lib
+   mergeAttrsUnique = left: right:
+@@ -45,8 +56,6 @@ let
+ 
+ 
+ 
+-  jsonFile = name: val: (formats.json { }).generate name val;
+-
+   # implementation of the updater
+   updateImpl = passArgs "updateImpl-with-args" {
+       binaries = {
+@@ -70,7 +79,11 @@ let
+       ${script} "$@"
+   '';
+ 
++  # a list of nix values as a newline-separated json string,
++  # one entry per line
+   jsonNewlines = lib.concatMapStringsSep "\n" (lib.generators.toJSON {});
++  # a pretty-printed value as json file
++  jsonFile = name: val: (formats.json { }).generate name val;
+ 
+   # Run the given script for each of the attr list.
+   # The attrs are passed to the script as a json value.
+@@ -83,9 +96,14 @@ let
+   # This will depend on your local environment, but that is intentional.
+   outputDir = "${toString ./.}/grammars";
+ 
++  # final script
+   update-all-grammars = writeShellScript "update-all-grammars.sh" ''
+     set -euo pipefail
+-   ${updateImpl} fetch-and-check-tree-sitter-repos '{}'
++
++    # first make sure we know about all upsteam repos
++    ${updateImpl} fetch-and-check-tree-sitter-repos '{}'
++
++    # Then write one json file for each prefetched repo, in parallel
+     echo "writing files to ${outputDir}" 1>&2
+     mkdir -p "${outputDir}"
+     ${forEachParallel
+@@ -93,23 +111,17 @@ let
+         (writeShellScript "fetch-repo" ''
+             ${updateImpl} fetch-repo "$1"
+         '')
+-        (lib.mapAttrsToList
+-          (nixRepoAttrName: attrs: attrs // {
+-            inherit
+-              nixRepoAttrName
+-              outputDir;
+-          })
++        (map
++          (grammar: grammar // { inherit outputDir; })
+           allGrammars)
+     }
++
++    # finally, write a default.nix that calls all grammars
+     ${updateImpl} print-all-grammars-nix-file "$(< ${
+         jsonFile "all-grammars.json" {
+-          allGrammars =
+-            (lib.mapAttrsToList
+-              (nixRepoAttrName: attrs: attrs // {
+-                inherit nixRepoAttrName;
+-              })
+-              allGrammars);
+-          inherit outputDir;
++          inherit
++            allGrammars
++            outputDir;
+         }
+     })"
+   '';
