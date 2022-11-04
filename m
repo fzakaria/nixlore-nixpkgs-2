@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vscode-extensions.github.copilot: 1.46.6822 -> 1.56.7152
-Date: Fri, 04 Nov 2022 16:13:49 +0000
-Message-ID: <198299.c1303822515@nixpkgs.nixlore.dev>
+Date: Fri, 04 Nov 2022 16:15:15 +0000
+Message-ID: <198299.c1303824168@nixpkgs.nixlore.dev>
 In-Reply-To: <198299@nixpkgs.nixlore.dev>
 References: <198299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198299#issuecomment-1303822515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198299#issuecomment-1303824168
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
