@@ -1,39 +1,81 @@
-From: "considerate" <considerate@users.noreply.github.com>
+From: "Viktor Kronvall" <viktor.kronvall@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] udpreplay: init at 1.0.0
-Date: Fri, 04 Nov 2022 06:23:03 +0000
-Message-ID: <199467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] udpreplay: init at 1.0.0
+Date: Fri, 04 Nov 2022 06:23:04 +0000
+Message-ID: <199467.patch.f552429c8071@nixpkgs.nixlore.dev>
+In-Reply-To: <199467@nixpkgs.nixlore.dev>
+References: <199467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199467/commits/f552429c8071f9d597cb0306e9787933bc2bfc5c
 X-GitHub-Login: considerate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199467
-base-commit: 8284636de627764769a1944f7767effb24f3d3e2
+ maintainers/maintainer-list.nix             |  6 ++++++
+ pkgs/tools/networking/udpreplay/default.nix | 24 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 3 files changed, 32 insertions(+)
+ create mode 100644 pkgs/tools/networking/udpreplay/default.nix
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index dc6f8eca59b5..46358221ca69 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2744,6 +2744,12 @@
+     githubId = 40290417;
+     name = "Seb Blair";
+   };
++  considerate = {
++    email = "viktor.kronvall@gmail.com";
++    github = "considerate";
++    githubId = 217918;
++    name = "Viktor Kronvall";
++  };
+   copumpkin = {
+     email = "pumpkingod@gmail.com";
+     github = "copumpkin";
+diff --git a/pkgs/tools/networking/udpreplay/default.nix b/pkgs/tools/networking/udpreplay/default.nix
+new file mode 100644
+index 000000000000..2e91e884e6f2
+--- /dev/null
++++ b/pkgs/tools/networking/udpreplay/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, cmake, libpcap, fetchFromGitHub, lib }:
++stdenv.mkDerivation rec {
++  pname = "updreplay";
++  version = "1.0.0";
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ libpcap ];
++  src = fetchFromGitHub {
++    owner = "rigtorp";
++    repo = "udpreplay";
++    rev = "v${version}";
++    hash = "sha256-8cp1RyVBnq3vx2LPkAx7ktmdLo0bSq9UWlbb/DrJxpc=";
++  };
++
++  meta = with lib; {
++    description = "Replay UDP packets from a pcap file";
++    longDescription = ''
++      udpreplay is a lightweight alternative to tcpreplay for replaying UDP unicast and multicast streams from a pcap file.
++    '';
++    homepage = "https://github.com/rigtorp/udpreplay";
++    license = licenses.mit;
++    maintainers = [ maintainers.considerate ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c97f1d41dbda..a45dee49527d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12286,6 +12286,8 @@ with pkgs;
+ 
+   udftools = callPackage ../tools/filesystems/udftools {};
+ 
++  udpreplay = callPackage ../tools/networking/udpreplay { };
++
+   udpt = callPackage ../servers/udpt { };
+ 
+   udptunnel = callPackage ../tools/networking/udptunnel { };
