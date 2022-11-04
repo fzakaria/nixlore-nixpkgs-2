@@ -1,24 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/hedgedoc: update features note with hedgedoc
-Date: Fri, 04 Nov 2022 16:26:40 +0000
-Message-ID: <199053.rc1014235188@nixpkgs.nixlore.dev>
-In-Reply-To: <199053.rc1014158542@nixpkgs.nixlore.dev>
-References: <199053@nixpkgs.nixlore.dev> <199053.rc1014158542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: 0.0.24-14337-5210df688 -> 0.0.25-14358-a00f9e421
+Date: Fri, 04 Nov 2022 18:26:10 +0000
+Message-ID: <198722.c1303979300@nixpkgs.nixlore.dev>
+In-Reply-To: <198722@nixpkgs.nixlore.dev>
+References: <198722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199053#discussion_r1014235188
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198722#issuecomment-1303979300
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/hedgedoc.nix b/nixos/modules/services/web-apps/hedgedoc.nix
-> @@ -291,58 +291,62 @@ in
->        };
->        defaultNotePath = mkOption {
->          type = types.nullOr types.str;
-> -        default = "./public/default.md";
-> +        default = "${cfg.package}/public/default.md";
-> +        defaultText = "$''{cfg.package}/public/default.md";
-
-Lets take the second with the escaped ``\"`` because ``''"''`` is a bit ugly.
+@vs49688 I tested because there was a release. I'll try to remember on the next version in two months.
