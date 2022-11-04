@@ -1,24 +1,44 @@
-From: "LongerHV" <LongerHV@users.noreply.github.com>
+From: "KFearsoff" <KFearsoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sumneko-lua-language-server: fallback to `~/.cache` if `$XDG_CACHE_HOME` is not defined
-Date: Fri, 04 Nov 2022 17:12:56 +0000
-Message-ID: <199330.rc1014279511@nixpkgs.nixlore.dev>
-In-Reply-To: <199330.patch.0a45dc342eb0@nixpkgs.nixlore.dev>
-References: <199330@nixpkgs.nixlore.dev> <199330.patch.0a45dc342eb0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: disallow relative paths
+Date: Fri, 04 Nov 2022 17:17:53 +0000
+Message-ID: <199077.rc1014283534@nixpkgs.nixlore.dev>
+In-Reply-To: <199077.rc1012138624@nixpkgs.nixlore.dev>
+References: <199077@nixpkgs.nixlore.dev> <199077.rc1012138624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199330#discussion_r1014279511
-X-GitHub-Login: LongerHV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199077#discussion_r1014283534
+X-GitHub-Login: KFearsoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/sumneko-lua-language-server/default.nix b/pkgs/development/tools/sumneko-lua-language-server/default.nix
-> @@ -65,6 +65,7 @@ stdenv.mkDerivation rec {
->  
->      makeWrapper "$out"/share/lua-language-server/bin/lua-language-server \
->        $out/bin/lua-language-server \
-> +      --run 'export XDG_CACHE_HOME="''${XDG_CACHE_HOME:-$HOME/.cache}"' \
->        --add-flags "-E $out/share/lua-language-server/main.lua \
->        --logpath='\$XDG_CACHE_HOME/sumneko_lua/log' \
+> diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
+> @@ -216,7 +216,9 @@ in {
+>                default = name;
+>                description = lib.mdDoc ''
+>                  The path to the folder which should be shared.
+> -              '';
+> +                If it is not an absolute path, it is relative to
+> +                [dataDir](#opt-services.syncthing.dataDir).
+> +              '';  # because the working directory is set to `dataDir`
 
-I know it is not a part of this PR, but I am not a fan of using single quotes here. Variables quoted this way are not expanded by the shell. I would replace single quotes `'` with escaped double qotes `\"`
+> I don't want to write code that judges whether a path is relative
+
+Neither do I, lmao. But I think the whole procedure boils down to checking if the string starts with `~/`, and then checking if the string minus the starting `~` is a valid `types.path`. If it turns out to be too hard, then I'm fine with ditching the `~` idea.
+
+> I suggest using `types.path` and removing the default value. This would throw an error for anyone using a relative path or one starting with `~`. For 23.05, the default can be set to `cfg.dataDir + "/" + name`.
+
+Then we wouldn't be supporting all of the upstream semantics for no reason other than "we didn't care enough". It's fine: care is a limited resource, but we also would also create some edge cases like this:
+```nix
+"nested-directory" = {
+  path = "/var/lib/syncthing/parent-directory/nested-directory";
+  # or path = "${services.syncthing.dataDir}/parent-directory/nested-directory";
+};
+```
+While we could otherwise use this:
+```nix
+"nested-directory" = {
+  path = "~/parent-directory/nested-directory";
+};
+```
+Don't get me wrong, this is not a HUGE deal. But we might as well do our best while we're at it, right?
