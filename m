@@ -1,45 +1,50 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [22.05] nixos/doc: improve install instructions
-Date: Fri, 04 Nov 2022 14:35:06 +0000
-Message-ID: <199528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/doc/manual/md-to-db.sh: Add support for <kbd> element
+Date: Fri, 04 Nov 2022 14:35:07 +0000
+Message-ID: <199528.patch.024981ee60e8@nixpkgs.nixlore.dev>
+In-Reply-To: <199528@nixpkgs.nixlore.dev>
+References: <199528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199528/commits/024981ee60e8231b55d7e52fbe15e880119175e0
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Backport of https://github.com/NixOS/nixpkgs/pull/175128
-
-The changes are also relevant for stable documentation. They did not make it into the release in time.
-
-I build and checked it successfully.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit fa285355ee3bc6ab6f776bc2aaced4c3d4cc3bd0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199528
-base-commit: 1404483f4531560aad73bdebae4096881c910ac0
+ .../pandoc-filters/docbook-writer/html-elements.lua   | 11 +++++++++++
+ nixos/doc/manual/md-to-db.sh                          |  1 +
+ 2 files changed, 12 insertions(+)
+ create mode 100644 doc/build-aux/pandoc-filters/docbook-writer/html-elements.lua
+
+diff --git a/doc/build-aux/pandoc-filters/docbook-writer/html-elements.lua b/doc/build-aux/pandoc-filters/docbook-writer/html-elements.lua
+new file mode 100644
+index 000000000000..8f4de40ce5f8
+--- /dev/null
++++ b/doc/build-aux/pandoc-filters/docbook-writer/html-elements.lua
+@@ -0,0 +1,11 @@
++--[[
++Converts some HTML elements commonly used in Markdown to corresponding DocBook elements.
++]]
++
++function RawInline(elem)
++  if elem.format == 'html' and elem.text == '<kbd>' then
++    return pandoc.RawInline('docbook', '<keycap>')
++  elseif elem.format == 'html' and elem.text == '</kbd>' then
++    return pandoc.RawInline('docbook', '</keycap>')
++  end
++end
+diff --git a/nixos/doc/manual/md-to-db.sh b/nixos/doc/manual/md-to-db.sh
+index 2091f9b31cd2..beb0ff9f7082 100755
+--- a/nixos/doc/manual/md-to-db.sh
++++ b/nixos/doc/manual/md-to-db.sh
+@@ -19,6 +19,7 @@ pandoc_flags=(
+   "--lua-filter=$DIR/../../../doc/build-aux/pandoc-filters/myst-reader/roles.lua"
+   "--lua-filter=$DIR/../../../doc/build-aux/pandoc-filters/link-unix-man-references.lua"
+   "--lua-filter=$DIR/../../../doc/build-aux/pandoc-filters/docbook-writer/rst-roles.lua"
++  "--lua-filter=$DIR/../../../doc/build-aux/pandoc-filters/docbook-writer/html-elements.lua"
+   "--lua-filter=$DIR/../../../doc/build-aux/pandoc-filters/docbook-writer/labelless-link-is-xref.lua"
+   -f "commonmark${pandoc_commonmark_enabled_extensions}+smart"
+   -t docbook
