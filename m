@@ -1,19 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: update
-Date: Fri, 04 Nov 2022 16:08:11 +0000
-Message-ID: <199466.c1303815673@nixpkgs.nixlore.dev>
-In-Reply-To: <199466@nixpkgs.nixlore.dev>
-References: <199466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix-daemon: default nix.settings.max-jobs to 1
+Date: Fri, 04 Nov 2022 16:08:18 +0000
+Message-ID: <199491.r1168826615@nixpkgs.nixlore.dev>
+In-Reply-To: <199491@nixpkgs.nixlore.dev>
+References: <199491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199466#issuecomment-1303815673
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199491#pullrequestreview-1168826615
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@figsoda I think you you want to add a boolean thats by default false, a check [here](https://github.com/dotlambda/nixpkgs/blob/vimplugins-update/pkgs/applications/editors/vim/plugins/update.py#L92-L93) that sets it to true and then run the nvim-treesitter update script [here](https://github.com/dotlambda/nixpkgs/blob/vimplugins-update/pkgs/applications/editors/vim/plugins/update.py#L125) if the boolean is true. 
+Approved.
 
----
-
-Currently generating the other bump and appending it when its done.
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
