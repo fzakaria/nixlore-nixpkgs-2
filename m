@@ -1,15 +1,15 @@
-From: "jdheyburn" <jdheyburn@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] healthchecks: Create superuser idempotently
-Date: Fri, 04 Nov 2022 08:10:02 +0000
-Message-ID: <188843.c1303097947@nixpkgs.nixlore.dev>
+Date: Fri, 04 Nov 2022 09:15:49 +0000
+Message-ID: <188843.c1303156230@nixpkgs.nixlore.dev>
 In-Reply-To: <188843@nixpkgs.nixlore.dev>
 References: <188843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188843#issuecomment-1303097947
-X-GitHub-Login: jdheyburn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188843#issuecomment-1303156230
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phaer Please let me know if there's anything else required to get this PR approved, so that it can be released into the wild :)
+Hey @jdheyburn, I know the feel ;) All that is left would be to get some additional reviews, especially from somebody with commit rights who could eventually merge it. Going to request a review from @SuperSandro2000 who recently worked on healthchecks
