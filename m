@@ -1,23 +1,43 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wireguard: start new peers when they are added
-Date: Fri, 04 Nov 2022 14:05:32 +0000
-Message-ID: <199416.c1303607929@nixpkgs.nixlore.dev>
-In-Reply-To: <199416@nixpkgs.nixlore.dev>
-References: <199416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] duply: fix ftp usage
+Date: Fri, 04 Nov 2022 14:05:56 +0000
+Message-ID: <199525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199416#issuecomment-1303607929
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199525
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I tried reloadTriggers instead of restartTriggers but systemd refuses to reload this type of units.
+for ftp, duply depends on ltfp on PATH, which is not possible if the wrapper resets PATH.
 
-You mean it wouldn't reload the dependent units?
+fixes https://discourse.nixos.org/t/duply-duplicity-lftp-not-found-although-installed/22916
 
-> If you have better suggestions I'm all ears :)
+###### Description of changes
 
-What about something like this: we create an intermediate target that, upon restart, will restart all the peer units, but is only a soft dependency (`After=`) on the main service?
+###### Things done
 
-That definitely has flaws but like... maybe someone can work it into something better ;)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/199525
+base-commit: 59549a5a735dbff4b69e096b01858d5ef719bf7f
