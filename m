@@ -1,25 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-unwrapped: 106.0.4 -> 106.0.5
-Date: Fri, 04 Nov 2022 22:57:18 +0000
-Message-ID: <199584.c1304321931@nixpkgs.nixlore.dev>
-In-Reply-To: <199584@nixpkgs.nixlore.dev>
-References: <199584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pylitterbot: 2022.10.2 -> 2022.11.0
+Date: Fri, 04 Nov 2022 22:57:53 +0000
+Message-ID: <199577.merged.1667602673@nixpkgs.nixlore.dev>
+In-Reply-To: <199577@nixpkgs.nixlore.dev>
+References: <199577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199584#issuecomment-1304321931
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199577
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.05
-git worktree add -d .worktree/backport-199584-to-release-22.05 origin/release-22.05
-cd .worktree/backport-199584-to-release-22.05
-git checkout -b backport-199584-to-release-22.05
-ancref=$(git merge-base f48c02d583e5c2bb23d38913eb643449af4f5781 c01fdc7455143e4fea2d36bee4c8db7ab8df1192)
-git cherry-pick -x $ancref..c01fdc7455143e4fea2d36bee4c8db7ab8df1192
-```
+Merged into master as 45dcb0439595146be6bb5863d5a18a5b0b6953d1.
