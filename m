@@ -1,106 +1,48 @@
-From: "zendo" <linzway@qq.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_endeavour:_42.0_=E2=86=92_43.0?=
-Date: Fri, 04 Nov 2022 23:18:26 +0000
-Message-ID: <199591.patch.91a82f14d2c2@nixpkgs.nixlore.dev>
-In-Reply-To: <199591@nixpkgs.nixlore.dev>
-References: <199591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signal-desktop-beta: reinit at 6.1.0-beta.1
+Date: Fri, 04 Nov 2022 23:21:19 +0000
+Message-ID: <199592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199591/commits/91a82f14d2c22f9c606c8c3df5579549796e393f
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199592
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/World/Endeavour/-/compare/v42.0...43.0
----
- .../applications/office/endeavour/default.nix | 42 ++-----------------
- 1 file changed, 4 insertions(+), 38 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/office/endeavour/default.nix b/pkgs/applications/office/endeavour/default.nix
-index 3c48efe66c47..09442c8b56ba 100644
---- a/pkgs/applications/office/endeavour/default.nix
-+++ b/pkgs/applications/office/endeavour/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchFromGitLab
--, fetchpatch
- , meson
- , ninja
- , pkg-config
-@@ -15,51 +14,24 @@
- , libpeas
- , gnome-online-accounts
- , gsettings-desktop-schemas
--, libportal-gtk4
- , evolution-data-server-gtk4
- , libical
--, librest
--, json-glib
- , itstool
- , gitUpdater
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "endeavour";
--  version = "42.0";
-+  version = "43.0";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = "Endeavour";
--    rev = "v${version}";
--    sha256 = "U91WAoyIeQ0WbFbOCrbFJjbWe2eT7b/VL2M1hNXxyzQ=";
-+    rev = version;
-+    sha256 = "sha256-1mCTw+nJ1w7RdCXfPCO31t1aYOq9Bki3EaXsHiiveD0=";
-   };
- 
--  patches = [
--    # fix build race bug https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=257667
--    (fetchpatch {
--      url = "https://cgit.freebsd.org/ports/plain/deskutils/gnome-todo/files/patch-src_meson.build?id=a4faaf6cf7835014b5f69a337b544ea4ee7f9655";
--      sha256 = "sha256-dio4Mg+5OGrnjtRAf4LwowO0sG50HRmlNR16cbDvEUY=";
--      extraPrefix = "";
--      name = "gnome-todo_meson-build.patch";
--    })
--
--    # build: Fix building with -Werror=format-security
--    # https://gitlab.gnome.org/World/Endeavour/-/merge_requests/132
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/World/Endeavour/-/commit/3bad03e90fcc28f6e3f87f2c90df5984dbeb0791.patch";
--      sha256 = "sha256-HRkNfhn+EH0Fc+KBDdX1Q+T9QWSctTOn1cvecP2N0zo=";
--    })
--
--    # build: Use GNOME module post_install()
--    # https://gitlab.gnome.org/World/Endeavour/-/merge_requests/135
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/World/Endeavour/-/commit/a8daa1d8acd0a5da7aef54d6e16d8a585c71e555.patch";
--      sha256 = "sha256-zUTQ36eUMOY9ODAgwSKUhSlB9Cj0Yu/60KjFFW5fx2I=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     meson
-     ninja
-@@ -80,18 +52,12 @@ stdenv.mkDerivation rec {
-     gnome.adwaita-icon-theme
- 
-     # Plug-ins
--    libportal-gtk4 # background
-     evolution-data-server-gtk4 # eds
-     libical
--    librest # todoist
--    json-glib # todoist
-   ];
- 
-   passthru = {
--    updateScript = gitUpdater {
--      inherit pname version;
--      rev-prefix = "v";
--    };
-+    updateScript = gitUpdater { };
-   };
- 
-   meta = with lib; {
+signal-desktop-beta was removed due to maintainability concerns in
+256e347dfe2e8ab0070d85320fc1cc7da163eb92. Unfortunately, there are a
+number of features, like stories, that are only enabled on the beta
+builds. As such, this change adds that package back, but based upon the
+current signal-desktop derivation.
+
+I have also added myself to the maintainers list, however we could also
+split that up, so that I alone bear the maintenance responsibilities.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/199592
+base-commit: ffca9ffaaafb38c8979068cee98b2644bd3f14cb
