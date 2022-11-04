@@ -1,17 +1,21 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/modules/config/gtk/gtk-icon-cache:_do_not?= =?utf-8?q?_generate_icon_caches_=E2=80=A6?=
-Date: Fri, 04 Nov 2022 19:43:11 +0000
-Message-ID: <188467.r1169116194@nixpkgs.nixlore.dev>
-In-Reply-To: <188467@nixpkgs.nixlore.dev>
-References: <188467@nixpkgs.nixlore.dev>
+Subject: Re: kitty, discord and possibly more not rendering on x11 with dwm
+Date: Fri, 04 Nov 2022 23:56:10 +0000
+Message-ID: <188494.c1304345603@nixpkgs.nixlore.dev>
+In-Reply-To: <188494@nixpkgs.nixlore.dev>
+References: <188494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188467#pullrequestreview-1169116194
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188494#issuecomment-1304345603
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Okay so an update: the framework laptop uses 12th-gen intel integrate graphics, which seem to have problems at the moment (e.g. requiring a [gpu hang workaround](https://github.com/NixOS/nixos-hardware/blob/master/framework/12th-gen-intel/default.nix#L17)). I don't know if that factoid is related, to my problem, but it happens when I have:
 
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+```nix
+services.xserver.videoDrivers = ["intel"];  # "intel" is bad, works with "modsetting"
+```
+
+the windows get updated, when I have "modstetting" **instead** of "intel". I have no idea why that is or what exactly these settings even do. Maybe somebody can explain and make it work with intel drivers. Thanks again @wentasah for trying to reproduce the error. If you or maybe @oxij  have an insights, I'd appreciate.
