@@ -1,17 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Vim tridactyl
-Date: Fri, 04 Nov 2022 16:22:53 +0000
-Message-ID: <199042.c1303833224@nixpkgs.nixlore.dev>
-In-Reply-To: <199042@nixpkgs.nixlore.dev>
-References: <199042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/hedgedoc: update features note with hedgedoc
+Date: Fri, 04 Nov 2022 16:26:40 +0000
+Message-ID: <199053.rc1014235188@nixpkgs.nixlore.dev>
+In-Reply-To: <199053.rc1014158542@nixpkgs.nixlore.dev>
+References: <199053@nixpkgs.nixlore.dev> <199053.rc1014158542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199042#issuecomment-1303833224
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199053#discussion_r1014235188
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I saw this `fatal: invalid refspec '+refs/tags/v0.8.3^{}'` in the logs.
+> diff --git a/nixos/modules/services/web-apps/hedgedoc.nix b/nixos/modules/services/web-apps/hedgedoc.nix
+> @@ -291,58 +291,62 @@ in
+>        };
+>        defaultNotePath = mkOption {
+>          type = types.nullOr types.str;
+> -        default = "./public/default.md";
+> +        default = "${cfg.package}/public/default.md";
+> +        defaultText = "$''{cfg.package}/public/default.md";
 
-In the context of which plugin?
+Lets take the second with the escaped ``\"`` because ``''"''`` is a bit ugly.
