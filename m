@@ -1,38 +1,39 @@
-From: "Louis Bettens" <louis@bettens.info>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 92/95] python3Packages.chiapos: fix build
-Date: Fri, 04 Nov 2022 07:14:58 +0000
-Message-ID: <199470.patch.d618b4903d4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 93/95] python3.pkgs.pip: 22.3 -> 22.3.1
+Date: Fri, 04 Nov 2022 07:14:59 +0000
+Message-ID: <199470.patch.7d71fe50e75b@nixpkgs.nixlore.dev>
 In-Reply-To: <199470@nixpkgs.nixlore.dev>
 References: <199470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199470/commits/d618b4903d4f5697547e7b99a6b716aa4d782046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199470/commits/7d71fe50e75b68ecce4f8c32699f081ceb203460
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/chiapos/dont_fetch_dependencies.patch      | 4 ++--
+ pkgs/development/python-modules/pip/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/chiapos/dont_fetch_dependencies.patch b/pkgs/development/python-modules/chiapos/dont_fetch_dependencies.patch
-index 05bd212e9a6c..86dfad747d85 100644
---- a/pkgs/development/python-modules/chiapos/dont_fetch_dependencies.patch
-+++ b/pkgs/development/python-modules/chiapos/dont_fetch_dependencies.patch
-@@ -1,5 +1,5 @@
- diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 5d7862b..c2d06a1 100644
-+index d1dd25d..96abc65 100644
- --- a/CMakeLists.txt
- +++ b/CMakeLists.txt
- @@ -21,23 +21,20 @@ include(${CMAKE_INSTALL_PREFIX}/share/cmake/pybind11/pybind11Config.cmake)
-@@ -7,7 +7,7 @@ index 5d7862b..c2d06a1 100644
-  FetchContent_Declare(
-    pybind11-src
- -  GIT_REPOSITORY https://github.com/pybind/pybind11.git
---  GIT_TAG        v2.7.1
-+-  GIT_TAG        v2.10.0
- +  SOURCE_DIR @pybind11_src@
-  )
-  FetchContent_MakeAvailable(pybind11-src)
+diff --git a/pkgs/development/python-modules/pip/default.nix b/pkgs/development/python-modules/pip/default.nix
+index a6bb7482cfc0..3fdc61ff421f 100644
+--- a/pkgs/development/python-modules/pip/default.nix
++++ b/pkgs/development/python-modules/pip/default.nix
+@@ -14,14 +14,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pip";
+-  version = "22.3";
++  version = "22.3.1";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "pypa";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-4PhpaycF69mR0xMI7Z5qJRnaql+g8suEfrkUn8AfM50=";
++    sha256 = "sha256-mrfd3VWqb4SgSjBJAxBhYegABdJa7pVXL7wA5uZtF/A=";
+     name = "${pname}-${version}-source";
+   };
+ 
