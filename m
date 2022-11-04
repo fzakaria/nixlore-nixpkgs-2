@@ -1,43 +1,158 @@
-From: "robryk" <robryk@users.noreply.github.com>
+From: "Robert Obryk" <robryk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/security/wrappers: simplifications and a fix for #98863
-Date: Fri, 04 Nov 2022 23:59:01 +0000
-Message-ID: <199599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/security/wrappers: stop using `.real` files
+Date: Fri, 04 Nov 2022 23:59:02 +0000
+Message-ID: <199599.patch.ec36e0218f78@nixpkgs.nixlore.dev>
+In-Reply-To: <199599@nixpkgs.nixlore.dev>
+References: <199599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199599/commits/ec36e0218f785b4776496a9733334faec704cb4e
 X-GitHub-Login: robryk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Before this change it was crucial that nonprivileged users are unable to
+create hardlinks to SUID wrappers, lest they be able to provide a
+different `.real` file alongside. That was ensured by not providing a
+location writable to them in the /run/wrappers tmpfs, (unless
+disabled) by the fs.protected_hardlinks=1 sysctl, and by the explicit
+own-path check in the wrapper. After this change, ensuring
+that property is no longer important, and the check is most likely
+redundant.
 
-Simplification of SUID wrappers, which should make us care less about weird subtle properties of their environment and removal of assertions about those subtle properties. This (partially) fixes #98863: only for S[UG]ID binaries, so I'm also adding a regression test for that.
+The simplification of expectations of the wrapper will make it
+easier to remove some of the assertions in the wrapper (which currently
+cause the wrapper to fail in no_new_privs environments, instead of
+executing the target with non-elevated privileges).
 
-~~I didn't see any dedicated tests for the wrapper functionality, so I ran the `smokeping` test, which seems to be calling a SUID binary via its wrapper.~~ In the meantime, I've added a test for this functionality. TTBOMK (and, if I interpret the output correctly, according to `nixpkgs-review`) no packages are dependent on this code (only the NixOS activation scripts depend on wrappers).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Note that wrappers had to be copied (not symlinked) into /run/wrappers
+due to the SUID/capability bits, and they couldn't be hard/softlinks of
+each other due to those bits potentially differing. Thus, this change
+doesn't increase the amount of memory used by /run/wrappers.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199599
-base-commit: da5c3bde300e33ace4fdef51abd3b543123a3be2
+ nixos/modules/security/wrappers/default.nix | 10 +++----
+ nixos/modules/security/wrappers/wrapper.c   | 32 ++++++---------------
+ nixos/modules/security/wrappers/wrapper.nix |  3 +-
+ 3 files changed, 15 insertions(+), 30 deletions(-)
+
+diff --git a/nixos/modules/security/wrappers/default.nix b/nixos/modules/security/wrappers/default.nix
+index 12255d8392fe..990b501ebbd3 100644
+--- a/nixos/modules/security/wrappers/default.nix
++++ b/nixos/modules/security/wrappers/default.nix
+@@ -5,8 +5,8 @@ let
+ 
+   parentWrapperDir = dirOf wrapperDir;
+ 
+-  securityWrapper = pkgs.callPackage ./wrapper.nix {
+-    inherit parentWrapperDir;
++  securityWrapper = sourceProg : pkgs.callPackage ./wrapper.nix {
++    inherit parentWrapperDir sourceProg;
+   };
+ 
+   fileModeType =
+@@ -91,8 +91,7 @@ let
+     , ...
+     }:
+     ''
+-      cp ${securityWrapper}/bin/security-wrapper "$wrapperDir/${program}"
+-      echo -n "${source}" > "$wrapperDir/${program}.real"
++      cp ${securityWrapper source}/bin/security-wrapper "$wrapperDir/${program}"
+ 
+       # Prevent races
+       chmod 0000 "$wrapperDir/${program}"
+@@ -119,8 +118,7 @@ let
+     , ...
+     }:
+     ''
+-      cp ${securityWrapper}/bin/security-wrapper "$wrapperDir/${program}"
+-      echo -n "${source}" > "$wrapperDir/${program}.real"
++      cp ${securityWrapper source}/bin/security-wrapper "$wrapperDir/${program}"
+ 
+       # Prevent races
+       chmod 0000 "$wrapperDir/${program}"
+diff --git a/nixos/modules/security/wrappers/wrapper.c b/nixos/modules/security/wrappers/wrapper.c
+index 17776a97af81..b00ec9423209 100644
+--- a/nixos/modules/security/wrappers/wrapper.c
++++ b/nixos/modules/security/wrappers/wrapper.c
+@@ -17,6 +17,10 @@
+ #include <syscall.h>
+ #include <byteswap.h>
+ 
++#ifndef SOURCE_PROG
++#error SOURCE_PROG should be defined via preprocessor commandline
++#endif
++
+ // aborts when false, printing the failed expression
+ #define ASSERT(expr) ((expr) ? (void) 0 : assert_failure(#expr))
+ // aborts when returns non-zero, printing the failed expression and errno
+@@ -198,11 +202,10 @@ int main(int argc, char **argv) {
+     int didnt_sgid = (rgid == egid) && (egid == sgid);
+ 
+ 
++    // TODO: Determine if this is still useful, in particular if
++    // make_caps_ambient somehow relies on these properties.
+     // Make sure that we are being executed from the right location,
+-    // i.e., `safe_wrapper_dir'.  This is to prevent someone from creating
+-    // hard link `X' from some other location, along with a false
+-    // `X.real' file, to allow arbitrary programs from being executed
+-    // with elevated capabilities.
++    // i.e., `safe_wrapper_dir'.
+     int len = strlen(wrapper_dir);
+     if (len > 0 && '/' == wrapper_dir[len - 1])
+       --len;
+@@ -230,23 +233,6 @@ int main(int argc, char **argv) {
+     // And, of course, we shouldn't be writable.
+     ASSERT(!(st.st_mode & (S_IWGRP | S_IWOTH)));
+ 
+-    // Read the path of the real (wrapped) program from <self>.real.
+-    char real_fn[PATH_MAX + 10];
+-    int real_fn_size = snprintf(real_fn, sizeof(real_fn), "%s.real", self_path);
+-    ASSERT(real_fn_size < sizeof(real_fn));
+-
+-    int fd_self = open(real_fn, O_RDONLY);
+-    ASSERT(fd_self != -1);
+-
+-    char source_prog[PATH_MAX];
+-    len = read(fd_self, source_prog, PATH_MAX);
+-    ASSERT(len != -1);
+-    ASSERT(len < sizeof(source_prog));
+-    ASSERT(len > 0);
+-    source_prog[len] = 0;
+-
+-    close(fd_self);
+-
+     // Read the capabilities set on the wrapper and raise them in to
+     // the ambient set so the program we're wrapping receives the
+     // capabilities too!
+@@ -256,10 +242,10 @@ int main(int argc, char **argv) {
+     }
+     free(self_path);
+ 
+-    execve(source_prog, argv, environ);
++    execve(SOURCE_PROG, argv, environ);
+     
+     fprintf(stderr, "%s: cannot run `%s': %s\n",
+-        argv[0], source_prog, strerror(errno));
++        argv[0], SOURCE_PROG, strerror(errno));
+ 
+     return 1;
+ }
+diff --git a/nixos/modules/security/wrappers/wrapper.nix b/nixos/modules/security/wrappers/wrapper.nix
+index e3620fb222d2..afc5042768e7 100644
+--- a/nixos/modules/security/wrappers/wrapper.nix
++++ b/nixos/modules/security/wrappers/wrapper.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, linuxHeaders, parentWrapperDir, debug ? false }:
++{ stdenv, linuxHeaders, parentWrapperDir, sourceProg, debug ? false }:
+ # For testing:
+ # $ nix-build -E 'with import <nixpkgs> {}; pkgs.callPackage ./wrapper.nix { parentWrapperDir = "/run/wrappers"; debug = true; }'
+ stdenv.mkDerivation {
+@@ -8,6 +8,7 @@ stdenv.mkDerivation {
+   hardeningEnable = [ "pie" ];
+   CFLAGS = [
+     ''-DWRAPPER_DIR="${parentWrapperDir}"''
++    ''-DSOURCE_PROG="${sourceProg}"''
+   ] ++ (if debug then [
+     "-Werror" "-Og" "-g"
+   ] else [
