@@ -1,40 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.slither-analyzer: 0.9.0 -> 0.9.1
-Date: Fri, 04 Nov 2022 22:56:47 +0000
-Message-ID: <199585.patch.f763c6f6e41a@nixpkgs.nixlore.dev>
-In-Reply-To: <199585@nixpkgs.nixlore.dev>
-References: <199585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-unwrapped: 106.0.4 -> 106.0.5
+Date: Fri, 04 Nov 2022 22:57:18 +0000
+Message-ID: <199584.c1304321931@nixpkgs.nixlore.dev>
+In-Reply-To: <199584@nixpkgs.nixlore.dev>
+References: <199584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199585/commits/f763c6f6e41a1a195db3fda629dd29d140fe4fbf
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199584#issuecomment-1304321931
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/slither-analyzer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/development/python-modules/slither-analyzer/default.nix b/pkgs/development/python-modules/slither-analyzer/default.nix
-index bb6ffcad0005..303d385bbc42 100644
---- a/pkgs/development/python-modules/slither-analyzer/default.nix
-+++ b/pkgs/development/python-modules/slither-analyzer/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "slither-analyzer";
--  version = "0.9.0";
-+  version = "0.9.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.8";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "crytic";
-     repo = "slither";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Td7WBPpc+ZYlFroZNzvUqQZJag0lbkCgj8TVOPrAAPY=";
-+    hash = "sha256-u9uA4eq6gYQXHhZ1ruk1vkEIRTKsgN87zENuR1Fhew4=";
-   };
- 
-   nativeBuildInputs = [
+Please cherry-pick the changes locally.
+```bash
+git fetch origin release-22.05
+git worktree add -d .worktree/backport-199584-to-release-22.05 origin/release-22.05
+cd .worktree/backport-199584-to-release-22.05
+git checkout -b backport-199584-to-release-22.05
+ancref=$(git merge-base f48c02d583e5c2bb23d38913eb643449af4f5781 c01fdc7455143e4fea2d36bee4c8db7ab8df1192)
+git cherry-pick -x $ancref..c01fdc7455143e4fea2d36bee4c8db7ab8df1192
+```
