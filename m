@@ -1,13 +1,13 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "jdheyburn" <jdheyburn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] healthchecks: Create superuser idempotently
-Date: Thu, 03 Nov 2022 19:46:51 +0000
-Message-ID: <188843.rc1013332262@nixpkgs.nixlore.dev>
+Date: Fri, 04 Nov 2022 08:08:53 +0000
+Message-ID: <188843.rc1013723024@nixpkgs.nixlore.dev>
 In-Reply-To: <188843.rc958169848@nixpkgs.nixlore.dev>
 References: <188843@nixpkgs.nixlore.dev> <188843.rc958169848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188843#discussion_r1013332262
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188843#discussion_r1013723024
+X-GitHub-Login: jdheyburn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    if SUPERUSER_EMAIL and SUPERUSER_PASSWORD:
 > +        if User.objects.filter(email=SUPERUSER_EMAIL).count()==0:
 
-Yes
+Done 👍🏻
