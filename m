@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.invoke: 1.7.1 -> 1.7.3
-Date: Fri, 04 Nov 2022 07:28:15 +0000
-Message-ID: <199468.reopened.1667546895@nixpkgs.nixlore.dev>
-In-Reply-To: <199468@nixpkgs.nixlore.dev>
-References: <199468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pacman: 6.0.1 -> 6.0.2
+Date: Fri, 04 Nov 2022 07:30:50 +0000
+Message-ID: <199360.r1168064103@nixpkgs.nixlore.dev>
+In-Reply-To: <199360@nixpkgs.nixlore.dev>
+References: <199360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199468
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199360#pullrequestreview-1168064103
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+LGTM
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
