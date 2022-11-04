@@ -1,15 +1,15 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] oci-image: init scripts to build and upload image
-Date: Fri, 28 Oct 2022 06:04:18 +0000
-Message-ID: <119856.c1294503956@nixpkgs.nixlore.dev>
-In-Reply-To: <119856@nixpkgs.nixlore.dev>
-References: <119856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] eternity-engine: 3.42.02 -> 4.02.00
+Date: Fri, 04 Nov 2022 20:41:41 +0000
+Message-ID: <119829.c1304215667@nixpkgs.nixlore.dev>
+In-Reply-To: <119829@nixpkgs.nixlore.dev>
+References: <119829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119856#issuecomment-1294503956
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119829#issuecomment-1304215667
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will love to see this merged!
+Closed by #129832.
