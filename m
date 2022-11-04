@@ -1,56 +1,41 @@
-From: "joepie91" <joepie91@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Incorrect superuser setup instructions for paperless service
-Date: Fri, 04 Nov 2022 21:04:17 +0000
-Message-ID: <199568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] conmon: 2.1.4 -> 2.1.5
+Date: Fri, 04 Nov 2022 21:06:42 +0000
+Message-ID: <199569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199568
-X-GitHub-Login: joepie91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199569
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Problem
+https://github.com/containers/conmon/releases/tag/v2.1.5
 
-The documentation for [services.paperless.passwordFile](https://search.nixos.org/options?channel=22.05&show=services.paperless.passwordFile&from=0&size=50&sort=relevance&type=packages&query=paperless) says the following:
+###### Description of changes
 
-> A file containing the superuser password. A superuser is required to access the web interface. If unset, you can create a superuser manually by running `${dataDir}/paperless-manage createsuperuser`.
+###### Things done
 
-... however, actually trying to do so results in the following error:
-```
-/home/sven〉/var/lib/paperless/paperless-manage createsuperuser                                                                                                                                                                                                       11/04/2022 09:59:36 PM
-SystemCheckError: System check identified some issues:
-
-ERRORS:
-?: PAPERLESS_CONSUMPTION_DIR is not writeable
-        HINT: Set the permissions of 
-drwxr-xr-x /var/lib/paperless/consume
- to be writeable by the user running the Paperless services
-?: PAPERLESS_DATA_DIR is not writeable
-        HINT: Set the permissions of 
-drwxr-xr-x /var/lib/paperless
- to be writeable by the user running the Paperless services
-?: PAPERLESS_MEDIA_ROOT is not writeable
-        HINT: Set the permissions of 
-drwxr-xr-x /var/lib/paperless/media
- to be writeable by the user running the Paperless services
-```
-## Checklist
-
-- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
-- [x] checked [open documentation issues] for possible duplicates
-- [x] checked [open documentation pull requests] for possible solutions
-
-[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
-[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
-[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
-[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
-[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
-[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
-
-## Proposal
-
-Either the documentation should be updated to remove this instruction, or (preferably) the package should be fixed such that the imperative setup instructions actually work.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/199568
+GitHub: https://github.com/NixOS/nixpkgs/pull/199569
+base-commit: 3bd44d7597d66f5d7076c463deb20783510357bb
