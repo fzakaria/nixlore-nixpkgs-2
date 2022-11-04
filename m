@@ -1,42 +1,75 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/top-level: maintenance
-Date: Fri, 04 Nov 2022 23:41:49 +0000
-Message-ID: <199595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/top-level.nix: Make extensible
+Date: Fri, 04 Nov 2022 23:41:50 +0000
+Message-ID: <199595.patch.d3ac0938a7a0@nixpkgs.nixlore.dev>
+In-Reply-To: <199595@nixpkgs.nixlore.dev>
+References: <199595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199595/commits/d3ac0938a7a0ce6455fc580f16eb7476cca87dc6
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- Remove an old workaround
-- Separation of concerns
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 4ec415cff9bcbaef08e0d900406a5c7181e71881)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199595
-base-commit: 8982f61dd3b58d5520705082069828d87e9fcefc
+ nixos/modules/system/activation/top-level.nix | 24 +++++++++++++++++--
+ 1 file changed, 22 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
+index b71ddf95dc50..55536552b2e2 100644
+--- a/nixos/modules/system/activation/top-level.nix
++++ b/nixos/modules/system/activation/top-level.nix
+@@ -93,6 +93,8 @@ let
+         fi
+       ''}
+ 
++      ${config.system.systemBuilderCommands}
++
+       echo -n "${toString config.system.extraDependencies}" > $out/extra-dependencies
+ 
+       ${config.system.extraSystemBuilderCmds}
+@@ -103,7 +105,7 @@ let
+   # kernel, systemd units, init scripts, etc.) as well as a script
+   # `switch-to-configuration' that activates the configuration and
+   # makes it bootable.
+-  baseSystem = pkgs.stdenvNoCC.mkDerivation {
++  baseSystem = pkgs.stdenvNoCC.mkDerivation ({
+     name = "nixos-system-${config.system.name}-${config.system.nixos.label}";
+     preferLocalBuild = true;
+     allowSubstitutes = false;
+@@ -125,7 +127,7 @@ let
+ 
+     # Needed by switch-to-configuration.
+     perl = pkgs.perl.withPackages (p: with p; [ ConfigIniFiles FileSlurp ]);
+-  };
++  } // config.system.systemBuilderArgs);
+ 
+   # Handle assertions and warnings
+ 
+@@ -276,6 +278,24 @@ in
+       '';
+     };
+ 
++    system.systemBuilderCommands = mkOption {
++      type = types.lines;
++      internal = true;
++      default = "";
++      description = ''
++        This code will be added to the builder creating the system store path.
++      '';
++    };
++
++    system.systemBuilderArgs = mkOption {
++      type = types.attrsOf types.unspecified;
++      internal = true;
++      default = {};
++      description = lib.mdDoc ''
++        `lib.mkDerivation` attributes that will be passed to the top level system builder.
++      '';
++    };
++
+     system.extraSystemBuilderCmds = mkOption {
+       type = types.lines;
+       internal = true;
