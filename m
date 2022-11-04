@@ -1,35 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-unwrapped: 106.0.4 -> 106.0.5
-Date: Fri, 04 Nov 2022 22:47:34 +0000
-Message-ID: <199584.patch.c01fdc745514@nixpkgs.nixlore.dev>
-In-Reply-To: <199584@nixpkgs.nixlore.dev>
-References: <199584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.shtab: 1.5.6 -> 1.5.7
+Date: Fri, 04 Nov 2022 22:49:03 +0000
+Message-ID: <199583.c1304318538@nixpkgs.nixlore.dev>
+In-Reply-To: <199583@nixpkgs.nixlore.dev>
+References: <199583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199584/commits/c01fdc7455143e4fea2d36bee4c8db7ab8df1192
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199583#issuecomment-1304318538
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 199583` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index fcbc44c9ddde..66be12488847 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -3,10 +3,10 @@
- rec {
-   firefox = buildMozillaMach rec {
-     pname = "firefox";
--    version = "106.0.4";
-+    version = "106.0.5";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "598171d3de33fe64b662681f3455d21f788d521ad47c96309a789c20662c3a45e436d6ebb99245e1366ae3cb6c17b672179ec4b7230a86e0fbe6625b40922c5c";
-+      sha512 = "879b054340d632c5d972888ceb67da0d02f28f6755e9683c8e4e7fb71b55bde0e588b98e24bae448ffea8ddd3e30c44dc0563554ecd69506862796a64ca040d7";
-     };
- 
-     # This patch could be applied anywhere (just rebuild, no effect)
+  4 packages built:
+
+- dvc
+- dvc-with-remotes
+- python310Packages.shtab
+- python39Packages.shtab
