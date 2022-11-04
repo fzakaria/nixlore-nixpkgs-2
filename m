@@ -1,45 +1,51 @@
-From: "senorsmile" <senorsmile@users.noreply.github.com>
+From: "Shaun Smiley" <senorsmile@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mutagen: 0.14.0 -> 0.16.0
-Date: Fri, 04 Nov 2022 20:21:12 +0000
-Message-ID: <199555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mutagen: 0.14.0 -> 0.16.0
+Date: Fri, 04 Nov 2022 20:21:13 +0000
+Message-ID: <199555.patch.124691a4cae0@nixpkgs.nixlore.dev>
+In-Reply-To: <199555@nixpkgs.nixlore.dev>
+References: <199555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199555/commits/124691a4cae083b898c0d902d5121820460a2461
 X-GitHub-Login: senorsmile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upgrade Mutagen to 0.16.0.
-
-I tested installing this in my system and confirmed ability to use.
-
-Changes summarized in https://github.com/mutagen-io/mutagen/releases.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199555
-base-commit: 6f7af87b1159a13942d3ba3baef8cfa4d13144db
+ pkgs/tools/misc/mutagen/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/mutagen/default.nix b/pkgs/tools/misc/mutagen/default.nix
+index 83fdef4b95e1..2758b348610c 100644
+--- a/pkgs/tools/misc/mutagen/default.nix
++++ b/pkgs/tools/misc/mutagen/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "mutagen";
+-  version = "0.14.0";
++  version = "0.16.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mutagen-io";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-OoRXf0QboRQkZE4zcwlGFyoToGOy1bbgGSo17BQLqCE=";
++    sha256 = "sha256-nKt/A1LIr+cPWASWFYiOebxsuWcbzd23CQ32GgnWvLA=";
+   };
+ 
+-  vendorSha256 = "sha256-dkPpz0SZEAMPR7mq11kDHGCgeIpnXj2lRnJo1Ws32Cc=";
++  vendorSha256 = "sha256-feQOrZmJ656yD3HsxnN8JFXoP/XM2Gobyzj5MHyH/Xw=";
+ 
+   agents = fetchzip {
+     name = "mutagen-agents-${version}";
+@@ -21,7 +21,7 @@ buildGoModule rec {
+     postFetch = ''
+       rm $out/mutagen # Keep only mutagen-agents.tar.gz.
+     '';
+-    sha256 = "sha256-AlAo55/ewTE04WfS0beVonGA97AmpR1pAw/QxKAYjv8=";
++    sha256 = "sha256-QkleSf/Npbqrx2049tKxxwJk+996gM5AU/BIoyplDYo=";
+   };
+ 
+   doCheck = false;
