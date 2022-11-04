@@ -1,15 +1,34 @@
-From: "MGenerowicz" <MGenerowicz@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Ledger live desktop
+Subject: Re: [PATCH 0/6] nixos/hedgedoc: update features note with hedgedoc
 Date: Fri, 04 Nov 2022 15:21:56 +0000
-Message-ID: <198629.c1303753644@nixpkgs.nixlore.dev>
-In-Reply-To: <198629@nixpkgs.nixlore.dev>
-References: <198629@nixpkgs.nixlore.dev>
+Message-ID: <199053.rc1014161365@nixpkgs.nixlore.dev>
+In-Reply-To: <199053.rc1014158542@nixpkgs.nixlore.dev>
+References: <199053@nixpkgs.nixlore.dev> <199053.rc1014158542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198629#issuecomment-1303753644
-X-GitHub-Login: MGenerowicz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199053#discussion_r1014161365
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem, i am happy to see you provide updates too
+> diff --git a/nixos/modules/services/web-apps/hedgedoc.nix b/nixos/modules/services/web-apps/hedgedoc.nix
+> @@ -291,58 +291,62 @@ in
+>        };
+>        defaultNotePath = mkOption {
+>          type = types.nullOr types.str;
+> -        default = "./public/default.md";
+> +        default = "${cfg.package}/public/default.md";
+> +        defaultText = "$''{cfg.package}/public/default.md";
+
+Wait no, sorry
+
+```suggestion
+        defaultText = literalExpression ''"''${cfg.package}/public/default.md"'';
+```
+
+or
+
+```suggestion
+        defaultText = literalExpression "\"\${cfg.package}/public/default.md\"";
+```
