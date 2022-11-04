@@ -1,122 +1,26 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] tree-sitter/update: move list construction to allGrammars & docs
-Date: Fri, 04 Nov 2022 18:29:00 +0000
-Message-ID: <199547.patch.93473a51b014@nixpkgs.nixlore.dev>
-In-Reply-To: <199547@nixpkgs.nixlore.dev>
-References: <199547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] figma-linux: init at 0.10.0
+Date: Fri, 04 Nov 2022 18:30:45 +0000
+Message-ID: <199546.rc1014341153@nixpkgs.nixlore.dev>
+In-Reply-To: <199546.patch.a25c3c56e74f@nixpkgs.nixlore.dev>
+References: <199546@nixpkgs.nixlore.dev> <199546.patch.a25c3c56e74f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199547/commits/93473a51b014b9adbecd133438c3f658763671ba
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199546#discussion_r1014341153
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The allGrammars had to be patched at both use-sites, so let’s pull
-that into the original definition.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -482,6 +482,8 @@ with pkgs;
+>  
+>    expressvpn = callPackage ../applications/networking/expressvpn { };
+>  
+> +  figma = callPackage ../applications/graphics/figma {};
 
-Adds a few more docstrings.
----
- .../tools/parsing/tree-sitter/update.nix      | 46 ++++++++++++-------
- 1 file changed, 29 insertions(+), 17 deletions(-)
+It seems like upstream prefers the name `figma-linux` and most Linux packages they mention in their README uses this. That's why I would stick to it as well.
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
-index ff4f7feeb2da..a01ad36b34ae 100644
---- a/pkgs/development/tools/parsing/tree-sitter/update.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/update.nix
-@@ -16,6 +16,7 @@ let
- 
-   allGrammars =
-     let
-+      # All grammars in the tree sitter orga we know of
-       treeSitterOrgaGrammars =
-         lib.listToAttrs (map
-           (repo:
-@@ -28,8 +29,18 @@ let
-             })
-           grammarsToml.knownTreeSitterOrgGrammarRepos);
- 
-+      merged =
-+        mergeAttrsUnique
-+          grammarsToml.otherGrammars
-+          treeSitterOrgaGrammars;
-     in
--    mergeAttrsUnique grammarsToml.otherGrammars treeSitterOrgaGrammars;
-+      # a list of {nixRepoAttrName, orga, repo}
-+      lib.mapAttrsToList
-+        (nixRepoAttrName: attrs: attrs // {
-+          inherit nixRepoAttrName;
-+        })
-+        merged;
-+
- 
-   # TODO: move to lib
-   mergeAttrsUnique = left: right:
-@@ -45,8 +56,6 @@ let
- 
- 
- 
--  jsonFile = name: val: (formats.json { }).generate name val;
--
-   # implementation of the updater
-   updateImpl = passArgs "updateImpl-with-args" {
-       binaries = {
-@@ -70,7 +79,11 @@ let
-       ${script} "$@"
-   '';
- 
-+  # a list of nix values as a newline-separated json string,
-+  # one entry per line
-   jsonNewlines = lib.concatMapStringsSep "\n" (lib.generators.toJSON {});
-+  # a pretty-printed value as json file
-+  jsonFile = name: val: (formats.json { }).generate name val;
- 
-   # Run the given script for each of the attr list.
-   # The attrs are passed to the script as a json value.
-@@ -83,9 +96,14 @@ let
-   # This will depend on your local environment, but that is intentional.
-   outputDir = "${toString ./.}/grammars";
- 
-+  # final script
-   update-all-grammars = writeShellScript "update-all-grammars.sh" ''
-     set -euo pipefail
--   ${updateImpl} fetch-and-check-tree-sitter-repos '{}'
-+
-+    # first make sure we know about all upsteam repos
-+    ${updateImpl} fetch-and-check-tree-sitter-repos '{}'
-+
-+    # Then write one json file for each prefetched repo, in parallel
-     echo "writing files to ${outputDir}" 1>&2
-     mkdir -p "${outputDir}"
-     ${forEachParallel
-@@ -93,23 +111,17 @@ let
-         (writeShellScript "fetch-repo" ''
-             ${updateImpl} fetch-repo "$1"
-         '')
--        (lib.mapAttrsToList
--          (nixRepoAttrName: attrs: attrs // {
--            inherit
--              nixRepoAttrName
--              outputDir;
--          })
-+        (map
-+          (grammar: grammar // { inherit outputDir; })
-           allGrammars)
-     }
-+
-+    # finally, write a default.nix that calls all grammars
-     ${updateImpl} print-all-grammars-nix-file "$(< ${
-         jsonFile "all-grammars.json" {
--          allGrammars =
--            (lib.mapAttrsToList
--              (nixRepoAttrName: attrs: attrs // {
--                inherit nixRepoAttrName;
--              })
--              allGrammars);
--          inherit outputDir;
-+          inherit
-+            allGrammars
-+            outputDir;
-         }
-     })"
-   '';
+```suggestion
+  figma-linux = callPackage ../applications/graphics/figma-linux {};
+```
