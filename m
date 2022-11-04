@@ -1,38 +1,36 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/95] python3Packages.allure-python-commons-test: 2.11.0 -> 2.11.1
-Date: Fri, 04 Nov 2022 07:13:29 +0000
-Message-ID: <199470.patch.3db6daba96b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/95] python3Packages.arabic_reshaper: 2.1.3 -> 2.1.4
+Date: Fri, 04 Nov 2022 07:13:30 +0000
+Message-ID: <199470.patch.7b5617face0c@nixpkgs.nixlore.dev>
 In-Reply-To: <199470@nixpkgs.nixlore.dev>
 References: <199470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199470/commits/3db6daba96b1ee6ab1e098fabb5a399bc3f1b3a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199470/commits/7b5617face0cdbb97de503abb8b1143ba65f7943
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/allure-python-commons-test/default.nix     | 4 ++--
+ pkgs/development/python-modules/arabic-reshaper/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/allure-python-commons-test/default.nix b/pkgs/development/python-modules/allure-python-commons-test/default.nix
-index fcdc76a0897a..723f3eaedacf 100644
---- a/pkgs/development/python-modules/allure-python-commons-test/default.nix
-+++ b/pkgs/development/python-modules/allure-python-commons-test/default.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/development/python-modules/arabic-reshaper/default.nix b/pkgs/development/python-modules/arabic-reshaper/default.nix
+index 88675337b4cd..34f1dbc17643 100644
+--- a/pkgs/development/python-modules/arabic-reshaper/default.nix
++++ b/pkgs/development/python-modules/arabic-reshaper/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "allure-python-commons-test";
--  version = "2.11.0";
-+  version = "2.11.1";
- 
-   disabled = pythonOlder "3.4";
+   pname = "arabic_reshaper";
+-  version = "2.1.3";
++  version = "2.1.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-69iSW5pUbYQpA/dgpCr088CUaa1BGIwlijltmFZnEa0=";
-+    sha256 = "sha256-4poXf/s+XH5lWqe3WQb06oTzXl+An1qNlgOiD7wMMz0=";
+-    sha256 = "a236fc6e9dde2a61cc6a5ca962b522e42694e1bb2a2d86894ed7a4eba4ce1890";
++    sha256 = "sha256-6Es7Ctjq45VkHJTTAQtTv+0sKxq4DyXrjNwBAZ3fZCY=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [ future ]
