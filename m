@@ -1,38 +1,38 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/95] python3Packages.nvidia-ml-py: 11.515.48 -> 11.515.75
-Date: Fri, 04 Nov 2022 07:14:08 +0000
-Message-ID: <199470.patch.39e088010ab8@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/95] python3Packages.pdm-pep517: 1.0.4 -> 1.0.5
+Date: Fri, 04 Nov 2022 07:14:09 +0000
+Message-ID: <199470.patch.fbcfd39789db@nixpkgs.nixlore.dev>
 In-Reply-To: <199470@nixpkgs.nixlore.dev>
 References: <199470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199470/commits/39e088010ab8de369c29db1ef1d6a5b2b637edcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199470/commits/fbcfd39789dba888e5d7d927a2d5f564da59691b
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nvidia-ml-py/default.nix | 4 ++--
+ pkgs/development/python-modules/pdm-pep517/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nvidia-ml-py/default.nix b/pkgs/development/python-modules/nvidia-ml-py/default.nix
-index 3adb6f829ab2..64ecf95ef5d2 100644
---- a/pkgs/development/python-modules/nvidia-ml-py/default.nix
-+++ b/pkgs/development/python-modules/nvidia-ml-py/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/development/python-modules/pdm-pep517/default.nix b/pkgs/development/python-modules/pdm-pep517/default.nix
+index 156226536bcf..ded005052302 100644
+--- a/pkgs/development/python-modules/pdm-pep517/default.nix
++++ b/pkgs/development/python-modules/pdm-pep517/default.nix
+@@ -9,13 +9,13 @@
  
  buildPythonPackage rec {
-   pname = "nvidia-ml-py";
--  version = "11.515.48";
-+  version = "11.515.75";
-   format = "setuptools";
+   pname = "pdm-pep517";
+-  version = "1.0.4";
++  version = "1.0.5";
+   format = "pyproject";
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
-     extension = "tar.gz";
--    hash = "sha256-iNLQu9c8Q3B+FXMObRTtxqE3B/siJIlIlCH6T0rX+sY=";
-+    hash = "sha256-48dfBtWjIB3FETbgDljFwTKzvl1gTYbBQ0Jq205BxJA=";
+-    sha256 = "sha256-OS+MK0fG7CBVDLjhniS529Jzc0E/BntW7Ndfl2f5MBU=";
++    sha256 = "sha256-dOzpaUxP9fkD+6AA7EPwdRQ4csQSSNrM7PdGT5jOaAw=";
    };
  
-   patches = [
+   preCheck = ''
