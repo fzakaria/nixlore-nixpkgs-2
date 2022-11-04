@@ -1,24 +1,22 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3.pkgs.pylddwrap: init at 1.2.2
-Date: Fri, 04 Nov 2022 07:52:21 +0000
-Message-ID: <199341.c1303084597@nixpkgs.nixlore.dev>
-In-Reply-To: <199341@nixpkgs.nixlore.dev>
-References: <199341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.ical: init at 4.1.0
+Date: Fri, 04 Nov 2022 07:53:21 +0000
+Message-ID: <199476.c1303085283@nixpkgs.nixlore.dev>
+In-Reply-To: <199476@nixpkgs.nixlore.dev>
+References: <199476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199341#issuecomment-1303084597
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199476#issuecomment-1303085283
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+Result of `nixpkgs-review pr 199476` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Result of `nixpkgs-review pr 199341` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+  4 packages built:
 
-4 packages built:
-
-- python310Packages.icontract
-- python310Packages.pylddwrap
-- python39Packages.icontract
-- python39Packages.pylddwrap
+- python310Packages.ical
+- python310Packages.pytest-golden
+- python39Packages.ical
+- python39Packages.pytest-golden
