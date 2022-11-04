@@ -1,39 +1,43 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 93/95] python3.pkgs.pip: 22.3 -> 22.3.1
-Date: Fri, 04 Nov 2022 07:14:59 +0000
-Message-ID: <199470.patch.7d71fe50e75b@nixpkgs.nixlore.dev>
+Subject: [PATCH 94/95] python3Packages.tabulate: fixup use pyproject
+Date: Fri, 04 Nov 2022 07:15:00 +0000
+Message-ID: <199470.patch.272091dbe267@nixpkgs.nixlore.dev>
 In-Reply-To: <199470@nixpkgs.nixlore.dev>
 References: <199470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199470/commits/7d71fe50e75b68ecce4f8c32699f081ceb203460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199470/commits/272091dbe267504e268c5e078f6523c6a4bb2e1a
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/tabulate/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pip/default.nix b/pkgs/development/python-modules/pip/default.nix
-index a6bb7482cfc0..3fdc61ff421f 100644
---- a/pkgs/development/python-modules/pip/default.nix
-+++ b/pkgs/development/python-modules/pip/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/development/python-modules/tabulate/default.nix b/pkgs/development/python-modules/tabulate/default.nix
+index 5c552cb8d9b0..b789e226610e 100644
+--- a/pkgs/development/python-modules/tabulate/default.nix
++++ b/pkgs/development/python-modules/tabulate/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, setuptools
+ , nose
+ }:
  
- buildPythonPackage rec {
-   pname = "pip";
--  version = "22.3";
-+  version = "22.3.1";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "pypa";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-4PhpaycF69mR0xMI7Z5qJRnaql+g8suEfrkUn8AfM50=";
-+    sha256 = "sha256-mrfd3VWqb4SgSjBJAxBhYegABdJa7pVXL7wA5uZtF/A=";
-     name = "${pname}-${version}-source";
+@@ -13,10 +14,9 @@ buildPythonPackage rec {
+     sha256 = "sha256-AJWxK/WWbeUpwP6x+ghnFnGzNo7sd9fverEUviwGizw=";
    };
  
++  format = "pyproject";
+   checkInputs = [ nose ];
+-
+-  # Tests: cannot import common (relative import).
+-  doCheck = false;
++  buildInputs = [ setuptools ];
+ 
+   meta = {
+     description = "Pretty-print tabular data";
