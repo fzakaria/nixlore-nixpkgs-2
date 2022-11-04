@@ -1,15 +1,20 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sensu-go-cli: 6.8.2 -> 6.9.0
-Date: Fri, 04 Nov 2022 11:46:14 +0000
-Message-ID: <199172.closed.1667562374@nixpkgs.nixlore.dev>
-In-Reply-To: <199172@nixpkgs.nixlore.dev>
-References: <199172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-22.05] firefox-unwrapped: 106.0.3 -> 106.0.5
+Date: Fri, 04 Nov 2022 11:47:16 +0000
+Message-ID: <199509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199172
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199509
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Bot-based backport to `release-22.05`, triggered by a label in #199306.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/199509
+base-commit: bf8564890dfbc86aee93c080470389b00a57d498
