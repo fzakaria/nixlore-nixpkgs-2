@@ -1,17 +1,15 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] got: 0.77 -> 0.78
-Date: Fri, 04 Nov 2022 15:55:38 +0000
-Message-ID: <199469.r1168807891@nixpkgs.nixlore.dev>
-In-Reply-To: <199469@nixpkgs.nixlore.dev>
-References: <199469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: update
+Date: Fri, 04 Nov 2022 15:56:09 +0000
+Message-ID: <199466.c1303799354@nixpkgs.nixlore.dev>
+In-Reply-To: <199466@nixpkgs.nixlore.dev>
+References: <199466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199469#pullrequestreview-1168807891
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199466#issuecomment-1303799354
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: qbit <qbit@users.noreply.github.com>
+@figsoda can we please detect if the nvim-treesitter was updated and run it automatically? Even if it takes 3 minutes thats better than people forgetting about it.
