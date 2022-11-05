@@ -1,26 +1,48 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expat: 2.4.9 -> 2.5.0
-Date: Sat, 05 Nov 2022 16:42:50 +0000
-Message-ID: <199689.c1304583828@nixpkgs.nixlore.dev>
-In-Reply-To: <199689@nixpkgs.nixlore.dev>
-References: <199689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] timg: apply patch for CVE-2022-43151
+Date: Sat, 05 Nov 2022 16:44:52 +0000
+Message-ID: <199726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199689#issuecomment-1304583828
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199726
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Completed on aarch64-linux on top of master.
+###### Description of changes
 
-```
-❯ aarch64-build -A expat.tests
-Finished at 17:42:31 after 0s
-/nix/store/jagqndax137h10ckcp8057xpla5q8nb2-perl5.36.0-XML-Parser-2.46
-/nix/store/6rns6z3321iq4lp1ik4arizsr49r78yh-perl5.36.0-XML-SAX-Expat-0.51
-/nix/store/3ac49kx0scgi74af0b9lsgzgbh8n9l4f-hexpat-0.20.13
-/nix/store/1mj8jkbvbcjz67qgi0vfw3ladgrm91kv-lua5.2-luaexpat-1.4.1-1
-/nix/store/ip66yz6jnllmmi94wv2sqhp4s05vb7cq-ocaml4.14.0-expat-1.1.0
-/nix/store/kmi2fk3v1216ba3lxhk2zg90andlv09x-python3-3.10.8
-/nix/store/5l564j0f64fflz6lw0nppj9169vxaa85-python3.10-xmltodict-0.13.0
+https://github.com/hzeller/timg/issues/92
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- offpunk
+- timg
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/199726
+base-commit: 19bf0264bb4d732fe0a4c9ce664b3deb562aeb2e
