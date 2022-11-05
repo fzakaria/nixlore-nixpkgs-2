@@ -1,15 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-unwrapped: add nss to LD_LIBRARY_PATH
-Date: Wed, 02 Nov 2022 11:53:58 +0000
-Message-ID: <182069.closed.1667390038@nixpkgs.nixlore.dev>
-In-Reply-To: <182069@nixpkgs.nixlore.dev>
-References: <182069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] akonadi: Add package argument for PostgreSQL support
+Date: Sat, 05 Nov 2022 11:23:08 +0000
+Message-ID: <182195.r1169397339@nixpkgs.nixlore.dev>
+In-Reply-To: <182195@nixpkgs.nixlore.dev>
+References: <182195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182069
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182195#pullrequestreview-1169397339
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
