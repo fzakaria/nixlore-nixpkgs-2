@@ -1,19 +1,23 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sane: point env vars to /etc for quick reload
-Date: Sat, 05 Nov 2022 16:19:14 +0000
-Message-ID: <199667.c1304576491@nixpkgs.nixlore.dev>
-In-Reply-To: <199667@nixpkgs.nixlore.dev>
-References: <199667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] GNOME Updates
+Date: Sat, 05 Nov 2022 16:20:45 +0000
+Message-ID: <199709.rc1014655727@nixpkgs.nixlore.dev>
+In-Reply-To: <199709@nixpkgs.nixlore.dev>
+References: <199709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199667#issuecomment-1304576491
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199709#discussion_r1014655727
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did not test yet but in principle I'm not opposed to this change.
-A few remarks:
-- opengl stuff has the same problem and points to /run; is there an advantage for that in comparison to /etc?
-- instead of using LD_LIBRARY_PATH I'd rather add /etc/sane-libs to the rpath of ${sane-backends}/lib/libsane.so (a bit like addOpenGLrunPath)
-- we should probably hold off from doing that until 22.11 feature freeze changes
+> diff --git a/pkgs/desktops/gnome/core/gnome-color-manager/default.nix b/pkgs/desktops/gnome/core/gnome-color-manager/default.nix
+> @@ -21,11 +21,11 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "gnome-color-manager";
+> -  version = "3.32.0";
+> +  version = "3.36.0";
+
+gnome-control-center needs 3.32: https://github.com/NixOS/nixpkgs/pull/84734#issuecomment-1081392518
