@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.05] curl: add patches for multiple CVEs
-Date: Sat, 05 Nov 2022 13:12:16 +0000
-Message-ID: <198730.merged.1667653936@nixpkgs.nixlore.dev>
-In-Reply-To: <198730@nixpkgs.nixlore.dev>
-References: <198730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clightd: Add Yoctolight option
+Date: Sat, 05 Nov 2022 13:46:01 +0000
+Message-ID: <198599.merged.1667655961@nixpkgs.nixlore.dev>
+In-Reply-To: <198599@nixpkgs.nixlore.dev>
+References: <198599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198730
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198599
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-22.05 as a32a8fd775f22469c4a614d0ce2cb49f94ffb41b.
+Merged into master as 927c081842de8c5d9aa90c5523ebf622cf5fb2ac.
