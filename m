@@ -1,33 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs-18_x: 18.12.0 -> 18.12.1
-Date: Sat, 05 Nov 2022 00:49:09 +0000
-Message-ID: <199608.patch.f57360a24962@nixpkgs.nixlore.dev>
-In-Reply-To: <199608@nixpkgs.nixlore.dev>
-References: <199608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.canonicaljson: 1.6.3 -> 1.6.4
+Date: Sat, 05 Nov 2022 00:50:51 +0000
+Message-ID: <199606.c1304361343@nixpkgs.nixlore.dev>
+In-Reply-To: <199606@nixpkgs.nixlore.dev>
+References: <199606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199608/commits/f57360a24962d4ff5058f310ec1c46119cebabea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199606#issuecomment-1304361343
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v18.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 199606` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
-index 142bf08bad7e..16e3dcf33123 100644
---- a/pkgs/development/web/nodejs/v18.nix
-+++ b/pkgs/development/web/nodejs/v18.nix
-@@ -8,8 +8,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "18.12.0";
--  sha256 = "sha256-c6fwHimZ6xl3Y87WZqbNVErVgOrvtz4KhJYDs+gE9C4=";
-+  version = "18.12.1";
-+  sha256 = "1prqv6bg4abapsz8njys97ahnxia2srgsb75j2i5j9n53d2hd92g";
-   patches = [
-     (fetchpatch {
-       # Fixes cross compilation to aarch64-linux by reverting https://github.com/nodejs/node/pull/43200
+  8 packages built:
+
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- matrixcli
+- python310Packages.canonicaljson
+- python310Packages.signedjson
+- python39Packages.canonicaljson
+- python39Packages.signedjson
