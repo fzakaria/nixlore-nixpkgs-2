@@ -1,40 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/37] python310Packages.aioshelly: 3.0.0 -> 4.1.2
-Date: Sat, 05 Nov 2022 01:03:32 +0000
-Message-ID: <199610.patch.a3109223f306@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/37] python310Packages.aiounifi: 40 -> 41
+Date: Sat, 05 Nov 2022 01:03:33 +0000
+Message-ID: <199610.patch.80f87533206b@nixpkgs.nixlore.dev>
 In-Reply-To: <199610@nixpkgs.nixlore.dev>
 References: <199610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199610/commits/a3109223f306dd7c9b876913209bbba8b5ee25ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199610/commits/80f87533206b54d4b8c7c864cd0b9927ba0982ff
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aioshelly/default.nix | 4 ++--
+ pkgs/development/python-modules/aiounifi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioshelly/default.nix b/pkgs/development/python-modules/aioshelly/default.nix
-index a3dfa62705a5..c4881dcdd56f 100644
---- a/pkgs/development/python-modules/aioshelly/default.nix
-+++ b/pkgs/development/python-modules/aioshelly/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/aiounifi/default.nix b/pkgs/development/python-modules/aiounifi/default.nix
+index 38b84ddf5729..b75b9ac31810 100644
+--- a/pkgs/development/python-modules/aiounifi/default.nix
++++ b/pkgs/development/python-modules/aiounifi/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "aioshelly";
--  version = "3.0.0";
-+  version = "4.1.2";
-   format = "setuptools";
+   pname = "aiounifi";
+-  version = "40";
++  version = "41";
  
    disabled = pythonOlder "3.9";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
+ 
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "Kane610";
      repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-Id4qg7uSvpjXpEx0/EvSMvFxgkR78/NOoOmmwngj7Qw=";
-+    hash = "sha256-0BxbcWA2Kdk1xTSKN/dH9LJc3yI60kmyMCrK77tqyNE=";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-PJ3AIoqu0cUs8IZqY9O2e+GuPd4vjLn9VruKyPxVe4A=";
++    hash = "sha256-rBluo4080m9jFnquXaQY/Cntp7wHToY16aNFhzrQJs8=";
    };
  
    propagatedBuildInputs = [
