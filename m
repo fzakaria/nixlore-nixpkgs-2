@@ -1,12 +1,12 @@
 From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] akkoma: init at 3.5.0
-Date: Sat, 05 Nov 2022 01:22:43 +0000
-Message-ID: <192285.rc1014543086@nixpkgs.nixlore.dev>
-In-Reply-To: <192285.rc1012353674@nixpkgs.nixlore.dev>
-References: <192285@nixpkgs.nixlore.dev> <192285.rc1012353674@nixpkgs.nixlore.dev>
+Date: Sat, 05 Nov 2022 01:23:19 +0000
+Message-ID: <192285.rc1014543166@nixpkgs.nixlore.dev>
+In-Reply-To: <192285.rc1014412099@nixpkgs.nixlore.dev>
+References: <192285@nixpkgs.nixlore.dev> <192285.rc1014412099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#discussion_r1014543086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#discussion_r1014543166
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/akkoma.md b/nixos/modules/services/web-apps/akkoma.md
 > @@ -0,0 +1,267 @@
 > [...]
-> +## User management {#modules-services-akkoma-user-management}
+> +      proxy_cache akkoma_media_cache;
 > +
-> +After the Akkoma service is running, the administration utility can be used to
-> +[manage users](https://docs.akkoma.dev/stable/administration/CLI_tasks/user/). In particular an
-> +administrative user can be created with
+> +      # Cache objects in slices of 1 MiB
+> +      slice 1m;
+> +      proxy_cache_key $host$uri$is_args$args$slice_range;
+> +      proxy_set_header Range $slice_range;
 > +
-> +```ShellSession
-> +$ sudo -u akkoma pleroma_ctl user new <nickname> <email> --admin --moderator --password <password>
+> +      # Decouple client and upstream requests
 
-Done as requested.
+Corrected to: *Decouple proxy and upstream responses*
