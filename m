@@ -1,76 +1,97 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/37] python3Packages.ibeacon-ble: 0.7.4 -> 1.0.1
-Date: Sat, 05 Nov 2022 01:03:50 +0000
-Message-ID: <199610.patch.35b0503fecb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/37] python3Packages.aiolifx-themes: init at v0.2.0
+Date: Sat, 05 Nov 2022 01:03:51 +0000
+Message-ID: <199610.patch.69cf4149ab2f@nixpkgs.nixlore.dev>
 In-Reply-To: <199610@nixpkgs.nixlore.dev>
 References: <199610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199610/commits/35b0503fecb7b3daac0eecf6e940126c865d70b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199610/commits/69cf4149ab2fb9ed26f6f81d354a2e2c7b3d45b7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ibeacon-ble/default.nix     | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ .../python-modules/aiolifx-themes/default.nix | 58 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aiolifx-themes/default.nix
 
-diff --git a/pkgs/development/python-modules/ibeacon-ble/default.nix b/pkgs/development/python-modules/ibeacon-ble/default.nix
-index 18476fac8c4b..ba4c156f3a56 100644
---- a/pkgs/development/python-modules/ibeacon-ble/default.nix
-+++ b/pkgs/development/python-modules/ibeacon-ble/default.nix
-@@ -1,7 +1,9 @@
- { lib
-+, aiohttp
- , buildPythonPackage
- , fetchFromGitHub
- , home-assistant-bluetooth
-+, mac-vendor-lookup
- , poetry-core
- , pytestCheckHook
- , pythonOlder
-@@ -9,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "ibeacon-ble";
--  version = "0.7.4";
-+  version = "1.0.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -18,26 +20,28 @@ buildPythonPackage rec {
-     owner = "Bluetooth-Devices";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-B+ftS/oNCECjCqB396K5iCl0aeJSBGVXshlvZ1kvEuo=";
-+    hash = "sha256-iYgGflM0IpSIMNgPpJAFAl9FYoMfRinM3sP6VRcBSMc=";
-   };
- 
-+  postPatch = ''
+diff --git a/pkgs/development/python-modules/aiolifx-themes/default.nix b/pkgs/development/python-modules/aiolifx-themes/default.nix
+new file mode 100644
+index 000000000000..4aeec041c043
+--- /dev/null
++++ b/pkgs/development/python-modules/aiolifx-themes/default.nix
+@@ -0,0 +1,58 @@
++{ lib
++, fetchFromGitHub
++, buildPythonPackage
++, pythonOlder
++, aiolifx
++, poetry-core
++, pytest-asyncio
++, pytestCheckHook
++, async-timeout
++, typer
++}:
++
++buildPythonPackage rec {
++  pname = "aiolifx-themes";
++  version = "0.2.0";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.9";
++
++  src = fetchFromGitHub {
++    owner = "Djelibeybi";
++    repo = "aiolifx-themes";
++    rev = "v${version}";
++    hash = "sha256:17498vdg8i20hk4i8hzc67qaj206ik3s1zn1k70plsjr9zlgs6vz";
++  };
++
++  prePatch = ''
++    # Don't run coverage, or depend on typer for no reason.
 +    substituteInPlace pyproject.toml \
-+      --replace " --cov=ibeacon_ble --cov-report=term-missing:skip-covered" ""
++      --replace " --cov=aiolifx_themes --cov-report=term-missing:skip-covered" "" \
++      --replace "typer = " "# unused: typer = "
 +  '';
 +
-   nativeBuildInputs = [
-     poetry-core
-   ];
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    aiolifx
++  ];
++
++  checkInputs = [
++    async-timeout
++    pytestCheckHook
++    pytest-asyncio
++  ];
++
++  pythonImportsCheck = [
++    "aiolifx_themes"
++  ];
++
++  meta = with lib; {
++    description = "Color themes for LIFX lights running on aiolifx";
++    homepage = "https://github.com/Djelibeybi/aiolifx-themes";
++    license = licenses.mit;
++    maintainers = with maintainers; [ lukegb ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2ca70dc4dd6f..ae46e21fd2e1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -238,6 +238,8 @@ self: super: with self; {
  
-   propagatedBuildInputs = [
-+    aiohttp
-     home-assistant-bluetooth
-+    mac-vendor-lookup
-   ];
+   aiolifx-effects = callPackage ../development/python-modules/aiolifx-effects { };
  
-   checkInputs = [
-     pytestCheckHook
-   ];
++  aiolifx-themes = callPackage ../development/python-modules/aiolifx-themes { };
++
+   aiolimiter = callPackage ../development/python-modules/aiolimiter { };
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace " --cov=ibeacon_ble --cov-report=term-missing:skip-covered" ""
--  '';
--
-   pythonImportsCheck = [
-     "ibeacon_ble"
-   ];
+   aiolip = callPackage ../development/python-modules/aiolip { };
