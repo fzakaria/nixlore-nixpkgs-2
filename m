@@ -1,17 +1,15 @@
-From: "OneDeuxTriSeiGo" <OneDeuxTriSeiGo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib: add strings.toIntBase10 to parse zero-padded strings
-Date: Thu, 03 Nov 2022 04:27:02 +0000
-Message-ID: <173949.c1301627682@nixpkgs.nixlore.dev>
-In-Reply-To: <173949@nixpkgs.nixlore.dev>
-References: <173949@nixpkgs.nixlore.dev>
+Subject: Re: moonlight-qt tends to crash on startup after updates
+Date: Sat, 05 Nov 2022 20:05:58 +0000
+Message-ID: <174019.c1304628867@nixpkgs.nixlore.dev>
+In-Reply-To: <174019@nixpkgs.nixlore.dev>
+References: <174019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173949#issuecomment-1301627682
-X-GitHub-Login: OneDeuxTriSeiGo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/174019#issuecomment-1304628867
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Seems to be more risk than what it's worth, also considering that the release will reach end of life two months from now.
-
-OK. In that case I'll probably abstain from making a backport (as at least for me it's nothing too pressing and mainly what i would need is to gracefully handle unexpected zero padding).
+Should be fixed with #197010
