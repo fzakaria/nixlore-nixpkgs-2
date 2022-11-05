@@ -1,19 +1,19 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sabnzbd: 3.6.1 -> 3.7.0
-Date: Sat, 05 Nov 2022 21:40:30 +0000
-Message-ID: <199511.c1304646834@nixpkgs.nixlore.dev>
-In-Reply-To: <199511@nixpkgs.nixlore.dev>
-References: <199511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warzone2100: 4.2.7 -> 4.3.1
+Date: Sat, 05 Nov 2022 21:40:48 +0000
+Message-ID: <199487.c1304646978@nixpkgs.nixlore.dev>
+In-Reply-To: <199487@nixpkgs.nixlore.dev>
+References: <199487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199511#issuecomment-1304646834
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199487#issuecomment-1304646978
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 199511` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 199487` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built:
 
-- sabnzbd
+- warzone2100
