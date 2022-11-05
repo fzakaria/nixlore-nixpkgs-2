@@ -1,13 +1,13 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mesa: move llvmPackages to depsHostHost
-Date: Sat, 05 Nov 2022 14:46:17 +0000
-Message-ID: <146583.rc1014644885@nixpkgs.nixlore.dev>
+Date: Sat, 05 Nov 2022 15:03:13 +0000
+Message-ID: <146583.rc1014646943@nixpkgs.nixlore.dev>
 In-Reply-To: <146583.rc1014644363@nixpkgs.nixlore.dev>
 References: <146583@nixpkgs.nixlore.dev> <146583.rc1014644363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146583#discussion_r1014644885
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/146583#discussion_r1014646943
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    mesa = callPackage ../development/libraries/mesa {
 > -    llvmPackages = llvmPackages_latest;
 
-The test `doesNotRelyOnTargetPlatform` cannot pass if we keep this override in `all-packages.nix`. But passes if we get `llvmPackages_latest` directly from arguments.
+The original override (implicitly) takes it from `pkgs`, which is indeed wrong. I am saying get it from somewhere else and then it should be fine.
