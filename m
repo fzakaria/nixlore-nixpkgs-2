@@ -1,36 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] python310Packages.mpi4py: 3.1.3 -> 3.1.4
-Date: Sat, 05 Nov 2022 03:07:50 +0000
-Message-ID: <199630.patch.4ab518fd62ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] sudo: 1.9.12 -> 1.9.12p1
+Date: Sat, 05 Nov 2022 03:07:51 +0000
+Message-ID: <199630.patch.44757a1a48bc@nixpkgs.nixlore.dev>
 In-Reply-To: <199630@nixpkgs.nixlore.dev>
 References: <199630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/4ab518fd62ee276dbbd636d65b82ab7f09c1aa83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/44757a1a48bcb22b76409d4f9397661b515d991e
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mpi4py/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/security/sudo/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mpi4py/default.nix b/pkgs/development/python-modules/mpi4py/default.nix
-index aa5a74c2cfe8..8ea726de8525 100644
---- a/pkgs/development/python-modules/mpi4py/default.nix
-+++ b/pkgs/development/python-modules/mpi4py/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
+index aa032467f482..eb55297f643b 100644
+--- a/pkgs/tools/security/sudo/default.nix
++++ b/pkgs/tools/security/sudo/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchurl
+-, fetchpatch
+ , buildPackages
+ , coreutils
+ , pam
+@@ -15,21 +14,13 @@
  
- buildPythonPackage rec {
-   pname = "mpi4py";
--  version = "3.1.3";
-+  version = "3.1.4";
+ stdenv.mkDerivation rec {
+   pname = "sudo";
+-  version = "1.9.12";
++  version = "1.9.12p1";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-8en64QefQ+r92fgXzbP9MNcJ7cCTtdXa2lekYbLbMAg=";
-+    sha256 = "sha256-F4WPLrxiMiDQEg0fqNQo0DPd50nEvDWzPYGmatf5NIA=";
+   src = fetchurl {
+     url = "https://www.sudo.ws/dist/${pname}-${version}.tar.gz";
+-    hash = "sha256-3hVzOIgXDFaDTar9NL+YPbEPshA5dC/Pw5a9MhaNY2I=";
++    hash = "sha256-R1oYqOs9qLKRfOqwY6a69R6gkSjDxH4+DjOrdJe6t9g=";
    };
  
-   passthru = {
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2022-43995.patch";
+-      url = "https://github.com/sudo-project/sudo/commit/bd209b9f16fcd1270c13db27ae3329c677d48050.patch";
+-      sha256 = "sha256-JUdoStoSyv6KBPsyzxuMIxqwZMZsjUPj8zUqOSvmZ1A=";
+-    })
+-  ];
+-
+   prePatch = ''
+     # do not set sticky bit in nix store
+     substituteInPlace src/Makefile.in --replace 04755 0755
