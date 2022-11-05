@@ -1,47 +1,15 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "sysdig: pin to openssl_1_1"
-Date: Sat, 05 Nov 2022 05:19:50 +0000
-Message-ID: <199643.patch.a9fb9f3b062e@nixpkgs.nixlore.dev>
-In-Reply-To: <199643@nixpkgs.nixlore.dev>
-References: <199643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nodejs: 14.21.0 -> 14.21.1, 16.18.0 -> 16.18.1, 18.12.0 -> 18.12.1, 19.0.0 -> 19.0.1
+Date: Sat, 05 Nov 2022 05:22:56 +0000
+Message-ID: <199638.merged.1667625776@nixpkgs.nixlore.dev>
+In-Reply-To: <199638@nixpkgs.nixlore.dev>
+References: <199638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199643/commits/a9fb9f3b062e28b5c0d98b3187bce32d925273bc
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199638
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 240ace010db8979fed8c0246fe978497b4404484.
----
- pkgs/top-level/all-packages.nix  | 1 -
- pkgs/top-level/linux-kernels.nix | 4 +---
- 2 files changed, 1 insertion(+), 4 deletions(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 11591c09582c..9456fdfe6487 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25683,7 +25683,6 @@ with pkgs;
-   swiftdefaultapps = callPackage ../os-specific/darwin/swiftdefaultapps { };
- 
-   sysdig = callPackage ../os-specific/linux/sysdig {
--    openssl = openssl_1_1;
-     kernel = null;
-   }; # sysdig is a client, for a driver look at linuxPackagesFor
- 
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 809858799658..efd71e23ce74 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -442,9 +442,7 @@ in {
- 
-     rr-zen_workaround = callPackage ../development/tools/analysis/rr/zen_workaround.nix { };
- 
--    sysdig = callPackage ../os-specific/linux/sysdig {
--      openssl = pkgs.openssl_1_1;
--    };
-+    sysdig = callPackage ../os-specific/linux/sysdig {};
- 
-     systemtap = callPackage ../development/tools/profiling/systemtap { };
- 
+Merged into master as ed229c09e9e7c682f33c0f722217d49f8ab99d03.
