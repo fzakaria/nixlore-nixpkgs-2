@@ -1,94 +1,42 @@
-From: =?utf-8?q?David_S=C3=A1nchez?= <david.sanchez.lt@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kcctl: init at 1.0.0.alpha5
-Date: Sat, 05 Nov 2022 00:53:38 +0000
-Message-ID: <199609.patch.99e9dbb33a30@nixpkgs.nixlore.dev>
-In-Reply-To: <199609@nixpkgs.nixlore.dev>
-References: <199609@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/37] home-assistant: 2022.10.5 -> 2022.11.1
+Date: Sat, 05 Nov 2022 01:03:16 +0000
+Message-ID: <199610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199609/commits/99e9dbb33a301c641a32b35b5bcc8ca8278fe5e8
-X-GitHub-Login: DavSanchez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199610
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/kcctl/default.nix | 55 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 +
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/tools/kcctl/default.nix
+https://www.home-assistant.io/blog/2022/11/02/release-202211/
+https://github.com/home-assistant/core/releases/tag/2022.11.1
 
-diff --git a/pkgs/development/tools/kcctl/default.nix b/pkgs/development/tools/kcctl/default.nix
-new file mode 100644
-index 000000000000..d3bf54e26c10
---- /dev/null
-+++ b/pkgs/development/tools/kcctl/default.nix
-@@ -0,0 +1,55 @@
-+{ lib
-+, stdenv
-+, fetchzip
-+, zlib
-+, autoPatchelfHook
-+,
-+}:
-+stdenv.mkDerivation rec {
-+  name = "kcctl";
-+  version = "1.0.0.alpha5";
-+
-+  baseURL = "https://github.com/kcctl/kcctl/releases/download/v${builtins.replaceStrings ["a"] ["A"] version}/${name}-${version}";
-+
-+  meta = with lib; {
-+    description = "A modern and intuitive command line client for Kafka Connect";
-+    homepage = "https://github.com/kcctl/kcctl";
-+    license = licenses.asl20;
-+    platforms = [ "x86_64-linux" "x86_64-darwin" ];
-+  };
-+
-+  src =
-+    if stdenv.isLinux
-+    then
-+      fetchzip
-+        {
-+          url = "${baseURL}-linux-x86_64.zip";
-+          sha256 = "sha256-FJOZrTzAXBh6K1HL4EF/4+doJWdua10+XH4nwSvS9No=";
-+        }
-+    else if stdenv.isDarwin
-+    then
-+      fetchzip
-+        {
-+          url = "${baseURL}-osx-x86_64.zip";
-+          sha256 = "sha256-dhUcKys4Np2LlL9RtJtHT3osXupkbodP/4s9EW9MKM8=";
-+        }
-+    else throw "Unsupported system: ${stdenv.system}";
-+
-+  buildInputs = [
-+    zlib
-+  ];
-+
-+  nativeBuildInputs = lib.optionals stdenv.isLinux [
-+    autoPatchelfHook
-+  ];
-+
-+  sourceRoot = ".";
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -m755 -D source/bin/kcctl $out/bin/kcctl
-+
-+    runHook postInstall
-+  '';
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 08b32c09b8f7..75c84f6f0f67 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17252,6 +17252,8 @@ with pkgs;
- 
-   kcat = callPackage ../development/tools/kcat { };
- 
-+  kcctl = callPackage ../development/tools/kcctl { };
-+
-   kcc = libsForQt5.callPackage ../applications/graphics/kcc { };
- 
-   kconfig-frontends = callPackage ../development/tools/misc/kconfig-frontends {
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/199610
+base-commit: edc434e783ede53dee527d6ec181c0f9b35b3327
