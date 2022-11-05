@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shiv: 1.0.2 -> 1.0.3
-Date: Sat, 05 Nov 2022 11:18:03 +0000
-Message-ID: <199613.merged.1667647083@nixpkgs.nixlore.dev>
-In-Reply-To: <199613@nixpkgs.nixlore.dev>
-References: <199613@nixpkgs.nixlore.dev>
+Subject: Re: nixos: wire up new memtest efi binary into bootloaders
+Date: Sat, 05 Nov 2022 11:20:48 +0000
+Message-ID: <199663.c1304501113@nixpkgs.nixlore.dev>
+In-Reply-To: <199663@nixpkgs.nixlore.dev>
+References: <199663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199613
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199663#issuecomment-1304501113
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee3d94e233aaeb7a395f15e5de660f7946b03eb5.
+Memtest and memtest86+ are different pieces of software, with different functionality, right?  Why would we remove the proprietary one?  I imagine that some users would want to use one or the other (or both at the same time).
