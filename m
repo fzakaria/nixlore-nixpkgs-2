@@ -1,15 +1,26 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "TAG-Epic" <TAG-Epic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dino: 0.3.0 -> 0.3.1
-Date: Sat, 05 Nov 2022 20:24:22 +0000
-Message-ID: <199738.merged.1667679862@nixpkgs.nixlore.dev>
-In-Reply-To: <199738@nixpkgs.nixlore.dev>
-References: <199738@nixpkgs.nixlore.dev>
+Subject: Deezer
+Date: Sat, 05 Nov 2022 20:24:36 +0000
+Message-ID: <199763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199738
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199763
+X-GitHub-Login: TAG-Epic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ca345e5b25be6181a4c27f17614fe4ad7feb6ad.
+**Project description**
+A music streaming service
+
+**Metadata**
+
+* homepage URL: https://www.deezer.com
+* license: proprietary
+* platforms: linux, darwin?
+
+A example of how this can be packaged is at https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=deezer
+Download url: https://www.deezer.com/en/download
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/199763
