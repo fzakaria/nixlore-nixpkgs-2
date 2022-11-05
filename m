@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pulp: 2.6.0 -> 2.7.0
-Date: Sat, 05 Nov 2022 09:47:10 +0000
-Message-ID: <199656.r1169387353@nixpkgs.nixlore.dev>
-In-Reply-To: <199656@nixpkgs.nixlore.dev>
-References: <199656@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pygls:_0.12.1_=E2=86=92_0.12.3?=
+Date: Sat, 05 Nov 2022 09:54:16 +0000
+Message-ID: <199634.r1169387971@nixpkgs.nixlore.dev>
+In-Reply-To: <199634@nixpkgs.nixlore.dev>
+References: <199634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199656#pullrequestreview-1169387353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199634#pullrequestreview-1169387971
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
