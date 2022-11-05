@@ -1,54 +1,41 @@
-From: "Daniel Barter" <danielbarter@gmail.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] cc-wrapper: adding a cc-wrapper-hook to the cc-wrapper
-Date: Sat, 05 Nov 2022 16:36:10 +0000
-Message-ID: <199725.patch.77bd639c4c92@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_012/100]_tracker:_3.4.0_=E2=86=92_3.4.1?=
+Date: Sat, 05 Nov 2022 16:36:11 +0000
+Message-ID: <199725.patch.1bab4177ac5d@nixpkgs.nixlore.dev>
 In-Reply-To: <199725@nixpkgs.nixlore.dev>
 References: <199725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199725/commits/77bd639c4c92c819c1f4444a112d2bcc72c5b92f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199725/commits/1bab4177ac5dc56369910b03ab3cc37a231bf3cb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/stdenv/stdenv.chapter.md                | 7 +++++++
- pkgs/build-support/cc-wrapper/cc-wrapper.sh | 6 ++++++
- 2 files changed, 13 insertions(+)
+https://gitlab.gnome.org/GNOME/tracker/-/compare/3.4.0...3.4.1
 
-diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-index 166587d3284c..4fad249097c6 100644
---- a/doc/stdenv/stdenv.chapter.md
-+++ b/doc/stdenv/stdenv.chapter.md
-@@ -1140,6 +1140,13 @@ Here are some more packages that provide a setup hook. Since the list of hooks i
- Many other packages provide hooks, that are not part of `stdenv`. You can find
- these in the [Hooks Reference](#chap-hooks).
+Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
+---
+ pkgs/development/libraries/tracker/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
+index 2c4422d7a1f9..40744f987c8e 100644
+--- a/pkgs/development/libraries/tracker/default.nix
++++ b/pkgs/development/libraries/tracker/default.nix
+@@ -29,13 +29,13 @@
  
-+### Compiler and Linker wrapper hooks {#compiler-linker-wrapper-hooks}
-+
-+If the file `${cc}/nix-support/cc-wrapper-hook` exists, it will be run at the end of the [compiler wrapper](#cc-wrapper).
-+If the file `${binutils}/nix-support/post-link-hook` exists, it will be run at the end of the linker wrapper.
-+These hooks allow a user to inject code into the wrappers.
-+As an example, these hooks can be used to extract `extraBefore`, `params` and `extraAfter` which store all the command line arguments passed to the compiler and linker respectively.
-+
- ## Purity in Nixpkgs {#sec-purity-in-nixpkgs}
+ stdenv.mkDerivation rec {
+   pname = "tracker";
+-  version = "3.4.0";
++  version = "3.4.1";
  
- *Measures taken to prevent dependencies on packages outside the store, and what you can do to prevent them.*
-diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-index 78759f2cfbbc..cf9a351f3950 100644
---- a/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-+++ b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-@@ -219,6 +219,12 @@ fi
- PATH="$path_backup"
- # Old bash workaround, see above.
+   outputs = [ "out" "dev" "devdoc" ];
  
-+# if a cc-wrapper-hook exists, run it.
-+if [[ -e @out@/nix-support/cc-wrapper-hook ]]; then
-+    compiler=@prog@
-+    source @out@/nix-support/cc-wrapper-hook
-+fi
-+
- if (( "${NIX_CC_USE_RESPONSE_FILE:-@use_response_file_by_default@}" >= 1 )); then
-     exec @prog@ @<(printf "%q\n" \
-        ${extraBefore+"${extraBefore[@]}"} \
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "s7OAyVcdfHQjtfQB5KLy143kcUOwNessEoHiQjxZIYs=";
++    sha256 = "6p1BqfucK0KtgPwsgjJ7XHE9WUyWmwnhpJvmP7dPT64=";
+   };
+ 
+   postPatch = ''
