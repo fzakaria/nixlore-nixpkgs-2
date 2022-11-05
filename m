@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "davidmehren" <davidmehren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.poetry: relax xattr version constraint
-Date: Sat, 05 Nov 2022 08:18:20 +0000
-Message-ID: <198817.c1304439033@nixpkgs.nixlore.dev>
-In-Reply-To: <198817@nixpkgs.nixlore.dev>
-References: <198817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hedgedoc: 1.9.4 -> 1.9.5
+Date: Sat, 05 Nov 2022 09:25:33 +0000
+Message-ID: <198754.c1304457069@nixpkgs.nixlore.dev>
+In-Reply-To: <198754@nixpkgs.nixlore.dev>
+References: <198754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198817#issuecomment-1304439033
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198754#issuecomment-1304457069
+X-GitHub-Login: davidmehren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1354
+Node 18 is not supported, because the frontend cannot be built with it, because we use Webpack 4, which is [not compatible](https://github.com/webpack/webpack/issues/14532) with Node 17+.
+Using the prebuilt frontend *should* work with 18, but we don't test that.
