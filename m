@@ -1,27 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bencode: init at 0.5.0
-Date: Sat, 05 Nov 2022 13:17:24 +0000
-Message-ID: <199662.rc1014634619@nixpkgs.nixlore.dev>
-In-Reply-To: <199662.rc1014629244@nixpkgs.nixlore.dev>
-References: <199662@nixpkgs.nixlore.dev> <199662.rc1014629244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expat: 2.4.9 -> 2.5.0
+Date: Sat, 05 Nov 2022 13:18:42 +0000
+Message-ID: <199689.c1304545560@nixpkgs.nixlore.dev>
+In-Reply-To: <199689@nixpkgs.nixlore.dev>
+References: <199689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199662#discussion_r1014634619
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199689#issuecomment-1304545560
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/bencode/default.nix b/pkgs/development/libraries/bencode/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    substituteInPlace tests/CMakeLists.txt \
-> +      --replace "add_subdirectory(cmake_fetch_content)" ""
-> +  '';
-> +
-> +  doCheck = true;
-> +
-> +  postInstall = ''
-> +    rm -rf $out/lib64
-
-I guess I just forgot to remove this when I was copying the derivation from somewhere.
+No API breakage, so we can cleanly backport this to 22.05.
