@@ -1,42 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] natscli: 0.0.34 -> 0.0.35
-Date: Sat, 05 Nov 2022 03:08:09 +0000
-Message-ID: <199630.patch.f6edde4214c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python310Packages.pyxiaomigateway: 0.14.1 -> 0.14.3
+Date: Sat, 05 Nov 2022 03:08:10 +0000
+Message-ID: <199630.patch.17be899fcd06@nixpkgs.nixlore.dev>
 In-Reply-To: <199630@nixpkgs.nixlore.dev>
 References: <199630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/f6edde4214c9572b723ad1847a32d030c64374a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/17be899fcd06415af6a03c2cab48760eee5e656c
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/natscli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pyxiaomigateway/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/system/natscli/default.nix b/pkgs/tools/system/natscli/default.nix
-index 8b461fa7f3c6..830809593633 100644
---- a/pkgs/tools/system/natscli/default.nix
-+++ b/pkgs/tools/system/natscli/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/development/python-modules/pyxiaomigateway/default.nix b/pkgs/development/python-modules/pyxiaomigateway/default.nix
+index 015d07be09b9..0d60916724b5 100644
+--- a/pkgs/development/python-modules/pyxiaomigateway/default.nix
++++ b/pkgs/development/python-modules/pyxiaomigateway/default.nix
+@@ -6,13 +6,13 @@
  
- buildGoModule rec {
-   pname = "natscli";
--  version = "0.0.34";
-+  version = "0.0.35";
+ buildPythonPackage rec {
+   pname = "pyxiaomigateway";
+-  version = "0.14.1";
++  version = "0.14.3";
  
    src = fetchFromGitHub {
-     owner = "nats-io";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-tDs0OrMeWLhBUnngJRBmAauwMA/zdMC4ED7xcCED4Zs=";
-+    sha256 = "sha256-Sro0EwHP1pszuOYP6abZO5XjJvbXrDDeSAbzPA2p00M=";
+     owner = "Danielhiversen";
+     repo = "PyXiaomiGateway";
+     rev = version;
+-    sha256 = "sha256-e/FqqUl90VFDJD6ZFbFqXKH3s2sBaDjSFEvaKJhDlGg=";
++    sha256 = "sha256-TAbZvs1RrUy9+l2KpfbBopc3poTy+M+Q3ERQLFYbQis=";
    };
  
--  vendorSha256 = "sha256-Wv0V1/BbO8cP9Qj1TBCDpPTpbv3xzT8eCLPBhCPxRKo=";
-+  vendorSha256 = "sha256-HSKBUw9ZO150hLXyGX66U9XpLX2yowxYVdcdDVdqrAc=";
- 
-   meta = with lib; {
-     description = "NATS Command Line Interface";
+   propagatedBuildInputs = [ cryptography ];
