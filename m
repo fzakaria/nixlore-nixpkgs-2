@@ -1,17 +1,16 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "brprice" <brprice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torrenttools: init at 0.6.2
-Date: Sat, 05 Nov 2022 09:25:04 +0000
-Message-ID: <196070.c1304456923@nixpkgs.nixlore.dev>
-In-Reply-To: <196070@nixpkgs.nixlore.dev>
-References: <196070@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 22.05: emacs package lsp-treemacs broken
+Date: Sat, 05 Nov 2022 17:38:31 +0000
+Message-ID: <196414.c1304597790@nixpkgs.nixlore.dev>
+In-Reply-To: <196414@nixpkgs.nixlore.dev>
+References: <196414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196070#issuecomment-1304456923
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196414#issuecomment-1304597790
+X-GitHub-Login: brprice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I believe bencode can be PRed in separate. What do you think?
-
-Alright, let's make it so #199662.
+@AndersonTorres ping. What's the status of this?
+(No rush on this, I have a decent workaround with the above overlay.)
