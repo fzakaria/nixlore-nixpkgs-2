@@ -1,38 +1,37 @@
 From: "Ratchanan Srirattanamet" <peathot@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] zoneminder: 1.36.28 -> 1.36.32
-Date: Sat, 05 Nov 2022 17:42:08 +0000
-Message-ID: <199729.patch.0bc74963f09d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/zoneminder: also run zmupdate "freshen" on start
+Date: Sat, 05 Nov 2022 17:42:09 +0000
+Message-ID: <199729.patch.4c64355fa3f4@nixpkgs.nixlore.dev>
 In-Reply-To: <199729@nixpkgs.nixlore.dev>
 References: <199729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199729/commits/0bc74963f09dc60aefb151d539402dcf5d2833b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199729/commits/4c64355fa3f48800ec36ef0b8c41dd5bcb895d6e
 X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/zoneminder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+-f "freshen the configuration in the database", which will matter when
+ZoneMinder adds a new configuration item [1]. Although it can also be
+run without a new configuration item too; upstream's Debian postinst
+code always run it on upgrade [2].
 
-diff --git a/pkgs/servers/zoneminder/default.nix b/pkgs/servers/zoneminder/default.nix
-index cfdde9ab2d87..80ff140122fd 100644
---- a/pkgs/servers/zoneminder/default.nix
-+++ b/pkgs/servers/zoneminder/default.nix
-@@ -57,13 +57,13 @@ let
+[1] e.g. https://forums.zoneminder.com/viewtopic.php?p=127220
+[2] https://github.com/ZoneMinder/zoneminder/blob/master/distros/ubuntu2004/zoneminder.postinst#L45
+---
+ nixos/modules/services/misc/zoneminder.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/misc/zoneminder.nix b/nixos/modules/services/misc/zoneminder.nix
+index 109415a20ee6..a52428ca1f67 100644
+--- a/nixos/modules/services/misc/zoneminder.nix
++++ b/nixos/modules/services/misc/zoneminder.nix
+@@ -326,6 +326,7 @@ in {
+           fi
  
- in stdenv.mkDerivation rec {
-   pname = "zoneminder";
--  version = "1.36.28";
-+  version = "1.36.32";
- 
-   src = fetchFromGitHub {
-     owner  = "ZoneMinder";
-     repo   = "zoneminder";
-     rev    = version;
--    sha256 = "sha256-x00u7AWMNS+wAO/tdWi7GYbMZZM7XnszCO57ZDlm0J0=";
-+    sha256 = "sha256-8iRoGpkpZVOOr0wSY9iey2x4gPfKTfUNtt5TCHCCRIQ=";
-     fetchSubmodules = true;
-   };
- 
+           ${zoneminder}/bin/zmupdate.pl -nointeractive
++          ${zoneminder}/bin/zmupdate.pl --nointeractive -f
+         '';
+         serviceConfig = {
+           User = user;
