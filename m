@@ -1,61 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python310Packages.py-cpuinfo: 8.0.0 -> 9.0.0
-Date: Sat, 05 Nov 2022 16:36:28 +0000
-Message-ID: <199725.patch.d2cd38dd3145@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] tzdata: 2022e -> 2022f
+Date: Sat, 05 Nov 2022 16:36:29 +0000
+Message-ID: <199725.patch.7d5f5e1f2a9c@nixpkgs.nixlore.dev>
 In-Reply-To: <199725@nixpkgs.nixlore.dev>
 References: <199725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199725/commits/d2cd38dd31451c6aaa0bda526af32ccceb4909fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199725/commits/7d5f5e1f2a9cac7ca960e1aa757f3bdb28bfddd1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://mm.icann.org/pipermail/tz-announce/2022-October/000075.html
 ---
- .../python-modules/py-cpuinfo/default.nix          | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ pkgs/data/misc/tzdata/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py-cpuinfo/default.nix b/pkgs/development/python-modules/py-cpuinfo/default.nix
-index 12b9668f1edd..09f8ba4ad758 100644
---- a/pkgs/development/python-modules/py-cpuinfo/default.nix
-+++ b/pkgs/development/python-modules/py-cpuinfo/default.nix
-@@ -1,20 +1,24 @@
- { lib
- , stdenv
--, fetchFromGitHub
- , buildPythonPackage
-+, fetchFromGitHub
- , pytestCheckHook
-+, pythonOlder
- , sysctl
- }:
+diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
+index 2d5100906ed2..480535135952 100644
+--- a/pkgs/data/misc/tzdata/default.nix
++++ b/pkgs/data/misc/tzdata/default.nix
+@@ -2,16 +2,16 @@
  
- buildPythonPackage rec {
-   pname = "py-cpuinfo";
--  version = "8.0.0";
-+  version = "9.0.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
+ stdenv.mkDerivation rec {
+   pname = "tzdata";
+-  version = "2022e";
++  version = "2022f";
  
-   src = fetchFromGitHub {
-      owner = "workhorsy";
-      repo = pname;
-      rev = "v${version}";
--     sha256 = "sha256-Mgzj1HTasUNHeHMVwV6d+TeyVqnBNUwCJ1EC3kfovf8=";
-+     hash = "sha256-Q5u0guAqDVhf6bvJTzNvCpWbIzjxxAjE7s0OuXj9T4Q=";
-   };
+   srcs = [
+     (fetchurl {
+       url = "https://data.iana.org/time-zones/releases/tzdata${version}.tar.gz";
+-      hash = "sha256-jeTCaG3OPRqukDBxnmgUkxwhai1eiR7D0zLm9lFq7M0=";
++      hash = "sha256-mZDXH2ddISVnuTH+iq4cq3An+J/vuKedgIppM6Z68AA=";
+     })
+     (fetchurl {
+       url = "https://data.iana.org/time-zones/releases/tzcode${version}.tar.gz";
+-      hash = "sha256-1AKAJTmA6JFo5r5CdahSv5UhUk1HaE3jE1uaXKOHcQs=";
++      hash = "sha256-5FQ+kPhPkfqCgJ6piTAFL9vBOIDIpiPuOk6qQvimTBU=";
+     })
+   ];
  
-   checkInputs = [
-@@ -28,7 +32,9 @@ buildPythonPackage rec {
-       --replace "_run_and_get_stdout(['sysctl'" "_run_and_get_stdout(['${sysctl}/bin/sysctl'"
-   '';
- 
--  pythonImportsCheck = [ "cpuinfo" ];
-+  pythonImportsCheck = [
-+    "cpuinfo"
-+  ];
- 
-   meta = with lib; {
-     description = "Get CPU info with pure Python";
