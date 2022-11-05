@@ -1,42 +1,82 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/37] python310Packages.freebox-api: 1.0.0 -> 1.0.1
-Date: Sat, 05 Nov 2022 01:03:34 +0000
-Message-ID: <199610.patch.71663ee8565b@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/37] python310Packages.gcal-sync: 2.1.0 -> 3.0.0
+Date: Sat, 05 Nov 2022 01:03:35 +0000
+Message-ID: <199610.patch.b342a3d291ee@nixpkgs.nixlore.dev>
 In-Reply-To: <199610@nixpkgs.nixlore.dev>
 References: <199610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199610/commits/71663ee8565be81be5345ba21701da66eb12a7d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199610/commits/b342a3d291eea516ccb8b5dec8034011f50ddfec
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/freebox-api/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/gcal-sync/default.nix      | 26 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/freebox-api/default.nix b/pkgs/development/python-modules/freebox-api/default.nix
-index a04dada07dcc..76fd69bd0223 100644
---- a/pkgs/development/python-modules/freebox-api/default.nix
-+++ b/pkgs/development/python-modules/freebox-api/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/gcal-sync/default.nix b/pkgs/development/python-modules/gcal-sync/default.nix
+index 85b536b836db..e9afe6ef1b49 100644
+--- a/pkgs/development/python-modules/gcal-sync/default.nix
++++ b/pkgs/development/python-modules/gcal-sync/default.nix
+@@ -1,18 +1,20 @@
+ { lib
++, aiohttp
+ , buildPythonPackage
+-, pythonOlder
+ , fetchFromGitHub
+-, aiohttp
+-, pydantic
+ , freezegun
++, ical
++, pydantic
+ , pytest-aiohttp
+ , pytest-asyncio
+ , pytestCheckHook
++, pythonOlder
+ }:
  
  buildPythonPackage rec {
-   pname = "freebox-api";
--  version = "1.0.0";
-+  version = "1.0.1";
-   format = "pyproject";
+   pname = "gcal-sync";
+-  version = "2.1.0";
++  version = "3.0.0";
++  format = "setuptools";
  
-   disabled = pythonOlder "3.8";
-@@ -18,8 +18,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "hacf-fr";
-     repo = pname;
--    rev = "v${version}";
--    hash = "sha256-y78PzSivB+IJ9hrN3ZRhDBo7kI7M6uleTPkF6slO6So=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-60hIv35nNxXPFZy/JvG1O/ZkSMk65XDojUYP1QyfwXY=";
+   disabled = pythonOlder "3.9";
+ 
+@@ -20,11 +22,12 @@ buildPythonPackage rec {
+     owner = "allenporter";
+     repo = "gcal_sync";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-FKrZPiN4rSk5iFhGAXVuKhEeekOnPxdFslP4SMUrQIE=";
++    hash = "sha256-xRmNV06gMdPPHcvgJTvxPZBUi1BbFTnwZpzXLBluBYo=";
    };
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
+     aiohttp
++    ical
+     pydantic
+   ];
+ 
+@@ -35,12 +38,15 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  pythonImportsCheck = [ "gcal_sync" ];
++  pythonImportsCheck = [
++    "gcal_sync"
++  ];
+ 
+-  meta = {
+-    description = "Python library for syncing Google Calendar to local storage";
++  meta = with lib; {
++    description = "Library for syncing Google Calendar to local storage";
+     homepage = "https://github.com/allenporter/gcal_sync";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ dotlambda ];
++    changelog = "https://github.com/allenporter/gcal_sync/releases/tag/${version}";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ dotlambda ];
+   };
+ }
