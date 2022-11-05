@@ -1,41 +1,63 @@
-From: "Azd325" <Azd325@users.noreply.github.com>
+From: "Tim Kleinschmidt" <tim.kleinschmidt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] discord: add aarch64-darwin to platforms
-Date: Sat, 05 Nov 2022 12:52:34 +0000
-Message-ID: <199695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] discord: add aarch64-darwin to platforms
+Date: Sat, 05 Nov 2022 12:52:35 +0000
+Message-ID: <199695.patch.be7eb483b879@nixpkgs.nixlore.dev>
+In-Reply-To: <199695@nixpkgs.nixlore.dev>
+References: <199695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199695/commits/be7eb483b87999600dd606462d99d9ab99420482
 X-GitHub-Login: Azd325
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 The dmg includes the universal binary with ARM support now.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199695
-base-commit: 4a7efc3ac5b968e2345c5d76e4298b59ee36c589
+ .../instant-messengers/discord/default.nix    | 19 +++++++------------
+ 1 file changed, 7 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index f78aba44f232..007714644374 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -25,7 +25,11 @@ let
+         sha256 = "sha256-/EWJC3hFIBqwHa9z4nMWR7CpoaqYY+pvw+1vcq4F0LU=";
+       };
+     };
+-    aarch64-darwin = {
++    x86_64-darwin = {
++      stable = fetchurl {
++        url = "https://dl.discordapp.net/apps/osx/${version}/Discord.dmg";
++        sha256 = "1jvlxmbfqhslsr16prsgbki77kq7i3ipbkbn67pnwlnis40y9s7p";
++      };
+       ptb = fetchurl {
+         url = "https://dl-ptb.discordapp.net/apps/osx/${version}/DiscordPTB.dmg";
+         sha256 = "sha256-LS7KExVXkOv8O/GrisPMbBxg/pwoDXIOo1dK9wk1yB8=";
+@@ -35,15 +39,7 @@ let
+         sha256 = "0mqpk1szp46mih95x42ld32rrspc6jx1j7qdaxf01whzb3d4pi9l";
+       };
+     };
+-    # Stable does not (yet) provide aarch64-darwin support. PTB and Canary, however, do.
+-    x86_64-darwin =
+-      aarch64-darwin
+-      // {
+-        stable = fetchurl {
+-          url = "https://dl.discordapp.net/apps/osx/${version}/Discord.dmg";
+-          sha256 = "1jvlxmbfqhslsr16prsgbki77kq7i3ipbkbn67pnwlnis40y9s7p";
+-        };
+-      };
++    aarch64-darwin = x86_64-darwin;
+   };
+   src = srcs.${stdenv.hostPlatform.system}.${branch};
+ 
+@@ -54,8 +50,7 @@ let
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.unfree;
+     maintainers = with maintainers; [ MP2E devins2518 artturin infinidoge ];
+-    platforms = [ "x86_64-linux" "x86_64-darwin" ]
+-      ++ lib.optionals (branch != "stable") [ "aarch64-darwin" ];
++    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin" ];
+   };
+   package =
+     if stdenv.isLinux
