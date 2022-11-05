@@ -1,15 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxGTK28, wxGTK29: drop
-Date: Sat, 05 Nov 2022 21:00:00 +0000
-Message-ID: <199539.c1304640627@nixpkgs.nixlore.dev>
-In-Reply-To: <199539@nixpkgs.nixlore.dev>
-References: <199539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonup-qt: init at 2.7.4
+Date: Sat, 05 Nov 2022 21:01:05 +0000
+Message-ID: <199294.rc1014726498@nixpkgs.nixlore.dev>
+In-Reply-To: <199294.patch.75fae935dc08@nixpkgs.nixlore.dev>
+References: <199294@nixpkgs.nixlore.dev> <199294.patch.75fae935dc08@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199539#issuecomment-1304640627
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199294#discussion_r1014726498
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/applications/misc/protonup-qt/default.nix b/pkgs/applications/misc/protonup-qt/default.nix
+> @@ -0,0 +1,32 @@
+> +{ appimageTools, fetchurl, lib }:
+> +let
+> +  pname = "protonup-qt-bin";
+> +  name = "protonup-qt";
+
+```suggestion
+  pname = "protonup-qt";
+```
