@@ -1,39 +1,43 @@
-From: "shpinog" <shpinog@users.noreply.github.com>
+From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: 90% performance drop driver 520.56.06
-Date: Sat, 05 Nov 2022 20:27:24 +0000
-Message-ID: <199764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] junction: 1.5.0 -> 1.6
+Date: Sat, 05 Nov 2022 20:36:09 +0000
+Message-ID: <199765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199764
-X-GitHub-Login: shpinog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199765
+X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When switching the driver from 470 to 515\520, there is a drop in performance.
-amd w600(radeon) + p106-100 system. Rendering on nvidia, with output to monitors connected to amd.
+###### Description of changes
 
+###### Things done
 
+https://github.com/sonnyp/Junction/compare/v1.5.0...v1.6
 
+Hopefully fixes https://github.com/NixOS/nixpkgs/issues/197908. @symphorien
 
-
-Environment variables remain the same, only the driver actually changes.
-
-The situation is the same on both X and Wayland.
-
-nvidia-smi shows that the process is running on the video card. At the same time, I get 15 fps in dota2, together 120-150 fps
-
-Also, any combination of 470 drivers with kernel above 5.4 may result in the inability to do a nixos-rebuild switch after booting into a system with them.
-
-I tried different combinations of kms, prime sync\offload. The problem is clearly on the side of the driver or somewhere else. When using wayland, the X settings should not affect anything, but changing the driver version leads to a performance drop.
-
-sorry for google translate
-
-
-UPD:
-
-All versions up to 520 work one way or another, sometimes you need to find the right version of the kernel. All this began to work over time, after the next rebuild-switch.
-Now for version 525.60 on any available core, I get 10% performance out of 100%.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/199764
+GitHub: https://github.com/NixOS/nixpkgs/pull/199765
+base-commit: 830a385b5f3f9a03c4f44f08071c655f9d85c2b3
