@@ -1,37 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] pgloader: 3.6.8 -> 3.6.9
-Date: Sat, 05 Nov 2022 03:07:25 +0000
-Message-ID: <199630.patch.6c731843c3bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] debootstrap: 1.0.127 -> 1.0.128
+Date: Sat, 05 Nov 2022 03:07:26 +0000
+Message-ID: <199630.patch.c8abf9c3762d@nixpkgs.nixlore.dev>
 In-Reply-To: <199630@nixpkgs.nixlore.dev>
 References: <199630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/6c731843c3bb81cdfa15b65302f2c7a4e0c3af08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/c8abf9c3762dfbcd66c9e40acb857168ecd56c1a
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/pgloader/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/debootstrap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/pgloader/default.nix b/pkgs/development/tools/pgloader/default.nix
-index c86c3eb08708..f12cf2a07c96 100644
---- a/pkgs/development/tools/pgloader/default.nix
-+++ b/pkgs/development/tools/pgloader/default.nix
-@@ -1,11 +1,11 @@
- { lib, stdenv, fetchurl, makeWrapper, sbcl_2_2_6, sqlite, freetds, libzip, curl, git, cacert, openssl }:
- stdenv.mkDerivation rec {
-   pname = "pgloader";
--  version = "3.6.8";
-+  version = "3.6.9";
+diff --git a/pkgs/tools/misc/debootstrap/default.nix b/pkgs/tools/misc/debootstrap/default.nix
+index b8d099795e0e..9465d412b046 100644
+--- a/pkgs/tools/misc/debootstrap/default.nix
++++ b/pkgs/tools/misc/debootstrap/default.nix
+@@ -16,14 +16,14 @@ let binPath = lib.makeBinPath [
+   ];
+ in stdenv.mkDerivation rec {
+   pname = "debootstrap";
+-  version = "1.0.127";
++  version = "1.0.128";
  
-   src = fetchurl {
--    url = "https://github.com/dimitri/pgloader/releases/download/v3.6.8/pgloader-bundle-3.6.8.tgz";
--    sha256 = "sha256-h5vB+KOapbXsSVNIVWEsaanyczaCfl81+SXdiNmNboE=";
-+    url = "https://github.com/dimitri/pgloader/releases/download/v3.6.9/pgloader-bundle-3.6.9.tgz";
-+    sha256 = "sha256-pdCcRmoJnrfVnkhbT0WqLrRbCtOEmRgGRsXK+3uByeA=";
+   src = fetchFromGitLab {
+     domain = "salsa.debian.org";
+     owner = "installer-team";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-KKH9F0e4HEO2FFh1/V5UIY5C95ZOUm4nUhVUGqpZWaI=";
++    sha256 = "sha256-WybWWyRPreokjUAdWfZ2MUjgZhF1GTncpbLajQ3rh0E=";
    };
  
-   nativeBuildInputs = [ git makeWrapper ];
+   nativeBuildInputs = [ makeWrapper ];
