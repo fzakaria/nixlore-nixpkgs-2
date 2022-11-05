@@ -1,33 +1,38 @@
 From: "Victor Fuentes" <vmfuentes64@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] calamares-cd: default supporting all locales
-Date: Sat, 05 Nov 2022 16:37:30 +0000
-Message-ID: <199725.patch.f4e541427e33@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] calamares-nixos-extensions: 0.3.10 -> 0.3.11
+Date: Sat, 05 Nov 2022 16:37:31 +0000
+Message-ID: <199725.patch.57abb43cfcca@nixpkgs.nixlore.dev>
 In-Reply-To: <199725@nixpkgs.nixlore.dev>
 References: <199725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199725/commits/f4e541427e33c16c7e574c3b5606d214e7a981c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199725/commits/57abb43cfccac8cc2eef14129201f977a162e6b2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../installer/cd-dvd/installation-cd-graphical-calamares.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/tools/misc/calamares-nixos-extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares.nix
-index 8a6d30d1801a..288cbc94a321 100644
---- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares.nix
-+++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares.nix
-@@ -16,5 +16,10 @@ in
-     calamares-nixos-extensions
-     # Needed for calamares QML module packagechooserq
-     libsForQt5.full
-+    # Get list of locales
-+    glibcLocales
-   ];
-+
-+  # Support choosing from any locale
-+  i18n.supportedLocales = [ "all" ];
- }
+diff --git a/pkgs/tools/misc/calamares-nixos-extensions/default.nix b/pkgs/tools/misc/calamares-nixos-extensions/default.nix
+index a587cd585e1a..ad21c398fe9f 100644
+--- a/pkgs/tools/misc/calamares-nixos-extensions/default.nix
++++ b/pkgs/tools/misc/calamares-nixos-extensions/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "calamares-nixos-extensions";
+-  version = "0.3.10";
++  version = "0.3.11";
+ 
+   src = fetchFromGitHub {
+     owner = "NixOS";
+     repo = "calamares-nixos-extensions";
+     rev = version;
+-    sha256 = "YJyK0rsrftrCwYD+aCAkPe/kAqUXsP/4WBAGtNKIGj8=";
++    sha256 = "NAHUU0tQLu8c2dke1V0aM3mHrNgM8ekHSB2Fo9dQUk8=";
+   };
+ 
+   installPhase = ''
