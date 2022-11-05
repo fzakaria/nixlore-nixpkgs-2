@@ -1,15 +1,24 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 251.5 -> 251.7
-Date: Sat, 05 Nov 2022 13:54:38 +0000
-Message-ID: <199618.merged.1667656478@nixpkgs.nixlore.dev>
-In-Reply-To: <199618@nixpkgs.nixlore.dev>
-References: <199618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: migrate to wxGTK32
+Date: Sat, 05 Nov 2022 13:55:38 +0000
+Message-ID: <199623.rc1014638972@nixpkgs.nixlore.dev>
+In-Reply-To: <199623.rc1014573860@nixpkgs.nixlore.dev>
+References: <199623@nixpkgs.nixlore.dev> <199623.rc1014573860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199618
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199623#discussion_r1014638972
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 712714e723b0d50edfda5b5d574e9298d134019d.
+> diff --git a/pkgs/applications/science/electronics/kicad/base.nix b/pkgs/applications/science/electronics/kicad/base.nix
+> @@ -165,6 +173,14 @@ stdenv.mkDerivation rec {
+>    ++ optional (debug) valgrind
+>    ;
+>  
+> +  postInstall = optionalString stdenv.isDarwin ''
+
+doesn't this result in a doubly wrapped binary?
+(i assume `kicad` would then wrap the apps in `$out/bin/` again)
+i don't know if there's any problem with that, but it feels wrong to me
