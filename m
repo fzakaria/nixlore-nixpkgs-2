@@ -1,40 +1,62 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vector: 0.24.1 -> 0.25.0
-Date: Sat, 05 Nov 2022 00:07:41 +0000
-Message-ID: <199601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vector: 0.24.1 -> 0.25.0
+Date: Sat, 05 Nov 2022 00:07:42 +0000
+Message-ID: <199601.patch.a515ac323be2@nixpkgs.nixlore.dev>
+In-Reply-To: <199601@nixpkgs.nixlore.dev>
+References: <199601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199601/commits/a515ac323be2c0d3eaa61a1f49413f353b958ec0
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://vector.dev/releases/0.25.0/
-https://vector.dev/highlights/2022-10-04-0-25-0-upgrade-guide/
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199601
-base-commit: 05fb221490cc97ba3299577d369f73d534f9a38e
+ pkgs/tools/misc/vector/default.nix | 24 +++---------------------
+ 1 file changed, 3 insertions(+), 21 deletions(-)
+
+diff --git a/pkgs/tools/misc/vector/default.nix b/pkgs/tools/misc/vector/default.nix
+index 2fb2f82ba80f..d6c589ee2ed0 100644
+--- a/pkgs/tools/misc/vector/default.nix
++++ b/pkgs/tools/misc/vector/default.nix
+@@ -32,7 +32,7 @@
+ 
+ let
+   pname = "vector";
+-  version = "0.24.1";
++  version = "0.25.0";
+ in
+ rustPlatform.buildRustPackage {
+   inherit pname version;
+@@ -41,28 +41,10 @@ rustPlatform.buildRustPackage {
+     owner = "vectordotdev";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-RfKg14r3B5Jx2vIa4gpJs5vXRqSXKOXKRFmmQmzQorQ=";
++    hash = "sha256-2hCgHf7iBPl9BQITXyUDwgAz/i2HhXT4eczWrExCUDk=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "rust-1.64-part1.patch";
+-      url = "https://github.com/vectordotdev/vector/commit/e7437df97711b6a660a3532fe5026244472a900f.patch";
+-      hash = "sha256-EyheI3nngt72+ZZNNsjp3KV1CuRb9CZ7wUCHt0twFVs=";
+-    })
+-    (fetchpatch {
+-      name = "rust-1.64-part2.patch";
+-      url = "https://github.com/vectordotdev/vector/commit/e80c7afaf7601cf936c7c3468bd7b4b230ef6149.patch";
+-      hash = "sha256-pHcq7XLn+9PKs0DnBTK5FawN5KSF8BuJf7sBO9u5Gb8=";
+-      excludes = [
+-        # There are too many conflicts to easily resolve patching this file, but
+-        # the changes here do not block compilation.
+-        "lib/lookup/src/lookup_v2/owned.rs"
+-      ];
+-    })
+-  ];
+-
+-  cargoHash = "sha256-l2rrT2SeeH4bYYlzSiFASNBxtg4TBm1dRA4cFRfvpkk=";
++  cargoHash = "sha256-E23m8/XCEXeEpz1itIzCit9RpoB1/PRrYVWxt+VVfxA=";
+   nativeBuildInputs = [ pkg-config cmake perl ];
+   buildInputs = [ oniguruma openssl protobuf rdkafka zstd ]
+     ++ lib.optionals stdenv.isDarwin [ Security libiconv coreutils CoreServices ];
