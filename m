@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/security/wrappers: add test
-Date: Sat, 05 Nov 2022 19:57:46 +0000
-Message-ID: <199683.merged.1667678266@nixpkgs.nixlore.dev>
-In-Reply-To: <199683@nixpkgs.nixlore.dev>
-References: <199683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomcat: 9.0.53 -> 9.0.68, 10.0.11 -> 10.0.27
+Date: Sat, 05 Nov 2022 19:58:56 +0000
+Message-ID: <199724.merged.1667678336@nixpkgs.nixlore.dev>
+In-Reply-To: <199724@nixpkgs.nixlore.dev>
+References: <199724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199683
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199724
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc03bcda57ccd7dd738722635d73e7e4b7997dd9.
+Merged into master as eaacd0df9fc649884ddae6b2dd3a96eea93f8f39.
