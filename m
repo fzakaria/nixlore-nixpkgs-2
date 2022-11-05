@@ -1,33 +1,38 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] linux_xanmod_latest: 6.0.6 -> 6.0.7
-Date: Sat, 05 Nov 2022 03:07:55 +0000
-Message-ID: <199630.patch.5e6f87576bd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] wasmedge: 0.11.1 -> 0.11.2
+Date: Sat, 05 Nov 2022 03:07:56 +0000
+Message-ID: <199630.patch.3bf7a9438919@nixpkgs.nixlore.dev>
 In-Reply-To: <199630@nixpkgs.nixlore.dev>
 References: <199630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/5e6f87576bd21c70b364ec78a03850962b0b3924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/3bf7a9438919346b47ad7205c076b36d1517e26a
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
+ pkgs/development/tools/wasmedge/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 2ac516175f02..290b82202daa 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -9,8 +9,8 @@ let
+diff --git a/pkgs/development/tools/wasmedge/default.nix b/pkgs/development/tools/wasmedge/default.nix
+index 146b67f0a317..58b4b89ad9aa 100644
+--- a/pkgs/development/tools/wasmedge/default.nix
++++ b/pkgs/development/tools/wasmedge/default.nix
+@@ -9,13 +9,13 @@
+ 
+ llvmPackages.stdenv.mkDerivation rec {
+   pname = "wasmedge";
+-  version = "0.11.1";
++  version = "0.11.2";
+ 
+   src = fetchFromGitHub {
+     owner = "WasmEdge";
+     repo = "WasmEdge";
+     rev = version;
+-    sha256 = "sha256-+rCzbw44/8mHo6v4rUuXOq4FVs/LJtSF5zhva9/LIL0=";
++    sha256 = "sha256-P2Y2WK6G8aEK1Q4hjrS9X+2WbOfy4brclB/+SWP5LTM=";
    };
  
-   mainVariant = {
--    version = "6.0.6";
--    hash = "sha256-JMfAtiPDgoVF+ypeFXev06PL39ZM2H7m07IxpasjAoM=";
-+    version = "6.0.7";
-+    hash = "sha256-qeM2oswuop42rvyBGlrH6VvODScLCpAOjTc4KR5a2Ec=";
-     variant = "main";
-   };
- 
+   buildInputs = [
