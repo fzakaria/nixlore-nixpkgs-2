@@ -1,41 +1,120 @@
-From: "robryk" <robryk@users.noreply.github.com>
+From: "Robert Obryk" <robryk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/security/wrappers: add test
-Date: Sat, 05 Nov 2022 11:41:45 +0000
-Message-ID: <199683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/security/wrappers: add test
+Date: Sat, 05 Nov 2022 11:41:46 +0000
+Message-ID: <199683.patch.3628ad0a9e7c@nixpkgs.nixlore.dev>
+In-Reply-To: <199683@nixpkgs.nixlore.dev>
+References: <199683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199683/commits/3628ad0a9e7caf6b1c5a0f5cbadfa4b71936afd1
 X-GitHub-Login: robryk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This is a small smoke test of each piece (setuid, setgid, caps) of wrappers' functionality. It doesn't try to check for combinations of functionalities or anything more complicated.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is a small smoke test of each piece (setuid, setgid, caps) of
+wrappers' functionality. It doesn't try to check for combinations of
+functionalities or anything more complicated.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199683
-base-commit: e2cf8ac3769c00ffab808f09e6dae5935ab613f4
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/wrappers.nix  | 79 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 80 insertions(+)
+ create mode 100644 nixos/tests/wrappers.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index cb3b9a248c0e..380f1a7d27e2 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -691,6 +691,7 @@ in {
+   wmderland = handleTest ./wmderland.nix {};
+   wpa_supplicant = handleTest ./wpa_supplicant.nix {};
+   wordpress = handleTest ./wordpress.nix {};
++  wrappers = handleTest ./wrappers.nix {};
+   writefreely = handleTest ./web-apps/writefreely.nix {};
+   xandikos = handleTest ./xandikos.nix {};
+   xautolock = handleTest ./xautolock.nix {};
+diff --git a/nixos/tests/wrappers.nix b/nixos/tests/wrappers.nix
+new file mode 100644
+index 000000000000..08c1ad0b6b99
+--- /dev/null
++++ b/nixos/tests/wrappers.nix
+@@ -0,0 +1,79 @@
++import ./make-test-python.nix ({ pkgs, ... }:
++let
++  userUid = 1000;
++  usersGid = 100;
++  busybox = pkgs : pkgs.busybox.override {
++    # Without this, the busybox binary drops euid to ruid for most applets, including id.
++    # See https://bugs.busybox.net/show_bug.cgi?id=15101
++    extraConfig = "CONFIG_FEATURE_SUID n";
++  };
++in
++{
++  name = "wrappers";
++
++  nodes.machine = { config, pkgs, ... }: {
++    ids.gids.users = usersGid;
++
++    users.users = {
++      regular = {
++        uid = userUid;
++        isNormalUser = true;
++      };
++    };
++
++    security.wrappers = {
++      suidRoot = {
++        owner = "root";
++        group = "root";
++        setuid = true;
++        source = "${busybox pkgs}/bin/busybox";
++        program = "suid_root_busybox";
++      };
++      sgidRoot = {
++        owner = "root";
++        group = "root";
++        setgid = true;
++        source = "${busybox pkgs}/bin/busybox";
++        program = "sgid_root_busybox";
++      };
++      withChown = {
++        owner = "root";
++        group = "root";
++        source = "${pkgs.libcap}/bin/capsh";
++        program = "capsh_with_chown";
++        capabilities = "cap_chown+ep";
++      };
++    };
++  };
++
++  testScript =
++    ''
++      def cmd_as_regular(cmd):
++        return "su -l regular -c '{0}'".format(cmd)
++
++      def test_as_regular(cmd, expected):
++        out = machine.succeed(cmd_as_regular(cmd)).strip()
++        assert out == expected, "Expected {0} to output {1}, but got {2}".format(cmd, expected, out)
++
++      test_as_regular('${busybox pkgs}/bin/busybox id -u', '${toString userUid}')
++      test_as_regular('${busybox pkgs}/bin/busybox id -ru', '${toString userUid}')
++      test_as_regular('${busybox pkgs}/bin/busybox id -g', '${toString usersGid}')
++      test_as_regular('${busybox pkgs}/bin/busybox id -rg', '${toString usersGid}')
++
++      test_as_regular('/run/wrappers/bin/suid_root_busybox id -u', '0')
++      test_as_regular('/run/wrappers/bin/suid_root_busybox id -ru', '${toString userUid}')
++      test_as_regular('/run/wrappers/bin/suid_root_busybox id -g', '${toString usersGid}')
++      test_as_regular('/run/wrappers/bin/suid_root_busybox id -rg', '${toString usersGid}')
++
++      test_as_regular('/run/wrappers/bin/sgid_root_busybox id -u', '${toString userUid}')
++      test_as_regular('/run/wrappers/bin/sgid_root_busybox id -ru', '${toString userUid}')
++      test_as_regular('/run/wrappers/bin/sgid_root_busybox id -g', '0')
++      test_as_regular('/run/wrappers/bin/sgid_root_busybox id -rg', '${toString usersGid}')
++
++      # We are only testing the permitted set, because it's easiest to look at with capsh.
++      machine.fail(cmd_as_regular('${pkgs.libcap}/bin/capsh --has-p=CAP_CHOWN'))
++      machine.fail(cmd_as_regular('${pkgs.libcap}/bin/capsh --has-p=CAP_SYS_ADMIN'))
++      machine.succeed(cmd_as_regular('/run/wrappers/bin/capsh_with_chown --has-p=CAP_CHOWN'))
++      machine.fail(cmd_as_regular('/run/wrappers/bin/capsh_with_chown --has-p=CAP_SYS_ADMIN'))
++    '';
++})
