@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/37] python310Packages.bthome-ble: 1.2.2 -> 2.1.0
-Date: Sat, 05 Nov 2022 01:03:21 +0000
-Message-ID: <199610.patch.85bd60c7cb12@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/37] python310Packages.bluetooth-data-tools: 0.1.2 -> 0.2.0
+Date: Sat, 05 Nov 2022 01:03:22 +0000
+Message-ID: <199610.patch.3c783987b8b8@nixpkgs.nixlore.dev>
 In-Reply-To: <199610@nixpkgs.nixlore.dev>
 References: <199610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199610/commits/85bd60c7cb1226ea0b07cc0fd408421095b187d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199610/commits/3c783987b8b8b578b0fcf76fc9598ca9f0ebca17
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/bthome-ble/default.nix | 4 ++--
+ .../python-modules/bluetooth-data-tools/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bthome-ble/default.nix b/pkgs/development/python-modules/bthome-ble/default.nix
-index 5f82f2a1852f..9f0014c16feb 100644
---- a/pkgs/development/python-modules/bthome-ble/default.nix
-+++ b/pkgs/development/python-modules/bthome-ble/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/bluetooth-data-tools/default.nix b/pkgs/development/python-modules/bluetooth-data-tools/default.nix
+index 8744adc57555..7a17d84a666c 100644
+--- a/pkgs/development/python-modules/bluetooth-data-tools/default.nix
++++ b/pkgs/development/python-modules/bluetooth-data-tools/default.nix
+@@ -8,7 +8,7 @@
  
  buildPythonPackage rec {
-   pname = "bthome-ble";
--  version = "1.2.2";
-+  version = "2.1.0";
+   pname = "bluetooth-data-tools";
+-  version = "0.1.2";
++  version = "0.2.0";
    format = "pyproject";
  
    disabled = pythonOlder "3.9";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
      owner = "Bluetooth-Devices";
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-2/2ODlHqQOl4LHUb2fyQpmsBYnoz0Rvc9lLEfZTKijA=";
-+    hash = "sha256-4vk9uaG/9n3lNEWAergW9kFN2/Ta/KSax0rK9tVxAfw=";
+-    hash = "sha256-AobkHODtWun2TPxb6yR/ieYyeIndTG0KmxTY81fQHCA=";
++    hash = "sha256-5FOFN2B35dTYuZhO09HZ/sNkY5X16bICP+qWzmrua5o=";
    };
  
    nativeBuildInputs = [
