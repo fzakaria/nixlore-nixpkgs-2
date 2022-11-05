@@ -1,51 +1,40 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] cni: 0.8.1 -> 1.1.2
-Date: Sat, 05 Nov 2022 03:07:18 +0000
-Message-ID: <199630.patch.cdd3dda63b19@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] cloud-init: 22.3.3 -> 22.3.4
+Date: Sat, 05 Nov 2022 03:07:19 +0000
+Message-ID: <199630.patch.c4937f84a54a@nixpkgs.nixlore.dev>
 In-Reply-To: <199630@nixpkgs.nixlore.dev>
 References: <199630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/cdd3dda63b198675a4c5ed186a15b8fbd35d19a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/c4937f84a54a24323376d770c80326c203c3e72f
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/cni/default.nix           | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ pkgs/tools/virtualization/cloud-init/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/cni/default.nix b/pkgs/applications/networking/cluster/cni/default.nix
-index 3a9bb84938ca..3dcf284021ed 100644
---- a/pkgs/applications/networking/cluster/cni/default.nix
-+++ b/pkgs/applications/networking/cluster/cni/default.nix
-@@ -1,17 +1,23 @@
--{ lib, fetchFromGitHub, buildGoPackage }:
-+{ lib, fetchFromGitHub, buildGoModule }:
+diff --git a/pkgs/tools/virtualization/cloud-init/default.nix b/pkgs/tools/virtualization/cloud-init/default.nix
+index 6a2d0fcdda70..5e438d887211 100644
+--- a/pkgs/tools/virtualization/cloud-init/default.nix
++++ b/pkgs/tools/virtualization/cloud-init/default.nix
+@@ -14,14 +14,14 @@
  
--buildGoPackage rec {
-+buildGoModule rec {
-   pname = "cni";
--  version = "0.8.1";
-+  version = "1.1.2";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "cloud-init";
+-  version = "22.3.3";
++  version = "22.3.4";
+   namePrefix = "";
  
    src = fetchFromGitHub {
-     owner = "containernetworking";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-vxwNHIc3rFi7HKIEZrBcr7Oxs2iUtFYcfJK7aXDUv3k=";
-+    sha256 = "sha256-g7fVeoqquxPa17AfTu6wnB6PQJDluJ21T3ETrcvWtWg=";
+     owner = "canonical";
+     repo = "cloud-init";
+-    rev = version;
+-    hash = "sha256-9vdFPSmkkdJDlVfA9DgqczRoOBMmSMezdl3D/0OSbsQ=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-agffkTEaURjw/Ro8znYRQLKhDP2Ey0LimuzqbW5xb28=";
    };
  
--  goPackagePath = "github.com/containernetworking/cni";
-+  vendorSha256 = "sha256-nH/myA/KdTeFXvmBymXITyx5fdCGnWRn6hNRinXc3/s=";
-+
-+  subPackages = [
-+    "./cnitool"
-+  ];
-+
-+  ldflags = [ "-s" "-w" ];
- 
-   meta = with lib; {
-     description = "Container Network Interface - networking for Linux containers";
+   patches = [ ./0001-add-nixos-support.patch ];
