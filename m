@@ -1,33 +1,33 @@
 From: "Victor Fuentes" <vmfuentes64@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] glib-locales: store SUPPORTED locales file
-Date: Sat, 05 Nov 2022 16:37:29 +0000
-Message-ID: <199725.patch.40ade4520072@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] calamares-cd: default supporting all locales
+Date: Sat, 05 Nov 2022 16:37:30 +0000
+Message-ID: <199725.patch.f4e541427e33@nixpkgs.nixlore.dev>
 In-Reply-To: <199725@nixpkgs.nixlore.dev>
 References: <199725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199725/commits/40ade45200726769ce94a4f73a2a553f5373874d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199725/commits/f4e541427e33c16c7e574c3b5606d214e7a981c9
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/glibc/locales.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../installer/cd-dvd/installation-cd-graphical-calamares.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/libraries/glibc/locales.nix b/pkgs/development/libraries/glibc/locales.nix
-index d2cf0f89cb07..ed6f0a5b32ca 100644
---- a/pkgs/development/libraries/glibc/locales.nix
-+++ b/pkgs/development/libraries/glibc/locales.nix
-@@ -64,8 +64,9 @@ callPackage ./common.nix { inherit stdenv; } {
- 
-   installPhase =
-     ''
--      mkdir -p "$out/lib/locale"
-+      mkdir -p "$out/lib/locale" "$out/share/i18n"
-       cp -v "$TMPDIR/$NIX_STORE/"*"/lib/locale/locale-archive" "$out/lib/locale"
-+      cp -v ../glibc-2*/localedata/SUPPORTED "$out/share/i18n/SUPPORTED"
-     '';
- 
-   setupHook = writeText "locales-setup-hook.sh"
+diff --git a/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares.nix b/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares.nix
+index 8a6d30d1801a..288cbc94a321 100644
+--- a/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares.nix
++++ b/nixos/modules/installer/cd-dvd/installation-cd-graphical-calamares.nix
+@@ -16,5 +16,10 @@ in
+     calamares-nixos-extensions
+     # Needed for calamares QML module packagechooserq
+     libsForQt5.full
++    # Get list of locales
++    glibcLocales
+   ];
++
++  # Support choosing from any locale
++  i18n.supportedLocales = [ "all" ];
+ }
