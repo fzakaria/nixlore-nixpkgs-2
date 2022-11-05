@@ -1,17 +1,15 @@
 From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] akonadi: Add package argument for PostgreSQL support
-Date: Sat, 05 Nov 2022 11:23:08 +0000
-Message-ID: <182195.r1169397339@nixpkgs.nixlore.dev>
+Date: Sat, 05 Nov 2022 11:23:15 +0000
+Message-ID: <182195.merged.1667647395@nixpkgs.nixlore.dev>
 In-Reply-To: <182195@nixpkgs.nixlore.dev>
 References: <182195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182195#pullrequestreview-1169397339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182195
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ttuegel <ttuegel@users.noreply.github.com>
+Merged into master as 25f0238d68ba0fd912f6f1f5a42a928547f10d8c.
