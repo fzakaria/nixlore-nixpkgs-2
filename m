@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasma5Packages.kzones: 0.3 -> 0.4
-Date: Sat, 05 Nov 2022 11:24:19 +0000
-Message-ID: <194353.merged.1667647459@nixpkgs.nixlore.dev>
-In-Reply-To: <194353@nixpkgs.nixlore.dev>
-References: <194353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [staging-next] python3Packages.protobuf: fix drv version
+Date: Sat, 05 Nov 2022 11:52:01 +0000
+Message-ID: <194111.c1304505524@nixpkgs.nixlore.dev>
+In-Reply-To: <194111@nixpkgs.nixlore.dev>
+References: <194111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194353
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194111#issuecomment-1304505524
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9675963809d7179a165cec17b27ba55a1a742e9.
+Rebased and removed fixes that already included in `master`.
