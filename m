@@ -1,44 +1,70 @@
-From: "kouyk" <kouyk@users.noreply.github.com>
+From: "Steven Kou" <skykinetic@stevenkou.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jetbrains.gateway: 223.6646.21 -> 223.7571.4
-Date: Sat, 05 Nov 2022 10:11:56 +0000
-Message-ID: <199670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrains.gateway: 223.6646.21 -> 223.7571.4
+Date: Sat, 05 Nov 2022 10:11:57 +0000
+Message-ID: <199670.patch.533e547f0302@nixpkgs.nixlore.dev>
+In-Reply-To: <199670@nixpkgs.nixlore.dev>
+References: <199670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199670/commits/533e547f03027db15c791d43f8f42fa454ce60c0
 X-GitHub-Login: kouyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://youtrack.jetbrains.com/articles/CWM-A-107/Remote-Development-20223-EAP-4-22371267-build-Release-Notes
-https://youtrack.jetbrains.com/articles/CWM-A-111/Remote-Development-20223-EAP-5-22372551-build-Release-Notes
-https://youtrack.jetbrains.com/articles/CWM-A-112/Remote-Development-20223-Beta-22374017-build-Release-Notes
-https://youtrack.jetbrains.com/articles/CWM-A-118/Remote-Development-2022.3-Beta-2-223.7571.4-build-Release-Notes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199670
-base-commit: ab91816a452dab4fcf9d7797c5613ccb54777015
+ .../editors/jetbrains/versions.json           | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/editors/jetbrains/versions.json b/pkgs/applications/editors/jetbrains/versions.json
+index a197ec3bf9ae..5f49426cdb19 100644
+--- a/pkgs/applications/editors/jetbrains/versions.json
++++ b/pkgs/applications/editors/jetbrains/versions.json
+@@ -21,11 +21,11 @@
+     "gateway": {
+       "update-channel": "Gateway EAP",
+       "url-template": "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-{version}.tar.gz",
+-      "version": "2022.3 EAP",
+-      "sha256": "4868baed9350065c1db760f07a09badd1473132af640cc19330e20c8a0940d7d",
+-      "url": "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-223.6646.21.tar.gz",
++      "version": "2022.3 Beta",
++      "sha256": "d2c3a0e2d521ce5ac542b86cc9bf1e35c484708ca15f546df59bd42c64290eb7",
++      "url": "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-223.7571.4.tar.gz",
+       "version-major-minor": "2022.3",
+-      "build_number": "223.6646.21"
++      "build_number": "223.7571.4"
+     },
+     "goland": {
+       "update-channel": "GoLand RELEASE",
+@@ -140,11 +140,11 @@
+     "gateway": {
+       "update-channel": "Gateway EAP",
+       "url-template": "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-{version}.dmg",
+-      "version": "2022.3 EAP",
+-      "sha256": "2db71a052501db41d5cfe142f1a6e3178fe02830f0da127d00fbf93a4629c61b",
+-      "url": "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-223.6646.21.dmg",
++      "version": "2022.3 Beta",
++      "sha256": "5fcbcf10f15b3653113d77cfd3a6d83e8054dca942797603e75bcade2bef3216",
++      "url": "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-223.7571.4.dmg",
+       "version-major-minor": "2022.3",
+-      "build_number": "223.6646.21"
++      "build_number": "223.7571.4"
+     },
+     "goland": {
+       "update-channel": "GoLand RELEASE",
+@@ -259,11 +259,11 @@
+     "gateway": {
+       "update-channel": "Gateway EAP",
+       "url-template": "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-{version}-aarch64.dmg",
+-      "version": "2022.3 EAP",
+-      "sha256": "513d3a271c5ff20fdc5c22f6e28eb21cfbb283d01ade2d11f33bb7eb79317410",
+-      "url": "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-223.6646.21-aarch64.dmg",
++      "version": "2022.3 Beta",
++      "sha256": "902798dcc89bf15e275975845b2e6ac56e863ddf2c6ff0e768497274e1a19631",
++      "url": "https://download.jetbrains.com/idea/gateway/JetBrainsGateway-223.7571.4-aarch64.dmg",
+       "version-major-minor": "2022.3",
+-      "build_number": "223.6646.21"
++      "build_number": "223.7571.4"
+     },
+     "goland": {
+       "update-channel": "GoLand RELEASE",
