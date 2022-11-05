@@ -1,57 +1,57 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "padhia" <padhia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.elementary-files: 6.1.4 -> 6.2.0
-Date: Sat, 05 Nov 2022 02:36:15 +0000
-Message-ID: <199621.patch.ad5d00e65c38@nixpkgs.nixlore.dev>
-In-Reply-To: <199621@nixpkgs.nixlore.dev>
-References: <199621@nixpkgs.nixlore.dev>
+Subject: snowsql fails with missing libcrypto library
+Date: Sat, 05 Nov 2022 02:38:21 +0000
+Message-ID: <199622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199621/commits/ad5d00e65c38ba036a74f2b8a758dbfb4eec2348
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199622
+X-GitHub-Login: padhia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pantheon/apps/elementary-files/default.nix     | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+### Describe the bug
+`snowsql` fails with an error that a dependency is missing
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-files/default.nix b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
-index 9817962920a1..e34f0b901daf 100644
---- a/pkgs/desktops/pantheon/apps/elementary-files/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchFromGitHub
--, fetchpatch
- , nix-update-script
- , pkg-config
- , meson
-@@ -29,24 +28,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "elementary-files";
--  version = "6.1.4";
-+  version = "6.2.0";
- 
-   outputs = [ "out" "dev" ];
- 
--  patches = [
--    # Fix terminal critical warnings and possible crash when removing bookmark
--    # https://github.com/elementary/files/pull/2062
--    (fetchpatch {
--      url = "https://github.com/elementary/files/commit/daa5ab244b45aafdd7be49eb0bd6f052ded5b5a7.patch";
--      sha256 = "sha256-crGvbo9Ye9656cOy6YqNreMLE2pEMO0Rg8oz81OfJkw=";
--    })
--  ];
--
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "files";
-     rev = version;
--    sha256 = "sha256-3j0b+hExUe6OBmEHQVmd2uBkbOGxMdpgDmymuCiph80=";
-+    sha256 = "sha256-V1otkc1Og7J/A68j+4MrJzOtAH6PHSfj5fSpjKhhwo4=";
-   };
- 
-   nativeBuildInputs = [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. allow unfree packages: `export NIXPKGS_ALLOW_UNFREE=1`
+2. run: `nix run nixpkgs#snowsql --impure -- --accountname unknown --username alice <<<"select current_user()"`
+3. supply any text when prompted to enter a password
+
+### Expected behavior
+The command should either succeed when supplied with valid parameters or end with an error message to the effect that the parameters aren't valid.
+
+### Screenshots
+The following error is not one of the expected error:
+```
+The library libcrypto could not be found
+If the error message is unclear, enable logging using -o log_level=DEBUG and see the log to find out the cause. Contact support for further help.
+```
+### Additional context
+`snowsql` runs without the above error when `binutils` is also installed.
+
+`snowsql` is likely written in Python using `snowflake-connector-python` which had a known bug as described in [#176917 ](https://github.com/NixOS/nixpkgs/issues/176917).
+
+Additional reference: https://github.com/dbt-labs/dbt-core/issues/3366#issuecomment-849764321
+
+### Notify maintainers
+
+@andehen
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.0.3, NixOS, 22.11 (Raccoon), 22.11.20221025.f994293`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(padhia): `"home-manager"`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/199622
