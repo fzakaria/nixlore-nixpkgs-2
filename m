@@ -1,43 +1,71 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "Soner Sayakci" <s.sayakci@shopware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.locust: init at 2.14.1
-Date: Sat, 05 Nov 2022 19:10:32 +0000
-Message-ID: <199746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.roundrobin: init at 0.0.4
+Date: Sat, 05 Nov 2022 19:10:33 +0000
+Message-ID: <199746.patch.2a0142a0833d@nixpkgs.nixlore.dev>
+In-Reply-To: <199746@nixpkgs.nixlore.dev>
+References: <199746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199746/commits/2a0142a0833d020994b000927d2c62abe0d0b8f1
 X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Packed the open source load test tool [locustio](https://locust.io). It was a while ago packaged but has been removed because it was unmaintained in https://github.com/NixOS/nixpkgs/pull/104351
-
-So this reads the newest version and makes me the maintainer
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199746
-base-commit: e594a0fc14f457b554dce4c7bf8a8174f495a389
+ .../python-modules/roundrobin/default.nix     | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/roundrobin/default.nix
+
+diff --git a/pkgs/development/python-modules/roundrobin/default.nix b/pkgs/development/python-modules/roundrobin/default.nix
+new file mode 100644
+index 000000000000..c327201b9f46
+--- /dev/null
++++ b/pkgs/development/python-modules/roundrobin/default.nix
+@@ -0,0 +1,23 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++}:
++
++buildPythonPackage rec {
++  pname = "roundrobin";
++  version = "0.0.4";
++
++  src = fetchFromGitHub {
++    owner = "linnik";
++    repo = pname;
++    rev = version;
++    hash = "sha256-eedE4PE43sbJE/Ktrc31KjVdfqe2ChKCYUNIl7fir0E=";
++  };
++
++  meta = with lib; {
++    description = "This is rather small collection of round robin utilites";
++    homepage = "https://github.com/linnik/roundrobin";
++    license = licenses.mit;
++    maintainers = with maintainers; [ shyim ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 62262f520289..78754d64c1b5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6121,6 +6121,8 @@ self: super: with self; {
+ 
+   lockfile = callPackage ../development/python-modules/lockfile { };
+ 
++  locustio = callPackage ../development/python-modules/locustio { };
++
+   log-symbols = callPackage ../development/python-modules/log-symbols { };
+ 
+   logbook = callPackage ../development/python-modules/logbook { };
+@@ -11176,6 +11178,8 @@ self: super: with self; {
+ 
+   routeros-api = callPackage ../development/python-modules/routeros-api { };
+ 
++  roundrobin = callPackage ../development/python-modules/roundrobin { };
++
+   routes = callPackage ../development/python-modules/routes { };
+ 
+   rova = callPackage ../development/python-modules/rova { };
