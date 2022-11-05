@@ -1,37 +1,37 @@
 From: "Ratchanan Srirattanamet" <peathot@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/zoneminder: also run zmupdate "freshen" on start
-Date: Sat, 05 Nov 2022 17:42:09 +0000
-Message-ID: <199729.patch.4c64355fa3f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/zoneminder: requires `sysvsem` PHP extension
+Date: Sat, 05 Nov 2022 17:42:10 +0000
+Message-ID: <199729.patch.8093c136a2fa@nixpkgs.nixlore.dev>
 In-Reply-To: <199729@nixpkgs.nixlore.dev>
 References: <199729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199729/commits/4c64355fa3f48800ec36ef0b8c41dd5bcb895d6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199729/commits/8093c136a2fadb81a6bc629a33827ed4c39ed55e
 X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
--f "freshen the configuration in the database", which will matter when
-ZoneMinder adds a new configuration item [1]. Although it can also be
-run without a new configuration item too; upstream's Debian postinst
-code always run it on upgrade [2].
+This is used in ZoneMinder since some time ago [1]. Without this
+extension, controling of playback (play, pause, fast forward, etc.) will
+not work.
 
-[1] e.g. https://forums.zoneminder.com/viewtopic.php?p=127220
-[2] https://github.com/ZoneMinder/zoneminder/blob/master/distros/ubuntu2004/zoneminder.postinst#L45
+[1] https://github.com/ZoneMinder/zoneminder/issues/2261#issuecomment-433129559
 ---
- nixos/modules/services/misc/zoneminder.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/modules/services/misc/zoneminder.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/misc/zoneminder.nix b/nixos/modules/services/misc/zoneminder.nix
-index 109415a20ee6..a52428ca1f67 100644
+index a52428ca1f67..45b554d193d5 100644
 --- a/nixos/modules/services/misc/zoneminder.nix
 +++ b/nixos/modules/services/misc/zoneminder.nix
-@@ -326,6 +326,7 @@ in {
-           fi
- 
-           ${zoneminder}/bin/zmupdate.pl -nointeractive
-+          ${zoneminder}/bin/zmupdate.pl --nointeractive -f
-         '';
-         serviceConfig = {
-           User = user;
+@@ -283,7 +283,8 @@ in {
+       phpfpm = lib.mkIf useNginx {
+         pools.zoneminder = {
+           inherit user group;
+-          phpPackage = pkgs.php.withExtensions ({ enabled, all }: enabled ++ [ all.apcu ]);
++          phpPackage = pkgs.php.withExtensions (
++            { enabled, all }: enabled ++ [ all.apcu all.sysvsem ]);
+           phpOptions = ''
+             date.timezone = "${config.time.timeZone}"
+           '';
