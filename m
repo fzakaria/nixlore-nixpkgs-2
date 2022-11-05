@@ -1,71 +1,41 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: "jesseDMoore1994" <jesseDMoore1994@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: allegro5 applications don't work on non-NixOS
-Date: Sat, 05 Nov 2022 19:59:54 +0000
-Message-ID: <199757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskellPackages.patat: unbreak
+Date: Sat, 05 Nov 2022 20:00:49 +0000
+Message-ID: <199758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199757
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199758
+X-GitHub-Login: jesseDMoore1994
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Applications using liballegro5 built with Nix-installed libraries don't work on non-NixOS systems.
+###### Description of changes
 
-### Steps To Reproduce
-Compile this program on Non-NixOS system but using Nix-installed allegro5 libraries:
-```C
-#include <allegro5/allegro5.h>
-#include <allegro5/allegro_font.h>
-#include <unistd.h>
+I can build and execute `./result/bin/patat` with a slide deck despite it being marked broken.
 
-int main (int argc, char **argv) {
+###### Things done
 
-  al_init();
-
-  void *display = al_create_display(800, 600);
-
-  sleep(2);
-
-  al_destroy_display(display);
-  
-  return 0;
-}
-
-```
-### Expected behavior
-A window appears for 2 seconds, then closes.
-
-### Actual behavior
-There is no window, and in gdb the display is NULL.
-
-### Additional context
-Works with apt-installed libraries on Kubuntu 22.04.
-
-Flake to help recreate the problem:
-```nix
-{
-  description = "Example showing how allegro5 doesn't work on non NixOS";
-
-  outputs = { self, nixpkgs, flake-utils }:
-    flake-utils.lib.eachDefaultSystem (system:
-      let pkgs = nixpkgs.legacyPackages.${system}; in
-      {
-        
-        devShells.default = pkgs.mkShell {
-          buildInputs = with pkgs; [
-            gcc
-            allegro5
-            clang-tools_14
-          ];
-        };
-        
-      });
-
-}
-
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/199757
+GitHub: https://github.com/NixOS/nixpkgs/pull/199758
+base-commit: 050fd1c134ff5803317bdd3ed0fd9a7842c44bf6
