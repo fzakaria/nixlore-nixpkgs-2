@@ -1,55 +1,38 @@
 From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_03/10]_gnome.mutter:_43.0_=E2=86=92_43.1?=
-Date: Sat, 05 Nov 2022 15:33:09 +0000
-Message-ID: <199709.patch.515827156120@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_04/10]_gnome-latex:_3.41.2_=E2=86=92_3.42.0?=
+Date: Sat, 05 Nov 2022 15:33:10 +0000
+Message-ID: <199709.patch.5116aa1cf2f1@nixpkgs.nixlore.dev>
 In-Reply-To: <199709@nixpkgs.nixlore.dev>
 References: <199709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199709/commits/515827156120e3e1649f757326acd007d4819e3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199709/commits/5116aa1cf2f1717f489292f827260098090a060c
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/mutter/-/compare/43.0...43.1
+https://gitlab.gnome.org/swilmet/gnome-latex/-/compare/3.41.2...3.42.0
 ---
- pkgs/desktops/gnome/core/mutter/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ pkgs/applications/editors/gnome-latex/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/mutter/default.nix b/pkgs/desktops/gnome/core/mutter/default.nix
-index 4c2aded0492a..e5bb71d394ee 100644
---- a/pkgs/desktops/gnome/core/mutter/default.nix
-+++ b/pkgs/desktops/gnome/core/mutter/default.nix
-@@ -49,13 +49,13 @@
+diff --git a/pkgs/applications/editors/gnome-latex/default.nix b/pkgs/applications/editors/gnome-latex/default.nix
+index 3a4760265d12..156e8eaac7e7 100644
+--- a/pkgs/applications/editors/gnome-latex/default.nix
++++ b/pkgs/applications/editors/gnome-latex/default.nix
+@@ -21,12 +21,12 @@
+ }:
  
- let self = stdenv.mkDerivation rec {
-   pname = "mutter";
--  version = "43.0";
-+  version = "43.1";
- 
-   outputs = [ "out" "dev" "man" "devdoc" ];
+ stdenv.mkDerivation rec {
+-  version = "3.41.2";
++  version = "3.42.0";
+   pname = "gnome-latex";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/mutter/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "jZulKO2Z72eZZC4Uez/p8ry+ypvs7ShFwcrbMxzT5SU=";
-+    sha256 = "8vCLJSeDlIpezILwDp6TWmHrv4VkhEvdkniKtEqngmQ=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "8xDwoUUEmfDP92y5+cXWaZGpUGH6s9bmcMSlZHOF1jM=";
++    sha256 = "ASMecEE3WNGu1pYNqhoigfqRNaYFkQuodM7VMn3LhUM=";
    };
  
-   patches = [
-@@ -65,15 +65,6 @@ let self = stdenv.mkDerivation rec {
-       url = "https://gitlab.gnome.org/GNOME/mutter/-/commit/285a5a4d54ca83b136b787ce5ebf1d774f9499d5.patch";
-       sha256 = "/npUE3idMSTVlFptsDpZmGWjZ/d2gqruVlJKq4eF4xU=";
-     })
--
--    # color-device: Don't create profiles from obvious garbage data
--    # https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/2627
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/2627.patch";
--      sha256 = "SafC29+gjcj6JswHY6yuwcOS16LPYvFwYW1TEpNNSHc=";
--    })
--
--
-   ];
- 
-   mesonFlags = [
+   nativeBuildInputs = [
