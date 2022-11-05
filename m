@@ -1,17 +1,20 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Wire desktop bump
-Date: Sat, 05 Nov 2022 15:57:04 +0000
-Message-ID: <196593.c1304572511@nixpkgs.nixlore.dev>
-In-Reply-To: <196593@nixpkgs.nixlore.dev>
-References: <196593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc11: Update back to 11.3 on Darwin
+Date: Sat, 05 Nov 2022 17:10:37 +0000
+Message-ID: <196565.c1304591833@nixpkgs.nixlore.dev>
+In-Reply-To: <196565@nixpkgs.nixlore.dev>
+References: <196565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196593#issuecomment-1304572511
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196565#issuecomment-1304591833
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flokli, I don't have a Linux machine to test it on. I asked for reviews in #nix multiple times, this is after about a week of waiting for reviews by maintainers. Sandro and K900 tried to help out but aren't users.
+It's been a week, and here are the results of the new eval:
 
-Maybe you can take on maintainership, then at least you will get pinged and you can take care of the Linux side? Since right now you're kinda getting notified by the actual breakage, which is suboptimal to say the least.
+- x86_64: https://hydra.nixos.org/eval/1784232?compare=1783745
+- aarch64: https://hydra.nixos.org/eval/1784232?compare=1783740
+
+There are a lot of timeouts with empty logs which I'm not sure how to fix.
