@@ -1,38 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] wasmedge: 0.11.1 -> 0.11.2
-Date: Sat, 05 Nov 2022 03:07:56 +0000
-Message-ID: <199630.patch.3bf7a9438919@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] bitwig-studio: 4.4.1 -> 4.4.2
+Date: Sat, 05 Nov 2022 03:07:57 +0000
+Message-ID: <199630.patch.3c18086d7e95@nixpkgs.nixlore.dev>
 In-Reply-To: <199630@nixpkgs.nixlore.dev>
 References: <199630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/3bf7a9438919346b47ad7205c076b36d1517e26a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/3c18086d7e954fb5c7fcd69a67fa37e668cce729
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/wasmedge/default.nix | 4 ++--
+ pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/wasmedge/default.nix b/pkgs/development/tools/wasmedge/default.nix
-index 146b67f0a317..58b4b89ad9aa 100644
---- a/pkgs/development/tools/wasmedge/default.nix
-+++ b/pkgs/development/tools/wasmedge/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix
+index 00843ec86323..038a5277d2f5 100644
+--- a/pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix
++++ b/pkgs/applications/audio/bitwig-studio/bitwig-studio4.nix
+@@ -6,11 +6,11 @@
  
- llvmPackages.stdenv.mkDerivation rec {
-   pname = "wasmedge";
--  version = "0.11.1";
-+  version = "0.11.2";
+ stdenv.mkDerivation rec {
+   pname = "bitwig-studio";
+-  version = "4.4.1";
++  version = "4.4.2";
  
-   src = fetchFromGitHub {
-     owner = "WasmEdge";
-     repo = "WasmEdge";
-     rev = version;
--    sha256 = "sha256-+rCzbw44/8mHo6v4rUuXOq4FVs/LJtSF5zhva9/LIL0=";
-+    sha256 = "sha256-P2Y2WK6G8aEK1Q4hjrS9X+2WbOfy4brclB/+SWP5LTM=";
+   src = fetchurl {
+     url = "https://downloads.bitwig.com/stable/${version}/${pname}-${version}.deb";
+-    sha256 = "sha256-+NvQ7TA8WLnZKbzsB+jLl/CIg7tayKd+W2svtXtDsT4=";
++    sha256 = "sha256-nLXpf0Xi7yuz/Rm8Sfkr1PGLuazN+Lh6sIqkWFBmP3w=";
    };
  
-   buildInputs = [
+   nativeBuildInputs = [ dpkg makeWrapper wrapGAppsHook ];
