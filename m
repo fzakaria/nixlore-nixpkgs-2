@@ -1,39 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] debootstrap: 1.0.127 -> 1.0.128
-Date: Sat, 05 Nov 2022 03:07:26 +0000
-Message-ID: <199630.patch.c8abf9c3762d@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] netbird: 0.10.3 -> 0.10.4
+Date: Sat, 05 Nov 2022 03:07:27 +0000
+Message-ID: <199630.patch.44770699eaa5@nixpkgs.nixlore.dev>
 In-Reply-To: <199630@nixpkgs.nixlore.dev>
 References: <199630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/c8abf9c3762dfbcd66c9e40acb857168ecd56c1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/44770699eaa5f320c85a96d3dc534aba365f16c5
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/debootstrap/default.nix | 4 ++--
+ pkgs/tools/networking/netbird/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/debootstrap/default.nix b/pkgs/tools/misc/debootstrap/default.nix
-index b8d099795e0e..9465d412b046 100644
---- a/pkgs/tools/misc/debootstrap/default.nix
-+++ b/pkgs/tools/misc/debootstrap/default.nix
-@@ -16,14 +16,14 @@ let binPath = lib.makeBinPath [
-   ];
- in stdenv.mkDerivation rec {
-   pname = "debootstrap";
--  version = "1.0.127";
-+  version = "1.0.128";
+diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
+index f4195dfa5fd9..5811c9a4a268 100644
+--- a/pkgs/tools/networking/netbird/default.nix
++++ b/pkgs/tools/networking/netbird/default.nix
+@@ -14,13 +14,13 @@ let
+ in
+ buildGoModule rec {
+   pname = "netbird";
+-  version = "0.10.3";
++  version = "0.10.4";
  
-   src = fetchFromGitLab {
-     domain = "salsa.debian.org";
-     owner = "installer-team";
+   src = fetchFromGitHub {
+     owner = "netbirdio";
      repo = pname;
-     rev = version;
--    sha256 = "sha256-KKH9F0e4HEO2FFh1/V5UIY5C95ZOUm4nUhVUGqpZWaI=";
-+    sha256 = "sha256-WybWWyRPreokjUAdWfZ2MUjgZhF1GTncpbLajQ3rh0E=";
+     rev = "v${version}";
+-    sha256 = "sha256-JytK4wmQepSSml6jmP2TWRICt/s26E56ntACpFdiTDU=";
++    sha256 = "sha256-Z67imUrs/NUoBfbqIBmfTNMb1+X1NpYX4KxB5jU4C9c=";
    };
  
-   nativeBuildInputs = [ makeWrapper ];
+   vendorSha256 = "sha256-3gpA0EGdcVeUCU7iozpjQJM/iid34PRm3gpxUiwzDEk=";
