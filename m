@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "KFearsoff" <KFearsoff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.invoke: 1.7.1 -> 1.7.3
-Date: Sat, 05 Nov 2022 21:43:53 +0000
-Message-ID: <199468.merged.1667684633@nixpkgs.nixlore.dev>
-In-Reply-To: <199468@nixpkgs.nixlore.dev>
-References: <199468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: disallow relative paths
+Date: Sat, 05 Nov 2022 21:44:33 +0000
+Message-ID: <199077.rc1014730366@nixpkgs.nixlore.dev>
+In-Reply-To: <199077.rc1014722674@nixpkgs.nixlore.dev>
+References: <199077@nixpkgs.nixlore.dev> <199077.rc1014722674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199468
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199077#discussion_r1014730366
+X-GitHub-Login: KFearsoff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as afbe7cc83568508f7f18d733678262f69b41eb3a.
+> diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+> @@ -272,6 +272,11 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
+>    apply patches. This means that your hashes are out-of-date and the (previously required) attributes `name` and `version`
+>    are no longer accepted.
+> 
+> +- The Syncthing service now only allows absolute paths---starting with `/` or
+> +  `~/`---for `services.syncthing.folders.<name>.path`.
+> +  In a future release relative paths will be allowed again and interpreted
+
+Still a little off, how about `old path format will be allowed again`?
