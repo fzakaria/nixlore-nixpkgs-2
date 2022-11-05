@@ -1,15 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jami: 20220726.1515.da8d1da -> 20220825.0828.c10f01f
-Date: Sat, 05 Nov 2022 03:07:30 +0000
-Message-ID: <198068.c1304387453@nixpkgs.nixlore.dev>
-In-Reply-To: <198068@nixpkgs.nixlore.dev>
-References: <198068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud-init: 22.3.3 -> 22.3.4
+Date: Sat, 05 Nov 2022 03:44:04 +0000
+Message-ID: <198074.merged.1667619844@nixpkgs.nixlore.dev>
+In-Reply-To: <198074@nixpkgs.nixlore.dev>
+References: <198074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198068#issuecomment-1304387453
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198074
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream dev said that the affected functions are not used in jami. https://git.jami.net/savoirfairelinux/jami-daemon/-/issues/784 Anyway, we can simply update pjsip. https://github.com/NixOS/nixpkgs/pull/199630
+Merged into master as c4937f84a54a24323376d770c80326c203c3e72f.
