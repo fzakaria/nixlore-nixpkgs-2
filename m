@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-22.05] expat: 2.4.9 -> 2.5.0
-Date: Sat, 05 Nov 2022 16:00:15 +0000
-Message-ID: <199715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expat: 2.4.9 -> 2.5.0
+Date: Sat, 05 Nov 2022 16:00:16 +0000
+Message-ID: <199689.c1304573001@nixpkgs.nixlore.dev>
+In-Reply-To: <199689@nixpkgs.nixlore.dev>
+References: <199689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199689#issuecomment-1304573001
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-22.05`, triggered by a label in #199689.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/199715
-base-commit: a32a8fd775f22469c4a614d0ce2cb49f94ffb41b
+Successfully created backport PR #199715 for `staging-22.05`.
