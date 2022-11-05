@@ -1,15 +1,43 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "dvn0" <dvn0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: 1.64.0 -> 1.65.0
-Date: Sat, 05 Nov 2022 15:20:53 +0000
-Message-ID: <199664.c1304566574@nixpkgs.nixlore.dev>
-In-Reply-To: <199664@nixpkgs.nixlore.dev>
-References: <199664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cjdns: fix package and update
+Date: Sat, 05 Nov 2022 15:22:28 +0000
+Message-ID: <199707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199664#issuecomment-1304566574
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199707
+X-GitHub-Login: dvn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream is using llvm15, we should wait for https://github.com/NixOS/nixpkgs/pull/194634
+###### Description of changes
+
+this was not building, though it wasn't marked as such. upstream now requires Rust. python310 causes things to complain and fail, so we are specifiying python39. nodejs, python and now rust to compile a mostly C99 project. kids these days...
+
+i didn't run tests. someone else can try if they feel like it.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/199707
+base-commit: f23ddc55a6c695277b56a5cba37dfc322e5d1820
