@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] netbird: 0.10.3 -> 0.10.4
-Date: Sat, 05 Nov 2022 03:07:27 +0000
-Message-ID: <199630.patch.44770699eaa5@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] Merge pull request #199627 from r-ryantm/auto-update/terragrunt
+Date: Sat, 05 Nov 2022 03:07:28 +0000
+Message-ID: <199630.patch.94d489313668@nixpkgs.nixlore.dev>
 In-Reply-To: <199630@nixpkgs.nixlore.dev>
 References: <199630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/44770699eaa5f320c85a96d3dc534aba365f16c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/94d4893136685127c02ea74f978131faeac10442
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/netbird/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index f4195dfa5fd9..5811c9a4a268 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -14,13 +14,13 @@ let
- in
- buildGoModule rec {
-   pname = "netbird";
--  version = "0.10.3";
-+  version = "0.10.4";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-JytK4wmQepSSml6jmP2TWRICt/s26E56ntACpFdiTDU=";
-+    sha256 = "sha256-Z67imUrs/NUoBfbqIBmfTNMb1+X1NpYX4KxB5jU4C9c=";
-   };
- 
-   vendorSha256 = "sha256-3gpA0EGdcVeUCU7iozpjQJM/iid34PRm3gpxUiwzDEk=";
+[nixlore: commit 94d4893136685127c02ea74f978131faeac10442 is a merge and has no patch of its own.]
