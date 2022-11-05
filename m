@@ -1,49 +1,81 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] pythonFull: drop unused xlibsWrapper input
-Date: Sat, 05 Nov 2022 16:36:43 +0000
-Message-ID: <199725.patch.845c39bab586@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] cargoSetupHook: pass host config flags
+Date: Sat, 05 Nov 2022 16:36:44 +0000
+Message-ID: <199725.patch.c2eaaae50d66@nixpkgs.nixlore.dev>
 In-Reply-To: <199725@nixpkgs.nixlore.dev>
 References: <199725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199725/commits/845c39bab5865e0d73ed03ceeddaaa97fcb887be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199725/commits/c2eaaae50d66a933e38256bdf5a3ae43430592a3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested as no material change in `out` output with `diffoscope`.
 ---
- pkgs/development/interpreters/python/cpython/2.7/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ .../rust/hooks/cargo-setup-hook.sh            |  2 +-
+ pkgs/build-support/rust/hooks/default.nix     | 36 +++++++++++++++----
+ 2 files changed, 30 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-index 7da2a0047f33..30b7732ed51e 100644
---- a/pkgs/development/interpreters/python/cpython/2.7/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-@@ -8,7 +8,7 @@
- , openssl
- , readline
- , sqlite
--, tcl ? null, tk ? null, tix ? null, xlibsWrapper ? null, libX11 ? null, x11Support ? false
-+, tcl ? null, tk ? null, tix ? null, libX11 ? null, x11Support ? false
- , zlib
- , self
- , configd, coreutils
-@@ -36,7 +36,6 @@
+diff --git a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
+index b85796e2a41b..aeddeef29d92 100644
+--- a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
++++ b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
+@@ -27,7 +27,7 @@ cargoSetupPostUnpackHook() {
+     cat ${tmp_config} >> .cargo/config
  
- assert x11Support -> tcl != null
-                   && tk != null
--                  && xlibsWrapper != null
-                   && libX11 != null;
+     cat >> .cargo/config <<'EOF'
+-    @rustTarget@
++    @cargoConfig@
+ EOF
  
- assert lib.assertMsg (enableOptimizations -> (!stdenv.cc.isClang))
-@@ -234,7 +233,7 @@ let
-     ++ optional (stdenv.hostPlatform.isCygwin || stdenv.hostPlatform.isAarch64) libffi
-     ++ optional stdenv.hostPlatform.isCygwin expat
-     ++ [ db gdbm ncurses sqlite readline ]
--    ++ optionals x11Support [ tcl tk xlibsWrapper libX11 ]
-+    ++ optionals x11Support [ tcl tk libX11 ]
-     ++ optional (stdenv.isDarwin && configd != null) configd;
-   nativeBuildInputs =
-     [ autoreconfHook ]
+     echo "Finished cargoSetupPostUnpackHook"
+diff --git a/pkgs/build-support/rust/hooks/default.nix b/pkgs/build-support/rust/hooks/default.nix
+index 652b074c3020..9d3fc9b126ef 100644
+--- a/pkgs/build-support/rust/hooks/default.nix
++++ b/pkgs/build-support/rust/hooks/default.nix
+@@ -68,15 +68,37 @@ in {
+         # The `.nativeDrv` stanza works like nativeBuildInputs and ensures cross-compiling has the right version available.
+         diff = "${diffutils.nativeDrv or diffutils}/bin/diff";
+ 
+-        # Target platform
+-        rustTarget = ''
+-          [target."${rust.toRustTarget stdenv.buildPlatform}"]
++        # We want to specify the correct crt-static flag for both
++        # the build and host platforms. This is important when the wanted
++        # value for crt-static does not match the defaults in the rustc target,
++        # like for pkgsMusl or pkgsCross.musl64; Upstream rustc still assumes
++        # that musl = static[1].
++        #
++        # By default, Cargo doesn't apply RUSTFLAGS when building build.rs
++        # if --target is passed, so the only good way to set crt-static for
++        # build.rs files is to use the unstable -Zhost-config Cargo feature.
++        # This allows us to specify flags that should be passed to rustc
++        # when building for the build platform. We also need to use
++        # -Ztarget-applies-to-host, because using -Zhost-config requires it.
++        #
++        # When doing this, we also have to specify the linker, or cargo
++        # won't pass a -C linker= argument to rustc.  This will make rustc
++        # try to use its default value of "cc", which won't be available
++        # when cross-compiling.
++        #
++        # [1]: https://github.com/rust-lang/compiler-team/issues/422
++        cargoConfig = ''
++          [host]
+           "linker" = "${ccForBuild}"
+-          ${lib.optionalString (stdenv.buildPlatform.config != stdenv.hostPlatform.config) ''
+-            [target."${shortTarget}"]
+-            "linker" = "${ccForHost}"
+-          ''}
++          "rustflags" = [ "-C", "target-feature=${if stdenv.buildPlatform.isStatic then "+" else "-"}crt-static" ]
++
++          [target."${shortTarget}"]
++          "linker" = "${ccForHost}"
+           "rustflags" = [ "-C", "target-feature=${if stdenv.hostPlatform.isStatic then "+" else "-"}crt-static" ]
++
++          [unstable]
++          host-config = true
++          target-applies-to-host = true
+         '';
+       };
+     } ./cargo-setup-hook.sh) {};
