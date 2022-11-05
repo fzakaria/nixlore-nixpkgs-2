@@ -1,13 +1,13 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/doc: render option values using `lib.generators.toPretty`
-Date: Sat, 05 Nov 2022 16:26:28 +0000
-Message-ID: <199363.rc1014656661@nixpkgs.nixlore.dev>
+Date: Sat, 05 Nov 2022 16:48:33 +0000
+Message-ID: <199363.rc1014661546@nixpkgs.nixlore.dev>
 In-Reply-To: <199363.rc1014652293@nixpkgs.nixlore.dev>
 References: <199363@nixpkgs.nixlore.dev> <199363.rc1014652293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199363#discussion_r1014656661
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199363#discussion_r1014661546
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -          example = "pkgs.qemu_test";
 > +          defaultText = literalExpression "config.virtualisation.host.pkgs.qemu_vm";
 
-I think you meant `"config.${options.virtualisation.host.pkgs}.qemu_vm"`, but that fails with `attribute 'host' missing` for some reason.
+ah, yeah. presumably the necessary module isn't imported in the docs build :/ a shorter prefix should also work though, eg `config.${options.virtualisation}.host.pkgs.qemu_vm`, but if not let's just keep it as is for now
