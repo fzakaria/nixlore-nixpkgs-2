@@ -1,52 +1,65 @@
 From: "Mats" <mats@mats.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.pystray: fix two backends
-Date: Sat, 05 Nov 2022 20:18:00 +0000
-Message-ID: <199761.patch.aba2c391f1fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] jellyfin-mpv-shim: add gapps-wrapper for pystray
+Date: Sat, 05 Nov 2022 20:18:01 +0000
+Message-ID: <199761.patch.4814a3b3c76c@nixpkgs.nixlore.dev>
 In-Reply-To: <199761@nixpkgs.nixlore.dev>
 References: <199761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199761/commits/aba2c391f1fb2784b77cc26756380d3733004e2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199761/commits/4814a3b3c76c634611a0201a18efbeb678c36739
 X-GitHub-Login: Myaats
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds support for pystray to load the appindicator and gtk backends
+Wraps jellyfin-mpv-shim using wrapGAppsHook to support more backends in
+pystray
 ---
- .../python-modules/pystray/default.nix         | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+ .../video/jellyfin-mpv-shim/default.nix             | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pystray/default.nix b/pkgs/development/python-modules/pystray/default.nix
-index c3cf0a9841fa..975f940da68d 100644
---- a/pkgs/development/python-modules/pystray/default.nix
-+++ b/pkgs/development/python-modules/pystray/default.nix
-@@ -1,5 +1,15 @@
--{ lib, buildPythonPackage, fetchFromGitHub
--, pillow, xlib, six, xvfb-run, sphinx }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pillow
-+, xlib
-+, six
-+, xvfb-run
-+, sphinx
+diff --git a/pkgs/applications/video/jellyfin-mpv-shim/default.nix b/pkgs/applications/video/jellyfin-mpv-shim/default.nix
+index da75adab7b51..69248dc75301 100644
+--- a/pkgs/applications/video/jellyfin-mpv-shim/default.nix
++++ b/pkgs/applications/video/jellyfin-mpv-shim/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonApplication
+ , fetchPypi
 +, gobject-introspection
-+, pygobject3
-+, gtk3
-+, libayatana-appindicator }:
+ , jellyfin-apiclient-python
+ , jinja2
+ , mpv
+@@ -9,6 +10,7 @@
+ , python-mpv-jsonipc
+ , pywebview
+ , tkinter
++, wrapGAppsHook
+ }:
  
- buildPythonPackage rec {
-   pname = "pystray";
-@@ -12,8 +22,8 @@ buildPythonPackage rec {
-     sha256 = "sha256-8B178MSe4ujlnGBmQhIu+BoAh1doP9V5cL0ermLQTvs=";
+ buildPythonApplication rec {
+@@ -20,6 +22,11 @@ buildPythonApplication rec {
+     sha256 = "sha256-JiSC6WjrLsWk3/m/EHq7KNXaJ6rqT2fG9TT1jPvYlK0=";
    };
  
--  nativeBuildInputs = [ sphinx ];
--  propagatedBuildInputs = [ pillow xlib six ];
-+  nativeBuildInputs = [ gobject-introspection sphinx ];
-+  propagatedBuildInputs = [ pillow xlib six pygobject3 gtk3 libayatana-appindicator ];
-   checkInputs = [ xvfb-run ];
++  nativeBuildInputs = [
++    wrapGAppsHook
++    gobject-introspection
++  ];
++
+   propagatedBuildInputs = [
+     jellyfin-apiclient-python
+     mpv
+@@ -52,6 +59,12 @@ buildPythonApplication rec {
+       --replace "notify_updates: bool = True" "notify_updates: bool = False"
+   '';
  
-   checkPhase = ''
++  # needed for pystray to access appindicator using GI
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
++  dontWrapGApps = true;
++
+   # no tests
+   doCheck = false;
+   pythonImportsCheck = [ "jellyfin_mpv_shim" ];
