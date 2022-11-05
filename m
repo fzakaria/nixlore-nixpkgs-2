@@ -1,19 +1,15 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dino: 0.3.0 -> 0.3.1
-Date: Sat, 05 Nov 2022 18:54:29 +0000
-Message-ID: <199738.r1169492003@nixpkgs.nixlore.dev>
-In-Reply-To: <199738@nixpkgs.nixlore.dev>
-References: <199738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: 1.64.0 -> 1.65.0
+Date: Sat, 05 Nov 2022 18:54:40 +0000
+Message-ID: <199664.c1304611057@nixpkgs.nixlore.dev>
+In-Reply-To: <199664@nixpkgs.nixlore.dev>
+References: <199664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199738#pullrequestreview-1169492003
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199664#issuecomment-1304611057
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested functionality on NixOS, everything works fine. Thank you!
-
-Reviewed-by: e1mo <e1mo@users.noreply.github.com>
+I'm temporarily pulling in unmerged LLVM update into this PR for testing.
