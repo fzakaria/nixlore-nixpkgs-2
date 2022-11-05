@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Merge pull request #192943 from KiruyaMomochi/cmake
-Date: Sat, 05 Nov 2022 16:37:39 +0000
-Message-ID: <199725.patch.1c0ceeaf2ea0@nixpkgs.nixlore.dev>
-In-Reply-To: <199725@nixpkgs.nixlore.dev>
-References: <199725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-22.05] nextcloud: 24.0.6 -> 24.0.7, 25.0.0 -> 25.0.1
+Date: Sat, 05 Nov 2022 16:42:36 +0000
+Message-ID: <199722.merged.1667666556@nixpkgs.nixlore.dev>
+In-Reply-To: <199722@nixpkgs.nixlore.dev>
+References: <199722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199725/commits/1c0ceeaf2ea026dd1b5710b157478a25d8310aea
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199722
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1c0ceeaf2ea026dd1b5710b157478a25d8310aea is a merge and has no patch of its own.]
+Merged into release-22.05 as b210cec07bb1c8e75a5d7c4e3fb110fdfda67e86.
