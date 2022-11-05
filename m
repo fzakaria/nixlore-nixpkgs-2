@@ -1,16 +1,15 @@
-From: "davidmehren" <davidmehren@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hedgedoc: 1.9.4 -> 1.9.5
-Date: Sat, 05 Nov 2022 09:25:33 +0000
-Message-ID: <198754.c1304457069@nixpkgs.nixlore.dev>
-In-Reply-To: <198754@nixpkgs.nixlore.dev>
-References: <198754@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_glew110:_use_xorg.*_packages_directly_instead_o?= =?utf-8?q?f_xlibsWrapper_indirec=E2=80=A6?=
+Date: Sat, 05 Nov 2022 10:17:34 +0000
+Message-ID: <198671.merged.1667643454@nixpkgs.nixlore.dev>
+In-Reply-To: <198671@nixpkgs.nixlore.dev>
+References: <198671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198754#issuecomment-1304457069
-X-GitHub-Login: davidmehren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198671
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Node 18 is not supported, because the frontend cannot be built with it, because we use Webpack 4, which is [not compatible](https://github.com/webpack/webpack/issues/14532) with Node 17+.
-Using the prebuilt frontend *should* work with 18, but we don't test that.
+Merged into master as 53f6127cb1ac70eeb2cec5986a94bf579721ec13.
