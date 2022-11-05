@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clair: 4.4.4 -> 4.5.0
-Date: Sat, 05 Nov 2022 12:46:24 +0000
-Message-ID: <199682.merged.1667652384@nixpkgs.nixlore.dev>
-In-Reply-To: <199682@nixpkgs.nixlore.dev>
-References: <199682@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.pytest-datadir:_1.3.1_=E2=86=92?= =?utf-8?q?_1.4.1?=
+Date: Sat, 05 Nov 2022 12:46:44 +0000
+Message-ID: <199631.merged.1667652404@nixpkgs.nixlore.dev>
+In-Reply-To: <199631@nixpkgs.nixlore.dev>
+References: <199631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199682
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199631
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ff234bbf79015d4d530e78021af79facb691738.
+Merged into staging as a0eb4f78c3e12c9f968866af39487b90e5ef4e76.
