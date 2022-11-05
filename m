@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sudo: 1.9.12 -> 1.9.12p1
-Date: Sat, 05 Nov 2022 14:15:17 +0000
-Message-ID: <199651.c1304554465@nixpkgs.nixlore.dev>
+Date: Sat, 05 Nov 2022 14:15:34 +0000
+Message-ID: <199651.c1304554522@nixpkgs.nixlore.dev>
 In-Reply-To: <199651@nixpkgs.nixlore.dev>
 References: <199651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199651#issuecomment-1304554465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199651#issuecomment-1304554522
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
