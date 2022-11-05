@@ -1,40 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/37] python3Packages.pyrmvtransport: 0.3.2 -> 0.3.3
-Date: Sat, 05 Nov 2022 01:03:47 +0000
-Message-ID: <199610.patch.de0d6bd58d4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/37] python3Packages.av: 9.2.0 -> 10.0.0
+Date: Sat, 05 Nov 2022 01:03:48 +0000
+Message-ID: <199610.patch.171e8e0c8994@nixpkgs.nixlore.dev>
 In-Reply-To: <199610@nixpkgs.nixlore.dev>
 References: <199610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199610/commits/de0d6bd58d4fd29559f41cc4b035795ce6cce93b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199610/commits/171e8e0c8994ee2ba6ea919d847333b8cc1779d2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyrmvtransport/default.nix | 4 ++--
+ pkgs/development/python-modules/av/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyrmvtransport/default.nix b/pkgs/development/python-modules/pyrmvtransport/default.nix
-index e76152e218d4..1db84979e2a1 100644
---- a/pkgs/development/python-modules/pyrmvtransport/default.nix
-+++ b/pkgs/development/python-modules/pyrmvtransport/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/av/default.nix b/pkgs/development/python-modules/av/default.nix
+index 088965d7dfd2..3457d2d37b23 100644
+--- a/pkgs/development/python-modules/av/default.nix
++++ b/pkgs/development/python-modules/av/default.nix
+@@ -19,7 +19,7 @@
  
  buildPythonPackage rec {
-   pname = "pyrmvtransport";
--  version = "0.3.2";
-+  version = "0.3.3";
+   pname = "av";
+-  version = "9.2.0";
++  version = "10.0.0";
    format = "pyproject";
  
-   disabled = pythonOlder "3.6";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "cgtobi";
-     repo = pname;
+   disabled = pythonOlder "3.7";
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+     owner = "mikeboers";
+     repo = "PyAV";
      rev = "v${version}";
--    sha256 = "0m74m3dhxmbv10hsvs7cpshzs3pg66va5lyq94i5j1nxrl9i7spb";
-+    sha256 = "sha256-nFxGEyO+wyRzPayjjv8WNIJ+XIWbVn0dyyjQKHiyr40=";
+-    hash = "sha256-I7j+EzpvgKCNY8TbcaHsaWtetyvmno6YYhQTer2+Ds0=";
++    hash = "sha256-XcHP8RwC2iwD64Jc7SS+t9OxjFTsz3FbrnjMgJnN7Ak=";
    };
  
    nativeBuildInputs = [
