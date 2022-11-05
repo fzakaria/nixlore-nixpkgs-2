@@ -1,39 +1,17 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] expat: 2.4.9 -> 2.5.0
-Date: Sat, 05 Nov 2022 12:20:58 +0000
-Message-ID: <199689.patch.a12a0047d031@nixpkgs.nixlore.dev>
-In-Reply-To: <199689@nixpkgs.nixlore.dev>
-References: <199689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars: add eex
+Date: Sat, 05 Nov 2022 12:21:21 +0000
+Message-ID: <199686.r1169402041@nixpkgs.nixlore.dev>
+In-Reply-To: <199686@nixpkgs.nixlore.dev>
+References: <199686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199689/commits/a12a0047d031934a07f940e31b0bd7a7d892be25
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199686#pullrequestreview-1169402041
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-43680
+Approved.
 
-https://github.com/libexpat/libexpat/blob/R_2_5_0/expat/Changes
----
- pkgs/development/libraries/expat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/expat/default.nix b/pkgs/development/libraries/expat/default.nix
-index 71841e0cfbc2..ac6e9bfdc386 100644
---- a/pkgs/development/libraries/expat/default.nix
-+++ b/pkgs/development/libraries/expat/default.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "expat";
--  version = "2.4.9";
-+  version = "2.5.0";
- 
-   src = fetchurl {
-     url = "https://github.com/libexpat/libexpat/releases/download/R_${lib.replaceStrings ["."] ["_"] version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-bowHKP5cfNP5OmrM5DBGxeRzbHtLaOAy6TUNqg78A1Q=";
-+    sha256 = "1gnwihpfz4x18rwd6cbrdggmfqjzwsdfh1gpmc0ph21c4gq2097g";
-   };
- 
-   strictDeps = true;
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
