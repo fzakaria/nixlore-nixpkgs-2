@@ -1,39 +1,21 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unicorn: 2.0.0-rc7 -> 2.0.1
-Date: Sat, 05 Nov 2022 07:02:52 +0000
-Message-ID: <199650.c1304427059@nixpkgs.nixlore.dev>
-In-Reply-To: <199650@nixpkgs.nixlore.dev>
-References: <199650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 251.5 -> 251.7
+Date: Sat, 05 Nov 2022 07:17:12 +0000
+Message-ID: <199618.c1304429089@nixpkgs.nixlore.dev>
+In-Reply-To: <199618@nixpkgs.nixlore.dev>
+References: <199618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199650#issuecomment-1304427059
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199618#issuecomment-1304429089
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 199650` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I'd prefer 252, but depending on the work required, 251 is also fine.
 
-  4 packages marked as broken and skipped:
+happy to give that a try. I've just rebased patches and currently building to check but ofborg will probably beat my slow computer to it.
 
-- python310Packages.angrcli
-- python39Packages.angrcli
-- python39Packages.manticore
-- unicorn-emu
+I've kept it as a separate commit to revert if required, happy to squash once this passes reviews.
 
-  14 packages built:
-
-- adenum
-- gef
-- pwndbg
-- pwntools (python310Packages.pwntools)
-- python310Packages.angr
-- python310Packages.angrop
-- python310Packages.qiling
-- python310Packages.unicorn
-- python39Packages.angr
-- python39Packages.angrop
-- python39Packages.pwntools
-- python39Packages.qiling
-- python39Packages.unicorn
-- unicorn
+Note I didn't look at musl patches -- this most definitely breaks pkgsMusl.systemd. I can eventually take a look at it if required but upstream openembedded-core does not have patches for systemd >251.4 yet so I'm not sure how you usually proceed with it -- is it ok to break?
