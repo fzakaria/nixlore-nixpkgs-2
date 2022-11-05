@@ -1,46 +1,47 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fetchurl: accept SRI in hex and base32
-Date: Sat, 05 Nov 2022 09:12:59 +0000
-Message-ID: <199660.patch.9e4a954300ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] knot-resolver, firefox-unwrapped: convert .src to the new hash
+Date: Sat, 05 Nov 2022 09:13:00 +0000
+Message-ID: <199660.patch.3cc6d526bd78@nixpkgs.nixlore.dev>
 In-Reply-To: <199660@nixpkgs.nixlore.dev>
 References: <199660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199660/commits/9e4a954300ca224ea31169f013d273b3abb70cdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199660/commits/3cc6d526bd78155aa2b7b55902fd6dfc67bc3c6b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- only implemented for sha256 and sha512
-- applies also to fetchFrom* as those wrap fetchurl
+Just to allow testing the PoC, at least the base16 case,
+as that's commonly used by upstreams.
 ---
- pkgs/build-support/fetchurl/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/browsers/firefox/packages.nix | 2 +-
+ pkgs/servers/dns/knot-resolver/default.nix                 | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
-index 28d2519f4232..4e7f98d03c4d 100644
---- a/pkgs/build-support/fetchurl/default.nix
-+++ b/pkgs/build-support/fetchurl/default.nix
-@@ -120,11 +120,20 @@ let
-        else throw "`url` is not a string")
-     else throw "fetchurl requires either `url` or `urls` to be set";
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 66be12488847..539fb869ed16 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -6,7 +6,7 @@ rec {
+     version = "106.0.5";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "879b054340d632c5d972888ceb67da0d02f28f6755e9683c8e4e7fb71b55bde0e588b98e24bae448ffea8ddd3e30c44dc0563554ecd69506862796a64ca040d7";
++      hash = "sha512-879b054340d632c5d972888ceb67da0d02f28f6755e9683c8e4e7fb71b55bde0e588b98e24bae448ffea8ddd3e30c44dc0563554ecd69506862796a64ca040d7";
+     };
  
-+  hash_split = lib.splitString "-" hash; # note: our base64 never allows "-" inside
-+  hash_hash = if lib.length hash_split != 2 then "" else lib.elemAt hash_split 1;
-+
-   hash_ =
-     # Many other combinations don't make sense, but this is the most common one:
-     if hash != "" && sha256 != "" then throw "multiple hashes passed to fetchurl" else
+     # This patch could be applied anywhere (just rebuild, no effect)
+diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
+index addb4e2db5f0..6192e537ac7f 100644
+--- a/pkgs/servers/dns/knot-resolver/default.nix
++++ b/pkgs/servers/dns/knot-resolver/default.nix
+@@ -21,7 +21,7 @@ unwrapped = stdenv.mkDerivation rec {
  
--    if hash != "" then { outputHashAlgo = null; outputHash = hash; }
-+    if lib.head hash_split == "sha256"
-+      && (lib.stringLength hash_hash == 64 || lib.stringLength hash_hash == 52)
-+        then { outputHashAlgo = "sha256"; outputHash = hash_hash; }
-+    else if lib.head hash_split == "sha512"
-+      && (lib.stringLength hash_hash == 128 || lib.stringLength hash_hash == 103)
-+        then { outputHashAlgo = "sha512"; outputHash = hash_hash; }
-+    else if hash != "" then { outputHashAlgo = null; outputHash = hash; }
-     else if md5 != "" then throw "fetchurl does not support md5 anymore, please use sha256 or sha512"
-     else if (outputHash != "" && outputHashAlgo != "") then { inherit outputHashAlgo outputHash; }
-     else if sha512 != "" then { outputHashAlgo = "sha512"; outputHash = sha512; }
+   src = fetchurl {
+     url = "https://secure.nic.cz/files/knot-resolver/${pname}-${version}.tar.xz";
+-    sha256 = "a38f57c68b7d237d662784d8406e6098aad66a148f44dcf498d1e9664c5fed2d";
++    hash = "sha256-a38f57c68b7d237d662784d8406e6098aad66a148f44dcf498d1e9664c5fed2d";
+   };
+ 
+   outputs = [ "out" "dev" ];
