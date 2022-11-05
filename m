@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-tools: 31.0.3p1 -> 33.0.3
-Date: Sat, 05 Nov 2022 18:16:39 +0000
-Message-ID: <199212.c1304604614@nixpkgs.nixlore.dev>
-In-Reply-To: <199212@nixpkgs.nixlore.dev>
-References: <199212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] linuxKernel.kernels: updates
+Date: Sat, 05 Nov 2022 18:30:18 +0000
+Message-ID: <199523.r1169476924@nixpkgs.nixlore.dev>
+In-Reply-To: <199523@nixpkgs.nixlore.dev>
+References: <199523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199212#issuecomment-1304604614
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199523#pullrequestreview-1169476924
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@winterqt it's just for clarity's sake.
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
