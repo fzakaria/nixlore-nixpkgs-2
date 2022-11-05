@@ -1,42 +1,122 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/37] home-assistant: 2022.10.5 -> 2022.11.1
-Date: Sat, 05 Nov 2022 01:03:16 +0000
-Message-ID: <199610@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/37] python3Packages.bsblan: remove in favor of python-bsblan
+Date: Sat, 05 Nov 2022 01:03:17 +0000
+Message-ID: <199610.patch.2d4340c2b7ff@nixpkgs.nixlore.dev>
+In-Reply-To: <199610@nixpkgs.nixlore.dev>
+References: <199610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199610/commits/2d4340c2b7ff626878f19657b605921af5162768
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.home-assistant.io/blog/2022/11/02/release-202211/
-https://github.com/home-assistant/core/releases/tag/2022.11.1
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Duplicate with the correct name introduced in #197857.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199610
-base-commit: edc434e783ede53dee527d6ec181c0f9b35b3327
+ .../python-modules/bsblan/default.nix         | 69 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 -
+ 3 files changed, 1 insertion(+), 71 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/bsblan/default.nix
+
+diff --git a/pkgs/development/python-modules/bsblan/default.nix b/pkgs/development/python-modules/bsblan/default.nix
+deleted file mode 100644
+index 9f35da172596..000000000000
+--- a/pkgs/development/python-modules/bsblan/default.nix
++++ /dev/null
+@@ -1,69 +0,0 @@
+-{ lib
+-, aiohttp
+-, aresponses
+-, buildPythonPackage
+-, fetchFromGitHub
+-, mypy
+-, packaging
+-, poetry-core
+-, pydantic
+-, pytest-asyncio
+-, pytest-mock
+-, pytestCheckHook
+-, pythonOlder
+-, setuptools
+-, yarl
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "bsblan";
+-  version = "0.5.6";
+-  format = "pyproject";
+-
+-  disabled = pythonOlder "3.9";
+-
+-  src = fetchFromGitHub {
+-    owner = "liudger";
+-    repo = "python-bsblan";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-eTKexiuomlTryy2bD2w9Pzhb4R9C3OIbLNX+7h/5l+c=";
+-  };
+-
+-  nativeBuildInputs = [
+-    poetry-core
+-    setuptools
+-  ];
+-
+-  propagatedBuildInputs = [
+-    aiohttp
+-    packaging
+-    pydantic
+-    yarl
+-  ];
+-
+-  checkInputs = [
+-    aresponses
+-    mypy
+-    pytest-asyncio
+-    pytest-mock
+-    pytestCheckHook
+-  ];
+-
+-  postPatch = ''
+-    # Upstream doesn't set a version for the pyproject.toml
+-    substituteInPlace pyproject.toml \
+-      --replace 'version = "0.0.0"' 'version = "${version}"' \
+-      --replace "--cov" ""
+-  '';
+-
+-  pythonImportsCheck = [
+-    "bsblan"
+-  ];
+-
+-  meta = with lib; {
+-    description = "Python client for BSB-Lan";
+-    homepage = "https://github.com/liudger/python-bsblan";
+-    license = with licenses; [ mit ];
+-    maintainers = with maintainers; [ fab ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 77088aa1bef2..8a33d02ba1a3 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -41,6 +41,7 @@ mapAliases ({
+   Babel = babel; # added 2022-05-06
+   bitcoin-price-api = throw "bitcoin-price-api has been removed, it was using setuptools 2to3 translation feautre, which has been removed in setuptools 58"; # added 2022-02-15
+   blockdiagcontrib-cisco = throw "blockdiagcontrib-cisco is not compatible with blockdiag 2.0.0 and has been removed."; # added 2020-11-29
++  bsblan = python-bsblan; # added 2022-11-04
+   bt_proximity = bt-proximity; # added 2021-07-02
+   carrot = throw "carrot has been removed, as its development was discontinued in 2012"; # added 2022-01-18
+   class-registry = phx-class-registry; # added 2021-10-05
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8f75d7ed61b2..f7a6becb23a1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1394,8 +1394,6 @@ self: super: with self; {
+ 
+   bsdiff4 = callPackage ../development/python-modules/bsdiff4 { };
+ 
+-  bsblan = callPackage ../development/python-modules/bsblan { };
+-
+   bson = callPackage ../development/python-modules/bson { };
+ 
+   bsuite = callPackage ../development/python-modules/bsuite { };
