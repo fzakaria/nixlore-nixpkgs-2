@@ -1,71 +1,83 @@
 From: "Soner Sayakci" <s.sayakci@shopware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.roundrobin: init at 0.0.4
-Date: Sat, 05 Nov 2022 19:10:33 +0000
-Message-ID: <199746.patch.2a0142a0833d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.locustio: init at 2.16.1
+Date: Sat, 05 Nov 2022 19:10:34 +0000
+Message-ID: <199746.patch.e2ea65de9bd7@nixpkgs.nixlore.dev>
 In-Reply-To: <199746@nixpkgs.nixlore.dev>
 References: <199746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199746/commits/2a0142a0833d020994b000927d2c62abe0d0b8f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199746/commits/e2ea65de9bd7c45d60a102bcaa01676506fd3098
 X-GitHub-Login: shyim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/roundrobin/default.nix     | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/roundrobin/default.nix
+ .../python-modules/locust/default.nix         | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 2 files changed, 45 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/locust/default.nix
 
-diff --git a/pkgs/development/python-modules/roundrobin/default.nix b/pkgs/development/python-modules/roundrobin/default.nix
+diff --git a/pkgs/development/python-modules/locust/default.nix b/pkgs/development/python-modules/locust/default.nix
 new file mode 100644
-index 000000000000..c327201b9f46
+index 000000000000..a2f28a4af8f8
 --- /dev/null
-+++ b/pkgs/development/python-modules/roundrobin/default.nix
-@@ -0,0 +1,23 @@
++++ b/pkgs/development/python-modules/locust/default.nix
+@@ -0,0 +1,44 @@
 +{ lib
 +, buildPythonPackage
++, python3Packages
 +, fetchFromGitHub
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "roundrobin";
-+  version = "0.0.4";
++  pname = "locust";
++  version = "2.16.1";
++  format = "pyproject";
 +
 +  src = fetchFromGitHub {
-+    owner = "linnik";
-+    repo = pname;
++    owner = "locustio";
++    repo = "locust";
 +    rev = version;
-+    hash = "sha256-eedE4PE43sbJE/Ktrc31KjVdfqe2ChKCYUNIl7fir0E=";
++    hash = "sha256-MKFzEFpDkD8e+ENZN0GAWYipPK9A4SCZZRHG5/5UaNM=";
 +  };
 +
++  patchPhase = ''
++     echo 'version = "${version}"' > locust/_version.py
++  '';
++
++  propagatedBuildInputs = with python3Packages; [
++    requests
++    flask-basicauth
++    flask-cors
++    msgpack
++    gevent
++    pyzmq
++    roundrobin
++    geventhttpclient
++    psutil
++    typing-extensions
++    configargparse
++    setuptools
++  ];
++
 +  meta = with lib; {
-+    description = "This is rather small collection of round robin utilites";
-+    homepage = "https://github.com/linnik/roundrobin";
++    description = "A load testing tool";
++    homepage = "https://locust.io/";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ shyim ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 62262f520289..78754d64c1b5 100644
+index 78754d64c1b5..90ed03dc8321 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6121,6 +6121,8 @@ self: super: with self; {
+@@ -6121,7 +6121,7 @@ self: super: with self; {
  
    lockfile = callPackage ../development/python-modules/lockfile { };
  
-+  locustio = callPackage ../development/python-modules/locustio { };
-+
+-  locustio = callPackage ../development/python-modules/locustio { };
++  locust = callPackage ../development/python-modules/locust { };
+ 
    log-symbols = callPackage ../development/python-modules/log-symbols { };
  
-   logbook = callPackage ../development/python-modules/logbook { };
-@@ -11176,6 +11178,8 @@ self: super: with self; {
- 
-   routeros-api = callPackage ../development/python-modules/routeros-api { };
- 
-+  roundrobin = callPackage ../development/python-modules/roundrobin { };
-+
-   routes = callPackage ../development/python-modules/routes { };
- 
-   rova = callPackage ../development/python-modules/rova { };
