@@ -1,43 +1,80 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] nixpacks: 0.12.1 -> 0.12.2
-Date: Sat, 05 Nov 2022 03:07:30 +0000
-Message-ID: <199630.patch.8e97d7003e8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python310Packages.pdfminer: 20220524 -> 20221105
+Date: Sat, 05 Nov 2022 03:07:31 +0000
+Message-ID: <199630.patch.d59b9ca501d0@nixpkgs.nixlore.dev>
 In-Reply-To: <199630@nixpkgs.nixlore.dev>
 References: <199630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/8e97d7003e8e9b102be12cb760f9538eab2b58f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/d59b9ca501d0cf436391c1470dfd8788a0491bc8
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/railwayapp/nixpacks/releases/tag/v0.12.2
+https://github.com/pdfminer/pdfminer.six/releases/tag/20221105
 ---
- pkgs/applications/virtualization/nixpacks/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/pdfminer-six/default.nix   | 23 ++++++++++++++-----
+ 1 file changed, 17 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/nixpacks/default.nix b/pkgs/applications/virtualization/nixpacks/default.nix
-index b913caa3b037..497ba195e897 100644
---- a/pkgs/applications/virtualization/nixpacks/default.nix
-+++ b/pkgs/applications/virtualization/nixpacks/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/python-modules/pdfminer-six/default.nix b/pkgs/development/python-modules/pdfminer-six/default.nix
+index 3911794b89cb..ec434b3dfbe6 100644
+--- a/pkgs/development/python-modules/pdfminer-six/default.nix
++++ b/pkgs/development/python-modules/pdfminer-six/default.nix
+@@ -4,13 +4,16 @@
+ , isPy3k
+ , cryptography
+ , charset-normalizer
++, pythonOlder
++, typing-extensions
+ , pytestCheckHook
+ , ocrmypdf
+ }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "nixpacks";
--  version = "0.12.1";
-+  version = "0.12.2";
+ buildPythonPackage rec {
+   pname = "pdfminer-six";
+-  version = "20220524";
++  version = "20221105";
++  format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "railwayapp";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-WSUkWb300D/FFsDBj8b+xrxQeQVxf265UU5PChV5Qhk=";
-+    sha256 = "sha256-l6QIP/GIm7QMWLjYQJ3yuT7mWriowcND32EUuiNfvNA=";
+   disabled = !isPy3k;
+ 
+@@ -18,10 +21,13 @@ buildPythonPackage rec {
+     owner = "pdfminer";
+     repo = "pdfminer.six";
+     rev = version;
+-    sha256 = "sha256-XO9sdHeS/8MgVW0mxbTe2AY5BDfnBSDNzZwLsSKmQh0=";
++    sha256 = "sha256-OyEeQBuYfj4iEcRt2/daSaUfTOjCVSCyHW2qffal+Bk=";
    };
  
--  cargoSha256 = "sha256-ba06rs7OEBKQQ4VtwzXLcgGK8DLqu6ctQvOoQhAtwlc=";
-+  cargoSha256 = "sha256-t2kxpiSSYzg4MfjCyxkKNfPLTwGB8KgzQonFkLPCpvM=";
+-  propagatedBuildInputs = [ charset-normalizer cryptography ];
++  propagatedBuildInputs = [
++    charset-normalizer
++    cryptography
++  ] ++ lib.optionals (pythonOlder "3.8") [ typing-extensions ];
  
-   # skip test due FHS dependency
-   doCheck = false;
+   postInstall = ''
+     for file in $out/bin/*.py; do
+@@ -30,14 +36,19 @@ buildPythonPackage rec {
+   '';
+ 
+   postPatch = ''
+-    # Verion is not stored in repo, gets added by a GitHub action after tag is created
++    # Version is not stored in repo, gets added by a GitHub action after tag is created
+     # https://github.com/pdfminer/pdfminer.six/pull/727
+     substituteInPlace pdfminer/__init__.py --replace "__VERSION__" ${version}
+   '';
+ 
+-  pythonImportsCheck = [ "pdfminer" ];
++  pythonImportsCheck = [
++    "pdfminer"
++    "pdfminer.high_level"
++  ];
+ 
+-  checkInputs = [ pytestCheckHook ];
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+   passthru = {
+     tests = {
