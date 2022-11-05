@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-smartctl-exporter: unstable-2020-11-14 -> 0.9.0
-Date: Sat, 05 Nov 2022 22:53:13 +0000
-Message-ID: <199773.c1304656282@nixpkgs.nixlore.dev>
-In-Reply-To: <199773@nixpkgs.nixlore.dev>
-References: <199773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos,doc: use networkmanager and nmtui on the non-graphical installer for better UX
+Date: Sat, 05 Nov 2022 22:59:47 +0000
+Message-ID: <199777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199773#issuecomment-1304656282
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199777
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pshirshov iirc you have to be reminded about the commit message format nearly every PR, Maybe make a checklist for yourself?
+- nixos,doc: use ifwifi to improve installation device UX
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/199777
+base-commit: acf257739b65fd8080f627f6276f5cf56ef9ce78
