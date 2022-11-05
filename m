@@ -1,23 +1,26 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos: add per-user groups by default
-Date: Sat, 05 Nov 2022 19:55:32 +0000
-Message-ID: <199705.rc1014715124@nixpkgs.nixlore.dev>
-In-Reply-To: <199705.patch.dffdcfd44403@nixpkgs.nixlore.dev>
-References: <199705@nixpkgs.nixlore.dev> <199705.patch.dffdcfd44403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad.base: expose binaries on darwin
+Date: Sat, 05 Nov 2022 19:55:52 +0000
+Message-ID: <199733.rc1014715353@nixpkgs.nixlore.dev>
+In-Reply-To: <199733@nixpkgs.nixlore.dev>
+References: <199733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199705#discussion_r1014715124
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199733#discussion_r1014715353
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-> @@ -117,7 +118,7 @@ let
->        group = mkOption {
->          type = types.str;
->          apply = x: assert (builtins.stringLength x < 32 || abort "Group name '${x}' is longer than 31 characters which is not allowed!"); x;
-> -        default = "";
-> +        default = name;
+> diff --git a/pkgs/applications/science/electronics/kicad/base.nix b/pkgs/applications/science/electronics/kicad/base.nix
+> @@ -165,6 +173,14 @@ stdenv.mkDerivation rec {
+>    ++ optional (debug) valgrind
+>    ;
+>  
+> +  postInstall = optionalString stdenv.isDarwin ''
 
-Please also add a `defaultText` for the manual, and mention the behavior change across `stateVersion`.
+i would do the `cp` and the `makeWrapper` in the main package
+which wraps and selectively passes through the built products from `kicad.base`
+
+the stuff in base.nix is intended to be just the building
+with the stuff in default.nix being the packaging to make it usable
