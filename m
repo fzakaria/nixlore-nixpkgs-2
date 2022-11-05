@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc11: Update back to 11.3 on Darwin
-Date: Sat, 05 Nov 2022 17:35:33 +0000
-Message-ID: <196565.c1304597275@nixpkgs.nixlore.dev>
-In-Reply-To: <196565@nixpkgs.nixlore.dev>
-References: <196565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] BeatSaberModManager: init at 0.0.2
+Date: Sat, 05 Nov 2022 17:50:54 +0000
+Message-ID: <196648.r1169449870@nixpkgs.nixlore.dev>
+In-Reply-To: <196648@nixpkgs.nixlore.dev>
+References: <196648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196565#issuecomment-1304597275
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196648#pullrequestreview-1169449870
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those were issues in the builder machines; I can restart the builds.
+Approved.
+
+Diff generally LGTM, but I don't have a headset to test on anymore.
+
+Reviewed-by: K900 <K900@users.noreply.github.com>
