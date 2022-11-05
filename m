@@ -1,122 +1,57 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python3Packages.bsblan: remove in favor of python-bsblan
-Date: Sat, 05 Nov 2022 03:08:41 +0000
-Message-ID: <199630.patch.2d4340c2b7ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python310Packages.aiohomekit: 2.0.2 -> 2.2.14
+Date: Sat, 05 Nov 2022 03:08:42 +0000
+Message-ID: <199630.patch.482ea02ea0c3@nixpkgs.nixlore.dev>
 In-Reply-To: <199630@nixpkgs.nixlore.dev>
 References: <199630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/2d4340c2b7ff626878f19657b605921af5162768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/482ea02ea0c356254f121c48f9349c4c59e3fc96
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate with the correct name introduced in #197857.
+Co-Authored-By: Martin Weinelt <hexa@darmstadt.ccc.de>
 ---
- .../python-modules/bsblan/default.nix         | 69 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 71 deletions(-)
- delete mode 100644 pkgs/development/python-modules/bsblan/default.nix
+ pkgs/development/python-modules/aiohomekit/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bsblan/default.nix b/pkgs/development/python-modules/bsblan/default.nix
-deleted file mode 100644
-index 9f35da172596..000000000000
---- a/pkgs/development/python-modules/bsblan/default.nix
-+++ /dev/null
-@@ -1,69 +0,0 @@
--{ lib
--, aiohttp
--, aresponses
--, buildPythonPackage
--, fetchFromGitHub
--, mypy
--, packaging
--, poetry-core
--, pydantic
--, pytest-asyncio
--, pytest-mock
--, pytestCheckHook
--, pythonOlder
--, setuptools
--, yarl
--}:
--
--buildPythonPackage rec {
--  pname = "bsblan";
--  version = "0.5.6";
--  format = "pyproject";
--
--  disabled = pythonOlder "3.9";
--
--  src = fetchFromGitHub {
--    owner = "liudger";
--    repo = "python-bsblan";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-eTKexiuomlTryy2bD2w9Pzhb4R9C3OIbLNX+7h/5l+c=";
--  };
--
--  nativeBuildInputs = [
--    poetry-core
--    setuptools
--  ];
--
--  propagatedBuildInputs = [
--    aiohttp
--    packaging
--    pydantic
--    yarl
--  ];
--
--  checkInputs = [
--    aresponses
--    mypy
--    pytest-asyncio
--    pytest-mock
--    pytestCheckHook
--  ];
--
--  postPatch = ''
--    # Upstream doesn't set a version for the pyproject.toml
--    substituteInPlace pyproject.toml \
--      --replace 'version = "0.0.0"' 'version = "${version}"' \
--      --replace "--cov" ""
--  '';
--
--  pythonImportsCheck = [
--    "bsblan"
--  ];
--
--  meta = with lib; {
--    description = "Python client for BSB-Lan";
--    homepage = "https://github.com/liudger/python-bsblan";
--    license = with licenses; [ mit ];
--    maintainers = with maintainers; [ fab ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 77088aa1bef2..8a33d02ba1a3 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -41,6 +41,7 @@ mapAliases ({
-   Babel = babel; # added 2022-05-06
-   bitcoin-price-api = throw "bitcoin-price-api has been removed, it was using setuptools 2to3 translation feautre, which has been removed in setuptools 58"; # added 2022-02-15
-   blockdiagcontrib-cisco = throw "blockdiagcontrib-cisco is not compatible with blockdiag 2.0.0 and has been removed."; # added 2020-11-29
-+  bsblan = python-bsblan; # added 2022-11-04
-   bt_proximity = bt-proximity; # added 2021-07-02
-   carrot = throw "carrot has been removed, as its development was discontinued in 2012"; # added 2022-01-18
-   class-registry = phx-class-registry; # added 2021-10-05
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8f75d7ed61b2..f7a6becb23a1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1394,8 +1394,6 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/aiohomekit/default.nix b/pkgs/development/python-modules/aiohomekit/default.nix
+index 4d0edf652085..794879d4b472 100644
+--- a/pkgs/development/python-modules/aiohomekit/default.nix
++++ b/pkgs/development/python-modules/aiohomekit/default.nix
+@@ -3,6 +3,7 @@
+ , aiocoap
+ , bleak
+ , bleak-retry-connector
++, chacha20poly1305
+ , chacha20poly1305-reuseable
+ , commentjson
+ , cryptography
+@@ -17,7 +18,7 @@
  
-   bsdiff4 = callPackage ../development/python-modules/bsdiff4 { };
+ buildPythonPackage rec {
+   pname = "aiohomekit";
+-  version = "2.0.2";
++  version = "2.2.14";
+   format = "pyproject";
  
--  bsblan = callPackage ../development/python-modules/bsblan { };
--
-   bson = callPackage ../development/python-modules/bson { };
+   disabled = pythonOlder "3.9";
+@@ -26,7 +27,7 @@ buildPythonPackage rec {
+     owner = "Jc2k";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-pZEZHhsU/1tEX1VOFQ8b+ERJ8tU1pzRJMRYD28nfTb0=";
++    hash = "sha256-0O8fax25vabItFnUD9N7C4gyMSKPHqHSgzJXJjp5dGw=";
+   };
  
-   bsuite = callPackage ../development/python-modules/bsuite { };
+   nativeBuildInputs = [
+@@ -37,6 +38,7 @@ buildPythonPackage rec {
+     aiocoap
+     bleak
+     bleak-retry-connector
++    chacha20poly1305
+     chacha20poly1305-reuseable
+     commentjson
+     cryptography
