@@ -1,24 +1,24 @@
-From: "Azd325" <Azd325@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: add aarch64-darwin to platforms
-Date: Sat, 05 Nov 2022 13:54:12 +0000
-Message-ID: <199695.rc1014638762@nixpkgs.nixlore.dev>
-In-Reply-To: <199695.rc1014637940@nixpkgs.nixlore.dev>
-References: <199695@nixpkgs.nixlore.dev> <199695.rc1014637940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 251.5 -> 251.7
+Date: Sat, 05 Nov 2022 13:54:28 +0000
+Message-ID: <199618.c1304551015@nixpkgs.nixlore.dev>
+In-Reply-To: <199618@nixpkgs.nixlore.dev>
+References: <199618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199695#discussion_r1014638762
-X-GitHub-Login: Azd325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199618#issuecomment-1304551015
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-> @@ -13,37 +13,38 @@ let
->    srcs = rec {
->      x86_64-linux = {
->        stable = fetchurl {
-> -        url = "https://dl.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
-> +        url =
+I ran the following tests:
 
-Yes, you're right, it blows up the commit. It was auto formatted by `nixfmt`. Reverted these lines.
-Are there any requirements to a default formatting?
+ - nscd
+ - systemd-analyze
+ - systemd-bpf
+ - systemd-networkd
+ - systemd-networkd-dhcpserver
+ - systemd-networkd-dhcpserver-static-leases
+ - systemd-networkd-ipv6-prefix-delegation
+ - systemd-networkd-vrf
