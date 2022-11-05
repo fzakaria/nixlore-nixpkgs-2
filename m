@@ -1,30 +1,18 @@
-From: "Jesse Moore" <jesse@jessemoore.dev>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] haskellPackages.patat: unset platform none
-Date: Sat, 05 Nov 2022 20:00:51 +0000
-Message-ID: <199758.patch.acc7b1b56f39@nixpkgs.nixlore.dev>
-In-Reply-To: <199758@nixpkgs.nixlore.dev>
-References: <199758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: 2.38.1 -> 2.38.2
+Date: Sat, 05 Nov 2022 20:02:31 +0000
+Message-ID: <199693.c1304625346@nixpkgs.nixlore.dev>
+In-Reply-To: <199693@nixpkgs.nixlore.dev>
+References: <199693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199758/commits/acc7b1b56f3914cae5b1e094192c4a123e4c3262
-X-GitHub-Login: jesseDMoore1994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199693#issuecomment-1304625346
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/hackage-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
+> We've always gone straight through master for webkitgtk security releases.
 
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 028ecc4c0d2b..59310e784312 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -215487,7 +215487,6 @@ self: {
-        ];
-        description = "Terminal-based presentations using Pandoc";
-        license = lib.licenses.gpl2Only;
--       hydraPlatforms = lib.platforms.none;
-        mainProgram = "patat";
-      }) {};
- 
+which is not great because on normal hardware building webkitgtk, like all the browsers, either fails or takes forever.
+I am on unstable and from time to time I need to build one of the browsers and without a beefy server I couldn't do that.
