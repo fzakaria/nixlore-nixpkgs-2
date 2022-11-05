@@ -1,42 +1,37 @@
-From: "xrelkd" <46590321+xrelkd@users.noreply.github.com>
+From: "Marek Fajkus" <marek.faj@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] eksctl: 0.115.0 -> 0.117.0
-Date: Sat, 05 Nov 2022 03:08:15 +0000
-Message-ID: <199630.patch.d2ef363cc1e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] cargo-generate: fix by skipping failing test
+Date: Sat, 05 Nov 2022 03:08:16 +0000
+Message-ID: <199630.patch.b34f18aed9bb@nixpkgs.nixlore.dev>
 In-Reply-To: <199630@nixpkgs.nixlore.dev>
 References: <199630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/d2ef363cc1e1816e1c9a92440d40367cf60a2414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/b34f18aed9bbc984ec78efe45e7daf84bf380c41
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/eksctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/rust/cargo-generate/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/admin/eksctl/default.nix b/pkgs/tools/admin/eksctl/default.nix
-index db993c049665..7f79d5dabc8a 100644
---- a/pkgs/tools/admin/eksctl/default.nix
-+++ b/pkgs/tools/admin/eksctl/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/tools/rust/cargo-generate/default.nix b/pkgs/development/tools/rust/cargo-generate/default.nix
+index dec12ef677aa..8064de4d2b3d 100644
+--- a/pkgs/development/tools/rust/cargo-generate/default.nix
++++ b/pkgs/development/tools/rust/cargo-generate/default.nix
+@@ -38,8 +38,12 @@ rustPlatform.buildRustPackage rec {
+   # Exclude some tests that don't work in sandbox:
+   # - favorites_default_to_git_if_not_defined: requires network access to github.com
+   # - should_canonicalize: the test assumes that it will be called from the /Users/<project_dir>/ folder on darwin variant.
+-  checkFlags = [ "--skip favorites::favorites_default_to_git_if_not_defined" ]
+-      ++ lib.optionals stdenv.isDarwin [ "--skip git::utils::should_canonicalize" ];
++  checkFlags = [
++      "--skip favorites::favorites_default_to_git_if_not_defined"
++      # Probably git 2.38.1 releated failure
++      # Upstream issue https://github.com/cargo-generate/cargo-generate/issues/777
++      "--skip basics::it_loads_a_submodule"
++    ] ++ lib.optionals stdenv.isDarwin [ "--skip git::utils::should_canonicalize" ];
  
- buildGoModule rec {
-   pname = "eksctl";
--  version = "0.115.0";
-+  version = "0.117.0";
- 
-   src = fetchFromGitHub {
-     owner = "weaveworks";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-IIxg0xaRfd7jKS4AkSFHcObQmKSRCnQ+K68by8aZlAc=";
-+    sha256 = "sha256-3OYhwl+oJNSAYI5RLJgdZgq8teqkjCHy5r/XOqJdz7I=";
-   };
- 
--  vendorSha256 = "sha256-glMu2GwMWsuIjLjCwskH90wn690tosLTCThd4LUZobo=";
-+  vendorSha256 = "sha256-a5E6a+DFrbAA2/sznrKbE4IP68f49+Nbiujx94snryQ=";
- 
-   doCheck = false;
- 
+   meta = with lib; {
+     description = "cargo, make me a project";
