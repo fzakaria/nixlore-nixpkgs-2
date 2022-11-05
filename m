@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/37] python310Packages.pyswitchbot: 0.19.15 -> 0.20.2
-Date: Sat, 05 Nov 2022 01:03:28 +0000
-Message-ID: <199610.patch.3c7db59478e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/37] python310Packages.sensor-state-data: 2.9.1 -> 2.10.1
+Date: Sat, 05 Nov 2022 01:03:29 +0000
+Message-ID: <199610.patch.d4cc3aba2edb@nixpkgs.nixlore.dev>
 In-Reply-To: <199610@nixpkgs.nixlore.dev>
 References: <199610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199610/commits/3c7db59478e0ec575e4bd1c4ecaeab1ad7be2a1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199610/commits/d4cc3aba2edb2479afe81db8f2402ee13c1a6a1d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyswitchbot/default.nix | 4 ++--
+ pkgs/development/python-modules/sensor-state-data/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyswitchbot/default.nix b/pkgs/development/python-modules/pyswitchbot/default.nix
-index ec7758f664b8..6ba4edcde88c 100644
---- a/pkgs/development/python-modules/pyswitchbot/default.nix
-+++ b/pkgs/development/python-modules/pyswitchbot/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/sensor-state-data/default.nix b/pkgs/development/python-modules/sensor-state-data/default.nix
+index ea26d5b86f21..20bd058fdf5a 100644
+--- a/pkgs/development/python-modules/sensor-state-data/default.nix
++++ b/pkgs/development/python-modules/sensor-state-data/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "pyswitchbot";
--  version = "0.19.15";
-+  version = "0.20.2";
-   format = "setuptools";
+   pname = "sensor-state-data";
+-  version = "2.9.1";
++  version = "2.10.1";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "Danielhiversen";
-     repo = "pySwitchbot";
-     rev = "refs/tags/${version}";
--    hash = "sha256-iWd67JEnlI60mvd5hhMPRooZ3VECTt+M9UFvXWdJVPg=";
-+    hash = "sha256-GNjyDkqhOP9sq2qoAZCdSrUNte3FynVxhy9RSUn9j/c=";
+   disabled = pythonOlder "3.9";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "Bluetooth-Devices";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-bBLBDdwVUCh8VA/6w/5DmJNvayaWHNIe1kRhnOQ2Llc=";
++    hash = "sha256-pCo9CMX+CQBFuK5rbMHsxQEdBHvp1EZA7A9Ykm68NCw=";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
