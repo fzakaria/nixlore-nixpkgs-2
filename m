@@ -1,15 +1,35 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "laikq" <laikq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_xanmod_latest: 6.0.6 -> 6.0.7
-Date: Sat, 05 Nov 2022 10:25:32 +0000
-Message-ID: <199654.c1304487286@nixpkgs.nixlore.dev>
-In-Reply-To: <199654@nixpkgs.nixlore.dev>
-References: <199654@nixpkgs.nixlore.dev>
+Subject: udevRules: missing documentation
+Date: Sat, 05 Nov 2022 10:30:47 +0000
+Message-ID: <199671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199654#issuecomment-1304487286
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199671
+X-GitHub-Login: laikq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, sorry, confused you with @QuantMint.
+## Problem
+
+If I'm correct, `stdenv.mkDerivation` accepts an argument `udevRules`. I found it in the code, but not in the nixpkgs manual.
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+## Proposal
+
+Document it in nixpkgs manual section 6.4 Attributes?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/199671
