@@ -1,19 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] natscli: 0.0.34 -> 0.0.35
-Date: Sat, 05 Nov 2022 09:26:23 +0000
-Message-ID: <199658.c1304457182@nixpkgs.nixlore.dev>
-In-Reply-To: <199658@nixpkgs.nixlore.dev>
-References: <199658@nixpkgs.nixlore.dev>
+Subject: nixos: wire up new memtest efi binary into bootloaders
+Date: Sat, 05 Nov 2022 09:26:37 +0000
+Message-ID: <199663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199658#issuecomment-1304457182
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199663
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 199658` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Issue description
 
-  1 package built:
+Memtest finally supports EFI, so we should wire that up instead of the proprietary memtest86+ in our EFI bootloaders like GRUB and systemd-boot.
 
-- natscli
+Should we leave the option to use the proprietary one?
+
+cc @cdepillabout @K900 @LunNova
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/199663
