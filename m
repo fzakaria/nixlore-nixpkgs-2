@@ -1,41 +1,111 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_012/100]_tracker:_3.4.0_=E2=86=92_3.4.1?=
-Date: Sat, 05 Nov 2022 16:36:11 +0000
-Message-ID: <199725.patch.1bab4177ac5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python310Packages.psutil: 5.9.2 -> 5.9.3
+Date: Sat, 05 Nov 2022 16:36:12 +0000
+Message-ID: <199725.patch.f980fb0485b9@nixpkgs.nixlore.dev>
 In-Reply-To: <199725@nixpkgs.nixlore.dev>
 References: <199725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199725/commits/1bab4177ac5dc56369910b03ab3cc37a231bf3cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199725/commits/f980fb0485b9d88f3a373c05c11ed73e4f482a8a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/tracker/-/compare/3.4.0...3.4.1
-
-Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/development/libraries/tracker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/psutil/default.nix         | 62 +++++++++++--------
+ 1 file changed, 36 insertions(+), 26 deletions(-)
 
-diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
-index 2c4422d7a1f9..40744f987c8e 100644
---- a/pkgs/development/libraries/tracker/default.nix
-+++ b/pkgs/development/libraries/tracker/default.nix
-@@ -29,13 +29,13 @@
+diff --git a/pkgs/development/python-modules/psutil/default.nix b/pkgs/development/python-modules/psutil/default.nix
+index 088541552ec2..b461bc6fdcf0 100644
+--- a/pkgs/development/python-modules/psutil/default.nix
++++ b/pkgs/development/python-modules/psutil/default.nix
+@@ -1,29 +1,42 @@
+-{ lib, stdenv, buildPythonPackage, fetchPypi, isPy27, python
+-, CoreFoundation, IOKit
++{ lib
++, stdenv
++, buildPythonPackage
++, CoreFoundation
++, fetchPypi
++, IOKit
+ , pytestCheckHook
+-, mock
+-, unittest2
++, python
++, pythonOlder
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "tracker";
--  version = "3.4.0";
-+  version = "3.4.1";
+ buildPythonPackage rec {
+   pname = "psutil";
+-  version = "5.9.2";
++  version = "5.9.3";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.7";
  
-   outputs = [ "out" "dev" "devdoc" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "s7OAyVcdfHQjtfQB5KLy143kcUOwNessEoHiQjxZIYs=";
-+    sha256 = "6p1BqfucK0KtgPwsgjJ7XHE9WUyWmwnhpJvmP7dPT64=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-/rhhoQtsO7AHAQY7N+Svx1T4IX8PCcQigFhr1qxxK1w=";
++    hash = "sha256-fM/N/qT8SwoCyiwx3n/NGGvrnP+CB4AOFKtm95x3OvY=";
    };
  
-   postPatch = ''
+-  # We have many test failures on various parts of the package:
+-  #  - segfaults on darwin:
+-  #    https://github.com/giampaolo/psutil/issues/1715
+-  #  - swap (on linux) might cause test failures if it is fully used:
+-  #    https://github.com/giampaolo/psutil/issues/1911
+-  #  - some mount paths are required in the build sanbox to make the tests succeed:
+-  #    https://github.com/giampaolo/psutil/issues/1912
+-  doCheck = false;
+-  checkInputs = [ pytestCheckHook ]
+-  ++ lib.optionals isPy27 [ mock unittest2 ];
++  buildInputs =
++    # workaround for https://github.com/NixOS/nixpkgs/issues/146760
++    lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [
++      CoreFoundation
++    ] ++ lib.optionals stdenv.isDarwin [
++      IOKit
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  # Segfaults on darwin:
++  # https://github.com/giampaolo/psutil/issues/1715
++  doCheck = !stdenv.isDarwin;
++
+   # In addition to the issues listed above there are some that occure due to
+   # our sandboxing which we can work around by disabling some tests:
+   # - cpu_times was flaky on darwin
+@@ -34,22 +47,19 @@ buildPythonPackage rec {
+ 
+   # Note: $out must be referenced as test import paths are relative
+   disabledTests = [
+-    "user"
++    "cpu_freq"
++    "cpu_times"
+     "disk_io_counters"
+     "sensors_battery"
+-    "cpu_times"
+-    "cpu_freq"
++    "user"
+   ];
+ 
+-  buildInputs =
+-    # workaround for https://github.com/NixOS/nixpkgs/issues/146760
+-    lib.optionals (stdenv.isDarwin && stdenv.isx86_64) [ CoreFoundation ] ++
+-    lib.optionals stdenv.isDarwin [ IOKit ];
+-
+-  pythonImportsCheck = [ "psutil" ];
++  pythonImportsCheck = [
++    "psutil"
++  ];
+ 
+   meta = with lib; {
+-    description = "Process and system utilization information interface for python";
++    description = "Process and system utilization information interface";
+     homepage = "https://github.com/giampaolo/psutil";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ jonringer ];
