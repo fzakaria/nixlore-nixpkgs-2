@@ -1,47 +1,40 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] knot-resolver, firefox-unwrapped: convert .src to the new hash
-Date: Sat, 05 Nov 2022 09:13:00 +0000
-Message-ID: <199660.patch.3cc6d526bd78@nixpkgs.nixlore.dev>
-In-Reply-To: <199660@nixpkgs.nixlore.dev>
-References: <199660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.python-lsp-server: 1.5.0 -> 1.6.0
+Date: Sat, 05 Nov 2022 09:15:33 +0000
+Message-ID: <199661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199660/commits/3cc6d526bd78155aa2b7b55902fd6dfc67bc3c6b
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199661
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to allow testing the PoC, at least the base16 case,
-as that's commonly used by upstreams.
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 2 +-
- pkgs/servers/dns/knot-resolver/default.nix                 | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
+https://github.com/python-lsp/python-lsp-server/releases/tag/v1.6.0
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 66be12488847..539fb869ed16 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -6,7 +6,7 @@ rec {
-     version = "106.0.5";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "879b054340d632c5d972888ceb67da0d02f28f6755e9683c8e4e7fb71b55bde0e588b98e24bae448ffea8ddd3e30c44dc0563554ecd69506862796a64ca040d7";
-+      hash = "sha512-879b054340d632c5d972888ceb67da0d02f28f6755e9683c8e4e7fb71b55bde0e588b98e24bae448ffea8ddd3e30c44dc0563554ecd69506862796a64ca040d7";
-     };
- 
-     # This patch could be applied anywhere (just rebuild, no effect)
-diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
-index addb4e2db5f0..6192e537ac7f 100644
---- a/pkgs/servers/dns/knot-resolver/default.nix
-+++ b/pkgs/servers/dns/knot-resolver/default.nix
-@@ -21,7 +21,7 @@ unwrapped = stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://secure.nic.cz/files/knot-resolver/${pname}-${version}.tar.xz";
--    sha256 = "a38f57c68b7d237d662784d8406e6098aad66a148f44dcf498d1e9664c5fed2d";
-+    hash = "sha256-a38f57c68b7d237d662784d8406e6098aad66a148f44dcf498d1e9664c5fed2d";
-   };
- 
-   outputs = [ "out" "dev" ];
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/199661
+base-commit: cae3751e9f74eea29c573d6c2f14523f41c2821a
