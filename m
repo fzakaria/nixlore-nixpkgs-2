@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos: wire up new memtest efi binary into bootloaders
-Date: Sat, 05 Nov 2022 11:24:37 +0000
-Message-ID: <199663.c1304501643@nixpkgs.nixlore.dev>
-In-Reply-To: <199663@nixpkgs.nixlore.dev>
-References: <199663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calcmysky: 0.1.0 -> 0.2.1
+Date: Sat, 05 Nov 2022 11:25:00 +0000
+Message-ID: <199678.c1304501699@nixpkgs.nixlore.dev>
+In-Reply-To: <199678@nixpkgs.nixlore.dev>
+References: <199678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199663#issuecomment-1304501643
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199678#issuecomment-1304501699
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They're pretty similar, but yeah, I think we should definitely keep both options. I've had setups where one of the two found issues not found by the other.
+already part of https://github.com/NixOS/nixpkgs/pull/199530
