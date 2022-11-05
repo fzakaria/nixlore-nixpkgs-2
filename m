@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk: 2.38.1 -> 2.38.2
-Date: Sat, 05 Nov 2022 13:28:23 +0000
-Message-ID: <199693.c1304547005@nixpkgs.nixlore.dev>
-In-Reply-To: <199693@nixpkgs.nixlore.dev>
-References: <199693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sudo: 1.9.12 -> 1.9.12p1
+Date: Sat, 05 Nov 2022 13:31:39 +0000
+Message-ID: <199651.r1169408124@nixpkgs.nixlore.dev>
+In-Reply-To: <199651@nixpkgs.nixlore.dev>
+References: <199651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199693#issuecomment-1304547005
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199651#pullrequestreview-1169408124
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And now we're in the 1001-2500 bucket for w/e reason, but I think its fair to get this into master.
+Approved.
+
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
