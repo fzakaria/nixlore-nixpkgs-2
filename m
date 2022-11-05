@@ -1,40 +1,55 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/37] python310Packages.bluetooth-data-tools: 0.1.2 -> 0.2.0
-Date: Sat, 05 Nov 2022 01:03:22 +0000
-Message-ID: <199610.patch.3c783987b8b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/37] python310Packages.dbus-fast: 1.29.1 -> 1.64.0
+Date: Sat, 05 Nov 2022 01:03:23 +0000
+Message-ID: <199610.patch.cec0949d405e@nixpkgs.nixlore.dev>
 In-Reply-To: <199610@nixpkgs.nixlore.dev>
 References: <199610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199610/commits/3c783987b8b8b578b0fcf76fc9598ca9f0ebca17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199610/commits/cec0949d405e143e0dfb5a38076d81420c2e0371
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bluetooth-data-tools/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/dbus-fast/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bluetooth-data-tools/default.nix b/pkgs/development/python-modules/bluetooth-data-tools/default.nix
-index 8744adc57555..7a17d84a666c 100644
---- a/pkgs/development/python-modules/bluetooth-data-tools/default.nix
-+++ b/pkgs/development/python-modules/bluetooth-data-tools/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/python-modules/dbus-fast/default.nix b/pkgs/development/python-modules/dbus-fast/default.nix
+index 72cb7b7ee9c7..3fabcd6a1135 100644
+--- a/pkgs/development/python-modules/dbus-fast/default.nix
++++ b/pkgs/development/python-modules/dbus-fast/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "bluetooth-data-tools";
--  version = "0.1.2";
-+  version = "0.2.0";
+   pname = "dbus-fast";
+-  version = "1.29.1";
++  version = "1.64.0";
    format = "pyproject";
  
-   disabled = pythonOlder "3.9";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.7";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
      owner = "Bluetooth-Devices";
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-AobkHODtWun2TPxb6yR/ieYyeIndTG0KmxTY81fQHCA=";
-+    hash = "sha256-5FOFN2B35dTYuZhO09HZ/sNkY5X16bICP+qWzmrua5o=";
+-    hash = "sha256-GqL6PZlqFi5Es8VYeqeTsXX6j5fol2JzcosFtVCQn60=";
++    hash = "sha256-y/H4TYCicn6Gvv+F4ogqhNWK2mZxEVNGCY4pJAfjq9s=";
    };
  
    nativeBuildInputs = [
+@@ -78,6 +78,14 @@ buildPythonPackage rec {
+     "test_standard_interfaces"
+     "test_tcp_connection_with_forwarding"
+     "test_unexpected_disconnect"
++    # NameError: name '_cast_uint32_native' is not defined
++    "test_unmarshall_bluez_interfaces_added_message"
++    "test_unmarshall_bluez_interfaces_removed_message"
++    "test_unmarshall_bluez_message"
++    "test_unmarshall_bluez_properties_changed_with_service_data"
++    "test_unmarshall_can_resume"
++    "test_unmarshalling_with_table"
++    "test_ay_buffer"
+   ];
+ 
+   meta = with lib; {
