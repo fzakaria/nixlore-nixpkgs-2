@@ -1,22 +1,20 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos: wire up new memtest efi binary into bootloaders
-Date: Sat, 05 Nov 2022 09:26:37 +0000
-Message-ID: <199663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pglast: 3.15 -> 3.17
+Date: Sat, 05 Nov 2022 09:32:19 +0000
+Message-ID: <199647.c1304457996@nixpkgs.nixlore.dev>
+In-Reply-To: <199647@nixpkgs.nixlore.dev>
+References: <199647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199663
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199647#issuecomment-1304457996
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Result of `nixpkgs-review pr 199647` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Memtest finally supports EFI, so we should wire that up instead of the proprietary memtest86+ in our EFI bootloaders like GRUB and systemd-boot.
+  2 packages built:
 
-Should we leave the option to use the proprietary one?
-
-cc @cdepillabout @K900 @LunNova
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/199663
+- python310Packages.pglast
+- python39Packages.pglast
