@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] jellyfin-ffmpeg: 5.1.2-2 -> 5.1.2-4
-Date: Sat, 05 Nov 2022 03:07:20 +0000
-Message-ID: <199630.patch.d163332ff9bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] s3cmd: 2.2.0 -> 2.3.0
+Date: Sat, 05 Nov 2022 03:07:21 +0000
+Message-ID: <199630.patch.23909915446b@nixpkgs.nixlore.dev>
 In-Reply-To: <199630@nixpkgs.nixlore.dev>
 References: <199630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/d163332ff9bd18c4ae27936990bcfae8210bfb26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/23909915446bbdf3104e6300c228486ace7548ab
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/jellyfin-ffmpeg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/s3cmd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
-index 6beceec390a8..ccff068e1da2 100644
---- a/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
-+++ b/pkgs/development/libraries/jellyfin-ffmpeg/default.nix
-@@ -8,13 +8,13 @@
-   nv-codec-headers = nv-codec-headers-11;
- }).overrideAttrs (old: rec {
-   pname = "jellyfin-ffmpeg";
--  version = "5.1.2-2";
-+  version = "5.1.2-4";
+diff --git a/pkgs/tools/networking/s3cmd/default.nix b/pkgs/tools/networking/s3cmd/default.nix
+index a73d39b5126a..db6175bea50a 100644
+--- a/pkgs/tools/networking/s3cmd/default.nix
++++ b/pkgs/tools/networking/s3cmd/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildPythonApplication rec {
+   pname = "s3cmd";
+-  version = "2.2.0";
++  version = "2.3.0";
  
    src = fetchFromGitHub {
-     owner = "jellyfin";
-     repo = "jellyfin-ffmpeg";
-     rev = "v${version}";
--    sha256 = "sha256-7Icp1vFnvhuohipGK7BqnxhhtX0iB02v5TXvh5sss3c=";
-+    sha256 = "sha256-yzaS50sPgyRRLnvzaOiKOEaHKL3Yuf89KsHyPebjoL8=";
+     owner = "s3tools";
+     repo = "s3cmd";
+-    rev = "v${version}";
+-    sha256 = "0w4abif05mp52qybh4hjg6jbbj2caljq5xdhfiha3g0s5zsq46ri";
++    rev = "refs/tags/v${version}";
++    sha256 = "sha256-nb4WEH8ELaG/bIe4NtjD4p99VJoG90UQ662iWyvnr2U=";
    };
  
-   configureFlags = old.configureFlags ++ [
+   propagatedBuildInputs = [ python-magic python-dateutil ];
