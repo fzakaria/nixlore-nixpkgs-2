@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] v2ray-geoip: 202210270100 -> 202211030059
-Date: Sat, 05 Nov 2022 03:07:32 +0000
-Message-ID: <199630.patch.f9dc9130110d@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] Revert "sysdig: pin to openssl_1_1"
+Date: Sat, 05 Nov 2022 03:07:33 +0000
+Message-ID: <199630.patch.a9fb9f3b062e@nixpkgs.nixlore.dev>
 In-Reply-To: <199630@nixpkgs.nixlore.dev>
 References: <199630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/f9dc9130110d72e9c74b3d6625758796eaafee4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/a9fb9f3b062e28b5c0d98b3187bce32d925273bc
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit 240ace010db8979fed8c0246fe978497b4404484.
 ---
- pkgs/data/misc/v2ray-geoip/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix  | 1 -
+ pkgs/top-level/linux-kernels.nix | 4 +---
+ 2 files changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/data/misc/v2ray-geoip/default.nix b/pkgs/data/misc/v2ray-geoip/default.nix
-index 0d2c4588ede9..b6b4af002d5c 100644
---- a/pkgs/data/misc/v2ray-geoip/default.nix
-+++ b/pkgs/data/misc/v2ray-geoip/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 11591c09582c..9456fdfe6487 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25683,7 +25683,6 @@ with pkgs;
+   swiftdefaultapps = callPackage ../os-specific/darwin/swiftdefaultapps { };
  
- stdenv.mkDerivation rec {
-   pname = "v2ray-geoip";
--  version = "202210270100";
-+  version = "202211030059";
+   sysdig = callPackage ../os-specific/linux/sysdig {
+-    openssl = openssl_1_1;
+     kernel = null;
+   }; # sysdig is a client, for a driver look at linuxPackagesFor
  
-   src = fetchFromGitHub {
-     owner = "v2fly";
-     repo = "geoip";
--    rev = "7558586fefca29c5d1705777187677fd8a4c4e6f";
--    sha256 = "sha256-8UKcmkaRe51X4JgQ5pqPE46BnVF0AlXETD/Pliwx9xk=";
-+    rev = "b7d16c8aea9bbe2555fe4aabddd1fb86f9785229";
-+    sha256 = "sha256-1WxqD9a0uJY+/DiFwESkEceN2EJvDl5qhLg4oEs5uSA=";
-   };
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 809858799658..efd71e23ce74 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -442,9 +442,7 @@ in {
  
-   installPhase = ''
+     rr-zen_workaround = callPackage ../development/tools/analysis/rr/zen_workaround.nix { };
+ 
+-    sysdig = callPackage ../os-specific/linux/sysdig {
+-      openssl = pkgs.openssl_1_1;
+-    };
++    sysdig = callPackage ../os-specific/linux/sysdig {};
+ 
+     systemtap = callPackage ../development/tools/profiling/systemtap { };
+ 
