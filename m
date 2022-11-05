@@ -1,54 +1,33 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "Dmitry Bogatov" <serenity@kaction.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] sudo: 1.9.12 -> 1.9.12p1
-Date: Sat, 05 Nov 2022 03:07:51 +0000
-Message-ID: <199630.patch.44757a1a48bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] laminar: pass version to the build system
+Date: Sat, 05 Nov 2022 03:07:52 +0000
+Message-ID: <199630.patch.2660e014748e@nixpkgs.nixlore.dev>
 In-Reply-To: <199630@nixpkgs.nixlore.dev>
 References: <199630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/44757a1a48bcb22b76409d4f9397661b515d991e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/2660e014748ed5e8aa98b468ce0f623d58afe1de
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Without this patch, laminar identifies itself as xx-unversioned both in command
+line interface (laminarc --help) and in web interface.
 ---
- pkgs/tools/security/sudo/default.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ .../tools/continuous-integration/laminar/default.nix            | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
-index aa032467f482..eb55297f643b 100644
---- a/pkgs/tools/security/sudo/default.nix
-+++ b/pkgs/tools/security/sudo/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchurl
--, fetchpatch
- , buildPackages
- , coreutils
- , pam
-@@ -15,21 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sudo";
--  version = "1.9.12";
-+  version = "1.9.12p1";
- 
-   src = fetchurl {
-     url = "https://www.sudo.ws/dist/${pname}-${version}.tar.gz";
--    hash = "sha256-3hVzOIgXDFaDTar9NL+YPbEPshA5dC/Pw5a9MhaNY2I=";
-+    hash = "sha256-R1oYqOs9qLKRfOqwY6a69R6gkSjDxH4+DjOrdJe6t9g=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "CVE-2022-43995.patch";
--      url = "https://github.com/sudo-project/sudo/commit/bd209b9f16fcd1270c13db27ae3329c677d48050.patch";
--      sha256 = "sha256-JUdoStoSyv6KBPsyzxuMIxqwZMZsjUPj8zUqOSvmZ1A=";
--    })
--  ];
--
-   prePatch = ''
-     # do not set sticky bit in nix store
-     substituteInPlace src/Makefile.in --replace 04755 0755
+diff --git a/pkgs/development/tools/continuous-integration/laminar/default.nix b/pkgs/development/tools/continuous-integration/laminar/default.nix
+index fc0a77cdb66a..f84729783110 100644
+--- a/pkgs/development/tools/continuous-integration/laminar/default.nix
++++ b/pkgs/development/tools/continuous-integration/laminar/default.nix
+@@ -38,6 +38,8 @@ in stdenv.mkDerivation rec {
+   # We need both binary from "capnproto" and library files.
+   nativeBuildInputs = [ cmake pandoc capnproto ];
+   buildInputs = [ capnproto sqlite boost zlib rapidjson ];
++  cmakeFlags = [ "-DLAMINAR_VERSION=${version}" ];
++
+   preBuild = ''
+     mkdir -p js css
+     cp  ${js.vue}         js/vue.min.js
