@@ -1,17 +1,24 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Azd325" <Azd325@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.05] wireshark: 3.6.5 -> 3.6.9
-Date: Sat, 05 Nov 2022 13:52:28 +0000
-Message-ID: <199697.c1304550688@nixpkgs.nixlore.dev>
-In-Reply-To: <199697@nixpkgs.nixlore.dev>
-References: <199697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: add aarch64-darwin to platforms
+Date: Sat, 05 Nov 2022 13:54:12 +0000
+Message-ID: <199695.rc1014638762@nixpkgs.nixlore.dev>
+In-Reply-To: <199695.rc1014637940@nixpkgs.nixlore.dev>
+References: <199695@nixpkgs.nixlore.dev> <199695.rc1014637940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199697#issuecomment-1304550688
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199695#discussion_r1014638762
+X-GitHub-Login: Azd325
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-master is going to be bumped to 4.0.1 in #198120 
+> diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+> @@ -13,37 +13,38 @@ let
+>    srcs = rec {
+>      x86_64-linux = {
+>        stable = fetchurl {
+> -        url = "https://dl.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
+> +        url =
 
-I'm not sure if bumping to > 4.0 is fine for 22.05. The list of changes is quite extensive and there are breaking API changes for extensions https://www.wireshark.org/news/20221004.html#_major_api_changes
+Yes, you're right, it blows up the commit. It was auto formatted by `nixfmt`. Reverted these lines.
+Are there any requirements to a default formatting?
