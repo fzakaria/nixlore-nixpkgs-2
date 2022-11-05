@@ -1,73 +1,61 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/6]_webkitgtk:_2.36.7_=E2=86=92_2.37.1?=
-Date: Sat, 05 Nov 2022 15:57:29 +0000
-Message-ID: <199714.patch.0971994c4ab0@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/6]_webkitgtk:_2.37.1_=E2=86=92_2.37.90?=
+Date: Sat, 05 Nov 2022 15:57:30 +0000
+Message-ID: <199714.patch.154b185b3caa@nixpkgs.nixlore.dev>
 In-Reply-To: <199714@nixpkgs.nixlore.dev>
 References: <199714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199714/commits/0971994c4ab070dffad460ae8a396548fd3c981f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199714/commits/154b185b3caa49ac4fdd9b3c65147c0ef8e6a3fb
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://webkitgtk.org/2022/07/12/webkitgtk2.37.1-released.html
+https://webkitgtk.org/2022/08/19/webkitgtk2.37.90-released.html
+https://github.com/WebKit/WebKit/compare/webkitgtk-2.37.1...webkitgtk-2.37.90
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
-(cherry picked from commit f5d6f8b560f7a8b929d6856917e99ff1518568f0)
+(cherry picked from commit ccc127b3dae7a632bacb4b212cd8a7eeeaef0ee8)
 ---
- pkgs/development/libraries/webkitgtk/default.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/webkitgtk/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index a8190ffb3928..ea51207e0e49 100644
+index ea51207e0e49..f45c31c451f8 100644
 --- a/pkgs/development/libraries/webkitgtk/default.nix
 +++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -5,6 +5,7 @@
- , perl
- , python3
- , ruby
-+, gi-docgen
- , bison
- , gperf
- , cmake
-@@ -67,15 +68,15 @@
+@@ -13,7 +13,6 @@
+ , pkg-config
+ , gettext
+ , gobject-introspection
+-, libnotify
+ , gnutls
+ , libgcrypt
+ , libgpg-error
+@@ -68,7 +67,7 @@
  
  stdenv.mkDerivation rec {
    pname = "webkitgtk";
--  version = "2.36.7";
-+  version = "2.37.1";
+-  version = "2.37.1";
++  version = "2.37.90";
  
--  outputs = [ "out" "dev" ];
-+  outputs = [ "out" "dev" "devdoc" ];
+   outputs = [ "out" "dev" "devdoc" ];
  
-   separateDebugInfo = stdenv.isLinux;
+@@ -76,7 +75,7 @@ stdenv.mkDerivation rec {
  
    src = fetchurl {
      url = "https://webkitgtk.org/releases/${pname}-${version}.tar.xz";
--    sha256 = "sha256-DCYM8rMvBIHQF2cN/tG2HlVJZ80GcZVgbJ+etf5zF0M=";
-+    sha256 = "sha256-xTMmsXUfjG2j2y9L+pHBgBdViT4ofQ4fbAc0RYnUpqc=";
+-    sha256 = "sha256-xTMmsXUfjG2j2y9L+pHBgBdViT4ofQ4fbAc0RYnUpqc=";
++    sha256 = "sha256-5VRyTvUnhJ02+3VNQrDNs5/0pscRhhtU25h0DV3mD5E=";
    };
  
    patches = lib.optionals stdenv.isLinux [
-@@ -115,6 +116,7 @@ stdenv.mkDerivation rec {
-     pkg-config
-     python3
-     ruby
-+    gi-docgen
-     glib # for gdbus-codegen
-   ] ++ lib.optionals stdenv.isLinux [
-     wayland # for wayland-scanner
-@@ -221,6 +223,11 @@ stdenv.mkDerivation rec {
-     sed 43i'#include <CommonCrypto/CommonCryptor.h>' -i Source/WTF/wtf/RandomDevice.cpp
-   '';
- 
-+  postFixup = ''
-+    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
-+    moveToOutput "share/doc" "$devdoc"
-+  '';
-+
-   requiredSystemFeatures = [ "big-parallel" ];
- 
-   meta = with lib; {
+@@ -138,7 +137,6 @@ stdenv.mkDerivation rec {
+     libidn
+     libintl
+     lcms2
+-    libnotify
+     libpthreadstubs
+     libtasn1
+     libwebp
