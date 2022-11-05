@@ -1,15 +1,17 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add Git 2.31.0 maintenance support
-Date: Sun, 19 Sep 2021 01:24:40 +0000
-Message-ID: <116512.c922398297@nixpkgs.nixlore.dev>
-In-Reply-To: <116512@nixpkgs.nixlore.dev>
-References: <116512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: Add withPlugins
+Date: Sat, 05 Nov 2022 18:29:04 +0000
+Message-ID: <116547.c1304606794@nixpkgs.nixlore.dev>
+In-Reply-To: <116547@nixpkgs.nixlore.dev>
+References: <116547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116512#issuecomment-922398297
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116547#issuecomment-1304606794
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Okay, where do we go from here. This thing exists now, but I’m not very happy about it, especially the part where it does some weird string operations on the grammar drv names.
+
+There is a collection of nvim-specific tree-sitter grammars now as well: https://github.com/NixOS/nixpkgs/pull/198606
