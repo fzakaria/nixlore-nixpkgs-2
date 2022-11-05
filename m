@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] python310Packages.bleak-retry-connector: 2.1.3 -> 2.8.2
-Date: Sat, 05 Nov 2022 03:08:44 +0000
-Message-ID: <199630.patch.677f3cdeabcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] python310Packages.bthome-ble: 1.2.2 -> 2.1.0
+Date: Sat, 05 Nov 2022 03:08:45 +0000
+Message-ID: <199630.patch.85bd60c7cb12@nixpkgs.nixlore.dev>
 In-Reply-To: <199630@nixpkgs.nixlore.dev>
 References: <199630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/677f3cdeabcb79a4c3887f5daa9cf8f0afed4cc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199630/commits/85bd60c7cb1226ea0b07cc0fd408421095b187d5
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bleak-retry-connector/default.nix          | 4 ++--
+ pkgs/development/python-modules/bthome-ble/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bleak-retry-connector/default.nix b/pkgs/development/python-modules/bleak-retry-connector/default.nix
-index 2e167add9b9f..26fe4d62feb4 100644
---- a/pkgs/development/python-modules/bleak-retry-connector/default.nix
-+++ b/pkgs/development/python-modules/bleak-retry-connector/default.nix
+diff --git a/pkgs/development/python-modules/bthome-ble/default.nix b/pkgs/development/python-modules/bthome-ble/default.nix
+index 5f82f2a1852f..9f0014c16feb 100644
+--- a/pkgs/development/python-modules/bthome-ble/default.nix
++++ b/pkgs/development/python-modules/bthome-ble/default.nix
 @@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "bleak-retry-connector";
--  version = "2.1.3";
-+  version = "2.8.2";
+   pname = "bthome-ble";
+-  version = "1.2.2";
++  version = "2.1.0";
    format = "pyproject";
  
-   disabled = pythonOlder "3.7";
+   disabled = pythonOlder "3.9";
 @@ -21,7 +21,7 @@ buildPythonPackage rec {
      owner = "Bluetooth-Devices";
      repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-fEdyo6QBmHWgl5o/ZIu/HM8GWp5t88awhb+7SPWngf0=";
-+    hash = "sha256-u/7gEY1HsOc2JqGmq/kS46wcA0p8B7D08vrOHWIuFyY=";
+     rev = "v${version}";
+-    hash = "sha256-2/2ODlHqQOl4LHUb2fyQpmsBYnoz0Rvc9lLEfZTKijA=";
++    hash = "sha256-4vk9uaG/9n3lNEWAergW9kFN2/Ta/KSax0rK9tVxAfw=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
