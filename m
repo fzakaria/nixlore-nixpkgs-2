@@ -1,41 +1,108 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] element-{web,desktop}: 1.11.12 -> 1.11.13
-Date: Sat, 05 Nov 2022 19:01:51 +0000
-Message-ID: <199745@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] element-{web,desktop}: 1.11.12 -> 1.11.13
+Date: Sat, 05 Nov 2022 19:01:52 +0000
+Message-ID: <199745.patch.dce91a7345ca@nixpkgs.nixlore.dev>
+In-Reply-To: <199745@nixpkgs.nixlore.dev>
+References: <199745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199745/commits/dce91a7345ca8b6d9344ed4db95a0b4250939ac3
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
 ChangeLog: https://github.com/vector-im/element-web/releases/tag/v1.11.13
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199745
-base-commit: c4b49b957bfd008a77be9188be0b43a34d5fd01e
+ .../element/element-web.nix                   | 14 +++-----
+ .../instant-messengers/element/pin.json       |  8 ++---
+ .../regenerate-element-web-yarn.lock.diff     | 32 -------------------
+ 3 files changed, 9 insertions(+), 45 deletions(-)
+ delete mode 100644 pkgs/applications/networking/instant-messengers/element/regenerate-element-web-yarn.lock.diff
+
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-web.nix b/pkgs/applications/networking/instant-messengers/element/element-web.nix
+index 3b30abbb3d6c..92130d309902 100644
+--- a/pkgs/applications/networking/instant-messengers/element/element-web.nix
++++ b/pkgs/applications/networking/instant-messengers/element/element-web.nix
+@@ -9,7 +9,6 @@
+ , fixup_yarn_lock
+ , nodejs
+ , jitsi-meet
+-, applyPatches
+ , conf ? { }
+ }:
+ 
+@@ -25,14 +24,11 @@ in stdenv.mkDerivation rec {
+   pname = "element-web";
+   inherit (pinData) version;
+ 
+-  src = applyPatches {
+-    src = fetchFromGitHub {
+-      owner = "vector-im";
+-      repo = pname;
+-      rev = "v${version}";
+-      sha256 = pinData.webSrcHash;
+-    };
+-    patches = [ ./regenerate-element-web-yarn.lock.diff ];
++  src = fetchFromGitHub {
++    owner = "vector-im";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = pinData.webSrcHash;
+   };
+ 
+   offlineCache = fetchYarnDeps {
+diff --git a/pkgs/applications/networking/instant-messengers/element/pin.json b/pkgs/applications/networking/instant-messengers/element/pin.json
+index 2ba1fbaf4f8e..9e09fa6acbee 100644
+--- a/pkgs/applications/networking/instant-messengers/element/pin.json
++++ b/pkgs/applications/networking/instant-messengers/element/pin.json
+@@ -1,7 +1,7 @@
+ {
+-  "version": "1.11.12",
+-  "desktopSrcHash": "85mH9y3/IlThrdZY4Nv6iZQ8SxVGoYcZ1bbkCuAAroU=",
++  "version": "1.11.13",
++  "desktopSrcHash": "E8jpv7cJf8qdR4I3n7id5hUysAiMVvwyqUqHzGnVUJE=",
+   "desktopYarnHash": "1scp9y2lmah3n20f1kpc9paspd3qgslg129diis7g11cz4h0wyi5",
+-  "webSrcHash": "MfiPrTw7BFLFPbm6xR5QbQHNPYpaJBtZES6KjISMTeE=",
+-  "webYarnHash": "sha256-KZNBocVEs3wD5020h6C4n2jgp4shv4IgFENSi87rUFM="
++  "webSrcHash": "985nxLIOZvrUX11AJDXYRMwC76/aP9ruSCqL47c7ZRM=",
++  "webYarnHash": "0bmjg9qhd89bdnh398lp257mxdgdd88wj5g3fmc3cavyd6hmgzbn"
+ }
+diff --git a/pkgs/applications/networking/instant-messengers/element/regenerate-element-web-yarn.lock.diff b/pkgs/applications/networking/instant-messengers/element/regenerate-element-web-yarn.lock.diff
+deleted file mode 100644
+index 98a39f992470..000000000000
+--- a/pkgs/applications/networking/instant-messengers/element/regenerate-element-web-yarn.lock.diff
++++ /dev/null
+@@ -1,32 +0,0 @@
+-diff --git a/yarn.lock b/yarn.lock
+-index 1581f599f..910764c86 100644
+---- a/yarn.lock
+-+++ b/yarn.lock
+-@@ -3150,6 +3150,11 @@ brorand@^1.0.1, brorand@^1.1.0:
+-   resolved "https://registry.yarnpkg.com/brorand/-/brorand-1.1.0.tgz#12c25efe40a45e3c323eb8675a0a0ce57b22371f"
+-   integrity sha512-cKV8tMCEpQs4hK/ik71d6LrPOnpkpGBR0wzxqr68g2m/LB2GxVYQroAjMJZRVM1Y4BCjCKc3vAamxSzOY2RP+w==
+- 
+-+browser-request@^0.3.3:
+-+  version "0.3.3"
+-+  resolved "https://registry.yarnpkg.com/browser-request/-/browser-request-0.3.3.tgz#9ece5b5aca89a29932242e18bf933def9876cc17"
+-+  integrity sha512-YyNI4qJJ+piQG6MMEuo7J3Bzaqssufx04zpEKYfSrl/1Op59HWali9zMtBpXnkmqMcOuWJPZvudrm9wISmnCbg==
+-+
+- browserify-aes@^1.0.0, browserify-aes@^1.0.4:
+-   version "1.2.0"
+-   resolved "https://registry.yarnpkg.com/browserify-aes/-/browserify-aes-1.2.0.tgz#326734642f403dabc3003209853bb70ad428ef48"
+-@@ -8177,7 +8182,6 @@ matrix-js-sdk@21.0.0:
+-   dependencies:
+-     "@babel/runtime" "^7.12.5"
+-     another-json "^0.2.0"
+--    browser-request "^0.3.3"
+-     bs58 "^5.0.0"
+-     content-type "^1.0.4"
+-     loglevel "^1.7.1"
+-@@ -8208,7 +8212,6 @@ matrix-react-sdk@3.59.0:
+-     "@types/ua-parser-js" "^0.7.36"
+-     await-lock "^2.1.0"
+-     blurhash "^1.1.3"
+--    browser-request "^0.3.3"
+-     cheerio "^1.0.0-rc.9"
+-     classnames "^2.2.6"
+-     commonmark "^0.29.3"
