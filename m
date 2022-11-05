@@ -1,43 +1,73 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [22.05] webkitgtk: 2.36.7 -> 2.38.2
-Date: Sat, 05 Nov 2022 15:57:28 +0000
-Message-ID: <199714@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/6]_webkitgtk:_2.36.7_=E2=86=92_2.37.1?=
+Date: Sat, 05 Nov 2022 15:57:29 +0000
+Message-ID: <199714.patch.0971994c4ab0@nixpkgs.nixlore.dev>
+In-Reply-To: <199714@nixpkgs.nixlore.dev>
+References: <199714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199714/commits/0971994c4ab070dffad460ae8a396548fd3c981f
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+https://webkitgtk.org/2022/07/12/webkitgtk2.37.1-released.html
 
-See #199693. cc @mweinelt
-
-I ended up just cherry picking all commits, the package name change shouldn't have any effect here. webkitgtk builds, epiphany works.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
+(cherry picked from commit f5d6f8b560f7a8b929d6856917e99ff1518568f0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199714
-base-commit: f09ad462c5a121d0239fde645aacb2221553a217
+ pkgs/development/libraries/webkitgtk/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+index a8190ffb3928..ea51207e0e49 100644
+--- a/pkgs/development/libraries/webkitgtk/default.nix
++++ b/pkgs/development/libraries/webkitgtk/default.nix
+@@ -5,6 +5,7 @@
+ , perl
+ , python3
+ , ruby
++, gi-docgen
+ , bison
+ , gperf
+ , cmake
+@@ -67,15 +68,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "webkitgtk";
+-  version = "2.36.7";
++  version = "2.37.1";
+ 
+-  outputs = [ "out" "dev" ];
++  outputs = [ "out" "dev" "devdoc" ];
+ 
+   separateDebugInfo = stdenv.isLinux;
+ 
+   src = fetchurl {
+     url = "https://webkitgtk.org/releases/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-DCYM8rMvBIHQF2cN/tG2HlVJZ80GcZVgbJ+etf5zF0M=";
++    sha256 = "sha256-xTMmsXUfjG2j2y9L+pHBgBdViT4ofQ4fbAc0RYnUpqc=";
+   };
+ 
+   patches = lib.optionals stdenv.isLinux [
+@@ -115,6 +116,7 @@ stdenv.mkDerivation rec {
+     pkg-config
+     python3
+     ruby
++    gi-docgen
+     glib # for gdbus-codegen
+   ] ++ lib.optionals stdenv.isLinux [
+     wayland # for wayland-scanner
+@@ -221,6 +223,11 @@ stdenv.mkDerivation rec {
+     sed 43i'#include <CommonCrypto/CommonCryptor.h>' -i Source/WTF/wtf/RandomDevice.cpp
+   '';
+ 
++  postFixup = ''
++    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
++    moveToOutput "share/doc" "$devdoc"
++  '';
++
+   requiredSystemFeatures = [ "big-parallel" ];
+ 
+   meta = with lib; {
