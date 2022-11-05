@@ -1,15 +1,17 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linuxHeaders: fix darwin -> linux-mips cross-compilation
-Date: Sat, 05 Nov 2022 07:35:03 +0000
-Message-ID: <196502.c1304432305@nixpkgs.nixlore.dev>
-In-Reply-To: <196502@nixpkgs.nixlore.dev>
-References: <196502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] torrenttools: init at 0.6.2
+Date: Sat, 05 Nov 2022 09:25:04 +0000
+Message-ID: <196070.c1304456923@nixpkgs.nixlore.dev>
+In-Reply-To: <196070@nixpkgs.nixlore.dev>
+References: <196070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196502#issuecomment-1304432305
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196070#issuecomment-1304456923
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's a bit easier to grok what's going on with these writeTextFile snippets in the same file, since this is the only place they're used. Will definitely move them to pkgs/os-specific/darwin if they end up being needed elsewhere.
+> I believe bencode can be PRed in separate. What do you think?
+
+Alright, let's make it so #199662.
