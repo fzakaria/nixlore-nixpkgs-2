@@ -1,28 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncthing: disallow relative paths
-Date: Sat, 05 Nov 2022 21:24:55 +0000
-Message-ID: <199077.rc1014728716@nixpkgs.nixlore.dev>
-In-Reply-To: <199077.rc1014722674@nixpkgs.nixlore.dev>
-References: <199077@nixpkgs.nixlore.dev> <199077.rc1014722674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sabnzbd: 3.6.1 -> 3.7.0
+Date: Sat, 05 Nov 2022 21:26:12 +0000
+Message-ID: <199511.c1304644789@nixpkgs.nixlore.dev>
+In-Reply-To: <199511@nixpkgs.nixlore.dev>
+References: <199511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199077#discussion_r1014728716
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199511#issuecomment-1304644789
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-> @@ -272,6 +272,11 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
->    apply patches. This means that your hashes are out-of-date and the (previously required) attributes `name` and `version`
->    are no longer accepted.
-> 
-> +- The Syncthing service now only allows absolute paths---starting with `/` or
-> +  `~/`---for `services.syncthing.folders.<name>.path`.
-> +  In a future release relative paths will be allowed again and interpreted
+Result of `nixpkgs-review pr 199511` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-How about
-```suggestion
-  In a future release other paths will be allowed again and interpreted
-```
-?
+  1 package built:
+
+- sabnzbd
