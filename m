@@ -1,15 +1,15 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pulseaudioFull: pacmd cannot connect to daemon
-Date: Tue, 01 Nov 2022 18:15:08 +0000
-Message-ID: <177915.closed.1667326508@nixpkgs.nixlore.dev>
-In-Reply-To: <177915@nixpkgs.nixlore.dev>
-References: <177915@nixpkgs.nixlore.dev>
+Subject: Re: Qt/KDE applications segfault on start due to stale qmlcache
+Date: Sat, 05 Nov 2022 11:28:23 +0000
+Message-ID: <177720.c1304502164@nixpkgs.nixlore.dev>
+In-Reply-To: <177720@nixpkgs.nixlore.dev>
+References: <177720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177915
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177720#issuecomment-1304502164
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I think we can close this given #197010: the issue has been resolved on our end as much as it can be until upstream develops a different attitude.
