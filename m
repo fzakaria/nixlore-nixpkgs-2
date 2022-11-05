@@ -1,82 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/37] python310Packages.gcal-sync: 2.1.0 -> 3.0.0
-Date: Sat, 05 Nov 2022 01:03:35 +0000
-Message-ID: <199610.patch.b342a3d291ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/37] python310Packages.pyatmo: 7.2.0 -> 7.3.0
+Date: Sat, 05 Nov 2022 01:03:36 +0000
+Message-ID: <199610.patch.31dcf3282fc2@nixpkgs.nixlore.dev>
 In-Reply-To: <199610@nixpkgs.nixlore.dev>
 References: <199610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199610/commits/b342a3d291eea516ccb8b5dec8034011f50ddfec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199610/commits/31dcf3282fc2ef463001e567f7744f1bf55e042d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gcal-sync/default.nix      | 26 ++++++++++++-------
- 1 file changed, 16 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/pyatmo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gcal-sync/default.nix b/pkgs/development/python-modules/gcal-sync/default.nix
-index 85b536b836db..e9afe6ef1b49 100644
---- a/pkgs/development/python-modules/gcal-sync/default.nix
-+++ b/pkgs/development/python-modules/gcal-sync/default.nix
-@@ -1,18 +1,20 @@
- { lib
-+, aiohttp
- , buildPythonPackage
--, pythonOlder
- , fetchFromGitHub
--, aiohttp
--, pydantic
- , freezegun
-+, ical
-+, pydantic
- , pytest-aiohttp
- , pytest-asyncio
- , pytestCheckHook
-+, pythonOlder
- }:
+diff --git a/pkgs/development/python-modules/pyatmo/default.nix b/pkgs/development/python-modules/pyatmo/default.nix
+index 5a570464abf2..afa5f0c378b1 100644
+--- a/pkgs/development/python-modules/pyatmo/default.nix
++++ b/pkgs/development/python-modules/pyatmo/default.nix
+@@ -16,7 +16,7 @@
  
  buildPythonPackage rec {
-   pname = "gcal-sync";
--  version = "2.1.0";
-+  version = "3.0.0";
-+  format = "setuptools";
+   pname = "pyatmo";
+-  version = "7.2.0";
++  version = "7.3.0";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.9";
- 
-@@ -20,11 +22,12 @@ buildPythonPackage rec {
-     owner = "allenporter";
-     repo = "gcal_sync";
-     rev = "refs/tags/${version}";
--    hash = "sha256-FKrZPiN4rSk5iFhGAXVuKhEeekOnPxdFslP4SMUrQIE=";
-+    hash = "sha256-xRmNV06gMdPPHcvgJTvxPZBUi1BbFTnwZpzXLBluBYo=";
+   disabled = pythonOlder "3.8";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "jabesq";
+     repo = "pyatmo";
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-5RlYTgxWm6BM/V2+1IF/rje5dNirN7PJs0eSiYeOpOQ=";
++    sha256 = "sha256-3NgAsXMdt4FsE30oxeTfunpP2e+iqLFZkhMJbc5jVGw=";
    };
  
-   propagatedBuildInputs = [
-     aiohttp
-+    ical
-     pydantic
-   ];
- 
-@@ -35,12 +38,15 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  pythonImportsCheck = [ "gcal_sync" ];
-+  pythonImportsCheck = [
-+    "gcal_sync"
-+  ];
- 
--  meta = {
--    description = "Python library for syncing Google Calendar to local storage";
-+  meta = with lib; {
-+    description = "Library for syncing Google Calendar to local storage";
-     homepage = "https://github.com/allenporter/gcal_sync";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ dotlambda ];
-+    changelog = "https://github.com/allenporter/gcal_sync/releases/tag/${version}";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ dotlambda ];
-   };
- }
+   SETUPTOOLS_SCM_PRETEND_VERSION = version;
