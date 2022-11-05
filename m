@@ -1,40 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/37] python310Packages.pydaikin: 2.7.2 -> 2.8.0
-Date: Sat, 05 Nov 2022 01:03:37 +0000
-Message-ID: <199610.patch.852d12c567be@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/37] python310Packages.pydeconz: 104 -> 105
+Date: Sat, 05 Nov 2022 01:03:38 +0000
+Message-ID: <199610.patch.5e9e8a21d995@nixpkgs.nixlore.dev>
 In-Reply-To: <199610@nixpkgs.nixlore.dev>
 References: <199610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199610/commits/852d12c567be8583d9e276b84d604637b3ff6569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199610/commits/5e9e8a21d99550c8f2533fbe150b497d1f3aae16
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pydaikin/default.nix | 4 ++--
+ pkgs/development/python-modules/pydeconz/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydaikin/default.nix b/pkgs/development/python-modules/pydaikin/default.nix
-index 66608d7783cc..ba6612bbde47 100644
---- a/pkgs/development/python-modules/pydaikin/default.nix
-+++ b/pkgs/development/python-modules/pydaikin/default.nix
+diff --git a/pkgs/development/python-modules/pydeconz/default.nix b/pkgs/development/python-modules/pydeconz/default.nix
+index 185e83450937..c81c42d47707 100644
+--- a/pkgs/development/python-modules/pydeconz/default.nix
++++ b/pkgs/development/python-modules/pydeconz/default.nix
 @@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "pydaikin";
--  version = "2.7.2";
-+  version = "2.8.0";
+   pname = "pydeconz";
+-  version = "104";
++  version = "105";
    format = "setuptools";
  
-   disabled = pythonOlder "3.6";
+   disabled = pythonOlder "3.9";
 @@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "mustang51";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-IONmzrCW/5nAEa7GlWMZsnweQWTSUwV4HwhXww6/9ig=";
-+    hash = "sha256-AZDwoq4lCThzwHI0WCzrV9Il2MHp0LKxWg/dscGw0q0=";
+     owner = "Kane610";
+     repo = "deconz";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-bG2dhWa+KnSsigmOHE4wShaS56M9z6vqrFNek3PLbic=";
++    hash = "sha256-8GQJ4PCl8te3sovC5FwWoaQnXIRR27b7gPwfmyPRVBE=";
    };
  
    propagatedBuildInputs = [
