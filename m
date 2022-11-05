@@ -1,19 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "jtrees" <jtrees@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] BeatSaberModManager: init at 0.0.2
-Date: Sat, 05 Nov 2022 18:37:40 +0000
-Message-ID: <196648.c1304608208@nixpkgs.nixlore.dev>
-In-Reply-To: <196648@nixpkgs.nixlore.dev>
-References: <196648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synergy: fix services.synergy.server.tls.cert (#196867)
+Date: Sat, 05 Nov 2022 20:48:22 +0000
+Message-ID: <196877.r1169502655@nixpkgs.nixlore.dev>
+In-Reply-To: <196877@nixpkgs.nixlore.dev>
+References: <196877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196648#issuecomment-1304608208
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196877#pullrequestreview-1169502655
+X-GitHub-Login: jtrees
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@K900 thanks!
+Approved.
 
-You don't need a headset btw; you can observe all of BSMM's effects with just a BeatSaber installation. It's just a fancy GUI to download files and shuffle them around. 
+Works for me. Thanks for this fix!
 
-Speaking of 'BSMM', do you think adding an alias would be good?
+Reviewed-by: jtrees <jtrees@users.noreply.github.com>
