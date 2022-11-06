@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nextcloud25: use openssl 1.1 as a PHP extension to fix RC4 encryption
-Date: Sun, 06 Nov 2022 17:50:34 +0000
-Message-ID: <198470.rc1014868430@nixpkgs.nixlore.dev>
-In-Reply-To: <198470.patch.35b146ca31ea@nixpkgs.nixlore.dev>
-References: <198470@nixpkgs.nixlore.dev> <198470.patch.35b146ca31ea@nixpkgs.nixlore.dev>
+Date: Sun, 06 Nov 2022 17:52:03 +0000
+Message-ID: <198470.rc1014868532@nixpkgs.nixlore.dev>
+In-Reply-To: <198470.rc1014868430@nixpkgs.nixlore.dev>
+References: <198470@nixpkgs.nixlore.dev> <198470.rc1014868430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198470#discussion_r1014868430
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198470#discussion_r1014868532
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +          If you think this warning is unwarranted, please open an issue in nixpkgs.
 
-IMHO the last sentence can be left out.
+IMHO, I see this pattern for warning that can become pestering & annoying and I do not want to give the impression we explored the whole problem space if we made a mistake and anger people, so I think it's cheap to ask for people to come explain for their use case, but that's my 2 cents. (at least, this is what I would wish for.)
