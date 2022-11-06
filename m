@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-smartctl-exporter: unstable-2020-11-14 -> 0.9.0
-Date: Sun, 06 Nov 2022 00:06:15 +0000
-Message-ID: <199773.rc1014744923@nixpkgs.nixlore.dev>
-In-Reply-To: <199773.rc1014737550@nixpkgs.nixlore.dev>
-References: <199773@nixpkgs.nixlore.dev> <199773.rc1014737550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trezor-suite: 22.8.2 -> 22.10.3
+Date: Sun, 06 Nov 2022 00:06:49 +0000
+Message-ID: <199782.merged.1667693209@nixpkgs.nixlore.dev>
+In-Reply-To: <199782@nixpkgs.nixlore.dev>
+References: <199782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199773#discussion_r1014744923
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199782
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix b/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
-> @@ -4,16 +4,7 @@ with lib;
-> [...]
->    cfg = config.services.prometheus.exporters.smartctl;
-> -  format = pkgs.formats.yaml {};
-> -  configFile = format.generate "smartctl-exporter.yml" {
-> -    smartctl_exporter = {
-> -      bind_to = "${cfg.listenAddress}:${toString cfg.port}";
-> -      url_path = "/metrics";
-> -      smartctl_location = "${pkgs.smartmontools}/bin/smartctl";
-> -      collect_not_more_than_period = cfg.maxInterval;
-
-I missed that you migrated that option, so I resolved this review.
+Merged into master as 6127342451a4fcf6c543e6996a2bcbb5cc668aff.
