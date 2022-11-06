@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-studio: 2021.3.1.16 -> 2021.3.1.17
-Date: Sun, 06 Nov 2022 23:13:01 +0000
-Message-ID: <199461.c1304921507@nixpkgs.nixlore.dev>
-In-Reply-To: <199461@nixpkgs.nixlore.dev>
-References: <199461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] barman: fix build on darwin
+Date: Sun, 06 Nov 2022 23:41:07 +0000
+Message-ID: <199276.merged.1667778067@nixpkgs.nixlore.dev>
+In-Reply-To: <199276@nixpkgs.nixlore.dev>
+References: <199276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199461#issuecomment-1304921507
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199276
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @alapshin
+Merged into master as 967cc70757342b50c6b5bdd253477fdd72ec6eaf.
