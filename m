@@ -1,43 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minikube: 1.27.1 -> 1.28.0
-Date: Sun, 06 Nov 2022 03:14:26 +0000
-Message-ID: <199808.patch.06945e4fdd0b@nixpkgs.nixlore.dev>
-In-Reply-To: <199808@nixpkgs.nixlore.dev>
-References: <199808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] GNOME Updates
+Date: Sun, 06 Nov 2022 03:30:56 +0000
+Message-ID: <199709.rc1014763120@nixpkgs.nixlore.dev>
+In-Reply-To: <199709.rc1014656152@nixpkgs.nixlore.dev>
+References: <199709@nixpkgs.nixlore.dev> <199709.rc1014656152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199808/commits/06945e4fdd0bc8e14fc0c19014caf5256edc5ab7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199709#discussion_r1014763120
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/minikube/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/virtualization/libgovirt/default.nix b/pkgs/applications/virtualization/libgovirt/default.nix
+> @@ -11,13 +11,13 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "libgovirt";
+> -  version = "0.3.8";
+> +  version = "0.3.9";
 
-diff --git a/pkgs/applications/networking/cluster/minikube/default.nix b/pkgs/applications/networking/cluster/minikube/default.nix
-index e0a16ab885b8..997b52434b82 100644
---- a/pkgs/applications/networking/cluster/minikube/default.nix
-+++ b/pkgs/applications/networking/cluster/minikube/default.nix
-@@ -12,9 +12,9 @@
- 
- buildGoModule rec {
-   pname = "minikube";
--  version = "1.27.1";
-+  version = "1.28.0";
- 
--  vendorSha256 = "sha256-2sXWf+iK1v9gv2DXhmEs8xlIRF+6EM7Y6Otd6F89zGk=";
-+  vendorSha256 = "sha256-CyIpzwSYHbv96UoQ/SZXOl6v3xn3pvT39ZO+RpVHU5I=";
- 
-   doCheck = false;
- 
-@@ -22,7 +22,7 @@ buildGoModule rec {
-     owner = "kubernetes";
-     repo = "minikube";
-     rev = "v${version}";
--    sha256 = "sha256-GmvxKWHo0meiR1r5IlgI8jQRiDvmQafxTS9acv92EPk=";
-+    sha256 = "sha256-Gn/RXZedID0sh5qTcBNg7GeLtI1JZYKXEWg2RZGXlDw=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles pkg-config which makeWrapper ];
+Since this is ported to libsoup-3, I think virt-viewer will be affected: https://gitlab.com/virt-viewer/virt-viewer/-/issues/88
+
+We have three options: (I didn't really test):
+
+- A. Drop the libgovirt bump
+- B. Patch virt-viewer to use rest-1.0 (the [Arch](https://github.com/archlinux/svntogit-community/blob/packages/virt-viewer/trunk/rest.diff) way)
+- C. Disable govirt for virt-viewer (the [Fedora](https://src.fedoraproject.org/rpms/virt-viewer/c/1c755670cc41e20ae28ff50f51d0e7162ffddf07?branch=rawhide) way)
