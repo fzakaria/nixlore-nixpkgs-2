@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiptop-py: init at 0.2.8
-Date: Sun, 06 Nov 2022 21:06:00 +0000
-Message-ID: <199076.c1304893721@nixpkgs.nixlore.dev>
-In-Reply-To: <199076@nixpkgs.nixlore.dev>
-References: <199076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freetube: 0.17.1 -> 0.18.0
+Date: Sun, 06 Nov 2022 21:07:56 +0000
+Message-ID: <199127.r1169652054@nixpkgs.nixlore.dev>
+In-Reply-To: <199127@nixpkgs.nixlore.dev>
+References: <199127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199076#issuecomment-1304893721
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199127#pullrequestreview-1169652054
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1364
+Built with `nix-review pr 199127` and builds and works fine
+
+Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
