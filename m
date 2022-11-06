@@ -1,308 +1,206 @@
 From: "K1aymore" <klaymorer@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] use version attribute instead of server name
-Date: Sun, 06 Nov 2022 19:59:22 +0000
-Message-ID: <199893.patch.00e0eeccb5c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] Add Forge and Fabric server downloads
+Date: Sun, 06 Nov 2022 19:59:23 +0000
+Message-ID: <199893.patch.301287ef7b75@nixpkgs.nixlore.dev>
 In-Reply-To: <199893@nixpkgs.nixlore.dev>
 References: <199893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199893/commits/00e0eeccb5c1dc04307d6546428f678a427ff08e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199893/commits/301287ef7b75080651f9a3d1326f01f08b50267e
 X-GitHub-Login: K1aymore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/minecraft-servers/default.nix   |  13 ++-
- pkgs/games/minecraft-servers/servers.json  | 128 +++++++++++++++++++++
- pkgs/games/minecraft-servers/versions.json | 110 ------------------
- 3 files changed, 135 insertions(+), 116 deletions(-)
- create mode 100644 pkgs/games/minecraft-servers/servers.json
- delete mode 100644 pkgs/games/minecraft-servers/versions.json
+ pkgs/games/minecraft-servers/default.nix    |   2 +-
+ pkgs/games/minecraft-servers/derivation.nix |   4 +-
+ pkgs/games/minecraft-servers/servers.json   | 150 ++++++++++++++++++++
+ 3 files changed, 153 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/games/minecraft-servers/default.nix b/pkgs/games/minecraft-servers/default.nix
-index f3d4aad16698..e853b0d504eb 100644
+index e853b0d504eb..393f594f25dd 100644
 --- a/pkgs/games/minecraft-servers/default.nix
 +++ b/pkgs/games/minecraft-servers/default.nix
-@@ -1,24 +1,25 @@
- { callPackage, lib, javaPackages }:
- let
--  versions = lib.importJSON ./versions.json;
-+  servers = lib.importJSON ./servers.json;
-+  vanillaServers = lib.filterAttrs (n: v: lib.hasPrefix "vanilla-" n) servers;
- 
--  latestVersion = lib.last (builtins.sort lib.versionOlder (builtins.attrNames versions));
-+  latestVersion = lib.last (builtins.sort lib.versionOlder (builtins.catAttrs "version" (lib.collect (x: x ? version) vanillaServers)));
-   escapeVersion = builtins.replaceStrings [ "." ] [ "-" ];
- 
-   getJavaVersion = v: (builtins.getAttr "openjdk${toString v}" javaPackages.compiler).headless;
- 
-   packages = lib.mapAttrs'
--    (version: value: {
--      name = "vanilla-${escapeVersion version}";
-+    (server: value: {
-+      name = "${escapeVersion server}";
+@@ -12,7 +12,7 @@ let
+     (server: value: {
+       name = "${escapeVersion server}";
        value = callPackage ./derivation.nix {
-         inherit (value) version url sha1;
+-        inherit (value) version url sha1;
++        inherit (value) version url sha1 modloader;
          jre_headless = getJavaVersion (if value.javaVersion == null then 8 else value.javaVersion); # versions <= 1.6 will default to 8
        };
      })
--    versions;
-+    servers;
- in
- lib.recurseIntoAttrs (
-   packages // {
--    vanilla = builtins.getAttr "vanilla-${escapeVersion latestVersion}" packages;
-+    vanilla = builtins.getAttr "vanilla-${lib.concatStringsSep "-" (lib.take 2 (lib.splitString "." latestVersion))}" packages;
-   }
- )
+diff --git a/pkgs/games/minecraft-servers/derivation.nix b/pkgs/games/minecraft-servers/derivation.nix
+index e5f11f71f211..5e153d439bbf 100644
+--- a/pkgs/games/minecraft-servers/derivation.nix
++++ b/pkgs/games/minecraft-servers/derivation.nix
+@@ -1,6 +1,6 @@
+-{ lib, stdenv, fetchurl, nixosTests, jre_headless, version, url, sha1 }:
++{ lib, stdenv, fetchurl, nixosTests, jre_headless, version, url, sha1, modloader }:
+ stdenv.mkDerivation {
+-  pname = "minecraft-server";
++  pname = "minecraft-server-${modloader}";
+   inherit version;
+ 
+   src = fetchurl { inherit url sha1; };
 diff --git a/pkgs/games/minecraft-servers/servers.json b/pkgs/games/minecraft-servers/servers.json
-new file mode 100644
-index 000000000000..e49b98099a57
---- /dev/null
+index e49b98099a57..c5287ef04f20 100644
+--- a/pkgs/games/minecraft-servers/servers.json
 +++ b/pkgs/games/minecraft-servers/servers.json
-@@ -0,0 +1,128 @@
-+{
-+  "vanilla-1.19": {
-+    "url": "https://piston-data.mojang.com/v1/objects/f69c284232d7c7580bd89a5a4931c3581eae1378/server.jar",
-+    "sha1": "f69c284232d7c7580bd89a5a4931c3581eae1378",
+@@ -124,5 +124,155 @@
+     "version": "1.2.5",
+     "javaVersion": 8,
+     "modloader": "vanilla"
++  },
++
++  "forge-1.19": {
++    "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.19.2-43.1.1/forge-1.19.2-43.1.1-installer.jar",
++    "sha1": "k7l9yb9gqilaisy03ahcwgnw2y3yf36y",
 +    "version": "1.19.2",
 +    "javaVersion": 17,
-+    "modloader": "vanilla"
++    "modloader": "forge"
 +  },
-+  "vanilla-1.18": {
-+    "url": "https://launcher.mojang.com/v1/objects/c8f83c5655308435b3dcf03c06d9fe8740a77469/server.jar",
-+    "sha1": "c8f83c5655308435b3dcf03c06d9fe8740a77469",
++  "forge-1.18": {
++    "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.18.2-40.1.0/forge-1.18.2-40.1.0-installer.jar",
++    "sha1": "7gy3bb46lhnwkbf3v87rbz72bacsm5h4",
 +    "version": "1.18.2",
 +    "javaVersion": 17,
-+    "modloader": "vanilla"
++    "modloader": "forge"
 +  },
-+  "vanilla-1.17": {
-+    "url": "https://launcher.mojang.com/v1/objects/a16d67e5807f57fc4e550299cf20226194497dc2/server.jar",
-+    "sha1": "a16d67e5807f57fc4e550299cf20226194497dc2",
++  "forge-1.17": {
++    "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.17.1-37.1.1/forge-1.17.1-37.1.1-installer.jar",
++    "sha1": "pjlq0jqngnrsmphknb0s3b5f6slc6ryk",
 +    "version": "1.17.1",
 +    "javaVersion": 16,
-+    "modloader": "vanilla"
++    "modloader": "forge"
 +  },
-+  "vanilla-1.16": {
-+    "url": "https://launcher.mojang.com/v1/objects/1b557e7b033b583cd9f66746b7a9ab1ec1673ced/server.jar",
-+    "sha1": "1b557e7b033b583cd9f66746b7a9ab1ec1673ced",
++  "forge-1.16": {
++    "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.16.5-36.2.34/forge-1.16.5-36.2.34-installer.jar",
++    "sha1": "j03gpscrahy9lnzv4mza93bn7ibsq3pq",
 +    "version": "1.16.5",
 +    "javaVersion": 8,
-+    "modloader": "vanilla"
++    "modloader": "forge"
 +  },
-+  "vanilla-1.15": {
-+    "url": "https://launcher.mojang.com/v1/objects/bb2b6b1aefcd70dfd1892149ac3a215f6c636b07/server.jar",
-+    "sha1": "bb2b6b1aefcd70dfd1892149ac3a215f6c636b07",
++  "forge-1.15": {
++    "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.15.2-31.2.57/forge-1.15.2-31.2.57-installer.jar",
++    "sha1": "ifnsmshw8b4i27xrwzxh01n5f1wvf4hp",
 +    "version": "1.15.2",
 +    "javaVersion": 8,
-+    "modloader": "vanilla"
++    "modloader": "forge"
 +  },
-+  "vanilla-1.14": {
-+    "url": "https://launcher.mojang.com/v1/objects/3dc3d84a581f14691199cf6831b71ed1296a9fdf/server.jar",
-+    "sha1": "3dc3d84a581f14691199cf6831b71ed1296a9fdf",
++  "forge-1.14": {
++    "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.14.4-28.2.26/forge-1.14.4-28.2.26-installer.jar",
++    "sha1": "kqwznxi72hqddy7a1j0aqwk8wbphk4ik",
 +    "version": "1.14.4",
 +    "javaVersion": 8,
-+    "modloader": "vanilla"
++    "modloader": "forge"
 +  },
-+  "vanilla-1.13": {
-+    "url": "https://launcher.mojang.com/v1/objects/3737db93722a9e39eeada7c27e7aca28b144ffa7/server.jar",
-+    "sha1": "3737db93722a9e39eeada7c27e7aca28b144ffa7",
++  "forge-1.13": {
++    "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.13.2-25.0.223/forge-1.13.2-25.0.223-installer.jar",
++    "sha1": "gfkaj30g2g92bvrza8mpnia7ldw28h6m",
 +    "version": "1.13.2",
 +    "javaVersion": 8,
-+    "modloader": "vanilla"
++    "modloader": "forge"
 +  },
-+  "vanilla-1.12": {
-+    "url": "https://launcher.mojang.com/v1/objects/886945bfb2b978778c3a0288fd7fab09d315b25f/server.jar",
-+    "sha1": "886945bfb2b978778c3a0288fd7fab09d315b25f",
++  "forge-1.12": {
++    "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.12.2-14.23.5.2859/forge-1.12.2-14.23.5.2859-installer.jar",
++    "sha1": "3p0sw90k77f93jkd2bm6qxrng4pkygxw",
 +    "version": "1.12.2",
 +    "javaVersion": 8,
-+    "modloader": "vanilla"
++    "modloader": "forge"
 +  },
-+  "vanilla-1.11": {
-+    "url": "https://launcher.mojang.com/v1/objects/f00c294a1576e03fddcac777c3cf4c7d404c4ba4/server.jar",
-+    "sha1": "f00c294a1576e03fddcac777c3cf4c7d404c4ba4",
++  "forge-1.11": {
++    "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.11.2-13.20.1.2588/forge-1.11.2-13.20.1.2588-installer.jar",
++    "sha1": "ljnzwwp76rqayyf51yy85bcn85s9a29x",
 +    "version": "1.11.2",
 +    "javaVersion": 8,
-+    "modloader": "vanilla"
++    "modloader": "forge"
 +  },
-+  "vanilla-1.10": {
-+    "url": "https://launcher.mojang.com/v1/objects/3d501b23df53c548254f5e3f66492d178a48db63/server.jar",
-+    "sha1": "3d501b23df53c548254f5e3f66492d178a48db63",
++  "forge-1.10": {
++    "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.10.2-12.18.3.2511/forge-1.10.2-12.18.3.2511-installer.jar",
++    "sha1": "0xqsfwlxq9x6c807x9a9c8cfdcgb4475",
 +    "version": "1.10.2",
 +    "javaVersion": 8,
-+    "modloader": "vanilla"
++    "modloader": "forge"
 +  },
-+  "vanilla-1.9": {
-+    "url": "https://launcher.mojang.com/v1/objects/edbb7b1758af33d365bf835eb9d13de005b1e274/server.jar",
-+    "sha1": "edbb7b1758af33d365bf835eb9d13de005b1e274",
++  "forge-1.9": {
++    "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.9.4-12.17.0.2317-1.9.4/forge-1.9.4-12.17.0.2317-1.9.4-installer.jar",
++    "sha1": "n3lqgi4b3iglygk3rajr9dyplklp6vz5",
 +    "version": "1.9.4",
 +    "javaVersion": 8,
-+    "modloader": "vanilla"
++    "modloader": "forge"
 +  },
-+  "vanilla-1.8": {
-+    "url": "https://launcher.mojang.com/v1/objects/b58b2ceb36e01bcd8dbf49c8fb66c55a9f0676cd/server.jar",
-+    "sha1": "b58b2ceb36e01bcd8dbf49c8fb66c55a9f0676cd",
++  "forge-1.8": {
++    "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.8.9-11.15.1.2318-1.8.9/forge-1.8.9-11.15.1.2318-1.8.9-installer.jar",
++    "sha1": "894i7ak8bmbydjx0ik6dk1m6z3frc1z4",
 +    "version": "1.8.9",
 +    "javaVersion": 8,
-+    "modloader": "vanilla"
++    "modloader": "forge"
 +  },
-+  "vanilla-1.7": {
-+    "url": "https://launcher.mojang.com/v1/objects/4cec86a928ec171fdc0c6b40de2de102f21601b5/server.jar",
-+    "sha1": "4cec86a928ec171fdc0c6b40de2de102f21601b5",
-+    "version": "1.7.9",
++  "forge-1.7": {
++    "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.7.10-10.13.4.1614-1.7.10/forge-1.7.10-10.13.4.1614-1.7.10-installer.jar",
++    "sha1": "qslh4mq3d120kplkx7rc8yz2qhmbjick",
++    "version": "1.7.10",
 +    "javaVersion": 8,
-+    "modloader": "vanilla"
++    "modloader": "forge"
 +  },
-+  "vanilla-1.6": {
-+    "url": "https://launcher.mojang.com/v1/objects/050f93c1f3fe9e2052398f7bd6aca10c63d64a87/server.jar",
-+    "sha1": "050f93c1f3fe9e2052398f7bd6aca10c63d64a87",
++  "forge-1.6": {
++    "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.6.4-9.11.1.1345/forge-1.6.4-9.11.1.1345-installer.jar",
++    "sha1": "zm70k3ijvs9j4dn20b748agxszr4qf1f",
 +    "version": "1.6.4",
-+    "javaVersion": null,
-+    "modloader": "vanilla"
++    "javaVersion": 8,
++    "modloader": "forge"
 +  },
-+  "vanilla-1.5": {
-+    "url": "https://launcher.mojang.com/v1/objects/f9ae3f651319151ce99a0bfad6b34fa16eb6775f/server.jar",
-+    "sha1": "f9ae3f651319151ce99a0bfad6b34fa16eb6775f",
++  "forge-1.5": {
++    "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.5.2-7.8.1.738/forge-1.5.2-7.8.1.738-installer.jar",
++    "sha1": "gl80fr0qygllw4m9jhdimqlvrp035j08",
 +    "version": "1.5.2",
 +    "javaVersion": 8,
-+    "modloader": "vanilla"
++    "modloader": "forge"
++  }, 
++
++  "fabric-1.19": {
++    "url": "https://meta.fabricmc.net/v2/versions/loader/1.19.2/0.14.10/0.11.1/server/jar",
++    "sha1": "3w4b5p9b6m0dbcvv75imfbqb4y8g0bd1",
++    "version": "1.19.2",
++    "javaVersion": 17,
++    "modloader": "fabric"
 +  },
-+  "vanilla-1.4": {
-+    "url": "https://launcher.mojang.com/v1/objects/2f0ec8efddd2f2c674c77be9ddb370b727dec676/server.jar",
-+    "sha1": "2f0ec8efddd2f2c674c77be9ddb370b727dec676",
-+    "version": "1.4.7",
-+    "javaVersion": 8,
-+    "modloader": "vanilla"
++  "fabric-1.18": {
++    "url": "https://meta.fabricmc.net/v2/versions/loader/1.18.2/0.14.10/0.11.1/server/jar",
++    "sha1": "kqzi55rn17zkchhlks6zi6w1rblrjqyh",
++    "version": "1.18.2",
++    "javaVersion": 17,
++    "modloader": "fabric"
 +  },
-+  "vanilla-1.3": {
-+    "url": "https://launcher.mojang.com/v1/objects/3de2ae6c488135596e073a9589842800c9f53bfe/server.jar",
-+    "sha1": "3de2ae6c488135596e073a9589842800c9f53bfe",
-+    "version": "1.3.2",
-+    "javaVersion": 8,
-+    "modloader": "vanilla"
++  "fabric-1.17": {
++    "url": "https://meta.fabricmc.net/v2/versions/loader/1.17.1/0.14.10/0.11.1/server/jar",
++    "sha1": "rggh5lvhhs1d4f6khicl507sb6ysxvad",
++    "version": "1.17.1",
++    "javaVersion": 16,
++    "modloader": "fabric"
 +  },
-+  "vanilla-1.2": {
-+    "url": "https://launcher.mojang.com/v1/objects/d8321edc9470e56b8ad5c67bbd16beba25843336/server.jar",
-+    "sha1": "d8321edc9470e56b8ad5c67bbd16beba25843336",
-+    "version": "1.2.5",
++  "fabric-1.16": {
++    "url": "https://meta.fabricmc.net/v2/versions/loader/1.16.5/0.14.10/0.11.1/server/jar",
++    "sha1": "kmf5prn8jx8i49awf8aa3mkw000i6zkp",
++    "version": "1.16.5",
 +    "javaVersion": 8,
-+    "modloader": "vanilla"
-+  }
-+}
-diff --git a/pkgs/games/minecraft-servers/versions.json b/pkgs/games/minecraft-servers/versions.json
-deleted file mode 100644
-index 8dce87bb301d..000000000000
---- a/pkgs/games/minecraft-servers/versions.json
-+++ /dev/null
-@@ -1,110 +0,0 @@
--{
--  "1.19": {
--    "url": "https://piston-data.mojang.com/v1/objects/f69c284232d7c7580bd89a5a4931c3581eae1378/server.jar",
--    "sha1": "f69c284232d7c7580bd89a5a4931c3581eae1378",
--    "version": "1.19.2",
--    "javaVersion": 17
--  },
--  "1.18": {
--    "url": "https://launcher.mojang.com/v1/objects/c8f83c5655308435b3dcf03c06d9fe8740a77469/server.jar",
--    "sha1": "c8f83c5655308435b3dcf03c06d9fe8740a77469",
--    "version": "1.18.2",
--    "javaVersion": 17
--  },
--  "1.17": {
--    "url": "https://launcher.mojang.com/v1/objects/a16d67e5807f57fc4e550299cf20226194497dc2/server.jar",
--    "sha1": "a16d67e5807f57fc4e550299cf20226194497dc2",
--    "version": "1.17.1",
--    "javaVersion": 16
--  },
--  "1.16": {
--    "url": "https://launcher.mojang.com/v1/objects/1b557e7b033b583cd9f66746b7a9ab1ec1673ced/server.jar",
--    "sha1": "1b557e7b033b583cd9f66746b7a9ab1ec1673ced",
--    "version": "1.16.5",
--    "javaVersion": 8
--  },
--  "1.15": {
--    "url": "https://launcher.mojang.com/v1/objects/bb2b6b1aefcd70dfd1892149ac3a215f6c636b07/server.jar",
--    "sha1": "bb2b6b1aefcd70dfd1892149ac3a215f6c636b07",
--    "version": "1.15.2",
--    "javaVersion": 8
--  },
--  "1.14": {
--    "url": "https://launcher.mojang.com/v1/objects/3dc3d84a581f14691199cf6831b71ed1296a9fdf/server.jar",
--    "sha1": "3dc3d84a581f14691199cf6831b71ed1296a9fdf",
--    "version": "1.14.4",
--    "javaVersion": 8
--  },
--  "1.13": {
--    "url": "https://launcher.mojang.com/v1/objects/3737db93722a9e39eeada7c27e7aca28b144ffa7/server.jar",
--    "sha1": "3737db93722a9e39eeada7c27e7aca28b144ffa7",
--    "version": "1.13.2",
--    "javaVersion": 8
--  },
--  "1.12": {
--    "url": "https://launcher.mojang.com/v1/objects/886945bfb2b978778c3a0288fd7fab09d315b25f/server.jar",
--    "sha1": "886945bfb2b978778c3a0288fd7fab09d315b25f",
--    "version": "1.12.2",
--    "javaVersion": 8
--  },
--  "1.11": {
--    "url": "https://launcher.mojang.com/v1/objects/f00c294a1576e03fddcac777c3cf4c7d404c4ba4/server.jar",
--    "sha1": "f00c294a1576e03fddcac777c3cf4c7d404c4ba4",
--    "version": "1.11.2",
--    "javaVersion": 8
--  },
--  "1.10": {
--    "url": "https://launcher.mojang.com/v1/objects/3d501b23df53c548254f5e3f66492d178a48db63/server.jar",
--    "sha1": "3d501b23df53c548254f5e3f66492d178a48db63",
--    "version": "1.10.2",
--    "javaVersion": 8
--  },
--  "1.9": {
--    "url": "https://launcher.mojang.com/v1/objects/edbb7b1758af33d365bf835eb9d13de005b1e274/server.jar",
--    "sha1": "edbb7b1758af33d365bf835eb9d13de005b1e274",
--    "version": "1.9.4",
--    "javaVersion": 8
--  },
--  "1.8": {
--    "url": "https://launcher.mojang.com/v1/objects/b58b2ceb36e01bcd8dbf49c8fb66c55a9f0676cd/server.jar",
--    "sha1": "b58b2ceb36e01bcd8dbf49c8fb66c55a9f0676cd",
--    "version": "1.8.9",
--    "javaVersion": 8
--  },
--  "1.7": {
--    "url": "https://launcher.mojang.com/v1/objects/4cec86a928ec171fdc0c6b40de2de102f21601b5/server.jar",
--    "sha1": "4cec86a928ec171fdc0c6b40de2de102f21601b5",
--    "version": "1.7.9",
--    "javaVersion": 8
--  },
--  "1.6": {
--    "url": "https://launcher.mojang.com/v1/objects/050f93c1f3fe9e2052398f7bd6aca10c63d64a87/server.jar",
--    "sha1": "050f93c1f3fe9e2052398f7bd6aca10c63d64a87",
--    "version": "1.6.4",
--    "javaVersion": null
--  },
--  "1.5": {
--    "url": "https://launcher.mojang.com/v1/objects/f9ae3f651319151ce99a0bfad6b34fa16eb6775f/server.jar",
--    "sha1": "f9ae3f651319151ce99a0bfad6b34fa16eb6775f",
--    "version": "1.5.2",
--    "javaVersion": 8
--  },
--  "1.4": {
--    "url": "https://launcher.mojang.com/v1/objects/2f0ec8efddd2f2c674c77be9ddb370b727dec676/server.jar",
--    "sha1": "2f0ec8efddd2f2c674c77be9ddb370b727dec676",
--    "version": "1.4.7",
--    "javaVersion": 8
--  },
--  "1.3": {
--    "url": "https://launcher.mojang.com/v1/objects/3de2ae6c488135596e073a9589842800c9f53bfe/server.jar",
--    "sha1": "3de2ae6c488135596e073a9589842800c9f53bfe",
--    "version": "1.3.2",
--    "javaVersion": 8
--  },
--  "1.2": {
--    "url": "https://launcher.mojang.com/v1/objects/d8321edc9470e56b8ad5c67bbd16beba25843336/server.jar",
--    "sha1": "d8321edc9470e56b8ad5c67bbd16beba25843336",
--    "version": "1.2.5",
--    "javaVersion": 8
--  }
--}
++    "modloader": "fabric"
++  },
++  "fabric-1.15": {
++    "url": "https://meta.fabricmc.net/v2/versions/loader/1.15.2/0.14.10/0.11.1/server/jar",
++    "sha1": "50p9iwcwjkrm40p48g5s38c6xb52qmgc",
++    "version": "1.15.2",
++    "javaVersion": 8,
++    "modloader": "fabric"
++  },
++  "fabric-1.14": {
++    "url": "https://meta.fabricmc.net/v2/versions/loader/1.14.4/0.14.10/0.11.1/server/jar",
++    "sha1": "wy9nkk5a0iphy1isv268a5ib1sdlkld2",
++    "version": "1.14.4",
++    "javaVersion": 8,
++    "modloader": "fabric"
+   }
+ }
++
