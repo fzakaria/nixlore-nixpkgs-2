@@ -1,13 +1,13 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] matrix-appservice-discord: 1.0.0 -> 3.1.0
-Date: Sun, 06 Nov 2022 23:31:39 +0000
-Message-ID: <186316.rc1014913233@nixpkgs.nixlore.dev>
+Date: Sun, 06 Nov 2022 23:39:21 +0000
+Message-ID: <186316.rc1014914440@nixpkgs.nixlore.dev>
 In-Reply-To: <186316.rc998193755@nixpkgs.nixlore.dev>
 References: <186316@nixpkgs.nixlore.dev> <186316.rc998193755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186316#discussion_r1014913233
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186316#discussion_r1014914440
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +      # Because appservice-discord does not really make use of this library
 > +      # anyway, we can snip it off to neutralise loading errors.
 
-You resolved this without responding -- mind sharing your opinion?
+My email reply landed outside of the thread it seems:
+https://github.com/NixOS/nixpkgs/pull/186316#issuecomment-1282450133
