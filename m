@@ -1,27 +1,27 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nextcloud25: use openssl 1.1 as a PHP extension to fix RC4 encryption
-Date: Sun, 06 Nov 2022 17:47:34 +0000
-Message-ID: <198470.rc1014868094@nixpkgs.nixlore.dev>
-In-Reply-To: <198470.rc1014867852@nixpkgs.nixlore.dev>
-References: <198470@nixpkgs.nixlore.dev> <198470.rc1014867852@nixpkgs.nixlore.dev>
+Date: Sun, 06 Nov 2022 17:50:34 +0000
+Message-ID: <198470.rc1014868430@nixpkgs.nixlore.dev>
+In-Reply-To: <198470.patch.35b146ca31ea@nixpkgs.nixlore.dev>
+References: <198470@nixpkgs.nixlore.dev> <198470.patch.35b146ca31ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198470#discussion_r1014868094
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198470#discussion_r1014868430
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -80,6 +85,35 @@ in {
+> @@ -640,6 +674,16 @@ in {
 > [...]
-> +        This option uses OpenSSL PHP extension linked against OpenSSL 1.x rather
-> +        than latest OpenSSL (≥ 3), this is not recommended except if you need
-> +        it.
+> +          You enabled OpenSSL 1.x for NextCloud, this is not necessary except if you
+> +          are running a RC4-based server side encryption, we advise you to disable server-side
+> +          encryption and disable this option to run using OpenSSL 3.x.
 > +
-> +        Server-side encryption in NextCloud uses RC4 ciphers, a broken cipher
-> +        since ~2004.
+> +          See <https://docs.nextcloud.com/server/latest/admin_manual/configuration_files/encryption_configuration.html#disabling-encryption>
+> +          on how to disable server-side encryption.
 > +
-> +        This cipher has been disabled in OpenSSL ≥ 3 and require
+> +          If you think this warning is unwarranted, please open an issue in nixpkgs.
 
-done
+IMHO the last sentence can be left out.
