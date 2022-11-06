@@ -1,25 +1,15 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "obfusk" <obfusk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clingcon: 5.0.0 -> 5.2.0 and fix build
-Date: Sun, 06 Nov 2022 23:51:44 +0000
-Message-ID: <199929.r1169675784@nixpkgs.nixlore.dev>
-In-Reply-To: <199929@nixpkgs.nixlore.dev>
-References: <199929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: fix name for obfusk
+Date: Sun, 06 Nov 2022 23:52:25 +0000
+Message-ID: <199930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199929#pullrequestreview-1169675784
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199930
+X-GitHub-Login: obfusk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-[Changelog](https://github.com/potassco/clingcon/blob/master/CHANGES.md) looks fine
-
-Result of `nixpkgs-review pr 199929` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- clingcon
-
-Reviewed-by: raphaelr <raphaelr@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/199930
+base-commit: 4f150a789fd17e11edd3760b62737f5289eb0e54
