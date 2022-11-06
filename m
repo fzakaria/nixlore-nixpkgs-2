@@ -1,21 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.zamg: 0.1.1 -> 0.1.2
-Date: Sun, 06 Nov 2022 11:24:20 +0000
-Message-ID: <199840.c1304778026@nixpkgs.nixlore.dev>
-In-Reply-To: <199840@nixpkgs.nixlore.dev>
-References: <199840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] json-schema-for-humans: 0.41.8 -> 0.42.1
+Date: Sun, 06 Nov 2022 11:26:15 +0000
+Message-ID: <199832.r1169580822@nixpkgs.nixlore.dev>
+In-Reply-To: <199832@nixpkgs.nixlore.dev>
+References: <199832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199840#issuecomment-1304778026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199832#pullrequestreview-1169580822
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 199840` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+Change looks good to me.
 
-- home-assistant-component-tests.zamg
-- python310Packages.zamg
-- python39Packages.zamg
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
