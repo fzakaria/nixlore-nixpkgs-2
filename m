@@ -1,19 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sh: disable flaky tests
-Date: Sun, 06 Nov 2022 17:00:58 +0000
-Message-ID: <199441.r1169626691@nixpkgs.nixlore.dev>
-In-Reply-To: <199441@nixpkgs.nixlore.dev>
-References: <199441@nixpkgs.nixlore.dev>
+Subject: Re: Packaging request: tuxedo-control-center
+Date: Sun, 06 Nov 2022 17:08:40 +0000
+Message-ID: <199506.c1304847911@nixpkgs.nixlore.dev>
+In-Reply-To: <199506@nixpkgs.nixlore.dev>
+References: <199506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199441#pullrequestreview-1169626691
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199506#issuecomment-1304847911
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks OK to me. If `unittest` isn't compatible with `disabledTests` a patch seems like a good solution.
-
-Reviewed-by: toonn <toonn@users.noreply.github.com>
+Duplicate of https://github.com/NixOS/nixpkgs/issues/132206.
