@@ -1,82 +1,83 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python310Packages.spyder-kernels: 2.3.3 -> 2.4.0
-Date: Sun, 06 Nov 2022 18:56:17 +0000
-Message-ID: <199884.patch.2a9615d0d071@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python310Packages.qtawesome: 1.1.1 -> 1.2.1
+Date: Sun, 06 Nov 2022 18:56:18 +0000
+Message-ID: <199884.patch.ad8c505447ad@nixpkgs.nixlore.dev>
 In-Reply-To: <199884@nixpkgs.nixlore.dev>
 References: <199884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199884/commits/2a9615d0d071a3c9d4f8336c20032c5621785a5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199884/commits/ad8c505447ad365aa0824c1800ca444d598b9988
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/spyder-kernels/default.nix | 35 +++++++++++++++----
- 1 file changed, 29 insertions(+), 6 deletions(-)
+ .../python-modules/qtawesome/default.nix      | 44 +++++++++++++------
+ 1 file changed, 31 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/spyder-kernels/default.nix b/pkgs/development/python-modules/spyder-kernels/default.nix
-index 743be37b5130..f39b03763c81 100644
---- a/pkgs/development/python-modules/spyder-kernels/default.nix
-+++ b/pkgs/development/python-modules/spyder-kernels/default.nix
-@@ -1,30 +1,53 @@
--{ lib, buildPythonPackage, fetchPypi, cloudpickle, ipykernel, wurlitzer,
--  jupyter-client, pyzmq }:
+diff --git a/pkgs/development/python-modules/qtawesome/default.nix b/pkgs/development/python-modules/qtawesome/default.nix
+index 4bb3303af467..b4e02e77b229 100644
+--- a/pkgs/development/python-modules/qtawesome/default.nix
++++ b/pkgs/development/python-modules/qtawesome/default.nix
+@@ -1,29 +1,47 @@
+-{ lib, buildPythonPackage, fetchPypi, qtpy, six, pyqt5, pytest }:
 +{ lib
 +, buildPythonPackage
-+, cloudpickle
-+, fetchPypi
-+, ipykernel
-+, ipython
-+, jupyter-client
-+, packaging
++, fetchFromGitHub
++, pyqt5
++, pytestCheckHook
 +, pythonOlder
-+, pyxdg
-+, pyzmq
-+, wurlitzer
++, qtpy
 +}:
  
  buildPythonPackage rec {
-   pname = "spyder-kernels";
--  version = "2.3.3";
-+  version = "2.4.0";
+-  pname = "QtAwesome";
+-  version = "1.1.1";
++  pname = "qtawesome";
++  version = "1.2.1";
 +  format = "setuptools";
-+
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "ec02e200231fa68a146a93845890aa0432a7edcba14bf811ff6975cf9acdab5d";
+-  };
 +  disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-7luJo7S/n88jDJRhJx1WuF5jhmeRHrrdxinbBbXuRxc=";
-+    hash = "sha256-O9MvvjChUKucztvVvrbd04veHZqHeNpS9+30ILv7jlE=";
-   };
+-  propagatedBuildInputs = [ qtpy six ];
++  src = fetchFromGitHub {
++    owner = "spyder-ide";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-KcYCXrTP8ED5j/VTLTw7a8zotDSqIu9ultmwp8Ip5nM=";
++  };
  
-   propagatedBuildInputs = [
-     cloudpickle
-     ipykernel
--    wurlitzer
-+    ipython
-     jupyter-client
-+    packaging
-+    pyxdg
-     pyzmq
-+    wurlitzer
-   ];
+-  checkInputs = [ pyqt5 pytest ];
++  propagatedBuildInputs = [
++    pyqt5
++    qtpy
++  ];
  
-   postPatch = ''
--    substituteInPlace setup.py --replace "ipython>=7.31.1,<8" "ipython"
-+    substituteInPlace setup.py \
-+      --replace "ipykernel>=6.16.1,<7" "ipykernel" \
-+      --replace "ipython>=7.31.1,<8" "ipython"
-   '';
+-  checkPhase = ''
+-    py.test
+-  '';
++  checkInputs = [
++    pytestCheckHook
++  ];
  
-   # No tests
+-  # Requires https://github.com/boylea/qtbot
++  # Requires https://github.com/boylea/qtbot which is unmaintained
    doCheck = false;
  
 +  pythonImportsCheck = [
-+    "spyder_kernels"
++    "qtawesome"
 +  ];
 +
    meta = with lib; {
-     description = "Jupyter kernels for Spyder's console";
-     homepage = "https://docs.spyder-ide.org/current/ipythonconsole.html";
+     description = "Iconic fonts in PyQt and PySide applications";
+     homepage = "https://github.com/spyder-ide/qtawesome";
+     license = licenses.mit;
++    maintainers = with maintainers; [ ];
+     platforms = platforms.linux; # fails on Darwin
+   };
+ }
