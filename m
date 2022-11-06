@@ -1,35 +1,25 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nginx: add proxyCache options
-Date: Sun, 06 Nov 2022 18:14:14 +0000
-Message-ID: <198314.c1304861381@nixpkgs.nixlore.dev>
-In-Reply-To: <198314@nixpkgs.nixlore.dev>
-References: <198314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nextcloud25: use openssl 1.1 as a PHP extension to fix RC4 encryption
+Date: Sun, 06 Nov 2022 18:20:37 +0000
+Message-ID: <198470.rc1014872143@nixpkgs.nixlore.dev>
+In-Reply-To: <198470.patch.35b146ca31ea@nixpkgs.nixlore.dev>
+References: <198470@nixpkgs.nixlore.dev> <198470.patch.35b146ca31ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198314#issuecomment-1304861381
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198470#discussion_r1014872143
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we configure only one `proxy_cache_path` ?
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -80,6 +85,35 @@ in {
+>  
+>    options.services.nextcloud = {
+>      enable = mkEnableOption (lib.mdDoc "nextcloud");
+> +
+> +    enableBrokenCiphersForSSE = mkOption {
+> +      type = types.bool;
+> +      default = false;
 
-Are you talking about this variant?:
-```
-  proxy_cache_path /var/cache/nginx keys_zone=${cfg.extraOptions}
-```
-
-Advanced settings are needed so that can flexibly configure caching for a virtual host:
-```
-        locations."@proxy" = {
-...
-          extraConfig = ''
-            ${nginxProxyHeaders}
-            proxy_pass_header Server;
-            proxy_buffering on;
-            proxy_redirect off;
-            proxy_cache ${config.services.nginx.proxyCache.keysZoneName};
-            proxy_cache_valid 200 7d;
-            proxy_cache_valid 410 24h;
-...
-```
+Maybe we can make this default to true depending on the stateVersion, to avoid breakages? Not sure.
