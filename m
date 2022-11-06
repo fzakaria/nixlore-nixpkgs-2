@@ -1,19 +1,22 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "BeneSim" <BeneSim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib/sources: remove 2 usages of toString on a path which will be read using fileContents
-Date: Sun, 06 Nov 2022 18:45:39 +0000
-Message-ID: <199812.c1304867184@nixpkgs.nixlore.dev>
-In-Reply-To: <199812@nixpkgs.nixlore.dev>
-References: <199812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] photoprism: init at 221102-905925b4d
+Date: Sun, 06 Nov 2022 18:47:30 +0000
+Message-ID: <199674.rc1014875408@nixpkgs.nixlore.dev>
+In-Reply-To: <199674.rc1014871220@nixpkgs.nixlore.dev>
+References: <199674@nixpkgs.nixlore.dev> <199674.rc1014871220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199812#issuecomment-1304867184
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199674#discussion_r1014875408
+X-GitHub-Login: BeneSim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Getting the following in `nix flake check` / `nix build -f ./pkgs/top-level/release.nix tarball`
-> ... 
-> remember to use [NixOS/nix#6530](https://github.com/NixOS/nix/pull/6530)
+> diff --git a/pkgs/servers/photoprism/default.nix b/pkgs/servers/photoprism/default.nix
+> @@ -0,0 +1,86 @@
+> +{ pkgs, lib, stdenv, fetchFromGitHub, fetchzip, darktable, rawtherapee, ffmpeg, libheif, exiftool, nixosTests, makeWrapper }:
+> +
+> +let
+> +  version = "221102-905925b4d";
 
-those commands work on master
+I think that's just their versioning scheme. According to the phrasing in https://github.com/photoprism/photoprism/blob/7a295cab4931d15d685e272b9363c734cfe78c0f/README.md?plain=1#L47, those releases are considered stable. Should I contact the developer to make sure?
