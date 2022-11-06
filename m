@@ -1,44 +1,48 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] lispPackagesLite: pure Nix: Common Lisp modules without QuickLisp
-Date: Sun, 06 Nov 2022 18:22:42 +0000
-Message-ID: <199851.c1304862967@nixpkgs.nixlore.dev>
-In-Reply-To: <199851@nixpkgs.nixlore.dev>
-References: <199851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] portmod: 2.1.0 -> 2.4.2, bsatool2: init at 2.0.1
+Date: Sun, 06 Nov 2022 18:24:57 +0000
+Message-ID: <199879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199851#issuecomment-1304862967
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199879
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, this is a POC to evaluate what it's like to live without QuickLisp.
+###### Description of changes
 
-I didn't put this in the rationale but maybe I should: I did some digging into quicklisp before going down this road, and realized that QuickLisp:
+1. Update portmod from 2.1.0 to 2.4.2
+2. Add bsatool2 as a binary. It should fix the problem of portmod not working with fallout: new vegas and other, more recent Bethesda games. Turns out this actually isn’t needed, but I’ll still keep it, as I already needed a tool like this in the past, and might need one again in the future.
 
-- doesn't use SSL
-- doesn't offer SHA
-- Offers MD5 but doesn't actually ever check that, afai can tell¹
-- All depends on 1 man (pretty crucial bus factor)
-- Is upgraded at Zach's behest, not when the community thinks it's best
-- Adding new packages: again, all at Zach's discretion
+###### Things done
 
-It led me down a rabbit hole where I realized that QuickLisp is a solution to a world of Common Lisp without Nix. Nix itself is a better quicklisp, and it's worth seeing what it looks like to embrace that.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-While Googling this I came across this Hacker News comment that put me on to this thinking: https://news.ycombinator.com/item?id=13097333
+I checked that it work well with Morrowind. I add two issues, related to updating:
+1. The metadatas should be update (``portmod sync``)
+2. With morrowind, I add to unmerge openmw-config and merge configtool (``portmod <prefix> merge -C openmw-config`` and ``portmod morrowind merge configtool``. But it seems that everything depends on configtool.)
 
-Note from that thread:
-
->  I hope to improve the documentation and security of Quicklisp in the next few months. It will depend on funding.
-
-— Zach, Dec 2016
-
-Almost 6 years later: still HTTP, still MD5, and that's assuming the hashes are even checked.
-
-The main benefit of QuickLisp is "just list your dependencies and you are good to go." But Nix offers the same.
-
-Not to cast any shade on Zach! I met him personally and he was the loveliest person you could imagine him to be. You pretty much have to be, to volunteer this much time to the community. I'm very grateful, this isn't a protest against QuickLisp. Just an acknowledgement that Nix is a solution to the same problem, worth exploring.
+Fix https://github.com/NixOS/nixpkgs/issues/198109 and should fix https://github.com/NixOS/nixpkgs/issues/197624 (untested for now)
 
 ---
-
-¹  Please don't pin me on this, I would want to confirm with Zach before committing libel :). I looked around the QL codebase and didn't find any MD5 verification. The clearest hint I have that no hashes are checked is that afaik, he'd need to include an MD5 hash implementation in quicklisp for bootstrapping, and I haven't seen one. And regardless, if at least the manifests included sha256 it wouldn't matter what QL did as we could check it in Nix. But there's only an MD5 in there.
+GitHub: https://github.com/NixOS/nixpkgs/pull/199879
+base-commit: 1d442b3b685ca474f22f6f0a16395838eb7f2803
