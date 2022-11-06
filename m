@@ -1,94 +1,55 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python310Packages.qtconsole: 5.3.2 -> 5.4.0
-Date: Sun, 06 Nov 2022 18:56:20 +0000
-Message-ID: <199884.patch.70619cbff75d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python310Packages.spyder: 5.3.3 -> 5.4.0
+Date: Sun, 06 Nov 2022 18:56:21 +0000
+Message-ID: <199884.patch.7e07e3454709@nixpkgs.nixlore.dev>
 In-Reply-To: <199884@nixpkgs.nixlore.dev>
 References: <199884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199884/commits/70619cbff75debaa3189fcca3278e952b4a9959a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199884/commits/7e07e34547097d06836a4336d3910c9a770152f8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/qtconsole/default.nix      | 47 +++++++++++++------
- 1 file changed, 33 insertions(+), 14 deletions(-)
+ pkgs/development/python-modules/spyder/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qtconsole/default.nix b/pkgs/development/python-modules/qtconsole/default.nix
-index aae38c944958..5c618b418931 100644
---- a/pkgs/development/python-modules/qtconsole/default.nix
-+++ b/pkgs/development/python-modules/qtconsole/default.nix
-@@ -1,38 +1,57 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, nose
--, isPy27
--, mock
--, traitlets
-+, ipykernel
- , jupyter_core
- , jupyter-client
+diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
+index a5e11ebc6f00..bb744b2abab4 100644
+--- a/pkgs/development/python-modules/spyder/default.nix
++++ b/pkgs/development/python-modules/spyder/default.nix
+@@ -21,6 +21,7 @@
+ , psutil
  , pygments
--, ipykernel
- , pyqt5
-+, pytestCheckHook
-+, pythonOlder
-+, pyzmq
- , qtpy
-+, traitlets
- }:
+ , pylint
++, pylint-venv
+ , pyls-spyder
+ , pyopengl
+ , pyqtwebengine
+@@ -45,14 +46,14 @@
  
  buildPythonPackage rec {
-   pname = "qtconsole";
--  version = "5.3.2";
+   pname = "spyder";
+-  version = "5.3.3";
 +  version = "5.4.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-jq3wEug6sBgpWAPCR8arfqzT1aseHYig83/c/auSlaM=";
-+    hash = "sha256-V3SOov0mMgoLd626IBMc+7E4GMfJbYP6/LEQ/1X1izU=";
+-    hash = "sha256-vWhwn07zgHX7/7uAz0ekNwnAiKLECCBzBq47TtTaHfE=";
++    hash = "sha256-nZ+rw5qALSdu+nbaAtGA7PLW6XjcjeZvuPd4a5WtZkw=";
    };
  
--  checkInputs = [ nose ] ++ lib.optionals isPy27 [mock];
--  propagatedBuildInputs = [traitlets jupyter_core jupyter-client pygments ipykernel pyqt5 qtpy];
-+  propagatedBuildInputs = [
-+    ipykernel
-+    jupyter_core
-+    jupyter-client
-+    pygments
-+    pyqt5
-+    pyzmq
-+    qtpy
-+    traitlets
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
-   # : cannot connect to X server
-   doCheck = false;
- 
--  meta = {
-+  pythonImportsCheck = [
-+    "qtconsole"
-+  ];
-+
-+  meta = with lib; {
-     description = "Jupyter Qt console";
--    homepage = "https://jupyter.org/";
--    license = lib.licenses.bsd3;
--    platforms = lib.platforms.unix;
--    maintainers = with lib.maintainers; [ fridh ];
-+    homepage = "https://qtconsole.readthedocs.io/";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ fridh ];
-+    platforms = platforms.unix;
-   };
- }
+   nativeBuildInputs = [
+@@ -75,6 +76,7 @@ buildPythonPackage rec {
+     numpydoc
+     psutil
+     pygments
++    pylint-venv
+     pyls-spyder
+     pyopengl
+     pyqtwebengine
