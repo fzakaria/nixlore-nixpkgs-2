@@ -1,19 +1,21 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gurk-rs: 0.2.5 -> 0.3.0
-Date: Sun, 06 Nov 2022 11:23:38 +0000
-Message-ID: <199793.r1169580468@nixpkgs.nixlore.dev>
-In-Reply-To: <199793@nixpkgs.nixlore.dev>
-References: <199793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.zamg: 0.1.1 -> 0.1.2
+Date: Sun, 06 Nov 2022 11:24:20 +0000
+Message-ID: <199840.c1304778026@nixpkgs.nixlore.dev>
+In-Reply-To: <199840@nixpkgs.nixlore.dev>
+References: <199840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199793#pullrequestreview-1169580468
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199840#issuecomment-1304778026
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 199840` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM, thank you very much! ☺️🍻
+  3 packages built:
 
-Reviewed-by: devhell <devhell@users.noreply.github.com>
+- home-assistant-component-tests.zamg
+- python310Packages.zamg
+- python39Packages.zamg
