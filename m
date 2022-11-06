@@ -1,22 +1,19 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonup-qt: init at 2.7.4
-Date: Sun, 06 Nov 2022 16:16:56 +0000
-Message-ID: <199294.rc1014856655@nixpkgs.nixlore.dev>
-In-Reply-To: <199294.rc1014726498@nixpkgs.nixlore.dev>
-References: <199294@nixpkgs.nixlore.dev> <199294.rc1014726498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/doc: render option values using `lib.generators.toPretty`
+Date: Sun, 06 Nov 2022 16:18:37 +0000
+Message-ID: <199363.c1304836870@nixpkgs.nixlore.dev>
+In-Reply-To: <199363@nixpkgs.nixlore.dev>
+References: <199363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199294#discussion_r1014856655
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199363#issuecomment-1304836870
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/protonup-qt/default.nix b/pkgs/applications/misc/protonup-qt/default.nix
-> @@ -0,0 +1,32 @@
-> +{ appimageTools, fetchurl, lib }:
-> +let
-> +  pname = "protonup-qt-bin";
-> +  name = "protonup-qt";
+> > more advanced systems would have to re-parse examples.
+> 
+> What do you have in mind?
 
-Using  `mv $out/bin/{${pname}-${version},${pname}}`, because using `${name}` will fail because it hasn't been declared. The package you linked manually declares `name = "${pname}-${version}"` but I'd rather avoid that.
+you know the kind of example boxes multi-language frameworks tend to have, with one example in many different languages? that kind of thing. it's sufficiently out there to not optimize for, and less fancy but more useful things like syntax highlighting or crosslinking between options don't work with literal examples anyway, so those have to be reparsed no matter what.
