@@ -1,15 +1,22 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-tools: 31.0.3p1 -> 33.0.3
-Date: Sun, 06 Nov 2022 15:56:30 +0000
-Message-ID: <199212.merged.1667750190@nixpkgs.nixlore.dev>
-In-Reply-To: <199212@nixpkgs.nixlore.dev>
-References: <199212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonup-qt: init at 2.7.4
+Date: Sun, 06 Nov 2022 16:04:43 +0000
+Message-ID: <199294.rc1014854869@nixpkgs.nixlore.dev>
+In-Reply-To: <199294.rc1014726498@nixpkgs.nixlore.dev>
+References: <199294@nixpkgs.nixlore.dev> <199294.rc1014726498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199212
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199294#discussion_r1014854869
+X-GitHub-Login: michaelBelsanti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3cbd455a2d53d78b44930060a1219591d6fccf06.
+> diff --git a/pkgs/applications/misc/protonup-qt/default.nix b/pkgs/applications/misc/protonup-qt/default.nix
+> @@ -0,0 +1,32 @@
+> +{ appimageTools, fetchurl, lib }:
+> +let
+> +  pname = "protonup-qt-bin";
+> +  name = "protonup-qt";
+
+Got it, I'll remove the name declaration and rename it like this.
