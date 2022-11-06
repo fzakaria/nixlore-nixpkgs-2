@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] numix-icon-theme-circle: 22.10.31 -> 22.11.05
-Date: Sun, 06 Nov 2022 20:42:52 +0000
-Message-ID: <199900.patch.55773459bbc9@nixpkgs.nixlore.dev>
-In-Reply-To: <199900@nixpkgs.nixlore.dev>
-References: <199900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.thumbnail: 0.4.9 -> 0.5.1
+Date: Sun, 06 Nov 2022 20:45:55 +0000
+Message-ID: <199624.merged.1667767555@nixpkgs.nixlore.dev>
+In-Reply-To: <199624@nixpkgs.nixlore.dev>
+References: <199624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199900/commits/55773459bbc9531a51add4abfe1e994c1831847a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199624
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/numix-icon-theme-circle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/data/icons/numix-icon-theme-circle/default.nix b/pkgs/data/icons/numix-icon-theme-circle/default.nix
-index 80c870a419b3..204a904bcf38 100644
---- a/pkgs/data/icons/numix-icon-theme-circle/default.nix
-+++ b/pkgs/data/icons/numix-icon-theme-circle/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "numix-icon-theme-circle";
--  version = "22.10.31";
-+  version = "22.11.05";
- 
-   src = fetchFromGitHub {
-     owner = "numixproject";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-FuXCQkSSSmIx6ZsVUqvOTGZrrvobITF9n9N0phoS49U=";
-+    sha256 = "sha256-1SeXPkqBakqJMys5GQXdcSkI2I/VpnEWD1BZAHFWfCs=";
-   };
- 
-   nativeBuildInputs = [ gtk3 ];
+Merged into master as b2e7ef36979eefcaa9ffd62c4bc2a0ce395c1be3.
