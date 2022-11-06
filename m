@@ -1,48 +1,45 @@
 From: "K1aymore" <klaymorer@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] Added self as maintainer
-Date: Sun, 06 Nov 2022 19:59:26 +0000
-Message-ID: <199893.patch.3b34b38e198d@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] Fix trailing whitespace
+Date: Sun, 06 Nov 2022 19:59:27 +0000
+Message-ID: <199893.patch.7a65e2c77eea@nixpkgs.nixlore.dev>
 In-Reply-To: <199893@nixpkgs.nixlore.dev>
 References: <199893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199893/commits/3b34b38e198dac61f01171f8928db28e35d2d308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199893/commits/7a65e2c77eea886293838608f9e7c438903d7cfd
 X-GitHub-Login: K1aymore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix             | 6 ++++++
- pkgs/games/minecraft-servers/derivation.nix | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ pkgs/games/minecraft-servers/servers.json | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 85dfc9c1f008..5b4814de93aa 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6998,6 +6998,12 @@
-     githubId = 66669;
-     name = "Jeff Zellner";
-   };
-+  k1aymore = {
-+    email = "klaymorer@protonmail.com";
-+    name = "Carl Klay";
-+    github = "K1aymore";
-+    githubId = 75699983;
-+  };
-   k3a = {
-     email = "git+nix@catmail.app";
-     name = "Mario Hros";
-diff --git a/pkgs/games/minecraft-servers/derivation.nix b/pkgs/games/minecraft-servers/derivation.nix
-index 5e153d439bbf..5eb13064afee 100644
---- a/pkgs/games/minecraft-servers/derivation.nix
-+++ b/pkgs/games/minecraft-servers/derivation.nix
-@@ -32,6 +32,6 @@ stdenv.mkDerivation {
-     sourceProvenance = with sourceTypes; [ binaryBytecode ];
-     license = licenses.unfreeRedistributable;
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ thoughtpolice tomberek costrouc jyooru ];
-+    maintainers = with maintainers; [ thoughtpolice tomberek costrouc jyooru k1aymore ];
-   };
+diff --git a/pkgs/games/minecraft-servers/servers.json b/pkgs/games/minecraft-servers/servers.json
+index c5287ef04f20..9f872077164b 100644
+--- a/pkgs/games/minecraft-servers/servers.json
++++ b/pkgs/games/minecraft-servers/servers.json
+@@ -125,7 +125,6 @@
+     "javaVersion": 8,
+     "modloader": "vanilla"
+   },
+-
+   "forge-1.19": {
+     "url": "https://maven.minecraftforge.net/net/minecraftforge/forge/1.19.2-43.1.1/forge-1.19.2-43.1.1-installer.jar",
+     "sha1": "k7l9yb9gqilaisy03ahcwgnw2y3yf36y",
+@@ -230,8 +229,7 @@
+     "version": "1.5.2",
+     "javaVersion": 8,
+     "modloader": "forge"
+-  }, 
+-
++  },
+   "fabric-1.19": {
+     "url": "https://meta.fabricmc.net/v2/versions/loader/1.19.2/0.14.10/0.11.1/server/jar",
+     "sha1": "3w4b5p9b6m0dbcvv75imfbqb4y8g0bd1",
+@@ -275,4 +273,3 @@
+     "modloader": "fabric"
+   }
  }
+-
