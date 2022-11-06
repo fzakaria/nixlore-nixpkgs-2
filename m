@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mold: Unbreak on aarch64-linux
-Date: Sun, 06 Nov 2022 11:31:41 +0000
-Message-ID: <199598.merged.1667734301@nixpkgs.nixlore.dev>
-In-Reply-To: <199598@nixpkgs.nixlore.dev>
-References: <199598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.jupyter_core: 4.9.2 -> 4.11.2
+Date: Sun, 06 Nov 2022 11:34:14 +0000
+Message-ID: <199768.c1304779573@nixpkgs.nixlore.dev>
+In-Reply-To: <199768@nixpkgs.nixlore.dev>
+References: <199768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199598
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199768#issuecomment-1304779573
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c190f823d5795e3ecb3599e719fac8599fd6e68f.
+@ofborg build python39Packages.jupyterhub python39Packages.jupyterlab
+
+Trying 3.9 alone to limit concurrency on darwin.
