@@ -1,45 +1,72 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.dask: 2022.9.1 -> 2022.10.2
-Date: Sun, 06 Nov 2022 14:44:55 +0000
-Message-ID: <199857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.dask: 2022.9.1 -> 2022.10.2
+Date: Sun, 06 Nov 2022 14:44:56 +0000
+Message-ID: <199857.patch.462b6c282642@nixpkgs.nixlore.dev>
+In-Reply-To: <199857@nixpkgs.nixlore.dev>
+References: <199857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199857/commits/462b6c2826424c1db71af17f3a6160d629cb5480
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/dask/dask/blob/main/docs/source/changelog.rst#2022102
-
-And fix the test around dask and threadpoolctl on aarch64-linux.
-
-ZHF #199919 :clown_face:
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199857
-base-commit: 51e1e1ea473c78b10d873672aeb580d24c5d6b80
+ .../python-modules/dask/default.nix            | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
+index 8502c01956ec..e8682d020669 100644
+--- a/pkgs/development/python-modules/dask/default.nix
++++ b/pkgs/development/python-modules/dask/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , bokeh
+ , buildPythonPackage
++, click
+ , cloudpickle
+ , distributed
+ , fastparquet
+@@ -26,19 +27,28 @@
+ 
+ buildPythonPackage rec {
+   pname = "dask";
+-  version = "2022.9.1";
++  version = "2022.10.2";
+   format = "setuptools";
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "dask";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-4Tok9eYhi2FF+8bpKnwKT3KIRGHIMtxczTkZ6qD8x7g=";
++    hash = "sha256-zHJR2WjHigUMWtRJW25+gk1fKGKedU53BBjwx5zaodA=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      # Fix test_repartition_npartitions on platforms other than x86-64
++      url = "https://github.com/dask/dask/commit/65f40ad461c57065f981e6213e33b1d13cc9bc8f.patch";
++      hash = "sha256-KyTSms4ik1kYtL+I/huAxD+zK2AAuPkwmHA9FYk601Y=";
++    })
++  ];
++
+   propagatedBuildInputs = [
++    click
+     cloudpickle
+     fsspec
+     packaging
+@@ -109,6 +119,8 @@ buildPythonPackage rec {
+     "test_read_dir_nometa"
+   ] ++ [
+     "test_chunksize_files"
++    # TypeError: 'ArrowStringArray' with dtype string does not support reduction 'min'
++    "test_set_index_string"
+   ];
+ 
+   __darwinAllowLocalNetworking = true;
