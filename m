@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cheat: 4.3.3 -> 4.4.0
-Date: Sun, 06 Nov 2022 23:20:50 +0000
-Message-ID: <199924.patch.bc7e9b1b43b6@nixpkgs.nixlore.dev>
-In-Reply-To: <199924@nixpkgs.nixlore.dev>
-References: <199924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xfce: fix cross-compilation by using makeScopeWithSplicing
+Date: Sun, 06 Nov 2022 23:23:03 +0000
+Message-ID: <199769.c1304924175@nixpkgs.nixlore.dev>
+In-Reply-To: <199769@nixpkgs.nixlore.dev>
+References: <199769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199924/commits/bc7e9b1b43b6a429f2a9b17c11834087a9a01061
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199769#issuecomment-1304924175
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/cheat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I am not sure how to review this since I don't know too much about these mechanics. Is there a good way to practically test this that you recommend?
 
-diff --git a/pkgs/applications/misc/cheat/default.nix b/pkgs/applications/misc/cheat/default.nix
-index 33829ff12e2f..c6e6568eaa09 100644
---- a/pkgs/applications/misc/cheat/default.nix
-+++ b/pkgs/applications/misc/cheat/default.nix
-@@ -3,13 +3,13 @@
- 
- buildGoModule rec {
-   pname = "cheat";
--  version = "4.3.3";
-+  version = "4.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "cheat";
-     repo = "cheat";
-     rev = version;
--    sha256 = "sha256-cOryo70eJj2PIJ6R09Kx6lfoguYcduIiWiOBpYp8eqY=";
-+    sha256 = "sha256-lEMwPGXvgI8wtXska9ngAy9R2tr41Jq5yO6xQk9V5n4=";
-   };
- 
-   subPackages = [ "cmd/cheat" ];
+```
+nix-eval-jobs --flake ".#legacyPackages.x86_64-linux.pkgsCross.aarch64-multiplatform.xfce" 2>/dev/null --impure | jq '.drvPath | select(. != null)' | xargs nix build -v --keep-going --no-link
+```
+
+
+or if you don't want to build all the packages
+
+do 
+```
+nix build ".#pkgsCross.aarch64-multiplatform.xfce.libxfce4util"
+```
+before and after this pr
