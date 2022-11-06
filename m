@@ -1,29 +1,23 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] OpenJDK: init 19.0.1
-Date: Sun, 06 Nov 2022 05:43:22 +0000
-Message-ID: <199802.rc1014772459@nixpkgs.nixlore.dev>
-In-Reply-To: <199802.patch.e7cfa26a8684@nixpkgs.nixlore.dev>
-References: <199802@nixpkgs.nixlore.dev> <199802.patch.e7cfa26a8684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] GNOME Updates
+Date: Sun, 06 Nov 2022 06:19:19 +0000
+Message-ID: <199709.rc1014775302@nixpkgs.nixlore.dev>
+In-Reply-To: <199709.rc1014656152@nixpkgs.nixlore.dev>
+References: <199709@nixpkgs.nixlore.dev> <199709.rc1014656152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199802#discussion_r1014772459
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199709#discussion_r1014775302
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/openjdk/openjfx/19.nix b/pkgs/development/compilers/openjdk/openjfx/19.nix
-> @@ -0,0 +1,123 @@
-> [...]
-> +  };
-> +
-> +in makePackage {
-> +  pname = "openjfx-modular-sdk";
-> +
-> +  gradleProperties = ''
-> +    COMPILE_MEDIA = true
-> +    COMPILE_WEBKIT = false
+> diff --git a/pkgs/applications/virtualization/libgovirt/default.nix b/pkgs/applications/virtualization/libgovirt/default.nix
+> @@ -11,13 +11,13 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "libgovirt";
+> -  version = "0.3.8";
+> +  version = "0.3.9";
 
-Is there any chance to enable this? JabRef uses webkit and currently uses the lib from maven with a hack.
-
-https://github.com/NixOS/nixpkgs/blob/5a38d85664a26d71fa9a1eb404035c71a8d3d870/pkgs/applications/office/jabref/default.nix#L119
+I will go with A), thanks a lot for looking into this.
