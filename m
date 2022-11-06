@@ -1,17 +1,29 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "booklearner" <booklearner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/systems/parse.nix: mkSkeletonFromList: improve readability
-Date: Sat, 05 Nov 2022 17:00:45 +0000
-Message-ID: <180964.r1169441038@nixpkgs.nixlore.dev>
-In-Reply-To: <180964@nixpkgs.nixlore.dev>
-References: <180964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/alps: init module
+Date: Sun, 06 Nov 2022 21:00:55 +0000
+Message-ID: <180598.rc1014891693@nixpkgs.nixlore.dev>
+In-Reply-To: <180598.rc1014638987@nixpkgs.nixlore.dev>
+References: <180598@nixpkgs.nixlore.dev> <180598.rc1014638987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180964#pullrequestreview-1169441038
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180598#discussion_r1014891693
+X-GitHub-Login: booklearner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/alps.nix b/nixos/modules/services/web-apps/alps.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +        '';
+> +      };
+> +    };
+> +
+> +    smtps = {
+> +      port = mkOption {
+> +        type = types.port;
+> +        default = 445;
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Good catch, thanks!
+
+I opened a PR to fix this: https://github.com/NixOS/nixpkgs/pull/199905
