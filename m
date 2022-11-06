@@ -1,32 +1,27 @@
-From: "Majiir Paktu" <majiir@nabaal.net>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/plymouth: don't start Plymouth on config switch
-Date: Sun, 06 Nov 2022 00:00:30 +0000
-Message-ID: <199784.patch.bd99b3b8ff84@nixpkgs.nixlore.dev>
-In-Reply-To: <199784@nixpkgs.nixlore.dev>
-References: <199784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-smartctl-exporter: unstable-2020-11-14 -> 0.9.0
+Date: Sun, 06 Nov 2022 00:00:35 +0000
+Message-ID: <199773.rc1014743757@nixpkgs.nixlore.dev>
+In-Reply-To: <199773.rc1014737550@nixpkgs.nixlore.dev>
+References: <199773@nixpkgs.nixlore.dev> <199773.rc1014737550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199784/commits/bd99b3b8ff843f0859c27dea1cf7ad0cc9bc1753
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199773#discussion_r1014743757
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/plymouth.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix b/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
+> @@ -4,16 +4,7 @@ with lib;
+> [...]
+>    cfg = config.services.prometheus.exporters.smartctl;
+> -  format = pkgs.formats.yaml {};
+> -  configFile = format.generate "smartctl-exporter.yml" {
+> -    smartctl_exporter = {
+> -      bind_to = "${cfg.listenAddress}:${toString cfg.port}";
+> -      url_path = "/metrics";
+> -      smartctl_location = "${pkgs.smartmontools}/bin/smartctl";
+> -      collect_not_more_than_period = cfg.maxInterval;
 
-diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
-index 9b6472fea429..a1ab70938575 100644
---- a/nixos/modules/system/boot/plymouth.nix
-+++ b/nixos/modules/system/boot/plymouth.nix
-@@ -146,6 +146,9 @@ in
-     systemd.services.systemd-ask-password-plymouth.wantedBy = [ "multi-user.target" ];
-     systemd.paths.systemd-ask-password-plymouth.wantedBy = [ "multi-user.target" ];
- 
-+    # Prevent Plymouth taking over the screen during system updates.
-+    systemd.services.plymouth-start.restartIfChanged = false;
-+
-     boot.initrd.systemd = {
-       extraBin.plymouth = "${plymouth}/bin/plymouth"; # for the recovery shell
-       storePaths = [
+That's not an option, that's the content of the config file which I migrated to cli arguments. There is no config file anymore.
