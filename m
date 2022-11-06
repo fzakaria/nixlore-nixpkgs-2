@@ -1,40 +1,45 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [22.05] jami-*: backport pjsip CVE fix for jami
-Date: Sun, 06 Nov 2022 10:52:41 +0000
-Message-ID: <199833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] [22.05] Backport pjsip CVE fix for jami
+Date: Sun, 06 Nov 2022 10:52:42 +0000
+Message-ID: <199833.patch.eb8acbbcf92c@nixpkgs.nixlore.dev>
+In-Reply-To: <199833@nixpkgs.nixlore.dev>
+References: <199833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199833/commits/eb8acbbcf92cfb111abf1db6f4ff2f0abe3ac015
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-@risicle @SuperSandro2000 Sorry for the noise. I pushed the jami update to that branch by mistake.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199833
-base-commit: 42e11fb96ed365de6f4fa07306811e97cbb29c7a
+ .../networking/instant-messengers/jami/daemon.nix             | 2 +-
+ .../networking/instant-messengers/jami/pjproject-src.nix      | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/jami/daemon.nix b/pkgs/applications/networking/instant-messengers/jami/daemon.nix
+index f39b731132ea..6be849b2ae2e 100644
+--- a/pkgs/applications/networking/instant-messengers/jami/daemon.nix
++++ b/pkgs/applications/networking/instant-messengers/jami/daemon.nix
+@@ -67,7 +67,7 @@ let
+ 
+       src = fetchFromGitHub src-args;
+ 
+-      patches = old.patches ++ (map (x: patch-src + x) (readLinesToList ./config/pjsip_patches));
++      patches = map (x: patch-src + x) (readLinesToList ./config/pjsip_patches);
+     });
+ 
+   opendht-jami = opendht.override {
+diff --git a/pkgs/applications/networking/instant-messengers/jami/pjproject-src.nix b/pkgs/applications/networking/instant-messengers/jami/pjproject-src.nix
+index 76e88d887555..f8119d57ffaf 100644
+--- a/pkgs/applications/networking/instant-messengers/jami/pjproject-src.nix
++++ b/pkgs/applications/networking/instant-messengers/jami/pjproject-src.nix
+@@ -1,6 +1,6 @@
+ {
+   owner = "savoirfairelinux";
+   repo = "pjproject";
+-  rev = "e1f389d0b905011e0cb62cbdf7a8b37fc1bcde1a";
+-  sha256 = "0inpmyb6mhrzr0g309d6clkc99lddqdvyf9xajz0igvgp9pvgpza";
++  rev = "513a3f14c44b2c2652f9219ec20dea64b236b713";
++  hash = "sha256-93AlJGMnlzJMrJquelpHQQKjhEgfpTFXTMqkBnm87u8=";
+ }
