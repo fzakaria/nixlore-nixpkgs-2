@@ -1,21 +1,19 @@
-From: "pshirshov" <pshirshov@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prometheus-smartctl-exporter: unstable-2020-11-14 -> 0.9.0
-Date: Sun, 06 Nov 2022 09:10:00 +0000
-Message-ID: <199773.c1304743572@nixpkgs.nixlore.dev>
-In-Reply-To: <199773@nixpkgs.nixlore.dev>
-References: <199773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] DO NOT MERGE nixos/tests/phosh: init
+Date: Sun, 06 Nov 2022 09:14:52 +0000
+Message-ID: <199819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199773#issuecomment-1304743572
-X-GitHub-Login: pshirshov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199819
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, something is definitely broken if I have to memoize that there must be no period at the end of the commit message.
+DO NOT MERGE. https://github.com/NixOS/nixpkgs/pull/173108 is the authoritative PR for introducing a phosh test.
 
-The link is not helpful. I don't know what is wrong. I don't know what is a nixos module, maybe there was a change in a module and I have to do some rituals to reflect thah or maybe I forgot to add motivation to my changes but I believe that version bump itself is enough of motivation.
+I've raised this PR (a duplicate of https://github.com/NixOS/nixpkgs/pull/173108) so I can diagnose test failures in that PR, and have ofborg run them. I'll mention my findings on https://github.com/NixOS/nixpkgs/pull/173108, and close this.
 
-The experience of submitting a patch to nix is abysmal exactly because of these situations, people don't want to be bullied because of odd dot at the end of a commit message. Less they want to infer what exactly is wrong from a document written by an autist for another autist. Though I'm an autist and still cannot figure out what is wrong with my commit messages.
-
-It's indeed easier to keep my patches in my own repo. I understand that it's a great honour when you accept a patch into your main tree but seemingly I don't deserve that honour.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/199819
+base-commit: 163a3544a85894795befeca22531456635966dd0
