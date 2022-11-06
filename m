@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] foomatic-db ppd files
-Date: Wed, 02 Nov 2022 17:38:50 +0000
-Message-ID: <133537.rc1012103989@nixpkgs.nixlore.dev>
+Date: Sun, 06 Nov 2022 19:00:56 +0000
+Message-ID: <133537.rc1014877068@nixpkgs.nixlore.dev>
 In-Reply-To: <133537.rc1010101275@nixpkgs.nixlore.dev>
 References: <133537@nixpkgs.nixlore.dev> <133537.rc1010101275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133537#discussion_r1012103989
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/133537#discussion_r1014877068
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +  # it might improve something in the final package:
 > +  # a2ps ghostscript
 
-`./configure` scripts looking up for `file` is a known harmless issue happening with all autotools based software, nothing I'd worry about.
+Sadly, the README file didn't really help here.  It recommends to have a couple of additional programs installed, but some of those are not really used by the engine package (probably just recommended to make certain PPD files work).  Other dependencies are not mentioned in the README.
 
-OTH, `foomatic-db-engine`'s README explains what is the usage of the `a2ps` and ghostscript and it seems to me, that they can be used during runtime as filters or something like that. It's not a reason to add them to `nativeBuildInputs`. As for the `buildInputs`, it would have been nice to track down what are the new features gained by adding `cups`, `cups-filter` etc.
+I tracked down the references in the perl code: `ghostscript` and `a2ps` are not used at all; they do not alter the output of the package in any way.  The other dependencies expand the functionalities of the scripts `foomatic-{configure,getpjloptions,printjob}`.  From what I understand, these script can be used to modify printer configuration (e.g. add CUPS queues) or submit print jobs, so they are indeed not used in the process of PPD file generation.
 
-If I understand correctly, that most of `foomatic-db-engine`'s purpose is to help build `foomatic-db-ppds`, I trust you that most users will likely use the ppds and that the generated ppds are good. Still, perhaps it'd be best to add these inputs conditionally, defaulting to not adding them; and ideally, explain better in a comment above the `lib.optional` lines what is the feature gained by adding these dependencies. Perhaps permalinks to upstream's README is best.
+I added three switches `withCupsAccess`, `withSocketAccess` and `withSMBAccess` that control the addition of optional dependencies, as you suggested.  I was thinking about the common name `with...Support` that is used elsewhere in nixpkgs, but concluded it might confuse other contributors into thinking that `foomatic-db-engine` or the PPD files it generates cannot be used with cups unless `withCupsSupport` is enabled.  The name `with...Access` makes it more clear that this is only needed if the resulting package is going to be used to *access* one of those entites directly.
+
+Those new switches are the result of my interpretation of the perl code (in particular, the `sysdeps` structure created by `makeDefaults.pm`).  I'm quite sure that access to cups, to network socket and to SMB can be separated the way presented here.  It might even be possible to divide the cups access feature up further in a meaningful way, but from looking at the code, I can't spot an obvious way to do this.
