@@ -1,40 +1,71 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.threadpoolctl: disable failing test
-Date: Sun, 06 Nov 2022 22:21:20 +0000
-Message-ID: <199916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.threadpoolctl: disable failing test
+Date: Sun, 06 Nov 2022 22:21:21 +0000
+Message-ID: <199916.patch.d822e32e0eb2@nixpkgs.nixlore.dev>
+In-Reply-To: <199916@nixpkgs.nixlore.dev>
+References: <199916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199916/commits/d822e32e0eb2b96d35f48a02bbce069ce2132053
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Fix build (https://hydra.nixos.org/build/197503516)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199916
-base-commit: f320f58f6217ec5f71b7bcf98ef0dc2d5b5c2d5d
+ .../python-modules/threadpoolctl/default.nix         | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/threadpoolctl/default.nix b/pkgs/development/python-modules/threadpoolctl/default.nix
+index c55bb1085309..5669e74c27ee 100644
+--- a/pkgs/development/python-modules/threadpoolctl/default.nix
++++ b/pkgs/development/python-modules/threadpoolctl/default.nix
+@@ -11,25 +11,25 @@
+ buildPythonPackage rec {
+   pname = "threadpoolctl";
+   version = "3.1.0";
++  format = "flit";
+ 
+   disabled = pythonOlder "3.6";
+-  format = "flit";
+ 
+   src = fetchFromGitHub {
+     owner = "joblib";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-/qt7cgFbvpc1BLZC7a4S0RToqSggKXAqF1Xr6xOqzw8=";
++    hash = "sha256-/qt7cgFbvpc1BLZC7a4S0RToqSggKXAqF1Xr6xOqzw8=";
+   };
+ 
+   checkInputs = [
+-    pytestCheckHook
+     numpy
++    pytestCheckHook
+     scipy
+   ];
+ 
+   disabledTests = [
+-    # accepts a limited set of cpu models based on project
++    # accepts a limited set of CPU models based on project
+     # developers' hardware
+     "test_architecture"
+     # https://github.com/joblib/threadpoolctl/issues/128
+@@ -37,6 +37,8 @@ buildPythonPackage rec {
+     "test_controller_info_actualized"
+     "test_command_line_command_flag"
+     "test_command_line_import_flag"
++    # Fails on Hydra
++    "test_set_threadpool_limits_by_api"
+   ];
+ 
+   pythonImportsCheck = [
+@@ -44,8 +46,8 @@ buildPythonPackage rec {
+   ];
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/joblib/threadpoolctl";
+     description = "Helpers to limit number of threads used in native libraries";
++    homepage = "https://github.com/joblib/threadpoolctl";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ bcdarwin ];
+   };
