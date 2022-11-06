@@ -1,15 +1,17 @@
-From: "anoadragon453" <anoadragon453@users.noreply.github.com>
+From: "andreaswolf" <andreaswolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ardour: 6.9 -> 7.1
-Date: Sun, 06 Nov 2022 14:42:39 +0000
-Message-ID: <196290.c1304816988@nixpkgs.nixlore.dev>
-In-Reply-To: <196290@nixpkgs.nixlore.dev>
-References: <196290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zabbix: Support for 6.0
+Date: Sun, 06 Nov 2022 15:06:06 +0000
+Message-ID: <196451.c1304822170@nixpkgs.nixlore.dev>
+In-Reply-To: <196451@nixpkgs.nixlore.dev>
+References: <196451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196290#issuecomment-1304816988
-X-GitHub-Login: anoadragon453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196451#issuecomment-1304822170
+X-GitHub-Login: andreaswolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon Mmm yes, because https://github.com/NixOS/nixpkgs/pull/196290/commits/69c3b46dcfe0c06e391a1ed941c77848b4b2fbab is still included. Happy to drop it if we think we should add the bundled content in a separate PR (https://github.com/NixOS/nixpkgs/pull/196290#discussion_r1014833812).
+No worries :)
+
+I left the base branch intact to not just hijack someone elses work w/o proper attribution. If that's better I could also squash commits together and attribute the original authors in the commit message.
