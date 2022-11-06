@@ -1,15 +1,35 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jenkins: 2.361.2 -> 2.361.3
-Date: Sun, 06 Nov 2022 17:57:18 +0000
-Message-ID: <199149.merged.1667757438@nixpkgs.nixlore.dev>
-In-Reply-To: <199149@nixpkgs.nixlore.dev>
-References: <199149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/doc: render option values using `lib.generators.toPretty`
+Date: Sun, 06 Nov 2022 19:00:54 +0000
+Message-ID: <199363.rc1014877066@nixpkgs.nixlore.dev>
+In-Reply-To: <199363.rc1014653485@nixpkgs.nixlore.dev>
+References: <199363@nixpkgs.nixlore.dev> <199363.rc1014653485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199149
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199363#discussion_r1014877066
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd0534b57c5ecc8b0e0a23592c285881c4a3d3e3.
+> diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
+> @@ -51,7 +51,11 @@ let
+> [...]
+>              if isAttrs value then
+>                scrubDerivations wholeName value
+> -              // (optionalAttrs (isDerivation value) { outPath = "\${${wholeName}}"; })
+> +              // optionalAttrs (isDerivation value) {
+> +                outPath = "\${${wholeName}}";
+> +                drvPath = wholeName;
+> +                __pretty = _: wholeName; val = null;
+> +              }
+
+Alright. Then let's keep using the least hacky option available with the Nix we have today:
+
+```nix
+{
+  defaultText = lib.literalExpression ''
+    "''${pkgs.foo}/bin/foo"
+  '';
+}
+```
