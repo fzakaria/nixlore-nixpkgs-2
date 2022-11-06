@@ -1,41 +1,90 @@
-From: "amesgen" <amesgen@users.noreply.github.com>
+From: "amesgen" <amesgen@amesgen.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clingcon: 5.0.0 -> 5.2.0 and fix build
-Date: Sun, 06 Nov 2022 23:45:05 +0000
-Message-ID: <199929@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clingcon: 5.0.0 -> 5.2.0 and fix build
+Date: Sun, 06 Nov 2022 23:45:06 +0000
+Message-ID: <199929.patch.4a3fc076e4f5@nixpkgs.nixlore.dev>
+In-Reply-To: <199929@nixpkgs.nixlore.dev>
+References: <199929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199929/commits/4a3fc076e4f5a4169f67e8b4208245a3c190c45a
 X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-ZHF https://github.com/NixOS/nixpkgs/issues/199919
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199929
-base-commit: d7564d35b8cbde92be33f572d1179fe15e0e5c2a
+ .../science/logic/potassco/clingcon.nix       |  8 ++-----
+ .../logic/potassco/clingcon_limits.patch      | 24 -------------------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 3 insertions(+), 31 deletions(-)
+ delete mode 100644 pkgs/applications/science/logic/potassco/clingcon_limits.patch
+
+diff --git a/pkgs/applications/science/logic/potassco/clingcon.nix b/pkgs/applications/science/logic/potassco/clingcon.nix
+index 2238e490a603..e024ffb9364e 100644
+--- a/pkgs/applications/science/logic/potassco/clingcon.nix
++++ b/pkgs/applications/science/logic/potassco/clingcon.nix
+@@ -7,19 +7,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "clingcon";
+-  version = "5.0.0";
++  version = "5.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "potassco";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1g2xkz9nsgqnrw3fdf5jchl16f0skj5mm32va61scc2yrchll166";
++    sha256 = "sha256-wZfTneoQSqEnLAVE8WyPh9EABmOEhDgRm6yWAF1T7Nk=";
+    };
+ 
+-  patches = [
+-    ./clingcon_limits.patch
+-  ];
+-
+   postPatch = ''
+     cp ${catch2}/include/catch2/catch.hpp libclingcon/tests/catch.hpp
+   '';
+diff --git a/pkgs/applications/science/logic/potassco/clingcon_limits.patch b/pkgs/applications/science/logic/potassco/clingcon_limits.patch
+deleted file mode 100644
+index 0343e10e2112..000000000000
+--- a/pkgs/applications/science/logic/potassco/clingcon_limits.patch
++++ /dev/null
+@@ -1,24 +0,0 @@
+-diff --git i/libclingcon/clingcon/base.hh w/libclingcon/clingcon/base.hh
+-index 2d449fe..0b5fa17 100644
+---- i/libclingcon/clingcon/base.hh
+-+++ w/libclingcon/clingcon/base.hh
+-@@ -28,6 +28,7 @@
+- #include <clingo.hh>
+- #include <optional>
+- #include <forward_list>
+-+#include <limits>
+- 
+- //! @file clingcon/base.hh
+- //! Basic data types.
+-diff --git i/libclingcon/clingcon/util.hh w/libclingcon/clingcon/util.hh
+-index df4cddd..308259e 100644
+---- i/libclingcon/clingcon/util.hh
+-+++ w/libclingcon/clingcon/util.hh
+-@@ -30,6 +30,7 @@
+- #include <map>
+- #include <cstdlib>
+- #include <stdexcept>
+-+#include <limits>
+- 
+- //! @file clingcon/util.hh
+- //! Very general utility functions.
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1965a7216afa..6199a1afe4f3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3447,7 +3447,7 @@ with pkgs;
+ 
+   clingo = callPackage ../applications/science/logic/potassco/clingo.nix { };
+ 
+-  clingcon = callPackage ../applications/science/logic/potassco/clingcon.nix { stdenv = gcc10StdenvCompat; };
++  clingcon = callPackage ../applications/science/logic/potassco/clingcon.nix { };
+ 
+   clprover = callPackage ../applications/science/logic/clprover/clprover.nix { };
+ 
