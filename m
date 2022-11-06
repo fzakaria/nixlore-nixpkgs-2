@@ -1,42 +1,31 @@
 From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kanata: 1.0.7 -> 1.0.8
-Date: Sun, 06 Nov 2022 09:47:29 +0000
-Message-ID: <199823.patch.877282ff49dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kanata: override kanata to generate kanata-with-cmd
+Date: Sun, 06 Nov 2022 09:47:30 +0000
+Message-ID: <199823.patch.ce6169424747@nixpkgs.nixlore.dev>
 In-Reply-To: <199823@nixpkgs.nixlore.dev>
 References: <199823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199823/commits/877282ff49dd8867cc24ee91ec87230afc641fbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199823/commits/ce616942474745fe21825b3da76855ce84a38ace
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/kanata/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/system/kanata/default.nix b/pkgs/tools/system/kanata/default.nix
-index e83542071e73..aced99ece95b 100644
---- a/pkgs/tools/system/kanata/default.nix
-+++ b/pkgs/tools/system/kanata/default.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 16f9bb8781b4..e05effff03e7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1357,7 +1357,7 @@ with pkgs;
  
- rustPlatform.buildRustPackage rec {
-   pname = "kanata";
--  version = "1.0.7";
-+  version = "1.0.8";
+   kanata = callPackage ../tools/system/kanata { };
  
-   src = fetchFromGitHub {
-     owner = "jtroo";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-2gGFAz0zXea+27T4ayDj6KdoI0ThwXV7U0CspHduTiQ=";
-+    sha256 = "sha256-9x0ELoYCwfE0N7CuxZYMPBmX8A5Vh4pAtbcY6X6S9eQ=";
-   };
+-  kanata-with-cmd = callPackage ../tools/system/kanata { withCmd = true; };
++  kanata-with-cmd = kanata.override { withCmd = true; };
  
--  cargoHash = "sha256-0NvZATdPABIboL5xvmBmDbqPPWvO4mM6wVB3FrOVHIQ=";
-+  cargoHash = "sha256-e7yftR1mLMllBe0OIU5QWmGtQm+h30CbTInB6ojQk7M=";
- 
-   buildFeatures = lib.optional withCmd "cmd";
+   ksmbd-tools = callPackage ../os-specific/linux/ksmbd-tools { };
  
