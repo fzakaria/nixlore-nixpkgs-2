@@ -1,15 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "lib,doc: remove obvious usages of toString on paths"
-Date: Sun, 06 Nov 2022 01:31:11 +0000
-Message-ID: <199795.merged.1667698271@nixpkgs.nixlore.dev>
-In-Reply-To: <199795@nixpkgs.nixlore.dev>
-References: <199795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/influxdb2: set timezone data environment variable
+Date: Sun, 06 Nov 2022 01:32:40 +0000
+Message-ID: <199785.r1169533192@nixpkgs.nixlore.dev>
+In-Reply-To: <199785@nixpkgs.nixlore.dev>
+References: <199785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199795
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199785#pullrequestreview-1169533192
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d4c10b963dc6823c490aa01ef677454637e3ea3.
+Approved.
+
+LGTM
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
