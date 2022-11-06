@@ -1,36 +1,40 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Icy-Thought" <Icy-Thought@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-nextest: skip breaking tests
-Date: Sun, 06 Nov 2022 03:44:14 +0000
-Message-ID: <199810.patch.4925b7cd80db@nixpkgs.nixlore.dev>
-In-Reply-To: <199810@nixpkgs.nixlore.dev>
-References: <199810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fluent-icon-theme: 2022-09-20 -> 2022-11-05
+Date: Sun, 06 Nov 2022 03:48:30 +0000
+Message-ID: <199811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199810/commits/4925b7cd80dbdc655feda8ef2f1b716703d7e744
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199811
+X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-nextest/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+###### Description of changes
+Updating `Fluent-Icon-Theme` to its latest version!
 
-diff --git a/pkgs/development/tools/rust/cargo-nextest/default.nix b/pkgs/development/tools/rust/cargo-nextest/default.nix
-index fb6e0d4f5f23..b1ed4322a2aa 100644
---- a/pkgs/development/tools/rust/cargo-nextest/default.nix
-+++ b/pkgs/development/tools/rust/cargo-nextest/default.nix
-@@ -18,6 +18,13 @@ rustPlatform.buildRustPackage rec {
-   cargoBuildFlags = [ "-p" "cargo-nextest" ];
-   cargoTestFlags = [ "-p" "cargo-nextest" ];
- 
-+  # TODO: investigate some more why these tests fail in nix
-+  checkFlags = [
-+    "--skip=tests_integration::test_list"
-+    "--skip=tests_integration::test_relocated_run"
-+    "--skip=tests_integration::test_run"
-+  ];
-+
-   meta = with lib; {
-     description = "Next-generation test runner for Rust projects";
-     homepage = "https://github.com/nextest-rs/nextest";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/199811
+base-commit: adc7d07c0c8162ecb9fe0b075386d549680ef914
