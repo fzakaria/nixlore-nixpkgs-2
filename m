@@ -1,15 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycloak: 19.0.2 -> 20.0.0
-Date: Fri, 04 Nov 2022 18:04:12 +0000
-Message-ID: <194976.closed.1667585052@nixpkgs.nixlore.dev>
-In-Reply-To: <194976@nixpkgs.nixlore.dev>
-References: <194976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPythonPackage: fix regression if no setuptools is used
+Date: Sun, 06 Nov 2022 19:37:18 +0000
+Message-ID: <195055.merged.1667763438@nixpkgs.nixlore.dev>
+In-Reply-To: <195055@nixpkgs.nixlore.dev>
+References: <195055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194976
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195055
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging as 7eccc4973c556898eca75fc1b03d2841157b73f8.
