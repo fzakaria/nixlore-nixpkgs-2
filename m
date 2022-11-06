@@ -1,19 +1,19 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-boot tests failing on aarch64-linux on Hydra
-Date: Sun, 06 Nov 2022 12:13:40 +0000
-Message-ID: <199843.c1304787533@nixpkgs.nixlore.dev>
-In-Reply-To: <199843@nixpkgs.nixlore.dev>
-References: <199843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsmonster: 0.9.5 -> 0.9.6
+Date: Sun, 06 Nov 2022 12:14:29 +0000
+Message-ID: <199690.r1169586987@nixpkgs.nixlore.dev>
+In-Reply-To: <199690@nixpkgs.nixlore.dev>
+References: <199690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199843#issuecomment-1304787533
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199690#pullrequestreview-1169586987
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alternate theory: the key factor is whether `virtualisation.useBootLoader` is true (i.e. it's not whether systemd-boot is used). nixosTests.grub is another failing test on aarch64-linux that sets `virtualisation.useBootLoader` but does not use `systemd-boot`. https://hydra.nixos.org/build/197669261
+Approved.
 
-A possible mechanism of the failure would be that virtualisation.useBootLoader => the kernel and initrd are copied to a boot partition, but the aarch64-linux kernel/initrd is now too large to fit.
+Change looks good to me.
 
-I'll bump the limit and see how large they are.
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
