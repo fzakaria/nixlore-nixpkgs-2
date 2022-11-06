@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] trezord: 2.0.31 -> 2.0.32
-Date: Sun, 06 Nov 2022 00:24:07 +0000
-Message-ID: <199789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trezord: 2.0.31 -> 2.0.32
+Date: Sun, 06 Nov 2022 00:24:08 +0000
+Message-ID: <199786.c1304677818@nixpkgs.nixlore.dev>
+In-Reply-To: <199786@nixpkgs.nixlore.dev>
+References: <199786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199786#issuecomment-1304677818
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #199786.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/199789
-base-commit: baf5a515aa664c7ff19845451dd262f4d206f236
+Successfully created backport PR #199789 for `release-22.05`.
