@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "StarGate01" <StarGate01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [22.05] python3Packages.jupyter_core: add patch for CVE-2022-39286
-Date: Sun, 06 Nov 2022 22:55:59 +0000
-Message-ID: <199790.c1304917463@nixpkgs.nixlore.dev>
-In-Reply-To: <199790@nixpkgs.nixlore.dev>
-References: <199790@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_=F0=9F=A6=9D_NixOS_22.11_-_Zero_Hydra_Failures?=
+Date: Sun, 06 Nov 2022 22:59:00 +0000
+Message-ID: <199919.closed.1667775540@nixpkgs.nixlore.dev>
+In-Reply-To: <199919@nixpkgs.nixlore.dev>
+References: <199919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199790#issuecomment-1304917463
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199919
+X-GitHub-Login: StarGate01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` reveals no new failures for me, linux aarch64
+Closed.
