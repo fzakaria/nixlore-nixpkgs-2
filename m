@@ -1,90 +1,82 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python310Packages.pylint-venv: init at 2.3.0
-Date: Sun, 06 Nov 2022 18:56:16 +0000
-Message-ID: <199884.patch.f14cafb94463@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python310Packages.spyder-kernels: 2.3.3 -> 2.4.0
+Date: Sun, 06 Nov 2022 18:56:17 +0000
+Message-ID: <199884.patch.2a9615d0d071@nixpkgs.nixlore.dev>
 In-Reply-To: <199884@nixpkgs.nixlore.dev>
 References: <199884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199884/commits/f14cafb94463f4ba0dc4f14dc9666e288cb8d59b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199884/commits/2a9615d0d071a3c9d4f8336c20032c5621785a5c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pylint-venv/default.nix    | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  6 ++-
- 2 files changed, 43 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/python-modules/pylint-venv/default.nix
+ .../python-modules/spyder-kernels/default.nix | 35 +++++++++++++++----
+ 1 file changed, 29 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylint-venv/default.nix b/pkgs/development/python-modules/pylint-venv/default.nix
-new file mode 100644
-index 000000000000..ea361ed88ef3
---- /dev/null
-+++ b/pkgs/development/python-modules/pylint-venv/default.nix
-@@ -0,0 +1,39 @@
-+ { lib
+diff --git a/pkgs/development/python-modules/spyder-kernels/default.nix b/pkgs/development/python-modules/spyder-kernels/default.nix
+index 743be37b5130..f39b03763c81 100644
+--- a/pkgs/development/python-modules/spyder-kernels/default.nix
++++ b/pkgs/development/python-modules/spyder-kernels/default.nix
+@@ -1,30 +1,53 @@
+-{ lib, buildPythonPackage, fetchPypi, cloudpickle, ipykernel, wurlitzer,
+-  jupyter-client, pyzmq }:
++{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
-+, poetry-core
++, cloudpickle
++, fetchPypi
++, ipykernel
++, ipython
++, jupyter-client
++, packaging
 +, pythonOlder
++, pyxdg
++, pyzmq
++, wurlitzer
 +}:
-+
-+buildPythonPackage rec {
-+  pname = "pylint-venv";
-+  version = "2.3.0";
-+  format = "pyproject";
+ 
+ buildPythonPackage rec {
+   pname = "spyder-kernels";
+-  version = "2.3.3";
++  version = "2.4.0";
++  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "jgosmann";
-+    repo = pname;
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-x36OsTRzrN3NWrMpJ34ZHRsw4cQlo49AnJNr5kP8/aQ=";
-+  };
-+
-+  nativeBuildInputs = [
-+    poetry-core
-+  ];
-+
-+  # Module has no tests
-+  doCheck = false;
-+
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-7luJo7S/n88jDJRhJx1WuF5jhmeRHrrdxinbBbXuRxc=";
++    hash = "sha256-O9MvvjChUKucztvVvrbd04veHZqHeNpS9+30ILv7jlE=";
+   };
+ 
+   propagatedBuildInputs = [
+     cloudpickle
+     ipykernel
+-    wurlitzer
++    ipython
+     jupyter-client
++    packaging
++    pyxdg
+     pyzmq
++    wurlitzer
+   ];
+ 
+   postPatch = ''
+-    substituteInPlace setup.py --replace "ipython>=7.31.1,<8" "ipython"
++    substituteInPlace setup.py \
++      --replace "ipykernel>=6.16.1,<7" "ipykernel" \
++      --replace "ipython>=7.31.1,<8" "ipython"
+   '';
+ 
+   # No tests
+   doCheck = false;
+ 
 +  pythonImportsCheck = [
-+    "pylint_venv"
++    "spyder_kernels"
 +  ];
 +
-+  meta = with lib; {
-+    description = "Module to make pylint respect virtual environments";
-+    homepage = "https://github.com/jgosmann/pylint-venv/";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5248321ec871..24a2f0767c28 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7990,16 +7990,18 @@ self: super: with self; {
- 
-   pylink-square = callPackage ../development/python-modules/pylink-square { };
- 
-+  pylint = callPackage ../development/python-modules/pylint { };
-+
-   pylint-celery = callPackage ../development/python-modules/pylint-celery { };
- 
-   pylint-django = callPackage ../development/python-modules/pylint-django { };
- 
-   pylint-flask = callPackage ../development/python-modules/pylint-flask { };
- 
--  pylint = callPackage ../development/python-modules/pylint { };
--
-   pylint-plugin-utils = callPackage ../development/python-modules/pylint-plugin-utils { };
- 
-+  pylint-venv = callPackage ../development/python-modules/pylint-venv { };
-+
-   pylitterbot = callPackage ../development/python-modules/pylitterbot { };
- 
-   py-libzfs = callPackage ../development/python-modules/py-libzfs { };
+   meta = with lib; {
+     description = "Jupyter kernels for Spyder's console";
+     homepage = "https://docs.spyder-ide.org/current/ipythonconsole.html";
