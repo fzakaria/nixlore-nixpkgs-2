@@ -1,40 +1,19 @@
-From: =?utf-8?q?Daniel_=C8=98erb=C4=83nescu?= <daniel@serbanescu.dk>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lbry: 0.52.5 -> 0.53.8
-Date: Sun, 06 Nov 2022 20:11:01 +0000
-Message-ID: <199898.patch.3c17d9f8cfbf@nixpkgs.nixlore.dev>
-In-Reply-To: <199898@nixpkgs.nixlore.dev>
-References: <199898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gamescope: 3.11.39 -> 3.11.48
+Date: Sun, 06 Nov 2022 20:15:28 +0000
+Message-ID: <199886.r1169646661@nixpkgs.nixlore.dev>
+In-Reply-To: <199886@nixpkgs.nixlore.dev>
+References: <199886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199898/commits/3c17d9f8cfbf1b2d5664e3c6ef031c22090ba66a
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199886#pullrequestreview-1169646661
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/lbry/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/applications/video/lbry/default.nix b/pkgs/applications/video/lbry/default.nix
-index ea69ea547df8..fa74f138608f 100644
---- a/pkgs/applications/video/lbry/default.nix
-+++ b/pkgs/applications/video/lbry/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "lbry-desktop";
--  version = "0.52.5";
-+  version = "0.53.8";
- in appimageTools.wrapAppImage rec {
-   name = "${pname}-${version}";
- 
-@@ -12,7 +12,7 @@ in appimageTools.wrapAppImage rec {
-     src = fetchurl {
-       url = "https://github.com/lbryio/lbry-desktop/releases/download/v${version}/LBRY_${version}.AppImage";
-       # Gotten from latest-linux.yml
--      sha512 = "i0t1Ygf3el7Brh6TA804V6n5r5UczvOPxAdhyJ7Gvvg9VqN1+QXB6hsqF4jYTW3jcKxvorVALwrFDVezBTPv5g==";
-+      sha512 = "WZB2pMzSuWGPj6uad+rIECOhuWEOxi0hVUQifOrhUrKj4SnBDws+oy7V2+NpDGkzbG+Kf3IO8rcWBD4wfFoo2Q==";
-     };
-   };
- 
+Bumping the Wayland version on a stable release seems like a bad idea (could cause lots of unnecessary breakages and should go through staging anyway). Adding something like wayland_1_21 could be fine but tbh I'm not sure if it'll be worth it with the NixOS 22.11 release imminent (well, 20 days or so).
+
+And please consider https://nixos.org/manual/nixpkgs/stable/#submitting-changes-stable-release-branches when backporting changes (`cherry-pick -x`!).
