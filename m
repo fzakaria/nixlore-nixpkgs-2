@@ -1,33 +1,35 @@
-From: "ajs124" <git@ajs124.de>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mariadb: fix nixos tests
-Date: Sun, 06 Nov 2022 17:52:50 +0000
-Message-ID: <199875.patch.f22af0612d56@nixpkgs.nixlore.dev>
-In-Reply-To: <199875@nixpkgs.nixlore.dev>
-References: <199875@nixpkgs.nixlore.dev>
+Subject: Xplico
+Date: Sun, 06 Nov 2022 18:02:01 +0000
+Message-ID: <199876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199875/commits/f22af0612d569f7d49912fc5d73618ea00b58e82
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199876
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-after 8b30afdd78c761bfeb92a6509b4fad2ad1461f75
----
- nixos/tests/mysql/common.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+Links with: #81418
 
-diff --git a/nixos/tests/mysql/common.nix b/nixos/tests/mysql/common.nix
-index c0e8f7e3b5d2..7fdf0f33d3f3 100644
---- a/nixos/tests/mysql/common.nix
-+++ b/nixos/tests/mysql/common.nix
-@@ -1,8 +1,5 @@
- { lib, pkgs }: {
--  mariadbPackages = lib.filterAttrs (n: _: lib.hasPrefix "mariadb" n) (pkgs.callPackage ../../../pkgs/servers/sql/mariadb {
--    inherit (pkgs.darwin) cctools;
--    inherit (pkgs.darwin.apple_sdk.frameworks) CoreServices;
--  });
-+  mariadbPackages = lib.filterAttrs (n: _: lib.hasPrefix "mariadb" n) (import ../../../pkgs/servers/sql/mariadb pkgs);
-   mysqlPackages = {
-     inherit (pkgs) mysql80;
-   };
+**Project description**
+_Xplico extracts information from captured packet data_
+
+**Metadata**
+
+* homepage URL: https://www.xplico.org/about
+* source URL: https://github.com/xplico/xplico/
+* license: unknown
+* platforms: unix
+
+I've packaged Xplico in our overlay
+
+It needs some hammering to be _nixpkgs_ level quality and I have no time right now to deal with this bureaucracy, but it builds.
+
+It works as far as I tested, it's not extensively tested, and the packaging may not cover the way _Xplico_ works (if it tries to change one of that cfg files then crashes will probably happen).
+
+Our code based on latest commit: https://github.com/nixosbrasil/nixpkgs-brasil/blob/master/pacotes/forense/xplico/default.nix
+That code builds, but it's not extensively tested.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/199876
