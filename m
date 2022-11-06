@@ -1,48 +1,32 @@
-From: "xeals" <xeals@users.noreply.github.com>
+From: "xeals" <dev@xeal.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/influxdb2: set timezone data environment variable
-Date: Sun, 06 Nov 2022 00:08:16 +0000
-Message-ID: <199785@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/influxdb2: set timezone data environment variable
+Date: Sun, 06 Nov 2022 00:08:17 +0000
+Message-ID: <199785.patch.de4601c37ef5@nixpkgs.nixlore.dev>
+In-Reply-To: <199785@nixpkgs.nixlore.dev>
+References: <199785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199785/commits/de4601c37ef5005ca9ff3553eb9c0804f058ad0e
 X-GitHub-Login: xeals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-InfluxDB's Flux query language (and upsteam of it, Go) reads the timezone database from the `$ZONEINFO` environment variable instead of `$TZDIR`. `$TZDIR` is set as part of the systemd unit builder. Attempting to use a timezone in a query without `$ZONEINFO` set will not load the database:
-```flux
-import "timezone"
-
-option location = timezone.location(name: "Australia/Sydney")
-// Query error: invalid: error calling function "location" ...: unknown time zone Australia/Sydney
-```
-See influxdata/flux#4382 (relating to Windows specifically, but is useful information for non-FHS environments like NixOS) and https://pkg.go.dev/time#LoadLocation (upstream documentation) for context.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Go reads the timezone database from ZONEINFO instead of TZDIR, which is otherwise
+unset.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199785
-base-commit: 6127342451a4fcf6c543e6996a2bcbb5cc668aff
+ nixos/modules/services/databases/influxdb2.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/databases/influxdb2.nix b/nixos/modules/services/databases/influxdb2.nix
+index 92c5a5d7a400..e74de66ddc2f 100644
+--- a/nixos/modules/services/databases/influxdb2.nix
++++ b/nixos/modules/services/databases/influxdb2.nix
+@@ -40,6 +40,7 @@ in
+       after = [ "network.target" ];
+       environment = {
+         INFLUXD_CONFIG_PATH = configFile;
++        ZONEINFO = "${pkgs.tzdata}/share/zoneinfo";
+       };
+       serviceConfig = {
+         ExecStart = "${cfg.package}/bin/influxd --bolt-path \${STATE_DIRECTORY}/influxd.bolt --engine-path \${STATE_DIRECTORY}/engine";
