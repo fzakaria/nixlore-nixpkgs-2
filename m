@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.stdint:_0.7.0_=E2=86=92_0.7.2?=
-Date: Sat, 05 Nov 2022 20:28:46 +0000
-Message-ID: <197858.merged.1667680126@nixpkgs.nixlore.dev>
-In-Reply-To: <197858@nixpkgs.nixlore.dev>
-References: <197858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sratoolkit: init at 2.11.3
+Date: Sun, 06 Nov 2022 10:30:17 +0000
+Message-ID: <197575.c1304768607@nixpkgs.nixlore.dev>
+In-Reply-To: <197575@nixpkgs.nixlore.dev>
+References: <197575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197858
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197575#issuecomment-1304768607
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 830a385b5f3f9a03c4f44f08071c655f9d85c2b3.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1355
