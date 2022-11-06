@@ -1,33 +1,34 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bundler: 2.3.24 -> 2.3.25
-Date: Sun, 06 Nov 2022 09:58:15 +0000
-Message-ID: <199831.patch.84ef2aad5d42@nixpkgs.nixlore.dev>
-In-Reply-To: <199831@nixpkgs.nixlore.dev>
-References: <199831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-smartctl-exporter: unstable-2020-11-14 -> 0.9.0
+Date: Sun, 06 Nov 2022 09:59:51 +0000
+Message-ID: <199773.c1304762291@nixpkgs.nixlore.dev>
+In-Reply-To: <199773@nixpkgs.nixlore.dev>
+References: <199773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199831/commits/84ef2aad5d423c7afb37826b7603b979bee577ef
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199773#issuecomment-1304762291
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ruby-modules/bundler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> The experience of submitting a patch to nix is abysmal
 
-diff --git a/pkgs/development/ruby-modules/bundler/default.nix b/pkgs/development/ruby-modules/bundler/default.nix
-index 9d2edcb749c5..5ba3503d9861 100644
---- a/pkgs/development/ruby-modules/bundler/default.nix
-+++ b/pkgs/development/ruby-modules/bundler/default.nix
-@@ -4,8 +4,8 @@ buildRubyGem rec {
-   inherit ruby;
-   name = "${gemName}-${version}";
-   gemName = "bundler";
--  version = "2.3.24";
--  source.sha256 = "sha256-6qLrjDiS6HD5eSUrIZa9d+tVHh2/PNxOsWS6AexEOMQ=";
-+  version = "2.3.25";
-+  source.sha256 = "sha256-/YHsRjXEGJtm/QeJU31cs4s4ELcHZfbh6C3aFbl1ka0=";
-   dontPatchShebangs = true;
- 
-   passthru.updateScript = writeScript "gem-update-script" ''
+No, it isn't, you are just unfamiliar with it and ranting about it by now. It is definitely far from perfect and has lots of pieces that can be improved but compared to other linux distros it is more accessible. 
+
+> I don't know what is a nixos module
+
+taken from https://nixos.wiki/wiki/NixOS_modules which was the first google result:
+
+```
+Modules are files combined by NixOS to produce the full system configuration. A module contains a Nix expression. It declares options for other modules to define (give a value). It processes them and defines options declared in other modules.[[1]](https://nixos.wiki/wiki/NixOS_modules#cite_note-1)
+
+For example, /etc/nixos/configuration.nix is a module. Most other modules are in Nixpkgs-link.png﻿[nixos/modules](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules).
+```
+
+This means the change in ``nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix`` is the module change and the commit message should be something like
+```
+nixos/prometheus-smartctl: supply options via cli instead of file
+
+config file support was removed in 0.8.0
+```
