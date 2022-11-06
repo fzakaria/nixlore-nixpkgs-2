@@ -1,27 +1,27 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonup-qt: init at 2.7.4
-Date: Sun, 06 Nov 2022 16:21:41 +0000
-Message-ID: <199294.rc1014857275@nixpkgs.nixlore.dev>
-In-Reply-To: <199294.rc1014726326@nixpkgs.nixlore.dev>
-References: <199294@nixpkgs.nixlore.dev> <199294.rc1014726326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/doc: render option values using `lib.generators.toPretty`
+Date: Sun, 06 Nov 2022 16:30:30 +0000
+Message-ID: <199363.rc1014858468@nixpkgs.nixlore.dev>
+In-Reply-To: <199363.rc1014653485@nixpkgs.nixlore.dev>
+References: <199363@nixpkgs.nixlore.dev> <199363.rc1014653485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199294#discussion_r1014857275
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199363#discussion_r1014858468
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/protonup-qt/default.nix b/pkgs/applications/misc/protonup-qt/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
+> @@ -51,7 +51,11 @@ let
 > [...]
-> +  src = fetchurl {
-> +    url = "https://github.com/DavidoTek/ProtonUp-Qt/releases/download/v${version}/ProtonUp-Qt-${version}-x86_64.AppImage";
-> +    sha256 = "yKc+KOQfqciqULnChVLf6y9npoSYM6Fmu7mYGEKmpkA=";
-> +  };
-> +  appimageContents = appimageTools.extractType2 { inherit pname version src; };
-> +in
-> +appimageTools.wrapType2 rec {
-> +  inherit name pname version src;
+>              if isAttrs value then
+>                scrubDerivations wholeName value
+> -              // (optionalAttrs (isDerivation value) { outPath = "\${${wholeName}}"; })
+> +              // optionalAttrs (isDerivation value) {
+> +                outPath = "\${${wholeName}}";
+> +                drvPath = wholeName;
+> +                __pretty = _: wholeName; val = null;
+> +              }
 
-Fixed
+that throw is pretty much what already happens for in-tree modules. in keeping with the more-or-less official deprecation policy we could emit a warning during the build for bit and turn it into an always-throw a while later.
