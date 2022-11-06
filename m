@@ -1,19 +1,17 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] apksigcopier: 1.0.1 -> 1.1.0
-Date: Sun, 06 Nov 2022 15:50:33 +0000
-Message-ID: <197490.r1169618121@nixpkgs.nixlore.dev>
+Date: Sun, 06 Nov 2022 15:52:09 +0000
+Message-ID: <197490.c1304831137@nixpkgs.nixlore.dev>
 In-Reply-To: <197490@nixpkgs.nixlore.dev>
 References: <197490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197490#pullrequestreview-1169618121
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197490#issuecomment-1304831137
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Works for me.
-
-Reviewed-by: linsui <linsui@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/668
