@@ -1,39 +1,42 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] xorg: improve splicing situtation
-Date: Sun, 06 Nov 2022 22:04:55 +0000
-Message-ID: <199912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] xorg.xdm: add libxcrypt to buildInputs
+Date: Sun, 06 Nov 2022 22:04:56 +0000
+Message-ID: <199912.patch.1a7742929974@nixpkgs.nixlore.dev>
+In-Reply-To: <199912@nixpkgs.nixlore.dev>
+References: <199912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199912/commits/1a7742929974c6dec9b8c99d8c200953512384c0
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199912
-base-commit: 34f89bcce8711acb0e4de1203ed078b7976e08b2
+ pkgs/servers/x11/xorg/overrides.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index 5ac7967c60f7..f29028a68dd5 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -4,7 +4,7 @@
+   freetype, tradcpp, fontconfig, meson, ninja, ed, fontforge,
+   libGL, spice-protocol, zlib, libGLU, dbus, libunwind, libdrm,
+   mesa, udev, bootstrap_cmds, bison, flex, clangStdenv, autoreconfHook,
+-  mcpp, libepoxy, openssl, pkg-config, llvm, libxslt,
++  mcpp, libepoxy, openssl, pkg-config, llvm, libxslt, libxcrypt,
+   ApplicationServices, Carbon, Cocoa, Xplugin
+ }:
+ 
+@@ -152,6 +152,10 @@ self: super:
+     '';
+   });
+ 
++  xdm = super.xdm.overrideAttrs (attrs: {
++    buildInputs = attrs.buildInputs ++ [ libxcrypt ];
++  });
++
+   # Propagate some build inputs because of header file dependencies.
+   # Note: most of these are in Requires.private, so maybe builder.sh
+   # should propagate them automatically.
