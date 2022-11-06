@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rapidfuzz-cpp: 1.10.0 -> 1.10.1
-Date: Sun, 06 Nov 2022 09:14:54 +0000
-Message-ID: <199826.patch.ea2ec942455c@nixpkgs.nixlore.dev>
-In-Reply-To: <199826@nixpkgs.nixlore.dev>
-References: <199826@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests/phosh: remove flakey subtests
+Date: Sun, 06 Nov 2022 09:14:55 +0000
+Message-ID: <199819.patch.95707d73ff52@nixpkgs.nixlore.dev>
+In-Reply-To: <199819@nixpkgs.nixlore.dev>
+References: <199819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199826/commits/ea2ec942455cc1dff7d5a9fc9f3d83dbd704f7f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199819/commits/95707d73ff52a55e7fb5cdf0dd88158b1570b396
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/rapidfuzz-cpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/phosh.nix | 11 -----------
+ 1 file changed, 11 deletions(-)
 
-diff --git a/pkgs/development/libraries/rapidfuzz-cpp/default.nix b/pkgs/development/libraries/rapidfuzz-cpp/default.nix
-index 8310e9444aae..9adfa1a9eb83 100644
---- a/pkgs/development/libraries/rapidfuzz-cpp/default.nix
-+++ b/pkgs/development/libraries/rapidfuzz-cpp/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/nixos/tests/phosh.nix b/nixos/tests/phosh.nix
+index b01469062c11..6c6357f58096 100644
+--- a/nixos/tests/phosh.nix
++++ b/nixos/tests/phosh.nix
+@@ -61,16 +61,5 @@ in {
  
- stdenv.mkDerivation rec {
-   pname = "rapidfuzz-cpp";
--  version = "1.10.0";
-+  version = "1.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "maxbachmann";
-     repo = "rapidfuzz-cpp";
-     rev = "v${version}";
--    hash = "sha256-HhVkOPZ9LGoF5HSs0tOiZyUQWBwrfDTKJMc8WwGOdq8=";
-+    hash = "sha256-c9ESzsDcoUw5XAEZDHdG8jazjI5Oyqic1gaT0qGQsbI=";
-   };
- 
-   patches = [
+         phone.wait_for_text("All Apps")
+         phone.screenshot("03launcher")
+-
+-    with subtest("Check that we can launch an app"):
+-        phone.send_chars("settings\n\n", delay=0.2)
+-
+-        phone.wait_for_text("Network")
+-        phone.screenshot("04settings")
+-
+-    with subtest("Check that we can summon the on-screen keyboard"):
+-        phone.succeed("busctl call --machine=nixos@.host --user sm.puri.OSK0 /sm/puri/OSK0 sm.puri.OSK0 SetVisible b true")
+-        phone.wait_for_text("123") # Button label for the number layer
+-        phone.screenshot("05keyboard")
+   '';
+ })
