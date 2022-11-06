@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmlcopyeditor: 1.2.1.3 -> 1.3.1.0
-Date: Sat, 05 Nov 2022 19:55:18 +0000
-Message-ID: <195877.merged.1667678118@nixpkgs.nixlore.dev>
-In-Reply-To: <195877@nixpkgs.nixlore.dev>
-References: <195877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] renameutils: fix package on darwin
+Date: Sun, 06 Nov 2022 14:06:53 +0000
+Message-ID: <195807.c1304809898@nixpkgs.nixlore.dev>
+In-Reply-To: <195807@nixpkgs.nixlore.dev>
+References: <195807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195877
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195807#issuecomment-1304809898
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0beee18444a82f2589e589d0e9faf8002d0230d.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1358
