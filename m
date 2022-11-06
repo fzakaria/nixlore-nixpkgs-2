@@ -1,42 +1,33 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruff: 0.0.102 -> 0.0.105
-Date: Sun, 06 Nov 2022 23:36:36 +0000
-Message-ID: <199928.patch.cc22af58523d@nixpkgs.nixlore.dev>
-In-Reply-To: <199928@nixpkgs.nixlore.dev>
-References: <199928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] xorg: improve splicing situtation
+Date: Sun, 06 Nov 2022 23:37:35 +0000
+Message-ID: <199912.c1304927642@nixpkgs.nixlore.dev>
+In-Reply-To: <199912@nixpkgs.nixlore.dev>
+References: <199912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199928/commits/cc22af58523df6383c7aca7709cdeb6e121f931e
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199912#issuecomment-1304927642
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ruff/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+There's still a issue with the self splicing in `overrides.nix`
 
-diff --git a/pkgs/development/tools/ruff/default.nix b/pkgs/development/tools/ruff/default.nix
-index 8ba76af4f1e2..a918df6e6f9e 100644
---- a/pkgs/development/tools/ruff/default.nix
-+++ b/pkgs/development/tools/ruff/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "ruff";
--  version = "0.0.102";
-+  version = "0.0.105";
- 
-   src = fetchFromGitHub {
-     owner = "charliermarsh";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-vYN73RcVwu2gwa+09wPqeIvqAx/SHnpe5m6fuXrK1ts=";
-+    sha256 = "sha256-aFBNSEGCutYpjVjAJb1DABv27wfE/qALCFL2r6m/zyQ=";
-   };
- 
--  cargoSha256 = "sha256-6CBadq+VuUhUvzjgTo+qRy5RsoLotEWuR4+lyf9YFjU=";
-+  cargoSha256 = "sha256-klxpqiT7pf9rHuGPnhAZKEqbuHFIGU7DAbiB6ZptyRI=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     CoreServices
+```nix
+  xcursorthemes = super.xcursorthemes.overrideAttrs (attrs: {
+    nativeBuildInputs = attrs.nativeBuildInputs ++ [ self.xcursorgen ];
+    buildInputs = attrs.buildInputs ++ [ self.xorgproto ];
+    configureFlags = [ "--with-cursordir=$(out)/share/icons" ];
+  });
+```
+
+```
+nativeBuildInputs = attrs.nativeBuildInputs ++ [ self.xcursorgen ];
+```
+
+```
+
+nix-repl> pkgsCross.aarch64-multiplatform.xorg.xcursorthemes.nativeBuildInputs
+[ «derivation /nix/store/qpmjw2z72k8v9gr3g666sdprijdkd7ph-aarch64-unknown-linux-gnu-pkg-config-wrapper-0.29.2.drv» «derivation /nix/store/pvfhi0dhr2g78cpgrc854l1jzzm41783-xcursorgen-aarch64-unknown-linux-gnu-1.0.7.drv» ]
+```
