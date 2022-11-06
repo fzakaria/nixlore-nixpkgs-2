@@ -1,40 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.bluetooth-adapters: 0.6.0 -> 0.7.0
-Date: Sun, 06 Nov 2022 11:14:08 +0000
-Message-ID: <199838.patch.95a2527f863b@nixpkgs.nixlore.dev>
-In-Reply-To: <199838@nixpkgs.nixlore.dev>
-References: <199838@nixpkgs.nixlore.dev>
+Subject: Re: Some systemd timers don't start until systemd restart
+Date: Sun, 06 Nov 2022 11:14:19 +0000
+Message-ID: <199708.c1304776510@nixpkgs.nixlore.dev>
+In-Reply-To: <199708@nixpkgs.nixlore.dev>
+References: <199708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199838/commits/95a2527f863b91558aae832115e201958ca377e7
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199708#issuecomment-1304776510
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/bluetooth-adapters/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> All my other systemd timers (fstrim, logrotate, and systemd-tmpfiles-clean) seems to be working fine atm, so It might be because of some incompatibility between the specific modules (system.autoUpgrade and nix.gc.automatic) and systemd
 
-diff --git a/pkgs/development/python-modules/bluetooth-adapters/default.nix b/pkgs/development/python-modules/bluetooth-adapters/default.nix
-index 3d541bfa7bc0..1ad12fffd505 100644
---- a/pkgs/development/python-modules/bluetooth-adapters/default.nix
-+++ b/pkgs/development/python-modules/bluetooth-adapters/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "bluetooth-adapters";
--  version = "0.6.0";
-+  version = "0.7.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "Bluetooth-Devices";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-26w7513h5WWGqKz4OqHob42O0bk1yW8ePPKB2V9+AHs=";
-+    hash = "sha256-c6blw0WD1V4bNZ5YaVjLbeCIug8l7PeKlrv+kzncK/s=";
-   };
- 
-   postPatch = ''
+I'm not entirely sure I understand what's the problem here. Some timers wake up your system when suspended, but then don't run, and some do? Or in general, you didn't see any timer recently run properly after being woken up by suspend?
+
+If it's only some timers, I'd probably propose carefully inspecting the timer definitions, see if you can spot any difference.
