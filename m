@@ -1,59 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.google-resumable-media: 2.3.3 -> 2.4.0
-Date: Sun, 06 Nov 2022 16:12:33 +0000
-Message-ID: <198977.c1304835781@nixpkgs.nixlore.dev>
+Date: Sun, 06 Nov 2022 16:12:40 +0000
+Message-ID: <198977.merged.1667751160@nixpkgs.nixlore.dev>
 In-Reply-To: <198977@nixpkgs.nixlore.dev>
 References: <198977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198977#issuecomment-1304835781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198977
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 198977` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  41 packages built:
-
-- barman
-- baserow
-- dvc-with-remotes
-- mycli
-- python310Packages.django-storages
-- python310Packages.duckdb
-- python310Packages.duckdb-engine
-- python310Packages.gcsfs
-- python310Packages.gensim
-- python310Packages.google-cloud-automl
-- python310Packages.google-cloud-bigquery
-- python310Packages.google-cloud-storage
-- python310Packages.google-resumable-media
-- python310Packages.ibis-framework
-- python310Packages.pathy
-- python310Packages.ray
-- python310Packages.smart-open
-- python310Packages.spacy
-- python310Packages.spacy-transformers
-- python310Packages.sqlglot
-- python310Packages.textacy
-- python39Packages.django-storages
-- python39Packages.duckdb
-- python39Packages.duckdb-engine
-- python39Packages.gcsfs
-- python39Packages.gensim
-- python39Packages.google-cloud-automl
-- python39Packages.google-cloud-bigquery
-- python39Packages.google-cloud-storage
-- python39Packages.google-resumable-media
-- python39Packages.ibis-framework
-- python39Packages.pathy
-- python39Packages.ray
-- python39Packages.smart-open
-- python39Packages.spacy
-- python39Packages.spacy-transformers
-- python39Packages.sqlglot
-- python39Packages.textacy
-- snakemake
-- tandoor-recipes
-- wal_e
+Merged into master as 94ebb13203d43df318beeb0f99ea8a696b90051e.
