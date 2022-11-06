@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: handle passwords with spaces
-Date: Sun, 06 Nov 2022 11:20:24 +0000
-Message-ID: <192890.c1304777467@nixpkgs.nixlore.dev>
-In-Reply-To: <192890@nixpkgs.nixlore.dev>
-References: <192890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remote-ssh: fix Node not patching automatically
+Date: Sun, 06 Nov 2022 11:51:13 +0000
+Message-ID: <192679.c1304782529@nixpkgs.nixlore.dev>
+In-Reply-To: <192679@nixpkgs.nixlore.dev>
+References: <192679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192890#issuecomment-1304777467
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192679#issuecomment-1304782529
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test nextcloud
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1357
