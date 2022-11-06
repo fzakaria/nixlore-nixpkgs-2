@@ -1,15 +1,23 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monocraft: init at 1.2
-Date: Mon, 31 Oct 2022 05:35:49 +0000
-Message-ID: <190428.merged.1667194549@nixpkgs.nixlore.dev>
-In-Reply-To: <190428@nixpkgs.nixlore.dev>
-References: <190428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flake.nix: inline forAllSystems
+Date: Sun, 06 Nov 2022 19:33:58 +0000
+Message-ID: <190527.rc1014881146@nixpkgs.nixlore.dev>
+In-Reply-To: <190527.rc967292102@nixpkgs.nixlore.dev>
+References: <190527@nixpkgs.nixlore.dev> <190527.rc967292102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190428
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190527#discussion_r1014881146
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e3742729300913e9846cedfca086bfb3afe35f68.
+> diff --git a/flake.nix b/flake.nix
+> @@ -10,9 +10,6 @@
+>        };
+>  
+>        lib = import ./lib;
+> -
+> -      forAllSystems = f: lib.genAttrs lib.systems.flakeExposed (system: f system);
+
+Should helpers like this not rather than be part of documentation instead?
