@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some systemd timers don't start until systemd restart
-Date: Sun, 06 Nov 2022 14:51:33 +0000
-Message-ID: <199708.c1304818707@nixpkgs.nixlore.dev>
-In-Reply-To: <199708@nixpkgs.nixlore.dev>
-References: <199708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gurk-rs: 0.2.5 -> 0.3.0
+Date: Sun, 06 Nov 2022 14:51:35 +0000
+Message-ID: <199793.merged.1667746295@nixpkgs.nixlore.dev>
+In-Reply-To: <199793@nixpkgs.nixlore.dev>
+References: <199793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199708#issuecomment-1304818707
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199793
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix-gc and nixos-upgrade doesnt run until I do a nixos-rebuild, WakeSystem wakes up the system at the specified time even though the timer doesn't trigger. There could be something wrong with their definitions, but I haven't changed my config and they used to be working before the commit I mentioned.
+Merged into master as 4fb1df25be1c91bcb6180205c1f0207e9de2c96f.
