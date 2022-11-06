@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: h-raylib: Raylib bindings for Haskell
-Date: Sun, 06 Nov 2022 15:05:07 +0000
-Message-ID: <197407.c1304821954@nixpkgs.nixlore.dev>
-In-Reply-To: <197407@nixpkgs.nixlore.dev>
-References: <197407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apksigcopier: 1.0.1 -> 1.1.0
+Date: Sun, 06 Nov 2022 15:50:33 +0000
+Message-ID: <197490.r1169618121@nixpkgs.nixlore.dev>
+In-Reply-To: <197490@nixpkgs.nixlore.dev>
+References: <197490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197407#issuecomment-1304821954
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197490#pullrequestreview-1169618121
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's going to take a bit of time before this change is propagated to downstream users, see the [PR tracker](https://nixpk.gs/pr-tracker.html?pr=199423). You can safely drop it when this issue is closed, probably, I'll let you know.
+Approved.
+
+Works for me.
+
+Reviewed-by: linsui <linsui@users.noreply.github.com>
