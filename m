@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.babel: 2.10.3 -> 2.11.0
-Date: Sun, 06 Nov 2022 11:20:06 +0000
-Message-ID: <198989.c1304777423@nixpkgs.nixlore.dev>
-In-Reply-To: <198989@nixpkgs.nixlore.dev>
-References: <198989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.tzdata: 2022.2 -> 2022.6
+Date: Sun, 06 Nov 2022 11:25:11 +0000
+Message-ID: <198967.merged.1667733911@nixpkgs.nixlore.dev>
+In-Reply-To: <198967@nixpkgs.nixlore.dev>
+References: <198967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198989#issuecomment-1304777423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198967
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-enabled the tests again
+Merged into staging as ed73bcf730cb1797f4a29ea317417efb51f8c534.
