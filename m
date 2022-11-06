@@ -1,32 +1,17 @@
-From: "xeals" <dev@xeal.me>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/influxdb2: set timezone data environment variable
-Date: Sun, 06 Nov 2022 00:08:17 +0000
-Message-ID: <199785.patch.de4601c37ef5@nixpkgs.nixlore.dev>
-In-Reply-To: <199785@nixpkgs.nixlore.dev>
-References: <199785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weka: use openjdk11
+Date: Sun, 06 Nov 2022 00:09:56 +0000
+Message-ID: <199747.c1304673380@nixpkgs.nixlore.dev>
+In-Reply-To: <199747@nixpkgs.nixlore.dev>
+References: <199747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199785/commits/de4601c37ef5005ca9ff3553eb9c0804f058ad0e
-X-GitHub-Login: xeals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199747#issuecomment-1304673380
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Go reads the timezone database from ZONEINFO instead of TZDIR, which is otherwise
-unset.
----
- nixos/modules/services/databases/influxdb2.nix | 1 +
- 1 file changed, 1 insertion(+)
+I downloaded the `weka-3-9-6-azul-zulu-linux.zip` file. It includes a `weka.sh` script, that pass a bunch of `--add-opens` flags that we should replicate here, and probably will fix the issue you're seeing.
 
-diff --git a/nixos/modules/services/databases/influxdb2.nix b/nixos/modules/services/databases/influxdb2.nix
-index 92c5a5d7a400..e74de66ddc2f 100644
---- a/nixos/modules/services/databases/influxdb2.nix
-+++ b/nixos/modules/services/databases/influxdb2.nix
-@@ -40,6 +40,7 @@ in
-       after = [ "network.target" ];
-       environment = {
-         INFLUXD_CONFIG_PATH = configFile;
-+        ZONEINFO = "${pkgs.tzdata}/share/zoneinfo";
-       };
-       serviceConfig = {
-         ExecStart = "${cfg.package}/bin/influxd --bolt-path \${STATE_DIRECTORY}/influxd.bolt --engine-path \${STATE_DIRECTORY}/engine";
+I would prefer that we package this script or replicate the flags inside the `makeWrapper` argument, since this is more aligned with upstream. However, if the maintainer (@mimame) thinks the current approach is fine I am also fine.
