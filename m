@@ -1,35 +1,26 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/doc: render option values using `lib.generators.toPretty`
-Date: Sun, 06 Nov 2022 19:00:54 +0000
-Message-ID: <199363.rc1014877066@nixpkgs.nixlore.dev>
-In-Reply-To: <199363.rc1014653485@nixpkgs.nixlore.dev>
-References: <199363@nixpkgs.nixlore.dev> <199363.rc1014653485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix-daemon: default nix.settings.max-jobs to 1
+Date: Sun, 06 Nov 2022 20:06:24 +0000
+Message-ID: <199491.rc1014885073@nixpkgs.nixlore.dev>
+In-Reply-To: <199491.rc1014797765@nixpkgs.nixlore.dev>
+References: <199491@nixpkgs.nixlore.dev> <199491.rc1014797765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199363#discussion_r1014877066
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199491#discussion_r1014885073
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/documentation.nix b/nixos/modules/misc/documentation.nix
-> @@ -51,7 +51,11 @@ let
-> [...]
->              if isAttrs value then
->                scrubDerivations wholeName value
-> -              // (optionalAttrs (isDerivation value) { outPath = "\${${wholeName}}"; })
-> +              // optionalAttrs (isDerivation value) {
-> +                outPath = "\${${wholeName}}";
-> +                drvPath = wholeName;
-> +                __pretty = _: wholeName; val = null;
-> +              }
+> diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+> @@ -253,6 +253,12 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
+>  
+>  - The top-level `termonad-with-packages` alias for `termonad` has been removed.
+>  
+> +- The NixOS option `nix.settings.max-jobs` has been changed from auto to 1.
+> +  This default is the same as documented in manpage for nix.conf.
+> +
+> +- The build environments do not set the maximum system load for make and ninja (see (treewide: drop -l$NIX_BUILD_CORES)[https://github.com/NixOS/nixpkgs/pull/192447]).
+> +  Please check Nix configurations `max-jobs` and `cores` to prevent high system loads.
 
-Alright. Then let's keep using the least hacky option available with the Nix we have today:
-
-```nix
-{
-  defaultText = lib.literalExpression ''
-    "''${pkgs.foo}/bin/foo"
-  '';
-}
-```
+Thats true. This entry should be part of PR #192447 . Should I create a separate PR?
