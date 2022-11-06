@@ -1,19 +1,23 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [22.05] webkitgtk: 2.36.7 -> 2.38.2
-Date: Sun, 06 Nov 2022 20:35:47 +0000
-Message-ID: <199714.r1169648758@nixpkgs.nixlore.dev>
-In-Reply-To: <199714@nixpkgs.nixlore.dev>
-References: <199714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] lispPackagesLite: pure Nix: Common Lisp modules without QuickLisp
+Date: Sun, 06 Nov 2022 20:37:17 +0000
+Message-ID: <199851.c1304888415@nixpkgs.nixlore.dev>
+In-Reply-To: <199851@nixpkgs.nixlore.dev>
+References: <199851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199714#pullrequestreview-1169648758
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199851#issuecomment-1304888415
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+There's much to digest in this reply so I will ponder a while and get back to you after more experimentation.
 
-Looks good to me, unfortunately I can't test as I don't run stable 22.05 on any of my systems
+Meanwhile:
 
-Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
+> Well, the question is a PoC _of what_…
+
+The core of this implementation is the automatic deduplication of lisp dependencies when two separate systems are supplied by the same source derivation. This is a way to solve "the cl-async issue" which is present in lisp-modules-new (because it includes the same source multiple times for different systems).
+
+The systems.txt file makes no distinction between "exported" and "private" systems, which is a problem when combined with an immutable /nix/store/.
