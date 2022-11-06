@@ -1,12 +1,12 @@
 From: "anoadragon453" <anoadragon453@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] ardour: 6.9 -> 7.1
-Date: Sun, 06 Nov 2022 20:53:46 +0000
-Message-ID: <196290.rc1014890889@nixpkgs.nixlore.dev>
+Date: Sun, 06 Nov 2022 21:49:53 +0000
+Message-ID: <196290.rc1014898059@nixpkgs.nixlore.dev>
 In-Reply-To: <196290.rc1008905164@nixpkgs.nixlore.dev>
 References: <196290@nixpkgs.nixlore.dev> <196290.rc1008905164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196290#discussion_r1014890889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196290#discussion_r1014898059
 X-GitHub-Login: anoadragon453
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    stripRoot = false;
 >    };
 
-Have figured it out, it needs to be put in `/share/ardour7/media` :)
-
-Commits incoming (after I check it builds locally successfully).
+Done in https://github.com/NixOS/nixpkgs/pull/196290/commits/67929885e8099106d8a5185c5bf1bde5b457fc10.
