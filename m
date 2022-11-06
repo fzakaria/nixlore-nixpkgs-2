@@ -1,22 +1,20 @@
-From: "michaelBelsanti" <michaelBelsanti@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonup-qt: init at 2.7.4
-Date: Sun, 06 Nov 2022 16:04:43 +0000
-Message-ID: <199294.rc1014854869@nixpkgs.nixlore.dev>
-In-Reply-To: <199294.rc1014726498@nixpkgs.nixlore.dev>
-References: <199294@nixpkgs.nixlore.dev> <199294.rc1014726498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wireguard: start new peers when they are added
+Date: Sun, 06 Nov 2022 16:08:15 +0000
+Message-ID: <199416.r1169620635@nixpkgs.nixlore.dev>
+In-Reply-To: <199416@nixpkgs.nixlore.dev>
+References: <199416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199294#discussion_r1014854869
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199416#pullrequestreview-1169620635
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/protonup-qt/default.nix b/pkgs/applications/misc/protonup-qt/default.nix
-> @@ -0,0 +1,32 @@
-> +{ appimageTools, fetchurl, lib }:
-> +let
-> +  pname = "protonup-qt-bin";
-> +  name = "protonup-qt";
+Approved.
 
-Got it, I'll remove the name declaration and rename it like this.
+Thank you so much, it solves a big pain point of mine.
+Looks good to me.
+
+Reviewed-by: RaitoBezarius <RaitoBezarius@users.noreply.github.com>
