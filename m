@@ -1,21 +1,26 @@
-From: "erdnaxe" <erdnaxe@users.noreply.github.com>
+From: "coolshaurya" <coolshaurya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unicorn: 2.0.0-rc7 -> 2.0.1
-Date: Sun, 06 Nov 2022 09:07:22 +0000
-Message-ID: <199650.c1304743161@nixpkgs.nixlore.dev>
-In-Reply-To: <199650@nixpkgs.nixlore.dev>
-References: <199650@nixpkgs.nixlore.dev>
+Subject: Packaging request: ALIRE, Ada LIbrary REpository
+Date: Sun, 06 Nov 2022 09:08:08 +0000
+Message-ID: <199825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199650#issuecomment-1304743161
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199825
+X-GitHub-Login: coolshaurya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Test test_x86_nested_emu_start...                 Test interrupted by signal 10.
-Test test_x86_nested_emu_stop...                  Test interrupted by signal 10.
-Test test_x86_64_nested_emu_start_error...        Test interrupted by signal 10.
-Test test_x86_nested_uc_emu_start_exits...        Test interrupted by signal 10.
-```
-There are 4 `test_x86` unit tests failing. All other tests are passing. Should we ignore testing on aarch64-darwin?
+**Project description**
+
+
+A catalog of ready-to-use [Ada](https://en.wikipedia.org/wiki/Ada_(programming_language))/[SPARK](https://en.wikipedia.org/wiki/SPARK_(programming_language)) libraries plus a command-line tool (alr) to obtain, build, and incorporate them into your own projects. It aims to fulfill a similar role to Rust’s cargo or OCaml’s opam.
+
+**Metadata**
+
+* homepage URL: https://alire.ada.dev/
+* source URL: https://github.com/alire-project/alire
+* license: GPL 3.0
+* platforms: Linux, MacOS
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/199825
