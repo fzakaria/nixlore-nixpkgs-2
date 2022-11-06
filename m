@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] s2n-tls: 1.3.26 -> 1.3.27
-Date: Sun, 06 Nov 2022 11:03:00 +0000
-Message-ID: <199836.patch.8de97392b76f@nixpkgs.nixlore.dev>
-In-Reply-To: <199836@nixpkgs.nixlore.dev>
-References: <199836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.hg-git: 1.0.0 -> 1.0.1
+Date: Sun, 06 Nov 2022 11:03:58 +0000
+Message-ID: <199766.r1169578083@nixpkgs.nixlore.dev>
+In-Reply-To: <199766@nixpkgs.nixlore.dev>
+References: <199766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199836/commits/8de97392b76f1fd54b14c47aabbecbf6a537df46
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199766#pullrequestreview-1169578083
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/s2n-tls/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/s2n-tls/default.nix b/pkgs/development/libraries/s2n-tls/default.nix
-index f266261775c5..aa1ad43fbb55 100644
---- a/pkgs/development/libraries/s2n-tls/default.nix
-+++ b/pkgs/development/libraries/s2n-tls/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "s2n-tls";
--  version = "1.3.26";
-+  version = "1.3.27";
- 
-   src = fetchFromGitHub {
-     owner = "aws";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-eVqiY/AomnKbN83hSB66EIuGD82Ilx+ybQtBMyX57WY=";
-+    sha256 = "sha256-y6YlSzLZXNL7GkP0SNXQgt16W2AohGaGjshNq9GoCtA=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
