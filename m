@@ -1,15 +1,23 @@
-From: "kylesferrazza" <kylesferrazza@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Update watchman (and create all the packages it now depends on)
-Date: Sat, 05 Nov 2022 02:47:36 +0000
-Message-ID: <181787.c1304384050@nixpkgs.nixlore.dev>
-In-Reply-To: <181787@nixpkgs.nixlore.dev>
-References: <181787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Migrate from glibc's libcrypt to libxcrypt
+Date: Sun, 06 Nov 2022 22:05:35 +0000
+Message-ID: <181764.rc1014900156@nixpkgs.nixlore.dev>
+In-Reply-To: <181764.patch.dbf9333f2cdd@nixpkgs.nixlore.dev>
+References: <181764@nixpkgs.nixlore.dev> <181764.patch.dbf9333f2cdd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181787#issuecomment-1304384050
-X-GitHub-Login: kylesferrazza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181764#discussion_r1014900156
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased onto `master` and updated `rsocket-cpp` to use `fmt_9`. Confirmed `watchman` builds and runs properly.
+> diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+> @@ -1992,7 +1992,7 @@ lib.makeScope newScope (self: with self; {
+>    }) {};
+>  
+>    # THIS IS A GENERATED FILE.  DO NOT EDIT!
+> -  xdm = callPackage ({ stdenv, pkg-config, fetchurl, libX11, libXau, libXaw, libXdmcp, libXext, libXft, libXinerama, libXmu, libXpm, xorgproto, libXrender, libXt }: stdenv.mkDerivation {
+> +  xdm = callPackage ({ stdenv, pkg-config, fetchurl, libX11, libXau, libXaw, libXdmcp, libXext, libXft, libXinerama, libXmu, libXpm, libxcrypt, xorgproto, libXrender, libXt }: stdenv.mkDerivation {
+
+the changes to this file will be overriden once `./generate-expr-from-tarballs.pl tarballs.list` is run, moving this fix to overrides.nix in https://github.com/NixOS/nixpkgs/pull/199912
