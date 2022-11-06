@@ -1,42 +1,90 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python310Packages.spyder: 5.3.3 -> 5.4.0
-Date: Sun, 06 Nov 2022 18:56:15 +0000
-Message-ID: <199884@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python310Packages.pylint-venv: init at 2.3.0
+Date: Sun, 06 Nov 2022 18:56:16 +0000
+Message-ID: <199884.patch.f14cafb94463@nixpkgs.nixlore.dev>
+In-Reply-To: <199884@nixpkgs.nixlore.dev>
+References: <199884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199884/commits/f14cafb94463f4ba0dc4f14dc9666e288cb8d59b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-https://github.com/spyder-ide/spyder/releases/tag/v5.4.0
-
-Fixes the failure from #199661
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199884
-base-commit: 68c387c29857e1a3d04b493a15e51f32465424a4
+ .../python-modules/pylint-venv/default.nix    | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  6 ++-
+ 2 files changed, 43 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pylint-venv/default.nix
+
+diff --git a/pkgs/development/python-modules/pylint-venv/default.nix b/pkgs/development/python-modules/pylint-venv/default.nix
+new file mode 100644
+index 000000000000..ea361ed88ef3
+--- /dev/null
++++ b/pkgs/development/python-modules/pylint-venv/default.nix
+@@ -0,0 +1,39 @@
++ { lib
++, buildPythonPackage
++, fetchFromGitHub
++, poetry-core
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "pylint-venv";
++  version = "2.3.0";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "jgosmann";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-x36OsTRzrN3NWrMpJ34ZHRsw4cQlo49AnJNr5kP8/aQ=";
++  };
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  # Module has no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "pylint_venv"
++  ];
++
++  meta = with lib; {
++    description = "Module to make pylint respect virtual environments";
++    homepage = "https://github.com/jgosmann/pylint-venv/";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5248321ec871..24a2f0767c28 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7990,16 +7990,18 @@ self: super: with self; {
+ 
+   pylink-square = callPackage ../development/python-modules/pylink-square { };
+ 
++  pylint = callPackage ../development/python-modules/pylint { };
++
+   pylint-celery = callPackage ../development/python-modules/pylint-celery { };
+ 
+   pylint-django = callPackage ../development/python-modules/pylint-django { };
+ 
+   pylint-flask = callPackage ../development/python-modules/pylint-flask { };
+ 
+-  pylint = callPackage ../development/python-modules/pylint { };
+-
+   pylint-plugin-utils = callPackage ../development/python-modules/pylint-plugin-utils { };
+ 
++  pylint-venv = callPackage ../development/python-modules/pylint-venv { };
++
+   pylitterbot = callPackage ../development/python-modules/pylitterbot { };
+ 
+   py-libzfs = callPackage ../development/python-modules/py-libzfs { };
