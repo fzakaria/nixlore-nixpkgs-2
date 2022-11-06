@@ -1,48 +1,41 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vladimir.cunat@nic.cz>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] knot-dns: adapt to libbpf 1.0
-Date: Sun, 06 Nov 2022 09:26:18 +0000
-Message-ID: <199830.patch.07cd1dce60a1@nixpkgs.nixlore.dev>
-In-Reply-To: <199830@nixpkgs.nixlore.dev>
-References: <199830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jami: 20220825.0828.c10f01f -> 20221031.1308.130cc26
+Date: Sun, 06 Nov 2022 09:26:46 +0000
+Message-ID: <199821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199830/commits/07cd1dce60a1afcacb93de9b08b75a091144bf79
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199821
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dns/knot-dns/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
+jami-client-qt is renamed to jami-client. https://git.jami.net/savoirfairelinux/jami-client-qt/-/commit/bf4a8c314f308877841dcfa8c567cdd097c0fbb0
+withWebengine option is removed due to an upstream bug. https://git.jami.net/savoirfairelinux/jami-client-qt/-/issues/881
 
-diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
-index eaa1d0658581..29a296dcef68 100644
---- a/pkgs/servers/dns/knot-dns/default.nix
-+++ b/pkgs/servers/dns/knot-dns/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchurl, pkg-config, gnutls, liburcu, lmdb, libcap_ng, libidn2, libunistring
- , systemd, nettle, libedit, zlib, libiconv, libintl, libmaxminddb, libbpf, nghttp2, libmnl
--, ngtcp2-gnutls
-+, ngtcp2-gnutls, xdp-tools
- , autoreconfHook
- , nixosTests, knot-resolver, knot-dns, runCommandLocal
- }:
-@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
-     # TODO: add dnstap support?
-   ] ++ lib.optionals stdenv.isLinux [
-     libcap_ng systemd
--    libbpf libmnl # XDP support (it's Linux kernel API)
-+    xdp-tools libbpf libmnl # XDP support (it's Linux kernel API)
-   ] ++ lib.optional stdenv.isDarwin zlib; # perhaps due to gnutls
- 
-   enableParallelBuilding = true;
-@@ -66,7 +66,7 @@ stdenv.mkDerivation rec {
-     deps = runCommandLocal "knot-deps-test"
-       { nativeBuildInputs = [ (lib.getBin stdenv.cc.libc) ]; }
-       ''
--        for libname in libngtcp2 libbpf; do
-+        for libname in libngtcp2 libxdp libbpf; do
-           echo "Checking for $libname:"
-           ldd '${knot-dns.bin}/bin/knotd' | grep -F "$libname"
-           echo "OK"
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/199821
+base-commit: a14e29ab8186fa133e0e9923eab7cb29b3dc3c99
