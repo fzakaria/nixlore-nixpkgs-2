@@ -1,17 +1,15 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages: patch updates
-Date: Sun, 06 Nov 2022 17:00:11 +0000
-Message-ID: <198024.c1304845333@nixpkgs.nixlore.dev>
-In-Reply-To: <198024@nixpkgs.nixlore.dev>
-References: <198024@nixpkgs.nixlore.dev>
+Subject: Re: scrcpy: Allow using `adb` from PATH
+Date: Sun, 06 Nov 2022 18:29:01 +0000
+Message-ID: <197739.c1304864048@nixpkgs.nixlore.dev>
+In-Reply-To: <197739@nixpkgs.nixlore.dev>
+References: <197739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198024#issuecomment-1304845333
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197739#issuecomment-1304864048
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix build for chiapos: https://github.com/NixOS/nixpkgs/pull/199417/files#diff-30e6c1dab67b0202ec035585ff202ccf40b0ca516ecdb3dc1cdc0151dc5be833
-
-(I will look at chiavdf asaic)
+Option 4: make scrcpy *suffix* `$PATH` with `platform-tools`, so that `adb` from user `$PATH` takes precedence (if it exists), but still having a working fallback.
