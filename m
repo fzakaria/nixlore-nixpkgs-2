@@ -1,37 +1,37 @@
 From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.chiavdf: fix build
-Date: Sun, 06 Nov 2022 19:44:37 +0000
-Message-ID: <199889.patch.b021cff6491f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.chiapos: fix build
+Date: Sun, 06 Nov 2022 19:44:38 +0000
+Message-ID: <199889.patch.aa3f15a7f406@nixpkgs.nixlore.dev>
 In-Reply-To: <199889@nixpkgs.nixlore.dev>
 References: <199889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199889/commits/b021cff6491f84495569461ef00b6c7a3a98a630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199889/commits/aa3f15a7f406c9d57d1c6a13aa93ce22a2bf61c7
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/chiavdf/dont_fetch_dependencies.patch      | 4 ++--
+ .../python-modules/chiapos/dont_fetch_dependencies.patch      | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/chiavdf/dont_fetch_dependencies.patch b/pkgs/development/python-modules/chiavdf/dont_fetch_dependencies.patch
-index 9b49db81fcf5..1bcea2e68b31 100644
---- a/pkgs/development/python-modules/chiavdf/dont_fetch_dependencies.patch
-+++ b/pkgs/development/python-modules/chiavdf/dont_fetch_dependencies.patch
+diff --git a/pkgs/development/python-modules/chiapos/dont_fetch_dependencies.patch b/pkgs/development/python-modules/chiapos/dont_fetch_dependencies.patch
+index 05bd212e9a6c..86dfad747d85 100644
+--- a/pkgs/development/python-modules/chiapos/dont_fetch_dependencies.patch
++++ b/pkgs/development/python-modules/chiapos/dont_fetch_dependencies.patch
 @@ -1,5 +1,5 @@
- diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
--index c975128..a9f6910 100644
-+index fb92c4d..9fa52ef 100644
- --- a/src/CMakeLists.txt
- +++ b/src/CMakeLists.txt
- @@ -31,8 +31,7 @@ include(FetchContent)
-@@ -7,7 +7,7 @@ index c975128..a9f6910 100644
+ diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index 5d7862b..c2d06a1 100644
++index d1dd25d..96abc65 100644
+ --- a/CMakeLists.txt
+ +++ b/CMakeLists.txt
+ @@ -21,23 +21,20 @@ include(${CMAKE_INSTALL_PREFIX}/share/cmake/pybind11/pybind11Config.cmake)
+@@ -7,7 +7,7 @@ index 5d7862b..c2d06a1 100644
   FetchContent_Declare(
     pybind11-src
  -  GIT_REPOSITORY https://github.com/pybind/pybind11.git
---  GIT_TAG        v2.6.2
+--  GIT_TAG        v2.7.1
 +-  GIT_TAG        v2.10.0
  +  SOURCE_DIR @pybind11_src@
   )
