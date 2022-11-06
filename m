@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "StarGate01" <StarGate01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alps: fix default smtp port
-Date: Sun, 06 Nov 2022 22:59:21 +0000
-Message-ID: <199905.merged.1667775561@nixpkgs.nixlore.dev>
-In-Reply-To: <199905@nixpkgs.nixlore.dev>
-References: <199905@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_=F0=9F=A6=9D_NixOS_22.11_-_Zero_Hydra_Failures?=
+Date: Sun, 06 Nov 2022 22:59:23 +0000
+Message-ID: <199919.reopened.1667775563@nixpkgs.nixlore.dev>
+In-Reply-To: <199919@nixpkgs.nixlore.dev>
+References: <199919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199905
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199919
+X-GitHub-Login: StarGate01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f54c651ba521d14e2c2c225aae854946ee4f472f.
+Reopened.
