@@ -1,55 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python310Packages.spyder: 5.3.3 -> 5.4.0
-Date: Sun, 06 Nov 2022 18:56:21 +0000
-Message-ID: <199884.patch.7e07e3454709@nixpkgs.nixlore.dev>
-In-Reply-To: <199884@nixpkgs.nixlore.dev>
-References: <199884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] lispPackagesLite: pure Nix: Common Lisp modules without QuickLisp
+Date: Sun, 06 Nov 2022 19:00:07 +0000
+Message-ID: <199851.c1304869629@nixpkgs.nixlore.dev>
+In-Reply-To: <199851@nixpkgs.nixlore.dev>
+References: <199851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199884/commits/7e07e34547097d06836a4336d3910c9a770152f8
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199851#issuecomment-1304869629
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/spyder/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+>- Is upgraded at Zach's behest, not when the community thinks it's best
 
-diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
-index a5e11ebc6f00..bb744b2abab4 100644
---- a/pkgs/development/python-modules/spyder/default.nix
-+++ b/pkgs/development/python-modules/spyder/default.nix
-@@ -21,6 +21,7 @@
- , psutil
- , pygments
- , pylint
-+, pylint-venv
- , pyls-spyder
- , pyopengl
- , pyqtwebengine
-@@ -45,14 +46,14 @@
- 
- buildPythonPackage rec {
-   pname = "spyder";
--  version = "5.3.3";
-+  version = "5.4.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-vWhwn07zgHX7/7uAz0ekNwnAiKLECCBzBq47TtTaHfE=";
-+    hash = "sha256-nZ+rw5qALSdu+nbaAtGA7PLW6XjcjeZvuPd4a5WtZkw=";
-   };
- 
-   nativeBuildInputs = [
-@@ -75,6 +76,7 @@ buildPythonPackage rec {
-     numpydoc
-     psutil
-     pygments
-+    pylint-venv
-     pyls-spyder
-     pyopengl
-     pyqtwebengine
+With consistent testing, though…
+
+>- Adding new packages: again, all at Zach's discretion
+
+(Is this discretion ever actually exercised? As opposed to adding the package to the addition queue as soon as the issue fulfills the basic completeness criteria)
+
+>Almost 6 years later: still HTTP, still MD5, and that's assuming the hashes are even checked.
+
+SHA1 is actually provided. Checked, now that's a better question. (I think neither MD5 nor SHA1 is checked, yeah)
+
+>The main benefit of QuickLisp is "just list your dependencies and you are good to go." But Nix offers the same.
+
+Nope. As show the scars in _our_ infrastructure, Quicklisp works pretty well even if the deps are mislisted. Well, you need to specify things in ASDF, but this can rely on arbitrary additional methods to ASDF generic functions…
+
+>Not to cast any shade on Zach! I met him personally and he was the loveliest person you could imagine him to be. You pretty much have to be, to volunteer this much time to the community. I'm very grateful, this isn't a protest against QuickLisp. Just an acknowledgement that Nix is a solution to the same problem, worth exploring.
+
+By just entering more information by hand than needs to be entered by hand into quicklisp project list?
