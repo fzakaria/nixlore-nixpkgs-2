@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aiohomekit: 2.2.16 -> 2.2.17
-Date: Sun, 06 Nov 2022 17:43:49 +0000
-Message-ID: <199871.merged.1667756629@nixpkgs.nixlore.dev>
-In-Reply-To: <199871@nixpkgs.nixlore.dev>
-References: <199871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.oralb-ble: 0.10.1 -> 0.14.0
+Date: Sun, 06 Nov 2022 17:44:18 +0000
+Message-ID: <199868.merged.1667756658@nixpkgs.nixlore.dev>
+In-Reply-To: <199868@nixpkgs.nixlore.dev>
+References: <199868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199868
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 810308bcefd535564f4701e73174b8f43db114a3.
+Merged into master as fd2b5a98404b8a5e0c61eaa9ce4ec3eeb85ea778.
