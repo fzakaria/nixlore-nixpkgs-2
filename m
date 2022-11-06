@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libbpf: make libbpf_1 the default libbpf
-Date: Sun, 06 Nov 2022 09:50:08 +0000
-Message-ID: <199830.c1304760762@nixpkgs.nixlore.dev>
-In-Reply-To: <199830@nixpkgs.nixlore.dev>
-References: <199830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] trezord: 2.0.31 -> 2.0.32
+Date: Sun, 06 Nov 2022 09:50:56 +0000
+Message-ID: <199789.c1304749570@nixpkgs.nixlore.dev>
+In-Reply-To: <199789@nixpkgs.nixlore.dev>
+References: <199789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199830#issuecomment-1304760762
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199789#issuecomment-1304749570
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if we should rush (parts of) this into 21.11 or not.  [We're already](https://github.com/NixOS/nixpkgs/issues/193585) in the phase where "breaking changes" affecting many packages shouldn't be done (except desktop environments).  EDIT: the systemd changes will be in 21.11.
+Not possible to backport. Needs Go 1.18+
