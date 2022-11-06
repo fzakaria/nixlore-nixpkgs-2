@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] trezord: 2.0.31 -> 2.0.32
-Date: Sun, 06 Nov 2022 09:50:56 +0000
-Message-ID: <199789.closed.1667728256@nixpkgs.nixlore.dev>
-In-Reply-To: <199789@nixpkgs.nixlore.dev>
-References: <199789@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_sile:_0.14.3_=E2=86=92_0.14.4?=
+Date: Sun, 06 Nov 2022 09:52:52 +0000
+Message-ID: <199824.merged.1667728372@nixpkgs.nixlore.dev>
+In-Reply-To: <199824@nixpkgs.nixlore.dev>
+References: <199824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199789
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199824
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as fdce357748f9d947bdd8d1b97e484c82391a7962.
