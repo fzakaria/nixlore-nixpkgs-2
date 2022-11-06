@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pbr: 5.10.0 -> 5.11.0
-Date: Sun, 06 Nov 2022 18:59:49 +0000
-Message-ID: <198970.merged.1667761189@nixpkgs.nixlore.dev>
-In-Reply-To: <198970@nixpkgs.nixlore.dev>
-References: <198970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsm-client: fix build with libxcrypt
+Date: Sun, 06 Nov 2022 19:05:05 +0000
+Message-ID: <198830.c1304871021@nixpkgs.nixlore.dev>
+In-Reply-To: <198830@nixpkgs.nixlore.dev>
+References: <198830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198970
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198830#issuecomment-1304871021
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c137673974a22109e2e8329b8c50239b7d1646aa.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1362
