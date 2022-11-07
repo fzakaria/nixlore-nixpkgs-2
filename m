@@ -1,15 +1,15 @@
-From: "chivay" <chivay@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openfortivpn: 1.17.3 -> 1.18.0
-Date: Mon, 07 Nov 2022 11:09:09 +0000
-Message-ID: <189369.closed.1667819349@nixpkgs.nixlore.dev>
-In-Reply-To: <189369@nixpkgs.nixlore.dev>
-References: <189369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules/programs/dconf: redesign profiles
+Date: Mon, 07 Nov 2022 12:01:28 +0000
+Message-ID: <189099.c1305502383@nixpkgs.nixlore.dev>
+In-Reply-To: <189099@nixpkgs.nixlore.dev>
+References: <189099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189369
-X-GitHub-Login: chivay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189099#issuecomment-1305502383
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@kekrby: Can you rebase please?
