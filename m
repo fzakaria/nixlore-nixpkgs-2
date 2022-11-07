@@ -1,19 +1,17 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yamlpath: 3.6.8 -> 3.6.9
-Date: Mon, 07 Nov 2022 10:16:56 +0000
-Message-ID: <199861.r1170131779@nixpkgs.nixlore.dev>
-In-Reply-To: <199861@nixpkgs.nixlore.dev>
-References: <199861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.rpi-gpio: only build on Linux
+Date: Mon, 07 Nov 2022 10:18:43 +0000
+Message-ID: <199971.r1170134382@nixpkgs.nixlore.dev>
+In-Reply-To: <199971@nixpkgs.nixlore.dev>
+References: <199971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199861#pullrequestreview-1170131779
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199971#pullrequestreview-1170134382
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Builds and runs for me, thanks :)
-
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
