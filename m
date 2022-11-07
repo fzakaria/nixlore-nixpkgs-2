@@ -1,49 +1,154 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gfal2: init at 2.22.2; gfal2-python: init at 1.12.2; gfal2-util: init at 1.8.1
-Date: Mon, 07 Nov 2022 22:49:40 +0000
-Message-ID: <200100@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gfal2: Init at 2.22.2
+Date: Mon, 07 Nov 2022 22:49:41 +0000
+Message-ID: <200100.patch.a68ef24c3b73@nixpkgs.nixlore.dev>
+In-Reply-To: <200100@nixpkgs.nixlore.dev>
+References: <200100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200100/commits/a68ef24c3b73876d595356bc06e5c1a76e6a79c9
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Gfal2, Grid File Access Library v2, provides a layer of abstraction and unified (POSIX-like) way to access different kinds of GRID storage systems.
-
-https://dmc-docs.web.cern.ch/dmc-docs/gfal2/gfal2.html
-
-This PR includes the [C library](https://github.com/cern-fts/gfal2) (`gfal2`), its [Python binding](https://github.com/cern-fts/gfal2-python) (`gfal2-python`) and [command-line utilities](https://github.com/cern-fts/gfal2-util) (`gfal2-util`). Now we have `gfal-ls` and `gfal-copy` in Nixpkgs!
-
-~This PR also mark `xrootd` as broken. Due to #169677, the package is not usable.~
-
-Cc: @veprbl
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200100
-base-commit: bb1818df58ad4e48872ee2554886f02b949ba4da
+ pkgs/by-name/gf/gfal2/package.nix | 129 ++++++++++++++++++++++++++++++
+ 1 file changed, 129 insertions(+)
+ create mode 100644 pkgs/by-name/gf/gfal2/package.nix
+
+diff --git a/pkgs/by-name/gf/gfal2/package.nix b/pkgs/by-name/gf/gfal2/package.nix
+new file mode 100644
+index 000000000000..bde7e06b30c2
+--- /dev/null
++++ b/pkgs/by-name/gf/gfal2/package.nix
+@@ -0,0 +1,129 @@
++{ lib
++, stdenv
++, callPackage
++, fetchFromGitHub
++  # Native build inputs
++, cmake
++, pkg-config
++  # General build inputs
++, glib
++, gtest
++, json_c
++, openldap
++  # Plugin build inputs
++, cryptopp
++, davix-copy
++, dcap
++, libssh2
++, libuuid
++, pugixml
++, xrootd
++  # For enablePluginStatus.https only
++, gsoap
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gfal2";
++  version = "2.22.2";
++
++  src = fetchFromGitHub {
++    owner = "cern-fts";
++    repo = "gfal2";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-xcM29mZRUrnSE0//rHMaJFgPBeT6E4WdB9tCFa/y5+g=";
++  };
++
++  passthru.enablePluginStatus = {
++    # TODO: Change back to `true` once dcap is fixed on Darwin.
++    dcap = !dcap.meta.broken;
++    file = true;
++    gridftp = false;
++    # davix-copy's dependency gsoap is currently only available on Linux.
++    # TODO: Change back to `true` once gsoap is fixed on Darwin.
++    http = lib.meta.availableOn stdenv.hostPlatform gsoap;
++    lfc = false;
++    # Break because of redundant `-luuid`. This needs to be fixed from the gfal2 upstream.
++    # TODO: Change back to `true` once fixed.
++    mock = !stdenv.isDarwin;
++    rfio = false;
++    sftp = true;
++    srm = false;
++    xrootd = true;
++  };
++
++  passthru.tests = (
++    # Enable only one plugin in each test case,
++    # to ensure that they gets their dependency when invoked separately.
++    lib.listToAttrs
++      (map
++        (pluginName: lib.nameValuePair
++          "gfal2-${pluginName}"
++          (finalAttrs.finalPackage.overrideAttrs (previousAttrs: {
++            passthru = previousAttrs.passthru // {
++              enablePluginStatus = lib.mapAttrs (n: v: n == pluginName) previousAttrs.passthru.enablePluginStatus;
++            };
++          })))
++        (lib.filter (lib.flip lib.getAttr finalAttrs.passthru.enablePluginStatus) (lib.attrNames finalAttrs.passthru.enablePluginStatus))
++      )
++  ) // {
++    # Disable all plugins in this test case.
++    gfal2-minimal = finalAttrs.finalPackage.overrideAttrs (previousAttrs: {
++      passthru.enablePluginStatus = lib.mapAttrs (n: v: false) previousAttrs.passthru.enablePluginStatus;
++    });
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
++
++  buildInputs = lib.unique (
++    [
++      glib
++      json_c
++      # gfal2 version older than 2.21.1 fails to see openldap 2.5+
++      # and will complain
++      # bin/ld: cannot find -lldap_r: No such file or directory
++      # See https://github.com/cern-fts/gfal2/blob/aa24462bb67e259e525f26fb5feb97050a8c5c61/RELEASE-NOTES
++      openldap
++      pugixml # Optional, for MDS Cache.
++    ]
++    ++ lib.optionals finalAttrs.passthru.enablePluginStatus.dcap [ dcap ]
++    ++ lib.optionals finalAttrs.passthru.enablePluginStatus.http [ cryptopp davix-copy ]
++    ++ lib.optionals finalAttrs.passthru.enablePluginStatus.mock [ libuuid ]
++    ++ lib.optionals finalAttrs.passthru.enablePluginStatus.sftp [ libssh2 ]
++    ++ lib.optionals finalAttrs.passthru.enablePluginStatus.xrootd [ xrootd libuuid ]
++  );
++
++  cmakeFlags = (
++    map
++      (pluginName: "-DPLUGIN_${lib.toUpper pluginName}=${lib.toUpper (lib.boolToString finalAttrs.passthru.enablePluginStatus.${pluginName})}")
++      (lib.attrNames finalAttrs.passthru.enablePluginStatus)
++  )
++  ++ [ "-DSKIP_TESTS=${lib.toUpper (lib.boolToString (!finalAttrs.doCheck))}" ]
++  ++ lib.optionals finalAttrs.doCheck [ "-DGTEST_INCLUDE_DIR=${gtest.dev}/include" ]
++  ++ lib.optionals finalAttrs.passthru.enablePluginStatus.http [ "-DCRYPTOPP_INCLUDE_DIRS=${cryptopp.dev}/include/cryptopp" ]
++  ++ lib.optionals finalAttrs.passthru.enablePluginStatus.xrootd [ "-DXROOTD_INCLUDE_DIR=${xrootd.dev}/include/xrootd" ]
++  ;
++
++  doCheck = stdenv.hostPlatform.isLinux;
++
++  checkInputs = [
++    gtest
++  ];
++
++  meta = with lib; {
++    description = "Multi-protocol data management library by CERN";
++    longDescription = ''
++      GFAL (Grid File Access Library )
++      is a C library providing an abstraction layer of
++      the grid storage system complexity.
++      The complexity of the grid is hidden from the client side
++      behind a simple common POSIX API.
++    '';
++    homepage = "https://github.com/cern-fts/gfal2";
++    license = licenses.asl20;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ ShamrockLee ];
++    mainProgram = "gfal2";
++  };
++})
