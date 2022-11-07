@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mgmt, nex: init at unstable
-Date: Mon, 07 Nov 2022 15:41:48 +0000
-Message-ID: <198963.c1305798112@nixpkgs.nixlore.dev>
-In-Reply-To: <198963@nixpkgs.nixlore.dev>
-References: <198963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] json-plot: init at 1.1.12
+Date: Mon, 07 Nov 2022 15:42:46 +0000
+Message-ID: <198923.c1305799360@nixpkgs.nixlore.dev>
+In-Reply-To: <198923@nixpkgs.nixlore.dev>
+References: <198923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198963#issuecomment-1305798112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198923#issuecomment-1305799360
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
