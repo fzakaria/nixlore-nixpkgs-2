@@ -1,31 +1,15 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiptop-py: init at 0.2.8
-Date: Mon, 07 Nov 2022 04:28:17 +0000
-Message-ID: <199076.rc1014994389@nixpkgs.nixlore.dev>
-In-Reply-To: <199076.rc1014947424@nixpkgs.nixlore.dev>
-References: <199076@nixpkgs.nixlore.dev> <199076.rc1014947424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kronometer: 2.2.3 -> 2.3.0
+Date: Mon, 07 Nov 2022 06:09:50 +0000
+Message-ID: <199073.merged.1667801390@nixpkgs.nixlore.dev>
+In-Reply-To: <199073@nixpkgs.nixlore.dev>
+References: <199073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199076#discussion_r1014994389
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199073
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/tiptop-py/default.nix b/pkgs/tools/system/tiptop-py/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +  '';
-> +
-> +  pythonImportsCheck = [
-> +    "tiptop"
-> +  ];
-> +
-> +  postInstall = ''
-> +    mv $out/bin/tiptop $out/bin/tiptop-py
-
-```
- tiptop = callPackage ../os-specific/linux/tiptop { };
- tiptop-py = callPackage ../tools/system/tiptop-py { };
-```
-Could you give me some advice about the namespace collision?
+Merged into master as 34c4365854efb3bd47e4be041e2b5b235990524e.
