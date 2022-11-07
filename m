@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [22.05] netatalk: FreeBSD patchset 3.1.13_3, critical fix
-Date: Mon, 07 Nov 2022 02:36:35 +0000
-Message-ID: <198513.r1169727943@nixpkgs.nixlore.dev>
-In-Reply-To: <198513@nixpkgs.nixlore.dev>
-References: <198513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oapi-codegen: 1.11.0 -> 1.12.2
+Date: Mon, 07 Nov 2022 04:16:16 +0000
+Message-ID: <198363.merged.1667794576@nixpkgs.nixlore.dev>
+In-Reply-To: <198363@nixpkgs.nixlore.dev>
+References: <198363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198513#pullrequestreview-1169727943
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198363
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 256b838850db66a9278d4bfe1b23ea262a37d80a.
