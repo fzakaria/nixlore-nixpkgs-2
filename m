@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lighthouse: init module
-Date: Mon, 07 Nov 2022 12:58:17 +0000
-Message-ID: <199855.merged.1667825897@nixpkgs.nixlore.dev>
-In-Reply-To: <199855@nixpkgs.nixlore.dev>
-References: <199855@nixpkgs.nixlore.dev>
+Subject: Re: devilutionx 1.4.0 - build failure - SDL2main
+Date: Mon, 07 Nov 2022 12:59:41 +0000
+Message-ID: <200022.c1305580082@nixpkgs.nixlore.dev>
+In-Reply-To: <200022@nixpkgs.nixlore.dev>
+References: <200022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199855
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200022#issuecomment-1305580082
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4ff9c26499a600fcc2459cfc6d8bbc5c1dfc5ea.
+Hey @SuperSandro2000 maybe you could help?
