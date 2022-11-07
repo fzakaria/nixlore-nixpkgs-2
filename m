@@ -1,49 +1,49 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] shadowfox: unpin go 1.17
-Date: Mon, 07 Nov 2022 00:50:08 +0000
-Message-ID: <199943.patch.a55d6e0b1ee1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] deepsea: unpin go 1.17
+Date: Mon, 07 Nov 2022 00:50:09 +0000
+Message-ID: <199943.patch.1c89fe51965a@nixpkgs.nixlore.dev>
 In-Reply-To: <199943@nixpkgs.nixlore.dev>
 References: <199943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199943/commits/a55d6e0b1ee1b9a6b92e8c0f64aab78c406f4d5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199943/commits/1c89fe51965a9e24233b5b20845d4f88e99ba3d9
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/shadowfox/default.nix | 3 ++-
- pkgs/top-level/all-packages.nix             | 5 +----
+ pkgs/tools/security/deepsea/default.nix | 3 ++-
+ pkgs/top-level/all-packages.nix         | 5 +----
  2 files changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/networking/shadowfox/default.nix b/pkgs/tools/networking/shadowfox/default.nix
-index 3577939c8da4..c70f6dc05623 100644
---- a/pkgs/tools/networking/shadowfox/default.nix
-+++ b/pkgs/tools/networking/shadowfox/default.nix
-@@ -11,7 +11,8 @@ buildGoModule rec {
-     sha256 = "125mw70jidbp436arhv77201jdp6mpgqa2dzmrpmk55f9bf29sg6";
+diff --git a/pkgs/tools/security/deepsea/default.nix b/pkgs/tools/security/deepsea/default.nix
+index e351eb7a79d4..5b8c560c9175 100644
+--- a/pkgs/tools/security/deepsea/default.nix
++++ b/pkgs/tools/security/deepsea/default.nix
+@@ -14,7 +14,8 @@ buildGoModule rec {
+     sha256 = "02s03sha8vwp7dsaw3z446pskhb6wmy0hyj0mhpbx58sf147rkig";
    };
  
--  vendorSha256 = "sha256-llseW3k8ygTXwkSpnRfQEnX3OVj2zdL8JDpIoRcC9kE=";
+-  vendorSha256 = "0vpkzykfg1rq4qi1v5lsa0drpil9i6ccfw96k48ppi9hiwzpq94w";
 +  proxyVendor = true; # fix vendor with go > 1.17, should be able to remove when package is bumped
-+  vendorSha256 = "sha256-tiea/kP0FjD7OQHZNr07Cbrw7JTXs9O1ihQYoV38S6M=";
++  vendorSha256 = "sha256-Spf4v9rA8Nsz8U/FevTu+iA2dKluHuKyH8AheOErrqk=";
  
-   doCheck = false;
- 
+   meta = with lib; {
+     description = "Phishing tool for red teams and pentesters";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index db28921f745b..b35fd7724e30 100644
+index b35fd7724e30..df5a45b199f5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -31717,10 +31717,7 @@ with pkgs;
+@@ -35165,10 +35165,7 @@ with pkgs;
  
-   sfxr-qt = libsForQt5.callPackage ../applications/audio/sfxr-qt { };
+   deepdiff = with python3Packages; toPythonApplication deepdiff;
  
--  shadowfox = callPackage ../tools/networking/shadowfox {
+-  deepsea = callPackage ../tools/security/deepsea {
 -    # pinned due to build failure or vendoring problems. When unpinning double check with: nix-build -A $name.go-modules --rebuild
 -    buildGoModule = buildGo117Module;
 -  };
-+  shadowfox = callPackage ../tools/networking/shadowfox { };
++  deepsea = callPackage ../tools/security/deepsea { };
  
-   shfmt = callPackage ../tools/text/shfmt { };
+   deeptools = callPackage ../applications/science/biology/deeptools { python = python3; };
  
