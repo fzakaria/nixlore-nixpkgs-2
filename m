@@ -2,14 +2,14 @@ From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/clamav-unofficial-sigs: init at 7.2
 Date: Mon, 07 Nov 2022 23:33:52 +0000
-Message-ID: <106453.c1306373492@nixpkgs.nixlore.dev>
+Message-ID: <106453.closed.1667864032@nixpkgs.nixlore.dev>
 In-Reply-To: <106453@nixpkgs.nixlore.dev>
 References: <106453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106453#issuecomment-1306373492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106453
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing due to inactivity from author.
+Closed without merging.
