@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] json-plot: init at 1.1.12
-Date: Mon, 07 Nov 2022 15:42:46 +0000
-Message-ID: <198923.c1305799360@nixpkgs.nixlore.dev>
-In-Reply-To: <198923@nixpkgs.nixlore.dev>
-References: <198923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] EBTKS: fix build on aarch64-darwin
+Date: Mon, 07 Nov 2022 16:20:44 +0000
+Message-ID: <198866.rc1015626045@nixpkgs.nixlore.dev>
+In-Reply-To: <198866.rc1014937045@nixpkgs.nixlore.dev>
+References: <198866@nixpkgs.nixlore.dev> <198866.rc1014937045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198923#issuecomment-1305799360
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198866#discussion_r1015626045
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/libraries/science/biology/EBTKS/default.nix b/pkgs/development/libraries/science/biology/EBTKS/default.nix
+> @@ -11,6 +11,12 @@ stdenv.mkDerivation rec {
+>      sha256 = "1a1qw6i47fs1izx60l1ysabpmyx9j5sjnbdv8b47wi2xcc9i3hpq";
+>    };
+>  
+> +  # error: use of undeclared identifier 'finite'; did you mean 'isfinite'?
+> +  postPatch = lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) ''
+> +    substituteInPlace templates/EBTKS/SimpleArray.h \
+> +      --replace "#define FINITE(x) finite(x)" "#define FINITE(x) isfinite(x)"
+> +  '';
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1373
+Yes. Removed the condition.
