@@ -1,66 +1,50 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildMozillaMach: add curl into crashreporter rpath
-Date: Mon, 07 Nov 2022 23:04:58 +0000
-Message-ID: <200102.patch.6acfc788cc93@nixpkgs.nixlore.dev>
-In-Reply-To: <200102@nixpkgs.nixlore.dev>
-References: <200102@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xvidcap: remove,gnome2.scrollkeeper: remove
+Date: Mon, 07 Nov 2022 23:06:02 +0000
+Message-ID: <200103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200102/commits/6acfc788cc93f6e79a2dee1faf4328df208835f0
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200103
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Firefox has been crashy during the 106 cycle on my laptop, so I saw the
-crashreporter more often than not. In the terminal spew I found
+###### Description of changes
 
-> Failed to open curl lib from binary, use libcurl.so instead
+Removes `gnome2.scrollkeeper` and `xvidcap`. Scrollkeeper [fails](https://hydra.nixos.org/build/197431479/nixlog/1) to build
+and no longer supported/updated by upstream (latest version release was in 2004). The same situation is with `xvidcap`.
+Scrollkeeper's breakage is caused by the [removal](https://gitlab.gnome.org/GNOME/libxml2/-/commit/4a8c71eb7cc1c9001afaeefbd454f06f5fdaa046)
+of the `DOCBparser.h` header from `libxml2`. I see no point in keeping these packages.
 
-and the GUI told me submitting the report had failed. Not great if you
-actually except to have your bugs fixed at some point.
+Commits:
+- xvidcap: remove
+- gnome2.scrollkeeper: remove (https://github.com/NixOS/nixpkgs/issues/39976)
+
+ZHF: #199919
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/networking/browsers/firefox/common.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index d144db172868..19e0f2e96611 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -22,6 +22,7 @@
- , pkgs
- , stdenv
- , fetchpatch
-+, patchelf
- 
- # build time
- , autoconf
-@@ -101,7 +102,7 @@
- # WARNING: NEVER set any of the options below to `true` by default.
- # Set to `!privacySupport` or `false`.
- 
--, crashreporterSupport ? !privacySupport
-+, crashreporterSupport ? !privacySupport, curl
- , geolocationSupport ? !privacySupport
- , googleAPISupport ? geolocationSupport
- , mlsAPISupport ? geolocationSupport
-@@ -263,7 +264,7 @@ buildStdenv.mkDerivation ({
-     which
-     wrapGAppsHook
-   ]
--  ++ lib.optionals crashreporterSupport [ dump_syms ]
-+  ++ lib.optionals crashreporterSupport [ dump_syms patchelf ]
-   ++ lib.optionals pgoSupport [ xvfb-run ]
-   ++ extraNativeBuildInputs;
- 
-@@ -534,6 +535,10 @@ buildStdenv.mkDerivation ({
-     }
-   '';
- 
-+  postFixup = lib.optionalString crashreporterSupport ''
-+    patchelf --add-rpath "${lib.makeLibraryPath [ curl ]}" $out/lib/${binaryName}/crashreporter
-+  '';
-+
-   doInstallCheck = true;
-   installCheckPhase = ''
-     # Some basic testing
+GitHub: https://github.com/NixOS/nixpkgs/pull/200103
+base-commit: 46d7d19c1ba11ff37bf3f2c6b5a096f02120d48c
