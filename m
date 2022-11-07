@@ -1,27 +1,27 @@
 From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] swift: split build & Darwin support.
-Date: Mon, 07 Nov 2022 11:41:44 +0000
-Message-ID: <189977.rc1015322116@nixpkgs.nixlore.dev>
-In-Reply-To: <189977.rc1014298541@nixpkgs.nixlore.dev>
-References: <189977@nixpkgs.nixlore.dev> <189977.rc1014298541@nixpkgs.nixlore.dev>
+Date: Mon, 07 Nov 2022 11:42:21 +0000
+Message-ID: <189977.rc1015322682@nixpkgs.nixlore.dev>
+In-Reply-To: <189977.rc1014335481@nixpkgs.nixlore.dev>
+References: <189977@nixpkgs.nixlore.dev> <189977.rc1014335481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189977#discussion_r1015322116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189977#discussion_r1015322682
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/swift/wrapper/default.nix b/pkgs/development/compilers/swift/wrapper/default.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/pkgs/development/compilers/swift/wrapper/wrapper.sh b/pkgs/development/compilers/swift/wrapper/wrapper.sh
+> @@ -0,0 +1,291 @@
 > [...]
-> +    ln -s -t $out/bin/ ${swift-driver}/bin/*
-> +    ''}
+> +    echo "original flags to $prog:" >&2
+> +    printf "  %q\n" ${params+"${params[@]}"} >&2
+> +    echo "extra flags after to $prog:" >&2
+> +    printf "  %q\n" ${extraAfter+"${extraAfter[@]}"} >&2
+> +fi
 > +
-> +    ln -s ${swift.man} $man
-> +
-> +    # This link is here because various tools (swiftpm) check for stdlib
-> +    # relative to the swift compiler. It's fine if this is for build-time
-> +    # stuff, but we should patch all cases were it would end up in an output.
+> +PATH="$path_backup"
+> +# Old bash workaround, see above.
 
-A canary sounds like a good idea, especially if it doesn't add too much complexity.
+Inherited weirdness is fine, I guess.
