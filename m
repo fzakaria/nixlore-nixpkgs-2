@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php-parallel-lint: fix build
-Date: Mon, 07 Nov 2022 19:30:28 +0000
-Message-ID: <200049.c1306088543@nixpkgs.nixlore.dev>
-In-Reply-To: <200049@nixpkgs.nixlore.dev>
-References: <200049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.tensorboard: widen version pinning (again)
+Date: Mon, 07 Nov 2022 19:30:50 +0000
+Message-ID: <200026.merged.1667849450@nixpkgs.nixlore.dev>
+In-Reply-To: <200026@nixpkgs.nixlore.dev>
+References: <200026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200049#issuecomment-1306088543
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200026
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the fix.
+Merged into master as 52f9de5b39a22c86899d6e35c68ac7fab42dbb98.
