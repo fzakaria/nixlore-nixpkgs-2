@@ -1,39 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bubblewrap: 0.6.2 -> 0.7.0
-Date: Mon, 07 Nov 2022 23:13:14 +0000
-Message-ID: <200105.patch.8f7a60f41f58@nixpkgs.nixlore.dev>
-In-Reply-To: <200105@nixpkgs.nixlore.dev>
-References: <200105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchgit: make sparseCheckout a list of strings
+Date: Mon, 07 Nov 2022 23:14:37 +0000
+Message-ID: <200082.rc1015989472@nixpkgs.nixlore.dev>
+In-Reply-To: <200082.patch.f6b07f0e2f58@nixpkgs.nixlore.dev>
+References: <200082@nixpkgs.nixlore.dev> <200082.patch.f6b07f0e2f58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200105/commits/8f7a60f41f588d5a11baaa725e55430fbabfd05f
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200082#discussion_r1015989472
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/containers/bubblewrap/releases/tag/v0.7.0
----
- pkgs/tools/admin/bubblewrap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
+> @@ -55,12 +55,14 @@ in
+> [...]
+> +assert nonConeMode -> (sparseCheckout != []);
+>  
+>  if md5 != "" then
+>    throw "fetchgit does not support md5 anymore, please use sha256"
+>  else if hash != "" && sha256 != "" then
+>    throw "Only one of sha256 or hash can be set"
+> +else if builtins.isString sparseCheckout then
+> +  throw "Passing a (multi-line) string is not supported anymore, please provide files/patterns as a list of strings"
 
-diff --git a/pkgs/tools/admin/bubblewrap/default.nix b/pkgs/tools/admin/bubblewrap/default.nix
-index 92a188b0cb61..ab701249cd3e 100644
---- a/pkgs/tools/admin/bubblewrap/default.nix
-+++ b/pkgs/tools/admin/bubblewrap/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bubblewrap";
--  version = "0.6.2";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "bubblewrap";
-     rev = "v${version}";
--    hash = "sha256-J+VFla3sWO+DfB2IxxrKzbiG+KWFJr9caf8sTHyWXY4=";
-+    hash = "sha256-ddxEtBw6JcSsZCN5uKyuBMVkWwSoThfxrcvHZGZzFr4=";
-   };
- 
-   postPatch = ''
+Might want to explicitly mention `sparseCheckout` in the error message, since this does not produce a trace by default.
