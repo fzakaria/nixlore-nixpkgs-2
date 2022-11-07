@@ -1,13 +1,13 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/pam: add option failDelay
-Date: Mon, 07 Nov 2022 11:00:58 +0000
-Message-ID: <186628.rc1015285477@nixpkgs.nixlore.dev>
-In-Reply-To: <186628.patch.ab0ae8f5e11b@nixpkgs.nixlore.dev>
-References: <186628@nixpkgs.nixlore.dev> <186628.patch.ab0ae8f5e11b@nixpkgs.nixlore.dev>
+Date: Mon, 07 Nov 2022 11:05:01 +0000
+Message-ID: <186628.rc1015289363@nixpkgs.nixlore.dev>
+In-Reply-To: <186628.rc1015285477@nixpkgs.nixlore.dev>
+References: <186628@nixpkgs.nixlore.dev> <186628.rc1015285477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186628#discussion_r1015285477
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186628#discussion_r1015289363
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +              optionalString cfg.failDelay.enable ''
 > +                auth optional ${pkgs.pam}/lib/security/pam_faildelay.so delay=${cfg.failDelay.delay}
 
-Did not test, shall we use `${toString cfg.failDelay.delay}`?
+Thanks, I forget this.
