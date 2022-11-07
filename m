@@ -1,26 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt514.qt5.qtwebengine: fix build
-Date: Mon, 07 Nov 2022 15:21:40 +0000
-Message-ID: <200027.rc1015554711@nixpkgs.nixlore.dev>
-In-Reply-To: <200027.patch.418dc9b79c4c@nixpkgs.nixlore.dev>
-References: <200027@nixpkgs.nixlore.dev> <200027.patch.418dc9b79c4c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.amaranth: make compatible with newer setuptools
+Date: Mon, 07 Nov 2022 15:22:24 +0000
+Message-ID: <199974.rc1015555588@nixpkgs.nixlore.dev>
+In-Reply-To: <199974.patch.9d1e84f7125d@nixpkgs.nixlore.dev>
+References: <199974@nixpkgs.nixlore.dev> <199974.patch.9d1e84f7125d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200027#discussion_r1015554711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199974#discussion_r1015555588
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-> @@ -44,9 +44,9 @@ qtModule {
->    # which cannot be set at the same time as -Wformat-security
->    hardeningDisable = [ "format" ];
->  
-> -  postPatch = ''
-> +  postPatch =
-> +    lib.optionalString (lib.versionAtLeast qtCompatVersion "5.15") ''
->      # Patch Chromium build tools
-> -    (
+> diff --git a/pkgs/development/python-modules/amaranth/default.nix b/pkgs/development/python-modules/amaranth/default.nix
+> @@ -31,6 +32,23 @@ buildPythonPackage rec {
+> [...]
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "fix-for-setuptools-64.0.2-preparation.patch";
+> +      url = "https://github.com/amaranth-lang/amaranth/commit/64771a065a280fa683c1e6692383bec4f59f20fa.patch";
+> +      hash = "sha256-Rsh9vVvUQj9nIcrsRirmR6XwFrfZ2VMaYJ4RCQ8sBE0=";
+> +      # This commit removes support for Python 3.6, which is unnecessary to fix
+> +      # the build when using new setuptools. Include only one file, which has a
+> +      # harmless comment change so that the subsequent patch applies cleanly.
 
-If we keep those I think we can get around the mass rebuild. Also this should maybe go to staging-next.
+You don't need to write such a novel as a comment.
