@@ -1,107 +1,60 @@
 From: "marius david" <marius@mariusdavid.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] python3Packages.skytemple-files: 1.3.9 -> 1.4.7
-Date: Mon, 07 Nov 2022 12:44:31 +0000
-Message-ID: <200020.patch.286a5af4598b@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] python3Packages.explorerscript: 0.1.1 -> 0.1.2
+Date: Mon, 07 Nov 2022 12:44:32 +0000
+Message-ID: <200020.patch.6428e9be30f7@nixpkgs.nixlore.dev>
 In-Reply-To: <200020@nixpkgs.nixlore.dev>
 References: <200020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200020/commits/286a5af4598b0f2c389bacdb1518c266603d9a68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200020/commits/6428e9be30f75094cabf50d88e665a691db63230
 X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../skytemple-files/default.nix               | 64 +++++++++++++++++--
- 1 file changed, 58 insertions(+), 6 deletions(-)
+ .../python-modules/explorerscript/default.nix       | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/skytemple-files/default.nix b/pkgs/development/python-modules/skytemple-files/default.nix
-index 226cc5295e7f..b850f694dcf8 100644
---- a/pkgs/development/python-modules/skytemple-files/default.nix
-+++ b/pkgs/development/python-modules/skytemple-files/default.nix
-@@ -1,16 +1,40 @@
--{ stdenv, lib, buildPythonPackage, fetchFromGitHub, appdirs, dungeon-eos, explorerscript
--, ndspy, pillow, setuptools, skytemple-rust, tilequant, armips
-+{ stdenv
-+, lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, appdirs
-+, dungeon-eos
-+, explorerscript
-+, ndspy
-+, pillow
-+, setuptools
-+, skytemple-rust
-+, tilequant
-+, pyyaml
-+, pmdsky-debug-py
-+, typing-extensions
-+, pythonOlder
-+, # optional dependancies for SpriteCollab
-+  aiohttp
-+, lru-dict
-+, graphql-core
-+, gql
-+, armips
-+# tests
-+, pytestCheckHook
-+, parameterized
-+, xmldiff
- }:
+diff --git a/pkgs/development/python-modules/explorerscript/default.nix b/pkgs/development/python-modules/explorerscript/default.nix
+index cd31e6ff0101..b3ecf7a3fce2 100644
+--- a/pkgs/development/python-modules/explorerscript/default.nix
++++ b/pkgs/development/python-modules/explorerscript/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, fetchpatch
+ , antlr4
+ , antlr4-python3-runtime
+ , igraph
+@@ -11,27 +10,19 @@
  
  buildPythonPackage rec {
-   pname = "skytemple-files";
--  version = "1.3.9";
-+  version = "1.4.7";
+   pname = "explorerscript";
+-  version = "0.1.1";
++  version = "0.1.2";
  
    src = fetchFromGitHub {
      owner = "SkyTemple";
      repo = pname;
      rev = version;
--    hash = "sha256-Z/jbr9o0WKPjkAsfZzxuwAKKdwYV3rLGkUMlMgyC5s0=";
-+    hash = "sha256-SLRZ9ThrH2UWqfr5BbjJKDM/SRkCfMNK70XZT4+Ks7w=";
-     fetchSubmodules = true;
+-    sha256 = "1vzyliiyrxx8l9sfbqcyr4xn5swd7znkxy69kn0vb5rban8hm9c1";
++    sha256 = "sha256-REQYyxB2sb/gG54+OkMw+M4Agg9SWfAyqAhiSNnd3tE=";
    };
  
-@@ -21,9 +45,37 @@ buildPythonPackage rec {
+   nativeBuildInputs = [
+     antlr4
+   ];
  
-   buildInputs = [ armips ];
- 
--  propagatedBuildInputs = [ appdirs dungeon-eos explorerscript ndspy pillow setuptools skytemple-rust tilequant ];
-+  propagatedBuildInputs = [
-+    appdirs
-+    dungeon-eos
-+    explorerscript
-+    ndspy
-+    pillow
-+    setuptools
-+    skytemple-rust
-+    tilequant
-+    pyyaml
-+    pmdsky-debug-py
-+  ] ++ lib.optionals (pythonOlder "3.9") [
-+    typing-extensions
-+  ];
-+
-+  passthru.optional-dependencies = {
-+    spritecollab = [
-+      aiohttp
-+      gql
-+      graphql-core
-+      lru-dict
-+    ] ++ gql.optional-dependencies.aiohttp;
-+  };
-+
-+  checkInputs = [ pytestCheckHook parameterized xmldiff ] ++ passthru.optional-dependencies.spritecollab;
-+  pytestFlagsArray = "test/";
-+  disabledTestPaths = [
-+    "test/skytemple_files_test/common/spritecollab/sc_online_test.py"
-+    "test/skytemple_files_test/compression_container/atupx/atupx_test.py" # Particularly long test
-+  ];
- 
--  doCheck = false; # requires Pokémon Mystery Dungeon ROM
-   pythonImportsCheck = [ "skytemple_files" ];
- 
-   meta = with lib; {
+-  patches = [
+-    # https://github.com/SkyTemple/ExplorerScript/pull/17
+-    (fetchpatch {
+-      url = "https://github.com/SkyTemple/ExplorerScript/commit/47d8b3d246881d675a82b4049b87ed7d9a0e1b15.patch";
+-      sha256 = "0sadw9l2nypl2s8lw526lvbdj4rzqdvrjncx4zxxgyp3x47csb48";
+-    })
+-  ];
+-
+   postPatch = ''
+     sed -i "s/antlr4-python3-runtime.*/antlr4-python3-runtime',/" setup.py
+     antlr -Dlanguage=Python3 -visitor explorerscript/antlr/{ExplorerScript,SsbScript}.g4
