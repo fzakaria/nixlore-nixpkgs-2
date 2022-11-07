@@ -1,15 +1,15 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] skytemple: 1.3.10 -> 1.4.7
-Date: Mon, 07 Nov 2022 13:02:15 +0000
-Message-ID: <200020.c1305583086@nixpkgs.nixlore.dev>
-In-Reply-To: <200020@nixpkgs.nixlore.dev>
-References: <200020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron: mark versions < 18 as EOL
+Date: Mon, 07 Nov 2022 13:03:32 +0000
+Message-ID: <199990.merged.1667826212@nixpkgs.nixlore.dev>
+In-Reply-To: <199990@nixpkgs.nixlore.dev>
+References: <199990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200020#issuecomment-1305583086
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199990
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can someone help me figure what “duplicate formal function argument 'backoff'“ means?
+Merged into master as 25528d7ae1d576b25b066be30c2ebcfa8bb28c59.
