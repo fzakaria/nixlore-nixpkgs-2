@@ -1,50 +1,48 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser-bundle-bin: 11.5.6 -> 11.5.7
-Date: Mon, 07 Nov 2022 09:38:29 +0000
-Message-ID: <199999.patch.8cce338936da@nixpkgs.nixlore.dev>
-In-Reply-To: <199999@nixpkgs.nixlore.dev>
-References: <199999@nixpkgs.nixlore.dev>
+Subject: hledger_1_27_1 doesn't build
+Date: Mon, 07 Nov 2022 09:39:01 +0000
+Message-ID: <200000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199999/commits/8cce338936da70585e9bb105026dec909ed3f3cc
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200000
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 337e89b7d4c843cb2928940bc3f38fb00b4e9164)
----
- .../networking/browsers/tor-browser-bundle-bin/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. build hledger_1_27_1
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index 9093822f0f14..d1a0287f3009 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -87,7 +87,7 @@ let
-   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
- 
-   # Upstream source
--  version = "11.5.6";
-+  version = "11.5.7";
- 
-   lang = "en-US";
- 
-@@ -99,7 +99,7 @@ let
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-       ];
--      sha256 = "sha256-DTMY6n7GXokOz6WSrvFUkC64Siuo1Zy80A4UDolmIME=";
-+      sha256 = "sha256-K50T9Fe6tMuP1J5gfwK9f/25ZeakQ9vsJi4IOPa6fMk=";
-     };
- 
-     i686-linux = fetchurl {
-@@ -109,7 +109,7 @@ let
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-       ];
--      sha256 = "sha256-2/fGt+m/EDoeaSune32zmktHVHt8zH2wCr8+stewKCs=";
-+      sha256 = "sha256-tbL/iTI3vR0gdMcLwOoWlfIDZNefIKA2hfvWKNNM9vE=";
-     };
-   };
- in
+### Build log
+
+You get a failure because hledger depends on hledger_lib which should be in version 1_27_1. There is a hledger_lib_1_27_1 that hledger_1_27_1 should depend on.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@sternenseemann @cdepillabout
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+querying info about '/nix/store/m142rmlj114xwgwgf6k2gvvm33zxkbia-nix-info' on 'https://cache.nixos.org'...
+downloading 'https://cache.nixos.org/m142rmlj114xwgwgf6k2gvvm33zxkbia.narinfo'...
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/m142rmlj114xwgwgf6k2gvvm33zxkbia-nix-info
+copying path '/nix/store/m142rmlj114xwgwgf6k2gvvm33zxkbia-nix-info' from 'https://cache.nixos.org'...
+downloading 'https://cache.nixos.org/nar/1xiaxp2dk3zs0418sc8k1fmsy3lzk26xwmcsknb62145nrgj8dgn.nar.xz'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.0.5-200.fc36.x86_64, Fedora Linux, 36 (Workstation Edition), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `""`
+ - nixpkgs: `/home/cassou/Documents/projects/nix-system/nixpkgs`
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/200000
