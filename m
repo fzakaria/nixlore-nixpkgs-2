@@ -1,21 +1,23 @@
-From: "madorian" <madorian@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Collision of dotnet-sdk and dotnet-runtime
-Date: Mon, 07 Nov 2022 10:16:07 +0000
-Message-ID: <199413.c1305387339@nixpkgs.nixlore.dev>
-In-Reply-To: <199413@nixpkgs.nixlore.dev>
-References: <199413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aspellDicts.is, aspellDicts.nb: fix build on darwin
+Date: Mon, 07 Nov 2022 10:17:14 +0000
+Message-ID: <199400.rc1015239878@nixpkgs.nixlore.dev>
+In-Reply-To: <199400.rc1015234739@nixpkgs.nixlore.dev>
+References: <199400@nixpkgs.nixlore.dev> <199400.rc1015234739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199413#issuecomment-1305387339
-X-GitHub-Login: madorian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199400#discussion_r1015239878
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I install unstable.dotnet-sdk, it only installs dotnet-runtime-6.0.5
+> diff --git a/pkgs/development/libraries/aspell/dictionaries.nix b/pkgs/development/libraries/aspell/dictionaries.nix
+> @@ -105,6 +105,26 @@ let
+>          homepage = "http://ftp.gnu.org/gnu/aspell/dict/0index.html";
+>        } // (args.meta or {});
+>  
+> +    } // lib.optionalAttrs (stdenv.isDarwin && elem language [ "is" "nb" ]) {
+> +      # tar: Cannot open: Illegal byte sequence
 
-, but if I install unstable.dotnet-runtime, it installs dotnet-runtime-6.0.10
-
-I have a collision if I install both: 
-
-ref: https://discourse.nixos.org/t/omnisharp-from-unstable-net-6-0-10-was-not-found/23034
+Oh, I forgot this was darwin-only and that linux already works.
