@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.aiohomekit: 2.2.17 -> 2.2.18
-Date: Mon, 07 Nov 2022 16:39:21 +0000
-Message-ID: <200044.c1305881188@nixpkgs.nixlore.dev>
-In-Reply-To: <200044@nixpkgs.nixlore.dev>
-References: <200044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.dice: remove upstreamed patch
+Date: Mon, 07 Nov 2022 16:39:54 +0000
+Message-ID: <200045.merged.1667839194@nixpkgs.nixlore.dev>
+In-Reply-To: <200045@nixpkgs.nixlore.dev>
+References: <200045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200044#issuecomment-1305881188
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200045
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 200044` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- home-assistant-component-tests.homekit_controller
-- python310Packages.aiohomekit
-- python39Packages.aiohomekit
+Merged into haskell-updates as 7f1a41d9abc7155ed2cfb433d2942eeedfd9300d.
