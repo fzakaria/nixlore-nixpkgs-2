@@ -1,40 +1,30 @@
-From: "yavko" <yavko@users.noreply.github.com>
+From: "Yavor Kolev" <yavko@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vimPlugins: add vim-dirtytalk (wordlist)
-Date: Mon, 07 Nov 2022 02:13:02 +0000
-Message-ID: <199958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Add vim-dirtytalk (wordlist)
+Date: Mon, 07 Nov 2022 02:13:03 +0000
+Message-ID: <199958.patch.81769f73944c@nixpkgs.nixlore.dev>
+In-Reply-To: <199958@nixpkgs.nixlore.dev>
+References: <199958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199958/commits/81769f73944c795be53903d776bd0877d260513f
 X-GitHub-Login: yavko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Adds the vim-dirty talk plugin which adds a wordlist of words programmers frequently use, but aren't in the main wordlists
-
-###### Things done
-
-- Built on platform(s) **Not applicable**
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html)) **Not applicable**
-- [ ] Tested, as applicable: **Not applicable**
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage) **Not applicable**
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`) **Not applicable**
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking **Not applicable**
-  - [ ] (Module updates) Added a release notes entry if the change is significant **Not applicable**
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module **Not applicable**
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes **Not applicable**
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199958
-base-commit: 5fec1e59cf5d29e40f28bca2bdb03f87bed1651f
+ pkgs/applications/editors/vim/plugins/vim-plugin-names | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 6650e74ce48b..b1fa5e91d4b1 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -796,6 +796,7 @@ https://github.com/ajmwagar/vim-deus/,,
+ https://github.com/ryanoasis/vim-devicons/,,
+ https://github.com/blueyed/vim-diminactive/,,
+ https://github.com/will133/vim-dirdiff/,,
++https://github.com/psliwka/vim-dirtytalk,,
+ https://github.com/justinmk/vim-dirvish/,,
+ https://github.com/kristijanhusak/vim-dirvish-git/,,
+ https://github.com/tpope/vim-dispatch/,,
