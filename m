@@ -1,15 +1,17 @@
-From: "wesleyjrz" <wesleyjrz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sumneko-lua-language-server: set log path to `$XDG_CACHE_HOME`
-Date: Mon, 07 Nov 2022 02:55:45 +0000
-Message-ID: <197410.c1305013754@nixpkgs.nixlore.dev>
-In-Reply-To: <197410@nixpkgs.nixlore.dev>
-References: <197410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Use ffmpeg-headless where applicable.
+Date: Mon, 07 Nov 2022 04:29:01 +0000
+Message-ID: <197304.c1305067224@nixpkgs.nixlore.dev>
+In-Reply-To: <197304@nixpkgs.nixlore.dev>
+References: <197304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197410#issuecomment-1305013754
-X-GitHub-Login: wesleyjrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197304#issuecomment-1305067224
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to be working normally now with the last PR.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1367
