@@ -1,15 +1,19 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hledger_1_27_1: Fix dependency toward hledger-lib
-Date: Mon, 07 Nov 2022 17:54:44 +0000
-Message-ID: <200055.c1305978929@nixpkgs.nixlore.dev>
-In-Reply-To: <200055@nixpkgs.nixlore.dev>
-References: <200055@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_gajim:_1.5.2_=E2=86=92_1.5.3?=
+Date: Mon, 07 Nov 2022 17:59:51 +0000
+Message-ID: <199981.r1170856884@nixpkgs.nixlore.dev>
+In-Reply-To: <199981@nixpkgs.nixlore.dev>
+References: <199981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200055#issuecomment-1305978929
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199981#pullrequestreview-1170856884
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your feedback @sternenseemann. I think I did what you recommended.
+Approved.
+
+works well for me, thanks!
+
+Reviewed-by: rapenne-s <rapenne-s@users.noreply.github.com>
