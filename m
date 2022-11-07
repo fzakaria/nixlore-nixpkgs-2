@@ -1,17 +1,15 @@
-From: "divanorama" <divanorama@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_5: 5.2.0 -> 5.3.2
-Date: Mon, 07 Nov 2022 20:31:42 +0000
-Message-ID: <200033.c1306151418@nixpkgs.nixlore.dev>
-In-Reply-To: <200033@nixpkgs.nixlore.dev>
-References: <200033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.0.102 -> 0.0.105
+Date: Mon, 07 Nov 2022 20:33:54 +0000
+Message-ID: <199928.merged.1667853234@nixpkgs.nixlore.dev>
+In-Reply-To: <199928@nixpkgs.nixlore.dev>
+References: <199928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200033#issuecomment-1306151418
-X-GitHub-Login: divanorama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199928
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build envoy
-@ofborg build python3Packages.jaxlib
-@ofborg build python3Packages.tensorflow
+Merged into master as 280914adb3ed5ed439cd297ffba6bfe8fc847f01.
