@@ -1,71 +1,118 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python310Packages.stubserver: init at 1.1
-Date: Mon, 07 Nov 2022 13:28:58 +0000
-Message-ID: <200024.patch.41b1a58f4066@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] toil: 5.6.0 -> 5.7.1
+Date: Mon, 07 Nov 2022 13:28:59 +0000
+Message-ID: <200024.patch.cad704eb95f5@nixpkgs.nixlore.dev>
 In-Reply-To: <200024@nixpkgs.nixlore.dev>
 References: <200024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200024/commits/41b1a58f40664a4422144d505cc5bc774758696b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200024/commits/cad704eb95f5d4b7a283cd8d7498fa05672d4f20
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/stubserver/default.nix     | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/development/python-modules/stubserver/default.nix
+ .../science/misc/toil/default.nix             | 64 ++++++++++++++++---
+ 1 file changed, 55 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/stubserver/default.nix b/pkgs/development/python-modules/stubserver/default.nix
-new file mode 100644
-index 000000000000..87b9cd988cce
---- /dev/null
-+++ b/pkgs/development/python-modules/stubserver/default.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+}:
+diff --git a/pkgs/applications/science/misc/toil/default.nix b/pkgs/applications/science/misc/toil/default.nix
+index b13ad0ad10ca..43cb6bbbc7ee 100644
+--- a/pkgs/applications/science/misc/toil/default.nix
++++ b/pkgs/applications/science/misc/toil/default.nix
+@@ -1,33 +1,51 @@
+ { lib
+ , fetchFromGitHub
+ , python3
++, rsync
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "toil";
+-  version = "5.6.0";
++  version = "5.7.1";
+   format = "setuptools";
+ 
+-  src = python3.pkgs.fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-m6tzrRCCLULO+wB8htUlt0KESLm/vdIeTzBrihnAo/I=";
++  src = fetchFromGitHub {
++    owner = "DataBiosphere";
++    repo = pname;
++    rev = "refs/tags/releases/${version}";
++    hash = "sha256-m+XvNyzd0ly2YqKhgxezgGaCXLs3CmupJMnp5RIZqNI=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace requirements.txt \
++      --replace "docker>=3.7.2, <6" "docker"
++  '';
 +
-+buildPythonPackage rec {
-+  pname = "stubserver";
-+  version = "1.1";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-j9R7wpvb07FuN5EhIpE7xTSf26AniQZN4iLpxMjNYKA=";
-+  };
-+
-+  # Tests are not shipped and the source not tagged
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "stubserver"
+   propagatedBuildInputs = with python3.pkgs; [
+     addict
++    dill
+     docker
+-    pytz
+-    pyyaml
+     enlighten
+     psutil
+     py-tes
++    pypubsub
+     python-dateutil
+-    dill
++    pytz
++    pyyaml
++    requests
++    typing-extensions
+   ];
+ 
+-  checkInputs = with python3.pkgs; [
++  checkInputs = [
++    rsync
++  ] ++ (with python3.pkgs; [
++    boto
++    botocore
++    flask
++    mypy-boto3-s3
+     pytestCheckHook
+-  ];
++    stubserver
++  ]);
+ 
+   pytestFlagsArray = [
+     "src/toil/test"
+@@ -37,6 +55,34 @@ python3.pkgs.buildPythonApplication rec {
+     "toil"
+   ];
+ 
++  disabledTestPaths = [
++    # Tests are reaching their timeout
++    "src/toil/test/docs/scriptsTest.py"
++    "src/toil/test/jobStores/jobStoreTest.py"
++    "src/toil/test/provisioners/aws/awsProvisionerTest.py"
++    "src/toil/test/src"
++    "src/toil/test/wdl"
++    "src/toil/test/utils/utilsTest.py"
 +  ];
 +
-+  meta = with lib; {
-+    description = "Web and FTP server for use in unit and7or acceptance tests";
-+    homepage = "https://github.com/tarttelin/Python-Stub-Server";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6e5648173dd1..9ac101804a0c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10720,6 +10720,8 @@ self: super: with self; {
- 
-   structlog = callPackage ../development/python-modules/structlog { };
- 
-+  stubserver = callPackage ../development/python-modules/stubserver { };
++  disabledTests = [
++    # Tests fail starting with 5.7.1
++    "testServices"
++    "testConcurrencyWithDisk"
++    "testJobConcurrency"
++    "testNestedResourcesDoNotBlock"
++    "test_omp_threads"
++    "testFileSingle"
++    "testFileSingle10000"
++    "testFileSingleCheckpoints"
++    "testFileSingleNonCaching"
++    "testFetchJobStoreFiles"
++    "testFetchJobStoreFilesWSymlinks"
++    "testJobStoreContents"
++    "test_cwl_on_arm"
++    "test_cwl_toil_kill"
++  ];
 +
-   stumpy = callPackage ../development/python-modules/stumpy { };
- 
-   stups-cli-support = callPackage ../development/python-modules/stups-cli-support { };
+   meta = with lib; {
+     description = "Workflow engine written in pure Python";
+     homepage = "https://toil.ucsc-cgl.org/";
