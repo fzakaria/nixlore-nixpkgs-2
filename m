@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "divanorama" <divanorama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.05] pixman: Apply fix for integer overflow in pixman_sample_floor_y
-Date: Mon, 07 Nov 2022 20:31:30 +0000
-Message-ID: <199676.c1306151258@nixpkgs.nixlore.dev>
-In-Reply-To: <199676@nixpkgs.nixlore.dev>
-References: <199676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_5: 5.2.0 -> 5.3.2
+Date: Mon, 07 Nov 2022 20:31:42 +0000
+Message-ID: <200033.c1306151418@nixpkgs.nixlore.dev>
+In-Reply-To: <200033@nixpkgs.nixlore.dev>
+References: <200033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199676#issuecomment-1306151258
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200033#issuecomment-1306151418
+X-GitHub-Login: divanorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Libreoffice has a bundled pixman
+@ofborg build envoy
+@ofborg build python3Packages.jaxlib
+@ofborg build python3Packages.tensorflow
