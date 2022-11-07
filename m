@@ -1,49 +1,44 @@
-From: "Smona" <Smona@users.noreply.github.com>
+From: "Mel Bourgeois" <mason.bourgeois@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] eww: add gdk-pixbuf dependency
-Date: Mon, 07 Nov 2022 07:36:21 +0000
-Message-ID: <199983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eww: add gdk-pixbuf dependency
+Date: Mon, 07 Nov 2022 07:36:22 +0000
+Message-ID: <199983.patch.61f87a8dc315@nixpkgs.nixlore.dev>
+In-Reply-To: <199983@nixpkgs.nixlore.dev>
+References: <199983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199983/commits/61f87a8dc31587ea7738c9e14f46f8a3199874e5
 X-GitHub-Login: Smona
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Without this present, images (particularly SVG) will fail to render in
+an image widget.
 
-Without this present, images (particularly SVG) will fail to render in an image widget:
-```
-ERROR eww::error_handling_ctx   > Error while updating UI after state change
-
-Caused by:
-    Couldn’t recognize the image file format for file “/.../kitty.svg”
-```
-[It's mentioned as a dependency here](
-https://github.com/elkowar/eww/issues/302#issuecomment-947627327)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It's mentioned as a dependency here:
+https://github.com/elkowar/eww/issues/302#issuecomment-947627327
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199983
-base-commit: 34c4365854efb3bd47e4be041e2b5b235990524e
+ pkgs/applications/window-managers/eww/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/window-managers/eww/default.nix b/pkgs/applications/window-managers/eww/default.nix
+index 6420b79072f0..4e74fcd26e77 100644
+--- a/pkgs/applications/window-managers/eww/default.nix
++++ b/pkgs/applications/window-managers/eww/default.nix
+@@ -3,6 +3,7 @@
+ , fetchFromGitHub
+ , pkg-config
+ , gtk3
++, gdk-pixbuf
+ , withWayland ? false
+ , gtk-layer-shell
+ , stdenv
+@@ -25,7 +26,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [ gtk3 ] ++ lib.optional withWayland gtk-layer-shell;
++  buildInputs = [ gtk3 gdk-pixbuf ] ++ lib.optional withWayland gtk-layer-shell;
+ 
+   buildNoDefaultFeatures = withWayland;
+   buildFeatures = lib.optional withWayland "wayland";
