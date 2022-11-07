@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "prtzl" <prtzl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akonadi: Add package argument for PostgreSQL support
-Date: Sat, 05 Nov 2022 11:23:15 +0000
-Message-ID: <182195.merged.1667647395@nixpkgs.nixlore.dev>
-In-Reply-To: <182195@nixpkgs.nixlore.dev>
-References: <182195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: gcc-arm-embedded: add version 11.2
+Date: Mon, 07 Nov 2022 12:17:52 +0000
+Message-ID: <182325.c1305523729@nixpkgs.nixlore.dev>
+In-Reply-To: <182325@nixpkgs.nixlore.dev>
+References: <182325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182195
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182325#issuecomment-1305523729
+X-GitHub-Login: prtzl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25f0238d68ba0fd912f6f1f5a42a928547f10d8c.
+Newer toolchain version 11.3 (Rel1) is already [available](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/compilers/gcc-arm-embedded/11/default.nix#L46).
