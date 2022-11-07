@@ -1,15 +1,25 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mod: add reasonable timeout to nm-wait or users get stuck
-Date: Mon, 07 Nov 2022 02:14:27 +0000
-Message-ID: <199885.r1169720017@nixpkgs.nixlore.dev>
-In-Reply-To: <199885@nixpkgs.nixlore.dev>
-References: <199885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mod,fix: nixpkgs - if pkgs option is defined, pass on its config
+Date: Mon, 07 Nov 2022 02:18:43 +0000
+Message-ID: <199926.rc1014951401@nixpkgs.nixlore.dev>
+In-Reply-To: <199926.rc1014948534@nixpkgs.nixlore.dev>
+References: <199926@nixpkgs.nixlore.dev> <199926.rc1014948534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199885#pullrequestreview-1169720017
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199926#discussion_r1014951401
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
+> @@ -345,6 +348,11 @@ in
+>        pkgs = finalPkgs.__splicedPackages;
+>      };
+>  
+> +    # pass along the pkgs.config, if pkgs is defined
+> +    # don't set as defaults so that it is merged with
+> +    # other values set by the module system
+> +    nixpkgs.config = configIfPkgsDefined;
+
+True. Done.
