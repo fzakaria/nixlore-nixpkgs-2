@@ -1,49 +1,42 @@
-From: "amesgen" <amesgen@users.noreply.github.com>
+From: "amesgen" <amesgen@amesgen.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/rss2email: remove unnecessary cfg file indirection to fix test
-Date: Mon, 07 Nov 2022 23:39:37 +0000
-Message-ID: <200108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/rss2email: remove unnecessary cfg file indirection to fix test
+Date: Mon, 07 Nov 2022 23:39:38 +0000
+Message-ID: <200108.patch.3f07f0cd006e@nixpkgs.nixlore.dev>
+In-Reply-To: <200108@nixpkgs.nixlore.dev>
+References: <200108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200108/commits/3f07f0cd006e25bde49a90065c246440616fa9a7
 X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Before this, the NixOS test very often fails due to
-```
-server # [    7.098331] rss2email-pre-start[844]: cp: cannot create regular file '/var/rss2email/conf.cfg': Permission denied
-```
-https://hydra.nixos.org/build/197922377/nixlog/1
-
-I think this is due to the config file being read-only after being copied from the Nix store. Usually, systemd-tmpfiles will correct this, but due to the short restart interval in the rss2email NixOS test, this is often not the case.
-
-ZHF https://github.com/NixOS/nixpkgs/issues/199919
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Previously, the NixOS test often failed as the copied config file is not
+overwriteable. In actual setups, the restart interval is much bigger, such that
+systemd-tmpfiles will correct the permissions inbetween.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200108
-base-commit: acf257739b65fd8080f627f6276f5cf56ef9ce78
+ nixos/modules/services/mail/rss2email.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/mail/rss2email.nix b/nixos/modules/services/mail/rss2email.nix
+index 7b74db1e711b..54404c5b5f4c 100644
+--- a/nixos/modules/services/mail/rss2email.nix
++++ b/nixos/modules/services/mail/rss2email.nix
+@@ -110,7 +110,6 @@ in {
+     in
+     {
+       preStart = ''
+-        cp ${conf} /var/rss2email/conf.cfg
+         if [ ! -f /var/rss2email/db.json ]; then
+           echo '{"version":2,"feeds":[]}' > /var/rss2email/db.json
+         fi
+@@ -118,7 +117,7 @@ in {
+       path = [ pkgs.system-sendmail ];
+       serviceConfig = {
+         ExecStart =
+-          "${pkgs.rss2email}/bin/r2e -c /var/rss2email/conf.cfg -d /var/rss2email/db.json run";
++          "${pkgs.rss2email}/bin/r2e -c ${conf} -d /var/rss2email/db.json run";
+         User = "rss2email";
+       };
+     };
