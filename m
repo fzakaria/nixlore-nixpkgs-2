@@ -1,23 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk: mark 18 as EOL
-Date: Mon, 07 Nov 2022 01:18:57 +0000
-Message-ID: <199941.rc1014933684@nixpkgs.nixlore.dev>
-In-Reply-To: <199941.rc1014932524@nixpkgs.nixlore.dev>
-References: <199941@nixpkgs.nixlore.dev> <199941.rc1014932524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: 1.64.0 -> 1.65.0
+Date: Mon, 07 Nov 2022 01:26:05 +0000
+Message-ID: <199664.c1304970770@nixpkgs.nixlore.dev>
+In-Reply-To: <199664@nixpkgs.nixlore.dev>
+References: <199664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199941#discussion_r1014933684
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199664#issuecomment-1304970770
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/openjdk/meta.nix b/pkgs/development/compilers/openjdk/meta.nix
-> @@ -5,7 +5,7 @@ lib: version: with lib; {
->    maintainers = with maintainers; [ edwtjo asbachb ];
->    platforms = [ "i686-linux" "x86_64-linux" "aarch64-linux" "armv7l-linux" "armv6l-linux" ];
->    mainProgram = "java";
-> -  knownVulnerabilities = optionals (builtins.elem (versions.major version) [ "12" "13" "14" "15" "16" ]) [
-> +  knownVulnerabilities = optionals (builtins.elem (versions.major version) [ "12" "13" "14" "15" "16" "18" ]) [
-
-LTS releases.
+Might want to take #199300 at the same time as it causes full rust crate rebuilds too (though ofborg seems to not think so?)
