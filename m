@@ -1,95 +1,204 @@
 From: =?utf-8?q?Kasper_Ga=C5=82kowski?= <k@galkowski.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bring over a bunch of changes from nix-cl, and change the api to just a single function - mkLisp
-Date: Mon, 07 Nov 2022 02:03:39 +0000
-Message-ID: <199955.patch.f6a111d9569d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] removed unneeded stuff
+Date: Mon, 07 Nov 2022 02:03:40 +0000
+Message-ID: <199955.patch.84ed0ad58ee8@nixpkgs.nixlore.dev>
 In-Reply-To: <199955@nixpkgs.nixlore.dev>
 References: <199955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199955/commits/f6a111d9569d1c24c149105b11ed4a18a2353786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199955/commits/84ed0ad58ee82caa5266dc9645ec8b0e57540711
 X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/lisp-modules-new/COPYING     |  22 +
- .../development/lisp-modules-new/builder.lisp |  14 +
- pkgs/development/lisp-modules-new/default.nix |  22 +
- pkgs/development/lisp-modules-new/doc/api.md  |  35 +-
- .../lisp-modules-new/doc/quicklisp.md         |   4 +-
- .../lisp-modules-new/doc/tutorial.md          | 348 +++++++
- .../examples/abcl-package-set.nix             |   9 +-
- .../examples/abcl-with-packages.nix           |   9 +-
- .../examples/bordeaux-threads.nix             |  15 +-
- .../examples/sbcl-with-bt.nix                 |   9 +-
- pkgs/development/lisp-modules-new/flake.lock  |  58 ++
- pkgs/development/lisp-modules-new/flake.nix   |  18 +
- .../import/database/sqlite.lisp               |  26 +-
- .../lisp-modules-new/import/main.lisp         |   1 +
- .../lisp-modules-new/import/nix.lisp          |   2 +-
- .../import/org.lispbuilds.nix.asd             |   4 +
- .../development/lisp-modules-new/imported.nix | 937 +++++++++---------
- .../lisp-modules-new/lisp-packages.nix        | 424 --------
- .../lisp-modules-new/lispPackages.txt         | 384 +++++++
- pkgs/development/lisp-modules-new/nix-cl.nix  | 453 +++++++++
- .../lisp-modules-new/old-make-wrapper.sh      | 155 ---
- .../development/lisp-modules-new/packages.nix |  58 +-
- pkgs/development/lisp-modules-new/ql.nix      |   6 +-
- pkgs/development/lisp-modules-new/readme.md   |  26 +-
- pkgs/development/lisp-modules-new/shell.nix   |   7 +-
- .../lisp-modules-new/test-lisp.lisp           |  96 ++
- .../test/lispPackagesToTest.txt               | 395 --------
- .../lisp-modules-new/test/test.lisp           |  94 --
- .../lisp-modules-new/testFixDuplicateAsds.nix |  40 +
- pkgs/top-level/all-packages.nix               |  31 +-
- 30 files changed, 2078 insertions(+), 1624 deletions(-)
- create mode 100644 pkgs/development/lisp-modules-new/COPYING
- create mode 100644 pkgs/development/lisp-modules-new/builder.lisp
- create mode 100644 pkgs/development/lisp-modules-new/default.nix
- create mode 100644 pkgs/development/lisp-modules-new/doc/tutorial.md
- create mode 100644 pkgs/development/lisp-modules-new/flake.lock
- create mode 100644 pkgs/development/lisp-modules-new/flake.nix
- delete mode 100644 pkgs/development/lisp-modules-new/lisp-packages.nix
- create mode 100644 pkgs/development/lisp-modules-new/lispPackages.txt
- create mode 100644 pkgs/development/lisp-modules-new/nix-cl.nix
- delete mode 100644 pkgs/development/lisp-modules-new/old-make-wrapper.sh
- create mode 100755 pkgs/development/lisp-modules-new/test-lisp.lisp
- delete mode 100644 pkgs/development/lisp-modules-new/test/lispPackagesToTest.txt
- delete mode 100755 pkgs/development/lisp-modules-new/test/test.lisp
- create mode 100644 pkgs/development/lisp-modules-new/testFixDuplicateAsds.nix
-
-[nixlore: this patch is 336399 bytes, so its hunks are left out. The file headers below are complete.]
+ pkgs/development/lisp-modules-new/COPYING     | 22 -------
+ pkgs/development/lisp-modules-new/flake.lock  | 58 -------------------
+ pkgs/development/lisp-modules-new/flake.nix   | 18 ------
+ pkgs/development/lisp-modules-new/readme.md   |  5 ++
+ .../lisp-modules-new/testFixDuplicateAsds.nix | 40 -------------
+ 5 files changed, 5 insertions(+), 138 deletions(-)
+ delete mode 100644 pkgs/development/lisp-modules-new/COPYING
+ delete mode 100644 pkgs/development/lisp-modules-new/flake.lock
+ delete mode 100644 pkgs/development/lisp-modules-new/flake.nix
+ delete mode 100644 pkgs/development/lisp-modules-new/testFixDuplicateAsds.nix
 
 diff --git a/pkgs/development/lisp-modules-new/COPYING b/pkgs/development/lisp-modules-new/COPYING
-diff --git a/pkgs/development/lisp-modules-new/builder.lisp b/pkgs/development/lisp-modules-new/builder.lisp
-diff --git a/pkgs/development/lisp-modules-new/default.nix b/pkgs/development/lisp-modules-new/default.nix
-diff --git a/pkgs/development/lisp-modules-new/doc/api.md b/pkgs/development/lisp-modules-new/doc/api.md
-diff --git a/pkgs/development/lisp-modules-new/doc/quicklisp.md b/pkgs/development/lisp-modules-new/doc/quicklisp.md
-diff --git a/pkgs/development/lisp-modules-new/doc/tutorial.md b/pkgs/development/lisp-modules-new/doc/tutorial.md
-diff --git a/pkgs/development/lisp-modules-new/examples/abcl-package-set.nix b/pkgs/development/lisp-modules-new/examples/abcl-package-set.nix
-diff --git a/pkgs/development/lisp-modules-new/examples/abcl-with-packages.nix b/pkgs/development/lisp-modules-new/examples/abcl-with-packages.nix
-diff --git a/pkgs/development/lisp-modules-new/examples/bordeaux-threads.nix b/pkgs/development/lisp-modules-new/examples/bordeaux-threads.nix
-diff --git a/pkgs/development/lisp-modules-new/examples/sbcl-with-bt.nix b/pkgs/development/lisp-modules-new/examples/sbcl-with-bt.nix
+deleted file mode 100644
+index ec0087f0a9e8..000000000000
+--- a/pkgs/development/lisp-modules-new/COPYING
++++ /dev/null
+@@ -1,22 +0,0 @@
+-Copyright 2021,2022 Kasper Gałkowski
+-
+-Redistribution and use in source and binary forms, with or without
+-modification, are permitted provided that the following conditions are met:
+-
+-1. Redistributions of source code must retain the above copyright notice, this
+-   list of conditions and the following disclaimer.
+-
+-2. Redistributions in binary form must reproduce the above copyright notice,
+-   this list of conditions and the following disclaimer in the documentation
+-   and/or other materials provided with the distribution.
+-
+-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+-AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+-IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+-DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+-FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+-DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+-SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+-CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+-OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+-OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 diff --git a/pkgs/development/lisp-modules-new/flake.lock b/pkgs/development/lisp-modules-new/flake.lock
+deleted file mode 100644
+index e03d05bc099e..000000000000
+--- a/pkgs/development/lisp-modules-new/flake.lock
++++ /dev/null
+@@ -1,58 +0,0 @@
+-{
+-  "nodes": {
+-    "dev": {
+-      "inputs": {
+-        "nixpkgs": "nixpkgs"
+-      },
+-      "locked": {
+-        "lastModified": 1666824584,
+-        "narHash": "sha256-+N5ceD6xXv18i5xJun7WhyMyUsduCOWKCcHjuCCXOwM=",
+-        "owner": "uthar",
+-        "repo": "dev",
+-        "rev": "44f7156f58fad68c1c9677bc717f43b531131835",
+-        "type": "github"
+-      },
+-      "original": {
+-        "owner": "uthar",
+-        "repo": "dev",
+-        "type": "github"
+-      }
+-    },
+-    "nixpkgs": {
+-      "locked": {
+-        "lastModified": 1662934689,
+-        "narHash": "sha256-mXi8hmhiunOVTeHiuouWXb0vTqjzp9v9kshMmI561Us=",
+-        "owner": "NixOS",
+-        "repo": "nixpkgs",
+-        "rev": "a0b7e70db7a55088d3de0cc370a59f9fbcc906c3",
+-        "type": "github"
+-      },
+-      "original": {
+-        "id": "nixpkgs",
+-        "type": "indirect"
+-      }
+-    },
+-    "nixpkgs_2": {
+-      "locked": {
+-        "lastModified": 1663634720,
+-        "narHash": "sha256-wMYXWKgysznBUHmvq5fN0uzUTNpnBLREPupM17xP8MY=",
+-        "owner": "NixOS",
+-        "repo": "nixpkgs",
+-        "rev": "998f0f7924198b2460458728de59fe738997f28e",
+-        "type": "github"
+-      },
+-      "original": {
+-        "id": "nixpkgs",
+-        "type": "indirect"
+-      }
+-    },
+-    "root": {
+-      "inputs": {
+-        "dev": "dev",
+-        "nixpkgs": "nixpkgs_2"
+-      }
+-    }
+-  },
+-  "root": "root",
+-  "version": 7
+-}
 diff --git a/pkgs/development/lisp-modules-new/flake.nix b/pkgs/development/lisp-modules-new/flake.nix
-diff --git a/pkgs/development/lisp-modules-new/import/database/sqlite.lisp b/pkgs/development/lisp-modules-new/import/database/sqlite.lisp
-diff --git a/pkgs/development/lisp-modules-new/import/main.lisp b/pkgs/development/lisp-modules-new/import/main.lisp
-diff --git a/pkgs/development/lisp-modules-new/import/nix.lisp b/pkgs/development/lisp-modules-new/import/nix.lisp
-diff --git a/pkgs/development/lisp-modules-new/import/org.lispbuilds.nix.asd b/pkgs/development/lisp-modules-new/import/org.lispbuilds.nix.asd
-diff --git a/pkgs/development/lisp-modules-new/imported.nix b/pkgs/development/lisp-modules-new/imported.nix
-diff --git a/pkgs/development/lisp-modules-new/lisp-packages.nix b/pkgs/development/lisp-modules-new/lisp-packages.nix
-diff --git a/pkgs/development/lisp-modules-new/lispPackages.txt b/pkgs/development/lisp-modules-new/lispPackages.txt
-diff --git a/pkgs/development/lisp-modules-new/nix-cl.nix b/pkgs/development/lisp-modules-new/nix-cl.nix
-diff --git a/pkgs/development/lisp-modules-new/old-make-wrapper.sh b/pkgs/development/lisp-modules-new/old-make-wrapper.sh
-diff --git a/pkgs/development/lisp-modules-new/packages.nix b/pkgs/development/lisp-modules-new/packages.nix
-diff --git a/pkgs/development/lisp-modules-new/ql.nix b/pkgs/development/lisp-modules-new/ql.nix
+deleted file mode 100644
+index 095ee71abced..000000000000
+--- a/pkgs/development/lisp-modules-new/flake.nix
++++ /dev/null
+@@ -1,18 +0,0 @@
+-{
+-
+-  description = "Utilities for packaging ASDF Common Lisp systems";
+-
+-  inputs.nixpkgs.url = "nixpkgs";
+-  inputs.dev.url = "github:uthar/dev";
+-
+-  outputs = { self, nixpkgs, dev }:
+-    let
+-      pkgs = nixpkgs.legacyPackages.x86_64-linux;
+-      clasp = dev.outputs.packages.x86_64-linux.clasp;
+-    in
+-    {
+-      lib = pkgs.callPackage (import ./. { claspPkg = clasp; }) {};
+-      devShells.x86_64-linux.default = pkgs.callPackage ./shell.nix {};
+-    };
+-
+-}
 diff --git a/pkgs/development/lisp-modules-new/readme.md b/pkgs/development/lisp-modules-new/readme.md
-diff --git a/pkgs/development/lisp-modules-new/shell.nix b/pkgs/development/lisp-modules-new/shell.nix
-diff --git a/pkgs/development/lisp-modules-new/test-lisp.lisp b/pkgs/development/lisp-modules-new/test-lisp.lisp
-diff --git a/pkgs/development/lisp-modules-new/test/lispPackagesToTest.txt b/pkgs/development/lisp-modules-new/test/lispPackagesToTest.txt
-diff --git a/pkgs/development/lisp-modules-new/test/test.lisp b/pkgs/development/lisp-modules-new/test/test.lisp
+index 04221fd34603..c748dabcf191 100644
+--- a/pkgs/development/lisp-modules-new/readme.md
++++ b/pkgs/development/lisp-modules-new/readme.md
+@@ -27,6 +27,11 @@ result/bin/sbcl
+ nix-shell --run 'sbcl --script ql-import.lisp'
+ ```
+ 
++#### Test build of packages
++```
++(cd test;  sbcl --script test.lisp ccl)
++```
++
+ ## Documentation
+ 
+ See `doc` directory.
 diff --git a/pkgs/development/lisp-modules-new/testFixDuplicateAsds.nix b/pkgs/development/lisp-modules-new/testFixDuplicateAsds.nix
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/f6a111d9569d1c24c149105b11ed4a18a2353786.patch
+deleted file mode 100644
+index 697fc38060e4..000000000000
+--- a/pkgs/development/lisp-modules-new/testFixDuplicateAsds.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-# nix repl script
+-
+-:l .
+-libs = [ sbclPackages.xpath_slash_test ]
+-libsFlat = flattenedDeps libs
+-asdCounts = frequencies (concatMap (getAttr "asds") libsFlat)
+-libsFlat
+-asdCounts
+-duplicates = attrNames (filterAttrs (n: v: v > 1) asdCounts)
+-duplicates
+-asd = "xpath"
+-providers = filter (lib: elem asd lib.asds) libsFlat
+-providers
+-lispLibs = unique (concatMap (lib: lib.lispLibs) providers)
+-lispLibs
+-systems = unique (concatMap (lib: lib.systems) providers)
+-systems
+-makeAttrName asd
+-master = sbclPackages.xpath
+-master
+-circular = filter (lib: elem asd (concatMap (getAttr "asds") lib.lispLibs)) (flattenedDeps lispLibs)
+-circular
+-circularAsds = concatMap (getAttr "asds") circular
+-circularSystems = concatMap (getAttr "systems") circular
+-circularLibs = concatMap (getAttr "lispLibs") circular
+-circularAsds
+-circularSystems
+-circularLibs
+-lispLibs
+-systems
+-master
+-libsFlat
+-providers
+-lispLibs
+-systems
+-circular
+-circular = filter (lib: elem asd (concatMap (getAttr "asds") lib.lispLibs)) [master] ++ (flattenedDeps lispLibs)
+-circular
+-circular = filter (lib: elem asd (concatMap (getAttr "asds") lib.lispLibs)) (flattenedDeps lispLibs)
+-circular
