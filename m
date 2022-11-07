@@ -1,41 +1,41 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/podman, podman: switch to `netavark` network stack
-Date: Mon, 07 Nov 2022 04:13:38 +0000
-Message-ID: <199965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] dnsname-cni: remove passthru.tests
+Date: Mon, 07 Nov 2022 04:13:39 +0000
+Message-ID: <199965.patch.997be54255db@nixpkgs.nixlore.dev>
+In-Reply-To: <199965@nixpkgs.nixlore.dev>
+References: <199965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199965/commits/997be54255db554c2a6556e7a179428f21391a34
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-~~Breaking changes are restricted so we can't merge this until after branch off.~~
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/199965
-base-commit: 3cc18bf489401989b415e2f49c13696ea1b628aa
+ pkgs/applications/networking/cluster/dnsname-cni/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/dnsname-cni/default.nix b/pkgs/applications/networking/cluster/dnsname-cni/default.nix
+index a0bc37f2cdb8..3a543f40dd49 100644
+--- a/pkgs/applications/networking/cluster/dnsname-cni/default.nix
++++ b/pkgs/applications/networking/cluster/dnsname-cni/default.nix
+@@ -3,7 +3,6 @@
+   dnsmasq,
+   fetchFromGitHub,
+   lib,
+-  nixosTests,
+   makeWrapper,
+ }:
+ 
+@@ -28,10 +27,6 @@ buildGoModule rec {
+ 
+   doCheck = false; # NOTE: requires root privileges
+ 
+-  passthru.tests = {
+-    inherit (nixosTests) podman-dnsname;
+-  };
+-
+   meta = with lib; {
+     description = "DNS name resolution for containers";
+     homepage = "https://github.com/containers/dnsname";
