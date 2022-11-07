@@ -1,15 +1,27 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchzip: auto generate name from pname+version
-Date: Mon, 07 Nov 2022 11:24:28 +0000
-Message-ID: <199977.c1305465914@nixpkgs.nixlore.dev>
-In-Reply-To: <199977@nixpkgs.nixlore.dev>
-References: <199977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvtop: 2.0.4 -> 3.0.1
+Date: Mon, 07 Nov 2022 11:26:18 +0000
+Message-ID: <199894.rc1015308234@nixpkgs.nixlore.dev>
+In-Reply-To: <199894.rc1015304960@nixpkgs.nixlore.dev>
+References: <199894@nixpkgs.nixlore.dev> <199894.rc1015304960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199977#issuecomment-1305465914
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199894#discussion_r1015308234
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change makes sense to me. But the commit message should start with the attribute name, i.e.: "fetchzip: fix name generation from pname+version".
+> diff --git a/pkgs/tools/system/nvtop/default.nix b/pkgs/tools/system/nvtop/default.nix
+> @@ -1,66 +1,81 @@
+> [...]
+> -  # ordering of fixups is important
+> -  postFixup = (lib.optionalString amd amd-postFixup) + (lib.optionalString nvidia nvidia-postFixup);
+>  
+>    doCheck = true;
+>  
+> +  postInstall = ''
+> +    substituteInPlace $out/share/applications/nvtop.desktop \
+> +      --replace 'Exec=nvtop' "Exec=$out/bin/nvtop" \
+
+IOW, why do you want this change?
