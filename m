@@ -1,156 +1,41 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "swflint" <swflint@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_4/4]_lasem:_0.4.4_=E2=86=92_0.7.0?=
-Date: Mon, 07 Nov 2022 19:05:04 +0000
-Message-ID: <200071.patch.cc93d68543a8@nixpkgs.nixlore.dev>
-In-Reply-To: <200071@nixpkgs.nixlore.dev>
-References: <200071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.boa-api: init at 0.1.14
+Date: Mon, 07 Nov 2022 19:12:36 +0000
+Message-ID: <200072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200071/commits/cc93d68543a8d98311fc0f574e26a1e84ebf420f
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200072
+X-GitHub-Login: swflint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mjakeman/lasem/compare/LASEM_0_4_4...LASEM_0_7_0
+###### Description of changes
 
-New upstream.
+The boa-api package allows interfacing with the Boa infrastructure for MSR research
 
-Ruby mathematical tested with
+###### Things done
 
-wget https://github.com/asciidoctor/asciidoctor-mathematical/raw/master/sample.adoc
-nix shell .#asciidoctor-with-extensions -c asciidoctor -r asciidoctor-mathematical -a mathematical-format=svg sample.adoc
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/lasem/default.nix  | 69 +++++++++++++++----
- .../ruby-modules/gem-config/default.nix       |  2 +-
- 2 files changed, 56 insertions(+), 15 deletions(-)
-
-diff --git a/pkgs/development/libraries/lasem/default.nix b/pkgs/development/libraries/lasem/default.nix
-index 2905dad0d86e..e1be3b26fc2b 100644
---- a/pkgs/development/libraries/lasem/default.nix
-+++ b/pkgs/development/libraries/lasem/default.nix
-@@ -1,36 +1,51 @@
- { stdenv
-+, fetchFromGitHub
- , lib
--, fetchurl
- , pkg-config
--, intltool
-+, meson
-+, ninja
- , bison
- , flex
- , gobject-introspection
-+, gi-docgen
- , glib
- , gdk-pixbuf
- , libxml2
- , cairo
- , pango
--, gnome
-+, librsvg
-+, gtk4
-+, gitUpdater
-+, goffice
-+, makeFontsConf
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "lasem";
--  version = "0.4.4";
-+  version = "0.7.0";
- 
--  outputs = [ "bin" "out" "dev" "man" "doc" "devdoc" ];
-+  outputs = [ "bin" "out" "dev" "man" "devdoc" ];
- 
--  src = fetchurl {
--    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "0fds3fsx84ylsfvf55zp65y8xqjj5n8gbhcsk02vqglivk7izw4v";
-+  src = fetchFromGitHub {
-+    owner = "mjakeman";
-+    repo = "lasem";
-+    rev = "LASEM_${lib.replaceStrings [ "." ] [ "_"] version}";
-+    sha256 = "qM0e6xUhYOUSnsemaXhscAhKKHUL0q+cmqvgM15FedU=";
-   };
- 
-   nativeBuildInputs = [
-     pkg-config
--    intltool
-+    meson
-+    ninja
-     bison
-     flex
-     gobject-introspection
-+    gi-docgen
-+  ];
-+
-+  buildInputs = [
-+    # For the demo.
-+    gtk4
-   ];
- 
-   propagatedBuildInputs = [
-@@ -41,19 +56,45 @@ stdenv.mkDerivation rec {
-     pango
-   ];
- 
--  enableParallelBuilding = true;
-+  checkInputs = [
-+    librsvg
-+  ];
-+
-+  mesonFlags = [
-+    "-Ddocs=enabled"
-+  ];
-+
-   doCheck = true;
-+  separateDebugInfo = true;
-+
-+  # Test complains “Fontconfig error: Cannot load default config file”
-+  FONTCONFIG_FILE = makeFontsConf {
-+    fontDirectories = [ ];
-+  };
-+
-+  preCheck = ''
-+    # Test complains “Fontconfig error: No writable cache directories”
-+    export HOME="$TMPDIR"
-+  '';
-+
-+  postFixup = ''
-+    # Cannot be in postInstall, otherwise _multioutDocs hook in preFixup will move right back.
-+    moveToOutput "share/doc" "$devdoc"
-+
-+    # Not part of bin, since it depends on GTK.
-+    moveToOutput "bin/lsm-demo" "$devdoc"
-+  '';
- 
-   passthru = {
--    updateScript = gnome.updateScript {
--      packageName = pname;
--      versionPolicy = "odd-unstable";
-+    updateScript = gitUpdater { };
-+    tests = {
-+      inherit goffice;
-     };
-   };
- 
-   meta = with lib; {
-     description = "SVG and MathML rendering library";
--    homepage = "https://wiki.gnome.org/Projects/Lasem";
-+    homepage = "https://github.com/mjakeman/lasem";
-     license = licenses.gpl2Plus;
-     maintainers = teams.gnome.members;
-     platforms = platforms.unix;
-diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-index 2885eeb04119..d579eb4950f7 100644
---- a/pkgs/development/ruby-modules/gem-config/default.nix
-+++ b/pkgs/development/ruby-modules/gem-config/default.nix
-@@ -436,7 +436,7 @@ in
-       soPath="$out/${ruby.gemPath}/gems/mathematical-${attrs.version}/lib/mathematical/mathematical.so"
-       rpath="$(patchelf --print-rpath "$soPath")"
-       patchelf --set-rpath "${lib.makeLibraryPath [ lasem glib cairo ]}:$rpath" "$soPath"
--      patchelf --replace-needed liblasem.so liblasem-0.4.so "$soPath"
-+      patchelf --replace-needed liblasem.so liblasem-0.7.so "$soPath"
-     '';
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/200072
+base-commit: 6502127089f3b0bd8924e541c14c4e547c6434ce
