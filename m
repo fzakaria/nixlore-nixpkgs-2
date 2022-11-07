@@ -1,19 +1,15 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitoxide: 0.16.0 -> 0.17.0
+Subject: Re: [PATCH 0/2] python3Packages.trezor: 0.13.3 -> 0.13.4
 Date: Mon, 07 Nov 2022 14:45:17 +0000
-Message-ID: <199970.c1305719929@nixpkgs.nixlore.dev>
-In-Reply-To: <199970@nixpkgs.nixlore.dev>
-References: <199970@nixpkgs.nixlore.dev>
+Message-ID: <200005.merged.1667832317@nixpkgs.nixlore.dev>
+In-Reply-To: <200005@nixpkgs.nixlore.dev>
+References: <200005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199970#issuecomment-1305719929
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200005
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 199970` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- gitoxide
+Merged into master as b3b7706cab01d1db80e24129a9ee2102f1dc831f.
