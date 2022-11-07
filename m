@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop-beta: reinit at 6.1.0-beta.1
-Date: Mon, 07 Nov 2022 15:42:27 +0000
-Message-ID: <199592.c1305798967@nixpkgs.nixlore.dev>
-In-Reply-To: <199592@nixpkgs.nixlore.dev>
-References: <199592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] endeavour: 42.0 -> 43.0
+Date: Mon, 07 Nov 2022 15:46:16 +0000
+Message-ID: <199591.c1305805409@nixpkgs.nixlore.dev>
+In-Reply-To: <199591@nixpkgs.nixlore.dev>
+References: <199591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199592#issuecomment-1305798967
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199591#issuecomment-1305805409
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1373
+Thank you! It's really helpful.
