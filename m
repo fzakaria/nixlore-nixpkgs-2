@@ -1,27 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.dill: 0.3.5.1 -> 0.3.6
-Date: Mon, 07 Nov 2022 02:33:07 +0000
-Message-ID: <198883.rc1014956165@nixpkgs.nixlore.dev>
-In-Reply-To: <198883.rc1014949140@nixpkgs.nixlore.dev>
-References: <198883@nixpkgs.nixlore.dev> <198883.rc1014949140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] platformio: work around fallout from #194205
+Date: Mon, 07 Nov 2022 05:53:37 +0000
+Message-ID: <199027.c1305119725@nixpkgs.nixlore.dev>
+In-Reply-To: <199027@nixpkgs.nixlore.dev>
+References: <199027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198883#discussion_r1014956165
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199027#issuecomment-1305119725
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dill/default.nix b/pkgs/development/python-modules/dill/default.nix
-> @@ -1,48 +1,38 @@
-> [...]
->  , buildPythonPackage
->  , fetchFromGitHub
-> -, pytestCheckHook
-> +, python
-> +, setuptools
->  }:
->  
->  buildPythonPackage rec {
-
-Thanks for reviewing! Is this a new pattern we're looking to change to? I haven't seen it before.
+Built & tested successfully on aarch64-linux. You could also remove the `broken = stdenv.isAarch64` again which was accidentally re-added to core.nix (see #182042).
