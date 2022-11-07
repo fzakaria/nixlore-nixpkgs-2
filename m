@@ -1,21 +1,17 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Introduce mkBinaryCache function
-Date: Mon, 07 Nov 2022 15:06:25 +0000
-Message-ID: <194345.rc1015536130@nixpkgs.nixlore.dev>
-In-Reply-To: <194345.rc1010155045@nixpkgs.nixlore.dev>
-References: <194345@nixpkgs.nixlore.dev> <194345.rc1010155045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnfs: allow building with pthread support
+Date: Mon, 07 Nov 2022 17:48:26 +0000
+Message-ID: <194443.c1305972132@nixpkgs.nixlore.dev>
+In-Reply-To: <194443@nixpkgs.nixlore.dev>
+References: <194443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194345#discussion_r1015536130
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194443#issuecomment-1305972132
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/images/binarycache.section.md b/doc/builders/images/binarycache.section.md
-> @@ -0,0 +1,13 @@
-> +# pkgs.mkBinaryCache {#sec-pkgs-binary-cache}
-> +
-> +`pkgs.mkBinaryCache` is a function for creating Nix flat-file binary caches. Such a cache exists as a directory on disk, and can be used as a Nix substituter by passing `--substituter file:///path/to/cache` to Nix commands.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Okay, I've made the docs more descriptive. Could you take another look @fricklerhandwerk ?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1375
