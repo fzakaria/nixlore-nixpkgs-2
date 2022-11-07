@@ -1,15 +1,15 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rPackages: CRAN and BioC update
-Date: Mon, 07 Nov 2022 21:49:10 +0000
-Message-ID: <199914.merged.1667857750@nixpkgs.nixlore.dev>
-In-Reply-To: <199914@nixpkgs.nixlore.dev>
-References: <199914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boehmgc: explain+refine test-disablement on darwin
+Date: Mon, 07 Nov 2022 21:58:49 +0000
+Message-ID: <199980.c1306270307@nixpkgs.nixlore.dev>
+In-Reply-To: <199980@nixpkgs.nixlore.dev>
+References: <199980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199914
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199980#issuecomment-1306270307
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d373cb1455f4cd19e046caf875c0138de4a1af57.
+It's not really in nixpkgs... but on Hydra, as x86 Apple HW would be less cost-effective.
