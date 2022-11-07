@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Wire desktop bump
-Date: Sun, 06 Nov 2022 18:33:26 +0000
-Message-ID: <196593.c1304864861@nixpkgs.nixlore.dev>
-In-Reply-To: <196593@nixpkgs.nixlore.dev>
-References: <196593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang: 25.1 -> 25.1.2
+Date: Mon, 07 Nov 2022 02:22:28 +0000
+Message-ID: <196785.c1305000153@nixpkgs.nixlore.dev>
+In-Reply-To: <196785@nixpkgs.nixlore.dev>
+References: <196785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196593#issuecomment-1304864861
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196785#issuecomment-1305000153
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, i guess I'll pin it for the time being, hoping it'll keep working for a while.
+> I still cannot build beam.packages.erlangR25.erlang-ls for unrelated reasons, but this seems to be a step in the right direction for that too?
+
+Solved?
