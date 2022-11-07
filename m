@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wireguard: start new peers when they are added
-Date: Mon, 07 Nov 2022 11:20:06 +0000
-Message-ID: <199416.merged.1667820006@nixpkgs.nixlore.dev>
-In-Reply-To: <199416@nixpkgs.nixlore.dev>
-References: <199416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiptop-py: init at 0.2.8
+Date: Mon, 07 Nov 2022 11:27:44 +0000
+Message-ID: <199076.rc1015309457@nixpkgs.nixlore.dev>
+In-Reply-To: <199076.rc1014947424@nixpkgs.nixlore.dev>
+References: <199076@nixpkgs.nixlore.dev> <199076.rc1014947424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199416
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199076#discussion_r1015309457
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67e61879c50dd39c0b6808a611bfb33471adc83b.
+> diff --git a/pkgs/tools/system/tiptop-py/default.nix b/pkgs/tools/system/tiptop-py/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  '';
+> +
+> +  pythonImportsCheck = [
+> +    "tiptop"
+> +  ];
+> +
+> +  postInstall = ''
+> +    mv $out/bin/tiptop $out/bin/tiptop-py
+
+Thank you, looks good right now.
