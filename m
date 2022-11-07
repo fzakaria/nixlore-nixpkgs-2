@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gmsh: 4.10.5 -> 4.11.0
-Date: Mon, 07 Nov 2022 11:51:15 +0000
-Message-ID: <200015.patch.a8ed4be9a67c@nixpkgs.nixlore.dev>
-In-Reply-To: <200015@nixpkgs.nixlore.dev>
-References: <200015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib/sources: remove 2 usages of toString on a path which will be read using fileContents
+Date: Mon, 07 Nov 2022 11:57:13 +0000
+Message-ID: <199812.c1305497844@nixpkgs.nixlore.dev>
+In-Reply-To: <199812@nixpkgs.nixlore.dev>
+References: <199812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200015/commits/a8ed4be9a67c98770dceb00b52f7caa2d0c73eca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199812#issuecomment-1305497844
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/gmsh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/science/math/gmsh/default.nix b/pkgs/applications/science/math/gmsh/default.nix
-index 03a427e06cc2..22eee8b305a5 100644
---- a/pkgs/applications/science/math/gmsh/default.nix
-+++ b/pkgs/applications/science/math/gmsh/default.nix
-@@ -5,11 +5,11 @@ assert (!blas.isILP64) && (!lapack.isILP64);
- 
- stdenv.mkDerivation rec {
-   pname = "gmsh";
--  version = "4.10.5";
-+  version = "4.11.0";
- 
-   src = fetchurl {
-     url = "https://gmsh.info/src/gmsh-${version}-source.tgz";
--    sha256 = "sha256-zAMMWu5l59WPhQuLb1WmiUXIm8hx+U4SOSefWiEPxOo=";
-+    sha256 = "sha256-PPLyRFXuCSUsmeZNTmRilW5o8P8fN7rKC3jICdbMVXo=";
-   };
- 
-   buildInputs = [
+The remaining problem was the `pathIsGitRepo` was using `tryEval`, but `throw` is strict in its argument, so it failed to `+ path`, which should have been `+ toString path` anyway. I've taken the liberty to push a fix.
