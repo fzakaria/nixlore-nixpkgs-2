@@ -1,29 +1,32 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tauray: init at 1.0.1
-Date: Mon, 07 Nov 2022 21:32:06 +0000
-Message-ID: <196855.rc1015920027@nixpkgs.nixlore.dev>
-In-Reply-To: <196855.rc1015454799@nixpkgs.nixlore.dev>
-References: <196855@nixpkgs.nixlore.dev> <196855.rc1015454799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igh-ethercat: init at 1.5
+Date: Mon, 07 Nov 2022 22:15:49 +0000
+Message-ID: <196556.rc1015952473@nixpkgs.nixlore.dev>
+In-Reply-To: <196556.rc1002223594@nixpkgs.nixlore.dev>
+References: <196556@nixpkgs.nixlore.dev> <196556.rc1002223594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196855#discussion_r1015920027
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196556#discussion_r1015952473
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/tauray/default.nix b/pkgs/applications/graphics/tauray/default.nix
-> @@ -0,0 +1,65 @@
+> diff --git a/pkgs/os-specific/linux/igh-ethercat-master/default.nix b/pkgs/os-specific/linux/igh-ethercat-master/default.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> +  version = "1.0.1";
+> +    sed -i 's#RMMOD=/sbin/rmmod#LSMOD=${kmod}/bin/rmmod#' script/ethercatctl.in
+> +    sed -i 's#MODINFO=/sbin/modinfo#LSMOD=${kmod}/bin/modinfo#' script/ethercatctl.in
+> +    sed -i 's#IP=/bin/ip#LSMOD=${iproute2}/bin/ip#' script/ethercatctl.in
+> +  '';
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "vga-group";
-> +    repo = "tauray";
-> +    rev = "v${finalAttrs.version}";
-> +    sha256 = "sha256-Q3Dv96iptDvmBp9mIVSYzb7EnIzD1kFejwrFuc1HqdU=";
-> +    fetchSubmodules = true;
+> +  configurePhase = ''
+> +    bash ./bootstrap
+> +    ./configure --prefix=$out --with-linux-dir="${kernel.dev}/lib/modules/${kernel.modDirVersion}/build/" --disable-8139too --disable-e100 --disable-e1000 --disable-e1000e --disable-r8169 --disable-igb --enable-ccat
 
-Unfortunately there are no options for that. I'd have to PR such a change upstream first.
+``--prefix`` should be added automtically. https://github.com/NixOS/nixpkgs/blob/db76c8377c352e25ee27846c06039ac9f7a0f341/pkgs/stdenv/generic/setup.sh#L1052
 
-IIRC when I asked about it the response I got was that vulkan-headers need to be pinned since tauray uses the C++ bindings which have changed multiple times without warning and glslang is used through its library interface which is unstable. Spirv-headers and OpenXR-SDK are probably okay to replace with a packaged version. `fuchsia_radix_sort` would need to be packaged manually but there are no changes on the horizon to it so it should be quite safe too.
+
+Also I am getting a hash mismatch for src and now the patch no longer applies.
+
+and to fix the problem: The quoting is off. When using ``  "--with-linux-dir=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build/"`` it works which should be fine since the path practically cannot contain a space.
