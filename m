@@ -1,22 +1,29 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mod: add reasonable timeout to nm-wait or users get stuck
-Date: Mon, 07 Nov 2022 02:20:03 +0000
-Message-ID: <199885.rc1014951911@nixpkgs.nixlore.dev>
-In-Reply-To: <199885.rc1014950020@nixpkgs.nixlore.dev>
-References: <199885@nixpkgs.nixlore.dev> <199885.rc1014950020@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libiio: allow build on systems without avahi
+Date: Mon, 07 Nov 2022 02:21:59 +0000
+Message-ID: <199959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199885#discussion_r1014951911
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199959
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
-> @@ -476,6 +476,7 @@ in {
->      };
->  
->      systemd.services.NetworkManager-wait-online = {
-> +      serviceConfig.TimeoutSec = 15;
+###### Description of changes
 
-Yep, done.
+https://github.com/NixOS/nixpkgs/pull/181875 seems to have made this
+package and its downstream dependencies no longer build on
+avahi-less systems.  Let's make it possible for them to build again.
+
+CC @Artturin
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/199959
+base-commit: 7ceb0f5ffb391ad873ccc1b46cb5688159aa496c
