@@ -1,35 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] synfigstudio: add missing intltool to nativeBuildInputs
-Date: Mon, 07 Nov 2022 21:46:18 +0000
-Message-ID: <200095.patch.fda57931f6a3@nixpkgs.nixlore.dev>
-In-Reply-To: <200095@nixpkgs.nixlore.dev>
-References: <200095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Crossfixes
+Date: Mon, 07 Nov 2022 21:51:41 +0000
+Message-ID: <200078.c1306253182@nixpkgs.nixlore.dev>
+In-Reply-To: <200078@nixpkgs.nixlore.dev>
+References: <200078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200095/commits/fda57931f6a36f802c4576fe37f9f7410a341c0e
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200078#issuecomment-1306253182
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build failure due to missing depend:
-
-    *** No intltoolize found, please install the intltool package ***
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/199919
----
- pkgs/applications/graphics/synfigstudio/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/graphics/synfigstudio/default.nix b/pkgs/applications/graphics/synfigstudio/default.nix
-index c87a71fdf6c7..52c3fa3bae4e 100644
---- a/pkgs/applications/graphics/synfigstudio/default.nix
-+++ b/pkgs/applications/graphics/synfigstudio/default.nix
-@@ -103,6 +103,7 @@ stdenv.mkDerivation {
-     pkg-config
-     autoreconfHook
-     gettext
-+    intltool
-     wrapGAppsHook
-   ];
-   buildInputs = [
+Thanks for fixing!
