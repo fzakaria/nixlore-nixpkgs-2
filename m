@@ -1,27 +1,42 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos,doc: use networkmanager and nmtui on the non-graphical installer for better UX
-Date: Mon, 07 Nov 2022 10:30:53 +0000
-Message-ID: <199777.rc1015254936@nixpkgs.nixlore.dev>
-In-Reply-To: <199777.patch.379fb7b346b2@nixpkgs.nixlore.dev>
-References: <199777@nixpkgs.nixlore.dev> <199777.patch.379fb7b346b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.trezor: 0.13.3 -> 0.13.4
+Date: Mon, 07 Nov 2022 10:31:12 +0000
+Message-ID: <200005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199777#discussion_r1015254936
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200005
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/from_md/installation/installing.chapter.xml b/nixos/doc/manual/from_md/installation/installing.chapter.xml
-> @@ -255,54 +255,35 @@ $ sudo -i
-> [...]
-> -        <literal>wpa_cli</literal>. For most home networks, you need to
-> -        type in the following commands:
-> +        On the minimal installer, the configuration must be perfomed on
-> +        the command line. To configure the wifi, first start the
-> +        NetworkManager with
-> +        <literal>sudo systemctl start NetworkManager</literal>, then run
-> +        <literal>sudo ifwifi scan</literal> to scan for available
-> +        networks. To connext to one of the networks, you need to type in
+###### Description of changes
 
-Typo: connext
+- new upstream release
+- add construct-classes dependency
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200005
+base-commit: ad83bff0088bcefd621fcf16b0db5d34f0cebf1c
