@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: graalvm8 fails to build on linux-x86_64
-Date: Tue, 03 May 2022 09:37:07 +0000
-Message-ID: <98256.closed.1651570627@nixpkgs.nixlore.dev>
-In-Reply-To: <98256@nixpkgs.nixlore.dev>
-References: <98256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wxwidgets-kicad-macos init at 3.0.4
+Date: Mon, 07 Nov 2022 23:45:46 +0000
+Message-ID: <98538.c1306381846@nixpkgs.nixlore.dev>
+In-Reply-To: <98538@nixpkgs.nixlore.dev>
+References: <98538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98256
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98538#issuecomment-1306381846
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing due to inactivity from author.
