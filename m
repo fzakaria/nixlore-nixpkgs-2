@@ -1,48 +1,39 @@
-From: "Simon Weber" <sweber2342@gmail.com>
+From: "aidalgol" <aidalgol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zigbee2mqtt: enable nixpkgs-update to find update script
-Date: Mon, 07 Nov 2022 19:47:42 +0000
-Message-ID: <200075.patch.6008f4ec11e0@nixpkgs.nixlore.dev>
-In-Reply-To: <200075@nixpkgs.nixlore.dev>
-References: <200075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] heroic: Add optional Wine dependencies
+Date: Mon, 07 Nov 2022 20:07:12 +0000
+Message-ID: <200076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200075/commits/6008f4ec11e00dfc1e9020f6e757d0822d265c5f
-X-GitHub-Login: sweber83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200076
+X-GitHub-Login: aidalgol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/zigbee2mqtt/default.nix | 1 +
- pkgs/servers/zigbee2mqtt/update.sh   | 5 ++++-
- 2 files changed, 5 insertions(+), 1 deletion(-)
+###### Description of changes
+Add optional Wine dependencies following a guide that is strongly recommended by upstream: https://github.com/lutris/docs/blob/master/WineDependencies.md
 
-diff --git a/pkgs/servers/zigbee2mqtt/default.nix b/pkgs/servers/zigbee2mqtt/default.nix
-index fe189e9ab407..30d9d47677e8 100644
---- a/pkgs/servers/zigbee2mqtt/default.nix
-+++ b/pkgs/servers/zigbee2mqtt/default.nix
-@@ -14,6 +14,7 @@ package.override rec {
-   };
- 
-   passthru.tests.zigbee2mqtt = nixosTests.zigbee2mqtt;
-+  passthru.updateScript = ./update.sh;
- 
-   postInstall = ''
-     npm run build
-diff --git a/pkgs/servers/zigbee2mqtt/update.sh b/pkgs/servers/zigbee2mqtt/update.sh
-index c911d44389db..72c8caa00f60 100755
---- a/pkgs/servers/zigbee2mqtt/update.sh
-+++ b/pkgs/servers/zigbee2mqtt/update.sh
-@@ -1,8 +1,11 @@
- #!/usr/bin/env nix-shell
--#! nix-shell -I nixpkgs=../../.. -i bash -p nodePackages.node2nix curl jq nix-update common-updater-scripts
-+#! nix-shell -i bash -p nodePackages.node2nix curl jq nix-update common-updater-scripts
- 
- set -euo pipefail
- 
-+SCRIPT_DIR="$(dirname "$0")"
-+cd "$SCRIPT_DIR"
-+
- CURRENT_VERSION=$(nix eval -f ../../.. --raw zigbee2mqtt.version)
- TARGET_VERSION="$(curl https://api.github.com/repos/Koenkk/zigbee2mqtt/releases/latest | jq -r ".tag_name")"
- 
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200076
+base-commit: 7b81ec9be58bf441b067bc8678de8f9d97f3c48b
