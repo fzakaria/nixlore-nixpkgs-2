@@ -1,12 +1,12 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nvtop: 2.0.4 -> 3.0.1
-Date: Mon, 07 Nov 2022 13:49:55 +0000
-Message-ID: <199894.rc1015445777@nixpkgs.nixlore.dev>
+Date: Mon, 07 Nov 2022 13:51:57 +0000
+Message-ID: <199894.rc1015448195@nixpkgs.nixlore.dev>
 In-Reply-To: <199894.rc1015400024@nixpkgs.nixlore.dev>
 References: <199894@nixpkgs.nixlore.dev> <199894.rc1015400024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199894#discussion_r1015445777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199894#discussion_r1015448195
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  nvtop = callPackage ../tools/system/nvtop { cudaSupport = config.cudaSupport or true; };
 > +  nvtop-cuda = nvtop.override { cudaSupport = true; };
 
-Yes, please add aliases to `pkgs/top-level/aliases.nix`.
+IMHO, a release note entry isn't needed if aliases.nix is used. We should strive for automation and only add to release notes when there is no other way.
