@@ -1,39 +1,123 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mysql-shell: 8.0.30 -> 8.0.31
-Date: Mon, 07 Nov 2022 10:38:24 +0000
-Message-ID: <200006@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mysql-shell: 8.0.30 -> 8.0.31
+Date: Mon, 07 Nov 2022 10:38:25 +0000
+Message-ID: <200006.patch.2e02063e2584@nixpkgs.nixlore.dev>
+In-Reply-To: <200006@nixpkgs.nixlore.dev>
+References: <200006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200006/commits/2e02063e258414a54ae4dbda53f57d733a650510
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200006
-base-commit: 187ffe25d923cddcc159e7d002702525c4b22732
+ .../development/tools/mysql-shell/default.nix | 37 ++++++++++---------
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 21 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/tools/mysql-shell/default.nix b/pkgs/development/tools/mysql-shell/default.nix
+index b84c88434017..26dd21ef0dd4 100644
+--- a/pkgs/development/tools/mysql-shell/default.nix
++++ b/pkgs/development/tools/mysql-shell/default.nix
+@@ -4,6 +4,11 @@
+ , cmake
+ , fetchurl
+ , git
++, cctools
++, developer_cmds
++, DarwinTools
++, makeWrapper
++, CoreServices
+ , bison
+ , openssl
+ , protobuf
+@@ -26,30 +31,24 @@
+ , python3
+ , cyrus_sasl
+ , openldap
+-, numactl
+-, cctools
+-, CoreServices
+-, developer_cmds
+-, DarwinTools
+-, makeWrapper
++, antlr
+ }:
+ 
+ let
+   pythonDeps = with python3.pkgs; [ certifi paramiko pyyaml ];
+-  pythonPath = lib.makeSearchPath python3.sitePackages pythonDeps;
+ in
+-stdenv.mkDerivation rec{
++stdenv.mkDerivation rec {
+   pname = "mysql-shell";
+-  version = "8.0.30";
++  version = "8.0.31";
+ 
+   srcs = [
+     (fetchurl {
+       url = "https://cdn.mysql.com//Downloads/MySQL-Shell/mysql-shell-${version}-src.tar.gz";
+-      sha256 = "sha256-/UJgcYkPG8RShZzybqdcMQDpNUTVWAfAa2p0Cm23fXA=";
++      sha256 = "sha256-VA9dqvPmw2WXP3hAJS2xRTvxBM8D/IPsWYIaYwRZI/s=";
+     })
+     (fetchurl {
+       url = "https://dev.mysql.com/get/Downloads/MySQL-${lib.versions.majorMinor version}/mysql-${version}.tar.gz";
+-      sha256 = "sha256-yYjVxrqaVmkqbNbpgTRltfyTaO1LRh35cFmi/BYMi4Q=";
++      sha256 = "sha256-Z7uMunWyjpXH95SFY/AfuEUo/LsaNduoOdTORP4Bm6o=";
+     })
+   ];
+ 
+@@ -62,7 +61,9 @@ stdenv.mkDerivation rec{
+     substituteInPlace cmake/libutils.cmake --replace /usr/bin/libtool libtool
+   '';
+ 
+-  nativeBuildInputs = [ pkg-config cmake git bison makeWrapper ] ++ lib.optionals (!stdenv.isDarwin) [ rpcsvc-proto ];
++  nativeBuildInputs = [ pkg-config cmake git bison makeWrapper ]
++    ++ lib.optionals (!stdenv.isDarwin) [ rpcsvc-proto ]
++    ++ lib.optionals stdenv.isDarwin [ cctools developer_cmds DarwinTools ];
+ 
+   buildInputs = [
+     boost
+@@ -84,13 +85,15 @@ stdenv.mkDerivation rec{
+     openldap
+     v8
+     python3
+-  ] ++ pythonDeps ++ lib.optionals stdenv.isLinux [
+-    numactl
+-    libtirpc
+-  ] ++ lib.optionals stdenv.isDarwin [ cctools CoreServices developer_cmds DarwinTools ];
++    antlr.runtime.cpp
++  ] ++ pythonDeps
++  ++ lib.optionals stdenv.isLinux [ libtirpc ]
++  ++ lib.optionals stdenv.isDarwin [ CoreServices ];
+ 
+   preConfigure = ''
+     # Build MySQL
++    echo "Building mysqlclient mysqlxclient"
++
+     cmake -DWITH_BOOST=system -DWITH_SYSTEM_LIBS=ON -DWITH_ROUTER=OFF -DWITH_UNIT_TESTS=OFF \
+       -DFORCE_UNSUPPORTED_COMPILER=1 -S ../mysql-${version} -B ../mysql-${version}/build
+ 
+@@ -114,7 +117,7 @@ stdenv.mkDerivation rec{
+   CXXFLAGS = [ "-DV8_COMPRESS_POINTERS=1" "-DV8_31BIT_SMIS_ON_64BIT_ARCH=1" ];
+ 
+   postFixup = ''
+-    wrapProgram $out/bin/mysqlsh --set PYTHONPATH "${pythonPath}"
++    wrapProgram $out/bin/mysqlsh --set PYTHONPATH "${lib.makeSearchPath python3.sitePackages pythonDeps}"
+   '';
+ 
+   meta = with lib; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b2b5555d7733..46c03c75d6fe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -784,6 +784,7 @@ with pkgs;
+   mysql-shell = callPackage ../development/tools/mysql-shell {
+     inherit (darwin) cctools developer_cmds DarwinTools;
+     inherit (darwin.apple_sdk.frameworks) CoreServices;
++    antlr = antlr4_10;
+     boost = boost177; # Configure checks for specific version.
+     protobuf = protobuf3_19;
+     icu =  icu69;
