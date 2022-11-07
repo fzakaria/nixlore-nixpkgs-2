@@ -1,20 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Remove hbase 1.7
-Date: Mon, 07 Nov 2022 00:09:10 +0000
-Message-ID: <199935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.BTrees: 4.10.1 -> 4.11.0
+Date: Mon, 07 Nov 2022 00:11:15 +0000
+Message-ID: <199909.c1304937088@nixpkgs.nixlore.dev>
+In-Reply-To: <199909@nixpkgs.nixlore.dev>
+References: <199909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199935
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199909#issuecomment-1304937088
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apache HBase 1.7 EOL was in 2022/08, can we remove it?
+Result of `nixpkgs-review pr 199909` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-via https://endoflife.date/hbase
+  5 packages built:
 
-@illustris
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/199935
+- python310Packages.BTrees
+- python310Packages.zodb
+- python39Packages.BTrees
+- python39Packages.zodb
+- vulnix
