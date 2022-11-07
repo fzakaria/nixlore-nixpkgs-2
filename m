@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxcrypt: Fix build error on AVX platform
-Date: Mon, 07 Nov 2022 18:43:31 +0000
-Message-ID: <200003.c1306034991@nixpkgs.nixlore.dev>
-In-Reply-To: <200003@nixpkgs.nixlore.dev>
-References: <200003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php-parallel-lint: fix build
+Date: Mon, 07 Nov 2022 18:49:16 +0000
+Message-ID: <200049.c1306040788@nixpkgs.nixlore.dev>
+In-Reply-To: <200049@nixpkgs.nixlore.dev>
+References: <200049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200003#issuecomment-1306034991
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200049#issuecomment-1306040788
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Who is we in that case? If you're overriding the package downstream, can't you also apply the patch downstream? The package in nixpkgs builds fine on my Zen 3 machine.
+We probably should not have tools that do not behave differently in different PHP versions in `php.packages` but have a single version in top-level. Then we would have a single `box` attribute built against PHP 8.1 used for building all versions of `php-parallel-lint`.
