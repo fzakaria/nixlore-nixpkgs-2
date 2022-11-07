@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] discord-canary: 0.0.142 -> 0.0.143
-Date: Mon, 07 Nov 2022 13:38:03 +0000
-Message-ID: <200002.c1305630412@nixpkgs.nixlore.dev>
+Date: Mon, 07 Nov 2022 13:39:06 +0000
+Message-ID: <200002.c1305631614@nixpkgs.nixlore.dev>
 In-Reply-To: <200002@nixpkgs.nixlore.dev>
 References: <200002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200002#issuecomment-1305630412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200002#issuecomment-1305631614
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
