@@ -1,23 +1,31 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aspellDicts.is, aspellDicts.nb: fix build on darwin
-Date: Mon, 07 Nov 2022 10:17:14 +0000
-Message-ID: <199400.rc1015239878@nixpkgs.nixlore.dev>
-In-Reply-To: <199400.rc1015234739@nixpkgs.nixlore.dev>
-References: <199400@nixpkgs.nixlore.dev> <199400.rc1015234739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiptop-py: init at 0.2.8
+Date: Mon, 07 Nov 2022 10:22:39 +0000
+Message-ID: <199076.rc1015246076@nixpkgs.nixlore.dev>
+In-Reply-To: <199076.rc1014947424@nixpkgs.nixlore.dev>
+References: <199076@nixpkgs.nixlore.dev> <199076.rc1014947424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199400#discussion_r1015239878
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199076#discussion_r1015246076
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/aspell/dictionaries.nix b/pkgs/development/libraries/aspell/dictionaries.nix
-> @@ -105,6 +105,26 @@ let
->          homepage = "http://ftp.gnu.org/gnu/aspell/dict/0index.html";
->        } // (args.meta or {});
->  
-> +    } // lib.optionalAttrs (stdenv.isDarwin && elem language [ "is" "nb" ]) {
-> +      # tar: Cannot open: Illegal byte sequence
+> diff --git a/pkgs/tools/system/tiptop-py/default.nix b/pkgs/tools/system/tiptop-py/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  '';
+> +
+> +  pythonImportsCheck = [
+> +    "tiptop"
+> +  ];
+> +
+> +  postInstall = ''
+> +    mv $out/bin/tiptop $out/bin/tiptop-py
 
-Oh, I forgot this was darwin-only and that linux already works.
+Hum, understood.
+
+`meta.priority = <some int>;` can be used to circumvent this. Smaller numbers indicate highest priority, so that the conflict will be solved by "shadowing" the lowest priority.
+
+Even better, in `all-packages.nix` you can put `tiptop-py = hiPrio (callPackage ...);`, this function will set a higher-than-default priority.
