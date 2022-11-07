@@ -1,15 +1,24 @@
-From: "raindev" <raindev@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [22.05] netatalk: FreeBSD patchset 3.1.13_3, critical fix
-Date: Mon, 07 Nov 2022 09:47:40 +0000
-Message-ID: <198513.c1305350503@nixpkgs.nixlore.dev>
-In-Reply-To: <198513@nixpkgs.nixlore.dev>
-References: <198513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nextcloud25: use openssl 1.1 as a PHP extension to fix RC4 encryption
+Date: Mon, 07 Nov 2022 10:01:07 +0000
+Message-ID: <198470.rc1015222865@nixpkgs.nixlore.dev>
+In-Reply-To: <198470.patch.35b146ca31ea@nixpkgs.nixlore.dev>
+References: <198470@nixpkgs.nixlore.dev> <198470.patch.35b146ca31ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198513#issuecomment-1305350503
-X-GitHub-Login: raindev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198470#discussion_r1015222865
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres thanks for the review! I'm happy to do the changes, but shouldn't they be applied in `master` rather than as a part of the backport?
+> diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+> @@ -181,6 +181,8 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
+> 
+>  - The `p4` package now only includes the open-source Perforce Helix Core command-line client and APIs. It no longer installs the unfree Helix Core Server binaries `p4d`, `p4broker`, and `p4p`. To install the Helix Core Server binaries, use the `p4d` package instead.
+> 
+> +- The NextCloud NixOS module uses OpenSSL 3.x for its PHP's openssl extension, this breaks RC4-based server-side encryption in NextCloud, making all your files unreadable upon upgrade, no data loss **should occur** though. To restore functionality, `services.nextcloud.enableBrokenCiphersForSSE` has to be set to `true`. NextCloud is planning to implement AES-256-GCM server-side encryption in the future through <https://github.com/nextcloud/server/pull/25551>.
+
+Please link the option via `[](#opt-services.nextcloud.enableBrokenCiphersForSSE)`. Then people can directly navigate to the option's decription for further context.
+
+Also, I'm wondering if we should check whether that's actually the case (I can do that this week).
