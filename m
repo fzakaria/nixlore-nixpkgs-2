@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chart-testing: add runtimeInputs
-Date: Mon, 07 Nov 2022 14:10:54 +0000
-Message-ID: <198048.c1305674141@nixpkgs.nixlore.dev>
-In-Reply-To: <198048@nixpkgs.nixlore.dev>
-References: <198048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst-plugins-bad: enable sctp support
+Date: Mon, 07 Nov 2022 14:53:01 +0000
+Message-ID: <197825.c1305729979@nixpkgs.nixlore.dev>
+In-Reply-To: <197825@nixpkgs.nixlore.dev>
+References: <197825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198048#issuecomment-1305674141
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197825#issuecomment-1305729979
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1373
+Sigh, yes, indeed it looks like I neglected to check my for uncommitted changes before pushing.
