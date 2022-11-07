@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tauray: init at 1.0.1
-Date: Mon, 07 Nov 2022 21:22:50 +0000
-Message-ID: <196855.rc1015912907@nixpkgs.nixlore.dev>
+Date: Mon, 07 Nov 2022 21:32:06 +0000
+Message-ID: <196855.rc1015920027@nixpkgs.nixlore.dev>
 In-Reply-To: <196855.rc1015454799@nixpkgs.nixlore.dev>
 References: <196855@nixpkgs.nixlore.dev> <196855.rc1015454799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196855#discussion_r1015912907
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196855#discussion_r1015920027
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    sha256 = "sha256-Q3Dv96iptDvmBp9mIVSYzb7EnIzD1kFejwrFuc1HqdU=";
 > +    fetchSubmodules = true;
 
-The fetcher has no support for that. If it is only one it can be manually done. If there are multiple that is cumbersome. Are there options to build with a system variant? If not we could rm the replaced submodules in postFetch and then symlink ours into place.
+Unfortunately there are no options for that. I'd have to PR such a change upstream first.
+
+IIRC when I asked about it the response I got was that vulkan-headers need to be pinned since tauray uses the C++ bindings which have changed multiple times without warning and glslang is used through its library interface which is unstable. Spirv-headers and OpenXR-SDK are probably okay to replace with a packaged version. `fuchsia_radix_sort` would need to be packaged manually but there are no changes on the horizon to it so it should be quite safe too.
