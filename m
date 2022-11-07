@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmd: Fix sed incompatibility on Darwin
-Date: Sun, 30 Oct 2022 22:02:46 +0000
-Message-ID: <163989.closed.1667167366@nixpkgs.nixlore.dev>
-In-Reply-To: <163989@nixpkgs.nixlore.dev>
-References: <163989@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox won't build with extensionPack
+Date: Mon, 07 Nov 2022 16:00:51 +0000
+Message-ID: <163831.c1305825781@nixpkgs.nixlore.dev>
+In-Reply-To: <163831@nixpkgs.nixlore.dev>
+References: <163831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163989
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163831#issuecomment-1305825781
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+We're also seeing this, but we compile for NixOS 22.05. We also have a bit of a special setup. I'll see whether I can dig out some relevant information. The one notable change was switching build servers.
