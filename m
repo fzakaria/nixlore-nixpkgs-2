@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mod: add reasonable timeout to nm-wait or users get stuck
-Date: Mon, 07 Nov 2022 13:43:23 +0000
-Message-ID: <199885.c1305636674@nixpkgs.nixlore.dev>
-In-Reply-To: <199885@nixpkgs.nixlore.dev>
-References: <199885@nixpkgs.nixlore.dev>
+Subject: Re: devilutionx 1.4.0 - build failure - SDL2main
+Date: Mon, 07 Nov 2022 13:47:17 +0000
+Message-ID: <200022.c1305641223@nixpkgs.nixlore.dev>
+In-Reply-To: <200022@nixpkgs.nixlore.dev>
+References: <200022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199885#issuecomment-1305636674
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200022#issuecomment-1305641223
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the most relevant issue, I think: https://github.com/NixOS/nixpkgs/issues/180175
+Maybe https://github.com/NixOS/nixpkgs/pull/196854 and https://github.com/libsdl-org/SDL/issues/6119 ?
