@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jfrog-cli: init at 1.43.2
-Date: Mon, 07 Nov 2022 23:55:33 +0000
-Message-ID: <110339.closed.1667865333@nixpkgs.nixlore.dev>
-In-Reply-To: <110339@nixpkgs.nixlore.dev>
-References: <110339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gzstream: init at 1.5
+Date: Mon, 07 Nov 2022 23:56:16 +0000
+Message-ID: <110330.r1171251960@nixpkgs.nixlore.dev>
+In-Reply-To: <110330@nixpkgs.nixlore.dev>
+References: <110330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110330#pullrequestreview-1171251960
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+Please rebase and recheck if this still works
