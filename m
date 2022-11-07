@@ -1,30 +1,22 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.gpiozero: disable on darwin
-Date: Mon, 07 Nov 2022 01:18:15 +0000
-Message-ID: <199949.patch.19b48bbc5a94@nixpkgs.nixlore.dev>
-In-Reply-To: <199949@nixpkgs.nixlore.dev>
-References: <199949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npush: fix build
+Date: Mon, 07 Nov 2022 01:18:41 +0000
+Message-ID: <199927.rc1014933590@nixpkgs.nixlore.dev>
+In-Reply-To: <199927.rc1014933141@nixpkgs.nixlore.dev>
+References: <199927@nixpkgs.nixlore.dev> <199927.rc1014933141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199949/commits/19b48bbc5a94fe7100e2876943ef5636a46cd002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199927#discussion_r1014933590
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gpiozero/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/games/npush/default.nix b/pkgs/games/npush/default.nix
+> @@ -24,6 +24,7 @@ stdenv.mkDerivation rec {
+>    makeFlags = [
+>      "CC=${stdenv.cc.targetPrefix}c++"
+>    ];
+> +  NIX_CFLAGS_COMPILE = "-Wno-error=format-security";
 
-diff --git a/pkgs/development/python-modules/gpiozero/default.nix b/pkgs/development/python-modules/gpiozero/default.nix
-index 639c5f0f69b2..e75938a89707 100644
---- a/pkgs/development/python-modules/gpiozero/default.nix
-+++ b/pkgs/development/python-modules/gpiozero/default.nix
-@@ -49,6 +49,7 @@ buildPythonPackage rec {
-     description = "A simple interface to GPIO devices with Raspberry Pi";
-     homepage = "https://github.com/gpiozero/gpiozero";
-     license = licenses.bsd3;
-+    platforms = platforms.linux;
-     maintainers = with maintainers; [ hexa ];
-   };
- }
+Feel free to provide a fixup.
