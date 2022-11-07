@@ -1,22 +1,23 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] npush: fix build
-Date: Mon, 07 Nov 2022 01:18:41 +0000
-Message-ID: <199927.rc1014933590@nixpkgs.nixlore.dev>
-In-Reply-To: <199927.rc1014933141@nixpkgs.nixlore.dev>
-References: <199927@nixpkgs.nixlore.dev> <199927.rc1014933141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk: mark 18 as EOL
+Date: Mon, 07 Nov 2022 01:18:57 +0000
+Message-ID: <199941.rc1014933684@nixpkgs.nixlore.dev>
+In-Reply-To: <199941.rc1014932524@nixpkgs.nixlore.dev>
+References: <199941@nixpkgs.nixlore.dev> <199941.rc1014932524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199927#discussion_r1014933590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199941#discussion_r1014933684
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/npush/default.nix b/pkgs/games/npush/default.nix
-> @@ -24,6 +24,7 @@ stdenv.mkDerivation rec {
->    makeFlags = [
->      "CC=${stdenv.cc.targetPrefix}c++"
->    ];
-> +  NIX_CFLAGS_COMPILE = "-Wno-error=format-security";
+> diff --git a/pkgs/development/compilers/openjdk/meta.nix b/pkgs/development/compilers/openjdk/meta.nix
+> @@ -5,7 +5,7 @@ lib: version: with lib; {
+>    maintainers = with maintainers; [ edwtjo asbachb ];
+>    platforms = [ "i686-linux" "x86_64-linux" "aarch64-linux" "armv7l-linux" "armv6l-linux" ];
+>    mainProgram = "java";
+> -  knownVulnerabilities = optionals (builtins.elem (versions.major version) [ "12" "13" "14" "15" "16" ]) [
+> +  knownVulnerabilities = optionals (builtins.elem (versions.major version) [ "12" "13" "14" "15" "16" "18" ]) [
 
-Feel free to provide a fixup.
+LTS releases.
