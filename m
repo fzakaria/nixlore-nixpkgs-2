@@ -1,15 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tiptop-py: init at 0.2.8
-Date: Mon, 07 Nov 2022 02:06:52 +0000
-Message-ID: <199076.r1169716263@nixpkgs.nixlore.dev>
-In-Reply-To: <199076@nixpkgs.nixlore.dev>
-References: <199076@nixpkgs.nixlore.dev>
+Date: Mon, 07 Nov 2022 02:22:40 +0000
+Message-ID: <199076.rc1014952714@nixpkgs.nixlore.dev>
+In-Reply-To: <199076.rc1014947424@nixpkgs.nixlore.dev>
+References: <199076@nixpkgs.nixlore.dev> <199076.rc1014947424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199076#pullrequestreview-1169716263
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199076#discussion_r1014952714
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/system/tiptop-py/default.nix b/pkgs/tools/system/tiptop-py/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  '';
+> +
+> +  pythonImportsCheck = [
+> +    "tiptop"
+> +  ];
+> +
+> +  postInstall = ''
+> +    mv $out/bin/tiptop $out/bin/tiptop-py
+
+Maybe it looks more consistent.
