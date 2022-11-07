@@ -1,57 +1,107 @@
 From: "marius david" <marius@mariusdavid.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] python3Packages.skytemple-rust: 1.3.7 -> 1.4.0.post0
-Date: Mon, 07 Nov 2022 12:44:30 +0000
-Message-ID: <200020.patch.c489175b7638@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] python3Packages.skytemple-files: 1.3.9 -> 1.4.7
+Date: Mon, 07 Nov 2022 12:44:31 +0000
+Message-ID: <200020.patch.286a5af4598b@nixpkgs.nixlore.dev>
 In-Reply-To: <200020@nixpkgs.nixlore.dev>
 References: <200020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200020/commits/c489175b763859ae44a14be46e564f15560f9cbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200020/commits/286a5af4598b0f2c389bacdb1518c266603d9a68
 X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/skytemple-rust/default.nix         | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ .../skytemple-files/default.nix               | 64 +++++++++++++++++--
+ 1 file changed, 58 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/skytemple-rust/default.nix b/pkgs/development/python-modules/skytemple-rust/default.nix
-index 87319d81270b..e894dec0dec0 100644
---- a/pkgs/development/python-modules/skytemple-rust/default.nix
-+++ b/pkgs/development/python-modules/skytemple-rust/default.nix
-@@ -5,27 +5,30 @@
- , libiconv
- , Foundation
- , rustPlatform
--, setuptools-rust }:
-+, setuptools-rust
-+, range-typed-integers
-+}:
+diff --git a/pkgs/development/python-modules/skytemple-files/default.nix b/pkgs/development/python-modules/skytemple-files/default.nix
+index 226cc5295e7f..b850f694dcf8 100644
+--- a/pkgs/development/python-modules/skytemple-files/default.nix
++++ b/pkgs/development/python-modules/skytemple-files/default.nix
+@@ -1,16 +1,40 @@
+-{ stdenv, lib, buildPythonPackage, fetchFromGitHub, appdirs, dungeon-eos, explorerscript
+-, ndspy, pillow, setuptools, skytemple-rust, tilequant, armips
++{ stdenv
++, lib
++, buildPythonPackage
++, fetchFromGitHub
++, appdirs
++, dungeon-eos
++, explorerscript
++, ndspy
++, pillow
++, setuptools
++, skytemple-rust
++, tilequant
++, pyyaml
++, pmdsky-debug-py
++, typing-extensions
++, pythonOlder
++, # optional dependancies for SpriteCollab
++  aiohttp
++, lru-dict
++, graphql-core
++, gql
++, armips
++# tests
++, pytestCheckHook
++, parameterized
++, xmldiff
+ }:
  
  buildPythonPackage rec {
-   pname = "skytemple-rust";
--  version = "1.3.7";
-+  version = "1.4.0.post0";
+   pname = "skytemple-files";
+-  version = "1.3.9";
++  version = "1.4.7";
  
    src = fetchFromGitHub {
      owner = "SkyTemple";
      repo = pname;
      rev = version;
--    hash = "sha256-rC7KA79va8gZpMKJQ7s3xYdbopNqmWdRYDCbaWaxsR0=";
-+    hash = "sha256-aw57B15sDbMcdNPD8MW+O7AdqSSqjlOcuXNSm10GdPM=";
+-    hash = "sha256-Z/jbr9o0WKPjkAsfZzxuwAKKdwYV3rLGkUMlMgyC5s0=";
++    hash = "sha256-SLRZ9ThrH2UWqfr5BbjJKDM/SRkCfMNK70XZT4+Ks7w=";
+     fetchSubmodules = true;
    };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-lXPCxRbaqUC5EfyeBPtJDuGADYOA+DWMaOZRwXppP8E=";
-+    hash = "sha256-SvHrMr5k4afVdU5nvg+bcoHVmzHYyoOYqv7nOSVxRCE=";
-   };
+@@ -21,9 +45,37 @@ buildPythonPackage rec {
  
-   buildInputs = lib.optionals stdenv.isDarwin [ libiconv Foundation ];
-   nativeBuildInputs = [ setuptools-rust ] ++ (with rustPlatform; [ cargoSetupHook rust.cargo rust.rustc ]);
-+  propagatedBuildInputs = [ range-typed-integers ];
+   buildInputs = [ armips ];
  
-   GETTEXT_SYSTEM = true;
+-  propagatedBuildInputs = [ appdirs dungeon-eos explorerscript ndspy pillow setuptools skytemple-rust tilequant ];
++  propagatedBuildInputs = [
++    appdirs
++    dungeon-eos
++    explorerscript
++    ndspy
++    pillow
++    setuptools
++    skytemple-rust
++    tilequant
++    pyyaml
++    pmdsky-debug-py
++  ] ++ lib.optionals (pythonOlder "3.9") [
++    typing-extensions
++  ];
++
++  passthru.optional-dependencies = {
++    spritecollab = [
++      aiohttp
++      gql
++      graphql-core
++      lru-dict
++    ] ++ gql.optional-dependencies.aiohttp;
++  };
++
++  checkInputs = [ pytestCheckHook parameterized xmldiff ] ++ passthru.optional-dependencies.spritecollab;
++  pytestFlagsArray = "test/";
++  disabledTestPaths = [
++    "test/skytemple_files_test/common/spritecollab/sc_online_test.py"
++    "test/skytemple_files_test/compression_container/atupx/atupx_test.py" # Particularly long test
++  ];
  
+-  doCheck = false; # requires Pokémon Mystery Dungeon ROM
+   pythonImportsCheck = [ "skytemple_files" ];
+ 
+   meta = with lib; {
