@@ -1,32 +1,29 @@
 From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/16] tldr: add changelog url
-Date: Mon, 07 Nov 2022 18:04:03 +0000
-Message-ID: <200062.patch.21a5754f12dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/16] openjpeg: add changelog url
+Date: Mon, 07 Nov 2022 18:04:04 +0000
+Message-ID: <200062.patch.ac87f9c8018a@nixpkgs.nixlore.dev>
 In-Reply-To: <200062@nixpkgs.nixlore.dev>
 References: <200062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200062/commits/21a5754f12dd8d2227fec0993f7e54857b8a76fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200062/commits/ac87f9c8018a4933281ee6f9601872bb47299a71
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/tldr/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/openjpeg/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/misc/tldr/default.nix b/pkgs/tools/misc/tldr/default.nix
-index bd521238ca8c..33e1cda1df58 100644
---- a/pkgs/tools/misc/tldr/default.nix
-+++ b/pkgs/tools/misc/tldr/default.nix
-@@ -28,7 +28,8 @@ stdenv.mkDerivation rec {
-       tldr pages gives common use cases for commands, so you don't need to hunt
-       through a man page for the correct flags.
-     '';
--    homepage = "http://tldr-pages.github.io";
-+    homepage = "https://tldr-pages.github.io";
-+    changelog = "https://github.com/tldr-pages/tldr-c-client/blob/v${version}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ taeer carlosdagos ];
+diff --git a/pkgs/development/libraries/openjpeg/default.nix b/pkgs/development/libraries/openjpeg/default.nix
+index 5d2ad71bada8..ad4206eedfbb 100644
+--- a/pkgs/development/libraries/openjpeg/default.nix
++++ b/pkgs/development/libraries/openjpeg/default.nix
+@@ -75,5 +75,6 @@ stdenv.mkDerivation rec {
+     license = licenses.bsd2;
+     maintainers = with maintainers; [ codyopel ];
      platforms = platforms.all;
++    changelog = "https://github.com/uclouvain/openjpeg/blob/v${version}/CHANGELOG.md";
+   };
+ }
