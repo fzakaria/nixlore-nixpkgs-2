@@ -1,31 +1,39 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] cni-plugins: remove podman from passthru.tests
-Date: Mon, 07 Nov 2022 04:13:40 +0000
-Message-ID: <199965.patch.df11d08afadb@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] aardvark-dns: add podman to passthru.tests
+Date: Mon, 07 Nov 2022 04:13:41 +0000
+Message-ID: <199965.patch.5d6510dbdf3e@nixpkgs.nixlore.dev>
 In-Reply-To: <199965@nixpkgs.nixlore.dev>
 References: <199965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199965/commits/df11d08afadb4d1e6d7f38035692f55bf3494376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199965/commits/5d6510dbdf3e0369dd757630132daefc6b467486
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/cni/plugins.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/networking/aardvark-dns/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/applications/networking/cluster/cni/plugins.nix b/pkgs/applications/networking/cluster/cni/plugins.nix
-index aad583c675c0..bc39dbcd5e40 100644
---- a/pkgs/applications/networking/cluster/cni/plugins.nix
-+++ b/pkgs/applications/networking/cluster/cni/plugins.nix
-@@ -38,7 +38,7 @@ buildGoModule rec {
-     "plugins/meta/vrf"
-   ];
+diff --git a/pkgs/tools/networking/aardvark-dns/default.nix b/pkgs/tools/networking/aardvark-dns/default.nix
+index fdf76d459a29..4f4576dfe297 100644
+--- a/pkgs/tools/networking/aardvark-dns/default.nix
++++ b/pkgs/tools/networking/aardvark-dns/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , rustPlatform
+ , fetchFromGitHub
++, nixosTests
+ }:
  
--  passthru.tests = { inherit (nixosTests) cri-o podman; };
-+  passthru.tests = { inherit (nixosTests) cri-o; };
+ rustPlatform.buildRustPackage rec {
+@@ -16,6 +17,8 @@ rustPlatform.buildRustPackage rec {
  
+   cargoHash = "sha256-naWkSXQHfImd6R+RHKkmTe8UiqxknZEFYoJ0g/URCVY=";
+ 
++  passthru.tests = { inherit (nixosTests) podman; };
++
    meta = with lib; {
-     description = "Some standard networking plugins, maintained by the CNI team";
+     description = "Authoritative dns server for A/AAAA container records";
+     homepage = "https://github.com/containers/aardvark-dns";
