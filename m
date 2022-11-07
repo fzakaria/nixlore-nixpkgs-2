@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qtcreator core dumped : Could not initialize GLX
-Date: Tue, 25 Oct 2022 16:28:40 +0000
-Message-ID: <101202.closed.1666715320@nixpkgs.nixlore.dev>
-In-Reply-To: <101202@nixpkgs.nixlore.dev>
-References: <101202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radeon-profile-daemon: init at 20190603
+Date: Mon, 07 Nov 2022 23:32:06 +0000
+Message-ID: <101450.c1306372057@nixpkgs.nixlore.dev>
+In-Reply-To: <101450@nixpkgs.nixlore.dev>
+References: <101450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101202
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101450#issuecomment-1306372057
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing because author did not fix the eval error in years.
