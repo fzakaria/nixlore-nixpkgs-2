@@ -1,15 +1,27 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "ilmotta" <ilmotta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hbase: remove 1.7, 2.4.11 -> 2.4.15, init 2.5.1, 3.0.0-alpha-2 -> alpha-3
-Date: Mon, 07 Nov 2022 06:05:38 +0000
-Message-ID: <193740.c1305129151@nixpkgs.nixlore.dev>
-In-Reply-To: <193740@nixpkgs.nixlore.dev>
-References: <193740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nwaku: init at 0.16.0
+Date: Mon, 07 Nov 2022 21:49:29 +0000
+Message-ID: <193679.rc1015932552@nixpkgs.nixlore.dev>
+In-Reply-To: <193679.patch.b59ce883fae0@nixpkgs.nixlore.dev>
+References: <193679@nixpkgs.nixlore.dev> <193679.patch.b59ce883fae0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193740#issuecomment-1305129151
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193679#discussion_r1015932552
+X-GitHub-Login: ilmotta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-version changes in commit message broken into multiple lines because it was wrapping
+> diff --git a/nixos/modules/services/security/nwaku.nix b/nixos/modules/services/security/nwaku.nix
+> @@ -0,0 +1,278 @@
+> [...]
+> +          example = "abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234abcd1234";
+> +          description = mdDoc "P2P node private key as 64 char hex string.";
+> +        };
+> +
+> +        dbPath = mkOption {
+> +          type = types.path;
+> +          default = "/var/run/nwaku";
+> +          description = mdDoc "The database path for peristent storage.";
+
+Typo in word `persistent`.
