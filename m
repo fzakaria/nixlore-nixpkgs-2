@@ -1,17 +1,17 @@
-From: "iteratee" <iteratee@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc924: backport Cabal bugfix
-Date: Mon, 07 Nov 2022 20:33:50 +0000
-Message-ID: <200063.c1306153219@nixpkgs.nixlore.dev>
-In-Reply-To: <200063@nixpkgs.nixlore.dev>
-References: <200063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Crossfixes
+Date: Mon, 07 Nov 2022 20:45:21 +0000
+Message-ID: <200078.r1171071256@nixpkgs.nixlore.dev>
+In-Reply-To: <200078@nixpkgs.nixlore.dev>
+References: <200078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200063#issuecomment-1306153219
-X-GitHub-Login: iteratee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200078#pullrequestreview-1171071256
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You can use `fetchpatch`'s capabilities to filter a patch, e.g. limiting it to specific files is no problem. This is preferable to checking in a processed patch. See the [relevant section](https://nixos.org/manual/nixpkgs/stable/#sec-patches). I think `includes` and `extraPrefix` should do the trick.
+Approved.
 
-Thanks. I got the patch applying via fetchpatch. It's building now, and I'll push the change up when I can test the resulting ghc.
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
