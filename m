@@ -1,27 +1,17 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "shanesveller" <shanesveller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tauray: init at 1.0.1
-Date: Mon, 07 Nov 2022 15:42:37 +0000
-Message-ID: <196855.rc1015580210@nixpkgs.nixlore.dev>
-In-Reply-To: <196855.rc1015454799@nixpkgs.nixlore.dev>
-References: <196855@nixpkgs.nixlore.dev> <196855.rc1015454799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang: 25.1 -> 25.1.2
+Date: Mon, 07 Nov 2022 15:54:24 +0000
+Message-ID: <196785.c1305816968@nixpkgs.nixlore.dev>
+In-Reply-To: <196785@nixpkgs.nixlore.dev>
+References: <196785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196855#discussion_r1015580210
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196785#issuecomment-1305816968
+X-GitHub-Login: shanesveller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/tauray/default.nix b/pkgs/applications/graphics/tauray/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +  version = "1.0.1";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "vga-group";
-> +    repo = "tauray";
-> +    rev = "v${finalAttrs.version}";
-> +    sha256 = "sha256-Q3Dv96iptDvmBp9mIVSYzb7EnIzD1kFejwrFuc1HqdU=";
-> +    fetchSubmodules = true;
+@AndersonTorres It still failed for me as of 9014fb7 when running `nix -vL build .#beam.packages.erlangR25.erlang-ls`, in the project's test suite.
 
-How would I go about fetching only the ones that aren't in nixpkgs? Some of them also break compatibility frequently so they need to be pinned to specific versions according to upstream.
+https://gist.github.com/f055f61334f15e7dbdc8aaaa841d9e24
