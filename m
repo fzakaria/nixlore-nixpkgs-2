@@ -1,41 +1,59 @@
-From: "rodrgz" <rodrgz@users.noreply.github.com>
+From: "Erik Rodriguez" <rodrgz@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fuzzel: librsvg -> nanosvg
-Date: Mon, 07 Nov 2022 16:59:33 +0000
-Message-ID: <200053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fuzzel: use nanosvg instead librsvg
+Date: Mon, 07 Nov 2022 16:59:34 +0000
+Message-ID: <200053.patch.d15b54d04536@nixpkgs.nixlore.dev>
+In-Reply-To: <200053@nixpkgs.nixlore.dev>
+References: <200053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200053/commits/d15b54d045362dffb4a88298798604d4e8269af5
 X-GitHub-Login: rodrgz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Makes nanosvg the default svg support, since it is built-in/bundled with fuzzel.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Nanosvg is a tiny SVG parsing and rasterization library, bundled with fuzzel, thus being sufficient for the package's functionalities, the use of librsvg is unnecessary.
+Nanosvg is under the zlib license.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200053
-base-commit: 0ea6f4c9749d9bc9c079b901279613b441103aa2
+ pkgs/applications/misc/fuzzel/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/misc/fuzzel/default.nix b/pkgs/applications/misc/fuzzel/default.nix
+index 162b6362fd7d..76785c266a47 100644
+--- a/pkgs/applications/misc/fuzzel/default.nix
++++ b/pkgs/applications/misc/fuzzel/default.nix
+@@ -17,7 +17,6 @@
+ , pngSupport ? true
+ # Optional dependencies
+ , cairo
+-, librsvg
+ , libpng
+ }:
+ 
+@@ -51,22 +50,21 @@ stdenv.mkDerivation rec {
+     tllist
+     fcft
+   ] ++ lib.optional enableCairo cairo
+-    ++ lib.optional pngSupport libpng
+-    ++ lib.optional svgSupport librsvg;
++    ++ lib.optional pngSupport libpng;
+ 
+   mesonBuildType = "release";
+ 
+   mesonFlags = [
+     "-Denable-cairo=${if enableCairo then "enabled" else "disabled"}"
+     "-Dpng-backend=${if pngSupport then "libpng" else "none"}"
+-    "-Dsvg-backend=${if svgSupport then "librsvg" else "none"}"
++    "-Dsvg-backend=${if svgSupport then "nanosvg" else "none"}"
+   ];
+ 
+   meta = with lib; {
+     description = "Wayland-native application launcher, similar to rofi’s drun mode";
+     homepage = "https://codeberg.org/dnkl/fuzzel";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ fionera polykernel ];
++    license = with licenses; [ mit zlib ];
++    maintainers = with maintainers; [ fionera polykernel rodrgz ];
+     platforms = with platforms; linux;
+     changelog = "https://codeberg.org/dnkl/fuzzel/releases/tag/${version}";
+   };
