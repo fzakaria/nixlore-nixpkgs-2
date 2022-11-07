@@ -1,27 +1,22 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "anka-213" <anka-213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchgit: make sparseCheckout a list of strings
-Date: Mon, 07 Nov 2022 23:14:37 +0000
-Message-ID: <200082.rc1015989472@nixpkgs.nixlore.dev>
-In-Reply-To: <200082.patch.f6b07f0e2f58@nixpkgs.nixlore.dev>
-References: <200082@nixpkgs.nixlore.dev> <200082.patch.f6b07f0e2f58@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs/doc/stdenv: fix admonition class
+Date: Mon, 07 Nov 2022 23:16:13 +0000
+Message-ID: <200089.c1306352702@nixpkgs.nixlore.dev>
+In-Reply-To: <200089@nixpkgs.nixlore.dev>
+References: <200089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200082#discussion_r1015989472
-X-GitHub-Login: DeeUnderscore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200089#issuecomment-1306352702
+X-GitHub-Login: anka-213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
-> @@ -55,12 +55,14 @@ in
-> [...]
-> +assert nonConeMode -> (sparseCheckout != []);
->  
->  if md5 != "" then
->    throw "fetchgit does not support md5 anymore, please use sha256"
->  else if hash != "" && sha256 != "" then
->    throw "Only one of sha256 or hash can be set"
-> +else if builtins.isString sparseCheckout then
-> +  throw "Passing a (multi-line) string is not supported anymore, please provide files/patterns as a list of strings"
+There are a few other places in the docs that also has the pattern `:::{` (without a space), most were added since the last build of [https://ryantm.github.io/nixpkgs/](https://ryantm.github.io/nixpkgs/):
+- https://github.com/NixOS/nixpkgs/blob/46d7d19c1ba11ff37bf3f2c6b5a096f02120d48c/doc/builders/images/portableservice.section.md#L18
+- https://github.com/NixOS/nixpkgs/blob/46d7d19c1ba11ff37bf3f2c6b5a096f02120d48c/doc/builders/images/portableservice.section.md#L40
+- https://github.com/NixOS/nixpkgs/blob/46d7d19c1ba11ff37bf3f2c6b5a096f02120d48c/doc/builders/images/portableservice.section.md#L79
+- https://github.com/NixOS/nixpkgs/blob/46d7d19c1ba11ff37bf3f2c6b5a096f02120d48c/doc/contributing/coding-conventions.chapter.md#L492
 
-Might want to explicitly mention `sparseCheckout` in the error message, since this does not produce a trace by default.
+
+I haven't managed to get mmdoc running on my computer, so I can't test if it breaks on those too
