@@ -1,41 +1,15 @@
-From: "Eli Flanagan" <eli@typedspace.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluent-bit: support PostgreSQL output
-Date: Mon, 07 Nov 2022 22:03:44 +0000
-Message-ID: <200097.patch.5d3d98a18653@nixpkgs.nixlore.dev>
-In-Reply-To: <200097@nixpkgs.nixlore.dev>
-References: <200097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipqr: mark broken on darwin
+Date: Mon, 07 Nov 2022 22:17:17 +0000
+Message-ID: <200092.merged.1667859437@nixpkgs.nixlore.dev>
+In-Reply-To: <200092@nixpkgs.nixlore.dev>
+References: <200092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200097/commits/5d3d98a18653308245a3c5ad5ec43c6b20208fee
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200092
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fluent-bit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/misc/fluent-bit/default.nix b/pkgs/tools/misc/fluent-bit/default.nix
-index ffeca6591011..b1da8e5ff6d6 100644
---- a/pkgs/tools/misc/fluent-bit/default.nix
-+++ b/pkgs/tools/misc/fluent-bit/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, cmake, flex, bison, systemd, openssl, libyaml }:
-+{ lib, stdenv, fetchFromGitHub, cmake, flex, bison, systemd, postgresql, openssl, libyaml }:
- 
- stdenv.mkDerivation rec {
-   pname = "fluent-bit";
-@@ -13,10 +13,10 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake flex bison ];
- 
--  buildInputs = [ openssl libyaml ]
-+  buildInputs = [ openssl libyaml postgresql ]
-     ++ lib.optionals stdenv.isLinux [ systemd ];
- 
--  cmakeFlags = [ "-DFLB_METRICS=ON" "-DFLB_HTTP_SERVER=ON" ];
-+  cmakeFlags = [ "-DFLB_METRICS=ON" "-DFLB_HTTP_SERVER=ON" "-DFLB_OUT_PGSQL=ON"  ];
- 
-   # _FORTIFY_SOURCE requires compiling with optimization (-O)
-   NIX_CFLAGS_COMPILE = lib.optionals stdenv.cc.isGNU [ "-O" ]
+Merged into master as a6fb0c5c78af72bafb4142fd726bf56c9626f3ff.
