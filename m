@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] aws-c-common: 0.8.4 -> 0.8.5
-Date: Mon, 07 Nov 2022 07:55:59 +0000
-Message-ID: <199984.patch.bb94951bd32a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] aws-c-common: add nix as reverse dependency to passthru.tests
+Date: Mon, 07 Nov 2022 07:56:00 +0000
+Message-ID: <199984.patch.c4c95950c5ce@nixpkgs.nixlore.dev>
 In-Reply-To: <199984@nixpkgs.nixlore.dev>
 References: <199984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199984/commits/bb94951bd32a6e2bd0805cb7119dc878ddab53f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199984/commits/c4c95950c5ce51b71228bef31144850064eeb76c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/aws-c-common/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/aws-c-common/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/aws-c-common/default.nix b/pkgs/development/libraries/aws-c-common/default.nix
-index ead22a8c9db7..c2c2016649c0 100644
+index c2c2016649c0..235c328da85e 100644
 --- a/pkgs/development/libraries/aws-c-common/default.nix
 +++ b/pkgs/development/libraries/aws-c-common/default.nix
-@@ -7,13 +7,13 @@
+@@ -2,7 +2,7 @@
+ , stdenv
+ , fetchFromGitHub
+ , cmake
+-, coreutils
++, nix
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "aws-c-common";
--  version = "0.8.4";
-+  version = "0.8.5";
+@@ -43,6 +43,10 @@ stdenv.mkDerivation rec {
  
-   src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-8RKx3OPb53hCquFcT+AbtX+LDNEvzLHuqtkbvXewqRs=";
-+    sha256 = "sha256-kAwcVB39rcS59I2qJhYc7Xr3mXMWtKfN45jo+8BNHwA=";
-   };
+   doCheck = true;
  
-   nativeBuildInputs = [ cmake ];
++  passthru.tests = {
++    inherit nix;
++  };
++
+   meta = with lib; {
+     description = "AWS SDK for C common core";
+     homepage = "https://github.com/awslabs/aws-c-common";
