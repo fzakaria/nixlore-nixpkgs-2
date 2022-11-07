@@ -1,12 +1,12 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openjdk: mark 18 as EOL
-Date: Mon, 07 Nov 2022 01:13:55 +0000
-Message-ID: <199941.rc1014932524@nixpkgs.nixlore.dev>
-In-Reply-To: <199941.patch.9af8b0184232@nixpkgs.nixlore.dev>
-References: <199941@nixpkgs.nixlore.dev> <199941.patch.9af8b0184232@nixpkgs.nixlore.dev>
+Date: Mon, 07 Nov 2022 01:14:43 +0000
+Message-ID: <199941.rc1014932709@nixpkgs.nixlore.dev>
+In-Reply-To: <199941.rc1014932524@nixpkgs.nixlore.dev>
+References: <199941@nixpkgs.nixlore.dev> <199941.rc1014932524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199941#discussion_r1014932524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199941#discussion_r1014932709
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  knownVulnerabilities = optionals (builtins.elem (versions.major version) [ "12" "13" "14" "15" "16" ]) [
 > +  knownVulnerabilities = optionals (builtins.elem (versions.major version) [ "12" "13" "14" "15" "16" "18" ]) [
 
-What about 17? (no, I am not a heavy java user.)
+I have opened the site. Strange that 18 is EOL but 17 isn't
