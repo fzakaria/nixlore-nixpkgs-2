@@ -1,17 +1,19 @@
-From: "zombiezen" <zombiezen@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghz: 0.110.0 -> 0.111.0
-Date: Mon, 07 Nov 2022 21:25:49 +0000
-Message-ID: <200086.r1171116588@nixpkgs.nixlore.dev>
-In-Reply-To: <200086@nixpkgs.nixlore.dev>
-References: <200086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchgit: make sparseCheckout a list of strings
+Date: Mon, 07 Nov 2022 21:28:12 +0000
+Message-ID: <200082.c1306218512@nixpkgs.nixlore.dev>
+In-Reply-To: <200082@nixpkgs.nixlore.dev>
+References: <200082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200086#pullrequestreview-1171116588
-X-GitHub-Login: zombiezen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200082#issuecomment-1306218512
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+>> Throw an error message if a string is passed instead of a list?
+>
+> Definitely. Also please add a nice short and precise message to it, so that people know what to do.
 
-Reviewed-by: zombiezen <zombiezen@users.noreply.github.com>
+Added.
