@@ -1,116 +1,41 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libvirt: can't run EFI VMs on aarch64-darwin
-Date: Mon, 07 Nov 2022 23:10:11 +0000
-Message-ID: <200104@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bubblewrap: 0.6.2 -> 0.7.0
+Date: Mon, 07 Nov 2022 23:13:13 +0000
+Message-ID: <200105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200104
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200105
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
 
-On my M1 Mac, with homebrew-installed libvirt / qemu-system-aarch64, I'm able to run the VM defined in the config below without issue. However with libvirt / qemu installed via nix, I get:
-```console
-$ virsh start nixosvm
-error: Failed to start domain 'nixosvm'
-error: operation failed: Unable to find any firmware to satisfy 'efi'
-```
-Some possibly related discussion [here](https://github.com/NixOS/nixpkgs/issues/115996#issuecomment-1288177349).
-```xml
-<domain type='hvf' xmlns:qemu='http://libvirt.org/schemas/domain/qemu/1.0'>
-    <name>nixos</name>
-    <uuid>3AF351D4-33FA-4CE8-8114-B5EB617E65E5</uuid>
-    <memory unit='GiB'>2</memory>
-    <cpu mode='custom' match="exact">
-       <model>host</model>
-    </cpu>
-    <vcpu>2</vcpu>
-    <features>
-        <gic version='2'/>
-    </features>
-    <os firmware='efi'>
-        <type arch='aarch64' machine='virt'>hvm</type>
-    </os>
-    <clock offset='localtime'/>
-    <devices>
-        <emulator>/opt/homebrew/bin/qemu-system-aarch64</emulator>
-        <controller type='usb' model='qemu-xhci'/>
-        <disk type='file' device='disk'>
-            <driver name='qemu' type='qcow2'/>
-            <source file='/Users/n8henrie/vms/storage/nixos.qcow2'/>
-            <target dev='vda' bus='virtio'/>
-            <boot order='1'/>
-        </disk>
-        <console type='pty'>
-            <target type='serial'/>
-        </console>
-        <input type='tablet' bus='usb'/>
-        <input type='keyboard' bus='usb'/>
-        <graphics type='vnc' port='5900' listen='127.0.0.1' passwd='changeme'/>
-        <video>
-            <model type='virtio' vram='32768'/>
-        </video>
-    </devices>
-    <seclabel type='none'/>
-    <qemu:commandline>
-        <qemu:arg value='-machine'/>
-        <qemu:arg value='highmem=off'/>
-        <qemu:arg value='-netdev'/>
-        <qemu:arg value='user,id=n1,hostfwd=tcp::2223-:22'/>
-        <qemu:arg value='-device'/>
-        <qemu:arg value='virtio-net-pci,netdev=n1,bus=pcie.0,addr=0x19'/>
-    </qemu:commandline>
-</domain>
-```
-Looking at the [homebrew package for libvirt](https://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/libvirt.rb), they're explicitly setting `qemu_datadir`; adding this seems to resolve the issue:
-```nix
-      (libvirt.overrideAttrs
-        (old: {
-          mesonFlags = old.mesonFlags ++ [ "-Dqemu_datadir=${unstable.qemu}/share/qemu" ];
-          postPatch = old.postPatch + ''
-            sed -i '/domaincapstest/d' tests/meson.build
-            sed -i '/qemufirmwaretest/d' tests/meson.build
-            sed -i '/qemuvhostusertest/d' tests/meson.build
-        }))
-```
-I'm not sure whether disabling those failing tests is a reasonable thing to do.
-```console
-$ virsh start nixosvm
-Domain 'nixosvm' started
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. add `libvirt` to `systemPackages` in `nix-darwin`
-2.
-```console
-$ virsh define nixos.xml
-$ virsh start nixosvm
-```
-### Expected behavior
-A clear and concise description of what you expected to happen.
+###### Description of changes
+https://github.com/containers/bubblewrap/releases/tag/v0.7.0
 
-Should run without `Unable to find any firmware to satisfy 'efi'`, like it does with homebrew.
+###### Things done
 
-### Notify maintainers
-
-@fpletz @globin @lovesegfault
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"aarch64-darwin"`
- - host os: `Darwin 22.1.0, macOS 13.0`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.11.0`
- - channels(n8henrie): `"darwin, nixpkgs"`
- - channels(root): `""`
- - nixpkgs: `/Users/n8henrie/.nix-defexpr/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/200104
+GitHub: https://github.com/NixOS/nixpkgs/pull/200105
+base-commit: 46d7d19c1ba11ff37bf3f2c6b5a096f02120d48c
