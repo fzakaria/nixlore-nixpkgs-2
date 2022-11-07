@@ -1,15 +1,15 @@
-From: "moinakb001" <moinakb001@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxcrypt: Fix build error on AVX platform
-Date: Mon, 07 Nov 2022 21:05:48 +0000
-Message-ID: <200003.c1306190826@nixpkgs.nixlore.dev>
-In-Reply-To: <200003@nixpkgs.nixlore.dev>
-References: <200003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] GNOME Updates
+Date: Mon, 07 Nov 2022 21:15:04 +0000
+Message-ID: <199709.c1306201634@nixpkgs.nixlore.dev>
+In-Reply-To: <199709@nixpkgs.nixlore.dev>
+References: <199709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200003#issuecomment-1306190826
-X-GitHub-Login: moinakb001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199709#issuecomment-1306201634
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to staging.
+Sure thing, I can split libsoup to a separate merge request and retarget to the main branch
