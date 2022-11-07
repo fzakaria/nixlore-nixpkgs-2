@@ -1,17 +1,15 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Portmod does not build mods for Fallout: New Vegas.
-Date: Sun, 06 Nov 2022 19:51:28 +0000
-Message-ID: <197624.c1304878995@nixpkgs.nixlore.dev>
-In-Reply-To: <197624@nixpkgs.nixlore.dev>
-References: <197624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lispPackages_new.coalton: init at 2022-10-17
+Date: Mon, 07 Nov 2022 07:23:54 +0000
+Message-ID: <197694.c1305188408@nixpkgs.nixlore.dev>
+In-Reply-To: <197694@nixpkgs.nixlore.dev>
+References: <197694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197624#issuecomment-1304878995
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197694#issuecomment-1305188408
+X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix 1 is here: https://gitlab.com/portmod/fallout-nv/-/merge_requests/57
-Fix 2 is here: https://gitlab.com/portmod/bsa/-/merge_requests/8
-It might require portmod 2.4.2
+Amended to also include new Lisp package [kons-9](https://github.com/kaveh808/kons-9/).
