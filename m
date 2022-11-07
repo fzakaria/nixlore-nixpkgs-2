@@ -1,63 +1,23 @@
-From: "hmm-well-then" <hmm-well-then@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Broken Package - "nodePackages.readability-cli-2.4.0"
-Date: Mon, 07 Nov 2022 17:17:08 +0000
-Message-ID: <200058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.aiopyarr: 22.10.0 -> 22.11.0
+Date: Mon, 07 Nov 2022 17:28:21 +0000
+Message-ID: <200057.c1305949680@nixpkgs.nixlore.dev>
+In-Reply-To: <200057@nixpkgs.nixlore.dev>
+References: <200057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200058
-X-GitHub-Login: hmm-well-then
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200057#issuecomment-1305949680
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix-shell -p nodePackages.readability-cli`
+Result of `nixpkgs-review pr 200057` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Build log
-```
-pinpointing versions of dependencies...
-patching script interpreter paths in .
-./readability-cli/index.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/b51np2s730v8xa5pnbjiih1dm9vf7325-nodejs-14.20.1/bin/node"
-./readability-cli/node_modules/escodegen/bin/esgenerate.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/b51np2s730v8xa5pnbjiih1dm9vf7325-nodejs-14.20.1/bin/node"
-./readability-cli/node_modules/escodegen/bin/escodegen.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/b51np2s730v8xa5pnbjiih1dm9vf7325-nodejs-14.20.1/bin/node"
-./readability-cli/node_modules/acorn-globals/node_modules/acorn/bin/acorn: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/b51np2s730v8xa5pnbjiih1dm9vf7325-nodejs-14.20.1/bin/node"
-./readability-cli/node_modules/acorn/bin/acorn: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/b51np2s730v8xa5pnbjiih1dm9vf7325-nodejs-14.20.1/bin/node"
-./readability-cli/node_modules/esprima/bin/esparse.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/b51np2s730v8xa5pnbjiih1dm9vf7325-nodejs-14.20.1/bin/node"
-./readability-cli/node_modules/esprima/bin/esvalidate.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/b51np2s730v8xa5pnbjiih1dm9vf7325-nodejs-14.20.1/bin/node"
-./readability-cli/readable.ts: unsupported interpreter directive "#!/usr/bin/env -S deno run --allow-net --allow-read --allow-write --allow-env=HTTPS_PROXY,LC_ALL,LC_MESSAGES,LANG,LANGUAGE --no-prompt --no-check" (set dontPatchShebangs=1 and handle shebang patching yourself)
-error: builder for '/nix/store/2cl96j5ywkznw24wx626lr49lcvwp4gd-readability-cli-2.4.0.drv' failed with exit code 1;
-       last 10 log lines:
-       > pinpointing versions of dependencies...
-       > patching script interpreter paths in .
-       > ./readability-cli/index.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/b51np2s730v8xa5pnbjiih1dm9vf7325-nodejs-14.20.1/bin/node"
-       > ./readability-cli/node_modules/escodegen/bin/esgenerate.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/b51np2s730v8xa5pnbjiih1dm9vf7325-nodejs-14.20.1/bin/node"
-       > ./readability-cli/node_modules/escodegen/bin/escodegen.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/b51np2s730v8xa5pnbjiih1dm9vf7325-nodejs-14.20.1/bin/node"
-       > ./readability-cli/node_modules/acorn-globals/node_modules/acorn/bin/acorn: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/b51np2s730v8xa5pnbjiih1dm9vf7325-nodejs-14.20.1/bin/node"
-       > ./readability-cli/node_modules/acorn/bin/acorn: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/b51np2s730v8xa5pnbjiih1dm9vf7325-nodejs-14.20.1/bin/node"
-       > ./readability-cli/node_modules/esprima/bin/esparse.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/b51np2s730v8xa5pnbjiih1dm9vf7325-nodejs-14.20.1/bin/node"
-       > ./readability-cli/node_modules/esprima/bin/esvalidate.js: interpreter directive changed from "#!/usr/bin/env node" to "/nix/store/b51np2s730v8xa5pnbjiih1dm9vf7325-nodejs-14.20.1/bin/node"
-       > ./readability-cli/readable.ts: unsupported interpreter directive "#!/usr/bin/env -S deno run --allow-net --allow-read --allow-write --allow-env=HTTPS_PROXY,LC_ALL,LC_MESSAGES,LANG,LANGUAGE --no-prompt --no-check" (set dontPatchShebangs=1 and handle shebang patching yourself)
-       For full logs, run 'nix log /nix/store/2cl96j5ywkznw24wx626lr49lcvwp4gd-readability-cli-2.4.0.drv'.
-```
-### Additional context
-Seems like it's tied to deno. Also, it builds with yarn2nix just not node2nix.
+  5 packages built:
 
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.0.5, NixOS, 22.05 (Quokka), 22.05.3935.b3a8f7ed267`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(user): `"home-manager-22.05.tar.gz"`
- - channels(root): `"nixos-22.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/200058
+- home-assistant-component-tests.lidarr
+- home-assistant-component-tests.radarr
+- home-assistant-component-tests.sonarr
+- python310Packages.aiopyarr
+- python39Packages.aiopyarr
