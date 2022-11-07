@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "lucc" <lucc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc92: 9.2.4 -> 9.2.5
-Date: Mon, 07 Nov 2022 16:29:47 +0000
-Message-ID: <200031.merged.1667838587@nixpkgs.nixlore.dev>
-In-Reply-To: <200031@nixpkgs.nixlore.dev>
-References: <200031@nixpkgs.nixlore.dev>
+Subject: Re: php-parallel lint fails to build
+Date: Mon, 07 Nov 2022 16:30:30 +0000
+Message-ID: <199994.c1305868884@nixpkgs.nixlore.dev>
+In-Reply-To: <199994@nixpkgs.nixlore.dev>
+References: <199994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200031
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199994#issuecomment-1305868884
+X-GitHub-Login: lucc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as c7a0d75bd17cd2fcfe977cf9fdd44987b7b4f753.
+@shyim I bisect this and it points to 75bb9aeda42b39a417031d80b47500d8a3b4c640 as the first bad commit.
