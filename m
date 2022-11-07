@@ -1,22 +1,24 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/security/wrappers: simplifications and a fix for #98863
-Date: Mon, 07 Nov 2022 15:09:44 +0000
-Message-ID: <199599.rc1015540214@nixpkgs.nixlore.dev>
-In-Reply-To: <199599.patch.ff204ca32b7b@nixpkgs.nixlore.dev>
-References: <199599@nixpkgs.nixlore.dev> <199599.patch.ff204ca32b7b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] NetBox avoid usage of base dir for dynamic content, fix LDAP configuration
+Date: Mon, 07 Nov 2022 15:11:01 +0000
+Message-ID: <200023.rc1015541746@nixpkgs.nixlore.dev>
+In-Reply-To: <200023.patch.5a040c1991ae@nixpkgs.nixlore.dev>
+References: <200023@nixpkgs.nixlore.dev> <200023.patch.5a040c1991ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199599#discussion_r1015540214
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200023#discussion_r1015541746
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/wrappers/wrapper.nix b/nixos/modules/security/wrappers/wrapper.nix
-> @@ -8,6 +8,7 @@ stdenv.mkDerivation {
->    hardeningEnable = [ "pie" ];
->    CFLAGS = [
->      ''-DWRAPPER_DIR="${parentWrapperDir}"''
-> +    ''-DSOURCE_PROG="${sourceProg}"''
+> diff --git a/nixos/modules/services/web-apps/netbox.nix b/nixos/modules/services/web-apps/netbox.nix
+> @@ -139,6 +142,8 @@ in {
+>    };
+>  
+>    config = mkIf cfg.enable {
+> +    services.netbox.plugins = mkIf cfg.enableLdap (ps: [ ps.django-auth-ldap ]);
 
-Uhm, it seems this change is essentially reverting cca2e1155617304b5bcb3457309983cf8e99b067, so how the wrapper worked before ~2017. I'm not sure why it was changed to the way it is now, but I'm pretty sure it was done for a reason.
+It does not seem it will merge well, alas :/.
+Enabling LDAP will prevent anyone from adding any plugin to this list.
+I'd advise to write an explicit `merge` function for the option, maybe?
