@@ -1,23 +1,15 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/pam: add option failDelay
-Date: Mon, 07 Nov 2022 11:05:01 +0000
-Message-ID: <186628.rc1015289363@nixpkgs.nixlore.dev>
-In-Reply-To: <186628.rc1015285477@nixpkgs.nixlore.dev>
-References: <186628@nixpkgs.nixlore.dev> <186628.rc1015285477@nixpkgs.nixlore.dev>
+Date: Mon, 07 Nov 2022 11:37:37 +0000
+Message-ID: <186628.c1305478542@nixpkgs.nixlore.dev>
+In-Reply-To: <186628@nixpkgs.nixlore.dev>
+References: <186628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186628#discussion_r1015289363
-X-GitHub-Login: ocfox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186628#issuecomment-1305478542
+X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-> @@ -533,6 +552,9 @@ let
->                optionalString cfg.gnupg.enable ''
->                  auth optional ${pkgs.pam_gnupg}/lib/security/pam_gnupg.so ${optionalString cfg.gnupg.storeOnly " store-only"}
->                '' +
-> +              optionalString cfg.failDelay.enable ''
-> +                auth optional ${pkgs.pam}/lib/security/pam_faildelay.so delay=${cfg.failDelay.delay}
-
-Thanks, I forget this.
+LGTM
