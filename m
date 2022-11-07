@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-c-sdkutils: 0.1.4 -> 0.1.6
-Date: Mon, 07 Nov 2022 07:07:10 +0000
-Message-ID: <199982.patch.f5823fd5244a@nixpkgs.nixlore.dev>
-In-Reply-To: <199982@nixpkgs.nixlore.dev>
-References: <199982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sumneko-lua-language-server: set logpath and metapath to `$XDG_CACHE_HOME` if set
+Date: Mon, 07 Nov 2022 07:07:46 +0000
+Message-ID: <199960.c1305175444@nixpkgs.nixlore.dev>
+In-Reply-To: <199960@nixpkgs.nixlore.dev>
+References: <199960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199982/commits/f5823fd5244a8f03a2606825a2a653d90cfee8e1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199960#issuecomment-1305175444
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/aws-c-sdkutils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/aws-c-sdkutils/default.nix b/pkgs/development/libraries/aws-c-sdkutils/default.nix
-index 22914b107b54..eddefef02381 100644
---- a/pkgs/development/libraries/aws-c-sdkutils/default.nix
-+++ b/pkgs/development/libraries/aws-c-sdkutils/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "aws-c-sdkutils";
--  version = "0.1.4";
-+  version = "0.1.6";
- 
-   src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = "aws-c-sdkutils";
-     rev = "v${version}";
--    sha256 = "sha256-B7BTafeN60csYhhscuHsynI183AvCqLljQgm8NgE6xo=";
-+    sha256 = "sha256-KfQKOQrSgTy9Z+iUGnLblRArkq3xnFEnSq6HajcbysQ=";
-   };
- 
-   nativeBuildInputs = [
+Can you please rebase your branch to master, to avoid branch merge with master.
