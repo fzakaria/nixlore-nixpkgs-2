@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: devilutionx 1.4.0 - build failure - SDL2main
-Date: Mon, 07 Nov 2022 13:47:17 +0000
-Message-ID: <200022.c1305641223@nixpkgs.nixlore.dev>
-In-Reply-To: <200022@nixpkgs.nixlore.dev>
-References: <200022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvtop: 2.0.4 -> 3.0.1
+Date: Mon, 07 Nov 2022 13:49:55 +0000
+Message-ID: <199894.rc1015445777@nixpkgs.nixlore.dev>
+In-Reply-To: <199894.rc1015400024@nixpkgs.nixlore.dev>
+References: <199894@nixpkgs.nixlore.dev> <199894.rc1015400024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200022#issuecomment-1305641223
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199894#discussion_r1015445777
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe https://github.com/NixOS/nixpkgs/pull/196854 and https://github.com/libsdl-org/SDL/issues/6119 ?
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -21461,9 +21461,9 @@ with pkgs;
+>  
+>    nvitop = callPackage ../tools/system/nvitop { };
+>  
+> -  nvtop = callPackage ../tools/system/nvtop { };
+> -  nvtop-nvidia = callPackage ../tools/system/nvtop { amd = false; };
+> -  nvtop-amd = callPackage ../tools/system/nvtop { nvidia = false; };
+> +  nvtop = callPackage ../tools/system/nvtop { cudaSupport = config.cudaSupport or true; };
+> +  nvtop-cuda = nvtop.override { cudaSupport = true; };
+
+Yes, please add aliases to `pkgs/top-level/aliases.nix`.
