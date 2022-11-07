@@ -1,47 +1,35 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libsForQt514.qt5.qtwebengine: fix build
-Date: Mon, 07 Nov 2022 14:13:16 +0000
-Message-ID: <200027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libsForQt514.qt5.qtwebengine: only apply patch on
+Date: Mon, 07 Nov 2022 14:13:17 +0000
+Message-ID: <200027.patch.418dc9b79c4c@nixpkgs.nixlore.dev>
+In-Reply-To: <200027@nixpkgs.nixlore.dev>
+References: <200027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200027/commits/418dc9b79c4c9ac83c73a7befa0957cbdc879237
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #199919
+v5.15+, fix:
 
-fixes:
-```
 substitute(): ERROR: file 'third_party/harfbuzz-ng/src/src/update-unicode-tables.make' does not exist
-```
-https://hydra.nixos.org/build/197681862
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200027
-base-commit: 513469913b633f906f0a383d14cf1db3af7add9c
+ pkgs/development/libraries/qt-5/modules/qtwebengine.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+index 120caae9a440..47b5e6ae31df 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+@@ -44,7 +44,8 @@ qtModule {
+   # which cannot be set at the same time as -Wformat-security
+   hardeningDisable = [ "format" ];
+ 
+-  postPatch = ''
++  postPatch =
++    lib.optionalString (lib.versionAtLeast qtCompatVersion "5.15") ''
+     # Patch Chromium build tools
+     (
+       cd src/3rdparty/chromium;
