@@ -1,49 +1,49 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] git-hound: unpin go 1.17
-Date: Mon, 07 Nov 2022 00:50:10 +0000
-Message-ID: <199943.patch.4bfbc3a4aa0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] shhgit: unpin go 1.17
+Date: Mon, 07 Nov 2022 00:50:11 +0000
+Message-ID: <199943.patch.67b24b49936d@nixpkgs.nixlore.dev>
 In-Reply-To: <199943@nixpkgs.nixlore.dev>
 References: <199943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199943/commits/4bfbc3a4aa0aa772e8b527e5c7b7972679fc4fc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199943/commits/67b24b49936d833039d4469f48011df832331c94
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/git-hound/default.nix | 3 ++-
- pkgs/top-level/all-packages.nix           | 5 +----
+ pkgs/tools/security/shhgit/default.nix | 3 ++-
+ pkgs/top-level/all-packages.nix        | 5 +----
  2 files changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/security/git-hound/default.nix b/pkgs/tools/security/git-hound/default.nix
-index 2d13b11d302d..ce52fa9b9c35 100644
---- a/pkgs/tools/security/git-hound/default.nix
-+++ b/pkgs/tools/security/git-hound/default.nix
-@@ -14,7 +14,8 @@ buildGoModule rec {
-     sha256 = "sha256-HD5OK8HjnLDbyC/TmVI2HfBRIUCyyHTbA3JvKoeXV5E=";
+diff --git a/pkgs/tools/security/shhgit/default.nix b/pkgs/tools/security/shhgit/default.nix
+index a05eba1282c1..747c2355b9c5 100644
+--- a/pkgs/tools/security/shhgit/default.nix
++++ b/pkgs/tools/security/shhgit/default.nix
+@@ -15,7 +15,8 @@ buildGoModule rec {
+     sha256 = "1b7r4ivfplm4crlvx571nyz2rc6djy0xvl14nz7m0ngh6206df9k";
    };
  
--  vendorSha256 = "sha256-qnIcjk2mzG/51ouhrAW6R3ZqoUSL6ZzYCOVZvKS7sBQ=";
+-  vendorSha256 = "0isa9faaknm8c9mbyj5dvf1dfnyv44d1pjd2nbkyfi6b22hcci3d";
 +  proxyVendor = true; # fix vendor with go > 1.17, should be able to remove when package is bumped
-+  vendorSha256 = "sha256-O3BouYwTJKkPgF3vQdNcgZtR6H3gxoK6Cfw0nSb2c5k=";
++  vendorSha256 = "sha256-AnU6nZcd0hm5/uOxVxbNw1urX6+ln1xTjzhii9qCIyw=";
  
    meta = with lib; {
-     description = "Reconnaissance tool for GitHub code search";
+     description = "Tool to detect secrets in repositories";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index df5a45b199f5..38f0c297807b 100644
+index 38f0c297807b..24b7e96dd6a6 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7078,10 +7078,7 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+@@ -22220,10 +22220,7 @@ with pkgs;
  
--  git-hound = callPackage ../tools/security/git-hound {
+   sfsexp = callPackage ../development/libraries/sfsexp {};
+ 
+-  shhgit = callPackage ../tools/security/shhgit {
 -    # pinned due to build failure or vendoring problems. When unpinning double check with: nix-build -A $name.go-modules --rebuild
 -    buildGoModule = buildGo117Module;
 -  };
-+  git-hound = callPackage ../tools/security/git-hound { };
++  shhgit = callPackage ../tools/security/shhgit { };
  
-   git-hub = callPackage ../applications/version-management/git-and-tools/git-hub { };
+   shhmsg = callPackage ../development/libraries/shhmsg { };
  
