@@ -1,18 +1,15 @@
-From: "Uncoded-Jargon" <Uncoded-Jargon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Graphic Tablet VEIKK Linux Driver
-Date: Mon, 10 Oct 2022 14:47:53 +0000
-Message-ID: <90581.c1273431017@nixpkgs.nixlore.dev>
-In-Reply-To: <90581@nixpkgs.nixlore.dev>
-References: <90581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mario: init at version 0.0.155
+Date: Mon, 07 Nov 2022 23:13:39 +0000
+Message-ID: <90695.c1306350208@nixpkgs.nixlore.dev>
+In-Reply-To: <90695@nixpkgs.nixlore.dev>
+References: <90695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90581#issuecomment-1273431017
-X-GitHub-Login: Uncoded-Jargon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90695#issuecomment-1306350208
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi there! Thank you so much, it works (kinda) now! The aforementioned problem of not having the ability to save configs through the VKTablet program is there it works now!
-
-Update:
-The earlier issue was resolved, I just needed to change the wires lol
+Closing due to inactivity from author.
