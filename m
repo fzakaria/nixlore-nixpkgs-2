@@ -1,27 +1,27 @@
 From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/27] swift: split build & Darwin support.
-Date: Mon, 07 Nov 2022 11:39:42 +0000
-Message-ID: <189977.rc1015320298@nixpkgs.nixlore.dev>
-In-Reply-To: <189977.rc1011952535@nixpkgs.nixlore.dev>
-References: <189977@nixpkgs.nixlore.dev> <189977.rc1011952535@nixpkgs.nixlore.dev>
+Date: Mon, 07 Nov 2022 11:41:44 +0000
+Message-ID: <189977.rc1015322116@nixpkgs.nixlore.dev>
+In-Reply-To: <189977.rc1014298541@nixpkgs.nixlore.dev>
+References: <189977@nixpkgs.nixlore.dev> <189977.rc1014298541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189977#discussion_r1015320298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189977#discussion_r1015322116
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/swift/swiftpm/setup-hook.sh b/pkgs/development/compilers/swift/swiftpm/setup-hook.sh
-> @@ -0,0 +1,60 @@
+> diff --git a/pkgs/development/compilers/swift/wrapper/default.nix b/pkgs/development/compilers/swift/wrapper/default.nix
+> @@ -0,0 +1,59 @@
 > [...]
+> +    ln -s -t $out/bin/ ${swift-driver}/bin/*
+> +    ''}
 > +
-> +if [ -z "${dontUseSwiftpmCheck-}" -a -z "${checkPhase-}" ]; then
-> +    checkPhase=swiftpmCheckPhase
-> +fi
+> +    ln -s ${swift.man} $man
 > +
-> +# Helper used to find the binary output path.
-> +# Useful for performing the installPhase of swiftpm packages.
-> +swiftpmBinPath() {
+> +    # This link is here because various tools (swiftpm) check for stdlib
+> +    # relative to the swift compiler. It's fine if this is for build-time
+> +    # stuff, but we should patch all cases were it would end up in an output.
 
-I agree docs are a necessity. I'm not sure how we could make things any more discoverable though, hooks are particularly bad from that perspective in general.
+A canary sounds like a good idea, especially if it doesn't add too much complexity.
