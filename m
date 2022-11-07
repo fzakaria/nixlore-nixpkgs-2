@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zigbee2mqtt: 1.28.0 -> 1.28.2
-Date: Mon, 07 Nov 2022 22:36:59 +0000
-Message-ID: <199207.closed.1667860619@nixpkgs.nixlore.dev>
+Date: Mon, 07 Nov 2022 22:37:10 +0000
+Message-ID: <199207.c1306321577@nixpkgs.nixlore.dev>
 In-Reply-To: <199207@nixpkgs.nixlore.dev>
 References: <199207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199207#issuecomment-1306321577
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Let's wait for the bot to retry.
