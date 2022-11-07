@@ -1,60 +1,57 @@
 From: "marius david" <marius@mariusdavid.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] python3Packages.skytemple-ssb-debugger: 1.3.8.post2 -> 1.4.2
-Date: Mon, 07 Nov 2022 12:44:29 +0000
-Message-ID: <200020.patch.fbf0455874cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] python3Packages.skytemple-rust: 1.3.7 -> 1.4.0.post0
+Date: Mon, 07 Nov 2022 12:44:30 +0000
+Message-ID: <200020.patch.c489175b7638@nixpkgs.nixlore.dev>
 In-Reply-To: <200020@nixpkgs.nixlore.dev>
 References: <200020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200020/commits/fbf0455874cda2ed6c1ffe8d2a546a2b7b66460a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200020/commits/c489175b763859ae44a14be46e564f15560f9cbc
 X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../skytemple-ssb-debugger/default.nix        | 23 ++++++++++++++-----
- 1 file changed, 17 insertions(+), 6 deletions(-)
+ .../python-modules/skytemple-rust/default.nix         | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/skytemple-ssb-debugger/default.nix b/pkgs/development/python-modules/skytemple-ssb-debugger/default.nix
-index b394dd1662e9..26479aacdad9 100644
---- a/pkgs/development/python-modules/skytemple-ssb-debugger/default.nix
-+++ b/pkgs/development/python-modules/skytemple-ssb-debugger/default.nix
-@@ -1,20 +1,31 @@
--{ lib, buildPythonPackage, fetchFromGitHub, gobject-introspection, gtk3, gtksourceview3
--, wrapGAppsHook, nest-asyncio, pycairo, py-desmume, pygtkspellcheck, setuptools
--, skytemple-files, skytemple-icons
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, gobject-introspection
-+, gtk3
-+, gtksourceview4
-+, wrapGAppsHook
-+, nest-asyncio
-+, pycairo
-+, py-desmume
-+, pygtkspellcheck
-+, setuptools
-+, skytemple-files
-+, skytemple-icons
- }:
+diff --git a/pkgs/development/python-modules/skytemple-rust/default.nix b/pkgs/development/python-modules/skytemple-rust/default.nix
+index 87319d81270b..e894dec0dec0 100644
+--- a/pkgs/development/python-modules/skytemple-rust/default.nix
++++ b/pkgs/development/python-modules/skytemple-rust/default.nix
+@@ -5,27 +5,30 @@
+ , libiconv
+ , Foundation
+ , rustPlatform
+-, setuptools-rust }:
++, setuptools-rust
++, range-typed-integers
++}:
  
  buildPythonPackage rec {
-   pname = "skytemple-ssb-debugger";
--  version = "1.3.8.post2";
-+  version = "1.4.4";
+   pname = "skytemple-rust";
+-  version = "1.3.7";
++  version = "1.4.0.post0";
  
    src = fetchFromGitHub {
      owner = "SkyTemple";
      repo = pname;
      rev = version;
--    hash = "sha256-dd0qsSNBwxuSopjz2PLqEFddZpvMgeJIjBXY5P6OAow=";
-+    hash = "sha256-/LBz0PCQI3QOAmOZk6Jynqi/+NN0w8gbY/S3YckRZ68=";
+-    hash = "sha256-rC7KA79va8gZpMKJQ7s3xYdbopNqmWdRYDCbaWaxsR0=";
++    hash = "sha256-aw57B15sDbMcdNPD8MW+O7AdqSSqjlOcuXNSm10GdPM=";
    };
  
--  buildInputs = [ gobject-introspection gtk3 gtksourceview3 ];
-+  buildInputs = [ gobject-introspection gtk3 gtksourceview4 ];
-   nativeBuildInputs = [ gobject-introspection wrapGAppsHook ];
-   propagatedBuildInputs = [
-     nest-asyncio
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-lXPCxRbaqUC5EfyeBPtJDuGADYOA+DWMaOZRwXppP8E=";
++    hash = "sha256-SvHrMr5k4afVdU5nvg+bcoHVmzHYyoOYqv7nOSVxRCE=";
+   };
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ libiconv Foundation ];
+   nativeBuildInputs = [ setuptools-rust ] ++ (with rustPlatform; [ cargoSetupHook rust.cargo rust.rustc ]);
++  propagatedBuildInputs = [ range-typed-integers ];
+ 
+   GETTEXT_SYSTEM = true;
+ 
