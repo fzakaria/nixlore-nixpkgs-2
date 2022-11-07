@@ -1,47 +1,86 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/4]_lasem:_0.4.4_=E2=86=92_0.7.0?=
-Date: Mon, 07 Nov 2022 19:05:00 +0000
-Message-ID: <200071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] lasem: Clean up the expression
+Date: Mon, 07 Nov 2022 19:05:01 +0000
+Message-ID: <200071.patch.45a18c5c6a15@nixpkgs.nixlore.dev>
+In-Reply-To: <200071@nixpkgs.nixlore.dev>
+References: <200071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200071/commits/45a18c5c6a15b3c6b0187cfbeb289f32ebf1859d
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/mjakeman/lasem/compare/LASEM_0_4_4...LASEM_0_7_0
-
-New upstream.
-
-Currently broken tests.
-
-- [x] Will also need to patch goffice for API changes.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Format with nixpkgs-fmt.
+- Add flex & bison to rebuild the parser code from tarball.
+- Add GNOME to maintainers.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200071
-base-commit: edaccfb61ab403071900a35f88922b24812ef0d3
+ pkgs/development/libraries/lasem/default.nix | 40 +++++++++++++++-----
+ 1 file changed, 31 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/libraries/lasem/default.nix b/pkgs/development/libraries/lasem/default.nix
+index 9c49429ece45..2905dad0d86e 100644
+--- a/pkgs/development/libraries/lasem/default.nix
++++ b/pkgs/development/libraries/lasem/default.nix
+@@ -1,5 +1,18 @@
+-{ fetchurl, lib, stdenv, pkg-config, intltool, gobject-introspection, glib, gdk-pixbuf
+-, libxml2, cairo, pango, gnome }:
++{ stdenv
++, lib
++, fetchurl
++, pkg-config
++, intltool
++, bison
++, flex
++, gobject-introspection
++, glib
++, gdk-pixbuf
++, libxml2
++, cairo
++, pango
++, gnome
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "lasem";
+@@ -12,10 +25,20 @@ stdenv.mkDerivation rec {
+     sha256 = "0fds3fsx84ylsfvf55zp65y8xqjj5n8gbhcsk02vqglivk7izw4v";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config intltool gobject-introspection ];
++  nativeBuildInputs = [
++    pkg-config
++    intltool
++    bison
++    flex
++    gobject-introspection
++  ];
+ 
+   propagatedBuildInputs = [
+-    glib gdk-pixbuf libxml2 cairo pango
++    glib
++    gdk-pixbuf
++    libxml2
++    cairo
++    pango
+   ];
+ 
+   enableParallelBuilding = true;
+@@ -28,12 +51,11 @@ stdenv.mkDerivation rec {
+     };
+   };
+ 
+-  meta = {
++  meta = with lib; {
+     description = "SVG and MathML rendering library";
+-
+     homepage = "https://wiki.gnome.org/Projects/Lasem";
+-    license = lib.licenses.gpl2Plus;
+-
+-    platforms = lib.platforms.unix;
++    license = licenses.gpl2Plus;
++    maintainers = teams.gnome.members;
++    platforms = platforms.unix;
+   };
+ }
