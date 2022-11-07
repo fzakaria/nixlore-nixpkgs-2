@@ -1,10 +1,10 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `python39Packages.tensorboard` build failure on x86_64-linux as of `fb27e440`
-Date: Mon, 07 Nov 2022 00:20:48 +0000
-Message-ID: <199937@nixpkgs.nixlore.dev>
+Subject: `python310Packages.tensorboard` build failure on x86_64-linux as of `fb27e440`
+Date: Mon, 07 Nov 2022 00:21:34 +0000
+Message-ID: <199938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199938
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,33 +12,32 @@ Content-Transfer-Encoding: 8bit
 
 
 ## Issue description
-Build of `python39Packages.tensorboard` failed on x86_64-linux as of fb27e440d6718333121ed66de909805d929b60a4. This is currently breaking `python39Packages.flax`.
+Build of `python310Packages.tensorboard` failed on x86_64-linux as of fb27e440d6718333121ed66de909805d929b60a4. This is currently breaking `python3Packages.pytorch`.
 ```
-error: builder for '/nix/store/hbjp9hfh377yvpfnr320kflzq8n6j8cc-python3.9-tensorboard-2.10.0.drv' failed with exit code 1;
+error: builder for '/nix/store/4dnkld6wncsrdq6p5na93x4k6snp6pyx-python3.10-tensorboard-2.10.0.drv' failed with exit code 1;
        last 10 log lines:
-       > installing
-       > Executing pipInstallPhase
-       > /build/dist /build
-       > Processing ./tensorboard-2.10.0-py3-none-any.whl
-       > Requirement already satisfied: grpcio>=1.24.3 in /nix/store/6zj0gwpsy0gmps5sxk2zcizsln6rd5vi-python3.9-grpcio-1.50.0/lib/python3.9/site-packages (from tensorboard==2.10.0) (1.50.0)
-       > Requirement already satisfied: requests<3,>=2.21.0 in /nix/store/w9dmh4b1ph0ikqvi09nilsx75rz4r716-python3.9-requests-2.28.1/lib/python3.9/site-packages (from tensorboard==2.10.0) (2.28.1)
-       > Requirement already satisfied: markdown>=2.6.8 in /nix/store/xf8bzgilcjzkih62wp4icsj01m2708b0-python3.9-markdown-3.4.1/lib/python3.9/site-packages (from tensorboard==2.10.0) (3.4.1)
+       > Requirement already satisfied: google-auth<3,>=1.6.3 in /nix/store/m2klk3jfwxl997vqq1126khmxwwb5n5s-python3.10-google-auth-2.14.0/lib/python3.10/site-packages (from tensorboard==2.10.0) (2.14.0)
+       > Requirement already satisfied: setuptools>=41.0.0 in /nix/store/yvh240a25qpddix0k4aczjnriaszxzn5-python3.10-setuptools-65.3.0/lib/python3.10/site-packages (from tensorboard==2.10.0) (65.3.0.post0)
+       > Requirement already satisfied: tensorboard-plugin-wit>=1.6.0 in /nix/store/h1c4nmvm5wba5kybgzc31v66fmsq4r39-python3.10-tensorboard_plugin_wit-1.7.0/lib/python3.10/site-packages (from tensorboard==2.10.0) (1.7.0)
+       > Requirement already satisfied: requests<3,>=2.21.0 in /nix/store/ls9mmf7v9r5jpagxga9p0ps7qm980sx1-python3.10-requests-2.28.1/lib/python3.10/site-packages (from tensorboard==2.10.0) (2.28.1)
+       > Requirement already satisfied: wheel>=0.26 in /nix/store/glvk3ksscl7q7ln19jhf36fq50523071-python3.10-wheel-0.37.1/lib/python3.10/site-packages (from tensorboard==2.10.0) (0.37.1)
+       > Requirement already satisfied: numpy>=1.12.0 in /nix/store/hzrxbri5lh28sr4x04vym0x0mcmmd163-python3.10-numpy-1.23.3/lib/python3.10/site-packages (from tensorboard==2.10.0) (1.23.3)
+       > Requirement already satisfied: absl-py>=0.4 in /nix/store/rbqqr8vybfpdy3q82m6xm7ylmdpsr3r9-python3.10-absl-py-1.2.0/lib/python3.10/site-packages (from tensorboard==2.10.0) (1.2.0)
        > ERROR: Could not find a version that satisfies the requirement google-auth-oauthlib<0.6,>=0.4.1 (from tensorboard) (from versions: none)
        > ERROR: No matching distribution found for google-auth-oauthlib<0.6,>=0.4.1
        > 
-       For full logs, run 'nix log /nix/store/hbjp9hfh377yvpfnr320kflzq8n6j8cc-python3.9-tensorboard-2.10.0.drv'.
-error: 1 dependencies of derivation '/nix/store/kdc2mydrakisfwsdbjk6m08wvn3wn9i5-python3.9-tensorflow-2.10.0.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/pyv2ds4x85na1minvp2rc7v85qj0bxss-python3.9-flax-0.6.1.drv' failed to build
+       For full logs, run 'nix log /nix/store/4dnkld6wncsrdq6p5na93x4k6snp6pyx-python3.10-tensorboard-2.10.0.drv'.
+error: 1 dependencies of derivation '/nix/store/j35f26yr2qkz1d9swzb3v1gbd6a610gj-python3.10-torch-1.12.1.drv' failed to build
 ```
 [full build log](https://github.com/samuela/nixpkgs-upkeep/actions/runs/3406605663)
 
-python39Packages.flax maintainers cc: @ndl
-python39Packages.tensorboard maintainers cc: @abbradar
+python3Packages.pytorch maintainers cc: @teh @thoughtpolice @tscholak
+python310Packages.tensorboard maintainers cc: @abbradar
 Other cc: n/a
 
 ### Steps to reproduce
 1. Checkout nixpkgs at commit fb27e440d6718333121ed66de909805d929b60a4
-2. Run `nix-build -A python39Packages.tensorboard`
+2. Run `nix-build -A python310Packages.tensorboard`
 
 ## Technical details
 ```
@@ -52,7 +51,7 @@ Other cc: n/a
 ## Misc.
 This issue was automatically generated by [nixpkgs-upkeep](https://github.com/samuela/nixpkgs-upkeep).
 - [CI workflow](https://github.com/samuela/nixpkgs-upkeep/actions/runs/3406605663) that created this issue.
-- Internal tags: -2488580044817897864 2263437590665852781
+- Internal tags: -7272251020899418627 8047321099664656108
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/199937
+GitHub: https://github.com/NixOS/nixpkgs/issues/199938
