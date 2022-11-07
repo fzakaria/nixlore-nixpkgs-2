@@ -1,22 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "cpu" <cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: Add default for option hostName
-Date: Sat, 05 Nov 2022 23:45:41 +0000
-Message-ID: <183977.rc1014742405@nixpkgs.nixlore.dev>
-In-Reply-To: <183977.patch.3f950393d802@nixpkgs.nixlore.dev>
-References: <183977@nixpkgs.nixlore.dev> <183977.patch.3f950393d802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mudlet: 4.15.1 -> 4.16.0
+Date: Mon, 07 Nov 2022 00:55:42 +0000
+Message-ID: <183665.c1304955597@nixpkgs.nixlore.dev>
+In-Reply-To: <183665@nixpkgs.nixlore.dev>
+References: <183665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183977#discussion_r1014742405
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/183665#issuecomment-1304955597
+X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -8,6 +8,8 @@ let
->  
->    jsonFormat = pkgs.formats.json {};
->  
-> +  fqdn = if config.networking.domain != null then config.networking.fqdn else config.networking.hostName;
+> When starting the program, the console log prints following info ...
 
-Setting an fqdn to a hostname by default seems wrong to me. Perhaps we should only set the default if `networking.domain != null`?
+@onny @pstn I dug into this issue and found a fix. PTAL: https://github.com/NixOS/nixpkgs/pull/199944
