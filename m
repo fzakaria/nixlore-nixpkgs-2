@@ -1,25 +1,34 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] prometheus-smartctl-exporter: unstable-2020-11-14 -> 0.9.0
-Date: Mon, 07 Nov 2022 22:05:34 +0000
-Message-ID: <199773.c1306284027@nixpkgs.nixlore.dev>
+Date: Mon, 07 Nov 2022 22:16:01 +0000
+Message-ID: <199773.c1306299624@nixpkgs.nixlore.dev>
 In-Reply-To: <199773@nixpkgs.nixlore.dev>
 References: <199773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199773#issuecomment-1306284027
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199773#issuecomment-1306299624
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The hardening is not at fault.
+This snippet may/should fix your issue:
 
 ```
-# systemd-run -p DynamicUser=true -p SupplementaryGroups=disk -p AmbientCapabilities=CAP_SYS_ADMIN -t  smartctl --all /dev/nvme0n1
-Running as unit: run-u53835.service
-Press ^] three times within 1s to disconnect TTY.
-smartctl 7.3 2022-02-28 r5338 [x86_64-linux-5.19.17] (local build)
-Copyright (C) 2002-22, Bruce Allen, Christian Franke, www.smartmontools.org
+  services.prometheus.exporters = {
+    smartctl = {
+      group = "disk";
+    };
+  };
 
-=== START OF INFORMATION SECTION ===
-Model Number:                       Samsung 980 PRO with Heatsink 2TB
+  services.udev.extraRules = ''
+    SUBSYSTEM=="nvme", GROUP="disk"
+    SUBSYSTEM=="block", GROUP="disk"
+  '';
+```
+
+If it does the problem is not relevant to/caused by the version update (I think).
+
+The commandline seems to be parsed properly so that's either an upstream bug or an issue with the formula. I wasn't able to get both versions running with dynamic uids and had to explicitly run the exporter under disk group.
+
+Anyway, I'm going to maintain the formula in my private repo and let someone else deal with this.
