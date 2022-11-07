@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lighthouse: init module
-Date: Mon, 07 Nov 2022 14:02:34 +0000
-Message-ID: <199855.c1305660324@nixpkgs.nixlore.dev>
-In-Reply-To: <199855@nixpkgs.nixlore.dev>
-References: <199855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nil: 2022-10-03 -> 2022-11-07
+Date: Mon, 07 Nov 2022 14:02:58 +0000
+Message-ID: <200001.r1170456479@nixpkgs.nixlore.dev>
+In-Reply-To: <200001@nixpkgs.nixlore.dev>
+References: <200001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199855#issuecomment-1305660324
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200001#pullrequestreview-1170456479
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry about that https://github.com/NixOS/nixpkgs/pull/200025
+Approved.
+
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
