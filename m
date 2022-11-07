@@ -1,17 +1,30 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove Electron<18
-Date: Mon, 07 Nov 2022 08:34:57 +0000
-Message-ID: <199939.c1305259447@nixpkgs.nixlore.dev>
-In-Reply-To: <199939@nixpkgs.nixlore.dev>
-References: <199939@nixpkgs.nixlore.dev>
+Subject: File-roller extracts an empty file from apk
+Date: Mon, 07 Nov 2022 08:35:00 +0000
+Message-ID: <199992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199939#issuecomment-1305259447
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199992
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are at least 14 packages that require Electron < 18, should we drop them as well?
+### Describe the bug
+Test file.
+[EarthViewForMuzei-2.1.zip](https://github.com/NixOS/nixpkgs/files/9949492/EarthViewForMuzei-2.1.zip)
+When open and extract it with file-roller, an empty file with the same name will be extracted, i.e. `EarthViewForMuzei-2.1`. This file does not exist in the apk and I can't see that with unzip and bsdtar.
 
-Isn't it better to just mark Electron < 18 packages as insecure via `meta.knownVulnerabilities`? => https://github.com/NixOS/nixpkgs/pull/199990
+### Notify maintainers
+
+@jtojnar
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/199992
