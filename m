@@ -1,19 +1,19 @@
-From: "bertof" <bertof@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangal: 4.0.1 -> 4.0.2
-Date: Mon, 07 Nov 2022 10:11:45 +0000
-Message-ID: <199804.r1170124048@nixpkgs.nixlore.dev>
-In-Reply-To: <199804@nixpkgs.nixlore.dev>
-References: <199804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yamlpath: 3.6.8 -> 3.6.9
+Date: Mon, 07 Nov 2022 10:16:56 +0000
+Message-ID: <199861.r1170131779@nixpkgs.nixlore.dev>
+In-Reply-To: <199861@nixpkgs.nixlore.dev>
+References: <199861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199804#pullrequestreview-1170124048
-X-GitHub-Login: bertof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199861#pullrequestreview-1170131779
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Derivation ok. Tested on x86_64-linux.
+Builds and runs for me, thanks :)
 
-Reviewed-by: bertof <bertof@users.noreply.github.com>
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
