@@ -1,27 +1,15 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: stunnel does not serve old archives on their website
-Date: Tue, 08 Nov 2022 22:48:13 +0000
-Message-ID: <200288@nixpkgs.nixlore.dev>
+Subject: Re: ncdu-2.1.2: build failure on aarch64-darwin, curses.h not found
+Date: Tue, 08 Nov 2022 22:50:38 +0000
+Message-ID: <200273.c1307943615@nixpkgs.nixlore.dev>
+In-Reply-To: <200273@nixpkgs.nixlore.dev>
+References: <200273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200288
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200273#issuecomment-1307943615
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-
-older stunnel releases cannot be rebuilt, e.g. in 22.05 building stunnel tries to get the folllowing file:
-https://www.stunnel.org/downloads/stunnel-5.63.tar.gz
-but that fails on 404.
-
-We need to either contact upstream to make them keep old archives, or switch to some stable urls (github snapshots? :/)
-
-... and now I need to check why my system tries to rebuild stunnel, grmbl. But that's unrelated, nixpkgs should be rebuildable.
-
-### Notify maintainers
-@thoughtpolice
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/200288
+Zig also seems to be [broken on nixpkgs-unstable](https://hydra.nixos.org/job/nixpkgs/nixpkgs-unstable-aarch64-darwin/zig.aarch64-darwin). Is this only the case for macOS 13?
