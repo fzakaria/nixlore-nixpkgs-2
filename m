@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Libguestfs dependencies
-Date: Mon, 07 Nov 2022 23:50:18 +0000
-Message-ID: <94997.closed.1667865018@nixpkgs.nixlore.dev>
-In-Reply-To: <94997@nixpkgs.nixlore.dev>
-References: <94997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.iterfzf: init at 0.5.0.20.0
+Date: Tue, 08 Nov 2022 00:04:31 +0000
+Message-ID: <94661.rc1016016167@nixpkgs.nixlore.dev>
+In-Reply-To: <94661.patch.39fa7a0a75e0@nixpkgs.nixlore.dev>
+References: <94661@nixpkgs.nixlore.dev> <94661.patch.39fa7a0a75e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94661#discussion_r1016016167
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/iterfzf/default.nix b/pkgs/development/python-modules/iterfzf/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  version = "0.5.0.20.0";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0by5pk7w1j2xzhj4l0nw09sz9025pdskbf1b7k87kfkwgbc08vrb";
+> +  };
+> +
+> +  prePatch = ''
+
+```suggestion
+  postPatch = ''
+```
