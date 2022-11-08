@@ -1,39 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microcodeIntel: 20220809 -> 20221108
-Date: Tue, 08 Nov 2022 19:37:57 +0000
-Message-ID: <200245.patch.7ae1b194da97@nixpkgs.nixlore.dev>
-In-Reply-To: <200245@nixpkgs.nixlore.dev>
-References: <200245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: adjust cubeb dependencies
+Date: Tue, 08 Nov 2022 19:41:49 +0000
+Message-ID: <200241.rc1017045460@nixpkgs.nixlore.dev>
+In-Reply-To: <200241.rc1017030691@nixpkgs.nixlore.dev>
+References: <200241@nixpkgs.nixlore.dev> <200241.rc1017030691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200245/commits/7ae1b194da97ec4a0704b4b1f54837c61e4b1522
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200241#discussion_r1017045460
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files/releases/tag/microcode-20221108
----
- pkgs/os-specific/linux/microcode/intel.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/emulators/duckstation/default.nix b/pkgs/applications/emulators/duckstation/default.nix
+> @@ -45,13 +45,12 @@ stdenv.mkDerivation rec {
+> [...]
+>      libevdev
+> -    libpulseaudio
+>      libXrandr
+>      mesa
+>      qtbase
+>      vulkan-loader
+>      #wayland
+> -  ];
 
-diff --git a/pkgs/os-specific/linux/microcode/intel.nix b/pkgs/os-specific/linux/microcode/intel.nix
-index 6bb2855719bf..3683522f04f9 100644
---- a/pkgs/os-specific/linux/microcode/intel.nix
-+++ b/pkgs/os-specific/linux/microcode/intel.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "microcode-intel";
--  version = "20220809";
-+  version = "20221108";
- 
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "Intel-Linux-Processor-Microcode-Data-Files";
-     rev = "microcode-${version}";
--    hash = "sha256-vcuLQHAGr5uRkGWWIwA2WXLJadVNxfcPgjmNS82Logg=";
-+    hash = "sha256-JZbBrD3fHgJogDw4u2YggDX7OCXCu5/XEZKzHuVJR9k=";
-   };
- 
-   nativeBuildInputs = [ iucode-tool libarchive ];
+I just tried, and it's still using the vendored version of cubeb which is built statically so you need the backends in `buildInputs` for headers and in `LD_LIBRARY_PATH` to lazy load (still, no connection to our `cubeb` package whatsoever). We will need to see if it's easy to coax it to use our cubeb.
