@@ -1,39 +1,31 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmtp: improve cross-compilation support
-Date: Tue, 08 Nov 2022 19:54:37 +0000
-Message-ID: <200248.patch.6a5aab566fa9@nixpkgs.nixlore.dev>
-In-Reply-To: <200248@nixpkgs.nixlore.dev>
-References: <200248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: adjust cubeb dependencies
+Date: Tue, 08 Nov 2022 19:55:01 +0000
+Message-ID: <200241.rc1017057144@nixpkgs.nixlore.dev>
+In-Reply-To: <200241.rc1017030691@nixpkgs.nixlore.dev>
+References: <200241@nixpkgs.nixlore.dev> <200241.rc1017030691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200248/commits/6a5aab566fa90e8e5e0833f78d0fb53ea14cbb74
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200241#discussion_r1017057144
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It still doesn't build, but it gets further now.
-Also added configurePlatforms explicitly, not strictly needed for cross,
-but might help catch issues with cross earlier in some cases.
----
- pkgs/development/libraries/libmtp/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/emulators/duckstation/default.nix b/pkgs/applications/emulators/duckstation/default.nix
+> @@ -45,13 +45,12 @@ stdenv.mkDerivation rec {
+> [...]
+>      libevdev
+> -    libpulseaudio
+>      libXrandr
+>      mesa
+>      qtbase
+>      vulkan-loader
+>      #wayland
+> -  ];
 
-diff --git a/pkgs/development/libraries/libmtp/default.nix b/pkgs/development/libraries/libmtp/default.nix
-index e0c3e195b2da..4ca15f01a6d3 100644
---- a/pkgs/development/libraries/libmtp/default.nix
-+++ b/pkgs/development/libraries/libmtp/default.nix
-@@ -35,10 +35,12 @@ stdenv.mkDerivation rec {
- 
-   propagatedBuildInputs = [ libusb1 ];
- 
--  preConfigure = "./autogen.sh";
-+  preConfigure = "NOCONFIGURE=1 ./autogen.sh";
- 
-   configureFlags = [ "--with-udev=${placeholder "out"}/lib/udev" ];
- 
-+  configurePlatforms = [ "build" "host" ];
-+
-   enableParallelBuilding = true;
- 
-   meta = with lib; {
+Oh, I misread the intent of the PR. Then I think it's a bit misleading to use the `backendLibs` of the `cubeb` package when the emulator isn't actually using our `cubeb`.
+
+> You tested that the libraries don't indeed work if they are not in LD_LIBRARY_PATH (for DuckStation specifically)?
+
+Yes, they have to be in `LD_LIBRARY_PATH`. My environment has `LD_LIBRARY_PATH` globally (Pipewire's JACK emulation), and when launching with `LD_LIBRARY_PATH= ./result/bin/duckstation-qt` Duckstation fails to initialize audio.
