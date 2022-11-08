@@ -1,12 +1,12 @@
 From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] wire-desktop: linux 3.29.2997 -> 3.29.3004
-Date: Tue, 08 Nov 2022 10:47:34 +0000
-Message-ID: <200189.patch.f54eac6053bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] wire-desktop: mac 3.29.4477 -> 3.29.4490
+Date: Tue, 08 Nov 2022 10:47:35 +0000
+Message-ID: <200189.patch.c08bef1fc110@nixpkgs.nixlore.dev>
 In-Reply-To: <200189@nixpkgs.nixlore.dev>
 References: <200189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200189/commits/f54eac6053bd57d257cf38129c3e5de340c502ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200189/commits/c08bef1fc110f2e580056be45b99f1be76d740ca
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-index 7c4b95a06459..869ee476c88e 100644
+index 869ee476c88e..6495f9930eff 100644
 --- a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-@@ -24,12 +24,12 @@ let
+@@ -23,12 +23,12 @@ let
+   pname = "wire-desktop";
  
    version = {
-     x86_64-darwin = "3.29.4477";
--    x86_64-linux = "3.29.2997";
-+    x86_64-linux = "3.29.3004";
+-    x86_64-darwin = "3.29.4477";
++    x86_64-darwin = "3.29.4490";
+     x86_64-linux = "3.29.3004";
    }.${system} or throwSystem;
  
    sha256 = {
-     x86_64-darwin = "19snbd53hjfcqgnz24r85a34fr120b1wps4pv4vymnkxjld2wifc";
--    x86_64-linux = "0f5kkp93za4yr6ywdgph8zr6ivrbxq2gbskl8jysxawk1pz92pqf";
-+    x86_64-linux = "02cv5xl0yswa23nl6a0yajyc4032wpfyih39vbfang9ig7mc71ai";
+-    x86_64-darwin = "19snbd53hjfcqgnz24r85a34fr120b1wps4pv4vymnkxjld2wifc";
++    x86_64-darwin = "0sz7zgs6gnb9naivdvkvpb1d6xhgh681h8qhgas18xnnp1kk60ad";
+     x86_64-linux = "02cv5xl0yswa23nl6a0yajyc4032wpfyih39vbfang9ig7mc71ai";
    }.${system} or throwSystem;
  
-   meta = with lib; {
