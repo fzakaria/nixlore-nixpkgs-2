@@ -1,27 +1,15 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchgit: make sparseCheckout a list of strings
-Date: Tue, 08 Nov 2022 07:40:43 +0000
-Message-ID: <200082.rc1016235637@nixpkgs.nixlore.dev>
-In-Reply-To: <200082.rc1015989472@nixpkgs.nixlore.dev>
-References: <200082@nixpkgs.nixlore.dev> <200082.rc1015989472@nixpkgs.nixlore.dev>
+Subject: Re: QHY CCD SDK
+Date: Tue, 08 Nov 2022 07:41:39 +0000
+Message-ID: <200154.c1306761488@nixpkgs.nixlore.dev>
+In-Reply-To: <200154@nixpkgs.nixlore.dev>
+References: <200154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200082#discussion_r1016235637
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200154#issuecomment-1306761488
+X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
-> @@ -55,12 +55,14 @@ in
-> [...]
-> +assert nonConeMode -> (sparseCheckout != []);
->  
->  if md5 != "" then
->    throw "fetchgit does not support md5 anymore, please use sha256"
->  else if hash != "" && sha256 != "" then
->    throw "Only one of sha256 or hash can be set"
-> +else if builtins.isString sparseCheckout then
-> +  throw "Passing a (multi-line) string is not supported anymore, please provide files/patterns as a list of strings"
-
-Rephrased mentioning `sparseCheckout`.
+this issue has a dependency on this one: #200152
