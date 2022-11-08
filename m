@@ -1,39 +1,83 @@
-From: "Sohalt" <Sohalt@users.noreply.github.com>
+From: "sohalt" <sohalt@sohalt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bbin: init at 0.1.4
-Date: Tue, 08 Nov 2022 11:19:58 +0000
-Message-ID: <200195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bbin: init at 0.1.4
+Date: Tue, 08 Nov 2022 11:19:59 +0000
+Message-ID: <200195.patch.bc2eeb02ab82@nixpkgs.nixlore.dev>
+In-Reply-To: <200195@nixpkgs.nixlore.dev>
+References: <200195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200195/commits/bc2eeb02ab82848346bf51eaa9f8efeeebe292a6
 X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200195
-base-commit: d44a146cc1c6cf91547f4788610a1ded3c4e45d5
+ pkgs/development/tools/bbin/default.nix | 44 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/tools/bbin/default.nix
+
+diff --git a/pkgs/development/tools/bbin/default.nix b/pkgs/development/tools/bbin/default.nix
+new file mode 100644
+index 000000000000..55e152e22ab4
+--- /dev/null
++++ b/pkgs/development/tools/bbin/default.nix
+@@ -0,0 +1,44 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++, makeWrapper
++, babashka
++, graalvm17-ce
++}:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "bbin";
++  version = "0.1.4";
++
++  src = fetchFromGitHub {
++    owner = "babashka";
++    repo = "bbin";
++    rev = "v${version}";
++    sha256 = "sha256-Oo6YF+uxcUG26Pz1X5uzPE/Hsx0UToOErZ2oUiKuZyI=";
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  dontConfigure = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    install -D bbin $out/bin/bbin
++    mkdir -p $out/share
++    cp -r docs $out/share/docs
++    wrapProgram $out/bin/bbin \
++      --prefix PATH : "${lib.makeBinPath [ babashka graalvm17-ce ]}"
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    homepage = "https://github.com/babashka/bbin";
++    description = "Install any Babashka script or project with one command";
++    license = licenses.mit;
++    inherit (babashka.meta) platforms;
++    maintainers = with maintainers; [ sohalt ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6e4f658711c9..41d272bd87a0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5542,6 +5542,8 @@ with pkgs;
+ 
+   artim-dark = callPackage ../data/themes/artim-dark {};
+ 
++  bbin = callPackage ../development/tools/bbin {};
++
+   bore = callPackage ../tools/networking/bore {
+     inherit (darwin) Libsystem;
+     inherit (darwin.apple_sdk.frameworks) SystemConfiguration;
