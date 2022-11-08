@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] GAViewer
-Date: Tue, 08 Nov 2022 00:11:20 +0000
-Message-ID: <126395.c1306400578@nixpkgs.nixlore.dev>
+Date: Tue, 08 Nov 2022 00:11:21 +0000
+Message-ID: <126395.closed.1667866281@nixpkgs.nixlore.dev>
 In-Reply-To: <126395@nixpkgs.nixlore.dev>
 References: <126395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126395#issuecomment-1306400578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126395
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing due to inactivity from author.
+Closed without merging.
