@@ -1,15 +1,17 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot set trailing white space with bash-prompt in nixos nix.extraOptions
-Date: Tue, 01 Nov 2022 16:54:08 +0000
-Message-ID: <116238.c1298827727@nixpkgs.nixlore.dev>
-In-Reply-To: <116238@nixpkgs.nixlore.dev>
-References: <116238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] grakn: init at 2.0.0-alpha-9
+Date: Tue, 08 Nov 2022 00:11:11 +0000
+Message-ID: <116392.c1306400457@nixpkgs.nixlore.dev>
+In-Reply-To: <116392@nixpkgs.nixlore.dev>
+References: <116392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116238#issuecomment-1298827727
-X-GitHub-Login: Et7f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116392#issuecomment-1306400457
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it might be the same issue than #114044 in another context
+~~@mweinelt can you take a look at this and close the PR if we no longer need this?~~
+
+Sorry, wrong tab.
