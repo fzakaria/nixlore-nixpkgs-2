@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang: 25.1 -> 25.1.2
-Date: Tue, 08 Nov 2022 01:12:59 +0000
-Message-ID: <196785.merged.1667869979@nixpkgs.nixlore.dev>
-In-Reply-To: <196785@nixpkgs.nixlore.dev>
-References: <196785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verible: 0.0-2172-g238b6df60 -> 0.0-2472-ga80124e1
+Date: Tue, 08 Nov 2022 03:50:41 +0000
+Message-ID: <197054.rc1016117212@nixpkgs.nixlore.dev>
+In-Reply-To: <197054.patch.c4c025e250a9@nixpkgs.nixlore.dev>
+References: <197054@nixpkgs.nixlore.dev> <197054.patch.c4c025e250a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196785
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197054#discussion_r1016117212
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0f084ddb6a63692d752e13a9be97ca7f23c3303.
+> diff --git a/pkgs/development/tools/verible/default.nix b/pkgs/development/tools/verible/default.nix
+> @@ -13,18 +13,18 @@ let
+> [...]
+>    GIT_VERSION = version;
+>  
+>    src = fetchFromGitHub {
+>      owner = "chipsalliance";
+>      repo = "verible";
+>      rev = "v${version}";
+> -    sha256 = "sha256-iOJhdbipuqqBiYGgk95d1c8bEK6Z16l16GuzYCQRc2g=";
+> +    sha256 = "sha256:0jpdxqhnawrl80pbc8544pyggdp5s3cbc7byc423d5v0sri2f96v";
+
+how'd you get this hash (asking because everything should give a SRI hash
