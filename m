@@ -1,15 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elementsd: 22.0 -> 22.0.2
-Date: Tue, 08 Nov 2022 20:48:33 +0000
-Message-ID: <200251.closed.1667940513@nixpkgs.nixlore.dev>
-In-Reply-To: <200251@nixpkgs.nixlore.dev>
-References: <200251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix for darwin build.
+Date: Tue, 08 Nov 2022 20:48:53 +0000
+Message-ID: <200145.rc1017098777@nixpkgs.nixlore.dev>
+In-Reply-To: <200145.rc1017072813@nixpkgs.nixlore.dev>
+References: <200145@nixpkgs.nixlore.dev> <200145.rc1017072813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200251
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200145#discussion_r1017098777
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/science/logic/surelog/default.nix b/pkgs/applications/science/logic/surelog/default.nix
+> @@ -7,20 +7,30 @@
+> [...]
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/chipsalliance/Surelog/commit/9a54efbd156becf65311a4272104810f36041fa6.patch";
+> +      sha256 = "sha256-rU1Z/0wlVTgnPLqTN/87n+gI1iJ+6k/+sunVVd0ulhQ=";
+> +      name = "parallel-test-running.patch";
+> +    })
+> +  ];
+
+Added comment.
