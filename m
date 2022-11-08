@@ -1,19 +1,20 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] davix: fix on darwin
-Date: Tue, 08 Nov 2022 08:50:01 +0000
-Message-ID: <200159.r1171657207@nixpkgs.nixlore.dev>
-In-Reply-To: <200159@nixpkgs.nixlore.dev>
-References: <200159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pysolcast: 1.0.11 -> 1.0.12
+Date: Tue, 08 Nov 2022 08:50:45 +0000
+Message-ID: <200173.c1306847274@nixpkgs.nixlore.dev>
+In-Reply-To: <200173@nixpkgs.nixlore.dev>
+References: <200173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200159#pullrequestreview-1171657207
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200173#issuecomment-1306847274
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 200173` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks a lot for this speedy fix!
+  2 packages built:
 
-The Darwin-specific things need to be added conditional-wise, though.
+- python310Packages.pysolcast
+- python39Packages.pysolcast
