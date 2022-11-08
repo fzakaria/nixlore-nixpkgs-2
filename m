@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmem_max: fix multi module conflict
-Date: Tue, 08 Nov 2022 15:30:10 +0000
-Message-ID: <199504.merged.1667921410@nixpkgs.nixlore.dev>
-In-Reply-To: <199504@nixpkgs.nixlore.dev>
-References: <199504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adguardhome: 0.107.16 -> 0.107.17
+Date: Tue, 08 Nov 2022 16:53:35 +0000
+Message-ID: <199297.c1307524847@nixpkgs.nixlore.dev>
+In-Reply-To: <199297@nixpkgs.nixlore.dev>
+References: <199297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199504
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199297#issuecomment-1307524847
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c5abd89c7e917acde9077fc4d12596e35b73e17.
+Replaced by #200223
