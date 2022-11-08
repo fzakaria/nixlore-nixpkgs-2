@@ -1,34 +1,56 @@
-From: "ajs124" <git@ajs124.de>
+From: "kyren" <kyren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] varnish60: 6.0.10 -> 6.0.11
-Date: Tue, 08 Nov 2022 13:38:22 +0000
-Message-ID: <200201.patch.f9c4148be711@nixpkgs.nixlore.dev>
-In-Reply-To: <200201@nixpkgs.nixlore.dev>
-References: <200201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] aseprite-unfree: 1.2.16.3 -> 1.2.40 and drop the free version
+Date: Tue, 08 Nov 2022 13:43:42 +0000
+Message-ID: <200202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200201/commits/f9c4148be7114a2def69fa39611db95780469d0f
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200202
+X-GitHub-Login: kyren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/varnishcache/varnish-cache/blob/6.0/doc/changes.rst#varnish-cache-6011-2022-11-08
----
- pkgs/servers/varnish/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/varnish/default.nix b/pkgs/servers/varnish/default.nix
-index d287d78ec4f1..68d43313db24 100644
---- a/pkgs/servers/varnish/default.nix
-+++ b/pkgs/servers/varnish/default.nix
-@@ -53,8 +53,8 @@ in
- {
-   # EOL TBA
-   varnish60 = common {
--    version = "6.0.10";
--    hash = "sha256-a4W/dI7jeaoI43UE+G6tS6fgzEDqsXI8CUv+Wh4HJus=";
-+    version = "6.0.11";
-+    hash = "sha256-UVkA2+tH/9MOs5BlyuAzFnmD7Pm9A6lDWic2B+HRKNs=";
-   };
-   # EOL 2023-09-15
-   varnish72 = common {
+This PR contains two separate commits, the first updates the Aseprite unfree version to the latest released version: 1.2.40, the second removes the free version of Aseprite and aliases 'aseprite-unfree' to 'aseprite'. The motivation for this is that there is already a better free version of Aseprite in nixpkgs, namely the LibreSprite fork. The only reason somebody would want to install Aseprite is for the proprietary version.
+
+In order to get 1.2.40 to build, I borrowed some patches from the AUR PKGBUILD:
+
+https://aur.archlinux.org/cgit/aur.git/tree/?h=aseprite&id=3e063a0a020301b652d1fbea8dbe47cc9851c3d7
+
+Only shared-libwebp.patch and shared-skia-deps.patch, just enough to get the package to actually build and function.
+
+I'm still pretty new at hacking nixpkgs so there's a high likelihood this isn't perfect. There might be things that can be removed from the old derivation that are no longer necessary, and I didn't spend much time figuring out what those are, if any.
+
+If for some reason we want to keep the free version of Aseprite, I can simply drop the second commit, but I can't see a compelling reason to keep it?
+
+Closes: #128308
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+Edit: I guess I was supposed to ping the maintainer? @orivej
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200202
+base-commit: 39ab45da6e5ff225d3963f8714b343e0796ae203
