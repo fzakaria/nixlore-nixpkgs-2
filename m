@@ -1,15 +1,17 @@
-From: "cordarei" <cordarei@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peep: 0.1.4-post.2021-08-17 -> 0.1.6
-Date: Tue, 08 Nov 2022 13:08:26 +0000
-Message-ID: <200199.closed.1667912906@nixpkgs.nixlore.dev>
-In-Reply-To: <200199@nixpkgs.nixlore.dev>
-References: <200199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Wire desktop bump
+Date: Tue, 08 Nov 2022 13:15:57 +0000
+Message-ID: <200189.c1307204518@nixpkgs.nixlore.dev>
+In-Reply-To: <200189@nixpkgs.nixlore.dev>
+References: <200189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200199
-X-GitHub-Login: cordarei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200189#issuecomment-1307204518
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> @flokli, pinging because maybe this update fixes your problem?
+
+Unfortunately it still "blips".
