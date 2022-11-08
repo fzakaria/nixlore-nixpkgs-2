@@ -1,55 +1,39 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.js=5Fof=5Focaml-ocamlbuild:_4.0.0_?= =?utf-8?q?=E2=86=92_5.0?=
-Date: Tue, 08 Nov 2022 08:50:57 +0000
-Message-ID: <200174.patch.57c195dcc8da@nixpkgs.nixlore.dev>
-In-Reply-To: <200174@nixpkgs.nixlore.dev>
-References: <200174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] millet: 0.5.12 -> 0.5.13
+Date: Tue, 08 Nov 2022 08:54:37 +0000
+Message-ID: <200175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200174/commits/57c195dcc8da12bad9e59bacb9b06c98f19ea6f3
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200175
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/ocaml/js_of_ocaml/ocamlbuild.nix         | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/ocamlbuild.nix b/pkgs/development/tools/ocaml/js_of_ocaml/ocamlbuild.nix
-index fa9ff95b0fd2..18530f3c6690 100644
---- a/pkgs/development/tools/ocaml/js_of_ocaml/ocamlbuild.nix
-+++ b/pkgs/development/tools/ocaml/js_of_ocaml/ocamlbuild.nix
-@@ -1,26 +1,24 @@
--{ lib, buildDunePackage, fetchFromGitHub
-+{ lib, buildDunePackage, fetchurl
- , ocamlbuild
- }:
- 
- buildDunePackage rec {
-   pname = "js_of_ocaml-ocamlbuild";
--  version = "4.0.0";
-+  version = "5.0";
- 
-   minimalOCamlVersion = "4.02";
- 
--  src = fetchFromGitHub {
--    owner = "ocsigen";
--    repo = pname;
--    rev = "852302c8f35b946e2ec275c529a79e46d8749be6";
--    sha256 = "sha256:03ayvakvbh4wi4dwcgd7r9y8ka8cv3d59hb81yk2dxyd94bln145";
-+  src = fetchurl {
-+    url = "https://github.com/ocsigen/js_of_ocaml-ocamlbuild/releases/download/${version}/js_of_ocaml-ocamlbuild-${version}.tbz";
-+    sha256 = "sha256-qlm8vxzie8sqPrd6iiwf8X6d2+DyQOOhmMoc67ChwHs=";
-   };
- 
-   propagatedBuildInputs = [ ocamlbuild ];
- 
-   meta = {
-     description = "An ocamlbuild plugin to compile to JavaScript";
-+    homepage = "https://github.com/ocsigen/js_of_ocaml-ocamlbuild";
-     license = lib.licenses.lgpl2Only;
-     maintainers = [ lib.maintainers.vbgl ];
--    inherit (src.meta) homepage;
-   };
- }
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200175
+base-commit: 12ac168cc776030ada752deb43da8cc751074748
