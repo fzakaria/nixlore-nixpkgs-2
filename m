@@ -1,15 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dbeaver: 22.2.2 -> 22.2.4
-Date: Tue, 08 Nov 2022 11:51:25 +0000
-Message-ID: <198222.c1307085460@nixpkgs.nixlore.dev>
-In-Reply-To: <198222@nixpkgs.nixlore.dev>
-References: <198222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signald: 0.19.1 -> 0.23.0
+Date: Tue, 08 Nov 2022 11:52:49 +0000
+Message-ID: <198121.c1307087005@nixpkgs.nixlore.dev>
+In-Reply-To: <198121@nixpkgs.nixlore.dev>
+References: <198121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198222#issuecomment-1307085460
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198121#issuecomment-1307087005
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jojosch 22.2.4 is available.
+You're right, sorry. Will file a PR later for that, thanks for pointing this out! :)
