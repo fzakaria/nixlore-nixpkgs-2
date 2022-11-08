@@ -1,24 +1,17 @@
-From: "arulagrawal" <arulagrawal@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] renameutils: fix package on darwin
-Date: Tue, 08 Nov 2022 12:48:27 +0000
-Message-ID: <195807.rc1016590256@nixpkgs.nixlore.dev>
-In-Reply-To: <195807.rc1016472765@nixpkgs.nixlore.dev>
-References: <195807@nixpkgs.nixlore.dev> <195807.rc1016472765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] splice.nix: start to remove xorg special casing
+Date: Tue, 08 Nov 2022 19:32:46 +0000
+Message-ID: <195721.c1307730703@nixpkgs.nixlore.dev>
+In-Reply-To: <195721@nixpkgs.nixlore.dev>
+References: <195721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195807#discussion_r1016590256
-X-GitHub-Login: arulagrawal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195721#issuecomment-1307730703
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/renameutils/install-exec.patch b/pkgs/tools/misc/renameutils/install-exec.patch
-> @@ -3,7 +3,7 @@ diff -Naur renameutils-0.12.0-orig/src/Makefile.am renameutils-0.12.0/src/Makefi
->  +++ renameutils-0.12.0/src/Makefile.am	2013-03-25 11:13:21.605447377 +0000
->  @@ -49,7 +49,7 @@
->   	@[ -f icp ] || (echo $(LN_S) icmd icp ; $(LN_S) icmd icp)
-> - 
-> +
->   install-exec-local:
+I got the xorg set to splice correctly in https://github.com/NixOS/nixpkgs/pull/199912 
 
-I also have way too many commits here, so I guess I will squash when everything is ready.
+splicing was my main reason to make this PR but since i got it working without this i'll close this
