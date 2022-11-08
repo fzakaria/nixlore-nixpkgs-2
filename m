@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wxGTK28, wxGTK29: drop
-Date: Tue, 08 Nov 2022 12:13:12 +0000
-Message-ID: <199539.merged.1667909592@nixpkgs.nixlore.dev>
-In-Reply-To: <199539@nixpkgs.nixlore.dev>
-References: <199539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmem_max: fix multi module conflict
+Date: Tue, 08 Nov 2022 12:18:51 +0000
+Message-ID: <199504.rc1016553879@nixpkgs.nixlore.dev>
+In-Reply-To: <199504.rc1016522138@nixpkgs.nixlore.dev>
+References: <199504@nixpkgs.nixlore.dev> <199504.rc1016522138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199539
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199504#discussion_r1016553879
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4756f61958c674528c36fff01b04e869145d3e4.
+> diff --git a/nixos/modules/config/sysctl.nix b/nixos/modules/config/sysctl.nix
+> @@ -21,11 +21,19 @@ in
+> [...]
+>  
+>      boot.kernel.sysctl = mkOption {
+> +      type = types.submodule {
+> +        freeformType = types.attrsOf sysctlOption;
+> +        options."net.core.rmem_max" = mkOption {
+> +          type = types.ints.unsigned // {
+> +            merge = loc: defs: foldl (a: b: lib.max a.value b.value) {value = 0;} defs;
+> +          };
+
+oops, I made a mistake, the initial value for foldl should be 0.
