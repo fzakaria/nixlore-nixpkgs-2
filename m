@@ -1,89 +1,47 @@
-From: "Vincent Haupert" <mail@vincent-haupert.de>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] release-notes: mention new `services.github-runners` & breaking changes
-Date: Tue, 08 Nov 2022 16:22:43 +0000
-Message-ID: <200220.patch.91cedebe90b5@nixpkgs.nixlore.dev>
-In-Reply-To: <200220@nixpkgs.nixlore.dev>
-References: <200220@nixpkgs.nixlore.dev>
+Subject: nixos/mastodon: updates could be handled better
+Date: Tue, 08 Nov 2022 16:34:04 +0000
+Message-ID: <200221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200220/commits/91cedebe90b5b7f89efbe7b558822e41716a4b30
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200221
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../from_md/release-notes/rl-2211.section.xml | 25 +++++++++++++++++++
- .../manual/release-notes/rl-2211.section.md   | 10 ++++++++
- 2 files changed, 35 insertions(+)
+## Issue description
+When using the Mastodon NixOS module, updates currently work by the `mastodon-init-db` oneshot service running database migrations, and each individual Mastodon service being restarted. However, in some cases this can require manually restarting specific services, and in all cases it will lead to downtime.
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-index d5cc14a3bdfd..a584292bffec 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-@@ -1012,6 +1012,24 @@ signald -d /var/lib/signald/db \
-           <literal>services.syncthing.dataDir</literal>.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          <literal>services.github-runner</literal> and
-+          <literal>services.github-runners.&lt;name&gt;</literal> gained
-+          the option <literal>serviceOverrides</literal> which allows
-+          overriding the systemd <literal>serviceConfig</literal>. If
-+          you have been overriding the systemd service configuration
-+          (i.e., by defining
-+          <literal>systemd.services.github-runner.serviceConfig</literal>),
-+          you have to use the <literal>serviceOverrides</literal> option
-+          now. Example:
-+        </para>
-+        <programlisting>
-+services.github-runner.serviceOverrides.SupplementaryGroups = [
-+  &quot;docker&quot;
-+];
-+</programlisting>
-+      </listitem>
-     </itemizedlist>
-   </section>
-   <section xml:id="sec-release-22.11-notable-changes">
-@@ -1025,6 +1043,13 @@ signald -d /var/lib/signald/db \
-           release notes</link> for more details.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          Configuring multiple GitHub runners is now possible through
-+          <literal>services.github-runners.&lt;name&gt;</literal>. The
-+          option <literal>services.github-runner</literal> remains.
-+        </para>
-+      </listitem>
-       <listitem>
-         <para>
-           <literal>github-runner</literal> gained support for ephemeral
-diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-index d61cf2967553..a3d6f0f5ca64 100644
---- a/nixos/doc/manual/release-notes/rl-2211.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2211.section.md
-@@ -316,12 +316,22 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
-   In a future release other paths will be allowed again and interpreted
-   relative to `services.syncthing.dataDir`.
- 
-+- `services.github-runner` and `services.github-runners.<name>` gained the option `serviceOverrides` which allows overriding the systemd `serviceConfig`. If you have been overriding the systemd service configuration (i.e., by defining `systemd.services.github-runner.serviceConfig`), you have to use the `serviceOverrides` option now. Example:
-+
-+  ```
-+  services.github-runner.serviceOverrides.SupplementaryGroups = [
-+    "docker"
-+  ];
-+  ```
-+
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
- ## Other Notable Changes {#sec-release-22.11-notable-changes}
- 
- - The `xplr` package has been updated from 0.18.0 to 0.19.0, which brings some breaking changes. See the [upstream release notes](https://github.com/sayanarijit/xplr/releases/tag/v0.19.0) for more details.
- 
-+- Configuring multiple GitHub runners is now possible through `services.github-runners.<name>`. The option `services.github-runner` remains.
-+
- - `github-runner` gained support for ephemeral runners and registrations using a personal access token (PAT) instead of a registration token. See `services.github-runner.ephemeral` and `services.github-runner.tokenFile` for details.
- 
- - A new module was added for the Saleae Logic device family, providing the options `hardware.saleae-logic.enable` and `hardware.saleae-logic.package`.
+The manual upgrade process recommended by upstream is very different, and should not result in downtime. It generally consists of restarting `mastodon-sidekiq` and `mastodon-streaming` (the latter only necessary for some releases), then reloading `mastodon-web` (which in the upstream unit sends SIGUSR1). Some releases may have additional steps. When this applies, it's usually running database migrations via `SKIP_POST_DEPLOYMENT_MIGRATIONS=true bundle exec rails db:migrate` before restarting/reloading services, and running `bundle exec rails db:migrate` afterwards.
+
+While it wouldn't necessarily always work, and would still do some unnecessary steps for minor releases, I think it should be feasible for the module to do a zero-downtime update. The general template would likely be:
+
+* Have a unit run `SKIP_POST_DEPLOYMENT_MIGRATIONS=true bundle exec rails db:migrate` before restarting/reloading anything
+* Keep the current restart behavior for `mastodon-sidekiq` and `mastodon-streaming`
+* Set `systemd.services.mastodon-web` so that `systemctl reload mastodon-web` sends SIGUSR1 like the upstream unit
+* Set `systemd.services.mastodon-web.reloadTriggers` so that it gets reloaded instead of restarted
+* Have `bundle exec rails db:migrate` run once all three services have been reloaded/restarted successfully
+
+I'm not fully sure how to implement this, but I think it should be possible.
+
+
+### Steps to reproduce
+Update the Mastodon package when using the NixOS module.
+
+
+## Technical details
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+ - system: `"aarch64-linux"`
+ - host os: `Linux 5.15.76, NixOS, 22.05 (Quokka), 22.05.20220616.760ed64`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.9.1`
+ - channels(root): `"nixos-22.05"`
+ - nixpkgs: `/nix/store/1wiw1x4n29nzaj1sp7kqmwg1xnhskb3d-source`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/200221
