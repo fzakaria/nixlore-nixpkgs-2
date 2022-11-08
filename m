@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gzstream: init at 1.5
-Date: Mon, 07 Nov 2022 23:56:16 +0000
-Message-ID: <110330.r1171251960@nixpkgs.nixlore.dev>
-In-Reply-To: <110330@nixpkgs.nixlore.dev>
-References: <110330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elfio: init at 3.8
+Date: Tue, 08 Nov 2022 06:25:35 +0000
+Message-ID: <110322.c1306698064@nixpkgs.nixlore.dev>
+In-Reply-To: <110322@nixpkgs.nixlore.dev>
+References: <110322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110330#pullrequestreview-1171251960
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110322#issuecomment-1306698064
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please rebase and recheck if this still works
+Another elfio expr was added to nixpkgs in the meantime: 3e231f033c5bd36ea23abaa7879c2d4a739995a4
