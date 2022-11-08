@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages: set meta.mainProgram
-Date: Mon, 07 Nov 2022 13:25:02 +0000
-Message-ID: <185683.merged.1667827502@nixpkgs.nixlore.dev>
-In-Reply-To: <185683@nixpkgs.nixlore.dev>
-References: <185683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] go_1_17: remove
+Date: Tue, 08 Nov 2022 07:57:56 +0000
+Message-ID: <185756.c1306776561@nixpkgs.nixlore.dev>
+In-Reply-To: <185756@nixpkgs.nixlore.dev>
+References: <185756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185683
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185756#issuecomment-1306776561
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3c9c4df6b331040bec3064ead0ebd428a179da9.
+`go-mockery`: https://github.com/NixOS/nixpkgs/pull/198849
