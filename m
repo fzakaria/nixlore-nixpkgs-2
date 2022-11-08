@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkcord4: init at 0.0.6
-Date: Tue, 08 Nov 2022 09:47:59 +0000
-Message-ID: <200179.c1306924689@nixpkgs.nixlore.dev>
-In-Reply-To: <200179@nixpkgs.nixlore.dev>
-References: <200179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inframap: init at 0.6.7
+Date: Tue, 08 Nov 2022 09:48:00 +0000
+Message-ID: <200169.c1306924711@nixpkgs.nixlore.dev>
+In-Reply-To: <200169@nixpkgs.nixlore.dev>
+References: <200169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200179#issuecomment-1306924689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200169#issuecomment-1306924711
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
