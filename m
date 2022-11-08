@@ -1,50 +1,42 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] blocky: embed version info
-Date: Tue, 08 Nov 2022 15:26:19 +0000
-Message-ID: <200215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] blocky: embed version info
+Date: Tue, 08 Nov 2022 15:26:20 +0000
+Message-ID: <200215.patch.c96ea5b98915@nixpkgs.nixlore.dev>
+In-Reply-To: <200215@nixpkgs.nixlore.dev>
+References: <200215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200215/commits/c96ea5b98915584f42b9a1b4d0b62bb66207ca37
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 Before:
-```
+
   $ blocky version
   [...]
   Version: undefined
-```
+
 After:
-```
+
   $ blocky version
   [...]
   Version: 0.19
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200215
-base-commit: 0ea6f4c9749d9bc9c079b901279613b441103aa2
+ pkgs/applications/networking/blocky/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/networking/blocky/default.nix b/pkgs/applications/networking/blocky/default.nix
+index 0f25fd0a8ec9..2d81b642099e 100644
+--- a/pkgs/applications/networking/blocky/default.nix
++++ b/pkgs/applications/networking/blocky/default.nix
+@@ -21,6 +21,8 @@ buildGoModule rec {
+ 
+   vendorSha256 = "sha256-fsMBL9qyhIrV6eAsqpSaNniibMdYRVBnl2KCzStvMGQ=";
+ 
++  ldflags = [ "-X github.com/0xERR0R/blocky/util.Version=${version}" ];
++
+   meta = with lib; {
+     description = "Fast and lightweight DNS proxy as ad-blocker for local network with many features.";
+     homepage = "https://0xerr0r.github.io/blocky";
