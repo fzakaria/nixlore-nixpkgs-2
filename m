@@ -1,70 +1,40 @@
-From: "Colin Arnott" <colin@urandom.co.uk>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inframap: init at 0.6.7
-Date: Tue, 08 Nov 2022 08:41:26 +0000
-Message-ID: <200169.patch.d7981c878884@nixpkgs.nixlore.dev>
-In-Reply-To: <200169@nixpkgs.nixlore.dev>
-References: <200169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nuclei: 2.7.8 -> 2.7.9
+Date: Tue, 08 Nov 2022 08:42:01 +0000
+Message-ID: <200170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200169/commits/d7981c878884b107a864690844756ada3542fb35
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200170
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #185136
----
- .../networking/cluster/inframap/default.nix   | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/applications/networking/cluster/inframap/default.nix
+###### Description of changes
+https://github.com/projectdiscovery/nuclei/releases/tag/v2.7.9
 
-diff --git a/pkgs/applications/networking/cluster/inframap/default.nix b/pkgs/applications/networking/cluster/inframap/default.nix
-new file mode 100644
-index 000000000000..38307cadc765
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/inframap/default.nix
-@@ -0,0 +1,30 @@
-+{ buildGoModule
-+, fetchFromGitHub
-+, lib
-+}:
-+buildGoModule rec {
-+  pname = "inframap";
-+  version = "0.6.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "cycloidio";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-Ol2FkCP7Wq7FcwOaDw9d20v4jkNIfewdMErz/kJR0/g=";
-+  };
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/cycloidio/inframap/cmd.Version=${version}"
-+  ];
-+
-+  vendorHash = "sha256-fD/u0gYfbhyYWjXtBDtL7zWRu7b7mzpLPEjB+ictP6o=";
-+
-+  meta = with lib; {
-+    description = "Read your tfstate or HCL to generate a graph specific for each provider, showing only the resources that are most important/relevant.";
-+    homepage = "https://github.com/cycloidio/inframap";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ urandom ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8e0eae0abd0d..746c27cf1209 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29547,6 +29547,8 @@ with pkgs;
- 
-   imhex = callPackage ../applications/editors/imhex { };
- 
-+  inframap = callPackage ../applications/networking/cluster/inframap {};
-+
-   inkcut = libsForQt5.callPackage ../applications/misc/inkcut { };
- 
-   inklingreader = callPackage ../tools/misc/inklingreader { };
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200170
+base-commit: d1fb88de3e768e5613b136a292f9bdefd88a77ed
