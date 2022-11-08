@@ -1,29 +1,17 @@
-From: "booklearner" <booklearner@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/alps: init module
-Date: Sun, 06 Nov 2022 21:00:55 +0000
-Message-ID: <180598.rc1014891693@nixpkgs.nixlore.dev>
-In-Reply-To: <180598.rc1014638987@nixpkgs.nixlore.dev>
-References: <180598@nixpkgs.nixlore.dev> <180598.rc1014638987@nixpkgs.nixlore.dev>
+Subject: Re: mopidy-ytmusic breaks on ytmusicapi-v0.22.0
+Date: Tue, 08 Nov 2022 18:06:09 +0000
+Message-ID: <181027.c1307628034@nixpkgs.nixlore.dev>
+In-Reply-To: <181027@nixpkgs.nixlore.dev>
+References: <181027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/180598#discussion_r1014891693
-X-GitHub-Login: booklearner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/181027#issuecomment-1307628034
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/alps.nix b/nixos/modules/services/web-apps/alps.nix
-> @@ -0,0 +1,96 @@
-> [...]
-> +        '';
-> +      };
-> +    };
-> +
-> +    smtps = {
-> +      port = mkOption {
-> +        type = types.port;
-> +        default = 445;
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Good catch, thanks!
-
-I opened a PR to fix this: https://github.com/NixOS/nixpkgs/pull/199905
+https://discourse.nixos.org/t/unable-to-install-mopidy-and-mopidy-ytmusic-plugin/23079/2
