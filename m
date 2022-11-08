@@ -1,16 +1,25 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix for darwin build.
-Date: Tue, 08 Nov 2022 20:54:16 +0000
-Message-ID: <200145.c1307813238@nixpkgs.nixlore.dev>
-In-Reply-To: <200145@nixpkgs.nixlore.dev>
-References: <200145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] root: enable davix and ssl support
+Date: Tue, 08 Nov 2022 20:55:01 +0000
+Message-ID: <200096.rc1017103611@nixpkgs.nixlore.dev>
+In-Reply-To: <200096.rc1016216817@nixpkgs.nixlore.dev>
+References: <200096@nixpkgs.nixlore.dev> <200096.rc1016216817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200145#issuecomment-1307813238
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200096#discussion_r1017103611
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Artturin : Split into three commits, one for each project
-@Atemu : Addressed review comments and added comments in the patch sections.
+> diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
+> @@ -66,6 +68,7 @@ stdenv.mkDerivation rec {
+>  
+>    nativeBuildInputs = [ makeWrapper cmake pkg-config git ];
+>    buildInputs = [
+> +    davix
+
+Applied the suggested change by `let`ting
+```
+enableDavix = !davix.meta.broken;
+```
