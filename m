@@ -1,76 +1,68 @@
 From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] dune_3: 3.4.1 -> 3.5.0
-Date: Tue, 08 Nov 2022 08:15:28 +0000
-Message-ID: <200164.patch.e4541fe46b18@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ocaml-lsp: 1.14.1 -> 1.14.2
+Date: Tue, 08 Nov 2022 08:15:29 +0000
+Message-ID: <200164.patch.68dd3b7de2b9@nixpkgs.nixlore.dev>
 In-Reply-To: <200164@nixpkgs.nixlore.dev>
 References: <200164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200164/commits/e4541fe46b181d7487641af713304642405d8005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200164/commits/68dd3b7de2b9222d80b555b3c98d6f1dde3e77d3
 X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/dune-action-plugin/default.nix | 4 ++--
- pkgs/development/ocaml-modules/dune-rpc/default.nix           | 4 ++--
- pkgs/development/tools/ocaml/dune/3.nix                       | 4 ++--
- 3 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/ocaml-modules/ocaml-lsp/default.nix  | 5 +++--
+ pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix  | 4 ++--
+ pkgs/development/ocaml-modules/ocamlc-loc/default.nix | 2 +-
+ 3 files changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/dune-action-plugin/default.nix b/pkgs/development/ocaml-modules/dune-action-plugin/default.nix
-index 1892c0dbada8..1f101a35a585 100644
---- a/pkgs/development/ocaml-modules/dune-action-plugin/default.nix
-+++ b/pkgs/development/ocaml-modules/dune-action-plugin/default.nix
+diff --git a/pkgs/development/ocaml-modules/ocaml-lsp/default.nix b/pkgs/development/ocaml-modules/ocaml-lsp/default.nix
+index f5b69a3b1e3a..b5cf8d3fe1cb 100644
+--- a/pkgs/development/ocaml-modules/ocaml-lsp/default.nix
++++ b/pkgs/development/ocaml-modules/ocaml-lsp/default.nix
 @@ -1,4 +1,4 @@
--{ lib, buildDunePackage, dune_3, dune-glob, dune-private-libs }:
-+{ lib, buildDunePackage, dune_3, dune-glob, dune-private-libs, dune-rpc }:
+-{ lib, buildDunePackage, lsp, xdg, re, fiber, makeWrapper, dot-merlin-reader, spawn }:
++{ lib, buildDunePackage, lsp, xdg, re, fiber, makeWrapper, dot-merlin-reader, spawn, ocamlc-loc }:
  
  buildDunePackage rec {
-   pname = "dune-action-plugin";
-@@ -8,7 +8,7 @@ buildDunePackage rec {
+   pname = "ocaml-lsp-server";
+@@ -7,7 +7,8 @@ buildDunePackage rec {
  
-   dontAddPrefix = true;
+   buildInputs = lsp.buildInputs ++ [ lsp re ]
+   ++ lib.optional (lib.versionAtLeast version "1.9") spawn
+-  ++ lib.optionals (lib.versionAtLeast version "1.10") [ fiber xdg ];
++  ++ lib.optionals (lib.versionAtLeast version "1.10") [ fiber xdg ]
++  ++ lib.optional (lib.versionAtLeast version "1.14.2") ocamlc-loc;
  
--  propagatedBuildInputs = [ dune-glob dune-private-libs ];
-+  propagatedBuildInputs = [ dune-glob dune-private-libs dune-rpc ];
+   nativeBuildInputs = [ makeWrapper ];
  
-   preBuild = ''
-     rm -r vendor/csexp
-diff --git a/pkgs/development/ocaml-modules/dune-rpc/default.nix b/pkgs/development/ocaml-modules/dune-rpc/default.nix
-index c0b2d9581698..569be123794c 100644
---- a/pkgs/development/ocaml-modules/dune-rpc/default.nix
-+++ b/pkgs/development/ocaml-modules/dune-rpc/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildDunePackage, dune_3, stdune, ordering, pp, xdg, dyn }:
-+{ lib, buildDunePackage, dune_3, csexp, stdune, ordering, pp, xdg, dyn }:
+diff --git a/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix b/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix
+index 41cf9fd32290..b2c43babcf60 100644
+--- a/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix
++++ b/pkgs/development/ocaml-modules/ocaml-lsp/jsonrpc.nix
+@@ -13,8 +13,8 @@ let params =
+   if lib.versionAtLeast ocaml.version "4.14"
+   then {
+     name = "lsp";
+-    version = "1.14.1";
+-    sha256 = "sha256-5kxMM90Dd5H8yb7f1NYV3abRaePqztFQ82VTnayradk=";
++    version = "1.14.2";
++    sha256 = "sha256-1R+HYaGbPLGDs5DMN3jmnrZFMhMmPUHgF+s+yNzIVJQ=";
+   } else if lib.versionAtLeast ocaml.version "4.13"
+   then {
+     name = "jsonrpc";
+diff --git a/pkgs/development/ocaml-modules/ocamlc-loc/default.nix b/pkgs/development/ocaml-modules/ocamlc-loc/default.nix
+index 931f40e0d23b..3f2d9c013c45 100644
+--- a/pkgs/development/ocaml-modules/ocamlc-loc/default.nix
++++ b/pkgs/development/ocaml-modules/ocamlc-loc/default.nix
+@@ -12,7 +12,7 @@ buildDunePackage {
+     rm -rf vendor/pp
+   '';
  
- buildDunePackage rec {
-   pname = "dune-rpc";
-@@ -8,7 +8,7 @@ buildDunePackage rec {
+-  minimumOCamlVersion = "4.08";
++  minimalOCamlVersion = "4.08";
  
-   dontAddPrefix = true;
+   propagatedBuildInputs = [ dyn ];
  
--  buildInputs = [ stdune ordering pp xdg dyn ];
-+  propagatedBuildInputs = [ csexp stdune ordering pp xdg dyn ];
- 
-   preBuild = ''
-     rm -r vendor/csexp
-diff --git a/pkgs/development/tools/ocaml/dune/3.nix b/pkgs/development/tools/ocaml/dune/3.nix
-index 01145e0237cb..28cef688d0df 100644
---- a/pkgs/development/tools/ocaml/dune/3.nix
-+++ b/pkgs/development/tools/ocaml/dune/3.nix
-@@ -6,11 +6,11 @@ else
- 
- stdenv.mkDerivation rec {
-   pname = "dune";
--  version = "3.4.1";
-+  version = "3.5.0";
- 
-   src = fetchurl {
-     url = "https://github.com/ocaml/dune/releases/download/${version}/dune-${version}.tbz";
--    sha256 = "sha256-KZ+jPP/BCMwm/1nV/J0J9ssKs6woC/I6ARTP3AtAxsU=";
-+    sha256 = "sha256-d71MZwQ1n64ZaWNs/DzXpRe6NgSBnvickZwHYrUJNhA=";
-   };
- 
-   nativeBuildInputs = [ ocaml findlib ];
