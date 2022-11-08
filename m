@@ -1,53 +1,40 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pixman: add some key reverse dependencies to passthru.tests
-Date: Tue, 08 Nov 2022 20:17:23 +0000
-Message-ID: <200254.patch.e85548d41bf7@nixpkgs.nixlore.dev>
-In-Reply-To: <200254@nixpkgs.nixlore.dev>
-References: <200254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsi686Linux.mumble: fix build
+Date: Tue, 08 Nov 2022 20:17:28 +0000
+Message-ID: <200229.rc1017074973@nixpkgs.nixlore.dev>
+In-Reply-To: <200229.patch.379fc293524c@nixpkgs.nixlore.dev>
+References: <200229@nixpkgs.nixlore.dev> <200229.patch.379fc293524c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200254/commits/e85548d41bf7f5c7531c6fc97ecf4f9fddf0afc4
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200229#discussion_r1017074973
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pixman/default.nix | 20 ++++++++++++++++++-
- 1 file changed, 19 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
+> @@ -108,6 +108,17 @@ let
+> [...]
+> +      # fixes 'static assertion failed: static_assert(sizeof(CCameraAngles) == 0x408, "");'
+> +      # when compiling pkgsi686Linux.mumble, which is a dependency of x64 mumble_overlay
+> +      # https://github.com/mumble-voip/mumble/pull/5850
+> +      # Remove with next version update
+> +      (fetchpatch {
+> +        url = "https://github.com/mumble-voip/mumble/commit/13c051b36b387356815cff5d685bc628b74ba136.patch";
+> +        hash = "sha256-S97UgvZXNGEJPM9yYbacHhIZEqqXiVf2MroZxWjZRBI=";
+> +      })
 
-diff --git a/pkgs/development/libraries/pixman/default.nix b/pkgs/development/libraries/pixman/default.nix
-index ffdaeaef035a..0407f208574c 100644
---- a/pkgs/development/libraries/pixman/default.nix
-+++ b/pkgs/development/libraries/pixman/default.nix
-@@ -1,4 +1,18 @@
--{ lib, stdenv, fetchurl, pkg-config, libpng, glib /*just passthru*/ }:
-+{ lib
-+, stdenv
-+, fetchurl
-+, pkg-config
-+, libpng
-+, glib /*just passthru*/
-+
-+# for passthru.tests
-+, cairo
-+, qemu
-+, scribus
-+, tigervnc
-+, wlroots
-+, xwayland
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "pixman";
-@@ -26,6 +40,10 @@ stdenv.mkDerivation rec {
- 
-   postInstall = glib.flattenInclude;
- 
-+  passthru.tests = {
-+    inherit cairo qemu scribus tigervnc wlroots xwayland;
-+  };
-+
-   meta = with lib; {
-     homepage = "http://pixman.org";
-     description = "A low-level library for pixel manipulation";
+```
+building '/nix/store/5508mgiigpyjvmlf3dqbf33c1aa4b0c6-13c051b36b387356815cff5d685bc628b74ba136.patch.drv'...
+
+trying https://github.com/mumble-voip/mumble/commit/13c051b36b387356815cff5d685bc628b74ba136.patch
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   890  100   890    0     0   3231      0 --:--:-- --:--:-- --:--:--  3236
+error: hash mismatch in fixed-output derivation '/nix/store/5508mgiigpyjvmlf3dqbf33c1aa4b0c6-13c051b36b387356815cff5d685bc628b74ba136.patch.drv':
+         specified: sha256-S97UgvZXNGEJPM9yYbacHhIZEqqXiVf2MroZxWjZRBI=
+            got:    sha256-Rq8fb6NFd4DCNWm6OOMYIP7tBllufmQcB5CSxPU4qqg=
+error: 1 dependencies of derivation '/nix/store/w2fplj51sbjqg7gw8kg88fxdwacgf18r-mumble-1.4.287.drv' failed to build
+```
+
+:thinking:
