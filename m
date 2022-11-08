@@ -1,28 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sheldon: init at 0.6.6
-Date: Tue, 08 Nov 2022 03:11:47 +0000
-Message-ID: <177024.rc1016102248@nixpkgs.nixlore.dev>
-In-Reply-To: <177024.patch.bcd08d6dc188@nixpkgs.nixlore.dev>
-References: <177024@nixpkgs.nixlore.dev> <177024.patch.bcd08d6dc188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] GitHub runners: configurable user, environment, and service overrides + multiple runners
+Date: Tue, 08 Nov 2022 15:17:08 +0000
+Message-ID: <176691.c1307383459@nixpkgs.nixlore.dev>
+In-Reply-To: <176691@nixpkgs.nixlore.dev>
+References: <176691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177024#discussion_r1016102248
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176691#issuecomment-1307383459
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/sheldon/default.nix b/pkgs/tools/misc/sheldon/default.nix
-> @@ -0,0 +1,60 @@
-> +{ lib
-> +, stdenv
-> +, fetchCrate
-> +, rustPlatform
-> +, pkg-config
-> +, openssl
-> +, installShellFiles
-> +, Security
+This seems to have broken our github runner’s access to the docker daemon:
 
-`error: Function called without required argument "Security" at ...`
-
-fix in https://github.com/NixOS/nixpkgs/pull/200123
+```
+ Got permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Post "http://%2Fvar%2Frun%2Fdocker.sock/v1.24/auth": dial unix /var/run/docker.sock: connect: permission denied
+ ```
+ 
+ I haven’t yet checked, but on first look the github runner does not have a user id anymore. 
+ 
+ 
+ Please, *please* be more careful with stuff like this. Look at this commit, how is anybody expected to review this? https://github.com/NixOS/nixpkgs/commit/998083f2adb123f4bad30309f0994b9db9190b3d
