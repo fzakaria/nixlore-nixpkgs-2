@@ -1,15 +1,16 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix for darwin build.
-Date: Tue, 08 Nov 2022 06:32:42 +0000
-Message-ID: <200145.c1306703466@nixpkgs.nixlore.dev>
-In-Reply-To: <200145@nixpkgs.nixlore.dev>
-References: <200145@nixpkgs.nixlore.dev>
+Subject: fxload does not support USB3 devices using the -fx3 flag
+Date: Tue, 08 Nov 2022 06:37:57 +0000
+Message-ID: <200152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200145#issuecomment-1306703466
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200152
+X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build uhdm surelog yosys-symbiflow
+Package `fxload` does not support USB3 devices using the -fx3 flag
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/200152
