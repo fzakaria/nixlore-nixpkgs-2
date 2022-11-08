@@ -1,15 +1,16 @@
-From: "nipeharefa" <nipeharefa@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iterm2: 3.4.15 -> 3.4.16
-Date: Tue, 08 Nov 2022 15:31:07 +0000
-Message-ID: <194770.closed.1667921467@nixpkgs.nixlore.dev>
-In-Reply-To: <194770@nixpkgs.nixlore.dev>
-References: <194770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] audacity: 3.1.3 -> 3.2.1, add aarch64-darwin support
+Date: Tue, 08 Nov 2022 22:32:03 +0000
+Message-ID: <194937.c1307928288@nixpkgs.nixlore.dev>
+In-Reply-To: <194937@nixpkgs.nixlore.dev>
+References: <194937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194770
-X-GitHub-Login: nipeharefa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194937#issuecomment-1307928288
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+audacity-gtk2 was the only way to run audacity on plasma due to https://github.com/NixOS/nixpkgs/issues/149812
+it's sad I can't use audacity anymore on NixOS
