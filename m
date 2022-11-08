@@ -1,23 +1,17 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] teensy-loader-cli: 2.1+unstable=2021-04-10 -> 2.2
-Date: Tue, 08 Nov 2022 12:44:28 +0000
-Message-ID: <198461.rc1016586395@nixpkgs.nixlore.dev>
-In-Reply-To: <198461.rc1016584176@nixpkgs.nixlore.dev>
-References: <198461@nixpkgs.nixlore.dev> <198461.rc1016584176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] b2sum: unstable-2018-06-11 -> 20190724
+Date: Tue, 08 Nov 2022 12:45:08 +0000
+Message-ID: <198456.c1307159652@nixpkgs.nixlore.dev>
+In-Reply-To: <198456@nixpkgs.nixlore.dev>
+References: <198456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198461#discussion_r1016586395
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198456#issuecomment-1307159652
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/embedded/teensy-loader-cli/default.nix b/pkgs/development/embedded/teensy-loader-cli/default.nix
-> @@ -6,15 +6,15 @@
->  , libusb-compat-0_1
->  }:
->  
-> -stdenv.mkDerivation rec {
-> + stdenv.mkDerivation (finalAttrs: {
+@AndersonTorres there is no real advantage of using finalAttrs over rec. Overlays completely overwrite src most of the time anyway. But it is still pretty new, most likely has some weird edge cases and performance bad when nested. I would highly prefer if we don't use it villy nilly in some packages.
 
-Then how should I reuse the version attribute for `src.rev`?
+Also from a reviewer perspective it is unnecessary to suggest it here.
