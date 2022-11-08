@@ -1,45 +1,42 @@
-From: "figsoda" <figsoda@pm.me>
+From: "chxp82q" <chxp82q@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-deny: 0.13.4 -> 0.13.5
-Date: Tue, 08 Nov 2022 20:41:37 +0000
-Message-ID: <200257.patch.7cd98460eb14@nixpkgs.nixlore.dev>
-In-Reply-To: <200257@nixpkgs.nixlore.dev>
-References: <200257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discocss: 0.2.0 -> 0.2.1
+Date: Tue, 08 Nov 2022 20:42:17 +0000
+Message-ID: <200258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200257/commits/7cd98460eb14cee970fcbd85be5371f6e9f811b0
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200258
+X-GitHub-Login: chxp82q
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-deny/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
+Bump discocss to [0.2.1, released on November 8, 2022](https://github.com/mlvzk/discocss/releases/tag/v0.2.1)
 
-diff --git a/pkgs/development/tools/rust/cargo-deny/default.nix b/pkgs/development/tools/rust/cargo-deny/default.nix
-index 869c5efaf643..3d4b82b8edee 100644
---- a/pkgs/development/tools/rust/cargo-deny/default.nix
-+++ b/pkgs/development/tools/rust/cargo-deny/default.nix
-@@ -11,19 +11,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-deny";
--  version = "0.13.4";
-+  version = "0.13.5";
- 
-   src = fetchFromGitHub {
-     owner = "EmbarkStudios";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-GmuBWvDy4UfEvR3znj8BQiIHzu5KSY4rgOc+I/GGJZU=";
-+    sha256 = "sha256-fwuAUsqVEL9MCjNoUBPQI78u+c289cbNCB4Kh8VM/vo=";
-   };
- 
-   # enable pkg-config feature of zstd
-   cargoPatches = [ ./zstd-pkg-config.patch ];
- 
--  cargoSha256 = "sha256-Mm/IzEAOSDbO9c+C12Y6BNHlxKVVM+gOK1mGLtaJO2A=";
-+  cargoSha256 = "sha256-hnD/xZtQRVABTtdxqNcJYIsGuklNT8dxr5wpAlP/Qqs=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+This release include changes from https://github.com/mlvzk/discocss/commit/de4cea6d9db2ae780e6dd50a0494111a29628441, which is necessary to get the home-manager module for discocss working, as said in https://github.com/nix-community/home-manager/pull/3297.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200258
+base-commit: 9f1f990aee8ca8bc847bf41feabe0d91d8a59dc4
