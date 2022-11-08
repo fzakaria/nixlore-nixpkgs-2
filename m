@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.google-cloud-spanner: 3.22.2 -> 3.23.0
-Date: Tue, 08 Nov 2022 08:25:46 +0000
-Message-ID: <200137.merged.1667895946@nixpkgs.nixlore.dev>
-In-Reply-To: <200137@nixpkgs.nixlore.dev>
-References: <200137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferretdb: 0.6.0 -> 0.6.1
+Date: Tue, 08 Nov 2022 08:26:04 +0000
+Message-ID: <200081.merged.1667895964@nixpkgs.nixlore.dev>
+In-Reply-To: <200081@nixpkgs.nixlore.dev>
+References: <200081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200137
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200081
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 162da92995266e596d365eb2cb29ef9c6c1adbe8.
+Merged into master as b0014900e9a16495a96aa298ce56a50472c95998.
