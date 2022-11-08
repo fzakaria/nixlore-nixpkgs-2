@@ -1,39 +1,44 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "cwyc" <cwyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: fix running EFI VM images on aarch64-darwin
-Date: Tue, 08 Nov 2022 01:23:53 +0000
-Message-ID: <200106.c1306478672@nixpkgs.nixlore.dev>
-In-Reply-To: <200106@nixpkgs.nixlore.dev>
-References: <200106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] webp-pixbuf-loader: 0.0.6 -> 0.0.7
+Date: Tue, 08 Nov 2022 01:31:55 +0000
+Message-ID: <200121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200106#issuecomment-1306478672
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200121
+X-GitHub-Login: cwyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 200106` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
+Updates package.
+Includes changes to build procedure because upstream was restructured to leave loaders.cache generation to the distribution.
 
-  6 packages marked as broken and skipped:
+Changelog: https://github.com/aruiz/webp-pixbuf-loader/releases/tag/0.0.7
+`meson improvements and BSD compatibility`
 
-- collectd
-- perl534Packages.SysVirt
-- perl536Packages.SysVirt
-- python310Packages.guestfs
-- python39Packages.guestfs
-- virt-manager-qt
+###### Things done
 
-  12 packages built:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- appvm
-- docker-machine-kvm
-- libvirt
-- libvirt-glib
-- nixops_unstable
-- python310Packages.libvirt
-- python39Packages.libvirt
-- rubyPackages.ruby-libvirt (rubyPackages_2_7.ruby-libvirt)
-- rubyPackages_3_0.ruby-libvirt
-- rubyPackages_3_1.ruby-libvirt
-- virt-manager
-- virt-viewer
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200121
+base-commit: 77ff917232e40178e76e884b2ab4f036ad35202d
