@@ -1,23 +1,17 @@
-From: "sweenu" <sweenu@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goeland: init at version 0.11.0
-Date: Tue, 08 Nov 2022 17:58:26 +0000
-Message-ID: <199526.rc1016955138@nixpkgs.nixlore.dev>
-In-Reply-To: <199526.rc1016518397@nixpkgs.nixlore.dev>
-References: <199526@nixpkgs.nixlore.dev> <199526.rc1016518397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] nixos/grafana: documentation/warning improvements after #191768
+Date: Tue, 08 Nov 2022 19:12:13 +0000
+Message-ID: <199150.c1307707987@nixpkgs.nixlore.dev>
+In-Reply-To: <199150@nixpkgs.nixlore.dev>
+References: <199150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199526#discussion_r1016955138
-X-GitHub-Login: sweenu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199150#issuecomment-1307707987
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -37932,4 +37932,6 @@ with pkgs;
->    aitrack = libsForQt5.callPackage ../applications/misc/aitrack { };
->  
->    widevine-cdm = callPackage ../applications/networking/browsers/misc/widevine-cdm.nix { };
-> +
-> +  goeland = callPackage ../applications/misc/goeland { };
+Took the liberty to mark this as blocker: the doc fixes are actually relevant for a smooth upgrade path of Grafana.
 
-done
+EDIT: it's ready to review though.
