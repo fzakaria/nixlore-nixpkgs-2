@@ -1,36 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nextcloud25: use openssl 1.1 as a PHP extension to fix RC4 encryption
-Date: Tue, 08 Nov 2022 23:24:51 +0000
-Message-ID: <198470.rc1017217898@nixpkgs.nixlore.dev>
-In-Reply-To: <198470.rc1017197867@nixpkgs.nixlore.dev>
-References: <198470@nixpkgs.nixlore.dev> <198470.rc1017197867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] wxGTK30-gtk2: migrate most packages to wxGTK{32,30-gtk3}
+Date: Tue, 08 Nov 2022 23:42:59 +0000
+Message-ID: <198552.rc1017229883@nixpkgs.nixlore.dev>
+In-Reply-To: <198552.patch.e0e6444e5058@nixpkgs.nixlore.dev>
+References: <198552@nixpkgs.nixlore.dev> <198552.patch.e0e6444e5058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198470#discussion_r1017217898
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198552#discussion_r1017229883
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-> @@ -88,32 +88,32 @@ in {
->  
->      enableBrokenCiphersForSSE = mkOption {
->        type = types.bool;
-> -      # Workaround can be removed at backport-time for 22.11.
-> -      default = !(versionOlder stateVersion "22.11");
-> +      default = versionOlder stateVersion "22.11";
+> diff --git a/pkgs/applications/science/misc/boinc/default.nix b/pkgs/applications/science/misc/boinc/default.nix
+> @@ -45,11 +81,7 @@ stdenv.mkDerivation rec {
+> [...]
+>      homepage = "https://boinc.berkeley.edu/";
+>      license = licenses.lgpl2Plus;
+> -    platforms = platforms.linux;  # arbitrary choice
+> -    # checking for gcc options needed to detect all undeclared functions... cannot detect
+> -    # configure: error: in `/build/boinc-7.18.1-src':
+> -    # configure: error: cannot make gcc report undeclared builtins
+> -    broken = stdenv.isAarch64;
+> +    platforms = platforms.linux; # arbitrary choice
 
-@drupol I guess the confusion stems from the ordering of the arguments (and I can totally relate to that, I always have to think twice as well, otherwise I would've spotted it yesterday already ;-) )
-
-`versionOlder` evaluates to `true` if the first argument is smaller (i.e. older) than the second one:
+```suggestion
+    platforms = platforms.linux;
 ```
-nix-repl> :l <nixpkgs/lib>
-Added 402 variables.
-
-nix-repl> stateVersion = "22.05"
-
-nix-repl> versionOlder stateVersion "22.11"
-true
-```
-And this is precisely what we want.
