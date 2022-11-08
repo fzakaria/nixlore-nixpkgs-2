@@ -1,15 +1,17 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenAL gives wrong include and libs path with pkg-config
-Date: Thu, 08 Sep 2022 15:58:48 +0000
-Message-ID: <167528.c1240913363@nixpkgs.nixlore.dev>
-In-Reply-To: <167528@nixpkgs.nixlore.dev>
-References: <167528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/networkd: reimplement useDHCP in a sensible way
+Date: Tue, 08 Nov 2022 21:18:29 +0000
+Message-ID: <167327.c1307838032@nixpkgs.nixlore.dev>
+In-Reply-To: <167327@nixpkgs.nixlore.dev>
+References: <167327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/167528#issuecomment-1240913363
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167327#issuecomment-1307838032
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does search-out.patch actually apply? The code in 1.22.2 is different, so it's very surprising if it applies cleanly. It's possible to set `-DALSOFT_SEARCH_INSTALL_DATADIR=ON` instead of the patch.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/plans-for-the-networkd-infrastructure/23086/3
