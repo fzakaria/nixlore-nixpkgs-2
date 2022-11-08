@@ -1,17 +1,16 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gradle: 7.5 -> 7.5.1, 6.9.2 -> 6.9.3
-Date: Tue, 08 Nov 2022 07:24:28 +0000
-Message-ID: <200035.r1171549047@nixpkgs.nixlore.dev>
-In-Reply-To: <200035@nixpkgs.nixlore.dev>
-References: <200035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2022-11-05
+Date: Tue, 08 Nov 2022 07:39:42 +0000
+Message-ID: <199725.c1306759702@nixpkgs.nixlore.dev>
+In-Reply-To: <199725@nixpkgs.nixlore.dev>
+References: <199725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200035#pullrequestreview-1171549047
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199725#issuecomment-1306759702
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: liff <liff@users.noreply.github.com>
+- [x] `pixman` on `aarch64-darwin`; for details see the _failed_ attempt to fix:
+  https://github.com/NixOS/nixpkgs/pull/200156
