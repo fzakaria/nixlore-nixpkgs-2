@@ -1,67 +1,40 @@
-From: "Henner Zeller" <h.zeller@acm.org>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] yosys-symbiflow: 2022.09.27 -> 2022.11.07
-Date: Tue, 08 Nov 2022 05:21:57 +0000
-Message-ID: <200145.patch.ec912ab1dda0@nixpkgs.nixlore.dev>
-In-Reply-To: <200145@nixpkgs.nixlore.dev>
-References: <200145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.nvidia_x11.open: set platforms to only x86_64-linux
+Date: Tue, 08 Nov 2022 05:24:20 +0000
+Message-ID: <200146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200145/commits/ec912ab1dda065810d3f8344de58d0012aefe156
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200146
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update plugins to be compatible with latest surelog/uhdm (1.45).
-Also fix expected googletest path so that it comes from the
-nix environment, not third_party/.
+###### Description of changes
+ZHF: #199919
 
-Signed-off-by: Henner Zeller <h.zeller@acm.org>
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../compilers/yosys/plugins/symbiflow.nix            | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/compilers/yosys/plugins/symbiflow.nix b/pkgs/development/compilers/yosys/plugins/symbiflow.nix
-index 97f0cdb7b5fa..31e429284c06 100644
---- a/pkgs/development/compilers/yosys/plugins/symbiflow.nix
-+++ b/pkgs/development/compilers/yosys/plugins/symbiflow.nix
-@@ -9,16 +9,17 @@
- , yosys-symbiflow
- , uhdm
- , surelog
-+, flatbuffers
- }: let
- 
-   src = fetchFromGitHub {
-     owner  = "chipsalliance";
-     repo   = "yosys-f4pga-plugins";
--    rev    = "27208ce08200a5e89e3bd4f466bc68824df38c32";
--    hash   = "sha256-S7txjzlIp+idWIfp/DDOznluA3aMFfosMUt5dvi+g44=";
-+    rev    = "e23ff6db487da9ceea576c53ac33853566c3a84e";
-+    hash   = "sha256-HJ4br6lQwRrcnkLgV3aecr3T3zcPzA11MfxhRjwIb0I=";
-   };
- 
--  version = "2022.09.27";
-+  version = "2022.11.07";
- 
-   # Supported symbiflow plugins.
-   #
-@@ -60,6 +61,7 @@ in lib.genAttrs plugins (plugin: stdenv.mkDerivation (rec {
-   patches = lib.optional ( plugin == "ql-qlf" ) ./symbiflow-pmgen.patch;
- 
-   preBuild = ''
-+    export LDFLAGS="-L${flatbuffers}/lib"
-     mkdir -p ql-qlf-plugin/pmgen
-   ''
-   + lib.optionalString ( plugin == "ql-qlf" ) ''
-@@ -68,8 +70,8 @@ in lib.genAttrs plugins (plugin: stdenv.mkDerivation (rec {
- 
-   # Providing a symlink avoids the need for patching the test makefile
-   postUnpack = ''
--    mkdir -p source/third_party/googletest/googletest/build/
--    ln -s ${static_gtest}/lib source/third_party/googletest/googletest/build/lib
-+    mkdir -p source/third_party/googletest/build/
-+    ln -s ${static_gtest}/lib source/third_party/googletest/build/lib
-   '';
- 
-   makeFlags = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/200146
+base-commit: 54d0a38a902c6618170aac0c218082d21cd5aac6
