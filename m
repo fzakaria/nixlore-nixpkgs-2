@@ -1,33 +1,27 @@
-From: "i-am-logger" <i-am-logger@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fxload does not support USB3 devices using the -fx3 flag
-Date: Tue, 08 Nov 2022 07:39:38 +0000
-Message-ID: <200152.c1306759651@nixpkgs.nixlore.dev>
-In-Reply-To: <200152@nixpkgs.nixlore.dev>
-References: <200152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchgit: make sparseCheckout a list of strings
+Date: Tue, 08 Nov 2022 07:40:43 +0000
+Message-ID: <200082.rc1016235637@nixpkgs.nixlore.dev>
+In-Reply-To: <200082.rc1015989472@nixpkgs.nixlore.dev>
+References: <200082@nixpkgs.nixlore.dev> <200082.rc1015989472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200152#issuecomment-1306759651
-X-GitHub-Login: i-am-logger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200082#discussion_r1016235637
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found the implementation of `fxload` under `libusb` here: https://github.com/libusb/libusb/blob/master/examples/fxload.c
+> diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
+> @@ -55,12 +55,14 @@ in
+> [...]
+> +assert nonConeMode -> (sparseCheckout != []);
+>  
+>  if md5 != "" then
+>    throw "fetchgit does not support md5 anymore, please use sha256"
+>  else if hash != "" && sha256 != "" then
+>    throw "Only one of sha256 or hash can be set"
+> +else if builtins.isString sparseCheckout then
+> +  throw "Passing a (multi-line) string is not supported anymore, please provide files/patterns as a list of strings"
 
-not sure if this is something that should be added to `libusb` by compiling also the examples... 
-
-Something like: 
-
-```nix
-hardware.libusb = { 
-  enable = true;
-  examples = true;
-};
-```
-or as exist today
-```nix
-environment.systemPackages = [
-  libusb
-  fxload # current old one
-];
-```
+Rephrased mentioning `sparseCheckout`.
