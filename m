@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_5: 5.2.0 -> 5.3.2
-Date: Tue, 08 Nov 2022 21:25:25 +0000
-Message-ID: <200033.rc1017128131@nixpkgs.nixlore.dev>
-In-Reply-To: <200033.rc1016956159@nixpkgs.nixlore.dev>
-References: <200033@nixpkgs.nixlore.dev> <200033.rc1016956159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.deep-translator: 1.9.0 -> 1.9.1
+Date: Tue, 08 Nov 2022 21:44:46 +0000
+Message-ID: <199792.merged.1667943886@nixpkgs.nixlore.dev>
+In-Reply-To: <199792@nixpkgs.nixlore.dev>
+References: <199792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200033#discussion_r1017128131
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199792
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -16367,7 +16367,7 @@ with pkgs;
->      inherit (darwin.apple_sdk.frameworks) CoreServices;
->    };
->  
-> -  buildBazelPackage = callPackage ../build-support/build-bazel-package { };
-> +  buildBazelPackage = (if stdenv.isDarwin then darwin.apple_sdk_11_0.callPackage else callPackage) ../build-support/build-bazel-package { };
-
-This is wrong in the PR and shouldn't be used like this.
-
-```suggestion
-  buildBazelPackage = darwin.apple_sdk_11_0.callPackage ../build-support/build-bazel-package { };
-```
+Merged into master as 51cdbc83ed14032987a49adaa604f2f60a0aed1e.
