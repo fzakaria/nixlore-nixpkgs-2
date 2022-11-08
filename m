@@ -1,63 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.smbprotocol: add changelog to meta
-Date: Tue, 08 Nov 2022 08:54:48 +0000
-Message-ID: <200176.patch.f7835037da3c@nixpkgs.nixlore.dev>
-In-Reply-To: <200176@nixpkgs.nixlore.dev>
-References: <200176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/cinnamon: make it possible to remove core packages
+Date: Tue, 08 Nov 2022 08:55:37 +0000
+Message-ID: <200167.c1306852735@nixpkgs.nixlore.dev>
+In-Reply-To: <200167@nixpkgs.nixlore.dev>
+References: <200167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200176/commits/f7835037da3c9827b1e1938556d67f0fd3821334
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200167#issuecomment-1306852735
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- clean-up inputs
-- update disabled
----
- pkgs/development/python-modules/smbprotocol/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+Actually this is [reported in `#zh-cn:nixos.org`](https://matrix.to/#/!cacbMwUwsLZ6GKac:nichi.co/$ECjpqVmyu7-I07TYXlaAMJ13ixHsykcPeGdfz_BZdps?via=nixos.org&via=nichi.co&via=matrix.org) (in Chinese) long time ago :see_no_evil:
 
-diff --git a/pkgs/development/python-modules/smbprotocol/default.nix b/pkgs/development/python-modules/smbprotocol/default.nix
-index 9911050ba9e8..e1d07fe18f00 100644
---- a/pkgs/development/python-modules/smbprotocol/default.nix
-+++ b/pkgs/development/python-modules/smbprotocol/default.nix
-@@ -7,7 +7,6 @@
- , pytest-mock
- , pytestCheckHook
- , pythonOlder
--, six
- }:
- 
- buildPythonPackage rec {
-@@ -15,19 +14,18 @@ buildPythonPackage rec {
-   version = "1.10.1";
-   format = "setuptools";
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "jborean93";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-8T091yF/Hu60aaUr6IDZt2cLxz1sXUbMewSqW1Ch0Vo=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-8T091yF/Hu60aaUr6IDZt2cLxz1sXUbMewSqW1Ch0Vo=";
-   };
- 
-   propagatedBuildInputs = [
-     cryptography
-     pyspnego
--    six
-   ];
- 
-   checkInputs = [
-@@ -52,6 +50,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python SMBv2 and v3 Client";
-     homepage = "https://github.com/jborean93/smbprotocol";
-+    changelog = "https://github.com/jborean93/smbprotocol/releases/tag/v${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };
+> - "既然有提供 cinnamon.excludePackages，那肯定是能用的"
+> - "那现在就是不能用"
+
+Note that some packages really should not be excluded, the current package set (cinnamon-common, cinnamon-screensaver, nemo, networkmanagerapplet) should be just enough to launch the shell. So this is how it looks like when you try to exclude everything:
+
+Screenshot
+https://user-images.githubusercontent.com/20080233/200518856-07cfa7fb-32af-4646-ab6a-adf53e932b06.png
