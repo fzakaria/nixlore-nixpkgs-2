@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] btop: 1.2.12 -> 1.2.13
-Date: Tue, 08 Nov 2022 11:14:52 +0000
-Message-ID: <200186.r1171912163@nixpkgs.nixlore.dev>
-In-Reply-To: <200186@nixpkgs.nixlore.dev>
-References: <200186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixman: fixing aarch64-darwin build
+Date: Tue, 08 Nov 2022 11:16:43 +0000
+Message-ID: <200156.c1307044629@nixpkgs.nixlore.dev>
+In-Reply-To: <200156@nixpkgs.nixlore.dev>
+References: <200156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200186#pullrequestreview-1171912163
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200156#issuecomment-1307044629
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Still doesn't seem to work: https://logs.nix.ci/?key=nixos/nixpkgs.200156&attempt_id=2cc36828-c17d-42ed-84cc-2c87f908a937
