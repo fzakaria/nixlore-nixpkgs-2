@@ -1,25 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.gql: use optional-dependencies
-Date: Tue, 08 Nov 2022 08:18:37 +0000
-Message-ID: <200163.c1306805573@nixpkgs.nixlore.dev>
-In-Reply-To: <200163@nixpkgs.nixlore.dev>
-References: <200163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-{hakari,guppy}: update
+Date: Tue, 08 Nov 2022 08:19:03 +0000
+Message-ID: <200131.merged.1667895543@nixpkgs.nixlore.dev>
+In-Reply-To: <200131@nixpkgs.nixlore.dev>
+References: <200131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200163#issuecomment-1306805573
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200131
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 200163` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- python310Packages.gradient
-- python39Packages.gradient
-
-  2 packages built:
-
-- python310Packages.gql
-- python39Packages.gql
+Merged into master as 6df8c7359e3ae161799e87c9be30b07d7208bfd1.
