@@ -1,28 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pre-commit-hooks: fix conditional dependency on tomli
-Date: Tue, 08 Nov 2022 09:17:58 +0000
-Message-ID: <200178.rc1016336724@nixpkgs.nixlore.dev>
-In-Reply-To: <200178.patch.57953424f07c@nixpkgs.nixlore.dev>
-References: <200178@nixpkgs.nixlore.dev> <200178.patch.57953424f07c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.ocaml-lsp: 1.14.1 -> 1.14.2
+Date: Tue, 08 Nov 2022 09:20:27 +0000
+Message-ID: <200164.c1306888468@nixpkgs.nixlore.dev>
+In-Reply-To: <200164@nixpkgs.nixlore.dev>
+References: <200164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200178#discussion_r1016336724
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200164#issuecomment-1306888468
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pre-commit-hooks/default.nix b/pkgs/development/python-modules/pre-commit-hooks/default.nix
-> @@ -25,8 +25,7 @@ buildPythonPackage rec {
->  
->    propagatedBuildInputs = [
->      ruamel-yaml
-> -    toml
-> -  ];
-> +  ] ++ (if (pythonOlder "3.11") then [tomli] else []);
-
-```suggestion
-  ] ++ lib.optionals (pythonOlder "3.11") [
-    tomli
-  ];
-```
+@GrahamcOfBorg build ocamlPackages.dune-action-plugin
