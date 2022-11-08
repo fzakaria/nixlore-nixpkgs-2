@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: localtunnel
-Date: Tue, 08 Nov 2022 01:22:21 +0000
-Message-ID: <186841.closed.1667870541@nixpkgs.nixlore.dev>
-In-Reply-To: <186841@nixpkgs.nixlore.dev>
-References: <186841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblasCompat: 0.3.20 -> 0.3.21
+Date: Tue, 08 Nov 2022 06:34:11 +0000
+Message-ID: <186681.c1306704499@nixpkgs.nixlore.dev>
+In-Reply-To: <186681@nixpkgs.nixlore.dev>
+References: <186681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186841
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186681#issuecomment-1306704499
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+replaced by https://github.com/NixOS/nixpkgs/pull/185997
