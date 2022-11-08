@@ -1,15 +1,15 @@
-From: "CRTified" <CRTified@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/adguardhome: allow for empty/unmanaged configs
-Date: Tue, 08 Nov 2022 11:50:30 +0000
-Message-ID: <198691.c1307084539@nixpkgs.nixlore.dev>
-In-Reply-To: <198691@nixpkgs.nixlore.dev>
-References: <198691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.dill: 0.3.5.1 -> 0.3.6
+Date: Tue, 08 Nov 2022 11:55:21 +0000
+Message-ID: <198883.c1307089550@nixpkgs.nixlore.dev>
+In-Reply-To: <198883@nixpkgs.nixlore.dev>
+References: <198883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198691#issuecomment-1307084539
-X-GitHub-Login: CRTified
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198883#issuecomment-1307089550
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it would be great to have this merged before branch-off, as the current state in master is not ideal.
+Because it breaks splicing. It is really common to use this outside of pythonPackages where it saves code but there we also do not need splicing.
