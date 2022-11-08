@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "arulagrawal" <arulagrawal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] renameutils: fix package on darwin
-Date: Tue, 08 Nov 2022 11:05:07 +0000
-Message-ID: <195807.rc1016472765@nixpkgs.nixlore.dev>
-In-Reply-To: <195807@nixpkgs.nixlore.dev>
-References: <195807@nixpkgs.nixlore.dev>
+Date: Tue, 08 Nov 2022 12:27:43 +0000
+Message-ID: <195807.rc1016566564@nixpkgs.nixlore.dev>
+In-Reply-To: <195807.rc1016472765@nixpkgs.nixlore.dev>
+References: <195807@nixpkgs.nixlore.dev> <195807.rc1016472765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195807#discussion_r1016472765
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195807#discussion_r1016566564
+X-GitHub-Login: arulagrawal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +
 >   install-exec-local:
 
-This isn't required to apply the patch, right?
+Yep, my bad, looks like my editor had its own opinions about whitespace. I will remove this file from the PR.
