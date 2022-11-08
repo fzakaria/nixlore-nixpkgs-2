@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt514.qt5.qtwebengine: fix build
-Date: Tue, 08 Nov 2022 11:13:04 +0000
-Message-ID: <200027.c1307039118@nixpkgs.nixlore.dev>
-In-Reply-To: <200027@nixpkgs.nixlore.dev>
-References: <200027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python310Packages.docker: 6.0.0 -> 6.0.1
+Date: Tue, 08 Nov 2022 11:17:09 +0000
+Message-ID: <200024.rc1016484036@nixpkgs.nixlore.dev>
+In-Reply-To: <200024.rc1016040813@nixpkgs.nixlore.dev>
+References: <200024@nixpkgs.nixlore.dev> <200024.rc1016040813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200027#issuecomment-1307039118
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200024#discussion_r1016484036
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`substitute(): ERROR` aren't fatal, they're more like a warning, only in the log.
+> diff --git a/pkgs/applications/science/misc/toil/default.nix b/pkgs/applications/science/misc/toil/default.nix
+> @@ -37,6 +55,34 @@ python3.pkgs.buildPythonApplication rec {
+>      "toil"
+>    ];
+>  
+> +  disabledTestPaths = [
+> +    # Tests are reching their timeout
+
+Thanks, fixed.
