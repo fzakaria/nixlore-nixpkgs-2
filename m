@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lefthook: 1.1.4 -> 1.2.0
-Date: Tue, 08 Nov 2022 06:14:08 +0000
-Message-ID: <200110.merged.1667888048@nixpkgs.nixlore.dev>
-In-Reply-To: <200110@nixpkgs.nixlore.dev>
-References: <200110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix for darwin build.
+Date: Tue, 08 Nov 2022 06:32:42 +0000
+Message-ID: <200145.c1306703466@nixpkgs.nixlore.dev>
+In-Reply-To: <200145@nixpkgs.nixlore.dev>
+References: <200145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200110
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200145#issuecomment-1306703466
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 187ffe25d923cddcc159e7d002702525c4b22732.
+@ofborg build uhdm surelog yosys-symbiflow
