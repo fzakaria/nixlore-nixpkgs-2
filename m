@@ -1,45 +1,95 @@
-From: "Korny666" <Korny666@users.noreply.github.com>
+From: "Philipp Hauck" <philipp.hauck@esg.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/doc: correct install summary
-Date: Tue, 08 Nov 2022 09:02:46 +0000
-Message-ID: <200180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos: correct install summary
+Date: Tue, 08 Nov 2022 09:02:47 +0000
+Message-ID: <200180.patch.cb82a002f838@nixpkgs.nixlore.dev>
+In-Reply-To: <200180@nixpkgs.nixlore.dev>
+References: <200180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200180/commits/cb82a002f8386aa795d9d98741dfdcfead25fe49
 X-GitHub-Login: Korny666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-In [2.3.2. Partitioning and formatting](https://nixos.org/manual/nixos/stable/#sec-installation-manual-partitioning) section [2.3.2.1. UEFI (GPT)](https://nixos.org/manual/nixos/stable/#sec-installation-manual-partitioning-UEFI) is described correctly without GiB and MiB.
-
-But in the summary [2.3.4. Installation summary](https://nixos.org/manual/nixos/stable/#sec-installation-manual-summary) there are the wrong values with GiB and MiB which will give a warning from parted for not aligned partitions.
-
-So remove the _***i***_ for consistency and less warnings and confusion.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200180
-base-commit: a1afda012554c2db0d58e55400dbe239efd0e268
+ .../from_md/installation/installing.chapter.xml    | 14 +++++++-------
+ .../doc/manual/installation/installing.chapter.md  | 12 ++++++------
+ 2 files changed, 13 insertions(+), 13 deletions(-)
+
+diff --git a/nixos/doc/manual/from_md/installation/installing.chapter.xml b/nixos/doc/manual/from_md/installation/installing.chapter.xml
+index 02a0f14b984a..f2ed58c0c1fe 100644
+--- a/nixos/doc/manual/from_md/installation/installing.chapter.xml
++++ b/nixos/doc/manual/from_md/installation/installing.chapter.xml
+@@ -455,8 +455,8 @@ OK
+           <listitem>
+             <para>
+               Finally, add a <emphasis>swap</emphasis> partition. The
+-              size required will vary according to needs, here a 8GiB
+-              one is created.
++              size required will vary according to needs, here a 8GB one
++              is created.
+             </para>
+             <programlisting>
+ # parted /dev/sda -- mkpart primary linux-swap -8GB 100%
+@@ -814,8 +814,8 @@ $ passwd eelco
+       </para>
+       <programlisting>
+ # parted /dev/sda -- mklabel msdos
+-# parted /dev/sda -- mkpart primary 1MiB -8GiB
+-# parted /dev/sda -- mkpart primary linux-swap -8GiB 100%
++# parted /dev/sda -- mkpart primary 1MB -8GB
++# parted /dev/sda -- mkpart primary linux-swap -8GB 100%
+ </programlisting>
+       <anchor xml:id="ex-partition-scheme-UEFI" />
+       <para>
+@@ -824,9 +824,9 @@ $ passwd eelco
+       </para>
+       <programlisting>
+ # parted /dev/sda -- mklabel gpt
+-# parted /dev/sda -- mkpart primary 512MiB -8GiB
+-# parted /dev/sda -- mkpart primary linux-swap -8GiB 100%
+-# parted /dev/sda -- mkpart ESP fat32 1MiB 512MiB
++# parted /dev/sda -- mkpart primary 512MB -8GB
++# parted /dev/sda -- mkpart primary linux-swap -8GB 100%
++# parted /dev/sda -- mkpart ESP fat32 1MB 512MB
+ # parted /dev/sda -- set 3 esp on
+ </programlisting>
+       <anchor xml:id="ex-install-sequence" />
+diff --git a/nixos/doc/manual/installation/installing.chapter.md b/nixos/doc/manual/installation/installing.chapter.md
+index 44e7e29421d6..2c86cb923a5c 100644
+--- a/nixos/doc/manual/installation/installing.chapter.md
++++ b/nixos/doc/manual/installation/installing.chapter.md
+@@ -307,7 +307,7 @@ update /etc/fstab.
+     ```
+ 
+ 4.  Finally, add a *swap* partition. The size required will vary
+-    according to needs, here a 8GiB one is created.
++    according to needs, here a 8GB one is created.
+ 
+     ```ShellSession
+     # parted /dev/sda -- mkpart primary linux-swap -8GB 100%
+@@ -543,8 +543,8 @@ corresponding configuration Nix expression.
+ :::
+ ```ShellSession
+ # parted /dev/sda -- mklabel msdos
+-# parted /dev/sda -- mkpart primary 1MiB -8GiB
+-# parted /dev/sda -- mkpart primary linux-swap -8GiB 100%
++# parted /dev/sda -- mkpart primary 1MB -8GB
++# parted /dev/sda -- mkpart primary linux-swap -8GB 100%
+ ```
+ :::
+ 
+@@ -554,9 +554,9 @@ corresponding configuration Nix expression.
+ :::
+ ```ShellSession
+ # parted /dev/sda -- mklabel gpt
+-# parted /dev/sda -- mkpart primary 512MiB -8GiB
+-# parted /dev/sda -- mkpart primary linux-swap -8GiB 100%
+-# parted /dev/sda -- mkpart ESP fat32 1MiB 512MiB
++# parted /dev/sda -- mkpart primary 512MB -8GB
++# parted /dev/sda -- mkpart primary linux-swap -8GB 100%
++# parted /dev/sda -- mkpart ESP fat32 1MB 512MB
+ # parted /dev/sda -- set 3 esp on
+ ```
+ :::
