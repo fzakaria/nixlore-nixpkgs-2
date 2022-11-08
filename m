@@ -1,27 +1,22 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "robryk" <robryk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos,doc: use networkmanager and nmtui on the non-graphical installer for better UX
-Date: Mon, 07 Nov 2022 23:57:20 +0000
-Message-ID: <199777.rc1016012710@nixpkgs.nixlore.dev>
-In-Reply-To: <199777.rc1015952968@nixpkgs.nixlore.dev>
-References: <199777@nixpkgs.nixlore.dev> <199777.rc1015952968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/security/wrappers: simplifications and a fix for #98863
+Date: Tue, 08 Nov 2022 00:02:06 +0000
+Message-ID: <199599.rc1016014970@nixpkgs.nixlore.dev>
+In-Reply-To: <199599.rc1015540214@nixpkgs.nixlore.dev>
+References: <199599@nixpkgs.nixlore.dev> <199599.rc1015540214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199777#discussion_r1016012710
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199599#discussion_r1016014970
+X-GitHub-Login: robryk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/installation/installing.chapter.md b/nixos/doc/manual/installation/installing.chapter.md
-> @@ -161,49 +161,13 @@ so even in a non-graphical session. If you prefer to configure the
-> [...]
-> +On the minimal installer, the configuration must be perfomed on the
-> +command line. To configure the wifi, first start the NetworkManager
-> +with `sudo systemctl start NetworkManager`, then run
-> +`sudo nmtui connect` to guide you through the process.
-> 
-> -you can now leave `wpa_cli` by typing `quit`.
-> +For enterprise networks, for example *eduroam*, instead use the more
-> +complete `sudo nmtui` interface to configure the Wifi.
+> diff --git a/nixos/modules/security/wrappers/wrapper.nix b/nixos/modules/security/wrappers/wrapper.nix
+> @@ -8,6 +8,7 @@ stdenv.mkDerivation {
+>    hardeningEnable = [ "pie" ];
+>    CFLAGS = [
+>      ''-DWRAPPER_DIR="${parentWrapperDir}"''
+> +    ''-DSOURCE_PROG="${sourceProg}"''
 
-Fixed & force-pushed
+https://github.com/NixOS/nixpkgs/pull/16654#discussion_r97961889 seems to be arguing for a single wrapper, so that it's more likely that it's cached. @7c6f434c do you still think that the wrapper being same for each suid/sgid/setcap binary is important?
