@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] sdrangel: 6.18.1 -> 6.20.3
-Date: Fri, 04 Nov 2022 15:13:03 +0000
-Message-ID: <169078.closed.1667574783@nixpkgs.nixlore.dev>
-In-Reply-To: <169078@nixpkgs.nixlore.dev>
-References: <169078@nixpkgs.nixlore.dev>
+Subject: Re: RFP: filestash - web-based file manager
+Date: Tue, 08 Nov 2022 14:42:29 +0000
+Message-ID: <169231.c1307328004@nixpkgs.nixlore.dev>
+In-Reply-To: <169231@nixpkgs.nixlore.dev>
+References: <169231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/169078
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/169231#issuecomment-1307328004
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+It's not in nixpkgs (yet; uses dream2nix for the js parts), but @MatthewCroughan packaged it in a nix flake, thank! :tada:
+
+https://github.com/MatthewCroughan/filestash-nix
