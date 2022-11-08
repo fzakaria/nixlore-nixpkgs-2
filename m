@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/grafana: drop insecure default secrets
-Date: Tue, 08 Nov 2022 19:14:58 +0000
-Message-ID: <198113.c1307711762@nixpkgs.nixlore.dev>
-In-Reply-To: <198113@nixpkgs.nixlore.dev>
-References: <198113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] b2sum: unstable-2018-06-11 -> 20190724
+Date: Tue, 08 Nov 2022 19:21:25 +0000
+Message-ID: <198456.r1172711609@nixpkgs.nixlore.dev>
+In-Reply-To: <198456@nixpkgs.nixlore.dev>
+References: <198456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198113#issuecomment-1307711762
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198456#pullrequestreview-1172711609
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's also important to resolve this before 22.11, self-assigning.
+Changes requested.
+
+Change the last line to `})` instead of mere `}`.
