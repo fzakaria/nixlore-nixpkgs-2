@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] GNOME Updates
-Date: Tue, 08 Nov 2022 23:24:26 +0000
-Message-ID: <199709.c1307971592@nixpkgs.nixlore.dev>
-In-Reply-To: <199709@nixpkgs.nixlore.dev>
-References: <199709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tetrio-desktop: cleanup, fix GApps wrapping, add tetrio-plus option
+Date: Tue, 08 Nov 2022 23:49:36 +0000
+Message-ID: <199948.c1307991760@nixpkgs.nixlore.dev>
+In-Reply-To: <199948@nixpkgs.nixlore.dev>
+References: <199948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199709#issuecomment-1307971592
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199948#issuecomment-1307991760
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`gnome-latex` and `tepl` are now under `swilmet` user so the link in the commit is broken. And `amtk` is under `World`. We should probably add support for overriding the repo used in the commit message to the update script.
-
-Otherwise, the changes look good.
+Ok I guess I'm mistaken heh, I'll just add them manually.
