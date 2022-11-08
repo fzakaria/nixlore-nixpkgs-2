@@ -1,15 +1,15 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchCargoTarball: support vendoring extra manifests
-Date: Thu, 25 Aug 2022 10:57:39 +0000
-Message-ID: <104281.closed.1661425059@nixpkgs.nixlore.dev>
-In-Reply-To: <104281@nixpkgs.nixlore.dev>
-References: <104281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: Respect nixpkgs Python package overrides instead of replacing them
+Date: Tue, 08 Nov 2022 00:14:29 +0000
+Message-ID: <104161.c1306403334@nixpkgs.nixlore.dev>
+In-Reply-To: <104161@nixpkgs.nixlore.dev>
+References: <104161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104281
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104161#issuecomment-1306403334
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is this still relevant?
