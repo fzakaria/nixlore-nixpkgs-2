@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Introduce mkBinaryCache function
-Date: Tue, 08 Nov 2022 17:48:00 +0000
-Message-ID: <194345.rc1016945189@nixpkgs.nixlore.dev>
+Date: Tue, 08 Nov 2022 18:25:30 +0000
+Message-ID: <194345.rc1016980224@nixpkgs.nixlore.dev>
 In-Reply-To: <194345.rc1016592916@nixpkgs.nixlore.dev>
 References: <194345@nixpkgs.nixlore.dev> <194345.rc1016592916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194345#discussion_r1016945189
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194345#discussion_r1016980224
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    machine.succeed("[ ! -d %s ] || exit 1" % storePath)
 > +
 
-I suppose you're right and the log grepping below makes up for this fact a bit, but I would rather not rely on that, because when it's not necessary to use the cache, some errors may be recovered from.
+Maybe a way to ensure that `hello` isn't being built from scratch when using the cache is to remove the input derivation stuff from the Nix store after the cache is built. But that goes back to the question I had before about how you can remove such store path(s) given they're GC roots in the NixOS environment.
 
-A simple test is better than a complicated one, and a setup where this assertion holds up would be simpler. I guess such simplification may not be feasible without 
- - https://github.com/NixOS/nix/pull/7087
-
-I've tried to hide the references with an intermediate tar.gz derivation, but Nix was clever enough to rediscover them in my subsequent unpacking derivation.
+I think the log grepping is a pretty good test, the only thing I feel a little bad about is that it may be brittle if log output changes.
