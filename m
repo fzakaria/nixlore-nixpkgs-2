@@ -1,15 +1,27 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-llvm-lines: 0.4.19 -> 0.4.20
-Date: Tue, 08 Nov 2022 20:30:30 +0000
-Message-ID: <200212.merged.1667939430@nixpkgs.nixlore.dev>
-In-Reply-To: <200212@nixpkgs.nixlore.dev>
-References: <200212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsi686Linux.mumble: fix build
+Date: Tue, 08 Nov 2022 20:32:03 +0000
+Message-ID: <200229.rc1017086138@nixpkgs.nixlore.dev>
+In-Reply-To: <200229.rc1017074973@nixpkgs.nixlore.dev>
+References: <200229@nixpkgs.nixlore.dev> <200229.rc1017074973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200212
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200229#discussion_r1017086138
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1068d2db935169c23f83c967a492b7a3f2db4d87.
+> diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
+> @@ -108,6 +108,17 @@ let
+> [...]
+> +      # fixes 'static assertion failed: static_assert(sizeof(CCameraAngles) == 0x408, "");'
+> +      # when compiling pkgsi686Linux.mumble, which is a dependency of x64 mumble_overlay
+> +      # https://github.com/mumble-voip/mumble/pull/5850
+> +      # Remove with next version update
+> +      (fetchpatch {
+> +        url = "https://github.com/mumble-voip/mumble/commit/13c051b36b387356815cff5d685bc628b74ba136.patch";
+> +        hash = "sha256-S97UgvZXNGEJPM9yYbacHhIZEqqXiVf2MroZxWjZRBI=";
+> +      })
+
+I'm an idiot... I used nix-prefetch-url and forgot that fetchpatch does postprocessing m(
