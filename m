@@ -1,19 +1,16 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] initrd-ssh: allow empty hostKeys
-Date: Tue, 08 Nov 2022 21:16:09 +0000
-Message-ID: <197382.r1172848433@nixpkgs.nixlore.dev>
-In-Reply-To: <197382@nixpkgs.nixlore.dev>
-References: <197382@nixpkgs.nixlore.dev>
+Subject: Re: nautilus navigates folders very slowly and ignores theming
+Date: Tue, 08 Nov 2022 21:32:06 +0000
+Message-ID: <197188.c1307854816@nixpkgs.nixlore.dev>
+In-Reply-To: <197188@nixpkgs.nixlore.dev>
+References: <197188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197382#pullrequestreview-1172848433
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197188#issuecomment-1307854816
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: ck3d <ck3d@users.noreply.github.com>
+The performance issue seems to have ~been fixed~ disappeared for some (at least I'm at eabc38219184cc3e04a974fe31857d8e0eac098d and don't have performance problems anymore).
+However, the **theming issue still persists**.
