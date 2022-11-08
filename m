@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emoji-picker: init at 0.2.0
-Date: Tue, 08 Nov 2022 11:32:49 +0000
-Message-ID: <200068.merged.1667907169@nixpkgs.nixlore.dev>
-In-Reply-To: <200068@nixpkgs.nixlore.dev>
-References: <200068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixman: fixing aarch64-darwin build
+Date: Tue, 08 Nov 2022 11:33:05 +0000
+Message-ID: <200156.c1307066116@nixpkgs.nixlore.dev>
+In-Reply-To: <200156@nixpkgs.nixlore.dev>
+References: <200156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200068
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200156#issuecomment-1307066116
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ed870295e70588086477ba02d76e5e94fe9f581.
+https://logs.nix.ci/?key=nixos/nixpkgs.200156&attempt_id=8beea391-ccbf-476c-be0f-e6351f6cadeb
+I guess I'm giving up 🤷🏽
