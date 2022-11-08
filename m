@@ -1,23 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnfs: allow building with pthread support
-Date: Tue, 08 Nov 2022 11:48:44 +0000
-Message-ID: <194443.rc1016515059@nixpkgs.nixlore.dev>
-In-Reply-To: <194443.patch.dd62635d97eb@nixpkgs.nixlore.dev>
-References: <194443@nixpkgs.nixlore.dev> <194443.patch.dd62635d97eb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Introduce mkBinaryCache function
+Date: Tue, 08 Nov 2022 12:50:59 +0000
+Message-ID: <194345.rc1016592916@nixpkgs.nixlore.dev>
+In-Reply-To: <194345.patch.d1a2a16a3a02@nixpkgs.nixlore.dev>
+References: <194345@nixpkgs.nixlore.dev> <194345.patch.d1a2a16a3a02@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194443#discussion_r1016515059
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194345#discussion_r1016592916
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libnfs/default.nix b/pkgs/development/libraries/libnfs/default.nix
-> @@ -1,4 +1,4 @@
-> -{ lib, stdenv, fetchFromGitHub, autoreconfHook }:
-> +{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, enableMultithreading ? false }:
+> diff --git a/nixos/tests/binary-cache.nix b/nixos/tests/binary-cache.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    match = re.match(r"^StorePath: (/nix/store/[a-z0-9]*-hello-.*)$", narInfoContents, re.MULTILINE)
+> +    if not match: raise Exception("Couldn't find hello store path in cache")
+> +    storePath = match[1]
+> +
+> +    # Delete the store path
+> +    machine.succeed("nix-store --delete " + storePath)
+> +    machine.succeed("[ ! -d %s ] || exit 1" % storePath)
+> +
 
 ```suggestion
-{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, enableMultithreading ? true }:
+
+    # Should not be able to build hello without the cache, to check the effectiveness of the test
+    machine.fail("nix-build -A hello '<nixpkgs>' --option require-sigs false 2>&1")
+
+
 ```
-Do we need the option at all? If not we might as well remove it.
