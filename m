@@ -1,16 +1,16 @@
-From: "divanorama" <divanorama@users.noreply.github.com>
+From: "Dmitry Ivankov" <divanorama@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] sbclPackages.gsll: mark as broken
-Date: Tue, 08 Nov 2022 22:31:44 +0000
-Message-ID: <200285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] sbclPackages.gsll: mark as broken
+Date: Tue, 08 Nov 2022 22:31:45 +0000
+Message-ID: <200285.patch.53c26f20c840@nixpkgs.nixlore.dev>
+In-Reply-To: <200285@nixpkgs.nixlore.dev>
+References: <200285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200285/commits/53c26f20c840e96a229d4bc807307ffeecb374f4
 X-GitHub-Login: divanorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Description of changes
 
 Build fails with
 ```
@@ -18,32 +18,26 @@ Build fails with
    ("libgslcblas.so.0" "libgslcblas.so")
 ```
 and seems like this should be
-https://www.gnu.org/software/gsl/doc/html/cblas.html which doesn't seem to be packaged in nixpkgs
+https://www.gnu.org/software/gsl/doc/html/cblas.html
+which doesn't seem to be packaged in nixpkgs
 
 ZHF: #199919
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200285
-base-commit: 8060d03d0ce0eb32af03e295729e9d2423ca97d4
+ pkgs/development/lisp-modules-new/imported.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/lisp-modules-new/imported.nix b/pkgs/development/lisp-modules-new/imported.nix
+index 2a03a83f71ae..a9a15d96d43c 100644
+--- a/pkgs/development/lisp-modules-new/imported.nix
++++ b/pkgs/development/lisp-modules-new/imported.nix
+@@ -35997,6 +35997,10 @@ in {
+     });
+     systems = [ "gsll" ];
+     lispLibs = [ (getAttr "alexandria" pkgs) (getAttr "foreign-array" pkgs) (getAttr "cffi-grovel" pkgs) (getAttr "cffi-libffi" pkgs) (getAttr "lisp-unit" pkgs) (getAttr "metabang-bind" pkgs) (getAttr "trivial-features" pkgs) (getAttr "trivial-garbage" pkgs) ];
++    meta = {
++      # needs "nativeInputs=" with libgslcblas.so
++      broken = true;
++    };
+   };
+   gt = {
+     pname = "gt";
