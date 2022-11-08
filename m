@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ncdu-2.1.2: build failure on aarch64-darwin, curses.h not found
-Date: Tue, 08 Nov 2022 22:50:38 +0000
-Message-ID: <200273.c1307943615@nixpkgs.nixlore.dev>
-In-Reply-To: <200273@nixpkgs.nixlore.dev>
-References: <200273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: adjust cubeb dependencies
+Date: Tue, 08 Nov 2022 22:52:30 +0000
+Message-ID: <200241.rc1017199024@nixpkgs.nixlore.dev>
+In-Reply-To: <200241.rc1017030691@nixpkgs.nixlore.dev>
+References: <200241@nixpkgs.nixlore.dev> <200241.rc1017030691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200273#issuecomment-1307943615
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200241#discussion_r1017199024
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Zig also seems to be [broken on nixpkgs-unstable](https://hydra.nixos.org/job/nixpkgs/nixpkgs-unstable-aarch64-darwin/zig.aarch64-darwin). Is this only the case for macOS 13?
+> diff --git a/pkgs/applications/emulators/duckstation/default.nix b/pkgs/applications/emulators/duckstation/default.nix
+> @@ -45,13 +45,12 @@ stdenv.mkDerivation rec {
+> [...]
+>      libevdev
+> -    libpulseaudio
+>      libXrandr
+>      mesa
+>      qtbase
+>      vulkan-loader
+>      #wayland
+> -  ];
+
+Yeah, I understand that. It is still kinda strange, because for a casual glance it looks like you're depending on the `cubeb` derivation, and also because it is not guarantee that every fork of cubeb out there supports the same backends.
