@@ -1,15 +1,23 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python310Packages.scikit-learn` build failure on x86_64-linux as of `acf25773`
-Date: Tue, 08 Nov 2022 21:04:55 +0000
-Message-ID: <200115.c1307823607@nixpkgs.nixlore.dev>
-In-Reply-To: <200115@nixpkgs.nixlore.dev>
-References: <200115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] np2kai: Fix build
+Date: Tue, 08 Nov 2022 21:06:19 +0000
+Message-ID: <200256.r1172836299@nixpkgs.nixlore.dev>
+In-Reply-To: <200256@nixpkgs.nixlore.dev>
+References: <200256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200115#issuecomment-1307823607
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200256#pullrequestreview-1172836299
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just tried to build on my machine (x86_64-linux), and it seems to build fine on current master.
+Approved.
+
+Result of `nixpkgs-review pr 200256` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- np2kai
+
+Reviewed-by: raphaelr <raphaelr@users.noreply.github.com>
