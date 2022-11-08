@@ -1,32 +1,216 @@
-From: "ajs124" <git@ajs124.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] mariadb: fix darwin build
-Date: Tue, 08 Nov 2022 11:52:04 +0000
-Message-ID: <200197.patch.d0e4c10df522@nixpkgs.nixlore.dev>
-In-Reply-To: <200197@nixpkgs.nixlore.dev>
-References: <200197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.smbprotocol: 1.9.0 -> 1.10.0
+Date: Tue, 08 Nov 2022 11:52:57 +0000
+Message-ID: <200176.c1307087157@nixpkgs.nixlore.dev>
+In-Reply-To: <200176@nixpkgs.nixlore.dev>
+References: <200176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200197/commits/d0e4c10df522e82ade423ea3a2d15a3d39030e61
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200176#issuecomment-1307087157
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/mariadb/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Result of `nixpkgs-review pr 200176` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/sql/mariadb/default.nix b/pkgs/servers/sql/mariadb/default.nix
-index 829f33955e77..9eacea78a37e 100644
---- a/pkgs/servers/sql/mariadb/default.nix
-+++ b/pkgs/servers/sql/mariadb/default.nix
-@@ -96,6 +96,9 @@ let
-         # to pass in java explicitly.
-         "-DCONNECT_WITH_JDBC=OFF"
-         "-DCURSES_LIBRARY=${ncurses.out}/lib/libncurses.dylib"
-+      ] ++ lib.optionals (stdenv.hostPlatform.isDarwin && lib.versionAtLeast version "10.6") [
-+        # workaround for https://jira.mariadb.org/browse/MDEV-29925
-+        "-Dhave_C__Wl___as_needed="
-       ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-         # revisit this if nixpkgs supports any architecture whose stack grows upwards
-         "-DSTACK_DIRECTION=-1"
+  11 packages marked as broken and skipped:
+
+- intensity-normalization
+- python310Packages.caffe
+- python310Packages.caffeWithCuda
+- python310Packages.imgaug
+- python310Packages.intensity-normalization
+- python310Packages.mask-rcnn
+- python310Packages.rl-coach
+- python39Packages.imgaug
+- python39Packages.intensity-normalization
+- python39Packages.mask-rcnn
+- python39Packages.rl-coach
+
+  15 packages failed to build:
+
+- python310Packages.dask-yarn
+- python310Packages.devito
+- python310Packages.dm-sonnet
+- python310Packages.pytorch-lightning
+- python310Packages.qiskit
+- python310Packages.qiskit-machine-learning
+- python310Packages.rlax
+- python39Packages.dask-yarn
+- python39Packages.devito
+- python39Packages.dm-sonnet
+- python39Packages.pytorch-lightning
+- python39Packages.qiskit
+- python39Packages.qiskit-machine-learning
+- python39Packages.rlax
+- streamlit
+
+  166 packages built:
+
+- databricks-sql-cli
+- dvc
+- dvc-with-remotes
+- home-assistant-component-tests.environment_canada
+- napari (python310Packages.napari)
+- openai (python310Packages.openai)
+- openai-whisper (python310Packages.openai-whisper)
+- parquet-tools
+- python310Packages.adlfs
+- python310Packages.apache-beam
+- python310Packages.aplpy
+- python310Packages.batchgenerators
+- python310Packages.boxx
+- python310Packages.bpycv
+- python310Packages.bsuite
+- python310Packages.casa-formats-io
+- python310Packages.clifford
+- python310Packages.coqui-trainer
+- python310Packages.dalle-mini
+- python310Packages.dask
+- python310Packages.dask-gateway
+- python310Packages.dask-glm
+- python310Packages.dask-image
+- python310Packages.dask-jobqueue
+- python310Packages.dask-ml
+- python310Packages.dask-mpi
+- python310Packages.databricks-sql-connector
+- python310Packages.datafusion
+- python310Packages.datasets
+- python310Packages.datashader
+- python310Packages.db-dtypes
+- python310Packages.distributed
+- python310Packages.dremel3dpy
+- python310Packages.dvc-data
+- python310Packages.dvc-objects
+- python310Packages.env-canada
+- python310Packages.fastparquet
+- python310Packages.fsspec
+- python310Packages.gcsfs
+- python310Packages.glymur
+- python310Packages.google-cloud-bigquery
+- python310Packages.handout
+- python310Packages.ibis-framework
+- python310Packages.image-match
+- python310Packages.imagecorruptions
+- python310Packages.imageio
+- python310Packages.intake
+- python310Packages.intake-parquet
+- python310Packages.moviepy
+- python310Packages.napari-console
+- python310Packages.napari-svg
+- python310Packages.ocifs
+- python310Packages.ossfs
+- python310Packages.pandas-stubs
+- python310Packages.pims
+- python310Packages.psd-tools
+- python310Packages.pyarrow
+- python310Packages.pyfftw
+- python310Packages.recordlinkage
+- python310Packages.runway-python
+- python310Packages.s3fs
+- python310Packages.scikitimage
+- python310Packages.scmrepo
+- python310Packages.shap
+- python310Packages.slicedimage
+- python310Packages.smbprotocol
+- python310Packages.spacy-transformers
+- python310Packages.sparse
+- python310Packages.spectral-cube
+- python310Packages.stanza
+- python310Packages.streamz
+- python310Packages.stumpy
+- python310Packages.stytra
+- python310Packages.sunpy
+- python310Packages.tensorflow-datasets
+- python310Packages.tensorly
+- python310Packages.test-tube
+- python310Packages.tifffile
+- python310Packages.tokenizers
+- python310Packages.transformers
+- python310Packages.vqgan-jax
+- python310Packages.webdav4
+- python310Packages.zcs
+- python39Packages.adlfs
+- python39Packages.apache-beam
+- python39Packages.aplpy
+- python39Packages.batchgenerators
+- python39Packages.boxx
+- python39Packages.bpycv
+- python39Packages.bsuite
+- python39Packages.caffe
+- python39Packages.caffeWithCuda
+- python39Packages.casa-formats-io
+- python39Packages.clifford
+- python39Packages.coqui-trainer
+- python39Packages.dalle-mini
+- python39Packages.dask
+- python39Packages.dask-gateway
+- python39Packages.dask-glm
+- python39Packages.dask-image
+- python39Packages.dask-jobqueue
+- python39Packages.dask-ml
+- python39Packages.dask-mpi
+- python39Packages.databricks-sql-connector
+- python39Packages.datafusion
+- python39Packages.datasets
+- python39Packages.datashader
+- python39Packages.db-dtypes
+- python39Packages.distributed
+- python39Packages.dremel3dpy
+- python39Packages.dvc-data
+- python39Packages.dvc-objects
+- python39Packages.env-canada
+- python39Packages.fastparquet
+- python39Packages.fsspec
+- python39Packages.gcsfs
+- python39Packages.glymur
+- python39Packages.google-cloud-bigquery
+- python39Packages.handout
+- python39Packages.ibis-framework
+- python39Packages.image-match
+- python39Packages.imagecorruptions
+- python39Packages.imageio
+- python39Packages.intake
+- python39Packages.intake-parquet
+- python39Packages.moviepy
+- python39Packages.napari
+- python39Packages.napari-console
+- python39Packages.napari-svg
+- python39Packages.ocifs
+- python39Packages.openai
+- python39Packages.openai-whisper
+- python39Packages.ossfs
+- python39Packages.pandas-stubs
+- python39Packages.pims
+- python39Packages.psd-tools
+- python39Packages.pyarrow
+- python39Packages.pyfftw
+- python39Packages.recordlinkage
+- python39Packages.runway-python
+- python39Packages.s3fs
+- python39Packages.scikitimage
+- python39Packages.scmrepo
+- python39Packages.shap
+- python39Packages.slicedimage
+- python39Packages.smbprotocol
+- python39Packages.spacy-transformers
+- python39Packages.sparse
+- python39Packages.spectral-cube
+- python39Packages.stanza
+- python39Packages.streamz
+- python39Packages.stumpy
+- python39Packages.stytra
+- python39Packages.sunpy
+- python39Packages.tensorflow-datasets
+- python39Packages.tensorly
+- python39Packages.test-tube
+- python39Packages.tifffile
+- python39Packages.tokenizers
+- python39Packages.transformers
+- python39Packages.vqgan-jax
+- python39Packages.webdav4
+- python39Packages.zcs
+- tartube
+- tartube-yt-dlp
+- tts
