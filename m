@@ -1,41 +1,44 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] verible: fix build for aarch64-linux
-Date: Tue, 08 Nov 2022 03:23:23 +0000
-Message-ID: <200134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] verible: fix build for aarch64-linux
+Date: Tue, 08 Nov 2022 03:23:24 +0000
+Message-ID: <200134.patch.b7a3d4bb11ad@nixpkgs.nixlore.dev>
+In-Reply-To: <200134@nixpkgs.nixlore.dev>
+References: <200134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200134/commits/b7a3d4bb11ad8cf8ca6e8a023704fd0370612098
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-ZHF: #199919
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - N/A x86_64-darwin
-  - N/A aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200134
-base-commit: ba4069c849203f0c7137647c99da7ccf6522238e
+ pkgs/development/tools/verible/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/verible/default.nix b/pkgs/development/tools/verible/default.nix
+index dc2d015a46f4..684e2e009ac1 100644
+--- a/pkgs/development/tools/verible/default.nix
++++ b/pkgs/development/tools/verible/default.nix
+@@ -8,6 +8,9 @@
+ , python3
+ }:
+ 
++let
++  system = stdenv.hostPlatform.system;
++in
+ buildBazelPackage rec {
+   pname = "verible";
+   version = "0.0-2172-g238b6df6";
+@@ -39,7 +42,10 @@ buildBazelPackage rec {
+ 
+   fetchAttrs = {
+     # Fixed output derivation hash after bazel fetch
+-    sha256 = "sha256-45PINJ7VtL5Jl/nAQNkiSCt8wUwtytNfgeNMZaz3Y9U=";
++    sha256 = {
++      aarch64-linux = "sha256-BnZ/jZ+KF/sNrVSYu1UGxyBe66fWVaIrwiqRQuYGVrY=";
++      x86_64-linux = "sha256-45PINJ7VtL5Jl/nAQNkiSCt8wUwtytNfgeNMZaz3Y9U=";
++    }.${system} or (throw "No hash for system: ${system}");
+   };
+ 
+   nativeBuildInputs = [
