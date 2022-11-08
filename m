@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclei: 2.7.8 -> 2.7.9
-Date: Tue, 08 Nov 2022 08:44:36 +0000
-Message-ID: <200170.c1306840317@nixpkgs.nixlore.dev>
-In-Reply-To: <200170@nixpkgs.nixlore.dev>
-References: <200170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwbuilder: fix build
+Date: Tue, 08 Nov 2022 08:45:30 +0000
+Message-ID: <200113.merged.1667897130@nixpkgs.nixlore.dev>
+In-Reply-To: <200113@nixpkgs.nixlore.dev>
+References: <200113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200170#issuecomment-1306840317
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200113
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 200170` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- nuclei
+Merged into master as 12ac168cc776030ada752deb43da8cc751074748.
