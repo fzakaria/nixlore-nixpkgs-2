@@ -1,15 +1,15 @@
-From: "auroraanna" <auroraanna@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wavebox needs a version upgrade to 10.x from 4.x
-Date: Sat, 05 Nov 2022 19:17:50 +0000
-Message-ID: <170773.c1304615655@nixpkgs.nixlore.dev>
-In-Reply-To: <170773@nixpkgs.nixlore.dev>
-References: <170773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] photoprism: init at 220302-0059f429
+Date: Tue, 08 Nov 2022 06:16:07 +0000
+Message-ID: <170953.c1306689752@nixpkgs.nixlore.dev>
+In-Reply-To: <170953@nixpkgs.nixlore.dev>
+References: <170953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/170773#issuecomment-1304615655
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170953#issuecomment-1306689752
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also why is this in instant-messengers? It's a browser.
+superseded by https://github.com/NixOS/nixpkgs/pull/199674
