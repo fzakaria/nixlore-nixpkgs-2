@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclei: 2.7.8 -> 2.7.9
-Date: Tue, 08 Nov 2022 10:54:42 +0000
-Message-ID: <200141.closed.1667904882@nixpkgs.nixlore.dev>
-In-Reply-To: <200141@nixpkgs.nixlore.dev>
-References: <200141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixman: fixing aarch64-darwin build
+Date: Tue, 08 Nov 2022 10:57:11 +0000
+Message-ID: <200156.c1307017801@nixpkgs.nixlore.dev>
+In-Reply-To: <200156@nixpkgs.nixlore.dev>
+References: <200156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200141
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200156#issuecomment-1307017801
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofBorg build pixman
