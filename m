@@ -1,22 +1,15 @@
-From: "divanorama" <divanorama@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_5: 5.2.0 -> 5.3.2
-Date: Tue, 08 Nov 2022 19:28:14 +0000
-Message-ID: <200033.c1307726122@nixpkgs.nixlore.dev>
-In-Reply-To: <200033@nixpkgs.nixlore.dev>
-References: <200033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xfce: fix cross-compilation by using makeScopeWithSplicing
+Date: Tue, 08 Nov 2022 19:30:02 +0000
+Message-ID: <199769.c1307728018@nixpkgs.nixlore.dev>
+In-Reply-To: <199769@nixpkgs.nixlore.dev>
+References: <199769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200033#issuecomment-1307726122
-X-GitHub-Login: divanorama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199769#issuecomment-1307728018
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build envoy
-@ofborg build bazel-watcher
-@ofborg build verible
-@ofborg build python3Packages.jaxlib
-@ofborg build python3Packages.ray
-@ofborg build python3Packages.tensorflow
-@ofborg build python3Packages.jaxlibWithCuda
-@ofborg build python3Packages.tensorflowWithCuda
+No rebuilds when build == host so im confident this is okay
