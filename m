@@ -1,41 +1,40 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "Zane van Iperen" <zane@zanevaniperen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jpsxdec: 1.05 -> 1.06
-Date: Tue, 08 Nov 2022 13:51:09 +0000
-Message-ID: <200204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jpsxdec: 1.05 -> 1.06
+Date: Tue, 08 Nov 2022 13:51:10 +0000
+Message-ID: <200204.patch.adead5e3a67c@nixpkgs.nixlore.dev>
+In-Reply-To: <200204@nixpkgs.nixlore.dev>
+References: <200204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200204/commits/adead5e3a67c9e036c8dd12052c2df73206da8c5
 X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updating jpsxdec.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200204
-base-commit: 3f99ae36baf827ba9c94c39c5ea3b01f5693fa93
+ pkgs/tools/games/jpsxdec/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/games/jpsxdec/default.nix b/pkgs/tools/games/jpsxdec/default.nix
+index 54d3e2a968c0..d749353abc51 100644
+--- a/pkgs/tools/games/jpsxdec/default.nix
++++ b/pkgs/tools/games/jpsxdec/default.nix
+@@ -14,7 +14,7 @@
+ }:
+ let
+   pname = "jpsxdec";
+-  version = "1.05";
++  version = "1.06";
+ 
+   description = "Cross-platform PlayStation 1 audio and video converter";
+ 
+@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
+     owner = "m35";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0wnfvvcyldf699b08lzlc0gshl7rn09a6q4i7jmr41izlcdszdbz";
++    sha256 = "sha256-6PLEvK4NP0/ipdygyDFFcWTIfch5y0Hren40+8iqYJs=";
+   };
+ 
+   nativeBuildInputs = [ ant jdk unoconv makeWrapper ];
