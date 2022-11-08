@@ -1,27 +1,15 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsi686Linux.mumble: fix build
-Date: Tue, 08 Nov 2022 20:32:03 +0000
-Message-ID: <200229.rc1017086138@nixpkgs.nixlore.dev>
-In-Reply-To: <200229.rc1017074973@nixpkgs.nixlore.dev>
-References: <200229@nixpkgs.nixlore.dev> <200229.rc1017074973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] davix: fix on darwin
+Date: Tue, 08 Nov 2022 20:32:05 +0000
+Message-ID: <200159.c1307791856@nixpkgs.nixlore.dev>
+In-Reply-To: <200159@nixpkgs.nixlore.dev>
+References: <200159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200229#discussion_r1017086138
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200159#issuecomment-1307791856
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
-> @@ -108,6 +108,17 @@ let
-> [...]
-> +      # fixes 'static assertion failed: static_assert(sizeof(CCameraAngles) == 0x408, "");'
-> +      # when compiling pkgsi686Linux.mumble, which is a dependency of x64 mumble_overlay
-> +      # https://github.com/mumble-voip/mumble/pull/5850
-> +      # Remove with next version update
-> +      (fetchpatch {
-> +        url = "https://github.com/mumble-voip/mumble/commit/13c051b36b387356815cff5d685bc628b74ba136.patch";
-> +        hash = "sha256-S97UgvZXNGEJPM9yYbacHhIZEqqXiVf2MroZxWjZRBI=";
-> +      })
-
-I'm an idiot... I used nix-prefetch-url and forgot that fetchpatch does postprocessing m(
+The option was useless in the first place, so I'd assume no one will be affected. The changelog is targeting nixos mainly.
