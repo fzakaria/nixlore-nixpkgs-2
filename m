@@ -1,15 +1,15 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sheldon
-Date: Tue, 08 Nov 2022 03:12:17 +0000
-Message-ID: <199781.closed.1667877137@nixpkgs.nixlore.dev>
-In-Reply-To: <199781@nixpkgs.nixlore.dev>
-References: <199781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] isync: Fix "Buffer too small" error
+Date: Tue, 08 Nov 2022 04:26:20 +0000
+Message-ID: <199995.merged.1667881580@nixpkgs.nixlore.dev>
+In-Reply-To: <199995@nixpkgs.nixlore.dev>
+References: <199995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199995
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 68b928943890b6788bc37a118f7047caa383a480.
