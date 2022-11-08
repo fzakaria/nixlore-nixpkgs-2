@@ -1,45 +1,94 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "Henner Zeller" <h.zeller@acm.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Fix for darwin build.
-Date: Tue, 08 Nov 2022 05:21:54 +0000
-Message-ID: <200145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] uhdm: 0.9.1.40 -> 1.45
+Date: Tue, 08 Nov 2022 05:21:55 +0000
+Message-ID: <200145.patch.568398e3381b@nixpkgs.nixlore.dev>
+In-Reply-To: <200145@nixpkgs.nixlore.dev>
+References: <200145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200145/commits/568398e3381b55b6ac2b5d8a49f04a7e9c2f16a1
 X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Update UHDM and also fix for Darwin build.
+The gtest version used in the project unconditionally uses
+/tmp as temporary directory in Darwin and does not honor the
+environment variables introduced in gtest 1.12.
+Use that gtest version so that it will work in the Hydra
+build environment.
+
 Related: #199919 as this is fixing the Darwin build.
 
-###### Description of changes
-
-Update Surelog/UHDM to latest 1.45, which uses the googletest version that can deal with temporary directories on Darwin (the current 1.12.x  [works with environment variables](https://github.com/google/googletest/commit/5e6a533680fc8292c31f31664d80c48440d4a526) on _all_ platforms to determine temp-dir, while previous versions did not and, on Darwin, just assumed `/tmp` which did not work in the nix build environment)
-
-Update corresponding f4pga plugin.
-
-###### Things done
-
-- Built on platform(s) (using **ofborg**)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable (check phase of affected packages on all platforms ran)
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Henner Zeller <h.zeller@acm.org>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200145
-base-commit: 9f1f990aee8ca8bc847bf41feabe0d91d8a59dc4
+ .../science/logic/uhdm/default.nix            | 30 ++++++++++++++-----
+ 1 file changed, 22 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/uhdm/default.nix b/pkgs/applications/science/logic/uhdm/default.nix
+index 47b9bb0d9423..a87b6fbf35fa 100644
+--- a/pkgs/applications/science/logic/uhdm/default.nix
++++ b/pkgs/applications/science/logic/uhdm/default.nix
+@@ -3,26 +3,46 @@
+ , fetchFromGitHub
+ , cmake
+ , python3
++, gtest
++, fetchpatch
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "UHDM";
+-  version = "0.9.1.40";
++  version = "1.45";
+ 
+   src = fetchFromGitHub {
+     owner = "chipsalliance";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-CliKU2WM8B9012aDcS/mTyIf+JcsVsc4uRRi9+FRWbM=";
++    hash = "sha256-mxQRmI8yUUrSUYa4kUT9URgfqYvuz3V9e1IGjtiHyhc=";
+     fetchSubmodules = true;
+   };
+ 
++  # Add ability to use local googletest provided from nix instead of
++  # the version from the submodule in third_party/. The third_party/ version
++  # is slightly older and does not work with our hydra Darwin builds that needs
++  # to set a particular temp directory.
++  # This patch allows to choose UHDM_USE_HOST_GTEST=On in the cflags.
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/chipsalliance/UHDM/commit/ad60fdb65a7c49fdc8ee3fffdca791f9364af4f5.patch";
++      sha256 = "sha256-IkwnepWWmBychJ0mu+kaddUEc9jkldIRq+GyJkhrO8A=";
++      name = "allow-local-gtest.patch";
++    })
++  ];
++
+   nativeBuildInputs = [
+     cmake
+   ];
+ 
+   buildInputs = [
+     (python3.withPackages (p: with p; [ orderedmultidict ]))
++    gtest
++  ];
++
++  cmakeFlags = [
++    "-DUHDM_USE_HOST_GTEST=On"
+   ];
+ 
+   doCheck = true;
+@@ -33,12 +53,6 @@ stdenv.mkDerivation rec {
+     rm -rf $out/lib/uhdm
+   '';
+ 
+-  prePatch = ''
+-    substituteInPlace CMakeLists.txt --replace \
+-    'capnp compile' \
+-    'capnp compile --src-prefix=''${GENDIR}/..'
+-  '';
+-
+   meta = {
+     description = "Universal Hardware Data Model";
+     homepage = "https://github.com/chipsalliance/UHDM";
