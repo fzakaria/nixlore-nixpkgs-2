@@ -1,47 +1,74 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] tree-sitter: updates
-Date: Tue, 08 Nov 2022 15:31:24 +0000
-Message-ID: <200216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] tree-sitter: update grammars
+Date: Tue, 08 Nov 2022 15:31:25 +0000
+Message-ID: <200216.patch.1b823ac6a926@nixpkgs.nixlore.dev>
+In-Reply-To: <200216@nixpkgs.nixlore.dev>
+References: <200216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200216/commits/1b823ac6a9266ca94ccab14333988332840f3b47
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Description of changes
-
-- tree-sitter: update grammars
-- tree-sitter-grammars: remove agda as it is abandoned
-- tree-sitter-grammars: remove fluent as it is abandoned
-- tree-sitter-grammars: use maintained repo for tree-sitter-sql
-
-cc. @Profspatch @figsoda
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200216
-base-commit: 2c5abd89c7e917acde9077fc4d12596e35b73e17
+ .../parsing/tree-sitter/grammars/tree-sitter-julia.json   | 8 ++++----
+ .../parsing/tree-sitter/grammars/tree-sitter-perl.json    | 8 ++++----
+ .../parsing/tree-sitter/grammars/tree-sitter-scheme.json  | 8 ++++----
+ 3 files changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-julia.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-julia.json
+index 5b968a05ec6a..94d548e75919 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-julia.json
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-julia.json
+@@ -1,9 +1,9 @@
+ {
+   "url": "https://github.com/tree-sitter/tree-sitter-julia",
+-  "rev": "8fb38abff74652c4faddbf04d2d5bbbc6b4bae25",
+-  "date": "2022-11-01T17:30:42-05:00",
+-  "path": "/nix/store/58qk62ilnkwqbqc5y0ah1ky5z4n4d4xr-tree-sitter-julia",
+-  "sha256": "06h5nyxw72z3w5a62y59332w2xg90sm3c2j6na7vvf7nark7vb8v",
++  "rev": "bedd19f3c3d745c3da8451a35c7bfc5f48d07ee6",
++  "date": "2022-11-05T17:27:50-05:00",
++  "path": "/nix/store/ldklarlvv3jlxsfi7gnqmim7csnxp2qf-tree-sitter-julia",
++  "sha256": "0cnp0rff6igjfz9i8ckffj9r1fr2nzdw82hag6dml331z7nbjjkf",
+   "fetchLFS": false,
+   "fetchSubmodules": false,
+   "deepClone": false,
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-perl.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-perl.json
+index aaf8f656bed1..b70beb42a1f7 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-perl.json
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-perl.json
+@@ -1,9 +1,9 @@
+ {
+   "url": "https://github.com/ganezdragon/tree-sitter-perl",
+-  "rev": "ff5c3108083af6fcb7575e32a7558b8165a05bcd",
+-  "date": "2022-07-18T20:23:41+05:30",
+-  "path": "/nix/store/29ijys20vg6qyc2999vjiylwi9nrq3y4-tree-sitter-perl",
+-  "sha256": "1zsffd55sldc1148wyjm0kh8knm4849wgwvdvwhchpzn6ji6yf8i",
++  "rev": "749d26fe13fb131b92e6515416096e572575b981",
++  "date": "2022-11-05T19:54:52+05:30",
++  "path": "/nix/store/b2w0s5livx7ysni6jlwwpmkd0f3wvqnh-tree-sitter-perl",
++  "sha256": "1ldl83nia3ij7ps5nx5fqzz5pzwzcmphajjhjf1vnrbm11zfzqjl",
+   "fetchLFS": false,
+   "fetchSubmodules": false,
+   "deepClone": false,
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-scheme.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-scheme.json
+index b77bf59251b6..c417a035d857 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-scheme.json
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-scheme.json
+@@ -1,9 +1,9 @@
+ {
+   "url": "https://github.com/6cdh/tree-sitter-scheme",
+-  "rev": "af0fd1fa452cb2562dc7b5c8a8c55551c39273b9",
+-  "date": "2022-09-30T20:37:24+08:00",
+-  "path": "/nix/store/gra9hiqd3rqgvvq10m3z6lzjf0y0lfz0-tree-sitter-scheme",
+-  "sha256": "1pk1q8lmgj2mh7fmyvsr610qdv1c7nmfqdbr1bln1ar356dv6zrb",
++  "rev": "bdcd2c8496701153506a9e3e1b76dfed852873ba",
++  "date": "2022-11-06T17:17:49+08:00",
++  "path": "/nix/store/l096qb2872kab34avgscn9bwizrzail5-tree-sitter-scheme",
++  "sha256": "12knvhmayck9da3zj2w55al4yjhkkr9gxmfdmrjiz7vn9wc1dxr9",
+   "fetchLFS": false,
+   "fetchSubmodules": false,
+   "deepClone": false,
