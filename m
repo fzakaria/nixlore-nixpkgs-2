@@ -1,25 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rmem_max: fix multi module conflict
-Date: Tue, 08 Nov 2022 12:39:49 +0000
-Message-ID: <199504.c1307151963@nixpkgs.nixlore.dev>
-In-Reply-To: <199504@nixpkgs.nixlore.dev>
-References: <199504@nixpkgs.nixlore.dev>
+Date: Tue, 08 Nov 2022 12:41:38 +0000
+Message-ID: <199504.rc1016583709@nixpkgs.nixlore.dev>
+In-Reply-To: <199504.rc1016522138@nixpkgs.nixlore.dev>
+References: <199504@nixpkgs.nixlore.dev> <199504.rc1016522138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199504#issuecomment-1307151963
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199504#discussion_r1016583709
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Earlier I said
+> diff --git a/nixos/modules/config/sysctl.nix b/nixos/modules/config/sysctl.nix
+> @@ -21,11 +21,19 @@ in
+> [...]
+>  
+>      boot.kernel.sysctl = mkOption {
+> +      type = types.submodule {
+> +        freeformType = types.attrsOf sysctlOption;
+> +        options."net.core.rmem_max" = mkOption {
+> +          type = types.ints.unsigned // {
+> +            merge = loc: defs: foldl (a: b: lib.max a.value b.value) {value = 0;} defs;
+> +          };
 
->  Something like `mkAtLeast` will solve my problem.
-
-What you're doing implicitly covers this, so even better from that point of view :+1:
-
-One thing I want to mention, though, is that now all of `boot.kernel.sysctl` behaves one way with the exception of this key - this becomes deserving of a release notes entry.
-
-This inconsistent behaviour may or may not be desirable... but if I'm going to argue that it is desirable I can see that there could be other options that we could apply specific logic on like you're doing. Could be very nice :+1:
-
-Overall I think this PR is a good way forward. Great work :tada:
+`null` is used as a default value to avoid setting `net.core.rmem_max` to `0` (I check on a vps the kernel's default value is 212992, not 0) if `net.core.rmem_max` is not set at all because `null` will be filtered in https://github.com/NixOS/nixpkgs/blob/bc5ad970780580ec272b3a6bc5f9bddf4e250d3c/nixos/modules/config/sysctl.nix#L46.
