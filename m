@@ -1,16 +1,20 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fwbuilder: disable blanket `-Werror`
-Date: Tue, 08 Nov 2022 11:13:53 +0000
-Message-ID: <200194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fwbuilder: disable blanket `-Werror`
+Date: Tue, 08 Nov 2022 11:13:54 +0000
+Message-ID: <200194.patch.4e6dd2e77851@nixpkgs.nixlore.dev>
+In-Reply-To: <200194@nixpkgs.nixlore.dev>
+References: <200194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200194/commits/4e6dd2e77851a9e1f186728951d2a61079c0d193
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`-Werror` flag usually causes build failures due to minor changes in compiler versions. They might be useful for developers themselves but are rarely useful for distributions.
+`-Werror` flag usually causes build failures due to minor changes in
+compiler versions. They might be useful for developers themselves but
+are rarely useful for distributions.
 
 last time `fwbuilder` failed the build against newer `libxml2`:
 
@@ -18,31 +22,37 @@ last time `fwbuilder` failed the build against newer `libxml2`:
     libfwbuilder/src/fwbuilder/XMLTools.cpp:222:18: error: 'int xmlInitMemory()' is deprecated [-Werror=deprecated-declarations]
       222 |     xmlInitMemory();
           |     ~~~~~~~~~~~~~^~
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200194
-base-commit: ab631455aefc6afa3dc123d61e00f315f86dfa13
+ pkgs/tools/security/fwbuilder/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/security/fwbuilder/default.nix b/pkgs/tools/security/fwbuilder/default.nix
+index bbc6d3b55153..6787e2f923b9 100644
+--- a/pkgs/tools/security/fwbuilder/default.nix
++++ b/pkgs/tools/security/fwbuilder/default.nix
+@@ -20,6 +20,13 @@ stdenv.mkDerivation rec {
+     hash = "sha256-j5HjGcIqq93Ca9OBqEgSotoSXyw+q6Fqxa3hKk1ctwQ=";
+   };
+ 
++  postPatch = ''
++    # Avoid blanket -Werror as it triggers on any minor compiler
++    # warnings like deprecated functions or invalid indentat8ion.
++    # Leave fixing these problems to upstream.
++    substituteInPlace CMakeLists.txt --replace ';-Werror;' ';'
++  '';
++
+   nativeBuildInputs = [
+     cmake
+     ninja
+@@ -32,11 +39,6 @@ stdenv.mkDerivation rec {
+     qtwayland
+   ];
+ 
+-  NIX_CFLAGS_COMPILE = [
+-    "-Wno-error=misleading-indentation"
+-    "-Wno-error=deprecated-declarations"
+-  ];
+-
+   meta = with lib; {
+     description = "GUI Firewall Management Application";
+     longDescription = ''
