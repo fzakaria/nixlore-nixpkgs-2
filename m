@@ -1,30 +1,22 @@
-From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tautulli: add myself as maintainer
-Date: Tue, 08 Nov 2022 17:05:01 +0000
-Message-ID: <200226.patch.ce604a83c116@nixpkgs.nixlore.dev>
-In-Reply-To: <200226@nixpkgs.nixlore.dev>
-References: <200226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: fix running EFI VM images on aarch64-darwin
+Date: Tue, 08 Nov 2022 17:06:22 +0000
+Message-ID: <200106.rc1016902656@nixpkgs.nixlore.dev>
+In-Reply-To: <200106.rc1016126672@nixpkgs.nixlore.dev>
+References: <200106@nixpkgs.nixlore.dev> <200106.rc1016126672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200226/commits/ce604a83c116e6e208e5c1c59ca4486ef271a806
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200106#discussion_r1016902656
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/tautulli/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
+> @@ -267,6 +271,7 @@ stdenv.mkDerivation rec {
+>        (cfg "runstatedir" "/run")
+>  
+>        (cfg "init_script" (if isDarwin then "none" else "systemd"))
+> +      (cfg "qemu_datadir" (if isDarwin then "${qemu}/share/qemu" else ""))
 
-diff --git a/pkgs/servers/tautulli/default.nix b/pkgs/servers/tautulli/default.nix
-index 7cc62a443df4..eb145bccf099 100644
---- a/pkgs/servers/tautulli/default.nix
-+++ b/pkgs/servers/tautulli/default.nix
-@@ -48,6 +48,6 @@ buildPythonApplication rec {
-     homepage = "https://tautulli.com/";
-     license = licenses.gpl3Plus;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ csingley ];
-+    maintainers = with maintainers; [ csingley rhoriguchi ];
-   };
- }
+@Artturin: https://github.com/libvirt/libvirt/blob/56de80cb793aa7aedc45572f8b6ec3fc32c99309/meson.build#L1645
