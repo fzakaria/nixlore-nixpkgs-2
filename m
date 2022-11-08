@@ -1,17 +1,27 @@
-From: "Jelmerro" <Jelmerro@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vieb: 7.2.0 -> 9.5.0
-Date: Mon, 07 Nov 2022 19:15:50 +0000
-Message-ID: <184119.c1306073857@nixpkgs.nixlore.dev>
-In-Reply-To: <184119@nixpkgs.nixlore.dev>
-References: <184119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [DRAFT] guacamole: init at 1.4.0
+Date: Tue, 08 Nov 2022 20:13:25 +0000
+Message-ID: <184255.rc1017071741@nixpkgs.nixlore.dev>
+In-Reply-To: <184255.patch.660f42ddfba1@nixpkgs.nixlore.dev>
+References: <184255@nixpkgs.nixlore.dev> <184255.patch.660f42ddfba1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184119#issuecomment-1306073857
-X-GitHub-Login: Jelmerro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184255#discussion_r1017071741
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As the author the project I get a lot of request to update your package in nixos, but this process seems to be automated besides merging these PRs frequently, which I have no permissions for. Installing such an old out-of-date version of Vieb (a browser) does more harm than good. So I would like to propose the following solutions: Can this either be merged/updated properly in nixos or can Vieb be removed from the nixos repos? Having such old versions in the nixos repo isn't viable for anyone, and is a potential security risk, since all browsers need frequent updates to be secure.
+> diff --git a/pkgs/servers/guacamole/default.nix b/pkgs/servers/guacamole/default.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +    freerdp
+> +    autoreconfHook
+> +    pkg-config
+> +    cairo
+> +    libpng
+> +    libjpeg_turbo
+> +    libossp_uuid
+> +    freerdp
 
-@gebner @fortuneteller2k I am very sorry for tagging you, but this issue has been ongoing for literally years without improvement and I am asked about it almost weekly.
+this appears twice. this line should be removed
