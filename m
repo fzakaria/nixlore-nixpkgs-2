@@ -1,94 +1,79 @@
 From: "Henner Zeller" <h.zeller@acm.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] uhdm: 0.9.1.40 -> 1.45
-Date: Tue, 08 Nov 2022 05:21:55 +0000
-Message-ID: <200145.patch.568398e3381b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] surelog: 1.40 -> 1.45
+Date: Tue, 08 Nov 2022 05:21:56 +0000
+Message-ID: <200145.patch.50c509ecf318@nixpkgs.nixlore.dev>
 In-Reply-To: <200145@nixpkgs.nixlore.dev>
 References: <200145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200145/commits/568398e3381b55b6ac2b5d8a49f04a7e9c2f16a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200145/commits/50c509ecf31818d39abdec57c3df4243bb2e4274
 X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update UHDM and also fix for Darwin build.
-The gtest version used in the project unconditionally uses
-/tmp as temporary directory in Darwin and does not honor the
-environment variables introduced in gtest 1.12.
-Use that gtest version so that it will work in the Hydra
-build environment.
+Update Surelog (going along with uhdm 1.45). Fix flaky tests
+to to parallel execution of ctest by patching in a fix that is
+already upstream.
 
-Related: #199919 as this is fixing the Darwin build.
+Result zero hydra failures #199919
+
+Also: using flatbuffers from nix environment instead of third_party/
 
 Signed-off-by: Henner Zeller <h.zeller@acm.org>
 ---
- .../science/logic/uhdm/default.nix            | 30 ++++++++++++++-----
- 1 file changed, 22 insertions(+), 8 deletions(-)
+ .../science/logic/surelog/default.nix         | 22 +++++++++++++++++--
+ 1 file changed, 20 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/uhdm/default.nix b/pkgs/applications/science/logic/uhdm/default.nix
-index 47b9bb0d9423..a87b6fbf35fa 100644
---- a/pkgs/applications/science/logic/uhdm/default.nix
-+++ b/pkgs/applications/science/logic/uhdm/default.nix
-@@ -3,26 +3,46 @@
- , fetchFromGitHub
- , cmake
- , python3
-+, gtest
+diff --git a/pkgs/applications/science/logic/surelog/default.nix b/pkgs/applications/science/logic/surelog/default.nix
+index b5130654c371..c3e127282cb9 100644
+--- a/pkgs/applications/science/logic/surelog/default.nix
++++ b/pkgs/applications/science/logic/surelog/default.nix
+@@ -7,20 +7,33 @@
+ , libuuid
+ , openjdk11
+ , gperftools
++, flatbuffers
 +, fetchpatch
  }:
  
  stdenv.mkDerivation rec {
-   pname = "UHDM";
--  version = "0.9.1.40";
+   pname = "surelog";
+-  version = "1.40";
 +  version = "1.45";
  
    src = fetchFromGitHub {
      owner = "chipsalliance";
      repo = pname;
      rev = "v${version}";
--    hash = "sha256-CliKU2WM8B9012aDcS/mTyIf+JcsVsc4uRRi9+FRWbM=";
-+    hash = "sha256-mxQRmI8yUUrSUYa4kUT9URgfqYvuz3V9e1IGjtiHyhc=";
+-    hash = "sha256-5nhJilFIJJDCnJUEUgyPNtWSQUgWcvM6LDFgFatAl/k=";
++    hash = "sha256-/SSKcEIhmWDOKN4v3djWTwZ5/nQvR8ibflzSVFDt/rM=";
      fetchSubmodules = true;
    };
  
-+  # Add ability to use local googletest provided from nix instead of
-+  # the version from the submodule in third_party/. The third_party/ version
-+  # is slightly older and does not work with our hydra Darwin builds that needs
-+  # to set a particular temp directory.
-+  # This patch allows to choose UHDM_USE_HOST_GTEST=On in the cflags.
++  # This prevents race conditions in unit tests that surface since we run
++  # ctest in parallel.
++  # This patch can be removed with the next version of surelog
 +  patches = [
 +    (fetchpatch {
-+      url = "https://github.com/chipsalliance/UHDM/commit/ad60fdb65a7c49fdc8ee3fffdca791f9364af4f5.patch";
-+      sha256 = "sha256-IkwnepWWmBychJ0mu+kaddUEc9jkldIRq+GyJkhrO8A=";
-+      name = "allow-local-gtest.patch";
++      url = "https://github.com/chipsalliance/Surelog/commit/9a54efbd156becf65311a4272104810f36041fa6.patch";
++      sha256 = "sha256-rU1Z/0wlVTgnPLqTN/87n+gI1iJ+6k/+sunVVd0ulhQ=";
++      name = "parallel-test-running.patch";
 +    })
 +  ];
 +
    nativeBuildInputs = [
      cmake
-   ];
- 
+     pkg-config
+@@ -34,6 +47,11 @@ stdenv.mkDerivation rec {
    buildInputs = [
-     (python3.withPackages (p: with p; [ orderedmultidict ]))
-+    gtest
+     libuuid
+     gperftools
++    flatbuffers
 +  ];
 +
 +  cmakeFlags = [
-+    "-DUHDM_USE_HOST_GTEST=On"
++    "-DSURELOG_USE_HOST_FLATBUFFERS=On"
    ];
  
    doCheck = true;
-@@ -33,12 +53,6 @@ stdenv.mkDerivation rec {
-     rm -rf $out/lib/uhdm
-   '';
- 
--  prePatch = ''
--    substituteInPlace CMakeLists.txt --replace \
--    'capnp compile' \
--    'capnp compile --src-prefix=''${GENDIR}/..'
--  '';
--
-   meta = {
-     description = "Universal Hardware Data Model";
-     homepage = "https://github.com/chipsalliance/UHDM";
