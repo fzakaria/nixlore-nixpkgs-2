@@ -1,38 +1,24 @@
-From: "figsoda" <figsoda@pm.me>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sumneko-lua-language-server: 3.5.6 -> 3.6.1
-Date: Tue, 08 Nov 2022 21:12:51 +0000
-Message-ID: <200263.patch.560105e8d1ef@nixpkgs.nixlore.dev>
-In-Reply-To: <200263@nixpkgs.nixlore.dev>
-References: <200263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdr-plus: Drop
+Date: Tue, 08 Nov 2022 21:13:38 +0000
+Message-ID: <200262.rc1017118384@nixpkgs.nixlore.dev>
+In-Reply-To: <200262.patch.f9654f451e5a@nixpkgs.nixlore.dev>
+References: <200262@nixpkgs.nixlore.dev> <200262.patch.f9654f451e5a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200263/commits/560105e8d1ef1d4e49c091ce07c2fcaaceb30780
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200262#discussion_r1017118384
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/tools/sumneko-lua-language-server/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -601,6 +601,7 @@ mapAliases ({
+>    hardlink = throw "hardlink was merged into util-linux since 2019-06-14."; # Added 2022-08-12
+>    inherit (harePackages) hare harec; # Added 2022-08-10
+>    hawkthorne = throw "hawkthorne has been removed because it depended on a broken version of love"; # Added 2022-01-15
+> +  hdr-plus = throw "hdr-plus has been removed: unmaintained, original reason for inclusion is no more"; # Added 2022-11-08
 
-diff --git a/pkgs/development/tools/sumneko-lua-language-server/default.nix b/pkgs/development/tools/sumneko-lua-language-server/default.nix
-index 4b5c85a6cf8b..cd473c714271 100644
---- a/pkgs/development/tools/sumneko-lua-language-server/default.nix
-+++ b/pkgs/development/tools/sumneko-lua-language-server/default.nix
-@@ -4,13 +4,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "sumneko-lua-language-server";
--  version = "3.5.6";
-+  version = "3.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "sumneko";
-     repo = "lua-language-server";
-     rev = version;
--    sha256 = "sha256-S07/N6Cq/YG0kS2riPI8wy/fOxPHkMrGqpmUd+ymwJ0=";
-+    sha256 = "sha256-jlx2Tn5NuHq7OFHPHOknZfLAbQanWLMTsw7wO1SJOkk=";
-     fetchSubmodules = true;
-   };
- 
+```suggestion
+  hdr-plus = throw "hdr-plus has been removed because it unmaintained, often breaks and no longer consumed as a dependency"; # Added 2022-11-08
+```
