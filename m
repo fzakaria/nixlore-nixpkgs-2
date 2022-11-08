@@ -1,17 +1,27 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "jsoo1" <jsoo1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iterm2: 3.4.15 -> 3.4.16
-Date: Tue, 08 Nov 2022 14:52:51 +0000
-Message-ID: <194770.c1307342268@nixpkgs.nixlore.dev>
-In-Reply-To: <194770@nixpkgs.nixlore.dev>
-References: <194770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] arangodb: 3.4.8 -> 3.10.0
+Date: Tue, 08 Nov 2022 14:54:06 +0000
+Message-ID: <194670.rc1016736854@nixpkgs.nixlore.dev>
+In-Reply-To: <194670.rc1016501966@nixpkgs.nixlore.dev>
+References: <194670@nixpkgs.nixlore.dev> <194670.rc1016501966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194770#issuecomment-1307342268
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194670#discussion_r1016736854
+X-GitHub-Login: jsoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nipeharefa Sorry for the delay. In the meantime there is already an update to 3.4.17: https://github.com/NixOS/nixpkgs/pull/200209.
+> diff --git a/pkgs/servers/nosql/arangodb/default.nix b/pkgs/servers/nosql/arangodb/default.nix
+> @@ -1,68 +1,81 @@
+> [...]
+> -      '' else ''
+> -        (cd 3rdParty/boost/1.69.0 && patch -p1 < ${../../../development/libraries/boost/pthread-stack-min-fix.patch})
+> -      ''}
+> -    '';
+> +  # prevent failing with "cmake-3.13.4/nix-support/setup-hook: line 10: ./3rdParty/rocksdb/RocksDBConfig.cmake.in: No such file or directory"
+> +  dontFixCmake = true;
+> +  NIX_CFLAGS_COMPILE = "-Wno-error";
+> +  preConfigure = "patchShebangs utils";
 
-So I propose that you close this pr here and review the other.
+Thank you! https://github.com/NixOS/nixpkgs/pull/200210
