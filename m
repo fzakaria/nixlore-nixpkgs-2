@@ -1,68 +1,19 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildMozillaMach: add curl into crashreporter rpath
-Date: Tue, 08 Nov 2022 08:22:43 +0000
-Message-ID: <200165.patch.89af1062fe3a@nixpkgs.nixlore.dev>
-In-Reply-To: <200165@nixpkgs.nixlore.dev>
-References: <200165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.huawei-lte-api: 1.6.4 -> 1.6.6
+Date: Tue, 08 Nov 2022 08:24:54 +0000
+Message-ID: <200144.r1171625184@nixpkgs.nixlore.dev>
+In-Reply-To: <200144@nixpkgs.nixlore.dev>
+References: <200144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200165/commits/89af1062fe3a1987f6303a12467ad2ce2effd283
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200144#pullrequestreview-1171625184
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Firefox has been crashy during the 106 cycle on my laptop, so I saw the
-crashreporter more often than not. In the terminal spew I found
+Approved.
 
-> Failed to open curl lib from binary, use libcurl.so instead
+CHange looks good to me.
 
-and the GUI told me submitting the report had failed. Not great if you
-actually except to have your bugs fixed at some point.
-
-(cherry picked from commit 6acfc788cc93f6e79a2dee1faf4328df208835f0)
----
- pkgs/applications/networking/browsers/firefox/common.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index c0aba5d5810d..cb490ed89aac 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -22,6 +22,7 @@
- , pkgs
- , stdenv
- , fetchpatch
-+, patchelf
- 
- # build time
- , autoconf
-@@ -99,7 +100,7 @@
- # WARNING: NEVER set any of the options below to `true` by default.
- # Set to `!privacySupport` or `false`.
- 
--, crashreporterSupport ? !privacySupport
-+, crashreporterSupport ? !privacySupport, curl
- , geolocationSupport ? !privacySupport
- , googleAPISupport ? geolocationSupport
- , mlsAPISupport ? geolocationSupport
-@@ -264,7 +265,7 @@ buildStdenv.mkDerivation ({
-     which
-     wrapGAppsHook
-   ]
--  ++ lib.optionals crashreporterSupport [ dump_syms ]
-+  ++ lib.optionals crashreporterSupport [ dump_syms patchelf ]
-   ++ lib.optionals pgoSupport [ xvfb-run ]
-   ++ extraNativeBuildInputs;
- 
-@@ -539,6 +540,10 @@ buildStdenv.mkDerivation ({
-     }
-   '';
- 
-+  postFixup = lib.optionalString crashreporterSupport ''
-+    patchelf --add-rpath "${lib.makeLibraryPath [ curl ]}" $out/lib/${binaryName}/crashreporter
-+  '';
-+
-   doInstallCheck = true;
-   installCheckPhase = ''
-     # Some basic testing
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
