@@ -1,17 +1,15 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "mankyKitty" <mankyKitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.deep-translator: 1.9.0 -> 1.9.1
-Date: Tue, 08 Nov 2022 16:48:45 +0000
-Message-ID: <199792.r1172496839@nixpkgs.nixlore.dev>
-In-Reply-To: <199792@nixpkgs.nixlore.dev>
-References: <199792@nixpkgs.nixlore.dev>
+Subject: Re: update_installed_exts.sh: Script also includes extensions installed from nixpkgs directly
+Date: Tue, 08 Nov 2022 17:38:47 +0000
+Message-ID: <199896.c1307592376@nixpkgs.nixlore.dev>
+In-Reply-To: <199896@nixpkgs.nixlore.dev>
+References: <199896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199792#pullrequestreview-1172496839
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199896#issuecomment-1307592376
+X-GitHub-Login: mankyKitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
+That's a definite limitation and one I solved locally using weak hack. If' I'm able to work out how to query for the packages under that path then it _shouldn't_ be too difficult a change to make. (famous last words) ... This might push things over the edge into something that shouldn't use bash. *ahem*
