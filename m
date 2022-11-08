@@ -1,15 +1,24 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-nextest: fix tests
-Date: Tue, 08 Nov 2022 20:27:55 +0000
-Message-ID: <199829.closed.1667939275@nixpkgs.nixlore.dev>
-In-Reply-To: <199829@nixpkgs.nixlore.dev>
-References: <199829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tetrio-desktop: cleanup, fix GApps wrapping, add tetrio-plus option
+Date: Tue, 08 Nov 2022 20:31:44 +0000
+Message-ID: <199948.rc1017085894@nixpkgs.nixlore.dev>
+In-Reply-To: <199948.rc1017006924@nixpkgs.nixlore.dev>
+References: <199948@nixpkgs.nixlore.dev> <199948.rc1017006924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199829
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199948#discussion_r1017085894
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/games/tetrio-desktop/default.nix b/pkgs/games/tetrio-desktop/default.nix
+> @@ -67,6 +69,14 @@ stdenv.mkDerivation rec {
+>      runHook postInstall
+>    '';
+>  
+> +  postInstall =
+> +    let
+> +      tetrio-plus = callPackage ./tetrio-plus.nix { };
+
+Done!
