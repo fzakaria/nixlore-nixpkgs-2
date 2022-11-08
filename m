@@ -1,39 +1,89 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "Vincent Haupert" <mail@vincent-haupert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] release-notes: mention new `services.github-runners` & breaking changes
-Date: Tue, 08 Nov 2022 16:22:42 +0000
-Message-ID: <200220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] release-notes: mention new `services.github-runners` & breaking changes
+Date: Tue, 08 Nov 2022 16:22:43 +0000
+Message-ID: <200220.patch.91cedebe90b5@nixpkgs.nixlore.dev>
+In-Reply-To: <200220@nixpkgs.nixlore.dev>
+References: <200220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200220/commits/91cedebe90b5b7f89efbe7b558822e41716a4b30
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200220
-base-commit: 8db9c4ed3f50ef208f8ce4b4048b4574dcfeb5e3
+ .../from_md/release-notes/rl-2211.section.xml | 25 +++++++++++++++++++
+ .../manual/release-notes/rl-2211.section.md   | 10 ++++++++
+ 2 files changed, 35 insertions(+)
+
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+index d5cc14a3bdfd..a584292bffec 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+@@ -1012,6 +1012,24 @@ signald -d /var/lib/signald/db \
+           <literal>services.syncthing.dataDir</literal>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <literal>services.github-runner</literal> and
++          <literal>services.github-runners.&lt;name&gt;</literal> gained
++          the option <literal>serviceOverrides</literal> which allows
++          overriding the systemd <literal>serviceConfig</literal>. If
++          you have been overriding the systemd service configuration
++          (i.e., by defining
++          <literal>systemd.services.github-runner.serviceConfig</literal>),
++          you have to use the <literal>serviceOverrides</literal> option
++          now. Example:
++        </para>
++        <programlisting>
++services.github-runner.serviceOverrides.SupplementaryGroups = [
++  &quot;docker&quot;
++];
++</programlisting>
++      </listitem>
+     </itemizedlist>
+   </section>
+   <section xml:id="sec-release-22.11-notable-changes">
+@@ -1025,6 +1043,13 @@ signald -d /var/lib/signald/db \
+           release notes</link> for more details.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          Configuring multiple GitHub runners is now possible through
++          <literal>services.github-runners.&lt;name&gt;</literal>. The
++          option <literal>services.github-runner</literal> remains.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           <literal>github-runner</literal> gained support for ephemeral
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+index d61cf2967553..a3d6f0f5ca64 100644
+--- a/nixos/doc/manual/release-notes/rl-2211.section.md
++++ b/nixos/doc/manual/release-notes/rl-2211.section.md
+@@ -316,12 +316,22 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
+   In a future release other paths will be allowed again and interpreted
+   relative to `services.syncthing.dataDir`.
+ 
++- `services.github-runner` and `services.github-runners.<name>` gained the option `serviceOverrides` which allows overriding the systemd `serviceConfig`. If you have been overriding the systemd service configuration (i.e., by defining `systemd.services.github-runner.serviceConfig`), you have to use the `serviceOverrides` option now. Example:
++
++  ```
++  services.github-runner.serviceOverrides.SupplementaryGroups = [
++    "docker"
++  ];
++  ```
++
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+ 
+ ## Other Notable Changes {#sec-release-22.11-notable-changes}
+ 
+ - The `xplr` package has been updated from 0.18.0 to 0.19.0, which brings some breaking changes. See the [upstream release notes](https://github.com/sayanarijit/xplr/releases/tag/v0.19.0) for more details.
+ 
++- Configuring multiple GitHub runners is now possible through `services.github-runners.<name>`. The option `services.github-runner` remains.
++
+ - `github-runner` gained support for ephemeral runners and registrations using a personal access token (PAT) instead of a registration token. See `services.github-runner.ephemeral` and `services.github-runner.tokenFile` for details.
+ 
+ - A new module was added for the Saleae Logic device family, providing the options `hardware.saleae-logic.enable` and `hardware.saleae-logic.package`.
