@@ -1,12 +1,12 @@
 From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/osk-sdl: init
-Date: Tue, 08 Nov 2022 22:04:34 +0000
-Message-ID: <184833.rc1017158552@nixpkgs.nixlore.dev>
-In-Reply-To: <184833.patch.d8c928b42291@nixpkgs.nixlore.dev>
-References: <184833@nixpkgs.nixlore.dev> <184833.patch.d8c928b42291@nixpkgs.nixlore.dev>
+Date: Tue, 08 Nov 2022 22:08:10 +0000
+Message-ID: <184833.rc1017161128@nixpkgs.nixlore.dev>
+In-Reply-To: <184833.rc1017158552@nixpkgs.nixlore.dev>
+References: <184833@nixpkgs.nixlore.dev> <184833.rc1017158552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184833#discussion_r1017158552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184833#discussion_r1017161128
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              ${pkgs.osk-sdl}/bin/osk-sdl -c ${pkgs.osk-sdl}/etc/osk.conf -d x -n x -k -s | ${pkgs.systemd}/lib/systemd/systemd-reply-password 1 "$socket"
 > +            done
 
-Looking at https://github.com/systemd/systemd/blob/main/src/tty-ask-password-agent/tty-ask-password-agent.c, this appears to be a very incomplete way to respond to password requests.
+Also, the way this script is written, if a new password request is queued after the loop has begun, it won't be answered at all by this unit, I think. Unless the below `path` unit will restart this if the directory continues to be non-empty? I don't think it does though.
