@@ -1,15 +1,15 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] platformio: work around fallout from #194205
-Date: Tue, 08 Nov 2022 07:31:31 +0000
-Message-ID: <199027.c1306752526@nixpkgs.nixlore.dev>
-In-Reply-To: <199027@nixpkgs.nixlore.dev>
-References: <199027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-mockery: 2.9.2 -> 2.14.1
+Date: Tue, 08 Nov 2022 08:19:34 +0000
+Message-ID: <198849.merged.1667895574@nixpkgs.nixlore.dev>
+In-Reply-To: <198849@nixpkgs.nixlore.dev>
+References: <198849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199027#issuecomment-1306752526
-X-GitHub-Login: elohmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198849
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also relevant for ZHF: #199919
+Merged into master as ca784269916d0d53fcecfb5f5e222d854e95ab3c.
