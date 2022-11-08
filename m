@@ -1,17 +1,23 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "sweenu" <sweenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonvpn-gui: 1.11.0 -> 1.12.0
-Date: Tue, 08 Nov 2022 17:07:25 +0000
-Message-ID: <199230.r1172528505@nixpkgs.nixlore.dev>
-In-Reply-To: <199230@nixpkgs.nixlore.dev>
-References: <199230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goeland: init at version 0.11.0
+Date: Tue, 08 Nov 2022 17:58:26 +0000
+Message-ID: <199526.rc1016955138@nixpkgs.nixlore.dev>
+In-Reply-To: <199526.rc1016518397@nixpkgs.nixlore.dev>
+References: <199526@nixpkgs.nixlore.dev> <199526.rc1016518397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199230#pullrequestreview-1172528505
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199526#discussion_r1016955138
+X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -37932,4 +37932,6 @@ with pkgs;
+>    aitrack = libsForQt5.callPackage ../applications/misc/aitrack { };
+>  
+>    widevine-cdm = callPackage ../applications/networking/browsers/misc/widevine-cdm.nix { };
+> +
+> +  goeland = callPackage ../applications/misc/goeland { };
 
-Reviewed-by: WolfangAukang <WolfangAukang@users.noreply.github.com>
+done
