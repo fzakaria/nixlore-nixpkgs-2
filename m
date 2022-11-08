@@ -1,56 +1,39 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [22.05] github-runner is outdated
-Date: Tue, 08 Nov 2022 19:53:19 +0000
-Message-ID: <200247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libmtp: improve cross-compilation support
+Date: Tue, 08 Nov 2022 19:54:36 +0000
+Message-ID: <200248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200247
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200248
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-github-runner 2.296.2 is outdated and isn't supported by github anymore.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Enable `services.github-runner`
-2. Register the runner with GitHub
+It still doesn't build, but it gets further now.
+Also added configurePlatforms explicitly, not strictly needed for cross, but might help catch issues with cross earlier in some cases.
 
-### Expected behavior
-The registered runner appears as "online" on GIthub
+###### Things done
 
-### Screenshots
-```
-$ journalctl -eu github-runner.service
-[...]
-Nov 08 19:44:47 build-worker-01 runsvc.sh[4610]: Starting Runner listener with startup type: service
-Nov 08 19:44:47 build-worker-01 runsvc.sh[4610]: Started listener process, pid: 5111
-Nov 08 19:44:48 build-worker-01 runsvc.sh[4610]: √ Connected to GitHub
-Nov 08 19:44:48 build-worker-01 runsvc.sh[4610]: Current runner version: '2.296.2'
-Nov 08 19:44:48 build-worker-01 runsvc.sh[4610]: 2022-11-08 19:44:48Z: Listening for Jobs
-Nov 08 19:44:49 build-worker-01 runsvc.sh[4610]: An error occurred: Runner version v2.296.2 is deprecated and cannot receive messages.
-Nov 08 19:44:49 build-worker-01 runsvc.sh[4610]: Runner listener exited with error code 2
-Nov 08 19:44:49 build-worker-01 runsvc.sh[4610]: Runner listener exit with retryable error, re-launch runner in 5 seconds.
-[...]
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux (cross-compiling still fails, but gets a lot further) ❌
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Notify maintainers
-@veehaitch @newam @kfollesdal @aanderse
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.0.7, NixOS, 22.05 (Quokka), 22.05pre-git`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - nixpkgs: `/etc/src/nixpkgs`
-```
+TBH I am not sure how much value this adds, fine with closing if this doesn't help anyone. Figured that it might be nice if the build gets further whenever someone else dives in this.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/200247
+GitHub: https://github.com/NixOS/nixpkgs/pull/200248
+base-commit: 83be3a653f2ddc95d95b8719c9ea93c1169ebd7b
