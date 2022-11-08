@@ -1,20 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.datasette-publish-fly: init at 1.2
-Date: Tue, 08 Nov 2022 11:25:13 +0000
-Message-ID: <200193.c1307056594@nixpkgs.nixlore.dev>
-In-Reply-To: <200193@nixpkgs.nixlore.dev>
-References: <200193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coder: init at 0.12.4
+Date: Tue, 08 Nov 2022 11:27:10 +0000
+Message-ID: <200070.merged.1667906830@nixpkgs.nixlore.dev>
+In-Reply-To: <200070@nixpkgs.nixlore.dev>
+References: <200070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200193#issuecomment-1307056594
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200070
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 200193` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python310Packages.datasette-publish-fly
-- python39Packages.datasette-publish-fly
+Merged into master as e67f6e842538ca9588aa163367c15ad07c49eaf5.
