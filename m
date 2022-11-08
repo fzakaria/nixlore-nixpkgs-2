@@ -1,55 +1,50 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdbook-open-on-gh: 2.2.0 -> 2.3.0
-Date: Tue, 08 Nov 2022 07:58:24 +0000
-Message-ID: <200161.patch.48043e4cb1bd@nixpkgs.nixlore.dev>
-In-Reply-To: <200161@nixpkgs.nixlore.dev>
-References: <200161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fwbuilder: disable blanket `-Werror`
+Date: Tue, 08 Nov 2022 08:05:01 +0000
+Message-ID: <200162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200161/commits/48043e4cb1bd78e3ddbb2660b9812bb3600948bc
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200162
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
----
- pkgs/tools/text/mdbook-open-on-gh/default.nix | 19 +++++--------------
- 1 file changed, 5 insertions(+), 14 deletions(-)
+`-Werror` flag usually causes build failures due to minor changes in compiler versions. They might be useful for developers themselves but are rarely useful for distributions.
 
-diff --git a/pkgs/tools/text/mdbook-open-on-gh/default.nix b/pkgs/tools/text/mdbook-open-on-gh/default.nix
-index f334645ba5a4..ea7fd3a22e70 100644
---- a/pkgs/tools/text/mdbook-open-on-gh/default.nix
-+++ b/pkgs/tools/text/mdbook-open-on-gh/default.nix
-@@ -1,26 +1,17 @@
--{ lib, rustPlatform, fetchFromGitHub, fetchpatch }:
-+{ lib, rustPlatform, fetchFromGitHub }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mdbook-open-on-gh";
--  version = "2.2.0";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "badboy";
-     repo = pname;
--    rev = "2.2.0";
--    hash = "sha256-x7ESuXoF5dYnJZpgDyYliVixCG4w/VX/Vhm3VqxsiEI=";
-+    rev = version;
-+    hash = "sha256-omQTyJ7XKRBjX8jyWLONajAYnwr93nElrwDLdvs2MxM=";
-   };
- 
--  cargoPatches = [
--    # https://github.com/badboy/mdbook-open-on-gh/pull/7
--    (fetchpatch {
--      name = "update-mdbook-for-rust-1.64.patch";
--      url = "https://github.com/badboy/mdbook-open-on-gh/commit/bd20601bfcec144c9302b1ba1a1aff4b95b334d9.patch";
--      hash = "sha256-3Df9Q3sqCpZzqCN9fi+wdeWjLUW4XdywIS3QUjsDE9g=";
--    })
--  ];
--
--  cargoHash = "sha256-N0RwengTWk4luPIecIxzbFReGi+PtE77FJalPq1CdbA=";
-+  cargoHash = "sha256-57KcqALWbiGtp6HWSN42gZ0St38oHu3inZ0TT77j7go=";
- 
-   meta = with lib; {
-     description = "mdbook preprocessor to add a open-on-github link on every page";
+This time the change fixes `fwbuilder` build against newer `libxml2`:
+
+    libfwbuilder/src/fwbuilder/XMLTools.cpp: In static member function 'static void libfwbuilder::XMLTools::initXMLTools()':
+    libfwbuilder/src/fwbuilder/XMLTools.cpp:222:18: error: 'int xmlInitMemory()' is deprecated [-Werror=deprecated-declarations]
+      222 |     xmlInitMemory();
+          |     ~~~~~~~~~~~~~^~
+
+ZFH: https://github.com/NixOS/nixpkgs/issues/199919
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200162
+base-commit: 187ffe25d923cddcc159e7d002702525c4b22732
