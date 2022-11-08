@@ -1,15 +1,19 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tetrio-desktop: cleanup, fix GApps wrapping, add tetrio-plus option
-Date: Tue, 08 Nov 2022 23:49:36 +0000
-Message-ID: <199948.c1307991760@nixpkgs.nixlore.dev>
-In-Reply-To: <199948@nixpkgs.nixlore.dev>
-References: <199948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.doas: fix build
+Date: Tue, 08 Nov 2022 23:54:45 +0000
+Message-ID: <199859.r1173014624@nixpkgs.nixlore.dev>
+In-Reply-To: <199859@nixpkgs.nixlore.dev>
+References: <199859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199948#issuecomment-1307991760
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199859#pullrequestreview-1173014624
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok I guess I'm mistaken heh, I'll just add them manually.
+Approved.
+
+Also LGTM. Thanks for converting that one sed to a proper patch! :purple_heart:
+
+Reviewed-by: cole-h <cole-h@users.noreply.github.com>
