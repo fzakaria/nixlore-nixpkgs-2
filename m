@@ -1,41 +1,73 @@
-From: "ocfox" <ocfox@users.noreply.github.com>
+From: "ocfox" <i@ocfox.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hybrid-bar: init at 0.4.9
-Date: Tue, 08 Nov 2022 14:12:27 +0000
-Message-ID: <200208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hybrid-bar: init at 0.4.9
+Date: Tue, 08 Nov 2022 14:12:28 +0000
+Message-ID: <200208.patch.1c57dc503684@nixpkgs.nixlore.dev>
+In-Reply-To: <200208@nixpkgs.nixlore.dev>
+References: <200208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200208/commits/1c57dc503684abcc822d6752876fe3d9d4351876
 X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-A status bar focused on wlroots Wayland compositors.
-close #195684
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200208
-base-commit: 9e69bdb431d5e5db29de818323bc0a600166ff64
+ pkgs/by-name/hy/hybrid-bar/package.nix | 48 ++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 pkgs/by-name/hy/hybrid-bar/package.nix
+
+diff --git a/pkgs/by-name/hy/hybrid-bar/package.nix b/pkgs/by-name/hy/hybrid-bar/package.nix
+new file mode 100644
+index 000000000000..e216871f9126
+--- /dev/null
++++ b/pkgs/by-name/hy/hybrid-bar/package.nix
+@@ -0,0 +1,48 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, pkg-config
++, wrapGAppsHook
++, atk
++, gdk-pixbuf
++, glib
++, gtk3
++, pango
++, gtk-layer-shell
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "hybrid-bar";
++  version = "0.4.9";
++
++  src = fetchFromGitHub {
++    owner = "vars1ty";
++    repo = "HybridBar";
++    rev = version;
++    hash = "sha256-e9QVDDN8AtCZYuYqef1rzLJ0mklaKXzxgj+ZqGrSYEY=";
++  };
++
++  cargoHash = "sha256-9vHoa7t9XA7zuN7MLG8Q5pDae6dznYrGMKp6H8/+Iu0=";
++
++  nativeBuildInputs = [
++    pkg-config
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    gtk-layer-shell
++    atk
++    gdk-pixbuf
++    glib
++    gtk3
++    pango
++  ];
++
++  meta = with lib; {
++    description = "A status bar focused on wlroots Wayland compositors";
++    homepage = "https://github.com/vars1ty/HybridBar";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ocfox ];
++    mainProgram = "hybrid-bar";
++  };
++}
