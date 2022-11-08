@@ -1,79 +1,67 @@
 From: "Henner Zeller" <h.zeller@acm.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] surelog: 1.40 -> 1.45
-Date: Tue, 08 Nov 2022 05:21:56 +0000
-Message-ID: <200145.patch.50c509ecf318@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] yosys-symbiflow: 2022.09.27 -> 2022.11.07
+Date: Tue, 08 Nov 2022 05:21:57 +0000
+Message-ID: <200145.patch.ec912ab1dda0@nixpkgs.nixlore.dev>
 In-Reply-To: <200145@nixpkgs.nixlore.dev>
 References: <200145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200145/commits/50c509ecf31818d39abdec57c3df4243bb2e4274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200145/commits/ec912ab1dda065810d3f8344de58d0012aefe156
 X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update Surelog (going along with uhdm 1.45). Fix flaky tests
-to to parallel execution of ctest by patching in a fix that is
-already upstream.
-
-Result zero hydra failures #199919
-
-Also: using flatbuffers from nix environment instead of third_party/
+Update plugins to be compatible with latest surelog/uhdm (1.45).
+Also fix expected googletest path so that it comes from the
+nix environment, not third_party/.
 
 Signed-off-by: Henner Zeller <h.zeller@acm.org>
 ---
- .../science/logic/surelog/default.nix         | 22 +++++++++++++++++--
- 1 file changed, 20 insertions(+), 2 deletions(-)
+ .../compilers/yosys/plugins/symbiflow.nix            | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/surelog/default.nix b/pkgs/applications/science/logic/surelog/default.nix
-index b5130654c371..c3e127282cb9 100644
---- a/pkgs/applications/science/logic/surelog/default.nix
-+++ b/pkgs/applications/science/logic/surelog/default.nix
-@@ -7,20 +7,33 @@
- , libuuid
- , openjdk11
- , gperftools
+diff --git a/pkgs/development/compilers/yosys/plugins/symbiflow.nix b/pkgs/development/compilers/yosys/plugins/symbiflow.nix
+index 97f0cdb7b5fa..31e429284c06 100644
+--- a/pkgs/development/compilers/yosys/plugins/symbiflow.nix
++++ b/pkgs/development/compilers/yosys/plugins/symbiflow.nix
+@@ -9,16 +9,17 @@
+ , yosys-symbiflow
+ , uhdm
+ , surelog
 +, flatbuffers
-+, fetchpatch
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "surelog";
--  version = "1.40";
-+  version = "1.45";
+ }: let
  
    src = fetchFromGitHub {
-     owner = "chipsalliance";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-5nhJilFIJJDCnJUEUgyPNtWSQUgWcvM6LDFgFatAl/k=";
-+    hash = "sha256-/SSKcEIhmWDOKN4v3djWTwZ5/nQvR8ibflzSVFDt/rM=";
-     fetchSubmodules = true;
+     owner  = "chipsalliance";
+     repo   = "yosys-f4pga-plugins";
+-    rev    = "27208ce08200a5e89e3bd4f466bc68824df38c32";
+-    hash   = "sha256-S7txjzlIp+idWIfp/DDOznluA3aMFfosMUt5dvi+g44=";
++    rev    = "e23ff6db487da9ceea576c53ac33853566c3a84e";
++    hash   = "sha256-HJ4br6lQwRrcnkLgV3aecr3T3zcPzA11MfxhRjwIb0I=";
    };
  
-+  # This prevents race conditions in unit tests that surface since we run
-+  # ctest in parallel.
-+  # This patch can be removed with the next version of surelog
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/chipsalliance/Surelog/commit/9a54efbd156becf65311a4272104810f36041fa6.patch";
-+      sha256 = "sha256-rU1Z/0wlVTgnPLqTN/87n+gI1iJ+6k/+sunVVd0ulhQ=";
-+      name = "parallel-test-running.patch";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-@@ -34,6 +47,11 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     libuuid
-     gperftools
-+    flatbuffers
-+  ];
-+
-+  cmakeFlags = [
-+    "-DSURELOG_USE_HOST_FLATBUFFERS=On"
-   ];
+-  version = "2022.09.27";
++  version = "2022.11.07";
  
-   doCheck = true;
+   # Supported symbiflow plugins.
+   #
+@@ -60,6 +61,7 @@ in lib.genAttrs plugins (plugin: stdenv.mkDerivation (rec {
+   patches = lib.optional ( plugin == "ql-qlf" ) ./symbiflow-pmgen.patch;
+ 
+   preBuild = ''
++    export LDFLAGS="-L${flatbuffers}/lib"
+     mkdir -p ql-qlf-plugin/pmgen
+   ''
+   + lib.optionalString ( plugin == "ql-qlf" ) ''
+@@ -68,8 +70,8 @@ in lib.genAttrs plugins (plugin: stdenv.mkDerivation (rec {
+ 
+   # Providing a symlink avoids the need for patching the test makefile
+   postUnpack = ''
+-    mkdir -p source/third_party/googletest/googletest/build/
+-    ln -s ${static_gtest}/lib source/third_party/googletest/googletest/build/lib
++    mkdir -p source/third_party/googletest/build/
++    ln -s ${static_gtest}/lib source/third_party/googletest/build/lib
+   '';
+ 
+   makeFlags = [
