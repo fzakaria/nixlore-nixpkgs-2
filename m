@@ -1,16 +1,19 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix for darwin build.
-Date: Tue, 08 Nov 2022 08:48:27 +0000
-Message-ID: <200145.c1306844559@nixpkgs.nixlore.dev>
-In-Reply-To: <200145@nixpkgs.nixlore.dev>
-References: <200145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] davix: fix on darwin
+Date: Tue, 08 Nov 2022 08:50:01 +0000
+Message-ID: <200159.r1171657207@nixpkgs.nixlore.dev>
+In-Reply-To: <200159@nixpkgs.nixlore.dev>
+References: <200159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200145#issuecomment-1306844559
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200159#pullrequestreview-1171657207
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also adding @Artturin as we were working on Verible earlier to get it to compile on all platforms.
-Here is another fix in a different corner of the packages towards a happy hydra.
+Changes requested.
+
+Thanks a lot for this speedy fix!
+
+The Darwin-specific things need to be added conditional-wise, though.
