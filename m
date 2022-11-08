@@ -1,27 +1,29 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] super-tiny-icons: init at 2022-11-07
-Date: Tue, 08 Nov 2022 12:02:25 +0000
-Message-ID: <200066.rc1016532250@nixpkgs.nixlore.dev>
-In-Reply-To: <200066.rc1016499618@nixpkgs.nixlore.dev>
-References: <200066@nixpkgs.nixlore.dev> <200066.rc1016499618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-open-on-gh: 2.2.0 -> 2.3.0
+Date: Tue, 08 Nov 2022 12:02:43 +0000
+Message-ID: <200161.rc1016532675@nixpkgs.nixlore.dev>
+In-Reply-To: <200161.patch.48043e4cb1bd@nixpkgs.nixlore.dev>
+References: <200161@nixpkgs.nixlore.dev> <200161.patch.48043e4cb1bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200066#discussion_r1016532250
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200161#discussion_r1016532675
+X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/icons/super-tiny-icons/default.nix b/pkgs/data/icons/super-tiny-icons/default.nix
-> @@ -0,0 +1,46 @@
+> diff --git a/pkgs/tools/text/mdbook-open-on-gh/default.nix b/pkgs/tools/text/mdbook-open-on-gh/default.nix
+> @@ -2,25 +2,16 @@
 > [...]
-> +    owner = "edent";
-> +    repo = "SuperTinyIcons";
-> +    inherit rev;
-> +    sha256 = "670ndAuBrZBr7YOTQm2zHJfpiBC56aPk+ZKMneREEoI=";
-> +  };
-> +
-> +  outputs = [ "out" "doc" ];
-> +  phases = [ "installPhase" ];
+> +  version = "2.3.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "badboy";
+>      repo = pname;
+> -    rev = "2.2.0";
+> -    hash = "sha256-x7ESuXoF5dYnJZpgDyYliVixCG4w/VX/Vhm3VqxsiEI=";
+> +    rev = "${version}";
 
-That is good to know :+1:
+```suggestion
+    rev = version;
+```
