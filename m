@@ -1,23 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flake.nix: inline forAllSystems
-Date: Sun, 06 Nov 2022 19:33:58 +0000
-Message-ID: <190527.rc1014881146@nixpkgs.nixlore.dev>
-In-Reply-To: <190527.rc967292102@nixpkgs.nixlore.dev>
-References: <190527@nixpkgs.nixlore.dev> <190527.rc967292102@nixpkgs.nixlore.dev>
+Date: Tue, 08 Nov 2022 07:11:16 +0000
+Message-ID: <190527.r1171535864@nixpkgs.nixlore.dev>
+In-Reply-To: <190527@nixpkgs.nixlore.dev>
+References: <190527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190527#discussion_r1014881146
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190527#pullrequestreview-1171535864
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/flake.nix b/flake.nix
-> @@ -10,9 +10,6 @@
->        };
->  
->        lib = import ./lib;
-> -
-> -      forAllSystems = f: lib.genAttrs lib.systems.flakeExposed (system: f system);
+Approved.
 
-Should helpers like this not rather than be part of documentation instead?
+Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
