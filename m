@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gvisor: 20220919.0 -> 20221102.1
-Date: Tue, 08 Nov 2022 23:07:41 +0000
-Message-ID: <199973.merged.1667948861@nixpkgs.nixlore.dev>
-In-Reply-To: <199973@nixpkgs.nixlore.dev>
-References: <199973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] GNOME Updates
+Date: Tue, 08 Nov 2022 23:24:26 +0000
+Message-ID: <199709.c1307971592@nixpkgs.nixlore.dev>
+In-Reply-To: <199709@nixpkgs.nixlore.dev>
+References: <199709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199973
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199709#issuecomment-1307971592
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68eee311ff3a1b8517f113a4caa49d1cd225bd3e.
+`gnome-latex` and `tepl` are now under `swilmet` user so the link in the commit is broken. And `amtk` is under `World`. We should probably add support for overriding the repo used in the commit message to the update script.
+
+Otherwise, the changes look good.
