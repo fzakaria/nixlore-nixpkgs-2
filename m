@@ -1,32 +1,31 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/changedetection-io: hide referer by default
-Date: Tue, 08 Nov 2022 00:24:37 +0000
-Message-ID: <200114.patch.677d6f1623b1@nixpkgs.nixlore.dev>
-In-Reply-To: <200114@nixpkgs.nixlore.dev>
-References: <200114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildMozillaMach: add curl into crashreporter rpath
+Date: Tue, 08 Nov 2022 00:36:45 +0000
+Message-ID: <200102.c1306429112@nixpkgs.nixlore.dev>
+In-Reply-To: <200102@nixpkgs.nixlore.dev>
+References: <200102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200114/commits/677d6f1623b1054ce9832c55c5be3a9b049bc086
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200102#issuecomment-1306429112
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/changedetection-io.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Tested the approach via an overlay that modified the wrapFirefox function and it works \o/
+```nix
+       (self: super: {
+          wrapFirefox = browser: args: (super.wrapFirefox browser args).overrideAttrs ({ buildCommand, ... }: {
+            buildCommand = buildCommand + ''
+              orig=$(readlink -f $out/lib/firefox/crashreporter)
+              rm $out/lib/firefox/crashreporter
+              cp $orig $out/lib/firefox/crashreporter
+              chmod +rw $out/lib/firefox/crashreporter
+              ${super.patchelf}/bin/patchelf --set-rpath "${lib.makeLibraryPath [ super.curl ]}:$(patchelf --print-rpath $out/lib/firefox/crashreporter)" $out/lib/firefox/crashreporter
+            '';
+          });
+        })
+```
 
-diff --git a/nixos/modules/services/web-apps/changedetection-io.nix b/nixos/modules/services/web-apps/changedetection-io.nix
-index ace4cf1eabc9..fc00aee43516 100644
---- a/nixos/modules/services/web-apps/changedetection-io.nix
-+++ b/nixos/modules/services/web-apps/changedetection-io.nix
-@@ -138,7 +138,8 @@ in
-           StateDirectory = mkIf defaultStateDir "changedetection-io";
-           StateDirectoryMode = mkIf defaultStateDir "0750";
-           WorkingDirectory = cfg.datastorePath;
--          Environment = lib.optional (cfg.baseURL != null) "BASE_URL=${cfg.baseURL}"
-+          Environment = [ "HIDE_REFERER=true" ]
-+            ++ lib.optional (cfg.baseURL != null) "BASE_URL=${cfg.baseURL}"
-             ++ lib.optional cfg.behindProxy "USE_X_SETTINGS=1"
-             ++ lib.optional cfg.webDriverSupport "WEBDRIVER_URL=http://127.0.0.1:${toString cfg.chromePort}/wd/hub"
-             ++ lib.optional cfg.playwrightSupport "PLAYWRIGHT_DRIVER_URL=ws://127.0.0.1:${toString cfg.chromePort}/?stealth=1&--disable-web-security=true";
+
+![image](https://user-images.githubusercontent.com/638836/200445314-bb697a1c-4a8c-4465-921c-763b051b9027.png)
