@@ -1,17 +1,15 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] matrix-synapse: 1.70.1 -> 1.71.0
-Date: Tue, 08 Nov 2022 19:36:50 +0000
-Message-ID: <200211.r1172730833@nixpkgs.nixlore.dev>
+Date: Tue, 08 Nov 2022 19:36:56 +0000
+Message-ID: <200211.merged.1667936216@nixpkgs.nixlore.dev>
 In-Reply-To: <200211@nixpkgs.nixlore.dev>
 References: <200211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200211#pullrequestreview-1172730833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200211
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
+Merged into master as 83be3a653f2ddc95d95b8719c9ea93c1169ebd7b.
