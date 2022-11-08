@@ -1,27 +1,20 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: adjust cubeb dependencies
-Date: Tue, 08 Nov 2022 19:41:49 +0000
-Message-ID: <200241.rc1017045460@nixpkgs.nixlore.dev>
-In-Reply-To: <200241.rc1017030691@nixpkgs.nixlore.dev>
-References: <200241@nixpkgs.nixlore.dev> <200241.rc1017030691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] matrix-synapse: 1.70.1 -> 1.71.0
+Date: Tue, 08 Nov 2022 19:42:45 +0000
+Message-ID: <200246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200241#discussion_r1017045460
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200246
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/duckstation/default.nix b/pkgs/applications/emulators/duckstation/default.nix
-> @@ -45,13 +45,12 @@ stdenv.mkDerivation rec {
-> [...]
->      libevdev
-> -    libpulseaudio
->      libXrandr
->      mesa
->      qtbase
->      vulkan-loader
->      #wayland
-> -  ];
+Bot-based backport to `release-22.05`, triggered by a label in #200211.
 
-I just tried, and it's still using the vendored version of cubeb which is built statically so you need the backends in `buildInputs` for headers and in `LD_LIBRARY_PATH` to lazy load (still, no connection to our `cubeb` package whatsoever). We will need to see if it's easy to coax it to use our cubeb.
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200246
+base-commit: ececb1504b27c8baa749d2c24cd7bc1aa251a633
