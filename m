@@ -1,15 +1,17 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgmetrics: 1.13.1 -> 1.14.0
-Date: Tue, 08 Nov 2022 08:10:21 +0000
-Message-ID: <200158.merged.1667895021@nixpkgs.nixlore.dev>
-In-Reply-To: <200158@nixpkgs.nixlore.dev>
-References: <200158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs/doc/stdenv: fix admonition class
+Date: Tue, 08 Nov 2022 08:12:19 +0000
+Message-ID: <200089.r1171608122@nixpkgs.nixlore.dev>
+In-Reply-To: <200089@nixpkgs.nixlore.dev>
+References: <200089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200158
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200089#pullrequestreview-1171608122
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3102ac3e0d6da3228ec6f3b4355b69238b4ca0d9.
+Approved.
+
+Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
