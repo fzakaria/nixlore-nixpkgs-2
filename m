@@ -1,55 +1,57 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 92/99] python3Packages.amazon-ion: 0.9.1 -> 0.9.2
-Date: Wed, 09 Nov 2022 10:21:08 +0000
-Message-ID: <200361.patch.e985822e7798@nixpkgs.nixlore.dev>
+Subject: [PATCH 93/99] python3Packages.amazon-ion: 0.9.2 -> 0.9.3
+Date: Wed, 09 Nov 2022 10:21:09 +0000
+Message-ID: <200361.patch.ffe6fbbf64d0@nixpkgs.nixlore.dev>
 In-Reply-To: <200361@nixpkgs.nixlore.dev>
 References: <200361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200361/commits/e985822e779802d9c20465395150f221f30120a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200361/commits/ffe6fbbf64d0ecbfa906e7a969a4a47d6718ebda
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fc76fdd0f378b48bceba18b5af2a2ef6c5b3a8b6)
+(cherry picked from commit bfb51b91f1c30a755ad6286357086ea8d35c2a58)
+
+The .2 and .3 update fix recent regression during build (tests),
+and the announcements for seem pretty non-breaking:
+https://github.com/amzn/ion-python/releases
 ---
- .../python-modules/amazon-ion/default.nix         | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/amazon-ion/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/amazon-ion/default.nix b/pkgs/development/python-modules/amazon-ion/default.nix
-index eb83fcce471b..23129171d0e5 100644
+index 23129171d0e5..0d8bda84d38b 100644
 --- a/pkgs/development/python-modules/amazon-ion/default.nix
 +++ b/pkgs/development/python-modules/amazon-ion/default.nix
-@@ -1,6 +1,6 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
- , jsonconversion
- , six
- , pytestCheckHook
-@@ -9,15 +9,18 @@
+@@ -9,7 +9,7 @@
  
  buildPythonPackage rec {
    pname = "amazon-ion";
--  version = "0.9.1";
-+  version = "0.9.2";
+-  version = "0.9.2";
++  version = "0.9.3";
    format = "setuptools";
  
    disabled = pythonOlder "3.7";
- 
--  src = fetchPypi {
--    pname = "amazon.ion";
--    inherit version;
--    hash = "sha256-Moq1e7LmI0L7DHg6UNYvseEDbqdL23aCwL38wDm3yCA=";
-+  # test vectors require git submodule
-+  src = fetchFromGitHub {
-+    owner = "amzn";
-+    repo = "ion-python";
-+    rev = "v${version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-BLlKxm63KsmMFajS4uJne/LPNXboOfy4uVm8HqO9Wfo=";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     repo = "ion-python";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-BLlKxm63KsmMFajS4uJne/LPNXboOfy4uVm8HqO9Wfo=";
++    hash = "sha256-FLwzHcge+vLcRY4gOzrxS3kWlprCkRXX5KeGOoTJDSw=";
    };
  
    postPatch = ''
+@@ -37,6 +37,11 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
++  disabledTests = [
++    # ValueError: Exceeds the limit (4300) for integer string conversion
++    "test_roundtrips"
++  ];
++
+   pythonImportsCheck = [
+     "amazon.ion"
+   ];
