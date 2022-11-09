@@ -1,29 +1,29 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] singularity: fix defaultPath and reflect upstream changes
-Date: Wed, 09 Nov 2022 12:30:54 +0000
-Message-ID: <158486.rc1017875580@nixpkgs.nixlore.dev>
-In-Reply-To: <158486.rc901012661@nixpkgs.nixlore.dev>
-References: <158486@nixpkgs.nixlore.dev> <158486.rc901012661@nixpkgs.nixlore.dev>
+Date: Wed, 09 Nov 2022 13:26:13 +0000
+Message-ID: <158486.rc1017935431@nixpkgs.nixlore.dev>
+In-Reply-To: <158486.rc859977425@nixpkgs.nixlore.dev>
+References: <158486@nixpkgs.nixlore.dev> <158486.rc859977425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#discussion_r1017875580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#discussion_r1017935431
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/singularity.nix b/nixos/modules/programs/singularity.nix
-> @@ -3,32 +3,83 @@
+> diff --git a/pkgs/applications/virtualization/singularity/template.nix b/pkgs/applications/virtualization/singularity/template.nix
+> @@ -0,0 +1,187 @@
 > [...]
-> +      defaultText = "pkgs.singularity";
-> +      description = ''
-> +        Singularity package to override and install. Typical values are
-> +        pkgs.singularity, pkgs.singularity-legacy, pkgs.apptainer, and pkgs.singularity-ce.
-> +      '';
-> +      type = types.package;
-> +    };
-> +    packageOverriden = mkOption {
+> +    # Explicitly configure paths in the config file
+> +    sed -i 's|^# mksquashfs path =.*$|mksquashfs path = ${lib.makeBinPath [squashfsTools]}/mksquashfs|' $out/etc/${projectName}/${projectName}.conf
+> +    sed -i 's|^# unsquashfs path =.*$|unsquashfs path = ${lib.makeBinPath [squashfsTools]}/unsquashfs|' $out/etc/${projectName}/${projectName}.conf
+> +    sed -i 's|^# cryptsetup path =.*$|cryptsetup path = ${lib.makeBinPath [cryptsetup]}/cryptsetup|' $out/etc/${projectName}/${projectName}.conf
+> +    sed -i 's|^# go path =.*$|go path = ${lib.makeBinPath [go]}/go|' $out/etc/${projectName}/${projectName}.conf
+> +    ${lib.optionalString enableNvidiaContainerCli ''
+> +      sed -i 's|^# nvidia-container-cli path =.*$|nvidia-container-cli path = ${lib.makeBinPath [nvidia-docker]}/nvidia-container-cli|' $out/etc/${projectName}/${projectName}.conf
+> +      sed -i 's|^# ldconfig path =.*$|ldconfig path = ${lib.makeBinPath [glibc.bin]}/ldconfig|' $out/etc/${projectName}/${projectName}.conf
 
-Just added an example use case of this option in the manual.
+> I think `mconfig` automatically picks up things from `PATH` (and the current expression probably requires `build == host` anyway)
 
-Combining with `nixpkgs.overlays`, it enables a user to make all the packages that depends on `singularity` or `apptainer` to use the overridden package.
+Yes, but it somehow fails to pick up libraries we provide such as `nvidia-container-cli` and `cryptsetup`.
