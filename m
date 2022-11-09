@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-sdk_6: 6.0.402 -> 6.0.403
-Date: Wed, 09 Nov 2022 14:12:29 +0000
-Message-ID: <200363.merged.1668003149@nixpkgs.nixlore.dev>
-In-Reply-To: <200363@nixpkgs.nixlore.dev>
-References: <200363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rabbitmq-server: 3.10.8 -> 3.11.2
+Date: Wed, 09 Nov 2022 14:17:55 +0000
+Message-ID: <200315.c1308833724@nixpkgs.nixlore.dev>
+In-Reply-To: <200315@nixpkgs.nixlore.dev>
+References: <200315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200363
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200315#issuecomment-1308833724
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdda1c31538a2267e33309a098c9f85b3cd8129d.
+Ok good to know, i havent had a chance to test or debug, will put it in the todo list
