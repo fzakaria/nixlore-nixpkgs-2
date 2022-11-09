@@ -1,38 +1,38 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/28] lxqt.qps: 2.5.0 -> 2.6.0
-Date: Wed, 09 Nov 2022 13:46:48 +0000
-Message-ID: <200380.patch.1f1d9f6916ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/28] lxqt.qterminal: 1.1.0 -> 1.2.0
+Date: Wed, 09 Nov 2022 13:46:49 +0000
+Message-ID: <200380.patch.baee8a733304@nixpkgs.nixlore.dev>
 In-Reply-To: <200380@nixpkgs.nixlore.dev>
 References: <200380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200380/commits/1f1d9f6916ada1b56d20bcb192b20d26b8143cb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200380/commits/baee8a7333046a18066ba87e39768c7d2bca5622
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/qps/default.nix | 4 ++--
+ pkgs/desktops/lxqt/qterminal/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/qps/default.nix b/pkgs/desktops/lxqt/qps/default.nix
-index 1523a9e6ed3d..544a4dbadf0a 100644
---- a/pkgs/desktops/lxqt/qps/default.nix
-+++ b/pkgs/desktops/lxqt/qps/default.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/desktops/lxqt/qterminal/default.nix b/pkgs/desktops/lxqt/qterminal/default.nix
+index d4ec676bb487..21ec713868fc 100644
+--- a/pkgs/desktops/lxqt/qterminal/default.nix
++++ b/pkgs/desktops/lxqt/qterminal/default.nix
+@@ -13,13 +13,13 @@
  
  mkDerivation rec {
-   pname = "qps";
--  version = "2.5.0";
-+  version = "2.6.0";
+   pname = "qterminal";
+-  version = "1.1.0";
++  version = "1.2.0";
  
    src = fetchFromGitHub {
      owner = "lxqt";
      repo = pname;
      rev = version;
--    sha256 = "hkcl9bBQP994TGr4CQQlRZR88IZiRdcbUNOXXf4kXdg=";
-+    sha256 = "A0JIZNNv/6lUlKnEp8MbBe+3lIQzyjqSPjlYcwbpENk=";
+-    sha256 = "x+rgDrijDsMMdpU7afkn0dsSQbuBbEI9agoaLVsR/q8=";
++    sha256 = "7fsMJdObNjXSXfmS2TxXtbErnRCZCJZb7WitE6y1xjg=";
    };
  
    nativeBuildInputs = [
