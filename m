@@ -1,38 +1,38 @@
 From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/28] lxqt.libfm-qt: 1.1.0 -> 1.2.0
-Date: Wed, 09 Nov 2022 13:46:27 +0000
-Message-ID: <200380.patch.e17d0fc0f683@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/28] lxqt.liblxqt: 1.1.0 -> 1.2.0
+Date: Wed, 09 Nov 2022 13:46:28 +0000
+Message-ID: <200380.patch.0116afa2d19f@nixpkgs.nixlore.dev>
 In-Reply-To: <200380@nixpkgs.nixlore.dev>
 References: <200380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200380/commits/e17d0fc0f68364afafe80f8a1895bcfb65425308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200380/commits/0116afa2d19f6f60eb30f38a167991af37498c6e
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/libfm-qt/default.nix | 4 ++--
+ pkgs/desktops/lxqt/liblxqt/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/libfm-qt/default.nix b/pkgs/desktops/lxqt/libfm-qt/default.nix
-index 7ef8fb7ca1b1..1d3c29802e3a 100644
---- a/pkgs/desktops/lxqt/libfm-qt/default.nix
-+++ b/pkgs/desktops/lxqt/libfm-qt/default.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/desktops/lxqt/liblxqt/default.nix b/pkgs/desktops/lxqt/liblxqt/default.nix
+index 41d8ea6222d8..4528abd0cec7 100644
+--- a/pkgs/desktops/lxqt/liblxqt/default.nix
++++ b/pkgs/desktops/lxqt/liblxqt/default.nix
+@@ -15,13 +15,13 @@
  
  mkDerivation rec {
-   pname = "libfm-qt";
+   pname = "liblxqt";
 -  version = "1.1.0";
 +  version = "1.2.0";
  
    src = fetchFromGitHub {
      owner = "lxqt";
-     repo = "libfm-qt";
+     repo = pname;
      rev = version;
--    sha256 = "kF3u1Eh45l/HvL5R0PazIfGIdOVYyB2VAI33NwRfLJk=";
-+    sha256 = "Lg+BQ0VFLF5Nhxzr4eeaDVWQG/pC1/w60pQg+lTddHY=";
+-    sha256 = "vfqEB9Vh/BL47dlEvnyWwDBO0pRIUS1IuixW8A0PRds=";
++    sha256 = "x1gzqmTHDnpAdLxacKyl+gDob1M7toTDUufaM0y+AHA=";
    };
  
    nativeBuildInputs = [
