@@ -1,15 +1,63 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 77/99] Merge branch 'staging-22.05' into staging-next-22.05
-Date: Wed, 09 Nov 2022 10:20:53 +0000
-Message-ID: <200361.patch.2ba8cf13df59@nixpkgs.nixlore.dev>
+Subject: [PATCH 78/99] python3Packages.astor: disabled failing test
+Date: Wed, 09 Nov 2022 10:20:54 +0000
+Message-ID: <200361.patch.2fae15a0a6ab@nixpkgs.nixlore.dev>
 In-Reply-To: <200361@nixpkgs.nixlore.dev>
 References: <200361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200361/commits/2ba8cf13df59e6d766929263519c07fab2432efc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200361/commits/2fae15a0a6ab6cb1c02a22775e5895009f8b922f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 2ba8cf13df59e6d766929263519c07fab2432efc is a merge and has no patch of its own.]
+and prune the list of tests from working ones.
+
+(cherry picked from commit 6a851472f226f63eb8b886cbe5f214428b6bd282)
+---
+ .../python-modules/astor/default.nix          | 22 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/astor/default.nix b/pkgs/development/python-modules/astor/default.nix
+index ab68c91d5d6b..fec7e2aa3b7e 100644
+--- a/pkgs/development/python-modules/astor/default.nix
++++ b/pkgs/development/python-modules/astor/default.nix
+@@ -1,8 +1,13 @@
+-{ lib, buildPythonPackage, fetchPypi, pytestCheckHook }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytestCheckHook
++}:
+ 
+ buildPythonPackage rec {
+   pname = "astor";
+   version = "0.8.1";
++  format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit pname version;
+@@ -10,14 +15,15 @@ buildPythonPackage rec {
+   };
+ 
+   # disable tests broken with python3.6: https://github.com/berkerpeksag/astor/issues/89
+-  checkInputs = [ pytestCheckHook ];
++  checkInputs = [
++    pytestCheckHook
++  ];
++
+   disabledTests = [
+-    "check_expressions"
+-    "check_astunparse"
+-    "convert_stdlib"
+-    "codegen_as_submodule"
+-    "positional_only_arguments"
+-    "codegen_from_root"
++    # https://github.com/berkerpeksag/astor/issues/196
++    "test_convert_stdlib"
++    # https://github.com/berkerpeksag/astor/issues/212
++    "test_huge_int"
+   ];
+ 
+   meta = with lib; {
