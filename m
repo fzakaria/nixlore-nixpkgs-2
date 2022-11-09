@@ -1,31 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pescea: unbreak on aarch64-linux
-Date: Wed, 09 Nov 2022 06:56:48 +0000
-Message-ID: <200344.patch.148c33b88d08@nixpkgs.nixlore.dev>
-In-Reply-To: <200344@nixpkgs.nixlore.dev>
-References: <200344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.hahomematic: 2022.11.0 -> 2022.11.1
+Date: Wed, 09 Nov 2022 06:56:52 +0000
+Message-ID: <200299.merged.1667977012@nixpkgs.nixlore.dev>
+In-Reply-To: <200299@nixpkgs.nixlore.dev>
+References: <200299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200344/commits/148c33b88d087453ce9641739f817a4b1e6bc5ec
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200299
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pescea/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/pescea/default.nix b/pkgs/development/python-modules/pescea/default.nix
-index d2accd221df0..4bf4f395a907 100644
---- a/pkgs/development/python-modules/pescea/default.nix
-+++ b/pkgs/development/python-modules/pescea/default.nix
-@@ -52,7 +52,7 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
--    broken = (stdenv.isLinux && stdenv.isAarch64) || stdenv.isDarwin;
-+    broken = stdenv.isDarwin;
-     description = "Python interface to Escea fireplaces";
-     homepage = "https://github.com/lazdavila/pescea";
-     license = licenses.gpl3Plus;
+Merged into master as 6d1ffaa0df3fe30a1314dbb8991d18fb3bc60bd7.
