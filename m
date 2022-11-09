@@ -1,16 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] singularity: fix defaultPath and reflect upstream changes
-Date: Wed, 09 Nov 2022 09:25:16 +0000
-Message-ID: <158486.c1308459714@nixpkgs.nixlore.dev>
-In-Reply-To: <158486@nixpkgs.nixlore.dev>
-References: <158486@nixpkgs.nixlore.dev>
+Date: Wed, 09 Nov 2022 12:24:36 +0000
+Message-ID: <158486.rc1017869369@nixpkgs.nixlore.dev>
+In-Reply-To: <158486.rc901013391@nixpkgs.nixlore.dev>
+References: <158486@nixpkgs.nixlore.dev> <158486.rc901013391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#issuecomment-1308459714
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#discussion_r1017869369
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for tackling this.
-Indeed, it would be very nice to get apptainer support in NixOS ! :)
+> diff --git a/pkgs/applications/virtualization/singularity/generic.nix b/pkgs/applications/virtualization/singularity/generic.nix
+> @@ -0,0 +1,199 @@
+> [...]
+> +    patchShebangs .
+> +
+> +    # Patching the hard-coded [Dd]efaultPath
+> +    for subPath in cmd/internal/cli/actions.go internal/pkg/util/env/env.go e2e/env/env.go; do
+> +      if [ -f "$subPath" ]; then
+> +        echo "Patching [Dd]efaultPath in \"$subPath\""
+> +        sed -i 's|^\([ \t]*[Dd]efaultPath[ \t]*[:]\?=[ \t]*\)"[^"]*"|\1"${lib.makeBinPath [ coreutils squashfsTools bash ]}"|' "$subPath"
+> +      fi
+
+Replaced with `substituteInPlace`.
