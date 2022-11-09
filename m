@@ -1,17 +1,15 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] audacity: 3.1.3 -> 3.2.1, add aarch64-darwin support
-Date: Tue, 08 Nov 2022 22:51:55 +0000
-Message-ID: <194937.c1307944523@nixpkgs.nixlore.dev>
-In-Reply-To: <194937@nixpkgs.nixlore.dev>
-References: <194937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos: Add `networking.fqdnOrHostName`
+Date: Wed, 09 Nov 2022 12:53:58 +0000
+Message-ID: <194759.merged.1667998438@nixpkgs.nixlore.dev>
+In-Reply-To: <194759@nixpkgs.nixlore.dev>
+References: <194759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194937#issuecomment-1307944523
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194759
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @rapenne-s Sorry for my being on GNOME and Sway. Could you please test if adding `wrapGAppsHook` to `nativeBuildInputs` works?
-
-This fixes it :+1: :rocket:
+Merged into master as 93a905ec4fbaf8d13d2debacb07b3ee2c2fc28fa.
