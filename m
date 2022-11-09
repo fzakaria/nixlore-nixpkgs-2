@@ -1,17 +1,28 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwdata: 0.360 -> 0.363
-Date: Wed, 09 Nov 2022 12:23:35 +0000
-Message-ID: <197538.c1308674070@nixpkgs.nixlore.dev>
-In-Reply-To: <197538@nixpkgs.nixlore.dev>
-References: <197538@nixpkgs.nixlore.dev>
+Subject: Re: nautilus navigates folders very slowly and ignores theming
+Date: Wed, 09 Nov 2022 12:43:16 +0000
+Message-ID: <197188.c1308695314@nixpkgs.nixlore.dev>
+In-Reply-To: <197188@nixpkgs.nixlore.dev>
+References: <197188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197538#issuecomment-1308674070
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197188#issuecomment-1308695314
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome, thank you for tending to this pull request, @SuperSandro2000!
+If you want to switch to Dark theme, see https://github.com/NixOS/nixpkgs/pull/195985#issuecomment-1290755831.
 
-I can confirm that building hwdata and pciutils work correctly and without warnings. (I don't quite understand why it didn't work as a FOD, even though it had been that way for quite some time.)
+For the slowness, please try killing nautilus and opening a debug inspector:
+
+```
+pkill nautilus
+GTK_DEBUG=interactive nautilus
+```
+
+Then, in it, you find a CSS section at the top. Click it and paste the following CSS snippet. You may need to toggle the ⏸️ button for it to apply:
+
+```css
+.view picture {filter: none;}
+```
