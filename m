@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.packages: default to 9.2.4 and 9.4.2
-Date: Wed, 09 Nov 2022 17:17:53 +0000
-Message-ID: <200410.c1309084055@nixpkgs.nixlore.dev>
-In-Reply-To: <200410@nixpkgs.nixlore.dev>
-References: <200410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.aiohttp: 3.8.1 -> 3.8.3
+Date: Wed, 09 Nov 2022 17:24:42 +0000
+Message-ID: <200340.c1309092023@nixpkgs.nixlore.dev>
+In-Reply-To: <200340@nixpkgs.nixlore.dev>
+References: <200340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200410#issuecomment-1309084055
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200340#issuecomment-1309092023
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build haskell.packages.ghc94.haskell-language-server haskell.packages.ghc92.haskell-language-server
+> I think this should be targeted at staging-next, given the number of rebuilds.
+
+Why staging-next, not staging?
