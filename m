@@ -1,29 +1,49 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] singularity: fix defaultPath and reflect upstream changes
-Date: Wed, 09 Nov 2022 13:26:13 +0000
-Message-ID: <158486.rc1017935431@nixpkgs.nixlore.dev>
-In-Reply-To: <158486.rc859977425@nixpkgs.nixlore.dev>
-References: <158486@nixpkgs.nixlore.dev> <158486.rc859977425@nixpkgs.nixlore.dev>
+Date: Wed, 09 Nov 2022 13:38:42 +0000
+Message-ID: <158486.c1308776620@nixpkgs.nixlore.dev>
+In-Reply-To: <158486@nixpkgs.nixlore.dev>
+References: <158486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#discussion_r1017935431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#issuecomment-1308776620
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/singularity/template.nix b/pkgs/applications/virtualization/singularity/template.nix
-> @@ -0,0 +1,187 @@
-> [...]
-> +    # Explicitly configure paths in the config file
-> +    sed -i 's|^# mksquashfs path =.*$|mksquashfs path = ${lib.makeBinPath [squashfsTools]}/mksquashfs|' $out/etc/${projectName}/${projectName}.conf
-> +    sed -i 's|^# unsquashfs path =.*$|unsquashfs path = ${lib.makeBinPath [squashfsTools]}/unsquashfs|' $out/etc/${projectName}/${projectName}.conf
-> +    sed -i 's|^# cryptsetup path =.*$|cryptsetup path = ${lib.makeBinPath [cryptsetup]}/cryptsetup|' $out/etc/${projectName}/${projectName}.conf
-> +    sed -i 's|^# go path =.*$|go path = ${lib.makeBinPath [go]}/go|' $out/etc/${projectName}/${projectName}.conf
-> +    ${lib.optionalString enableNvidiaContainerCli ''
-> +      sed -i 's|^# nvidia-container-cli path =.*$|nvidia-container-cli path = ${lib.makeBinPath [nvidia-docker]}/nvidia-container-cli|' $out/etc/${projectName}/${projectName}.conf
-> +      sed -i 's|^# ldconfig path =.*$|ldconfig path = ${lib.makeBinPath [glibc.bin]}/ldconfig|' $out/etc/${projectName}/${projectName}.conf
+@SomeoneSerge To cache the default overriden `singularity` and `apptainer` by `singularity.nix` to Hydra, we could do it in `all-packages.nix` automatically
 
-> I think `mconfig` automatically picks up things from `PATH` (and the current expression probably requires `build == host` anyway)
+```Nix
+{
+  __singularity-overriden-default = (import ../../nixos/lib/eval-config.nix {
+    modules = lib.singleton (
+      { config, lib, pkgs, ... }:
+      {
+        programs.singularity = {
+          enable = true;
+          package = pkgs.singularity; # Change to `pkgs.apptainer` for Apptainer
+        };
+      }
+    );
+    inherit (stdenv) system;
+    inherit pkgs;
+  }).config.programs.singularity.packageOverriden;
+}
+```
 
-Yes, but it somehow fails to pick up libraries we provide such as `nvidia-container-cli` and `cryptsetup`.
+or manually
+
+```Nix
+{
+  __singularity-overriden-default = singularity.override {
+    enableSuid = true;
+    starterSuidPath = "/run/wrappers/bin/singularity-suid"; # Change to `apptainer-suid` for Apptainer
+    enableFakeroot = true;
+  };
+}
+```
+
+The difference is that the latter exposes the default values and implementation details of the `singularity.nix` module.
+
+I would also change the `apptainer.conf` directory to `/etc/apptainer` in future PR to make the configuration changeable without rebuilding Apptainer (same things applied to SingularityCE), so there would also be `externalConfigDir` to sync between `all-packages.nix` and `singularity.nix`.
