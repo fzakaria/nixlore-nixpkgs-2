@@ -1,17 +1,15 @@
-From: "robertodr" <robertodr@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] highfive: 2.4.1 -> 2.6.1
-Date: Wed, 09 Nov 2022 16:58:35 +0000
-Message-ID: <199481.r1174427881@nixpkgs.nixlore.dev>
-In-Reply-To: <199481@nixpkgs.nixlore.dev>
-References: <199481@nixpkgs.nixlore.dev>
+Subject: Re: Won't boot when root on raid0 with `boot.initrd.systemd=true`
+Date: Wed, 09 Nov 2022 17:42:05 +0000
+Message-ID: <199551.c1309113133@nixpkgs.nixlore.dev>
+In-Reply-To: <199551@nixpkgs.nixlore.dev>
+References: <199551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199481#pullrequestreview-1174427881
-X-GitHub-Login: robertodr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199551#issuecomment-1309113133
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: robertodr <robertodr@users.noreply.github.com>
+iirc this is a known issue/intended behavior. do you have `boot.initrd.services.swraid.enable = true;` set?
