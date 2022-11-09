@@ -1,21 +1,27 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-sdk_3: 3.1.424 -> 3.1.425
-Date: Wed, 09 Nov 2022 13:57:29 +0000
-Message-ID: <200362.r1174096547@nixpkgs.nixlore.dev>
-In-Reply-To: <200362@nixpkgs.nixlore.dev>
-References: <200362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/cinnamon: make it possible to remove core packages
+Date: Wed, 09 Nov 2022 13:59:46 +0000
+Message-ID: <200167.rc1017975873@nixpkgs.nixlore.dev>
+In-Reply-To: <200167.patch.8380ac45386c@nixpkgs.nixlore.dev>
+References: <200167@nixpkgs.nixlore.dev> <200167.patch.8380ac45386c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200362#pullrequestreview-1174096547
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200167#discussion_r1017975873
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+> @@ -139,24 +144,17 @@ in
+> [...]
+>  
+> -        # session requirements
+> -        cinnamon-screensaver
+> -        # cinnamon-killer-daemon: provided by cinnamon-common
+> -        networkmanagerapplet # session requirement - also nm-applet not needed
+> -
+>          # For a polkit authentication agent
+>          polkit_gnome
 
-Can confirm that the update script generates the same hashes.
-
-However the PR and commit titles should be `dotnet-sdk_3: 3.1.424 -> 3.1.425`
-
-I also have an error that seems to be happening even in the previous version so it was not caused by this change.
+removing this breaks privilege prompts
