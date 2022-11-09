@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pescea: unbreak on aarch64-linux
-Date: Wed, 09 Nov 2022 07:00:41 +0000
-Message-ID: <200344.c1308299594@nixpkgs.nixlore.dev>
-In-Reply-To: <200344@nixpkgs.nixlore.dev>
-References: <200344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnscontrol: 3.21.0 -> 3.22.0
+Date: Wed, 09 Nov 2022 07:00:43 +0000
+Message-ID: <200235.merged.1667977243@nixpkgs.nixlore.dev>
+In-Reply-To: <200235@nixpkgs.nixlore.dev>
+References: <200235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200344#issuecomment-1308299594
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200235
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build home-assistant-component-tests.escea
+Merged into master as fc2ce8cdddc8423c9f32a269611b8bb797c60e2b.
