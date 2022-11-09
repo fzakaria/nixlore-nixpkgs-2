@@ -1,20 +1,57 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] python310Packages.mpmath: fix CVE-2021-29063
-Date: Wed, 09 Nov 2022 00:59:55 +0000
-Message-ID: <200311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.mpmath: fix CVE-2021-29063
+Date: Wed, 09 Nov 2022 00:59:56 +0000
+Message-ID: <200311.patch.c8ab7e5712e7@nixpkgs.nixlore.dev>
+In-Reply-To: <200311@nixpkgs.nixlore.dev>
+References: <200311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200311/commits/c8ab7e5712e7444e5251e7b392c9cadfeceaec67
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #198332.
-
-* [x] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit 7e5832d0039e51bb4b85d62b66212881abc4ccdf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200311
-base-commit: fe08792c9c67f60c09d410474b3a8456aae960d1
+ .../development/python-modules/mpmath/default.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mpmath/default.nix b/pkgs/development/python-modules/mpmath/default.nix
+index 59ebfc7091e3..e3b3223966c9 100644
+--- a/pkgs/development/python-modules/mpmath/default.nix
++++ b/pkgs/development/python-modules/mpmath/default.nix
+@@ -1,7 +1,9 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, fetchpatch
+ , setuptools-scm
++, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+@@ -13,12 +15,21 @@ buildPythonPackage rec {
+     sha256 = "79ffb45cf9f4b101a807595bcb3e72e0396202e0b1d25d689134b48c4216a81a";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2021-29063.patch";
++      url = "https://github.com/fredrik-johansson/mpmath/commit/46d44c3c8f3244017fe1eb102d564eb4ab8ef750.patch";
++      hash = "sha256-DaZ6nj9rEsjTAomu481Ujun364bL5E6lkXFvgBfHyeA=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     setuptools-scm
+   ];
+ 
+-  # error: invalid command 'test'
+-  doCheck = false;
++  checkInputs = [
++    pytestCheckHook
++  ];
+ 
+   meta = with lib; {
+     homepage    = "https://mpmath.org/";
