@@ -1,57 +1,61 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "zeratax" <zeratax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.mpmath: fix CVE-2021-29063
-Date: Wed, 09 Nov 2022 00:59:56 +0000
-Message-ID: <200311.patch.c8ab7e5712e7@nixpkgs.nixlore.dev>
-In-Reply-To: <200311@nixpkgs.nixlore.dev>
-References: <200311@nixpkgs.nixlore.dev>
+Subject: buildMaven duplicate dependencies don't build any longer
+Date: Wed, 09 Nov 2022 01:05:09 +0000
+Message-ID: <200312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200311/commits/c8ab7e5712e7444e5251e7b392c9cadfeceaec67
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200312
+X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7e5832d0039e51bb4b85d62b66212881abc4ccdf)
----
- .../development/python-modules/mpmath/default.nix | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+### Describe the bug
+A maven project doesn't build any longer probably since #100634
 
-diff --git a/pkgs/development/python-modules/mpmath/default.nix b/pkgs/development/python-modules/mpmath/default.nix
-index 59ebfc7091e3..e3b3223966c9 100644
---- a/pkgs/development/python-modules/mpmath/default.nix
-+++ b/pkgs/development/python-modules/mpmath/default.nix
-@@ -1,7 +1,9 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, fetchpatch
- , setuptools-scm
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-@@ -13,12 +15,21 @@ buildPythonPackage rec {
-     sha256 = "79ffb45cf9f4b101a807595bcb3e72e0396202e0b1d25d689134b48c4216a81a";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2021-29063.patch";
-+      url = "https://github.com/fredrik-johansson/mpmath/commit/46d44c3c8f3244017fe1eb102d564eb4ab8ef750.patch";
-+      hash = "sha256-DaZ6nj9rEsjTAomu481Ujun364bL5E6lkXFvgBfHyeA=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     setuptools-scm
-   ];
- 
--  # error: invalid command 'test'
--  doCheck = false;
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
-   meta = with lib; {
-     homepage    = "https://mpmath.org/";
+https://github.com/zeratax/nur-packages/blob/39e82f546c9dca6431d15d9ca179ef912104a8cd/pkgs/bukkit-plugins/harbor/default.nix
+
+which is a derivation for https://github.com/nkomarn/harbor/tree/1.6.3
+
+not sure if this is so much a `buildMaven` issue or a issue with the `project.json` which it uses so i filed an issue here too: https://github.com/NixOS/mvn2nix-maven-plugin/issues/30 
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. create a `project.json` with https://github.com/NixOS/mvn2nix-maven-plugin
+2. build the project
+
+I assume this requires a maven project with cyclic dependencies
+
+### Additional context
+```console
+these 2 derivations will be built:
+  /nix/store/m2pdqkz55q90c56nibp2dxg80jbv49rc-maven-repository.drv
+  /nix/store/76fylvki3d6y79n3y3glfvgm9dm48szm-harbor-1.6.3.drv
+building '/nix/store/m2pdqkz55q90c56nibp2dxg80jbv49rc-maven-repository.drv'...
+ln: failed to create symbolic link 'org/spigotmc/spigot-api/1.14.4-R0.1-SNAPSHOT/maven-metadata-spigotmc-repo.xml': File exists
+error: builder for '/nix/store/m2pdqkz55q90c56nibp2dxg80jbv49rc-maven-repository.drv' failed with exit code 1;
+       last 1 log lines:
+       > ln: failed to create symbolic link 'org/spigotmc/spigot-api/1.14.4-R0.1-SNAPSHOT/maven-metadata-spigotmc-repo.xml': File exists
+       For full logs, run 'nix log /nix/store/m2pdqkz55q90c56nibp2dxg80jbv49rc-maven-repository.drv'.
+error: 1 dependencies of derivation '/nix/store/76fylvki3d6y79n3y3glfvgm9dm48szm-harbor-1.6.3.drv' failed to build
+```
+
+### Notify maintainers
+@fzakaria 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[nixos@nixos:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.68.1-microsoft-standard-WSL2, NixOS, 22.11 (Raccoon), 22.11pre424584.667e5581d16`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `"home-manager-22.05.tar.gz, nixos, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/200312
