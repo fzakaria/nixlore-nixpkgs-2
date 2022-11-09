@@ -1,17 +1,22 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keycloak: 19.0.2 -> 20.0.1
-Date: Wed, 09 Nov 2022 12:43:38 +0000
-Message-ID: <200327.r1173967930@nixpkgs.nixlore.dev>
-In-Reply-To: <200327@nixpkgs.nixlore.dev>
-References: <200327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audacity: add wrapGAppsHook
+Date: Wed, 09 Nov 2022 12:48:28 +0000
+Message-ID: <200290.rc1017892861@nixpkgs.nixlore.dev>
+In-Reply-To: <200290.rc1017805908@nixpkgs.nixlore.dev>
+References: <200290@nixpkgs.nixlore.dev> <200290.rc1017805908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200327#pullrequestreview-1173967930
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200290#discussion_r1017892861
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
+> @@ -91,6 +92,7 @@ stdenv.mkDerivation rec {
+>      pkg-config
+>      python3
+>      makeWrapper
+> +    wrapGAppsHook
 
-Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
+Indeed. Is there a simple way to reduce this on Linux?
