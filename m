@@ -1,15 +1,15 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [22.05] github-runner is outdated
-Date: Wed, 09 Nov 2022 00:32:31 +0000
-Message-ID: <200247.c1308027960@nixpkgs.nixlore.dev>
-In-Reply-To: <200247@nixpkgs.nixlore.dev>
-References: <200247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdr-plus: Drop
+Date: Wed, 09 Nov 2022 00:33:59 +0000
+Message-ID: <200262.merged.1667954039@nixpkgs.nixlore.dev>
+In-Reply-To: <200262@nixpkgs.nixlore.dev>
+References: <200262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200247#issuecomment-1308027960
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200262
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR to fix is in #200283
+Merged into master as 0408daaccad9da5735815fa0d84f8e086f20fbd2.
