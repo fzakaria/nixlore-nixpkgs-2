@@ -1,44 +1,83 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Flakebi" <flakebi@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] kanidm: 1.1.0-alpha.9 -> 1.1.0-alpha.10
-Date: Wed, 09 Nov 2022 08:59:49 +0000
-Message-ID: <200354.patch.72779c7b0f88@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/kanidm: Add tls options
+Date: Wed, 09 Nov 2022 08:59:50 +0000
+Message-ID: <200354.patch.887020f39cca@nixpkgs.nixlore.dev>
 In-Reply-To: <200354@nixpkgs.nixlore.dev>
 References: <200354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200354/commits/72779c7b0f882c4e0dcfc375b723802437caefba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200354/commits/887020f39cca2dc5464ff2a6350d8681543dc769
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kanidm/kanidm/releases/tag/v1.1.0-alpha.10
+Since 1.1.0-alpha.10 kanidm requires TLS to be set up or it won't start.
 ---
- pkgs/servers/kanidm/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/modules/services/security/kanidm.nix |  8 ++++++++
+ nixos/tests/kanidm.nix                     | 19 +++++--------------
+ 2 files changed, 13 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/servers/kanidm/default.nix b/pkgs/servers/kanidm/default.nix
-index 0984a622330c..8941a5c7c6cd 100644
---- a/pkgs/servers/kanidm/default.nix
-+++ b/pkgs/servers/kanidm/default.nix
-@@ -17,16 +17,16 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "kanidm";
--  version = "1.1.0-alpha.9";
-+  version = "1.1.0-alpha.10";
+diff --git a/nixos/modules/services/security/kanidm.nix b/nixos/modules/services/security/kanidm.nix
+index 788e06ffecf0..55120799c993 100644
+--- a/nixos/modules/services/security/kanidm.nix
++++ b/nixos/modules/services/security/kanidm.nix
+@@ -100,6 +100,14 @@ in
+             readOnly = true;
+             type = lib.types.path;
+           };
++          tls_chain = lib.mkOption {
++            description = lib.mdDoc "TLS chain in pem format.";
++            type = lib.types.path;
++          };
++          tls_key = lib.mkOption {
++            description = lib.mdDoc "TLS key in pem format.";
++            type = lib.types.path;
++          };
+           log_level = lib.mkOption {
+             description = lib.mdDoc "Log level of the server.";
+             default = "default";
+diff --git a/nixos/tests/kanidm.nix b/nixos/tests/kanidm.nix
+index 7f8a4e501777..33c65026b9b1 100644
+--- a/nixos/tests/kanidm.nix
++++ b/nixos/tests/kanidm.nix
+@@ -13,26 +13,17 @@ import ./make-test-python.nix ({ pkgs, ... }:
+         serverSettings = {
+           origin = "https://${serverDomain}";
+           domain = serverDomain;
+-          bindaddress = "[::1]:8443";
++          bindaddress = "[::]:443";
+           ldapbindaddress = "[::1]:636";
+-        };
+-      };
+-
+-      services.nginx = {
+-        enable = true;
+-        recommendedProxySettings = true;
+-        virtualHosts."${serverDomain}" = {
+-          forceSSL = true;
+-          sslCertificate = certs."${serverDomain}".cert;
+-          sslCertificateKey = certs."${serverDomain}".key;
+-          locations."/".proxyPass = "http://[::1]:8443";
++          tls_chain = certs."${serverDomain}".cert;
++          tls_key = certs."${serverDomain}".key;
+         };
+       };
  
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
--    rev = "985462590b1c49b26a0b0ee01e24b1eb01942165";
--    hash = "sha256-JtoDuA3NCKmX+wDqav30VwrLeDALYat1iKFWpbYOO1s=";
-+    rev = "fb76326234bffd9c9f3f24808d113f2c335c86fe";
-+    hash = "sha256-nE3zyigorAbDp5mgXzoyXWGOG+GaFC//SS/7Z9zj1Ps=";
-   };
+       security.pki.certificateFiles = [ certs.ca.cert ];
  
--  cargoSha256 = "sha256-pkBkXIG2PF5YMeighQwHwhURWbJabfveyszRIdrQjcA=";
-+  cargoSha256 = "sha256-/CcmKYPtBHNdhJnO0OmZtW/39HH58qmCE9hFbIiNsaE=";
+       networking.hosts."::1" = [ serverDomain ];
+-      networking.firewall.allowedTCPPorts = [ 80 443 ];
++      networking.firewall.allowedTCPPorts = [ 443 ];
  
-   KANIDM_BUILD_PROFILE = "release_nixos_${arch}";
+       users.users.kanidm.shell = pkgs.bashInteractive;
  
+@@ -73,7 +64,7 @@ import ./make-test-python.nix ({ pkgs, ... }:
+         start_all()
+         server.wait_for_unit("kanidm.service")
+         server.wait_until_succeeds("curl -sf https://${serverDomain} | grep Kanidm")
+-        server.succeed("ldapsearch -H ldap://[::1]:636 -b '${ldapBaseDN}' -x '(name=test)'")
++        server.succeed("ldapsearch -H ldaps://${serverDomain}:636 -b '${ldapBaseDN}' -x '(name=test)'")
+         client.succeed("kanidm login -D anonymous && kanidm self whoami | grep anonymous@${serverDomain}")
+         rv, result = server.execute("kanidmd recover_account -c ${serverConfigFile} idm_admin 2>&1 | rg -o '[A-Za-z0-9]{48}'")
+         assert rv == 0
