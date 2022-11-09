@@ -1,43 +1,48 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] build-support/rust/lib: Add `toTargetFamily`
-Date: Wed, 09 Nov 2022 21:00:49 +0000
-Message-ID: <200431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build-support/rust/lib: Add `toTargetFamily`
+Date: Wed, 09 Nov 2022 21:00:50 +0000
+Message-ID: <200431.patch.e94d54dd8640@nixpkgs.nixlore.dev>
+In-Reply-To: <200431@nixpkgs.nixlore.dev>
+References: <200431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200431/commits/e94d54dd864062a18aaf75510600c8264353ccb8
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Taken from https://github.com/kolloch/crate2nix/pull/255, it belongs in Nixpkgs not crate2nix.
+Taken from https://github.com/kolloch/crate2nix/pull/255/files, it
+belongs in Nixpkgs not crate2nix.
 
 I have been using that P.R. for a few months without incident.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200431
-base-commit: 550202ecdfc4ed721b7ec49267c16553e05103b0
+ pkgs/build-support/rust/lib/default.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/pkgs/build-support/rust/lib/default.nix b/pkgs/build-support/rust/lib/default.nix
+index 5eac208cc31c..77397f9b7220 100644
+--- a/pkgs/build-support/rust/lib/default.nix
++++ b/pkgs/build-support/rust/lib/default.nix
+@@ -15,6 +15,21 @@ rec {
+     else if platform.isDarwin then "macos"
+     else platform.parsed.kernel.name;
+ 
++  # https://doc.rust-lang.org/reference/conditional-compilation.html#target_family
++  toTargetFamily = platform:
++    if platform ? rustc.platform.target-family
++    then
++      (
++        # Since https://github.com/rust-lang/rust/pull/84072
++        # `target-family` is a list instead of single value.
++        let
++          f = platform.rustc.platform.target-family;
++        in
++        if builtins.isList f then f else [ f ]
++      )
++    else lib.optional platform.isUnix "unix"
++      ++ lib.optional platform.isWindows "windows";
++
+   # Returns the name of the rust target, even if it is custom. Adjustments are
+   # because rust has slightly different naming conventions than we do.
+   toRustTarget = platform: let
