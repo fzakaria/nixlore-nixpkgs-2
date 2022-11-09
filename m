@@ -1,39 +1,41 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.ocrmypdf: 13.7.0 -> 14.0.1
-Date: Wed, 09 Nov 2022 03:01:55 +0000
-Message-ID: <200329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.pikepdf: 6.0.2 -> 6.2.2
+Date: Wed, 09 Nov 2022 03:01:56 +0000
+Message-ID: <200329.patch.749b98fb2e06@nixpkgs.nixlore.dev>
+In-Reply-To: <200329@nixpkgs.nixlore.dev>
+References: <200329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200329/commits/749b98fb2e064c48bf0af9a0b11231d41c5ee1fb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/pikepdf/pikepdf/blob/v6.2.2/docs/releasenotes/version6.rst
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200329
-base-commit: 694f3bd07ce925411f14081a437f3fe15c6b9054
+ pkgs/development/python-modules/pikepdf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
+index 256c30919a0b..d86e740b2885 100644
+--- a/pkgs/development/python-modules/pikepdf/default.nix
++++ b/pkgs/development/python-modules/pikepdf/default.nix
+@@ -24,7 +24,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pikepdf";
+-  version = "6.0.2";
++  version = "6.2.2";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+@@ -39,7 +39,7 @@ buildPythonPackage rec {
+     postFetch = ''
+       rm "$out/.git_archival.txt"
+     '';
+-    hash = "sha256-rwMSmARUrScG2nmiYBSkcq0NuUMhn0pHOPvgdKZbH7w=";
++    hash = "sha256-194CaN7Ei3/ja55BWsUst4EN/B7/JUmJxtCmnN9Z/bI=";
+   };
+ 
+   patches = [
