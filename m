@@ -1,43 +1,98 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] crater: init at 6.0.6
-Date: Wed, 09 Nov 2022 13:36:21 +0000
-Message-ID: <200379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] crater: init at 6.0.6
+Date: Wed, 09 Nov 2022 13:36:22 +0000
+Message-ID: <200379.patch.c07267b222d0@nixpkgs.nixlore.dev>
+In-Reply-To: <200379@nixpkgs.nixlore.dev>
+References: <200379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200379/commits/c07267b222d0a9003e57ea8d9fd2647fa1a42e89
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This work is based on the PR https://github.com/NixOS/nixpkgs/pull/141822 by @DieracDelta and @MatthewCroughan
-
-Updated the package, fixed bugs and continued testing the application.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Techjar <tecknojar@gmail.com>
+Co-authored-by: Aaron Andersen <aaron@fosslib.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200379
-base-commit: 326c375cdb4b6fabea5c331e94f2ef7b5ccb3788
+ pkgs/servers/web-apps/crater/default.nix | 57 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/servers/web-apps/crater/default.nix
+
+diff --git a/pkgs/servers/web-apps/crater/default.nix b/pkgs/servers/web-apps/crater/default.nix
+new file mode 100644
+index 000000000000..b1501b2674d0
+--- /dev/null
++++ b/pkgs/servers/web-apps/crater/default.nix
+@@ -0,0 +1,57 @@
++{ lib
++, stdenv
++, pkgs
++, fetchzip
++, nixosTests
++, dataDir ? "/var/lib/crater"
++}:
++
++stdenv.mkDerivation rec {
++  pname = "crater";
++  version = "6.0.6";
++
++  src = fetchzip {
++    url = "https://craterapp.com/downloads/file/${version}";
++    hash = "sha256-g+T/V+iypD6H0n8y1X7m2T6xRlYxO86aVV/yxhwHVa8=";
++    extension = "zip";
++    stripRoot=false;
++  };
++
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    cp -ra crater $out
++
++    # symlink mutable data into the nix store due to crater path requirements
++    rm -r $out/storage $out/.env $out/bootstrap/cache $out/database/database.sqlite
++    ln -s ${dataDir}/.env $out/.env
++    ln -s ${dataDir}/storage $out/storage
++    ln -s ${dataDir}/public/storage $out/public/storage
++    ln -s ${dataDir}/bootstrap/cache $out/bootstrap/cache
++    ln -s ${dataDir}/database.sqlite $out/database/database.sqlite
++
++    runHook postInstall
++  '';
++
++  postPatch = ''
++    # Change default sqlite database path to absolute path since symlinks are
++    # not followed by crater/lavarel
++    substituteInPlace crater/app/Http/Controllers/V1/Installation/DatabaseConfigurationController.php \
++      --replace "database_path('database.sqlite')" "'${dataDir}/database.sqlite'"
++
++    substituteInPlace crater/config/mail.php \
++      --replace "'sendmail' => '/usr/sbin/sendmail -bs'" "'sendmail' => '${pkgs.system-sendmail}/bin/sendmail -bs'"
++  '';
++
++  passthru.tests = nixosTests.crater;
++
++  meta = with lib; {
++    description = "Free & Open Source Invoice App for Freelancers & Small Businesses";
++    license = licenses.aal ;
++    homepage = "https://craterapp.com";
++    maintainers = with maintainers; [ onny ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c859120680aa..43fcfc530a2f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24193,6 +24193,8 @@ with pkgs;
+ 
+   dcnnt = python3Packages.callPackage ../servers/dcnnt { };
+ 
++  crater = callPackage ../servers/web-apps/crater { };
++
+   dendrite = callPackage ../servers/dendrite { };
+ 
+   dex-oidc = callPackage ../servers/dex { };
