@@ -1,17 +1,17 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oksh: 7.1 -> 7.2
-Date: Wed, 09 Nov 2022 13:04:39 +0000
-Message-ID: <198584.r1174002604@nixpkgs.nixlore.dev>
-In-Reply-To: <198584@nixpkgs.nixlore.dev>
-References: <198584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.brian2: init at 2.5.1
+Date: Wed, 09 Nov 2022 16:20:46 +0000
+Message-ID: <198885.c1309009690@nixpkgs.nixlore.dev>
+In-Reply-To: <198885@nixpkgs.nixlore.dev>
+References: <198885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198584#pullrequestreview-1174002604
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198885#issuecomment-1309009690
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: foo-dogsquared <foo-dogsquared@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1386
