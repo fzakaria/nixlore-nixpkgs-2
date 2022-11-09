@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mucommander: 0.9.3-3 -> 1.1.0-1
-Date: Wed, 09 Nov 2022 19:43:44 +0000
-Message-ID: <200050.merged.1668023024@nixpkgs.nixlore.dev>
-In-Reply-To: <200050@nixpkgs.nixlore.dev>
-References: <200050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvtop: 2.0.4 -> 3.0.1
+Date: Wed, 09 Nov 2022 21:17:12 +0000
+Message-ID: <199894.c1309385286@nixpkgs.nixlore.dev>
+In-Reply-To: <199894@nixpkgs.nixlore.dev>
+References: <199894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200050
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199894#issuecomment-1309385286
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00dd23ec034083cc60c23024af9eb08ac66db5bb.
+Sorry for the delay.
+
+I reverted all my changes to just upgrade nvtop to 3.0.1.
+There were too many things in my PR.
