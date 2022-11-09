@@ -1,13 +1,13 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fetchgit: make sparseCheckout a list of strings
-Date: Wed, 09 Nov 2022 16:52:37 +0000
-Message-ID: <200082.rc1018188440@nixpkgs.nixlore.dev>
+Date: Wed, 09 Nov 2022 17:05:07 +0000
+Message-ID: <200082.rc1018202296@nixpkgs.nixlore.dev>
 In-Reply-To: <200082.rc1018179876@nixpkgs.nixlore.dev>
 References: <200082@nixpkgs.nixlore.dev> <200082.rc1018179876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200082#discussion_r1018188440
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200082#discussion_r1018202296
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +else if builtins.isString sparseCheckout then
 > +  throw "Please provide files/patterns for sparseCheckout as a list of strings, passing a (multi-line) string in is not supported anymore"
 
-Warning, you mean?
+@SuperSandro2000's opinion from his earlier comment:
 
-What I meant was warning but then making the newline string work as it did previously, by passing it directly, before eventually removing it.
+> The feature is relative new if I remember correct and had very few usages inside of nixpkgs. I think it is alright to hard error here.
+
+Personally, I don't have a strong opinion on this, just tell me what to do.
