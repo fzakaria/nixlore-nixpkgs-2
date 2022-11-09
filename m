@@ -1,38 +1,22 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pantheon.elementary-iconbrowser: 2.0.0 -> 2.1.1
-Date: Wed, 09 Nov 2022 15:13:36 +0000
-Message-ID: <200395.patch.7ed22692b510@nixpkgs.nixlore.dev>
-In-Reply-To: <200395@nixpkgs.nixlore.dev>
-References: <200395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audacity: add wrapGAppsHook
+Date: Wed, 09 Nov 2022 15:19:35 +0000
+Message-ID: <200290.rc1018076368@nixpkgs.nixlore.dev>
+In-Reply-To: <200290.rc1017805908@nixpkgs.nixlore.dev>
+References: <200290@nixpkgs.nixlore.dev> <200290.rc1017805908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200395/commits/7ed22692b510b688b624e0495d1fa5f52c576940
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200290#discussion_r1018076368
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../desktops/pantheon/apps/elementary-iconbrowser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
+> @@ -91,6 +92,7 @@ stdenv.mkDerivation rec {
+>      pkg-config
+>      python3
+>      makeWrapper
+> +    wrapGAppsHook
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-iconbrowser/default.nix b/pkgs/desktops/pantheon/apps/elementary-iconbrowser/default.nix
-index 64b9b67cb788..8a0ff75f9038 100644
---- a/pkgs/desktops/pantheon/apps/elementary-iconbrowser/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-iconbrowser/default.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "elementary-iconbrowser";
--  version = "2.0.0";
-+  version = "2.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "elementary";
-     repo = "iconbrowser";
-     rev = version;
--    sha256 = "sha256-aXFgL5l9jnOZJJgMOYwiE7W//1sq23CbLEDmhYFJT38=";
-+    sha256 = "sha256-xooZfQmeB4rvlO8zKWnUuXPCFQNCTdjd7C53/j9EoHg=";
-   };
- 
-   nativeBuildInputs = [
+Disable automatic gapps wrapping and append it to makeWrapper. https://github.com/NixOS/nixpkgs/blob/3a73976c74cac8b4f4c8a061fef5b206d0fd1fea/doc/languages-frameworks/gnome.section.md#when-using-wrapgappshook-with-special-derivers-you-can-end-up-with-double-wrapped-binaries-ssec-gnome-common-issues-double-wrapped
