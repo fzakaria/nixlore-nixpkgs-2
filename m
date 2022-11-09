@@ -1,33 +1,32 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 88/99] pubs: drop the last test
-Date: Wed, 09 Nov 2022 10:21:04 +0000
-Message-ID: <200361.patch.836f4c9ec2aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 89/99] mitmproxy: disable failing test
+Date: Wed, 09 Nov 2022 10:21:05 +0000
+Message-ID: <200361.patch.315dfb7b4c81@nixpkgs.nixlore.dev>
 In-Reply-To: <200361@nixpkgs.nixlore.dev>
 References: <200361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200361/commits/836f4c9ec2aa6131fc39e1a274eb8d3711dfc660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200361/commits/315dfb7b4c81c9dea63b417a8343b72c04bded6e
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Order of authors within the single entry differs; not sure why
-and not sure why this isn't an issue on nixpkgs master.
-Either way, at a quick glance it doesn't seem relevant to the test.
+(cherry picked from commit 79e7f221541e31c82185beeb04cb9ebb5c7994c1)
 ---
- pkgs/tools/misc/pubs/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/mitmproxy/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/misc/pubs/default.nix b/pkgs/tools/misc/pubs/default.nix
-index 81cb81829a42..73b73b0a4d1f 100644
---- a/pkgs/tools/misc/pubs/default.nix
-+++ b/pkgs/tools/misc/pubs/default.nix
-@@ -57,6 +57,7 @@ python3.pkgs.buildPythonApplication rec {
-   disabledTests = [
-     # https://github.com/pubs/pubs/issues/276
-     "test_readme"
-+    "test_list_chronological_order"
+diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
+index 055cb8aee99a..a49a871034af 100644
+--- a/pkgs/development/python-modules/mitmproxy/default.nix
++++ b/pkgs/development/python-modules/mitmproxy/default.nix
+@@ -110,6 +110,8 @@ buildPythonPackage rec {
+     # https://github.com/mitmproxy/mitmproxy/commit/36ebf11916704b3cdaf4be840eaafa66a115ac03
+     # Tests require terminal
+     "test_integration"
++    # ValueError: Exceeds the limit (4300) for integer string conversion
++    "test_roundtrip_big_integer"
    ];
+   dontUsePytestXdist = true;
  
-   meta = with lib; {
