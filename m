@@ -1,43 +1,35 @@
-From: "DavSanchez" <DavSanchez@users.noreply.github.com>
+From: =?utf-8?q?David_S=C3=A1nchez?= <david.sanchez.lt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cotp: init at 1.1.0
-Date: Wed, 09 Nov 2022 21:34:29 +0000
-Message-ID: <200434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add davsanchez
+Date: Wed, 09 Nov 2022 21:34:30 +0000
+Message-ID: <200434.patch.285d1398d1af@nixpkgs.nixlore.dev>
+In-Reply-To: <200434@nixpkgs.nixlore.dev>
+References: <200434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200434/commits/285d1398d1af8cf69527bd9ece47388534305539
 X-GitHub-Login: DavSanchez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a follow-up on #200427 which was closed due to me messing up while rebasing (sorry!)
-
-In case I need additional changes, I'm opening it as a draft so I can take more time to review.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200434
-base-commit: 16ea5845f6dec40a0a16767740b841d442b25acd
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 86cec69705fb..4818133df6f6 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3218,6 +3218,12 @@
+     githubId = 798427;
+     name = "Davor Babic";
+   };
++  davsanchez = {
++    email = "davidslt+nixpkgs@pm.me";
++    github = "davsanchez";
++    githubId = 11422515;
++    name = "David Sánchez";
++  };
+   dawidsowa = {
+     email = "dawid_sowa@posteo.net";
+     github = "dawidsowa";
