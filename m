@@ -1,15 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ft2-clone: 1.60 -> 1.61
-Date: Wed, 09 Nov 2022 08:10:29 +0000
-Message-ID: <200282.merged.1667981429@nixpkgs.nixlore.dev>
-In-Reply-To: <200282@nixpkgs.nixlore.dev>
-References: <200282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ginkgo: 2.4.0 -> 2.5.0
+Date: Wed, 09 Nov 2022 08:15:20 +0000
+Message-ID: <200286.r1173533317@nixpkgs.nixlore.dev>
+In-Reply-To: <200286@nixpkgs.nixlore.dev>
+References: <200286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200282
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200286#pullrequestreview-1173533317
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5cec437bf0f40162a4031a2e1a346a36a3c05cf1.
+Approved.
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
