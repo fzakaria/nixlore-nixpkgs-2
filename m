@@ -1,19 +1,20 @@
-From: "MayNiklas" <MayNiklas@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plex: 1.29.1.6316-f4cdfea9c -> 1.29.2.6364-6d72b0cf6
-Date: Wed, 09 Nov 2022 14:57:26 +0000
-Message-ID: <200370.r1174211826@nixpkgs.nixlore.dev>
-In-Reply-To: <200370@nixpkgs.nixlore.dev>
-References: <200370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] byacc: 20220128 -> 20221106
+Date: Wed, 09 Nov 2022 14:58:32 +0000
+Message-ID: <200393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200370#pullrequestreview-1174211826
-X-GitHub-Login: MayNiklas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200393
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-22.05`, triggered by a label in #200365.
 
-Tested the update - everything went smoothly! 👍
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
 
-Reviewed-by: MayNiklas <MayNiklas@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200393
+base-commit: 2d4a8b20b17b1636e9ca186f6567575ba6a1756a
