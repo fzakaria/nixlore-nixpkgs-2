@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torrenttools: init at 0.6.2
-Date: Tue, 08 Nov 2022 23:49:18 +0000
-Message-ID: <196070.merged.1667951358@nixpkgs.nixlore.dev>
-In-Reply-To: <196070@nixpkgs.nixlore.dev>
-References: <196070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] zabbix: Support for 6.0
+Date: Wed, 09 Nov 2022 02:49:26 +0000
+Message-ID: <196451.c1308128405@nixpkgs.nixlore.dev>
+In-Reply-To: <196451@nixpkgs.nixlore.dev>
+References: <196451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196070
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196451#issuecomment-1308128405
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0fc13cfc81e8ebaf1979a690794ae567c4444a8.
+Taking a look over everything I don't see any problems, everything looks in order. Did you do any testing? Run the update script, etc...? Am I good to click merge? Thanks!
