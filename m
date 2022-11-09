@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_4/8]_terraform-providers.alicloud:_1.190.0_=E2=86=92_1.1?= =?utf-8?q?91.0?=
-Date: Wed, 09 Nov 2022 03:47:22 +0000
-Message-ID: <200334.patch.f8fcd9301d9e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_5/8]_terraform-providers.ksyun:_1.3.56_=E2=86=92_1.3.57?=
+Date: Wed, 09 Nov 2022 03:47:23 +0000
+Message-ID: <200334.patch.ced2c777ea5c@nixpkgs.nixlore.dev>
 In-Reply-To: <200334@nixpkgs.nixlore.dev>
 References: <200334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200334/commits/f8fcd9301d9e7bb614cc36b4ed8b8fde0c06aa6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200334/commits/ced2c777ea5cc033f2628ea8d2ca85ac12d25eaa
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index b6a203bfea5a..4df271be2f21 100644
+index 4df271be2f21..4c078051b3bb 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -48,13 +48,13 @@
-     "version": "3.0.0"
+@@ -634,13 +634,13 @@
+     "version": "4.0.1"
    },
-   "alicloud": {
--    "hash": "sha256-IP5TCFi4NEjnBa9rKCZI6TVFAAyjfsZbmc+PgkwgvIo=",
-+    "hash": "sha256-2ClWPe4sTt6rW9AamDH8td/W5/yDdD1qR4V1pzJm/0I=",
-     "owner": "aliyun",
-     "provider-source-address": "registry.terraform.io/aliyun/alicloud",
-     "repo": "terraform-provider-alicloud",
--    "rev": "v1.190.0",
-+    "rev": "v1.191.0",
-     "vendorHash": null,
--    "version": "1.190.0"
-+    "version": "1.191.0"
+   "ksyun": {
+-    "hash": "sha256-xmBpDYN1MRQ9cyIOqHMAD7RucRkOKmwnmzjIsjxA7VQ=",
++    "hash": "sha256-62ylxBt5F3J2n7BW8qD5ukE8OJa63E6Qyuuf8dPo9FQ=",
+     "owner": "kingsoftcloud",
+     "provider-source-address": "registry.terraform.io/kingsoftcloud/ksyun",
+     "repo": "terraform-provider-ksyun",
+-    "rev": "v1.3.56",
++    "rev": "v1.3.57",
+     "vendorHash": "sha256-miHKAz+ONXtuC1DNukcyZbbaYReY69dz9Zk6cJdORdQ=",
+-    "version": "1.3.56"
++    "version": "1.3.57"
    },
-   "ansible": {
-     "hash": "sha256-3nha5V4rNgVzgqliebmbC5e12Lj/zlCsyyiIVFlmUrY=",
+   "kubectl": {
+     "hash": "sha256-UkUwWi7Z9cSMyZakD6JxMl+qdczAYfZQgwroCUjFIUM=",
