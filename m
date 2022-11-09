@@ -1,44 +1,16 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] NetBox avoid usage of base dir for dynamic content, fix LDAP configuration
-Date: Wed, 09 Nov 2022 07:44:11 +0000
-Message-ID: <200023.rc1017541103@nixpkgs.nixlore.dev>
-In-Reply-To: <200023.rc1015541746@nixpkgs.nixlore.dev>
-References: <200023@nixpkgs.nixlore.dev> <200023.rc1015541746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2022-11-05
+Date: Wed, 09 Nov 2022 08:48:31 +0000
+Message-ID: <199725.c1308414188@nixpkgs.nixlore.dev>
+In-Reply-To: <199725@nixpkgs.nixlore.dev>
+References: <199725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200023#discussion_r1017541103
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199725#issuecomment-1308414188
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/netbox.nix b/nixos/modules/services/web-apps/netbox.nix
-> @@ -139,6 +142,8 @@ in {
->    };
->  
->    config = mkIf cfg.enable {
-> +    services.netbox.plugins = mkIf cfg.enableLdap (ps: [ ps.django-auth-ldap ]);
-
-From my tests it does seem to merge well:
-```nix
-{config, lib, pkgs, ...}: {
-  options.thing = lib.mkOption {
-    type = with lib.types; functionTo (listOf package);
-    default = ps: [];
-  };
-
-  options.thingPkgs = lib.mkOption {
-    type = with lib.types; listOf package;
-  };
-
-  config.thing = lib.mkMerge [
-    (ps: [ps.hello])
-    (ps: [ps.htop])
-  ];
-
-  config.thingPkgs = config.thing pkgs;
-}
-```
-`config.thingPkgs` does evaluate to `[ <<hello>> <<htop>> ]`
-
-From my sight reading of the source of the `functionTo` type, I think it create a function that applies the argument to all definitions, and merges the the result using the element type merge function, which should be what we want.
+Nothing blocking here, I think: https://hydra.nixos.org/eval/1785087?compare=1785072
+... though we might want to wait a while for `*-darwin`, as it's still missing 25k builds right now.
