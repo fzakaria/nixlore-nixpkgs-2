@@ -1,15 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: File-roller extracts an empty file from apk
-Date: Wed, 09 Nov 2022 12:59:18 +0000
-Message-ID: <199992.c1308713695@nixpkgs.nixlore.dev>
-In-Reply-To: <199992@nixpkgs.nixlore.dev>
-References: <199992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos,doc: use networkmanager and nmtui on the non-graphical installer for better UX
+Date: Wed, 09 Nov 2022 13:11:20 +0000
+Message-ID: <199777.c1308730066@nixpkgs.nixlore.dev>
+In-Reply-To: <199777@nixpkgs.nixlore.dev>
+References: <199777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199992#issuecomment-1308713695
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199777#issuecomment-1308730066
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes. After I uninstall 7zz the dummy empty file disappeared. I can also reproduce the problem with `7zz l`.
+After more consideration, i'm going to close this, since 200Mb seems too much. Rather `ifwifi` should be improved to work with `wpa_supplicant` or `iwctl`
