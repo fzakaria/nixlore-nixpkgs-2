@@ -1,39 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pybind11: 2.10.0 -> 2.10.1
-Date: Wed, 09 Nov 2022 04:58:48 +0000
-Message-ID: <200338.patch.3f623f2b19c5@nixpkgs.nixlore.dev>
-In-Reply-To: <200338@nixpkgs.nixlore.dev>
-References: <200338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gobject-introspection: use wrapper.nix for the native package too
+Date: Wed, 09 Nov 2022 05:26:59 +0000
+Message-ID: <200337.rc1017442704@nixpkgs.nixlore.dev>
+In-Reply-To: <200337.patch.b2f9cd34e754@nixpkgs.nixlore.dev>
+References: <200337@nixpkgs.nixlore.dev> <200337.patch.b2f9cd34e754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200338/commits/3f623f2b19c52fd639f3e4457cd2252ce64f446a
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200337#discussion_r1017442704
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pybind/pybind11/releases/tag/v2.10.1
----
- pkgs/development/python-modules/pybind11/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/gobject-introspection/wrapper.nix b/pkgs/development/libraries/gobject-introspection/wrapper.nix
+> @@ -9,50 +9,78 @@
+> [...]
+> -
+> -      preConfigureHooks+=(override-pkg-config-gir-variables)
+> -    EOF
+> -  '';
+> -})
+> +# wrap both pkgsCrossX.buildPackages.gobject-introspection and {pkgs,pkgsSomethingExecutableOnBuildSystem).buildPackages.gobject-introspection
+> +if (!stdenv.hostPlatform.canExecute stdenv.targetPlatform) && stdenv.targetPlatform.emulatorAvailable buildPackages then
+> +  overridenUnwrappedGir.overrideAttrs
 
-diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
-index e97db8beefe0..c962e2897421 100644
---- a/pkgs/development/python-modules/pybind11/default.nix
-+++ b/pkgs/development/python-modules/pybind11/default.nix
-@@ -15,13 +15,13 @@
- 
- buildPythonPackage rec {
-   pname = "pybind11";
--  version = "2.10.0";
-+  version = "2.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "pybind";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-/X8DZPFsNrKGbhjZ1GFOj17/NU6p4R+saCW3pLKVNeA=";
-+    hash = "sha256-9NS0/fLW2zEmEXhI9GfNN3C/CeI5xibFHwMoUebI90U=";
-   };
- 
-   postPatch = ''
+i'll convert this to not use overrideAttrs,, someday
