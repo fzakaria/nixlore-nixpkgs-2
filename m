@@ -1,29 +1,25 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] OpenJDK: init 19.0.1
-Date: Wed, 09 Nov 2022 02:34:07 +0000
-Message-ID: <199802.rc1017344627@nixpkgs.nixlore.dev>
-In-Reply-To: <199802.rc1014772459@nixpkgs.nixlore.dev>
-References: <199802@nixpkgs.nixlore.dev> <199802.rc1014772459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rapidfuzz-cpp: 1.10.0 -> 1.10.1
+Date: Wed, 09 Nov 2022 03:11:15 +0000
+Message-ID: <199826.c1308147382@nixpkgs.nixlore.dev>
+In-Reply-To: <199826@nixpkgs.nixlore.dev>
+References: <199826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199802#discussion_r1017344627
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199826#issuecomment-1308147382
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/openjdk/openjfx/19.nix b/pkgs/development/compilers/openjdk/openjfx/19.nix
-> @@ -0,0 +1,123 @@
-> [...]
-> +  };
-> +
-> +in makePackage {
-> +  pname = "openjfx-modular-sdk";
-> +
-> +  gradleProperties = ''
-> +    COMPILE_MEDIA = true
-> +    COMPILE_WEBKIT = false
+Result of `nixpkgs-review pr 199826` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-> This definitely feels like a discussion that's better had over in https://github.com/NixOS/nixpkgs/issues/162064, though.
+  7 packages built:
 
-Yes. Maybe I can have a try after this is merged.
+- puddletag
+- python310Packages.levenshtein
+- python310Packages.rapidfuzz
+- python39Packages.levenshtein
+- python39Packages.rapidfuzz
+- rapidfuzz-cpp
+- spotdl
