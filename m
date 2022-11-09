@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] nixos/fail2ban: improve module documentation
-Date: Wed, 09 Nov 2022 09:44:27 +0000
-Message-ID: <194085.merged.1667987067@nixpkgs.nixlore.dev>
-In-Reply-To: <194085@nixpkgs.nixlore.dev>
-References: <194085@nixpkgs.nixlore.dev>
+Subject: Re: gnomeExtensions.tophat not working
+Date: Wed, 09 Nov 2022 13:05:55 +0000
+Message-ID: <194524.c1308722401@nixpkgs.nixlore.dev>
+In-Reply-To: <194524@nixpkgs.nixlore.dev>
+References: <194524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194085
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/194524#issuecomment-1308722401
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 42e11fb96ed365de6f4fa07306811e97cbb29c7a.
+Most GNOME Shell extensions are automatically packaged so they might not work when they depend on other libraries. Then, they need to be patched [as described in the Nixpkgs manual](https://nixos.org/manual/nixpkgs/stable/#ssec-gnome-common-issues-unwrappable-package-gnome-shell-ext).
+
+The preferred way is to patch the extension in Nixpkgs so that it works out of the box for other people as well. But it is a bit involved process:
+
+https://github.com/NixOS/nixpkgs/blob/59f6a93082032f9053e69dd0477368bcf63a680b/pkgs/desktops/gnome/extensions/extensionOverrides.nix#L61-L70
+
+cc @rhoriguchi @piegamesde
