@@ -1,15 +1,44 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/99] Merge staging-next-22.05 into staging-22.05
-Date: Wed, 09 Nov 2022 10:20:10 +0000
-Message-ID: <200361.patch.26738b2a1dc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/99] tzdata: 2022e -> 2022f
+Date: Wed, 09 Nov 2022 10:20:11 +0000
+Message-ID: <200361.patch.292b8bba6a4d@nixpkgs.nixlore.dev>
 In-Reply-To: <200361@nixpkgs.nixlore.dev>
 References: <200361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200361/commits/26738b2a1dc18e2404db77a710169b679d75caf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200361/commits/292b8bba6a4d217302dea09087ee39a8af788cdb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 26738b2a1dc18e2404db77a710169b679d75caf0 is a merge and has no patch of its own.]
+https://mm.icann.org/pipermail/tz-announce/2022-October/000075.html
+(cherry picked from commit 7d5f5e1f2a9cac7ca960e1aa757f3bdb28bfddd1)
+---
+ pkgs/data/misc/tzdata/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
+index 68183343cc2e..c2a22884e560 100644
+--- a/pkgs/data/misc/tzdata/default.nix
++++ b/pkgs/data/misc/tzdata/default.nix
+@@ -2,16 +2,16 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tzdata";
+-  version = "2022e";
++  version = "2022f";
+ 
+   srcs = [
+     (fetchurl {
+       url = "https://data.iana.org/time-zones/releases/tzdata${version}.tar.gz";
+-      hash = "sha256-jeTCaG3OPRqukDBxnmgUkxwhai1eiR7D0zLm9lFq7M0=";
++      hash = "sha256-mZDXH2ddISVnuTH+iq4cq3An+J/vuKedgIppM6Z68AA=";
+     })
+     (fetchurl {
+       url = "https://data.iana.org/time-zones/releases/tzcode${version}.tar.gz";
+-      hash = "sha256-1AKAJTmA6JFo5r5CdahSv5UhUk1HaE3jE1uaXKOHcQs=";
++      hash = "sha256-5FQ+kPhPkfqCgJ6piTAFL9vBOIDIpiPuOk6qQvimTBU=";
+     })
+   ];
+ 
