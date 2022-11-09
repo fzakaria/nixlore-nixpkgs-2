@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: CEMU
-Date: Tue, 08 Nov 2022 12:40:19 +0000
-Message-ID: <188187.closed.1667911219@nixpkgs.nixlore.dev>
-In-Reply-To: <188187@nixpkgs.nixlore.dev>
-References: <188187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.gsconnect: 50 -> 53
+Date: Wed, 09 Nov 2022 16:37:11 +0000
+Message-ID: <188176.closed.1668011831@nixpkgs.nixlore.dev>
+In-Reply-To: <188176@nixpkgs.nixlore.dev>
+References: <188176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/188187
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/188176
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
