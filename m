@@ -1,15 +1,18 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages_11_8: fix missing manifest
-Date: Wed, 09 Nov 2022 21:42:51 +0000
-Message-ID: <200426.merged.1668030171@nixpkgs.nixlore.dev>
-In-Reply-To: <200426@nixpkgs.nixlore.dev>
-References: <200426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cudaPackages: update the default 11.7 -> 11.8
+Date: Wed, 09 Nov 2022 21:47:07 +0000
+Message-ID: <200435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200426
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200435
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21fadade3a9b14a1c0f9a6354c8691dc5268321d.
+Follow-up to https://github.com/NixOS/nixpkgs/pull/200426
+I'll wait for the [builds](https://hercules-ci.com/github/SomeoneSerge/nixpkgs-unfree/jobs/2449) to finish before I mark the PR ready
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200435
+base-commit: 21fadade3a9b14a1c0f9a6354c8691dc5268321d
