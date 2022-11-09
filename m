@@ -1,41 +1,57 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] root: 6.26.06 -> 6.26.08
-Date: Wed, 09 Nov 2022 17:28:52 +0000
-Message-ID: <200412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] root: 6.26.06 -> 6.26.08
+Date: Wed, 09 Nov 2022 17:28:53 +0000
+Message-ID: <200412.patch.5d5c6ded1a57@nixpkgs.nixlore.dev>
+In-Reply-To: <200412@nixpkgs.nixlore.dev>
+References: <200412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200412/commits/5d5c6ded1a57c8c8d0d74ef8d5e4d664ec4fbcd5
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Also fixed build on aarch64-darwin.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200412
-base-commit: 550202ecdfc4ed721b7ec49267c16553e05103b0
+ pkgs/applications/science/misc/root/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
+index 5ae80c745bdc..d8788c559e00 100644
+--- a/pkgs/applications/science/misc/root/default.nix
++++ b/pkgs/applications/science/misc/root/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv
+ , lib
+-, fetchurl
++, fetchFromGitHub
+ , fetchpatch
+ , makeWrapper
+ , cmake
+@@ -44,7 +44,7 @@
+ let
+ 
+   _llvm_9 = llvm_9.overrideAttrs (prev: {
+-    patches = (prev.patches or []) ++ [
++    patches = (prev.patches or [ ]) ++ [
+       (fetchpatch {
+         url = "https://github.com/root-project/root/commit/a9c961cf4613ff1f0ea50f188e4a4b0eb749b17d.diff";
+         stripLen = 3;
+@@ -57,11 +57,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "root";
+-  version = "6.26.06";
++  version = "6.26.08";
+ 
+-  src = fetchurl {
+-    url = "https://root.cern.ch/download/root_v${version}.source.tar.gz";
+-    hash = "sha256-sfc8l2pYClxWyMigFSWCod/FYLTdgOG3VFI3tl5sics=";
++  src = fetchFromGitHub {
++    owner = "root-project";
++    repo = "root";
++    rev = "v${builtins.replaceStrings [ "." ] [ "-" ] version}";
++    sha256 = "sha256-cNd1GvEbO/a+WdDe8EHYGmdlw3TrOT2fWaSk+s7fw7U=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper cmake pkg-config git ];
