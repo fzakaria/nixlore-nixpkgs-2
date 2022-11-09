@@ -1,28 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mame-tools: init at 0.249
-Date: Wed, 09 Nov 2022 18:46:40 +0000
-Message-ID: <200300.rc1018298472@nixpkgs.nixlore.dev>
-In-Reply-To: <200300.patch.b89efbd9a45a@nixpkgs.nixlore.dev>
-References: <200300@nixpkgs.nixlore.dev> <200300.patch.b89efbd9a45a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] root: 6.26.06 -> 6.26.08
+Date: Wed, 09 Nov 2022 18:56:51 +0000
+Message-ID: <200412.rc1018307624@nixpkgs.nixlore.dev>
+In-Reply-To: <200412.rc1018271927@nixpkgs.nixlore.dev>
+References: <200412@nixpkgs.nixlore.dev> <200412.rc1018271927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200300#discussion_r1018298472
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200412#discussion_r1018307624
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/emulators/mame/default.nix b/pkgs/applications/emulators/mame/default.nix
-> @@ -138,21 +140,32 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
+> @@ -57,11 +57,13 @@ in
 > [...]
-> +    mv $tools/bin/{,mame-}split
-> +
->      runHook postInstall
->    '';
+>    pname = "root";
+> -  version = "6.26.06";
+> +  version = "6.26.08";
 >  
-> +  postFixup = ''
-> +    mkdir -p $tools/share/man
-> +    mv {$out,$tools}/share/man/man1
+> -  src = fetchurl {
+> -    url = "https://root.cern.ch/download/root_v${version}.source.tar.gz";
+> -    hash = "sha256-sfc8l2pYClxWyMigFSWCod/FYLTdgOG3VFI3tl5sics=";
+> +  src = fetchFromGitHub {
 
-Absolutely all manuals are from `$tools`? 
-(Or it was solved before this line?)
+This release is only tagged on GitHub. Meanwhile, Fedora and OpenSUSE have all bumped to this version.
