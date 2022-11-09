@@ -1,24 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/proxmox-image: allow building UEFI images
-Date: Tue, 08 Nov 2022 12:16:15 +0000
-Message-ID: <182759.rc1016550444@nixpkgs.nixlore.dev>
-In-Reply-To: <182759.patch.4729d5d7f62a@nixpkgs.nixlore.dev>
-References: <182759@nixpkgs.nixlore.dev> <182759.patch.4729d5d7f62a@nixpkgs.nixlore.dev>
+Subject: Re: Raspberrypi 400: eth0: failed to connect to PHY
+Date: Wed, 09 Nov 2022 02:11:08 +0000
+Message-ID: <183019.c1308102621@nixpkgs.nixlore.dev>
+In-Reply-To: <183019@nixpkgs.nixlore.dev>
+References: <183019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182759#discussion_r1016550444
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/183019#issuecomment-1308102621
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/proxmox-image.nix b/nixos/modules/virtualisation/proxmox-image.nix
-> @@ -191,6 +244,10 @@ with lib;
->        autoResize = true;
->        fsType = "ext4";
->      };
-> +    fileSystems."/boot" = lib.mkIf (hasBootPartition) {
-
-```suggestion
-    fileSystems."/boot" = lib.mkIf hasBootPartition {
-```
+I can't help (sorry to ask my question here) but by any chance do you have some references on how to get the device trees and diff them?
