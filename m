@@ -1,12 +1,12 @@
 From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gammu: fix script dependencies on bash and dialog
-Date: Wed, 09 Nov 2022 09:22:09 +0000
-Message-ID: <199581.rc1017673345@nixpkgs.nixlore.dev>
+Date: Wed, 09 Nov 2022 09:22:19 +0000
+Message-ID: <199581.rc1017673536@nixpkgs.nixlore.dev>
 In-Reply-To: <199581.rc1014524013@nixpkgs.nixlore.dev>
 References: <199581@nixpkgs.nixlore.dev> <199581.rc1014524013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199581#discussion_r1017673345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199581#discussion_r1017673536
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace utils/gammu-config --replace "/bin/bash" "${bash}/bin/bash"
 > +    substituteInPlace utils/gammu-config --replace "NIX_PUT_DIALOG_PATH_HERE" "${dialog}/bin/dialog"
 
-Using substituteAll on the patch is a good idea.
+No need to explicitly patch the shebangs. But `bash` has to be included in the `buildInputs` as `strictDeps = true;` is used in the derivation.
