@@ -1,29 +1,27 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvtop: 2.0.4 -> 3.0.1
-Date: Wed, 09 Nov 2022 21:18:44 +0000
-Message-ID: <199894.rc1018423388@nixpkgs.nixlore.dev>
-In-Reply-To: <199894.rc1015400024@nixpkgs.nixlore.dev>
-References: <199894@nixpkgs.nixlore.dev> <199894.rc1015400024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gammu: fix script dependencies on bash and dialog
+Date: Wed, 09 Nov 2022 21:40:16 +0000
+Message-ID: <199581.rc1018440543@nixpkgs.nixlore.dev>
+In-Reply-To: <199581.patch.8dc7d564aa91@nixpkgs.nixlore.dev>
+References: <199581@nixpkgs.nixlore.dev> <199581.patch.8dc7d564aa91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199894#discussion_r1018423388
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199581#discussion_r1018440543
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -21461,9 +21461,9 @@ with pkgs;
+> diff --git a/pkgs/applications/misc/gammu/default.nix b/pkgs/applications/misc/gammu/default.nix
+> @@ -17,15 +17,23 @@ stdenv.mkDerivation rec {
+> [...]
 >  
->    nvitop = callPackage ../tools/system/nvitop { };
+>    strictDeps = true;
 >  
-> -  nvtop = callPackage ../tools/system/nvtop { };
-> -  nvtop-nvidia = callPackage ../tools/system/nvtop { amd = false; };
-> -  nvtop-amd = callPackage ../tools/system/nvtop { nvidia = false; };
-> +  nvtop = callPackage ../tools/system/nvtop { cudaSupport = config.cudaSupport or true; };
-> +  nvtop-cuda = nvtop.override { cudaSupport = true; };
+>    buildInputs = [ bluez libusb1 curl gettext sqlite libiconv ]
+>    ++ optionals dbiSupport [ libdbi libdbiDrivers ]
+> -  ++ optionals postgresSupport [ postgresql ];
+> +  ++ optionals postgresSupport [ postgresql ]
+> +  ++ optionals strictDeps [ bash ];
 
-I removed this change too.
-There were too many things in my PR.
-
-So I reverted all my changes to just upgrade nvtop to 3.0.1.
+strictDeps conditionals is not allowed. Please include this by default
