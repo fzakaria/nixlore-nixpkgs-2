@@ -1,27 +1,29 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] singularity: fix defaultPath and reflect upstream changes
-Date: Wed, 09 Nov 2022 12:24:36 +0000
-Message-ID: <158486.rc1017869369@nixpkgs.nixlore.dev>
-In-Reply-To: <158486.rc901013391@nixpkgs.nixlore.dev>
-References: <158486@nixpkgs.nixlore.dev> <158486.rc901013391@nixpkgs.nixlore.dev>
+Date: Wed, 09 Nov 2022 12:30:54 +0000
+Message-ID: <158486.rc1017875580@nixpkgs.nixlore.dev>
+In-Reply-To: <158486.rc901012661@nixpkgs.nixlore.dev>
+References: <158486@nixpkgs.nixlore.dev> <158486.rc901012661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#discussion_r1017869369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/158486#discussion_r1017875580
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/singularity/generic.nix b/pkgs/applications/virtualization/singularity/generic.nix
-> @@ -0,0 +1,199 @@
+> diff --git a/nixos/modules/programs/singularity.nix b/nixos/modules/programs/singularity.nix
+> @@ -3,32 +3,83 @@
 > [...]
-> +    patchShebangs .
-> +
-> +    # Patching the hard-coded [Dd]efaultPath
-> +    for subPath in cmd/internal/cli/actions.go internal/pkg/util/env/env.go e2e/env/env.go; do
-> +      if [ -f "$subPath" ]; then
-> +        echo "Patching [Dd]efaultPath in \"$subPath\""
-> +        sed -i 's|^\([ \t]*[Dd]efaultPath[ \t]*[:]\?=[ \t]*\)"[^"]*"|\1"${lib.makeBinPath [ coreutils squashfsTools bash ]}"|' "$subPath"
-> +      fi
+> +      defaultText = "pkgs.singularity";
+> +      description = ''
+> +        Singularity package to override and install. Typical values are
+> +        pkgs.singularity, pkgs.singularity-legacy, pkgs.apptainer, and pkgs.singularity-ce.
+> +      '';
+> +      type = types.package;
+> +    };
+> +    packageOverriden = mkOption {
 
-Replaced with `substituteInPlace`.
+Just added an example use case of this option in the manual.
+
+Combining with `nixpkgs.overlays`, it enables a user to make all the packages that depends on `singularity` or `apptainer` to use the overridden package.
