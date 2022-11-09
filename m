@@ -1,59 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esphome: 2022.10.2 -> 2022.11.3
-Date: Wed, 09 Nov 2022 13:55:37 +0000
-Message-ID: <200382.patch.0763a648371b@nixpkgs.nixlore.dev>
-In-Reply-To: <200382@nixpkgs.nixlore.dev>
-References: <200382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-sdk_3: 3.1.424 -> 3.1.425
+Date: Wed, 09 Nov 2022 13:57:29 +0000
+Message-ID: <200362.r1174096547@nixpkgs.nixlore.dev>
+In-Reply-To: <200362@nixpkgs.nixlore.dev>
+References: <200362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200382/commits/0763a648371bb9084e6900a9ac324d455f4a8c05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200362#pullrequestreview-1174096547
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/esphome/dashboard.nix | 4 ++--
- pkgs/tools/misc/esphome/default.nix   | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/tools/misc/esphome/dashboard.nix b/pkgs/tools/misc/esphome/dashboard.nix
-index fe7cafad10c4..a68ca895ec14 100644
---- a/pkgs/tools/misc/esphome/dashboard.nix
-+++ b/pkgs/tools/misc/esphome/dashboard.nix
-@@ -5,12 +5,12 @@
- 
- buildPythonPackage rec {
-   pname = "esphome-dashboard";
--  version = "20221020.0";
-+  version = "20221109.0";
-   format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-K65eeiGchdzxx5MIR+QhUd0PzQTQBwNX4P8dqTOM1MY=";
-+    hash = "sha256-9LL/tO40Mr4PGojj50m4UIPoqImnDRNoVPqr8xXs6KU=";
-   };
- 
-   # no tests
-diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
-index 4a81fc510dfc..a214a210d78f 100644
---- a/pkgs/tools/misc/esphome/default.nix
-+++ b/pkgs/tools/misc/esphome/default.nix
-@@ -15,14 +15,14 @@ let
- in
- with python.pkgs; buildPythonApplication rec {
-   pname = "esphome";
--  version = "2022.10.2";
-+  version = "2022.11.3";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-f6t5Q9jK6ovcIFVw1hYyhtiy/iDaq7cmfn5ywAeEaT8=";
-+    hash = "sha256-Qu8QjItfFzB5uCdvmyYrsq9FRmI0S7/xH2LX1dKM28c=";
-   };
- 
-   postPatch = ''
+Can confirm that the update script generates the same hashes.
+
+However the PR and commit titles should be `dotnet-sdk_3: 3.1.424 -> 3.1.425`
+
+I also have an error that seems to be happening even in the previous version so it was not caused by this change.
