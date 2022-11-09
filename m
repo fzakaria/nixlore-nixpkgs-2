@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.azure-eventgrid: 4.9.0 -> 4.9.1
-Date: Wed, 09 Nov 2022 18:20:45 +0000
-Message-ID: <200418.patch.90fc7b0b001b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.azure-eventgrid: update disabled
+Date: Wed, 09 Nov 2022 18:20:46 +0000
+Message-ID: <200418.patch.016580f6daf1@nixpkgs.nixlore.dev>
 In-Reply-To: <200418@nixpkgs.nixlore.dev>
 References: <200418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200418/commits/90fc7b0b001bc0e1a3d99cf1a6e3d834fedc2872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200418/commits/016580f6daf1836ed945840dc50db69431c31e62
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/azure-eventgrid/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/azure-eventgrid/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/azure-eventgrid/default.nix b/pkgs/development/python-modules/azure-eventgrid/default.nix
-index 99e9198c4fea..43d075505193 100644
+index 43d075505193..5946f5202c8e 100644
 --- a/pkgs/development/python-modules/azure-eventgrid/default.nix
 +++ b/pkgs/development/python-modules/azure-eventgrid/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "azure-eventgrid";
--  version = "4.9.0";
-+  version = "4.9.1";
+@@ -13,7 +13,7 @@ buildPythonPackage rec {
+   version = "4.9.1";
    format = "setuptools";
  
-   disabled = pythonOlder "3.6";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.6";
++  disabled = pythonOlder "3.7";
+ 
    src = fetchPypi {
      inherit pname version;
-     extension = "zip";
--    hash = "sha256-ueuOxhNATK6o/Vue+x5vtP0ac3CQellkuyQmSrq7tqQ=";
-+    hash = "sha256-zRiS5XsinEQoyYsg2PSso3Y2pC7QwB1fbVkCF1OeQ3U=";
-   };
- 
-   propagatedBuildInputs = [
