@@ -1,57 +1,53 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/99] python310Packages.mpmath: fix CVE-2021-29063
-Date: Wed, 09 Nov 2022 10:20:42 +0000
-Message-ID: <200361.patch.c8ab7e5712e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 67/99] tzdata: fix build on darwin
+Date: Wed, 09 Nov 2022 10:20:43 +0000
+Message-ID: <200361.patch.0515dbd07ddd@nixpkgs.nixlore.dev>
 In-Reply-To: <200361@nixpkgs.nixlore.dev>
 References: <200361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200361/commits/c8ab7e5712e7444e5251e7b392c9cadfeceaec67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200361/commits/0515dbd07dddc05322e15558b75bad09dc49c5d8
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7e5832d0039e51bb4b85d62b66212881abc4ccdf)
----
- .../development/python-modules/mpmath/default.nix | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+Version 2022f doesn't build on Darwin because its detection of whether
+getrandom is available doesn't work. This has been fixed upstream, and
+we can pull in the patches.
 
-diff --git a/pkgs/development/python-modules/mpmath/default.nix b/pkgs/development/python-modules/mpmath/default.nix
-index 59ebfc7091e3..e3b3223966c9 100644
---- a/pkgs/development/python-modules/mpmath/default.nix
-+++ b/pkgs/development/python-modules/mpmath/default.nix
-@@ -1,7 +1,9 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, fetchpatch
- , setuptools-scm
-+, pytestCheckHook
- }:
+(cherry picked from commit dd3624849e79c8b9d2d63d5e6251a71092ab3390)
+---
+ pkgs/data/misc/tzdata/default.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
+index c2a22884e560..f70371e19a75 100644
+--- a/pkgs/data/misc/tzdata/default.nix
++++ b/pkgs/data/misc/tzdata/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, buildPackages }:
++{ lib, stdenv, fetchurl, fetchpatch, buildPackages }:
  
- buildPythonPackage rec {
-@@ -13,12 +15,21 @@ buildPythonPackage rec {
-     sha256 = "79ffb45cf9f4b101a807595bcb3e72e0396202e0b1d25d689134b48c4216a81a";
-   };
+ stdenv.mkDerivation rec {
+   pname = "tzdata";
+@@ -17,6 +17,19 @@ stdenv.mkDerivation rec {
+ 
+   sourceRoot = ".";
  
 +  patches = [
 +    (fetchpatch {
-+      name = "CVE-2021-29063.patch";
-+      url = "https://github.com/fredrik-johansson/mpmath/commit/46d44c3c8f3244017fe1eb102d564eb4ab8ef750.patch";
-+      hash = "sha256-DaZ6nj9rEsjTAomu481Ujun364bL5E6lkXFvgBfHyeA=";
++      name = "fix-get-random-on-osx-1.patch";
++      url = "https://github.com/eggert/tz/commit/5db8b3ba4816ccb8f4ffeb84f05b99e87d3b1be6.patch";
++      hash = "sha256-FevGjiSahYwEjRUTvRY0Y6/jUO4YHiTlAAPixzEy5hw=";
++    })
++    (fetchpatch {
++      name = "fix-get-random-on-osx-2.patch";
++      url = "https://github.com/eggert/tz/commit/841183210311b1d4ffb4084bfde8fa8bdf3e6757.patch";
++      hash = "sha256-1tUTZBMT7V463P7eygpFS6/k5gTeeXumk5+V4gdKpEI=";
 +    })
 +  ];
 +
-   nativeBuildInputs = [
-     setuptools-scm
-   ];
+   outputs = [ "out" "bin" "man" "dev" ];
+   propagatedBuildOutputs = [];
  
--  # error: invalid command 'test'
--  doCheck = false;
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
-   meta = with lib; {
-     homepage    = "https://mpmath.org/";
