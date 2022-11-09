@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry pi kernel tries to write to read-only memory
-Date: Wed, 09 Nov 2022 14:07:09 +0000
-Message-ID: <200326.c1308818345@nixpkgs.nixlore.dev>
-In-Reply-To: <200326@nixpkgs.nixlore.dev>
-References: <200326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.11.13 -> 1.11.14
+Date: Wed, 09 Nov 2022 14:09:33 +0000
+Message-ID: <200301.r1174119075@nixpkgs.nixlore.dev>
+In-Reply-To: <200301@nixpkgs.nixlore.dev>
+References: <200301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200326#issuecomment-1308818345
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200301#pullrequestreview-1174119075
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/nixos-raspberry-pi-no-hdmi-during-boot/23100/1
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
