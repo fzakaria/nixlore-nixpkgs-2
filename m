@@ -1,43 +1,79 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] corrosion: 0.2.1 -> 0.3.0
-Date: Wed, 09 Nov 2022 01:56:04 +0000
-Message-ID: <200321@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] corrosion: 0.2.1 -> 0.3.0
+Date: Wed, 09 Nov 2022 01:56:05 +0000
+Message-ID: <200321.patch.80c90344210e@nixpkgs.nixlore.dev>
+In-Reply-To: <200321@nixpkgs.nixlore.dev>
+References: <200321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200321/commits/80c90344210e065297c2fcb7f9356121bfbc8a3a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
 https://github.com/corrosion-rs/corrosion/releases/tag/v0.2.2
 https://github.com/corrosion-rs/corrosion/releases/tag/v0.3.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @kvark
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200321
-base-commit: b0e700481933b13c0c70395b21830aeb631c489e
+ pkgs/applications/plasma-mobile/angelfish.nix       |  4 ----
+ .../tools/build-managers/corrosion/default.nix      | 13 +++----------
+ 2 files changed, 3 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/applications/plasma-mobile/angelfish.nix b/pkgs/applications/plasma-mobile/angelfish.nix
+index e93f3eaff508..5ed6cec01aa9 100644
+--- a/pkgs/applications/plasma-mobile/angelfish.nix
++++ b/pkgs/applications/plasma-mobile/angelfish.nix
+@@ -52,10 +52,6 @@ mkDerivation rec {
+     rust.rustc
+   ]);
+ 
+-  cmakeFlags = [
+-    "-DRust_CARGO=${rustPlatform.rust.cargo}/bin/cargo"
+-  ];
+-
+   buildInputs = [
+     kconfig
+     kcoreaddons
+diff --git a/pkgs/development/tools/build-managers/corrosion/default.nix b/pkgs/development/tools/build-managers/corrosion/default.nix
+index 51cc427ff199..886db356cfa1 100644
+--- a/pkgs/development/tools/build-managers/corrosion/default.nix
++++ b/pkgs/development/tools/build-managers/corrosion/default.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "corrosion";
+-  version = "0.2.1";
++  version = "0.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "corrosion-rs";
+     repo = "corrosion";
+     rev = "v${version}";
+-    hash = "sha256-nJ4ercNykECDBqecuL8cdCl4DHgbgIUmbiFBG/jiOaA=";
++    hash = "sha256-HZdKnS0M8q4C42b7J93LZBXJycxYVahy2ywT6rISOzo=";
+   };
+ 
+   cargoRoot = "generator";
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+     inherit src;
+     sourceRoot = "${src.name}/${cargoRoot}";
+     name = "${pname}-${version}";
+-    hash = "sha256-4JVbHYlMOKztWPYW7tXQdvdNh/ygfpi0CY6Ly93VxsI=";
++    hash = "sha256-vrAK5BrMSC8FMLvtP0rxw4sHRU9ySbnrZM50oXMJV1Q=";
+   };
+ 
+   buildInputs = lib.optional stdenv.isDarwin libiconv;
+@@ -36,13 +36,6 @@ stdenv.mkDerivation rec {
+     rust.rustc
+   ]);
+ 
+-  cmakeFlags = [
+-    "-DRust_CARGO=${rustPlatform.rust.cargo}/bin/cargo"
+-
+-    # tests cannot find cargo because Rust_CARGO is unset before tests
+-    "-DCORROSION_BUILD_TESTS=OFF"
+-  ];
+-
+   meta = with lib; {
+     description = "Tool for integrating Rust into an existing CMake project";
+     homepage = "https://github.com/corrosion-rs/corrosion";
