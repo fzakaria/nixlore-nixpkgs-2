@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hwdata: 0.360 -> 0.363
-Date: Wed, 09 Nov 2022 11:56:32 +0000
-Message-ID: <197538.rc1017841386@nixpkgs.nixlore.dev>
+Date: Wed, 09 Nov 2022 11:56:49 +0000
+Message-ID: <197538.rc1017841616@nixpkgs.nixlore.dev>
 In-Reply-To: <197538.patch.657dd4e8bf46@nixpkgs.nixlore.dev>
 References: <197538@nixpkgs.nixlore.dev> <197538.patch.657dd4e8bf46@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197538#discussion_r1017841386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197538#discussion_r1017841616
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,9 +17,8 @@ Content-Transfer-Encoding: 8bit
 >    doCheck = false; # this does build machine-specific checks (e.g. enumerates PCI bus)
 >  
 >    outputHashMode = "recursive";
-
-This was in https://github.com/iblech/nixpkgs/commit/53df81926a769c262d39d36186e0fea28cc8ec6c turned into a FOD and I can't imagine why we need this here. The fetcher is already a FOD and if there are issues with reproducibility then they are only hidden by this.
-
+> -  outputHash = "sha256-gkgnHy1XwP87qpQiAm31AIAkxgGm5JYxMBr60kvd+gE=";
+> +  outputHash = "sha256-AvRjzRometVHJL0HV8FEasTkAFMmHPjT+rcW3mO//Yg=";
 
 ```suggestion
 ```
