@@ -1,15 +1,39 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 82/99] Merge release-22.05 into staging-next-22.05
-Date: Wed, 09 Nov 2022 10:20:58 +0000
-Message-ID: <200361.patch.72d7f3a56c4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 83/99] python3Packages.pyfakefs: 4.5.6 -> 4.6.2
+Date: Wed, 09 Nov 2022 10:20:59 +0000
+Message-ID: <200361.patch.d7e9a62e4531@nixpkgs.nixlore.dev>
 In-Reply-To: <200361@nixpkgs.nixlore.dev>
 References: <200361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200361/commits/72d7f3a56c4db5ee6ee9ab34bb7c9b769852647a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200361/commits/d7e9a62e453143671374d523bd95a292d3db2160
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 72d7f3a56c4db5ee6ee9ab34bb7c9b769852647a is a merge and has no patch of its own.]
+(cherry picked from commit baa63060b3f464f291eb31ca26b4d7b742b34c5f)
+---
+ pkgs/development/python-modules/pyfakefs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyfakefs/default.nix b/pkgs/development/python-modules/pyfakefs/default.nix
+index c3c6513f331c..9f9dbe7fd7bf 100644
+--- a/pkgs/development/python-modules/pyfakefs/default.nix
++++ b/pkgs/development/python-modules/pyfakefs/default.nix
+@@ -7,13 +7,13 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "4.5.6";
++  version = "4.6.2";
+   pname = "pyfakefs";
+   disabled = pythonOlder "3.5";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-kU17+ZRAbPvv7gtNRZGPYMFbQGr+k/gZSoBNpaRQqCI=";
++    sha256 = "sha256-jdnIAgvNCB8llleoadXq+cynuzZzx/A7+uiyi751mbY=";
+   };
+ 
+   postPatch = ''
