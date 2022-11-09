@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 1.27.1 -> 1.27.2
-Date: Wed, 09 Nov 2022 17:50:04 +0000
-Message-ID: <200371.merged.1668016204@nixpkgs.nixlore.dev>
-In-Reply-To: <200371@nixpkgs.nixlore.dev>
-References: <200371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] universal-ctags: fix build on aarch64-darwin
+Date: Wed, 09 Nov 2022 17:52:36 +0000
+Message-ID: <200401.merged.1668016356@nixpkgs.nixlore.dev>
+In-Reply-To: <200401@nixpkgs.nixlore.dev>
+References: <200401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200371
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200401
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0b8991dfd2036725ca08bd95d696d2aeca08081.
+Merged into master as 21e0ed0ef145ab4594ec0e7a22484570709018a5.
