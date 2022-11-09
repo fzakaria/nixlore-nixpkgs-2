@@ -1,39 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: jitsi-meet-electron: electron-17-4.1 is EOL
-Date: Wed, 09 Nov 2022 15:21:47 +0000
-Message-ID: <200396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blocky: embed version info
+Date: Wed, 09 Nov 2022 15:28:17 +0000
+Message-ID: <200215.rc1018087615@nixpkgs.nixlore.dev>
+In-Reply-To: <200215.rc1017805021@nixpkgs.nixlore.dev>
+References: <200215@nixpkgs.nixlore.dev> <200215.rc1017805021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200396
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200215#discussion_r1018087615
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-The `jitsi-meet-electron` package can no longer be installed because one of its dependencies (`electron-17.4.1`) has been marked EOL.
+> diff --git a/pkgs/applications/networking/blocky/default.nix b/pkgs/applications/networking/blocky/default.nix
+> @@ -21,6 +21,8 @@ buildGoModule rec {
+>  
+>    vendorSha256 = "sha256-fsMBL9qyhIrV6eAsqpSaNniibMdYRVBnl2KCzStvMGQ=";
+>  
+> +  ldflags = [ "-X github.com/0xERR0R/blocky/util.Version=${version}" ];
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix shell nixpkgs#jitsi-meet-electron`
-
-### Notify maintainers
-@cleeyv @ryantm @yu-re-ka 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.77, NixOS, 22.11 (Raccoon), 22.11.20221107.667e558`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(gaetan): `""`
- - channels(root): `"nixos"`
- - nixpkgs: `/etc/nix/inputs/nixpkgs`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/200396
+https://github.com/NixOS/nixpkgs/issues/177698
