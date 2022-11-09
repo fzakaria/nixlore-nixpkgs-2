@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qogir-icon-theme: 2022-10-08 -> 2022-11-05
-Date: Wed, 09 Nov 2022 14:11:06 +0000
-Message-ID: <200374.merged.1668003066@nixpkgs.nixlore.dev>
-In-Reply-To: <200374@nixpkgs.nixlore.dev>
-References: <200374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-sdk_6: 6.0.402 -> 6.0.403
+Date: Wed, 09 Nov 2022 14:12:29 +0000
+Message-ID: <200363.merged.1668003149@nixpkgs.nixlore.dev>
+In-Reply-To: <200363@nixpkgs.nixlore.dev>
+References: <200363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200374
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200363
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da3386cc493a0f7abf78642f738e942f5d9cf945.
+Merged into master as bdda1c31538a2267e33309a098c9f85b3cd8129d.
