@@ -1,31 +1,27 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] vowpal-wabbit: document the patch
-Date: Wed, 09 Nov 2022 16:40:16 +0000
-Message-ID: <200407.patch.9f1fff37bf50@nixpkgs.nixlore.dev>
-In-Reply-To: <200407@nixpkgs.nixlore.dev>
-References: <200407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchgit: make sparseCheckout a list of strings
+Date: Wed, 09 Nov 2022 16:44:58 +0000
+Message-ID: <200082.rc1018179876@nixpkgs.nixlore.dev>
+In-Reply-To: <200082.patch.f6b07f0e2f58@nixpkgs.nixlore.dev>
+References: <200082@nixpkgs.nixlore.dev> <200082.patch.f6b07f0e2f58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200407/commits/9f1fff37bf505fd060ec0bbef79642c9812232b8
-X-GitHub-Login: jackgerrits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200082#discussion_r1018179876
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/machine-learning/vowpal-wabbit/default.nix          | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
+> @@ -55,12 +55,14 @@ in
+> [...]
+> +assert nonConeMode -> (sparseCheckout != []);
+>  
+>  if md5 != "" then
+>    throw "fetchgit does not support md5 anymore, please use sha256"
+>  else if hash != "" && sha256 != "" then
+>    throw "Only one of sha256 or hash can be set"
+> +else if builtins.isString sparseCheckout then
+> +  throw "Please provide files/patterns for sparseCheckout as a list of strings, passing a (multi-line) string in is not supported anymore"
 
-diff --git a/pkgs/applications/science/machine-learning/vowpal-wabbit/default.nix b/pkgs/applications/science/machine-learning/vowpal-wabbit/default.nix
-index 4a672772ad40..88330a579015 100644
---- a/pkgs/applications/science/machine-learning/vowpal-wabbit/default.nix
-+++ b/pkgs/applications/science/machine-learning/vowpal-wabbit/default.nix
-@@ -12,6 +12,8 @@ stdenv.mkDerivation rec {
-   };
- 
-   patches = [
-+    # Fix x86_64-linux build by adding missing include
-+    # https://github.com/VowpalWabbit/vowpal_wabbit/pull/4275
-     (fetchpatch {
-       url = "https://github.com/VowpalWabbit/vowpal_wabbit/commit/0cb410dfc885ca1ecafd1f8a962b481574fb3b82.patch";
-       sha256 = "sha256-bX3eJ+vMTEMAo3EiESQTDryBP0h2GtnMa/Fz0rTeaNY=";
+Ideally, we'd warn here, but I think this is small enough that it's OK. (cc @mweinelt)
