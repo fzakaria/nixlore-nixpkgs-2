@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixman: fixing aarch64-darwin build
-Date: Wed, 09 Nov 2022 06:58:57 +0000
-Message-ID: <200156.c1308298106@nixpkgs.nixlore.dev>
-In-Reply-To: <200156@nixpkgs.nixlore.dev>
-References: <200156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] delly: 1.1.5 -> 1.1.6
+Date: Wed, 09 Nov 2022 07:00:09 +0000
+Message-ID: <200234.r1173404751@nixpkgs.nixlore.dev>
+In-Reply-To: <200234@nixpkgs.nixlore.dev>
+References: <200234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200156#issuecomment-1308298106
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200234#pullrequestreview-1173404751
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.  OfBorg confirmed success, so I pushed it there with you as author.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
