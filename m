@@ -1,19 +1,17 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] honeycomb-refinery: init at 1.19.0
-Date: Wed, 09 Nov 2022 20:36:27 +0000
-Message-ID: <200424.r1174715354@nixpkgs.nixlore.dev>
-In-Reply-To: <200424@nixpkgs.nixlore.dev>
-References: <200424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/redis: misc module changes
+Date: Wed, 09 Nov 2022 20:50:49 +0000
+Message-ID: <200319.r1174731763@nixpkgs.nixlore.dev>
+In-Reply-To: <200319@nixpkgs.nixlore.dev>
+References: <200319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200424#pullrequestreview-1174715354
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200319#pullrequestreview-1174731763
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-lgtm
-
-Reviewed-by: 9999years <9999years@users.noreply.github.com>
+Reviewed-by: ju1m <ju1m@users.noreply.github.com>
