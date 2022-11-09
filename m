@@ -1,46 +1,71 @@
-From: "jackgerrits" <jackgerrits@users.noreply.github.com>
+From: "Jack Gerrits" <jackgerrits95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] vowpal-wabbit: 9.0.1 -> 9.6.0
-Date: Wed, 09 Nov 2022 16:40:10 +0000
-Message-ID: <200407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] (vowpal-wabbit) 9.0.1 -> 9.6.0
+Date: Wed, 09 Nov 2022 16:40:11 +0000
+Message-ID: <200407.patch.2855b4a327a9@nixpkgs.nixlore.dev>
+In-Reply-To: <200407@nixpkgs.nixlore.dev>
+References: <200407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200407/commits/2855b4a327a924ff241cab204992e70d20d3630b
 X-GitHub-Login: jackgerrits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Replaces #199878
-
-- flatbuffers removed as a dep as the upstream doesn't support installing with flatbuffer support currently and this is an experimental feature
-- BUILD_TESTS workaround removed as upstream now properly understands BUILD_TESTING
-- `eigen` is a new dependency in this release
-- Removed `USE_LATEST_STD` as it was causing an ICE in clang when building on an m1 macbook and it is not strictly necessary for the package
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200407
-base-commit: 0106a6855599fbe26a7c331782d9672f829bd1e1
+ .../vowpal-wabbit/default.nix                 | 19 ++++++-------------
+ 1 file changed, 6 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/science/machine-learning/vowpal-wabbit/default.nix b/pkgs/applications/science/machine-learning/vowpal-wabbit/default.nix
+index 8dd55efaeb52..5418eb063194 100644
+--- a/pkgs/applications/science/machine-learning/vowpal-wabbit/default.nix
++++ b/pkgs/applications/science/machine-learning/vowpal-wabbit/default.nix
+@@ -1,42 +1,35 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, boost, flatbuffers, rapidjson, spdlog, zlib }:
++{ lib, stdenv, fetchFromGitHub, cmake, boost, eigen, rapidjson, spdlog, zlib }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "vowpal-wabbit";
+-  version = "9.0.1";
++  version = "9.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "VowpalWabbit";
+     repo = "vowpal_wabbit";
+     rev = version;
+-    sha256 = "sha256-ZUurY2bmTKKIW4GR4oiIpLxb6DSRUNJI/EyNSOu9D9c=";
++    sha256 = "sha256-iSsxpeTRZjIhZaYBeoKLHl9j1aBIXWjONmAInmKvU/I=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+ 
+   buildInputs = [
+     boost
+-    flatbuffers
++    eigen
+     rapidjson
+     spdlog
+     zlib
+   ];
+ 
+-  # -DBUILD_TESTS=OFF is set as both it saves time in the build and the default
+-  # cmake flags appended by the builder include -DBUILD_TESTING=OFF for which
+-  # this is the equivalent flag.
+-  # Flatbuffers are an optional feature.
+-  # BUILD_FLATBUFFERS=ON turns it on. This will still consume Flatbuffers as a
+-  # system dependency
+   cmakeFlags = [
+     "-DVW_INSTALL=ON"
+-    "-DBUILD_TESTS=OFF"
+     "-DBUILD_JAVA=OFF"
+     "-DBUILD_PYTHON=OFF"
+-    "-DUSE_LATEST_STD=ON"
+     "-DRAPIDJSON_SYS_DEP=ON"
+     "-DFMT_SYS_DEP=ON"
+     "-DSPDLOG_SYS_DEP=ON"
+-    "-DBUILD_FLATBUFFERS=ON"
++    "-DVW_BOOST_MATH_SYS_DEP=ON"
++    "-DVW_EIGEN_SYS_DEP=ON"
+   ];
+ 
+   meta = with lib; {
