@@ -1,20 +1,24 @@
-From: "eliandoran" <eliandoran@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 0ad: fix icon install path
-Date: Wed, 09 Nov 2022 22:16:17 +0000
-Message-ID: <200438.c1309453113@nixpkgs.nixlore.dev>
-In-Reply-To: <200438@nixpkgs.nixlore.dev>
-References: <200438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] root: 6.26.06 -> 6.26.08
+Date: Wed, 09 Nov 2022 22:16:29 +0000
+Message-ID: <200412.c1309453455@nixpkgs.nixlore.dev>
+In-Reply-To: <200412@nixpkgs.nixlore.dev>
+References: <200412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200438#issuecomment-1309453113
-X-GitHub-Login: eliandoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200412#issuecomment-1309453455
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using the regex `/\d+x\d+/[^a*]` in nixpkgs reveals that there are some other packages with this issue:
+Result of `nixpkgs-review pr 200412` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-* `quartus-prime`
-* `tome4`
+  6 packages built:
 
-Will investigate them as well in the coming days.
+- hepmc3
+- python310Packages.hepmc3
+- python39Packages.hepmc3
+- root
+- xfitter
+- yoda-with-root
