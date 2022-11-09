@@ -1,21 +1,15 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: 1.64.0 -> 1.65.0
-Date: Wed, 09 Nov 2022 14:33:30 +0000
-Message-ID: <199664.c1308856191@nixpkgs.nixlore.dev>
-In-Reply-To: <199664@nixpkgs.nixlore.dev>
-References: <199664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] syncthingtray: 1.2.3 -> 1.3.0
+Date: Wed, 09 Nov 2022 14:44:23 +0000
+Message-ID: <199677.c1308870969@nixpkgs.nixlore.dev>
+In-Reply-To: <199677@nixpkgs.nixlore.dev>
+References: <199677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199664#issuecomment-1308856191
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199677#issuecomment-1308870969
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lblasc
-> Upstream is using llvm15, we should wait for #194634
-
-I found this in section "Compatibility Notes" of the release note,
-> - Update the minimum external LLVM to 13
-
-I guess LLVM 15 is not necessary required?
+I'm merging this anyway, we can continue on with resolving https://github.com/NixOS/nixpkgs/issues/199596 later.
