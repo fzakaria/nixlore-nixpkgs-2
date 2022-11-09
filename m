@@ -1,38 +1,71 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rabbitmq-server: 3.10.8 -> 3.11.2
-Date: Wed, 09 Nov 2022 01:29:24 +0000
-Message-ID: <200315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rabbitmq-server: 3.10.8 -> 3.11.6
+Date: Wed, 09 Nov 2022 01:29:25 +0000
+Message-ID: <200315.patch.91f177de5958@nixpkgs.nixlore.dev>
+In-Reply-To: <200315@nixpkgs.nixlore.dev>
+References: <200315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200315/commits/91f177de59584964b0d25747d50946dbdf1116ab
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- https://github.com/rabbitmq/rabbitmq-server/releases/tag/v3.11.0
+- https://github.com/rabbitmq/rabbitmq-server/releases/tag/v3.11.1
+- https://github.com/rabbitmq/rabbitmq-server/releases/tag/v3.11.2
+- https://github.com/rabbitmq/rabbitmq-server/releases/tag/v3.11.3
+- https://github.com/rabbitmq/rabbitmq-server/releases/tag/v3.11.4
+- https://github.com/rabbitmq/rabbitmq-server/releases/tag/v3.11.5
+- https://github.com/rabbitmq/rabbitmq-server/releases/tag/v3.11.6
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200315
-base-commit: 341aa70d1e5098d6c01791e1175baa84793b3aae
+ pkgs/servers/amqp/rabbitmq-server/default.nix | 9 ++++++---
+ pkgs/top-level/all-packages.nix               | 3 +--
+ 2 files changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/amqp/rabbitmq-server/default.nix b/pkgs/servers/amqp/rabbitmq-server/default.nix
+index b38a3147b585..dc47265ce4f3 100644
+--- a/pkgs/servers/amqp/rabbitmq-server/default.nix
++++ b/pkgs/servers/amqp/rabbitmq-server/default.nix
+@@ -38,12 +38,12 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "rabbitmq-server";
+-  version = "3.10.8";
++  version = "3.11.6";
+ 
+   # when updating, consider bumping elixir version in all-packages.nix
+   src = fetchurl {
+     url = "https://github.com/rabbitmq/rabbitmq-server/releases/download/v${version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-kDt2HuVBw88zdFBsDXHNgCVDkvWMVeAzrIzj68+NOyk=";
++    hash = "sha256-gwLr5oXviZdgNxUpEezqNT+0n6Blt6RlHMe4+OZjFDc=";
+   };
+ 
+   nativeBuildInputs = [ unzip xmlto docbook_xml_dtd_45 docbook_xsl zip rsync python3 ];
+@@ -52,7 +52,10 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" "man" "doc" ];
+ 
+-  installFlags = [ "PREFIX=$(out)" "RMQ_ERLAPP_DIR=$(out)" ];
++  installFlags = [
++    "PREFIX=${placeholder "out"}"
++    "RMQ_ERLAPP_DIR=${placeholder "out"}"
++  ];
+   installTargets = [ "install" "install-man" ];
+ 
+   preBuild = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0270750dbf84..253dfd5f7eed 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24863,8 +24863,7 @@ with pkgs;
+ 
+   rabbitmq-server = callPackage ../servers/amqp/rabbitmq-server {
+     inherit (darwin.apple_sdk.frameworks) AppKit Carbon Cocoa;
+-    elixir = elixir_1_12;
+-    erlang = erlang.override { opensslPackage = openssl_1_1; };
++    elixir = elixir_1_14;
+   };
+ 
+   radicale2 = callPackage ../servers/radicale/2.x.nix { };
