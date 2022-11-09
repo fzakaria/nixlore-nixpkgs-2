@@ -1,15 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos: Add `networking.fqdnOrHostName`
-Date: Wed, 09 Nov 2022 12:53:58 +0000
-Message-ID: <194759.merged.1667998438@nixpkgs.nixlore.dev>
-In-Reply-To: <194759@nixpkgs.nixlore.dev>
-References: <194759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.torchmetrics: 0.9.3 -> 0.11.0
+Date: Wed, 09 Nov 2022 16:24:34 +0000
+Message-ID: <194719.r1174371166@nixpkgs.nixlore.dev>
+In-Reply-To: <194719@nixpkgs.nixlore.dev>
+References: <194719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194759
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194719#pullrequestreview-1174371166
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93a905ec4fbaf8d13d2debacb07b3ee2c2fc28fa.
+Approved.
+
+Reviewed-by: SomeoneSerge <SomeoneSerge@users.noreply.github.com>
