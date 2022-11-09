@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] ocamlPackages.ppxlib: 0.24.0 -> 0.28.0
-Date: Wed, 09 Nov 2022 19:48:34 +0000
-Message-ID: <195515.c1309275020@nixpkgs.nixlore.dev>
-In-Reply-To: <195515@nixpkgs.nixlore.dev>
-References: <195515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] patchRcPath hooks: init and apply to package `root`
+Date: Wed, 09 Nov 2022 19:51:35 +0000
+Message-ID: <195359.c1309278023@nixpkgs.nixlore.dev>
+In-Reply-To: <195359@nixpkgs.nixlore.dev>
+References: <195359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195515#issuecomment-1309275020
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195359#issuecomment-1309278023
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-JaneStreet libraries at 0.14 are not compatible with ppxlib ≥ 0.26 but are used in nixpkgs for OCaml 4.08–4.10. Therefore, to avoid breaking too much packages, I’ve kept the default version of ppxlib at 0.24.0 for these versions of OCaml.
+No problem. I'll rebase and squash them.
+
+Update: Done. Thanks a lot for all your reviews!
