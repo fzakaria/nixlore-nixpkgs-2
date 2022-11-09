@@ -1,15 +1,22 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "divanorama" <divanorama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] byacc: 20220128 -> 20221106
-Date: Wed, 09 Nov 2022 18:00:43 +0000
-Message-ID: <200393.merged.1668016843@nixpkgs.nixlore.dev>
-In-Reply-To: <200393@nixpkgs.nixlore.dev>
-References: <200393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sbclPackages.gsll: mark as broken
+Date: Wed, 09 Nov 2022 18:01:30 +0000
+Message-ID: <200285.rc1018257791@nixpkgs.nixlore.dev>
+In-Reply-To: <200285.patch.24c393fe6fc2@nixpkgs.nixlore.dev>
+References: <200285@nixpkgs.nixlore.dev> <200285.patch.24c393fe6fc2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200393
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200285#discussion_r1018257791
+X-GitHub-Login: divanorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as fa842715565307b7e05cdb187b08c05f16ed08f1.
+> diff --git a/pkgs/development/lisp-modules-new/imported.nix b/pkgs/development/lisp-modules-new/imported.nix
+> @@ -35997,6 +35997,7 @@ in {
+>      });
+>      systems = [ "gsll" ];
+>      lispLibs = [ (getAttr "alexandria" pkgs) (getAttr "foreign-array" pkgs) (getAttr "cffi-grovel" pkgs) (getAttr "cffi-libffi" pkgs) (getAttr "lisp-unit" pkgs) (getAttr "metabang-bind" pkgs) (getAttr "trivial-features" pkgs) (getAttr "trivial-garbage" pkgs) ];
+> +    nativeLibs = [ nativePkgs.gsl nativePkgs.pkg-config ];
+
+tried to add pkg-config for better paths detection but it didn't help
