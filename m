@@ -1,27 +1,23 @@
 From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/osk-sdl: init
-Date: Wed, 09 Nov 2022 12:43:06 +0000
-Message-ID: <184833.c1308695159@nixpkgs.nixlore.dev>
+Date: Wed, 09 Nov 2022 12:49:28 +0000
+Message-ID: <184833.c1308702031@nixpkgs.nixlore.dev>
 In-Reply-To: <184833@nixpkgs.nixlore.dev>
 References: <184833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184833#issuecomment-1308695159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184833#issuecomment-1308702031
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jokogr, thanks for your review!
+@ElvishJerricco, thanks for your review!
 
-> I have been also looking into this recently. My use case is a Surface Go 2 tablet, which is lacking the UEFI driver of an on-screen keyboard and therefore I can't decrypt the tablet's disk without connecting a keyboard at boot time.
+> This appears to only add support for qemu's graphics, and so wouldn't work on almost any hardware without further changes to include graphics drivers (and firmware) in stage 1.
 
-I'm glad to hear others are keen on this functionality gap!
+This works on my x86_64 desktop, but perhaps there's some other config that is being relied on?
 
-> Another project I had in mind for implementing this (on-screen keyboard for LUKS decrypting on stage 1) is unl0kr: https://gitlab.com/cherrypicker/unl0kr
+> Also, I agree with @samueldr. I think it is a big ask to require functional hardware accelerated graphics in stage 1. We have enough trouble with that in stage 2 as it is. I think it would be extremely difficult to make this reliably usable on a wide variety of hardware.
 
-I had considered unl0kr, but decided against it on the basis that it's not yet ready, it's not clear if/when it'll be ready, and it's currently only packaged in postmarketOS master: https://repology.org/project/unl0kr/versions.
-
-> My current struggle is its libinput dependency. I have it already built and packaged inside stage 1, but it appears that I can't use any input device (keyboard, pointer or multitouch) to control it. On normal NixOS (stage 2) it works as intended, though. Maybe I'm just missing a kernel module? man_shrugging
-
-To determine whether you're missing a kernel module, consider copypasting all modules from `lsmod` (when fully booted) into `availableKernelModules`. It's not a good long term solution, but can help check if that's the issue.
+osk-sdl is packaged for AUR, Debian/Ubuntu and PostmarketOS, and I see there are disparate devices supported. To support that in NixOS, users could contribute improvements to nixpkgs or nixos-hardware, in the same way we do for other hardware-specific config. Regardless, osk-sdl acts as just one opt-in password agent, amongst possibly many (TPM2, FIDO, console, etc.)
