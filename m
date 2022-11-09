@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc-gc-hook: mark as broken on Darwin
-Date: Wed, 09 Nov 2022 00:27:37 +0000
-Message-ID: <200272.closed.1667953657@nixpkgs.nixlore.dev>
-In-Reply-To: <200272@nixpkgs.nixlore.dev>
-References: <200272@nixpkgs.nixlore.dev>
+Subject: Re: [22.05] github-runner is outdated
+Date: Wed, 09 Nov 2022 00:32:31 +0000
+Message-ID: <200247.c1308027960@nixpkgs.nixlore.dev>
+In-Reply-To: <200247@nixpkgs.nixlore.dev>
+References: <200247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200272
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200247#issuecomment-1308027960
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+PR to fix is in #200283
