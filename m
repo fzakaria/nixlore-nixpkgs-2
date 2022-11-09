@@ -1,75 +1,15 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] byacc: 20220128 -> 20221106
-Date: Wed, 09 Nov 2022 10:58:57 +0000
-Message-ID: <200365.patch.684b0f278a23@nixpkgs.nixlore.dev>
-In-Reply-To: <200365@nixpkgs.nixlore.dev>
-References: <200365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] byacc: 20220128 -> 20221106
+Date: Wed, 09 Nov 2022 10:59:32 +0000
+Message-ID: <200188.c1308575799@nixpkgs.nixlore.dev>
+In-Reply-To: <200188@nixpkgs.nixlore.dev>
+References: <200188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200365/commits/684b0f278a23f6700b56adf90c4614219a994183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200188#issuecomment-1308575799
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, add AndersonTorres as maintainer.
----
- .../tools/parsing/byacc/default.nix           | 34 ++++++++++++++-----
- 1 file changed, 26 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/tools/parsing/byacc/default.nix b/pkgs/development/tools/parsing/byacc/default.nix
-index 90bd3f38c3b6..d3a3cd702319 100644
---- a/pkgs/development/tools/parsing/byacc/default.nix
-+++ b/pkgs/development/tools/parsing/byacc/default.nix
-@@ -1,15 +1,20 @@
--{ lib, stdenv, fetchurl }:
-+{ lib
-+, stdenv
-+, fetchurl
-+}:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "byacc";
--  version = "20220128";
-+  version = "20221106";
- 
-   src = fetchurl {
--    urls = [
--      "ftp://ftp.invisible-island.net/byacc/${pname}-${version}.tgz"
-+    urls = let
-+      inherit (finalAttrs) pname version;
-+    in [
-       "https://invisible-mirror.net/archives/byacc/${pname}-${version}.tgz"
-+      "ftp://ftp.invisible-island.net/byacc/${pname}-${version}.tgz"
-     ];
--    sha256 = "sha256-QsGAXMUpMU5qdjJv4bM+gMcIYqRLAUdNo2Li99stdJw=";
-+    hash = "sha256-qJm+Inu8rJz3cA99u1qElGiPH58GF7UQdi2urOR7nRI=";
-   };
- 
-   configureFlags = [
-@@ -23,9 +28,22 @@ stdenv.mkDerivation rec {
-   '';
- 
-   meta = with lib; {
--    description = "Berkeley YACC";
-     homepage = "https://invisible-island.net/byacc/byacc.html";
-+    description = "Berkeley YACC";
-+    longDescription = ''
-+      Berkeley Yacc (byacc) is generally conceded to be the best yacc variant
-+      available. In contrast to bison, it is written to avoid dependencies upon
-+      a particular compiler.
-+
-+      Byacc was written around 1990 by Robert Corbett who is the original author
-+      of bison. Byacc is noted in Lex & Yacc by John Levine et al (O'Reilly,
-+      1992) for its compatibility with the original yacc program.
-+
-+      Nowadays byacc is maintained by Thomas E. Dickey.
-+    '';
-+    changelog = "https://invisible-island.net/byacc/CHANGES.html";
-     license = licenses.publicDomain;
-+    maintainers = with maintainers; [ AndersonTorres ];
-     platforms = platforms.unix;
-   };
--}
-+})
+Superseded by me at https://github.com/NixOS/nixpkgs/pull/200365
