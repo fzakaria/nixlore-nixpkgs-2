@@ -1,15 +1,15 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: iwd needs restart after suspending
-Date: Wed, 09 Nov 2022 09:20:29 +0000
-Message-ID: <186274.closed.1667985629@nixpkgs.nixlore.dev>
-In-Reply-To: <186274@nixpkgs.nixlore.dev>
-References: <186274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-appservice-discord: 1.0.0 -> 3.1.0
+Date: Wed, 09 Nov 2022 11:02:43 +0000
+Message-ID: <186316.c1308579906@nixpkgs.nixlore.dev>
+In-Reply-To: <186316@nixpkgs.nixlore.dev>
+References: <186316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/186274
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186316#issuecomment-1308579906
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Squashed all because it's too complicated otherwise.
