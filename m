@@ -1,27 +1,15 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gammu: fix script dependencies on bash and dialog
-Date: Wed, 09 Nov 2022 09:22:19 +0000
-Message-ID: <199581.rc1017673536@nixpkgs.nixlore.dev>
-In-Reply-To: <199581.rc1014524013@nixpkgs.nixlore.dev>
-References: <199581@nixpkgs.nixlore.dev> <199581.rc1014524013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-22.05] expat: 2.4.9 -> 2.5.0
+Date: Wed, 09 Nov 2022 09:28:04 +0000
+Message-ID: <199715.merged.1667986084@nixpkgs.nixlore.dev>
+In-Reply-To: <199715@nixpkgs.nixlore.dev>
+References: <199715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199581#discussion_r1017673536
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199715
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/gammu/default.nix b/pkgs/applications/misc/gammu/default.nix
-> @@ -17,7 +17,12 @@ stdenv.mkDerivation rec {
-> [...]
->    };
->  
-> -  patches = [ ./bashcomp-dir.patch ./systemd.patch ];
-> +  patches = [ ./bashcomp-dir.patch ./systemd.patch ./gammu-config-dialog.patch ];
-> +  postPatch = ''
-> +    substituteInPlace utils/jadmaker --replace "/bin/bash" "${bash}/bin/bash"
-> +    substituteInPlace utils/gammu-config --replace "/bin/bash" "${bash}/bin/bash"
-> +    substituteInPlace utils/gammu-config --replace "NIX_PUT_DIALOG_PATH_HERE" "${dialog}/bin/dialog"
-
-No need to explicitly patch the shebangs. But `bash` has to be included in the `buildInputs` as `strictDeps = true;` is used in the derivation.
+Merged into staging-22.05 as dd2f51d1212e7bfba849d59a02f0637b46185911.
