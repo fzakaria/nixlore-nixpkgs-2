@@ -1,40 +1,24 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.qcheck:_0.19.1_=E2=86=92_0.20?=
-Date: Wed, 09 Nov 2022 09:12:15 +0000
-Message-ID: <200355.patch.bbb5000bb1b8@nixpkgs.nixlore.dev>
-In-Reply-To: <200355@nixpkgs.nixlore.dev>
-References: <200355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: adjust cubeb dependencies
+Date: Wed, 09 Nov 2022 09:15:29 +0000
+Message-ID: <200241.rc1017665863@nixpkgs.nixlore.dev>
+In-Reply-To: <200241.rc1017320945@nixpkgs.nixlore.dev>
+References: <200241@nixpkgs.nixlore.dev> <200241.rc1017320945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200355/commits/bbb5000bb1b86ddf4323cdce3f42be0be8ddfa85
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200241#discussion_r1017665863
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/qcheck/core.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/emulators/rpcs3/default.nix b/pkgs/applications/emulators/rpcs3/default.nix
+> @@ -66,8 +65,7 @@ gcc11Stdenv.mkDerivation {
+>      qtbase qtquickcontrols qtmultimedia openal glew vulkan-headers vulkan-loader libpng ffmpeg
+>      libevdev zlib libusb1 curl wolfssl python3 pugixml faudio flatbuffers
+>    ] ++ lib.optional sdl2Support SDL2
+> -    ++ lib.optional pulseaudioSupport libpulseaudio
+> -    ++ lib.optional alsaSupport alsa-lib
+> +    ++ lib.optionals cubebSupport cubeb.passthru.backendLibs
 
-diff --git a/pkgs/development/ocaml-modules/qcheck/core.nix b/pkgs/development/ocaml-modules/qcheck/core.nix
-index 6a2bba1acd2c..f61cba0639ec 100644
---- a/pkgs/development/ocaml-modules/qcheck/core.nix
-+++ b/pkgs/development/ocaml-modules/qcheck/core.nix
-@@ -2,7 +2,7 @@
- 
- buildDunePackage rec {
-   pname = "qcheck-core";
--  version = "0.19.1";
-+  version = "0.20";
- 
-   minimalOCamlVersion = "4.08";
- 
-@@ -10,7 +10,7 @@ buildDunePackage rec {
-     owner = "c-cube";
-     repo = "qcheck";
-     rev = "v${version}";
--    sha256 = "sha256-AZ1Ww6CWt3X1bXXcofMe14rTlMTC9hmohcKdZLUKEvE=";
-+    sha256 = "sha256-d3gleiaPEDJTbHtieL4oAq1NlA/0NtzdW9SA1sItFeQ=";
-   };
- 
-   meta = {
+You're right, it's been a while since I've looked at the code. Am testing this now, will report back.
