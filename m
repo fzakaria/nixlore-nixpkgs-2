@@ -1,43 +1,75 @@
-From: "gdamjan" <gdamjan@users.noreply.github.com>
+From: =?utf-8?q?=D0=94=D0=B0=D0=BC=D1=98=D0=B0=D0=BD_=D0=93=D0=B5=D0=BE=D1=80?= =?utf-8?q?=D0=B3=D0=B8=D0=B5=D0=B2=D1=81=D0=BA=D0=B8?= <gdamjan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-22.05] systemd: 250.4 -> 250.7
-Date: Wed, 09 Nov 2022 14:01:22 +0000
-Message-ID: <200383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd: 250.4 -> 250.7
+Date: Wed, 09 Nov 2022 14:01:23 +0000
+Message-ID: <200383.patch.71efd09c071d@nixpkgs.nixlore.dev>
+In-Reply-To: <200383@nixpkgs.nixlore.dev>
+References: <200383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200383/commits/71efd09c071d488cc6978a9f6dccb4ec6f072ca1
 X-GitHub-Login: gdamjan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-removed the `pull/22174.patch`, it has been backported in v250,
+removed the pull/22174.patch`, it has been backported in v250,
 see https://github.com/systemd/systemd-stable/pull/195
 
-`src/test/test-load-fragment.c` got some `/bin/echo` invocations
-in https://github.com/systemd/systemd-stable/commit/9727b9ee7b90afb8fa0e6328dcb6c34b1522d4fd
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+src/test/test-load-fragment.c got some `/bin/echo` invocations in
+https://github.com/systemd/systemd-stable/commit/9727b9ee7b90afb8fa0e6328dcb6c34b1522d4fd
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200383
-base-commit: 76b45a1bf3f85a78674223ac22366b86d757e346
+ pkgs/os-specific/linux/systemd/default.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index dad537a1564d..e51799f47729 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -4,7 +4,6 @@
+ , lib
+ , nixosTests
+ , fetchFromGitHub
+-, fetchpatch
+ , fetchzip
+ , buildPackages
+ , ninja
+@@ -127,7 +126,7 @@ assert withCryptsetup -> (cryptsetup != null);
+ let
+   wantCurl = withRemote || withImportd;
+   wantGcrypt = withResolved || withImportd;
+-  version = "250.4";
++  version = "250.7";
+ 
+   # Bump this variable on every (major) version change. See below (in the meson options list) for why.
+   # command:
+@@ -144,7 +143,7 @@ stdenv.mkDerivation {
+     owner = "systemd";
+     repo = "systemd-stable";
+     rev = "v${version}";
+-    sha256 = "sha256-AdzPh7dGVrGbbjL9+PqytQOpRzNDUUEftmKZAbFH3L4=";
++    sha256 = "sha256-dyKRo8ktaI/sGA98X6d6bqToN1ehDF3obA98N24uoqI=";
+   };
+ 
+   # On major changes, or when otherwise required, you *must* reformat the patches,
+@@ -178,13 +177,6 @@ stdenv.mkDerivation {
+     # need (AFAICT).
+     # See https://github.com/systemd/systemd/pull/20479 for upstream discussion.
+     ./0019-core-handle-lookup-paths-being-symlinks.patch
+-
+-    # fixes reproducability of dbus xml files
+-    # Should no longer be necessary with v251.
+-    (fetchpatch {
+-      url = "https://github.com/systemd/systemd/pull/22174.patch";
+-      sha256 = "sha256-RVhxUEUiISgRlIP/AhU+w1VHfDQw2W16cFl2TXXyxno=";
+-    })
+   ] ++ lib.optional stdenv.hostPlatform.isMusl (
+     let
+       oe-core = fetchzip {
+@@ -546,6 +538,7 @@ stdenv.mkDerivation {
+             "src/analyze/test-verify.c"
+             "src/test/test-env-file.c"
+             "src/test/test-fileio.c"
++            "src/test/test-load-fragment.c"
+           ];
+         }
+         {
