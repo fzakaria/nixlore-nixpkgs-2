@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.packages: default to 9.2.4 and 9.4.2
-Date: Wed, 09 Nov 2022 22:44:01 +0000
-Message-ID: <200410.merged.1668033841@nixpkgs.nixlore.dev>
-In-Reply-To: <200410@nixpkgs.nixlore.dev>
-References: <200410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages_11_8: fix missing manifest
+Date: Wed, 09 Nov 2022 22:45:29 +0000
+Message-ID: <200426.c1309488922@nixpkgs.nixlore.dev>
+In-Reply-To: <200426@nixpkgs.nixlore.dev>
+References: <200426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200410
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200426#issuecomment-1309488922
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 11882a0bde778e813c79b8d17c033f3ddf13a8f1.
+Yeah I recall there being a plan to update the alias to 11.8 but I don't think that's happened yet. Should be an easy PR, just a hefty nixpkgs-review run
