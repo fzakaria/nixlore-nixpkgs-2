@@ -1,15 +1,15 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: use native qemu when cross-compiling
-Date: Sun, 16 Oct 2022 21:02:36 +0000
-Message-ID: <138774.c1280056737@nixpkgs.nixlore.dev>
-In-Reply-To: <138774@nixpkgs.nixlore.dev>
-References: <138774@nixpkgs.nixlore.dev>
+Subject: Re: SPARK 2014
+Date: Wed, 09 Nov 2022 21:38:30 +0000
+Message-ID: <138932.closed.1668029910@nixpkgs.nixlore.dev>
+In-Reply-To: <138932@nixpkgs.nixlore.dev>
+References: <138932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/138774#issuecomment-1280056737
-X-GitHub-Login: r-burns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/138932
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to fix merge conflict
+Closed.
