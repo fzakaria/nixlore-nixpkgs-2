@@ -1,15 +1,15 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stunnel does not serve old archives on their website
-Date: Wed, 09 Nov 2022 10:12:56 +0000
-Message-ID: <200288.closed.1667988776@nixpkgs.nixlore.dev>
-In-Reply-To: <200288@nixpkgs.nixlore.dev>
-References: <200288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [22.05] python39: 3.9.13 -> 3.9.15
+Date: Wed, 09 Nov 2022 10:13:01 +0000
+Message-ID: <200359.merged.1667988781@nixpkgs.nixlore.dev>
+In-Reply-To: <200359@nixpkgs.nixlore.dev>
+References: <200359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200288
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200359
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging-22.05 as 155629501c124ca801dd0572675e6480c70d92e5.
