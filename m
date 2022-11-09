@@ -1,38 +1,45 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/redis: misc module changes
-Date: Wed, 09 Nov 2022 01:47:19 +0000
-Message-ID: <200319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/redis: add extraParams
+Date: Wed, 09 Nov 2022 01:47:20 +0000
+Message-ID: <200319.patch.168ad716e083@nixpkgs.nixlore.dev>
+In-Reply-To: <200319@nixpkgs.nixlore.dev>
+References: <200319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200319/commits/168ad716e08368b7038d167b9e4b6eb3667900eb
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200319
-base-commit: 550202ecdfc4ed721b7ec49267c16553e05103b0
+ nixos/modules/services/databases/redis.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
+index 319cbbf965c5..1bcd0f0b20c6 100644
+--- a/nixos/modules/services/databases/redis.nix
++++ b/nixos/modules/services/databases/redis.nix
+@@ -105,6 +105,13 @@ in {
+               '';
+             };
+ 
++            extraParams = mkOption {
++              type = with types; listOf str;
++              default = [];
++              description = lib.mdDoc "Extra parameters to append to redis-server invocation";
++              example = [ "--sentinel" ];
++            };
++
+             bind = mkOption {
+               type = with types; nullOr str;
+               default = "127.0.0.1";
+@@ -340,7 +347,7 @@ in {
+       after = [ "network.target" ];
+ 
+       serviceConfig = {
+-        ExecStart = "${cfg.package}/bin/redis-server /run/${redisName name}/redis.conf";
++        ExecStart = "${cfg.package}/bin/redis-server /run/${redisName name}/redis.conf ${escapeShellArgs conf.extraParams}";
+         ExecStartPre = [("+"+pkgs.writeShellScript "${redisName name}-credentials" (''
+             install -o '${conf.user}' -m 600 ${redisConfig conf.settings} /run/${redisName name}/redis.conf
+           '' + optionalString (conf.requirePassFile != null) ''
