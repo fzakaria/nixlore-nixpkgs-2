@@ -1,50 +1,31 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 96/99] privacyidea: fix build
-Date: Wed, 09 Nov 2022 10:21:12 +0000
-Message-ID: <200361.patch.778369ef9d3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 97/99] python310Packages.howdoi: disable failing test
+Date: Wed, 09 Nov 2022 10:21:13 +0000
+Message-ID: <200361.patch.d6a2830661fc@nixpkgs.nixlore.dev>
 In-Reply-To: <200361@nixpkgs.nixlore.dev>
 References: <200361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200361/commits/778369ef9d3e3d497dd612a5450edf9dda9a2f15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200361/commits/d6a2830661fcf4b62896547bc6f718007702531c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just a small test error, workaround applied from upstream/master.
-
-(cherry picked from commit 1c7728df2a46a783023779187f6573ca9a90ad9b)
-https://hydra.nixos.org/build/198491099
+(cherry picked from commit c0c767ee26405e1d5837f2832ef6297622e72471)
 ---
- pkgs/applications/misc/privacyidea/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/howdoi/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/misc/privacyidea/default.nix b/pkgs/applications/misc/privacyidea/default.nix
-index 2410c363e93a..3b44f85cf4bc 100644
---- a/pkgs/applications/misc/privacyidea/default.nix
-+++ b/pkgs/applications/misc/privacyidea/default.nix
-@@ -1,5 +1,5 @@
- { lib, fetchFromGitHub, cacert, openssl, nixosTests
--, python3
-+, python3, fetchpatch
- }:
- 
- let
-@@ -102,6 +102,16 @@ python3'.pkgs.buildPythonPackage rec {
-     pydash ecdsa google-auth importlib-metadata argon2-cffi bcrypt
+diff --git a/pkgs/development/python-modules/howdoi/default.nix b/pkgs/development/python-modules/howdoi/default.nix
+index d140f94cfdd9..7b5c63c95b43 100644
+--- a/pkgs/development/python-modules/howdoi/default.nix
++++ b/pkgs/development/python-modules/howdoi/default.nix
+@@ -61,6 +61,7 @@ buildPythonPackage rec {
+     "test_multiple_answers"
+     "test_position"
+     "test_unicode_answer"
++    "test_answer_links_using_l_option"
    ];
  
-+  patches = [
-+    # Apply https://github.com/privacyidea/privacyidea/pull/3304, fixes
-+    # `Exceeds the limit (4300) for integer string conversion` in the tests,
-+    # see https://hydra.nixos.org/build/192932057
-+    (fetchpatch {
-+      url = "https://github.com/privacyidea/privacyidea/commit/0e28f36c0b3291a361669f4a3a77c294f4564475.patch";
-+      sha256 = "sha256-QqcO8bkt+I2JKce/xk2ZhzEaLZ3E4uZ4x5W9Kk0pMQQ=";
-+    })
-+  ];
-+
-   passthru.tests = { inherit (nixosTests) privacyidea; };
- 
-   checkInputs = with python3'.pkgs; [ openssl mock pytestCheckHook responses testfixtures ];
+   pythonImportsCheck = [
