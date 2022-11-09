@@ -1,27 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] root: 6.26.06 -> 6.26.08
-Date: Wed, 09 Nov 2022 18:56:51 +0000
-Message-ID: <200412.rc1018307624@nixpkgs.nixlore.dev>
-In-Reply-To: <200412.rc1018271927@nixpkgs.nixlore.dev>
-References: <200412@nixpkgs.nixlore.dev> <200412.rc1018271927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gobject-introspection: use wrapper.nix for the native package too
+Date: Wed, 09 Nov 2022 18:58:56 +0000
+Message-ID: <200337.rc1018309402@nixpkgs.nixlore.dev>
+In-Reply-To: <200337.rc1017442704@nixpkgs.nixlore.dev>
+References: <200337@nixpkgs.nixlore.dev> <200337.rc1017442704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200412#discussion_r1018307624
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200337#discussion_r1018309402
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/misc/root/default.nix b/pkgs/applications/science/misc/root/default.nix
-> @@ -57,11 +57,13 @@ in
+> diff --git a/pkgs/development/libraries/gobject-introspection/wrapper.nix b/pkgs/development/libraries/gobject-introspection/wrapper.nix
+> @@ -9,50 +9,78 @@
 > [...]
->    pname = "root";
-> -  version = "6.26.06";
-> +  version = "6.26.08";
->  
-> -  src = fetchurl {
-> -    url = "https://root.cern.ch/download/root_v${version}.source.tar.gz";
-> -    hash = "sha256-sfc8l2pYClxWyMigFSWCod/FYLTdgOG3VFI3tl5sics=";
-> +  src = fetchFromGitHub {
+> -
+> -      preConfigureHooks+=(override-pkg-config-gir-variables)
+> -    EOF
+> -  '';
+> -})
+> +# wrap both pkgsCrossX.buildPackages.gobject-introspection and {pkgs,pkgsSomethingExecutableOnBuildSystem).buildPackages.gobject-introspection
+> +if (!stdenv.hostPlatform.canExecute stdenv.targetPlatform) && stdenv.targetPlatform.emulatorAvailable buildPackages then
+> +  overridenUnwrappedGir.overrideAttrs
 
-This release is only tagged on GitHub. Meanwhile, Fedora and OpenSUSE have all bumped to this version.
+ended up doing it now
