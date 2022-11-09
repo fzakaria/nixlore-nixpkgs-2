@@ -1,40 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.adafruit-platformdetect: 3.32.0 -> 3.33.0
-Date: Wed, 09 Nov 2022 22:48:56 +0000
-Message-ID: <200447.patch.4ae8ed4631c1@nixpkgs.nixlore.dev>
-In-Reply-To: <200447@nixpkgs.nixlore.dev>
-References: <200447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] MariaDB: 10.9.4, 10.8.6, 10.6.11, 10.5.18 and 10.4.27
+Date: Wed, 09 Nov 2022 23:01:22 +0000
+Message-ID: <200197.c1309506082@nixpkgs.nixlore.dev>
+In-Reply-To: <200197@nixpkgs.nixlore.dev>
+References: <200197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200447/commits/4ae8ed4631c104535f8c5f3f3a3dea0b61f612e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200197#issuecomment-1309506082
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/adafruit-platformdetect/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Getting failures in the final link of ~`mariadb_109`~ `mariadb-embedded` on aarch64-linux too:
 
-diff --git a/pkgs/development/python-modules/adafruit-platformdetect/default.nix b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-index d87626e7b530..6707cb53e720 100644
---- a/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-+++ b/pkgs/development/python-modules/adafruit-platformdetect/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "adafruit-platformdetect";
--  version = "3.32.0";
-+  version = "3.33.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "Adafruit-PlatformDetect";
-     inherit version;
--    hash = "sha256-MbrRf7kcPNYb1i+5cSkCvO9SJbvrPAeKGWxtfi1FmaQ=";
-+    hash = "sha256-Fj+LUTovZm6t0YRCa8QtoTBal+PefCvTIl9OeBoac6U=";
-   };
- 
-   nativeBuildInputs = [
+```
+/nix/store/6ahp7jcb5x8b76j6jfkhzm6wwnd8za8c-binutils-2.39/bin/ld: libmariadbd.a(ha_innodb.cc.o): in function `innodb_monitor_set_option(monitor_info_t const*, mon_option_t) [clone .isra.0]':
+ha_innodb.cc:(.text+0x2808): undefined reference to `__aarch64_ldset8_relax'
+/nix/store/6ahp7jcb5x8b76j6jfkhzm6wwnd8za8c-binutils-2.39/bin/ld: ha_innodb.cc:(.text+0x28ac): undefined reference to `__aarch64_ldclr8_relax'
+...
+```
+
+...continuing similarly for 22 pages...
+
+Edit: I see this is an existing failure. Disregard.
