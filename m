@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hysteria: 1.2.2 -> 1.3.0
-Date: Thu, 10 Nov 2022 13:13:47 +0000
-Message-ID: <200302.merged.1668086027@nixpkgs.nixlore.dev>
-In-Reply-To: <200302@nixpkgs.nixlore.dev>
-References: <200302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mame: some improvements
+Date: Thu, 10 Nov 2022 13:14:32 +0000
+Message-ID: <200527.merged.1668086072@nixpkgs.nixlore.dev>
+In-Reply-To: <200527@nixpkgs.nixlore.dev>
+References: <200527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200302
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200527
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4201cff07b619d3e9e79d3ec99ff20f23006caf8.
+Merged into master as 72d8853228c9758820c39b8659415b6d89279493.
