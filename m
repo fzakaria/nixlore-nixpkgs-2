@@ -1,27 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "john-shaffer" <john-shaffer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tic80: init at 1.0.2164
-Date: Thu, 10 Nov 2022 23:08:22 +0000
-Message-ID: <200597.rc1019690845@nixpkgs.nixlore.dev>
-In-Reply-To: <200597.patch.edba9bfec6e0@nixpkgs.nixlore.dev>
-References: <200597@nixpkgs.nixlore.dev> <200597.patch.edba9bfec6e0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srvc: fix build on darwin, set meta.mainProgram
+Date: Thu, 10 Nov 2022 23:12:36 +0000
+Message-ID: <200574.c1311027494@nixpkgs.nixlore.dev>
+In-Reply-To: <200574@nixpkgs.nixlore.dev>
+References: <200574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200597#discussion_r1019690845
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200574#issuecomment-1311027494
+X-GitHub-Login: john-shaffer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/tic80/default.nix b/pkgs/development/tools/tic80/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  };
-> +
-> +  meta = with lib; {
-> +    description = "TIC-80 is a free and open source fantasy computer for making, playing and sharing tiny games.";
-> +    homepage = "https://tic80.com";
-> +    license = licenses.mit;
-> +    platforms = platforms.all;
-> +    maintainers = with maintainers; [ ];
-
-You should include yourself as a maintainer.
+Yes, that sounds like a good way to monitor performance without causing flakiness
