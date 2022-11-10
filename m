@@ -1,19 +1,17 @@
 From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] skytemple: 1.3.10 -> 1.4.7
-Date: Thu, 10 Nov 2022 16:32:26 +0000
-Message-ID: <200020.rc1019366579@nixpkgs.nixlore.dev>
-In-Reply-To: <200020.rc1016274460@nixpkgs.nixlore.dev>
-References: <200020@nixpkgs.nixlore.dev> <200020.rc1016274460@nixpkgs.nixlore.dev>
+Date: Thu, 10 Nov 2022 16:49:08 +0000
+Message-ID: <200020.c1310588285@nixpkgs.nixlore.dev>
+In-Reply-To: <200020@nixpkgs.nixlore.dev>
+References: <200020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200020#discussion_r1019366579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200020#issuecomment-1310588285
 X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/range-typed-integers/default.nix b/pkgs/development/python-modules/range-typed-integers/default.nix
-> @@ -0,0 +1,24 @@
-> +{ lib, buildPythonPackage, fetchFromGitHub, pytestCheckHook }:
+Thanks for all of those (instructive) suggestion. Should be ready for review again.
 
-*Well, if that’s what nixpkgs-fmt use, I’ll use it. It actually look better without the red background for change*
+*I really like how simple while working well those python optional dependencies are handled*
