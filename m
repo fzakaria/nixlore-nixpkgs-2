@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] baresip: 2.8.2 -> 2.9.0
-Date: Thu, 10 Nov 2022 22:31:05 +0000
-Message-ID: <200596.patch.bfdffa623eae@nixpkgs.nixlore.dev>
-In-Reply-To: <200596@nixpkgs.nixlore.dev>
-References: <200596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] exiftool: 12.49 -> 12.50
+Date: Thu, 10 Nov 2022 22:36:45 +0000
+Message-ID: <200593.c1310989365@nixpkgs.nixlore.dev>
+In-Reply-To: <200593@nixpkgs.nixlore.dev>
+References: <200593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200596/commits/bfdffa623eae307b588d585db0be2726bad51780
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200593#issuecomment-1310989365
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/baresip/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 200593` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/baresip/default.nix b/pkgs/applications/networking/instant-messengers/baresip/default.nix
-index fd4e214cb030..f9756594c5cc 100644
---- a/pkgs/applications/networking/instant-messengers/baresip/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/baresip/default.nix
-@@ -25,13 +25,13 @@
- , libvpx
- }:
- stdenv.mkDerivation rec {
--  version = "2.8.2";
-+  version = "2.9.0";
-   pname = "baresip";
-   src = fetchFromGitHub {
-     owner = "baresip";
-     repo = "baresip";
-     rev = "v${version}";
--    sha256 = "sha256-+hkV9s4ORm4Kqu9zBmxtFZJFG3gh70OOxpjix052bM0=";
-+    sha256 = "sha256-B4d8D4IfLYAIYVN80Lrh5bywD5iacSnUVwEzbc6Xq7g=";
-   };
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
+24 packages built:
+
+- digikam
+- exiftool (perl536Packages.ImageExifTool)
+- fgallery
+- gcstar
+- hugin
+- img2pdf (python310Packages.img2pdf)
+- manga-cli
+- mat2 (python310Packages.mat2)
+- megapixels
+- metadata-cleaner
+- ocrmypdf (python310Packages.ocrmypdf)
+- paperless-ngx
+- pdfarranger
+- perl534Packages.ImageExifTool
+- phockup
+- photoprism
+- pict-rs
+- python39Packages.img2pdf
+- python39Packages.mat2
+- python39Packages.ocrmypdf
+- rapid-photo-downloader
+- shutter
+- styx
+- timelapse-deflicker
