@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.aioridwell: 2022.10.0 -> 2022.11.0
-Date: Thu, 10 Nov 2022 23:27:49 +0000
-Message-ID: <200606.patch.b2dd9af97bcf@nixpkgs.nixlore.dev>
-In-Reply-To: <200606@nixpkgs.nixlore.dev>
-References: <200606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] linuxKernel.kernels: updates
+Date: Thu, 10 Nov 2022 23:36:44 +0000
+Message-ID: <200589.c1311043903@nixpkgs.nixlore.dev>
+In-Reply-To: <200589@nixpkgs.nixlore.dev>
+References: <200589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200606/commits/b2dd9af97bcf1264a5f676087e75d0e1f609809e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200589#issuecomment-1311043903
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioridwell/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 200589` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/aioridwell/default.nix b/pkgs/development/python-modules/aioridwell/default.nix
-index 26c7f2e9809a..1f817b54b396 100644
---- a/pkgs/development/python-modules/aioridwell/default.nix
-+++ b/pkgs/development/python-modules/aioridwell/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioridwell";
--  version = "2022.10.0";
-+  version = "2022.11.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -25,8 +25,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "bachya";
-     repo = pname;
--    rev = version;
--    hash = "sha256-cc5l72QHcyCBFZtw3F9EFFtmz58NnZ9gkDTcFZFlL4E=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-KxT3Se27b+XoTETXCljOVGVmEuXcpYxOhIBs1xAdtZ8=";
-   };
- 
-   nativeBuildInputs = [
+  2 packages failed to build:
+
+- linuxKernel.kernels.linux_4_14_hardened
+- linuxKernel.kernels.linux_4_19_hardened
+
+  10 packages built:
+
+- linuxKernel.kernels.linux_4_14
+- linuxKernel.kernels.linux_4_19
+- linuxKernel.kernels.linux_5_10
+- linuxKernel.kernels.linux_5_10_hardened
+- linuxKernel.kernels.linux_hardened (linuxKernel.kernels.linux_5_15_hardened)
+- linuxKernel.kernels.linux_5_4
+- linuxKernel.kernels.linux_6_0
+- linuxKernel.kernels.linux_6_0_hardened
+- linuxKernel.kernels.linux_latest_libre
+- linuxKernel.kernels.linux_testing_bcachefs
