@@ -1,15 +1,17 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] ungoogled-chromium: 107.0.5304.88 -> 107.0.5304.110
-Date: Thu, 10 Nov 2022 22:24:00 +0000
-Message-ID: <200541.merged.1668119040@nixpkgs.nixlore.dev>
-In-Reply-To: <200541@nixpkgs.nixlore.dev>
-References: <200541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_4_9: remove
+Date: Thu, 10 Nov 2022 22:33:23 +0000
+Message-ID: <200218.r1176580077@nixpkgs.nixlore.dev>
+In-Reply-To: <200218@nixpkgs.nixlore.dev>
+References: <200218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200541
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200218#pullrequestreview-1176580077
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as c859830e4ca32b5ff368ca22f8f7eef3398685d4.
+Approved.
+
+Reviewed-by: lovesegfault <lovesegfault@users.noreply.github.com>
