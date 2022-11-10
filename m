@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird-ui: 0.10.6 -> 0.10.7
-Date: Thu, 10 Nov 2022 08:37:08 +0000
-Message-ID: <200464.closed.1668069428@nixpkgs.nixlore.dev>
-In-Reply-To: <200464@nixpkgs.nixlore.dev>
-References: <200464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: use `types.port` and `mkEnableOption` in nixos modules
+Date: Thu, 10 Nov 2022 08:37:27 +0000
+Message-ID: <200440.c1309946082@nixpkgs.nixlore.dev>
+In-Reply-To: <200440@nixpkgs.nixlore.dev>
+References: <200440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200464
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200440#issuecomment-1309946082
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Updated. Thanks for reading through.
