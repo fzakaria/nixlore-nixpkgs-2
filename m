@@ -1,17 +1,16 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] samba4: 4.15.9 -> 4.17.2
-Date: Thu, 10 Nov 2022 14:43:02 +0000
-Message-ID: <200545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] samba4: 4.15.9 -> 4.17.2
+Date: Thu, 10 Nov 2022 14:43:03 +0000
+Message-ID: <200545.patch.83b70c04c8f6@nixpkgs.nixlore.dev>
+In-Reply-To: <200545@nixpkgs.nixlore.dev>
+References: <200545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200545/commits/83b70c04c8f63d798a41455e227b0a147eeb8151
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Description of changes
-Supersedes  #179258
 
 - package uses the vendored heimdal kerberos now
 - does not call waf directly anymore, because it complained
@@ -20,28 +19,173 @@ Supersedes  #179258
   - https://www.samba.org/samba/history/samba-4.17.0.html
   - https://www.samba.org/samba/history/samba-4.17.1.html
   - https://www.samba.org/samba/history/samba-4.17.2.html
-
-###### Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200545
-base-commit: 1f6b98281191b50ba987cabd5bf3068870c26789
+ pkgs/servers/samba/4.x.nix                    | 12 +--
+ ...uilt-heimdal-build-tools-in-case-of-.patch | 95 -------------------
+ 2 files changed, 4 insertions(+), 103 deletions(-)
+ delete mode 100644 pkgs/servers/samba/build-find-pre-built-heimdal-build-tools-in-case-of-.patch
+
+diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
+index c5607b4d037e..27c5282fe285 100644
+--- a/pkgs/servers/samba/4.x.nix
++++ b/pkgs/servers/samba/4.x.nix
+@@ -1,7 +1,6 @@
+ { lib, stdenv
+ , buildPackages
+ , fetchurl
+-, wafHook
+ , pkg-config
+ , bison
+ , flex
+@@ -46,11 +45,11 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "samba";
+-  version = "4.15.9";
++  version = "4.17.2";
+ 
+   src = fetchurl {
+     url = "mirror://samba/pub/samba/stable/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-loKixxwv8lOqJ8uwEmDqyJf/YlzznbIO4yBz5Thv4hk=";
++    hash = "sha256-5V3fTVF4+MhDFqv1PF7dezU5njt9hry4G3UmHIJ7s7g=";
+   };
+ 
+   outputs = [ "out" "dev" "man" ];
+@@ -60,17 +59,16 @@ stdenv.mkDerivation rec {
+     ./patch-source3__libads__kerberos_keytab.c.patch
+     ./4.x-no-persistent-install-dynconfig.patch
+     ./4.x-fix-makeflags-parsing.patch
+-    ./build-find-pre-built-heimdal-build-tools-in-case-of-.patch
+   ];
+ 
+   nativeBuildInputs = [
+     python3Packages.python
+-    wafHook
+     pkg-config
+     bison
+     flex
+     perl
+     perl.pkgs.ParseYapp
++    perl.pkgs.JSON
+     libxslt
+     buildPackages.stdenv.cc
+     heimdal
+@@ -108,8 +106,6 @@ stdenv.mkDerivation rec {
+     ++ optional enableAcl acl
+     ++ optional enablePam pam;
+ 
+-  wafPath = "buildtools/bin/waf";
+-
+   postPatch = ''
+     # Removes absolute paths in scripts
+     sed -i 's,/sbin/,,g' ctdb/config/functions
+@@ -124,7 +120,7 @@ stdenv.mkDerivation rec {
+     export PKGCONFIG="$PKG_CONFIG"
+   '';
+ 
+-  wafConfigureFlags = [
++  configureFlags = [
+     "--with-static-modules=NONE"
+     "--with-shared-modules=ALL"
+     "--enable-fhs"
+diff --git a/pkgs/servers/samba/build-find-pre-built-heimdal-build-tools-in-case-of-.patch b/pkgs/servers/samba/build-find-pre-built-heimdal-build-tools-in-case-of-.patch
+deleted file mode 100644
+index ff264fe1c0af..000000000000
+--- a/pkgs/servers/samba/build-find-pre-built-heimdal-build-tools-in-case-of-.patch
++++ /dev/null
+@@ -1,95 +0,0 @@
+-From f3f98c6ecc6febd8e79696672668e33d11fc19cb Mon Sep 17 00:00:00 2001
+-From: Pascal Bach <pascal.bach@nextrem.ch>
+-Date: Wed, 22 Sep 2021 09:42:42 +0200
+-Subject: [PATCH] build: find pre-built heimdal build tools in case of embedded
+- heimdal
+-
+-This patch fixes the case of finding asn1_compile and compile_et for
+-building embedded heimdal, by setting
+---bundled-libraries='!asn1_compile,!compile_et' as configure flags.
+-
+-The Heimdal build tools compile_et and asn1_compile are needed *only*
+-if we use the embedded heimdal (otherwise we don't build heimdal and
+-use headers that have been generated by those tools elsewhere).
+-
+-For cross-compilation with embedded heimdal, it is vital to use host build
+-tools, and so asn1_compile and compile_et must be supplied and not
+-built. One way of doing this would be to set the COMPILE_ET and
+-ASN1_COMPILE env vars to the location of supplied binaries. Another way,
+-which is more commonly used, is to exclude asn1_compile and compile_et
+-from bundled packages via the switch
+--bundled-libraries='!asn1_compile,!compile_et'. When this is done,
+-the build script searches the path for those tools and sets the
+-ASN1_COMPILE and COMPILE_ET vars accordingly. (this is admittedly
+-kind of a round-about way of doing things but this has become the
+-de-facto standard amongst embedded distro builders).
+-
+-In commit 8061983d4882f3ba3f12da71443b035d7b672eec, this process of
+-finding the binaris has been moved to be carried out only in the
+-system heimdal case. As explained above, we only need these tools,
+-and hence the check, in bundled mode.
+-
+-BUG: https://bugzilla.samba.org/show_bug.cgi?id=14164
+-
+-Signed-off-by: Uri Simchoni <uri@samba.org>
+-Signed-off-by: Bernd Kuhls <bernd.kuhls@t-online.de>
+-[Bachp: rebased for version 4.15.0]
+-
+-# Conflicts:
+-#	wscript_configure_system_heimdal
+----
+- wscript_configure_embedded_heimdal | 11 +++++++++++
+- wscript_configure_system_heimdal   | 11 -----------
+- 2 files changed, 11 insertions(+), 11 deletions(-)
+-
+-diff --git a/wscript_configure_embedded_heimdal b/wscript_configure_embedded_heimdal
+-index 1c7801f705e..edcab15a88e 100644
+---- a/wscript_configure_embedded_heimdal
+-+++ b/wscript_configure_embedded_heimdal
+-@@ -6,3 +6,14 @@ if not conf.env['BISON']:
+-
+- conf.define('USING_EMBEDDED_HEIMDAL', 1)
+- conf.RECURSE('source4/heimdal_build')
+-+
+-+def check_system_heimdal_binary(name):
+-+    if conf.LIB_MAY_BE_BUNDLED(name):
+-+        return False
+-+    if not conf.find_program(name, var=name.upper()):
+-+        return False
+-+    conf.define('USING_SYSTEM_%s' % name.upper(), 1)
+-+    return True
+-+
+-+check_system_heimdal_binary("compile_et")
+-+check_system_heimdal_binary("asn1_compile")
+-diff --git a/wscript_configure_system_heimdal b/wscript_configure_system_heimdal
+-index 67d8804d0ff..20aee31aac7 100644
+---- a/wscript_configure_system_heimdal
+-+++ b/wscript_configure_system_heimdal
+-@@ -37,14 +37,6 @@ def check_system_heimdal_lib(name, functions='', headers='', onlyif=None):
+-     conf.define('USING_SYSTEM_%s' % name.upper(), 1)
+-     return True
+-
+--def check_system_heimdal_binary(name):
+--    if conf.LIB_MAY_BE_BUNDLED(name):
+--        return False
+--    if not conf.find_program(name, var=name.upper()):
+--        return False
+--    conf.define('USING_SYSTEM_%s' % name.upper(), 1)
+--    return True
+--
+- check_system_heimdal_lib("com_err", "com_right_r com_err", "com_err.h")
+-
+- if check_system_heimdal_lib("roken", "rk_socket_set_reuseaddr", "roken.h"):
+-@@ -96,9 +88,6 @@ finally:
+- #if conf.CHECK_BUNDLED_SYSTEM('tommath', checkfunctions='mp_init', headers='tommath.h'):
+- #    conf.define('USING_SYSTEM_TOMMATH', 1)
+-
+--check_system_heimdal_binary("compile_et")
+--check_system_heimdal_binary("asn1_compile")
+--
+- conf.env.KRB5_VENDOR = 'heimdal'
+- conf.define('USING_SYSTEM_KRB5', 1)
+- conf.define('USING_SYSTEM_HEIMDAL', 1)
+---
+-2.33.0
+-
