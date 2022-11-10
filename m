@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "DavSanchez" <DavSanchez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] humility: update libusb alias and vendor hash
-Date: Thu, 10 Nov 2022 18:39:27 +0000
-Message-ID: <199794.merged.1668105567@nixpkgs.nixlore.dev>
-In-Reply-To: <199794@nixpkgs.nixlore.dev>
-References: <199794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kcctl: init at 1.0.0.alpha5
+Date: Thu, 10 Nov 2022 20:21:17 +0000
+Message-ID: <199609.c1310849043@nixpkgs.nixlore.dev>
+In-Reply-To: <199609@nixpkgs.nixlore.dev>
+References: <199609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199794
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199609#issuecomment-1310849043
+X-GitHub-Login: DavSanchez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 717ccacc16e8de01ff06f2f83db6415c01f11527.
+I have reverted to pulling the available binaries directly, as the maven wrapper used by this application was attempting to get info from the network every time and the double-invocation from a fixed-output derivation changes hashes frequently, making it impractical.
+
+Trying to bypass the wrapper script and using `buildMaven` has issues when checking the dependencies (not all are available in the resulting set's `repo` attribute for some reason).
