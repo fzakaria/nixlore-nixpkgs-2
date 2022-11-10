@@ -1,30 +1,21 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "CrystalGamma" <CrystalGamma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tokodon: init at 22.11.2
-Date: Sat, 05 Nov 2022 12:38:55 +0000
-Message-ID: <170466.c1304539108@nixpkgs.nixlore.dev>
-In-Reply-To: <170466@nixpkgs.nixlore.dev>
-References: <170466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] powerpc64*: use --with-long-double-format=ieee
+Date: Thu, 10 Nov 2022 17:41:37 +0000
+Message-ID: <170215.c1310658186@nixpkgs.nixlore.dev>
+In-Reply-To: <170215@nixpkgs.nixlore.dev>
+References: <170215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170466#issuecomment-1304539108
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/170215#issuecomment-1310658186
+X-GitHub-Login: CrystalGamma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sure, never hurts to reach out
+>> I was confused for a bit because I was pretty sure nixos-install had always worked.
+> 
+> If by "always" you mean "since [April](https://github.com/NixOS/nixpkgs/pull/168199)"...
 
-> On Nov 5, 2022, at 02:24, Matthias Beyer ***@***.***> wrote:
-> 
-> ﻿
-> Now I get at least:
-> 
-> $ ./result/bin/tokodon 
-> Loading any accounts from settings.
-> Cannot mix incompatible Qt library (5.15.3) with this library (5.15.5)
-> segfault
-> I guess we're at a point where we should open issues in their bugtracker, don't you think?
-> 
-> —
-> Reply to this email directly, view it on GitHub, or unsubscribe.
-> You are receiving this because you commented.
+I installed NixOS on my Talos a few weeks after I got the board, whenever it was new. I just built my own bootstrap files.
+
+Anyway, is there anything we can do to actually get this PR merged?
