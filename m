@@ -1,32 +1,23 @@
-From: "CRTified" <CRTified@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/adguardhome: allow for empty/unmanaged configs
-Date: Thu, 10 Nov 2022 10:59:42 +0000
-Message-ID: <198691.rc1018957323@nixpkgs.nixlore.dev>
-In-Reply-To: <198691.rc1018635282@nixpkgs.nixlore.dev>
-References: <198691@nixpkgs.nixlore.dev> <198691.rc1018635282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alfis: fix build on aarch64-darwin
+Date: Thu, 10 Nov 2022 11:16:19 +0000
+Message-ID: <198941.rc1018972964@nixpkgs.nixlore.dev>
+In-Reply-To: <198941.rc1018916779@nixpkgs.nixlore.dev>
+References: <198941@nixpkgs.nixlore.dev> <198941.rc1018916779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198691#discussion_r1018957323
-X-GitHub-Login: CRTified
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198941#discussion_r1018972964
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/adguardhome.nix b/nixos/modules/services/networking/adguardhome.nix
-> @@ -89,6 +89,9 @@ in
->          On start and if {option}`mutableSettings` is `true`,
->          these options are merged into the configuration file on start, taking
->          precedence over configuration changes made on the web interface.
-> +
-> +        Set this to `null` (default) for a non-declarative configuration without any
-> +        nix-supplied default values.
+> diff --git a/pkgs/applications/blockchains/alfis/default.nix b/pkgs/applications/blockchains/alfis/default.nix
+> @@ -36,6 +41,9 @@ rustPlatform.buildRustPackage rec {
+>      ++ lib.optional (withGui && stdenv.isLinux) webkitgtk
+>      ++ lib.optionals (withGui && stdenv.isDarwin) [ Cocoa WebKit ];
+>  
+> +  NIX_CFLAGS_COMPILE = lib.optionalString (stdenv.isDarwin && stdenv.isAarch64)
+> +    "-DOBJC_OLD_DISPATCH_PROTOTYPES=1";
 
-I think that your suggestion is more clear, but I think it would make sense to make it explicit that attrsets have default values.
-
-
-What do you think about this?
-```suggestion
-        Set this to `null` (default) for a non-declarative configuration without any
-        Nix-supplied values. 
-        Attribute sets are supplied with a default `schema_version`, `bind_host` and `bind_port`.
-```
+Oh, I didn't mean to put that in the commit. Sorry!
