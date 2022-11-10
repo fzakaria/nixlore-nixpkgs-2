@@ -1,18 +1,22 @@
 From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Proposing another implementation of lisp-modules
-Date: Mon, 07 Nov 2022 02:07:19 +0000
-Message-ID: <155851.c1304991174@nixpkgs.nixlore.dev>
+Date: Thu, 10 Nov 2022 22:56:12 +0000
+Message-ID: <155851.c1311002408@nixpkgs.nixlore.dev>
 In-Reply-To: <155851@nixpkgs.nixlore.dev>
 References: <155851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155851#issuecomment-1304991174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/155851#issuecomment-1311002408
 X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What do you think if it was possible to use Lisp packages like this?
+I'm also thinking about something like this in `all-packages.nix`
 
-`sbcl.pkgs.alexandria`
-`sbcl.withPackages (ps: [ ps.alexandria ])`
+```
+  lispImplementations = callPackage ../development/lisp-modules-new {};
+  inherit (lispImplementations) abcl ccl clisp clasp ecl sbcl;
+```
+
+let me know of any thoughts
