@@ -1,15 +1,21 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos containers do not support cgroup hierarchy version customization and use v1/hybrid by default
-Date: Thu, 10 Nov 2022 12:35:37 +0000
-Message-ID: <199006.closed.1668083737@nixpkgs.nixlore.dev>
-In-Reply-To: <199006@nixpkgs.nixlore.dev>
-References: <199006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sweethome3d: 6.6 -> 7.0.2
+Date: Thu, 10 Nov 2022 12:47:25 +0000
+Message-ID: <198645.c1310230218@nixpkgs.nixlore.dev>
+In-Reply-To: <198645@nixpkgs.nixlore.dev>
+References: <198645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199006
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198645#issuecomment-1310230218
+X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Result of `nixpkgs-review pr 198645` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- sweethome3d.application
+- sweethome3d.furniture-editor
+- sweethome3d.textures-editor
