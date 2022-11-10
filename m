@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.numba: 0.56.2 -> 0.56.4, fix tests and CUDA
-Date: Thu, 10 Nov 2022 15:54:20 +0000
-Message-ID: <199910.rc1019321505@nixpkgs.nixlore.dev>
+Date: Thu, 10 Nov 2022 15:55:20 +0000
+Message-ID: <199910.rc1019322751@nixpkgs.nixlore.dev>
 In-Reply-To: <199910.rc1019239075@nixpkgs.nixlore.dev>
 References: <199910@nixpkgs.nixlore.dev> <199910.rc1019239075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199910#discussion_r1019321505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199910#discussion_r1019322751
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 >  -        return 'nvvm', 'lib64'
 >  +        return 'lib64',
 
-There are macosx wheels for 0.56.4 on pypi thoug: https://pypi.org/project/numba/#files
+> platforms
+
+`platforms = if cudaSupport then platforms.linux else platforms.unix`
+Is that what we want?
