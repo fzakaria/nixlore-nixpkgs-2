@@ -1,15 +1,21 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "iteratee" <iteratee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zellij: 0.32.0 -> 0.33.0
-Date: Thu, 10 Nov 2022 16:29:16 +0000
-Message-ID: <200501.merged.1668097756@nixpkgs.nixlore.dev>
-In-Reply-To: <200501@nixpkgs.nixlore.dev>
-References: <200501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc924: backport Cabal bugfix
+Date: Thu, 10 Nov 2022 16:29:39 +0000
+Message-ID: <200063.c1310561701@nixpkgs.nixlore.dev>
+In-Reply-To: <200063@nixpkgs.nixlore.dev>
+References: <200063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200501
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200063#issuecomment-1310561701
+X-GitHub-Login: iteratee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94191b60f1f277508d847fa65f1ecdf8dec6a839.
+> haskell-updates is good, but ghc925 additionally would be nice.
+
+I'm not sure what this means.
+
+> Can you also link the issue in the comment? Also would be nice if you could be a bit more specific in the first line of the commit message.
+
+I looked for an upstream issue, but didn't find one. I put a link to the upstream commit in the commit description instead. I added a little specificity to the commit subject.
