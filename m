@@ -1,17 +1,22 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "GTrunSec" <GTrunSec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cargo-llvm-cov: fix tests, mark broken as needed
-Date: Thu, 10 Nov 2022 04:32:15 +0000
-Message-ID: <197478.c1309758749@nixpkgs.nixlore.dev>
-In-Reply-To: <197478@nixpkgs.nixlore.dev>
-References: <197478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onlyoffice-bin: fixes Icon location
+Date: Thu, 10 Nov 2022 11:42:29 +0000
+Message-ID: <197434.rc1018998196@nixpkgs.nixlore.dev>
+In-Reply-To: <197434.rc1003314706@nixpkgs.nixlore.dev>
+References: <197434@nixpkgs.nixlore.dev> <197434.rc1003314706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197478#issuecomment-1309758749
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197434#discussion_r1018998196
+X-GitHub-Login: GTrunSec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do we want to leave the changes to fetchCargoTarball or get rid of it since it's not needed anymore?
+> diff --git a/pkgs/applications/office/onlyoffice-bin/default.nix b/pkgs/applications/office/onlyoffice-bin/default.nix
+> @@ -148,6 +148,7 @@ stdenv.mkDerivation rec {
+>      ln -s $out/share/desktopeditors/DesktopEditors $out/bin/DesktopEditors
+>  
+>      substituteInPlace $out/share/applications/onlyoffice-desktopeditors.desktop \
+> +      --replace "Icon=onlyoffice-desktopeditors" "Icon=$out/share/desktopeditors/asc-de-128.png" \
 
-Probably best to move it to a separate PR, so this isn't blocked on any (potential) issues/discussions.
+you are right, thanks let me re-commit that
