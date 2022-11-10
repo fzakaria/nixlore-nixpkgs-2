@@ -1,13 +1,13 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pipewire: 0.3.59 -> 0.3.60
-Date: Thu, 10 Nov 2022 22:38:37 +0000
-Message-ID: <200551.rc1019674602@nixpkgs.nixlore.dev>
-In-Reply-To: <200551.patch.1215a5fbfea6@nixpkgs.nixlore.dev>
-References: <200551@nixpkgs.nixlore.dev> <200551.patch.1215a5fbfea6@nixpkgs.nixlore.dev>
+Date: Thu, 10 Nov 2022 22:39:41 +0000
+Message-ID: <200551.rc1019675203@nixpkgs.nixlore.dev>
+In-Reply-To: <200551.rc1019674602@nixpkgs.nixlore.dev>
+References: <200551@nixpkgs.nixlore.dev> <200551.rc1019674602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200551#discussion_r1019674602
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200551#discussion_r1019675203
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # FIXME: remove in 0.3.61
 > +      (fetchpatch {
 
-Would be nice to add the message of the commit being backported or at least a short explanation why the patch is needed. (the patch itself is good, I was going to suggest pulling it in before I saw you'd already done that)
+It was recommended on Matrix and also on the DISTROS entry in the changelog.
