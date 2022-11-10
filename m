@@ -1,13 +1,13 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nextcloud: use LoadCredential to read secrets
-Date: Thu, 10 Nov 2022 19:29:31 +0000
-Message-ID: <152141.rc1019534956@nixpkgs.nixlore.dev>
+Date: Thu, 10 Nov 2022 21:23:54 +0000
+Message-ID: <152141.rc1019625674@nixpkgs.nixlore.dev>
 In-Reply-To: <152141.rc1019491713@nixpkgs.nixlore.dev>
 References: <152141@nixpkgs.nixlore.dev> <152141.rc1019491713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152141#discussion_r1019534956
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/152141#discussion_r1019625674
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >          phpfpm-nextcloud.restartTriggers = [ cfg.package ];
 > +        phpfpm-nextcloud.serviceConfig.LoadCredential = lib.flatten [
 
-Ah, right.
-
-I guess to avoid `lib.flatten` you'd have to use this style: `[ elem1 ] ++ lib.optional cond elem2`
+yeah but that looked worse IMHO :)
