@@ -1,24 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: build more Vulkan drivers on aarch64-linux
+Subject: Re: [PATCH 0/4] crater: init at 6.0.6
 Date: Thu, 10 Nov 2022 14:42:50 +0000
-Message-ID: <200356.rc1019223884@nixpkgs.nixlore.dev>
-In-Reply-To: <200356.rc1018015813@nixpkgs.nixlore.dev>
-References: <200356@nixpkgs.nixlore.dev> <200356.rc1018015813@nixpkgs.nixlore.dev>
+Message-ID: <200379.c1310396535@nixpkgs.nixlore.dev>
+In-Reply-To: <200379@nixpkgs.nixlore.dev>
+References: <200379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200356#discussion_r1019223884
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200379#issuecomment-1310396535
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -7,7 +7,8 @@
->  , libglvnd, libunwind
->  , vulkan-loader, glslang
->  , galliumDrivers ? ["auto"]
-> -, vulkanDrivers ? ["auto"]
-> +# upstream Mesa defaults to only enabling swrast (aka lavapipe) on aarch64 for some reason, so force building the others
-> +, vulkanDrivers ? if (stdenv.isLinux && stdenv.isAarch64) then [ "swrast" "broadcom" "freedreno" "panfrost" ] else [ "auto" ]
+Also, a scripted workaround that replaces these references in the database by brute force for sqlite was written here https://github.com/NixOS/nixpkgs/pull/141822#issuecomment-986750754
 
-Did something a little bit fancier.
+But the right way to fix this is by fixing it upstream or patching the code.
