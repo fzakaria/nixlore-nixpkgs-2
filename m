@@ -1,25 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sidplayfp: 2.2.3 -> 2.4.0
-Date: Thu, 10 Nov 2022 11:36:42 +0000
-Message-ID: <200512.r1175556422@nixpkgs.nixlore.dev>
-In-Reply-To: <200512@nixpkgs.nixlore.dev>
-References: <200512@nixpkgs.nixlore.dev>
+Subject: Re: Unable to use HIP/ROCM with Blender on a 5600G
+Date: Thu, 10 Nov 2022 11:41:36 +0000
+Message-ID: <200467.c1310160142@nixpkgs.nixlore.dev>
+In-Reply-To: <200467@nixpkgs.nixlore.dev>
+References: <200467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200512#pullrequestreview-1175556422
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200467#issuecomment-1310160142
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> We patch our blender for HIP support, so if you want to use unpatched blender, you need to make `/opt/rocm/hip` available in a chroot or so. https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/blender/default.nix#L91-L94
 
-Result of `nixpkgs-review pr 200512` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- sidplayfp
-
-Tested playing a sid file, works fine. There's was a [corresponding update to libsidplayfp](https://github.com/libsidplayfp/libsidplayfp/releases/tag/v2.4.0), will open a PR for that in just a sec.
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+I think I can workaround it using systemd-tmpfiles. Isn't it overridable by an environment variable?
