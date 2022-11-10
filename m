@@ -1,45 +1,41 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lirc: plugin ftdi is missing (pkg-config in depsBuildBuild)
-Date: Thu, 10 Nov 2022 18:14:24 +0000
-Message-ID: <200566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] librsvg: enable vala on darwin
+Date: Thu, 10 Nov 2022 18:17:41 +0000
+Message-ID: <200567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200566
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200567
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-In nixos-unstable (2022-11-10) the package lirc do not build the ftdi plugin. This plugin is availabe in nixos-22.05.
+... so that GNOME Mines builds on macOS.
 
-### Analysis
+###### Things done
 
-This issue was introduced with https://github.com/NixOS/nixpkgs/pull/190212, which moved package `pkg-config` from `nativeBuildInputs` to `depsBuildBuild`.
-This move renamed the environment variable form `PKG_CONFIG_PATH` to `PKG_CONFIG_PATH_FOR_BUILD` and therefor the program `pkg-config` fails to find package `libftdi1` during configure phase:
-```
-checking for libftdi1 >= 1.0... no
-```
-Side note: Do we have a general problem with `pkg-config` in `depsBuildBuild`?
-
-### Expected behavior
-
-The lirc ftdi plugin is available.
-
-### Solving attempts
-
-Moving `pkg-config` from `depsBuildBuild` back to `nativeBuildInputs`, raises following error:
-```
-python-pkg/lirc/_client.c:1:10: fatal error: Python.h: No such file or directory
-    1 | #include <Python.h>
-      |          ^~~~~~~~~~
-```
-The move does not raise an error with lirc version 0.10.2, which is currently available as PR https://github.com/NixOS/nixpkgs/pull/200558.
-
-### Notify maintainers
-
-@SuperSandro2000 , @pSub
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/200566
+GitHub: https://github.com/NixOS/nixpkgs/pull/200567
+base-commit: 5e147b468e81f74e3ef30226dedfebb4188b31a8
