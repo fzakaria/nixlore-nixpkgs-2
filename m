@@ -1,24 +1,46 @@
-From: "schlichtanders" <schlichtanders@users.noreply.github.com>
+From: "treed" <treed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Quarto
-Date: Thu, 10 Nov 2022 09:40:35 +0000
-Message-ID: <200503@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacsPackages.hamlet-mode: fix build
+Date: Thu, 10 Nov 2022 09:46:21 +0000
+Message-ID: <200504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200503
-X-GitHub-Login: schlichtanders
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200504
+X-GitHub-Login: treed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Quarto® is an open-source scientific and technical publishing system built on [Pandoc](https://pandoc.org/)
 
-**Metadata**
+###### Description of changes
 
-* homepage URL: https://quarto.org/
-* source URL: https://github.com/quarto-dev/quarto-cli
-* license: gpl2+
-* platforms: unix, linux, darwin, ...
+This package fails to build (and as far as I can tell always has) due to the maintainer script being unable to parse the maintainer email.
+
+adisbladis made a PR (lightquake/hamlet-mode#10) to fix this back in January, but it hasn't been merged, so this commit just pulls that patch in in order to fix the build for the time being.
+
+ZHF: #199919
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/200503
+GitHub: https://github.com/NixOS/nixpkgs/pull/200504
+base-commit: ec77cad97beef2b96be960ba58c8731defa678ca
