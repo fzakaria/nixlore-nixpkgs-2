@@ -1,22 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uwsgi: fix build on aarch64-darwin
-Date: Thu, 10 Nov 2022 12:31:10 +0000
-Message-ID: <200391.rc1019041865@nixpkgs.nixlore.dev>
-In-Reply-To: <200391.rc1018641715@nixpkgs.nixlore.dev>
-References: <200391@nixpkgs.nixlore.dev> <200391.rc1018641715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buf: Add patch to make TestCyclicImport deterministic
+Date: Thu, 10 Nov 2022 12:31:28 +0000
+Message-ID: <200518.c1310214011@nixpkgs.nixlore.dev>
+In-Reply-To: <200518@nixpkgs.nixlore.dev>
+References: <200518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200391#discussion_r1019041865
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200518#issuecomment-1310214011
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/uwsgi/default.nix b/pkgs/servers/uwsgi/default.nix
-> @@ -77,6 +78,7 @@ stdenv.mkDerivation rec {
->    nativeBuildInputs = [ python3 pkg-config makeWrapper ];
->  
->    buildInputs =  [ jansson pcre libxcrypt ]
-> +              ++ lib.optionals stdenv.isDarwin [ expat zlib ]
+Unfortunately, it seems this patch alone is not sufficient. There's another PR that fixes it for the TestDuplicateSyntheticOneofs check: https://github.com/bufbuild/buf/pull/1579
 
-Done.
+I'll add this one too.
