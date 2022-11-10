@@ -1,19 +1,15 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obsidian: enable wayland flag if NIXOS_OZONE_WL is set
-Date: Thu, 10 Nov 2022 22:43:39 +0000
-Message-ID: <196992.r1176588389@nixpkgs.nixlore.dev>
-In-Reply-To: <196992@nixpkgs.nixlore.dev>
-References: <196992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] openssl_1_1: use less
+Date: Thu, 10 Nov 2022 23:21:52 +0000
+Message-ID: <196906.merged.1668122512@nixpkgs.nixlore.dev>
+In-Reply-To: <196906@nixpkgs.nixlore.dev>
+References: <196906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196992#pullrequestreview-1176588389
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196906
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+Merged into staging as 15a42961b6cd9e7a484277f54885ba1f1a0cead8.
