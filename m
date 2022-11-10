@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buf: remove raboof as maintainer
-Date: Thu, 10 Nov 2022 13:28:44 +0000
-Message-ID: <200520.merged.1668086924@nixpkgs.nixlore.dev>
-In-Reply-To: <200520@nixpkgs.nixlore.dev>
-References: <200520@nixpkgs.nixlore.dev>
+Subject: Re: Unable to use HIP/ROCM with Blender on a 5600G
+Date: Thu, 10 Nov 2022 13:30:15 +0000
+Message-ID: <200467.c1310284949@nixpkgs.nixlore.dev>
+In-Reply-To: <200467@nixpkgs.nixlore.dev>
+References: <200467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200520
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200467#issuecomment-1310284949
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 433cb7b6c26945a2ef8e296f3021744975f093db.
+I've updated the NixOS WIki with a HIP section telling about this solution.
+
+https://nixos.wiki/wiki/AMD_GPU
