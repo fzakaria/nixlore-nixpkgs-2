@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] whitesur-gtk-theme: 2022-08-26 -> 2022-10-27
-Date: Thu, 10 Nov 2022 00:56:55 +0000
-Message-ID: <198263.merged.1668041815@nixpkgs.nixlore.dev>
-In-Reply-To: <198263@nixpkgs.nixlore.dev>
-References: <198263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python310Packages.jupyter_core: 4.9.2 -> 4.11.2
+Date: Thu, 10 Nov 2022 01:22:44 +0000
+Message-ID: <198340.r1174957783@nixpkgs.nixlore.dev>
+In-Reply-To: <198340@nixpkgs.nixlore.dev>
+References: <198340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198263
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198340#pullrequestreview-1174957783
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a4dc86f057932f875c8e989e344463568c46410.
+Approved.
+
+`nixpkgs-review` doesn't seem to have new failures now, macos 10.15, nixos x86_64 & aarch64.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
