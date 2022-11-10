@@ -1,27 +1,27 @@
 From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Various buildNpmPackage fixes
-Date: Thu, 10 Nov 2022 17:02:50 +0000
-Message-ID: <200470.rc1019399868@nixpkgs.nixlore.dev>
+Date: Thu, 10 Nov 2022 17:03:20 +0000
+Message-ID: <200470.rc1019400456@nixpkgs.nixlore.dev>
 In-Reply-To: <200470.patch.6d154cd2744d@nixpkgs.nixlore.dev>
 References: <200470@nixpkgs.nixlore.dev> <200470.patch.6d154cd2744d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200470#discussion_r1019399868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200470#discussion_r1019400456
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/build-support/node/fetch-npm-deps/src/main.rs b/pkgs/build-support/node/fetch-npm-deps/src/main.rs
-> @@ -35,10 +35,29 @@ struct OldPackage {
+> @@ -71,9 +90,14 @@ fn to_new_packages(
 > [...]
-> +    }
-> +}
-> +
-> +impl From<String> for UrlOrString {
-> +    fn from(s: String) -> UrlOrString {
-> +        UrlOrString::String(s)
-> +    }
-> +}
+> -                    package.resolved.as_deref().map(Url::parse).transpose()?
+> +                    package
+> +                        .resolved
+> +                        .as_deref()
+> +                        .map(Url::parse)
+> +                        .transpose()?
+> +                        .map(UrlOrString::from)
+>                  },
 
-Nit: Are these `From` implementations necessary? In the code, it seems like `::from` is called only when we already know that it's transforming a `Url` to a `UrlOrString`, and I feel like doing so explicitly reads clearer in that case.
+Nit: I'm not sure, but wonder if the code can read clearer using the `UrlOrString` trick for version and resolved.
