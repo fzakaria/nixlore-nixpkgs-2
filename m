@@ -1,15 +1,15 @@
-From: "Meerschwein" <Meerschwein@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: luks initrd module segfaults with yubikey
-Date: Thu, 10 Nov 2022 16:24:37 +0000
-Message-ID: <200405.c1310552957@nixpkgs.nixlore.dev>
-In-Reply-To: <200405@nixpkgs.nixlore.dev>
-References: <200405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt: 0.40.0 -> 0.40.1
+Date: Thu, 10 Nov 2022 16:26:07 +0000
+Message-ID: <200529.merged.1668097567@nixpkgs.nixlore.dev>
+In-Reply-To: <200529@nixpkgs.nixlore.dev>
+References: <200529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200405#issuecomment-1310552957
-X-GitHub-Login: Meerschwein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200529
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran into the same problem and found [this issue](https://github.com/sgillespie/nixos-yubikey-luks/issues/6) which mentioned disabling touch on the yubikey. That worked for me.
+Merged into master as df86fffdc5a04948ba92aa5cc6dc19279d767f55.
