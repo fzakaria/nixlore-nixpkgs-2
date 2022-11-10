@@ -1,31 +1,19 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: "ianmjones" <ianmjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/tools/security/cryptomator/default.nix
-Date: Thu, 10 Nov 2022 21:11:46 +0000
-Message-ID: <200590.patch.1cbe7fb7e3df@nixpkgs.nixlore.dev>
-In-Reply-To: <200590@nixpkgs.nixlore.dev>
-References: <200590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wails: 2.1.0 -> 2.2.0
+Date: Thu, 10 Nov 2022 21:19:54 +0000
+Message-ID: <200582.c1310905090@nixpkgs.nixlore.dev>
+In-Reply-To: <200582@nixpkgs.nixlore.dev>
+References: <200582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200590/commits/1cbe7fb7e3dfaefb90601bfbad3dab18f70c922e
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200582#issuecomment-1310905090
+X-GitHub-Login: ianmjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/tools/security/cryptomator/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+Result of `nixpkgs-review pr 200582` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/cryptomator/default.nix b/pkgs/tools/security/cryptomator/default.nix
-index 912f8be86872..a7341ef79d9b 100644
---- a/pkgs/tools/security/cryptomator/default.nix
-+++ b/pkgs/tools/security/cryptomator/default.nix
-@@ -35,7 +35,6 @@ let
-       find $out/.m2 -type f -iname '*.pom' -exec sed -i -e 's/\r\+$//' {} \;
-     '';
- 
--    outputHashAlgo = "sha256";
-     outputHashMode = "recursive";
-     outputHash = "sha256-2nCaSL7OlS9f+PZPh0YiMvnjOaAqlQimkKWDSjSP+bQ=";
- 
+  1 package built:
+
+- wails
