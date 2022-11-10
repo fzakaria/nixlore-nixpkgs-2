@@ -1,42 +1,101 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python310Packages.pytest-xdist: 2.5.0 -> 3.1.0
-Date: Thu, 10 Nov 2022 20:50:31 +0000
-Message-ID: <200586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python310Packages.pytest-xdist: 2.5.0 -> 3.1.0
+Date: Thu, 10 Nov 2022 20:50:32 +0000
+Message-ID: <200586.patch.5ae6279e49fd@nixpkgs.nixlore.dev>
+In-Reply-To: <200586@nixpkgs.nixlore.dev>
+References: <200586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200586/commits/5ae6279e49fd7eb85fb7d8f83c34a931bb7f6c73
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we add a setup hook to pytest-forked instead?
-
-###### Description of changes
 https://github.com/pytest-dev/pytest-xdist/blob/v3.1.0/CHANGELOG.rst
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200586
-base-commit: 32abe81551f18f668e21e1397b0d2c920a1e7037
+ .../python-modules/pytest-xdist/default.nix   | 31 ++++++++++++++-----
+ .../python-modules/pytest-xdist/setup-hook.sh |  9 ------
+ 2 files changed, 23 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-xdist/default.nix b/pkgs/development/python-modules/pytest-xdist/default.nix
+index b17b6f2f763a..9efbd95cff83 100644
+--- a/pkgs/development/python-modules/pytest-xdist/default.nix
++++ b/pkgs/development/python-modules/pytest-xdist/default.nix
+@@ -7,32 +7,47 @@
+ , filelock
+ , execnet
+ , pytest
+-, pytest-forked
+ , psutil
+-, pexpect
++, setproctitle
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pytest-xdist";
+-  version = "2.5.0";
++  version = "3.1.0";
+   disabled = pythonOlder "3.6";
+ 
++  format = "pyproject";
++
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-RYDeyj/wTdsqxT66Oddstd1e3qwFDLb7x2iw3XErTt8=";
++    hash = "sha256-QP2481RJIcXfzUhqwIDOIocOcdgs7W0uePqXwq3dSAw=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools-scm ];
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
++
+   buildInputs = [
+     pytest
+   ];
+-  checkInputs = [ pytestCheckHook filelock pexpect ];
+-  propagatedBuildInputs = [ execnet pytest-forked psutil ];
++
++  propagatedBuildInputs = [
++    execnet
++  ];
++
++  checkInputs = [
++    filelock
++    pytestCheckHook
++  ];
++
++  passthru.optional-dependencies = {
++    psutil = [ psutil ];
++    setproctitle = [ setproctitle ];
++  };
+ 
+   pytestFlagsArray = [
+     # pytest can already use xdist at this point
+     "--numprocesses=$NIX_BUILD_CORES"
+-    "--forked"
+   ];
+ 
+   # access file system
+diff --git a/pkgs/development/python-modules/pytest-xdist/setup-hook.sh b/pkgs/development/python-modules/pytest-xdist/setup-hook.sh
+index 61d0f64d1a4d..4c6473cea64d 100644
+--- a/pkgs/development/python-modules/pytest-xdist/setup-hook.sh
++++ b/pkgs/development/python-modules/pytest-xdist/setup-hook.sh
+@@ -1,16 +1,7 @@
+ pytestXdistHook() {
+     pytestFlagsArray+=(
+         "--numprocesses=$NIX_BUILD_CORES"
+-        "--forked"
+     )
+-
+-    # Using --forked on darwin leads to crashes when fork safety is
+-    # enabled. This often happens when urllib tries to request proxy
+-    # settings on MacOS through `urllib.request.getproxies()`
+-    # - https://github.com/python/cpython/issues/77906
+-    if [[ "$OSTYPE" == "darwin"* ]]; then
+-        export OBJC_DISABLE_INITIALIZE_FORK_SAFETY=YES
+-    fi
+ }
+ 
+ # the flags should be added before pytestCheckHook runs so
