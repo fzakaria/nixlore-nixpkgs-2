@@ -1,45 +1,89 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gns3-server,gns3-gui: 2.2.34 -> 2.2.35.1
-Date: Thu, 10 Nov 2022 22:41:06 +0000
-Message-ID: <200598@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gns3-server,gns3-gui: 2.2.34 -> 2.2.35.1
+Date: Thu, 10 Nov 2022 22:41:07 +0000
+Message-ID: <200598.patch.7d5785de2bf2@nixpkgs.nixlore.dev>
+In-Reply-To: <200598@nixpkgs.nixlore.dev>
+References: <200598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200598/commits/7d5785de2bf23f9a2d1f756e8c9ce7f51c6759e3
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-* Upgrade to 2.2.35.1
-  * https://github.com/GNS3/gns3-gui/compare/v2.2.34...v2.2.35.1
-  * https://github.com/GNS3/gns3-server/compare/v2.2.34...v2.2.35.1
-
-* Also clean unused code in another commit
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200598
-base-commit: 2a63e4f90282e9080efba2e1a96440f9ab4b42b0
+ pkgs/applications/networking/gns3/default.nix |  6 +++---
+ pkgs/applications/networking/gns3/gui.nix     |  4 +---
+ pkgs/applications/networking/gns3/server.nix  | 10 ++--------
+ 3 files changed, 6 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/applications/networking/gns3/default.nix b/pkgs/applications/networking/gns3/default.nix
+index 44c9477c1c43..324403808fea 100644
+--- a/pkgs/applications/networking/gns3/default.nix
++++ b/pkgs/applications/networking/gns3/default.nix
+@@ -3,7 +3,7 @@
+ }:
+ 
+ let
+-  stableVersion = "2.2.34";
++  stableVersion = "2.2.35.1";
+   previewVersion = stableVersion;
+   addVersion = args:
+     let version = if args.stable then stableVersion else previewVersion;
+@@ -27,8 +27,8 @@ let
+   };
+   mkGui = args: libsForQt5.callPackage (import ./gui.nix (addVersion args // extraArgs)) { };
+   mkServer = args: callPackage (import ./server.nix (addVersion args // extraArgs)) { };
+-  guiSrcHash = "sha256-1YsVMrUYI46lJZbPjf3jnOFDr9Hp54m8DVMz9y4dvVc=";
+-  serverSrcHash = "sha256-h4d9s+QvqN/EFV97rPRhQiyC06wkZ9C2af9gx1Z/x/8=";
++  guiSrcHash = "sha256-iVvADwIp01HeZoDayvH1dilYRHRkRBTBR3Fh395JBq0=";
++  serverSrcHash = "sha256-41dbiSjvmsDNYr9/rRkeQVOnPSVND34xx1SNknCgHfc=";
+ 
+ in {
+   guiStable = mkGui {
+diff --git a/pkgs/applications/networking/gns3/gui.nix b/pkgs/applications/networking/gns3/gui.nix
+index be08fe4f4c76..b6db36339e3a 100644
+--- a/pkgs/applications/networking/gns3/gui.nix
++++ b/pkgs/applications/networking/gns3/gui.nix
+@@ -55,10 +55,8 @@ in python.pkgs.buildPythonPackage rec {
+ 
+   postPatch = ''
+     substituteInPlace requirements.txt \
+-      --replace "sentry-sdk==" "sentry-sdk>=" \
+       --replace "psutil==" "psutil>=" \
+-      --replace "distro==" "distro>=" \
+-      --replace "setuptools==" "setuptools>="
++      --replace "jsonschema>=4.17.0,<4.18" "jsonschema"
+   '';
+ 
+   meta = with lib; {
+diff --git a/pkgs/applications/networking/gns3/server.nix b/pkgs/applications/networking/gns3/server.nix
+index a07409810c01..94fbd403e612 100644
+--- a/pkgs/applications/networking/gns3/server.nix
++++ b/pkgs/applications/networking/gns3/server.nix
+@@ -33,15 +33,8 @@ in python.pkgs.buildPythonApplication {
+ 
+   postPatch = ''
+     substituteInPlace requirements.txt \
+-      --replace "aiohttp==" "aiohttp>=" \
+-      --replace "aiofiles==" "aiofiles>=" \
+-      --replace "Jinja2==" "Jinja2>=" \
+-      --replace "sentry-sdk==" "sentry-sdk>=" \
+-      --replace "async-timeout==" "async-timeout>=" \
+       --replace "psutil==" "psutil>=" \
+-      --replace "distro==" "distro>=" \
+-      --replace "py-cpuinfo==" "py-cpuinfo>=" \
+-      --replace "setuptools==" "setuptools>="
++      --replace "jsonschema>=4.17.0,<4.18" "jsonschema"
+   '';
+ 
+   propagatedBuildInputs = with python.pkgs; [
+@@ -50,6 +43,7 @@ in python.pkgs.buildPythonApplication {
+     aiohttp-cors
+     async_generator
+     distro
++    importlib-resources
+     jinja2
+     jsonschema
+     multidict
