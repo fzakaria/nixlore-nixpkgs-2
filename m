@@ -1,16 +1,21 @@
 From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to use HIP/ROCM with Blender on a 5600G
-Date: Thu, 10 Nov 2022 14:10:37 +0000
-Message-ID: <200467.c1310335646@nixpkgs.nixlore.dev>
-In-Reply-To: <200467@nixpkgs.nixlore.dev>
-References: <200467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amdvlk: 2022.Q4.4 -> 2023.Q1.1
+Date: Thu, 10 Nov 2022 14:11:39 +0000
+Message-ID: <200532.r1175854047@nixpkgs.nixlore.dev>
+In-Reply-To: <200532@nixpkgs.nixlore.dev>
+References: <200532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200467#issuecomment-1310335646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200532#pullrequestreview-1175854047
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixos-unstable has the `blender-hip` package. The default blender package has no hip support because hip and its dependencies increase the closure size by a lot.
-Looking at the blender code again, the first entry searches just for the library name. So probably one can just set `LD_LIBRARY_PATH` instead of relying on some global directory?
+Changes requested.
+
+This doesn’t work for me, vulkaninfo reports
+```
+libz.so.1: cannot open shared object file: No such file or directory
+```
+Not yet sure why.
