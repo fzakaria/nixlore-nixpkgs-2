@@ -1,36 +1,23 @@
-From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpich: 4.0.2 -> 4.0.3
-Date: Thu, 10 Nov 2022 09:54:33 +0000
-Message-ID: <200506.patch.b2eda58270a9@nixpkgs.nixlore.dev>
-In-Reply-To: <200506@nixpkgs.nixlore.dev>
-References: <200506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-web: convert to buildNpmPackage
+Date: Thu, 10 Nov 2022 09:58:27 +0000
+Message-ID: <200475.c1310036924@nixpkgs.nixlore.dev>
+In-Reply-To: <200475@nixpkgs.nixlore.dev>
+References: <200475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200506/commits/b2eda58270a9b863da085f92fd2c0bc301212956
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200475#issuecomment-1310036924
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mpich/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hey! Thank you for the PR! First let me thank you for your work on `buildNpmPackage`, it looks amazing and quite handy.
 
-diff --git a/pkgs/development/libraries/mpich/default.nix b/pkgs/development/libraries/mpich/default.nix
-index 60e543c46296..14dddf1f29fd 100644
---- a/pkgs/development/libraries/mpich/default.nix
-+++ b/pkgs/development/libraries/mpich/default.nix
-@@ -11,11 +11,11 @@ assert (ch4backend.pname == "ucx" || ch4backend.pname == "libfabric");
- 
- stdenv.mkDerivation  rec {
-   pname = "mpich";
--  version = "4.0.2";
-+  version = "4.0.3";
- 
-   src = fetchurl {
-     url = "https://www.mpich.org/static/downloads/${version}/mpich-${version}.tar.gz";
--    sha256 = "0hnxvqhhscp3h70zf538dhqz9jwmqpwwnj3fqabdk8nli6lg2hjs";
-+    sha256 = "sha256-F0BuqQpu1OzVvjnJ3cv6yTQ+arT3esToxevko+O2xQE=";
-   };
- 
-   configureFlags = [
+But at the risk of being a joy killer, is this what we want for `jellyfin-web`? I think `buildNpmPackage` is amazing for rapid packaging, and in the case where `node2nix` isn't feasible. The reason I think that we still want to use `node2nix` is for transparency / auditability: doing `nix path-info -r --derivation` on `jellyfin-web` with `node2nix` does tell you which NPM packages are used, and you can automatically audit if some of them have CVEs (with [vulnix](https://github.com/flyingcircusio/vulnix) for example). Having a FOD makes us lose that property, unfortunately.
+
+I do love the amount of deletion, but since a lot of lines are generated code, I wouldn't consider them a maintenance burden or technical debt. The `web.nix` and `web-update.sh` files seem quite simple to me.
+
+What are you thoughts on this?
+
+On a lighter note, just the fact that you managed to package the `jellyfin-web` that quickly is a feat in my opinion, congrats!
