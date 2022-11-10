@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sparrow: 1.6.5 -> 1.7.0
-Date: Wed, 09 Nov 2022 17:14:44 +0000
-Message-ID: <186508.merged.1668014084@nixpkgs.nixlore.dev>
-In-Reply-To: <186508@nixpkgs.nixlore.dev>
-References: <186508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-appservice-discord: 1.0.0 -> 3.1.0
+Date: Thu, 10 Nov 2022 01:59:38 +0000
+Message-ID: <186316.c1309663852@nixpkgs.nixlore.dev>
+In-Reply-To: <186316@nixpkgs.nixlore.dev>
+References: <186316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186508
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/186316#issuecomment-1309663852
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4de670efd3baab67dcbe7f88d7ae1571aa1c28f6.
+> `pkgs.matrix-sdk-crypto-nodejs` does not seem to build anymore on master as of today. I propose that we include this lib later when it will be actually needed by this bridge and fixed.
+
+Now that it does build, do you want to add it?
