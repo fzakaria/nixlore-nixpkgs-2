@@ -1,39 +1,28 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_5/5]_terraform-providers.tencentcloud:_1.78.8_=E2=86=92_?= =?utf-8?q?1.78.9?=
-Date: Thu, 10 Nov 2022 03:41:03 +0000
-Message-ID: <200471.patch.afbd4233c8d1@nixpkgs.nixlore.dev>
-In-Reply-To: <200471@nixpkgs.nixlore.dev>
-References: <200471@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] Added support for aarm64 , adding snick as maintainer for indilib
+Date: Thu, 10 Nov 2022 03:47:30 +0000
+Message-ID: <200472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200471/commits/afbd4233c8d1bd2038d489808d1c3841b26ec1a4
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200472
+X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hi @hjones2199 , 
+I'm one of the developers for sky360.org and I want to add support for indilib QHY firmwares  for raspberry pi 4. Was wondering if you can share some thoughts? 
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 9ce284f03f76..6fe52ab7b895 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1120,13 +1120,13 @@
-     "version": "0.13.5"
-   },
-   "tencentcloud": {
--    "hash": "sha256-DvH8+Be2AVwsNoDrNlCG8/Uve2EKcuan3qUsJynreHw=",
-+    "hash": "sha256-vVwfKzA6qK6VzRRlYPEqL1QPlpiruD8JZRL6oF/u62w=",
-     "owner": "tencentcloudstack",
-     "provider-source-address": "registry.terraform.io/tencentcloudstack/tencentcloud",
-     "repo": "terraform-provider-tencentcloud",
--    "rev": "v1.78.8",
-+    "rev": "v1.78.9",
-     "vendorHash": null,
--    "version": "1.78.8"
-+    "version": "1.78.9"
-   },
-   "tfe": {
-     "hash": "sha256-MDlRwB2iVi/Rv7/UtukI6mIDImz8Gnpm5Qv5R6EDpiU=",
+I created 3 issues with some dependencies to start. 
+
+ #200135 'indi-full' support for aarch64 
+ #200154 QHY CCD SDK 
+ #200152 fxload does not support USB3 devices using the -fx3 flag 
+
+Best,
+
+snick
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200472
+base-commit: 58930f0b7f3171d398fbc7b297ff0a8eb18de537
