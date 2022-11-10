@@ -1,15 +1,19 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba: 4.15.5 -> 4.16.2
-Date: Thu, 10 Nov 2022 15:12:41 +0000
-Message-ID: <179258.c1310439433@nixpkgs.nixlore.dev>
-In-Reply-To: <179258@nixpkgs.nixlore.dev>
-References: <179258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] gdal: 3.4.2 -> 3.5.2
+Date: Thu, 10 Nov 2022 19:19:29 +0000
+Message-ID: <179406.c1310784321@nixpkgs.nixlore.dev>
+In-Reply-To: <179406@nixpkgs.nixlore.dev>
+References: <179406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179258#issuecomment-1310439433
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179406#issuecomment-1310784321
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #200545 for an update to 4.17.2
+Does
+
+> Should we add `boost`, `icu`, and `harfbuzz` to mapnik's `propagatedBuildInputs`?
+
+not help with that?
