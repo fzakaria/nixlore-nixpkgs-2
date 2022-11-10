@@ -1,19 +1,15 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd: 2.5.1 -> 2.5.2
-Date: Thu, 10 Nov 2022 19:37:50 +0000
-Message-ID: <200184.r1176384021@nixpkgs.nixlore.dev>
-In-Reply-To: <200184@nixpkgs.nixlore.dev>
-References: <200184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-22.05] poetry2nix: 1.31.0 -> 1.36.0
+Date: Thu, 10 Nov 2022 20:12:18 +0000
+Message-ID: <200496.c1310840169@nixpkgs.nixlore.dev>
+In-Reply-To: <200496@nixpkgs.nixlore.dev>
+References: <200496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200184#pullrequestreview-1176384021
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200496#issuecomment-1310840169
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Did not tested but diff, changelog and ofborg LGTM.
-
-Reviewed-by: bryanasdev000 <bryanasdev000@users.noreply.github.com>
+Looks like parts of the tree outside of `pkgs/development/tools/poetry2nix` would be necessary for this to build. I'll try going slower, splitting this into several PRs.
