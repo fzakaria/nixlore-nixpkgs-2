@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimix-gtk-themes: 2022-04-24 -> 2022-10-30
-Date: Thu, 10 Nov 2022 00:57:20 +0000
-Message-ID: <198745.merged.1668041840@nixpkgs.nixlore.dev>
-In-Reply-To: <198745@nixpkgs.nixlore.dev>
-References: <198745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpftools: fix build on ppc64le
+Date: Thu, 10 Nov 2022 01:17:28 +0000
+Message-ID: <198587.rc1018560753@nixpkgs.nixlore.dev>
+In-Reply-To: <198587.rc1018437434@nixpkgs.nixlore.dev>
+References: <198587@nixpkgs.nixlore.dev> <198587.rc1018437434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198745
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198587#discussion_r1018560753
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4926fc87fcbedf3e7485486c0e1bd58624d49d2.
+> diff --git a/pkgs/os-specific/linux/bpftools/default.nix b/pkgs/os-specific/linux/bpftools/default.nix
+> @@ -15,7 +15,12 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-xDalSMcxLOb8WjRyy+rYle749ShB++fHH9jki9/isLo=";
+>    };
+>  
+> -  patches = [ ./strip-binary-name.patch ];
+> +  patches = [
+> +    ./strip-binary-name.patch
+> +  ] ++ lib.optionals stdenv.hostPlatform.isPower64 [
+
+Done, the patch is applied on all platforms.
