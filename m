@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alfaview: 8.54.0 -> 8.57.0
-Date: Thu, 10 Nov 2022 13:21:17 +0000
-Message-ID: <197915.merged.1668086477@nixpkgs.nixlore.dev>
-In-Reply-To: <197915@nixpkgs.nixlore.dev>
-References: <197915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlang: 2022.20 -> 2022.43
+Date: Thu, 10 Nov 2022 14:54:57 +0000
+Message-ID: <197942.c1310414961@nixpkgs.nixlore.dev>
+In-Reply-To: <197942@nixpkgs.nixlore.dev>
+References: <197942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197915
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197942#issuecomment-1310414961
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2d6d737a844018d85052f281d932a404bc48fb4.
+IIRC we don't use ``tcc`` for this despite it being a default for vlang, somewhere it gets included again.
+The solution should be to comment out the linking to ``libgc.a``
+We want to only be linking with gcc's libs.
