@@ -1,15 +1,17 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nvtop: 2.0.4 -> 3.0.1
-Date: Thu, 10 Nov 2022 21:15:55 +0000
-Message-ID: <199894.c1310900572@nixpkgs.nixlore.dev>
+Date: Thu, 10 Nov 2022 21:17:25 +0000
+Message-ID: <199894.c1310901871@nixpkgs.nixlore.dev>
 In-Reply-To: <199894@nixpkgs.nixlore.dev>
 References: <199894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199894#issuecomment-1310900572
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199894#issuecomment-1310901871
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1395
