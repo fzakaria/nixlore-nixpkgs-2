@@ -1,32 +1,21 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buf: remove raboof as maintainer
-Date: Thu, 10 Nov 2022 11:56:59 +0000
-Message-ID: <200520.patch.054bdf8e9be8@nixpkgs.nixlore.dev>
-In-Reply-To: <200520@nixpkgs.nixlore.dev>
-References: <200520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_4_9: remove
+Date: Thu, 10 Nov 2022 11:57:05 +0000
+Message-ID: <200218.c1310175741@nixpkgs.nixlore.dev>
+In-Reply-To: <200218@nixpkgs.nixlore.dev>
+References: <200218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200520/commits/054bdf8e9be816529481e2fe8481c87987343932
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200218#issuecomment-1310175741
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't currently use protobuf as heavily, and there are two
-other maintainers listed.
----
- pkgs/development/tools/buf/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+If it's going to be EOL soon and we won't have it in the stable release, I don't see why we should carry it in unstable.
 
-diff --git a/pkgs/development/tools/buf/default.nix b/pkgs/development/tools/buf/default.nix
-index 5d5e4084085d..67c58a5ae5d4 100644
---- a/pkgs/development/tools/buf/default.nix
-+++ b/pkgs/development/tools/buf/default.nix
-@@ -73,6 +73,6 @@ buildGoModule rec {
-     changelog = "https://github.com/bufbuild/buf/releases/tag/v${version}";
-     description = "Create consistent Protobuf APIs that preserve compatibility and comply with design best-practices";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ raboof jk lrewega ];
-+    maintainers = with maintainers; [ jk lrewega ];
-   };
- }
+These older kernels are around in case someone needs them for some fringe use-case and because their maintenance burden for us is basically 0. We don't *need* to keep them.  
+
+We could drop everything except the latest release and maybe the latest LTS kernel and it'd be a perfectly acceptable thing to do for a distro. Fedora and Arch do that respectively. It's just more likely that we break someone's fringe use-case by removing more recent kernels which is why I don't like that idea but we totally could.
+
+I like the simplicity of keeping the same set of kernels in all maintained releases.
