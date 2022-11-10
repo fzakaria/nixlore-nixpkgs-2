@@ -1,40 +1,57 @@
-From: =?utf-8?q?Kasper_Ga=C5=82kowski?= <k@galkowski.xyz>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] lispPackages_new: fix for patched sources not being picked up
-Date: Thu, 10 Nov 2022 18:52:30 +0000
-Message-ID: <200573.patch.f9e9336207b9@nixpkgs.nixlore.dev>
-In-Reply-To: <200573@nixpkgs.nixlore.dev>
-References: <200573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lirc: 0.10.1 -> 0.10.2
+Date: Thu, 10 Nov 2022 18:57:49 +0000
+Message-ID: <200558.c1310761286@nixpkgs.nixlore.dev>
+In-Reply-To: <200558@nixpkgs.nixlore.dev>
+References: <200558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200573/commits/f9e9336207b9a67b65f859783d502f096a27bf8e
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200558#issuecomment-1310761286
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/lisp-modules-new/lisp-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 200558` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/lisp-modules-new/lisp-packages.nix b/pkgs/development/lisp-modules-new/lisp-packages.nix
-index 913296e9fce3..aebcfdb1878e 100644
---- a/pkgs/development/lisp-modules-new/lisp-packages.nix
-+++ b/pkgs/development/lisp-modules-new/lisp-packages.nix
-@@ -197,7 +197,7 @@ let
-         #
-         # NOTE: It's important to read files from `src` instead of
-         # from pwd to get go-to-definition working with SLIME
--        export CL_SOURCE_REGISTRY=$CL_SOURCE_REGISTRY:${src}//
-+        export CL_SOURCE_REGISTRY=$CL_SOURCE_REGISTRY:$src//
- 
-         # Similiarily for native deps
-         export LD_LIBRARY_PATH=${makeLibraryPath nativeLibs}:$LD_LIBRARY_PATH
-@@ -205,7 +205,7 @@ let
- 
-         # Make asdf compile from `src` to pwd and load `lispLibs`
-         # from storeDir. Otherwise it could try to recompile lisp deps.
--        export ASDF_OUTPUT_TRANSLATIONS="${src}:$(pwd):${storeDir}:${storeDir}"
-+        export ASDF_OUTPUT_TRANSLATIONS="$src:$(pwd):${storeDir}:${storeDir}"
- 
-         # track lisp dependencies for graph generation
-         # TODO: Do the propagation like for lisp, native and java like this:
+  39 packages built:
+
+- audacious
+- audacious-plugins
+- cadence
+- dvdstyler
+- fbida
+- fgallery
+- geeqie
+- gjay
+- kodi (kodiPackages.kodi)
+- kodi-gbm
+- kodi-wayland
+- kodiPackages.a4ksubtitles
+- kodiPackages.archive_tool
+- kodiPackages.iagl
+- kodiPackages.inputstream-adaptive
+- kodiPackages.inputstream-ffmpegdirect
+- kodiPackages.inputstream-rtmp
+- kodiPackages.invidious
+- kodiPackages.joystick
+- kodiPackages.kodi-platform
+- kodiPackages.libretro
+- kodiPackages.libretro-genplus
+- kodiPackages.libretro-mgba
+- kodiPackages.libretro-snes9x
+- kodiPackages.netflix
+- kodiPackages.pvr-hdhomerun
+- kodiPackages.pvr-hts
+- kodiPackages.pvr-iptvsimple
+- kodiPackages.steam-controller
+- kodiPackages.vfs-libarchive
+- kodiPackages.vfs-sftp
+- kodiPackages.visualization-waveform
+- lirc (python310Packages.lirc)
+- paprefs
+- pulseaudioFull
+- python39Packages.lirc
+- rhythmbox
+- rosegarden
+- xine-ui
