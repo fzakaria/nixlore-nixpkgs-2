@@ -1,15 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "RyanGibb" <RyanGibb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to use HIP/ROCM with Blender on a 5600G
-Date: Thu, 10 Nov 2022 10:08:31 +0000
-Message-ID: <200467.c1310051007@nixpkgs.nixlore.dev>
-In-Reply-To: <200467@nixpkgs.nixlore.dev>
-References: <200467@nixpkgs.nixlore.dev>
+Subject: Re: `nix-rebuild` doesn't work for targets with a different architecture
+Date: Thu, 10 Nov 2022 10:13:01 +0000
+Message-ID: <200398.c1310056498@nixpkgs.nixlore.dev>
+In-Reply-To: <200398@nixpkgs.nixlore.dev>
+References: <200398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200467#issuecomment-1310051007
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200398#issuecomment-1310056498
+X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We patch our blender for HIP support, so if you want to use unpatched blender, you need to make `/opt/rocm/hip` available in a chroot or so. https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/misc/blender/default.nix#L91-L94
+Looks like it!
