@@ -1,123 +1,63 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "tboerger" <tboerger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gns3-server,gns3-gui: clean
-Date: Thu, 10 Nov 2022 22:41:08 +0000
-Message-ID: <200598.patch.e0b64413b053@nixpkgs.nixlore.dev>
-In-Reply-To: <200598@nixpkgs.nixlore.dev>
-References: <200598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jellyseerr: init at 1.2.1
+Date: Thu, 10 Nov 2022 22:45:46 +0000
+Message-ID: <200599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200598/commits/e0b64413b0531f927c88cc0d9d36b1584c4b6304
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200599
+X-GitHub-Login: tboerger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/gns3/default.nix |  7 +------
- pkgs/applications/networking/gns3/gui.nix     | 14 ++------------
- pkgs/applications/networking/gns3/server.nix  | 14 ++------------
- 3 files changed, 5 insertions(+), 30 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/networking/gns3/default.nix b/pkgs/applications/networking/gns3/default.nix
-index 324403808fea..b17986daf588 100644
---- a/pkgs/applications/networking/gns3/default.nix
-+++ b/pkgs/applications/networking/gns3/default.nix
-@@ -12,18 +12,13 @@ let
-   extraArgs = rec {
-     mkOverride = attrname: version: sha256:
-       self: super: {
--        ${attrname} = super.${attrname}.overridePythonAttrs (oldAttrs: {
-+        "${attrname}" = super."${attrname}".overridePythonAttrs (oldAttrs: {
-           inherit version;
-           src = oldAttrs.src.override {
-             inherit version sha256;
-           };
-         });
-       };
--    commonOverrides = [
--      (self: super: {
--        jsonschema = super.jsonschema_3;
--      })
--    ];
-   };
-   mkGui = args: libsForQt5.callPackage (import ./gui.nix (addVersion args // extraArgs)) { };
-   mkServer = args: callPackage (import ./server.nix (addVersion args // extraArgs)) { };
-diff --git a/pkgs/applications/networking/gns3/gui.nix b/pkgs/applications/networking/gns3/gui.nix
-index b6db36339e3a..756cbd7c8b97 100644
---- a/pkgs/applications/networking/gns3/gui.nix
-+++ b/pkgs/applications/networking/gns3/gui.nix
-@@ -3,25 +3,15 @@
- , version
- , sha256Hash
- , mkOverride
--, commonOverrides
- }:
- 
- { lib
- , python3
- , fetchFromGitHub
- , wrapQtAppsHook
--, packageOverrides ? self: super: {}
- }:
- 
--let
--  defaultOverrides = commonOverrides ++ [
--  ];
--
--  python = python3.override {
--    packageOverrides = lib.foldr lib.composeExtensions (self: super: { }) ([ packageOverrides ] ++ defaultOverrides);
--  };
--
--in python.pkgs.buildPythonPackage rec {
-+python3.pkgs.buildPythonPackage rec {
-   pname = "gns3-gui";
-   inherit version;
- 
-@@ -36,7 +26,7 @@ in python.pkgs.buildPythonPackage rec {
-     wrapQtAppsHook
-   ];
- 
--  propagatedBuildInputs = with python.pkgs; [
-+  propagatedBuildInputs = with python3.pkgs; [
-     distro
-     jsonschema
-     psutil
-diff --git a/pkgs/applications/networking/gns3/server.nix b/pkgs/applications/networking/gns3/server.nix
-index 94fbd403e612..5eee199d6915 100644
---- a/pkgs/applications/networking/gns3/server.nix
-+++ b/pkgs/applications/networking/gns3/server.nix
-@@ -3,24 +3,14 @@
- , version
- , sha256Hash
- , mkOverride
--, commonOverrides
- }:
- 
- { lib
- , python3
- , fetchFromGitHub
--, packageOverrides ? self: super: {}
- }:
- 
--let
--  defaultOverrides = commonOverrides ++ [
--  ];
--
--  python = python3.override {
--    packageOverrides = lib.foldr lib.composeExtensions (self: super: { }) ([ packageOverrides ] ++ defaultOverrides);
--  };
--
--in python.pkgs.buildPythonApplication {
-+python3.pkgs.buildPythonApplication {
-   pname = "gns3-server";
-   inherit version;
- 
-@@ -37,7 +27,7 @@ in python.pkgs.buildPythonApplication {
-       --replace "jsonschema>=4.17.0,<4.18" "jsonschema"
-   '';
- 
--  propagatedBuildInputs = with python.pkgs; [
-+  propagatedBuildInputs = with python3.pkgs; [
-     aiofiles
-     aiohttp
-     aiohttp-cors
+Initialize new package for jellyseer. Fixes https://github.com/NixOS/nixpkgs/issues/176432
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Generally this package is building fine, except that it for any reason is missing the sqlite3 NodeJS dependency. Maybe somebody who already packaged NodeJS applications got an idea what is happening here?
+```
+❯ /nix/store/xf7lr35h4cilfvkshs24gfv9l60phcxf-jellyseerr-1.2.1/bin/jellyseerr
+/nix/store/nnlqlihcnvjdd66jjlmr9dpcf1813snm-jellyseerr-modules-1.2.1/deps/jellyseerr/node_modules/typeorm/driver/sqlite/SqliteDriver.js:130
+            throw new DriverPackageNotInstalledError_1.DriverPackageNotInstalledError("SQLite", "sqlite3");
+            ^
+
+DriverPackageNotInstalledError: SQLite package has not been found installed. Try to install it: npm install sqlite3 --save
+    at SqliteDriver.loadDependencies (/nix/store/nnlqlihcnvjdd66jjlmr9dpcf1813snm-jellyseerr-modules-1.2.1/deps/jellyseerr/node_modules/typeorm/driver/sqlite/SqliteDriver.js:130:19)
+    at new SqliteDriver (/nix/store/nnlqlihcnvjdd66jjlmr9dpcf1813snm-jellyseerr-modules-1.2.1/deps/jellyseerr/node_modules/typeorm/driver/sqlite/SqliteDriver.js:29:14)
+    at DriverFactory.create (/nix/store/nnlqlihcnvjdd66jjlmr9dpcf1813snm-jellyseerr-modules-1.2.1/deps/jellyseerr/node_modules/typeorm/driver/DriverFactory.js:44:24)
+    at new DataSource (/nix/store/nnlqlihcnvjdd66jjlmr9dpcf1813snm-jellyseerr-modules-1.2.1/deps/jellyseerr/node_modules/typeorm/data-source/DataSource.js:49:59)
+    at Object.<anonymous> (/nix/store/xf7lr35h4cilfvkshs24gfv9l60phcxf-jellyseerr-1.2.1/libexec/jellyseerr/deps/jellyseerr/dist/datasource.js:32:20)
+    at Module._compile (node:internal/modules/cjs/loader:1159:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1213:10)
+    at Module.load (node:internal/modules/cjs/loader:1037:32)
+    at Module._load (node:internal/modules/cjs/loader:878:12)
+    at Module.require (node:internal/modules/cjs/loader:1061:19)
+
+Node.js v18.12.1
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200599
+base-commit: 2a63e4f90282e9080efba2e1a96440f9ab4b42b0
