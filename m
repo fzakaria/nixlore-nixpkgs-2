@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: 3.24.2 -> 3.24.3
-Date: Thu, 10 Nov 2022 16:29:27 +0000
-Message-ID: <199277.c1310561385@nixpkgs.nixlore.dev>
-In-Reply-To: <199277@nixpkgs.nixlore.dev>
-References: <199277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.Tirex: 0.6.1 -> 0.7.0
+Date: Thu, 10 Nov 2022 20:44:56 +0000
+Message-ID: <199083.merged.1668113096@nixpkgs.nixlore.dev>
+In-Reply-To: <199083@nixpkgs.nixlore.dev>
+References: <199083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199277#issuecomment-1310561385
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199083
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofBorg build cmake
+Merged into master as 883420d94bf292717b76dae36a1555b5c7026e56.
