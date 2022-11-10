@@ -1,31 +1,48 @@
-From: "Anthony Roussel" <anthony@roussel.dev>
+From: "treed" <treed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] exiftool: add meta.changelog
-Date: Thu, 10 Nov 2022 21:48:16 +0000
-Message-ID: <200593.patch.160b504a8792@nixpkgs.nixlore.dev>
-In-Reply-To: <200593@nixpkgs.nixlore.dev>
-References: <200593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacsPackages.grails: 0.5.0 -> 0.5.1
+Date: Thu, 10 Nov 2022 21:52:50 +0000
+Message-ID: <200594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200593/commits/160b504a879260893597644e215b67abe3effedf
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200594
+X-GitHub-Login: treed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 4a51d9ddd381..a64963af285c 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -12529,7 +12529,7 @@ let
-         Reconyx, Ricoh, Samsung, Sanyo, Sigma/Foveon and Sony.
-       '';
-       homepage = "https://exiftool.org/";
--
-+      changelog = "https://exiftool.org/history.html";
-       license = with lib.licenses; [ gpl1Plus /* or */ artistic2 ];
-       maintainers = with maintainers; [ kiloreux anthonyroussel ];
-       mainProgram = "exiftool";
+###### Description of changes
+
+Fixes build; 0.5.0 was missing parens. I submitted a patch to fix, which was applied shortly thereafter. The build now succeeds, although there are some warnings.
+
+It also bumps the unstable version to match, since it was pointing at 0.5.0 as well. I wasn't sure if this required a separate commit, but I'm happy to do so if needed.
+
+I also wasn't sure if this sort of surgical update was considered fine, or if maybe I should just submit a full melpa update.
+
+ZHF: #199919
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200594
+base-commit: 4a5943d97d0b6dc3a07fbee6298fdcf6d4b1f4fb
