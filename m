@@ -1,41 +1,23 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] palemoon: 31.3.0.1 -> 31.3.1
-Date: Thu, 10 Nov 2022 17:35:06 +0000
-Message-ID: <200562.patch.482668c8601e@nixpkgs.nixlore.dev>
-In-Reply-To: <200562@nixpkgs.nixlore.dev>
-References: <200562@nixpkgs.nixlore.dev>
+Subject: Support for building auditable rust binaries with cargo-auditable
+Date: Thu, 10 Nov 2022 17:40:01 +0000
+Message-ID: <200563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200562/commits/482668c8601ecbd183c8c326d64caa63989d6385
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200563
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4854f55666e42f39677e88621dd2776f2af57012)
----
- pkgs/applications/networking/browsers/palemoon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[cargo-auditable](https://github.com/rust-secure-code/cargo-auditable) is a tool to store the exact versions of dependencies in rust binaries and makes it easier/possible to audit the dependency tree of rust binaries. It was added to nixpkgs in #191821, and there is currently an open RFC to implement this within cargo: (https://github.com/rust-lang/rfcs/pull/2801)
 
-diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
-index aa4e5ed47b4b..3d3339d06b5e 100644
---- a/pkgs/applications/networking/browsers/palemoon/default.nix
-+++ b/pkgs/applications/networking/browsers/palemoon/default.nix
-@@ -45,7 +45,7 @@ assert with lib.strings; (
- 
- stdenv.mkDerivation rec {
-   pname = "palemoon";
--  version = "31.3.0.1";
-+  version = "31.3.1";
- 
-   src = fetchFromGitea {
-     domain = "repo.palemoon.org";
-@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
-     repo = "Pale-Moon";
-     rev = "${version}_Release";
-     fetchSubmodules = true;
--    sha256 = "sha256-qspzTlhK9MRJBsXxmYzl5K6in09LZPvaVc+ibovJAD8=";
-+    sha256 = "sha256-oLtCS5Izdk2ImyzKx2IXkzv6pJp86mvP99P0+XIteRA=";
-   };
- 
-   nativeBuildInputs = [
+Void linux recently integrated this with its build system: https://github.com/void-linux/void-packages/pull/40272, and thank you @jcgruenhage for the suggestion
+
+- [x] `auditable` option in `buildRustPackage`
+  - [x] Initial implementation https://github.com/NixOS/nixpkgs/pull/204686
+  - [x] Make it the default https://github.com/NixOS/nixpkgs/pull/223320
+- [ ] `auditable` option in `buildRustCrate` (Is this possible?)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/200563
