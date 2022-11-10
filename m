@@ -1,15 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "john-shaffer" <john-shaffer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] radare2: 5.7.2 -> 5.7.8
-Date: Thu, 10 Nov 2022 23:04:24 +0000
-Message-ID: <200595.c1311017466@nixpkgs.nixlore.dev>
-In-Reply-To: <200595@nixpkgs.nixlore.dev>
-References: <200595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srvc: fix build on darwin, set meta.mainProgram
+Date: Thu, 10 Nov 2022 23:05:44 +0000
+Message-ID: <200574.c1311020136@nixpkgs.nixlore.dev>
+In-Reply-To: <200574@nixpkgs.nixlore.dev>
+References: <200574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200595#issuecomment-1311017466
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200574#issuecomment-1311020136
+X-GitHub-Login: john-shaffer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like linking is [failing](https://logs.nix.ci/?key=nixos/nixpkgs.200595&attempt_id=ed931d37-b3c7-4b66-8a93-eeefa53685aa) on Darwin and it seems like it was failing already. I can mark it as broken or maybe someone with an access to MacOS could find a fix to that.
+It's not strictly necessary to have a timeout. It's just a way to ensure awareness of performance issues and regressions. E.g., if a commit makes things suddenly take 10 times longer than before, then it will fail in CI. But since we will see any real issues in our CI, I will add a way to disable the timeouts for the next release.
