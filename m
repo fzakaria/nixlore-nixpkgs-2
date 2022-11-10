@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/42] haskellPackages: update stackage and hackage
-Date: Thu, 10 Nov 2022 14:20:52 +0000
-Message-ID: <199424.c1310353031@nixpkgs.nixlore.dev>
-In-Reply-To: <199424@nixpkgs.nixlore.dev>
-References: <199424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 3.24.2 -> 3.24.3
+Date: Thu, 10 Nov 2022 16:29:27 +0000
+Message-ID: <199277.c1310561385@nixpkgs.nixlore.dev>
+In-Reply-To: <199277@nixpkgs.nixlore.dev>
+References: <199277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199424#issuecomment-1310353031
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199277#issuecomment-1310561385
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now the staging-next rebuild and then we should be good to go.
+@ofBorg build cmake
