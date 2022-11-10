@@ -1,50 +1,254 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] redis-desktop-manager: 0.9.1 -> 2022.5, rename to RESP.app
-Date: Thu, 10 Nov 2022 17:11:16 +0000
-Message-ID: <200557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] redis-desktop-manager: 0.9.1 -> 2022.5, rename to RESP.app
+Date: Thu, 10 Nov 2022 17:11:17 +0000
+Message-ID: <200557.patch.9fee934b09e3@nixpkgs.nixlore.dev>
+In-Reply-To: <200557@nixpkgs.nixlore.dev>
+References: <200557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200557/commits/9fee934b09e36d873fd4d65f09dd4f8c501b0286
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-ZHF: #199919
-
-fixes https://hydra.nixos.org/build/197417396/nixlog/1
-
-RedisDesktopManager is now RESP.app - GUI for Redis: quote from upstream "RESP.app is joining forces with Redis to offer the Redis community the best possible developer experience"
-
-For details, see:
-https://github.com/RedisInsight/RedisDesktopManager
+RESP.app - GUI for Redis (Formerly RedisDesktopManager)
+"RESP.app is joining forces with Redis to offer the Redis community the
+best possible developer experience"
+See: https://github.com/RedisInsight/RedisDesktopManager
 and
 https://redis.com/blog/respapp-joining-redis/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200557
-base-commit: d44a146cc1c6cf91547f4788610a1ded3c4e45d5
+ .../misc/redis-desktop-manager/default.nix    |  85 ---------------
+ pkgs/applications/misc/resp-app/default.nix   | 103 ++++++++++++++++++
+ pkgs/top-level/aliases.nix                    |   1 +
+ pkgs/top-level/all-packages.nix               |   2 +-
+ 4 files changed, 105 insertions(+), 86 deletions(-)
+ delete mode 100644 pkgs/applications/misc/redis-desktop-manager/default.nix
+ create mode 100644 pkgs/applications/misc/resp-app/default.nix
+
+diff --git a/pkgs/applications/misc/redis-desktop-manager/default.nix b/pkgs/applications/misc/redis-desktop-manager/default.nix
+deleted file mode 100644
+index bd27fbb342f3..000000000000
+--- a/pkgs/applications/misc/redis-desktop-manager/default.nix
++++ /dev/null
+@@ -1,85 +0,0 @@
+-{ stdenv, mkDerivation, lib, fetchFromGitHub, fetchFromGitiles, pkg-config, libssh2
+-, qtbase, qtdeclarative, qtgraphicaleffects, qtimageformats, qtquickcontrols2
+-, qtsvg, qttools, qtquick1, qtcharts
+-, qmake
+-}:
+-
+-let
+-  breakpad_lss = fetchFromGitiles {
+-    url = "https://chromium.googlesource.com/linux-syscall-support";
+-    rev = "08056836f2b4a5747daff75435d10d649bed22f6";
+-    sha256 = "1ryshs2nyxwa0kn3rlbnd5b3fhna9vqm560yviddcfgdm2jyg0hz";
+-  };
+-
+-in
+-
+-mkDerivation rec {
+-  pname = "redis-desktop-manager";
+-  version = "0.9.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "uglide";
+-    repo = "RedisDesktopManager";
+-    fetchSubmodules = true;
+-    rev = version;
+-    sha256 = "0yd4i944d4blw8jky0nxl7sfkkj975q4d328rdcbhizwvf6dx81f";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config qmake ];
+-  buildInputs = [
+-    libssh2 qtbase qtdeclarative qtgraphicaleffects qtimageformats
+-    qtquick1 qtquickcontrols2 qtsvg qttools qtcharts
+-  ];
+-
+-  dontUseQmakeConfigure = true;
+-  dontWrapQtApps = true;
+-
+-  NIX_CFLAGS_COMPILE = [ "-Wno-error=deprecated" ];
+-
+-  # Disable annoying update reminder
+-  postPatch = ''
+-    sed -i s/'^\s*initUpdater();'/'\/\/initUpdater():'/ src/app/app.cpp
+-  '';
+-
+-  buildPhase = ''
+-    srcdir=$PWD
+-
+-    cat <<EOF > src/version.h
+-#ifndef RDM_VERSION
+-    #define RDM_VERSION "${version}-120"
+-#endif // !RDM_VERSION
+-EOF
+-
+-    cd $srcdir/3rdparty/gbreakpad
+-    cp -r ${breakpad_lss} src/third_party/lss
+-    chmod +w -R src/third_party/lss
+-    touch README
+-
+-    cd $srcdir/3rdparty/crashreporter
+-    qmake CONFIG+=release DESTDIR="$srcdir/rdm/bin/linux/release" QMAKE_LFLAGS_RPATH=""
+-    make
+-
+-    cd $srcdir/3rdparty/gbreakpad
+-    ./configure
+-    make
+-
+-    cd $srcdir/src
+-    qmake
+-    make
+-  '';
+-
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    instdir="$srcdir/bin/linux/release"
+-    cp $instdir/rdm $out/bin
+-  '';
+-
+-  meta = with lib; {
+-    broken = (stdenv.isLinux && stdenv.isAarch64);
+-    description = "Cross-platform open source Redis DB management tool";
+-    homepage = "https://redisdesktop.com/";
+-    license = licenses.gpl3Only;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ cstrahan ];
+-  };
+-}
+diff --git a/pkgs/applications/misc/resp-app/default.nix b/pkgs/applications/misc/resp-app/default.nix
+new file mode 100644
+index 000000000000..e9781d40db7b
+--- /dev/null
++++ b/pkgs/applications/misc/resp-app/default.nix
+@@ -0,0 +1,103 @@
++{ stdenv
++, mkDerivation
++, lib
++, fetchFromGitHub
++, fetchpatch
++, brotli
++, lz4
++, pyotherside
++, python3
++, python3Packages
++, qtbase
++, qtcharts
++, qmake
++, qttools
++, rdbtools
++, snappy
++, wrapQtAppsHook
++, zstd
++}:
++
++let
++  rdbtools-patched = rdbtools.overridePythonAttrs (oldAttrs: {
++    # Add required additional flag for resp-app
++    patches = [
++      (fetchpatch {
++        name = "Add-flag-to-parse-only-key-names.patch";
++        url = "https://github.com/uglide/redis-rdb-tools/commit/b74946e6fbca589947ef0186429d5ce45a074b87.patch";
++        hash = "sha256-1gjqB/IDSsAbrwzWSezlAW/2SYr6BFm1QJ2HAHK2fFs=";
++      })
++    ];
++  });
++in
++mkDerivation rec {
++  pname = "RESP.app";
++  version = "2022.5";
++
++  src = fetchFromGitHub {
++    owner = "RedisInsight";
++    repo = "RedisDesktopManager";
++    fetchSubmodules = true;
++    rev = version;
++    sha256 = "sha256-5eI3J2RsYE5Ejb1r8YkgzmGX2FyaCLFD0lc10J+fOT4=";
++  };
++
++  nativeBuildInputs = [
++    python3Packages.wrapPython
++    qmake
++    wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    brotli
++    lz4
++    pyotherside
++    python3
++    qtbase
++    qtcharts
++    qttools
++    snappy
++    zstd
++  ] ++ pythonPath;
++
++
++  pythonPath = with python3Packages; [
++    bitstring
++    cbor
++    msgpack
++    phpserialize
++    rdbtools-patched
++    python-lzf
++  ];
++
++  postPatch = ''
++    substituteInPlace src/resp.pro \
++      --replace 'which ccache' "false" \
++      --replace 'target.files = $$DESTDIR/resp' "${placeholder "src"}/bin/linux/release/resp" \
++      --replace '/opt/resp_app' "${placeholder "out"}" \
++      --replace 'target.path = $$LINUX_INSTALL_PATH' 'target.path = $$LINUX_INSTALL_PATH/bin' \
++      --replace '/usr/' "$out/"
++  '';
++
++  qmakeFlags = [
++    "SYSTEM_LZ4=1"
++    "SYSTEM_ZSTD=1"
++    "SYSTEM_SNAPPY=1"
++    "SYSTEM_BROTLI=1"
++    "VERSION=${version}"
++    "src/resp.pro"
++  ];
++
++  preFixup = ''
++    buildPythonPath "$pythonPath"
++    qtWrapperArgs+=(--prefix PYTHONPATH : "$program_PYTHONPATH")
++  '';
++
++  meta = with lib; {
++    description = "Cross-platform Developer GUI for Redis";
++    homepage = "https://resp.app/";
++    license = licenses.gpl3Only;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ cstrahan ];
++  };
++}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 3ced5f6e26d5..ef0c53d95020 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1273,6 +1273,7 @@ mapAliases ({
+   readline62 = throw "readline-6.2 is no longer supported in nixpkgs, please use 'readline' for main supported version"; # Added 2022-02-20
+   readline80 = throw "readline-8.0 is no longer supported in nixpkgs, please use 'readline' for main supported version or 'readline81' for most recent version"; # Added 2021-04-22
+   redkite = throw "redkite was archived by upstream"; # Added 2021-04-12
++  redis-desktop-manager = throw "'redis-desktop-manager' has been renamed to/replaced by 'resp-app'"; # Added 2022-11-10
+   redshift-wlr = throw "redshift-wlr has been replaced by gammastep"; # Added 2021-12-25
+   reicast = throw "reicast has been removed from nixpkgs as it is unmaintained, please use flycast instead"; # Added 2022-03-07
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0d69ac96bc7e..186be8717739 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36972,7 +36972,7 @@ with pkgs;
+ 
+   r128gain = callPackage ../applications/audio/r128gain { };
+ 
+-  redis-desktop-manager = libsForQt5.callPackage ../applications/misc/redis-desktop-manager { };
++  resp-app = libsForQt5.callPackage ../applications/misc/resp-app { };
+ 
+   robin-map = callPackage ../development/libraries/robin-map { };
+ 
