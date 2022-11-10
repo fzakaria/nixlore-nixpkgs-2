@@ -1,57 +1,55 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.pyrogram: 2.0.30 -> 2.0.59
-Date: Thu, 10 Nov 2022 20:04:21 +0000
-Message-ID: <200581.patch.c189f96e7bce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.tgcrypto: 1.2.4 -> 1.2.5
+Date: Thu, 10 Nov 2022 20:04:22 +0000
+Message-ID: <200581.patch.44ebef1eb1e6@nixpkgs.nixlore.dev>
 In-Reply-To: <200581@nixpkgs.nixlore.dev>
 References: <200581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200581/commits/c189f96e7bce1e73e8aec1c4ee9368f1af9c6882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200581/commits/44ebef1eb1e6e88fdb415394a2204b7554eb4995
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/pyrogram/tgcrypto/releases/tag/v1.2.5
 ---
- pkgs/development/python-modules/pyrogram/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/tgcrypto/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyrogram/default.nix b/pkgs/development/python-modules/pyrogram/default.nix
-index f17e42b5d46f..a0ce4ea814d3 100644
---- a/pkgs/development/python-modules/pyrogram/default.nix
-+++ b/pkgs/development/python-modules/pyrogram/default.nix
-@@ -4,30 +4,28 @@
+diff --git a/pkgs/development/python-modules/tgcrypto/default.nix b/pkgs/development/python-modules/tgcrypto/default.nix
+index a1188e8f0104..9152bb4b2ac6 100644
+--- a/pkgs/development/python-modules/tgcrypto/default.nix
++++ b/pkgs/development/python-modules/tgcrypto/default.nix
+@@ -2,22 +2,29 @@
+ , buildPythonPackage
+ , pythonOlder
  , fetchFromGitHub
- , pyaes
- , pysocks
--, async-lru
--, tgcrypto
++, setuptools
  , pytestCheckHook
- , pytest-asyncio
  }:
  
  buildPythonPackage rec {
-   pname = "pyrogram";
--  version = "2.0.30";
-+  version = "2.0.59";
+   pname = "tgcrypto";
+-  version = "1.2.4";
++  version = "1.2.5";
  
-   disabled = pythonOlder "3.7";
+   disabled = pythonOlder "3.6";
  
-+  format = "setuptools";
++  format = "pyproject";
 +
    src = fetchFromGitHub {
      owner = "pyrogram";
-     repo = "pyrogram";
-     rev = "v${version}";
--    hash = "sha256-EG9LafZHqCC4klYm5gAlShnznGoaDOGsak4cEOh2OA4=";
-+    hash = "sha256-vGgtVXvi/zvbU8f+LBQJN8GSxyVqdv/fBYfsBR4BKf4=";
+     repo = "tgcrypto";
+     rev = "refs/tags/v${version}";
+-    sha256 = "sha256-hifRWVEvNZVFyIJPwYY+CDR04F1I9GyAi3dt2kx+81c=";
++    sha256 = "sha256-u+mXzkmM79NBi4oHnb32RbN9WPnba/cm1q2Ko0uNEZg=";
    };
  
-   propagatedBuildInputs = [
-     pyaes
-     pysocks
--    async-lru
--    tgcrypto
-   ];
- 
++  nativeBuildInputs = [
++    setuptools
++  ];
++
    checkInputs = [
+     pytestCheckHook
+   ];
