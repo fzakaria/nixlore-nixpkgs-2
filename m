@@ -1,40 +1,45 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud-client: 3.6.1 -> 3.6.2
-Date: Thu, 10 Nov 2022 18:01:55 +0000
-Message-ID: <200565.patch.aba5969b74f3@nixpkgs.nixlore.dev>
-In-Reply-To: <200565@nixpkgs.nixlore.dev>
-References: <200565@nixpkgs.nixlore.dev>
+Subject: lirc: plugin ftdi is missing (pkg-config in depsBuildBuild)
+Date: Thu, 10 Nov 2022 18:14:24 +0000
+Message-ID: <200566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200565/commits/aba5969b74f34987529325e3df8a3b62b24f3a39
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200566
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/nextcloud-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
-index 605a06add3ff..30376e57da79 100644
---- a/pkgs/applications/networking/nextcloud-client/default.nix
-+++ b/pkgs/applications/networking/nextcloud-client/default.nix
-@@ -26,7 +26,7 @@
- 
- mkDerivation rec {
-   pname = "nextcloud-client";
--  version = "3.6.1";
-+  version = "3.6.2";
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -34,7 +34,7 @@ mkDerivation rec {
-     owner = "nextcloud";
-     repo = "desktop";
-     rev = "v${version}";
--    sha256 = "sha256-RCYiUxTZSuZbDocueW0d8PdsRTR9bTjDgx0H53UGDP4=";
-+    sha256 = "sha256-eTcQrbYYY+V87i6PuIEWCFczIqL8oxtdojPY/mZpJBU=";
-   };
- 
-   patches = [
+In nixos-unstable (2022-11-10) the package lirc do not build the ftdi plugin. This plugin is availabe in nixos-22.05.
+
+### Analysis
+
+This issue was introduced with https://github.com/NixOS/nixpkgs/pull/190212, which moved package `pkg-config` from `nativeBuildInputs` to `depsBuildBuild`.
+This move renamed the environment variable form `PKG_CONFIG_PATH` to `PKG_CONFIG_PATH_FOR_BUILD` and therefor the program `pkg-config` fails to find package `libftdi1` during configure phase:
+```
+checking for libftdi1 >= 1.0... no
+```
+Side note: Do we have a general problem with `pkg-config` in `depsBuildBuild`?
+
+### Expected behavior
+
+The lirc ftdi plugin is available.
+
+### Solving attempts
+
+Moving `pkg-config` from `depsBuildBuild` back to `nativeBuildInputs`, raises following error:
+```
+python-pkg/lirc/_client.c:1:10: fatal error: Python.h: No such file or directory
+    1 | #include <Python.h>
+      |          ^~~~~~~~~~
+```
+The move does not raise an error with lirc version 0.10.2, which is currently available as PR https://github.com/NixOS/nixpkgs/pull/200558.
+
+### Notify maintainers
+
+@SuperSandro2000 , @pSub
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/200566
