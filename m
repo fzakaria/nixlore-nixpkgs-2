@@ -1,39 +1,57 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perf-linux: fix error running python scripts by patching
-Date: Thu, 10 Nov 2022 03:59:00 +0000
-Message-ID: <200473@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perf-linux: fix error running python scripts by patching
+Date: Thu, 10 Nov 2022 03:59:01 +0000
+Message-ID: <200473.patch.434b212e0837@nixpkgs.nixlore.dev>
+In-Reply-To: <200473@nixpkgs.nixlore.dev>
+References: <200473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200473/commits/434b212e08374931c8b7833e8dd49b5fb05b4e53
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200473
-base-commit: a668cf43e0e308672cf4c66a3d8e275121ab8157
+ pkgs/os-specific/linux/kernel/perf/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/perf/default.nix b/pkgs/os-specific/linux/kernel/perf/default.nix
+index 969d1e2bb657..db1b51342465 100644
+--- a/pkgs/os-specific/linux/kernel/perf/default.nix
++++ b/pkgs/os-specific/linux/kernel/perf/default.nix
+@@ -13,7 +13,13 @@ stdenv.mkDerivation {
+ 
+   inherit (kernel) src;
+ 
+-  patches = lib.optionals (lib.versionAtLeast kernel.version "5.19" && lib.versionOlder kernel.version "5.20") [
++  patches = [
++    # The embeded Python interpreter will search PATH to calculate the Python path configuration(Should be fixed by upstream).
++    (fetchpatch {
++      url = "https://github.com/aaronjheng/linux/commit/1500b014203da474a8832a74c97bdf6dcbb99f7e.patch";
++      sha256 = "sha256-e1htZrv6GG+L94elx08eDjGFVkKUxNXU4nnJ7tWjXgE=";
++    })
++  ] ++ lib.optionals (lib.versionAtLeast kernel.version "5.19" && lib.versionOlder kernel.version "5.20") [
+     # binutils-2.39 support around init_disassemble_info()
+     # API change.
+     # Will be included in 5.20.
+@@ -73,17 +79,15 @@ stdenv.mkDerivation {
+   separateDebugInfo = true;
+   installFlags = [ "install" "install-man" "ASCIIDOC8=1" "prefix=$(out)" ];
+ 
+-  postInstall =''
++  postInstall = ''
+     # Same as perf. Remove.
+     rm -f $out/bin/trace
+   '';
+ 
+   preFixup = ''
+     # Pull in 'objdump' into PATH to make annotations work.
+-    # The embeded Python interpreter will search PATH to calculate the Python path configuration(Should be fixed by upstream).
+-    # Add python.interpreter to PATH for now.
+     wrapProgram $out/bin/perf \
+-      --prefix PATH : ${lib.makeBinPath ([ binutils-unwrapped ] ++ (if (lib.versionAtLeast kernel.version "4.19") then [ python3 ] else [ python2 ]))}
++      --prefix PATH : ${lib.makeBinPath [ binutils-unwrapped ]}
+   '';
+ 
+   meta = with lib; {
