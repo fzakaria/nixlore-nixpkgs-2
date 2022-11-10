@@ -1,21 +1,21 @@
-From: "iteratee" <iteratee@users.noreply.github.com>
+From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc924: backport Cabal bugfix
-Date: Thu, 10 Nov 2022 16:29:39 +0000
-Message-ID: <200063.c1310561701@nixpkgs.nixlore.dev>
-In-Reply-To: <200063@nixpkgs.nixlore.dev>
-References: <200063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Various buildNpmPackage fixes
+Date: Thu, 10 Nov 2022 16:31:46 +0000
+Message-ID: <200470.c1310565221@nixpkgs.nixlore.dev>
+In-Reply-To: <200470@nixpkgs.nixlore.dev>
+References: <200470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200063#issuecomment-1310561701
-X-GitHub-Login: iteratee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200470#issuecomment-1310565221
+X-GitHub-Login: lilyinstarlight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> haskell-updates is good, but ghc925 additionally would be nice.
+> What do you think of [4e730bb](https://github.com/NixOS/nixpkgs/commit/4e730bbe4d567bbb65cc946fdbbadab0f4d99546), as opposed to having a separate `npmPruneFlags`? Or do you think I should adjust the diagnostic to suggest `npmFlags = [ "--legacy-peer-deps" ]`?
 
-I'm not sure what this means.
+I assume `--legacy-peer-deps` would affect any subcommand that regenerates the package tree, so it might make sense as a general `npmFlags` option rather than only for `ci` and `prune`
 
-> Can you also link the issue in the comment? Also would be nice if you could be a bit more specific in the first line of the commit message.
+But I also still think it would probably be good to otherwise keep both `npmFlags` and `npmInstallFlags` on the `npm prune` command (like you have in 4e730bb) to avoid unexpected differences in behavior when using a flag that should only matter for install-related stuff but still affects prune (e.g. adding another `--omit` to `npmInstallFlags`)
 
-I looked for an upstream issue, but didn't find one. I put a link to the upstream commit in the commit description instead. I added a little specificity to the commit subject.
+How do you feel about that? Keeping the change in 4e730bb but also adjusting the diagnostic to suggest `npmFlags = [ "--legacy-peer-deps" ]`
