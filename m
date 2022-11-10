@@ -1,24 +1,29 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nest: init at 3.3
-Date: Thu, 10 Nov 2022 01:21:45 +0000
-Message-ID: <198872.rc1018562741@nixpkgs.nixlore.dev>
-In-Reply-To: <198872.rc1018436618@nixpkgs.nixlore.dev>
-References: <198872@nixpkgs.nixlore.dev> <198872.rc1018436618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/adguardhome: allow for empty/unmanaged configs
+Date: Thu, 10 Nov 2022 04:13:36 +0000
+Message-ID: <198691.rc1018635282@nixpkgs.nixlore.dev>
+In-Reply-To: <198691.patch.7fc36e886cf2@nixpkgs.nixlore.dev>
+References: <198691@nixpkgs.nixlore.dev> <198691.patch.7fc36e886cf2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198872#discussion_r1018562741
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198691#discussion_r1018635282
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -6049,6 +6049,10 @@ self: super: with self; {
->  
->    nessclient = callPackage ../development/python-modules/nessclient { };
->  
-> +  nest = toPythonModule(pkgs.nest.override { withPython = true; python3 = python; });
+> diff --git a/nixos/modules/services/networking/adguardhome.nix b/nixos/modules/services/networking/adguardhome.nix
+> @@ -89,6 +89,9 @@ in
+>          On start and if {option}`mutableSettings` is `true`,
+>          these options are merged into the configuration file on start, taking
+>          precedence over configuration changes made on the web interface.
 > +
-> +  nest-mpi = toPythonModule(pkgs.nest-mpi.override { withPython = true; python3 = python; });
+> +        Set this to `null` (default) for a non-declarative configuration without any
+> +        nix-supplied default values.
 
-Nice catch. Done in the new commit.
+Would "values" be more clear, since it wouldn't *just* be default values if other values are added? Not sure, what do you think?
+
+```suggestion
+        Set this to `null` (default) for a non-declarative configuration without any
+        Nix-supplied values.
+```
