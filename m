@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.{fsspec,gcsfs,s3fs}: 2022.8.2 -> 2022.10.0
-Date: Thu, 10 Nov 2022 21:17:24 +0000
-Message-ID: <198908.c1310901854@nixpkgs.nixlore.dev>
-In-Reply-To: <198908@nixpkgs.nixlore.dev>
-References: <198908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird, thunderbird-bin: fix desktop item
+Date: Thu, 10 Nov 2022 21:39:19 +0000
+Message-ID: <198608.rc1019636418@nixpkgs.nixlore.dev>
+In-Reply-To: <198608.patch.aaa9a95e0215@nixpkgs.nixlore.dev>
+References: <198608@nixpkgs.nixlore.dev> <198608.patch.aaa9a95e0215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198908#issuecomment-1310901854
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198608#discussion_r1019636418
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+> @@ -166,38 +166,64 @@ let
+> [...]
+> +                "x-scheme-handler/mailto"
+> +                "text/calendar"
+> +                "text/x-vcard"
+> +              ];
+> +              actions = {
+> +                profile-manager-window = {
+> +                  name = "Profile Manager";
+> +                  exec = "${launcherName} --ProfileManger";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1395
+Looks like this is missing a letter: Man<ins>a</ins>ger
