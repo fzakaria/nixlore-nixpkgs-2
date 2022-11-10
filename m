@@ -1,61 +1,50 @@
-From: "ratsclub" <ratsclub@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Prometheus "Failed to create directory for logging active queries" error
-Date: Thu, 10 Nov 2022 17:06:36 +0000
-Message-ID: <200556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redis-desktop-manager: 0.9.1 -> 2022.5, rename to RESP.app
+Date: Thu, 10 Nov 2022 17:11:16 +0000
+Message-ID: <200557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200556
-X-GitHub-Login: ratsclub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200557
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-I enabled the prometheus service on my NixOS machine and kept getting the following error:
+ZHF: #199919
 
-```
-f2891hfg46hfy2n0c-prometheus.yml-checkconfig-checked   --web.listen-address=0.0.0.0:10020   --alertmanager.notification-queue-capacity=10000
-ts=2022-11-10T17:01:36.948Z caller=main.go:495 level=info msg="No time or size retention was set so using the default time retention" duration=15d
-ts=2022-11-10T17:01:36.948Z caller=main.go:539 level=info msg="Starting Prometheus Server" mode=server version="(version=2.38.0, branch=unknown, revision=unknown)"
-ts=2022-11-10T17:01:36.948Z caller=main.go:544 level=info build_context="(go=go1.19.3, user=nix@nixpkgs, date=unknown)"
-ts=2022-11-10T17:01:36.948Z caller=main.go:545 level=info host_details="(Linux 5.15.77 #1-NixOS SMP Thu Nov 3 14:59:20 UTC 2022 x86_64 teresa (none))"
-ts=2022-11-10T17:01:36.949Z caller=main.go:546 level=info fd_limits="(soft=524288, hard=524288)"
-ts=2022-11-10T17:01:36.949Z caller=main.go:547 level=info vm_limits="(soft=unlimited, hard=unlimited)"
-ts=2022-11-10T17:01:36.955Z caller=query_logger.go:112 level=error component=activeQueryTracker msg="Failed to create directory for logging active queries"
-ts=2022-11-10T17:01:36.967Z caller=query_logger.go:90 level=error component=activeQueryTracker msg="Error opening query log file" file=/var/lib/prometheus2/data/queries.active err="open /var/lib/prometheus2/data/queries.active: permission denied"
-panic: Unable to create mmap-ed active query log
-```
+fixes https://hydra.nixos.org/build/197417396/nixlog/1
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Add `services.prometheus.enable = true` on your configuration.
-2. See it not starting and erroring in a loop.
+RedisDesktopManager is now RESP.app - GUI for Redis: quote from upstream "RESP.app is joining forces with Redis to offer the Redis community the best possible developer experience"
 
-### Expected behavior
-Prometheus should start right away.
+For details, see:
+https://github.com/RedisInsight/RedisDesktopManager
+and
+https://redis.com/blog/respapp-joining-redis/
 
-### Additional context
-It seems to be known issue based on https://github.com/prometheus/prometheus/issues/5976. I did a dirty workaround running the following commands:
-```sh
-$ chown -R prometheus:prometheus /var/lib/prometheus2
-$ chmod -R 777 /var/lib/prometheus2
-```
+###### Things done
 
-### Notify maintainers
-@Ma27 @pennae 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.77, NixOS, 22.11 (Raccoon), 22.11.20221108.0932685`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - nixpkgs: `/nix/store/1rckgx312r5l2rmfbavm38d5i64w7yc2-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/200556
+GitHub: https://github.com/NixOS/nixpkgs/pull/200557
+base-commit: d44a146cc1c6cf91547f4788610a1ded3c4e45d5
