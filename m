@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "juboba" <juboba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyinfra: 2.5.2 -> 2.5.3
-Date: Thu, 10 Nov 2022 09:17:59 +0000
-Message-ID: <200499.patch.bf3b5fe61715@nixpkgs.nixlore.dev>
-In-Reply-To: <200499@nixpkgs.nixlore.dev>
-References: <200499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phrase-cli: 2.5.3 -> 2.5.4
+Date: Thu, 10 Nov 2022 09:20:27 +0000
+Message-ID: <200481.c1309993488@nixpkgs.nixlore.dev>
+In-Reply-To: <200481@nixpkgs.nixlore.dev>
+References: <200481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200499/commits/bf3b5fe6171549da2449d8735a321e20bc62ede0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200481#issuecomment-1309993488
+X-GitHub-Login: juboba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyinfra/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyinfra/default.nix b/pkgs/development/python-modules/pyinfra/default.nix
-index 9410d5edbc5b..96a0be843c56 100644
---- a/pkgs/development/python-modules/pyinfra/default.nix
-+++ b/pkgs/development/python-modules/pyinfra/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyinfra";
--  version = "2.5.2";
-+  version = "2.5.3";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "Fizzadar";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-35qM6u3I8yH1E8mrlaeFjhliOVTkMXH13b8S6e9ROig=";
-+    hash = "sha256-1buLaBhhmc4FnROr5M+bqSlsbkfjl58a1/4qWBXE97Y=";
-   };
- 
-   propagatedBuildInputs = [
+manual test done!
