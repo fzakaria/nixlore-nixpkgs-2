@@ -1,15 +1,15 @@
-From: "j2ghz" <j2ghz@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add package override to mimir
-Date: Thu, 10 Nov 2022 21:13:31 +0000
-Message-ID: <199798.c1310898529@nixpkgs.nixlore.dev>
-In-Reply-To: <199798@nixpkgs.nixlore.dev>
-References: <199798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvtop: 2.0.4 -> 3.0.1
+Date: Thu, 10 Nov 2022 21:15:55 +0000
+Message-ID: <199894.c1310900572@nixpkgs.nixlore.dev>
+In-Reply-To: <199894@nixpkgs.nixlore.dev>
+References: <199894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199798#issuecomment-1310898529
-X-GitHub-Login: j2ghz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199894#issuecomment-1310900572
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can this be merged?
+@ofborg eval
