@@ -1,48 +1,54 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [Backport release-22.05] poetry2nix: 1.31.0 -> 1.36.0
-Date: Thu, 10 Nov 2022 08:58:51 +0000
-Message-ID: <200496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] poetry2nix: 1.31.0 -> 1.33.0
+Date: Thu, 10 Nov 2022 08:58:52 +0000
+Message-ID: <200496.patch.e4a06d51a112@nixpkgs.nixlore.dev>
+In-Reply-To: <200496@nixpkgs.nixlore.dev>
+References: <200496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200496/commits/e4a06d51a1126ced6ee89f2eba54376da165eb5d
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Naïve cherry-pick of every change to `pkgs/development/tools/poetry2nix` currently on master:
-
-- Part of #194865
-- Part of #195213
-- #195316
-- Part of #195862
-- #195449
-- #198184
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200496
-base-commit: 2e68d26162c79e5da8a318989f92b6a508893c41
+ .../tools/poetry2nix/poetry2nix/default.nix   |    91 +-
+ .../tools/poetry2nix/poetry2nix/editable.nix  |     2 +-
+ .../poetry2nix/fetch_from_legacy.py           |    15 +-
+ .../poetry2nix/poetry2nix/hooks/default.nix   |     1 +
+ .../hooks/pyproject-without-special-deps.py   |     1 +
+ .../poetry2nix/known-build-systems.json       |    12 +
+ .../tools/poetry2nix/poetry2nix/lib.nix       |    15 +-
+ .../poetry2nix/poetry2nix/mk-poetry-dep.nix   |    38 +-
+ .../poetry2nix/overrides/build-systems.json   | 18545 +++++++++++++++-
+ .../poetry2nix/overrides/default.nix          |   196 +-
+ .../tools/poetry2nix/poetry2nix/pep425.nix    |     2 +-
+ .../poetry2nix/pkgs/poetry/default.nix        |    14 +-
+ .../poetry2nix/pkgs/poetry/poetry.lock        |  1279 +-
+ .../poetry2nix/pkgs/poetry/pyproject.toml     |   207 +-
+ .../poetry2nix/pkgs/poetry/src.json           |     4 +-
+ .../poetry2nix/poetry2nix/shell-scripts.nix   |     2 +
+ 16 files changed, 18607 insertions(+), 1817 deletions(-)
+ create mode 100644 pkgs/development/tools/poetry2nix/poetry2nix/known-build-systems.json
+
+[nixlore: this patch is 460942 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/default.nix b/pkgs/development/tools/poetry2nix/poetry2nix/default.nix
+diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/editable.nix b/pkgs/development/tools/poetry2nix/poetry2nix/editable.nix
+diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/fetch_from_legacy.py b/pkgs/development/tools/poetry2nix/poetry2nix/fetch_from_legacy.py
+diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/hooks/default.nix b/pkgs/development/tools/poetry2nix/poetry2nix/hooks/default.nix
+diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/hooks/pyproject-without-special-deps.py b/pkgs/development/tools/poetry2nix/poetry2nix/hooks/pyproject-without-special-deps.py
+diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/known-build-systems.json b/pkgs/development/tools/poetry2nix/poetry2nix/known-build-systems.json
+diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/lib.nix b/pkgs/development/tools/poetry2nix/poetry2nix/lib.nix
+diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/mk-poetry-dep.nix b/pkgs/development/tools/poetry2nix/poetry2nix/mk-poetry-dep.nix
+diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json
+diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix
+diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/pep425.nix b/pkgs/development/tools/poetry2nix/poetry2nix/pep425.nix
+diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/pkgs/poetry/default.nix b/pkgs/development/tools/poetry2nix/poetry2nix/pkgs/poetry/default.nix
+diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/pkgs/poetry/poetry.lock b/pkgs/development/tools/poetry2nix/poetry2nix/pkgs/poetry/poetry.lock
+diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/pkgs/poetry/pyproject.toml b/pkgs/development/tools/poetry2nix/poetry2nix/pkgs/poetry/pyproject.toml
+diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/pkgs/poetry/src.json b/pkgs/development/tools/poetry2nix/poetry2nix/pkgs/poetry/src.json
+diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/shell-scripts.nix b/pkgs/development/tools/poetry2nix/poetry2nix/shell-scripts.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/e4a06d51a1126ced6ee89f2eba54376da165eb5d.patch
