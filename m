@@ -1,15 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "stehessel" <stehessel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buf: Add patch to make TestCyclicImport deterministic
-Date: Thu, 10 Nov 2022 13:40:33 +0000
-Message-ID: <200518.merged.1668087633@nixpkgs.nixlore.dev>
-In-Reply-To: <200518@nixpkgs.nixlore.dev>
-References: <200518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roxctl: 3.72.1 -> 3.72.2
+Date: Thu, 10 Nov 2022 13:43:20 +0000
+Message-ID: <200507.r1175805621@nixpkgs.nixlore.dev>
+In-Reply-To: <200507@nixpkgs.nixlore.dev>
+References: <200507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200518
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200507#pullrequestreview-1175805621
+X-GitHub-Login: stehessel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f588eb4a958f1a526ed8da02d6ea1bea0047b9f.
+Approved.
+
+Reviewed-by: stehessel <stehessel@users.noreply.github.com>
