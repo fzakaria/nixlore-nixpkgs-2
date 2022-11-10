@@ -1,15 +1,27 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "lblasc" <lblasc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: trace that stateVersion is not set, but it is?
-Date: Wed, 09 Nov 2022 12:44:49 +0000
-Message-ID: <191622.c1308696946@nixpkgs.nixlore.dev>
-In-Reply-To: <191622@nixpkgs.nixlore.dev>
-References: <191622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keydb: init at 6.3.1
+Date: Thu, 10 Nov 2022 07:18:15 +0000
+Message-ID: <191973.rc1018727164@nixpkgs.nixlore.dev>
+In-Reply-To: <191973.patch.c5ee4613f6ec@nixpkgs.nixlore.dev>
+References: <191973@nixpkgs.nixlore.dev> <191973.patch.c5ee4613f6ec@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191622#issuecomment-1308696946
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191973#discussion_r1018727164
+X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump. Still an issue for me.
+> diff --git a/pkgs/servers/nosql/keydb/default.nix b/pkgs/servers/nosql/keydb/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +    systemd
+> +    openssl
+> +  ];
+> +
+> +  makeFlags = [
+> +    "PREFIX=${placeholder "out"}"
+> +    "USE_SYSTEMD=yes"
+> +    "BUILD_TLS=yes"
+
+It would be nice to have easy way of disabling TLS, maybe you can add `buildTLS ? true` in derivation arguments.
