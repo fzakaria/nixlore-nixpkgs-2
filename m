@@ -1,54 +1,52 @@
 From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] poetry2nix: 1.31.0 -> 1.33.0
-Date: Thu, 10 Nov 2022 08:58:52 +0000
-Message-ID: <200496.patch.e4a06d51a112@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] nixopsUnstable: fix build
+Date: Thu, 10 Nov 2022 08:58:53 +0000
+Message-ID: <200496.patch.0406cab290a6@nixpkgs.nixlore.dev>
 In-Reply-To: <200496@nixpkgs.nixlore.dev>
 References: <200496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200496/commits/e4a06d51a1126ced6ee89f2eba54376da165eb5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200496/commits/0406cab290a64a81f55b3eba8086c975aa3f5124
 X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/poetry2nix/poetry2nix/default.nix   |    91 +-
- .../tools/poetry2nix/poetry2nix/editable.nix  |     2 +-
- .../poetry2nix/fetch_from_legacy.py           |    15 +-
- .../poetry2nix/poetry2nix/hooks/default.nix   |     1 +
- .../hooks/pyproject-without-special-deps.py   |     1 +
- .../poetry2nix/known-build-systems.json       |    12 +
- .../tools/poetry2nix/poetry2nix/lib.nix       |    15 +-
- .../poetry2nix/poetry2nix/mk-poetry-dep.nix   |    38 +-
- .../poetry2nix/overrides/build-systems.json   | 18545 +++++++++++++++-
- .../poetry2nix/overrides/default.nix          |   196 +-
- .../tools/poetry2nix/poetry2nix/pep425.nix    |     2 +-
- .../poetry2nix/pkgs/poetry/default.nix        |    14 +-
- .../poetry2nix/pkgs/poetry/poetry.lock        |  1279 +-
- .../poetry2nix/pkgs/poetry/pyproject.toml     |   207 +-
- .../poetry2nix/pkgs/poetry/src.json           |     4 +-
- .../poetry2nix/poetry2nix/shell-scripts.nix   |     2 +
- 16 files changed, 18607 insertions(+), 1817 deletions(-)
- create mode 100644 pkgs/development/tools/poetry2nix/poetry2nix/known-build-systems.json
+ .../poetry2nix/poetry2nix/overrides/build-systems.json   | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-[nixlore: this patch is 460942 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/default.nix b/pkgs/development/tools/poetry2nix/poetry2nix/default.nix
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/editable.nix b/pkgs/development/tools/poetry2nix/poetry2nix/editable.nix
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/fetch_from_legacy.py b/pkgs/development/tools/poetry2nix/poetry2nix/fetch_from_legacy.py
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/hooks/default.nix b/pkgs/development/tools/poetry2nix/poetry2nix/hooks/default.nix
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/hooks/pyproject-without-special-deps.py b/pkgs/development/tools/poetry2nix/poetry2nix/hooks/pyproject-without-special-deps.py
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/known-build-systems.json b/pkgs/development/tools/poetry2nix/poetry2nix/known-build-systems.json
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/lib.nix b/pkgs/development/tools/poetry2nix/poetry2nix/lib.nix
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/mk-poetry-dep.nix b/pkgs/development/tools/poetry2nix/poetry2nix/mk-poetry-dep.nix
 diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/default.nix
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/pep425.nix b/pkgs/development/tools/poetry2nix/poetry2nix/pep425.nix
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/pkgs/poetry/default.nix b/pkgs/development/tools/poetry2nix/poetry2nix/pkgs/poetry/default.nix
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/pkgs/poetry/poetry.lock b/pkgs/development/tools/poetry2nix/poetry2nix/pkgs/poetry/poetry.lock
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/pkgs/poetry/pyproject.toml b/pkgs/development/tools/poetry2nix/poetry2nix/pkgs/poetry/pyproject.toml
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/pkgs/poetry/src.json b/pkgs/development/tools/poetry2nix/poetry2nix/pkgs/poetry/src.json
-diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/shell-scripts.nix b/pkgs/development/tools/poetry2nix/poetry2nix/shell-scripts.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/e4a06d51a1126ced6ee89f2eba54376da165eb5d.patch
+index 1848556c8c19..79625f52e7b8 100644
+--- a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json
++++ b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json
+@@ -2052,6 +2052,9 @@
+   "boschshcpy": [
+     "setuptools"
+   ],
++  "boto": [
++    "setuptools"
++  ],
+   "boto3": [
+     "setuptools"
+   ],
+@@ -7648,6 +7651,9 @@
+   "libvirt": [
+     "setuptools"
+   ],
++  "libvirt-python": [
++    "setuptools"
++  ],
+   "license-expression": [
+     "setuptools",
+     "setuptools-scm"
+@@ -16721,7 +16727,8 @@
+     "setuptools"
+   ],
+   "typing-extensions": [
+-    "flit-core"
++    "flit-core",
++    "setuptools"
+   ],
+   "typing-inspect": [
+     "setuptools"
