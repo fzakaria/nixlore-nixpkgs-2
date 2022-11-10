@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nix-rebuild` doesn't work for targets with a different architecture
-Date: Thu, 10 Nov 2022 11:03:34 +0000
-Message-ID: <200398.closed.1668078214@nixpkgs.nixlore.dev>
-In-Reply-To: <200398@nixpkgs.nixlore.dev>
-References: <200398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_4_9: remove
+Date: Thu, 10 Nov 2022 11:09:37 +0000
+Message-ID: <200218.c1310122845@nixpkgs.nixlore.dev>
+In-Reply-To: <200218@nixpkgs.nixlore.dev>
+References: <200218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200398
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200218#issuecomment-1310122845
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+We can drop them after the branch-off if we are worried about downstream usage. I think that would be a reasonable trade-off.
