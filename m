@@ -1,15 +1,47 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upower: fix on i686 by removing one test check
-Date: Fri, 11 Nov 2022 10:54:57 +0000
-Message-ID: <200670.merged.1668164097@nixpkgs.nixlore.dev>
-In-Reply-To: <200670@nixpkgs.nixlore.dev>
-References: <200670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.domeneshop: 0.4.2 -> 0.4.3
+Date: Fri, 11 Nov 2022 10:56:57 +0000
+Message-ID: <200681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200670
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200681
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a0058f49f895812277dc66ed9b048eade0726ee.
+###### Description of changes
+
+~~This is a meta module, only used by urllib3 to detect whether it was installed with the [secure] extras marker. This marker is [now deprecated](https://github.com/urllib3/urllib3/issues/2680) as of 15th of July 2022. This package was not added to pythonPackages, as it is only a meta-package.~~
+
+Updates `domeneshop` to fix the issue where a dependency on `urllib[secure]` fails due to the missing meta-package `urllib-secure-extra`, which we apparently prefer not to package.
+
+ZHF: #199919
+
+Should fix [`python3Packages.domeneshop`](https://hydra.nixos.org/build/197405441)
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200681
+base-commit: 7c4177ac8115c2a8874c3af5bd4e48f0b0d5f4f4
