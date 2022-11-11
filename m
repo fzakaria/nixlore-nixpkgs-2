@@ -1,17 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] crater: init at 6.0.6
-Date: Fri, 11 Nov 2022 12:53:51 +0000
-Message-ID: <200379.c1311665536@nixpkgs.nixlore.dev>
-In-Reply-To: <200379@nixpkgs.nixlore.dev>
-References: <200379@nixpkgs.nixlore.dev>
+Subject: Re: lib.trivial.toHexString should only accept integers.
+Date: Fri, 11 Nov 2022 13:04:17 +0000
+Message-ID: <200384.c1311674595@nixpkgs.nixlore.dev>
+In-Reply-To: <200384@nixpkgs.nixlore.dev>
+References: <200384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200379#issuecomment-1311665536
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200384#issuecomment-1311674595
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch to change the database path in the installation process still seems to work
-
-![image](https://user-images.githubusercontent.com/757752/201344527-f2d5f3de-f276-4886-bbe8-c43ae78d2df0.png)
+i was actually aware of lib.toBaseDigits, but i wasn't sure, if it is able to handle floats because i dont understand how it does what it does
