@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onlyoffice-bin: 7.1.0 -> 7.2.0
-Date: Fri, 11 Nov 2022 11:45:49 +0000
-Message-ID: <196620.merged.1668167149@nixpkgs.nixlore.dev>
-In-Reply-To: <196620@nixpkgs.nixlore.dev>
-References: <196620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains-jdk: add JCEF support
+Date: Fri, 11 Nov 2022 14:54:47 +0000
+Message-ID: <196738.c1311788563@nixpkgs.nixlore.dev>
+In-Reply-To: <196738@nixpkgs.nixlore.dev>
+References: <196738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196620
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196738#issuecomment-1311788563
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7d11c70b49c8155e9ed9d7e5a9b3b0c86507849.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1402
