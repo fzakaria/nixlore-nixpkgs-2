@@ -1,43 +1,89 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] r3ctl: init at a82cb5b3123224e706835407f21acea9dc7ab0f0
-Date: Fri, 11 Nov 2022 22:14:31 +0000
-Message-ID: <200767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] r3ctl: init at a82cb5b3123224e706835407f21acea9dc7ab0f0
+Date: Fri, 11 Nov 2022 22:14:32 +0000
+Message-ID: <200767.patch.c0dab102f920@nixpkgs.nixlore.dev>
+In-Reply-To: <200767@nixpkgs.nixlore.dev>
+References: <200767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200767/commits/c0dab102f9203bd71497fd1d785e0db3bacdc222
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add a new tool
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- x ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-// cc @0xFEEDC0DE64
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200767
-base-commit: 0bbe13d612fe1aecba60f0ee3e66e1aad2c851e5
+ pkgs/tools/misc/r3ctl/default.nix | 50 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/tools/misc/r3ctl/default.nix
+
+diff --git a/pkgs/tools/misc/r3ctl/default.nix b/pkgs/tools/misc/r3ctl/default.nix
+new file mode 100644
+index 000000000000..4821434e3e23
+--- /dev/null
++++ b/pkgs/tools/misc/r3ctl/default.nix
+@@ -0,0 +1,50 @@
++{ lib
++, qt5
++, qtbase
++, qtsvg
++, qtx11extras
++, qttools
++, qtwebsockets
++, qtmultimedia
++, fetchFromGitHub
++}:
++
++qt5.mkDerivation rec {
++  pname = "r3ctl";
++  version = "a82cb5b3123224e706835407f21acea9dc7ab0f0";
++
++  src = fetchFromGitHub {
++    owner = "0xfeedc0de64";
++    repo = "r3ctl";
++    rev = "a82cb5b3123224e706835407f21acea9dc7ab0f0";
++    sha256 = "5/L8jvEDJGJzsuAxPrctSDS3d8lbFX/+f52OVyGQ/RY=";
++  };
++
++  buildPhase = ''
++    qmake .
++    make
++  '';
++
++  postInstall = ''
++    mv bin $out
++  '';
++
++  nativeBuildInputs = [
++    qt5.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    qtbase
++    qttools
++    qtmultimedia
++    qtwebsockets
++  ];
++
++  meta = with lib; {
++    description = "A cmdline tool to control the r3 hackerspace lights";
++    homepage = "https://github.com/0xfeedc0de64/r3ctl";
++    maintainers = with maintainers; [ mkg20001 ];
++    license = licenses.gpl3Only;
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d20b4d8e8d40..21c2ed5e37aa 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -560,6 +560,8 @@ with pkgs;
+ 
+   riot-redis = callPackage ../development/tools/riot-redis { };
+ 
++  r3ctl = qt5.callPackage ../tools/misc/r3ctl { };
++
+   ptouch-print = callPackage ../misc/ptouch-print { };
+ 
+   demoit = callPackage ../servers/demoit { };
