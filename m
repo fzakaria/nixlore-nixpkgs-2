@@ -1,17 +1,23 @@
-From: "iFreilicht" <iFreilicht@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tfsec: fix broken info links and version string
-Date: Fri, 11 Nov 2022 15:30:36 +0000
-Message-ID: <200716.c1311826811@nixpkgs.nixlore.dev>
-In-Reply-To: <200716@nixpkgs.nixlore.dev>
-References: <200716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Path library design
+Date: Fri, 11 Nov 2022 15:34:37 +0000
+Message-ID: <200718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200716#issuecomment-1311826811
-X-GitHub-Login: iFreilicht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200718
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change can be backported to 22.05 as well, but I'm unable to add a `backport release-22.05` label.
+###### Description of changes
 
-The change is so small that I'm not sure it warants an entry in the changelog.
+There is a need for path operations in nixpkgs and third-party tools. This PR drafts a design document for what such a path library should look like.
+
+Also ping @aakropotkin
+
+This work is sponsored by [Antithesis](https://antithesis.com/) :sparkles:
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200718
+base-commit: 7cb253ed83eb43b41ff219d9429ea152176412b5
