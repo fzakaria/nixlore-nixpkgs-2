@@ -1,39 +1,15 @@
-From: "squalus" <squalus@squalus.net>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glib: fix cross compile
-Date: Fri, 11 Nov 2022 21:28:09 +0000
-Message-ID: <200760.patch.e9c35f11c2f9@nixpkgs.nixlore.dev>
-In-Reply-To: <200760@nixpkgs.nixlore.dev>
-References: <200760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrootd: mark broken as the library / binary doesn't work
+Date: Fri, 11 Nov 2022 21:31:03 +0000
+Message-ID: <200748.c1312206517@nixpkgs.nixlore.dev>
+In-Reply-To: <200748@nixpkgs.nixlore.dev>
+References: <200748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200760/commits/e9c35f11c2f90d80ad33854525f5a16c8d3f8cfc
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200748#issuecomment-1312206517
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Made libxslt an unconditional input. It's used for building man pages,
-which are enabled on cross builds.
----
- pkgs/development/libraries/glib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index b38ba682a76b..5cfce3cdd19f 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -134,12 +134,12 @@ stdenv.mkDerivation (finalAttrs: {
-     perl
-     python3
-     gettext
-+    libxslt
-+    docbook_xsl
-   ] ++ lib.optionals buildDocs [
-     gtk-doc
--    docbook_xsl
-     docbook_xml_dtd_45
-     libxml2
--    libxslt
-   ];
- 
-   propagatedBuildInputs = [ zlib libffi gettext libiconv ];
+Update: I haven't been able to find a publicly-available sample for testing. (There used to be some, but now they requires authentication.)
