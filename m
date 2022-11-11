@@ -1,77 +1,43 @@
-From: "Alexandre Iooss" <erdnaxe@crans.org>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bkcrack: init at 1.5.0
-Date: Fri, 11 Nov 2022 21:39:28 +0000
-Message-ID: <200762.patch.58ae5c163b85@nixpkgs.nixlore.dev>
-In-Reply-To: <200762@nixpkgs.nixlore.dev>
-References: <200762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] feedbackd: 0.0.0+git20220520 -> 0.0.1
+Date: Fri, 11 Nov 2022 21:45:06 +0000
+Message-ID: <200763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200762/commits/58ae5c163b8583620d825581f6b0afffbe7b203c
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200763
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/bkcrack/default.nix | 36 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  4 +++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/tools/security/bkcrack/default.nix
+###### Description of changes
 
-diff --git a/pkgs/tools/security/bkcrack/default.nix b/pkgs/tools/security/bkcrack/default.nix
-new file mode 100644
-index 000000000000..e2ed76743c4c
---- /dev/null
-+++ b/pkgs/tools/security/bkcrack/default.nix
-@@ -0,0 +1,36 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, openmp
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "bkcrack";
-+  version = "1.5.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "kimci86";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-iyx4mOTr6MHECk9S9zrIAE5pt+cxWnOKS7iQPUyWfzs=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ openmp ];
-+
-+  postInstall = ''
-+    mkdir -p $out/bin $out/share/licenses/bkcrack
-+    mv $out/bkcrack $out/bin/
-+    mv $out/license.txt $out/share/licenses/bkcrack
-+    rm -r $out/example $out/tools $out/readme.md
-+  '';
-+
-+  meta = with lib; {
-+    description = "Crack legacy zip encryption with Biham and Kocher's known plaintext attack";
-+    homepage = "https://github.com/kimci86/bkcrack";
-+    license = licenses.zlib;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ erdnaxe ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d20b4d8e8d40..04df40ebdaa0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5100,6 +5100,10 @@ with pkgs;
- 
-   bbe = callPackage ../tools/misc/bbe { };
- 
-+  bkcrack = callPackage ../tools/security/bkcrack {
-+    inherit (llvmPackages) openmp;
-+  };
-+
-   bdsync = callPackage ../tools/backup/bdsync { };
- 
-   beamerpresenter = beamerpresenter-mupdf;
+https://source.puri.sm/Librem5/feedbackd/-/tags/v0.0.1
+
+Tested on my Pinephone.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200763
+base-commit: b4a57686c810a115387e2a05c4b6df73e3fa4ea3
