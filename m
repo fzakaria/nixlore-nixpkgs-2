@@ -1,41 +1,65 @@
-From: "Misterio77" <Misterio77@users.noreply.github.com>
+From: "Gabriel Fontes" <hi@m7.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clematis: init at 2022-04-16
-Date: Fri, 11 Nov 2022 01:18:23 +0000
-Message-ID: <200621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clematis: init at 2022-04-16
+Date: Fri, 11 Nov 2022 01:18:24 +0000
+Message-ID: <200621.patch.1a55c66f8e96@nixpkgs.nixlore.dev>
+In-Reply-To: <200621@nixpkgs.nixlore.dev>
+References: <200621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200621/commits/1a55c66f8e96c8460cf55bd45ebe9dc766ed2cb3
 X-GitHub-Login: Misterio77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[Clematis](https://github.com/TorchedSammy/clematis) provides a rich presence for [MPRIS-supported](https://github.com/TorchedSammy/clematis#supported-clients) music players. It will take information from the 1st music player and show it as a rich presence.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200621
-base-commit: 4b85db7975a9b1b52714b910cecf0188361986dd
+ pkgs/tools/misc/clematis/default.nix | 26 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/tools/misc/clematis/default.nix
+
+diff --git a/pkgs/tools/misc/clematis/default.nix b/pkgs/tools/misc/clematis/default.nix
+new file mode 100644
+index 000000000000..c1997876aee9
+--- /dev/null
++++ b/pkgs/tools/misc/clematis/default.nix
+@@ -0,0 +1,26 @@
++{ buildGoModule
++, fetchFromGitHub
++, lib
++}:
++
++buildGoModule rec {
++  pname = "clematis";
++  version = "2022-04-16";
++
++  src = fetchFromGitHub {
++    owner = "TorchedSammy";
++    repo = "clematis";
++    rev = "cbe74da084b9d3f6893f53721c27cd0f3a45fe93";
++    sha256 = "sha256-TjoXHbY0vUQ2rhwdCJ/s/taRd9/MG0P9HaEw2BOIy/s=";
++  };
++
++  vendorSha256 = "sha256-YKu+7LFUoQwCH//URIswiaqa0rmnWZJvuSn/68G3TUA=";
++
++  meta = with lib; {
++    description = "Discord rich presence for MPRIS music players.";
++    homepage = "https://github.com/TorchedSammy/Clematis";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ misterio77 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8aca0fa76410..4194dd4d1d9f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1301,6 +1301,8 @@ with pkgs;
+ 
+   cidrgrep = callPackage ../tools/text/cidrgrep { };
+ 
++  clematis = callPackage ../tools/misc/clematis { };
++
+   cope = callPackage ../tools/misc/cope { };
+ 
+   ejson2env = callPackage ../tools/admin/ejson2env { };
