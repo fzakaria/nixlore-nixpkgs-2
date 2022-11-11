@@ -1,17 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "p4block" <p4block@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtiff: add patches for CVE-2022-3626, CVE-2022-3627, CVE-2022-3597, CVE-2022-3598 & CVE-2022-3570
-Date: Fri, 11 Nov 2022 20:01:29 +0000
-Message-ID: <197357.c1312148002@nixpkgs.nixlore.dev>
-In-Reply-To: <197357@nixpkgs.nixlore.dev>
-References: <197357@nixpkgs.nixlore.dev>
+Subject: Re: nautilus navigates folders very slowly and ignores theming
+Date: Fri, 11 Nov 2022 21:43:57 +0000
+Message-ID: <197188.c1312214001@nixpkgs.nixlore.dev>
+In-Reply-To: <197188@nixpkgs.nixlore.dev>
+References: <197188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197357#issuecomment-1312148002
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197188#issuecomment-1312214001
+X-GitHub-Login: p4block
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmmm. I think maybe not. Also noticed that 22.05 still had a separate libtiff for aarch64-darwin, to which none of the patches seem to have been applied:
+It's always been enabled on my laptop :(
 
-https://github.com/NixOS/nixpkgs/blob/staging-22.05/pkgs/development/libraries/libtiff/aarch64-darwin.nix
+More friends are reporting the same issue yet I cannot find anything on the internet except this thread, weird af. Slowness though, theming is not a problem, nautilus is just a gtk4 app now
