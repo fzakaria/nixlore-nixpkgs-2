@@ -1,43 +1,77 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] museeks: init at 0.13.1
-Date: Fri, 11 Nov 2022 11:16:33 +0000
-Message-ID: <200684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] museeks: init at 0.13.1
+Date: Fri, 11 Nov 2022 11:16:34 +0000
+Message-ID: <200684.patch.6917409e3c49@nixpkgs.nixlore.dev>
+In-Reply-To: <200684@nixpkgs.nixlore.dev>
+References: <200684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200684/commits/6917409e3c4913bfd325c013b33cdb88d769085c
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-A simple, clean and cross-platform music player.
-
-https://github.com/martpie/museeks
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200684
-base-commit: eb2d6e3cae9cf321878af624398ad4eab225fb52
+ pkgs/applications/audio/museeks/default.nix | 38 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/applications/audio/museeks/default.nix
+
+diff --git a/pkgs/applications/audio/museeks/default.nix b/pkgs/applications/audio/museeks/default.nix
+new file mode 100644
+index 000000000000..2db7b9e46df4
+--- /dev/null
++++ b/pkgs/applications/audio/museeks/default.nix
+@@ -0,0 +1,38 @@
++{ lib, fetchurl, appimageTools }:
++
++let
++  pname = "museeks";
++  version = "0.13.1";
++
++  src = fetchurl {
++    url = "https://github.com/martpie/museeks/releases/download/${version}/museeks-x86_64.AppImage";
++    hash = "sha256-LvunhCFmpv00TnXzWjp3kQUAhoKpmp6pqKgcaUqZV+o=";
++  };
++
++  appimageContents = appimageTools.extractType2 {
++    inherit pname version src;
++  };
++in
++appimageTools.wrapType2 {
++  inherit pname version src;
++
++  extraInstallCommands = ''
++    mv $out/bin/${pname}-${version} $out/bin/${pname}
++
++    mkdir -p $out/share/${pname}
++    cp -a ${appimageContents}/{locales,resources} $out/share/${pname}
++    cp -a ${appimageContents}/usr/share/icons $out/share/
++    install -Dm 444 ${appimageContents}/${pname}.desktop -t $out/share/applications
++
++    substituteInPlace $out/share/applications/${pname}.desktop \
++      --replace 'Exec=AppRun' 'Exec=${pname}'
++  '';
++
++  meta = with lib; {
++    description = "A simple, clean and cross-platform music player";
++    homepage = "https://github.com/martpie/museeks";
++    license = licenses.mit;
++    platforms = [ "x86_64-linux" ];
++    maintainers = with maintainers; [ zendo ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1d1c462132a8..02c2712ceb32 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36718,6 +36718,8 @@ with pkgs;
+ 
+   muse = libsForQt5.callPackage ../applications/audio/muse { };
+ 
++  museeks = callPackage ../applications/audio/museeks { };
++
+   musly = callPackage ../applications/audio/musly { };
+ 
+   mynewt-newt = callPackage ../tools/package-management/mynewt-newt { };
