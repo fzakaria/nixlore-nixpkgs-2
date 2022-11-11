@@ -1,34 +1,38 @@
-From: "mikroskeem" <mikroskeem@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Podman dnsname not working for default network
-Date: Fri, 11 Nov 2022 18:25:06 +0000
-Message-ID: <200730.c1312047759@nixpkgs.nixlore.dev>
-In-Reply-To: <200730@nixpkgs.nixlore.dev>
-References: <200730@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/27] haskellPackages: update stackage and hackage
+Date: Fri, 11 Nov 2022 18:34:21 +0000
+Message-ID: <200740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200730#issuecomment-1312047759
-X-GitHub-Login: mikroskeem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200740
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unable to reproduce on my system with default network.
+### This Merge
 
-Tried with:
-```shell
-$ sudo podman run --rm -ti --name web1 python:3.10 python -m http.server 8080
-$ sudo podman run --rm -ti --name webclient python:3.10 curl -v http://web1:8080
-```
+This PR is the regular merge of the `haskell-updates` branch into `master`.
 
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.19.16, NixOS, 22.11 (Raccoon), 22.11.20221024.1e684b3`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(root): `""`
- - channels(mark): `""`
- - nixpkgs: `/nix/store/083m43hjhry94cvfmqdv7kjpvsl3zzvi-source`
- ```
- 
- I will try with newer nixpkgs and/or `virtualisation.oci-containers` soon.
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates. You may be able to find an up-to-date Hydra build report at [cdepillabout/nix-haskell-updates-status](https://github.com/cdepillabout/nix-haskell-updates-status).
+
+We roughly aim to merge these `haskell-updates` PRs at least once every two weeks. See the @NixOS/haskell [team calendar](https://cloud.maralorn.de/apps/calendar/p/H6migHmKX7xHoTFa) for who is currently in charge of this branch.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described in [`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
+* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+---
+
+This is the follow-up to #199424. Come to [#haskell:nixos.org](https://matrix.to/#/#haskell:nixos.org) if you have any questions.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200740
+base-commit: fc627062abbc4ef0a95516f2d727663f24479860
