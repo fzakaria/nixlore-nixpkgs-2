@@ -1,17 +1,15 @@
-From: "megheaiulian" <megheaiulian@users.noreply.github.com>
+From: "das-g" <das-g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetube: 0.17.1 -> 0.18.0
-Date: Fri, 11 Nov 2022 06:30:56 +0000
-Message-ID: <199127.r1176857725@nixpkgs.nixlore.dev>
-In-Reply-To: <199127@nixpkgs.nixlore.dev>
-References: <199127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qgis, qgis-ltr version bumps
+Date: Fri, 11 Nov 2022 13:32:53 +0000
+Message-ID: <199535.c1311701368@nixpkgs.nixlore.dev>
+In-Reply-To: <199535@nixpkgs.nixlore.dev>
+References: <199535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199127#pullrequestreview-1176857725
-X-GitHub-Login: megheaiulian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199535#issuecomment-1311701368
+X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: megheaiulian <megheaiulian@users.noreply.github.com>
+According to the ofBorg build logs ([aarch64-linux](https://logs.nix.ci/?key=nixos/nixpkgs.199535&attempt_id=2b76d127-5c8d-4dc9-b210-34fade5dfad1), [x86_64-linux](https://logs.nix.ci/?key=nixos/nixpkgs.199535&attempt_id=90128823-fb00-437e-ab95-8ccdf3c7dbcf)), this still suffers from #196432, which prevents it from being built and tested. :cry:
