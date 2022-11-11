@@ -1,15 +1,15 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: grace ("it's strace, with colours")
-Date: Fri, 11 Nov 2022 01:25:21 +0000
-Message-ID: <200531.c1311115766@nixpkgs.nixlore.dev>
-In-Reply-To: <200531@nixpkgs.nixlore.dev>
-References: <200531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-wasi: switch to fetchCrate to remove patch
+Date: Fri, 11 Nov 2022 01:52:33 +0000
+Message-ID: <200406.merged.1668131553@nixpkgs.nixlore.dev>
+In-Reply-To: <200406@nixpkgs.nixlore.dev>
+References: <200406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200531#issuecomment-1311115766
-X-GitHub-Login: newAM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200406
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR open at https://github.com/NixOS/nixpkgs/pull/200624
+Merged into master as d68882a5d325f4efc823e70581277e946794eb66.
