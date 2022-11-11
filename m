@@ -1,15 +1,15 @@
-From: "Smona" <Smona@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yarn2nix: Handle lockfile entries with multiple integrity hashes
-Date: Fri, 11 Nov 2022 00:28:58 +0000
-Message-ID: <197185.c1311076179@nixpkgs.nixlore.dev>
-In-Reply-To: <197185@nixpkgs.nixlore.dev>
-References: <197185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libtiff: add patches for CVE-2022-3626, CVE-2022-3627, CVE-2022-3597, CVE-2022-3598 & CVE-2022-3570
+Date: Fri, 11 Nov 2022 12:11:41 +0000
+Message-ID: <197357.c1311621816@nixpkgs.nixlore.dev>
+In-Reply-To: <197357@nixpkgs.nixlore.dev>
+References: <197357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197185#issuecomment-1311076179
-X-GitHub-Login: Smona
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197357#issuecomment-1311621816
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar since tagging you here I've seen you all over the place so I know you must be busy, is there anything I can do to help move this forward?
+@risicle considering that the auto-backport failed, was this ever backported?
