@@ -1,15 +1,19 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-move-transition: 2.4.3 -> 2.6.4
-Date: Fri, 11 Nov 2022 03:06:21 +0000
-Message-ID: <195051.merged.1668135981@nixpkgs.nixlore.dev>
-In-Reply-To: <195051@nixpkgs.nixlore.dev>
-References: <195051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-pipewire-audio-capture: Fix/obs pipewire audio capture
+Date: Fri, 11 Nov 2022 03:06:39 +0000
+Message-ID: <195024.r1176741332@nixpkgs.nixlore.dev>
+In-Reply-To: <195024@nixpkgs.nixlore.dev>
+References: <195024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195024#pullrequestreview-1176741332
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 805b69adc79c2d68fbe3d2a711760ef00e2b5557.
+Approved.
+
+Tested and seems to work.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
