@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] symfony-cli: 5.4.17 -> 5.4.18
-Date: Fri, 11 Nov 2022 11:38:33 +0000
-Message-ID: <200525.merged.1668166713@nixpkgs.nixlore.dev>
-In-Reply-To: <200525@nixpkgs.nixlore.dev>
-References: <200525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yajsv: 1.4.0 -> 1.4.1
+Date: Fri, 11 Nov 2022 12:30:43 +0000
+Message-ID: <200544.merged.1668169843@nixpkgs.nixlore.dev>
+In-Reply-To: <200544@nixpkgs.nixlore.dev>
+References: <200544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200525
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200544
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea22bf652e582e4bfc2d9061a86b5748ce13b15b.
+Merged into master as 7ea7637cb23a54ffbefffe55c90ac2d431ae0926.
