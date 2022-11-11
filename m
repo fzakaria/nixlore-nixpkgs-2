@@ -1,39 +1,421 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Connman: refactor
-Date: Fri, 11 Nov 2022 02:11:39 +0000
-Message-ID: <200631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] connman: move its expression to a dedicated directory
+Date: Fri, 11 Nov 2022 02:11:40 +0000
+Message-ID: <200631.patch.aaa6a5cf0b44@nixpkgs.nixlore.dev>
+In-Reply-To: <200631@nixpkgs.nixlore.dev>
+References: <200631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200631/commits/aaa6a5cf0b440eec67c2f7febe63578183a9ef4e
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It is a typical pattern of Nixpkgs, and also helps when adding extra files like
+updating scripts, custom patches &c.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200631
-base-commit: 34f89bcce8711acb0e4de1203ed078b7976e08b2
+ pkgs/tools/networking/connman/connman.nix     | 180 ------------------
+ .../networking/connman/connman/default.nix    | 180 ++++++++++++++++++
+ pkgs/tools/networking/connman/default.nix     |   6 +-
+ 3 files changed, 183 insertions(+), 183 deletions(-)
+ delete mode 100644 pkgs/tools/networking/connman/connman.nix
+ create mode 100644 pkgs/tools/networking/connman/connman/default.nix
+
+diff --git a/pkgs/tools/networking/connman/connman.nix b/pkgs/tools/networking/connman/connman.nix
+deleted file mode 100644
+index bfe609f85268..000000000000
+--- a/pkgs/tools/networking/connman/connman.nix
++++ /dev/null
+@@ -1,180 +0,0 @@
+-{ lib, stdenv
+-, fetchurl
+-, fetchpatch
+-, pkg-config
+-, file
+-, glib
+-# always required runtime dependencies
+-, dbus
+-, libmnl
+-, gnutls
+-, readline
+-# configureable options
+-, firewallType ? "iptables" # or "nftables"
+-, iptables ? null
+-, libnftnl ? null # for nftables
+-, dnsType ? "internal" # or "systemd-resolved"
+-# optional features which are turned *on* by default
+-, enableOpenconnect ? true
+-, openconnect ? null
+-, enableOpenvpn ? true
+-, openvpn ? null
+-, enableVpnc ? true
+-, vpnc ? true
+-, enablePolkit ? true
+-, polkit ? null
+-, enablePptp ? true
+-, pptp ? null
+-, ppp ? null
+-, enableLoopback ? true
+-, enableEthernet ? true
+-, enableWireguard ? true
+-, enableGadget ? true
+-, enableWifi ? true
+-, enableBluetooth ? true
+-, enableOfono ? true
+-, enableDundee ? true
+-, enablePacrunner ? true
+-, enableNeard ? true
+-, enableWispr ? true
+-, enableTools ? true
+-, enableStats ? true
+-, enableClient ? true
+-, enableDatafiles ? true
+-# optional features which are turned *off* by default
+-, enableNetworkManager ? false
+-, enableHh2serialGps ? false
+-, enableL2tp ? false
+-, enableIospm ? false
+-, enableTist ? false
+-}:
+-
+-assert lib.asserts.assertOneOf "firewallType" firewallType [ "iptables" "nftables" ];
+-assert lib.asserts.assertOneOf "dnsType" dnsType [ "internal" "systemd-resolved" ];
+-
+-let inherit (lib) optionals; in
+-
+-stdenv.mkDerivation rec {
+-  pname = "connman";
+-  version = "1.41";
+-  src = fetchurl {
+-    url = "mirror://kernel/linux/network/connman/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-eftA9P3VUwxFqo5ZL7Froj02dPOpjPELiaZXbxmN5Yk=";
+-  };
+-
+-  patches = lib.optionals stdenv.hostPlatform.isMusl [
+-    # Fix Musl build by avoiding a Glibc-only API.
+-    (fetchpatch {
+-      url = "https://git.alpinelinux.org/aports/plain/community/connman/libresolv.patch?id=e393ea84386878cbde3cccadd36a30396e357d1e";
+-      sha256 = "1kg2nml7pdxc82h5hgsa3npvzdxy4d2jpz2f93pa97if868i8d43";
+-    })
+-  ];
+-
+-  buildInputs = [
+-    glib
+-    dbus
+-    libmnl
+-    gnutls
+-    readline
+-  ] ++ optionals (enableOpenconnect) [ openconnect ]
+-    ++ optionals (firewallType == "iptables") [ iptables ]
+-    ++ optionals (firewallType == "nftables") [ libnftnl ]
+-    ++ optionals (enablePolkit) [ polkit ]
+-    ++ optionals (enablePptp) [ pptp ppp ]
+-  ;
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    file
+-  ];
+-
+-  # fix invalid path to 'file'
+-  postPatch = ''
+-    sed -i "s/\/usr\/bin\/file/file/g" ./configure
+-  '';
+-
+-  configureFlags = [
+-    # directories flags
+-    "--sysconfdir=/etc"
+-    "--localstatedir=/var"
+-    "--with-dbusconfdir=${placeholder "out"}/share"
+-    "--with-dbusdatadir=${placeholder "out"}/share"
+-    "--with-tmpfilesdir=${placeholder "out"}/lib/tmpfiles.d"
+-    "--with-systemdunitdir=${placeholder "out"}/lib/systemd/system"
+-    "--with-dns-backend=${dnsType}"
+-    "--with-firewall=${firewallType}"
+-    # production build flags
+-    "--disable-maintainer-mode"
+-    "--enable-session-policy-local=builtin"
+-    # for building and running tests
+-    # "--enable-tests" # installs the tests, we don't want that
+-    "--enable-tools"
+-  ]
+-    ++ optionals (!enableLoopback) [ "--disable-loopback" ]
+-    ++ optionals (!enableEthernet) [ "--disable-ethernet" ]
+-    ++ optionals (!enableWireguard) [ "--disable-wireguard" ]
+-    ++ optionals (!enableGadget) [ "--disable-gadget" ]
+-    ++ optionals (!enableWifi) [ "--disable-wifi" ]
+-    # enable IWD support for wifi as it doesn't require any new dependencies
+-    # and it's easier for the NixOS module to use only one connman package when
+-    # IWD is requested
+-    ++ optionals (enableWifi) [ "--enable-iwd" ]
+-    ++ optionals (!enableBluetooth) [ "--disable-bluetooth" ]
+-    ++ optionals (!enableOfono) [ "--disable-ofono" ]
+-    ++ optionals (!enableDundee) [ "--disable-dundee" ]
+-    ++ optionals (!enablePacrunner) [ "--disable-pacrunner" ]
+-    ++ optionals (!enableNeard) [ "--disable-neard" ]
+-    ++ optionals (!enableWispr) [ "--disable-wispr" ]
+-    ++ optionals (!enableTools) [ "--disable-tools" ]
+-    ++ optionals (!enableStats) [ "--disable-stats" ]
+-    ++ optionals (!enableClient) [ "--disable-client" ]
+-    ++ optionals (!enableDatafiles) [ "--disable-datafiles" ]
+-    ++ optionals (enableOpenconnect) [
+-      "--enable-openconnect=builtin"
+-      "--with-openconnect=${openconnect}/sbin/openconnect"
+-    ]
+-    ++ optionals (enableOpenvpn) [
+-      "--enable-openvpn=builtin"
+-      "--with-openvpn=${openvpn}/sbin/openvpn"
+-    ]
+-    ++ optionals (enableVpnc) [
+-      "--enable-vpnc=builtin"
+-      "--with-vpnc=${vpnc}/sbin/vpnc"
+-    ]
+-    ++ optionals (enablePolkit) [
+-      "--enable-polkit"
+-    ]
+-    ++ optionals (enablePptp) [
+-      "--enable-pptp"
+-      "--with-pptp=${pptp}/sbin/pptp"
+-    ]
+-    ++ optionals (!enableWireguard) [
+-      "--disable-wireguard"
+-    ]
+-    ++ optionals (enableNetworkManager) [
+-      "--enable-nmcompat"
+-    ]
+-    ++ optionals (enableHh2serialGps) [
+-      "--enable-hh2serial-gps"
+-    ]
+-    ++ optionals (enableL2tp) [
+-      "--enable-l2tp"
+-    ]
+-    ++ optionals (enableIospm) [
+-      "--enable-iospm"
+-    ]
+-    ++ optionals (enableTist) [
+-      "--enable-tist"
+-    ]
+-  ;
+-
+-  doCheck = true;
+-
+-  meta = with lib; {
+-    description = "A daemon for managing internet connections";
+-    homepage = "https://git.kernel.org/pub/scm/network/connman/connman.git/";
+-    maintainers = [ maintainers.matejc ];
+-    platforms = platforms.linux;
+-    license = licenses.gpl2Only;
+-  };
+-}
+diff --git a/pkgs/tools/networking/connman/connman/default.nix b/pkgs/tools/networking/connman/connman/default.nix
+new file mode 100644
+index 000000000000..bfe609f85268
+--- /dev/null
++++ b/pkgs/tools/networking/connman/connman/default.nix
+@@ -0,0 +1,180 @@
++{ lib, stdenv
++, fetchurl
++, fetchpatch
++, pkg-config
++, file
++, glib
++# always required runtime dependencies
++, dbus
++, libmnl
++, gnutls
++, readline
++# configureable options
++, firewallType ? "iptables" # or "nftables"
++, iptables ? null
++, libnftnl ? null # for nftables
++, dnsType ? "internal" # or "systemd-resolved"
++# optional features which are turned *on* by default
++, enableOpenconnect ? true
++, openconnect ? null
++, enableOpenvpn ? true
++, openvpn ? null
++, enableVpnc ? true
++, vpnc ? true
++, enablePolkit ? true
++, polkit ? null
++, enablePptp ? true
++, pptp ? null
++, ppp ? null
++, enableLoopback ? true
++, enableEthernet ? true
++, enableWireguard ? true
++, enableGadget ? true
++, enableWifi ? true
++, enableBluetooth ? true
++, enableOfono ? true
++, enableDundee ? true
++, enablePacrunner ? true
++, enableNeard ? true
++, enableWispr ? true
++, enableTools ? true
++, enableStats ? true
++, enableClient ? true
++, enableDatafiles ? true
++# optional features which are turned *off* by default
++, enableNetworkManager ? false
++, enableHh2serialGps ? false
++, enableL2tp ? false
++, enableIospm ? false
++, enableTist ? false
++}:
++
++assert lib.asserts.assertOneOf "firewallType" firewallType [ "iptables" "nftables" ];
++assert lib.asserts.assertOneOf "dnsType" dnsType [ "internal" "systemd-resolved" ];
++
++let inherit (lib) optionals; in
++
++stdenv.mkDerivation rec {
++  pname = "connman";
++  version = "1.41";
++  src = fetchurl {
++    url = "mirror://kernel/linux/network/connman/${pname}-${version}.tar.xz";
++    sha256 = "sha256-eftA9P3VUwxFqo5ZL7Froj02dPOpjPELiaZXbxmN5Yk=";
++  };
++
++  patches = lib.optionals stdenv.hostPlatform.isMusl [
++    # Fix Musl build by avoiding a Glibc-only API.
++    (fetchpatch {
++      url = "https://git.alpinelinux.org/aports/plain/community/connman/libresolv.patch?id=e393ea84386878cbde3cccadd36a30396e357d1e";
++      sha256 = "1kg2nml7pdxc82h5hgsa3npvzdxy4d2jpz2f93pa97if868i8d43";
++    })
++  ];
++
++  buildInputs = [
++    glib
++    dbus
++    libmnl
++    gnutls
++    readline
++  ] ++ optionals (enableOpenconnect) [ openconnect ]
++    ++ optionals (firewallType == "iptables") [ iptables ]
++    ++ optionals (firewallType == "nftables") [ libnftnl ]
++    ++ optionals (enablePolkit) [ polkit ]
++    ++ optionals (enablePptp) [ pptp ppp ]
++  ;
++
++  nativeBuildInputs = [
++    pkg-config
++    file
++  ];
++
++  # fix invalid path to 'file'
++  postPatch = ''
++    sed -i "s/\/usr\/bin\/file/file/g" ./configure
++  '';
++
++  configureFlags = [
++    # directories flags
++    "--sysconfdir=/etc"
++    "--localstatedir=/var"
++    "--with-dbusconfdir=${placeholder "out"}/share"
++    "--with-dbusdatadir=${placeholder "out"}/share"
++    "--with-tmpfilesdir=${placeholder "out"}/lib/tmpfiles.d"
++    "--with-systemdunitdir=${placeholder "out"}/lib/systemd/system"
++    "--with-dns-backend=${dnsType}"
++    "--with-firewall=${firewallType}"
++    # production build flags
++    "--disable-maintainer-mode"
++    "--enable-session-policy-local=builtin"
++    # for building and running tests
++    # "--enable-tests" # installs the tests, we don't want that
++    "--enable-tools"
++  ]
++    ++ optionals (!enableLoopback) [ "--disable-loopback" ]
++    ++ optionals (!enableEthernet) [ "--disable-ethernet" ]
++    ++ optionals (!enableWireguard) [ "--disable-wireguard" ]
++    ++ optionals (!enableGadget) [ "--disable-gadget" ]
++    ++ optionals (!enableWifi) [ "--disable-wifi" ]
++    # enable IWD support for wifi as it doesn't require any new dependencies
++    # and it's easier for the NixOS module to use only one connman package when
++    # IWD is requested
++    ++ optionals (enableWifi) [ "--enable-iwd" ]
++    ++ optionals (!enableBluetooth) [ "--disable-bluetooth" ]
++    ++ optionals (!enableOfono) [ "--disable-ofono" ]
++    ++ optionals (!enableDundee) [ "--disable-dundee" ]
++    ++ optionals (!enablePacrunner) [ "--disable-pacrunner" ]
++    ++ optionals (!enableNeard) [ "--disable-neard" ]
++    ++ optionals (!enableWispr) [ "--disable-wispr" ]
++    ++ optionals (!enableTools) [ "--disable-tools" ]
++    ++ optionals (!enableStats) [ "--disable-stats" ]
++    ++ optionals (!enableClient) [ "--disable-client" ]
++    ++ optionals (!enableDatafiles) [ "--disable-datafiles" ]
++    ++ optionals (enableOpenconnect) [
++      "--enable-openconnect=builtin"
++      "--with-openconnect=${openconnect}/sbin/openconnect"
++    ]
++    ++ optionals (enableOpenvpn) [
++      "--enable-openvpn=builtin"
++      "--with-openvpn=${openvpn}/sbin/openvpn"
++    ]
++    ++ optionals (enableVpnc) [
++      "--enable-vpnc=builtin"
++      "--with-vpnc=${vpnc}/sbin/vpnc"
++    ]
++    ++ optionals (enablePolkit) [
++      "--enable-polkit"
++    ]
++    ++ optionals (enablePptp) [
++      "--enable-pptp"
++      "--with-pptp=${pptp}/sbin/pptp"
++    ]
++    ++ optionals (!enableWireguard) [
++      "--disable-wireguard"
++    ]
++    ++ optionals (enableNetworkManager) [
++      "--enable-nmcompat"
++    ]
++    ++ optionals (enableHh2serialGps) [
++      "--enable-hh2serial-gps"
++    ]
++    ++ optionals (enableL2tp) [
++      "--enable-l2tp"
++    ]
++    ++ optionals (enableIospm) [
++      "--enable-iospm"
++    ]
++    ++ optionals (enableTist) [
++      "--enable-tist"
++    ]
++  ;
++
++  doCheck = true;
++
++  meta = with lib; {
++    description = "A daemon for managing internet connections";
++    homepage = "https://git.kernel.org/pub/scm/network/connman/connman.git/";
++    maintainers = [ maintainers.matejc ];
++    platforms = platforms.linux;
++    license = licenses.gpl2Only;
++  };
++}
+diff --git a/pkgs/tools/networking/connman/default.nix b/pkgs/tools/networking/connman/default.nix
+index ccceaa30b043..12646617b58a 100644
+--- a/pkgs/tools/networking/connman/default.nix
++++ b/pkgs/tools/networking/connman/default.nix
+@@ -2,9 +2,9 @@
+ 
+ {
+   # All the defaults
+-  connman = callPackage ./connman.nix { };
++  connman = callPackage ./connman { };
+ 
+-  connmanFull = callPackage ./connman.nix {
++  connmanFull = connman.override {
+     # TODO: Why is this in `connmanFull` and not the default build? See TODO in
+     # nixos/modules/services/networking/connman.nix (near the assertions)
+     enableNetworkManager = true;
+@@ -14,7 +14,7 @@
+     enableTist = true;
+   };
+ 
+-  connmanMinimal = callPackage ./connman.nix {
++  connmanMinimal = connman.override {
+     enableOpenconnect = false;
+     enableOpenvpn = false;
+     enableVpnc = false;
