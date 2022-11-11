@@ -1,18 +1,19 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/mastodon: updates could be handled better
-Date: Fri, 11 Nov 2022 15:43:28 +0000
-Message-ID: <200221.c1311856258@nixpkgs.nixlore.dev>
-In-Reply-To: <200221@nixpkgs.nixlore.dev>
-References: <200221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 2.5.1 -> 2.5.2
+Date: Fri, 11 Nov 2022 15:59:31 +0000
+Message-ID: <200184.c1311886042@nixpkgs.nixlore.dev>
+In-Reply-To: <200184@nixpkgs.nixlore.dev>
+References: <200184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200221#issuecomment-1311856258
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200184#issuecomment-1311886042
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two issues are apparent with using SIGUSR1, but both are solvable:
+> No yet. Did you refresh vendorSha256 when adding `proxyVendor = true`? (I undrafted this since darwin fails on hydra already)
 
-* SIGUSR1 is asynchronous, so it can't be known when the restart is completed. However, Puma (the web server implementation handling SIGUSR1) supports using a control socket instead: https://github.com/puma/puma#controlstatus-server
-* With Nix, the new Mastodon package will be at a different path. Puma's solution to this issue is that if the config file specifies the application directory (instead of having it default to the working directory) then that can be a symlink, and the symlink will be resolved at each restart: https://github.com/puma/puma/blob/master/docs/restart.md#additional-notes-1
+Yes, then it failed in other process.
+
+I can try again later and bring some output to this.
