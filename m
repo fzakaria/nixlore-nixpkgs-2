@@ -1,35 +1,35 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] postgresql_12: 12.12 -> 12.13
-Date: Fri, 11 Nov 2022 06:35:41 +0000
-Message-ID: <200649.patch.0e7dc2534eac@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] postgresql_13: 13.8 -> 13.9
+Date: Fri, 11 Nov 2022 06:35:42 +0000
+Message-ID: <200649.patch.4fc31c2539ef@nixpkgs.nixlore.dev>
 In-Reply-To: <200649@nixpkgs.nixlore.dev>
 References: <200649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200649/commits/0e7dc2534eacdb55ee343c4b0fb7f095721f48cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200649/commits/4fc31c2539ef7abb4e761b6548e5164deb96aaeb
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.postgresql.org/docs/release/12.13/
+https://www.postgresql.org/docs/release/13.9/
 ---
  pkgs/servers/sql/postgresql/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index 94c17a0f1ff9..3d6c5b3c3eb3 100644
+index 3d6c5b3c3eb3..e197b8ddac2d 100644
 --- a/pkgs/servers/sql/postgresql/default.nix
 +++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -213,9 +213,9 @@ in self: {
+@@ -222,9 +222,9 @@ in self: {
    };
  
-   postgresql_12 = self.callPackage generic {
--    version = "12.12";
-+    version = "12.13";
-     psqlSchema = "12";
--    hash = "sha256-NLPxxpQI4iBowMcbGCdpHxyJFTsK1XbBpE+JIKhYA5w=";
-+    hash = "sha256-tsYjBGr0VI8RqEtAeTTWddEe0HDHk9FbBGg79fMi4C0=";
-     this = self.postgresql_12;
-     thisAttr = "postgresql_12";
+   postgresql_13 = self.callPackage generic {
+-    version = "13.8";
++    version = "13.9";
+     psqlSchema = "13";
+-    hash = "sha256-c4dv3TpRcIc0BFjcpM4VuNKk286zNMBEFCRVGubEze0=";
++    hash = "sha256-7xlmwKXkn77TNwrSgkkoy2sRZGF67q4WBtooP38zpBU=";
+     this = self.postgresql_13;
+     thisAttr = "postgresql_13";
      inherit self;
