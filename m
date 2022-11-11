@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qMasterPassword: 1.2.3 -> 1.2.4
-Date: Fri, 11 Nov 2022 10:27:12 +0000
-Message-ID: <200029.c1311514881@nixpkgs.nixlore.dev>
-In-Reply-To: <200029@nixpkgs.nixlore.dev>
-References: <200029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] garage, nodePackages.manta, nodePackages.triton: add myself as maintainer
+Date: Fri, 11 Nov 2022 10:27:13 +0000
+Message-ID: <200030.c1311514898@nixpkgs.nixlore.dev>
+In-Reply-To: <200030@nixpkgs.nixlore.dev>
+References: <200030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200029#issuecomment-1311514881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200030#issuecomment-1311514898
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
