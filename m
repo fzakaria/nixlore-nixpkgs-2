@@ -1,43 +1,61 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "Gabriel Arazas" <foo.dogsquared@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] recoll: 1.32.7 -> 1.33.2
-Date: Fri, 11 Nov 2022 05:06:12 +0000
-Message-ID: <200644@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] recoll: 1.32.7 -> 1.33.2
+Date: Fri, 11 Nov 2022 05:06:13 +0000
+Message-ID: <200644.patch.4807b9365338@nixpkgs.nixlore.dev>
+In-Reply-To: <200644@nixpkgs.nixlore.dev>
+References: <200644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200644/commits/4807b9365338bacdf57e1dfa8a4ee6b8f2bc6d8c
 X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[The changelog notes](https://www.lesbonscomptes.com/recoll/pages/release-1.33.html) including notes for its patch releases.
-
-I updated the patch but I don't have a MacOS box to test it.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200644
-base-commit: d1fc8fa8b4dd3ae7c48c5f783a5e5bf6d44d88ca
+ pkgs/applications/search/recoll/default.nix       |  4 ++--
+ pkgs/applications/search/recoll/fix-datadir.patch | 12 ++++++------
+ 2 files changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/search/recoll/default.nix b/pkgs/applications/search/recoll/default.nix
+index 4117c8ac78a9..ee258373dc33 100644
+--- a/pkgs/applications/search/recoll/default.nix
++++ b/pkgs/applications/search/recoll/default.nix
+@@ -35,11 +35,11 @@
+ 
+ mkDerivation rec {
+   pname = "recoll";
+-  version = "1.32.7";
++  version = "1.33.2";
+ 
+   src = fetchurl {
+     url = "https://www.lesbonscomptes.com/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-ygim9LsLUZv5FaBiqbeq3E80NHPMHweJVwggjWYzfbo=";
++    sha256 = "sha256-ql4VHiblIn8uihUbF1htPnpvjw0qMxdzW8HLGlUrZW0=";
+   };
+ 
+   configureFlags = [ "--enable-recollq" "--disable-webkit" "--without-systemd" ]
+diff --git a/pkgs/applications/search/recoll/fix-datadir.patch b/pkgs/applications/search/recoll/fix-datadir.patch
+index 3b316f4d90c6..7d5471b636e8 100644
+--- a/pkgs/applications/search/recoll/fix-datadir.patch
++++ b/pkgs/applications/search/recoll/fix-datadir.patch
+@@ -1,13 +1,13 @@
+ diff --git a/utils/rclutil.cpp b/utils/rclutil.cpp
+-index 60ff5fb..4a59ccc 100644
++index 6bafc119..d997cd17 100644
+ --- a/utils/rclutil.cpp
+ +++ b/utils/rclutil.cpp
+ @@ -279,7 +279,7 @@ const string& path_pkgdatadir()
+          "a subfolder of the installation directory. \n"
+          "Please set the RECOLL_DATADIR environment variable to point to it\n"
+          "(e.g. setx RECOLL_DATADIR \"C:/Program Files (X86)/Recoll/Share)\"\n";
+--#elif defined(__APPLE__) && !defined(MACPORTS) && !defined(HOMEBREW)
+-+#elif defined(__APPLE__) && !defined(MACPORTS) && !defined(HOMEBREW) && !defined(NIXPKGS)
+-     uint32_t size = 0;
+-     _NSGetExecutablePath(nullptr, &size);
+-     char *path= (char*)malloc(size+1);
++-#elif defined(__APPLE__) && defined(RECOLL_AS_MAC_BUNDLE)
+++#elif defined(__APPLE__) && defined(RECOLL_AS_MAC_BUNDLE) && defined(NIXPKGS)
++     // The package manager builds (Macports, Homebrew, Nixpkgs ...) all arrange to set a proper
++     // compiled value for RECOLL_DATADIR. We can't do this when building a native bundle with
++     // QCreator, in which case we use the executable location.
