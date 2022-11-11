@@ -1,15 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio-client: 2022-10-29T10-09-23Z -> 2022-11-07T23-47-39Z
-Date: Fri, 11 Nov 2022 13:54:27 +0000
-Message-ID: <200335.merged.1668174867@nixpkgs.nixlore.dev>
-In-Reply-To: <200335@nixpkgs.nixlore.dev>
-References: <200335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pugixml: 1.12.1 -> 1.13
+Date: Fri, 11 Nov 2022 14:06:53 +0000
+Message-ID: <200505.r1177384861@nixpkgs.nixlore.dev>
+In-Reply-To: <200505@nixpkgs.nixlore.dev>
+References: <200505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200335
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200505#pullrequestreview-1177384861
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d7412a48cfd72e83ed4ee37f2dbd432f7f2ecab.
+Approved.
+
+Reviewed-by: pSub <pSub@users.noreply.github.com>
