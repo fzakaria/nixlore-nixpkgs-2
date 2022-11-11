@@ -1,17 +1,23 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "kyren" <kyren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd: 2.5.1 -> 2.5.2
-Date: Fri, 11 Nov 2022 10:12:40 +0000
-Message-ID: <200184.c1311497583@nixpkgs.nixlore.dev>
-In-Reply-To: <200184@nixpkgs.nixlore.dev>
-References: <200184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aseprite-unfree: 1.2.16.3 -> 1.2.40 and drop the free version
+Date: Fri, 11 Nov 2022 10:39:15 +0000
+Message-ID: <200202.rc1020098979@nixpkgs.nixlore.dev>
+In-Reply-To: <200202.rc1016979347@nixpkgs.nixlore.dev>
+References: <200202@nixpkgs.nixlore.dev> <200202.rc1016979347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200184#issuecomment-1311497583
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200202#discussion_r1020098979
+X-GitHub-Login: kyren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build argocd
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -27294,7 +27294,7 @@ with pkgs;
+>    asap = callPackage ../tools/audio/asap { };
+>  
+>    aseprite = callPackage ../applications/editors/aseprite { };
+> -  aseprite-unfree = aseprite.override { unfree = true; };
+> +  aseprite-unfree = aseprite; # backwards compatibility
 
-There is hash mismatch in darwin, maybe we want to investigate why that happened and probably use [`proxyVendor`](https://nixos.org/manual/nixpkgs/unstable/#ssec-language-go)
+I went ahead and moved the alias to top-level/aliases.nix and also added release notes
