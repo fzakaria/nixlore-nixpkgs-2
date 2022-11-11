@@ -1,35 +1,35 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] postgresql_13: 13.8 -> 13.9
-Date: Fri, 11 Nov 2022 06:35:42 +0000
-Message-ID: <200649.patch.4fc31c2539ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] postgresql_14: 14.5 -> 14.6
+Date: Fri, 11 Nov 2022 06:35:43 +0000
+Message-ID: <200649.patch.9a0ebf5d4772@nixpkgs.nixlore.dev>
 In-Reply-To: <200649@nixpkgs.nixlore.dev>
 References: <200649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200649/commits/4fc31c2539ef7abb4e761b6548e5164deb96aaeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200649/commits/9a0ebf5d4772016da6528165b71e45944c3f41ef
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.postgresql.org/docs/release/13.9/
+https://www.postgresql.org/docs/release/14.6/
 ---
  pkgs/servers/sql/postgresql/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index 3d6c5b3c3eb3..e197b8ddac2d 100644
+index e197b8ddac2d..6a7d096a43c5 100644
 --- a/pkgs/servers/sql/postgresql/default.nix
 +++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -222,9 +222,9 @@ in self: {
+@@ -231,9 +231,9 @@ in self: {
    };
  
-   postgresql_13 = self.callPackage generic {
--    version = "13.8";
-+    version = "13.9";
-     psqlSchema = "13";
--    hash = "sha256-c4dv3TpRcIc0BFjcpM4VuNKk286zNMBEFCRVGubEze0=";
-+    hash = "sha256-7xlmwKXkn77TNwrSgkkoy2sRZGF67q4WBtooP38zpBU=";
-     this = self.postgresql_13;
-     thisAttr = "postgresql_13";
+   postgresql_14 = self.callPackage generic {
+-    version = "14.5";
++    version = "14.6";
+     psqlSchema = "14";
+-    hash = "sha256-1PcstfuFfJqfdeyM8JGhdxJygC8hePCy5lt7b/ZPSjA=";
++    hash = "sha256-UIhA/BgJ05q3InTV8Tfau5/X+0+TPaQWiu67IAae3yI=";
+     this = self.postgresql_14;
+     thisAttr = "postgresql_14";
      inherit self;
