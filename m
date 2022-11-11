@@ -1,40 +1,39 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_4/6]_terraform-providers.aws:_4.38.0_=E2=86=92_4.39.0?=
-Date: Fri, 11 Nov 2022 04:01:06 +0000
-Message-ID: <200641.patch.e9db8835d5e4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_5/6]_terraform-providers.wavefront:_3.3.0_=E2=86=92_3.4.?= =?utf-8?q?0?=
+Date: Fri, 11 Nov 2022 04:01:07 +0000
+Message-ID: <200641.patch.976dfbd42a5a@nixpkgs.nixlore.dev>
 In-Reply-To: <200641@nixpkgs.nixlore.dev>
 References: <200641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200641/commits/e9db8835d5e4a8ba6a1f47f1502f76cf8f865241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200641/commits/976dfbd42a5a154de5b4aaa434ff7312e81a7a74
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 7bf7c54a8b98..a4dd8c3bab5c 100644
+index a4dd8c3bab5c..91e03889912c 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -112,13 +112,13 @@
-     "version": "2.24.1"
+@@ -1275,13 +1275,13 @@
+     "version": "2.11.4"
    },
-   "aws": {
--    "hash": "sha256-TQzVuqUhAfEqzCcxA5l993ww9X1dcBeKvddJKzYsBH8=",
-+    "hash": "sha256-ZVRzWOw0QwRS931UCJf7gYUZ18SiAEvpkxzCHj/fgQc=",
-     "owner": "hashicorp",
-     "provider-source-address": "registry.terraform.io/hashicorp/aws",
-     "repo": "terraform-provider-aws",
--    "rev": "v4.38.0",
--    "vendorHash": "sha256-6IyBJJV+PRFc8f12fBhtOUjbJdyQYanhsvAxugFf/EE=",
--    "version": "4.38.0"
-+    "rev": "v4.39.0",
-+    "vendorHash": "sha256-h4J35T9Yl3RfdVIhAFq5lw1eKgvwgg9ir8RuGDFObYQ=",
-+    "version": "4.39.0"
+   "wavefront": {
+-    "hash": "sha256-6uEEvTX0a+pZ9V+upBZOWH+IemEimVk9Jtfiz2UF5fI=",
++    "hash": "sha256-goiYeZ2iV9KjacBr/MMkA+t2WNTJGHHmwebr/ci+Ezg=",
+     "owner": "vmware",
+     "provider-source-address": "registry.terraform.io/vmware/wavefront",
+     "repo": "terraform-provider-wavefront",
+-    "rev": "v3.3.0",
++    "rev": "v3.4.0",
+     "vendorHash": "sha256-ib1Esx2AO7b9S+v+zzuATgSVHI3HVwbzEeyqhpBz1BQ=",
+-    "version": "3.3.0"
++    "version": "3.4.0"
    },
-   "azuread": {
-     "hash": "sha256-mjll5ANx063JLSbqohPOhor3GNeI1MUKgUKQ/f5XFk8=",
+   "yandex": {
+     "hash": "sha256-WdiJD1gt56VDFe2qVKwiYOvneixaGRie6mrxdOCklQY=",
