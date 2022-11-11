@@ -1,27 +1,27 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] honeycomb-refinery: init at 1.19.0
-Date: Fri, 11 Nov 2022 00:20:44 +0000
-Message-ID: <200424.rc1019724644@nixpkgs.nixlore.dev>
-In-Reply-To: <200424.rc1019707257@nixpkgs.nixlore.dev>
-References: <200424@nixpkgs.nixlore.dev> <200424.rc1019707257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rml: init at 1.09.07
+Date: Fri, 11 Nov 2022 00:31:15 +0000
+Message-ID: <200458.rc1019728996@nixpkgs.nixlore.dev>
+In-Reply-To: <200458.rc1019703856@nixpkgs.nixlore.dev>
+References: <200458@nixpkgs.nixlore.dev> <200458.rc1019703856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200424#discussion_r1019724644
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200458#discussion_r1019728996
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/tracing/honeycomb/refinery/default.nix b/pkgs/servers/tracing/honeycomb/refinery/default.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/development/compilers/rml/default.nix b/pkgs/development/compilers/rml/default.nix
+> @@ -0,0 +1,33 @@
 > [...]
+> +  pname = "rml";
+> +  version = "1.09.07";
 > +
-> +  patches = [
-> +    # Allows turning off the one test requiring a Redis service during build.
-> +    # We could in principle implement that, but it's significant work to little
-> +    # payoff.
-> +    ./0001-add-NO_REDIS_TEST-env-var-that-disables-Redis-requir.patch
-> +  ];
-> +
+> +  src = fetchFromGitHub {
+> +    owner = "reactiveml";
+> +    repo = pname;
+> +    rev = "${pname}-${version}-2021-07-26";
+> +    sha256 = "sha256-UFqXQBeIQMSV4O439j9s06p1hh7xA98Tu79FsjK9PIY=";
 
-That's fair, but the test file also contains other tests. I don't think this patch is likely to ever break anyway.
+Is this the new recommendation style?
