@@ -1,49 +1,137 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Sebastian Neubauer" <Sebastian.Neubauer@amd.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/tests: add ROCm and amdvlk tests
-Date: Fri, 11 Nov 2022 20:41:56 +0000
-Message-ID: <200757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] makeImpureTest: init function for hardware tests
+Date: Fri, 11 Nov 2022 20:41:57 +0000
+Message-ID: <200757.patch.76a4adc19c3f@nixpkgs.nixlore.dev>
+In-Reply-To: <200757@nixpkgs.nixlore.dev>
+References: <200757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200757/commits/76a4adc19c3febde1ca3aa6ec031446cba925d16
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Testing ROCm and other software like amdvlk is slightly more difficult, because it needs hardware like GPUs to run on.
-This PR adds some infrastructure – `make-test-hardware.nix` analogous to `make-test-python.nix` – that makes it easy to write such tests and run them by giving access to the host hardware into the nix build sandbox.
-
-The tests added here are very basic and are meant more for demonstration of how it works (and smoke testing that nothing fundamental is broken).
-
-The added tests can be run with
-```bash
-$(nix-build -A rocm-opencl-icd.impureTests)
-$(nix-build -A amdvlk.impureTests)
-```
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add a function to create tests that use hardware from the host system
+like GPUs.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200757
-base-commit: 353a64f7bac4230a46dfa47a6212902c622b98a2
+ pkgs/build-support/make-impure-test.nix | 96 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 +
+ 2 files changed, 98 insertions(+)
+ create mode 100644 pkgs/build-support/make-impure-test.nix
+
+diff --git a/pkgs/build-support/make-impure-test.nix b/pkgs/build-support/make-impure-test.nix
+new file mode 100644
+index 000000000000..84d0b30f426a
+--- /dev/null
++++ b/pkgs/build-support/make-impure-test.nix
+@@ -0,0 +1,96 @@
++/* Create tests that run in the nix sandbox with additional access to selected host paths
++
++  This is for example useful for testing hardware where a tests needs access to
++  /sys and optionally more.
++
++  The following example shows a test that accesses the GPU:
++
++  Example:
++    makeImpureTest {
++      name = "opencl";
++      testedPackage = "mypackage"; # Or testPath = "mypackage.impureTests.opencl.testDerivation"
++
++      sandboxPaths = [ "/sys" "/dev/dri" ]; # Defaults to ["/sys"]
++      prepareRunCommands = ""; # (Optional) Setup for the runScript
++      nixFlags = []; # (Optional) nix-build options for the runScript
++
++      testScript = "...";
++    }
++
++  Save as `test.nix` next to a package and reference it from the package:
++    passthru.impureTests = { opencl = callPackage ./test.nix {}; };
++
++  `makeImpureTest` will return here a script that contains the actual nix-build command including all necessary sandbox flags.
++
++  It can be executed like this:
++    $(nix-build -A mypackage.impureTests)
++
++  Rerun an already cached test:
++    $(nix-build -A mypackage.impureTests) --check
++*/
++{ lib
++, stdenv
++, writeShellScript
++
++, name
++, testedPackage ? null
++, testPath ? "${testedPackage}.impureTests.${name}.testDerivation"
++, sandboxPaths ? [ "/sys" ]
++, prepareRunCommands ? ""
++, nixFlags ? [ ]
++, testScript
++, ...
++} @ args:
++
++let
++  sandboxPathsTests = builtins.map (path: "[[ ! -e '${path}' ]]") sandboxPaths;
++  sandboxPathsTest = lib.concatStringsSep " || " sandboxPathsTests;
++  sandboxPathsList = lib.concatStringsSep " " sandboxPaths;
++
++  testDerivation = stdenv.mkDerivation (lib.recursiveUpdate
++    {
++      name = "test-run-${name}";
++
++      requiredSystemFeatures = [ "nixos-test" ];
++
++      buildCommand = ''
++        mkdir -p $out
++
++        if ${sandboxPathsTest}; then
++          echo 'Run this test as *root* with `--option extra-sandbox-paths '"'${sandboxPathsList}'"'`'
++          exit 1
++        fi
++
++        # Run test
++        ${testScript}
++      '';
++
++      passthru.runScript = runScript;
++    }
++    (builtins.removeAttrs args [
++      "lib"
++      "stdenv"
++      "writeShellScript"
++
++      "name"
++      "testedPackage"
++      "testPath"
++      "sandboxPaths"
++      "prepareRunCommands"
++      "nixFlags"
++      "testScript"
++    ])
++  );
++
++  runScript = writeShellScript "run-script-${name}" ''
++    set -euo pipefail
++
++    ${prepareRunCommands}
++
++    sudo nix-build --option extra-sandbox-paths '${sandboxPathsList}' ${lib.escapeShellArgs nixFlags} -A ${testPath} "$@"
++  '';
++in
++# The main output is the run script, inject the derivation for the actual test
++runScript.overrideAttrs (old: {
++  passthru = { inherit testDerivation; };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 24bbf58576b0..bfd5b0f20508 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -945,6 +945,8 @@ with pkgs;
+ 
+   makeAutostartItem = callPackage ../build-support/make-startupitem { };
+ 
++  makeImpureTest = callPackage ../build-support/make-impure-test.nix;
++
+   makeInitrd = callPackage ../build-support/kernel/make-initrd.nix; # Args intentionally left out
+ 
+   makeInitrdNG = callPackage ../build-support/kernel/make-initrd-ng.nix;
