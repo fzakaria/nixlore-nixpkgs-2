@@ -1,48 +1,52 @@
-From: "ghuntley" <ghuntley@users.noreply.github.com>
+From: "Geoffrey Huntley" <ghuntley@ghuntley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] mastodon: seperate localDomain from hosting and add webDomain cfg
-Date: Fri, 11 Nov 2022 11:12:07 +0000
-Message-ID: <200682@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] feat(mastodon): seperate localDomain from hosting and add webDomain cfg
+Date: Fri, 11 Nov 2022 11:12:08 +0000
+Message-ID: <200682.patch.d508baae6f12@nixpkgs.nixlore.dev>
+In-Reply-To: <200682@nixpkgs.nixlore.dev>
+References: <200682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200682/commits/d508baae6f1239b0c645d9bb1e585e48d5f33b4c
 X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Opening up early for discussion -> please note that I have **NOT** tested this change.
-
-- I launched `fediverse.ghuntley.com` as `@ghuntley@fediverse.ghuntley.com` but it looked ugly.
-- Upon studying [the documentation](https://docs.joinmastodon.org/admin/config/) I learned that _it is indeed_ possible to do `@ghuntley@ghuntley.com` if I configure a webfinger 301.
-- Currently localDomain and web-serving is coupled in nixpkgs leading people to make mistakes similar to the one I made.
-- I am proposing that we remove this coupling to ensure others don't make the same mistake again.
-
-Related https://twitter.com/GeoffreyHuntley/status/1591026513629319169
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200682
-base-commit: 90ad4d9da74a995e2b53cbcdb8a909a9fb40ef4f
+ nixos/modules/services/web-apps/mastodon.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+index 83890e969909..a5da569a5e6c 100644
+--- a/nixos/modules/services/web-apps/mastodon.nix
++++ b/nixos/modules/services/web-apps/mastodon.nix
+@@ -26,6 +26,7 @@ let
+     DB_PORT = toString(cfg.database.port);
+     DB_NAME = cfg.database.name;
+     LOCAL_DOMAIN = cfg.localDomain;
++    WEB_DOMAIN = cfg.webDomain;
+     SMTP_SERVER = cfg.smtp.host;
+     SMTP_PORT = toString(cfg.smtp.port);
+     SMTP_FROM_ADDRESS = cfg.smtp.fromAddress;
+@@ -213,6 +214,12 @@ in {
+ 
+       localDomain = lib.mkOption {
+         description = lib.mdDoc "The domain serving your Mastodon instance.";
++        example = "example.org";
++        type = lib.types.str;
++      };
++
++      webDomain = lib.mkOption {
++        description = lib.mdDoc "The web domain serving your Mastodon instance.";
+         example = "social.example.org";
+         type = lib.types.str;
+       };
+@@ -637,7 +644,7 @@ in {
+     services.nginx = lib.mkIf cfg.configureNginx {
+       enable = true;
+       recommendedProxySettings = true; # required for redirections to work
+-      virtualHosts."${cfg.localDomain}" = {
++      virtualHosts."${cfg.webDomain}" = {
+         root = "${cfg.package}/public/";
+         forceSSL = true; # mastodon only supports https
+         enableACME = true;
