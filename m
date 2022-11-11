@@ -1,41 +1,60 @@
-From: "parthy" <parthy@users.noreply.github.com>
+From: =?utf-8?q?Markus_Partheym=C3=BCller?= <markus.partheymueller@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] boot.loader.systemd-boot: add extraInstallCommands option
-Date: Fri, 11 Nov 2022 15:23:12 +0000
-Message-ID: <200715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] boot.loader.systemd-boot: add extraInstallCommands option
+Date: Fri, 11 Nov 2022 15:23:13 +0000
+Message-ID: <200715.patch.b20525573ed6@nixpkgs.nixlore.dev>
+In-Reply-To: <200715@nixpkgs.nixlore.dev>
+References: <200715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200715/commits/b20525573ed67395aa564112339bf2732f65c1f8
 X-GitHub-Login: parthy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-GRUB received the ability to run custom scripts after the installation in #108242. A comparable mechanism is not available for systemd-boot. This patch is an attempt at adding that functionality.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200715
-base-commit: 2c1426f6227e00db9f849827536b6ae944fa2ae7
+ .../boot/loader/systemd-boot/systemd-boot.nix   | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
+index a9d43d027e01..58b061e9b1d1 100644
+--- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
++++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
+@@ -57,6 +57,11 @@ let
+       --disallow-untyped-defs \
+       $out
+   '';
++
++  finalSystemdBootBuilder = pkgs.writeScript "install-systemd-boot.sh" (''
++    #!${pkgs.runtimeShell}
++    ${checkedSystemdBootBuilder} $@
++  '' + cfg.extraInstallCommands);
+ in {
+ 
+   imports =
+@@ -99,6 +104,16 @@ in {
+       '';
+     };
+ 
++    extraInstallCommands = mkOption {
++      default = "";
++      example = "";
++      type = types.lines;
++      description = ''
++        Additional shell commands inserted in the bootloader installer
++        script after generating menu entries.
++      '';
++    };
++
+     consoleMode = mkOption {
+       default = "keep";
+ 
+@@ -277,7 +292,7 @@ in {
+     ];
+ 
+     system = {
+-      build.installBootLoader = checkedSystemdBootBuilder;
++      build.installBootLoader = finalSystemdBootBuilder;
+ 
+       boot.loader.id = "systemd-boot";
+ 
