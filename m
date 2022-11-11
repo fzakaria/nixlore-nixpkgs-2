@@ -1,31 +1,15 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.trivial.toBaseDigits: type check
-Date: Fri, 11 Nov 2022 09:31:06 +0000
-Message-ID: <200667.patch.343749453e4e@nixpkgs.nixlore.dev>
-In-Reply-To: <200667@nixpkgs.nixlore.dev>
-References: <200667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.orjson: 3.8.0 -> 3.8.1
+Date: Fri, 11 Nov 2022 09:31:23 +0000
+Message-ID: <200660.merged.1668159083@nixpkgs.nixlore.dev>
+In-Reply-To: <200660@nixpkgs.nixlore.dev>
+References: <200660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200667/commits/343749453e4e27552b67d44532c12b786c5d50f6
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200660
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/trivial.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/lib/trivial.nix b/lib/trivial.nix
-index 5d4fad8266bc..0e02660d6b35 100644
---- a/lib/trivial.nix
-+++ b/lib/trivial.nix
-@@ -514,6 +514,8 @@ rec {
-           in
-             [r] ++ go q;
-     in
-+      assert (isInt base);
-+      assert (isInt i);
-       assert (base >= 2);
-       assert (i >= 0);
-       lib.reverseList (go i);
+Merged into staging as 19be3c06174b646b82a9feb185b48f6a04ce521c.
