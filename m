@@ -1,41 +1,70 @@
-From: "aacebedo" <aacebedo@users.noreply.github.com>
+From: "Alexandre Acebedo" <alexandre@acebedo.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] playerctl: add daemon service
-Date: Fri, 11 Nov 2022 07:43:53 +0000
-Message-ID: <200654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] playerctl: add daemon service
+Date: Fri, 11 Nov 2022 07:43:54 +0000
+Message-ID: <200654.patch.14422223df36@nixpkgs.nixlore.dev>
+In-Reply-To: <200654@nixpkgs.nixlore.dev>
+References: <200654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200654/commits/14422223df36d51b16bbeb64c9e0d81875728066
 X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The playerctld service was not integrated in the playerctl package so I am adding it.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200654
-base-commit: 373ef925cac96121633ad993d78470d8e3150993
+ nixos/modules/module-list.nix                 |  1 +
+ .../modules/services/desktops/playerctld.nix  | 32 +++++++++++++++++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 nixos/modules/services/desktops/playerctld.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 3cfdd943b35b..4d227916c499 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -487,6 +487,7 @@
+   ./services/desktops/espanso.nix
+   ./services/desktops/flatpak.nix
+   ./services/desktops/geoclue2.nix
++  ./services/desktops/playerctld.nix
+   ./services/desktops/gnome/at-spi2-core.nix
+   ./services/desktops/gnome/evolution-data-server.nix
+   ./services/desktops/gnome/glib-networking.nix
+diff --git a/nixos/modules/services/desktops/playerctld.nix b/nixos/modules/services/desktops/playerctld.nix
+new file mode 100644
+index 000000000000..ef4866d75715
+--- /dev/null
++++ b/nixos/modules/services/desktops/playerctld.nix
+@@ -0,0 +1,32 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++let
++  cfg = config.services.playerctld;
++in
++{
++  options.services.playerctld = {
++    enable = lib.mkEnableOption "the playerctld daemon";
++
++    package = lib.mkPackageOption pkgs "playerctl" { };
++  };
++
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
++    systemd.user.services.playerctld = {
++      description = "Playerctld daemon to track media player activity";
++      wantedBy = [ "default.target" ];
++
++      serviceConfig = {
++        Type = "exec";
++        ExecStart = "${cfg.package}/bin/playerctld";
++      };
++    };
++  };
++
++  meta.maintainers = with lib.maintainers; [ aacebedo ];
++}
