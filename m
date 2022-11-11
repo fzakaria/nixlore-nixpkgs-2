@@ -1,15 +1,27 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] openssl_1_1: use less
-Date: Thu, 10 Nov 2022 23:21:52 +0000
-Message-ID: <196906.merged.1668122512@nixpkgs.nixlore.dev>
-In-Reply-To: <196906@nixpkgs.nixlore.dev>
-References: <196906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] clutter: add darwin support
+Date: Fri, 11 Nov 2022 08:59:43 +0000
+Message-ID: <196849.rc1020014613@nixpkgs.nixlore.dev>
+In-Reply-To: <196849.rc1009953513@nixpkgs.nixlore.dev>
+References: <196849@nixpkgs.nixlore.dev> <196849.rc1009953513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196906
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196849#discussion_r1020014613
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 15a42961b6cd9e7a484277f54885ba1f1a0cead8.
+> diff --git a/pkgs/development/libraries/cogl/default.nix b/pkgs/development/libraries/cogl/default.nix
+> @@ -35,26 +55,47 @@ stdenv.mkDerivation rec {
+> [...]
+>    # especially not gobject-introspection
+> -  propagatedBuildInputs = with xorg; [
+> -      glib gdk-pixbuf gobject-introspection wayland mesa
+> -      libGL libXrandr libXfixes libXcomposite libXdamage
+> -    ]
+> -    ++ lib.optionals gstreamerSupport [ gst_all_1.gstreamer
+> -                                               gst_all_1.gst-plugins-base ];
+> +  propagatedBuildInputs = [
+
+Anyway, I would prefer that the Linux guys figure them out.
