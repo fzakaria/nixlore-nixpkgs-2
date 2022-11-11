@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] rocm-related: 5.3.0 -> 5.3.1 & aggregate
-Date: Fri, 11 Nov 2022 12:49:40 +0000
-Message-ID: <198770.c1311661755@nixpkgs.nixlore.dev>
-In-Reply-To: <198770@nixpkgs.nixlore.dev>
-References: <198770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-vi-mode: 0.8.5 -> 0.9.0
+Date: Fri, 11 Nov 2022 14:01:45 +0000
+Message-ID: <198623.c1311728875@nixpkgs.nixlore.dev>
+In-Reply-To: <198623@nixpkgs.nixlore.dev>
+References: <198623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198770#issuecomment-1311661755
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198623#issuecomment-1311728875
+X-GitHub-Login: foo-dogsquared
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`rocfft` produces 3.6 GiB output.  That's too large, so Hydra.nixos.org always fails after finishing the costly build.  Unless you can improve this, I suggest adding `meta.hydraPlatforms = [];` so that this pointless build isn't repeated there every time without succeeding.
+Result of `nixpkgs-review pr 198623` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- zsh-vi-mode
