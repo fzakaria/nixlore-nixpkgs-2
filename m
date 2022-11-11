@@ -1,40 +1,29 @@
-From: "Michal Sojka" <michal.sojka@cvut.cz>
+From: "ghuntley" <ghuntley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ikiwiki: add ikiwiki-full
-Date: Fri, 11 Nov 2022 11:59:50 +0000
-Message-ID: <200687.patch.0675daec05c6@nixpkgs.nixlore.dev>
-In-Reply-To: <200687@nixpkgs.nixlore.dev>
-References: <200687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] mastodon: seperate localDomain from hosting and add webDomain cfg
+Date: Fri, 11 Nov 2022 12:00:23 +0000
+Message-ID: <200682.rc1020157067@nixpkgs.nixlore.dev>
+In-Reply-To: <200682.patch.bdcf58a50277@nixpkgs.nixlore.dev>
+References: <200682@nixpkgs.nixlore.dev> <200682.patch.bdcf58a50277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200687/commits/0675daec05c627b78aeca610f345738a11a77f07
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200682#discussion_r1020157067
+X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is mainly to catch possible future breakage early.
----
- pkgs/top-level/all-packages.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+> @@ -213,6 +214,12 @@ in {
+> [...]
+>        localDomain = lib.mkOption {
+>          description = lib.mdDoc "The domain serving your Mastodon instance.";
+> +        example = "example.org";
+> +        type = lib.types.str;
+> +      };
+> +
+> +      webDomain = lib.mkOption {
+> +        description = lib.mdDoc "The web domain serving your Mastodon instance.";
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b2b5555d7733..5ded740604c6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29441,6 +29441,16 @@ with pkgs;
-     inherit (perlPackages.override { pkgs = pkgs // { imagemagick = imagemagickBig;}; }) ImageMagick;
-   };
- 
-+  ikiwiki-full = ikiwiki.override {
-+    bazaarSupport = false;      # tests broken
-+    cvsSupport = true;
-+    docutilsSupport = true;
-+    gitSupport = true;
-+    mercurialSupport = true;
-+    monotoneSupport = true;
-+    subversionSupport = true;
-+  };
-+
-   iksemel = callPackage ../development/libraries/iksemel {
-     texinfo = texinfo6_7; # Uses @setcontentsaftertitlepage, removed in 6.8.
-   };
+```suggestion
+        description = lib.mdDoc "The web domain serving your Mastodon instance. If different to localDomain then a web-finger 301 redirect must be configured. See https://docs.joinmastodon.org/admin/config/";
+```
