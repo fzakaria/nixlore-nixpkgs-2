@@ -1,34 +1,41 @@
-From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
+From: "jrgiacone" <jrgiacone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.brotlicffi: split outputs
-Date: Fri, 11 Nov 2022 23:42:53 +0000
-Message-ID: <200779.patch.3ae58aba21d1@nixpkgs.nixlore.dev>
-In-Reply-To: <200779@nixpkgs.nixlore.dev>
-References: <200779@nixpkgs.nixlore.dev>
+Subject: Trying to launch polychomatic getting error [qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""]
+Date: Fri, 11 Nov 2022 23:43:19 +0000
+Message-ID: <200780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200779/commits/3ae58aba21d118edde75d441850219af3c9a3319
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200780
+X-GitHub-Login: jrgiacone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This package uses propagatedNativeBuildInputs, which causes build-platform
-dependencies to become part of the runtime closure unless a separate "dev"
-output is used.
----
- pkgs/development/python-modules/brotlicffi/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### Describe the bug
+A clear and concise description of what the bug is.
 
-diff --git a/pkgs/development/python-modules/brotlicffi/default.nix b/pkgs/development/python-modules/brotlicffi/default.nix
-index 5e0600d343a8..b96877b879e2 100644
---- a/pkgs/development/python-modules/brotlicffi/default.nix
-+++ b/pkgs/development/python-modules/brotlicffi/default.nix
-@@ -30,6 +30,8 @@ buildPythonPackage rec {
-     cffi
-   ];
- 
-+  outputs = [ "out" "dev" ];
-+
-   preBuild = ''
-     export USE_SHARED_BROTLI=1
-   '';
+### Steps To Reproduce
+Steps to reproduce the behavior:
+Install base system and enable openrazer, install polychromatic from unstable
+launch polychromatic-controller in terminal
+
+### Expected behavior
+polychromatic launches
+
+### Notify maintainers
+@SuperSandro2000 @evanjs 
+
+### Metadata
+
+```console
+- system: `"x86_64-linux"`
+ - host os: `Linux 5.15.77, NixOS, 22.11 (Raccoon), 22.11.20221109.872fcee`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(jrgiacone): `""`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/200780
