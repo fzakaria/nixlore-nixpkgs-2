@@ -1,21 +1,84 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xterm: 374 -> 375 (security fix)
-Date: Fri, 11 Nov 2022 11:01:56 +0000
-Message-ID: <200550.r1177186095@nixpkgs.nixlore.dev>
-In-Reply-To: <200550@nixpkgs.nixlore.dev>
-References: <200550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wolfssl: 5.5.2 -> 5.5.3
+Date: Fri, 11 Nov 2022 11:02:47 +0000
+Message-ID: <200231.c1311551986@nixpkgs.nixlore.dev>
+In-Reply-To: <200231@nixpkgs.nixlore.dev>
+References: <200231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200550#pullrequestreview-1177186095
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200231#issuecomment-1311551986
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 200231` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-looks good to me
+  7 packages marked as broken and skipped:
 
-didn't run nixpkgs-review because it requires rebuilding ~5700 packages and downloading 60 GB of sources files, but this should be look risk as it's a security update
+- aqemu
+- linuxKernel.packages.hardkernel_4_14.virtualbox
+- linuxPackages_hardkernel_latest.virtualbox
+- qemu_xen
+- qemu_xen-light
+- qemu_xen_4_10
+- qemu_xen_4_10-light
 
-Reviewed-by: rapenne-s <rapenne-s@users.noreply.github.com>
+  2 packages failed to build:
+
+- linuxPackages_4_14_hardened.virtualbox (linuxKernel.packages.linux_4_14_hardened.virtualbox)
+- linuxPackages_4_19_hardened.virtualbox (linuxKernel.packages.linux_4_19_hardened.virtualbox)
+
+  51 packages built:
+
+- alpine-make-vm-image
+- cloud-init
+- cloud-utils
+- colima
+- cot (python310Packages.cot)
+- diffoscope
+- gnome.gnome-boxes
+- guestfs-tools
+- libguestfs
+- lima
+- linuxKernel.packages.linux_4_14.virtualbox
+- linuxKernel.packages.linux_4_19.virtualbox
+- linuxKernel.packages.linux_5_10.virtualbox
+- linuxPackages_5_10_hardened.virtualbox (linuxKernel.packages.linux_5_10_hardened.virtualbox)
+- linuxPackages.virtualbox (linuxKernel.packages.linux_5_15.virtualbox)
+- linuxPackages_hardened.virtualbox (linuxPackages_5_15_hardened.virtualbox)
+- linuxKernel.packages.linux_5_4.virtualbox
+- linuxPackages_latest.virtualbox (linuxKernel.packages.linux_6_0.virtualbox)
+- linuxKernel.packages.linux_6_0_hardened.virtualbox
+- linuxPackages_latest-libre.virtualbox (linuxKernel.packages.linux_latest_libre.virtualbox)
+- linuxPackages-libre.virtualbox (linuxKernel.packages.linux_libre.virtualbox)
+- linuxPackages_lqx.virtualbox (linuxKernel.packages.linux_lqx.virtualbox)
+- linuxPackages_testing_bcachefs.virtualbox (linuxKernel.packages.linux_testing_bcachefs.virtualbox)
+- linuxPackages_xanmod.virtualbox (linuxKernel.packages.linux_xanmod.virtualbox)
+- linuxPackages_xanmod_latest.virtualbox (linuxKernel.packages.linux_xanmod_latest.virtualbox ,linuxPackages_xanmod_stable.virtualbox)
+- linuxPackages_zen.virtualbox (linuxKernel.packages.linux_zen.virtualbox)
+- open-watcom-bin
+- open-watcom-bin-unwrapped
+- out-of-tree
+- python310Packages.guestfs
+- python39Packages.cot
+- python39Packages.guestfs
+- qemu
+- qemu-utils
+- qemu_full
+- qemu_kvm
+- qemu_test
+- qtemu
+- quickemu
+- rpcs3
+- simh
+- solo5
+- tests.testers.nixosTest-example
+- vagrant
+- vde2
+- virtualbox
+- virtualboxHardened
+- virtualboxHeadless
+- virtualboxWithExtpack
+- wolfssl
+- zpool-auto-expand-partitions
