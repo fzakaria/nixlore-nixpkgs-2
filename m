@@ -1,15 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio: 28.0.3 (additional to 27.x)
-Date: Fri, 11 Nov 2022 02:51:27 +0000
-Message-ID: <194578.merged.1668135087@nixpkgs.nixlore.dev>
-In-Reply-To: <194578@nixpkgs.nixlore.dev>
-References: <194578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wordbook: init at unstable-2022-11-02
+Date: Fri, 11 Nov 2022 18:03:46 +0000
+Message-ID: <194581.rc1020452020@nixpkgs.nixlore.dev>
+In-Reply-To: <194581.patch.195f48cb7884@nixpkgs.nixlore.dev>
+References: <194581@nixpkgs.nixlore.dev> <194581.patch.195f48cb7884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194578
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194581#discussion_r1020452020
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d28a09452991fea3c85536e98ed243d3d3da889c.
+> diff --git a/pkgs/development/python-modules/wn/default.nix b/pkgs/development/python-modules/wn/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  propagatedBuildInputs = [ requests tomli ];
+> +
+> +  checkInputs = [ pytest ];
+> +
+> +  checkPhase = ''
+> +    export HOME=$(mktemp -d)
+> +    pytest
+> +  '';
+
+You can use `pytestCheckHook` instead.
