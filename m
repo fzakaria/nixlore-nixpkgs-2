@@ -1,27 +1,15 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helm: 3.10.1 -> 3.10.2
-Date: Fri, 11 Nov 2022 08:10:49 +0000
-Message-ID: <200560.rc1019975072@nixpkgs.nixlore.dev>
-In-Reply-To: <200560.patch.3c0f9095ec92@nixpkgs.nixlore.dev>
-References: <200560@nixpkgs.nixlore.dev> <200560.patch.3c0f9095ec92@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.gremlinpython: 3.6.0 -> 3.6.1
+Date: Fri, 11 Nov 2022 08:14:04 +0000
+Message-ID: <200626.c1311370335@nixpkgs.nixlore.dev>
+In-Reply-To: <200626@nixpkgs.nixlore.dev>
+References: <200626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200560#discussion_r1019975072
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200626#issuecomment-1311370335
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
-> @@ -2,13 +2,13 @@
-> [...]
->    src = fetchFromGitHub {
->      owner = "helm";
->      repo = "helm";
->      rev = "v${version}";
-> -    sha256 = "sha256-OyU97zyN7fZMZAD2BEp8TW2z2E9Rl/yeiVkQaJ1GWZk=";
-> +    sha256 = "sha256-ly48zSsi+dV4te68LX8NtaJ9eLC46sSakExR2a+3b5U=";
->    };
->    vendorSha256 = "sha256-vyHT/N5lat/vqM2jK4Q+jJOtZpS52YCYGcJqfa5e0KM=";
-
-We probably have to change the `vendorSha256` as well.
+@ofborg build python3Packages.gremlinpython
