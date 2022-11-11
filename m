@@ -1,83 +1,41 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `samba` cross-compilation fails
-Date: Fri, 11 Nov 2022 03:42:30 +0000
-Message-ID: <200638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] obs-studio: 28.0.3 -> 28.1.2, plugins fixes
+Date: Fri, 11 Nov 2022 03:44:51 +0000
+Message-ID: <200639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200638
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200639
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+###### Description of changes
 
-On latest `master`, which was c1c640f123526630f6cecc0dd6671270e644cbc1 at time of writing:
+Merging #194578 caused more issues than I initially anticipated. Upgrades obs-studio and fixes all plugins except obs-hyperion which is not yet compatible.
 
-```
-nix build nixpkgs#pkgsCross.armv7l-hf-multiplatform.samba
-nix build nixpkgs#pkgsCross.aarch64-multiplatform.samba
-```
+###### Things done
 
-### Build log
-
-```
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking sources
-unpacking source archive /nix/store/awaqq5xswhgsi3nwgasvp56g9sas96y6-samba-4.17.2.tar.gz
-source root is samba-4.17.2
-setting SOURCE_DATE_EPOCH to timestamp 1666608797 of file samba-4.17.2/docs/manpages/winexe.1
-@nix { "action": "setPhase", "phase": "patchPhase" }
-patching sources
-applying patch /nix/store/ifgilzjj9kyv2m1kik1rr1i34i8p9h1d-4.x-no-persistent-install.patch
-patching file ctdb/wscript
-Hunk #1 succeeded at 842 (offset 28 lines).
-Hunk #2 succeeded at 880 (offset 28 lines).
-applying patch /nix/store/npsh8b7fc3hvb3vag41fmbxsq7m1hjxy-patch-source3__libads__kerberos_keytab.c.patch
-patching file source3/libads/kerberos_keytab.c
-Hunk #2 succeeded at 332 (offset 249 lines).
-applying patch /nix/store/w16z1hx9kzlz7v42f4x1wy0cdsnlz5np-4.x-no-persistent-install-dynconfig.patch
-patching file dynconfig/wscript
-Hunk #1 succeeded at 435 with fuzz 1 (offset 16 lines).
-applying patch /nix/store/xlss48c1b1z26qjm76qg7dqk6lm58zvi-4.x-fix-makeflags-parsing.patch
-patching file buildtools/wafsamba/samba_utils.py
-patching script interpreter paths in ./buildtools/bin
-./buildtools/bin/waf: interpreter directive changed from "#!/usr/bin/env python3" to "/nix/store/qc8rlhdcdxaf6dwbvv0v4k50w937fyzj-python3-3.10.8/bin/python3"
-@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
-updateAutotoolsGnuConfigScriptsPhase
-@nix { "action": "setPhase", "phase": "configurePhase" }
-configuring
-configure flags: --prefix=/nix/store/dc674dk9i612cji6jcqp7xv4gphyyvk1-samba-armv7l-unknown-linux-gnueabihf-4.17.2 --bindir=/nix/store/dc674dk9i612cji6jcqp7xv4gphyyvk1-samba-armv7l-unknown-linux-gnueabihf-4.17.2/bin --sbindir=/nix/store/dc674dk9i612cji6jcqp7xv4gphyyvk1-samba-armv7l-unknown-linux-gnueabihf-4.17.2/sbin --includedir=/nix/store/r8wlb9zbh5p040vdvgrmxwghlwacd8y1-samba-armv7l-unknown-linux-gnueabihf-4.17.2-dev/include --oldincludedir=/nix/store/r8wlb9zbh5p040vdvgrmxwghlwacd8y1-samba-armv7l-unknown-linux-gnueabihf-4.17.2-dev/include --mandir=/nix/store/78dnlml0x4zbwn5a4837igr7pdp7nc5j-samba-armv7l-unknown-linux-gnueabihf-4.17.2-man/share/man --infodir=/nix/store/dc674dk9i612cji6jcqp7xv4gphyyvk1-samba-armv7l-unknown-linux-gnueabihf-4.17.2/share/info --docdir=/nix/store/dc674dk9i612cji6jcqp7xv4gphyyvk1-samba-armv7l-unknown-linux-gnueabihf-4.17.2/share/doc/samba-armv7l-unknown-linux-gnueabihf --libdir=/nix/store/dc674dk9i612cji6jcqp7xv4gphyyvk1-samba-armv7l-unknown-linux-gnueabihf-4.17.2/lib --libexecdir=/nix/store/dc674dk9i612cji6jcqp7xv4gphyyvk1-samba-armv7l-unknown-linux-gnueabihf-4.17.2/libexec --localedir=/nix/store/dc674dk9i612cji6jcqp7xv4gphyyvk1-samba-armv7l-unknown-linux-gnueabihf-4.17.2/share/locale --with-static-modules=NONE --with-shared-modules=ALL --enable-fhs --sysconfdir=/etc --localstatedir=/var --disable-rpath --without-ad-dc --without-ldap --without-ads --with-profiling-data --bundled-libraries=\!asn1_compile\,\!compile_et --jobs 1 --build=x86_64-unknown-linux-gnu --host=armv7l-unknown-linux-gnueabihf
-[32m[0mSetting top to                           :[0m [0m[32m[32m/build/samba-4.17.2[0m [0m
-[32m[0mSetting out to                           :[0m [0m[32m[32m/build/samba-4.17.2/bin[0m [0m
-[32m[0mChecking for 'gcc' (C compiler)          :[0m [0m[32m[32marmv7l-unknown-linux-gnueabihf-gcc[0m [0m
-[32m[0mChecking for program 'git'               :[0m [0m[32m[33mnot found[0m [0m
-[32m[0mChecking for c flags '-MMD'              :[0m [0m[32m[32myes[0m [0m
-[01;31mERROR: Mismatch between --build and --host. Please use --cross-compile instead[0m
-```
-
-### Additional context
-
-`samba` cross-compiled correctly with nixpkgs @ 0deec20d46dd26e5fcfc3ce232ea2de94719d75d (~5 weeks ago).
-
-### Notify maintainers
-
-@aneeshusa @ajs124 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-$ nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 5.19.17, NixOS, 22.05 (Quokka), 22.05.20221104.1404483`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(root): `""`
- - channels(majiir): `""`
- - nixpkgs: `/etc/nix/inputs/nixpkgs`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/200638
+GitHub: https://github.com/NixOS/nixpkgs/pull/200639
+base-commit: 67f7f4284a53dc7a7c7ef7dbc8b147f0463b28be
