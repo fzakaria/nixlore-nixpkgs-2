@@ -1,43 +1,68 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/libvirtd: always start libvirtd
-Date: Fri, 11 Nov 2022 00:13:01 +0000
-Message-ID: <200611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/libvirtd: always start libvirtd
+Date: Fri, 11 Nov 2022 00:13:02 +0000
+Message-ID: <200611.patch.d82f52519a3a@nixpkgs.nixlore.dev>
+In-Reply-To: <200611@nixpkgs.nixlore.dev>
+References: <200611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200611/commits/d82f52519a3a9bd3bc646bb1c9fe380b802cc8fd
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Previously we did socket-activation but this breaks the autostart feature since upstream expects libvirtd to be started unconditionally on boot.
+Previously we did socket-activation but this breaks the autostart
+feature since upstream expects libvirtd to be started unconditionally on
+boot.
 
 Fixes #171623.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200611
-base-commit: 6d83b977f61da3ef540879283b9bec3f492bdd6c
+ nixos/modules/virtualisation/libvirtd.nix | 1 +
+ nixos/tests/libvirtd.nix                  | 9 ++++++---
+ 2 files changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
+index be6ebb3eacc9..3b30bc8c4165 100644
+--- a/nixos/modules/virtualisation/libvirtd.nix
++++ b/nixos/modules/virtualisation/libvirtd.nix
+@@ -336,6 +336,7 @@ in
+     };
+ 
+     systemd.services.libvirtd = {
++      wantedBy = [ "multi-user.target" ];
+       requires = [ "libvirtd-config.service" ];
+       after = [ "libvirtd-config.service" ]
+         ++ optional vswitch.enable "ovs-vswitchd.service";
+diff --git a/nixos/tests/libvirtd.nix b/nixos/tests/libvirtd.nix
+index ce122682da73..49258fcb93ea 100644
+--- a/nixos/tests/libvirtd.nix
++++ b/nixos/tests/libvirtd.nix
+@@ -26,7 +26,7 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+   in ''
+     start_all()
+ 
+-    virthost.wait_for_unit("sockets.target")
++    virthost.wait_for_unit("multi-user.target")
+ 
+     with subtest("enable default network"):
+       virthost.succeed("virsh net-start default")
+@@ -46,13 +46,16 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+       virthost.succeed("virsh pool-start zfs_storagepool")
+       virthost.succeed("virsh vol-create-as zfs_storagepool disk1 25MB")
+ 
+-    with subtest("check if nixos install iso boots and network works"):
++    with subtest("check if nixos install iso boots, network and autostart works"):
+       virthost.succeed(
+-        "virt-install -n nixos --osinfo=nixos-unstable --ram=1024 --graphics=none --disk=`find ${nixosInstallISO}/iso -type f | head -n1`,readonly=on --import --noautoconsole"
++        "virt-install -n nixos --osinfo nixos-unstable --memory 1024 --graphics none --disk `find ${nixosInstallISO}/iso -type f | head -n1`,readonly=on --import --noautoconsole --autostart"
+       )
+       virthost.succeed("virsh domstate nixos | grep running")
+       virthost.wait_until_succeeds("ping -c 1 nixos")
+       virthost.succeed("virsh ${virshShutdownCmd} nixos")
+       virthost.wait_until_succeeds("virsh domstate nixos | grep 'shut off'")
++      virthost.shutdown()
++      virthost.wait_for_unit("multi-user.target")
++      virthost.wait_until_succeeds("ping -c 1 nixos")
+   '';
+ })
