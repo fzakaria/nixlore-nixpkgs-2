@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] u-boot: ROCK64 RAM init improvements
-Date: Thu, 10 Nov 2022 10:30:54 +0000
-Message-ID: <191538.c1310077391@nixpkgs.nixlore.dev>
-In-Reply-To: <191538@nixpkgs.nixlore.dev>
-References: <191538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-fastly-exporter: 7.2.4 -> 7.2.5
+Date: Fri, 11 Nov 2022 00:29:56 +0000
+Message-ID: <191418.merged.1668126596@nixpkgs.nixlore.dev>
+In-Reply-To: <191418@nixpkgs.nixlore.dev>
+References: <191418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191538#issuecomment-1310077391
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191418
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1392
+Merged into master as 0bad7d81e09140a16bb0ac0ce0bc9dbe21768604.
