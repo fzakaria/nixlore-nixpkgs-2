@@ -1,15 +1,15 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] evolution-ews: fix missing schemas
-Date: Fri, 11 Nov 2022 11:03:57 +0000
-Message-ID: <190960.c1311553121@nixpkgs.nixlore.dev>
+Date: Fri, 11 Nov 2022 12:33:15 +0000
+Message-ID: <190960.c1311645568@nixpkgs.nixlore.dev>
 In-Reply-To: <190960@nixpkgs.nixlore.dev>
 References: <190960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190960#issuecomment-1311553121
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190960#issuecomment-1311645568
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be awesome to get this in before the 22.11 release. :)
+I fixed the merge conflict. I would also like to see this merged because it fixes an issue where saving a task with a hour as end date fails with "invalid object".
