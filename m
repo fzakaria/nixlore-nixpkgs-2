@@ -1,27 +1,27 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] google-cloud-cpp: 1.38.0 -> 2.4.0
-Date: Fri, 11 Nov 2022 00:03:14 +0000
-Message-ID: <198469.rc1019717055@nixpkgs.nixlore.dev>
-In-Reply-To: <198469.patch.a05f2f20537e@nixpkgs.nixlore.dev>
-References: <198469@nixpkgs.nixlore.dev> <198469.patch.a05f2f20537e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nextcloud25: use openssl 1.1 as a PHP extension to fix RC4 encryption
+Date: Fri, 11 Nov 2022 00:28:07 +0000
+Message-ID: <198470.rc1019727779@nixpkgs.nixlore.dev>
+In-Reply-To: <198470.patch.35b146ca31ea@nixpkgs.nixlore.dev>
+References: <198470@nixpkgs.nixlore.dev> <198470.patch.35b146ca31ea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198469#discussion_r1019717055
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198470#discussion_r1019727779
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/grpc/default.nix b/pkgs/development/libraries/grpc/default.nix
-> @@ -54,22 +54,26 @@ stdenv.mkDerivation rec {
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -80,6 +85,40 @@ in {
 > [...]
-> -    "-D_gRPC_PROTOBUF_PROTOC_EXECUTABLE=${buildPackages.protobuf}/bin/protoc"
-> -  ] ++ lib.optionals ((stdenv.hostPlatform.useLLVM or false) && lib.versionOlder stdenv.cc.cc.version "11.0") [
-> -    # Needs to be compiled with -std=c++11 for clang < 11. Interestingly this is
-> -    # only an issue with the useLLVM stdenv, not the darwin stdenv…
-> -    # https://github.com/grpc/grpc/issues/26473#issuecomment-860885484
-> -    "-DCMAKE_CXX_STANDARD=11"
-> -  ];
-> +  cmakeFlags =
+> +      type = types.bool;
+> +      default = versionOlder stateVersion "22.11";
+> +      defaultText = literalExpression "versionOlder system.stateVersion \"22.11\"";
+> +      description = lib.mdDoc ''
+> +        This option enables using the OpenSSL PHP extension linked against OpenSSL 1.1
+> +        rather than latest OpenSSL (≥ 3), this is not recommended unless you need
+> +        it for server-side encryption (SSE). SSE uses the legacy RC4 cipher which is
+> +        considered broken for several years now.
 
-This change looks unintentional for the commit description.
+If you want, you can mention [RFC7465](https://datatracker.ietf.org/doc/html/rfc7465) for RC4 deprecation.
