@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "aacebedo" <aacebedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.domeneshop: 0.4.2 -> 0.4.3
-Date: Fri, 11 Nov 2022 10:58:46 +0000
-Message-ID: <200681.c1311547892@nixpkgs.nixlore.dev>
-In-Reply-To: <200681@nixpkgs.nixlore.dev>
-References: <200681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] playerctl: add daemon service
+Date: Fri, 11 Nov 2022 11:00:17 +0000
+Message-ID: <200654.rc1020114889@nixpkgs.nixlore.dev>
+In-Reply-To: <200654.rc1020102736@nixpkgs.nixlore.dev>
+References: <200654@nixpkgs.nixlore.dev> <200654.rc1020102736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200681#issuecomment-1311547892
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200654#discussion_r1020114889
+X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should i add myself as a maintainer to this meta-package?
+> diff --git a/nixos/modules/services/desktops/playerctld.nix b/nixos/modules/services/desktops/playerctld.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +        serviceConfig = {
+> +          Type = "oneshot";
+> +          RemainAfterExit = true;
+> +          ExecStart = "${pkgs.playerctl}/bin/playerctld daemon";
+> +        };
+> +      };
+> +
+> +  };
+
+yes it can. I modify this to "exec" as the description of this type seems to fit.
