@@ -1,34 +1,40 @@
 From: "Michal Sojka" <michal.sojka@cvut.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ikiwiki: fix broken test for gitSupport
-Date: Fri, 11 Nov 2022 11:59:49 +0000
-Message-ID: <200687.patch.cbed6a640f9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ikiwiki: add ikiwiki-full
+Date: Fri, 11 Nov 2022 11:59:50 +0000
+Message-ID: <200687.patch.0675daec05c6@nixpkgs.nixlore.dev>
 In-Reply-To: <200687@nixpkgs.nixlore.dev>
 References: <200687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200687/commits/cbed6a640f9d1aeb7621a8048e6245cafaca2568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200687/commits/0675daec05c627b78aeca610f345738a11a77f07
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is mainly to catch possible future breakage early.
 ---
- pkgs/applications/misc/ikiwiki/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/top-level/all-packages.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/applications/misc/ikiwiki/default.nix b/pkgs/applications/misc/ikiwiki/default.nix
-index 09f9b85e4b71..49798c843231 100644
---- a/pkgs/applications/misc/ikiwiki/default.nix
-+++ b/pkgs/applications/misc/ikiwiki/default.nix
-@@ -57,6 +57,11 @@ stdenv.mkDerivation rec {
-     # Without patched plugin shebangs, some tests like t/rst.t fail
-     # (with docutilsSupport enabled)
-     patchShebangs plugins/*
-+
-+    # Creating shared git repo fails when running tests in Nix sandbox.
-+    # The error is: "fatal: Could not make /tmp/ikiwiki-test-git.2043/repo/branches/ writable by group".
-+    # Hopefully, not many people use `ikiwiki-makerepo` to create locally shared repositories these days.
-+    substituteInPlace ikiwiki-makerepo --replace "git --bare init --shared" "git --bare init"
-   '';
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b2b5555d7733..5ded740604c6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29441,6 +29441,16 @@ with pkgs;
+     inherit (perlPackages.override { pkgs = pkgs // { imagemagick = imagemagickBig;}; }) ImageMagick;
+   };
  
-   configurePhase = "perl Makefile.PL PREFIX=$out";
++  ikiwiki-full = ikiwiki.override {
++    bazaarSupport = false;      # tests broken
++    cvsSupport = true;
++    docutilsSupport = true;
++    gitSupport = true;
++    mercurialSupport = true;
++    monotoneSupport = true;
++    subversionSupport = true;
++  };
++
+   iksemel = callPackage ../development/libraries/iksemel {
+     texinfo = texinfo6_7; # Uses @setcontentsaftertitlepage, removed in 6.8.
+   };
