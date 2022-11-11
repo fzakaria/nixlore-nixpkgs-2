@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jsoo1" <jsoo1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_=F0=9F=A6=9D_NixOS_22.11_-_Release_schedule?=
-Date: Thu, 10 Nov 2022 21:06:58 +0000
-Message-ID: <193585.c1310893016@nixpkgs.nixlore.dev>
-In-Reply-To: <193585@nixpkgs.nixlore.dev>
-References: <193585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-arango: init at 7.5.1
+Date: Fri, 11 Nov 2022 18:42:51 +0000
+Message-ID: <193783.c1312063041@nixpkgs.nixlore.dev>
+In-Reply-To: <193783@nixpkgs.nixlore.dev>
+References: <193783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193585#issuecomment-1310893016
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193783#issuecomment-1312063041
+X-GitHub-Login: jsoo1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We currently have one more staging cycle planned before the branch-off. It's about time to get the last **non-breaking** changes in. Also please remember to be responsive when your changes on staging break in the next week.
+> That makes sense. Like you mentioned, this is the client and the error was related to the database. I haven't had a case where the CPU model needs to be considered, so I can't provide more input unfortunately.
+
+Ok. In that case I'll disable tests but keep the test code around for the next time I need to upgrade.
