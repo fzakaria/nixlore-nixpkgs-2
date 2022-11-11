@@ -1,54 +1,40 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "laalsaas" <laalsaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.iter:_1.4_=E2=86=92_1.6?=
-Date: Fri, 11 Nov 2022 20:11:46 +0000
-Message-ID: <200751.patch.02e26afc4f61@nixpkgs.nixlore.dev>
-In-Reply-To: <200751@nixpkgs.nixlore.dev>
-References: <200751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fzf: init module
+Date: Fri, 11 Nov 2022 20:27:26 +0000
+Message-ID: <200752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200751/commits/02e26afc4f61deeab5a96c414df4e5ee263fa3ab
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200752
+X-GitHub-Login: laalsaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/iter/default.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+###### Description of changes
+Add fzf module to automatically source completion and keybindings in global {bash,zsh}rc. No fish, since this is already done by the package. cleanup the package a bit.
 
-diff --git a/pkgs/development/ocaml-modules/iter/default.nix b/pkgs/development/ocaml-modules/iter/default.nix
-index 0154029b5504..3faa8244b6d7 100644
---- a/pkgs/development/ocaml-modules/iter/default.nix
-+++ b/pkgs/development/ocaml-modules/iter/default.nix
-@@ -1,25 +1,24 @@
- { lib, fetchFromGitHub, buildDunePackage, ocaml, dune-configurator
--, mdx, qtest, result
-+, result, seq
-+, mdx, ounit2, qcheck-core
- }:
- 
- buildDunePackage rec {
-   pname = "iter";
--  version = "1.4";
--
--  useDune2 = true;
-+  version = "1.6";
- 
-   src = fetchFromGitHub {
-     owner = "c-cube";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Kk92GM7IVXOSVBkeN6wj67Q3UGCyuOOVi2umpn1AZTo=";
-+    sha256 = "sha256-FbM/Vk/h4wkrBjyf9/QXTvTOA0nNqsdHP1mDnVkg1is=";
-   };
- 
-   buildInputs = [ dune-configurator ];
--  propagatedBuildInputs = [ result ];
-+  propagatedBuildInputs = [ result seq ];
- 
-   doCheck = lib.versionAtLeast ocaml.version "4.08";
--  checkInputs = [ mdx.bin qtest ];
-+  checkInputs = [ mdx.bin ounit2 qcheck-core ];
- 
-   meta = {
-     homepage = "https://github.com/c-cube/sequence";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [xJ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200752
+base-commit: 8149fc84381dcd0a96b58e366d942de2f56466b7
