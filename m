@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] chia: 1.6.0 -> 1.6.1
-Date: Fri, 11 Nov 2022 22:17:05 +0000
-Message-ID: <199417.closed.1668205025@nixpkgs.nixlore.dev>
-In-Reply-To: <199417@nixpkgs.nixlore.dev>
-References: <199417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vaultwarden-vault: 2022.6.2 -> 2022.10.2
+Date: Fri, 11 Nov 2022 23:41:49 +0000
+Message-ID: <199267.c1312268538@nixpkgs.nixlore.dev>
+In-Reply-To: <199267@nixpkgs.nixlore.dev>
+References: <199267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199417
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199267#issuecomment-1312268538
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+breaks `nixosTests.vaultwarden`
