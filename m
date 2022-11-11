@@ -1,42 +1,17 @@
-From: "figsoda" <figsoda@pm.me>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fblog: 4.1.0 -> 4.2.0
-Date: Fri, 11 Nov 2022 14:19:35 +0000
-Message-ID: <200704.patch.c9b26063b91f@nixpkgs.nixlore.dev>
-In-Reply-To: <200704@nixpkgs.nixlore.dev>
-References: <200704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] obs-studio: 28.0.3 -> 28.1.2, plugins fixes
+Date: Fri, 11 Nov 2022 14:20:03 +0000
+Message-ID: <200639.c1311753493@nixpkgs.nixlore.dev>
+In-Reply-To: <200639@nixpkgs.nixlore.dev>
+References: <200639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200704/commits/c9b26063b91fd9fcb32c83983d24926455186c99
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200639#issuecomment-1311753493
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/fblog/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> See discussion #194578 here, I don't need both but some need 27 until their plugins are compatible with 28 as far as I understood?
 
-diff --git a/pkgs/development/tools/fblog/default.nix b/pkgs/development/tools/fblog/default.nix
-index 63592bb1359b..21b96fbef4e8 100644
---- a/pkgs/development/tools/fblog/default.nix
-+++ b/pkgs/development/tools/fblog/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "fblog";
--  version = "4.1.0";
-+  version = "4.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "brocode";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1lj0cv1rmcqg36rxnnjh1dazn0sdggfc9kigjg3id6h0y8k7d9b3";
-+    sha256 = "sha256-A5/TwISGsk9L0Z/ZF9Z/fxiMG+rcPgtAr2BNVJ+1Xfo=";
-   };
- 
--  cargoSha256 = "sha256-xHvnxRPxe09EmxUK9j7+V2AA1xJFP3ibwbkSs3FBgcw=";
-+  cargoSha256 = "sha256-BrhYHUx28Sb6eNU3nTMlMewtokyY6+I5ww+bBVshQqk=";
- 
-   meta = with lib; {
-     description = "A small command-line JSON log viewer";
+The plugins we have packaged and are not marked as broken are working. And that's the only thing we should care about. If we keep 27 we need to have two versions of most plugins which is insanity. People still using v27 should just use 22.05. :smirk: If I read correctly no one stepped up in the other PR that they've packaged obs-plugins themselves.
