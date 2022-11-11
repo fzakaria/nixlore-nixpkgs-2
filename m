@@ -1,41 +1,46 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_senpai:_unstable-2022-10-19_=E2=86=92_unstable-11-0?= =?utf-8?q?4?=
-Date: Fri, 11 Nov 2022 10:22:00 +0000
-Message-ID: <200678@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_senpai:_unstable-2022-10-19_=E2=86=92_unstable-11-0?= =?utf-8?q?4?=
+Date: Fri, 11 Nov 2022 10:22:01 +0000
+Message-ID: <200678.patch.5a2f9d213ab1@nixpkgs.nixlore.dev>
+In-Reply-To: <200678@nixpkgs.nixlore.dev>
+References: <200678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200678/commits/5a2f9d213ab1829781f651ae95459a060f2caca4
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just another version bump. I reckon at v0.2.0, it’d be better to follow the releases as it‛s become more stable. v0.1.0 was released, but we updated to another hash at that time. @malte-v
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Just another version bump. I reckon at v0.2.0, it’d be better to follow
+the releases as it‛s become more stable. v0.1.0 was released, but we
+updated to another hash at that time.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200678
-base-commit: cac5e0e4e4a88c603907e64bcbeebbbecb8702af
+ pkgs/applications/networking/irc/senpai/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/irc/senpai/default.nix b/pkgs/applications/networking/irc/senpai/default.nix
+index cb7b9bc6dfef..7fd54b70e9cd 100644
+--- a/pkgs/applications/networking/irc/senpai/default.nix
++++ b/pkgs/applications/networking/irc/senpai/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "senpai";
+-  version = "unstable-2022-10-19";
++  version = "unstable-2022-11-04";
+ 
+   src = fetchFromSourcehut {
+     owner = "~taiite";
+     repo = "senpai";
+-    rev = "b3377c58ffb0bc07d222258ea578bdab723b2ec8";
+-    sha256 = "sha256-QPqnfGdQJh+XDXTcOCwx5KK85vEQuAv386a+qk68zDU=";
++    rev = "3be87831281af1c91a6e406986f317936a0b98bc";
++    sha256 = "sha256-v8r2q2H4I9FnsIOGv1zkC4xJ5E9cQavfILZ6mnbFbr8=";
+   };
+ 
+-  vendorSha256 = "sha256-+cdGRk/96Xu4IgtmZ8GbqWiKAxxwpAnuAkAnKX0CbmU=";
++  vendorSha256 = "sha256-FBpk9TpAD5i3+brsVNWHNHJtZsHmShmWlldQrMs/VGU=";
+ 
+   subPackages = [
+     "cmd/senpai"
