@@ -1,90 +1,40 @@
-From: "Milan Hauth" <milahu@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libsForQt5.mauiPackages.booth: init at 1.0.0
-Date: Fri, 11 Nov 2022 06:33:36 +0000
-Message-ID: <200648.patch.e78a5590583d@nixpkgs.nixlore.dev>
-In-Reply-To: <200648@nixpkgs.nixlore.dev>
-References: <200648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] postgresql: 11.17 -> 11.18, 12.12 -> 12.13, 13.8 -> 13.9, 14.5 -> 14.6, 15.0 -> 15.1
+Date: Fri, 11 Nov 2022 06:35:39 +0000
+Message-ID: <200649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200648/commits/e78a5590583d4995f73a7ecbb656764d15e7dd67
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200649
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/maui/booth.nix   | 52 ++++++++++++++++++++++++++++++
- pkgs/applications/maui/default.nix |  1 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/applications/maui/booth.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/maui/booth.nix b/pkgs/applications/maui/booth.nix
-new file mode 100644
-index 000000000000..0f753832ad14
---- /dev/null
-+++ b/pkgs/applications/maui/booth.nix
-@@ -0,0 +1,52 @@
-+{ lib
-+, mkDerivation
-+, cmake
-+, extra-cmake-modules
-+, kcoreaddons
-+, ki18n
-+, kirigami2
-+, mauikit
-+, mauikit-filebrowsing
-+, qtgraphicaleffects
-+, qtmultimedia
-+, qtquickcontrols2
-+, gst_all_1
-+}:
-+
-+mkDerivation {
-+  pname = "booth";
-+
-+  nativeBuildInputs = [
-+    cmake
-+    extra-cmake-modules
-+  ];
-+
-+  buildInputs = [
-+    kcoreaddons
-+    ki18n
-+    kirigami2
-+    mauikit
-+    mauikit-filebrowsing
-+    qtgraphicaleffects
-+    qtmultimedia
-+    qtquickcontrols2
-+  ] ++ (with gst_all_1; [
-+    gst-plugins-bad
-+    gst-plugins-base
-+    gst-plugins-good
-+    gstreamer
-+  ]);
-+
-+  preFixup = ''
-+    qtWrapperArgs+=(
-+      --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0"
-+    )
-+  '';
-+
-+  meta = with lib; {
-+    description = "Camera application";
-+    homepage = "https://invent.kde.org/maui/booth";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ milahu ];
-+  };
-+}
-diff --git a/pkgs/applications/maui/default.nix b/pkgs/applications/maui/default.nix
-index 9a241d17787e..edb6837deaa3 100644
---- a/pkgs/applications/maui/default.nix
-+++ b/pkgs/applications/maui/default.nix
-@@ -70,6 +70,7 @@ let
-       mauiman = callPackage ./mauiman.nix { };
- 
-       # applications
-+      booth = callPackage ./booth.nix { };
-       buho = callPackage ./buho.nix { };
-       clip = callPackage ./clip.nix { };
-       communicator = callPackage ./communicator.nix { };
+https://www.postgresql.org/about/news/postgresql-151-146-139-1213-1118-and-1023-released-2543/
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200649
+base-commit: eac4d56a929e2d6a6403e7f808be7bf3cccde639
