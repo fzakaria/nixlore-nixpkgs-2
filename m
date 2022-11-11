@@ -1,29 +1,17 @@
-From: "Madoura" <madouura@gmail.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocfft: set hydraPlatforms due to large output
-Date: Fri, 11 Nov 2022 14:28:43 +0000
-Message-ID: <200705.patch.e4a7c3673bd3@nixpkgs.nixlore.dev>
-In-Reply-To: <200705@nixpkgs.nixlore.dev>
-References: <200705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] obs-studio: 28.0.3 -> 28.1.2, plugins fixes
+Date: Fri, 11 Nov 2022 14:30:05 +0000
+Message-ID: <200639.c1311764266@nixpkgs.nixlore.dev>
+In-Reply-To: <200639@nixpkgs.nixlore.dev>
+References: <200639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200705/commits/e4a7c3673bd31d05781edb2c5fb44cab6c85e8db
-X-GitHub-Login: Madouura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200639#issuecomment-1311764266
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/rocfft/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> For the record, at the very least [the obs-websocket plugin removal](https://github.com/NixOS/nixpkgs/pull/194578/files#diff-699f7b58cd66d5220fb4c43e702699c940aa02089d1183a50cfc60c7faeb6e12R31) is a breaking change for anyone referencing it in 22.05. Easily remedied, but breaks working configs. It broke mine.
 
-diff --git a/pkgs/development/libraries/rocfft/default.nix b/pkgs/development/libraries/rocfft/default.nix
-index 9dbc5a66fb18..d2596c064010 100644
---- a/pkgs/development/libraries/rocfft/default.nix
-+++ b/pkgs/development/libraries/rocfft/default.nix
-@@ -110,5 +110,6 @@ stdenv.mkDerivation rec {
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ Madouura ];
-     broken = rocmVersion != hip.version;
-+    hydraPlatforms = [ ]; # rocFFT produces an extremely large output
-   };
- }
+Fair point. I've removed `obs-studio27` and added a changelog entry. Thanks.
