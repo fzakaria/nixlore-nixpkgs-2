@@ -1,19 +1,15 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-cola: 4.0.2 -> 4.0.3
-Date: Fri, 11 Nov 2022 11:34:42 +0000
-Message-ID: <200677.r1177219750@nixpkgs.nixlore.dev>
-In-Reply-To: <200677@nixpkgs.nixlore.dev>
-References: <200677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mill: 0.10.8 -> 0.10.9
+Date: Fri, 11 Nov 2022 11:36:12 +0000
+Message-ID: <200656.merged.1668166572@nixpkgs.nixlore.dev>
+In-Reply-To: <200656@nixpkgs.nixlore.dev>
+References: <200656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200677#pullrequestreview-1177219750
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200656
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested it locally. Looks good to me :+1: Thanks!
-
-Reviewed-by: bobvanderlinden <bobvanderlinden@users.noreply.github.com>
+Merged into master as 3cd5297032203c34de2821b4707a738993462162.
