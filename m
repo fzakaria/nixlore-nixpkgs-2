@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "JonathanLorimer" <JonathanLorimer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] services.postgresql: Allow configuration of user roles in ensureUser
-Date: Fri, 11 Nov 2022 17:04:53 +0000
-Message-ID: <200724.rc1020406416@nixpkgs.nixlore.dev>
-In-Reply-To: <200724.patch.4e502a1c4d20@nixpkgs.nixlore.dev>
-References: <200724@nixpkgs.nixlore.dev> <200724.patch.4e502a1c4d20@nixpkgs.nixlore.dev>
+Date: Fri, 11 Nov 2022 17:12:59 +0000
+Message-ID: <200724.rc1020411978@nixpkgs.nixlore.dev>
+In-Reply-To: <200724.rc1020406416@nixpkgs.nixlore.dev>
+References: <200724@nixpkgs.nixlore.dev> <200724.rc1020406416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200724#discussion_r1020406416
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200724#discussion_r1020411978
+X-GitHub-Login: JonathanLorimer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +              default = [ ];
 > +              description = ''
 
-```suggestion
-              description = lib.mdDoc ''
-```
+Oh, thanks for the suggestion! I am happy to convert the rest of the descriptions to `mdDoc` as well, but didn't want to add too much noise to this pr.
