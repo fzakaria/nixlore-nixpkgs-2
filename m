@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sbclPackages: fix build of Qt4 binding libraries
-Date: Thu, 10 Nov 2022 18:06:09 +0000
-Message-ID: <195393.c1310688123@nixpkgs.nixlore.dev>
-In-Reply-To: <195393@nixpkgs.nixlore.dev>
-References: <195393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] ocamlPackages.ppxlib: 0.24.0 -> 0.28.0
+Date: Fri, 11 Nov 2022 11:33:36 +0000
+Message-ID: <195515.merged.1668166416@nixpkgs.nixlore.dev>
+In-Reply-To: <195515@nixpkgs.nixlore.dev>
+References: <195515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195393#issuecomment-1310688123
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195515
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK.  Getting real reviews is hard.  Also /cc ZHF: https://github.com/NixOS/nixpkgs/issues/199919
+Merged into master as a3d07da4565b6df7bac68b15fb95a41424fdc9b0.
