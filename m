@@ -1,13 +1,13 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] LD_PRELOAD mimalloc in musl native stdenv
-Date: Fri, 11 Nov 2022 09:23:20 +0000
-Message-ID: <192281.rc1020033992@nixpkgs.nixlore.dev>
-In-Reply-To: <192281.patch.07605f0c1079@nixpkgs.nixlore.dev>
-References: <192281@nixpkgs.nixlore.dev> <192281.patch.07605f0c1079@nixpkgs.nixlore.dev>
+Date: Fri, 11 Nov 2022 11:00:08 +0000
+Message-ID: <192281.rc1020114800@nixpkgs.nixlore.dev>
+In-Reply-To: <192281.rc1020033992@nixpkgs.nixlore.dev>
+References: <192281@nixpkgs.nixlore.dev> <192281.rc1020033992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192281#discussion_r1020033992
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192281#discussion_r1020114800
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  src = fetchurl {
 
-Github fetcher doesn't work?
+this is in (musl) stdenv bootstrap. don't think it works at that stage?
