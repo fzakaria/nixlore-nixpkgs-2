@@ -1,43 +1,47 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] terraform-providers.gitlab: 3.18.0 -> 3.19.0
-Date: Fri, 11 Nov 2022 04:17:10 +0000
-Message-ID: <200642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] terraform-providers: support gitlab source
+Date: Fri, 11 Nov 2022 04:17:11 +0000
+Message-ID: <200642.patch.785780706e9c@nixpkgs.nixlore.dev>
+In-Reply-To: <200642@nixpkgs.nixlore.dev>
+References: <200642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200642/commits/785780706e9cedab2f32a74c8a121c679a8f7b7e
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-source has moved to https://gitlab.com/gitlab-org/terraform-provider-gitlab and currently our terraform packaging only supports github
-
-Better to remove it rather than leave this pinned on an outdated and/or broken version ~~and add it back if/when we add support for it.~~
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200642
-base-commit: e3a720db368ed39b2f471d3431b294b6b800c9d6
+ .../networking/cluster/terraform-providers/default.nix        | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/default.nix b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+index b2c730a24be3..1c4654ed0561 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/default.nix
++++ b/pkgs/applications/networking/cluster/terraform-providers/default.nix
+@@ -2,6 +2,7 @@
+ , stdenv
+ , buildGoModule
+ , fetchFromGitHub
++, fetchFromGitLab
+ , callPackage
+ , config
+ , writeShellScript
+@@ -21,6 +22,7 @@ let
+      , vendorHash ? throw "use vendorHash instead of vendorSha256" # added 2202/09
+      , deleteVendor ? false
+      , proxyVendor ? false
++     , mkProviderFetcher ? fetchFromGitHub
+      , mkProviderGoModule ? buildGoModule
+        # Looks like "registry.terraform.io/vancluever/acme"
+      , provider-source-address
+@@ -35,7 +37,7 @@ let
+         # goreleaser (used for builds distributed via terraform registry) requires that CGO is disabled
+         CGO_ENABLED = 0;
+         ldflags = [ "-s" "-w" "-X main.version=${version}" "-X main.commit=${rev}" ];
+-        src = fetchFromGitHub {
++        src = mkProviderFetcher {
+           name = "source-${rev}";
+           inherit owner repo rev hash;
+         };
