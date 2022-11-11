@@ -1,33 +1,50 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.black: raise ulimit during checkPhase
-Date: Fri, 11 Nov 2022 19:03:52 +0000
-Message-ID: <200742.patch.537e80cc5baf@nixpkgs.nixlore.dev>
-In-Reply-To: <200742@nixpkgs.nixlore.dev>
-References: <200742@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_mindustry:_126.2_=E2=86=92_140.4?=
+Date: Fri, 11 Nov 2022 19:10:45 +0000
+Message-ID: <200743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200742/commits/537e80cc5baf685cdf7ae7ea7a4702e00b279735
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200743
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should hopefully fix failing builds
----
- pkgs/development/python-modules/black/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Description of changes
+This is the big update, releasing the last 1.5 years of development out of beta, with the new planet Erekir: https://store.steampowered.com/news/app/1127400/view/3415444546227810671
 
-diff --git a/pkgs/development/python-modules/black/default.nix b/pkgs/development/python-modules/black/default.nix
-index 2dd909a338a5..36c4a571e0fc 100644
---- a/pkgs/development/python-modules/black/default.nix
-+++ b/pkgs/development/python-modules/black/default.nix
-@@ -54,6 +54,9 @@ buildPythonPackage rec {
-   '' + lib.optionalString stdenv.isDarwin ''
-     # Work around https://github.com/psf/black/issues/2105
-     export TMPDIR="/tmp"
-+
-+    # OsError 24: Too many open files
-+    ulimit -n 4096
-   '';
- 
-   disabledTests = [
+Also, get back to using the latest Java and gradle versions (as enabled and required by https://github.com/Anuken/Mindustry/issues/5114 )
+
+Also, eliminate more (maybe the last of?) uses of binaries-not-built-here.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+This is follow-up from https://github.com/NixOS/nixpkgs/pull/198323
+
+FYI:
+Mindustry maintainer @fgaz
+Other folks that have done mindustry version bumps @maxhbr @Mindavi
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200743
+base-commit: a14e29ab8186fa133e0e9923eab7cb29b3dc3c99
