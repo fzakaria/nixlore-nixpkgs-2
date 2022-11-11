@@ -1,29 +1,33 @@
-From: "ghuntley" <ghuntley@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] mastodon: seperate localDomain from hosting and add webDomain cfg
-Date: Fri, 11 Nov 2022 12:03:02 +0000
-Message-ID: <200682.rc1020158950@nixpkgs.nixlore.dev>
-In-Reply-To: <200682.patch.bdcf58a50277@nixpkgs.nixlore.dev>
-References: <200682@nixpkgs.nixlore.dev> <200682.patch.bdcf58a50277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis-desktop-manager: 0.9.1 -> 2022.5, rename to RESP.app
+Date: Fri, 11 Nov 2022 12:05:36 +0000
+Message-ID: <200557.rc1020160792@nixpkgs.nixlore.dev>
+In-Reply-To: <200557.rc1020098532@nixpkgs.nixlore.dev>
+References: <200557@nixpkgs.nixlore.dev> <200557.rc1020098532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200682#discussion_r1020158950
-X-GitHub-Login: ghuntley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200557#discussion_r1020160792
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -213,6 +214,12 @@ in {
+> diff --git a/pkgs/applications/misc/resp-app/default.nix b/pkgs/applications/misc/resp-app/default.nix
+> @@ -0,0 +1,116 @@
 > [...]
->        localDomain = lib.mkOption {
->          description = lib.mdDoc "The domain serving your Mastodon instance.";
-> +        example = "example.org";
-> +        type = lib.types.str;
-> +      };
+> +    "src/resp.pro"
+> +  ];
 > +
-> +      webDomain = lib.mkOption {
-> +        description = lib.mdDoc "The web domain serving your Mastodon instance. If different to localDomain then a web-finger 301 redirect must be configured. See https://docs.joinmastodon.org/admin/config/";
+> +  dontWrapQtApps = true;
+> +
+> +  postInstall = ''
+> +    buildPythonPath "$out $pythonPath"
+> +    wrapProgram $out/bin/resp \
 
-```suggestion
-        description = lib.mdDoc "The web domain serving your Mastodon instance. If different to localDomain then a manual web-finger 301 redirect must be configured. See https://docs.joinmastodon.org/admin/config/";
+Got it to work using
+```
+  preFixup = ''
+    buildPythonPath "$pythonPath"
+    qtWrapperArgs+=(--prefix PYTHONPATH : "$program_PYTHONPATH")
+  '';
 ```
