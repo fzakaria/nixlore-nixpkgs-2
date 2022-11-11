@@ -1,25 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.types-requests: 2.28.11.3 -> 2.28.11.4, python310Packages.types-urllib3: 1.26.25.2 -> 1.26.25.3
-Date: Fri, 11 Nov 2022 08:33:45 +0000
-Message-ID: <200652.c1311390183@nixpkgs.nixlore.dev>
-In-Reply-To: <200652@nixpkgs.nixlore.dev>
-References: <200652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.lightwave2: 0.8.16 -> 0.8.17
+Date: Fri, 11 Nov 2022 08:33:59 +0000
+Message-ID: <200653.merged.1668155639@nixpkgs.nixlore.dev>
+In-Reply-To: <200653@nixpkgs.nixlore.dev>
+References: <200653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200652#issuecomment-1311390183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200653
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 200652` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built:
-
-- gphotos-sync
-- python310Packages.pyarr
-- python310Packages.types-requests
-- python310Packages.types-urllib3
-- python39Packages.pyarr
-- python39Packages.types-requests
-- python39Packages.types-urllib3
+Merged into master as d632deecf71cbc0c912f1d6b280ca0ee02a4294a.
