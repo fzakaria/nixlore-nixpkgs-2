@@ -1,15 +1,20 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] obs-studio: 28.0.3 -> 28.1.2, plugins fixes
-Date: Fri, 11 Nov 2022 15:26:59 +0000
-Message-ID: <200639.merged.1668180419@nixpkgs.nixlore.dev>
-In-Reply-To: <200639@nixpkgs.nixlore.dev>
-References: <200639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/testing-python: remove unused `with pkgs;`
+Date: Fri, 11 Nov 2022 15:27:11 +0000
+Message-ID: <200712.r1177494711@nixpkgs.nixlore.dev>
+In-Reply-To: <200712@nixpkgs.nixlore.dev>
+References: <200712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200639
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200712#pullrequestreview-1177494711
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c446ee4e209e20ebf79e61c6765b6215b7a15d4.
+Approved.
+
+Awesome! Great find!
+Now we have scope checking in this file :heavy_check_mark:
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>
