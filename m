@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] playerctl: add daemon service
-Date: Fri, 11 Nov 2022 10:08:31 +0000
-Message-ID: <200654.c1311493071@nixpkgs.nixlore.dev>
-In-Reply-To: <200654@nixpkgs.nixlore.dev>
-References: <200654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbmc: 5.69.1 -> 5.70.0
+Date: Fri, 11 Nov 2022 10:08:36 +0000
+Message-ID: <200609.merged.1668161316@nixpkgs.nixlore.dev>
+In-Reply-To: <200609@nixpkgs.nixlore.dev>
+References: <200609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200654#issuecomment-1311493071
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200609
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1399
+Merged into master as 139ba9557040f4829ce774751590fa5b953207d3.
