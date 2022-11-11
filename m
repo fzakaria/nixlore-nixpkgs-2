@@ -1,17 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trezor-suite: 22.8.2 -> 22.10.3
-Date: Fri, 11 Nov 2022 17:41:24 +0000
-Message-ID: <199782.c1311984233@nixpkgs.nixlore.dev>
-In-Reply-To: <199782@nixpkgs.nixlore.dev>
-References: <199782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanagerapplet: 1.28.0 -> 1.30.0
+Date: Fri, 11 Nov 2022 17:54:20 +0000
+Message-ID: <200054.merged.1668189260@nixpkgs.nixlore.dev>
+In-Reply-To: <200054@nixpkgs.nixlore.dev>
+References: <200054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199782#issuecomment-1311984233
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200054
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in https://github.com/NixOS/nixpkgs/pull/200728
-
-Thanks for the report @afreakk
+Merged into master as 740824fd6435ae70afae56f97dd0eae534feced1.
