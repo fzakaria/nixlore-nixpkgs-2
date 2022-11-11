@@ -1,22 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "miangraham" <miangraham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] mastodon: seperate localDomain from hosting and add webDomain cfg
-Date: Fri, 11 Nov 2022 11:49:06 +0000
-Message-ID: <200682.rc1020149041@nixpkgs.nixlore.dev>
-In-Reply-To: <200682.rc1020129864@nixpkgs.nixlore.dev>
-References: <200682@nixpkgs.nixlore.dev> <200682.rc1020129864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] obs-studio: 28.0.3 -> 28.1.2, plugins fixes
+Date: Fri, 11 Nov 2022 11:55:05 +0000
+Message-ID: <200639.c1311605317@nixpkgs.nixlore.dev>
+In-Reply-To: <200639@nixpkgs.nixlore.dev>
+References: <200639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200682#discussion_r1020149041
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200639#issuecomment-1311605317
+X-GitHub-Login: miangraham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-> @@ -637,7 +644,7 @@ in {
->      services.nginx = lib.mkIf cfg.configureNginx {
->        enable = true;
->        recommendedProxySettings = true; # required for redirections to work
-> -      virtualHosts."${cfg.localDomain}" = {
-
-Default `webDomain` to `localDomain`?
+I'm planning to send an upstream PR with [Provide-runtime-plugin-destination-as-relative-path.patch](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/video/obs-studio/Provide-runtime-plugin-destination-as-relative-path.patch) once it's had a few days on master, since it's fixing general-case breakage for anyone building with a custom install prefix.
