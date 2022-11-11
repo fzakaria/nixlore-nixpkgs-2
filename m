@@ -1,15 +1,21 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.ocaml-lsp: 1.14.1 -> 1.14.2
-Date: Fri, 11 Nov 2022 14:55:25 +0000
-Message-ID: <200164.merged.1668178525@nixpkgs.nixlore.dev>
-In-Reply-To: <200164@nixpkgs.nixlore.dev>
-References: <200164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 2.5.1 -> 2.5.2
+Date: Fri, 11 Nov 2022 15:17:41 +0000
+Message-ID: <200184.c1311811697@nixpkgs.nixlore.dev>
+In-Reply-To: <200184@nixpkgs.nixlore.dev>
+References: <200184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200164
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200184#issuecomment-1311811697
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef62f6566bec854eb8f7c98d38c64d9047d77ab6.
+> @ofborg build argocd
+> 
+> There is hash mismatch in darwin, maybe we want to investigate why that happened and probably use [`proxyVendor`](https://nixos.org/manual/nixpkgs/unstable/#ssec-language-go)
+
+I have tried in https://github.com/NixOS/nixpkgs/pull/199137 but it break the entire build.
+
+Any sugestion besides proxyVendor?
