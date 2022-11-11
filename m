@@ -1,15 +1,15 @@
-From: "DavSanchez" <DavSanchez@users.noreply.github.com>
+From: "Sohalt" <Sohalt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cotp: init at 1.1.0
-Date: Fri, 11 Nov 2022 17:13:02 +0000
-Message-ID: <200434.c1311960419@nixpkgs.nixlore.dev>
-In-Reply-To: <200434@nixpkgs.nixlore.dev>
-References: <200434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bbin: init at 0.1.4
+Date: Fri, 11 Nov 2022 18:24:03 +0000
+Message-ID: <200195.c1312045537@nixpkgs.nixlore.dev>
+In-Reply-To: <200195@nixpkgs.nixlore.dev>
+References: <200195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200434#issuecomment-1311960419
-X-GitHub-Login: DavSanchez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200195#issuecomment-1312045537
+X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry about the format issues @azahi , I read somewhere that `alejandra` was being used for formatting and applied it, but perhaps I read it somewhere else and mixed up. For future contributions, perhaps should I use `nixfmt` instead?
+Ok, the issue is that the check for whether `process/exec` is supported, happens at compile time and nixpkgs uses the babashka-standalone.jar from the babashka-releases, which used to be built with AdoptOpenJDK (it's built with GraalVM since https://github.com/babashka/babashka/commit/a5dec07279184355a7de0813ec19401667c75a14). So this should work without changes to this PR as soon as the next version gets released and packaged for nixpkgs.
