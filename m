@@ -1,15 +1,17 @@
-From: "tim-tx" <tim-tx@users.noreply.github.com>
+From: "xorwyrm" <xorwyrm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dendrite: Cleanup options, add global database option
-Date: Fri, 11 Nov 2022 16:24:59 +0000
-Message-ID: <195376.c1311916542@nixpkgs.nixlore.dev>
-In-Reply-To: <195376@nixpkgs.nixlore.dev>
-References: <195376@nixpkgs.nixlore.dev>
+Subject: Re: discord: krisp module doesn't load
+Date: Fri, 11 Nov 2022 19:11:49 +0000
+Message-ID: <195512.c1312085153@nixpkgs.nixlore.dev>
+In-Reply-To: <195512@nixpkgs.nixlore.dev>
+References: <195512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195376#issuecomment-1311916542
-X-GitHub-Login: tim-tx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195512#issuecomment-1312085153
+X-GitHub-Login: xorwyrm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, I've had some trouble with `permission denied` errors when using the `loadCredential` option after switching to the `preStart` mechanism. Maybe related: https://github.com/systemd/systemd/issues/24291
+Still an issue on latest canary build (a491bc2, host 0.0.143).
+
+UPDATE: It seems the issue originates from binary stripping. Arch Linux had the same issue, and their fix was to skip binary stripping with `options=(!strip)`.
