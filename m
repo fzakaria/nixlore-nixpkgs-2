@@ -1,57 +1,101 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xorg.xdm: fix cross
-Date: Fri, 11 Nov 2022 14:58:58 +0000
-Message-ID: <200711.patch.efb9b804a7aa@nixpkgs.nixlore.dev>
-In-Reply-To: <200711@nixpkgs.nixlore.dev>
-References: <200711@nixpkgs.nixlore.dev>
+Subject: Re: `samba` cross-compilation fails
+Date: Fri, 11 Nov 2022 15:06:39 +0000
+Message-ID: <200638.c1311800388@nixpkgs.nixlore.dev>
+In-Reply-To: <200638@nixpkgs.nixlore.dev>
+References: <200638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200711/commits/efb9b804a7aae14aec9872650e0cf5d12acd47fe
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200638#issuecomment-1311800388
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-xdm-aarch64-unknown-linux-gnu> checking for cpp... no
-xdm-aarch64-unknown-linux-gnu> checking if aarch64-unknown-linux-gnu-gcc -E requires -undef... aarch64-unknown-linux-gnu-gcc: fatal error: noinput files
-xdm-aarch64-unknown-linux-gnu> compilation terminated.
-xdm-aarch64-unknown-linux-gnu> aarch64-unknown-linux-gnu-gcc: fatal error: no input files
-xdm-aarch64-unknown-linux-gnu> compilation terminated.
-xdm-aarch64-unknown-linux-gnu> aarch64-unknown-linux-gnu-gcc: fatal error: no input files
-xdm-aarch64-unknown-linux-gnu> compilation terminated.
-xdm-aarch64-unknown-linux-gnu> configure: error: aarch64-unknown-linux-gnu-gcc -E defines unix with or without -undef.  I don't know what to do.
-```
-
-it appears that the configure script isn't checking
-`${ac_tool_prefix}cpp`
-
-```
-for ac_prog in cpp
-do
-  # Extract the first word of "$ac_prog", so it can be a program name with args.
-set dummy $ac_prog; ac_word=$2
-{ $as_echo "$as_me:${as_lineno-$LINENO}: checking for $ac_word" >&5
-$as_echo_n "checking for $ac_word... " >&6; }
-if ${ac_cv_path_RAWCPP+:} false; then :
-```
----
- pkgs/servers/x11/xorg/overrides.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index a472c1983223..ae6f437d4a19 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -153,6 +153,11 @@ self: super:
+I tried switching back to using `wafHook`, but that still fails to build:
+```diff
+--- a/pkgs/servers/samba/4.x.nix
++++ b/pkgs/servers/samba/4.x.nix
+@@ -1,6 +1,7 @@
+ { lib, stdenv
+ , buildPackages
+ , fetchurl
++, wafHook
+ , pkg-config
+ , bison
+ , flex
+@@ -63,6 +64,7 @@ stdenv.mkDerivation rec {
  
-   xdm = super.xdm.overrideAttrs (attrs: {
-     buildInputs = attrs.buildInputs ++ [ libxcrypt ];
-+    configureFlags = attrs.configureFlags or [] ++ [
-+      "ac_cv_path_RAWCPP=${stdenv.cc.targetPrefix}cpp"
-+    ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform)
-+      # checking for /dev/urandom... configure: error: cannot check for file existence when cross compiling
-+      [ "ac_cv_file__dev_urandom=true" "ac_cv_file__dev_random=true" ];
-   });
+   nativeBuildInputs = [
+     python3Packages.python
++    wafHook
+     pkg-config
+     bison
+     flex
+@@ -106,6 +108,8 @@ stdenv.mkDerivation rec {
+     ++ optional enableAcl acl
+     ++ optional enablePam pam;
  
-   # Propagate some build inputs because of header file dependencies.
++  wafPath = "buildtools/bin/waf";
++
+   postPatch = ''
+     # Removes absolute paths in scripts
+     sed -i 's,/sbin/,,g' ctdb/config/functions
+@@ -118,9 +122,10 @@ stdenv.mkDerivation rec {
+ 
+   preConfigure = ''
+     export PKGCONFIG="$PKG_CONFIG"
++    export PYTHONHASHSEED=1
+   '';
+ 
+-  configureFlags = [
++  wafConfigureFlags = [
+     "--with-static-modules=NONE"
+     "--with-shared-modules=ALL"
+     "--enable-fhs"
+```
+
+```
+/build/samba-4.15.2/bin/compile_et: line 1: ELF��M@�C@8: not found
+/build/samba-4.15.2/bin/compile_et: line 2: syntax error: unexpected ")"
+
+/build/samba-4.15.2/bin/compile_et: line 1: ELF��M@�C@8: not found
+/build/samba-4.15.2/bin/compile_et: line 2: syntax error: unexpected ")"
+
+/build/samba-4.15.2/bin/compile_et: line 1: ELF��M@�C@8: not found
+/build/samba-4.15.2/bin/compile_et: line 2: syntax error: unexpected ")"
+
+/build/samba-4.15.2/bin/compile_et: line 1: ELF��M@�C@8: not found
+/build/samba-4.15.2/bin/compile_et: line 2: syntax error: unexpected ")"
+
+/build/samba-4.15.2/bin/compile_et: line 1: ELF��M@�C@8: not found
+/build/samba-4.15.2/bin/compile_et: line 2: syntax error: unexpected ")"
+
+/build/samba-4.15.2/bin/compile_et: line 1: ELF��M@�C@8: not found
+/build/samba-4.15.2/bin/compile_et: line 2: syntax error: unexpected ")"
+
+/build/samba-4.15.2/bin/compile_et: line 1: ELF��M@�C@8: not found
+/build/samba-4.15.2/bin/compile_et: line 2: syntax error: unexpected ")"
+
+/build/samba-4.15.2/bin/compile_et: line 1: ELF��M@�C@8: not found
+/build/samba-4.15.2/bin/compile_et: line 2: syntax error: unexpected ")"
+
+/build/samba-4.15.2/bin/compile_et: line 1: ELF��M@�C@8: not found
+/build/samba-4.15.2/bin/compile_et: line 2: syntax error: unexpected ")"
+
+/build/samba-4.15.2/bin/compile_et: line 1: ELF��M@�C@8: not found
+/build/samba-4.15.2/bin/compile_et: line 2: syntax error: unexpected ")"
+
+Waf: Leaving directory `/build/samba-4.15.2/bin/default'
+Build failed
+ -> task in 'HEIMDAL_HDB_ERR_ET' failed with exit status 1 (run with -v to display more information)
+ -> task in 'HEIMNTLM_ET' failed with exit status 1 (run with -v to display more information)
+ -> task in 'HEIMDAL_KRB5_ERR_ET' failed with exit status 1 (run with -v to display more information)
+ -> task in 'HEIMDAL_GKRB5_ERR_ET' failed with exit status 1 (run with -v to display more information)
+ -> task in 'HEIMDAL_KRB_ERR_ET' failed with exit status 1 (run with -v to display more information)
+ -> task in 'HEIMDAL_K524_ERR_ET' failed with exit status 1 (run with -v to display more information)
+ -> task in 'HEIMDAL_HEIM_ERR_ET' failed with exit status 1 (run with -v to display more information)
+ -> task in 'HEIMDAL_ASN1_ERR_ET' failed with exit status 1 (run with -v to display more information)
+ -> task in 'WIND_ERR_ET' failed with exit status 1 (run with -v to display more information)
+ -> task in 'HEIMDAL_HX509_ERR_ET' failed with exit status 1 (run with -v to display more information)
+```
