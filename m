@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redis-desktop-manager: 0.9.1 -> 2022.5, rename to RESP.app
-Date: Fri, 11 Nov 2022 10:27:14 +0000
-Message-ID: <200557.c1311514916@nixpkgs.nixlore.dev>
-In-Reply-To: <200557@nixpkgs.nixlore.dev>
-References: <200557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.jsonschema: 4.16.0 -> 4.17.0
+Date: Fri, 11 Nov 2022 10:37:05 +0000
+Message-ID: <200600.c1311525441@nixpkgs.nixlore.dev>
+In-Reply-To: <200600@nixpkgs.nixlore.dev>
+References: <200600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200557#issuecomment-1311514916
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200600#issuecomment-1311525441
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1401
+Already merged with: https://github.com/NixOS/nixpkgs/pull/200625
