@@ -1,29 +1,15 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rust-bindgen: 0.59.2 -> 0.61.0
-Date: Fri, 11 Nov 2022 09:44:32 +0000
-Message-ID: <196496.rc1020051739@nixpkgs.nixlore.dev>
-In-Reply-To: <196496.rc1013845756@nixpkgs.nixlore.dev>
-References: <196496@nixpkgs.nixlore.dev> <196496.rc1013845756@nixpkgs.nixlore.dev>
+Date: Fri, 11 Nov 2022 09:46:57 +0000
+Message-ID: <196496.c1311468792@nixpkgs.nixlore.dev>
+In-Reply-To: <196496@nixpkgs.nixlore.dev>
+References: <196496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196496#discussion_r1020051739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196496#issuecomment-1311468792
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/bindgen/unwrapped.nix b/pkgs/development/tools/rust/bindgen/unwrapped.nix
-> @@ -7,18 +7,15 @@ let
-> [...]
-> -    owner = "rust-lang";
-> -    repo = "rust-bindgen";
-> -    rev = "v${version}";
-> -    sha256 = "sha256-bJYdyf5uZgWe7fQ80/3QsRV0qyExYn6P9UET3tzwPFs=";
-> +  src = fetchCrate {
-> +    pname = "bindgen-cli";
-> +    inherit version;
-> +    sha256 = "sha256-sKcKIAkUC2GfAZ4tJBNweXhoFzqO95iCpHgekpOyHzc=";
-
-> There are no prior releases for `bindgen-cli` on crates.io because the CLI was separated from the library in this release. Future releases will be under the `bindgen-cli` crate.
-
-Thanks for the clarification.  In that case I think this is fine.
+I've retargetted this to staging-next since it depends on https://github.com/NixOS/nixpkgs/pull/200587 to actually work.  (So that people discovering bindgen is broken on master don't mistakenly blame this change.)
