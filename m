@@ -1,35 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jitsi-videobridge: 2.2-45-ge8b20f06 -> 2.2-79-gf6426ea0
-Date: Fri, 11 Nov 2022 18:23:41 +0000
-Message-ID: <200739.patch.f095b4a67816@nixpkgs.nixlore.dev>
-In-Reply-To: <200739@nixpkgs.nixlore.dev>
-References: <200739@nixpkgs.nixlore.dev>
+Subject: Re: Podman dnsname not working for default network
+Date: Fri, 11 Nov 2022 18:25:06 +0000
+Message-ID: <200730.c1312047759@nixpkgs.nixlore.dev>
+In-Reply-To: <200730@nixpkgs.nixlore.dev>
+References: <200730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200739/commits/f095b4a67816f19439dcb9f424d7d12758672a43
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200730#issuecomment-1312047759
+X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/jitsi-videobridge/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Unable to reproduce on my system with default network.
 
-diff --git a/pkgs/servers/jitsi-videobridge/default.nix b/pkgs/servers/jitsi-videobridge/default.nix
-index d7a0ef8dd841..69dc18ac8c27 100644
---- a/pkgs/servers/jitsi-videobridge/default.nix
-+++ b/pkgs/servers/jitsi-videobridge/default.nix
-@@ -2,10 +2,10 @@
+Tried with:
+```shell
+$ sudo podman run --rm -ti --name web1 python:3.10 python -m http.server 8080
+$ sudo podman run --rm -ti --name webclient python:3.10 curl -v http://web1:8080
+```
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.19.16, NixOS, 22.11 (Raccoon), 22.11.20221024.1e684b3`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `""`
+ - channels(mark): `""`
+ - nixpkgs: `/nix/store/083m43hjhry94cvfmqdv7kjpvsl3zzvi-source`
+ ```
  
- let
-   pname = "jitsi-videobridge2";
--  version = "2.2-45-ge8b20f06";
-+  version = "2.2-79-gf6426ea0";
-   src = fetchurl {
-     url = "https://download.jitsi.org/stable/${pname}_${version}-1_all.deb";
--    sha256 = "fbSpjLdx9xbLdp7vzHTW9B/cDf3DahpwuI4IcqEqpas=";
-+    sha256 = "WJI9JCRtacuVPugv3s/NIwLvDX/bjnia/hDidqeuY04=";
-   };
- in
- stdenv.mkDerivation {
+ I will try with newer nixpkgs and/or `virtualisation.oci-containers` soon.
