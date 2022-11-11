@@ -1,21 +1,17 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd: 2.5.1 -> 2.5.2
-Date: Fri, 11 Nov 2022 15:17:41 +0000
-Message-ID: <200184.c1311811697@nixpkgs.nixlore.dev>
-In-Reply-To: <200184@nixpkgs.nixlore.dev>
-References: <200184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [22.05] hedgedoc: 1.9.4 -> 1.9.6
+Date: Fri, 11 Nov 2022 15:18:04 +0000
+Message-ID: <200469.r1177478241@nixpkgs.nixlore.dev>
+In-Reply-To: <200469@nixpkgs.nixlore.dev>
+References: <200469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200184#issuecomment-1311811697
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200469#pullrequestreview-1177478241
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ofborg build argocd
-> 
-> There is hash mismatch in darwin, maybe we want to investigate why that happened and probably use [`proxyVendor`](https://nixos.org/manual/nixpkgs/unstable/#ssec-language-go)
+Approved.
 
-I have tried in https://github.com/NixOS/nixpkgs/pull/199137 but it break the entire build.
-
-Any sugestion besides proxyVendor?
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
