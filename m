@@ -1,27 +1,22 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Run `nixosTests` on darwin
-Date: Fri, 11 Nov 2022 15:39:23 +0000
-Message-ID: <193336.rc1020331254@nixpkgs.nixlore.dev>
-In-Reply-To: <193336.patch.dc2894234859@nixpkgs.nixlore.dev>
-References: <193336@nixpkgs.nixlore.dev> <193336.patch.dc2894234859@nixpkgs.nixlore.dev>
+Date: Fri, 11 Nov 2022 15:47:31 +0000
+Message-ID: <193336.c1311865271@nixpkgs.nixlore.dev>
+In-Reply-To: <193336@nixpkgs.nixlore.dev>
+References: <193336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193336#discussion_r1020331254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193336#issuecomment-1311865271
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -139,16 +139,35 @@ with pkgs;
-> [...]
-> +        # Linux VM, but all VM hosting happens on darwin.
-> +        let linuxSystem = "${stdenv.buildPlatform.parsed.cpu.name}-linux";
-> +        in {
-> +          hostPkgs = pkgs;
-> +          pkgs = import ../.. { inherit config overlays; system = linuxSystem; };
-> +          system = linuxSystem;
-> +        }
-> +      else throw "Don't know how to configure NixOS for VM host ${stdenv.buildPlatform.system} and/or VM guest ${stdenv.hostPlatform.system} built on ${stdenv.buildPlatform.system}";
+> Is it possible to use `nixosTest` with this branch?
 
-This logic is useful in other places, so it should be factored or moved to a common location, such as the nixos/lib/testing/pkgs.nix module.
+It doesn't have a good reason not to, but the immediate problem is that doesn't let you set anything related to either `pkgs` or `hostPkgs`.
+
+It should probably the logic I've highlighted in my previous comment in one way or another.
+
+In your example, perhaps you might get away with setting `nodes.machine.nixpkgs.pkgs` to a linux one by hand?
+Really it should be automated though, like `nixosTests` plural.
