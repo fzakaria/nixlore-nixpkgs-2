@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csview: init at 0.3.1
-Date: Mon, 07 Nov 2022 23:58:47 +0000
-Message-ID: <98180.closed.1667865527@nixpkgs.nixlore.dev>
-In-Reply-To: <98180@nixpkgs.nixlore.dev>
-References: <98180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] junixsocket: 1.3 -> 2.3.4
+Date: Fri, 11 Nov 2022 21:36:18 +0000
+Message-ID: <98130.closed.1668202578@nixpkgs.nixlore.dev>
+In-Reply-To: <98130@nixpkgs.nixlore.dev>
+References: <98130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98180
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98130
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
