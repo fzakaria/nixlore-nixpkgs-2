@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "aacebedo" <aacebedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bees: fix build by pinning linuxHeaders_5_19
-Date: Fri, 11 Nov 2022 11:13:38 +0000
-Message-ID: <200655.merged.1668165218@nixpkgs.nixlore.dev>
-In-Reply-To: <200655@nixpkgs.nixlore.dev>
-References: <200655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] playerctl: add daemon service
+Date: Fri, 11 Nov 2022 11:15:26 +0000
+Message-ID: <200654.rc1020125865@nixpkgs.nixlore.dev>
+In-Reply-To: <200654.rc1020102736@nixpkgs.nixlore.dev>
+References: <200654@nixpkgs.nixlore.dev> <200654.rc1020102736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200655
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200654#discussion_r1020125865
+X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb2d6e3cae9cf321878af624398ad4eab225fb52.
+> diff --git a/nixos/modules/services/desktops/playerctld.nix b/nixos/modules/services/desktops/playerctld.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +        serviceConfig = {
+> +          Type = "oneshot";
+> +          RemainAfterExit = true;
+> +          ExecStart = "${pkgs.playerctl}/bin/playerctld daemon";
+> +        };
+> +      };
+> +
+> +  };
+
+done
