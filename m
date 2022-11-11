@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] clutter: add darwin support
-Date: Fri, 11 Nov 2022 08:59:43 +0000
-Message-ID: <196849.rc1020014613@nixpkgs.nixlore.dev>
-In-Reply-To: <196849.rc1009953513@nixpkgs.nixlore.dev>
-References: <196849@nixpkgs.nixlore.dev> <196849.rc1009953513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onlyoffice-bin: 7.1.0 -> 7.2.0
+Date: Fri, 11 Nov 2022 11:45:49 +0000
+Message-ID: <196620.merged.1668167149@nixpkgs.nixlore.dev>
+In-Reply-To: <196620@nixpkgs.nixlore.dev>
+References: <196620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196849#discussion_r1020014613
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196620
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/cogl/default.nix b/pkgs/development/libraries/cogl/default.nix
-> @@ -35,26 +55,47 @@ stdenv.mkDerivation rec {
-> [...]
->    # especially not gobject-introspection
-> -  propagatedBuildInputs = with xorg; [
-> -      glib gdk-pixbuf gobject-introspection wayland mesa
-> -      libGL libXrandr libXfixes libXcomposite libXdamage
-> -    ]
-> -    ++ lib.optionals gstreamerSupport [ gst_all_1.gstreamer
-> -                                               gst_all_1.gst-plugins-base ];
-> +  propagatedBuildInputs = [
-
-Anyway, I would prefer that the Linux guys figure them out.
+Merged into master as f7d11c70b49c8155e9ed9d7e5a9b3b0c86507849.
