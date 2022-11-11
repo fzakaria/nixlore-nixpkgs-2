@@ -1,74 +1,42 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/6]_gnome.gedit:_43.alpha_=E2=86=92_43.1?=
-Date: Fri, 11 Nov 2022 23:48:10 +0000
-Message-ID: <200781.patch.ee13e6ac84a1@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/6]_gssdp:_1.4.0.1_=E2=86=92_1.4.1?=
+Date: Fri, 11 Nov 2022 23:48:11 +0000
+Message-ID: <200781.patch.bf93d333b849@nixpkgs.nixlore.dev>
 In-Reply-To: <200781@nixpkgs.nixlore.dev>
 References: <200781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200781/commits/ee13e6ac84a13d2b265b06a9e07ac6e824ea7acd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200781/commits/bf93d333b8495736ad46274594e6cb7ece368124
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gedit/-/compare/43.alpha...43.1
+https://gitlab.gnome.org/GNOME/gssdp/-/compare/gssdp-1.4.0.1...gssdp-1.4.1
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/desktops/gnome/apps/gedit/default.nix | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/gssdp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/apps/gedit/default.nix b/pkgs/desktops/gnome/apps/gedit/default.nix
-index 10f39ef94b4a..7ab30f8aafea 100644
---- a/pkgs/desktops/gnome/apps/gedit/default.nix
-+++ b/pkgs/desktops/gnome/apps/gedit/default.nix
-@@ -7,12 +7,15 @@
- , gtk3
- , gtk-mac-integration
- , glib
--, adwaita-icon-theme
-+, amtk
-+, tepl
- , libpeas
- , libxml2
- , gtksourceview4
- , gsettings-desktop-schemas
- , wrapGAppsHook
-+, gtk-doc
-+, docbook-xsl-nons
- , ninja
- , libsoup
- , gnome
-@@ -25,11 +28,13 @@
+diff --git a/pkgs/development/libraries/gssdp/default.nix b/pkgs/development/libraries/gssdp/default.nix
+index 3ec5cea99b04..63fdf01ac5f1 100644
+--- a/pkgs/development/libraries/gssdp/default.nix
++++ b/pkgs/development/libraries/gssdp/default.nix
+@@ -16,14 +16,14 @@
  
  stdenv.mkDerivation rec {
-   pname = "gedit";
--  version = "43.alpha";
-+  version = "43.1";
-+
-+  outputs = [ "out" "devdoc" ];
+   pname = "gssdp";
+-  version = "1.4.0.1";
++  version = "1.4.1";
+ 
+   outputs = [ "out" "dev" ]
+     ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [ "devdoc" ];
  
    src = fetchurl {
--    url = "mirror://gnome/sources/gedit/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "K3iOqhbYeeOVdGmS/OdmC5WtIpQ5OgHs0t5CzdWW95o=";
-+    url = "mirror://gnome/sources/gedit/${lib.versions.major version}/gedit-${version}.tar.xz";
-+    sha256 = "mDg7Sv0/0eoYzcdP7G4SjneFgvOyP1NgGRQT//jw5qY=";
+     url = "mirror://gnome/sources/gssdp/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "hnaEnVf7giuHKIVtut6/OGf4nuR6DsR6IARdAR9DFYI=";
++    sha256 = "VySWVDV9PVGxQDFRaaJMBnHeeqUsb3XIxcmr1Ao1JSk=";
    };
  
-   patches = [
-@@ -49,10 +54,13 @@ stdenv.mkDerivation rec {
-     python3
-     vala
-     wrapGAppsHook
-+    gtk-doc
-+    docbook-xsl-nons
-   ];
- 
-   buildInputs = [
--    adwaita-icon-theme
-+    amtk
-+    tepl
-     glib
-     gsettings-desktop-schemas
-     gspell
+   nativeBuildInputs = [
