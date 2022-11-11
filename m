@@ -1,64 +1,94 @@
 From: "Sebastian Neubauer" <Sebastian.Neubauer@amd.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] rocm-opencl-icd: add nixos test
-Date: Fri, 11 Nov 2022 20:41:58 +0000
-Message-ID: <200757.patch.fded5825fde7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] amdvlk: add nixos test
+Date: Fri, 11 Nov 2022 20:41:59 +0000
+Message-ID: <200757.patch.3ac01325a6f4@nixpkgs.nixlore.dev>
 In-Reply-To: <200757@nixpkgs.nixlore.dev>
 References: <200757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200757/commits/fded5825fde7f0454fe2ec192c147307795c5c27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200757/commits/3ac01325a6f46fcf81ea71321e8b70795b12665b
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/rocm-opencl-icd/default.nix     |  4 +++-
- .../libraries/rocm-opencl-icd/test.nix        | 19 +++++++++++++++++++
- 2 files changed, 22 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/libraries/rocm-opencl-icd/test.nix
+ pkgs/development/libraries/amdvlk/default.nix |  3 ++
+ pkgs/development/libraries/amdvlk/test.nix    | 49 +++++++++++++++++++
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/libraries/amdvlk/test.nix
 
-diff --git a/pkgs/development/libraries/rocm-opencl-icd/default.nix b/pkgs/development/libraries/rocm-opencl-icd/default.nix
-index 9b0f7ab9f81f..fb78c4f04dd0 100644
---- a/pkgs/development/libraries/rocm-opencl-icd/default.nix
-+++ b/pkgs/development/libraries/rocm-opencl-icd/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, rocm-opencl-runtime }:
-+{ lib, callPackage, stdenv, rocm-opencl-runtime }:
- 
- stdenv.mkDerivation rec {
-   pname = "rocm-opencl-icd";
-@@ -11,6 +11,8 @@ stdenv.mkDerivation rec {
-     echo "${rocm-opencl-runtime}/lib/libamdocl64.so" > $out/etc/OpenCL/vendors/amdocl64.icd
+diff --git a/pkgs/development/libraries/amdvlk/default.nix b/pkgs/development/libraries/amdvlk/default.nix
+index 954628986e46..0895698378d0 100644
+--- a/pkgs/development/libraries/amdvlk/default.nix
++++ b/pkgs/development/libraries/amdvlk/default.nix
+@@ -1,4 +1,5 @@
+ { stdenv
++, callPackage
+ , lib
+ , fetchRepoProject
+ , writeScript
+@@ -102,6 +103,8 @@ in stdenv.mkDerivation rec {
+     setHash "$hash"
    '';
  
-+  passthru.impureTests = { rocm-opencl = callPackage ./test.nix {}; };
++  passthru.impureTests = { amdvlk = callPackage ./test.nix {}; };
 +
    meta = with lib; {
-     description = "OpenCL ICD definition for AMD GPUs using the ROCm stack";
-     license = licenses.mit;
-diff --git a/pkgs/development/libraries/rocm-opencl-icd/test.nix b/pkgs/development/libraries/rocm-opencl-icd/test.nix
+     description = "AMD Open Source Driver For Vulkan";
+     homepage = "https://github.com/GPUOpen-Drivers/AMDVLK";
+diff --git a/pkgs/development/libraries/amdvlk/test.nix b/pkgs/development/libraries/amdvlk/test.nix
 new file mode 100644
-index 000000000000..398a4818e7c3
+index 000000000000..e76e6dce9eaf
 --- /dev/null
-+++ b/pkgs/development/libraries/rocm-opencl-icd/test.nix
-@@ -0,0 +1,19 @@
-+{ lib, makeImpureTest, clinfo, rocm-opencl-icd, rocm-smi }:
++++ b/pkgs/development/libraries/amdvlk/test.nix
+@@ -0,0 +1,49 @@
++{ lib, makeImpureTest, coreutils, amdvlk, vulkan-tools }:
 +makeImpureTest {
-+  name = "rocm-opencl";
-+  testedPackage = "rocm-opencl-icd";
++  name = "amdvlk";
++  testedPackage = "amdvlk";
 +
-+  nativeBuildInputs = [ clinfo rocm-smi ];
++  sandboxPaths = [ "/sys" "/dev/dri" ];
 +
-+  OCL_ICD_VENDORS = "${rocm-opencl-icd}/etc/OpenCL/vendors/";
++  nativeBuildInputs = [ vulkan-tools ];
 +
-+  testScript = ''
-+    # Test fails if the number of platforms is 0
-+    clinfo | grep -E 'Number of platforms * [1-9]'
-+    rocm-smi | grep -A1 GPU
++  VK_ICD_FILENAMES = "${amdvlk}/share/vulkan/icd.d/amd_icd64.json";
++  XDG_RUNTIME_DIR = "/tmp";
++
++  # AMDVLK needs access to /dev/dri/card0 (or another card), but normally it is rw-rw----
++  # Change the permissions to be rw for everyone
++  prepareRunCommands = ''
++    function reset_perms()
++    {
++      # Reset permissions to previous state
++      for card in /dev/dri/card*; do
++        sudo ${coreutils}/bin/chmod "0''${cardPerms[$card]}" $card
++      done
++    }
++
++    # Save permissions on /dev/dri/card*
++    declare -A cardPerms
++    for card in /dev/dri/card*; do
++      cardPerms[$card]=$(stat -c "%a" $card)
++    done
++
++    sudo ${coreutils}/bin/chmod o+rw /dev/dri/card*
++    trap reset_perms EXIT
 +  '';
 +
-+  meta = with lib; {
-+    maintainers = teams.rocm.members;
++  testScript = ''
++    # Check that there is at least one card with write-access
++    if ! ls -l /dev/dri/card* | cut -b8-9 | grep -q rw; then
++      echo 'AMDVLK needs rw access to /dev/dri/card0 or a fitting card, please run `sudo chmod o+rw /dev/dri/card*`'
++      exit 1
++    fi
++
++    vulkaninfo --summary
++    echo "Checking version"
++    vulkaninfo --summary | grep '= ${amdvlk.version}'
++  '';
++
++  meta = with lib.maintainers; {
++    maintainers = [ Flakebi ];
 +  };
 +}
