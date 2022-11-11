@@ -1,22 +1,37 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Run `nixosTests` on darwin
-Date: Fri, 11 Nov 2022 15:47:31 +0000
-Message-ID: <193336.c1311865271@nixpkgs.nixlore.dev>
+Date: Fri, 11 Nov 2022 15:51:18 +0000
+Message-ID: <193336.c1311872347@nixpkgs.nixlore.dev>
 In-Reply-To: <193336@nixpkgs.nixlore.dev>
 References: <193336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193336#issuecomment-1311865271
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193336#issuecomment-1311872347
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it possible to use `nixosTest` with this branch?
+That works!  The following modified version built for me:
 
-It doesn't have a good reason not to, but the immediate problem is that doesn't let you set anything related to either `pkgs` or `hostPkgs`.
+```nix
+{ inputs.nixpkgs.url =
+    "github:NixOS/nixpkgs/e39a5efc4504099194032dfabdf60a0c4c78f181";
 
-It should probably the logic I've highlighted in my previous comment in one way or another.
+  outputs = { nixpkgs, ... }: {
+    checks.aarch64-darwin.default =
+      nixpkgs.legacyPackages.aarch64-darwin.nixosTest {
+        name = "test";
 
-In your example, perhaps you might get away with setting `nodes.machine.nixpkgs.pkgs` to a linux one by hand?
-Really it should be automated though, like `nixosTests` plural.
+        nodes.machine = {
+          nixpkgs.pkgs = nixpkgs.legacyPackages.aarch64-linux.pkgs;
+
+          virtualisation.host.pkgs =
+            nixpkgs.legacyPackages.aarch64-darwin;
+        };
+
+        testScript = "";
+      };
+  };
+}
+```
