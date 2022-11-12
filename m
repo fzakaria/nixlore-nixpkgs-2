@@ -1,15 +1,17 @@
-From: "revuwa" <revuwa@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eduke32: 20210910 -> 20221026
-Date: Sat, 12 Nov 2022 19:47:13 +0000
-Message-ID: <197798.c1312558874@nixpkgs.nixlore.dev>
-In-Reply-To: <197798@nixpkgs.nixlore.dev>
-References: <197798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coder: fix web frontend building
+Date: Sat, 12 Nov 2022 19:54:49 +0000
+Message-ID: <197613.r1178158043@nixpkgs.nixlore.dev>
+In-Reply-To: <197613@nixpkgs.nixlore.dev>
+References: <197613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197798#issuecomment-1312558874
-X-GitHub-Login: revuwa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197613#pullrequestreview-1178158043
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Big thanks @ all of you ❤️
+Approved.
+
+Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
