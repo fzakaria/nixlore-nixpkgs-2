@@ -1,45 +1,43 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] CONTRIBUTING: Package bumps should reference release notes
-Date: Sat, 12 Nov 2022 18:59:18 +0000
-Message-ID: <200922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] CONTRIBUTING: Reference release notes in package bumps
+Date: Sat, 12 Nov 2022 18:59:19 +0000
+Message-ID: <200922.patch.8e4f5036eea2@nixpkgs.nixlore.dev>
+In-Reply-To: <200922@nixpkgs.nixlore.dev>
+References: <200922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200922/commits/8e4f5036eea2e694efc65d758d0b820b6b0dc18f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes for package upgrades are immensely helpful in judging whether the changes made to a package during a version bump are sensible, sufficient or complete.
+This change improves the recommendation for good commit messages to
+include release notes on package bumps.
 
-This change clarifies that a good commit message should contain such a reference.
+Including the release notes increases the likelihood that they will be
+taken into consideration during review. Having them included in the
+review is important to be able to judge whether changes made during a
+version bump are sensible, sufficient or complete.
 
-cc https://github.com/Mic92/nix-update/issues/87
+The burden of retrieving the release notes for arbitrary package bumps
+should not rest on the relatively small group of reviewers.
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Martin Weinelt <hexa@darmstadt.ccc.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200922
-base-commit: fd0e1a67a77e4139721517e2f89d8802786f8879
+ CONTRIBUTING.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+index 4c4bea0ae252..d8540782b91b 100644
+--- a/CONTRIBUTING.md
++++ b/CONTRIBUTING.md
+@@ -51,7 +51,7 @@ See the nixpkgs manual for more details on [standard meta-attributes](https://ni
+ 
+ In addition to writing properly formatted commit messages, it's important to include relevant information so other developers can later understand *why* a change was made. While this information usually can be found by digging code, mailing list/Discourse archives, pull request discussions or upstream changes, it may require a lot of work.
+ 
+-For package version upgrades and such a one-line commit message is usually sufficient.
++Package version upgrades usually allow for simpler commit messages, including attribute name, old and new version, as well as a reference to the relevant release notes/changelog. Every once in a while a package upgrade requires more extensive changes, and that subsequently warrants a more verbose message.
+ 
+ ## Rebasing between branches (i.e. from master to staging)
+ 
