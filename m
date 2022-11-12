@@ -1,33 +1,33 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] php.extensions.protobuf: 3.21.6 -> 3.21.9
-Date: Sat, 12 Nov 2022 11:43:54 +0000
-Message-ID: <200839.patch.70d2a0b389d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] php.extensions.swoole: 4.8.11 -> 5.0.1
+Date: Sat, 12 Nov 2022 11:43:55 +0000
+Message-ID: <200839.patch.9c24dbf8b2c0@nixpkgs.nixlore.dev>
 In-Reply-To: <200839@nixpkgs.nixlore.dev>
 References: <200839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200839/commits/70d2a0b389d80af7329598383b77c4afbf890188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200839/commits/9c24dbf8b2c037832c640df4d12f284fa73412c1
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/protobuf/default.nix | 4 ++--
+ pkgs/development/php-packages/swoole/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/php-packages/protobuf/default.nix b/pkgs/development/php-packages/protobuf/default.nix
-index a5b22e97953a..0eef321ff067 100644
---- a/pkgs/development/php-packages/protobuf/default.nix
-+++ b/pkgs/development/php-packages/protobuf/default.nix
+diff --git a/pkgs/development/php-packages/swoole/default.nix b/pkgs/development/php-packages/swoole/default.nix
+index 857233833600..c2f2f1cd126f 100644
+--- a/pkgs/development/php-packages/swoole/default.nix
++++ b/pkgs/development/php-packages/swoole/default.nix
 @@ -3,8 +3,8 @@
  buildPecl {
-   pname = "protobuf";
+   pname = "swoole";
  
--  version = "3.21.6";
--  sha256 = "sha256-vyJbWsY/adrMK2PLdu+Zm1paopY+5qct2Y2AS2a70gg=";
-+  version = "3.21.9";
-+  sha256 = "05zlq9k6c45wj1286850nl31024ik158jnj1f5kskr1pchknnsf3";
+-  version = "4.8.11";
+-  sha256 = "sha256-MH3deQniTI7df2UNfK7v1qkP5JxyGw3j9adAeZBDD2c=";
++  version = "5.0.1";
++  sha256 = "1zq5vvwjqpg3d4qv8902w54gvghjgcb3c7szi7fpqi6f51mhhwvf";
  
-   buildInputs = [ pcre2 ];
+   buildInputs = [ pcre2 ] ++ lib.optionals (!stdenv.isDarwin) [ valgrind ];
  
