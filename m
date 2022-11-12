@@ -1,58 +1,39 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keycard-cli: 0.6.0 -> 0.7.0
-Date: Sat, 12 Nov 2022 02:17:48 +0000
-Message-ID: <200785.patch.ebde433cfa53@nixpkgs.nixlore.dev>
-In-Reply-To: <200785@nixpkgs.nixlore.dev>
-References: <200785@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] subnetcalc: 2.4.19 -> 2.4.20
+Date: Sat, 12 Nov 2022 02:19:27 +0000
+Message-ID: <200786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200785/commits/ebde433cfa53c1058475a377f115b4c79fce5736
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200786
+X-GitHub-Login: AtilaSaraiva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/keycard-cli/default.nix | 23 +++++++++------------
- 1 file changed, 10 insertions(+), 13 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/security/keycard-cli/default.nix b/pkgs/tools/security/keycard-cli/default.nix
-index 7e28bb7c0bfc..851a0dac9031 100644
---- a/pkgs/tools/security/keycard-cli/default.nix
-+++ b/pkgs/tools/security/keycard-cli/default.nix
-@@ -1,25 +1,22 @@
--{ lib, stdenv, buildGoPackage, fetchFromGitHub, pkg-config, pcsclite }:
-+{ lib, stdenv, buildGoModule, fetchFromGitHub, pkg-config, pcsclite }:
- 
--buildGoPackage rec {
-+buildGoModule rec {
-   pname = "keycard-cli";
--  version = "0.6.0";
--
--  goPackagePath = "github.com/status-im/keycard-cli";
--  subPackages = [ "." ];
--
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ pcsclite ];
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "status-im";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-ejFvduZs3eWc6efr9o4pXb6qw2QWWQTtkTxF80vOGNU=";
-+    hash = "sha256-K2XxajprpPjfIs8rrnf2coIEQjPnir9/U0fTvqV2++g=";
-   };
- 
--  ldflags = [
--    "-X main.version=${version}"
--  ];
-+  vendorHash = "sha256-3XzWOiZF2WNs2pdumYN9bphvBKY+rrjuT+wWhB2pwT0=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ pcsclite ];
-+
-+  ldflags = [ "-s" "-w" "-X main.version=${version}" ];
- 
-   meta = with lib; {
-     description = "A command line tool and shell to manage keycards";
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200786
+base-commit: 2741fd822e52e1b12bfa29b0629b027e0a3583f5
