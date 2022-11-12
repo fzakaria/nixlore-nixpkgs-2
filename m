@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] proj: 9.0.0 -> 9.0.1
-Date: Wed, 09 Nov 2022 18:19:51 +0000
-Message-ID: <177801.closed.1668017991@nixpkgs.nixlore.dev>
-In-Reply-To: <177801@nixpkgs.nixlore.dev>
-References: <177801@nixpkgs.nixlore.dev>
+Subject: Re: udev events are not forwarded to FHS nix shells
+Date: Sat, 12 Nov 2022 16:21:41 +0000
+Message-ID: <177598.c1312519436@nixpkgs.nixlore.dev>
+In-Reply-To: <177598@nixpkgs.nixlore.dev>
+References: <177598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/177801
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/177598#issuecomment-1312519436
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Relevant: https://github.com/NixOS/nixpkgs/issues/101281#issuecomment-1237697360.
