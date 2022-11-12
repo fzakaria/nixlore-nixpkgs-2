@@ -1,19 +1,27 @@
 From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fetchgit: make sparseCheckout a list of strings
-Date: Sat, 12 Nov 2022 15:41:56 +0000
-Message-ID: <200082.c1312510157@nixpkgs.nixlore.dev>
-In-Reply-To: <200082@nixpkgs.nixlore.dev>
-References: <200082@nixpkgs.nixlore.dev>
+Date: Sat, 12 Nov 2022 15:44:43 +0000
+Message-ID: <200082.rc1020775334@nixpkgs.nixlore.dev>
+In-Reply-To: <200082.rc1018179876@nixpkgs.nixlore.dev>
+References: <200082@nixpkgs.nixlore.dev> <200082.rc1018179876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200082#issuecomment-1312510157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200082#discussion_r1020775334
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To hopefully get out of the deadlock, I relaxed the requirement and still accept a multi-line string. A warning is emitted in this case. The changelog message still has the stronger wording "requires a list of strings". So those who read the changelog will think they must update and those who don't read it will see a warning. But the fetcher continues to work for either.
+> diff --git a/pkgs/build-support/fetchgit/default.nix b/pkgs/build-support/fetchgit/default.nix
+> @@ -55,12 +55,14 @@ in
+> [...]
+> +assert nonConeMode -> (sparseCheckout != []);
+>  
+>  if md5 != "" then
+>    throw "fetchgit does not support md5 anymore, please use sha256"
+>  else if hash != "" && sha256 != "" then
+>    throw "Only one of sha256 or hash can be set"
+> +else if builtins.isString sparseCheckout then
+> +  throw "Please provide files/patterns for sparseCheckout as a list of strings, passing a (multi-line) string in is not supported anymore"
 
-I guess that after the 22.11 release is out, we'd switch the fetcher to hard fail in case of (multi-line) string and merge it to master. (?)
-
-Please review again.
+Updated to a emit a warning, yet still accept a string. Please review.
