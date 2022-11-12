@@ -1,17 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "urandom2" <urandom2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Various buildNpmPackage fixes
-Date: Sat, 12 Nov 2022 05:45:13 +0000
-Message-ID: <200470.c1312375966@nixpkgs.nixlore.dev>
-In-Reply-To: <200470@nixpkgs.nixlore.dev>
-References: <200470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coder: init at 0.12.4
+Date: Sat, 12 Nov 2022 06:38:39 +0000
+Message-ID: <200070.c1312387012@nixpkgs.nixlore.dev>
+In-Reply-To: <200070@nixpkgs.nixlore.dev>
+References: <200070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200470#issuecomment-1312375966
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200070#issuecomment-1312387012
+X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup, you're right. (I think.)
+I did describe this change as "I have not tested the output binary", but it does compile. I was hoping that we might get some feedback from real users, as I was packaging it.
 
-I'll take a look when I can and see what's up, on both fronts. Thanks for reporting!
+Should we merge another change to mark this as broken?
