@@ -1,15 +1,23 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lbry: 0.52.5 -> 0.53.8
-Date: Sat, 12 Nov 2022 17:37:42 +0000
-Message-ID: <199898.c1312535362@nixpkgs.nixlore.dev>
-In-Reply-To: <199898@nixpkgs.nixlore.dev>
-References: <199898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: 1.64.0 -> 1.65.0
+Date: Sat, 12 Nov 2022 17:40:06 +0000
+Message-ID: <199664.rc1020787213@nixpkgs.nixlore.dev>
+In-Reply-To: <199664.rc1020192908@nixpkgs.nixlore.dev>
+References: <199664@nixpkgs.nixlore.dev> <199664.rc1020192908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199898#issuecomment-1312535362
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199664#discussion_r1020787213
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @enderger I'll wait a couple of days and see if a friendly soul would merge this...
+> diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
+> @@ -25,7 +26,16 @@ rustPlatform.buildRustPackage rec {
+>      rev = "v${version}";
+>      sha256 = "sha256-YDlZYYKibq8eAeGkU1qtTrJC0UF4YOK7XzkxWZjoQhM=";
+>    };
+> -  cargoSha256 = "sha256-3mXjAD4kzAaiFkK9XFEy7Df+ko6jHfWAle7gAoHxb7E=";
+> +
+
+Absolutely, done!
