@@ -1,40 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.zha-quirks: 0.0.85 -> 0.0.86
-Date: Sat, 12 Nov 2022 10:44:15 +0000
-Message-ID: <200832.patch.3186f1c90386@nixpkgs.nixlore.dev>
-In-Reply-To: <200832@nixpkgs.nixlore.dev>
-References: <200832@nixpkgs.nixlore.dev>
+Subject: joplin-desktop: clicking on links does not open a browser
+Date: Sat, 12 Nov 2022 10:44:44 +0000
+Message-ID: <200833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200832/commits/3186f1c90386a85d9d47144c08e1e466838b1803
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200833
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zha-quirks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+When I click on a link in joplin-desktop, it doesn't open my browser.
 
-diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
-index b009fb2a5099..f81a155bdfa5 100644
---- a/pkgs/development/python-modules/zha-quirks/default.nix
-+++ b/pkgs/development/python-modules/zha-quirks/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "zha-quirks";
--  version = "0.0.85";
-+  version = "0.0.86";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "zigpy";
-     repo = "zha-device-handlers";
-     rev = "refs/tags/${version}";
--    hash = "sha256-SRuKYu88AWHrSpmUBduWN+wPkYpANmJ+FawhsPRS09A=";
-+    hash = "sha256-gKYpjen5JLMiZITLGZbcgqDZedsxeofZyMhRR2ti3Ew=";
-   };
- 
-   propagatedBuildInputs = [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install and open `joplin-desktop`.
+2. In the sample documents, e.g. "Welcome to Joplin", try clicking on some links.
+3. Nothing happens.
+
+### Expected behavior
+Clicking on links should open a web browser.
+
+### Additional context
+This is perhaps a generic issue related to how AppImage applications get packaged in nixpkgs?
+
+### Notify maintainers
+@HugoReeves 
+
+### Metadata
+NixOS 22.05 / GNOME.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/200833
