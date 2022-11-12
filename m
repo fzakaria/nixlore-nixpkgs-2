@@ -1,39 +1,27 @@
-From: =?utf-8?q?Anselm_Sch=C3=BCler?= <mail@anselmschueler.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.redhat.vscode-xml: init at 0.22.0
-Date: Sat, 12 Nov 2022 03:10:01 +0000
-Message-ID: <200789.patch.acbda55c3a3c@nixpkgs.nixlore.dev>
-In-Reply-To: <200789@nixpkgs.nixlore.dev>
-References: <200789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helm: 3.10.1 -> 3.10.2
+Date: Sat, 12 Nov 2022 03:17:53 +0000
+Message-ID: <200560.rc1020667191@nixpkgs.nixlore.dev>
+In-Reply-To: <200560.rc1019975072@nixpkgs.nixlore.dev>
+References: <200560@nixpkgs.nixlore.dev> <200560.rc1019975072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200789/commits/acbda55c3a3c7714b096b06eea4195584be6affa
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200560#discussion_r1020667191
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/editors/vscode/extensions/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+> diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
+> @@ -2,13 +2,13 @@
+> [...]
+>    src = fetchFromGitHub {
+>      owner = "helm";
+>      repo = "helm";
+>      rev = "v${version}";
+> -    sha256 = "sha256-OyU97zyN7fZMZAD2BEp8TW2z2E9Rl/yeiVkQaJ1GWZk=";
+> +    sha256 = "sha256-ly48zSsi+dV4te68LX8NtaJ9eLC46sSakExR2a+3b5U=";
+>    };
+>    vendorSha256 = "sha256-vyHT/N5lat/vqM2jK4Q+jJOtZpS52YCYGcJqfa5e0KM=";
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 2abac72a3025..0810afdbfe12 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2061,6 +2061,16 @@ let
-         };
-       };
- 
-+      redhat.vscode-xml = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "vscode-xml";
-+          publisher = "redhat";
-+          version = "0.22.0";
-+          sha256 = "sha256-7QOw0EVcfa7MFnZAHAsUtDZHXD5AFlW54f1qaN3h+2U=";
-+        };
-+        meta.license = lib.licenses.epl20;
-+      };
-+
-       redhat.vscode-yaml = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "vscode-yaml";
+there were no vendor changes in this release https://github.com/helm/helm/compare/v3.10.1...v3.10.2
