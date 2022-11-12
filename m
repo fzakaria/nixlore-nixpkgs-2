@@ -1,40 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.aeppl: 0.0.38 -> 0.0.39
-Date: Sat, 12 Nov 2022 19:57:16 +0000
-Message-ID: <200929.patch.abdb82c04cfc@nixpkgs.nixlore.dev>
-In-Reply-To: <200929@nixpkgs.nixlore.dev>
-References: <200929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING: Package bumps should reference release notes
+Date: Sat, 12 Nov 2022 20:04:01 +0000
+Message-ID: <200922.rc1020800482@nixpkgs.nixlore.dev>
+In-Reply-To: <200922.patch.8e4f5036eea2@nixpkgs.nixlore.dev>
+References: <200922@nixpkgs.nixlore.dev> <200922.patch.8e4f5036eea2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200929/commits/abdb82c04cfc6e96a178db975e7f8939fc38f98c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200922#discussion_r1020800482
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aeppl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -51,7 +51,7 @@ See the nixpkgs manual for more details on [standard meta-attributes](https://ni
+>  
+>  In addition to writing properly formatted commit messages, it's important to include relevant information so other developers can later understand *why* a change was made. While this information usually can be found by digging code, mailing list/Discourse archives, pull request discussions or upstream changes, it may require a lot of work.
+>  
+> -For package version upgrades and such a one-line commit message is usually sufficient.
+> +For package version upgrades a simple commit message indicating the old and new version with a reference to the release notes or changelog are sufficient.
 
-diff --git a/pkgs/development/python-modules/aeppl/default.nix b/pkgs/development/python-modules/aeppl/default.nix
-index bbd13871f676..6d222dfe51cb 100644
---- a/pkgs/development/python-modules/aeppl/default.nix
-+++ b/pkgs/development/python-modules/aeppl/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "aeppl";
--  version = "0.0.38";
-+  version = "0.0.39";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "aesara-devs";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-B9ZZEzGW4i0RRUaTAYiQ7+7pe4ArpSGcp/x4B6G7EYo=";
-+    hash = "sha256-ILyE3tqoDHNmrKpHPBUJ02jrGevsU5864rjhgmgjwvo=";
-   };
- 
-   propagatedBuildInputs = [
+It is not quite clear that the headline is a must and the changelog is a should.
