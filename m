@@ -1,39 +1,49 @@
-From: "booniepepper" <booniepepper@users.noreply.github.com>
+From: =?utf-8?q?=EF=BD=88=EF=BD=89=EF=BD=8C=EF=BD=8A=EF=BD=95=EF=BD=93=EF=BD=94?= =?utf-8?q?=EF=BD=89?= <hiljusti@so.dang.cool>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sigi: 3.4.3 -> 3.5.0
-Date: Sat, 12 Nov 2022 06:32:11 +0000
-Message-ID: <200806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sigi: 3.4.3 -> 3.5.0
+Date: Sat, 12 Nov 2022 06:32:12 +0000
+Message-ID: <200806.patch.3f76f26bef30@nixpkgs.nixlore.dev>
+In-Reply-To: <200806@nixpkgs.nixlore.dev>
+References: <200806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200806/commits/3f76f26bef306f4184884fe92ece36b6f9975996
 X-GitHub-Login: booniepepper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200806
-base-commit: 1090462258b94bf22b06b8389de09847e26e5c72
+ pkgs/applications/misc/sigi/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/sigi/default.nix b/pkgs/applications/misc/sigi/default.nix
+index 5b5bf57870df..132b8f0ab9e4 100644
+--- a/pkgs/applications/misc/sigi/default.nix
++++ b/pkgs/applications/misc/sigi/default.nix
+@@ -2,14 +2,14 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "sigi";
+-  version = "3.4.3";
++  version = "3.5.0";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    sha256 = "sha256-CDu/tllCwmt+UO4ae1uFkR4KKCWdxM4aW1O7oY59qHE=";
++    sha256 = "sha256-VUf5fCVOZCn0iY51eBS/fIvlxQF+BY+k75I+NY7yqzM=";
+   };
+ 
+-  cargoSha256 = "sha256-pMOaw7Ra78aRisYF9ttbpjB/cbylpzZXw8DtBqn5Tjo=";
++  cargoSha256 = "sha256-ivSVcpUDGK0dJDy+jY7BYQIFCXu/npV0MiNe3nlsUho=";
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   # In case anything goes wrong.
+@@ -23,7 +23,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   meta = with lib; {
+     description = "Organizing CLI for people who don't love organizing.";
+-    homepage = "https://github.com/hiljusti/sigi";
++    homepage = "https://github.com/sigi-cli/sigi";
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ hiljusti ];
+   };
