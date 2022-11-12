@@ -1,39 +1,37 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python310Packages.zipp: 3.8.1 -> 3.10.0
-Date: Sat, 12 Nov 2022 14:47:21 +0000
-Message-ID: <200868.patch.10622598a73a@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] python310Packages.tzdata: 2022.2 -> 2022.6
+Date: Sat, 12 Nov 2022 14:47:22 +0000
+Message-ID: <200868.patch.e07e2f5925ae@nixpkgs.nixlore.dev>
 In-Reply-To: <200868@nixpkgs.nixlore.dev>
 References: <200868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200868/commits/10622598a73a1b74b73017ab4d9398fb98cb36f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200868/commits/e07e2f5925aee9a0d91c6b806e438eb2e3334bfc
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zipp/default.nix | 4 ++--
+ pkgs/development/python-modules/tzdata/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zipp/default.nix b/pkgs/development/python-modules/zipp/default.nix
-index e773960730f6..cdabed860c92 100644
---- a/pkgs/development/python-modules/zipp/default.nix
-+++ b/pkgs/development/python-modules/zipp/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/tzdata/default.nix b/pkgs/development/python-modules/tzdata/default.nix
+index d1fed0b21fa9..2e3cdafc8a12 100644
+--- a/pkgs/development/python-modules/tzdata/default.nix
++++ b/pkgs/development/python-modules/tzdata/default.nix
+@@ -10,12 +10,12 @@
  
- let zipp = buildPythonPackage rec {
-   pname = "zipp";
--  version = "3.8.1";
-+  version = "3.10.0";
+ buildPythonPackage rec {
+   pname = "tzdata";
+-  version = "2022.2";
++  version = "2022.6";
    format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-BbRfHuj4B9DMkoSFykCgfLSRzwkv9YfA35yx/RVISNI=";
-+    sha256 = "sha256-enJi/ZML0+NsULmmSJeuw/r/89/e7JYjriK0DpP5m7g=";
+-    hash = "sha256-IfTw1yQVcu+n96T9q7BS5htV3EgnTmhCaXzN9SU+VFE=";
++    hash = "sha256-kfEdtFAzhZKMFVmMmFc+OvB+cikYG+5Tdb0w8Wld3K4=";
    };
  
    nativeBuildInputs = [
