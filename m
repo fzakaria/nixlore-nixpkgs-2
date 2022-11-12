@@ -1,41 +1,86 @@
-From: "brinkofbailout" <brinkofbailout@users.noreply.github.com>
+From: "BrinkOfBailout" <brinkofbailout@i2pmail.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] Keyoxide web
-Date: Sat, 12 Nov 2022 21:28:47 +0000
-Message-ID: <200941@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] keyoxide-web 3.4.6 derivation - no jsdom yet
+Date: Sat, 12 Nov 2022 21:28:48 +0000
+Message-ID: <200941.patch.121e36003ee9@nixpkgs.nixlore.dev>
+In-Reply-To: <200941@nixpkgs.nixlore.dev>
+References: <200941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200941/commits/121e36003ee90fe4f132dde5dc16d5b41063741a
 X-GitHub-Login: brinkofbailout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Keyoxide - A modern and privacy-friendly platform to establish your decentralized online identity
-url: https://codeberg.org/keyoxide/keyoxide-web/
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200941
-base-commit: 3f6eb10dbdff395a322c1b9f9167784096064278
+ .../servers/web-apps/keyoxide-web/default.nix | 61 +++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ create mode 100644 pkgs/servers/web-apps/keyoxide-web/default.nix
+
+diff --git a/pkgs/servers/web-apps/keyoxide-web/default.nix b/pkgs/servers/web-apps/keyoxide-web/default.nix
+new file mode 100644
+index 000000000000..bab3e1d58a80
+--- /dev/null
++++ b/pkgs/servers/web-apps/keyoxide-web/default.nix
+@@ -0,0 +1,61 @@
++{ stdenv
++, lib
++, nodejs-16_x
++, fetchgitLocal
++, fetchYarnDeps
++, mkYarnPackage
++}:
++let
++  nodejs = nodejs-16_x;
++
++  pname = "keyoxide-web";
++  version = "3.4.6";
++
++  src = fetchTarball {
++    url = "https://codeberg.org/keyoxide/${pname}/archive/${version}.tar.gz";
++    sha256 = "1jl93rqc0c1d5kw7yas7kabzwxdzba700gniaqyclbi8gxz5rq85";
++  };
++in
++  mkYarnPackage rec {
++    inherit pname version src nodejs;
++
++    offlineCache = fetchYarnDeps {
++      yarnLock = "${src}/yarn.lock";
++      sha256 = "ePKgLwpJas6krl8i5V5lH0zBM+0CYtTo5k5pduWa93s=";
++    };
++
++    # Make node_modules writable
++    configurePhase = ''
++      cp -r $node_modules node_modules
++      chmod +w node_modules
++    '';
++
++    # Perform custom build phases in package.json
++    #yarn --offline add jsdom --cache-folder ${offlineCache} --modules-folder node_modules
++    buildPhase = ''
++      export HOME=$(mktemp -d)
++      yarn --offline run build
++    '';
++
++    # Manual install similar to Dockerfile method
++    installPhase = ''
++      mkdir $out
++      cp -r package.json $out
++      cp -r dist $out
++      cp -r content $out
++      cp -r views $out
++      cp -r static $out
++    '';
++
++    # Need to install jsdom somehow
++
++    doDist = false;
++
++    meta = with lib; {
++      homepage = "https://keyoxide.org";
++      description = "A modern, secure and decentralized platform to prove your online identity.";
++      license = licenses.agpl3Only;
++      maintainers = with maintainers; [ brinkofbailout ];
++    };
++  }
++
