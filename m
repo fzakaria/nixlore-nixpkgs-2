@@ -1,21 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpv-unwrapped: 0.34.1 -> 0.35.0
-Date: Sat, 12 Nov 2022 20:06:44 +0000
-Message-ID: <200914.c1312561872@nixpkgs.nixlore.dev>
-In-Reply-To: <200914@nixpkgs.nixlore.dev>
-References: <200914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING: Package bumps should reference release notes
+Date: Sat, 12 Nov 2022 20:06:54 +0000
+Message-ID: <200922.rc1020800727@nixpkgs.nixlore.dev>
+In-Reply-To: <200922.rc1020800482@nixpkgs.nixlore.dev>
+References: <200922@nixpkgs.nixlore.dev> <200922.rc1020800482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200914#issuecomment-1312561872
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200922#discussion_r1020800727
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * We definitely want pipewire support on linux
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -51,7 +51,7 @@ See the nixpkgs manual for more details on [standard meta-attributes](https://ni
+>  
+>  In addition to writing properly formatted commit messages, it's important to include relevant information so other developers can later understand *why* a change was made. While this information usually can be found by digging code, mailing list/Discourse archives, pull request discussions or upstream changes, it may require a lot of work.
+>  
+> -For package version upgrades and such a one-line commit message is usually sufficient.
+> +For package version upgrades a simple commit message indicating the old and new version with a reference to the release notes or changelog are sufficient.
 
-Totally missed that because my brain ignored everything that looked like git log.
-
-> * We probably want to migrate to meson
-
-I can give it a try but if it is buggy then I'll leave the fixing to someone else.
+I should probably change that to must be given, if one exists. Thanks for the pointer. :stuck_out_tongue:
