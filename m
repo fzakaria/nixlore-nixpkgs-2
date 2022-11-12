@@ -1,17 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Elisp updates
-Date: Sat, 12 Nov 2022 21:06:14 +0000
-Message-ID: <200190.c1312571767@nixpkgs.nixlore.dev>
-In-Reply-To: <200190@nixpkgs.nixlore.dev>
-References: <200190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corrosion: 0.2.1 -> 0.3.0
+Date: Sat, 12 Nov 2022 21:19:59 +0000
+Message-ID: <200321.r1178163881@nixpkgs.nixlore.dev>
+In-Reply-To: <200321@nixpkgs.nixlore.dev>
+References: <200321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200190#issuecomment-1312571767
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200321#pullrequestreview-1178163881
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adisbladis what do you think about concentrating the manual ad-hoc packages in a subdir?
+Approved.
 
-(EDIT: I will do it on next PR.)
+LGTM
+
+Result of nixpkgs-review pr 200321 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages marked as broken and skipped:
+
+- libsForQt512.angelfish
+- libsForQt514.angelfish    2 packages built:
+
+- corrosion
+- libsForQt5.angelfish (libsForQt515.angelfish ,plasma5Packages.angelfish)
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
