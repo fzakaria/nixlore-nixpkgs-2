@@ -1,22 +1,27 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Elisp updates
-Date: Sat, 12 Nov 2022 13:03:27 +0000
-Message-ID: <200190.rc1020758715@nixpkgs.nixlore.dev>
+Date: Sat, 12 Nov 2022 13:03:43 +0000
+Message-ID: <200190.rc1020758763@nixpkgs.nixlore.dev>
 In-Reply-To: <200190.patch.c80c7fd5aa6a@nixpkgs.nixlore.dev>
 References: <200190@nixpkgs.nixlore.dev> <200190.patch.c80c7fd5aa6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200190#discussion_r1020758715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200190#discussion_r1020758763
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -16533,8 +16533,6 @@ with pkgs;
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/cask/default.nix b/pkgs/applications/editors/emacs/elisp-packages/cask/default.nix
+> @@ -30,27 +54,27 @@ stdenv.mkDerivation rec {
+> [...]
+> +    install -Dm555 -t $out/share/emacs/site-lisp/cask/bin bin/cask
+> +    ln -s $out/share/emacs/site-lisp/cask/bin/cask $out/bin/cask
 >  
->    cadre = callPackage ../development/tools/cadre { };
+>      runHook postInstall
+>    '';
 >  
-> -  cask = callPackage ../development/tools/cask { };
+> +  postFixup = ''
+> +    touch $out/.no-upgrade
 
-Why remove the top level attribute? This would at least need a changelog entry, but does it even make sense?
+What is this for, can you add a comment?
