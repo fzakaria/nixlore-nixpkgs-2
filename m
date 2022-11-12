@@ -1,15 +1,19 @@
-From: "AtilaSaraiva" <AtilaSaraiva@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hpccm: 22.8.0 -> 22.10.0
-Date: Sat, 12 Nov 2022 20:16:09 +0000
-Message-ID: <200787.c1312563493@nixpkgs.nixlore.dev>
-In-Reply-To: <200787@nixpkgs.nixlore.dev>
-References: <200787@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_st:_0.8.5_=E2=86=92_0.9?=
+Date: Sat, 12 Nov 2022 20:20:14 +0000
+Message-ID: <200907.r1178159783@nixpkgs.nixlore.dev>
+In-Reply-To: <200907@nixpkgs.nixlore.dev>
+References: <200907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200787#issuecomment-1312563493
-X-GitHub-Login: AtilaSaraiva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200907#pullrequestreview-1178159783
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks man!
+Approved.
+
+Built successfully with nix-review and ran the st command. Everything appears to be working.
+
+Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
