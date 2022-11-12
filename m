@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailspin: init at 0.1
-Date: Sat, 12 Nov 2022 04:54:22 +0000
-Message-ID: <198425.c1312364444@nixpkgs.nixlore.dev>
-In-Reply-To: <198425@nixpkgs.nixlore.dev>
-References: <198425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easeprobe: init at 1.9.0
+Date: Sat, 12 Nov 2022 04:55:00 +0000
+Message-ID: <198422.c1312364558@nixpkgs.nixlore.dev>
+In-Reply-To: <198422@nixpkgs.nixlore.dev>
+References: <198422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198425#issuecomment-1312364444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198422#issuecomment-1312364558
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/674
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1403
