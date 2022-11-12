@@ -1,53 +1,40 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] buildPythonPackage: better error message if no setuptools is used.
-Date: Sat, 12 Nov 2022 14:47:14 +0000
-Message-ID: <200868.patch.12f9d8e7303a@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] cyrus_sasl: make compatible with openssl3
+Date: Sat, 12 Nov 2022 14:47:15 +0000
+Message-ID: <200868.patch.332770b9547a@nixpkgs.nixlore.dev>
 In-Reply-To: <200868@nixpkgs.nixlore.dev>
 References: <200868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200868/commits/12f9d8e7303af57ed2d462c17b772c36fd05d0ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200868/commits/332770b9547ac2ceda2c71bdf97102e111fdd5ef
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before packages did not had to set `format = "other";` if had a custom
-installPhase and would not produce a dist folder.
-The current error message is hard to understand by new users:
-
-> Executing pythonOutputDistPhase
-> mv: cannot stat 'dist': No such file or directory
-
-This commit improves the error message.
 ---
- .../python/hooks/python-output-dist-hook.sh      | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/cyrus-sasl/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/python/hooks/python-output-dist-hook.sh b/pkgs/development/interpreters/python/hooks/python-output-dist-hook.sh
-index e73e45cd597a..83b79d01fa40 100644
---- a/pkgs/development/interpreters/python/hooks/python-output-dist-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/python-output-dist-hook.sh
-@@ -3,7 +3,21 @@ echo "Sourcing python-catch-conflicts-hook.sh"
+diff --git a/pkgs/development/libraries/cyrus-sasl/default.nix b/pkgs/development/libraries/cyrus-sasl/default.nix
+index 632c8427e4db..db23009b8fa9 100644
+--- a/pkgs/development/libraries/cyrus-sasl/default.nix
++++ b/pkgs/development/libraries/cyrus-sasl/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, openssl, openldap, libkrb5, db, gettext
++{ lib, stdenv, fetchurl, fetchpatch, openssl, openldap, libkrb5, db, gettext
+ , pam, libxcrypt, fixDarwinDylibNames, autoreconfHook, enableLdap ? false
+ , buildPackages, pruneLibtoolFiles, nixosTests }:
  
- pythonOutputDistPhase() {
-     echo "Executing pythonOutputDistPhase"
--    mv "dist" "$dist"
-+    if [[ -d dist ]]; then
-+        mv "dist" "$dist"
-+    else
-+        cat >&2 <<EOF
-+The build contains no ./dist directory.
-+If this project is not setuptools-based, pass
-+
-+  format = "other";
-+
-+to buildPythonApplication/buildPythonPackage or another appropriate value as described here:
-+
-+  https://nixos.org/manual/nixpkgs/stable/#buildpythonpackage-function
-+EOF
-+        false
-+    fi
-     echo "Finished executing pythonOutputDistPhase"
- }
+@@ -19,6 +19,11 @@ stdenv.mkDerivation rec {
+   patches = [
+     # Fix cross-compilation
+     ./cyrus-sasl-ac-try-run-fix.patch
++    # make compatible with openssl3. can probably be dropped with any release after 2.1.28
++    (fetchpatch {
++      url = "https://github.com/cyrusimap/cyrus-sasl/compare/cb549ef71c5bb646fe583697ebdcaba93267a237...c2bd3afbca57f176d8c650670ce371444bb7fcc0.patch";
++      hash = "sha256-bYeIkvle1Ms7Lnoob4eLd4RbPFHtPkKRZvfHNCBJY/s=";
++    })
+   ];
  
+   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
