@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jay: init at unstable-2022-10-10
-Date: Sat, 12 Nov 2022 04:55:08 +0000
-Message-ID: <197552.c1312364571@nixpkgs.nixlore.dev>
-In-Reply-To: <197552@nixpkgs.nixlore.dev>
-References: <197552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Use ffmpeg-headless where applicable.
+Date: Sat, 12 Nov 2022 09:51:15 +0000
+Message-ID: <197304.c1312441521@nixpkgs.nixlore.dev>
+In-Reply-To: <197304@nixpkgs.nixlore.dev>
+References: <197304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197552#issuecomment-1312364571
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197304#issuecomment-1312441521
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1404
+ping on this?
