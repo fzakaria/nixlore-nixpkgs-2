@@ -1,31 +1,31 @@
 From: "BrinkOfBailout" <brinkofbailout@i2pmail.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] nixos/keyoxide-web: remove restricted usage of config in default option arguments
-Date: Sat, 12 Nov 2022 21:28:56 +0000
-Message-ID: <200941.patch.7bd633de7711@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] nixos/keyoxide-web: Changed option description to markdown format
+Date: Sat, 12 Nov 2022 21:28:57 +0000
+Message-ID: <200941.patch.604abfd7e780@nixpkgs.nixlore.dev>
 In-Reply-To: <200941@nixpkgs.nixlore.dev>
 References: <200941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200941/commits/7bd633de771116729de6e30f1985c3d5f22cc987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200941/commits/604abfd7e78086d6a44c05d264354af1273a7877
 X-GitHub-Login: brinkofbailout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/keyoxide-web.nix | 2 +-
+ pkgs/servers/web-apps/keyoxide-web/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/web-apps/keyoxide-web.nix b/nixos/modules/services/web-apps/keyoxide-web.nix
-index 0f5d694924d0..ce421799aee7 100644
---- a/nixos/modules/services/web-apps/keyoxide-web.nix
-+++ b/nixos/modules/services/web-apps/keyoxide-web.nix
-@@ -86,7 +86,7 @@ in {
+diff --git a/pkgs/servers/web-apps/keyoxide-web/default.nix b/pkgs/servers/web-apps/keyoxide-web/default.nix
+index 6b2a8ef22610..9990a39c4187 100644
+--- a/pkgs/servers/web-apps/keyoxide-web/default.nix
++++ b/pkgs/servers/web-apps/keyoxide-web/default.nix
+@@ -67,7 +67,7 @@ in
+       homepage = "https://keyoxide.org";
+       description = "A modern, secure and decentralized platform to prove your online identity.";
+       license = licenses.agpl3Only;
+-      maintainers = with maintainers; [ brinkofbailout ];
++      maintainers = with maintainers; [ BrinkOfBailout ];
      };
-     group = mkOption {
-       type = types.str;
--      default = cfg.user;
-+      default = "keyoxide-web";
-       description = "The group as which to run Keyoxide-web.";
-     };
+   }
  
