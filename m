@@ -1,23 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING: Package bumps should reference release notes
-Date: Sat, 12 Nov 2022 20:06:54 +0000
-Message-ID: <200922.rc1020800727@nixpkgs.nixlore.dev>
-In-Reply-To: <200922.rc1020800482@nixpkgs.nixlore.dev>
-References: <200922@nixpkgs.nixlore.dev> <200922.rc1020800482@nixpkgs.nixlore.dev>
+Date: Sat, 12 Nov 2022 20:08:24 +0000
+Message-ID: <200922.c1312562157@nixpkgs.nixlore.dev>
+In-Reply-To: <200922@nixpkgs.nixlore.dev>
+References: <200922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200922#discussion_r1020800727
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200922#issuecomment-1312562157
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -51,7 +51,7 @@ See the nixpkgs manual for more details on [standard meta-attributes](https://ni
->  
->  In addition to writing properly formatted commit messages, it's important to include relevant information so other developers can later understand *why* a change was made. While this information usually can be found by digging code, mailing list/Discourse archives, pull request discussions or upstream changes, it may require a lot of work.
->  
-> -For package version upgrades and such a one-line commit message is usually sufficient.
-> +For package version upgrades a simple commit message indicating the old and new version with a reference to the release notes or changelog are sufficient.
+Can't we do a bot that fixes those up if a changelog exists?
 
-I should probably change that to must be given, if one exists. Thanks for the pointer. :stuck_out_tongue:
+Also people are going to chase me out of town with torches if I request this from them while reviewing.
