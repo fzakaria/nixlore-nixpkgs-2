@@ -1,81 +1,96 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python310Packages.connio: init at 0.2.0
-Date: Sat, 12 Nov 2022 12:46:50 +0000
-Message-ID: <200850.patch.3e93dfa00416@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python310Packages.async-modbus: init at 0.2.0
+Date: Sat, 12 Nov 2022 12:46:51 +0000
+Message-ID: <200850.patch.14eadb17dfdc@nixpkgs.nixlore.dev>
 In-Reply-To: <200850@nixpkgs.nixlore.dev>
 References: <200850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200850/commits/3e93dfa004167d0398c2693677e5fd5a42ac9a4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200850/commits/14eadb17dfdcff49b7e6dc766faebc9e8bd928d2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/connio/default.nix         | 42 +++++++++++++++++++
+ .../python-modules/async-modbus/default.nix   | 57 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/connio/default.nix
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/async-modbus/default.nix
 
-diff --git a/pkgs/development/python-modules/connio/default.nix b/pkgs/development/python-modules/connio/default.nix
+diff --git a/pkgs/development/python-modules/async-modbus/default.nix b/pkgs/development/python-modules/async-modbus/default.nix
 new file mode 100644
-index 000000000000..14574ab9da33
+index 000000000000..84423c6afbbc
 --- /dev/null
-+++ b/pkgs/development/python-modules/connio/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/async-modbus/default.nix
+@@ -0,0 +1,57 @@
 +{ lib
 +, buildPythonPackage
++, connio
 +, fetchFromGitHub
++, pytest-asyncio
 +, pytestCheckHook
 +, pythonOlder
-+, serialio
-+, sockio
++, setuptools
++, umodbus
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "connio";
++  pname = "async-modbus";
 +  version = "0.2.0";
-+  format = "setuptools";
++  format = "pyproject";
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
 +    owner = "tiagocoutinho";
-+    repo = pname;
++    repo = "async_modbus";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-fPM7Ya69t0jpZhKM2MTk6BwjvoW3a8SV3k000LB9Ypo=";
++    hash = "sha256-TB+ndUvLZ9G3XXEBpLb4ULHlYZC2CoqGnL2BjMQrhRg=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    serialio
-+    sockio
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace '"--cov=async_modbus",' "" \
++      --replace '"--cov-report=html", "--cov-report=term",' "" \
++      --replace '"--durations=2", "--verbose"' ""
++  '';
++
++  nativeBuildInputs = [
++    setuptools
 +  ];
 +
-+  # Module has no tests
-+  doCheck = false;
++  propagatedBuildInputs = [
++    connio
++    umodbus
++  ];
++
++  checkInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
 +
 +  pythonImportsCheck = [
-+    "connio"
++    "async_modbus"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Library for concurrency agnostic communication";
-+    homepage = "https://github.com/tiagocoutinho/connio";
++    description = "Library for Modbus communication";
++    homepage = "https://github.com/tiagocoutinho/async_modbus";
 +    license = with licenses; [ gpl3Plus ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 18bd08e8db95..b21411a29b28 100644
+index b21411a29b28..9838f18bbcb7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1564,6 +1564,8 @@ self: super: with self; {
+@@ -666,6 +666,8 @@ self: super: with self; {
  
-   connection-pool = callPackage ../development/python-modules/connection-pool { };
+   async-lru = callPackage ../development/python-modules/async-lru { };
  
-+  connio = callPackage ../development/python-modules/connio { };
++  async-modbus = callPackage ../development/python-modules/async-modbus { };
 +
-   coqpit = callPackage ../development/python-modules/coqpit { };
+   asyncclick = callPackage ../development/python-modules/asyncclick { };
  
-   coqui-trainer = callPackage ../development/python-modules/coqui-trainer {};
+   asynccmd = callPackage ../development/python-modules/asynccmd { };
