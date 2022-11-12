@@ -1,110 +1,138 @@
-From: "Edd Steel" <edd@eddsteel.com>
+From: "Zoltan Szabo" <kukkerem@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] wavebox: 4.11.3 -> 10.107.10
-Date: Sat, 12 Nov 2022 20:47:06 +0000
-Message-ID: <200938.patch.c02f57b1bebe@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] wavebox: 4.11.3 -> 10.108.19-2
+Date: Sat, 12 Nov 2022 20:47:07 +0000
+Message-ID: <200938.patch.46c4bbdf7584@nixpkgs.nixlore.dev>
 In-Reply-To: <200938@nixpkgs.nixlore.dev>
 References: <200938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200938/commits/c02f57b1bebee554c48f562156cfd63f53d0900a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200938/commits/46c4bbdf7584e848151f3fbf3b881e24c90c756a
 X-GitHub-Login: eddsteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to v10:
-https://wavebox.io/blog/wavebox-is-evolving-electron-chromium/
-
-Update to v10.107.10:
-https://wavebox.io/blog/version-10-107-10-released/
 ---
- .../instant-messengers/wavebox/default.nix    | 27 ++++++++++---------
- pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 15 insertions(+), 14 deletions(-)
+ .../instant-messengers/wavebox/default.nix    | 73 ++++++++++++-------
+ 1 file changed, 47 insertions(+), 26 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/wavebox/default.nix b/pkgs/applications/networking/instant-messengers/wavebox/default.nix
-index 1190a35c69a1..f0116461a6cd 100644
+index f0116461a6cd..c67e2e114e18 100644
 --- a/pkgs/applications/networking/instant-messengers/wavebox/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/wavebox/default.nix
-@@ -1,12 +1,12 @@
- { alsa-lib, autoPatchelfHook, fetchurl, gtk3, libnotify
- , makeDesktopItem, makeWrapper, nss, lib, stdenv, udev, xdg-utils
--, xorg
-+, xorg, qtbase, wrapQtAppsHook, mesa
+@@ -1,12 +1,24 @@
+-{ alsa-lib, autoPatchelfHook, fetchurl, gtk3, libnotify
+-, makeDesktopItem, makeWrapper, nss, lib, stdenv, udev, xdg-utils
+-, xorg, qtbase, wrapQtAppsHook, mesa
++{ alsa-lib
++, autoPatchelfHook
++, fetchurl
++, gtk3
++, gtk4
++, libnotify
++, makeDesktopItem
++, makeWrapper
++, mesa
++, nss
++, lib
++, libdrm
++, qt5
++, stdenv
++, udev
++, xdg-utils
++, xorg
  }:
  
  let
-   bits = "x86_64";
- 
--  version = "4.11.3";
-+  version = "10.107.10";
+-  bits = "x86_64";
+-
+-  version = "10.107.10";
++  version = "10.108.19-2";
  
    desktopItem = makeDesktopItem rec {
      name = "Wavebox";
-@@ -17,25 +17,25 @@ let
-     categories = [ "Network" ];
+@@ -14,55 +26,64 @@ let
+     icon = "wavebox";
+     desktopName = name;
+     genericName = name;
+-    categories = [ "Network" ];
++    categories = [ "Network" "WebBrowser" ];
    };
  
--  tarball = "Wavebox_${lib.replaceStrings ["."] ["_"] (toString version)}_linux_${bits}.tar.gz";
-+  tarball = "Wavebox_${version}-2.tar.gz";
+-  tarball = "Wavebox_${version}-2.tar.gz";
++  tarball = "Wavebox_${version}.tar.gz";
  
- in stdenv.mkDerivation {
+-in stdenv.mkDerivation {
++in
++stdenv.mkDerivation {
    pname = "wavebox";
    inherit version;
    src = fetchurl {
--    url = "https://github.com/wavebox/waveboxapp/releases/download/v${version}/${tarball}";
--    sha256 = "0z04071lq9bfyrlg034fmvd4346swgfhxbmsnl12m7c2m2b9z784";
-+    url = "https://download.wavebox.app/stable/linux/tar/${tarball}";
-+    sha256 = "17q72bmq461bh75dwawwfpc7pd73pahx6gm6rd89kb5xgad01dvi";
+     url = "https://download.wavebox.app/stable/linux/tar/${tarball}";
+-    sha256 = "17q72bmq461bh75dwawwfpc7pd73pahx6gm6rd89kb5xgad01dvi";
++    sha256 = "sha256-VI2/qhD5EK3e00lexcsGXt72Vm6ncVNqMkUmGbDATWc=";
    };
  
    # don't remove runtime deps
    dontPatchELF = true;
  
--  nativeBuildInputs = [ autoPatchelfHook makeWrapper ];
-+  nativeBuildInputs = [ autoPatchelfHook makeWrapper wrapQtAppsHook ];
+-  nativeBuildInputs = [ autoPatchelfHook makeWrapper wrapQtAppsHook ];
++  nativeBuildInputs = [ autoPatchelfHook makeWrapper qt5.wrapQtAppsHook ];
  
    buildInputs = with xorg; [
--    libXdmcp libXScrnSaver libXtst
-+    libXdmcp libXScrnSaver libXtst libXdamage libXrandr
+-    libXdmcp libXScrnSaver libXtst libXdamage libXrandr
++    libXdmcp
++    libXScrnSaver
++    libXtst
++    libxshmfence
++    libXdamage
    ] ++ [
--    alsa-lib gtk3 nss
-+    alsa-lib qtbase nss stdenv.cc.cc.lib gtk3 mesa
+-    alsa-lib qtbase nss stdenv.cc.cc.lib gtk3 mesa
++    alsa-lib
++    gtk3
++    nss
++    libdrm
++    mesa
++    gtk4
++    qt5.qtbase
    ];
  
-   runtimeDependencies = [ (lib.getLib udev) libnotify ];
-@@ -52,15 +52,16 @@ in stdenv.mkDerivation {
+-  runtimeDependencies = [ (lib.getLib udev) libnotify ];
++  runtimeDependencies = [ (lib.getLib udev) libnotify gtk4 ];
+ 
+   installPhase = ''
+     mkdir -p $out/bin $out/opt/wavebox
+     cp -r * $out/opt/wavebox
+ 
+     # provide desktop item and icon
+-    mkdir -p $out/share/applications $out/share/pixmaps
++    mkdir -p $out/share/applications $out/share/icons/hicolor/128x128/apps
+     ln -s ${desktopItem}/share/applications/* $out/share/applications
+-    ln -s $out/opt/wavebox/Wavebox-linux-x64/wavebox_icon.png $out/share/pixmaps/wavebox.png
++    ln -s $out/opt/wavebox/product_logo_128.png $out/share/icons/hicolor/128x128/apps/wavebox.png
+   '';
  
    postFixup = ''
-     # make xdg-open overrideable at runtime
--    makeWrapper $out/opt/wavebox/Wavebox $out/bin/wavebox \
-+    makeWrapper $out/opt/wavebox/wavebox $out/bin/wavebox \
-       --suffix PATH : ${xdg-utils}/bin
+-    # make xdg-open overrideable at runtime
+-    makeWrapper $out/opt/wavebox/wavebox $out/bin/wavebox \
+-      --suffix PATH : ${xdg-utils}/bin
++    makeWrapper $out/opt/wavebox/wavebox-launcher $out/bin/wavebox \
++    --prefix PATH : ${xdg-utils}/bin
    '';
  
    meta = with lib; {
--    description = "Wavebox messaging application";
--    homepage = "https://wavebox.io";
--    license = licenses.mpl20;
--    maintainers = with maintainers; [ rawkode ];
-+    description = "Browser application for webapps";
-+    homepage = https://wavebox.io;
-+    changelog = https://wavebox.io/blog/tag/releases/;
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [ rawkode eddsteel ];
-     platforms = ["x86_64-linux"];
-     hydraPlatforms = [];
+-    description = "Browser application for webapps";
+-    homepage = https://wavebox.io;
+-    changelog = https://wavebox.io/blog/tag/releases/;
+-    license = licenses.unfree;
+-    maintainers = with maintainers; [ rawkode eddsteel ];
+-    platforms = ["x86_64-linux"];
+-    hydraPlatforms = [];
++    description = "Wavebox messaging application";
++    homepage = "https://wavebox.io";
++    license = licenses.mpl20;
++    maintainers = with maintainers; [ rawkode ];
++    platforms = [ "x86_64-linux" ];
++    hydraPlatforms = [ ];
    };
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 706e935d7d05..efc78f140b3e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -34433,7 +34433,7 @@ with pkgs;
- 
-   viber = callPackage ../applications/networking/instant-messengers/viber { };
- 
--  wavebox = callPackage ../applications/networking/instant-messengers/wavebox { };
-+  wavebox = libsForQt5.callPackage ../applications/networking/instant-messengers/wavebox { };
- 
-   sonic-pi = libsForQt5.callPackage ../applications/audio/sonic-pi { };
- 
+ }
