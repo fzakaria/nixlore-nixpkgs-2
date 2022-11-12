@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subnetcalc: 2.4.19 -> 2.4.20
-Date: Sat, 12 Nov 2022 10:20:58 +0000
-Message-ID: <200786.c1312447511@nixpkgs.nixlore.dev>
-In-Reply-To: <200786@nixpkgs.nixlore.dev>
-References: <200786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hpccm: 22.8.0 -> 22.10.0
+Date: Sat, 12 Nov 2022 10:21:43 +0000
+Message-ID: <200787.r1178109743@nixpkgs.nixlore.dev>
+In-Reply-To: <200787@nixpkgs.nixlore.dev>
+References: <200787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200786#issuecomment-1312447511
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200787#pullrequestreview-1178109743
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 200786` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- subnetcalc
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
