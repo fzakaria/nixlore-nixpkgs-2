@@ -1,15 +1,15 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Use ffmpeg-headless where applicable.
-Date: Sat, 12 Nov 2022 09:51:15 +0000
-Message-ID: <197304.c1312441521@nixpkgs.nixlore.dev>
-In-Reply-To: <197304@nixpkgs.nixlore.dev>
-References: <197304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nc4nix: init at unstable-2022-08-06
+Date: Sat, 12 Nov 2022 13:50:32 +0000
+Message-ID: <197370.c1312482390@nixpkgs.nixlore.dev>
+In-Reply-To: <197370@nixpkgs.nixlore.dev>
+References: <197370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197304#issuecomment-1312441521
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197370#issuecomment-1312482390
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping on this?
+The repo does not seem to be available anymore.
