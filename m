@@ -1,31 +1,39 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gi-docgen:_2022.1_=E2=86=92_2022.2?=
-Date: Sat, 12 Nov 2022 18:21:28 +0000
-Message-ID: <200775.c1312544008@nixpkgs.nixlore.dev>
-In-Reply-To: <200775@nixpkgs.nixlore.dev>
-References: <200775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] efivar: fix build on i686, use clickable homepage
+Date: Sat, 12 Nov 2022 18:24:26 +0000
+Message-ID: <200916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200775#issuecomment-1312544008
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200916
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix-review fails on this. tried twice.
+###### Description of changes
 
-```
-nix-review pr 200775
-$ git -c fetch.prune=false fetch --no-tags --force https://github.com/NixOS/nixpkgs staging:refs/nixpkgs-review/0 pull/200775/head:refs/nixpkgs-review/1
-$ git worktree add /home/daniel/.cache/nixpkgs-review/pr-200775-1/nixpkgs 9295782ba2588b1e3587f9e1aa8ac273dd4b068d
-Preparing worktree (detached HEAD 9295782ba25)
-Updating files: 100% (32696/32696), done.
-HEAD is now at 9295782ba25 Merge staging-next into staging
-$ git merge --no-commit --no-ff fb213161c307649ad2a1987de861ad0a48bcc097
-Automatic merge went well; stopped before committing as requested
-error: Function called without required argument "kdialog" at /home/daniel/.cache/nixpkgs-review/pr-200775-1/nixpkgs/pkgs/applications/backup/ludusavi/default.nix:16, did you mean "dialog", "gtdialog" or "gtkdialog"?
-(use '--show-trace' to show detailed location information)
-nix --experimental-features nix-command --system x86_64-linux eval --json --impure --expr (import /nix/store/nci1s3y693yifx3kqg0cd81p8alybnqk-nixpkgs-review-2.7.0/lib/python3.10/site-packages/nixpkgs_review/nix/evalAttrs.nix { allowAliases = false; attr-json = /tmp/tmppt40734n; }) failed to run, /tmp/tmppt40734n was stored inspection
-https://github.com/NixOS/nixpkgs/pull/200775 failed to build
-$ git worktree prune
-```
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200916
+base-commit: edaccfb61ab403071900a35f88922b24812ef0d3
