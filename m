@@ -1,20 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] teamspeak_server: 3.13.6 -> 3.13.7
-Date: Sat, 12 Nov 2022 19:14:28 +0000
-Message-ID: <200925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teamspeak_server: 3.13.6 -> 3.13.7
+Date: Sat, 12 Nov 2022 19:14:29 +0000
+Message-ID: <200925.patch.e89574d29cfb@nixpkgs.nixlore.dev>
+In-Reply-To: <200925@nixpkgs.nixlore.dev>
+References: <200925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200925/commits/e89574d29cfbac87a044d9097f51b4ca1e4101fc
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #178685.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
+(cherry picked from commit dda1d60ac60261aa2dd013fa47b2206ee9994b02)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200925
-base-commit: 386382253efd979662696db732508d5cbc9e914a
+ .../networking/instant-messengers/teamspeak/server.nix      | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/server.nix b/pkgs/applications/networking/instant-messengers/teamspeak/server.nix
+index 44430ef62e2d..e027ed656e01 100644
+--- a/pkgs/applications/networking/instant-messengers/teamspeak/server.nix
++++ b/pkgs/applications/networking/instant-messengers/teamspeak/server.nix
+@@ -4,13 +4,13 @@ let
+   arch = if stdenv.is64bit then "amd64" else "x86";
+ in stdenv.mkDerivation rec {
+   pname = "teamspeak-server";
+-  version = "3.13.6";
++  version = "3.13.7";
+ 
+   src = fetchurl {
+     url = "https://files.teamspeak-services.com/releases/server/${version}/teamspeak3-server_linux_${arch}-${version}.tar.bz2";
+     sha256 = if stdenv.is64bit
+-      then "sha256-U3BNJ4Jjhd39gD7iMsHT8CGtm/GFQDE2kYQa2btyK+w="
+-      else "sha256-8UKiFedv6w5bmqNvo3AXwQnUROwbZnU0ZTh9V17zmxQ=";
++      then "sha256-d1pXMamAmAHkyPkGbNm8ViobNoVTE5wSSfKgdA1QBB4="
++      else "sha256-aMEDOnvBeKfzG8lDFhU8I5DYgG53IsCDBMV2MUyJi2g=";
+   };
+ 
+   buildInputs = [ stdenv.cc.cc postgresql.lib ];
