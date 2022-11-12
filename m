@@ -1,37 +1,40 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.scipy: 1.9.1 -> 1.9.3
-Date: Sat, 12 Nov 2022 12:39:02 +0000
-Message-ID: <200846.patch.762e22d0634a@nixpkgs.nixlore.dev>
-In-Reply-To: <200846@nixpkgs.nixlore.dev>
-References: <200846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.pytest-plt: init at 1.1.0
+Date: Sat, 12 Nov 2022 12:40:46 +0000
+Message-ID: <200847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200846/commits/762e22d0634ae1675e6b7a3ba137ec8889e59cb9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200847
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scipy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-index f85121a39ac3..bec9752bc445 100644
---- a/pkgs/development/python-modules/scipy/default.nix
-+++ b/pkgs/development/python-modules/scipy/default.nix
-@@ -20,12 +20,12 @@
- 
- buildPythonPackage rec {
-   pname = "scipy";
--  version = "1.9.1";
-+  version = "1.9.3";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-JtKMRokA5tX9s30oEqtG2wzNIsY7qglQV4cfqjpJi8k=";
-+    sha256 = "sha256-+8XAXIXBoCvnex/1kQh8g7xEV5xtK9n7eYu2TqXhoCc=";
-   };
- 
-   nativeBuildInputs = [ cython gfortran meson-python pythran pkg-config wheel ];
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.05 Release Notes (or backporting 21.11 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2205-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200847
+base-commit: 4abcf3eaee71be56ff00d5f59f8aac8007e6158d
