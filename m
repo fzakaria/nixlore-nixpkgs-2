@@ -1,15 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] Merge staging-next into staging
-Date: Sat, 12 Nov 2022 14:47:29 +0000
-Message-ID: <200868.patch.a01486329d09@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] bundler: 2.3.24 -> 2.3.25
+Date: Sat, 12 Nov 2022 14:47:30 +0000
+Message-ID: <200868.patch.84ef2aad5d42@nixpkgs.nixlore.dev>
 In-Reply-To: <200868@nixpkgs.nixlore.dev>
 References: <200868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200868/commits/a01486329d09ad6e03bf90ec6c93fc18efb3e1a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200868/commits/84ef2aad5d423c7afb37826b7603b979bee577ef
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a01486329d09ad6e03bf90ec6c93fc18efb3e1a8 is a merge and has no patch of its own.]
+---
+ pkgs/development/ruby-modules/bundler/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/ruby-modules/bundler/default.nix b/pkgs/development/ruby-modules/bundler/default.nix
+index 9d2edcb749c5..5ba3503d9861 100644
+--- a/pkgs/development/ruby-modules/bundler/default.nix
++++ b/pkgs/development/ruby-modules/bundler/default.nix
+@@ -4,8 +4,8 @@ buildRubyGem rec {
+   inherit ruby;
+   name = "${gemName}-${version}";
+   gemName = "bundler";
+-  version = "2.3.24";
+-  source.sha256 = "sha256-6qLrjDiS6HD5eSUrIZa9d+tVHh2/PNxOsWS6AexEOMQ=";
++  version = "2.3.25";
++  source.sha256 = "sha256-/YHsRjXEGJtm/QeJU31cs4s4ELcHZfbh6C3aFbl1ka0=";
+   dontPatchShebangs = true;
+ 
+   passthru.updateScript = writeScript "gem-update-script" ''
