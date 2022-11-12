@@ -1,39 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.psutil: 5.9.3 -> 5.9.4
-Date: Sat, 12 Nov 2022 13:51:24 +0000
-Message-ID: <200862.patch.9a0946a1b1fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.psutil: 5.9.3 -> 5.9.4
+Date: Sat, 12 Nov 2022 13:52:16 +0000
+Message-ID: <200862.c1312482687@nixpkgs.nixlore.dev>
 In-Reply-To: <200862@nixpkgs.nixlore.dev>
 References: <200862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200862/commits/9a0946a1b1fc31d24bced17af3f4181a9328d169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200862#issuecomment-1312482687
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/psutil/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/psutil/default.nix b/pkgs/development/python-modules/psutil/default.nix
-index b461bc6fdcf0..01f48e627bd2 100644
---- a/pkgs/development/python-modules/psutil/default.nix
-+++ b/pkgs/development/python-modules/psutil/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "psutil";
--  version = "5.9.3";
-+  version = "5.9.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-fM/N/qT8SwoCyiwx3n/NGGvrnP+CB4AOFKtm95x3OvY=";
-+    hash = "sha256-PX+XOetDXUsTOJRKviP0lYS95TlfJ0h9LuJa2ah3SmI=";
-   };
- 
-   buildInputs =
+@ofborg build gns3 python310Packages.psutil pgadmin
