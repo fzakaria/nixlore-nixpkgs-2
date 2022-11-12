@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubeone: 1.5.2 -> 1.5.3
-Date: Sat, 12 Nov 2022 10:37:54 +0000
-Message-ID: <200829.patch.3ab2c73e5b84@nixpkgs.nixlore.dev>
-In-Reply-To: <200829@nixpkgs.nixlore.dev>
-References: <200829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.oralb-ble: 0.14.1 -> 0.14.2
+Date: Sat, 12 Nov 2022 10:38:09 +0000
+Message-ID: <200825.c1312450525@nixpkgs.nixlore.dev>
+In-Reply-To: <200825@nixpkgs.nixlore.dev>
+References: <200825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200829/commits/3ab2c73e5b84824ab3a4cbd116b1950d579a5ff9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200825#issuecomment-1312450525
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kubeone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 200825` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/kubeone/default.nix b/pkgs/applications/networking/cluster/kubeone/default.nix
-index ab526bababa8..44c80d8e1392 100644
---- a/pkgs/applications/networking/cluster/kubeone/default.nix
-+++ b/pkgs/applications/networking/cluster/kubeone/default.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "kubeone";
--  version = "1.5.2";
-+  version = "1.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "kubermatic";
-     repo = "kubeone";
-     rev = "v${version}";
--    sha256 = "sha256-8wYrDGykob1YLvtscQdL867vuRv8J83DC7AzvQVXVr8=";
-+    sha256 = "sha256-CjT6YKC6DJvs+LeKIzOl2Y6n0/yGv0nz8EfHqiSnIDo=";
-   };
- 
-   vendorSha256 = "sha256-Y4eivDchnN2rtQWjFY3cFiJXRfj48UfVUKM/OLuWXGA=";
+  3 packages built:
+
+- home-assistant-component-tests.oralb
+- python310Packages.oralb-ble
+- python39Packages.oralb-ble
