@@ -1,46 +1,51 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python310Packages.pyopenssl: 22.0.0 -> 22.1.0
-Date: Sat, 12 Nov 2022 14:47:38 +0000
-Message-ID: <200868.patch.4b0fae518bae@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] python310Packages.pbr: 5.10.0 -> 5.11.0
+Date: Sat, 12 Nov 2022 14:47:39 +0000
+Message-ID: <200868.patch.f5cf174a3fcf@nixpkgs.nixlore.dev>
 In-Reply-To: <200868@nixpkgs.nixlore.dev>
 References: <200868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200868/commits/4b0fae518baeaff700db44abef9329d4bc6e9da1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200868/commits/f5cf174a3fcf64dbb811295068175285af853299
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyopenssl/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pbr/default.nix | 4 ++--
+ pkgs/development/python-modules/pbr/tests.nix   | 3 +++
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyopenssl/default.nix b/pkgs/development/python-modules/pyopenssl/default.nix
-index 1b847100a955..2a81ebf40efe 100644
---- a/pkgs/development/python-modules/pyopenssl/default.nix
-+++ b/pkgs/development/python-modules/pyopenssl/default.nix
-@@ -11,15 +11,20 @@
+diff --git a/pkgs/development/python-modules/pbr/default.nix b/pkgs/development/python-modules/pbr/default.nix
+index 0fe9ac5a7367..ff77f7526b80 100644
+--- a/pkgs/development/python-modules/pbr/default.nix
++++ b/pkgs/development/python-modules/pbr/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "pyopenssl";
--  version = "22.0.0";
-+  version = "22.1.0";
-+
-+  outputs = [ "out" "dev" ];
+   pname = "pbr";
+-  version = "5.10.0";
++  version = "5.11.0";
  
    src = fetchPypi {
-     pname = "pyOpenSSL";
-     inherit version;
--    sha256 = "sha256-ZgsbFCWqxKG+odlBaKhdmfCzFEyGndQ5DSdinQCH8b8=";
-+    sha256 = "sha256-eoO3snLdWVIi1nL1zimqAw8fuDdjDvIp9i5y45XOiWg=";
+     inherit pname version;
+-    sha256 = "sha256-z8xP+OaYJW/BfqP/eWR4sFCFJYWqW6557NBbKrezm5o=";
++    sha256 = "sha256-uXvGaVsq/wIUQTPC5zmdWIUiPUK3kS/67CyjiY5nO/4=";
    };
  
--  outputs = [ "out" "dev" ];
-+  postPatch = ''
-+    # remove cryptography pin
-+    sed "/cryptography/ s/,<[0-9]*//g" setup.py
+   # importlib-metadata could be added here if it wouldn't cause an infinite recursion
+diff --git a/pkgs/development/python-modules/pbr/tests.nix b/pkgs/development/python-modules/pbr/tests.nix
+index aacb726d6a1d..b04751231872 100644
+--- a/pkgs/development/python-modules/pbr/tests.nix
++++ b/pkgs/development/python-modules/pbr/tests.nix
+@@ -24,6 +24,9 @@ buildPythonPackage rec {
+ 
+   dontBuild = true;
+   dontInstall = true;
++  preConfigure = ''
++    pythonOutputDistPhase() { touch $dist; }
 +  '';
  
-   # Seems to fail unpredictably on Darwin. See https://hydra.nixos.org/build/49877419/nixlog/1
-   # for one example, but I've also seen ContextTests.test_set_verify_callback_exception fail.
+   checkInputs = [
+     pbr
