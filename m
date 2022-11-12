@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pyrogram: 2.0.30 -> 2.0.59
-Date: Sat, 12 Nov 2022 19:26:18 +0000
-Message-ID: <200581.merged.1668281178@nixpkgs.nixlore.dev>
-In-Reply-To: <200581@nixpkgs.nixlore.dev>
-References: <200581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erigon: module: better secret management
+Date: Sat, 12 Nov 2022 19:29:43 +0000
+Message-ID: <200911.merged.1668281383@nixpkgs.nixlore.dev>
+In-Reply-To: <200911@nixpkgs.nixlore.dev>
+References: <200911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200581
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200911
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bcb450ce97b68ea5785fec28b9237430566ae521.
+Merged into master as e2bb1e774b5f458de166169d2f6cede6aff9d289.
