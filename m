@@ -1,15 +1,29 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SDDM resets selected session type on DE updates
-Date: Sat, 12 Nov 2022 22:47:55 +0000
-Message-ID: <200942.c1312588816@nixpkgs.nixlore.dev>
-In-Reply-To: <200942@nixpkgs.nixlore.dev>
-References: <200942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fzf: init module
+Date: Sat, 12 Nov 2022 22:48:27 +0000
+Message-ID: <200752.rc1020815253@nixpkgs.nixlore.dev>
+In-Reply-To: <200752.patch.257a832e61e9@nixpkgs.nixlore.dev>
+References: <200752@nixpkgs.nixlore.dev> <200752.patch.257a832e61e9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200942#issuecomment-1312588816
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200752#discussion_r1020815253
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can only tell you that GDM gets the last used session from AccountsService and we are [forcing the value](https://github.com/NixOS/nixpkgs/blob/a832695c57f971113cb0b93e1b0022046268b0fe/nixos/modules/services/x11/display-managers/gdm.nix#L159) when `services.xserver.displayManager.defaultSession` is set. Not really familiar with SDDM.
+> diff --git a/nixos/modules/programs/fzf.nix b/nixos/modules/programs/fzf.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +        description = lib.mdDoc "Whether to set up fzf keybindings";
+> +        default = false;
+> +        example = true;
+> +      };
+> +    };
+> +  };
+> +  config = {
+> +    environment.systemPackages = if cfg.keybindings || cfg.fuzzyCompletion then [ pkgs.fzf ] else [];
+
+```suggestion
+    environment.systemPackages = lib.optional (cfg.keybindings || cfg.fuzzyCompletion) pkgs.fzf;
+```
