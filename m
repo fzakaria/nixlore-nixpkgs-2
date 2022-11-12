@@ -1,16 +1,16 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/man-db: allow man-cache to be fetched from cache
-Date: Sat, 12 Nov 2022 18:35:42 +0000
-Message-ID: <200919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/man-db: allow man-cache to be fetched from cache
+Date: Sat, 12 Nov 2022 18:35:43 +0000
+Message-ID: <200919.patch.39e63f110e2b@nixpkgs.nixlore.dev>
+In-Reply-To: <200919@nixpkgs.nixlore.dev>
+References: <200919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200919/commits/39e63f110e2b8607e4142e1461d08fb20b36497e
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Description of changes
 
 Currently, we build `man-cache` with `runCommandLocal`, which causes it
 to get re-built locally instead of fetched from cache. While the
@@ -19,29 +19,20 @@ build for all my systems, and would be _far_ quicker to fetch.
 
 With this change, we use `runCommand` instead of `runCommandLocal`,
 allowing it to get fetched from cache instead of rebuilt for all hosts.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200919
-base-commit: 8b0145bf4d0b81e043de91ed7ddae1c1776fe435
+ nixos/modules/misc/man-db.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/misc/man-db.nix b/nixos/modules/misc/man-db.nix
+index 524199ac409c..08fb91b3994c 100644
+--- a/nixos/modules/misc/man-db.nix
++++ b/nixos/modules/misc/man-db.nix
+@@ -52,7 +52,7 @@ in
+     environment.systemPackages = [ cfg.package ];
+     environment.etc."man_db.conf".text =
+       let
+-        manualCache = pkgs.runCommandLocal "man-cache" { } ''
++        manualCache = pkgs.runCommand "man-cache" { } ''
+           echo "MANDB_MAP ${cfg.manualPages}/share/man $out" > man.conf
+           ${cfg.package}/bin/mandb -C man.conf -psc >/dev/null 2>&1
+         '';
