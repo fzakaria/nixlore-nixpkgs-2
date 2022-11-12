@@ -1,48 +1,26 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.safety: 2.2.1 -> 2.3.1
-Date: Sat, 12 Nov 2022 17:17:15 +0000
-Message-ID: <200901.patch.d5eb6002b00b@nixpkgs.nixlore.dev>
-In-Reply-To: <200901@nixpkgs.nixlore.dev>
-References: <200901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.pybind11: don't build tests if cross compiling
+Date: Sat, 12 Nov 2022 17:19:50 +0000
+Message-ID: <200845.c1312531781@nixpkgs.nixlore.dev>
+In-Reply-To: <200845@nixpkgs.nixlore.dev>
+References: <200845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200901/commits/d5eb6002b00b6782b3aec31650a2f78b6e1c1a78
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200845#issuecomment-1312531781
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pyupio/safety/blob/2.3.1/CHANGELOG.md
----
- pkgs/development/python-modules/safety/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> Ideally `BUILD_TESTING` would be conditional on `doCheck` rather than cross-compilation, but that would require adding the flag in the `preConfigure` hook I think.
 
-diff --git a/pkgs/development/python-modules/safety/default.nix b/pkgs/development/python-modules/safety/default.nix
-index 20f0beecb70f..fdd0c975272f 100644
---- a/pkgs/development/python-modules/safety/default.nix
-+++ b/pkgs/development/python-modules/safety/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "safety";
--  version = "2.2.1";
-+  version = "2.3.1";
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -21,12 +21,14 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-2LSMRqxmKLuDRBt93cR1bP4lgqvhOhEu5uTvGjSq0DI=";
-+    hash = "sha256-bm/LfU6DIQmM8on1m2UFHK/TRn8InG5XyfiUrjLCO3E=";
-   };
- 
-   postPatch = ''
-     substituteInPlace safety/safety.py \
-       --replace "telemetry=True" "telemetry=False"
-+    substituteInPlace safety/util.py \
-+      --replace "telemetry=True" "telemetry=False"
-     substituteInPlace safety/cli.py \
-       --replace "telemetry', default=True" "telemetry', default=False"
-   '';
+I think so too.
+
+> `-DBUILD_TESTING=on` doesn't actually cause the build to fail, does it? Isn't it just useless (but harmless) when cross-compiling.
+
+Yes it does cause the build to fail, for two reasons:
+
+1. It's not a useless flag, and it's the flag that counts since it comes _after_ the `-DBUILD_TESTING=OFF` that the cross compilation infrastructure sets.
+2. The cross compilation fails due to turning on that cmake flag, because it makes the build use python headers of the build platform's python, and not the target host platform.
+
+Hence in anycase, it makes sense that both of our solutions work, however, I think that this change has to be included, since it surely doesn't make sense to build the tests when cross compiling.
