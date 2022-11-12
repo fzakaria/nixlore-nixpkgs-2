@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harfbuzz: 5.2.0 -> 5.3.1
-Date: Sat, 12 Nov 2022 15:54:41 +0000
-Message-ID: <197394.merged.1668268481@nixpkgs.nixlore.dev>
-In-Reply-To: <197394@nixpkgs.nixlore.dev>
-References: <197394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nc4nix: init at unstable-2022-08-06
+Date: Sat, 12 Nov 2022 15:59:52 +0000
+Message-ID: <197370.c1312515235@nixpkgs.nixlore.dev>
+In-Reply-To: <197370@nixpkgs.nixlore.dev>
+References: <197370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197394
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197370#issuecomment-1312515235
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b40e6283a748cdee21e9cbae45be94fe66451709.
+@onny could you make a follow up PR to remive this ?
