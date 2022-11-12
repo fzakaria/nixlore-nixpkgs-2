@@ -1,24 +1,28 @@
-From: "jacob-swanson" <jacob-swanson@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Podman dnsname not working for default network
-Date: Sat, 12 Nov 2022 14:46:45 +0000
-Message-ID: <200730.c1312497907@nixpkgs.nixlore.dev>
-In-Reply-To: <200730@nixpkgs.nixlore.dev>
-References: <200730@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] staging-next 2022-11-12
+Date: Sat, 12 Nov 2022 14:47:13 +0000
+Message-ID: <200868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200730#issuecomment-1312497907
-X-GitHub-Login: jacob-swanson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200868
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for trying to reproduce the problem.
+This is planned as the last iteration for 22.11 and it should contain no breaking changes.
+https://github.com/NixOS/nixpkgs/issues/193585
+- - -
+- workflow docs: https://nixos.org/manual/nixpkgs/unstable/#submitting-changes-commit-policy
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-small/tested
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next
+  https://hydra.nixos.org/jobset/nixos/staging-next-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next: https://github.com/NixOS/nixpkgs/pull/199725
 
-I found a workaround for getting dnsname working on the default network.
-
-I noticed that, for the `foobar` network I created, `/root/.config/cni/net.d/foobar.conflist` gets created. Then I copied `/etc/cni/net.d/87-podman-bridge.conflist` into that folder, then dns started working on the default network.
-```
-cp /etc/cni/net.d/87-podman-bridge.conflist /root/.config/cni/net.d/
-podman system reset
-reboot
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200868
+base-commit: 79bb815a1cdc789f6b036d2047e217ab3e989fff
