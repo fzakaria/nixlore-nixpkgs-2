@@ -1,99 +1,128 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mpv-unwrapped: 0.34.1 -> 0.35.0
-Date: Sat, 12 Nov 2022 18:14:03 +0000
-Message-ID: <200914.patch.688a28fe287d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mpv-unwrapped: build with meson
+Date: Sat, 12 Nov 2022 18:14:04 +0000
+Message-ID: <200914.patch.5883f9811c3f@nixpkgs.nixlore.dev>
 In-Reply-To: <200914@nixpkgs.nixlore.dev>
 References: <200914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200914/commits/688a28fe287d72c58e122ca96a45ccd6d4fe85ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200914/commits/5883f9811c3fead539869554bff95c6587808a97
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: adisbladis <adisbladis@gmail.com>
+Co-authored-by: Anderson Torres <torres.anderson.85@protonmail.com>
 ---
- pkgs/applications/video/mpv/default.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ pkgs/applications/video/mpv/default.nix | 60 ++++++++++---------------
+ 1 file changed, 24 insertions(+), 36 deletions(-)
 
 diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index 01a2d973bf3d..05ec95d006bd 100644
+index 05ec95d006bd..369b387847ab 100644
 --- a/pkgs/applications/video/mpv/default.nix
 +++ b/pkgs/applications/video/mpv/default.nix
-@@ -40,7 +40,7 @@
- 
- , vulkanSupport ? stdenv.isLinux
-   , libplacebo
--  , shaderc
-+  , shaderc # instead of spirv-cross
-   , vulkan-headers
-   , vulkan-loader
- 
-@@ -55,11 +55,13 @@
- , cacaSupport        ? true,           libcaca
- , cmsSupport         ? true,           lcms2
- , dvdnavSupport      ? stdenv.isLinux, libdvdnav
-+, dvbinSupport       ? stdenv.isLinux
- , jackaudioSupport   ? false,          libjack2
- , javascriptSupport  ? true,           mujs
- , libpngSupport      ? true,           libpng
- , openalSupport      ? true,           openalSoft
- , pulseSupport       ? config.pulseaudio or stdenv.isLinux, libpulseaudio
-+, pipewireSupport    ? stdenv.isLinux, pipewire
- , rubberbandSupport  ? true,           rubberband
- , screenSaverSupport ? true,           libXScrnSaver
- , sdl2Support        ? true,           SDL2
-@@ -75,14 +77,12 @@
- , zimgSupport        ? true,           zimg
- }:
- 
--with lib;
--
- let
-   luaEnv = lua.withPackages (ps: with ps; [ luasocket ]);
- 
- in stdenv.mkDerivation rec {
-   pname = "mpv";
--  version = "0.34.1";
-+  version = "0.35.0";
- 
-   outputs = [ "out" "dev" "man" ];
- 
-@@ -90,11 +90,11 @@ in stdenv.mkDerivation rec {
-     owner = "mpv-player";
-     repo = "mpv";
-     rev = "v${version}";
--    sha256 = "12qxwm1ww5vhjddl8yvj1xa0n1fi9z3lmzwhaiday2v59ca0qgsk";
-+    sha256 = "sha256-U3NDSxlX4/WkoHFkOvpcwPMwfwTnSpCw0QI5yLMK08o=";
-   };
- 
-   postPatch = ''
--    patchShebangs ./TOOLS/
-+    patchShebangs version.* ./TOOLS/
-   '';
- 
+@@ -4,11 +4,10 @@
+ , fetchFromGitHub
+ , addOpenGLRunpath
+ , docutils
+-, perl
++, meson
++, ninja
+ , pkg-config
+ , python3
+-, wafHook
+-, which
+ , ffmpeg
+ , freefont_ttf
+ , freetype
+@@ -100,37 +99,31 @@ in stdenv.mkDerivation rec {
    NIX_LDFLAGS = lib.optionalString x11Support "-lX11 -lXext "
-@@ -119,13 +119,13 @@ in stdenv.mkDerivation rec {
-     (lib.enableFeature sixelSupport    "sixel")
-     (lib.enableFeature vaapiSupport    "vaapi")
-     (lib.enableFeature waylandSupport  "wayland")
--    (lib.enableFeature stdenv.isLinux  "dvbin")
-+    (lib.enableFeature dvbinSupport  "dvbin")
-   ] # Disable whilst Swift isn't supported
-     ++ lib.optional (!swiftSupport) "--disable-macos-cocoa-cb";
+     + lib.optionalString stdenv.isDarwin "-framework CoreFoundation";
+ 
+-  # These flags are not supported and cause the build
+-  # to fail, even when cross compilation itself works.
+-  dontAddWafCrossFlags = true;
+-
+-  wafConfigureFlags = [
+-    "--enable-libmpv-shared"
+-    "--enable-manpage-build"
+-    "--disable-libmpv-static"
+-    "--disable-static-build"
+-    "--disable-build-date" # Purity
+-    (lib.enableFeature archiveSupport  "libarchive")
+-    (lib.enableFeature cddaSupport     "cdda")
+-    (lib.enableFeature dvdnavSupport   "dvdnav")
+-    (lib.enableFeature javascriptSupport "javascript")
+-    (lib.enableFeature openalSupport   "openal")
+-    (lib.enableFeature sdl2Support     "sdl2")
+-    (lib.enableFeature sixelSupport    "sixel")
+-    (lib.enableFeature vaapiSupport    "vaapi")
+-    (lib.enableFeature waylandSupport  "wayland")
+-    (lib.enableFeature dvbinSupport  "dvbin")
+-  ] # Disable whilst Swift isn't supported
+-    ++ lib.optional (!swiftSupport) "--disable-macos-cocoa-cb";
++  mesonFlags = let
++    mesonFeatureFlag = feature: flag: "-D${feature}=${if flag then "enabled" else "disabled"}";
++  in [
++    "-Ddefault_library=shared"
++    "-Dlibmpv=true"
++    (mesonFeatureFlag "libarchive" archiveSupport)
++    (mesonFeatureFlag "manpage-build" true)
++    (mesonFeatureFlag "cdda" cddaSupport)
++    (mesonFeatureFlag "dvbin" dvbinSupport)
++    (mesonFeatureFlag "dvdnav" dvdnavSupport)
++    (mesonFeatureFlag "openal" openalSupport)
++    (mesonFeatureFlag "sdl2" sdl2Support)
++    # Disable whilst Swift isn't supported
++    (mesonFeatureFlag "macos-cocoa-cb" swiftSupport)
++  ];
++
++  mesonAutoFeatures = "auto";
  
    nativeBuildInputs = [
      addOpenGLRunpath
--    docutils
-+    docutils # for rst2man
-     perl
+     docutils # for rst2man
+-    perl
++    meson
++    ninja
      pkg-config
      python3
-@@ -154,6 +154,7 @@ in stdenv.mkDerivation rec {
-     ++ lib.optionals javascriptSupport  [ mujs ]
-     ++ lib.optionals libpngSupport      [ libpng ]
-     ++ lib.optionals openalSupport      [ openalSoft ]
-+    ++ lib.optionals pipewireSupport    [ pipewire ]
-     ++ lib.optionals pulseSupport       [ libpulseaudio ]
-     ++ lib.optionals rubberbandSupport  [ rubberband ]
-     ++ lib.optionals screenSaverSupport [ libXScrnSaver ]
+-    wafHook
+-    which
+   ] ++ lib.optionals swiftSupport [ swift ]
+     ++ lib.optionals waylandSupport [ wayland-scanner ];
+ 
+@@ -175,8 +168,6 @@ in stdenv.mkDerivation rec {
+     ++ lib.optionals stdenv.isDarwin    [ libiconv ]
+     ++ lib.optionals stdenv.isDarwin    [ CoreFoundation Cocoa CoreAudio MediaPlayer ];
+ 
+-  enableParallelBuilding = true;
+-
+   postBuild = lib.optionalString stdenv.isDarwin ''
+     python3 TOOLS/osxbundle.py -s build/mpv
+   '';
+@@ -186,13 +177,10 @@ in stdenv.mkDerivation rec {
+     mkdir -p $out/share/mpv
+     ln -s ${freefont_ttf}/share/fonts/truetype/FreeSans.ttf $out/share/mpv/subfont.ttf
+ 
+-    cp TOOLS/mpv_identify.sh $out/bin
+-    cp TOOLS/umpv $out/bin
++    cp ../TOOLS/mpv_identify.sh $out/bin
++    cp ../TOOLS/umpv $out/bin
+     cp $out/share/applications/mpv.desktop $out/share/applications/umpv.desktop
+     sed -i '/Icon=/ ! s/mpv/umpv/g' $out/share/applications/umpv.desktop
+-
+-    substituteInPlace $out/lib/pkgconfig/mpv.pc \
+-      --replace "$out/include" "$dev/include"
+   '' + lib.optionalString stdenv.isDarwin ''
+     mkdir -p $out/Applications
+     cp -r build/mpv.app $out/Applications
+@@ -227,6 +215,6 @@ in stdenv.mkDerivation rec {
+     '';
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ AndersonTorres fpletz globin ma27 tadeokondrak ];
+-    platforms = platforms.darwin ++ platforms.linux;
++    platforms = platforms.unix;
+   };
+ }
