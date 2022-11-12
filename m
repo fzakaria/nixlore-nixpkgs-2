@@ -1,81 +1,119 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] python310Packages.umodbus: init at 1.0.4
-Date: Sat, 12 Nov 2022 12:46:47 +0000
-Message-ID: <200850.patch.25ede38d35a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python310Packages.sockio: init at 0.15.0
+Date: Sat, 12 Nov 2022 12:46:48 +0000
+Message-ID: <200850.patch.26640709430f@nixpkgs.nixlore.dev>
 In-Reply-To: <200850@nixpkgs.nixlore.dev>
 References: <200850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200850/commits/25ede38d35a5317b7768fc839faf8951e308b2ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200850/commits/26640709430fb8afa54f82f93f8f7b1f460e49c3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/umodbus/default.nix        | 42 +++++++++++++++++++
+ .../python-modules/sockio/default.nix         | 80 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/umodbus/default.nix
+ 2 files changed, 82 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sockio/default.nix
 
-diff --git a/pkgs/development/python-modules/umodbus/default.nix b/pkgs/development/python-modules/umodbus/default.nix
+diff --git a/pkgs/development/python-modules/sockio/default.nix b/pkgs/development/python-modules/sockio/default.nix
 new file mode 100644
-index 000000000000..845548dcb790
+index 000000000000..6476c88c31a6
 --- /dev/null
-+++ b/pkgs/development/python-modules/umodbus/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/sockio/default.nix
+@@ -0,0 +1,80 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
-+, pyserial
++, pytest-asyncio
 +, pytestCheckHook
 +, pythonOlder
-+, setuptools
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "umodbus";
-+  version = "1.0.4";
++  pname = "sockio";
++  version = "0.15.0";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "AdvancedClimateSystems";
-+    repo = "uModbus";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-5IXadb5mjrMwr+L9S1iMN5kba5VGrzYt1p8nBvvLCh4=";
++    owner = "tiagocoutinho";
++    repo = pname;
++    rev = "refs/tags/v${version}";
++    hash = "sha256-NSGd7/k1Yr408dipMNBSPRSwQ+wId7VLxgqMM/UmN/Q=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    pyserial
-+  ];
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace "--cov-config=.coveragerc --cov sockio" "" \
++      --replace "--cov-report html --cov-report term" "" \
++      --replace "--durations=2 --verbose" ""
++  '';
 +
 +  checkInputs = [
++    pytest-asyncio
 +    pytestCheckHook
 +  ];
 +
 +  pythonImportsCheck = [
-+    "umodbus"
++    "sockio"
++  ];
++
++  disabledTests = [
++    # Tests require network access
++    "test_open_timeout"
++    "test_write_readline_error"
++    "test_open_close"
++    "test_callbacks"
++    "test_coroutine_callbacks"
++    "test_error_callback"
++    "test_eof_callback"
++    "test_write_read"
++    "test_write_readline"
++    "test_write_readlines"
++    "test_writelines_readlines"
++    "test_writelines"
++    "test_readline"
++    "test_readuntil"
++    "test_readexactly"
++    "test_readlines"
++    "test_read"
++    "test_readbuffer"
++    "test_parallel_rw"
++    "test_parallel"
++    "test_stream"
++    "test_timeout"
++    "test_line_stream"
++    "test_block_stream"
++    "test_socket_for_url"
++    "test_root_socket_for_url"
++  ];
++
++  disabledTestPaths = [
++    # We don't care about Python 2.x
++    "tests/test_py2.py"
 +  ];
 +
 +  meta = with lib; {
 +    description = "Implementation of the Modbus protocol";
-+    homepage = "https://github.com/AdvancedClimateSystems/uModbus/";
-+    license = with licenses; [ mpl20 ];
++    homepage = "https://tiagocoutinho.github.io/sockio/";
++    license = with licenses; [ gpl3Plus ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index af0c07084a9f..f6e4201a21f1 100644
+index f6e4201a21f1..a5e9dc243642 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11470,6 +11470,8 @@ self: super: with self; {
+@@ -10362,6 +10362,8 @@ self: super: with self; {
  
-   umap-learn = callPackage ../development/python-modules/umap-learn { };
+   socid-extractor =  callPackage ../development/python-modules/socid-extractor { };
  
-+  umodbus = callPackage ../development/python-modules/umodbus { };
++  sockio = callPackage ../development/python-modules/sockio { };
 +
-   u-msgpack-python = callPackage ../development/python-modules/u-msgpack-python { };
+   sockjs = callPackage ../development/python-modules/sockjs { };
  
-   unasync = callPackage ../development/python-modules/unasync { };
+   sockjs-tornado = callPackage ../development/python-modules/sockjs-tornado { };
