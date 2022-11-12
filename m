@@ -1,37 +1,46 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python310Packages.h11: 0.13.0 -> 0.14.0
-Date: Sat, 12 Nov 2022 14:47:37 +0000
-Message-ID: <200868.patch.2477683031cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python310Packages.pyopenssl: 22.0.0 -> 22.1.0
+Date: Sat, 12 Nov 2022 14:47:38 +0000
+Message-ID: <200868.patch.4b0fae518bae@nixpkgs.nixlore.dev>
 In-Reply-To: <200868@nixpkgs.nixlore.dev>
 References: <200868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200868/commits/2477683031cbed6e6b336ffd1902f1f27ca1060e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200868/commits/4b0fae518baeaff700db44abef9329d4bc6e9da1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/h11/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyopenssl/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/h11/default.nix b/pkgs/development/python-modules/h11/default.nix
-index 98dd8eef6cbd..5e58310106ac 100644
---- a/pkgs/development/python-modules/h11/default.nix
-+++ b/pkgs/development/python-modules/h11/default.nix
-@@ -7,12 +7,12 @@
+diff --git a/pkgs/development/python-modules/pyopenssl/default.nix b/pkgs/development/python-modules/pyopenssl/default.nix
+index 1b847100a955..2a81ebf40efe 100644
+--- a/pkgs/development/python-modules/pyopenssl/default.nix
++++ b/pkgs/development/python-modules/pyopenssl/default.nix
+@@ -11,15 +11,20 @@
  
  buildPythonPackage rec {
-   pname = "h11";
--  version = "0.13.0";
-+  version = "0.14.0";
-   disabled = pythonOlder "3.6";
+   pname = "pyopenssl";
+-  version = "22.0.0";
++  version = "22.1.0";
++
++  outputs = [ "out" "dev" ];
  
    src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-cIE8ETUIeiSKTTjMDhoBgf+rIYgUGpPq9WeUDDlX/wY=";
-+    sha256 = "sha256-jxn7vpnnJCD/NcALJ6NMuZN+kCqLgQ4siDAMbwo7aZ0=";
+     pname = "pyOpenSSL";
+     inherit version;
+-    sha256 = "sha256-ZgsbFCWqxKG+odlBaKhdmfCzFEyGndQ5DSdinQCH8b8=";
++    sha256 = "sha256-eoO3snLdWVIi1nL1zimqAw8fuDdjDvIp9i5y45XOiWg=";
    };
  
-   checkInputs = [ pytestCheckHook ];
+-  outputs = [ "out" "dev" ];
++  postPatch = ''
++    # remove cryptography pin
++    sed "/cryptography/ s/,<[0-9]*//g" setup.py
++  '';
+ 
+   # Seems to fail unpredictably on Darwin. See https://hydra.nixos.org/build/49877419/nixlog/1
+   # for one example, but I've also seen ContextTests.test_set_verify_callback_exception fail.
