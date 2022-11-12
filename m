@@ -1,43 +1,38 @@
-From: "eddsteel" <eddsteel@users.noreply.github.com>
+From: "Edd Steel" <edd@eddsteel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] wavebox: 4.11.3->10.114.26-2
-Date: Sat, 12 Nov 2022 20:47:04 +0000
-Message-ID: <200938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] maintainers: add eddsteel
+Date: Sat, 12 Nov 2022 20:47:05 +0000
+Message-ID: <200938.patch.ee9a5c93cb9a@nixpkgs.nixlore.dev>
+In-Reply-To: <200938@nixpkgs.nixlore.dev>
+References: <200938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200938/commits/ee9a5c93cb9a0f170a0889a34f08e9e1f9ea6364
 X-GitHub-Login: eddsteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Updates wavebox to the latest stable version, and adds me as a maintainer.
-
-Since v4 there have been significant changes, for example moving the core engine to chromium not electron. Also the licensing has changed and the release artifact location has moved.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200938
-base-commit: 7e38f9e981acb643ce705b9a74f8072be1724322
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f7c5ba0261d1..dabfc149cc34 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4476,6 +4476,15 @@
+     githubId = 1516017;
+     name = "Ed Cragg";
+   };
++  eddsteel = {
++    email = "edd@eddsteel.com";
++    github = "eddsteel";
++    githubId = 206872;
++    name = "Edd Steel";
++    keys = [{
++      fingerprint = "1BE8 48D7 6C7C 4C51 349D  DDCC 3362 0159 D403 85A0";
++    }];
++  };
+   edef = {
+     email = "edef@edef.eu";
+     github = "edef1c";
