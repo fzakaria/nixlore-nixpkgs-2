@@ -1,52 +1,56 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] keybinder3: fix cross
-Date: Sat, 12 Nov 2022 14:48:09 +0000
-Message-ID: <200868.patch.83f0198962b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] gtksourceview{4,5}: fix cross
+Date: Sat, 12 Nov 2022 14:48:10 +0000
+Message-ID: <200868.patch.62f9cc2bdcc2@nixpkgs.nixlore.dev>
 In-Reply-To: <200868@nixpkgs.nixlore.dev>
 References: <200868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200868/commits/83f0198962b4016210d20713fd437eb099b06f76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200868/commits/62f9cc2bdcc274fb7a06c2b63a67e67334b9a76c
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+5 depends on opencv for which cross doesn't work so i coudlnt test it
 ---
- .../libraries/keybinder3/default.nix          | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/gtksourceview/4.x.nix | 7 +++++++
+ pkgs/development/libraries/gtksourceview/5.x.nix | 7 +++++++
+ 2 files changed, 14 insertions(+)
 
-diff --git a/pkgs/development/libraries/keybinder3/default.nix b/pkgs/development/libraries/keybinder3/default.nix
-index 94f10426c715..cee48d5e9eff 100644
---- a/pkgs/development/libraries/keybinder3/default.nix
-+++ b/pkgs/development/libraries/keybinder3/default.nix
-@@ -13,14 +13,25 @@ stdenv.mkDerivation rec {
-     sha256 = "196ibn86j54fywfwwgyh89i9wygm4vh7ls19fn20vrnm6ijlzh9r";
-   };
- 
--  nativeBuildInputs = [ autoconf automake libtool pkg-config ];
-+  strictDeps = true;
-+  nativeBuildInputs = [
-+    autoconf
-+    automake
-+    libtool
-+    pkg-config
-+    gnome.gnome-common
-+    gtk-doc
-+    gobject-introspection
-+  ];
-   buildInputs = [
--    gnome.gnome-common gtk-doc gtk3
--    libX11 libXext libXrender gobject-introspection
-+    gtk3 libX11 libXext libXrender
+diff --git a/pkgs/development/libraries/gtksourceview/4.x.nix b/pkgs/development/libraries/gtksourceview/4.x.nix
+index b7828de45585..a72229237fbb 100644
+--- a/pkgs/development/libraries/gtksourceview/4.x.nix
++++ b/pkgs/development/libraries/gtksourceview/4.x.nix
+@@ -70,6 +70,13 @@ stdenv.mkDerivation rec {
+     dbus
    ];
  
-   preConfigure = ''
--    ./autogen.sh --prefix="$out"
-+    # NOCONFIGURE fixes 'If you meant to cross compile, use `--host'.'
-+    NOCONFIGURE=1 ./autogen.sh --prefix="$out"
-+    substituteInPlace ./configure \
-+      --replace "dummy pkg-config" 'dummy ''${ac_tool_prefix}pkg-config'
-   '';
++  postPatch = ''
++    # https://gitlab.gnome.org/GNOME/gtksourceview/-/merge_requests/295
++    # build: drop unnecessary vapigen check
++    substituteInPlace meson.build \
++      --replace "if generate_vapi" "if false"
++  '';
++
+   # Broken by PCRE 2 bump in GLib.
+   # https://gitlab.gnome.org/GNOME/gtksourceview/-/issues/283
+   doCheck = false;
+diff --git a/pkgs/development/libraries/gtksourceview/5.x.nix b/pkgs/development/libraries/gtksourceview/5.x.nix
+index 25bd8127a546..d3b1cc42a12f 100644
+--- a/pkgs/development/libraries/gtksourceview/5.x.nix
++++ b/pkgs/development/libraries/gtksourceview/5.x.nix
+@@ -74,6 +74,13 @@ stdenv.mkDerivation rec {
+     "-Dgtk_doc=true"
+   ];
  
-   meta = with lib; {
++  postPatch = ''
++    # https://gitlab.gnome.org/GNOME/gtksourceview/-/merge_requests/295
++    # build: drop unnecessary vapigen check
++    substituteInPlace meson.build \
++      --replace "if generate_vapi" "if false"
++  '';
++
+   doCheck = stdenv.isLinux;
+ 
+   checkPhase = ''
