@@ -1,66 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python310Packages.asyncio-mqtt: enable tests
-Date: Sat, 12 Nov 2022 17:21:29 +0000
-Message-ID: <200902.patch.65967fa684f4@nixpkgs.nixlore.dev>
-In-Reply-To: <200902@nixpkgs.nixlore.dev>
-References: <200902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.httplib2: 0.20.4 -> 0.21.0
+Date: Sat, 12 Nov 2022 17:22:29 +0000
+Message-ID: <200903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200902/commits/65967fa684f4dce0a788779c91c982e2677fcf74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200903
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/asyncio_mqtt/default.nix   | 24 +++++++++++++++++--
- 1 file changed, 22 insertions(+), 2 deletions(-)
+###### Description of changes
+https://github.com/httplib2/httplib2/blob/master/CHANGELOG
 
-diff --git a/pkgs/development/python-modules/asyncio_mqtt/default.nix b/pkgs/development/python-modules/asyncio_mqtt/default.nix
-index 3b1a8fee3cc1..41f2f2864d18 100644
---- a/pkgs/development/python-modules/asyncio_mqtt/default.nix
-+++ b/pkgs/development/python-modules/asyncio_mqtt/default.nix
-@@ -1,7 +1,9 @@
- { lib
-+, anyio
- , buildPythonPackage
- , fetchFromGitHub
- , paho-mqtt
-+, pytestCheckHook
- , pythonOlder
- , setuptools
- , setuptools-scm
-@@ -35,13 +37,31 @@ buildPythonPackage rec {
-     typing-extensions
-   ];
- 
--  # Module will have tests starting with > 0.14.0
--  doCheck = false;
-+  checkInputs = [
-+    anyio
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [
-     "asyncio_mqtt"
-   ];
- 
-+  disabledTests = [
-+    # Tests require network access
-+    "test_client_filtered_messages"
-+    "test_client_unfiltered_messages"
-+    "test_client_unsubscribe"
-+    "test_client_will"
-+    "test_client_tls_context"
-+    "test_client_tls_params"
-+    "test_client_username_password "
-+    "test_client_logger"
-+    "test_client_max_concurrent_outgoing_calls"
-+    "test_client_websockets"
-+    "test_client_pending_calls_threshold"
-+    "test_client_no_pending_calls_warnings_with_max_concurrent_outgoing_calls"
-+  ];
-+
-   meta = with lib; {
-     description = "Idomatic asyncio wrapper around paho-mqtt";
-     homepage = "https://github.com/sbtinstruments/asyncio-mqtt";
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200903
+base-commit: 9e23f71148a1168db1cb4c9a4f5b27b6709e3854
