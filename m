@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lockejan" <lockejan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pam-reattach: init at 1.3
-Date: Sat, 12 Nov 2022 21:39:05 +0000
-Message-ID: <178894.r1178165139@nixpkgs.nixlore.dev>
-In-Reply-To: <178894@nixpkgs.nixlore.dev>
-References: <178894@nixpkgs.nixlore.dev>
+Date: Sat, 12 Nov 2022 22:17:21 +0000
+Message-ID: <178894.rc1020812534@nixpkgs.nixlore.dev>
+In-Reply-To: <178894.rc1020809272@nixpkgs.nixlore.dev>
+References: <178894@nixpkgs.nixlore.dev> <178894.rc1020809272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178894#pullrequestreview-1178165139
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/178894#discussion_r1020812534
+X-GitHub-Login: lockejan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/os-specific/darwin/pam-reattach/default.nix b/pkgs/os-specific/darwin/pam-reattach/default.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +      if stdenv.hostPlatform.system == "x86_64-darwin" then
+> +        "x86_64"
+> +      else
+> +        "arm64"
+> +    }"
+> +    "-DENABLE_CLI=ON"
+> +  ];
+> +  enableParallelBuilding = true;
+
+Didn't know that. Nice 👍
