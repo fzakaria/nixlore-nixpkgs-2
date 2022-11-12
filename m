@@ -1,44 +1,21 @@
 From: "Binary-Eater" <Binary-Eater@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: tpm2-tss-engine
-Date: Sat, 12 Nov 2022 19:47:22 +0000
-Message-ID: <107298.c1312558889@nixpkgs.nixlore.dev>
+Date: Sat, 12 Nov 2022 20:07:21 +0000
+Message-ID: <107298.c1312561983@nixpkgs.nixlore.dev>
 In-Reply-To: <107298@nixpkgs.nixlore.dev>
 References: <107298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107298#issuecomment-1312558889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107298#issuecomment-1312561983
 X-GitHub-Login: Binary-Eater
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@terlar I finally got a chance to test your packaging.
+This error makes sense to me.  Uses openssl library functionality for invoking the engine. Openssl does not know where the tpm2-tss-engine is located.
 
-You have a syntax error in your posting.
+https://github.com/tpm2-software/tpm2-tss-engine/blob/0745b9df717a6613f1415173861df46ec660b425/src/tpm2tss-genkey.c#L38-L40
 
-```nix
-    maintainers = lib.maintainers.terlar ];
-```
+Integration tests pass for me as well with my tpn2 device. I think this could be upstreamed and then the next step is adding an option for openssl 1.1.1 to have this engine installed with it.
 
-should be
-
-```nix
-    maintainers = [ lib.maintainers.terlar ];
-```
-
-I noticed this error when testing `./result/bin/tpm2tss-genkey`.
-
-```
-./result/bin/tpm2tss-genkey key.priv
-Could not load tpm2tss engine
-```
-
-This appears to be an issue with loading the shared object needed.
-
-```
-openat(AT_FDCWD, "/nix/store/dk9xkkxabg6mpcb3nahjg0pla75m69vq-openssl-1.1.1q/lib/engines-1.1/tpm2tss.so", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
-openat(AT_FDCWD, "/nix/store/dk9xkkxabg6mpcb3nahjg0pla75m69vq-openssl-1.1.1q/lib/engines-1.1/libtpm2tss.so", O_RDONLY|O_CLOEXEC) = -1 ENOENT (No such file or directory)
-write(2, "Could not load tpm2tss engine\n", 30Could not load tpm2tss engine
-```
-
-~The required shared objects are under `result/lib/engines` and not `result/lib/engines-1.1`.~ Misread the path.
+Openssl 3 will require [tpm2-openssl](https://github.com/tpm2-software/tpm2-openssl).
