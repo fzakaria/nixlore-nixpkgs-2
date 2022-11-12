@@ -1,39 +1,24 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "jacob-swanson" <jacob-swanson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rmrl: propagate setuptools
-Date: Sat, 12 Nov 2022 14:45:56 +0000
-Message-ID: <200867.patch.1dfdf46f91db@nixpkgs.nixlore.dev>
-In-Reply-To: <200867@nixpkgs.nixlore.dev>
-References: <200867@nixpkgs.nixlore.dev>
+Subject: Re: Podman dnsname not working for default network
+Date: Sat, 12 Nov 2022 14:46:45 +0000
+Message-ID: <200730.c1312497907@nixpkgs.nixlore.dev>
+In-Reply-To: <200730@nixpkgs.nixlore.dev>
+References: <200730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200867/commits/1dfdf46f91dbd83d5a410637499087ae0135ef19
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200730#issuecomment-1312497907
+X-GitHub-Login: jacob-swanson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Imports pkg_resources during runtime.
----
- pkgs/development/python-modules/rmrl/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Thanks for trying to reproduce the problem.
 
-diff --git a/pkgs/development/python-modules/rmrl/default.nix b/pkgs/development/python-modules/rmrl/default.nix
-index d05bb5beede5..747fba8302b1 100644
---- a/pkgs/development/python-modules/rmrl/default.nix
-+++ b/pkgs/development/python-modules/rmrl/default.nix
-@@ -5,6 +5,7 @@
- , poetry-core
- , pdfrw
- , reportlab
-+, setuptools
- , svglib
- , xdg
- }:
-@@ -29,6 +30,7 @@ buildPythonPackage rec {
-   propagatedBuildInputs = [
-     pdfrw
-     reportlab
-+    setuptools
-     svglib
-     xdg
-   ];
+I found a workaround for getting dnsname working on the default network.
+
+I noticed that, for the `foobar` network I created, `/root/.config/cni/net.d/foobar.conflist` gets created. Then I copied `/etc/cni/net.d/87-podman-bridge.conflist` into that folder, then dns started working on the default network.
+```
+cp /etc/cni/net.d/87-podman-bridge.conflist /root/.config/cni/net.d/
+podman system reset
+reboot
+```
