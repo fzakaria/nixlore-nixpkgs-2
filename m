@@ -1,15 +1,16 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flexget: 3.4.2 -> 3.5.4
-Date: Sat, 12 Nov 2022 05:40:03 +0000
-Message-ID: <199989.merged.1668231603@nixpkgs.nixlore.dev>
-In-Reply-To: <199989@nixpkgs.nixlore.dev>
-References: <199989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/team-list: add rocm team
+Date: Sat, 12 Nov 2022 13:09:35 +0000
+Message-ID: <199574.c1312475555@nixpkgs.nixlore.dev>
+In-Reply-To: <199574@nixpkgs.nixlore.dev>
+References: <199574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199989
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199574#issuecomment-1312475555
+X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8f2c4d846a2e65ad3f5a5e842b672f0b81588a2.
+cc @Flakebi
+Do you want to be added to this list as well?
