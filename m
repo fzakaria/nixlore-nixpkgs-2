@@ -1,59 +1,28 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "divanorama" <divanorama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.ua-parser: 0.15.0 -> 0.16.1
-Date: Sat, 12 Nov 2022 18:04:14 +0000
-Message-ID: <200910.patch.865dcf363d65@nixpkgs.nixlore.dev>
-In-Reply-To: <200910@nixpkgs.nixlore.dev>
-References: <200910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lispPackages_new: fixed a bunch of packages
+Date: Sat, 12 Nov 2022 18:06:59 +0000
+Message-ID: <200573.c1312540901@nixpkgs.nixlore.dev>
+In-Reply-To: <200573@nixpkgs.nixlore.dev>
+References: <200573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200910/commits/865dcf363d65d99c916b7c372a3e6a8f98ccf6f8
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200573#issuecomment-1312540901
+X-GitHub-Login: divanorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ua-parser/default.nix            | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+on x86_64-darwin and aarch64-darwin `lispPackages_new.sbclPackages.gsll` gets an error though (cffi-libffi dependency fails)
+```
+; wrote /private/tmp/nix-build-cffi-libffi-0.24.1.drv-0/source/libffi/libffi-tmpGHU3ALSV.fasl
+; compilation finished in 0:00:00.001
+; pkg-config libffi --cflags
+; ERROR: Couldn't execute "pkg-config": No such file or directory
 
-diff --git a/pkgs/development/python-modules/ua-parser/default.nix b/pkgs/development/python-modules/ua-parser/default.nix
-index 6a232cfbe55c..e324459e9810 100644
---- a/pkgs/development/python-modules/ua-parser/default.nix
-+++ b/pkgs/development/python-modules/ua-parser/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "ua-parser";
--  version = "0.15.0";
-+  version = "0.16.1";
- 
-   format = "setuptools";
- 
-@@ -16,26 +16,17 @@ buildPythonPackage rec {
-     repo = "uap-python";
-     rev = version;
-     fetchSubmodules = true;
--    hash = "sha256-TtOj1ZL8+4T95AgF9ErvI+0W35WQ23snFhCyCbuRjxM=";
-+    hash = "sha256-vyzeRi/wYEyezSU+EigJATgrNvABGCWVWlSFhKGipLE=";
-   };
- 
-   patches = [
-     ./dont-fetch-submodule.patch
-   ];
- 
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "pyyaml ~= 5.4.0" pyyaml
--  '';
--
-   nativeBuildInputs = [
-     pyyaml
-   ];
- 
--  preBuild = ''
--    mkdir -p build/lib/ua_parser
--  '';
--
-   checkInputs = [
-     pytestCheckHook
-   ];
+
+; Attempting to continue anyway.
+; clang -o /private/tmp/nix-build-cffi-libffi-0.24.1.drv-0/source/libffi/libffi-types__grovel-tmpAAURSO1.o -c -g -Wall -Wundef -Wsign-compare -Wpointer-arith -O3 -g -Wall -fdollars-in-identifiers -mmacosx-version-min=10.6 -D_DARWIN_USE_64_BIT_INODE -arch x86_64 -fno-omit-frame-pointer -I/opt/local/include/ -fPIC -I/nix/store/lacv9ayg6kvyghrh7kh3vm4rgys2nhzc-cffi-grovel-0.24.1/ /private/tmp/nix-build-cffi-libffi-0.24.1.drv-0/source/libffi/libffi-types__grovel.c
+/private/tmp/nix-build-cffi-libffi-0.24.1.drv-0/source/libffi/libffi-types__grovel.c:6:10: fatal error: 'ffi/ffi.h' file not found
+#include <ffi/ffi.h>
+         ^~~~~~~~~~~
+```
