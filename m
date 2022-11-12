@@ -1,37 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.stevedore: 4.1.0 -> 4.1.1
-Date: Sat, 12 Nov 2022 16:48:04 +0000
-Message-ID: <200892.patch.ea58c46e4f13@nixpkgs.nixlore.dev>
-In-Reply-To: <200892@nixpkgs.nixlore.dev>
-References: <200892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pybind11: fix cross-compiling across word-sizes
+Date: Sat, 12 Nov 2022 16:52:06 +0000
+Message-ID: <200772.rc1020782553@nixpkgs.nixlore.dev>
+In-Reply-To: <200772.rc1020779071@nixpkgs.nixlore.dev>
+References: <200772@nixpkgs.nixlore.dev> <200772.rc1020779071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200892/commits/ea58c46e4f13c4d1bc0ecdbf7d86ce0200716d60
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200772#discussion_r1020782553
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/stevedore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
+> @@ -37,7 +37,11 @@ buildPythonPackage rec {
+>      "-DBoost_INCLUDE_DIR=${lib.getDev boost}/include"
+>      "-DEIGEN3_INCLUDE_DIR=${lib.getDev eigen}/include/eigen3"
+>      "-DBUILD_TESTING=on"
 
-diff --git a/pkgs/development/python-modules/stevedore/default.nix b/pkgs/development/python-modules/stevedore/default.nix
-index 38746820578b..24c941154040 100644
---- a/pkgs/development/python-modules/stevedore/default.nix
-+++ b/pkgs/development/python-modules/stevedore/default.nix
-@@ -10,12 +10,12 @@
- 
- buildPythonPackage rec {
-   pname = "stevedore";
--  version = "4.1.0";
-+  version = "4.1.1";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-AlGKjw1tKb6KRFt/KsY3U/8p6PKi+qAXd1aNVQDXd6Y=";
-+    sha256 = "sha256-f4rrbj+Q+WgywwG/8hp+te776JTIjFBkg9NVVl2IzBo=";
-   };
- 
-   propagatedBuildInputs = [
+Making the flags conditional would just make it more likely for cross-compilation to break when the package is updated, so I'd like to avoid it even if it means going through staging.
+
+I don't see why the update needs to be included in this PR, especially when there is an existing PR for it.
