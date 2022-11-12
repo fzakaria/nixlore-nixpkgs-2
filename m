@@ -1,66 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python310Packages.asyncio-mqtt: 0.13.0 -> 0.14.0
-Date: Sat, 12 Nov 2022 17:21:27 +0000
-Message-ID: <200902.patch.066bb437c93d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python310Packages.aiomysensors: 0.3.2 -> 0.3.3
+Date: Sat, 12 Nov 2022 17:21:28 +0000
+Message-ID: <200902.patch.d7546e1813cd@nixpkgs.nixlore.dev>
 In-Reply-To: <200902@nixpkgs.nixlore.dev>
 References: <200902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200902/commits/066bb437c93d9323ec8e44c1b5c0618794b0a7f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200902/commits/d7546e1813cd17e272bd6b4a712513821a462476
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/asyncio_mqtt/default.nix     | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/aiomysensors/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asyncio_mqtt/default.nix b/pkgs/development/python-modules/asyncio_mqtt/default.nix
-index 6a52ff4fd2d1..3b1a8fee3cc1 100644
---- a/pkgs/development/python-modules/asyncio_mqtt/default.nix
-+++ b/pkgs/development/python-modules/asyncio_mqtt/default.nix
-@@ -3,13 +3,15 @@
- , fetchFromGitHub
- , paho-mqtt
- , pythonOlder
-+, setuptools
-+, setuptools-scm
- , typing-extensions
- }:
+diff --git a/pkgs/development/python-modules/aiomysensors/default.nix b/pkgs/development/python-modules/aiomysensors/default.nix
+index bbbaa7361c69..23f26ca72b25 100644
+--- a/pkgs/development/python-modules/aiomysensors/default.nix
++++ b/pkgs/development/python-modules/aiomysensors/default.nix
+@@ -15,7 +15,7 @@
  
  buildPythonPackage rec {
-   pname = "asyncio-mqtt";
--  version = "0.13.0";
--  format = "setuptools";
-+  version = "0.14.0";
-+  format = "pyproject";
+   pname = "aiomysensors";
+-  version = "0.3.2";
++  version = "0.3.3";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.7";
- 
-@@ -17,16 +19,23 @@ buildPythonPackage rec {
-     owner = "sbtinstruments";
+   disabled = pythonOlder "3.9";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "MartinHjelmare";
      repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-On4N5KPnbwYrJguWwBdrnaNq58ZeGIPYSFzIRBfojpQ=";
-+    hash = "sha256-ByVslOx/XsxVan2/xdRi+wOQR9oVpIGtHPcHlIcHMEk=";
+     rev = "v${version}";
+-    hash = "sha256-XPvnZOshA+PdFOzOlJXMfRTRYSue0uHsNwQsCwv3WOU=";
++    hash = "sha256-VvGhFf9x257YdSmOxjztGZW9FLBNd028rH3+BvXAQ4o=";
    };
  
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  nativeBuildInputs = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-   propagatedBuildInputs = [
-     paho-mqtt
-   ] ++ lib.optionals (pythonOlder "3.10") [
-     typing-extensions
-   ];
- 
--  # Module will have tests starting with > 0.13.0
-+  # Module will have tests starting with > 0.14.0
-   doCheck = false;
- 
-   pythonImportsCheck = [
+   nativeBuildInputs = [
