@@ -1,31 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python310Packages.nibe: init at 1.2.1
-Date: Sat, 12 Nov 2022 13:17:07 +0000
-Message-ID: <200850.c1312476810@nixpkgs.nixlore.dev>
-In-Reply-To: <200850@nixpkgs.nixlore.dev>
-References: <200850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Path library design
+Date: Sat, 12 Nov 2022 13:19:14 +0000
+Message-ID: <200718.c1312477092@nixpkgs.nixlore.dev>
+In-Reply-To: <200718@nixpkgs.nixlore.dev>
+References: <200718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200850#issuecomment-1312476810
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200718#issuecomment-1312477092
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 200850` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Alright, alternative proposition:
 
-  13 packages built:
-
-- home-assistant-component-tests.nibe_heatpump
-- python310Packages.async-modbus
-- python310Packages.connio
-- python310Packages.nibe
-- python310Packages.serialio
-- python310Packages.sockio
-- python310Packages.umodbus
-- python39Packages.async-modbus
-- python39Packages.connio
-- python39Packages.nibe
-- python39Packages.serialio
-- python39Packages.sockio
-- python39Packages.umodbus
+Use Nix-provided paths first and foremost. Avoid the concept of relative paths, because it comes with a lot of baggage that we'd rather avoid. Instead, work with path differences represented as lists of path component strings. Prefer to keep this as an internal representation only, returning Nix paths instead. This way we don't create a split between functions that take paths as usual and functions that take relative paths, and we aren't tempted to do add a ton of dynamic type matching and half-baked implicit conversion code to each and every filesystem related function. (We already have half a ton of this in lib.sources, and the interactions between every path-like representation will make this quadratically worse)
