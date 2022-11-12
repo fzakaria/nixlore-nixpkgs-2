@@ -1,15 +1,17 @@
-From: "anatol" <anatol@users.noreply.github.com>
+From: "ghuntley" <ghuntley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-tools: add darwin support
-Date: Sat, 12 Nov 2022 02:51:41 +0000
-Message-ID: <197959.c1312330991@nixpkgs.nixlore.dev>
-In-Reply-To: <197959@nixpkgs.nixlore.dev>
-References: <197959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coder: fix web frontend building
+Date: Sat, 12 Nov 2022 05:15:43 +0000
+Message-ID: <197613.r1178014171@nixpkgs.nixlore.dev>
+In-Reply-To: <197613@nixpkgs.nixlore.dev>
+References: <197613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197959#issuecomment-1312330991
-X-GitHub-Login: anatol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197613#pullrequestreview-1178014171
+X-GitHub-Login: ghuntley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fyi upstream added macosx support to the `master` branch https://github.com/nmeum/android-tools/commit/a1ab35b31525966e0f0770047cd82accb36d025b
+Approved.
+
+Reviewed-by: ghuntley <ghuntley@users.noreply.github.com>
