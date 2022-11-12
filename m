@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nek0" <nek0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wolfssl: 5.5.2 -> 5.5.3
-Date: Sat, 12 Nov 2022 11:36:20 +0000
-Message-ID: <200231.merged.1668252980@nixpkgs.nixlore.dev>
-In-Reply-To: <200231@nixpkgs.nixlore.dev>
-References: <200231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krita: 5.1.1 -> 5.1.3
+Date: Sat, 12 Nov 2022 11:48:17 +0000
+Message-ID: <200147.r1178116659@nixpkgs.nixlore.dev>
+In-Reply-To: <200147@nixpkgs.nixlore.dev>
+References: <200147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200231
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200147#pullrequestreview-1178116659
+X-GitHub-Login: nek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a16ef242ca15e324da01b43d3e715d27c1178a79.
+Approved.
+
+Reviewed-by: nek0 <nek0@users.noreply.github.com>
