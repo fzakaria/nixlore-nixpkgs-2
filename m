@@ -1,19 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bees: 0.7 -> 0.8
-Date: Sat, 12 Nov 2022 08:33:54 +0000
-Message-ID: <200794.c1312412564@nixpkgs.nixlore.dev>
-In-Reply-To: <200794@nixpkgs.nixlore.dev>
-References: <200794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obfs4: 0.0.12 -> 0.0.14-tor2
+Date: Sat, 12 Nov 2022 08:34:15 +0000
+Message-ID: <200749.c1312412622@nixpkgs.nixlore.dev>
+In-Reply-To: <200749@nixpkgs.nixlore.dev>
+References: <200749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200794#issuecomment-1312412564
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200749#issuecomment-1312412622
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 200794` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I think maybe ofborg got stuck.
 
-  1 package built:
-
-- bees
+@ofborg eval
