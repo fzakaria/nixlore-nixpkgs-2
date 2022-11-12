@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lapack-reference: 3.10.1 -> 3.11
-Date: Sat, 12 Nov 2022 10:40:46 +0000
-Message-ID: <200831.patch.3bb157ac20c4@nixpkgs.nixlore.dev>
-In-Reply-To: <200831@nixpkgs.nixlore.dev>
-References: <200831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.python-rapidjson: 1.6 -> 1.9
+Date: Sat, 12 Nov 2022 10:40:51 +0000
+Message-ID: <200808.c1312450998@nixpkgs.nixlore.dev>
+In-Reply-To: <200808@nixpkgs.nixlore.dev>
+References: <200808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200831/commits/3bb157ac20c479bac646186d5f2f0b9f02e14540
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200808#issuecomment-1312450998
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/science/math/liblapack/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 200808` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/science/math/liblapack/default.nix b/pkgs/development/libraries/science/math/liblapack/default.nix
-index 05470f61dd3e..c8f0b37e0659 100644
---- a/pkgs/development/libraries/science/math/liblapack/default.nix
-+++ b/pkgs/development/libraries/science/math/liblapack/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "liblapack";
--  version = "3.10.1";
-+  version = "3.11";
- 
-   src = fetchFromGitHub {
-     owner = "Reference-LAPACK";
-     repo = "lapack";
-     rev = "v${version}";
--    sha256 = "07wwydw72gl4fhfqcyc8sbz7ynm0i23pggyfqn0r9a29g7qh8bqs";
-+    sha256 = "sha256-AYD78u70y8cY19hmM/aDjQEzxO8u9lPWhCFxRe5cqXI=";
-   };
- 
-   nativeBuildInputs = [ gfortran cmake ];
+  10 packages built:
+
+- python310Packages.cirq
+- python310Packages.cirq-rigetti
+- python310Packages.pyquil
+- python310Packages.python-rapidjson
+- python310Packages.rpcq
+- python39Packages.cirq
+- python39Packages.cirq-rigetti
+- python39Packages.pyquil
+- python39Packages.python-rapidjson
+- python39Packages.rpcq
