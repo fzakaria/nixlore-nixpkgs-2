@@ -1,130 +1,41 @@
-From: "Dane Lipscombe" <danelipscombe@gmail.com>
+From: "schuelermine" <schuelermine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] turbo: init at 1.7.0
-Date: Sat, 12 Nov 2022 03:02:37 +0000
-Message-ID: <200788.patch.d76127f9fef3@nixpkgs.nixlore.dev>
-In-Reply-To: <200788@nixpkgs.nixlore.dev>
-References: <200788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.redhat.vscode-xml: init at 0.22.0
+Date: Sat, 12 Nov 2022 03:10:00 +0000
+Message-ID: <200789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200788/commits/d76127f9fef3a9ac265acfc369324c0332890d8f
-X-GitHub-Login: dlip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200789
+X-GitHub-Login: schuelermine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/turbo/default.nix | 91 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 +
- 2 files changed, 93 insertions(+)
- create mode 100644 pkgs/tools/misc/turbo/default.nix
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/turbo/default.nix b/pkgs/tools/misc/turbo/default.nix
-new file mode 100644
-index 000000000000..5aca983252df
---- /dev/null
-+++ b/pkgs/tools/misc/turbo/default.nix
-@@ -0,0 +1,91 @@
-+{ lib
-+, fetchFromGitHub
-+, buildGoModule
-+, git
-+, nodejs
-+, protobuf
-+, protoc-gen-go
-+, protoc-gen-go-grpc
-+, rustPlatform
-+, pkg-config
-+, openssl
-+, extra-cmake-modules
-+, fontconfig
-+, go
-+}:
-+let
-+  version = "1.7.0";
-+  src = fetchFromGitHub {
-+    owner = "vercel";
-+    repo = "turbo";
-+    rev = "v${version}";
-+    sha256 = "YTuEv2S3jNV2o7HJML+P6OMazgwgRhUPnd/zaTWfDWs=";
-+  };
-+
-+  go-turbo = buildGoModule rec {
-+    inherit src version;
-+    pname = "go-turbo";
-+    modRoot = "cli";
-+
-+    vendorSha256 = "Kx/CLFv23h2TmGe8Jwu+S3QcONfqeHk2fCW1na75c0s=";
-+
-+    nativeBuildInputs = [
-+      git
-+      nodejs
-+      protobuf
-+      protoc-gen-go
-+      protoc-gen-go-grpc
-+    ];
-+
-+    preBuild = ''
-+      make compile-protos
-+    '';
-+
-+    preCheck = ''
-+      # Some tests try to run mkdir $HOME
-+      HOME=$TMP
-+
-+      # Test_getTraversePath requires that source is a git repo
-+      # pwd: /build/source/cli
-+      pushd ..
-+      git config --global init.defaultBranch main
-+      git init
-+      popd
-+    '';
-+
-+  };
-+in
-+rustPlatform.buildRustPackage rec {
-+  pname = "turbo";
-+  inherit src version;
-+  cargoBuildFlags = [
-+    "--package"
-+    "turbo"
-+  ];
-+  RELEASE_TURBO_CLI = "true";
-+
-+  cargoSha256 = "ENw6NU3Fedd+OJEEWgL8A54aowNqjn3iv7rxlr+/4ZE=";
-+  RUSTC_BOOTSTRAP = 1;
-+  nativeBuildInputs = [
-+    pkg-config
-+    extra-cmake-modules
-+  ];
-+  buildInputs = [
-+    openssl
-+    fontconfig
-+  ];
-+
-+  postInstall = ''
-+    ln -s ${go-turbo}/bin/turbo $out/bin/go-turbo
-+  '';
-+
-+  # Browser tests time out with chromium and google-chrome
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "High-performance build system for JavaScript and TypeScript codebases";
-+    homepage = "https://turbo.build/";
-+    maintainers = with maintainers; [ dlip ];
-+    license = licenses.mpl20;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0ee84cd2bbd1..8b2a76058341 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12783,6 +12783,8 @@ with pkgs;
- 
-   tuptime = callPackage ../tools/system/tuptime { };
- 
-+  turbo = callPackage ../tools/misc/turbo { };
-+
-   turses = callPackage ../applications/networking/instant-messengers/turses { };
- 
-   tutanota-desktop = callPackage ../applications/networking/mailreaders/tutanota-desktop { };
+Added `pkgs.vscode-extensions.redhat.vscode-xml`
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200789
+base-commit: a57575aadbc9fa06d415a23d439edfda90fce1b3
