@@ -1,37 +1,33 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] php.extensions.openswoole: 4.11.1 -> 4.12.0
-Date: Sat, 12 Nov 2022 11:43:53 +0000
-Message-ID: <200839.patch.77e75248ec3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] php.extensions.protobuf: 3.21.6 -> 3.21.9
+Date: Sat, 12 Nov 2022 11:43:54 +0000
+Message-ID: <200839.patch.70d2a0b389d8@nixpkgs.nixlore.dev>
 In-Reply-To: <200839@nixpkgs.nixlore.dev>
 References: <200839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200839/commits/77e75248ec3b6dc12251a44979cffd5c9bd6b25b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200839/commits/70d2a0b389d80af7329598383b77c4afbf890188
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/openswoole/default.nix | 4 ++--
+ pkgs/development/php-packages/protobuf/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/php-packages/openswoole/default.nix b/pkgs/development/php-packages/openswoole/default.nix
-index d43ed40f8cee..a01845d98823 100644
---- a/pkgs/development/php-packages/openswoole/default.nix
-+++ b/pkgs/development/php-packages/openswoole/default.nix
-@@ -1,12 +1,12 @@
- { lib, stdenv, buildPecl, php, valgrind, pcre2 }:
- let
-   pname = "openswoole";
--  version = "4.11.1";
-+  version = "4.12.0";
- in
+diff --git a/pkgs/development/php-packages/protobuf/default.nix b/pkgs/development/php-packages/protobuf/default.nix
+index a5b22e97953a..0eef321ff067 100644
+--- a/pkgs/development/php-packages/protobuf/default.nix
++++ b/pkgs/development/php-packages/protobuf/default.nix
+@@ -3,8 +3,8 @@
  buildPecl {
-   inherit pname version;
+   pname = "protobuf";
  
--  sha256 = "sha256-Rhoa4ny86dwB3e86/1W30AlDGRUDYjK8RusquKF5Izg=";
-+  sha256 = "16fxwkjqihinzsmjbpzslf13m8yp0wnsqa2y5g0b07cf15g6qbny";
+-  version = "3.21.6";
+-  sha256 = "sha256-vyJbWsY/adrMK2PLdu+Zm1paopY+5qct2Y2AS2a70gg=";
++  version = "3.21.9";
++  sha256 = "05zlq9k6c45wj1286850nl31024ik158jnj1f5kskr1pchknnsf3";
  
-   buildInputs = [ pcre2 ] ++ lib.optionals (!stdenv.isDarwin) [ valgrind ];
+   buildInputs = [ pcre2 ];
  
