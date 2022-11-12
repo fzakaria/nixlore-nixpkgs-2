@@ -1,39 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.httplib2: 0.20.4 -> 0.21.0
-Date: Sat, 12 Nov 2022 17:22:30 +0000
-Message-ID: <200903.patch.75921c996ce1@nixpkgs.nixlore.dev>
-In-Reply-To: <200903@nixpkgs.nixlore.dev>
-References: <200903@nixpkgs.nixlore.dev>
+Subject: Re: joplin-desktop: clicking on links does not open a browser
+Date: Sat, 12 Nov 2022 17:24:20 +0000
+Message-ID: <200833.c1312532664@nixpkgs.nixlore.dev>
+In-Reply-To: <200833@nixpkgs.nixlore.dev>
+References: <200833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200903/commits/75921c996ce1e7ffc1951f863f50f612f88d88e4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200833#issuecomment-1312532664
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/httplib2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I ran joplin with strace and see that it uses `xdg-open`, which eventually invokes `/run/current-system/sw/bin/firefox` correctly, but firefox fails to start/open the link.
 
-diff --git a/pkgs/development/python-modules/httplib2/default.nix b/pkgs/development/python-modules/httplib2/default.nix
-index 7f331c8edad4..f817d8dff2d5 100644
---- a/pkgs/development/python-modules/httplib2/default.nix
-+++ b/pkgs/development/python-modules/httplib2/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage rec {
-   pname = "httplib2";
--  version = "0.20.4";
-+  version = "0.21.0";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-eLvxmG9PUX+2RB3M6oG442Wmh6c5GI/aKP/Z8Z5Ixq8=";
-+    sha256 = "sha256-1Pl+l28J7crfO2UY/9/D019IzOHWOwjR+UvVEHICTqU=";
-   };
- 
-   propagatedBuildInputs = [
+More data from strace:
+```
+248419 write(2, "XPCOMGlueLoad error for file /nix/store/qrcxzyb2xkq7qahylb36kx7mr8d83xg9-firefox-106.0.5/lib/firefox/libxul.so:\n/usr/lib/libssl3.so: version `NSS_3.80' not found (required by /nix/store/qrcxzyb2xkq7qahylb36kx7mr8d83xg9-firefox-106.0.5/lib/firefox/libxul.so)\n", 258) = -1 EBADF (Bad file descriptor)
+[...]
+248419 write(2, "Couldn't load XPCOM.\n", 21) = -1 EBADF (Bad file descriptor)
+[...]
+248419 exit_group(255)                  = ?
+```
