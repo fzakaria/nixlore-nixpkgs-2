@@ -1,15 +1,32 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "mainrs" <mainrs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncgopher: 0.4.0 -> 0.5.0
-Date: Sat, 12 Nov 2022 21:02:37 +0000
-Message-ID: <200875.merged.1668286957@nixpkgs.nixlore.dev>
-In-Reply-To: <200875@nixpkgs.nixlore.dev>
-References: <200875@nixpkgs.nixlore.dev>
+Subject: update cargo-raze
+Date: Sat, 12 Nov 2022 21:05:36 +0000
+Message-ID: <200939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200875
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200939
+X-GitHub-Login: mainrs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d6ab09baa9a93bf79831270630caafa6b6eb7a9.
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: cargo-raze
+
+current version: 0.12.0
+desired version: 0.16.0
+
+###### Notify maintainers
+
+maintainers: @elasticdog
+
+###### Note for maintainers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/200939
