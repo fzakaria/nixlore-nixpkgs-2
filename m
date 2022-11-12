@@ -1,27 +1,15 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "revuwa" <revuwa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coder: fix web frontend building
-Date: Sat, 12 Nov 2022 19:21:57 +0000
-Message-ID: <197613.rc1020796550@nixpkgs.nixlore.dev>
-In-Reply-To: <197613.rc1020790570@nixpkgs.nixlore.dev>
-References: <197613@nixpkgs.nixlore.dev> <197613.rc1020790570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eduke32: 20210910 -> 20221026
+Date: Sat, 12 Nov 2022 19:47:13 +0000
+Message-ID: <197798.c1312558874@nixpkgs.nixlore.dev>
+In-Reply-To: <197798@nixpkgs.nixlore.dev>
+References: <197798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197613#discussion_r1020796550
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197798#issuecomment-1312558874
+X-GitHub-Login: revuwa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/coder.nix b/nixos/modules/services/web-apps/coder.nix
-> @@ -0,0 +1,155 @@
-> [...]
-> +
-> +      postgresqlUrl = mkOption {
-> +        type = types.nullOr types.str;
-> +        description = lib.mdDoc ''
-> +          Coder uses a PostgreSQL database to store users, workspace metadata, and other deployment information.
-> +        '';
-> +        default = null;
-> +        example = "postgresql://root:root@database/coder?sslmode=disable";
-
-I will adopt it. But I am not sure if we should configure postgres for the user automatically
+Big thanks @ all of you ❤️
