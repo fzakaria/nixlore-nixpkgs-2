@@ -1,15 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "laalsaas" <laalsaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] efivar: fix build on i686, use clickable homepage
-Date: Sat, 12 Nov 2022 22:53:31 +0000
-Message-ID: <200916.c1312589562@nixpkgs.nixlore.dev>
-In-Reply-To: <200916@nixpkgs.nixlore.dev>
-References: <200916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fzf: init module
+Date: Sat, 12 Nov 2022 23:01:24 +0000
+Message-ID: <200752.c1312590783@nixpkgs.nixlore.dev>
+In-Reply-To: <200752@nixpkgs.nixlore.dev>
+References: <200752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200916#issuecomment-1312589562
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200752#issuecomment-1312590783
+X-GitHub-Login: laalsaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well sure, pure C is the main language in my paid job... but it depends on particular error &ndash; these looked easy to fix (at quick glance at least).
+> We should add someting that this is deprecated.
+
+I think this is for a seperate PR, deprecating the package-share workaround
+for all packages using it. (currently: zsh-autoenv, fzf, blesh and skim)
