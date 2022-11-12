@@ -1,17 +1,15 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coder: fix web frontend building
-Date: Sat, 12 Nov 2022 19:54:49 +0000
-Message-ID: <197613.r1178158043@nixpkgs.nixlore.dev>
-In-Reply-To: <197613@nixpkgs.nixlore.dev>
-References: <197613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kernel: replace boot.isContainer with boot.kernel.enable
+Date: Sat, 12 Nov 2022 20:12:56 +0000
+Message-ID: <197917.merged.1668283976@nixpkgs.nixlore.dev>
+In-Reply-To: <197917@nixpkgs.nixlore.dev>
+References: <197917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197613#pullrequestreview-1178158043
-X-GitHub-Login: urandom2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197917
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: urandom2 <urandom2@users.noreply.github.com>
+Merged into master as 9477fa1e44c16804b8c1743d25264f9e3b26c219.
