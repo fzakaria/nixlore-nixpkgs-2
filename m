@@ -1,41 +1,66 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python310Packages.asyncio-mqtt: 0.13.0 -> 0.14.0, python310Packages.aiomysensors: 0.3.2 -> 0.3.3
-Date: Sat, 12 Nov 2022 17:21:26 +0000
-Message-ID: <200902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python310Packages.asyncio-mqtt: 0.13.0 -> 0.14.0
+Date: Sat, 12 Nov 2022 17:21:27 +0000
+Message-ID: <200902.patch.066bb437c93d@nixpkgs.nixlore.dev>
+In-Reply-To: <200902@nixpkgs.nixlore.dev>
+References: <200902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200902/commits/066bb437c93d9323ec8e44c1b5c0618794b0a7f9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-- https://github.com/sbtinstruments/asyncio-mqtt/releases/tag/v0.14.0
-- https://github.com/MartinHjelmare/aiomysensors/blob/main/CHANGELOG.md#v033-2022-11-12
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200902
-base-commit: 2e45588230066b4215ff161c814473d4666bc885
+ .../python-modules/asyncio_mqtt/default.nix     | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/asyncio_mqtt/default.nix b/pkgs/development/python-modules/asyncio_mqtt/default.nix
+index 6a52ff4fd2d1..3b1a8fee3cc1 100644
+--- a/pkgs/development/python-modules/asyncio_mqtt/default.nix
++++ b/pkgs/development/python-modules/asyncio_mqtt/default.nix
+@@ -3,13 +3,15 @@
+ , fetchFromGitHub
+ , paho-mqtt
+ , pythonOlder
++, setuptools
++, setuptools-scm
+ , typing-extensions
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "asyncio-mqtt";
+-  version = "0.13.0";
+-  format = "setuptools";
++  version = "0.14.0";
++  format = "pyproject";
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -17,16 +19,23 @@ buildPythonPackage rec {
+     owner = "sbtinstruments";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-On4N5KPnbwYrJguWwBdrnaNq58ZeGIPYSFzIRBfojpQ=";
++    hash = "sha256-ByVslOx/XsxVan2/xdRi+wOQR9oVpIGtHPcHlIcHMEk=";
+   };
+ 
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  nativeBuildInputs = [
++    setuptools
++    setuptools-scm
++  ];
++
+   propagatedBuildInputs = [
+     paho-mqtt
+   ] ++ lib.optionals (pythonOlder "3.10") [
+     typing-extensions
+   ];
+ 
+-  # Module will have tests starting with > 0.13.0
++  # Module will have tests starting with > 0.14.0
+   doCheck = false;
+ 
+   pythonImportsCheck = [
