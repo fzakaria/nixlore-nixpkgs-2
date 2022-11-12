@@ -1,24 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "divanorama" <divanorama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.praw: 7.6.0 -> 7.6.1
-Date: Sat, 12 Nov 2022 17:58:36 +0000
-Message-ID: <200908.c1312539135@nixpkgs.nixlore.dev>
-In-Reply-To: <200908@nixpkgs.nixlore.dev>
-References: <200908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lispPackages_new: fixed a bunch of packages
+Date: Sat, 12 Nov 2022 18:04:11 +0000
+Message-ID: <200573.c1312540260@nixpkgs.nixlore.dev>
+In-Reply-To: <200573@nixpkgs.nixlore.dev>
+References: <200573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200908#issuecomment-1312539135
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200573#issuecomment-1312540260
+X-GitHub-Login: divanorama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 200908` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- giara
-- home-assistant-component-tests.reddit
-- python310Packages.praw
-- python310Packages.sopel
-- python39Packages.praw
-- python39Packages.sopel
+gsll builds fine for me on x86_64-linux and aarch64-linux so makes sense to also revert https://github.com/NixOS/nixpkgs/pull/200285
