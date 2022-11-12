@@ -1,17 +1,27 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.pybind11: don't build tests if cross compiling
-Date: Sat, 12 Nov 2022 16:58:51 +0000
-Message-ID: <200845.r1178143497@nixpkgs.nixlore.dev>
-In-Reply-To: <200845@nixpkgs.nixlore.dev>
-References: <200845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pybind11: fix cross-compiling across word-sizes
+Date: Sat, 12 Nov 2022 16:58:56 +0000
+Message-ID: <200772.rc1020783415@nixpkgs.nixlore.dev>
+In-Reply-To: <200772.rc1020779071@nixpkgs.nixlore.dev>
+References: <200772@nixpkgs.nixlore.dev> <200772.rc1020779071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200845#pullrequestreview-1178143497
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200772#discussion_r1020783415
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`-DBUILD_TESTING=on` doesn't actually cause the build to fail, does it? Isn't it just useless (but harmless) when cross-compiling.
+> diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
+> @@ -37,7 +37,11 @@ buildPythonPackage rec {
+>      "-DBoost_INCLUDE_DIR=${lib.getDev boost}/include"
+>      "-DEIGEN3_INCLUDE_DIR=${lib.getDev eigen}/include/eigen3"
+>      "-DBUILD_TESTING=on"
 
-Ideally `BUILD_TESTING` would be conditional on `doCheck` rather than cross-compilation, but that would require adding the flag in the `preConfigure` hook I think.
+> Making the flags conditional would just make it more likely for cross-compilation to break when the package is updated, so I'd like to avoid it even if it means going through staging.
+>
+> I don't see why the update needs to be included in this PR, especially when there is an existing PR for it.
+
+You have a point..
+
+Did you try my PR?
