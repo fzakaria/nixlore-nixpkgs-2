@@ -1,17 +1,45 @@
-From: "jonseitz" <jonseitz@users.noreply.github.com>
+From: "dlip" <dlip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kodi 19.4 build hangs at installCheckPhase
-Date: Sat, 12 Nov 2022 02:57:21 +0000
-Message-ID: <200635.c1312332652@nixpkgs.nixlore.dev>
-In-Reply-To: <200635@nixpkgs.nixlore.dev>
-References: <200635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] turbo: init at 1.7.0
+Date: Sat, 12 Nov 2022 03:02:36 +0000
+Message-ID: <200788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200635#issuecomment-1312332652
-X-GitHub-Login: jonseitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200788
+X-GitHub-Login: dlip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did a bit more testing, and the issue does seem to be related to running `kodi` via `qemu-aarch64-static` and `systemd-binfmt` while building. I tested a native `x86_64` version of `kodi` installed from `pacman` and `kodi --version` runs and exits as expected. Similarly, running the nix-build `aarch64` package on the raspberry pi runs and exits as expected.
+###### Description of changes
 
-I also grabbed an `aarch64` build from [hydra](https://hydra.nixos.org/build/198436967) and running that via `qemu-aarch64-static` on the same Arch box also hangs without exiting. (For good measure I also pulled down [an `x86_64` build](https://hydra.nixos.org/build/198434619) and it works correctly).
+Adds Turbo v1.7.0 https://turbo.build/
+
+###### Things done
+
+I have tested a simple monorepo setup. You can either not install turbo in npm or export this environment varible to override the binary:
+```
+export TURBO_BINARY_PATH="${pkgs.turbo}/bin/turbo"
+```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200788
+base-commit: a64c98dcfa0881b86268a74001e74fa27f3cb65c
