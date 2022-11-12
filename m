@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xdg-utils,nixos/xdg/portal: implement workaround for opening programs from FHS envs or wrappers reliably
-Date: Sat, 12 Nov 2022 17:45:33 +0000
-Message-ID: <197118.merged.1668275133@nixpkgs.nixlore.dev>
-In-Reply-To: <197118@nixpkgs.nixlore.dev>
-References: <197118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytfzf: 2.5.0 -> 2.5.2
+Date: Sat, 12 Nov 2022 18:32:13 +0000
+Message-ID: <197486.merged.1668277933@nixpkgs.nixlore.dev>
+In-Reply-To: <197486@nixpkgs.nixlore.dev>
+References: <197486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197118
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197486
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 17b70a263540b063f1fe299a0b0e99b68c7f707e.
+Merged into master as 8b0145bf4d0b81e043de91ed7ddae1c1776fe435.
