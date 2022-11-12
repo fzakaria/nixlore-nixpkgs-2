@@ -1,41 +1,55 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] miniaudio: unstable-2020-04-20 -> 0.11.11
-Date: Sat, 12 Nov 2022 19:12:41 +0000
-Message-ID: <200924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] miniaudio: unstable-2020-04-20 -> 0.11.11
+Date: Sat, 12 Nov 2022 19:12:42 +0000
+Message-ID: <200924.patch.896ca9a58832@nixpkgs.nixlore.dev>
+In-Reply-To: <200924@nixpkgs.nixlore.dev>
+References: <200924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200924/commits/896ca9a5883225cbb6529d9e86a1c0d2189620f3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-closes https://github.com/NixOS/nixpkgs/pull/201031
-
+https://github.com/mackron/miniaudio/blob/a0dc1037f99a643ff5fad7272cd3d6461f2d63fa/CHANGES.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200924
-base-commit: c14aa260a091a70804dfbd6c52d6c658cdc816a2
+ pkgs/development/libraries/miniaudio/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/miniaudio/default.nix b/pkgs/development/libraries/miniaudio/default.nix
+index 3b8be7b149c6..b68f90461155 100644
+--- a/pkgs/development/libraries/miniaudio/default.nix
++++ b/pkgs/development/libraries/miniaudio/default.nix
+@@ -4,13 +4,15 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "miniaudio";
+-  version = "unstable-2020-04-20";
++  version = "0.11.11";
+ 
+   src = fetchFromGitHub {
+     owner = "mackron";
+     repo = "miniaudio";
+-    rev = "4d813cfe23c28db165cce6785419fee9d2399766";
+-    sha256 = "sha256-efZLZTmkLtvcysd25olDE/QqunU5YTYwSVmUZXPKGIY=";
++    rev = "a0dc1037f99a643ff5fad7272cd3d6461f2d63fa";
++    # upstream does not maintain tags:
++    # https://github.com/mackron/miniaudio/issues/273#issuecomment-783861269
++    hash = "sha256-jOvDZk76hDvZ1RQ9O34kVeW0n95BT9+BE6fNhdekI5s=";
+   };
+ 
+   installPhase = ''
+@@ -19,9 +21,10 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    description = "Single header audio playback and capture library written in C.";
++    description = "Single header audio playback and capture library written in C";
+     homepage = "https://github.com/mackron/miniaudio";
+-    license = licenses.unlicense;
++    changelog = "https://github.com/mackron/miniaudio/blob/${src.rev}/CHANGES.md";
++    license = with licenses; [ unlicense /* or */ mit0 ];
+     maintainers = [ maintainers.jansol ];
+     platforms = platforms.all;
+   };
