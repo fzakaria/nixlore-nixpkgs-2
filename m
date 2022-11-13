@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pmarreck" <pmarreck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] victoriametrics: 1.83.0 -> 1.83.1
-Date: Sun, 13 Nov 2022 05:30:12 +0000
-Message-ID: <200990.patch.3ec4e3b0ba0f@nixpkgs.nixlore.dev>
-In-Reply-To: <200990@nixpkgs.nixlore.dev>
-References: <200990@nixpkgs.nixlore.dev>
+Subject: Re: flutter: Expose flutterDrv, patch directories for external use
+Date: Sun, 13 Nov 2022 05:41:44 +0000
+Message-ID: <200986.c1312644846@nixpkgs.nixlore.dev>
+In-Reply-To: <200986@nixpkgs.nixlore.dev>
+References: <200986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200990/commits/3ec4e3b0ba0f3065efa08a16abadc3be3183427b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200986#issuecomment-1312644846
+X-GitHub-Login: pmarreck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/victoriametrics/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I was actually just about to file a bug about `fluffychat` which produces this error instead of building, wonder if it's related, since it's breaking on flutter? cc @mkg20001 
 
-diff --git a/pkgs/servers/nosql/victoriametrics/default.nix b/pkgs/servers/nosql/victoriametrics/default.nix
-index 9cad03c58af9..c289cf157896 100644
---- a/pkgs/servers/nosql/victoriametrics/default.nix
-+++ b/pkgs/servers/nosql/victoriametrics/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "VictoriaMetrics";
--  version = "1.83.0";
-+  version = "1.83.1";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-bc13aIo2gCHZfBRbi5CoPLcCGoNJgTuWJbCwqX/QgtU=";
-+    sha256 = "sha256-SfLqvVExP7qc2IDW6sJ0ykVRzL79FRv6zEVXivLpaVk=";
-   };
- 
-   vendorSha256 = null;
+```
+error: hash mismatch in fixed-output derivation '/nix/store/h4pc4zxns82zllgc2r68aabs2mlgwvrz-fluffychat-1.2.0-deps-flutter-v2.10.5-x86_64-linux.tar.gz.drv':
+         specified: sha256-1PDX023WXRmRe/b1L+6Du91BvGwYNp3YATqYSQdPrRY=
+            got:    sha256-9nQaxpStbb8obsTqeuQnzEORFB/r9soW43kNEeTpn2E=
+```
