@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/78] flutter: 3.3.3 -> 3.7.12, add Linux desktop support during development, improve wrapping, patching and determinism
-Date: Sun, 13 Nov 2022 20:35:06 +0000
-Message-ID: <201027.c1312815636@nixpkgs.nixlore.dev>
-In-Reply-To: <201027@nixpkgs.nixlore.dev>
-References: <201027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] radare2: 5.7.2 -> 5.7.8
+Date: Sun, 13 Nov 2022 20:41:39 +0000
+Message-ID: <200595.c1312816875@nixpkgs.nixlore.dev>
+In-Reply-To: <200595@nixpkgs.nixlore.dev>
+References: <200595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201027#issuecomment-1312815636
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200595#issuecomment-1312816875
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How are you packaging it?
-
-https://github.com/NixOS/nixpkgs/pull/201075
+@ofborg build radare2
