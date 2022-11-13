@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] boehmgc: disable SOFT_VDB on powerpc64le for version 8.2.2
-Date: Sun, 13 Nov 2022 14:52:51 +0000
-Message-ID: <199978.r1178253395@nixpkgs.nixlore.dev>
-In-Reply-To: <199978@nixpkgs.nixlore.dev>
-References: <199978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.numba: 0.56.2 -> 0.56.4, fix tests and CUDA
+Date: Sun, 13 Nov 2022 15:15:23 +0000
+Message-ID: <199910.c1312754057@nixpkgs.nixlore.dev>
+In-Reply-To: <199910@nixpkgs.nixlore.dev>
+References: <199910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199978#pullrequestreview-1178253395
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199910#issuecomment-1312754057
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+This is probably worth testing against staging, if not re-targeting at staging, as there a number of dependencies changed there that could affect this.
