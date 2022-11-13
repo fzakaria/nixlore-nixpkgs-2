@@ -1,48 +1,35 @@
 From: "Hraban Luyat" <hraban@0brg.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] sbcl: v2.2.10
-Date: Sun, 13 Nov 2022 07:40:14 +0000
-Message-ID: <200994.patch.dbb1aacce0bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] sbcl: apply /bin/cat -> $PATH/cat patch for 2.2.10
+Date: Sun, 13 Nov 2022 07:40:15 +0000
+Message-ID: <200994.patch.b7e217d3bde9@nixpkgs.nixlore.dev>
 In-Reply-To: <200994@nixpkgs.nixlore.dev>
 References: <200994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200994/commits/dbb1aacce0bdf4b150d8853ef4177d52ae442313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200994/commits/b7e217d3bde931544dc7e029cb932ec558d8a12f
 X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/sbcl/2.x.nix | 4 ++++
- pkgs/top-level/all-packages.nix         | 3 ++-
- 2 files changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/sbcl/2.x.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/development/compilers/sbcl/2.x.nix b/pkgs/development/compilers/sbcl/2.x.nix
-index ec12ccf17b72..578228adb5cd 100644
+index 578228adb5cd..1461348828bd 100644
 --- a/pkgs/development/compilers/sbcl/2.x.nix
 +++ b/pkgs/development/compilers/sbcl/2.x.nix
-@@ -53,6 +53,10 @@ let
-     "2.2.9" = {
-       sha256 = "sha256-fr69bSAj//cHewNy+hFx+IBSm97GEE8gmDKXwv63wXI=";
-     };
-+
-+    "2.2.10" = {
-+      sha256 = "sha256-jMPDqHYSI63vFEqIcwsmdQg6Oyb6FV1wz5GruTXpCDM=";
-+    };
-   };
+@@ -103,6 +103,12 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/sbcl/sbcl/commit/f88989694200a5192fb68047d43d0500b2165f7b.patch";
+       sha256 = "sha256-MXEsK46RARPmB2WBPcrmZk6ArliU8DgHw73x9+/QAmk=";
+     })
++  ] ++ lib.optionals (version == "2.2.10") [
++    # hard-coded /bin/cat to just ‘cat’, trusting the PATH
++    (fetchpatch {
++      url = "https://github.com/sbcl/sbcl/commit/8ed662fbfeb5dde35eb265f390b55b01f79f70c1.patch";
++      sha256 = "1qwqxpk5jrp236gj12yqkqg9n51mn7yjjjm0nplk0dd5gbb99kvw";
++    })
+   ];
  
- in with versionMap.${version};
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 915bf9b60320..11071c6cf416 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15241,7 +15241,8 @@ with pkgs;
-   sbcl_2_2_4 = callPackage ../development/compilers/sbcl/2.x.nix { version = "2.2.4"; };
-   sbcl_2_2_6 = callPackage ../development/compilers/sbcl/2.x.nix { version = "2.2.6"; };
-   sbcl_2_2_9 = callPackage ../development/compilers/sbcl/2.x.nix { version = "2.2.9"; };
--  sbcl = sbcl_2_2_9;
-+  sbcl_2_2_10 = callPackage ../development/compilers/sbcl/2.x.nix { version = "2.2.10"; };
-+  sbcl = sbcl_2_2_10;
- 
-   roswell = callPackage ../development/tools/roswell { };
- 
+   postPatch = ''
