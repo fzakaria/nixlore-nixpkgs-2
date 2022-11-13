@@ -1,30 +1,27 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers/maintainer-list.nix: update info for AndersonTorres
-Date: Sun, 13 Nov 2022 14:42:43 +0000
-Message-ID: <201040.patch.1b9e259e0a25@nixpkgs.nixlore.dev>
-In-Reply-To: <201040@nixpkgs.nixlore.dev>
-References: <201040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/firefox: add more options
+Date: Sun, 13 Nov 2022 14:43:21 +0000
+Message-ID: <201033.rc1020914326@nixpkgs.nixlore.dev>
+In-Reply-To: <201033.rc1020913217@nixpkgs.nixlore.dev>
+References: <201033@nixpkgs.nixlore.dev> <201033.rc1020913217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201040/commits/1b9e259e0a25968e2288e2ea214dbc0352c69941
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201033#discussion_r1020914326
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/nixos/modules/programs/firefox.nix b/nixos/modules/programs/firefox.nix
+> @@ -49,42 +51,106 @@ in {
+> [...]
+>      };
+>    };
+>  
+>    config = mkIf cfg.enable {
+> -    environment.systemPackages = [ cfg.package ];
+> +    environment.systemPackages = [
+> +      (cfg.package.override {
+> +        extraPrefs = cfg.autoConfig;
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2c741d5bbfe7..e5cef2bf4fe9 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -826,6 +826,7 @@
-   };
-   AndersonTorres = {
-     email = "torres.anderson.85@protonmail.com";
-+    matrix = "@anderson_torres:matrix.org";
-     github = "AndersonTorres";
-     githubId = 5954806;
-     name = "Anderson Torres";
+According to https://github.com/pyllyukko/user.js#system-wide-installation-all-platforms `/etc/firefox/syspref.js` is supported but I didn't find docs and it seems the api is unstable.
