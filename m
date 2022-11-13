@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dino libsoup3
-Date: Sun, 13 Nov 2022 15:50:40 +0000
-Message-ID: <201036.rc1020924447@nixpkgs.nixlore.dev>
-In-Reply-To: <201036.patch.8c29c86e36de@nixpkgs.nixlore.dev>
-References: <201036@nixpkgs.nixlore.dev> <201036.patch.8c29c86e36de@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lispPackages_new: fixed a bunch of packages
+Date: Sun, 13 Nov 2022 15:51:13 +0000
+Message-ID: <200573.merged.1668354673@nixpkgs.nixlore.dev>
+In-Reply-To: <200573@nixpkgs.nixlore.dev>
+References: <200573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201036#discussion_r1020924447
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200573
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gupnp/default.nix b/pkgs/development/libraries/gupnp/default.nix
-> @@ -6,34 +6,31 @@
-> [...]
->  , gnome
-> +, python3
->  }:
->  
->  stdenv.mkDerivation rec {
->    pname = "gupnp";
-> -  version = "1.4.4";
-> +  version = "1.6.1";
-
-This is a BC break, and we already have `gupnp_1_6`.
+Merged into staging-next as f3da70ce1427d0385235ae4e740db09cfb2b8675.
