@@ -1,27 +1,41 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpv-unwrapped: 0.34.1 -> 0.35.0
-Date: Sun, 13 Nov 2022 00:35:40 +0000
-Message-ID: <200914.rc1020822705@nixpkgs.nixlore.dev>
-In-Reply-To: <200914.patch.5883f9811c3f@nixpkgs.nixlore.dev>
-References: <200914@nixpkgs.nixlore.dev> <200914.patch.5883f9811c3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers.panos: remove
+Date: Sun, 13 Nov 2022 00:44:44 +0000
+Message-ID: <200956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200914#discussion_r1020822705
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200956
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-> @@ -55,11 +54,13 @@
-> [...]
->  , dvdnavSupport      ? stdenv.isLinux, libdvdnav
-> +, dvdbinSupport      ? stdenv.isLinux
->  , jackaudioSupport   ? false,          libjack2
->  , javascriptSupport  ? true,           mujs
->  , libpngSupport      ? true,           libpng
->  , openalSupport      ? true,           openalSoft
->  , pulseSupport       ? config.pulseaudio or stdenv.isLinux, libpulseaudio
-> +, pipewireSupport    ? config.pulseaudio or stdenv.isLinux, pipewire
+can't be updated to newer version due to broken vendoring
 
-Why is pipewire support conditional on *pulseaudio*? Pipewire does allow pulseaudio apps via the fake pulse server but it does not work the other way around.
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200956
+base-commit: 9f0ebc3f631afecc3723241d0f11b95283430067
