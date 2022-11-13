@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jordilin" <jordilin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: adding a cc-wrapper-hook to the cc-wrapper
-Date: Sun, 13 Nov 2022 18:53:37 +0000
-Message-ID: <197937.c1312796615@nixpkgs.nixlore.dev>
-In-Reply-To: <197937@nixpkgs.nixlore.dev>
-References: <197937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] More GNOME updates (staging)
+Date: Sun, 13 Nov 2022 19:41:01 +0000
+Message-ID: <197754.c1312805358@nixpkgs.nixlore.dev>
+In-Reply-To: <197754@nixpkgs.nixlore.dev>
+References: <197754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197937#issuecomment-1312796615
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197754#issuecomment-1312805358
+X-GitHub-Login: jordilin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/using-nix-infrastructure-to-reliably-generate-compile-commands-json/21961/21
+Apparently glib-2.74.1 is causing Gnome keyring to get 100% cpu non-stop using the last update of NixOS unstable - Looking around I've seen this has also been reported in https://gitlab.gnome.org/GNOME/gnome-keyring/-/issues/123 and https://bugs.gentoo.org/878351
