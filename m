@@ -1,18 +1,20 @@
-From: "rodrgz" <rodrgz@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd: why is not compiled with release mesonFlags?
-Date: Sun, 13 Nov 2022 23:04:20 +0000
-Message-ID: <201058.c1312846894@nixpkgs.nixlore.dev>
-In-Reply-To: <201058@nixpkgs.nixlore.dev>
-References: <201058@nixpkgs.nixlore.dev>
+Subject: Fix broken lisp-packages-new or mark them broken
+Date: Sun, 13 Nov 2022 23:14:50 +0000
+Message-ID: <201094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201058#issuecomment-1312846894
-X-GitHub-Login: rodrgz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201094
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @NixOS/systemd arch uses `-Dmode=release` https://github.com/archlinux/svntogit-packages/blob/de85bd896ddaf3fe1850e4a59d89e06af9ce10cb/systemd/trunk/PKGBUILD#L113
+These are the most prominent failing dependencies on the nixos-unstable channel right now and should be addressed before the 22.11 branch-off.
 
-Fedora uses `-Dmode=release` too
-https://src.fedoraproject.org/rpms/systemd/blob/rawhide/f/systemd.spec#_454
+![Screenshot 2022-11-14 at 00-12-48 nixos trunk-combined 1785383](https://user-images.githubusercontent.com/131599/201549690-8249909f-d39c-4fc6-b6f9-a3103707b083.png)
+
+https://malob.github.io/nix-review-tools-reports/nixos:trunk-combined/nixos_trunk-combined_1785383.html
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/201094
