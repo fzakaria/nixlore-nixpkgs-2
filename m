@@ -1,46 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.line_profiler: add changelog to meta
-Date: Sun, 13 Nov 2022 09:30:55 +0000
-Message-ID: <200999.patch.2e5c324f7a78@nixpkgs.nixlore.dev>
-In-Reply-To: <200999@nixpkgs.nixlore.dev>
-References: <200999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php82: init at 8.2.0rc6
+Date: Sun, 13 Nov 2022 09:36:27 +0000
+Message-ID: <201000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200999/commits/2e5c324f7a78bf76802ad0c399feb1c0b5735856
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201000
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/line_profiler/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+PHP 8.2.0 should be released [the 8th of December](https://wiki.php.net/todo/php82), this PR can either be committed as it is or I can continue to update it until the 8th of December.
 
-diff --git a/pkgs/development/python-modules/line_profiler/default.nix b/pkgs/development/python-modules/line_profiler/default.nix
-index e048e041f853..33257b3b44e6 100644
---- a/pkgs/development/python-modules/line_profiler/default.nix
-+++ b/pkgs/development/python-modules/line_profiler/default.nix
-@@ -14,13 +14,14 @@
- buildPythonPackage rec {
-   pname = "line-profiler";
-   version = "4.0.1";
-+  format = "setuptools";
- 
-   disabled = pythonOlder "3.6" || isPyPy;
- 
-   src = fetchPypi {
-     pname = "line_profiler";
-     inherit version;
--    sha256 = "sha256-eXlt/5BUxtIZDnRz3umqXqkYqDcgYX5+goSzwBmneek=";
-+    hash = "sha256-eXlt/5BUxtIZDnRz3umqXqkYqDcgYX5+goSzwBmneek=";
-   };
- 
-   nativeBuildInputs = [
-@@ -54,6 +55,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Line-by-line profiler";
-     homepage = "https://github.com/pyutils/line_profiler";
-+    changelog = "https://github.com/pyutils/line_profiler/blob/v${version}/CHANGELOG.rst";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ fridh ];
-   };
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/201000
+base-commit: f5124bf028e437e69e8ad3c24972747fcb3f0666
