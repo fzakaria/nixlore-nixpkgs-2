@@ -1,40 +1,27 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.flac:_0.3.0_=E2=86=92_0.3.1?=
-Date: Sun, 13 Nov 2022 14:34:12 +0000
-Message-ID: <201038.patch.eb6b16d6ce61@nixpkgs.nixlore.dev>
-In-Reply-To: <201038@nixpkgs.nixlore.dev>
-References: <201038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/firefox: add more options
+Date: Sun, 13 Nov 2022 14:36:17 +0000
+Message-ID: <201033.rc1020913217@nixpkgs.nixlore.dev>
+In-Reply-To: <201033.patch.7370fcf51783@nixpkgs.nixlore.dev>
+References: <201033@nixpkgs.nixlore.dev> <201033.patch.7370fcf51783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201038/commits/eb6b16d6ce61376b042fd233115ca1cbf5efa7c2
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201033#discussion_r1020913217
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/flac/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+> diff --git a/nixos/modules/programs/firefox.nix b/nixos/modules/programs/firefox.nix
+> @@ -49,42 +51,106 @@ in {
+> [...]
+>      };
+>    };
+>  
+>    config = mkIf cfg.enable {
+> -    environment.systemPackages = [ cfg.package ];
+> +    environment.systemPackages = [
+> +      (cfg.package.override {
+> +        extraPrefs = cfg.autoConfig;
 
-diff --git a/pkgs/development/ocaml-modules/flac/default.nix b/pkgs/development/ocaml-modules/flac/default.nix
-index e08841ac32fe..d79416b7053a 100644
---- a/pkgs/development/ocaml-modules/flac/default.nix
-+++ b/pkgs/development/ocaml-modules/flac/default.nix
-@@ -2,15 +2,13 @@
- 
- buildDunePackage rec {
-   pname = "flac";
--  version = "0.3.0";
--
--  useDune2 = true;
-+  version = "0.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "savonet";
-     repo = "ocaml-flac";
-     rev = "v${version}";
--    sha256 = "06gfbrp30sdxigzkix83y1b610ljzik6rrxmbl3ppmpx4dqlwnxa";
-+    sha256 = "sha256-oMmxZtphEX/OPfyTumjkWQJidAjSRqriygaTjVJTCG0=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+Firefox may support read this from etc. https://bugzilla.mozilla.org/show_bug.cgi?id=1170092 We can also apply the patch.
