@@ -1,151 +1,66 @@
 From: "Alexandre Acebedo" <alexandre@acebedo.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/asusctl: init
-Date: Sun, 13 Nov 2022 21:06:22 +0000
-Message-ID: <201081.patch.8f7537e34fda@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/rog-control-center: init
+Date: Sun, 13 Nov 2022 21:06:23 +0000
+Message-ID: <201081.patch.0905acf06944@nixpkgs.nixlore.dev>
 In-Reply-To: <201081@nixpkgs.nixlore.dev>
 References: <201081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201081/commits/8f7537e34fdaa2d1e0dda57e36a1b93e91449757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201081/commits/0905acf06944ac5b6b38723b7b15963213e34df6
 X-GitHub-Login: aacebedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix             |   1 +
- nixos/modules/services/hardware/asusd.nix | 114 ++++++++++++++++++++++
- 2 files changed, 115 insertions(+)
- create mode 100644 nixos/modules/services/hardware/asusd.nix
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/rog-control-center.nix | 29 +++++++++++++++++++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 nixos/modules/programs/rog-control-center.nix
 
 diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 765a532407f7..f691d74bfd22 100644
+index f691d74bfd22..f7321904170a 100644
 --- a/nixos/modules/module-list.nix
 +++ b/nixos/modules/module-list.nix
-@@ -450,6 +450,7 @@
-   ./services/hardware/acpid.nix
-   ./services/hardware/actkbd.nix
-   ./services/hardware/argonone.nix
-+  ./services/hardware/asusd.nix
-   ./services/hardware/auto-cpufreq.nix
-   ./services/hardware/bluetooth.nix
-   ./services/hardware/bolt.nix
-diff --git a/nixos/modules/services/hardware/asusd.nix b/nixos/modules/services/hardware/asusd.nix
+@@ -211,6 +211,7 @@
+   ./programs/plotinus.nix
+   ./programs/proxychains.nix
+   ./programs/qt5ct.nix
++  ./programs/rog-control-center.nix
+   ./programs/rust-motd.nix
+   ./programs/screen.nix
+   ./programs/sedutil.nix
+diff --git a/nixos/modules/programs/rog-control-center.nix b/nixos/modules/programs/rog-control-center.nix
 new file mode 100644
-index 000000000000..f0751c440251
+index 000000000000..4aef5143ac7f
 --- /dev/null
-+++ b/nixos/modules/services/hardware/asusd.nix
-@@ -0,0 +1,114 @@
++++ b/nixos/modules/programs/rog-control-center.nix
+@@ -0,0 +1,29 @@
 +{ config, lib, pkgs, ... }:
 +
 +let
-+  cfg = config.services.asusd;
-+  json = pkgs.formats.json { };
-+  toml = pkgs.formats.toml { };
++  cfg = config.programs.rog-control-center;
 +in
 +{
 +  options = {
-+    services.asusd = {
-+      enable = lib.mkEnableOption (lib.mdDoc "the asusd service for ASUS ROG laptops");
++    programs.rog-control-center = {
++      enable = lib.mkEnableOption (lib.mdDoc "the rog-control-center application");
 +
-+      enableUserService = lib.mkOption {
-+        type = lib.types.bool;
++      autoStart = lib.mkOption {
 +        default = false;
-+        description = lib.mdDoc ''
-+          Activate the asusd-user service.
-+        '';
-+      };
-+
-+      animeConfig = lib.mkOption {
-+        type = json.type;
-+        default = { };
-+        description = lib.mdDoc ''
-+          The content of /etc/asusd/anime.conf.
-+          See https://asus-linux.org/asusctl/#anime-control.
-+        '';
-+      };
-+
-+      asusdConfig = lib.mkOption {
-+        type = json.type;
-+        default = { };
-+        description = lib.mdDoc ''
-+          The content of /etc/asusd/asusd.conf.
-+          See https://asus-linux.org/asusctl/.
-+        '';
-+      };
-+
-+      auraConfig = lib.mkOption {
-+        type = json.type;
-+        default = { };
-+        description = lib.mdDoc ''
-+          The content of /etc/asusd/aura.conf.
-+          See https://asus-linux.org/asusctl/#led-keyboard-control.
-+        '';
-+      };
-+
-+      profileConfig = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-+        default = "";
-+        description = lib.mdDoc ''
-+          The content of /etc/asusd/profile.conf.
-+          See https://asus-linux.org/asusctl/#profiles.
-+        '';
-+      };
-+
-+      ledModesConfig = lib.mkOption {
-+        type = lib.types.nullOr toml.type;
-+        default = null;
-+        description = lib.mdDoc ''
-+          The content of /etc/asusd/asusd-ledmodes.toml. Leave `null` to use default settings.
-+          See https://asus-linux.org/asusctl/#led-keyboard-control.
-+        '';
-+      };
-+
-+      userLedModesConfig = lib.mkOption {
-+        type = lib.types.nullOr toml.type;
-+        default = null;
-+        description = lib.mdDoc ''
-+          The content of /etc/asusd/asusd-user-ledmodes.toml.
-+          See https://asus-linux.org/asusctl/#led-keyboard-control.
-+        '';
++        type = lib.types.bool;
++        description = lib.mdDoc "Whether rog-control-center should be started automatically.";
 +      };
 +    };
 +  };
 +
 +  config = lib.mkIf cfg.enable {
-+    environment.systemPackages = [ pkgs.asusctl ];
++    environment.systemPackages = [
++      pkgs.asusctl
++      (lib.mkIf cfg.autoStart (pkgs.makeAutostartItem { name = "rog-control-center"; package = pkgs.asusctl; }))
++    ];
 +
-+    environment.etc =
-+      let
-+        maybeConfig = name: cfg: lib.mkIf (cfg != { }) {
-+          source = json.generate name cfg;
-+          mode = "0644";
-+        };
-+      in
-+      {
-+        "asusd/anime.conf" = maybeConfig "anime.conf" cfg.animeConfig;
-+        "asusd/asusd.conf" = maybeConfig "asusd.conf" cfg.asusdConfig;
-+        "asusd/aura.conf" = maybeConfig "aura.conf" cfg.auraConfig;
-+        "asusd/profile.conf" = lib.mkIf (cfg.profileConfig != null) {
-+          source = pkgs.writeText "profile.conf" cfg.profileConfig;
-+          mode = "0644";
-+        };
-+        "asusd/asusd-ledmodes.toml" = {
-+          source =
-+            if cfg.ledModesConfig == null
-+            then "${pkgs.asusctl}/share/asusd/data/asusd-ledmodes.toml"
-+            else toml.generate "asusd-ledmodes.toml" cfg.ledModesConfig;
-+          mode = "0644";
-+        };
-+      };
-+
-+    services.dbus.enable = true;
-+    systemd.packages = [ pkgs.asusctl ];
-+    services.dbus.packages = [ pkgs.asusctl ];
-+    services.udev.packages = [ pkgs.asusctl ];
-+    services.supergfxd.enable = true;
-+
-+    systemd.user.services.asusd-user.enable = cfg.enableUserService;
++    services.asusd.enable = true;
 +  };
 +
 +  meta.maintainers = pkgs.asusctl.meta.maintainers;
