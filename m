@@ -1,24 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bobcat: Fix build on aarch64-linux
-Date: Sun, 13 Nov 2022 15:19:46 +0000
-Message-ID: <201003.rc1020919893@nixpkgs.nixlore.dev>
-In-Reply-To: <201003.patch.f933aea9e194@nixpkgs.nixlore.dev>
-References: <201003@nixpkgs.nixlore.dev> <201003.patch.f933aea9e194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oneDNN: 2.3.2 -> 2.5.2
+Date: Sun, 13 Nov 2022 15:24:34 +0000
+Message-ID: <200665.merged.1668353074@nixpkgs.nixlore.dev>
+In-Reply-To: <200665@nixpkgs.nixlore.dev>
+References: <200665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201003#discussion_r1020919893
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200665
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/bobcat/default.nix b/pkgs/development/libraries/bobcat/default.nix
-> @@ -24,6 +24,9 @@ stdenv.mkDerivation rec {
->    postPatch = ''
->      substituteInPlace INSTALL.im --replace /usr $out
->      patchShebangs .
-> +  '' + lib.optionalString (with stdenv.targetPlatform; isAarch64 && isLinux) ''
-> +    # have to link to static gcc lib on aarch64-linux explicitly
-> +    substituteInPlace icmake/libraries --replace 'g_sharedLibReq' 'g_sharedLibReq + " -lgcc"'
-
-Are you sure this isn't better done through `NIX_CFLAGS_LINK` or `NIX_LDFLAGS`?
+Merged into master as 59ec549afab235675c52b2e7075d22cc8d494b3c.
