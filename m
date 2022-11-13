@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] efivar: fix build on i686, use clickable homepage
-Date: Sun, 13 Nov 2022 08:04:22 +0000
-Message-ID: <200916.closed.1668326662@nixpkgs.nixlore.dev>
-In-Reply-To: <200916@nixpkgs.nixlore.dev>
-References: <200916@nixpkgs.nixlore.dev>
+Subject: Re: php-fileinfo-8.1.14 fails to build
+Date: Sun, 13 Nov 2022 08:32:33 +0000
+Message-ID: <200864.c1312671011@nixpkgs.nixlore.dev>
+In-Reply-To: <200864@nixpkgs.nixlore.dev>
+References: <200864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200916
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200864#issuecomment-1312671011
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Yeah, not sure what's going on there. Still builds on latest (as of writing) `master` for me.
