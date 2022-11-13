@@ -1,49 +1,63 @@
 From: "hacker1024" <hacker1024@users.sourceforge.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/78] flutter: Rename "self" to "unwrapped" in main derivation
-Date: Sun, 13 Nov 2022 13:25:55 +0000
-Message-ID: <201027.patch.cedcb0b77293@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/78] flutter.mkFlutterApp: Don't use autoPatchelf on package cache
+Date: Sun, 13 Nov 2022 13:25:56 +0000
+Message-ID: <201027.patch.8f9aa6b18bef@nixpkgs.nixlore.dev>
 In-Reply-To: <201027@nixpkgs.nixlore.dev>
 References: <201027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201027/commits/cedcb0b7729390eb6dc3c32734a58485d2b090ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201027/commits/8f9aa6b18befaa6bd6f5cb1a328a9528bc4bd761
 X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+While this may be beneficial for packages that ship native binaries, this causes issues due to Flutter packages that have inappropriately uploaded build artifacts (such as those from example subprojects) to pub.dev.
 ---
- pkgs/development/compilers/flutter/flutter.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/build-support/flutter/default.nix | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
 
-diff --git a/pkgs/development/compilers/flutter/flutter.nix b/pkgs/development/compilers/flutter/flutter.nix
-index 007c10998b30..e332af2e3560 100644
---- a/pkgs/development/compilers/flutter/flutter.nix
-+++ b/pkgs/development/compilers/flutter/flutter.nix
-@@ -24,7 +24,7 @@ let
-     libepoxy
-   ];
+diff --git a/pkgs/build-support/flutter/default.nix b/pkgs/build-support/flutter/default.nix
+index 6d756ea188a0..379953b6dfc9 100644
+--- a/pkgs/build-support/flutter/default.nix
++++ b/pkgs/build-support/flutter/default.nix
+@@ -1,6 +1,5 @@
+ { lib
+ , stdenvNoCC
+-, autoPatchelfHook
+ , nukeReferences
+ , llvmPackages_13
+ , cacert
+@@ -111,12 +110,10 @@ let
  
--  self =
-+  unwrapped =
-     stdenv.mkDerivation {
-       name = "flutter-${version}-unwrapped";
-       inherit src patches version;
-@@ -108,9 +108,9 @@ let
-         # The derivation containing the original Flutter SDK files.
-         # When other derivations wrap this one, any unmodified files
-         # found here should be included as-is, for tooling compatibility.
--        sdk = self;
-+        sdk = unwrapped;
-         mkFlutterApp = callPackage ../../../build-support/flutter {
--          flutter = callPackage ./wrapper.nix { flutter = self; };
-+          flutter = callPackage ./wrapper.nix { flutter = unwrapped; };
-         };
-       };
+   });
  
-@@ -128,4 +128,4 @@ let
-     }
-   ;
- in
--self
-+unwrapped
+-  nativeBuildInputs = [ flutter autoPatchelfHook ] ++ lib.optionals (args ? nativeBuildInputs) args.nativeBuildInputs;
++  nativeBuildInputs = [ flutter ] ++ lib.optionals (args ? nativeBuildInputs) args.nativeBuildInputs;
+ 
+   buildInputs = lib.optionals (args ? buildInputs) args.buildInputs;
+ 
+-  dontAutoPatchelf = true;
+-
+   configurePhase = ''
+     runHook preConfigure
+ 
+@@ -152,8 +149,6 @@ let
+     # prepare
+     export HOME="$depsFolder"
+ 
+-    # binaries need to be patched
+-    autoPatchelf -- "$depsFolder"
+ 
+     runHook postConfigure
+   '';
+@@ -187,9 +182,6 @@ let
+       ln -s $f $out/bin/$(basename $f)
+     done
+ 
+-    # this confuses autopatchelf hook otherwise
+-    rm -rf "$depsFolder"
+-
+     # make *.so executable
+     find $out/app -iname "*.so" -type f -exec chmod +x {} +
+ 
