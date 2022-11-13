@@ -1,39 +1,64 @@
 From: "hacker1024" <hacker1024@users.sourceforge.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/78] flutter.mkFlutterApp: Add Git to nativeBuildInputs
-Date: Sun, 13 Nov 2022 13:25:58 +0000
-Message-ID: <201027.patch.30caca083912@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/78] flutter: Use existing libdeflate derivation
+Date: Sun, 13 Nov 2022 13:25:59 +0000
+Message-ID: <201027.patch.1b2cac51b294@nixpkgs.nixlore.dev>
 In-Reply-To: <201027@nixpkgs.nixlore.dev>
 References: <201027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201027/commits/30caca083912d28bcb9cd6f62e505a59afc9cf5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201027/commits/1b2cac51b2941b7e5bee2c10ce10de3f0fb7dc71
 X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The deterministic Git script depends on it.
 ---
- pkgs/build-support/flutter/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../flutter/packages/libdeflate/default.nix     | 17 -----------------
+ pkgs/development/compilers/flutter/wrapper.nix  |  3 ++-
+ 2 files changed, 2 insertions(+), 18 deletions(-)
+ delete mode 100644 pkgs/development/compilers/flutter/packages/libdeflate/default.nix
 
-diff --git a/pkgs/build-support/flutter/default.nix b/pkgs/build-support/flutter/default.nix
-index d63be4d061a4..c0065d03226b 100644
---- a/pkgs/build-support/flutter/default.nix
-+++ b/pkgs/build-support/flutter/default.nix
-@@ -4,6 +4,7 @@
- , llvmPackages_13
- , cacert
- , flutter
-+, git
- }:
+diff --git a/pkgs/development/compilers/flutter/packages/libdeflate/default.nix b/pkgs/development/compilers/flutter/packages/libdeflate/default.nix
+deleted file mode 100644
+index c0b3cabbc9d6..000000000000
+--- a/pkgs/development/compilers/flutter/packages/libdeflate/default.nix
++++ /dev/null
+@@ -1,17 +0,0 @@
+-{ stdenv, fetchFromGitHub, cmake }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "libdeflate";
+-  version = "1.17";
+-
+-  src = fetchFromGitHub {
+-    owner = "ebiggers";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-tKs8feGbeodOID8FPIUc/1LfBz1p0oN1Jfkv2OnA2qc=";
+-  };
+-
+-  nativeBuildInputs = [ cmake ];
+-
+-  outputs = [ "bin" "dev" "out" ];
+-}
+diff --git a/pkgs/development/compilers/flutter/wrapper.nix b/pkgs/development/compilers/flutter/wrapper.nix
+index 35514c9cf930..b2e545e4a44d 100644
+--- a/pkgs/development/compilers/flutter/wrapper.nix
++++ b/pkgs/development/compilers/flutter/wrapper.nix
+@@ -19,6 +19,7 @@
+ , pango
+ , libX11
+ , xorgproto
++, libdeflate
+ , zlib
+ , cmake
+ , ninja
+@@ -47,7 +48,7 @@ let
+     libepoxy
+     pango
+     libX11
+-    (callPackage ./packages/libdeflate { })
++    libdeflate
+   ];
  
- # absolutely no mac support for now
-@@ -22,6 +23,7 @@ let
- 
-     nativeBuildInputs = [
-       flutter
-+      git
-       nukeReferences
-     ];
- 
+   # Development packages required for compilation.
