@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockstarter: init at unstable-2022-10-26
-Date: Sun, 13 Nov 2022 10:52:51 +0000
-Message-ID: <200139.c1312700998@nixpkgs.nixlore.dev>
-In-Reply-To: <200139@nixpkgs.nixlore.dev>
-References: <200139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamtinkerlaunch: init at 11.11
+Date: Sun, 13 Nov 2022 10:52:52 +0000
+Message-ID: <200157.c1312701001@nixpkgs.nixlore.dev>
+In-Reply-To: <200157@nixpkgs.nixlore.dev>
+References: <200157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200139#issuecomment-1312700998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200157#issuecomment-1312701001
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
