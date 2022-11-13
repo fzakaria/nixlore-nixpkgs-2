@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "pmarreck" <pmarreck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/nscd: add option to use nsncd, init nsncd
-Date: Sun, 13 Nov 2022 14:15:20 +0000
-Message-ID: <196917.c1312741511@nixpkgs.nixlore.dev>
-In-Reply-To: <196917@nixpkgs.nixlore.dev>
-References: <196917@nixpkgs.nixlore.dev>
+Subject: Re: fluffychat failed to build
+Date: Sun, 13 Nov 2022 15:10:49 +0000
+Message-ID: <196803.c1312753179@nixpkgs.nixlore.dev>
+In-Reply-To: <196803@nixpkgs.nixlore.dev>
+References: <196803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196917#issuecomment-1312741511
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196803#issuecomment-1312753179
+X-GitHub-Login: pmarreck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Flipping the default is something I'd like to do for the next release (after 22.11), but it needs some more changelog and documentation. See https://github.com/NixOS/nixpkgs/pull/197986.
+Same problem over here
