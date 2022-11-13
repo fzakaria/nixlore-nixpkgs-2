@@ -1,41 +1,58 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.apache-beam: fix for dill 0.3.6
-Date: Sun, 13 Nov 2022 10:41:58 +0000
-Message-ID: <201004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.apache-beam: fix for dill 0.3.6
+Date: Sun, 13 Nov 2022 10:41:59 +0000
+Message-ID: <201004.patch.7dd0719b2ffe@nixpkgs.nixlore.dev>
+In-Reply-To: <201004@nixpkgs.nixlore.dev>
+References: <201004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201004/commits/7dd0719b2ffe3654ab677e1fd66f235658ef7cf7
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Fixes https://github.com/NixOS/nixpkgs/issues/200985. The regression is due to https://github.com/NixOS/nixpkgs/pull/198883. Patch used is from https://github.com/apache/beam/pull/24143.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201004
-base-commit: 8db9c4ed3f50ef208f8ce4b4048b4574dcfeb5e3
+ .../python-modules/apache-beam/default.nix        | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/pkgs/development/python-modules/apache-beam/default.nix b/pkgs/development/python-modules/apache-beam/default.nix
+index ec7555b22492..612cb70d6f65 100644
+--- a/pkgs/development/python-modules/apache-beam/default.nix
++++ b/pkgs/development/python-modules/apache-beam/default.nix
+@@ -5,6 +5,7 @@
+ , dill
+ , fastavro
+ , fetchFromGitHub
++, fetchpatch
+ , freezegun
+ , grpcio
+ , grpcio-tools
+@@ -53,6 +54,16 @@ buildPythonPackage rec {
+     sha256 = "sha256-0S7Dj6PMSbZkEAY6ZLUpKVfe/tFxsq60TTAFj0Qhtv0=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      # https://github.com/apache/beam/pull/24143
++      name = "fix-for-dill-0.3.6.patch";
++      url = "https://github.com/apache/beam/commit/7e014435b816015d21cc07f3f6c80809f3d8023d.patch";
++      hash = "sha256-iUmnzrItTFM98w3mpadzrmtI3t0fucpSujAg/6qxCGk=";
++      stripLen = 2;
++    })
++  ];
++
+   pythonRelaxDeps = [
+     # See https://github.com/NixOS/nixpkgs/issues/156957
+     "dill"
+@@ -138,6 +149,10 @@ buildPythonPackage rec {
+     "apache_beam/runners/portability/flink_runner_test.py"
+     "apache_beam/runners/portability/samza_runner_test.py"
+     "apache_beam/runners/portability/spark_runner_test.py"
++
++    # Fails starting from dill 0.3.6 because it tries to pickle pytest globals:
++    # https://github.com/uqfoundation/dill/issues/482#issuecomment-1139017499.
++    "apache_beam/transforms/window_test.py"
+   ];
+ 
+   disabledTests = [
