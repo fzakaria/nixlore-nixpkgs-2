@@ -1,17 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.domeneshop: 0.4.2 -> 0.4.3
-Date: Sun, 13 Nov 2022 11:05:00 +0000
-Message-ID: <200681.c1312703394@nixpkgs.nixlore.dev>
-In-Reply-To: <200681@nixpkgs.nixlore.dev>
-References: <200681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform-providers.gitlab: 3.18.0 -> 3.19.0
+Date: Sun, 13 Nov 2022 11:13:37 +0000
+Message-ID: <200642.c1312704895@nixpkgs.nixlore.dev>
+In-Reply-To: <200642@nixpkgs.nixlore.dev>
+References: <200642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200681#issuecomment-1312703394
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200642#issuecomment-1312704895
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [urllib3 roadmap](https://urllib3.readthedocs.io/en/1.26.12/v2-roadmap.html) doesn't mention a date for 2.x, unfortunately. The removal of `urllib3[secure]` will primarily affect modules which are not maintained. 
-
-From my point of view we should not add `urllib3-secure-extra` but simply patch `urllib3[secure]` out in the affected modules.
+Could you cherry pick this? https://github.com/NixOS/nixpkgs/commit/f4c035eaccee30d9bec92c12eb68feb3c7dbc2d7
+I have tested it on my dotfiles.
