@@ -1,17 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {montserrat,b612}: fix build
-Date: Sun, 13 Nov 2022 09:03:37 +0000
-Message-ID: <200953.c1312678611@nixpkgs.nixlore.dev>
-In-Reply-To: <200953@nixpkgs.nixlore.dev>
-References: <200953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deltachat-desktop: 1.30.1 -> 1.34.0
+Date: Sun, 13 Nov 2022 09:13:26 +0000
+Message-ID: <200981.c1312681071@nixpkgs.nixlore.dev>
+In-Reply-To: <200981@nixpkgs.nixlore.dev>
+References: <200981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200953#issuecomment-1312678611
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200981#issuecomment-1312681071
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you would ask me what would be my preference when it comes to such derivation, I would definitely choose [this way](https://github.com/NixOS/nixpkgs/blob/master/pkgs/data/fonts/hubot-sans/default.nix). Why? Because it's easier for a newcomer to understand what is going on, and there is no need to deal with extra commands.
+Result of `nixpkgs-review pr 200981` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I also think it's better because when using `fetchFromGitHub`, it uncompress the whole archive in `$out` (while usually when installing font, we only need a subset of those files; *.ttf only for example), while it's not necessary, and then afterwards, we need to clean out the extra files... which is IMHO cumbersome.
+  1 package built:
+
+- deltachat-desktop
