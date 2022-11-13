@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jitsi-videobridge: add openssl to LD_LIBRARY_PATH
-Date: Sun, 13 Nov 2022 00:34:42 +0000
-Message-ID: <193590.merged.1668299682@nixpkgs.nixlore.dev>
-In-Reply-To: <193590@nixpkgs.nixlore.dev>
-References: <193590@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_=F0=9F=A6=9D_NixOS_22.11_-_Release_schedule?=
+Date: Sun, 13 Nov 2022 00:59:12 +0000
+Message-ID: <193585.c1312607393@nixpkgs.nixlore.dev>
+In-Reply-To: <193585@nixpkgs.nixlore.dev>
+References: <193585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193590
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193585#issuecomment-1312607393
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f44b97d0151fca4abb8febaf914c4b5f08ef747.
+That staging-next has been opened earlier today and that means `staging` is now free to receive breaking changes again. They will not arrive in the release.
+
+We started staging-next two days early due to the available compute capacity on hydra, but if there are still changes that should pass through there they can still be targeted at `staging-next`.
