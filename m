@@ -1,43 +1,39 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] xmlada, gprbuild, gnatcoll-*: 22.0.0 -> 23.0.0
-Date: Sun, 13 Nov 2022 13:20:33 +0000
-Message-ID: <201026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] xmlada: 22.0.0 -> 23.0.0
+Date: Sun, 13 Nov 2022 13:20:34 +0000
+Message-ID: <201026.patch.a1acb6368b46@nixpkgs.nixlore.dev>
+In-Reply-To: <201026@nixpkgs.nixlore.dev>
+References: <201026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201026/commits/a1acb6368b4668c5d87e9f8ed117c9e4ce91130c
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Closes #197008.
-
-ada-mode broken for unrelated reasons: #201017.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201026
-base-commit: 890b241276a25e4e8fb9077b35fd29e50a79c9ad
+ pkgs/development/libraries/ada/xmlada/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/ada/xmlada/default.nix b/pkgs/development/libraries/ada/xmlada/default.nix
+index cd0aad61d403..e80371e092e8 100644
+--- a/pkgs/development/libraries/ada/xmlada/default.nix
++++ b/pkgs/development/libraries/ada/xmlada/default.nix
+@@ -9,14 +9,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xmlada";
+-  version = "22.0.0";
++  version = "23.0.0";
+ 
+   src = fetchFromGitHub {
+     name = "xmlada-${version}-src";
+     owner = "AdaCore";
+     repo = "xmlada";
+     rev = "v${version}";
+-    sha256 = "1pg6m0sfc1vwvd18r80jv2vwrsb2qgvyl8jmmrmpbdni0npx0kv3";
++    sha256 = "sha256-covcSwlQQjRKTv0DdMEgahXXlch0TeKnvSyOsGO9+e0=";
+   };
+ 
+   nativeBuildInputs = [
