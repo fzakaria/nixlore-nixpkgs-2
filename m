@@ -1,15 +1,23 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "PetarKirov" <PetarKirov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] edk2: fix build on x86_64-darwin
-Date: Sun, 13 Nov 2022 12:48:19 +0000
-Message-ID: <199940.c1312723127@nixpkgs.nixlore.dev>
-In-Reply-To: <199940@nixpkgs.nixlore.dev>
-References: <199940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.05] linuxKernel.kernels.linux_5_19: drop
+Date: Sun, 13 Nov 2022 13:11:51 +0000
+Message-ID: <199754.rc1020901028@nixpkgs.nixlore.dev>
+In-Reply-To: <199754.patch.c15fe8cb3b62@nixpkgs.nixlore.dev>
+References: <199754@nixpkgs.nixlore.dev> <199754.patch.c15fe8cb3b62@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199940#issuecomment-1312723127
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199754#discussion_r1020901028
+X-GitHub-Login: PetarKirov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LunNova I’ll take a look at it. The other edk2 packages don’t support aarch64-darwin, so the fix may be to limit edk2-uefi-shell similarly.
+> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+> @@ -217,7 +217,7 @@ in {
+>    zfsStable = common {
+>      # check the release notes for compatible kernels
+>      kernelCompatible = kernel.kernelOlder "5.20";
+> -    latestCompatibleLinuxPackages = linuxPackages_5_19;
+> +    latestCompatibleLinuxPackages = linuxPackages_5_15;
+
+:cry:
