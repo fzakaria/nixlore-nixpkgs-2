@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove outdated protobuf versions
-Date: Sat, 12 Nov 2022 14:40:56 +0000
-Message-ID: <193370.c1312496670@nixpkgs.nixlore.dev>
-In-Reply-To: <193370@nixpkgs.nixlore.dev>
-References: <193370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/chisel-server: add module
+Date: Sun, 13 Nov 2022 11:02:34 +0000
+Message-ID: <193553.merged.1668337354@nixpkgs.nixlore.dev>
+In-Reply-To: <193553@nixpkgs.nixlore.dev>
+References: <193553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193370#issuecomment-1312496670
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193553
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Their master is on 3.21.8 right now
-https://github.com/NationalSecurityAgency/ghidra/blob/master/Ghidra/Debug/Debugger-gadp/build.gradle#L36
-but the tagged versions are still on the old one.
+Merged into master as 159d73f7a3b69841ccd587d439341d78f8c859c6.
