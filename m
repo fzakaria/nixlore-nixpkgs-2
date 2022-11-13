@@ -1,27 +1,16 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "evanjs" <evanjs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docs/stdenv: Document updateScript features
-Date: Sun, 13 Nov 2022 01:48:14 +0000
-Message-ID: <200951.rc1020827730@nixpkgs.nixlore.dev>
-In-Reply-To: <200951.rc1020822213@nixpkgs.nixlore.dev>
-References: <200951@nixpkgs.nixlore.dev> <200951.rc1020822213@nixpkgs.nixlore.dev>
+Subject: Re: Trying to launch polychomatic getting error [qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""]
+Date: Sun, 13 Nov 2022 01:49:01 +0000
+Message-ID: <200780.c1312614984@nixpkgs.nixlore.dev>
+In-Reply-To: <200780@nixpkgs.nixlore.dev>
+References: <200780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200951#discussion_r1020827730
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200780#issuecomment-1312614984
+X-GitHub-Login: evanjs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -309,13 +309,51 @@ The attribute can also contain a list, a script followed by arguments to be pass
-> [...]
->  The script will be usually run from the root of the Nixpkgs repository but you should not rely on that. Also note that the update scripts will be run in parallel by default; you should avoid running `git commit` or any other commands that cannot handle that.
->  :::
->  
-> -For information about how to run the updates, execute `nix-shell maintainers/scripts/update.nix`.
-> +`maintainers/scripts/update.nix` also supports automatically creating commits when running it with `--argstr commit true`. Update scripts can opt to override the commit contents by adding `commit` to `supportedFeatures` and [modifying the script accordingly](#var-passthru-updateScript-commit). It might be useful, for example, for including news link in the commit message.
-> +
-> +##### Supported features {#var-passthru-updateScript-supported-features}
-> +###### `commit` {#var-passthru-updateScript-commit}
-
-This explanation could be more verbose. I had difficulty in understanding the idea initially. Maybe the explanation found in the linked comment can be added to this PR.
+#200782
+Didn't see the issue/PR linked elsewhere
