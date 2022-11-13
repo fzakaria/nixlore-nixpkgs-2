@@ -1,94 +1,87 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libgovirt: 0.3.8 -> 0.3.9
-Date: Sun, 13 Nov 2022 23:32:29 +0000
-Message-ID: <201098.patch.e3f1ba45e276@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] virt-viewer: migrate to libsoup_3
+Date: Sun, 13 Nov 2022 23:32:30 +0000
+Message-ID: <201098.patch.ef78c0811bff@nixpkgs.nixlore.dev>
 In-Reply-To: <201098@nixpkgs.nixlore.dev>
 References: <201098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201098/commits/e3f1ba45e27629e91defb2bcbdcc83f7ca2003e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201098/commits/ef78c0811bffeb9096f41ee1aea06b21bd266d3d
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../virtualization/libgovirt/default.nix      | 19 ++++++++++---------
- .../libgovirt/no-version-script-ld-flag.patch | 14 --------------
- 2 files changed, 10 insertions(+), 23 deletions(-)
- delete mode 100644 pkgs/applications/virtualization/libgovirt/no-version-script-ld-flag.patch
+ .../virtualization/virt-viewer/default.nix    | 23 ++++++++++---------
+ 1 file changed, 12 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/libgovirt/default.nix b/pkgs/applications/virtualization/libgovirt/default.nix
-index 0815781c21f7..b23e4a62feca 100644
---- a/pkgs/applications/virtualization/libgovirt/default.nix
-+++ b/pkgs/applications/virtualization/libgovirt/default.nix
-@@ -3,29 +3,28 @@
- , fetchurl
- , glib
- , gnome
--, librest
-+, librest_1_0
- , libsoup
-+, meson
-+, ninja
+diff --git a/pkgs/applications/virtualization/virt-viewer/default.nix b/pkgs/applications/virtualization/virt-viewer/default.nix
+index 2e8aa34286a6..78556bd6d1a4 100644
+--- a/pkgs/applications/virtualization/virt-viewer/default.nix
++++ b/pkgs/applications/virtualization/virt-viewer/default.nix
+@@ -19,8 +19,8 @@
  , pkg-config
- , gobject-introspection
- }:
+ , python3
+ , shared-mime-info
+-# https://gitlab.com/virt-viewer/virt-viewer/-/issues/88
+-, spice-gtk_libsoup2 ? null
++  # https://gitlab.com/virt-viewer/virt-viewer/-/issues/88
++, spice-gtk ? null
+ , spice-protocol ? null
+ , spiceSupport ? true
+ , vte
+@@ -29,9 +29,9 @@
  
- stdenv.mkDerivation rec {
-   pname = "libgovirt";
--  version = "0.3.8";
-+  version = "0.3.9";
+ assert spiceSupport -> (
+   gdbm != null
+-  && (stdenv.isLinux -> libcap != null)
+-  && spice-gtk_libsoup2 != null
+-  && spice-protocol != null
++    && (stdenv.isLinux -> libcap != null)
++    && spice-gtk != null
++    && spice-protocol != null
+ );
  
-   outputs = [ "out" "dev" ];
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/libgovirt/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "HckYYikXa9+p8l/Y+oLAoFi2pgwcyAfHUH7IqTwPHfg=";
-+    sha256 = "sha256-sS/DV58tAH5D/vHcwPSz+MEHDC+2o/WLI8U8dmJDIXw=";
+ with lib;
+@@ -46,11 +46,10 @@ stdenv.mkDerivation rec {
    };
  
--  patches = lib.optionals stdenv.isDarwin [
--    # The flag breaks the build on darwin and doesn't seem necessary
--    ./no-version-script-ld-flag.patch
--  ];
--
-   nativeBuildInputs = [
-+    meson
-+    ninja
-     pkg-config
-     gobject-introspection
-   ];
-@@ -36,9 +35,11 @@ stdenv.mkDerivation rec {
- 
-   propagatedBuildInputs = [
-     glib
--    librest
-+    librest_1_0
+   patches = [
+-    # Fix build with meson 0.61
+-    # https://gitlab.com/virt-viewer/virt-viewer/-/merge_requests/117
++    # Fix build with libsoup 3 and meson 0.61
+     (fetchpatch {
+-      url = "https://gitlab.com/virt-viewer/virt-viewer/-/commit/ed19e51407bee53988878a6ebed4e7279d00b1a1.patch";
+-      sha256 = "sha256-3AbnkbhWOh0aNjUkmVoSV/9jFQtvTllOr7plnkntb2o=";
++      url = "https://github.com/archlinux/svntogit-community/raw/895834eb7e811ca29b19b5812a2c412a5b705cf5/trunk/rest.diff";
++      sha256 = "sha256-aOV/WOHT1L0N+o+L+qH8CibJQrtUVqCvBZBF1nZYwG0=";
+     })
    ];
  
-+  NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-Wno-error";
+@@ -78,14 +77,14 @@ stdenv.mkDerivation rec {
+     vte
+   ] ++ optionals spiceSupport ([
+     gdbm
+-    spice-gtk_libsoup2
++    spice-gtk
+     spice-protocol
+   ] ++ optionals stdenv.isLinux [
+     libcap
+   ]);
+ 
+   # Required for USB redirection PolicyKit rules file
+-  propagatedUserEnvPkgs = optional spiceSupport spice-gtk_libsoup2;
++  propagatedUserEnvPkgs = optional spiceSupport spice-gtk;
+ 
+   strictDeps = true;
+ 
+@@ -93,6 +92,8 @@ stdenv.mkDerivation rec {
+     patchShebangs build-aux/post_install.py
+   '';
+ 
++  NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
 +
-   enableParallelBuilding = true;
- 
-   passthru = {
-diff --git a/pkgs/applications/virtualization/libgovirt/no-version-script-ld-flag.patch b/pkgs/applications/virtualization/libgovirt/no-version-script-ld-flag.patch
-deleted file mode 100644
-index a837c3bf0642..000000000000
---- a/pkgs/applications/virtualization/libgovirt/no-version-script-ld-flag.patch
-+++ /dev/null
-@@ -1,14 +0,0 @@
----- a/govirt/Makefile.in
--+++ b/govirt/Makefile.in
--@@ -511,8 +511,7 @@
-- libgovirt_la_LDFLAGS = \
-- 	-version-info $(LT_CURRENT):$(LT_REVISION):$(LT_AGE)	\
-- 	-export-dynamic						\
---	-no-undefined						\
---	-Wl,--version-script=$(srcdir)/govirt.sym
--+	-no-undefined
-- 
-- libgovirt_la_CFLAGS = \
-- 	$(WARNINGFLAGS_C)
--
--Diff finished.  Fri Oct 28 10:36:38 2022
+   meta = {
+     description = "A viewer for remote virtual machines";
+     maintainers = with maintainers; [ raskin atemu ];
