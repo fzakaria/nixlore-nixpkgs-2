@@ -1,17 +1,19 @@
-From: "iblech" <iblech@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Bug]: `pkgs.man` is attempting to output bold characters even when its output is not a tty
-Date: Sun, 13 Nov 2022 16:41:07 +0000
-Message-ID: <200753.c1312772292@nixpkgs.nixlore.dev>
-In-Reply-To: <200753@nixpkgs.nixlore.dev>
-References: <200753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mold: 1.6.0 -> 1.7.0
+Date: Sun, 13 Nov 2022 16:41:37 +0000
+Message-ID: <201045.c1312772385@nixpkgs.nixlore.dev>
+In-Reply-To: <201045@nixpkgs.nixlore.dev>
+References: <201045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200753#issuecomment-1312772292
-X-GitHub-Login: iblech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201045#issuecomment-1312772385
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding `"--with-col=col"` to the `configureFlags` in `pkgs/tools/misc/man-db/default.nix` solves this issue; however, because `col` is not available in the check environment, the tests fail.
+Result of `nixpkgs-review pr 201045` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Hence I am unsure how to proceed.
+  1 package built:
+
+- mold
