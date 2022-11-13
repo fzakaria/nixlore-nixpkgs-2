@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monolith: 2.6.2 -> 2.7.0
-Date: Sun, 13 Nov 2022 13:03:14 +0000
-Message-ID: <200869.merged.1668344594@nixpkgs.nixlore.dev>
-In-Reply-To: <200869@nixpkgs.nixlore.dev>
-References: <200869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mate.caja-extensions: Fix some crash caused by schema path
+Date: Sun, 13 Nov 2022 13:03:39 +0000
+Message-ID: <201020.c1312726022@nixpkgs.nixlore.dev>
+In-Reply-To: <201020@nixpkgs.nixlore.dev>
+References: <201020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200869
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201020#issuecomment-1312726022
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 901cedae378552f911ef1af121c02bfdaba8f694.
+@ofborg build mate.caja-with-extensions mate.caja-extensions
