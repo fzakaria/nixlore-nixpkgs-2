@@ -1,29 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloudPackages: init
-Date: Sun, 13 Nov 2022 17:59:26 +0000
-Message-ID: <197373.c1312786619@nixpkgs.nixlore.dev>
-In-Reply-To: <197373@nixpkgs.nixlore.dev>
-References: <197373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headlines: init at 0.7.2
+Date: Sun, 13 Nov 2022 20:32:27 +0000
+Message-ID: <197501.r1178294256@nixpkgs.nixlore.dev>
+In-Reply-To: <197501@nixpkgs.nixlore.dev>
+References: <197501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197373#issuecomment-1312786619
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197501#pullrequestreview-1178294256
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the doubled mention of the app ids if somehow required by the nextcloud module. maybe someone knows a bit cleaner or nicer syntax.
+Approved.
 
-What about
+builds with nix-review, and the binary runs
 
-```
-  services.nextcloud = {
-    [...]
-    extraApps = with pkgs.nextcloud25Packages.apps; {
-      inherit mail calendar contacts;
-    };
-    extraAppsEnable = true;
-  };
-```
-
-?
+Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
