@@ -1,15 +1,19 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] barrage: 1.0.5 -> 1.0.6
-Date: Sun, 13 Nov 2022 22:28:07 +0000
-Message-ID: <199266.merged.1668378487@nixpkgs.nixlore.dev>
-In-Reply-To: <199266@nixpkgs.nixlore.dev>
-References: <199266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discourse: 2.9.0.beta10 -> 2.9.0.beta11
+Date: Sun, 13 Nov 2022 22:35:40 +0000
+Message-ID: <199070.c1312840021@nixpkgs.nixlore.dev>
+In-Reply-To: <199070@nixpkgs.nixlore.dev>
+References: <199070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199266
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199070#issuecomment-1312840021
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81ada634ea14e4e16b0e30795d69117a3342001d.
+https://nvd.nist.gov/vuln/detail/CVE-2022-39378
+https://nvd.nist.gov/vuln/detail/CVE-2022-39356
+https://nvd.nist.gov/vuln/detail/CVE-2022-39241
+
+Backporting would be good. Perhaps better to run the update script afresh from the stable tree.
