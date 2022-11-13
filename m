@@ -1,41 +1,94 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] virt-viewer: migrate to libsoup_3
-Date: Sun, 13 Nov 2022 23:32:28 +0000
-Message-ID: <201098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libgovirt: 0.3.8 -> 0.3.9
+Date: Sun, 13 Nov 2022 23:32:29 +0000
+Message-ID: <201098.patch.e3f1ba45e276@nixpkgs.nixlore.dev>
+In-Reply-To: <201098@nixpkgs.nixlore.dev>
+References: <201098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201098/commits/e3f1ba45e27629e91defb2bcbdcc83f7ca2003e7
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-As in the title.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201098
-base-commit: b1250cd8da8aba83b20a139adaa57c032a0a92d5
+ .../virtualization/libgovirt/default.nix      | 19 ++++++++++---------
+ .../libgovirt/no-version-script-ld-flag.patch | 14 --------------
+ 2 files changed, 10 insertions(+), 23 deletions(-)
+ delete mode 100644 pkgs/applications/virtualization/libgovirt/no-version-script-ld-flag.patch
+
+diff --git a/pkgs/applications/virtualization/libgovirt/default.nix b/pkgs/applications/virtualization/libgovirt/default.nix
+index 0815781c21f7..b23e4a62feca 100644
+--- a/pkgs/applications/virtualization/libgovirt/default.nix
++++ b/pkgs/applications/virtualization/libgovirt/default.nix
+@@ -3,29 +3,28 @@
+ , fetchurl
+ , glib
+ , gnome
+-, librest
++, librest_1_0
+ , libsoup
++, meson
++, ninja
+ , pkg-config
+ , gobject-introspection
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libgovirt";
+-  version = "0.3.8";
++  version = "0.3.9";
+ 
+   outputs = [ "out" "dev" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/libgovirt/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "HckYYikXa9+p8l/Y+oLAoFi2pgwcyAfHUH7IqTwPHfg=";
++    sha256 = "sha256-sS/DV58tAH5D/vHcwPSz+MEHDC+2o/WLI8U8dmJDIXw=";
+   };
+ 
+-  patches = lib.optionals stdenv.isDarwin [
+-    # The flag breaks the build on darwin and doesn't seem necessary
+-    ./no-version-script-ld-flag.patch
+-  ];
+-
+   nativeBuildInputs = [
++    meson
++    ninja
+     pkg-config
+     gobject-introspection
+   ];
+@@ -36,9 +35,11 @@ stdenv.mkDerivation rec {
+ 
+   propagatedBuildInputs = [
+     glib
+-    librest
++    librest_1_0
+   ];
+ 
++  NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-Wno-error";
++
+   enableParallelBuilding = true;
+ 
+   passthru = {
+diff --git a/pkgs/applications/virtualization/libgovirt/no-version-script-ld-flag.patch b/pkgs/applications/virtualization/libgovirt/no-version-script-ld-flag.patch
+deleted file mode 100644
+index a837c3bf0642..000000000000
+--- a/pkgs/applications/virtualization/libgovirt/no-version-script-ld-flag.patch
++++ /dev/null
+@@ -1,14 +0,0 @@
+---- a/govirt/Makefile.in
+-+++ b/govirt/Makefile.in
+-@@ -511,8 +511,7 @@
+- libgovirt_la_LDFLAGS = \
+- 	-version-info $(LT_CURRENT):$(LT_REVISION):$(LT_AGE)	\
+- 	-export-dynamic						\
+--	-no-undefined						\
+--	-Wl,--version-script=$(srcdir)/govirt.sym
+-+	-no-undefined
+- 
+- libgovirt_la_CFLAGS = \
+- 	$(WARNINGFLAGS_C)
+-
+-Diff finished.  Fri Oct 28 10:36:38 2022
