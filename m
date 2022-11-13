@@ -1,17 +1,27 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/78] flutter: 3.3.3 -> 3.7.12, add Linux desktop support during development, improve wrapping, patching and determinism
-Date: Sun, 13 Nov 2022 20:11:17 +0000
-Message-ID: <201027.c1312810917@nixpkgs.nixlore.dev>
-In-Reply-To: <201027@nixpkgs.nixlore.dev>
-References: <201027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mold: 1.6.0 -> 1.7.0
+Date: Sun, 13 Nov 2022 20:12:23 +0000
+Message-ID: <201045.rc1020957471@nixpkgs.nixlore.dev>
+In-Reply-To: <201045.patch.50e6fbee5768@nixpkgs.nixlore.dev>
+References: <201045@nixpkgs.nixlore.dev> <201045.patch.50e6fbee5768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201027#issuecomment-1312810917
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201045#discussion_r1020957471
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 
+> diff --git a/pkgs/development/tools/mold/default.nix b/pkgs/development/tools/mold/default.nix
+> @@ -12,13 +12,13 @@
+> [...]
+> +  version = "1.7.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "rui314";
+>      repo = pname;
+>      rev = "v${version}";
+> -    hash = "sha256-IXXyZZw1Tp/s9YkPR5Y+A6LpvaRo+XfA8UJBtt5Bjmg=";
+> +    hash = "sha256-IXXyZZw1Tp/s9YkPR5Y+A6LpvaRo+XfA8UJBtt5Bjmh=";
 
-How are you packaging it? The FHS env won't work alone, you'll need to add CMake + other build tools to the PATH, as is done in the `flutter` launch wrapper.
+That doesn't look right, the hash should be completely different
