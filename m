@@ -1,12 +1,12 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] emacs.pkgs.ghc-mod: move to a dedicated directory
-Date: Sun, 13 Nov 2022 01:32:43 +0000
-Message-ID: <200961.patch.96b0956aeefa@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] emacs.pkgs.haskell-unicode-input-method: move to a dedicated directory
+Date: Sun, 13 Nov 2022 01:32:44 +0000
+Message-ID: <200961.patch.022ffab437d6@nixpkgs.nixlore.dev>
 In-Reply-To: <200961@nixpkgs.nixlore.dev>
 References: <200961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200961/commits/96b0956aeefa40741b65dcf5d57deb741ec3bba0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200961/commits/022ffab437d64bd9469a323ca4a9aeec3af3fdf4
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,74 +15,88 @@ Content-Transfer-Encoding: 8bit
 There is no tangible reason to pollute a file like manual-packages with full
 descriptions of expressions. `callPackage` exists for a reason :)
 ---
- .../emacs/elisp-packages/ghc-mod/default.nix  | 27 +++++++++++++++++++
- .../emacs/elisp-packages/manual-packages.nix  | 22 +--------------
- 2 files changed, 28 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/applications/editors/emacs/elisp-packages/ghc-mod/default.nix
+ .../haskell-unicode-input-method/default.nix  | 34 +++++++++++++++++++
+ .../emacs/elisp-packages/manual-packages.nix  | 29 +---------------
+ 2 files changed, 35 insertions(+), 28 deletions(-)
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/haskell-unicode-input-method/default.nix
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/ghc-mod/default.nix b/pkgs/applications/editors/emacs/elisp-packages/ghc-mod/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/haskell-unicode-input-method/default.nix b/pkgs/applications/editors/emacs/elisp-packages/haskell-unicode-input-method/default.nix
 new file mode 100644
-index 000000000000..533c63608ab7
+index 000000000000..1d9fa6a0c084
 --- /dev/null
-+++ b/pkgs/applications/editors/emacs/elisp-packages/ghc-mod/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/applications/editors/emacs/elisp-packages/haskell-unicode-input-method/default.nix
+@@ -0,0 +1,34 @@
 +{ lib
-+, pkgs
 +, melpaBuild
-+, haskellPackages
++, fetchFromGitHub
 +, writeText
 +}:
 +
-+melpaBuild {
-+  pname = "ghc";
++let
++  rev = "d8d168148c187ed19350bb7a1a190217c2915a63";
++in melpaBuild {
++  pname = "haskell-unicode-input-method";
++  version = "20110905.2307";
 +
-+  inherit (haskellPackages.ghc-mod) version src;
++  commit = rev;
 +
-+  packageRequires = [ haskell-mode ];
-+
-+  propagatedUserEnvPkgs = [ haskellPackages.ghc-mod ];
++  src = fetchFromGitHub {
++    owner = "roelvandijk";
++    repo = "emacs-haskell-unicode-input-method";
++    inherit rev;
++    sha256 = "09b7bg2s9aa4s8f2kdqs4xps3jxkq5wsvbi87ih8b6id38blhf78";
++  };
 +
 +  recipe = writeText "recipe" ''
-+    (ghc-mod :repo "DanielG/ghc-mod" :fetcher github :files ("elisp/*.el"))
-+  '';
++      (haskell-unicode-input-method
++       :repo "roelvandijk/emacs-haskell-unicode-input-method"
++       :fetcher github)
++    '';
 +
-+  fileSpecs = [ "elisp/*.el" ];
++  packageRequires = [];
 +
 +  meta = {
-+    description = "An extension of haskell-mode that provides completion of symbols and documentation browsing";
-+    license = lib.licenses.bsd3;
++    homepage = "https://melpa.org/#haskell-unicode-input-method/";
++    license = lib.licenses.free;
 +  };
 +}
 diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-index 64f81c97250d..b0dda76987e8 100644
+index b0dda76987e8..2bc0042d860b 100644
 --- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
 +++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-@@ -4,27 +4,7 @@ self: with self; {
+@@ -6,34 +6,7 @@ self: with self; {
  
-   elisp-ffi = callPackage ./elisp-ffi { };
+   ghc-mod = callPackage ./elisp-ffi { };
  
--  ghc-mod = melpaBuild {
--    pname = "ghc";
--    version = pkgs.haskellPackages.ghc-mod.version;
+-  haskell-unicode-input-method = let
+-    rev = "d8d168148c187ed19350bb7a1a190217c2915a63";
+-  in melpaBuild {
+-    pname = "haskell-unicode-input-method";
+-    version = "20110905.2307";
 -
--    src = pkgs.haskellPackages.ghc-mod.src;
+-    commit = rev;
 -
--    packageRequires = [ haskell-mode ];
--
--    propagatedUserEnvPkgs = [ pkgs.haskellPackages.ghc-mod ];
+-    src = pkgs.fetchFromGitHub {
+-      owner = "roelvandijk";
+-      repo = "emacs-haskell-unicode-input-method";
+-      inherit rev;
+-      sha256 = "09b7bg2s9aa4s8f2kdqs4xps3jxkq5wsvbi87ih8b6id38blhf78";
+-    };
 -
 -    recipe = pkgs.writeText "recipe" ''
--      (ghc-mod :repo "DanielG/ghc-mod" :fetcher github :files ("elisp/*.el"))
+-      (haskell-unicode-input-method
+-       :repo "roelvandijk/emacs-haskell-unicode-input-method"
+-       :fetcher github)
 -    '';
 -
--    fileSpecs = [ "elisp/*.el" ];
+-    packageRequires = [];
 -
 -    meta = {
--      description = "An extension of haskell-mode that provides completion of symbols and documentation browsing";
--      license = lib.licenses.bsd3;
+-      homepage = "https://melpa.org/#haskell-unicode-input-method/";
+-      license = lib.licenses.free;
 -    };
 -  };
-+  ghc-mod = callPackage ./elisp-ffi { };
++  haskell-unicode-input-method = callPackage ./haskell-unicode-input-method { };
  
-   haskell-unicode-input-method = let
-     rev = "d8d168148c187ed19350bb7a1a190217c2915a63";
+   matrix-client = let
+     rev = "d2ac55293c96d4c95971ed8e2a3f6f354565c5ed";
