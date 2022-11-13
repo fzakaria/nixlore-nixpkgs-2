@@ -1,64 +1,16 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.selenium: 4.5.0 -> 4.6.0
-Date: Sun, 13 Nov 2022 10:49:53 +0000
-Message-ID: <201005.patch.f8de2411a175@nixpkgs.nixlore.dev>
-In-Reply-To: <201005@nixpkgs.nixlore.dev>
-References: <201005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outline: 0.66.2 -> 0.66.3
+Date: Sun, 13 Nov 2022 10:50:50 +0000
+Message-ID: <200915.c1312700649@nixpkgs.nixlore.dev>
+In-Reply-To: <200915@nixpkgs.nixlore.dev>
+References: <200915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201005/commits/f8de2411a175d09ec61e0053353bbd7b81077578
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200915#issuecomment-1312700649
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/selenium/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/selenium/default.nix b/pkgs/development/python-modules/selenium/default.nix
-index 2656f460ff6a..c6f42a38e0f1 100644
---- a/pkgs/development/python-modules/selenium/default.nix
-+++ b/pkgs/development/python-modules/selenium/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , fetchFromGitHub
- , buildPythonPackage
-+, certifi
- , geckodriver
- , pytestCheckHook
- , pythonOlder
-@@ -12,7 +13,9 @@
- 
- buildPythonPackage rec {
-   pname = "selenium";
--  version = "4.5.0";
-+  version = "4.6.0";
-+  format = "setuptools";
-+
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-@@ -20,7 +23,7 @@ buildPythonPackage rec {
-     repo = "selenium";
-     # check if there is a newer tag with or without -python suffix
-     rev = "refs/tags/selenium-${version}";
--    hash = "sha256-K90CQYTeX9GKpP0ahxLx2HO5HG0P6MN7jeWmHtfiOns=";
-+    hash = "sha256-xgGGtJo+DZIwPa0H6dsT0VClRTMM8iFbNzSDZjH7ImI=";
-   };
- 
-   postPatch = ''
-@@ -33,11 +36,11 @@ buildPythonPackage rec {
-   '';
- 
-   propagatedBuildInputs = [
-+    certifi
-     trio
-     trio-websocket
-     urllib3
--  ] ++ urllib3.optional-dependencies.secure
--  ++ urllib3.optional-dependencies.socks;
-+  ] ++ urllib3.optional-dependencies.socks;
- 
-   checkInputs = [
-     pytestCheckHook
+Also, we probably want to look as to why the static icons for services don't get served
+![image](https://user-images.githubusercontent.com/6453661/201517928-bad39e09-c2e9-451c-a520-319c9d41e5e9.png)
