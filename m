@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wrapt: 1.13.3 -> 1.14.1
-Date: Sun, 13 Nov 2022 06:04:27 +0000
-Message-ID: <198741.c1312647440@nixpkgs.nixlore.dev>
-In-Reply-To: <198741@nixpkgs.nixlore.dev>
-References: <198741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.brian2: init at 2.5.1
+Date: Sun, 13 Nov 2022 07:14:42 +0000
+Message-ID: <198885.rc1020853015@nixpkgs.nixlore.dev>
+In-Reply-To: <198885.rc1018435870@nixpkgs.nixlore.dev>
+References: <198885@nixpkgs.nixlore.dev> <198885.rc1018435870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198741#issuecomment-1312647440
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198885#discussion_r1020853015
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/brian2/default.nix b/pkgs/development/python-modules/brian2/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    jinja2
+> +    numpy
+> +    pyparsing
+> +    setuptools
+> +    sympy
+> +  ];
+> +
+> +  # fails with TypeError
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1414
+Fixed.
