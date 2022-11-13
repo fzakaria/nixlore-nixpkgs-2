@@ -1,41 +1,19 @@
-From: "K900" <me@0upti.me>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] rocs: remove qtwebkit from inputs
-Date: Sun, 13 Nov 2022 13:41:42 +0000
-Message-ID: <201028.patch.c1c816dcc3a2@nixpkgs.nixlore.dev>
-In-Reply-To: <201028@nixpkgs.nixlore.dev>
-References: <201028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hal-hardware-analyzer: use igraph 0.9
+Date: Sun, 13 Nov 2022 13:42:59 +0000
+Message-ID: <200991.r1178243630@nixpkgs.nixlore.dev>
+In-Reply-To: <200991@nixpkgs.nixlore.dev>
+References: <200991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201028/commits/c1c816dcc3a290fc1ae27576542704789111de4a
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200991#pullrequestreview-1178243630
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also seems unused.
----
- pkgs/applications/kde/rocs.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/kde/rocs.nix b/pkgs/applications/kde/rocs.nix
-index bb5cd80bca23..80f5f4bb6d65 100644
---- a/pkgs/applications/kde/rocs.nix
-+++ b/pkgs/applications/kde/rocs.nix
-@@ -1,7 +1,7 @@
- {
-   mkDerivation, lib,
-   extra-cmake-modules, boost,
--  qtbase, qtscript, qtquickcontrols, qtwebkit, qtxmlpatterns, grantlee,
-+  qtbase, qtscript, qtquickcontrols, qtxmlpatterns, grantlee,
-   kdoctools, karchive, kxmlgui, kcrash, kdeclarative, ktexteditor, kguiaddons
- }:
- 
-@@ -19,7 +19,7 @@ mkDerivation {
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
-     boost
--    qtbase qtscript qtquickcontrols qtwebkit qtxmlpatterns grantlee
-+    qtbase qtscript qtquickcontrols qtxmlpatterns grantlee
-     kxmlgui kcrash kdeclarative karchive ktexteditor kguiaddons
-   ];
- }
+`nixpkgs-review` happy, macos 10.15, nixos x86_64, linux aarch64. WFM macos 10.15.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
