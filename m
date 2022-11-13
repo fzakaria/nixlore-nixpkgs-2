@@ -1,15 +1,15 @@
-From: "O8888" <O8888@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] figma-linux: init at 0.10.0
-Date: Sun, 13 Nov 2022 04:12:30 +0000
-Message-ID: <199546.c1312634975@nixpkgs.nixlore.dev>
-In-Reply-To: <199546@nixpkgs.nixlore.dev>
-References: <199546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] procps: 3.3.16 -> 3.3.17
+Date: Sun, 13 Nov 2022 07:50:31 +0000
+Message-ID: <199513.c1312662973@nixpkgs.nixlore.dev>
+In-Reply-To: <199513@nixpkgs.nixlore.dev>
+References: <199513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199546#issuecomment-1312634975
-X-GitHub-Login: O8888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199513#issuecomment-1312662973
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maybe fixed
+V4 has some breaking changes. I think it's better to add a versioned package, like `procps4`.
