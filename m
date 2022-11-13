@@ -1,15 +1,23 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jump: 0.41.0 -> 0.51.0
-Date: Sun, 13 Nov 2022 17:47:16 +0000
-Message-ID: <200485.merged.1668361636@nixpkgs.nixlore.dev>
-In-Reply-To: <200485@nixpkgs.nixlore.dev>
-References: <200485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] aws-sdk-cpp: 1.9.294 -> 1.10.2
+Date: Sun, 13 Nov 2022 19:23:17 +0000
+Message-ID: <200433.rc1020951509@nixpkgs.nixlore.dev>
+In-Reply-To: <200433.rc1020878798@nixpkgs.nixlore.dev>
+References: <200433@nixpkgs.nixlore.dev> <200433.rc1020878798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200485
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200433#discussion_r1020951509
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e275e556dfaa3a5589a234716ee380ad1d6a5685.
+> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+> @@ -29,6 +29,11 @@ let
+>      requiredSystemFeatures = null;
+>    });
+>  
+> +  libstore-link-to-aws-crt-cpp-patch = fetchpatch {
+> +    url = "https://github.com/NixOS/nix/pull/7294/commits/07f2cb1e8f03784041475c27c2ba0aac7be6c0b7";
+
+Please update the sha256 as well
