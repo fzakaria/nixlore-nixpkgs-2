@@ -1,15 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bobcat: Fix build on aarch64-linux
+Subject: Re: [PATCH 0/4] nixos/firefox: add more options
 Date: Sun, 13 Nov 2022 16:26:47 +0000
-Message-ID: <201003.c1312769625@nixpkgs.nixlore.dev>
-In-Reply-To: <201003@nixpkgs.nixlore.dev>
-References: <201003@nixpkgs.nixlore.dev>
+Message-ID: <201033.rc1020930290@nixpkgs.nixlore.dev>
+In-Reply-To: <201033.rc1020913217@nixpkgs.nixlore.dev>
+References: <201033@nixpkgs.nixlore.dev> <201033.rc1020913217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201003#issuecomment-1312769625
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201033#discussion_r1020930290
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds for me, along with `flexcpp` and `bisoncpp`, aarch64-linux
+> diff --git a/nixos/modules/programs/firefox.nix b/nixos/modules/programs/firefox.nix
+> @@ -49,42 +51,106 @@ in {
+> [...]
+>      };
+>    };
+>  
+>    config = mkIf cfg.enable {
+> -    environment.systemPackages = [ cfg.package ];
+> +    environment.systemPackages = [
+> +      (cfg.package.override {
+> +        extraPrefs = cfg.autoConfig;
+
+I have no interest in this module.
