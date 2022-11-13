@@ -1,40 +1,40 @@
 From: "hacker1024" <hacker1024@users.sourceforge.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/78] flutter: 3.3.3 -> 3.7.11
-Date: Sun, 13 Nov 2022 13:25:43 +0000
-Message-ID: <201027.patch.0f2848638fef@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/78] flutter: Don't check executable locations in doctor
+Date: Sun, 13 Nov 2022 13:25:44 +0000
+Message-ID: <201027.patch.5777f1a122a0@nixpkgs.nixlore.dev>
 In-Reply-To: <201027@nixpkgs.nixlore.dev>
 References: <201027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201027/commits/0f2848638fef6e708b9488ee7badb3899fa3ab27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201027/commits/5777f1a122a07e0b63d1eb2dcdb17a7b7d31d196
 X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/flutter/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Flutter 3.5.0 adds a check to make sure that the Flutter and Dart tool executables are inside the SDK directory.
 
-diff --git a/pkgs/development/compilers/flutter/default.nix b/pkgs/development/compilers/flutter/default.nix
-index 6c34ef440243..01106aaeefc6 100644
---- a/pkgs/development/compilers/flutter/default.nix
-+++ b/pkgs/development/compilers/flutter/default.nix
-@@ -29,12 +29,12 @@ in
- {
-   inherit mkFlutter wrapFlutter flutterDrv;
-   stable = flutterDrv {
--    version = "3.3.3";
--    dartVersion = "2.18.2";
--    hash = "sha256-MTZeWQUp4/TcPzYIT6eqIKSPUPvn2Mp/thOQzNgpTXg=";
-+    version = "3.7.11";
-+    dartVersion = "2.19.6";
-+    hash = "sha256-/vtjoPB4Hn8RtP09uMdUYtDS7lzQvskdrNszEYlpOBc=";
-     dartHash = {
--      x86_64-linux = "sha256-C3+YjecXLvSmJrLwi9H7TgD9Np0AArRWx3EdBrfQpTU";
--      aarch64-linux = "sha256-zyIK1i5/9P2C+sjzdArhFwpVO4P+It+/X50l+n9gekI=";
-+      x86_64-linux = "sha256-D9/yXmrLo9YJQVWn40FjT43jR36Gwv2krUcjLBrfcE8=";
-+      aarch64-linux = "sha256-aRO3wLO3i8FB03LNRz2iF3Hlc3Kxq0XJd84VUMj/C5w=";
-     };
-     patches = getPatches ./patches/flutter3;
-   };
+This does not play nicely with the wrapping and linking techniques used to package it. It is also impossible for there to be an issue related to binary locations, as everything is set up properly in the derivation.
+---
+ .../flutter3/dont-validate-executable-location.patch | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+ create mode 100644 pkgs/development/compilers/flutter/patches/flutter3/dont-validate-executable-location.patch
+
+diff --git a/pkgs/development/compilers/flutter/patches/flutter3/dont-validate-executable-location.patch b/pkgs/development/compilers/flutter/patches/flutter3/dont-validate-executable-location.patch
+new file mode 100644
+index 000000000000..5f391265ce15
+--- /dev/null
++++ b/pkgs/development/compilers/flutter/patches/flutter3/dont-validate-executable-location.patch
+@@ -0,0 +1,12 @@
++diff --git a/packages/flutter_tools/lib/src/doctor.dart b/packages/flutter_tools/lib/src/doctor.dart
++index 651dc6cf36..236eb370e1 100644
++--- a/packages/flutter_tools/lib/src/doctor.dart
+++++ b/packages/flutter_tools/lib/src/doctor.dart
++@@ -515,7 +515,6 @@ class FlutterValidator extends DoctorValidator {
++       final String flutterRoot = _flutterRoot();
++       messages.add(_getFlutterVersionMessage(frameworkVersion, versionChannel, flutterRoot));
++ 
++-      _validateRequiredBinaries(flutterRoot).forEach(messages.add);
++       messages.add(_getFlutterUpstreamMessage(version));
++       if (gitUrl != null) {
++         messages.add(ValidationMessage(_userMessages.flutterGitUrl(gitUrl)));
