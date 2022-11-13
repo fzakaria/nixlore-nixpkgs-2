@@ -1,59 +1,60 @@
 From: "hacker1024" <hacker1024@users.sourceforge.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/78] flutter: Remove cached Git package Git directories
-Date: Sun, 13 Nov 2022 13:26:07 +0000
-Message-ID: <201027.patch.f00f918e274b@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/78] flutter.mkFlutterApp: Rename to flutter.buildFlutterApplication
+Date: Sun, 13 Nov 2022 13:26:08 +0000
+Message-ID: <201027.patch.607a57d48e9f@nixpkgs.nixlore.dev>
 In-Reply-To: <201027@nixpkgs.nixlore.dev>
 References: <201027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201027/commits/f00f918e274bcba8e2265f97cf472bb7fa981d51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201027/commits/607a57d48e9f2f61fdb93f4f76310536b0a38273
 X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pub does not perform any Git operations on the cached package directly, instead cloning it through a mirror.
-
-The .git directories are not needed, and are a source of non-determinism.
+This fits more appropriately with other build derivations like buildPythonApplication.
 ---
- pkgs/build-support/flutter/default.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ pkgs/applications/misc/yubioath-flutter/default.nix          | 2 +-
+ pkgs/development/compilers/flutter/flutter.nix               | 2 +-
+ pkgs/os-specific/linux/firmware/firmware-updater/default.nix | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/build-support/flutter/default.nix b/pkgs/build-support/flutter/default.nix
-index f40c2736f24a..2fec501de3ea 100644
---- a/pkgs/build-support/flutter/default.nix
-+++ b/pkgs/build-support/flutter/default.nix
-@@ -29,8 +29,6 @@ let
-     dontBuild = true;
+diff --git a/pkgs/applications/misc/yubioath-flutter/default.nix b/pkgs/applications/misc/yubioath-flutter/default.nix
+index fc1d366fa601..c0931df47602 100644
+--- a/pkgs/applications/misc/yubioath-flutter/default.nix
++++ b/pkgs/applications/misc/yubioath-flutter/default.nix
+@@ -8,7 +8,7 @@
+ , removeReferencesTo
+ }:
  
-     installPhase = ''
--      . ${../fetchgit/deterministic-git}
--
-       TMP=$(mktemp -d)
-       export HOME="$TMP"
+-flutter.mkFlutterApp rec {
++flutter.buildFlutterApplication rec {
+   pname = "yubioath-flutter";
+   version = "6.1.0";
  
-@@ -50,17 +48,18 @@ let
+diff --git a/pkgs/development/compilers/flutter/flutter.nix b/pkgs/development/compilers/flutter/flutter.nix
+index 5a4b3ee018d2..a566a543e418 100644
+--- a/pkgs/development/compilers/flutter/flutter.nix
++++ b/pkgs/development/compilers/flutter/flutter.nix
+@@ -159,7 +159,7 @@ let
+         # When other derivations wrap this one, any unmodified files
+         # found here should be included as-is, for tooling compatibility.
+         sdk = unwrapped;
+-        mkFlutterApp = callPackage ../../../build-support/flutter {
++        buildFlutterApplication = callPackage ../../../build-support/flutter {
+           # Package a minimal version of Flutter that only uses Linux desktop release artifacts.
+           flutter = callPackage ./wrapper.nix {
+             flutter = callPackage ./flutter.nix (args // {
+diff --git a/pkgs/os-specific/linux/firmware/firmware-updater/default.nix b/pkgs/os-specific/linux/firmware/firmware-updater/default.nix
+index 267440c32985..a15005cf7463 100644
+--- a/pkgs/os-specific/linux/firmware/firmware-updater/default.nix
++++ b/pkgs/os-specific/linux/firmware/firmware-updater/default.nix
+@@ -3,7 +3,7 @@
+ , fetchFromGitHub
+ }:
  
-       # nuke nondeterminism
+-flutter2.mkFlutterApp {
++flutter2.buildFlutterApplication {
+   pname = "firmware-updater";
+   version = "unstable";
  
--      # deterministic git repos
--      find "$PUB_CACHE" -iname .git -type d | while read -r repoGit; do
--        make_deterministic_repo "$(dirname "$repoGit")"
--      done
-+      # Remove Git directories in the Git package cache - these are rarely used by Pub,
-+      # which instead maintains a corresponsing mirror and clones cached packages through it.
-+      find "$PUB_CACHE" -name .git -type d -prune -exec rm -rf {} +
- 
--      # Impure package cache files
-+      # Remove continuously updated package metadata caches
-       rm -rf "$PUB_CACHE"/hosted/*/.cache # Not pinned by pubspec.lock
-+      rm -rf "$PUB_CACHE"/git/cache/*/* # Recreate this on the other end. See: https://github.com/dart-lang/pub/blob/c890afa1d65b340fa59308172029680c2f8b0fc6/lib/src/source/git.dart#L531
-+
-+      # Miscelaneous transient package cache files
-       rm -f "$PUB_CACHE"/README.md # May change with different Dart versions
-       rm -rf "$PUB_CACHE"/_temp # https://github.com/dart-lang/pub/blob/c890afa1d65b340fa59308172029680c2f8b0fc6/lib/src/system_cache.dart#L131
-       rm -rf "$PUB_CACHE"/log # https://github.com/dart-lang/pub/blob/c890afa1d65b340fa59308172029680c2f8b0fc6/lib/src/command.dart#L348
--      rm -rf "$PUB_CACHE"/git/cache/*/* # Recreate this on the other end. See: https://github.com/dart-lang/pub/blob/c890afa1d65b340fa59308172029680c2f8b0fc6/lib/src/source/git.dart#L531
-     '';
- 
-     GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
