@@ -1,16 +1,28 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] outline: 0.66.2 -> 0.66.3
-Date: Sun, 13 Nov 2022 10:50:50 +0000
-Message-ID: <200915.c1312700649@nixpkgs.nixlore.dev>
-In-Reply-To: <200915@nixpkgs.nixlore.dev>
-References: <200915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.dropbox: 11.35.0 -> 11.36.0
+Date: Sun, 13 Nov 2022 10:55:24 +0000
+Message-ID: <200943.c1312701463@nixpkgs.nixlore.dev>
+In-Reply-To: <200943@nixpkgs.nixlore.dev>
+References: <200943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200915#issuecomment-1312700649
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200943#issuecomment-1312701463
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, we probably want to look as to why the static icons for services don't get served
-![image](https://user-images.githubusercontent.com/6453661/201517928-bad39e09-c2e9-451c-a520-319c9d41e5e9.png)
+Result of `nixpkgs-review pr 200943` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages built:
+
+- baserow
+- git-annex-remote-dbx
+- maestral (python310Packages.maestral)
+- maestral-gui
+- python310Packages.django-storages
+- python310Packages.dropbox
+- python39Packages.django-storages
+- python39Packages.dropbox
+- python39Packages.maestral
+- tandoor-recipes
