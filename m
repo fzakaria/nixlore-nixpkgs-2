@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.plexapi: 4.13.0 -> 4.13.1
-Date: Sun, 13 Nov 2022 20:44:15 +0000
-Message-ID: <201073.r1178295518@nixpkgs.nixlore.dev>
-In-Reply-To: <201073@nixpkgs.nixlore.dev>
-References: <201073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.plaid-python: 10.0.0 -> 11.1.0
+Date: Sun, 13 Nov 2022 20:44:57 +0000
+Message-ID: <201068.r1178295597@nixpkgs.nixlore.dev>
+In-Reply-To: <201068@nixpkgs.nixlore.dev>
+References: <201068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201073#pullrequestreview-1178295518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201068#pullrequestreview-1178295597
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
