@@ -1,64 +1,72 @@
 From: "hacker1024" <hacker1024@users.sourceforge.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/78] flutter: Don't try to update the immutable artifact cache
-Date: Sun, 13 Nov 2022 13:25:40 +0000
-Message-ID: <201027.patch.9497627b15ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/78] flutter: Don't preserve prebuilt SDK asset file permissions
+Date: Sun, 13 Nov 2022 13:25:41 +0000
+Message-ID: <201027.patch.7f01352e6513@nixpkgs.nixlore.dev>
 In-Reply-To: <201027@nixpkgs.nixlore.dev>
 References: <201027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201027/commits/9497627b15ce079b0fb89fff46220bfbdfd3b510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201027/commits/7f01352e6513ea425d8ed026445f24f7234a8502
 X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See: https://github.com/flutter/flutter/issues/119961
+
 Co-authored-by: FlafyDev <flafyarazi@gmail.com>
 Co-authored-by: gilice <gilice@proton.me>
 Co-authored-by: hacker1024 <hacker1024@users.sourceforge.net>
 ---
- .../patches/flutter2/disable-auto-update.patch      | 13 +++++++++++++
- .../patches/flutter3/disable-auto-update.patch      | 13 +++++++++++++
- 2 files changed, 26 insertions(+)
+ .../patches/flutter2/copy-without-perms.patch   | 17 +++++++++++++++++
+ .../patches/flutter3/copy-without-perms.patch   | 17 +++++++++++++++++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/compilers/flutter/patches/flutter2/copy-without-perms.patch
+ create mode 100644 pkgs/development/compilers/flutter/patches/flutter3/copy-without-perms.patch
 
-diff --git a/pkgs/development/compilers/flutter/patches/flutter2/disable-auto-update.patch b/pkgs/development/compilers/flutter/patches/flutter2/disable-auto-update.patch
-index e799f6e1550b..33805b7a54d2 100644
---- a/pkgs/development/compilers/flutter/patches/flutter2/disable-auto-update.patch
-+++ b/pkgs/development/compilers/flutter/patches/flutter2/disable-auto-update.patch
-@@ -34,3 +34,16 @@ index 396756808e..d324a6df59 100644
-  
-          // See if the user specified a specific device.
-          globals.deviceManager?.specifiedDeviceId = topLevelResults['device-id'] as String?;
-+
-+diff --git a/packages/flutter_tools/lib/src/cache.dart b/packages/flutter_tools/lib/src/cache.dart
-+index defc86cc20..6c0824c965 100644
-+--- a/packages/flutter_tools/lib/src/cache.dart
-++++ b/packages/flutter_tools/lib/src/cache.dart
-+@@ -666,6 +666,7 @@ class Cache {
-+ 
-+   /// Update the cache to contain all `requiredArtifacts`.
-+   Future<void> updateAll(Set<DevelopmentArtifact> requiredArtifacts) async {
-++    return;
-+     if (!_lockEnabled) {
-+       return;
-+     }
-diff --git a/pkgs/development/compilers/flutter/patches/flutter3/disable-auto-update.patch b/pkgs/development/compilers/flutter/patches/flutter3/disable-auto-update.patch
-index 21b676a2af39..874619046134 100644
---- a/pkgs/development/compilers/flutter/patches/flutter3/disable-auto-update.patch
-+++ b/pkgs/development/compilers/flutter/patches/flutter3/disable-auto-update.patch
-@@ -34,3 +34,16 @@ index 738fef987d..03a152e64f 100644
-  
-          // See if the user specified a specific device.
-          globals.deviceManager?.specifiedDeviceId = topLevelResults['device-id'] as String?;
-+
-+diff --git a/packages/flutter_tools/lib/src/cache.dart b/packages/flutter_tools/lib/src/cache.dart
-+index dd80b1e46e..8e54517765 100644
-+--- a/packages/flutter_tools/lib/src/cache.dart
-++++ b/packages/flutter_tools/lib/src/cache.dart
-+@@ -668,6 +668,7 @@
-+ 
-+   /// Update the cache to contain all `requiredArtifacts`.
-+   Future<void> updateAll(Set<DevelopmentArtifact> requiredArtifacts, {bool offline = false}) async {
-++    return;
-+     if (!_lockEnabled) {
-+       return;
-+     }
+diff --git a/pkgs/development/compilers/flutter/patches/flutter2/copy-without-perms.patch b/pkgs/development/compilers/flutter/patches/flutter2/copy-without-perms.patch
+new file mode 100644
+index 000000000000..f262f04bc945
+--- /dev/null
++++ b/pkgs/development/compilers/flutter/patches/flutter2/copy-without-perms.patch
+@@ -0,0 +1,17 @@
++diff --git a/packages/flutter_tools/lib/src/build_system/targets/assets.dart b/packages/flutter_tools/lib/src/build_system/targets/assets.dart
++index 68a4cd0257..1e212b9b0d 100644
++--- a/packages/flutter_tools/lib/src/build_system/targets/assets.dart
+++++ b/packages/flutter_tools/lib/src/build_system/targets/assets.dart
++@@ -101,7 +101,11 @@ Future<Depfile> copyAssets(Environment environment, Directory outputDirectory, {
++             outputPath: file.path,
++             relativePath: entry.key,
++           )) {
++-            await (content.file as File).copy(file.path);
+++             // Not using File.copy because it preserves permissions.
+++             final sourceFile = content.file as File;
+++             final destinationFile = file;
+++ 
+++             await destinationFile.writeAsBytes(await sourceFile.readAsBytes(), flush: true);
++           }
++         } else {
++           await file.writeAsBytes(await entry.value.contentsAsBytes());
+diff --git a/pkgs/development/compilers/flutter/patches/flutter3/copy-without-perms.patch b/pkgs/development/compilers/flutter/patches/flutter3/copy-without-perms.patch
+new file mode 100644
+index 000000000000..281b3840891f
+--- /dev/null
++++ b/pkgs/development/compilers/flutter/patches/flutter3/copy-without-perms.patch
+@@ -0,0 +1,17 @@
++diff --git a/packages/flutter_tools/lib/src/build_system/targets/assets.dart b/packages/flutter_tools/lib/src/build_system/targets/assets.dart
++index 5f458bd53e..7a6c59f98d 100644
++--- a/packages/flutter_tools/lib/src/build_system/targets/assets.dart
+++++ b/packages/flutter_tools/lib/src/build_system/targets/assets.dart
++@@ -128,7 +128,11 @@ Future<Depfile> copyAssets(
++               break;
++           }
++           if (doCopy) {
++-            await (content.file as File).copy(file.path);
+++            // Not using File.copy because it preserves permissions.
+++            final sourceFile = content.file as File;
+++            final destinationFile = file;
+++
+++            await destinationFile.writeAsBytes(await sourceFile.readAsBytes(), flush: true);
++           }
++         } else {
++           await file.writeAsBytes(await entry.value.contentsAsBytes());
