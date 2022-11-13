@@ -1,15 +1,19 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] efivar: backport i686 format fix
-Date: Sun, 13 Nov 2022 02:09:20 +0000
-Message-ID: <200964.c1312617744@nixpkgs.nixlore.dev>
-In-Reply-To: <200964@nixpkgs.nixlore.dev>
-References: <200964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pillow: 9.2.0 -> 9.3.0
+Date: Sun, 13 Nov 2022 02:10:31 +0000
+Message-ID: <200858.r1178180190@nixpkgs.nixlore.dev>
+In-Reply-To: <200858@nixpkgs.nixlore.dev>
+References: <200858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200964#issuecomment-1312617744
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200858#pullrequestreview-1178180190
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build efivar
+Approved.
+
+Built `passthru.tests` on macos 10.15 & aarch64-linux.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
