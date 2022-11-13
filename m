@@ -1,39 +1,33 @@
-From: "Jingles52" <Jingles52@users.noreply.github.com>
+From: "ziguana" <git@ziguana.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Add `level-zero` headers/loader and build level-zero lib as part of `intel-compute-runtime`
-Date: Sun, 13 Nov 2022 19:42:31 +0000
-Message-ID: <201063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers:add ziguana
+Date: Sun, 13 Nov 2022 19:42:32 +0000
+Message-ID: <201063.patch.b662b75cb48e@nixpkgs.nixlore.dev>
+In-Reply-To: <201063@nixpkgs.nixlore.dev>
+References: <201063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201063/commits/b662b75cb48e6e45bb1ddb9fb7c5260925b5387f
 X-GitHub-Login: Jingles52
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201063
-base-commit: 02e6e7a535564c076b8ccfe2b7993bb8ee50c700
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2eb61cd697db..51fa21323a29 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16018,4 +16018,10 @@
+     github = "wuyoli";
+     githubId = 104238274;
+   };
++  ziguana = {
++    name = "Zig Uana";
++    email = "git@ziguana.dev";
++    github = "ziguana";
++    githubId = 45833444;
++  };
+ }
