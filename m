@@ -1,39 +1,40 @@
 From: "hacker1024" <hacker1024@users.sourceforge.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/78] flutter: Remove prebuilt dependencies from the wrapper
-Date: Sun, 13 Nov 2022 13:25:42 +0000
-Message-ID: <201027.patch.aa9079c678a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/78] flutter: 3.3.3 -> 3.7.11
+Date: Sun, 13 Nov 2022 13:25:43 +0000
+Message-ID: <201027.patch.0f2848638fef@nixpkgs.nixlore.dev>
 In-Reply-To: <201027@nixpkgs.nixlore.dev>
 References: <201027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201027/commits/aa9079c678a76354c829d4821e35776db67084ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201027/commits/0f2848638fef6e708b9488ee7badb3899fa3ab27
 X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are no longer needed now that the artifacts are patched.
 ---
- pkgs/development/compilers/flutter/wrapper.nix | 9 ---------
- 1 file changed, 9 deletions(-)
+ pkgs/development/compilers/flutter/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/compilers/flutter/wrapper.nix b/pkgs/development/compilers/flutter/wrapper.nix
-index b9341bdb1b16..270eb2cd175a 100644
---- a/pkgs/development/compilers/flutter/wrapper.nix
-+++ b/pkgs/development/compilers/flutter/wrapper.nix
-@@ -58,15 +58,6 @@ let
-   # They must be manually included.
-   appStaticBuildDeps = lib.optionals supportsLinuxDesktop [ libX11 xorgproto zlib ];
- 
--  # Some runtime components are prebuilt, and do not know where to find their dependencies.
--  # Ideally, these prebuilt components would be patched by the SDK derivation, but this
--  # is tricky as they are tyically downloaded from Google on-demand.
--  # Building the Engine manually should solve this issue: https://github.com/NixOS/nixpkgs/issues/201574
--  appPrebuiltDeps = lib.optionals supportsLinuxDesktop [
--    # flutter_linux_gtk.so
--    libepoxy
--  ];
--
-   # Tools used by the Flutter SDK to compile applications.
-   buildTools = lib.optionals supportsLinuxDesktop [
-     pkg-config
+diff --git a/pkgs/development/compilers/flutter/default.nix b/pkgs/development/compilers/flutter/default.nix
+index 6c34ef440243..01106aaeefc6 100644
+--- a/pkgs/development/compilers/flutter/default.nix
++++ b/pkgs/development/compilers/flutter/default.nix
+@@ -29,12 +29,12 @@ in
+ {
+   inherit mkFlutter wrapFlutter flutterDrv;
+   stable = flutterDrv {
+-    version = "3.3.3";
+-    dartVersion = "2.18.2";
+-    hash = "sha256-MTZeWQUp4/TcPzYIT6eqIKSPUPvn2Mp/thOQzNgpTXg=";
++    version = "3.7.11";
++    dartVersion = "2.19.6";
++    hash = "sha256-/vtjoPB4Hn8RtP09uMdUYtDS7lzQvskdrNszEYlpOBc=";
+     dartHash = {
+-      x86_64-linux = "sha256-C3+YjecXLvSmJrLwi9H7TgD9Np0AArRWx3EdBrfQpTU";
+-      aarch64-linux = "sha256-zyIK1i5/9P2C+sjzdArhFwpVO4P+It+/X50l+n9gekI=";
++      x86_64-linux = "sha256-D9/yXmrLo9YJQVWn40FjT43jR36Gwv2krUcjLBrfcE8=";
++      aarch64-linux = "sha256-aRO3wLO3i8FB03LNRz2iF3Hlc3Kxq0XJd84VUMj/C5w=";
+     };
+     patches = getPatches ./patches/flutter3;
+   };
