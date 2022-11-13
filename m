@@ -1,32 +1,41 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.zodb: add changelog to meta
-Date: Sun, 13 Nov 2022 00:05:49 +0000
-Message-ID: <200952.patch.b43144ac4321@nixpkgs.nixlore.dev>
-In-Reply-To: <200952@nixpkgs.nixlore.dev>
-References: <200952@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] {montserrat,b612}: fix build
+Date: Sun, 13 Nov 2022 00:08:31 +0000
+Message-ID: <200953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200952/commits/b43144ac4321f23090d64435582e5fd424e4237e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200953
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zodb/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Description of changes
+Fixes needed after #173430
 
-diff --git a/pkgs/development/python-modules/zodb/default.nix b/pkgs/development/python-modules/zodb/default.nix
-index 4105cee9f851..f1f960ada724 100644
---- a/pkgs/development/python-modules/zodb/default.nix
-+++ b/pkgs/development/python-modules/zodb/default.nix
-@@ -50,7 +50,8 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Zope Object Database: object database and persistence";
--    homepage = "https://pypi.python.org/pypi/ZODB";
-+    homepage = "https://zodb-docs.readthedocs.io/";
-+    changelog = "https://github.com/zopefoundation/ZODB/blob/${version}/CHANGES.rst";
-     license = licenses.zpl21;
-     maintainers = with maintainers; [ goibhniu ];
-   };
+###### Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc @drupol, we've talked about this in #nix:nixos.org recently
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200953
+base-commit: 1090462258b94bf22b06b8389de09847e26e5c72
