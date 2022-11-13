@@ -1,19 +1,17 @@
 From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mold: 1.6.0 -> 1.7.0
-Date: Sun, 13 Nov 2022 16:41:37 +0000
-Message-ID: <201045.c1312772385@nixpkgs.nixlore.dev>
+Date: Sun, 13 Nov 2022 16:42:18 +0000
+Message-ID: <201045.r1178269582@nixpkgs.nixlore.dev>
 In-Reply-To: <201045@nixpkgs.nixlore.dev>
 References: <201045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201045#issuecomment-1312772385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201045#pullrequestreview-1178269582
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 201045` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- mold
+Reviewed-by: trofi <trofi@users.noreply.github.com>
