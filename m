@@ -1,15 +1,23 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "PetarKirov" <PetarKirov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.interval:_4.5.2_=E2=86=92_4.6.0?=
-Date: Sun, 13 Nov 2022 14:08:46 +0000
-Message-ID: <199870.merged.1668348526@nixpkgs.nixlore.dev>
-In-Reply-To: <199870@nixpkgs.nixlore.dev>
-References: <199870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [22.05] linuxKernel.kernels.linux_5_19: drop
+Date: Sun, 13 Nov 2022 14:21:54 +0000
+Message-ID: <199754.rc1020911131@nixpkgs.nixlore.dev>
+In-Reply-To: <199754.rc1020901028@nixpkgs.nixlore.dev>
+References: <199754@nixpkgs.nixlore.dev> <199754.rc1020901028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199870
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199754#discussion_r1020911131
+X-GitHub-Login: PetarKirov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6921841682aaca6de11bc285c9c79453e98ccc44.
+> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+> @@ -217,7 +217,7 @@ in {
+>    zfsStable = common {
+>      # check the release notes for compatible kernels
+>      kernelCompatible = kernel.kernelOlder "5.20";
+> -    latestCompatibleLinuxPackages = linuxPackages_5_19;
+> +    latestCompatibleLinuxPackages = linuxPackages_5_15;
+
+@Ma27 What's the worst thing that can happen if we keep an EOL-ed kernel version in Nixpkgs, until a ZFS version is released that supports a newer, stable kernel version?
