@@ -1,41 +1,77 @@
-From: "visortelle" <visortelle@users.noreply.github.com>
+From: "visortelle" <visortelle@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protoc-gen-grpc-web 1.3.1 -> 1.4.2
-Date: Sun, 13 Nov 2022 11:42:03 +0000
-Message-ID: <201008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protoc-gen-grpc-web 1.3.1 -> 1.4.2
+Date: Sun, 13 Nov 2022 11:42:04 +0000
+Message-ID: <201008.patch.9ace10ffbc58@nixpkgs.nixlore.dev>
+In-Reply-To: <201008@nixpkgs.nixlore.dev>
+References: <201008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201008/commits/9ace10ffbc58e17f5c4e639ae211dad25f827029
 X-GitHub-Login: visortelle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Mostly bugfixes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201008
-base-commit: affef01d4ab6e27b5597f6abba167cad82612673
+ .../tools/protoc-gen-grpc-web/default.nix     |  9 ++-------
+ .../protoc-gen-grpc-web/optional-static.patch | 19 -------------------
+ 2 files changed, 2 insertions(+), 26 deletions(-)
+ delete mode 100644 pkgs/development/tools/protoc-gen-grpc-web/optional-static.patch
+
+diff --git a/pkgs/development/tools/protoc-gen-grpc-web/default.nix b/pkgs/development/tools/protoc-gen-grpc-web/default.nix
+index 279f8101f78f..cf349f1bd7c6 100644
+--- a/pkgs/development/tools/protoc-gen-grpc-web/default.nix
++++ b/pkgs/development/tools/protoc-gen-grpc-web/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "protoc-gen-grpc-web";
+-  version = "1.3.1";
++  version = "1.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "grpc";
+     repo = "grpc-web";
+     rev = version;
+-    sha256 = "sha256-NRShN4X9JmCjqPVY/q9oSxSOvv1bP//vM9iOZ6ap5vc=";
++    sha256 = "sha256-OetDAZ6zC8r7e82FILpQQnM+JHG9eludwhEuPaklrnw=";
+   };
+ 
+   sourceRoot = "source/javascript/net/grpc/web/generator";
+@@ -19,11 +19,6 @@ stdenv.mkDerivation rec {
+ 
+   makeFlags = [ "PREFIX=$(out)" "STATIC=no" ];
+ 
+-  patches = [
+-    # https://github.com/grpc/grpc-web/pull/1210
+-    ./optional-static.patch
+-  ];
+-
+   doCheck = true;
+   checkInputs = [ protobuf ];
+   checkPhase = ''
+diff --git a/pkgs/development/tools/protoc-gen-grpc-web/optional-static.patch b/pkgs/development/tools/protoc-gen-grpc-web/optional-static.patch
+deleted file mode 100644
+index a7ca112749c1..000000000000
+--- a/pkgs/development/tools/protoc-gen-grpc-web/optional-static.patch
++++ /dev/null
+@@ -1,19 +0,0 @@
+---- a/Makefile
+-+++ b/Makefile
+-@@ -18,12 +18,15 @@ CXXFLAGS += -std=c++11
+- LDFLAGS += -L/usr/local/lib -lprotoc -lprotobuf -lpthread -ldl
+- PREFIX ?= /usr/local
+- MIN_MACOS_VERSION := 10.7 # Supports OS X Lion
+-+STATIC ?= yes
+-
+- UNAME_S := $(shell uname -s)
+- ifeq ($(UNAME_S),Darwin)
+-   CXXFLAGS += -stdlib=libc++ -mmacosx-version-min=$(MIN_MACOS_VERSION)
+- else ifeq ($(UNAME_S),Linux)
+--  LDFLAGS += -static
+-+  ifeq ($(STATIC),yes)
+-+    LDFLAGS += -static
+-+  endif
+- endif
+-
+- all: protoc-gen-grpc-web
