@@ -1,44 +1,39 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vector: 0.25.0 -> 0.25.1
-Date: Sun, 13 Nov 2022 15:44:13 +0000
-Message-ID: <201043.patch.d9c68b005b57@nixpkgs.nixlore.dev>
-In-Reply-To: <201043@nixpkgs.nixlore.dev>
-References: <201043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xyce: 7.4.0 -> 7.6.0
+Date: Sun, 13 Nov 2022 15:45:09 +0000
+Message-ID: <201044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201043/commits/d9c68b005b5714d050455015cf138248ab856e35
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201044
+X-GitHub-Login: fedeinthemix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/vector/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/tools/misc/vector/default.nix b/pkgs/tools/misc/vector/default.nix
-index d6c589ee2ed0..af53417640ff 100644
---- a/pkgs/tools/misc/vector/default.nix
-+++ b/pkgs/tools/misc/vector/default.nix
-@@ -32,7 +32,7 @@
- 
- let
-   pname = "vector";
--  version = "0.25.0";
-+  version = "0.25.1";
- in
- rustPlatform.buildRustPackage {
-   inherit pname version;
-@@ -41,10 +41,10 @@ rustPlatform.buildRustPackage {
-     owner = "vectordotdev";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-2hCgHf7iBPl9BQITXyUDwgAz/i2HhXT4eczWrExCUDk=";
-+    hash = "sha256-7iYiSO966o0M9M0ijGCpuRVRgus+tURLBN9S5lPDRb8=";
-   };
- 
--  cargoHash = "sha256-E23m8/XCEXeEpz1itIzCit9RpoB1/PRrYVWxt+VVfxA=";
-+  cargoHash = "sha256-EqK6r/pFFKmnpPPUhqdC3bztYQZ+2w7u7V8Rj+9oWII=";
-   nativeBuildInputs = [ pkg-config cmake perl ];
-   buildInputs = [ oniguruma openssl protobuf rdkafka zstd ]
-     ++ lib.optionals stdenv.isDarwin [ Security libiconv coreutils CoreServices ];
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/201044
+base-commit: 41ba1e1971997c5c0b6732bf7b273b2d33a4dde8
