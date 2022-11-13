@@ -1,15 +1,18 @@
-From: "foo-dogsquared" <foo-dogsquared@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] palapeli: init at 22.08.2
-Date: Sun, 13 Nov 2022 14:24:53 +0000
-Message-ID: <198396.c1312743404@nixpkgs.nixlore.dev>
-In-Reply-To: <198396@nixpkgs.nixlore.dev>
-References: <198396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nomad_1_4: 1.4.1 -> 1.4.2, nomad_1_3: 1.3.6 -> 1.3.7, nomad_1_2: 1.2.13 -> 1.2.14
+Date: Sun, 13 Nov 2022 21:55:01 +0000
+Message-ID: <198076.c1312831718@nixpkgs.nixlore.dev>
+In-Reply-To: <198076@nixpkgs.nixlore.dev>
+References: <198076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198396#issuecomment-1312743404
-X-GitHub-Login: foo-dogsquared
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198076#issuecomment-1312831718
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The one that successfully built did run well and dandy.
+Did this get a backport?
+
+https://nvd.nist.gov/vuln/detail/CVE-2022-3866
+https://nvd.nist.gov/vuln/detail/CVE-2022-3867
