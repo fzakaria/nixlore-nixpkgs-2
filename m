@@ -1,15 +1,15 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lispPackages_new: fixed a bunch of packages
-Date: Sun, 13 Nov 2022 13:50:24 +0000
-Message-ID: <200573.c1312735711@nixpkgs.nixlore.dev>
-In-Reply-To: <200573@nixpkgs.nixlore.dev>
-References: <200573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qtwebkit: Mark known vulnerable
+Date: Sun, 13 Nov 2022 13:51:00 +0000
+Message-ID: <201028.c1312735870@nixpkgs.nixlore.dev>
+In-Reply-To: <201028@nixpkgs.nixlore.dev>
+References: <201028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200573#issuecomment-1312735711
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201028#issuecomment-1312735870
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-very weird
+Also checked `rocs`, also builds just fine without it.
