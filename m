@@ -1,42 +1,95 @@
 From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nixos/firefox: fix "The option is used but not defined"
-Date: Sun, 13 Nov 2022 14:16:27 +0000
-Message-ID: <201033.patch.6120738eaad4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/firefox: lint
+Date: Sun, 13 Nov 2022 14:16:28 +0000
+Message-ID: <201033.patch.b9778b3a9555@nixpkgs.nixlore.dev>
 In-Reply-To: <201033@nixpkgs.nixlore.dev>
 References: <201033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201033/commits/6120738eaad48d46ec81f90c62762886fc557c37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201033/commits/b9778b3a9555a571b019e4dec5434e5e470c1ece
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/programs/firefox.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ nixos/modules/programs/firefox.nix | 29 +++++++++++++----------------
+ 1 file changed, 13 insertions(+), 16 deletions(-)
 
 diff --git a/nixos/modules/programs/firefox.nix b/nixos/modules/programs/firefox.nix
-index 76e6c1a553f3..c1bb0b3e3612 100644
+index c1bb0b3e3612..0d162922f57a 100644
 --- a/nixos/modules/programs/firefox.nix
 +++ b/nixos/modules/programs/firefox.nix
-@@ -69,12 +69,13 @@ in {
-   config = mkIf cfg.enable {
-     environment.systemPackages = [ cfg.package ];
+@@ -15,15 +15,15 @@ let
+     given control of your browser, unless of course they also control your
+     NixOS configuration.
+   '';
+-
+-in {
++in
++{
+   options.programs.firefox = {
+     enable = mkEnableOption (mdDoc "the Firefox web browser");
  
--    environment.etc."firefox/policies/policies.json".source =
--      let policiesJSON =
--        policyFormat.generate
--        "firefox-policies.json"
--        { inherit (cfg) policies; };
--      in mkIf (cfg.policies != {}) "${policiesJSON}";
-+    environment.etc =
-+      let
-+        policiesJSON = policyFormat.generate "firefox-policies.json" { inherit (cfg) policies; };
-+      in
-+      mkIf (cfg.policies != { }) {
-+        "firefox/policies/policies.json".source = "${policiesJSON}";
-+      };
+     package = mkOption {
+-      description = mdDoc "Firefox package to use.";
+       type = types.package;
+       default = pkgs.firefox;
++      description = mdDoc "Firefox package to use.";
+       defaultText = literalExpression "pkgs.firefox";
+       relatedPackages = [
+         "firefox"
+@@ -37,6 +37,8 @@ in {
+     };
+ 
+     policies = mkOption {
++      type = policyFormat.type;
++      default = { };
+       description = mdDoc ''
+         Group policies to install.
+ 
+@@ -48,21 +50,19 @@ in {
+ 
+         ${organisationInfo}
+       '';
+-      type = policyFormat.type;
+-      default = {};
+     };
+ 
+     preferences = mkOption {
++      type = with types; attrsOf (oneOf [ bool int string ]);
++      default = { };
+       description = mdDoc ''
+-        Preferences to set from `about://config`.
++        Preferences to set from `about:config`.
+ 
+         Some of these might be able to be configured more ergonomically
+         using policies.
+ 
+         ${organisationInfo}
+       '';
+-      type = with types; attrsOf (oneOf [ bool int string ]);
+-      default = {};
+     };
+   };
+ 
+@@ -78,14 +78,11 @@ in {
+       };
  
      # Preferences are converted into a policy
-     programs.firefox.policies =
+-    programs.firefox.policies =
+-      mkIf (cfg.preferences != {})
+-      {
+-        Preferences = (mapAttrs (name: value: {
+-          Value = value;
+-          Status = "locked";
+-        }) cfg.preferences);
+-      };
++    programs.firefox.policies = mkIf (cfg.preferences != { }) {
++      Preferences = (mapAttrs
++        (name: value: { Value = value; Status = cfg.preferencesStatus; })
++        cfg.preferences);
++    };
+   };
+ 
+   meta.maintainers = with maintainers; [ danth ];
