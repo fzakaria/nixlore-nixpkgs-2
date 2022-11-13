@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.nbclassic: 0.4.7 -> 0.4.8
-Date: Sun, 13 Nov 2022 17:04:46 +0000
-Message-ID: <201050.patch.1381c2a7a98e@nixpkgs.nixlore.dev>
-In-Reply-To: <201050@nixpkgs.nixlore.dev>
-References: <201050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bobcat: Fix build on aarch64-linux
+Date: Sun, 13 Nov 2022 17:05:18 +0000
+Message-ID: <201003.rc1020935184@nixpkgs.nixlore.dev>
+In-Reply-To: <201003.rc1020919893@nixpkgs.nixlore.dev>
+References: <201003@nixpkgs.nixlore.dev> <201003.rc1020919893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201050/commits/1381c2a7a98e0412c9b3b43d6e16be42bea22041
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201003#discussion_r1020935184
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nbclassic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/bobcat/default.nix b/pkgs/development/libraries/bobcat/default.nix
+> @@ -24,6 +24,9 @@ stdenv.mkDerivation rec {
+>    postPatch = ''
+>      substituteInPlace INSTALL.im --replace /usr $out
+>      patchShebangs .
+> +  '' + lib.optionalString (with stdenv.targetPlatform; isAarch64 && isLinux) ''
+> +    # have to link to static gcc lib on aarch64-linux explicitly
+> +    substituteInPlace icmake/libraries --replace 'g_sharedLibReq' 'g_sharedLibReq + " -lgcc"'
 
-diff --git a/pkgs/development/python-modules/nbclassic/default.nix b/pkgs/development/python-modules/nbclassic/default.nix
-index 01f4d8a223a4..7065191b1ad1 100644
---- a/pkgs/development/python-modules/nbclassic/default.nix
-+++ b/pkgs/development/python-modules/nbclassic/default.nix
-@@ -26,14 +26,14 @@
- 
- buildPythonPackage rec {
-   pname = "nbclassic";
--  version = "0.4.7";
-+  version = "0.4.8";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-HgRwWDtVCJxCeUDtMbioZv/vfMqxAUlOQJ7+Wse6mJc=";
-+    hash = "sha256-x02KUA+OBY1GtXakHlvGQHEeEDLPdUHd5fc+pJSX4oM=";
-   };
- 
-   propagatedBuildInputs = [
+I had another problem where the `$NIX_*` variables didn't work, so I was probably reluctant to apply them here... Fixed now.
