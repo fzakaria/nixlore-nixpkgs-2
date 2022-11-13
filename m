@@ -1,15 +1,16 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Uthar" <Uthar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qtwebkit: Mark known vulnerable
-Date: Sun, 13 Nov 2022 14:13:07 +0000
-Message-ID: <201028.c1312741063@nixpkgs.nixlore.dev>
-In-Reply-To: <201028@nixpkgs.nixlore.dev>
-References: <201028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lispPackages_new: fixed a bunch of packages
+Date: Sun, 13 Nov 2022 14:14:31 +0000
+Message-ID: <200573.c1312741369@nixpkgs.nixlore.dev>
+In-Reply-To: <200573@nixpkgs.nixlore.dev>
+References: <200573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201028#issuecomment-1312741063
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200573#issuecomment-1312741369
+X-GitHub-Login: Uthar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-apitrace update here: https://github.com/NixOS/nixpkgs/pull/201032
+Can you try with this commit? https://github.com/NixOS/nixpkgs/pull/200573/commits/f9e9336207b9a67b65f859783d502f096a27bf8e
+The issue maybe was in the `$buildPhase` setting the wrong `CL_SOURCE_REGISTRY`
