@@ -1,25 +1,27 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "triska" <triska@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.pybind11: don't build tests if cross compiling
-Date: Sun, 13 Nov 2022 22:54:35 +0000
-Message-ID: <200845.rc1020978503@nixpkgs.nixlore.dev>
-In-Reply-To: <200845.patch.19c5ad8058d5@nixpkgs.nixlore.dev>
-References: <200845@nixpkgs.nixlore.dev> <200845.patch.19c5ad8058d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scryer-prolog: 0.9.0 -> 0.9.1
+Date: Sun, 13 Nov 2022 22:59:16 +0000
+Message-ID: <201054.rc1020979291@nixpkgs.nixlore.dev>
+In-Reply-To: <201054.rc1020969822@nixpkgs.nixlore.dev>
+References: <201054@nixpkgs.nixlore.dev> <201054.rc1020969822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200845#discussion_r1020978503
-X-GitHub-Login: lopsided98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201054#discussion_r1020979291
+X-GitHub-Login: triska
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
-> @@ -33,10 +33,17 @@ buildPythonPackage rec {
->  
->    dontUseCmakeBuildDir = true;
->  
-> +  # Don't build tests if not needed, read the doInstallCheck value at runtime
-> +  preConfigure = ''
-> +    echo doInstallCheck is $doInstallCheck
+> diff --git a/pkgs/development/compilers/scryer-prolog/cargo.patch b/pkgs/development/compilers/scryer-prolog/cargo.patch
+> @@ -1,66 +1,24 @@
+> [...]
+>  --- a/Cargo.toml
+>  +++ b/Cargo.toml
+> -@@ -55,7 +55,7 @@ ring = "0.16.13"
+> - ripemd160 = "0.8.0"
+> - sha3 = "0.8.2"
+> - blake2 = "0.8.1"
+> --openssl = { version = "0.10.29", features = ["vendored"] }
+> -+openssl = { version = "0.10.29" }
 
-```suggestion
-```
+Perfect, thank you a lot!
