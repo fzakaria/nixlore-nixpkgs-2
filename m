@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_mindustry:_126.2_=E2=86=92_140.4?=
-Date: Sun, 13 Nov 2022 18:28:31 +0000
-Message-ID: <200743.c1312792528@nixpkgs.nixlore.dev>
-In-Reply-To: <200743@nixpkgs.nixlore.dev>
-References: <200743@nixpkgs.nixlore.dev>
+Subject: Re: php-fileinfo-8.1.14 fails to build
+Date: Sun, 13 Nov 2022 18:36:40 +0000
+Message-ID: <200864.c1312793765@nixpkgs.nixlore.dev>
+In-Reply-To: <200864@nixpkgs.nixlore.dev>
+References: <200864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200743#issuecomment-1312792528
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200864#issuecomment-1312793765
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great that you managed to get this all building! Didn't test (yet), but the diff looks good on a first look.
+I guess I can close this issue then, report back if you have anything new that may be of interest :)
