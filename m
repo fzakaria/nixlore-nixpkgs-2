@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] LD_PRELOAD mimalloc in musl native stdenv
-Date: Sun, 13 Nov 2022 14:46:42 +0000
-Message-ID: <192281.c1312747876@nixpkgs.nixlore.dev>
-In-Reply-To: <192281@nixpkgs.nixlore.dev>
-References: <192281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qdrant: 0.9.1 -> 0.11.2
+Date: Sun, 13 Nov 2022 15:14:31 +0000
+Message-ID: <192354.c1312753910@nixpkgs.nixlore.dev>
+In-Reply-To: <192354@nixpkgs.nixlore.dev>
+References: <192354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192281#issuecomment-1312747876
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192354#issuecomment-1312753910
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-conflicts are resolved and many special cases dropped by unsetting LD_PRELOAD for the duration of checkPhase
+@ofborg eval
