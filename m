@@ -1,95 +1,111 @@
 From: "linsui" <linsui555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/firefox: lint
-Date: Sun, 13 Nov 2022 14:16:28 +0000
-Message-ID: <201033.patch.b9778b3a9555@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/firefox: add preferencesStatus, autoConfig
+Date: Sun, 13 Nov 2022 14:16:29 +0000
+Message-ID: <201033.patch.958cdd7c6bc9@nixpkgs.nixlore.dev>
 In-Reply-To: <201033@nixpkgs.nixlore.dev>
 References: <201033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201033/commits/b9778b3a9555a571b019e4dec5434e5e470c1ece
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201033/commits/958cdd7c6bc9482b43040662f03861b3836a964a
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+... and nativeMessagingHosts
 ---
- nixos/modules/programs/firefox.nix | 29 +++++++++++++----------------
- 1 file changed, 13 insertions(+), 16 deletions(-)
+ nixos/modules/programs/firefox.nix | 64 +++++++++++++++++++++++++++++-
+ 1 file changed, 62 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/programs/firefox.nix b/nixos/modules/programs/firefox.nix
-index c1bb0b3e3612..0d162922f57a 100644
+index 0d162922f57a..f108776aa098 100644
 --- a/nixos/modules/programs/firefox.nix
 +++ b/nixos/modules/programs/firefox.nix
-@@ -15,15 +15,15 @@ let
-     given control of your browser, unless of course they also control your
-     NixOS configuration.
-   '';
--
--in {
-+in
-+{
-   options.programs.firefox = {
-     enable = mkEnableOption (mdDoc "the Firefox web browser");
+@@ -5,6 +5,8 @@ with lib;
+ let
+   cfg = config.programs.firefox;
  
-     package = mkOption {
--      description = mdDoc "Firefox package to use.";
-       type = types.package;
-       default = pkgs.firefox;
-+      description = mdDoc "Firefox package to use.";
-       defaultText = literalExpression "pkgs.firefox";
-       relatedPackages = [
-         "firefox"
-@@ -37,6 +37,8 @@ in {
-     };
++  nmh = cfg.nativeMessagingHosts;
++
+   policyFormat = pkgs.formats.json { };
  
-     policies = mkOption {
-+      type = policyFormat.type;
-+      default = { };
-       description = mdDoc ''
-         Group policies to install.
- 
-@@ -48,21 +50,19 @@ in {
- 
+   organisationInfo = ''
+@@ -64,10 +66,68 @@ in
          ${organisationInfo}
        '';
--      type = policyFormat.type;
--      default = {};
      };
- 
-     preferences = mkOption {
-+      type = with types; attrsOf (oneOf [ bool int string ]);
-+      default = { };
-       description = mdDoc ''
--        Preferences to set from `about://config`.
-+        Preferences to set from `about:config`.
- 
-         Some of these might be able to be configured more ergonomically
-         using policies.
- 
-         ${organisationInfo}
-       '';
--      type = with types; attrsOf (oneOf [ bool int string ]);
--      default = {};
-     };
-   };
- 
-@@ -78,14 +78,11 @@ in {
-       };
- 
-     # Preferences are converted into a policy
--    programs.firefox.policies =
--      mkIf (cfg.preferences != {})
--      {
--        Preferences = (mapAttrs (name: value: {
--          Value = value;
--          Status = "locked";
--        }) cfg.preferences);
--      };
-+    programs.firefox.policies = mkIf (cfg.preferences != { }) {
-+      Preferences = (mapAttrs
-+        (name: value: { Value = value; Status = cfg.preferencesStatus; })
-+        cfg.preferences);
++
++    preferencesStatus = mkOption {
++      type = types.enum [ "default" "locked" "user" "clear" ];
++      default = "locked";
++      description = mdDoc ''
++        The status of `firefox.preferences`.
++
++        `status` can assume the following values:
++        - `"default"`: Preferences appear as default.
++        - `"locked"`: Preferences appear as default and can't be changed.
++        - `"user"`: Preferences appear as changed.
++        - `"clear"`: Value has no effect. Resets to factory defaults on each startup.
++      '';
++    };
++
++    autoConfig = mkOption {
++      type = types.lines;
++      default = "";
++      description = mdDoc ''
++        AutoConfig files can be used to set and lock preferences that are not covered
++        by the policies.json for Mac and Linux. This method can be used to automatically
++        change user preferences or prevent the end user from modifiying specific
++        preferences by locking them. More info can be found in https://support.mozilla.org/en-US/kb/customizing-firefox-using-autoconfig.
++      '';
++    };
++
++    nativeMessagingHosts = mapAttrs (_: v: mkEnableOption (mdDoc v)) {
++      browserpass = "Browserpass support";
++      bukubrow = "Bukubrow support";
++      ff2mpv = "ff2mpv support";
++      fxCast = "fx_cast support";
++      gsconnect = "GSConnect support";
++      jabref = "JabRef support";
++      passff = "PassFF support";
++      tridactyl = "Tridactyl support";
++      ugetIntegrator = "Uget Integrator support";
 +    };
    };
  
-   meta.maintainers = with maintainers; [ danth ];
+   config = mkIf cfg.enable {
+-    environment.systemPackages = [ cfg.package ];
++    environment.systemPackages = [
++      (cfg.package.override {
++        extraPrefs = cfg.autoConfig;
++        extraNativeMessagingHosts = with pkgs; optionals nmh.ff2mpv [
++          ff2mpv
++        ] ++ optionals nmh.gsconnect [
++          gnomeExtensions.gsconnect
++        ] ++ optionals nmh.jabref [
++          jabref
++        ] ++ optionals nmh.passff [
++          passff-host
++        ];
++      })
++    ];
++
++    nixpkgs.config.firefox = {
++      enableBrowserpass = nmh.browserpass;
++      enableBukubrow = nmh.bukubrow;
++      enableTridactylNative = nmh.tridactyl;
++      enableUgetIntegrator = nmh.ugetIntegrator;
++      enableFXCastBridge = nmh.fxCast;
++    };
+ 
+     environment.etc =
+       let
+@@ -80,7 +140,7 @@ in
+     # Preferences are converted into a policy
+     programs.firefox.policies = mkIf (cfg.preferences != { }) {
+       Preferences = (mapAttrs
+-        (name: value: { Value = value; Status = cfg.preferencesStatus; })
++        (_: value: { Value = value; Status = cfg.preferencesStatus; })
+         cfg.preferences);
+     };
+   };
