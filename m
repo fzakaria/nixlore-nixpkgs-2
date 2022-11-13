@@ -1,16 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/nscd: add option to use nsncd, init nsncd
-Date: Sun, 13 Nov 2022 14:07:00 +0000
-Message-ID: <196917.c1312739781@nixpkgs.nixlore.dev>
+Date: Sun, 13 Nov 2022 14:15:20 +0000
+Message-ID: <196917.c1312741511@nixpkgs.nixlore.dev>
 In-Reply-To: <196917@nixpkgs.nixlore.dev>
 References: <196917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196917#issuecomment-1312739781
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196917#issuecomment-1312741511
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very nice. Now that we have this, what about disabling caching by default?
-I think the issues caused by cached DNS queries are surprising enough that running nscd should be a conscious decision.
+Flipping the default is something I'd like to do for the next release (after 22.11), but it needs some more changelog and documentation. See https://github.com/NixOS/nixpkgs/pull/197986.
