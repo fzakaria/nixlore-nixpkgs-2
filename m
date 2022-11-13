@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flatpak apps can't launch the default browser
-Date: Sat, 12 Nov 2022 12:09:57 +0000
-Message-ID: <189851.c1312465448@nixpkgs.nixlore.dev>
-In-Reply-To: <189851@nixpkgs.nixlore.dev>
-References: <189851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] igraph: 0.9.10 -> 0.10.2
+Date: Sun, 13 Nov 2022 01:37:06 +0000
+Message-ID: <189882.c1312613086@nixpkgs.nixlore.dev>
+In-Reply-To: <189882@nixpkgs.nixlore.dev>
+References: <189882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189851#issuecomment-1312465448
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189882#issuecomment-1312613086
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/open-links-from-flatpak-via-host-firefox/15465/5
+This broke `hal-hardware-analyzer`
