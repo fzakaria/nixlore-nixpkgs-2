@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] radare2: 5.7.2 -> 5.7.8
-Date: Sun, 13 Nov 2022 20:32:01 +0000
-Message-ID: <200595.c1312814962@nixpkgs.nixlore.dev>
-In-Reply-To: <200595@nixpkgs.nixlore.dev>
-References: <200595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newsflash: 2.1.2 -> 2.1.3
+Date: Sun, 13 Nov 2022 20:32:48 +0000
+Message-ID: <200570.c1312815099@nixpkgs.nixlore.dev>
+In-Reply-To: <200570@nixpkgs.nixlore.dev>
+References: <200570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200595#issuecomment-1312814962
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200570#issuecomment-1312815099
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I switched to meson which fixed the macOS build.
+`webkitgtk-2.38.2+abi=5.0` is currently broken on darwin. Therefore it does not compile. On linux it works fine.
