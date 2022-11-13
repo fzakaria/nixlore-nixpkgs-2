@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] apitrace: 7.1.old -> 11.1
-Date: Sun, 13 Nov 2022 22:03:45 +0000
-Message-ID: <201032.rc1020971053@nixpkgs.nixlore.dev>
-In-Reply-To: <201032.patch.cb9e4b5e56d5@nixpkgs.nixlore.dev>
-References: <201032@nixpkgs.nixlore.dev> <201032.patch.cb9e4b5e56d5@nixpkgs.nixlore.dev>
+Date: Sun, 13 Nov 2022 22:05:44 +0000
+Message-ID: <201032.rc1020971312@nixpkgs.nixlore.dev>
+In-Reply-To: <201032.rc1020971053@nixpkgs.nixlore.dev>
+References: <201032@nixpkgs.nixlore.dev> <201032.rc1020971053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201032#discussion_r1020971053
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201032#discussion_r1020971312
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-rvC6iVWNNxH11hzQvRTo+SQi9jEUCPWGSdJmKJe9SQ0=";
 > +    fetchSubmodules = true;
 
-We should at least use our zlib, libpng ~~and brotli~~.
+I believe it's using those to link statically so we can't really avoid that (unless we do some bad pkgsStatic things)
