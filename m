@@ -1,88 +1,36 @@
 From: "hacker1024" <hacker1024@users.sourceforge.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/78] flutter.buildFlutterApplication: Allow using a custom pubspec.lock
-Date: Sun, 13 Nov 2022 13:26:12 +0000
-Message-ID: <201027.patch.88275ca6d6ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/78] dart.fetch-dart-deps: Don't delete .git/pub-packages
+Date: Sun, 13 Nov 2022 13:26:13 +0000
+Message-ID: <201027.patch.0e5db63dc3a1@nixpkgs.nixlore.dev>
 In-Reply-To: <201027@nixpkgs.nixlore.dev>
 References: <201027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201027/commits/88275ca6d6ceeaecfc9c7d1a313c198bb888d287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201027/commits/0e5db63dc3a1ba3b434b993536c508b69e9a63b8
 X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../dart/fetch-dart-deps/default.nix          | 26 +++++++++++++++++--
- pkgs/build-support/flutter/default.nix        |  3 ++-
- 2 files changed, 26 insertions(+), 3 deletions(-)
+ pkgs/build-support/dart/fetch-dart-deps/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/build-support/dart/fetch-dart-deps/default.nix b/pkgs/build-support/dart/fetch-dart-deps/default.nix
-index 58f108cd6832..cf0d66c287c9 100644
+index cf0d66c287c9..c87714202776 100644
 --- a/pkgs/build-support/dart/fetch-dart-deps/default.nix
 +++ b/pkgs/build-support/dart/fetch-dart-deps/default.nix
-@@ -13,6 +13,8 @@
- , sdkSetupScript ? ""
-   # Commands to run to populate the pub cache.
- , pubGetScript ? "dart pub get"
-+  # A path to a pubspec.lock file to use instead of the one in the source directory.
-+, pubspecLockFile ? null
-   # Arguments used in the derivation that builds the Dart package.
-   # Passing these is recommended to ensure that the same steps are made to prepare the sources in both this
-   # derivation and the one that builds the Dart package.
-@@ -74,12 +76,32 @@ let
-       '';
+@@ -107,7 +107,12 @@ let
  
-       installPhase = ''
--        ${pubGetScript}
-+        _pub_get() {
-+          ${pubGetScript}
-+        }
- 
-         # so we can use lock, diff yaml
-         mkdir -p "$out/pubspec"
-         cp "pubspec.yaml" "$out/pubspec"
--        cp "pubspec.lock" "$out/pubspec"
-+        ${lib.optionalString (pubspecLockFile != null) "install -m644 ${pubspecLockFile} pubspec.lock"}
-+        if ! cp "pubspec.lock" "$out/pubspec"; then
-+          echo 1>&2 -e '\nThe pubspec.lock file is missing. This is a requirement for reproducible builds.' \
-+                       '\nThe following should be done to fix this issue:' \
-+                       '\n  1. If you are building an application, contact the developer(s).' \
-+                       '\n     The pubspec.lock file should be provided with the source code.' \
-+                       '\n     https://dart.dev/guides/libraries/private-files#pubspeclock' \
-+                       '\n  2. An attempt to generate and print a pubspec.lock file will be made now.' \
-+                       '\n     Save it to a file, and provide the path to that file in the pubspecLockFile argument.' \
-+                       '\n     This must be updated whenever the application is updated.' \
-+                       '\n'
-+          _pub_get
-+          echo ""
-+          cat 1>&2 pubspec.lock
-+          echo 1>&2 -e '\nA pubspec.lock file has been printed. Please see the informational message above.'
-+          exit 1
+         # Remove Git directories in the Git package cache - these are rarely used by Pub,
+         # which instead maintains a corresponsing mirror and clones cached packages through it.
+-        find "$PUB_CACHE" -name .git -type d -prune -exec rm -rf {} +
++        #
++        # An exception is made to keep .git/pub-packages files, which are important.
++        # https://github.com/dart-lang/pub/blob/c890afa1d65b340fa59308172029680c2f8b0fc6/lib/src/source/git.dart#L621
++        if [ -d "$PUB_CACHE"/git ]; then
++          find "$PUB_CACHE"/git -maxdepth 4 -path "*/.git/*" ! -name "pub-packages" -prune -exec rm -rf {} +
 +        fi
-+
-+        _pub_get
  
-         # nuke nondeterminism
- 
-diff --git a/pkgs/build-support/flutter/default.nix b/pkgs/build-support/flutter/default.nix
-index f148c3d046e4..ac582de3cc0e 100644
---- a/pkgs/build-support/flutter/default.nix
-+++ b/pkgs/build-support/flutter/default.nix
-@@ -11,6 +11,7 @@
- 
- { pubGetScript ? "flutter pub get"
- , vendorHash
-+, pubspecLockFile ? null
- , nativeBuildInputs ? [ ]
- , ...
- }@args:
-@@ -23,7 +24,7 @@ let
- 
-   deps = callPackage ../dart/fetch-dart-deps { dart = flutter; } {
-     sdkSetupScript = flutterSetupScript;
--    inherit pubGetScript vendorHash;
-+    inherit pubGetScript vendorHash pubspecLockFile;
-     buildDrvArgs = args;
-   };
-   self =
+         # Remove continuously updated package metadata caches
+         rm -rf "$PUB_CACHE"/hosted/*/.cache # Not pinned by pubspec.lock
