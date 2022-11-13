@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.rich: 12.5.1 -> 12.6.0
-Date: Sun, 13 Nov 2022 21:51:26 +0000
-Message-ID: <201046.c1312831021@nixpkgs.nixlore.dev>
-In-Reply-To: <201046@nixpkgs.nixlore.dev>
-References: <201046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mypy-protobuf: 3.3.0 -> 3.4.0
+Date: Sun, 13 Nov 2022 21:53:18 +0000
+Message-ID: <201049.merged.1668376398@nixpkgs.nixlore.dev>
+In-Reply-To: <201049@nixpkgs.nixlore.dev>
+References: <201049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201046#issuecomment-1312831021
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201049
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
-
-`passthru.tests` build for me, aarch64-linux & macos 10.15
+Merged into master as 297ed34ac4ced2ee62f84af70cb14a78dca0b9be.
