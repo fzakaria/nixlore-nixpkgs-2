@@ -1,30 +1,30 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.nbsphinx: add format attribute
-Date: Sun, 13 Nov 2022 17:07:04 +0000
-Message-ID: <201051.patch.0fab17bc0f50@nixpkgs.nixlore.dev>
-In-Reply-To: <201051@nixpkgs.nixlore.dev>
-References: <201051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sbcl: 2.2.9 -> 2.2.10
+Date: Sun, 13 Nov 2022 17:07:48 +0000
+Message-ID: <200994.c1312778020@nixpkgs.nixlore.dev>
+In-Reply-To: <200994@nixpkgs.nixlore.dev>
+References: <200994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201051/commits/0fab17bc0f50ac45dd48d5366da2a3cbdf67c637
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200994#issuecomment-1312778020
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nbsphinx/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+When trying `nix-shell -I nixpkgs=https://github.com/hraban/nixpkgs/archive/sbcl-2.2.10.tar.gz -p sbcl`, I got the following error:
+```
+While evaluating the form starting at line 126, column 0
+  of #P"/build/sbcl-2.2.10/contrib/sb-simd/../make-contrib.lisp":
+Unhandled SIMPLE-ERROR in thread #<SB-THREAD:THREAD "main thread" RUNNING
+                                    {10010A0123}>:
+  Couldn't execute "/bin/cat": No such file or directory
 
-diff --git a/pkgs/development/python-modules/nbsphinx/default.nix b/pkgs/development/python-modules/nbsphinx/default.nix
-index 724cef323f27..060184fa2a7a 100644
---- a/pkgs/development/python-modules/nbsphinx/default.nix
-+++ b/pkgs/development/python-modules/nbsphinx/default.nix
-@@ -13,6 +13,7 @@
- buildPythonPackage rec {
-   pname = "nbsphinx";
-   version = "0.8.10";
-+  format = "setuptools";
- 
-   src = fetchPypi {
-     inherit pname version;
+Backtrace for: #<SB-THREAD:THREAD "main thread" RUNNING {10010A0123}>
+0: (SB-DEBUG::DEBUGGER-DISABLED-HOOK #<SIMPLE-ERROR "Couldn't execute ~S: ~A" {10050EA543}> #<unused argument> :QUIT T)
+1: (SB-DEBUG::RUN-HOOK *INVOKE-DEBUGGER-HOOK* #<SIMPLE-ERROR "Couldn't execute ~S: ~A" {10050EA543}>)
+2: (INVOKE-DEBUGGER #<SIMPLE-ERROR "Couldn't execute ~S: ~A" {10050EA543}>)
+3: (ERROR "Couldn't execute ~S: ~A" "/bin/cat" "No such file or directory")
+4: (RUN-PROGRAM "/bin/cat" ("/build/sbcl-2.2.10/obj/from-self/contrib/sb-simd/module-setup.fasl" "/build
+[...]
+```
