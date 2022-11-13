@@ -1,23 +1,43 @@
-From: "olynch" <olynch@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Basic flake-driven nixos system config not working
-Date: Sun, 13 Nov 2022 20:37:12 +0000
-Message-ID: <201076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cemu: 2.0-13 -> 2.0-17
+Date: Sun, 13 Nov 2022 20:41:10 +0000
+Message-ID: <201077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201076
-X-GitHub-Login: olynch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201077
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I am working on writing my config as a flake, and I keep running into an error which says pkgs are undefined. I've included an minimum example of a scenario where this happens, but it seems to be triggered by many other things
+###### Description of changes
 
-### Steps To Reproduce
-`nix build 'github:olynch/nixos-flake-error#nixosConfigurations.test.config.system.build.toplevel'`
+https://github.com/cemu-project/Cemu/compare/v2.0-13...v2.0-17
 
-### Expected behavior
-I expected to build a minimal config, or at least get to an assertion error about no root filesystem or something.
+Tested on the Steam Deck.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/201076
+GitHub: https://github.com/NixOS/nixpkgs/pull/201077
+base-commit: 8b5dd47fe0db0834cebda33ad4b2d8f5ba4e9aa5
