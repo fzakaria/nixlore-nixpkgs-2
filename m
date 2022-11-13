@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dolphin-emu-beta: small cleanup
-Date: Sun, 13 Nov 2022 00:41:18 +0000
-Message-ID: <200242.c1312605626@nixpkgs.nixlore.dev>
-In-Reply-To: <200242@nixpkgs.nixlore.dev>
-References: <200242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prisma-engines: 4.5.0 -> 4.6.0
+Date: Sun, 13 Nov 2022 03:01:42 +0000
+Message-ID: <200367.merged.1668308502@nixpkgs.nixlore.dev>
+In-Reply-To: <200367@nixpkgs.nixlore.dev>
+References: <200367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200242#issuecomment-1312605626
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200367
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase on master
+Merged into master as c92fb318d0f01dcf164672721df6edabb03a72cc.
