@@ -1,40 +1,52 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.sourceforge.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flutter: Expose internal derivation creation functions
-Date: Sun, 13 Nov 2022 05:01:32 +0000
-Message-ID: <200988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flutter: Expose internal derivation creation functions
+Date: Sun, 13 Nov 2022 05:01:33 +0000
+Message-ID: <200988.patch.6a376d9a78dd@nixpkgs.nixlore.dev>
+In-Reply-To: <200988@nixpkgs.nixlore.dev>
+References: <200988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200988/commits/6a376d9a78dd97df3710b27ce5b21e2897373740
 X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-- Adds the `flutterDrv` function along with the patch directories to the public attribute set.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/200988
-base-commit: ffa364d8ab14f4b7f3c10d9d62d2cd6c36877dcc
+ pkgs/development/compilers/flutter/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/flutter/default.nix b/pkgs/development/compilers/flutter/default.nix
+index 676ef78e3b34..b12fde70a9d1 100644
+--- a/pkgs/development/compilers/flutter/default.nix
++++ b/pkgs/development/compilers/flutter/default.nix
+@@ -24,9 +24,11 @@ let
+       sha256 = hash;
+     };
+   };
++  flutter2Patches = getPatches ./patches/flutter2;
++  flutter3Patches = getPatches ./patches/flutter3;
+ in
+ {
+-  inherit mkFlutter;
++  inherit mkFlutter flutterDrv flutter2Patches flutter3Patches;
+   stable = flutterDrv {
+     pname = "flutter";
+     version = "3.3.3";
+@@ -36,7 +38,7 @@ in
+       x86_64-linux = "sha256-C3+YjecXLvSmJrLwi9H7TgD9Np0AArRWx3EdBrfQpTU";
+       aarch64-linux = "sha256-zyIK1i5/9P2C+sjzdArhFwpVO4P+It+/X50l+n9gekI=";
+     };
+-    patches = getPatches ./patches/flutter3;
++    patches = flutter3Patches;
+   };
+ 
+   v2 = flutterDrv {
+@@ -48,6 +50,6 @@ in
+       x86_64-linux = "sha256-egrYd7B4XhkBiHPIFE2zopxKtQ58GqlogAKA/UeiXnI=";
+       aarch64-linux = "sha256-vmerjXkUAUnI8FjK+62qLqgETmA+BLPEZXFxwYpI+KY=";
+     };
+-    patches = getPatches ./patches/flutter2;
++    patches = flutter2Patches;
+   };
+ }
