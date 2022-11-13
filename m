@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-vi-mode: 0.8.5 -> 0.9.0
-Date: Sun, 13 Nov 2022 03:04:40 +0000
-Message-ID: <198623.merged.1668308680@nixpkgs.nixlore.dev>
-In-Reply-To: <198623@nixpkgs.nixlore.dev>
-References: <198623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wrapt: 1.13.3 -> 1.14.1
+Date: Sun, 13 Nov 2022 06:04:27 +0000
+Message-ID: <198741.c1312647440@nixpkgs.nixlore.dev>
+In-Reply-To: <198741@nixpkgs.nixlore.dev>
+References: <198741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198623
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198741#issuecomment-1312647440
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a026eb33cd7d141829640553f04b747b9879409.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1414
