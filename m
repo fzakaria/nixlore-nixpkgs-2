@@ -1,17 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qtwebkit: Mark known vulnerable
-Date: Sun, 13 Nov 2022 14:29:04 +0000
-Message-ID: <201028.c1312744250@nixpkgs.nixlore.dev>
-In-Reply-To: <201028@nixpkgs.nixlore.dev>
-References: <201028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dinghy: 0.14.0 -> 0.15.0
+Date: Sun, 13 Nov 2022 14:32:16 +0000
+Message-ID: <200620.merged.1668349936@nixpkgs.nixlore.dev>
+In-Reply-To: <200620@nixpkgs.nixlore.dev>
+References: <200620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201028#issuecomment-1312744250
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200620
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FYI, this [fork](https://github.com/xiaoyifang/goldendict) of goldendict replaces qtwebkit with qtwebengine.
-
-There is PR https://github.com/goldendict/goldendict/pull/1542 to upstream.
+Merged into master as a1b02a88c26e6a5db300e490042fb9990c248e3b.
