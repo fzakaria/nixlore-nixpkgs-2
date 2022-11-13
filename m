@@ -1,27 +1,15 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/firefox: add more options
-Date: Sun, 13 Nov 2022 16:36:33 +0000
-Message-ID: <201033.rc1020931485@nixpkgs.nixlore.dev>
-In-Reply-To: <201033.rc1020913217@nixpkgs.nixlore.dev>
-References: <201033@nixpkgs.nixlore.dev> <201033.rc1020913217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] man-db: 2.10.2 -> 2.11.0
+Date: Sun, 13 Nov 2022 16:37:45 +0000
+Message-ID: <201042.reopened.1668357465@nixpkgs.nixlore.dev>
+In-Reply-To: <201042@nixpkgs.nixlore.dev>
+References: <201042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201033#discussion_r1020931485
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201042
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/firefox.nix b/nixos/modules/programs/firefox.nix
-> @@ -49,42 +51,106 @@ in {
-> [...]
->      };
->    };
->  
->    config = mkIf cfg.enable {
-> -    environment.systemPackages = [ cfg.package ];
-> +    environment.systemPackages = [
-> +      (cfg.package.override {
-> +        extraPrefs = cfg.autoConfig;
-
-Then let's wait upstream. Using the wrapper for now should be good enough.
+Reopened.
