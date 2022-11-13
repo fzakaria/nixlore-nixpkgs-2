@@ -1,47 +1,54 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "Claudio Bley" <claudio.bley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bobcat: Fix build on aarch64-linux
-Date: Sun, 13 Nov 2022 10:05:43 +0000
-Message-ID: <201003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bobcat: Fix build on aarch64-linux
+Date: Sun, 13 Nov 2022 10:05:44 +0000
+Message-ID: <201003.patch.f933aea9e194@nixpkgs.nixlore.dev>
+In-Reply-To: <201003@nixpkgs.nixlore.dev>
+References: <201003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201003/commits/f933aea9e194bca9f63e36cae699634b4d90b28c
 X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 The code base requires a C++20 capable compiler toolchain.
 
-Also, we need to link with the gcc library explicitly to avoid running into undefined reference to `__aarch64_ldadd4_acq_rel' errors.
-
-ZHF: #199919
-
-Also fixes the build for flexcpp and bisoncpp.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also, we need to link with the gcc library explicitly to avoid running
+into undefined reference to `__aarch64_ldadd4_acq_rel' errors.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201003
-base-commit: d85d8b7eef991118c970451ad5ac91358fb51517
+ pkgs/development/libraries/bobcat/default.nix | 3 +++
+ pkgs/top-level/all-packages.nix               | 6 +++++-
+ 2 files changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/bobcat/default.nix b/pkgs/development/libraries/bobcat/default.nix
+index 3047cf539ceb..f1e537943f58 100644
+--- a/pkgs/development/libraries/bobcat/default.nix
++++ b/pkgs/development/libraries/bobcat/default.nix
+@@ -26,6 +26,9 @@ stdenv.mkDerivation rec {
+     patchShebangs .
+   '';
+ 
++  # have to link to static gcc lib on aarch64-linux explicitly
++  NIX_LDFLAGS = lib.optionalString (with stdenv.targetPlatform; isAarch64 && isLinux) "-lgcc";
++
+   buildPhase = ''
+     ./build libraries all
+     ./build man
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e493af7aa0ac..141c8eecacaf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18267,7 +18267,11 @@ with pkgs;
+     else callPackage ../os-specific/linux/bionic-prebuilt { };
+ 
+ 
+-  bobcat = callPackage ../development/libraries/bobcat { };
++  bobcat = callPackage ../development/libraries/bobcat
++    (lib.optionalAttrs (with stdenv.hostPlatform; isAarch64 && isLinux) {
++      # C++20 is required, aarch64-linux has gcc 9 by default
++      stdenv = gcc10Stdenv;
++    });
+ 
+   boehmgc = callPackage ../development/libraries/boehm-gc { };
+ 
