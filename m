@@ -1,36 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.zodb: 5.7.0 -> 5.8.0
-Date: Sun, 13 Nov 2022 00:05:48 +0000
-Message-ID: <200952.patch.418ab6025608@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.zodb: add changelog to meta
+Date: Sun, 13 Nov 2022 00:05:49 +0000
+Message-ID: <200952.patch.b43144ac4321@nixpkgs.nixlore.dev>
 In-Reply-To: <200952@nixpkgs.nixlore.dev>
 References: <200952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200952/commits/418ab60256080063c1c347b2118ab2135497075d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200952/commits/b43144ac4321f23090d64435582e5fd424e4237e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zodb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/zodb/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/zodb/default.nix b/pkgs/development/python-modules/zodb/default.nix
-index 7c788f7a9f8f..4105cee9f851 100644
+index 4105cee9f851..f1f960ada724 100644
 --- a/pkgs/development/python-modules/zodb/default.nix
 +++ b/pkgs/development/python-modules/zodb/default.nix
-@@ -16,11 +16,11 @@
+@@ -50,7 +50,8 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "ZODB";
--  version = "5.7.0";
-+  version = "5.8.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-+kC7wF7NoewkNc0MbdAqE7dphGBVikYENm9qCmhAHNM=";
-+    sha256 = "sha256-KNugDvYm3hBYnt7auFrQ8O33KSXnXTahXJnGOsBf52Q=";
+   meta = with lib; {
+     description = "Zope Object Database: object database and persistence";
+-    homepage = "https://pypi.python.org/pypi/ZODB";
++    homepage = "https://zodb-docs.readthedocs.io/";
++    changelog = "https://github.com/zopefoundation/ZODB/blob/${version}/CHANGES.rst";
+     license = licenses.zpl21;
+     maintainers = with maintainers; [ goibhniu ];
    };
- 
-   # remove broken test
