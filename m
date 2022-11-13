@@ -1,15 +1,17 @@
-From: "fedeinthemix" <fedeinthemix@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xyce: 7.4.0 -> 7.6.0
-Date: Sun, 13 Nov 2022 16:38:01 +0000
-Message-ID: <201044.c1312771707@nixpkgs.nixlore.dev>
-In-Reply-To: <201044@nixpkgs.nixlore.dev>
-References: <201044@nixpkgs.nixlore.dev>
+Subject: Re: [Bug]: `pkgs.man` is attempting to output bold characters even when its output is not a tty
+Date: Sun, 13 Nov 2022 16:41:07 +0000
+Message-ID: <200753.c1312772292@nixpkgs.nixlore.dev>
+In-Reply-To: <200753@nixpkgs.nixlore.dev>
+References: <200753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201044#issuecomment-1312771707
-X-GitHub-Login: fedeinthemix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200753#issuecomment-1312772292
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #199919
+Adding `"--with-col=col"` to the `configureFlags` in `pkgs/tools/misc/man-db/default.nix` solves this issue; however, because `col` is not available in the check environment, the tests fail.
+
+Hence I am unsure how to proceed.
