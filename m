@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocketbase: 0.7.9 -> 0.7.10
-Date: Sun, 13 Nov 2022 02:59:41 +0000
-Message-ID: <199404.merged.1668308381@nixpkgs.nixlore.dev>
-In-Reply-To: <199404@nixpkgs.nixlore.dev>
-References: <199404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] procps: 3.3.16 -> 3.3.17
+Date: Sun, 13 Nov 2022 03:04:46 +0000
+Message-ID: <199513.c1312627061@nixpkgs.nixlore.dev>
+In-Reply-To: <199513@nixpkgs.nixlore.dev>
+References: <199513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199404
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199513#issuecomment-1312627061
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 663ab919493796dd9220fb7e9f6de184376c9639.
+Shall we update it to 4.0.1 https://gitlab.com/procps-ng/procps/-/tags/v4.0.1?
