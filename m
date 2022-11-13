@@ -1,38 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.plexapi: update disabled
-Date: Sun, 13 Nov 2022 20:21:00 +0000
-Message-ID: <201073.patch.1750e7cfeb66@nixpkgs.nixlore.dev>
-In-Reply-To: <201073@nixpkgs.nixlore.dev>
-References: <201073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyrainbird: 0.4.3 -> 0.6.2
+Date: Sun, 13 Nov 2022 20:30:11 +0000
+Message-ID: <201071.c1312814569@nixpkgs.nixlore.dev>
+In-Reply-To: <201071@nixpkgs.nixlore.dev>
+References: <201071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201073/commits/1750e7cfeb663d675b7567240fb60b6017b60338
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201071#issuecomment-1312814569
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/plexapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 201071` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/plexapi/default.nix b/pkgs/development/python-modules/plexapi/default.nix
-index 89e0270dd95a..9db6d8afb9a2 100644
---- a/pkgs/development/python-modules/plexapi/default.nix
-+++ b/pkgs/development/python-modules/plexapi/default.nix
-@@ -12,13 +12,13 @@ buildPythonPackage rec {
-   version = "4.13.1";
-   format = "setuptools";
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "pkkid";
-     repo = "python-plexapi";
-     rev = "refs/tags/${version}";
--    sha256 = "sha256-py3UmKie96FR8klf97zsYxUkrQisO7/cnWUgKxgB+tQ=";
-+    hash = "sha256-py3UmKie96FR8klf97zsYxUkrQisO7/cnWUgKxgB+tQ=";
-   };
- 
-   propagatedBuildInputs = [
+  2 packages built:
+
+- python310Packages.pyrainbird
+- python39Packages.pyrainbird
