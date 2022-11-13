@@ -1,19 +1,17 @@
 From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fheroes2: 0.9.20 -> 0.9.21
-Date: Sun, 13 Nov 2022 21:26:43 +0000
-Message-ID: <201082.c1312826453@nixpkgs.nixlore.dev>
+Date: Sun, 13 Nov 2022 21:26:52 +0000
+Message-ID: <201082.r1178300315@nixpkgs.nixlore.dev>
 In-Reply-To: <201082@nixpkgs.nixlore.dev>
 References: <201082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201082#issuecomment-1312826453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201082#pullrequestreview-1178300315
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 201082` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- fheroes2
+Reviewed-by: trofi <trofi@users.noreply.github.com>
