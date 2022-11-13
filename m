@@ -1,15 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meerk40t-camera: extract to top-level
-Date: Sun, 13 Nov 2022 13:33:23 +0000
-Message-ID: <201023.merged.1668346403@nixpkgs.nixlore.dev>
-In-Reply-To: <201023@nixpkgs.nixlore.dev>
-References: <201023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libraspberrypi: build all binaries on 32-bit ARM
+Date: Sun, 13 Nov 2022 13:33:29 +0000
+Message-ID: <200778.rc1020904074@nixpkgs.nixlore.dev>
+In-Reply-To: <200778.patch.89afe706797a@nixpkgs.nixlore.dev>
+References: <200778@nixpkgs.nixlore.dev> <200778.patch.89afe706797a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201023
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200778#discussion_r1020904074
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c14c2613754bf5f15fd645d50f5085f166a1eef.
+> diff --git a/pkgs/development/libraries/libraspberrypi/default.nix b/pkgs/development/libraries/libraspberrypi/default.nix
+> @@ -16,17 +16,11 @@ stdenv.mkDerivation rec {
+> [...]
+> -  ];
+> -
+>    nativeBuildInputs = [ cmake pkg-config ];
+>    cmakeFlags = [
+> -    (if (stdenv.hostPlatform.isAarch64) then "-DARM64=ON" else "-DARM64=OFF")
+> +    # -DARM64=ON disables all targets that only build on 32-bit ARM; this allows
+> +    # the package to build on aarch64 and other architectures
+> +    (if !(stdenv.hostPlatform.isAarch32) then "-DARM64=ON" else "-DARM64=OFF")
+
+```suggestion
+    "-DARM64=${if stdenv.hostPlatform.isAarch32 then "OFF" else "ON"}"
+```
