@@ -1,45 +1,51 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "Michal Sojka" <michal.sojka@cvut.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/doc: fix installing from other distro
-Date: Sun, 13 Nov 2022 21:19:15 +0000
-Message-ID: <201084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/doc: fix installing from other distro
+Date: Sun, 13 Nov 2022 21:19:16 +0000
+Message-ID: <201084.patch.ee8ae2da4c3f@nixpkgs.nixlore.dev>
+In-Reply-To: <201084@nixpkgs.nixlore.dev>
+References: <201084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201084/commits/ee8ae2da4c3fe46c5aa40a80185861db9d45ba5c
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 The nixos-generate-config command mentioned in the manual fails with error:
 
     nixos-generate-config: no need to specify `/` with `--root`, it is the default
 
-This was introduced in 611b8c4472db0bde066b97960ccfe4671ffb89fb (#161034). Now, the command should be called without any arguments.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This was introduced in 611b8c4472db0bde066b97960ccfe4671ffb89fb
+(#161034). Now, the command should be called without any arguments.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201084
-base-commit: d291728eee55d5befa60421e84fb3e78e0ccc284
+ .../installation/installing-from-other-distro.section.xml       | 2 +-
+ .../manual/installation/installing-from-other-distro.section.md | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/doc/manual/from_md/installation/installing-from-other-distro.section.xml b/nixos/doc/manual/from_md/installation/installing-from-other-distro.section.xml
+index 024a24379dd6..35309a7aa326 100644
+--- a/nixos/doc/manual/from_md/installation/installing-from-other-distro.section.xml
++++ b/nixos/doc/manual/from_md/installation/installing-from-other-distro.section.xml
+@@ -211,7 +211,7 @@ $ sudo groupdel nixbld
+         Generate your NixOS configuration:
+       </para>
+       <programlisting>
+-$ sudo `which nixos-generate-config` --root /
++$ sudo `which nixos-generate-config`
+ </programlisting>
+       <para>
+         Note that this will place the generated configuration files in
+diff --git a/nixos/doc/manual/installation/installing-from-other-distro.section.md b/nixos/doc/manual/installation/installing-from-other-distro.section.md
+index fa8806f791d5..b9ccf1415179 100644
+--- a/nixos/doc/manual/installation/installing-from-other-distro.section.md
++++ b/nixos/doc/manual/installation/installing-from-other-distro.section.md
+@@ -148,7 +148,7 @@ The first steps to all these are the same:
+     Generate your NixOS configuration:
+ 
+     ```ShellSession
+-    $ sudo `which nixos-generate-config` --root /
++    $ sudo `which nixos-generate-config`
+     ```
+ 
+     Note that this will place the generated configuration files in
