@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] radare2: 5.7.2 -> 5.7.8
-Date: Sun, 13 Nov 2022 19:49:31 +0000
-Message-ID: <200595.c1312806810@nixpkgs.nixlore.dev>
-In-Reply-To: <200595@nixpkgs.nixlore.dev>
-References: <200595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bkcrack: init at 1.5.0
+Date: Sun, 13 Nov 2022 19:52:53 +0000
+Message-ID: <200762.c1312807404@nixpkgs.nixlore.dev>
+In-Reply-To: <200762@nixpkgs.nixlore.dev>
+References: <200762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200595#issuecomment-1312806810
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200762#issuecomment-1312807404
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some years ago I switched it from meson to make because this would fix the cross compilation, but maybe this is no longer an issue
+oh ok. However I don't really know what advice to give you, I have not come across a similar issue during my time packaging. If it were for me to decide I would keep the upstream release date as the build time, but that might not be what nixpkgs people would want. Try asking on discourse, or wait for another reviewer to show.
