@@ -1,39 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.jupyterlab_server: 2.16.2 -> 2.16.3
-Date: Sun, 13 Nov 2022 08:53:51 +0000
-Message-ID: <200997.patch.399293b4e7df@nixpkgs.nixlore.dev>
-In-Reply-To: <200997@nixpkgs.nixlore.dev>
-References: <200997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add Hubot and Mona GitHub fonts
+Date: Sun, 13 Nov 2022 08:53:56 +0000
+Message-ID: <200758.rc1020865329@nixpkgs.nixlore.dev>
+In-Reply-To: <200758.rc1020555709@nixpkgs.nixlore.dev>
+References: <200758@nixpkgs.nixlore.dev> <200758.rc1020555709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200997/commits/399293b4e7df1cc7c14be4ee6f06bfc064ba97d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200758#discussion_r1020865329
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jupyterlab_server/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/data/fonts/hubot-sans/default.nix b/pkgs/data/fonts/hubot-sans/default.nix
+> @@ -0,0 +1,35 @@
+> +{ lib, stdenv, fetchFromGitHub }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "hubot-sans";
+> +  version = "1.0";
+> +
+> +  src = fetchFromGitHub {
 
-diff --git a/pkgs/development/python-modules/jupyterlab_server/default.nix b/pkgs/development/python-modules/jupyterlab_server/default.nix
-index 0d9d1cb59716..c7a294eef44f 100644
---- a/pkgs/development/python-modules/jupyterlab_server/default.nix
-+++ b/pkgs/development/python-modules/jupyterlab_server/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "jupyterlab_server";
--  version = "2.16.2";
-+  version = "2.16.3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-BwB6Ogowv8ZCSyi3bfjWc4bMLV+fQohnc7GzxHPLmj8=";
-+    hash = "sha256-Y1oLF2qQHxk1HAIiGhJOWTF8R29REgBAm32GfospBcM=";
-   };
- 
-   nativeBuildInputs = [
+@DeeUnderscore ^^
