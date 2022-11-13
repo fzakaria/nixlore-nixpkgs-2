@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "tfmoraes" <tfmoraes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Steam not loading Nvidia Vulkan libs
-Date: Sun, 13 Nov 2022 06:33:10 +0000
-Message-ID: <161136.c1312650779@nixpkgs.nixlore.dev>
+Date: Sun, 13 Nov 2022 23:29:13 +0000
+Message-ID: <161136.c1312852276@nixpkgs.nixlore.dev>
 In-Reply-To: <161136@nixpkgs.nixlore.dev>
 References: <161136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161136#issuecomment-1312650779
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/161136#issuecomment-1312852276
+X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this still an issue?
+Nope, I'll close it.
