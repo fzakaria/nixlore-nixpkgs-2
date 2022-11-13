@@ -1,31 +1,50 @@
 From: "hacker1024" <hacker1024@users.sourceforge.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/78] flutter: Add FlafyDev, gilice, and hacker1024 as maintainers
-Date: Sun, 13 Nov 2022 13:25:49 +0000
-Message-ID: <201027.patch.f3aac6e61e67@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/78] flutter: Add git and which to PATH
+Date: Sun, 13 Nov 2022 13:25:50 +0000
+Message-ID: <201027.patch.4196ddbeb5f1@nixpkgs.nixlore.dev>
 In-Reply-To: <201027@nixpkgs.nixlore.dev>
 References: <201027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201027/commits/f3aac6e61e6711908073d5eeb6adf2d445f81ccf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201027/commits/4196ddbeb5f1c1f6134a2dfef771c9777be87e86
 X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/flutter/flutter.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/compilers/flutter/wrapper.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/flutter/flutter.nix b/pkgs/development/compilers/flutter/flutter.nix
-index 7500f057078e..8471f2f0da8b 100644
---- a/pkgs/development/compilers/flutter/flutter.nix
-+++ b/pkgs/development/compilers/flutter/flutter.nix
-@@ -119,7 +119,7 @@ let
-         homepage = "https://flutter.dev";
-         license = licenses.bsd3;
-         platforms = [ "x86_64-linux" "aarch64-linux" ];
--        maintainers = with maintainers; [ babariviere ericdallo ];
-+        maintainers = with maintainers; [ babariviere ericdallo FlafyDev gilice hacker1024 ];
-       };
-     }
-   ;
+diff --git a/pkgs/development/compilers/flutter/wrapper.nix b/pkgs/development/compilers/flutter/wrapper.nix
+index 270eb2cd175a..a8018525332c 100644
+--- a/pkgs/development/compilers/flutter/wrapper.nix
++++ b/pkgs/development/compilers/flutter/wrapper.nix
+@@ -6,6 +6,8 @@
+ , makeWrapper
+ , runCommandLocal
+ , writeShellScript
++, git
++, which
+ , pkg-config
+ , atk
+ , cairo
+@@ -31,6 +33,9 @@ let
+     ${flutter}/bin/flutter --no-version-check "$@"
+   '';
+ 
++  # Tools that the Flutter tool depends on.
++  tools = [ git which ];
++
+   # Libraries that Flutter apps depend on at runtime.
+   appRuntimeDeps = lib.optionals supportsLinuxDesktop [
+     atk
+@@ -84,7 +89,7 @@ in
+   mkdir -p $out/bin
+   makeWrapper '${immutableFlutter}' $out/bin/flutter \
+     --set-default ANDROID_EMULATOR_USE_SYSTEM_LIBS 1 \
+-    --prefix PATH : '${lib.makeBinPath buildTools}' \
++    --prefix PATH : '${lib.makeBinPath (tools ++ buildTools)}' \
+     --prefix PKG_CONFIG_PATH : '${builtins.concatStringsSep ":" pkgConfigDirectories}' \
+     --prefix LIBRARY_PATH : '${lib.makeLibraryPath appStaticBuildDeps}' \
+     --prefix CXXFLAGS "''\t" '${builtins.concatStringsSep " " cppFlags}' \
