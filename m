@@ -1,19 +1,15 @@
-From: "dasj19" <dasj19@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] figma-linux: init at 0.10.0
-Date: Sun, 13 Nov 2022 19:05:14 +0000
-Message-ID: <199546.r1178284737@nixpkgs.nixlore.dev>
-In-Reply-To: <199546@nixpkgs.nixlore.dev>
-References: <199546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qgis, qgis-ltr version bumps
+Date: Sun, 13 Nov 2022 19:11:39 +0000
+Message-ID: <199535.c1312800258@nixpkgs.nixlore.dev>
+In-Reply-To: <199535@nixpkgs.nixlore.dev>
+References: <199535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199546#pullrequestreview-1178284737
-X-GitHub-Login: dasj19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199535#issuecomment-1312800258
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Now it builds with nix-review and the binary works. However I have not tested the functionality behind login.
-
-Reviewed-by: dasj19 <dasj19@users.noreply.github.com>
+As noted in #196432, I'll do whatever is easier for the broader python ecosystem. I don't want to start bumping stuff that other packages depend on etc, so I'll hold tight on this PR till something is settled!
