@@ -1,56 +1,62 @@
 From: "hacker1024" <hacker1024@users.sourceforge.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 68/78] dart.list-dart-deps: Add list-dart-deps function
-Date: Sun, 13 Nov 2022 13:26:26 +0000
-Message-ID: <201027.patch.87f809e0c655@nixpkgs.nixlore.dev>
+Subject: [PATCH 69/78] flutter.buildFlutterApplication: Allow overriding configuration attributes
+Date: Sun, 13 Nov 2022 13:26:27 +0000
+Message-ID: <201027.patch.329c494d0c9e@nixpkgs.nixlore.dev>
 In-Reply-To: <201027@nixpkgs.nixlore.dev>
 References: <201027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201027/commits/87f809e0c6556126489d5340d8b3d71c4f85f0f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201027/commits/329c494d0c9e5983da84d5230a00c325b932f79c
 X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This uses `dart pub deps` (https://dart.dev/tools/pub/cmd/pub-deps) to retrieve information about project dependencies.
+This allows thing like `flutterBuildFlags` and `runtimeDependencies` to be overridden with `overrideAttrs`.
 
-It requires a fetch-dart-deps derivation as input.
+Attributes that affect dependency retrieval cannot be overridden.
 ---
- .../dart/list-dart-deps/default.nix           | 28 +++++++++++++++++++
- 1 file changed, 28 insertions(+)
- create mode 100644 pkgs/build-support/dart/list-dart-deps/default.nix
+ pkgs/build-support/flutter/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/build-support/dart/list-dart-deps/default.nix b/pkgs/build-support/dart/list-dart-deps/default.nix
-new file mode 100644
-index 000000000000..5cafd7773d45
---- /dev/null
-+++ b/pkgs/build-support/dart/list-dart-deps/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv
-+, dart
-+, jq
-+}:
-+deps:
+diff --git a/pkgs/build-support/flutter/default.nix b/pkgs/build-support/flutter/default.nix
+index 152b2dd888cc..932306e86d1b 100644
+--- a/pkgs/build-support/flutter/default.nix
++++ b/pkgs/build-support/flutter/default.nix
+@@ -30,8 +30,11 @@ let
+     inherit pubGetScript vendorHash pubspecLockFile;
+     buildDrvArgs = args;
+   };
+-  self =
+-(self: llvmPackages_13.stdenv.mkDerivation (args // {
 +
-+builtins.fromJSON (builtins.readFile (stdenv.mkDerivation {
-+  name = "${deps.name}-list.json";
-+  nativeBuildInputs = [ deps dart jq ];
++in
++llvmPackages_13.stdenv.mkDerivation (finalAttrs: args // {
++  inherit flutterBuildFlags runtimeDependencies;
 +
-+  unpackPhase = ''
-+    runHook preUnpack
-+    ln -s "${deps.files}"/pubspec/* .
-+    runHook postUnpack
-+  '';
-+
-+  configurePhase = ''
-+    runHook preConfigure
-+    dart pub get --offline
-+    runHook postConfigure
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    dart pub deps --json | jq .packages > $out
-+    runHook postBuild
-+  '';
-+}))
+   outputs = [ "out" "debug" ];
+ 
+   nativeBuildInputs = [
+@@ -54,7 +57,7 @@ let
+     mkdir -p build/flutter_assets/fonts
+ 
+     flutter packages get --offline -v
+-    flutter build linux -v --release --split-debug-info="$debug" ${builtins.concatStringsSep " " (map (flag: "\"${flag}\"") flutterBuildFlags)}
++    flutter build linux -v --release --split-debug-info="$debug" ${builtins.concatStringsSep " " (map (flag: "\"${flag}\"") finalAttrs.flutterBuildFlags)}
+ 
+     runHook postBuild
+   '';
+@@ -98,11 +101,9 @@ let
+     # which is not what application authors expect.
+     for f in "$out"/bin/*; do
+       wrapProgram "$f" \
+-        --suffix LD_LIBRARY_PATH : '${lib.makeLibraryPath runtimeDependencies}'
++        --suffix LD_LIBRARY_PATH : '${lib.makeLibraryPath finalAttrs.runtimeDependencies}'
+     done
+ 
+     ${postFixup}
+   '';
+-})) self;
+-in
+-  self
++})
