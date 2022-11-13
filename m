@@ -1,15 +1,26 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.0.113 -> 0.0.115
-Date: Sun, 13 Nov 2022 02:39:41 +0000
-Message-ID: <200944.merged.1668307181@nixpkgs.nixlore.dev>
-In-Reply-To: <200944@nixpkgs.nixlore.dev>
-References: <200944@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libsegfault: init unstable-2022-11-13
+Date: Sun, 13 Nov 2022 02:41:22 +0000
+Message-ID: <200971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200944
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200971
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a09cdcd9c4c55e9bfac8064b83f787e986d1417.
+Can be used as follows to get the backtrace on crash during tests:
+
+```nix
+preCheck = ''
+  export LD_PRELOAD=${libsegfault}/lib/libsegfault.so
+  export SEGFAULT_SIGNALS=all
+'';
+```
+
+https://github.com/jonathanpoelen/libsegfault
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/200971
+base-commit: 598cf2090c6f8b88c0518057e791d2b5584dd9b1
