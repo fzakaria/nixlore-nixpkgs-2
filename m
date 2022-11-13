@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pyskyqremote: 0.3.19 -> 0.3.20
-Date: Sun, 13 Nov 2022 10:02:05 +0000
-Message-ID: <200889.merged.1668333725@nixpkgs.nixlore.dev>
-In-Reply-To: <200889@nixpkgs.nixlore.dev>
-References: <200889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.crownstone-core: 3.2.0 -> 3.2.1
+Date: Sun, 13 Nov 2022 10:02:16 +0000
+Message-ID: <200886.merged.1668333736@nixpkgs.nixlore.dev>
+In-Reply-To: <200886@nixpkgs.nixlore.dev>
+References: <200886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200886
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03eacc21a282938f1277e2b84dbf2a0a4c382627.
+Merged into master as 96e6b72b9b012e473b1426d363def34a7d95f2b3.
