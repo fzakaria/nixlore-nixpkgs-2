@@ -1,17 +1,25 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.clion: patch lldb instead of replacing
-Date: Fri, 11 Nov 2022 14:54:49 +0000
-Message-ID: <192418.c1311788608@nixpkgs.nixlore.dev>
-In-Reply-To: <192418@nixpkgs.nixlore.dev>
-References: <192418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] LD_PRELOAD mimalloc in musl native stdenv
+Date: Sun, 13 Nov 2022 14:19:34 +0000
+Message-ID: <192281.rc1020910832@nixpkgs.nixlore.dev>
+In-Reply-To: <192281.rc1020033992@nixpkgs.nixlore.dev>
+References: <192281@nixpkgs.nixlore.dev> <192281.rc1020033992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192418#issuecomment-1311788608
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192281#discussion_r1020910832
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/libraries/mimalloc/minimal.nix b/pkgs/development/libraries/mimalloc/minimal.nix
+> @@ -0,0 +1,27 @@
+> +{ lib, stdenv, fetchurl }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname   = "mimalloc-minimal";
+> +  version = "2.0.5";
+> +
+> +  src = fetchurl {
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1402
+Hum, well noted.
