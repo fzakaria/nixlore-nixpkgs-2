@@ -1,23 +1,15 @@
-From: "PetarKirov" <PetarKirov@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.05] linuxKernel.kernels.linux_5_19: drop
-Date: Sun, 13 Nov 2022 13:11:51 +0000
-Message-ID: <199754.rc1020901028@nixpkgs.nixlore.dev>
-In-Reply-To: <199754.patch.c15fe8cb3b62@nixpkgs.nixlore.dev>
-References: <199754@nixpkgs.nixlore.dev> <199754.patch.c15fe8cb3b62@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coqPackages.interval:_4.5.2_=E2=86=92_4.6.0?=
+Date: Sun, 13 Nov 2022 14:08:46 +0000
+Message-ID: <199870.merged.1668348526@nixpkgs.nixlore.dev>
+In-Reply-To: <199870@nixpkgs.nixlore.dev>
+References: <199870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199754#discussion_r1020901028
-X-GitHub-Login: PetarKirov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199870
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-> @@ -217,7 +217,7 @@ in {
->    zfsStable = common {
->      # check the release notes for compatible kernels
->      kernelCompatible = kernel.kernelOlder "5.20";
-> -    latestCompatibleLinuxPackages = linuxPackages_5_19;
-> +    latestCompatibleLinuxPackages = linuxPackages_5_15;
-
-:cry:
+Merged into master as 6921841682aaca6de11bc285c9c79453e98ccc44.
