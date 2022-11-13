@@ -1,17 +1,15 @@
-From: "matthewpi" <matthewpi@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mutagen-compose: 0.16.0 -> 0.16.1
-Date: Sun, 13 Nov 2022 21:48:50 +0000
-Message-ID: <200461.r1178302620@nixpkgs.nixlore.dev>
-In-Reply-To: <200461@nixpkgs.nixlore.dev>
-References: <200461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-subrepo: 0.4.1 -> 0.4.5
+Date: Sun, 13 Nov 2022 22:12:35 +0000
+Message-ID: <200482.merged.1668377555@nixpkgs.nixlore.dev>
+In-Reply-To: <200482@nixpkgs.nixlore.dev>
+References: <200482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200461#pullrequestreview-1178302620
-X-GitHub-Login: matthewpi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200482
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthewpi <matthewpi@users.noreply.github.com>
+Merged into master as 1b7970b80cd9e5b4334a41f5d587b0f536923dc8.
