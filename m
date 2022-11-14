@@ -1,15 +1,15 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "reversebeginner" <reversebeginner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd: 2.5.1 -> 2.5.2
-Date: Sun, 13 Nov 2022 23:17:20 +0000
-Message-ID: <200184.closed.1668381440@nixpkgs.nixlore.dev>
-In-Reply-To: <200184@nixpkgs.nixlore.dev>
-References: <200184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pritunl-client: 1.3.3329.81 -> 1.3.3343.50
+Date: Mon, 14 Nov 2022 00:44:46 +0000
+Message-ID: <200160.c1312892066@nixpkgs.nixlore.dev>
+In-Reply-To: <200160@nixpkgs.nixlore.dev>
+References: <200160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200184
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200160#issuecomment-1312892066
+X-GitHub-Login: reversebeginner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+LGTM
