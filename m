@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deltachat-desktop: 1.30.1 -> 1.32.0
-Date: Sun, 13 Nov 2022 03:52:29 +0000
-Message-ID: <185813.closed.1668311549@nixpkgs.nixlore.dev>
-In-Reply-To: <185813@nixpkgs.nixlore.dev>
-References: <185813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] botan2: 2.18.1 -> 2.19.2
+Date: Mon, 14 Nov 2022 03:06:39 +0000
+Message-ID: <185999.c1312989291@nixpkgs.nixlore.dev>
+In-Reply-To: <185999@nixpkgs.nixlore.dev>
+References: <185999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/185999#issuecomment-1312989291
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+What about https://github.com/NixOS/nixpkgs/pull/179301??
