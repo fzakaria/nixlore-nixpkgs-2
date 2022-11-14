@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] services.postgresql: Allow configuration of user roles in ensureUser
-Date: Mon, 14 Nov 2022 15:22:03 +0000
-Message-ID: <200724.c1313924173@nixpkgs.nixlore.dev>
-In-Reply-To: <200724@nixpkgs.nixlore.dev>
-References: <200724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: fix definition of mastodon-media-auto-remove
+Date: Mon, 14 Nov 2022 15:46:27 +0000
+Message-ID: <200765.c1313962040@nixpkgs.nixlore.dev>
+In-Reply-To: <200765@nixpkgs.nixlore.dev>
+References: <200765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200724#issuecomment-1313924173
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200765#issuecomment-1313962040
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that there is some uncertainty whether the database modules should have `ensure*` options, see e.g. https://github.com/NixOS/nixpkgs/pull/107342
+Thank you!
