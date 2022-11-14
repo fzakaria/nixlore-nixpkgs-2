@@ -1,34 +1,27 @@
-From: "eskytthe" <eskytthe@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] topicctl: 1.6.1 -> 1.7.0
-Date: Mon, 14 Nov 2022 11:35:08 +0000
-Message-ID: <200975.r1178913490@nixpkgs.nixlore.dev>
-In-Reply-To: <200975@nixpkgs.nixlore.dev>
-References: <200975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] boot.loader.systemd-boot: add extraInstallCommands option
+Date: Mon, 14 Nov 2022 12:02:36 +0000
+Message-ID: <200715.rc1021430644@nixpkgs.nixlore.dev>
+In-Reply-To: <200715.patch.99a1b82d6123@nixpkgs.nixlore.dev>
+References: <200715@nixpkgs.nixlore.dev> <200715.patch.99a1b82d6123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200975#pullrequestreview-1178913490
-X-GitHub-Login: eskytthe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200715#discussion_r1021430644
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
+> @@ -57,6 +57,11 @@ let
+>        --disallow-untyped-defs \
+>        $out
+>    '';
+> +
+> +  finalSystemdBootBuilder = pkgs.writeScript "install-systemd-boot.sh" (''
+> +    #!${pkgs.runtimeShell}
+> +    ${checkedSystemdBootBuilder} $@
 
-Tested binær against 2.x and 3.x kafka cluster - running well. 
-
+```suggestion
+    ${checkedSystemdBootBuilder} "$@"
 ```
- nix run nixpkgs#nixpkgs-review pr 200975
-...
-[nix-shell:~/.cache/nixpkgs-review/pr-200975]$ ./results/topicctl/bin/topicctl --broker-addr=xxx get brokers
-[2022-11-14 12:29:03]  INFO Brokers:
--------+-------------------+------+--------+-----------------------
-   ID  |       HOST        | PORT |  RACK  |      TIMESTAMP        
--------+-------------------+------+--------+-----------------------
-  1001 | xxx | 9092 | kube-xxx | 0001-01-01T00:00:00Z  
-...
-```
-
-
-```
-
-Reviewed-by: eskytthe <eskytthe@users.noreply.github.com>
