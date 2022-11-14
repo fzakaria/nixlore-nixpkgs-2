@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brev-cli: 0.6.170 -> 0.6.176
-Date: Mon, 14 Nov 2022 19:48:41 +0000
-Message-ID: <201230.patch.61650be00038@nixpkgs.nixlore.dev>
-In-Reply-To: <201230@nixpkgs.nixlore.dev>
-References: <201230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uwsgi: fix darwin build from missing zlib and expat
+Date: Mon, 14 Nov 2022 19:56:51 +0000
+Message-ID: <201224.c1314295680@nixpkgs.nixlore.dev>
+In-Reply-To: <201224@nixpkgs.nixlore.dev>
+References: <201224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201230/commits/61650be00038e0a155d0353200490a5bead33dd0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201224#issuecomment-1314295680
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/misc/brev-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/misc/brev-cli/default.nix b/pkgs/development/misc/brev-cli/default.nix
-index 6d2f352d1477..a752877beea9 100644
---- a/pkgs/development/misc/brev-cli/default.nix
-+++ b/pkgs/development/misc/brev-cli/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "brev-cli";
--  version = "0.6.170";
-+  version = "0.6.176";
- 
-   src = fetchFromGitHub {
-     owner = "brevdev";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-chcxXTTsUqs0YtqeHbSHyj0F+R+T59msAwMGDIVNWis=";
-+    sha256 = "sha256-UEWqMgcO2emV3JxR8u13YetoV4MPukUVC0gd21cZ20Y=";
-   };
- 
-   vendorSha256 = "sha256-1cQd/gxXFB1VagTICvxCjtqCUlPHL4NCuW6u2AeE/WM=";
+It was fixed in #200391, my local copy was out of date.
