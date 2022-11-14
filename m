@@ -1,15 +1,17 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [22.05] grafana: 8.5.14 -> 8.5.15
-Date: Mon, 14 Nov 2022 09:59:32 +0000
-Message-ID: <201066.c1313403132@nixpkgs.nixlore.dev>
+Date: Mon, 14 Nov 2022 09:59:41 +0000
+Message-ID: <201066.r1178766788@nixpkgs.nixlore.dev>
 In-Reply-To: <201066@nixpkgs.nixlore.dev>
 References: <201066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201066#issuecomment-1313403132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201066#pullrequestreview-1178766788
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, completely forgot about that!
+Approved.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
