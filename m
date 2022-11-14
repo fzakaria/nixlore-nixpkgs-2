@@ -1,13 +1,13 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "GeopJr" <GeopJr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] crystal: 1.2 -> 1.7
-Date: Mon, 14 Nov 2022 04:28:26 +0000
-Message-ID: <195606.rc1021064369@nixpkgs.nixlore.dev>
-In-Reply-To: <195606.patch.52c3f58bad18@nixpkgs.nixlore.dev>
-References: <195606@nixpkgs.nixlore.dev> <195606.patch.52c3f58bad18@nixpkgs.nixlore.dev>
+Date: Mon, 14 Nov 2022 20:39:35 +0000
+Message-ID: <195606.rc1022043674@nixpkgs.nixlore.dev>
+In-Reply-To: <195606.rc1021064369@nixpkgs.nixlore.dev>
+References: <195606@nixpkgs.nixlore.dev> <195606.rc1021064369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195606#discussion_r1021064369
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195606#discussion_r1022043674
+X-GitHub-Login: GeopJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 >        FLAGS = [
 > -        "--release"
 
-I guess we no longer need to do this as you're patching the versions that do not support it.
-
-Otherwise good to. Once this is reinstated I'll squash and merge.
-
-Thanks a ton @GeopJr !!!
+The release flag moved to [`makeFlags`](https://github.com/NixOS/nixpkgs/pull/195606/files#diff-1205fbe1629d11896d8a36ee90fed97d79b6dbdf568bf4201483cdcf62a88318R182) (which has [the same effect as far as I am aware](https://github.com/crystal-lang/crystal/blob/master/Makefile#L33)) from the #173928 PR. Is there another reason to include it in `FLAGS`?
