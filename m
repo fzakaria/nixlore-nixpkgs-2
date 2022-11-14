@@ -1,75 +1,72 @@
-From: "Jan Schmitt" <git@smittie.de>
+From: "lockejan" <lockejan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-team: 1.7.0 -> 1.8.0
-Date: Mon, 14 Nov 2022 19:26:50 +0000
-Message-ID: <201227.patch.3af3dbbd5fb9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-team: 1.7.0 -> 1.8.0
+Date: Mon, 14 Nov 2022 19:28:37 +0000
+Message-ID: <201227.c1314267322@nixpkgs.nixlore.dev>
 In-Reply-To: <201227@nixpkgs.nixlore.dev>
 References: <201227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201227/commits/3af3dbbd5fb9f8dfbad1ab6ec3287805e1c7f154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201227#issuecomment-1314267322
 X-GitHub-Login: lockejan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../git-and-tools/git-team/default.nix        | 26 +++----------------
- 1 file changed, 4 insertions(+), 22 deletions(-)
+Currently builds are failing, but I don't know why yet...
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-team/default.nix b/pkgs/applications/version-management/git-and-tools/git-team/default.nix
-index 6ec4589f570e..e1f29804bad2 100644
---- a/pkgs/applications/version-management/git-and-tools/git-team/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-team/default.nix
-@@ -1,39 +1,20 @@
- { lib
- , buildGoModule
- , fetchFromGitHub
--, fetchpatch
- , installShellFiles
- }:
- 
- buildGoModule rec {
-   pname = "git-team";
--  version = "1.7.0";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "hekmekk";
-     repo = "git-team";
-     rev = "v${version}";
--    hash = "sha256-pHKfehPyy01uVN6kjjPGtdkltw7FJ+HmIlwGs4iRhVo=";
-+    hash = "sha256-LZR30zqwit/xydQbpGm1LXd/tno/sTCaftgjVkVS6ZY=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "1-update-dependencies-for-go-1.18.patch";
--      url = "https://github.com/hekmekk/git-team/commit/d8632d9938379293521f9b3f2a93df680dd13a31.patch";
--      hash = "sha256-hlmjPf3qp8WPNSH+GgkqATDiKIRzo+t81Npkptw8vgI=";
--    })
--    (fetchpatch {
--      name = "2-update-dependencies-for-go-1.18.patch";
--      url = "https://github.com/hekmekk/git-team/commit/f6acc96c2ffe76c527f2f2897b368cbb631d738c.patch";
--      hash = "sha256-Pe+UAK9N1NpXhFGYv9l1iZ1/fCCqnT8OSgKdt/vUqO4=";
--    })
--    (fetchpatch {
--      name = "3-update-dependencies-for-go-1.18.patch";
--      url = "https://github.com/hekmekk/git-team/commit/2f38137298e4749a8dfe37e085015360949e73ad.patch";
--      hash = "sha256-+6C8jp/qwYVmbL+SpV9FJIVyBRvX4tXBcoHMB//nNTk=";
--    })
--  ];
--
-   vendorSha256 = "sha256-GdwksPmYEGTq/FkG/rvn3o0zMKU1cSkpgZ+GrfVgLWM=";
- 
-   nativeBuildInputs = [ installShellFiles ];
-@@ -42,8 +23,9 @@ buildGoModule rec {
-     go run main.go --generate-man-page > ${pname}.1
-     installManPage ${pname}.1
- 
--    # Currently only bash completions are provided
-+    # Currently only bash and zsh completions are provided
-     installShellCompletion --cmd git-team --bash <($out/bin/git-team completion bash)
-+    installShellCompletion --cmd git-team --zsh <($out/bin/git-team completion zsh)
-   '';
- 
-   meta = with lib; {
+```
+these 2 derivations will be built:
+  /nix/store/09xchvf5djf9p6zpalg733jxhgyxrbf5-git-team-1.8.0-go-modules.drv
+  /nix/store/5nv76wrl5li2ck3lad4gq2k5z4razanf-git-team-1.8.0.drv
+building '/nix/store/09xchvf5djf9p6zpalg733jxhgyxrbf5-git-team-1.8.0-go-modules.drv'...
+unpacking sources
+unpacking source archive /nix/store/nf33wnzcpf3jll4jpd3xyghi4dhd1isa-source
+source root is source
+patching sources
+updateAutotoolsGnuConfigScriptsPhase
+configuring
+building
+go: downloading github.com/urfave/cli/v2 v2.19.2
+go: downloading github.com/fatih/color v1.13.0
+go: downloading github.com/stretchr/testify v1.7.0
+github.com/hekmekk/git-team imports
+        github.com/urfave/cli/v2: github.com/urfave/cli/v2@v2.19.2: Get "https://proxy.golang.org/github.com/urfave/cli/v2/@v/v2.19.2.zip": x509: OSStatus -26276
+github.com/hekmekk/git-team/src/command/assignments/add/cliadapter/event imports
+        github.com/fatih/color: github.com/fatih/color@v1.13.0: Get "https://proxy.golang.org/github.com/fatih/color/@v/v1.13.0.zip": x509: OSStatus -26276
+github.com/hekmekk/git-team/src/shared/activation/scope tested by
+        github.com/hekmekk/git-team/src/shared/activation/scope.test imports
+        github.com/stretchr/testify/require: github.com/stretchr/testify@v1.7.0: Get "https://proxy.golang.org/github.com/stretchr/testify/@v/v1.7.0.zip": x509: OSStatus -26276
+github.com/hekmekk/git-team/src/shared/completion tested by
+        github.com/hekmekk/git-team/src/shared/completion.test imports
+        github.com/hekmekk/git-team/mocks/shared/gitconfig/interface: github.com/cpuguy83/go-md2man/v2@v2.0.2: Get "https://proxy.golang.org/github.com/cpuguy83/go-md2man/v2/@v/v2.0.2.mod": x509: OSStatus -26276
+github.com/hekmekk/git-team/src/shared/completion tested by
+        github.com/hekmekk/git-team/src/shared/completion.test imports
+        github.com/stretchr/testify/mock: github.com/stretchr/testify@v1.7.0: Get "https://proxy.golang.org/github.com/stretchr/testify/@v/v1.7.0.zip": x509: OSStatus -26276
+error: builder for '/nix/store/09xchvf5djf9p6zpalg733jxhgyxrbf5-git-team-1.8.0-go-modules.drv' failed with exit code 1;
+       last 23 log lines:
+       > unpacking sources
+       > unpacking source archive /nix/store/nf33wnzcpf3jll4jpd3xyghi4dhd1isa-source
+       > source root is source
+       > patching sources
+       > updateAutotoolsGnuConfigScriptsPhase
+       > configuring
+       > building
+       > go: downloading github.com/urfave/cli/v2 v2.19.2
+       > go: downloading github.com/fatih/color v1.13.0
+       > go: downloading github.com/stretchr/testify v1.7.0
+       > github.com/hekmekk/git-team imports
+       >     github.com/urfave/cli/v2: github.com/urfave/cli/v2@v2.19.2: Get "https://proxy.golang.org/github.com/urfave/cli/v2/@v/v2.19.2.zip": x509: OSStatus -26276
+       > github.com/hekmekk/git-team/src/command/assignments/add/cliadapter/event imports
+       >    github.com/fatih/color: github.com/fatih/color@v1.13.0: Get "https://proxy.golang.org/github.com/fatih/color/@v/v1.13.0.zip": x509: OSStatus -26276
+       > github.com/hekmekk/git-team/src/shared/activation/scope tested by
+       >         github.com/hekmekk/git-team/src/shared/activation/scope.test imports
+       >   github.com/stretchr/testify/require: github.com/stretchr/testify@v1.7.0: Get "https://proxy.golang.org/github.com/stretchr/testify/@v/v1.7.0.zip": x509: OSStatus -26276
+       > github.com/hekmekk/git-team/src/shared/completion tested by
+       >  github.com/hekmekk/git-team/src/shared/completion.test imports
+       >         github.com/hekmekk/git-team/mocks/shared/gitconfig/interface: github.com/cpuguy83/go-md2man/v2@v2.0.2: Get "https://proxy.golang.org/github.com/cpuguy83/go-md2man/v2/@v/v2.0.2.mod": x509: OSStatus -26276
+       > github.com/hekmekk/git-team/src/shared/completion tested by
+       >       github.com/hekmekk/git-team/src/shared/completion.test imports
+       >         github.com/stretchr/testify/mock: github.com/stretchr/testify@v1.7.0: Get "https://proxy.golang.org/github.com/stretchr/testify/@v/v1.7.0.zip": x509: OSStatus -26276
+       For full logs, run 'nix log /nix/store/09xchvf5djf9p6zpalg733jxhgyxrbf5-git-team-1.8.0-go-modules.drv'.
+error: 1 dependencies of derivation '/nix/store/5nv76wrl5li2ck3lad4gq2k5z4razanf-git-team-1.8.0.drv' failed to build
+```
