@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] kde-frameworks: 5.99 -> 5.100
-Date: Mon, 14 Nov 2022 17:21:58 +0000
-Message-ID: <201206.c1314115102@nixpkgs.nixlore.dev>
-In-Reply-To: <201206@nixpkgs.nixlore.dev>
-References: <201206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.27.2 -> 1.28.0
+Date: Mon, 14 Nov 2022 17:22:39 +0000
+Message-ID: <201122.c1314115965@nixpkgs.nixlore.dev>
+In-Reply-To: <201122@nixpkgs.nixlore.dev>
+References: <201122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201206#issuecomment-1314115102
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201122#issuecomment-1314115965
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixpkgs-review ongoing, I'll fix stuff as I go, the ofborg number is still wrong because 90% of these are broken on Qt<5.15.
+Closing in favor of https://github.com/NixOS/nixpkgs/pull/201162, which does this correctly.
