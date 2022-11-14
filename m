@@ -1,48 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.mkdocstrings-python: 0.7.1 -> 0.8.0
-Date: Mon, 14 Nov 2022 17:33:20 +0000
-Message-ID: <201212.patch.2832ad578614@nixpkgs.nixlore.dev>
-In-Reply-To: <201212@nixpkgs.nixlore.dev>
-References: <201212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.heatzypy: 2.1.1 -> 2.1.5
+Date: Mon, 14 Nov 2022 17:35:10 +0000
+Message-ID: <201208.c1314130802@nixpkgs.nixlore.dev>
+In-Reply-To: <201208@nixpkgs.nixlore.dev>
+References: <201208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201212/commits/2832ad5786147f96926f3dc4ab8dde7477863989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201208#issuecomment-1314130802
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mkdocstrings-python/default.nix           | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 201208` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/mkdocstrings-python/default.nix b/pkgs/development/python-modules/mkdocstrings-python/default.nix
-index 58ead5774496..d944a987aa42 100644
---- a/pkgs/development/python-modules/mkdocstrings-python/default.nix
-+++ b/pkgs/development/python-modules/mkdocstrings-python/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "mkdocstrings-python";
--  version = "0.7.1";
-+  version = "0.8.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "mkdocstrings";
-     repo = "python";
-     rev = version;
--    hash = "sha256-cZk6Eu6Jp3tSPAb0HplR/I0pX2YIFhOaAsI3YRS0LVw=";
-+    hash = "sha256-KAVBK0ZR1R27cWH99DVOYNFWKa4ubBXzgM0hVpGRIpE=";
-   };
- 
-   nativeBuildInputs = [
-@@ -39,6 +39,7 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-+      --replace 'license = "ISC"' 'license = {text = "ISC"}' \
-       --replace 'dynamic = ["version"]' 'version = "${version}"'
-   '';
- 
+  2 packages built:
+
+- python310Packages.heatzypy
+- python39Packages.heatzypy
