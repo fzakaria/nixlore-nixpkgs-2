@@ -1,130 +1,42 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "arkivm" <arkivm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] sbclPackages: mark some failing packages as broken
-Date: Mon, 14 Nov 2022 00:33:29 +0000
-Message-ID: <201101.c1312883359@nixpkgs.nixlore.dev>
-In-Reply-To: <201101@nixpkgs.nixlore.dev>
-References: <201101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] osc-lib: Mark as unbroken on darwin
+Date: Mon, 14 Nov 2022 01:03:21 +0000
+Message-ID: <201107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201101#issuecomment-1312883359
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201107
+X-GitHub-Login: arkivm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like there are a few more
+###### Description of changes
+
+#173671 ([commit](https://github.com/NixOS/nixpkgs/pull/173671/commits/65db3b17a8a4ba70c371767e7c484f70203080f2)) marked it as broken on darwin. But works fine on `aarch64-darwin`.
+This package is needed for openstack-client.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-
-Result of `nixpkgs-review pr 201101` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  16 packages marked as broken and skipped:
-
-- lispPackages_new.sbclPackages.cl-gimei_slash_test
-- lispPackages_new.sbclPackages.cl-quil_slash_tools
-- lispPackages_new.sbclPackages.cl-quil_slash_tools-tests
-- lispPackages_new.sbclPackages.imago_slash_jupyter
-- lispPackages_new.sbclPackages.lisp-chat_slash_client
-- lispPackages_new.sbclPackages.litterae_slash_tests
-- lispPackages_new.sbclPackages.math_slash_docs
-- lispPackages_new.sbclPackages.math_slash_ls-gsll
-- lispPackages_new.sbclPackages.math_slash_tests
-- lispPackages_new.sbclPackages.monomyth_slash_basic-example-master
-- lispPackages_new.sbclPackages.monomyth_slash_basic-example-worker
-- lispPackages_new.sbclPackages.monomyth_slash_tests
-- lispPackages_new.sbclPackages.quilc
-- lispPackages_new.sbclPackages.quilc-tests
-- lispPackages_new.sbclPackages.torrents_slash_tk
-- lispPackages_new.sbclPackages.wayflan-client_slash_examples
-
-  12 packages failed to build:
-
-- lispPackages_new.sbclPackages.cl-cairo2-xlib
-- lispPackages_new.sbclPackages.cl-pango
-- lispPackages_new.sbclPackages.cl-random
-- lispPackages_new.sbclPackages.cl-random-tests
-- lispPackages_new.sbclPackages.cl-rsvg2
-- lispPackages_new.sbclPackages.cl-rsvg2-pixbuf
-- lispPackages_new.sbclPackages.cl-rsvg2-test
-- lispPackages_new.sbclPackages.clinch-pango
-- lispPackages_new.sbclPackages.math
-- lispPackages_new.sbclPackages.pzmq-compat
-- lispPackages_new.sbclPackages.pzmq-examples
-- lispPackages_new.sbclPackages.pzmq-test
-
-  74 packages built:
-
-- lispPackages_new.sbclPackages.a-cl-cairo2-loader
-- lispPackages_new.sbclPackages.ahungry-fleece
-- lispPackages_new.sbclPackages.antik
-- lispPackages_new.sbclPackages.cl-ana
-- lispPackages_new.sbclPackages.cl-ana_dot_calculus
-- lispPackages_new.sbclPackages.cl-ana_dot_csv-table
-- lispPackages_new.sbclPackages.cl-ana_dot_error-propogation
-- lispPackages_new.sbclPackages.cl-ana_dot_fitting
-- lispPackages_new.sbclPackages.cl-ana_dot_hdf-cffi
-- lispPackages_new.sbclPackages.cl-ana_dot_hdf-table
-- lispPackages_new.sbclPackages.cl-ana_dot_hdf-typespec
-- lispPackages_new.sbclPackages.cl-ana_dot_hdf-utils
-- lispPackages_new.sbclPackages.cl-ana_dot_histogram
-- lispPackages_new.sbclPackages.cl-ana_dot_linear-algebra
-- lispPackages_new.sbclPackages.cl-ana_dot_lorentz
-- lispPackages_new.sbclPackages.cl-ana_dot_makeres
-- lispPackages_new.sbclPackages.cl-ana_dot_makeres-block
-- lispPackages_new.sbclPackages.cl-ana_dot_makeres-branch
-- lispPackages_new.sbclPackages.cl-ana_dot_makeres-graphviz
-- lispPackages_new.sbclPackages.cl-ana_dot_makeres-macro
-- lispPackages_new.sbclPackages.cl-ana_dot_makeres-progress
-- lispPackages_new.sbclPackages.cl-ana_dot_makeres-table
-- lispPackages_new.sbclPackages.cl-ana_dot_makeres-utils
-- lispPackages_new.sbclPackages.cl-ana_dot_math-functions
-- lispPackages_new.sbclPackages.cl-ana_dot_ntuple-table
-- lispPackages_new.sbclPackages.cl-ana_dot_plotting
-- lispPackages_new.sbclPackages.cl-ana_dot_quantity
-- lispPackages_new.sbclPackages.cl-ana_dot_serialization
-- lispPackages_new.sbclPackages.cl-ana_dot_spline
-- lispPackages_new.sbclPackages.cl-ana_dot_statistical-learning
-- lispPackages_new.sbclPackages.cl-ana_dot_statistics
-- lispPackages_new.sbclPackages.cl-ana_dot_table-utils
-- lispPackages_new.sbclPackages.cl-ana_dot_table-viewing
-- lispPackages_new.sbclPackages.cl-base16
-- lispPackages_new.sbclPackages.cl-cairo2
-- lispPackages_new.sbclPackages.cl-cairo2-demos
-- lispPackages_new.sbclPackages.cl-gimei
-- lispPackages_new.sbclPackages.cl-libxml2
-- lispPackages_new.sbclPackages.cl-libxml2-test
-- lispPackages_new.sbclPackages.cl-libyaml
-- lispPackages_new.sbclPackages.cl-libyaml-test
-- lispPackages_new.sbclPackages.cl-myriam
-- lispPackages_new.sbclPackages.cl-readline
-- lispPackages_new.sbclPackages.cl-rules
-- lispPackages_new.sbclPackages.cl-rules-test
-- lispPackages_new.sbclPackages.cl-yaml
-- lispPackages_new.sbclPackages.cl-yaml-test
-- lispPackages_new.sbclPackages.clinch-cairo
-- lispPackages_new.sbclPackages.common-lisp-jupyter
-- lispPackages_new.sbclPackages.cytoscape-clj
-- lispPackages_new.sbclPackages.dml
-- lispPackages_new.sbclPackages.duologue-readline
-- lispPackages_new.sbclPackages.gsll
-- lispPackages_new.sbclPackages.injection
-- lispPackages_new.sbclPackages.injection-test
-- lispPackages_new.sbclPackages.kekule-clj
-- lispPackages_new.sbclPackages.lisp-chat
-- lispPackages_new.sbclPackages.litterae
-- lispPackages_new.sbclPackages.monomyth
-- lispPackages_new.sbclPackages.openapi-parser
-- lispPackages_new.sbclPackages.openapi-parser-tests
-- lispPackages_new.sbclPackages.pzmq
-- lispPackages_new.sbclPackages.replic
-- lispPackages_new.sbclPackages.replic-test
-- lispPackages_new.sbclPackages.rpcq
-- lispPackages_new.sbclPackages.rpcq-tests
-- lispPackages_new.sbclPackages.sanitize
-- lispPackages_new.sbclPackages.sanitize-test
-- lispPackages_new.sbclPackages.skeleton
-- lispPackages_new.sbclPackages.torrents
-- lispPackages_new.sbclPackages.torrents-test
-- lispPackages_new.sbclPackages.xfactory
-- lispPackages_new.sbclPackages.xfactory-test
-- lispPackages_new.sbclPackages.xoverlay
+GitHub: https://github.com/NixOS/nixpkgs/pull/201107
+base-commit: 5e876613a39cdea53ccef72371b3f6a544f279bb
