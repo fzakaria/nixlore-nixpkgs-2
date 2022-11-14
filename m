@@ -1,15 +1,27 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/binfmt: Add support for using statically-linked QEMU
-Date: Wed, 09 Nov 2022 21:16:05 +0000
-Message-ID: <160802.c1309384192@nixpkgs.nixlore.dev>
-In-Reply-To: <160802@nixpkgs.nixlore.dev>
-References: <160802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacs: add withSystemd option
+Date: Mon, 14 Nov 2022 07:14:26 +0000
+Message-ID: <161005.rc1021141588@nixpkgs.nixlore.dev>
+In-Reply-To: <161005.patch.e0faf61e7305@nixpkgs.nixlore.dev>
+References: <161005@nixpkgs.nixlore.dev> <161005.patch.e0faf61e7305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/160802#issuecomment-1309384192
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/161005#discussion_r1021141588
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess we can first get the support for building QEMU statically as well as `qemu-user-static` in first. After that, we can iterate on it and finally replace the binfmt implementation to use `qemu-user-static` in another PR.
+> diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
+> @@ -45,6 +44,8 @@
+>    else if withMotif then "motif"
+>    else if withAthena then "athena"
+>    else "lucid")
+> +, systemdSupport ? stdenv.isLinux
+> +, systemd
+
+```suggestion
+, systemdSupport ? stdenv.isLinux, systemd
+```
+
+This is internally inconsistent styling with other single-package options.
