@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] p4: 2020.1.2007551 -> 2020.1.2156517
-Date: Fri, 04 Nov 2022 20:55:47 +0000
-Message-ID: <131292.closed.1667595347@nixpkgs.nixlore.dev>
-In-Reply-To: <131292@nixpkgs.nixlore.dev>
-References: <131292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] evcc: init at 0.107.0; nixos/evcc: init; nixos/tests/evcc: init
+Date: Mon, 14 Nov 2022 01:11:53 +0000
+Message-ID: <131475.c1312917347@nixpkgs.nixlore.dev>
+In-Reply-To: <131475@nixpkgs.nixlore.dev>
+References: <131475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131292
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/131475#issuecomment-1312917347
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reworked to use `fetchNpmDeps` and removed the large node-packages.nix file. Readded the release notes.
