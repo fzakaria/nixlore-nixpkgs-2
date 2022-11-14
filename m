@@ -1,31 +1,43 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perf-linux: fix build on linux 5.4
-Date: Mon, 14 Nov 2022 04:31:07 +0000
-Message-ID: <201127.patch.ff7f75dfccec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perf-linux: fix build on linux 5.4
+Date: Mon, 14 Nov 2022 04:47:52 +0000
+Message-ID: <201127.c1313091912@nixpkgs.nixlore.dev>
 In-Reply-To: <201127@nixpkgs.nixlore.dev>
 References: <201127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201127/commits/ff7f75dfccec524e33f472e27fad2ca8742d873b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201127#issuecomment-1313091912
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/perf/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 201127` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/kernel/perf/default.nix b/pkgs/os-specific/linux/kernel/perf/default.nix
-index e3a387b8115b..2006c7b0bcdb 100644
---- a/pkgs/os-specific/linux/kernel/perf/default.nix
-+++ b/pkgs/os-specific/linux/kernel/perf/default.nix
-@@ -69,7 +69,7 @@ stdenv.mkDerivation {
- 
-   postPatch = ''
-     patchShebangs scripts tools/perf/pmu-events/jevents.py
--
-+  '' + lib.optionalString (lib.versionAtLeast kernel.version "5.8") ''
-     substituteInPlace tools/perf/scripts/python/flamegraph.py \
-       --replace "/usr/share/d3-flame-graph/d3-flamegraph-base.html" \
-       "${d3-flame-graph-templates}/share/d3-flame-graph/d3-flamegraph-base.html"
+  8 packages marked as broken and skipped:
+
+- linuxKernel.packages.hardkernel_4_14.perf
+- linuxKernel.packages.linux_4_14.perf
+- linuxKernel.packages.linux_4_14_hardened.perf
+- linuxKernel.packages.linux_4_19.perf
+- linuxKernel.packages.linux_4_19_hardened.perf
+- linuxPackages_4_14_hardened.perf
+- linuxPackages_4_19_hardened.perf
+- linuxPackages_hardkernel_latest.perf
+
+  14 packages built:
+
+- cargo-flamegraph
+- linuxPackages_5_10_hardened.perf (linuxKernel.packages.linux_5_10.perf)
+- linuxPackages.perf (linuxKernel.packages.linux_5_15.perf ,linuxPackages_5_15_hardened.perf ,linuxPackages_hardened.perf)
+- linuxKernel.packages.linux_5_4.perf
+- linuxPackages_5_4_hardened.perf (linuxKernel.packages.linux_5_4_hardened.perf)
+- linuxPackages_latest.perf (linuxKernel.packages.linux_6_0.perf)
+- linuxPackages_latest-libre.perf (linuxKernel.packages.linux_latest_libre.perf)
+- linuxPackages-libre.perf (linuxKernel.packages.linux_libre.perf)
+- linuxPackages_lqx.perf (linuxKernel.packages.linux_lqx.perf)
+- linuxPackages_testing_bcachefs.perf (linuxKernel.packages.linux_testing_bcachefs.perf)
+- linuxPackages_xanmod.perf (linuxKernel.packages.linux_xanmod.perf)
+- linuxPackages_xanmod_latest.perf (linuxKernel.packages.linux_xanmod_latest.perf ,linuxPackages_xanmod_stable.perf)
+- linuxPackages_zen.perf (linuxKernel.packages.linux_zen.perf)
+- qtcreator
