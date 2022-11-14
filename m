@@ -1,15 +1,15 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "polygon" <polygon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: 1.64.0 -> 1.65.0
-Date: Mon, 14 Nov 2022 13:59:40 +0000
-Message-ID: <199664.c1313754507@nixpkgs.nixlore.dev>
-In-Reply-To: <199664@nixpkgs.nixlore.dev>
-References: <199664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cross/mingw: make threading library configureable
+Date: Mon, 14 Nov 2022 14:18:06 +0000
+Message-ID: <199883.c1313782468@nixpkgs.nixlore.dev>
+In-Reply-To: <199883@nixpkgs.nixlore.dev>
+References: <199883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199664#issuecomment-1313754507
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199883#issuecomment-1313782468
+X-GitHub-Login: polygon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been building the latest commit and it doesn't appear that there are any major breakages. I think it makes sense to move this into staging.
+Thanks for picking this up.
