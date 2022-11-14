@@ -1,33 +1,15 @@
-From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sublime-merge: 2077 -> 2079
-Date: Mon, 14 Nov 2022 14:56:01 +0000
-Message-ID: <201191.patch.50ab8ea46092@nixpkgs.nixlore.dev>
-In-Reply-To: <201191@nixpkgs.nixlore.dev>
-References: <201191@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lollypop:_1.4.34_=E2=86=92_1.4.36?=
+Date: Mon, 14 Nov 2022 14:58:12 +0000
+Message-ID: <201181.c1313885036@nixpkgs.nixlore.dev>
+In-Reply-To: <201181@nixpkgs.nixlore.dev>
+References: <201181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201191/commits/50ab8ea46092e7a6fda8756f2cd5320b0279f495
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201181#issuecomment-1313885036
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/version-management/sublime-merge/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/version-management/sublime-merge/default.nix b/pkgs/applications/version-management/sublime-merge/default.nix
-index a018a5e56ab2..87ad6a287667 100644
---- a/pkgs/applications/version-management/sublime-merge/default.nix
-+++ b/pkgs/applications/version-management/sublime-merge/default.nix
-@@ -4,8 +4,8 @@ let
-   common = opts: callPackage (import ./common.nix opts);
- in {
-   sublime-merge = common {
--    buildVersion = "2077";
--    x64sha256 = "6xgh/oSatTYHCnQEXiZAoHs3yI1iimLMtzCosBKBVp8=";
-+    buildVersion = "2079";
-+    x64sha256 = "y4ocLXxxEkGaw9O/vhX9MJnc56QgK37YPJkUwK2YS0U=";
-   } {};
- 
-   sublime-merge-dev = common {
+Sorry for accidentally pushing extra commits.
