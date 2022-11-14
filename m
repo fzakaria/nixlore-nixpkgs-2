@@ -1,59 +1,48 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.griffe: 0.23.0 -> 0.24.0
-Date: Mon, 14 Nov 2022 17:33:19 +0000
-Message-ID: <201212.patch.376bd0ebe095@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.mkdocstrings-python: 0.7.1 -> 0.8.0
+Date: Mon, 14 Nov 2022 17:33:20 +0000
+Message-ID: <201212.patch.2832ad578614@nixpkgs.nixlore.dev>
 In-Reply-To: <201212@nixpkgs.nixlore.dev>
 References: <201212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201212/commits/376bd0ebe0953a61b174482b258d6df10d556a88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201212/commits/2832ad5786147f96926f3dc4ab8dde7477863989
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/griffe/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ .../python-modules/mkdocstrings-python/default.nix           | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/griffe/default.nix b/pkgs/development/python-modules/griffe/default.nix
-index bc481493ef2a..6b737e883479 100644
---- a/pkgs/development/python-modules/griffe/default.nix
-+++ b/pkgs/development/python-modules/griffe/default.nix
-@@ -2,6 +2,7 @@
- , aiofiles
- , buildPythonPackage
- , cached-property
-+, colorama
- , fetchFromGitHub
- , git
- , pdm-pep517
-@@ -11,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/mkdocstrings-python/default.nix b/pkgs/development/python-modules/mkdocstrings-python/default.nix
+index 58ead5774496..d944a987aa42 100644
+--- a/pkgs/development/python-modules/mkdocstrings-python/default.nix
++++ b/pkgs/development/python-modules/mkdocstrings-python/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "griffe";
--  version = "0.23.0";
-+  version = "0.24.0";
+   pname = "mkdocstrings-python";
+-  version = "0.7.1";
++  version = "0.8.0";
    format = "pyproject";
  
    disabled = pythonOlder "3.7";
-@@ -20,7 +21,7 @@ buildPythonPackage rec {
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
      owner = "mkdocstrings";
-     repo = pname;
+     repo = "python";
      rev = version;
--    hash = "sha256-eoWOkAwAd3ab9+uUfAdrYhkheibfGYkuoNQX/3nS57w=";
-+    hash = "sha256-Gcht9pmh15dvSHRsG9y82l4HoJ7l/gxbmrRh7Jow2Bs=";
+-    hash = "sha256-cZk6Eu6Jp3tSPAb0HplR/I0pX2YIFhOaAsI3YRS0LVw=";
++    hash = "sha256-KAVBK0ZR1R27cWH99DVOYNFWKa4ubBXzgM0hVpGRIpE=";
    };
  
-   postPatch = ''
-@@ -34,7 +35,9 @@ buildPythonPackage rec {
-     pdm-pep517
-   ];
+   nativeBuildInputs = [
+@@ -39,6 +39,7 @@ buildPythonPackage rec {
  
--  propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [
-+  propagatedBuildInputs = [
-+    colorama
-+  ] ++ lib.optionals (pythonOlder "3.8") [
-     cached-property
-   ];
+   postPatch = ''
+     substituteInPlace pyproject.toml \
++      --replace 'license = "ISC"' 'license = {text = "ISC"}' \
+       --replace 'dynamic = ["version"]' 'version = "${version}"'
+   '';
  
