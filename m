@@ -1,41 +1,62 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zoekt: unstable-2021-03-17 -> unstable-2022-11-09
-Date: Mon, 14 Nov 2022 09:29:52 +0000
-Message-ID: <201154@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zoekt: unstable-2021-03-17 -> unstable-2022-11-09
+Date: Mon, 14 Nov 2022 09:29:53 +0000
+Message-ID: <201154.patch.04be2d8747aa@nixpkgs.nixlore.dev>
+In-Reply-To: <201154@nixpkgs.nixlore.dev>
+References: <201154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201154/commits/04be2d8747aad512fc9c907dfc6b9943d2a16412
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-ZHF: #199919
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201154
-base-commit: 801d535fab9d7dacbe1b79a6dfff0ededa71f194
+ pkgs/tools/text/zoekt/default.nix | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/text/zoekt/default.nix b/pkgs/tools/text/zoekt/default.nix
+index 38e4f9510eb0..1c14c4fa5bba 100644
+--- a/pkgs/tools/text/zoekt/default.nix
++++ b/pkgs/tools/text/zoekt/default.nix
+@@ -1,28 +1,31 @@
+-{ stdenv
+-, lib
++{ lib
+ , buildGoModule
+ , fetchFromGitHub
+ , git
+ }:
+ buildGoModule {
+   pname = "zoekt";
+-  version = "unstable-2021-03-17";
++  version = "unstable-2022-11-09";
+ 
+   src = fetchFromGitHub {
+-    owner = "google";
++    owner = "sourcegraph";
+     repo = "zoekt";
+-    rev = "d92b3b80e582e735b2459413ee7d9dbbf294d629";
+-    sha256 = "JdORh6bRdHsAYwsmdKY0OUavXfu3HsPQFkQjRBkcMBo=";
++    rev = "c4b18d3b44da94b3e7c9c94467d68c029666bb86";
++    hash = "sha256-QtwOiBxBeFkhRfH3R2fP72b05Hc4+zt9njqCNVcprZ4=";
+   };
+ 
+-  vendorSha256 = "d+Xvl6fleMO0frP9qr5tZgkzsnH5lPELwmEQEspD22M=";
++  vendorHash = "sha256-DiAqFJ8E5V0/eHztm92WVrf1XGPXmmOaVXaWHfQMn2k=";
+ 
+   checkInputs = [
+     git
+   ];
+ 
++  preCheck = ''
++    export HOME=`mktemp -d`
++    git config --global --replace-all protocol.file.allow always
++  '';
++
+   meta = with lib; {
+-    broken = stdenv.isDarwin;
+     description = "Fast trigram based code search";
+     homepage = "https://github.com/google/zoekt";
+     license = licenses.asl20;
