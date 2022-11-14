@@ -1,20 +1,28 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 1.27.2 -> 1.28.0
-Date: Mon, 14 Nov 2022 17:05:06 +0000
-Message-ID: <201122.c1314087836@nixpkgs.nixlore.dev>
-In-Reply-To: <201122@nixpkgs.nixlore.dev>
-References: <201122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] inetutils: fix cross
+Date: Mon, 14 Nov 2022 17:21:16 +0000
+Message-ID: <201210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201122#issuecomment-1314087836
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201210
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 201122` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Description of changes
 
-  2 packages built:
+I guess with #181764 this might've broken for cross. Perl propagates libxcrypt, but is only listed in nativeBuildInputs. List libxcrypt in buildInputs to ensure it's picked up properly.
 
-- deno
-- quarto
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux (cross-compiled)
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/201210
+base-commit: dad4de1694cd92d9a0e123bfdf134d0047b836a5
