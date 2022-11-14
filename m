@@ -1,27 +1,19 @@
-From: "stasjok" <stasjok@users.noreply.github.com>
+From: "znewman01" <znewman01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marksman: init at 2022-12-28
-Date: Mon, 14 Nov 2022 14:18:51 +0000
-Message-ID: <193682.rc1021598745@nixpkgs.nixlore.dev>
-In-Reply-To: <193682.rc1020975407@nixpkgs.nixlore.dev>
-References: <193682@nixpkgs.nixlore.dev> <193682.rc1020975407@nixpkgs.nixlore.dev>
+Subject: Re: Add Osquery Package
+Date: Mon, 14 Nov 2022 14:26:28 +0000
+Message-ID: <193673.c1313822289@nixpkgs.nixlore.dev>
+In-Reply-To: <193673@nixpkgs.nixlore.dev>
+References: <193673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193682#discussion_r1021598745
-X-GitHub-Login: stasjok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193673#issuecomment-1313822289
+X-GitHub-Login: znewman01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/marksman/default.nix b/pkgs/development/tools/marksman/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +
-> +  dotnet-sdk = dotnetCorePackages.sdk_6_0;
-> +  dotnet-runtime = dotnetCorePackages.runtime_6_0;
-> +
-> +  postInstall = ''
-> +    install -m 644 -D -t $out/share/doc LICENSE
-> +  '';
-> +
+This hasn't been my top priority because I have a hacked-together solution that's sufficient for now. Even when I get some time to work on this project, I will probably prioritize work on Kolide itself (https://github.com/NixOS/nixpkgs/issues/195965) first.
 
-Yes, if we want to put a LICENSE, it'll have to be `$out/share/doc/marksman`. I didn't notice that it's in common dir, my bad.
+If someone else wants to take a shot at packaging OSQuery, comment on this issue. I'd be happy to help (though not drive it forward immediately), and once it gets merged I'm committed to maintaining it.
+
+Otherwise, my travel schedule at work is calming down so I would hopefully get to this in the next month-ish.
