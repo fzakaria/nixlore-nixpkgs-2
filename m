@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/xdg.portal: deprecate gtkUsePortal option
-Date: Sun, 13 Nov 2022 02:32:17 +0000
-Message-ID: <179204.c1312622470@nixpkgs.nixlore.dev>
-In-Reply-To: <179204@nixpkgs.nixlore.dev>
-References: <179204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] botan2: refactor
+Date: Mon, 14 Nov 2022 03:07:38 +0000
+Message-ID: <179301.c1312996141@nixpkgs.nixlore.dev>
+In-Reply-To: <179301@nixpkgs.nixlore.dev>
+References: <179301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179204#issuecomment-1312622470
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/179301#issuecomment-1312996141
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/open-links-from-flatpak-via-host-firefox/15465/6
+Let's revert https://github.com/NixOS/nixpkgs/pull/185999 and merge this instead. It's more comprehensive.
