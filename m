@@ -1,24 +1,29 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/78] flutter: 3.3.3 -> 3.7.12, add Linux desktop support during development, improve wrapping, patching and determinism
-Date: Mon, 14 Nov 2022 02:22:58 +0000
-Message-ID: <201027.c1312953002@nixpkgs.nixlore.dev>
-In-Reply-To: <201027@nixpkgs.nixlore.dev>
-References: <201027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpv-unwrapped: 0.34.1 -> 0.35.0
+Date: Mon, 14 Nov 2022 02:49:15 +0000
+Message-ID: <200914.rc1021033147@nixpkgs.nixlore.dev>
+In-Reply-To: <200914.rc1020824784@nixpkgs.nixlore.dev>
+References: <200914@nixpkgs.nixlore.dev> <200914.rc1020824784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201027#issuecomment-1312953002
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200914#discussion_r1021033147
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've redesigned the flutter package architecture. This will hopefully allow `mkFlutterApp` to be reimplemented, sharing much of the existing flutter package logic.
+> diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+> @@ -82,55 +83,49 @@ let
+> [...]
+> -    (lib.enableFeature sixelSupport    "sixel")
+> -    (lib.enableFeature vaapiSupport    "vaapi")
+> -    (lib.enableFeature waylandSupport  "wayland")
+> -    (lib.enableFeature stdenv.isLinux  "dvbin")
+> -  ] # Disable whilst Swift isn't supported
+> -    ++ lib.optional (!swiftSupport) "--disable-macos-cocoa-cb";
+> +  mesonFlags = let
+> +    mesonFeatureFlag = b: opt: "-D${opt}=${if b then "enabled" else "disabled"}";
 
-It would do something like this:
+> Readable code saves a lot of cognitive load.
 
-1. Use a wrapped, FHS Flutter package to run `flutter build linux`
-2. Patch `libflutter_linux_gtk.so` to correct the RUNPATH due to its dependency on libepoxy
-
-This new Flutter package now does the rest of the work in terms of providing CMake dependencies and library locations.
-
-I'm curious to hear your thoughts on this @mkg20001.
+Agreed, but you swapped the arguments.
