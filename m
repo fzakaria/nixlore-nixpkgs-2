@@ -1,16 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patchelf_0_14: 0.15.0 -> 0.17.0
-Date: Mon, 14 Nov 2022 12:15:11 +0000
-Message-ID: <198375.c1313593508@nixpkgs.nixlore.dev>
-In-Reply-To: <198375@nixpkgs.nixlore.dev>
-References: <198375@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_coconut:_1.6.0_=E2=86=92_2.1.0?=
+Date: Mon, 14 Nov 2022 19:11:25 +0000
+Message-ID: <198155.merged.1668453085@nixpkgs.nixlore.dev>
+In-Reply-To: <198155@nixpkgs.nixlore.dev>
+References: <198155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198375#issuecomment-1313593508
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198155
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/pull/200150
-Do no merge.
+Merged into master as dd7c8be0730fd42ef0cc056bbc501a3a79405bfa.
