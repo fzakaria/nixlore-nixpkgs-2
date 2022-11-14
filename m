@@ -1,44 +1,18 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libstroke: use xorg.* packages directly instead of xlibsWrapper indirection
-Date: Mon, 14 Nov 2022 23:21:54 +0000
-Message-ID: <201259.patch.065e85e8add7@nixpkgs.nixlore.dev>
-In-Reply-To: <201259@nixpkgs.nixlore.dev>
-References: <201259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] kde-frameworks: 5.99 -> 5.100
+Date: Mon, 14 Nov 2022 23:22:50 +0000
+Message-ID: <201206.c1314539089@nixpkgs.nixlore.dev>
+In-Reply-To: <201206@nixpkgs.nixlore.dev>
+References: <201206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201259/commits/065e85e8add709b5b3a3b2fe243fde9c41bea022
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201206#issuecomment-1314539089
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Validated as no change in `out` output with `diffoscope`.
----
- pkgs/development/libraries/libstroke/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libstroke/default.nix b/pkgs/development/libraries/libstroke/default.nix
-index d40b5b6b0492..698fa5c579f7 100644
---- a/pkgs/development/libraries/libstroke/default.nix
-+++ b/pkgs/development/libraries/libstroke/default.nix
-@@ -1,4 +1,10 @@
--{lib, stdenv, fetchurl, automake, autoconf, xlibsWrapper}:
-+{ lib
-+, stdenv
-+, fetchurl
-+, automake
-+, autoconf
-+, libX11
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "libstroke";
-@@ -10,7 +16,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ automake autoconf ];
--  buildInputs = [ xlibsWrapper ];
-+  buildInputs = [ libX11 ];
- 
-   # libstroke ships with an ancient config.sub that doesn't know about x86_64, so regenerate it.
-   # Also, modern automake doesn't like things and returns error code 63.  But it generates the file.
+The 4 regressions are:
+- bcompare upstream source is gone
+- kmplayer and krunner-pass are hitting a very weird cmake thing that I do not understand (see https://matrix.to/#/!kjdutkOsheZdjqYmqp:nixos.org/$OYTz8gVUe4fXyG-qiiy-N_Xqzsb4JUwwyydY25C0z4w?via=nixos.org&via=matrix.org&via=nixos.dev)
+- ksmoothdock is having -Werror issues with deprecated APIs and upstream seems unmaintained, should be a trivial fix tbh
