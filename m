@@ -1,15 +1,19 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: fix definition of mastodon-media-auto-remove
-Date: Mon, 14 Nov 2022 15:46:27 +0000
-Message-ID: <200765.c1313962040@nixpkgs.nixlore.dev>
-In-Reply-To: <200765@nixpkgs.nixlore.dev>
-References: <200765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.mypy-boto3-s3: 1.25.0 -> 1.26.0.post1
+Date: Mon, 14 Nov 2022 16:23:33 +0000
+Message-ID: <201047.r1179439214@nixpkgs.nixlore.dev>
+In-Reply-To: <201047@nixpkgs.nixlore.dev>
+References: <201047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200765#issuecomment-1313962040
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201047#pullrequestreview-1179439214
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
