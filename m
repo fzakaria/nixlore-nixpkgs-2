@@ -1,17 +1,21 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustic-rs: init at 0.3.2
-Date: Mon, 14 Nov 2022 12:41:53 +0000
-Message-ID: <201135.c1313631491@nixpkgs.nixlore.dev>
-In-Reply-To: <201135@nixpkgs.nixlore.dev>
-References: <201135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easyeffects: 6.3.0 -> 7.0.0
+Date: Mon, 14 Nov 2022 12:46:28 +0000
+Message-ID: <201165.r1179023086@nixpkgs.nixlore.dev>
+In-Reply-To: <201165@nixpkgs.nixlore.dev>
+References: <201165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201135#issuecomment-1313631491
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201165#pullrequestreview-1179023086
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Damn GH not allowing to change a PRs state to draft after it has been created…
+Changes look good: https://github.com/wwmm/easyeffects/compare/v6.3.0...v7.0.0
 
-I hope the title makes it obvious enough for the start…
+Testing adding all effects while playing YouTube video in Firefox (on GNOME Shell with PipeWire):
+
+- Warning is logged in the console “convolver.cpp:282	soe: convolver: irs file path is null. Entering passthrough mode...” not a regression
+- Adding _Echo Canceller_ crashes with “terminated by signal SIGKILL”, even when the effect is disabled, [not a regression](https://github.com/NixOS/nixpkgs/issues/189481)
+- Adding the newly added _Speech Processor_ also crashes with SIGKILL
