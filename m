@@ -1,15 +1,15 @@
-From: "not-matthias" <not-matthias@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discord renders a black window on Wayland
-Date: Sat, 05 Nov 2022 23:09:08 +0000
-Message-ID: <159267.c1304660918@nixpkgs.nixlore.dev>
-In-Reply-To: <159267@nixpkgs.nixlore.dev>
-References: <159267@nixpkgs.nixlore.dev>
+Subject: Re: neko fails to build on aarch64-darwin (M1 macOS)
+Date: Mon, 14 Nov 2022 21:58:39 +0000
+Message-ID: <159120.closed.1668463119@nixpkgs.nixlore.dev>
+In-Reply-To: <159120@nixpkgs.nixlore.dev>
+References: <159120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159267#issuecomment-1304660918
-X-GitHub-Login: not-matthias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/159120
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also started happening for me when I started using nvidia drivers.
+Closed.
