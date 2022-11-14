@@ -1,35 +1,57 @@
-From: "stevan" <stevan@dedovic.com>
+From: "X9VoiD" <X9VoiD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] or-tools: fix checkPhase issues
-Date: Mon, 14 Nov 2022 06:49:40 +0000
-Message-ID: <201136.patch.1de4691d3cfd@nixpkgs.nixlore.dev>
-In-Reply-To: <201136@nixpkgs.nixlore.dev>
-References: <201136@nixpkgs.nixlore.dev>
+Subject: vsdbg not working in vscode
+Date: Mon, 14 Nov 2022 06:56:48 +0000
+Message-ID: <201137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201136/commits/1de4691d3cfde7210b939391ac65ff1bbd0fbde2
-X-GitHub-Login: sdedovic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201137
+X-GitHub-Login: X9VoiD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/libraries/science/math/or-tools/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+### Describe the bug
 
-diff --git a/pkgs/development/libraries/science/math/or-tools/default.nix b/pkgs/development/libraries/science/math/or-tools/default.nix
-index c003872603a0..c8d5ec74a6d0 100644
---- a/pkgs/development/libraries/science/math/or-tools/default.nix
-+++ b/pkgs/development/libraries/science/math/or-tools/default.nix
-@@ -39,6 +39,12 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/google/or-tools/commit/a26602f24781e7bfcc39612568aa9f4010bb9736.patch";
-       hash = "sha256-gM0rW0xRXMYaCwltPK0ih5mdo3HtX6mKltJDHe4gbLc=";
-     })
-+    # Backport fix in cmake test configuration where pip installs newer version from PyPi over local build,
-+    #  breaking checkPhase: https://github.com/google/or-tools/issues/3260
-+    (fetchpatch {
-+      url = "https://github.com/google/or-tools/commit/edd1544375bd55f79168db315151a48faa548fa0.patch";
-+      hash = "sha256-S//1YM3IoRCp3Ghg8zMF0XXgIpVmaw4gH8cVb9eUbqM=";
-+    })
-   ];
- 
-   cmakeFlags = [
+I'm trying to use the C# debugger of VS Code's official C# extension. But just recently, (I'm not sure exactly when), it doesn't work anymore.
+
+### Steps To Reproduce
+
+1. Install VS Code FHS and .NET SDK.
+2. Install the official C# extension.
+3. `dotnet new xunit -n SomeRandomProject`
+4. Open SomeRandomProject in VS Code
+5. Wait for C# extension to finish installing and launching omnisharp.
+6. Open SomeRandomProject/UnitTest1.cs and click `Debug test`
+
+![image](https://user-images.githubusercontent.com/10338031/201594015-a9a19dbf-dd03-4df1-9786-5c8e22a0c0c8.png)
+
+7. The debugger doesn't start and shows a warning.
+
+![image](https://user-images.githubusercontent.com/10338031/201594342-dc88af60-e195-4ae1-9fb4-604698d3b29a.png)
+
+### Expected behavior
+
+Should run the test and the debugger as expected.
+
+### Additional context
+`vsdbg` is a proprietary debugger that only works on official Microsoft binaries.
+
+### Notify maintainers
+@eadwu @synthetica @maxeaubrey @bobby285271
+
+### Metadata
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.0.7, NixOS, 22.11 (Raccoon), 22.11pre425595.5f588eb4a95`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `"nixos"`
+ - channels(oscar): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/201137
