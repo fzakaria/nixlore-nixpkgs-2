@@ -1,15 +1,16 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.clion: patch lldb instead of replacing
-Date: Mon, 14 Nov 2022 12:13:12 +0000
-Message-ID: <192418.merged.1668427992@nixpkgs.nixlore.dev>
-In-Reply-To: <192418@nixpkgs.nixlore.dev>
-References: <192418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] akkoma: init at 3.5.0
+Date: Mon, 14 Nov 2022 17:36:01 +0000
+Message-ID: <192285.c1314131820@nixpkgs.nixlore.dev>
+In-Reply-To: <192285@nixpkgs.nixlore.dev>
+References: <192285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192418
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192285#issuecomment-1314131820
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9601031920c32b4d833645a68b2522590a156c3.
+akkoma: 3.3.1 → 3.4.0
+pleroma-fe: unstable-2022-10-08 → unstable-2022-11-12
