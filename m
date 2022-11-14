@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wandb: 0.13.4 -> 0.13.5
-Date: Mon, 14 Nov 2022 23:32:00 +0000
-Message-ID: <201129.c1314546420@nixpkgs.nixlore.dev>
-In-Reply-To: <201129@nixpkgs.nixlore.dev>
-References: <201129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] kde-frameworks: 5.99 -> 5.100
+Date: Mon, 14 Nov 2022 23:39:35 +0000
+Message-ID: <201206.c1314552308@nixpkgs.nixlore.dev>
+In-Reply-To: <201206@nixpkgs.nixlore.dev>
+References: <201206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201129#issuecomment-1314546420
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201206#issuecomment-1314552308
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-if no one objects I'll go ahead and merge tomorrow
+cmake weirdness update: https://cmake.org/cmake/help/latest/policy/CMP0012.html
