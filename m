@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miniflux: 2.0.39 -> 2.0.40
-Date: Mon, 14 Nov 2022 12:17:52 +0000
-Message-ID: <201114.merged.1668428272@nixpkgs.nixlore.dev>
-In-Reply-To: <201114@nixpkgs.nixlore.dev>
-References: <201114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pyswitchbot: 0.20.3 -> 0.20.4
+Date: Mon, 14 Nov 2022 12:19:30 +0000
+Message-ID: <201120.r1178985193@nixpkgs.nixlore.dev>
+In-Reply-To: <201120@nixpkgs.nixlore.dev>
+References: <201120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201114
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201120#pullrequestreview-1178985193
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdaf7efa2a23a406e4470f88c841b2a202d519b9.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
