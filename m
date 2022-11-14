@@ -1,25 +1,26 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/tests: add ROCm and amdvlk tests
-Date: Mon, 14 Nov 2022 11:05:12 +0000
-Message-ID: <200757.c1313498764@nixpkgs.nixlore.dev>
-In-Reply-To: <200757@nixpkgs.nixlore.dev>
-References: <200757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3.pkgs.myhdl: init at unstable-2022-04-26
+Date: Mon, 14 Nov 2022 11:11:50 +0000
+Message-ID: <200851.c1313514366@nixpkgs.nixlore.dev>
+In-Reply-To: <200851@nixpkgs.nixlore.dev>
+References: <200851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200757#issuecomment-1313498764
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200851#issuecomment-1313514366
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot for your comments!
+Result of `nixpkgs-review pr 200851` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Good point about hydra, I was not sure if it will run all tests by default.
-As you suggested, I added a new attribute `impureTests`, that runs the script, so `$(nix-build -A rocm-opencl-icd.impureTests)` works.
+  8 packages built:
 
-It’s still using a derivation to run the actual test, so that it’s _mostly_ isolated.
-Most importantly, the test does not inherit the users environment variables and it runs in an isolated filesystem without the systems `/run/opengl-driver`.
-
-@Madouura, I changed the `/dev/dri/card*` check to accept any card, good point. Get well soon!
-
-[Diff](https://github.com/NixOS/nixpkgs/compare/7c5e0e3f100e2992deb4d652895b70f0e6d895fd..9c23648cb6938a5fdce13265ed36e0fc8ccc2a60) compared to the previous version.
+- python310Packages.asyncserial
+- python310Packages.migen
+- python310Packages.misoc
+- python310Packages.myhdl
+- python39Packages.asyncserial
+- python39Packages.migen
+- python39Packages.misoc
+- python39Packages.myhdl
