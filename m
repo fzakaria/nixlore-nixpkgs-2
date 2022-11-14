@@ -1,13 +1,13 @@
-From: "48cf" <48cf@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] limine: init at 4.20230120.0
-Date: Mon, 14 Nov 2022 14:13:49 +0000
-Message-ID: <194841.rc1021592991@nixpkgs.nixlore.dev>
+Date: Mon, 14 Nov 2022 14:15:42 +0000
+Message-ID: <194841.rc1021595077@nixpkgs.nixlore.dev>
 In-Reply-To: <194841.rc1021589059@nixpkgs.nixlore.dev>
 References: <194841@nixpkgs.nixlore.dev> <194841.rc1021589059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194841#discussion_r1021592991
-X-GitHub-Login: 48cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194841#discussion_r1021595077
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        value = DotDict(value)
 > +      self[key] = value
 
-Oh I missed that, that code was not meant to make it into this version, whoops. What should I do about it? Is a comment pointing to that answer enough? I'm really not that good when it comes to licensing stuff.
+CC-BY-SA requires redistribution under the same license. The licensing of this repository is MIT, see https://github.com/NixOS/nixpkgs/blob/master/COPYING. I would say that is incompatible.
