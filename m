@@ -1,35 +1,45 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] ksmoothdock: patch out -Werror
-Date: Mon, 14 Nov 2022 16:51:31 +0000
-Message-ID: <201206.patch.48e236c7e015@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] bcompare: 4.4.2.26348 -> 4.4.4.27058
+Date: Mon, 14 Nov 2022 16:51:32 +0000
+Message-ID: <201206.patch.f62a898c4fdc@nixpkgs.nixlore.dev>
 In-Reply-To: <201206@nixpkgs.nixlore.dev>
 References: <201206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201206/commits/48e236c7e0153035b6c8198fe56ebcedb44ebedb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201206/commits/f62a898c4fdc272008620eb01f2a377fbda3f515
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/ksmoothdock/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/version-management/bcompare/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/ksmoothdock/default.nix b/pkgs/applications/misc/ksmoothdock/default.nix
-index 7325c85dbd4c..80c46bd9c16d 100644
---- a/pkgs/applications/misc/ksmoothdock/default.nix
-+++ b/pkgs/applications/misc/ksmoothdock/default.nix
-@@ -18,6 +18,12 @@ mkDerivation rec {
-     sha256 = "sha256-hO7xgjFMFrEhQs3oc2peFTjSVEDsl7Ma/TeVybEZMEk=";
-   };
+diff --git a/pkgs/applications/version-management/bcompare/default.nix b/pkgs/applications/version-management/bcompare/default.nix
+index fab2780d9644..409652888caf 100644
+--- a/pkgs/applications/version-management/bcompare/default.nix
++++ b/pkgs/applications/version-management/bcompare/default.nix
+@@ -4,19 +4,19 @@
  
-+  # Upstream seems dead and there are new deprecation warnings in KF5.100
-+  # Remember, kids: friends don't let friends build with -Werror
-+  postPatch = ''
-+    substituteInPlace src/CMakeLists.txt --replace "-Werror" ""
-+  '';
-+
-   nativeBuildInputs = [ cmake extra-cmake-modules ];
+ let
+   pname = "bcompare";
+-  version = "4.4.2.26348";
++  version = "4.4.4.27058";
  
-   buildInputs = [ kactivities qtbase ];
+   throwSystem = throw "Unsupported system: ${stdenv.hostPlatform.system}";
+ 
+   srcs = {
+     x86_64-linux = fetchurl {
+       url = "https://www.scootersoftware.com/${pname}-${version}_amd64.deb";
+-      sha256 = "sha256-GotORErgPs7IPXATbBfIisDCNwp8csl7pDSwV77FylA=";
++      sha256 = "sha256-8wJzCCfekr/mrDJCDgoIqMRz21wWjfp5c5sPavZma3g=";
+     };
+ 
+     x86_64-darwin = fetchurl {
+       url = "https://www.scootersoftware.com/BCompareOSX-${version}.zip";
+-      sha256 = "sha256-XqmtW2EGyFmOzCooXczP3mtMN5UVQCCx7DJnVDlzAko=";
++      sha256 = "sha256-UopkyKHvbIZb9rNAJ+l3dEmOX33lQwakNypWCgYDT04=";
+     };
+ 
+     aarch64-darwin = srcs.x86_64-darwin;
