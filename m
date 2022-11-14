@@ -1,35 +1,33 @@
 From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sublime4: 4142 -> 4143
-Date: Mon, 14 Nov 2022 14:56:00 +0000
-Message-ID: <201191.patch.98fb73549339@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sublime-merge: 2077 -> 2079
+Date: Mon, 14 Nov 2022 14:56:01 +0000
+Message-ID: <201191.patch.50ab8ea46092@nixpkgs.nixlore.dev>
 In-Reply-To: <201191@nixpkgs.nixlore.dev>
 References: <201191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201191/commits/98fb73549339eba604eb59ca729042bff1dd18c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201191/commits/50ab8ea46092e7a6fda8756f2cd5320b0279f495
 X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/sublime/4/packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../applications/version-management/sublime-merge/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/sublime/4/packages.nix b/pkgs/applications/editors/sublime/4/packages.nix
-index 0972edbfe55a..d5a37aee5a47 100644
---- a/pkgs/applications/editors/sublime/4/packages.nix
-+++ b/pkgs/applications/editors/sublime/4/packages.nix
-@@ -5,9 +5,9 @@ let
- in
-   {
-     sublime4 = common {
--      buildVersion = "4142";
--      x64sha256 = "JrFL17trcsUcS/bYbSbMhTnSMyla6AkoMII2lt2nAwY=";
--      aarch64sha256 = "r6bxOYXVA2RAo8prdBQ7/gSNKFPmwDW5osblIE0azT4=";
-+      buildVersion = "4143";
-+      x64sha256 = "fehiw40ZNnQUEXEQMo3e11SscJ/tVMjMXLBzfIlMBzw=";
-+      aarch64sha256 = "4zpNHVEHO98vHcWTbqmwlrB4+HIwoQojeQvq7nAqSpM=";
-     } {};
+diff --git a/pkgs/applications/version-management/sublime-merge/default.nix b/pkgs/applications/version-management/sublime-merge/default.nix
+index a018a5e56ab2..87ad6a287667 100644
+--- a/pkgs/applications/version-management/sublime-merge/default.nix
++++ b/pkgs/applications/version-management/sublime-merge/default.nix
+@@ -4,8 +4,8 @@ let
+   common = opts: callPackage (import ./common.nix opts);
+ in {
+   sublime-merge = common {
+-    buildVersion = "2077";
+-    x64sha256 = "6xgh/oSatTYHCnQEXiZAoHs3yI1iimLMtzCosBKBVp8=";
++    buildVersion = "2079";
++    x64sha256 = "y4ocLXxxEkGaw9O/vhX9MJnc56QgK37YPJkUwK2YS0U=";
+   } {};
  
-     sublime4-dev = common {
+   sublime-merge-dev = common {
