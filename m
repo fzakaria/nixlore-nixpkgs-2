@@ -1,24 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.pybind11: don't build tests if cross compiling
-Date: Mon, 14 Nov 2022 06:21:23 +0000
-Message-ID: <200845.rc1021111941@nixpkgs.nixlore.dev>
-In-Reply-To: <200845.rc1020978503@nixpkgs.nixlore.dev>
-References: <200845@nixpkgs.nixlore.dev> <200845.rc1020978503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headphones: 0.6.0-beta.5 -> 0.6.0
+Date: Mon, 14 Nov 2022 07:33:54 +0000
+Message-ID: <200987.c1313214234@nixpkgs.nixlore.dev>
+In-Reply-To: <200987@nixpkgs.nixlore.dev>
+References: <200987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200845#discussion_r1021111941
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200987#issuecomment-1313214234
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
-> @@ -33,10 +33,17 @@ buildPythonPackage rec {
->  
->    dontUseCmakeBuildDir = true;
->  
-> +  # Don't build tests if not needed, read the doInstallCheck value at runtime
-> +  preConfigure = ''
-> +    echo doInstallCheck is $doInstallCheck
-
-Thanks!
+If the data is user-app specific data then I would suggest a dot-folder inside the user's home folder as default. This way it would work also for nix users under other OS than NixOS.
