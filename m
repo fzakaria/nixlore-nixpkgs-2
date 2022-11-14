@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.05] grafana: 8.5.14 -> 8.5.15
-Date: Mon, 14 Nov 2022 09:59:48 +0000
-Message-ID: <201066.merged.1668419988@nixpkgs.nixlore.dev>
-In-Reply-To: <201066@nixpkgs.nixlore.dev>
-References: <201066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] survex: use xorg.* packages directly instead of xlibsWrapper indirection
+Date: Mon, 14 Nov 2022 10:07:39 +0000
+Message-ID: <201153.merged.1668420459@nixpkgs.nixlore.dev>
+In-Reply-To: <201153@nixpkgs.nixlore.dev>
+References: <201153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201066
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201153
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.05 as 1a5f7e6a83041d4849b5047275e1f66ba091142c.
+Merged into master as 983ae36a607190039d757462880ae29a3d627cf1.
