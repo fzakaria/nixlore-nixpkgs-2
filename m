@@ -1,39 +1,15 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] containerd: 1.6.9 -> 1.6.10
-Date: Mon, 14 Nov 2022 20:52:31 +0000
-Message-ID: <201235.patch.53b6d3d9f611@nixpkgs.nixlore.dev>
-In-Reply-To: <201235@nixpkgs.nixlore.dev>
-References: <201235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php80.packages.php-parallel-lint: Fix build
+Date: Mon, 14 Nov 2022 20:54:44 +0000
+Message-ID: <201072.c1314366513@nixpkgs.nixlore.dev>
+In-Reply-To: <201072@nixpkgs.nixlore.dev>
+References: <201072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201235/commits/53b6d3d9f6114fbe579dc537f11f66a57644dd89
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201072#issuecomment-1314366513
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/containerd/containerd/releases/tag/v1.6.10
----
- pkgs/applications/virtualization/containerd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/virtualization/containerd/default.nix b/pkgs/applications/virtualization/containerd/default.nix
-index 8a5b2300774a..7a99bfd0ecc5 100644
---- a/pkgs/applications/virtualization/containerd/default.nix
-+++ b/pkgs/applications/virtualization/containerd/default.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "containerd";
--  version = "1.6.9";
-+  version = "1.6.10";
- 
-   src = fetchFromGitHub {
-     owner = "containerd";
-     repo = "containerd";
-     rev = "v${version}";
--    sha256 = "sha256-KvQdYQLzgt/MKPsA/mO5un6nE3/xcvVYwIveNn/uDnU=";
-+    sha256 = "sha256-kz2UuWzVK5lu/d6K0LHauu2yhBF6Hl83P/a/HCCSObc=";
-   };
- 
-   vendorSha256 = null;
+Well, the problem will go away by itself after the 23.05 branch-off when we drop php80, so it's not super long.
