@@ -1,15 +1,15 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/78] flutter: 3.3.3 -> 3.7.12, add Linux desktop support during development, improve wrapping, patching and determinism
-Date: Mon, 14 Nov 2022 10:23:48 +0000
-Message-ID: <201027.c1313438193@nixpkgs.nixlore.dev>
-In-Reply-To: <201027@nixpkgs.nixlore.dev>
-References: <201027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis-desktop-manager: 0.9.1 -> 2022.5, rename to RESP.app
+Date: Mon, 14 Nov 2022 10:38:23 +0000
+Message-ID: <200557.c1313455866@nixpkgs.nixlore.dev>
+In-Reply-To: <200557@nixpkgs.nixlore.dev>
+References: <200557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201027#issuecomment-1313438193
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200557#issuecomment-1313455866
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With these latest changes, `mkFlutterApp` works again. Some logic is still duplicated; there's no need for `mkFlutterApp` to include Flutter dependencies now, as far as I understand. I have no time to clean that up, though, and it shouldn't be much less efficient.
+@SuperSandro2000 ready for another review, whenever you spare a minute.
