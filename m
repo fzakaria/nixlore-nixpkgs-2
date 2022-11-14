@@ -1,36 +1,26 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iana-etc: 20220915 -> 20221107
-Date: Mon, 14 Nov 2022 09:08:22 +0000
-Message-ID: <201152.patch.4ebd36707e86@nixpkgs.nixlore.dev>
-In-Reply-To: <201152@nixpkgs.nixlore.dev>
-References: <201152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] virt-viewer: migrate to libsoup_3
+Date: Mon, 14 Nov 2022 09:09:25 +0000
+Message-ID: <201098.rc1021237850@nixpkgs.nixlore.dev>
+In-Reply-To: <201098.rc1021043390@nixpkgs.nixlore.dev>
+References: <201098@nixpkgs.nixlore.dev> <201098.rc1021043390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201152/commits/4ebd36707e861e39f3f6b1865615f09a0598cb8c
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201098#discussion_r1021237850
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/iana-etc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/virtualization/libgovirt/default.nix b/pkgs/applications/virtualization/libgovirt/default.nix
+> @@ -36,9 +35,11 @@ stdenv.mkDerivation rec {
+>  
+>    propagatedBuildInputs = [
+>      glib
+> -    librest
+> +    librest_1_0
+>    ];
+>  
+> +  NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-Wno-error";
 
-diff --git a/pkgs/data/misc/iana-etc/default.nix b/pkgs/data/misc/iana-etc/default.nix
-index 19331f458def..a5c5fd88a0a2 100644
---- a/pkgs/data/misc/iana-etc/default.nix
-+++ b/pkgs/data/misc/iana-etc/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "iana-etc";
--  version = "20220915";
-+  version = "20221107";
- 
-   src = fetchzip {
-     url = "https://github.com/Mic92/iana-etc/releases/download/${version}/iana-etc-${version}.tar.gz";
--    sha256 = "sha256-gBaM5YEK2XA42S7ELwjQChie/wYgo6n8dt2WEg3Pdns=";
-+    sha256 = "sha256-vucC9MfpCCPyST21n09QDrj3z3MzKdBGo/ONUQvuxxQ=";
-   };
- 
-   installPhase = ''
+Not sure what this is about but upstream made the patch redundant.
