@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] comrak: 0.14.0 -> 0.15.0
-Date: Mon, 14 Nov 2022 08:19:52 +0000
-Message-ID: <201142.patch.b64b13430961@nixpkgs.nixlore.dev>
-In-Reply-To: <201142@nixpkgs.nixlore.dev>
-References: <201142@nixpkgs.nixlore.dev>
+Subject: grub: debug output is unreproducible
+Date: Mon, 14 Nov 2022 08:28:22 +0000
+Message-ID: <201143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201142/commits/b64b13430961a4ab7842acb4853987088ce9b7f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201143
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/comrak/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Building the debug output of this package twice does not produce the bit-by-bit identical result each time. Fixing bit-by-bit reproducibility has various advantages, such as avoiding hard-to-reproduce bugs, making content-addressed storage more effective and reducing rebuilds in such systems. You can read more about this at https://reproducible-builds.org/ .
 
-diff --git a/pkgs/tools/text/comrak/default.nix b/pkgs/tools/text/comrak/default.nix
-index 5d51f708e6a3..f4ad0f485e40 100644
---- a/pkgs/tools/text/comrak/default.nix
-+++ b/pkgs/tools/text/comrak/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "comrak";
--  version = "0.14.0";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "kivikakk";
-     repo = pname;
-     rev = version;
--    sha256 = "0a01s9lqhqjqpycszfkgmxk60bk4h2ja9ykdhp32aqvcdsjsj763";
-+    sha256 = "sha256-F6MZxbB3FYEJ8tzJ0tp9/s0aLaH35QUnOJS6mCVfzUQ=";
-   };
- 
--  cargoSha256 = "sha256-+OQ4np+JaHMm3n4uayqlAwx+DTi5k4NgKEOWA2lB/BQ=";
-+  cargoSha256 = "sha256-+QPzwfoxt6+gpb4bDMd++1dBKoXOTON0z2EDdgmyy60=";
- 
-   meta = with lib; {
-     description = "A CommonMark-compatible GitHub Flavored Markdown parser and formatter";
+This case is particularly interesting because it is part of our milestone to build the complete build closure of nixos.iso_minimal.x86_64-linux reproducibly. It might also be worth looking into why a debug output is part of the build closure.
+
+### Steps To Reproduce
+
+`nix-build '<nixpkgs>' -A grub.debug` doesn't seem to work, so not sure how to reproduce this.
+
+### Additional context
+
+https://arnout.engelen.eu/nixos-iso-minimal-r13y/diff/b0e0fd3c3fc95dffbd3cfdf995fecb9f8c923b32146c1b2ac49f86f17c4d08ac-5337ba472efc43a651343b3d716371759cce92de9d07f4526e10d03be7e14672.html
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/201143
