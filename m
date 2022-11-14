@@ -1,35 +1,20 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] checkov: Fix exe not executable
-Date: Mon, 14 Nov 2022 15:23:34 +0000
-Message-ID: <201195.patch.41c56cadffe2@nixpkgs.nixlore.dev>
-In-Reply-To: <201195@nixpkgs.nixlore.dev>
-References: <201195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sublime{4,-merge}: {4142,2077} -> {4143,2079}
+Date: Mon, 14 Nov 2022 15:27:15 +0000
+Message-ID: <201191.c1313932378@nixpkgs.nixlore.dev>
+In-Reply-To: <201191@nixpkgs.nixlore.dev>
+References: <201191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201195/commits/41c56cadffe23835e60489f846675cb9e3c0a804
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201191#issuecomment-1313932378
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not really sure why it’s not—it’s executable in the Git repo and is
-listed properly as a script in setup.py.
----
- pkgs/development/tools/analysis/checkov/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Result of `nixpkgs-review pr 201191` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index b89a9695939c..105080ce2230 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -141,6 +141,10 @@ buildPythonApplication rec {
-     "checkov"
-   ];
- 
-+  postInstall = ''
-+    chmod +x $out/bin/checkov
-+  '';
-+
-   meta = with lib; {
-     description = "Static code analysis tool for infrastructure-as-code";
-     homepage = "https://github.com/bridgecrewio/checkov";
+  2 packages built:
+
+- sublime-merge
+- sublime4
