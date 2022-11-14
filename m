@@ -1,15 +1,24 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.scipy: 1.9.1 -> 1.9.3
-Date: Mon, 14 Nov 2022 06:20:13 +0000
-Message-ID: <200846.merged.1668406813@nixpkgs.nixlore.dev>
-In-Reply-To: <200846@nixpkgs.nixlore.dev>
-References: <200846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.pybind11: don't build tests if cross compiling
+Date: Mon, 14 Nov 2022 06:21:23 +0000
+Message-ID: <200845.rc1021111941@nixpkgs.nixlore.dev>
+In-Reply-To: <200845.rc1020978503@nixpkgs.nixlore.dev>
+References: <200845@nixpkgs.nixlore.dev> <200845.rc1020978503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200845#discussion_r1021111941
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 03b7e9d16216663d1829e39003d4cebf9a0e22e9.
+> diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
+> @@ -33,10 +33,17 @@ buildPythonPackage rec {
+>  
+>    dontUseCmakeBuildDir = true;
+>  
+> +  # Don't build tests if not needed, read the doInstallCheck value at runtime
+> +  preConfigure = ''
+> +    echo doInstallCheck is $doInstallCheck
+
+Thanks!
