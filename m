@@ -1,20 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-22.05] tor: 0.4.7.10 -> 0.4.7.11
-Date: Mon, 14 Nov 2022 20:29:48 +0000
-Message-ID: <201234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor: 0.4.7.10 -> 0.4.7.11
+Date: Mon, 14 Nov 2022 20:29:49 +0000
+Message-ID: <201221.c1314341677@nixpkgs.nixlore.dev>
+In-Reply-To: <201221@nixpkgs.nixlore.dev>
+References: <201221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201221#issuecomment-1314341677
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-22.05`, triggered by a label in #201221.
-
-* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
-  * Even as a non-commiter, if you find that it does not comply, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/201234
-base-commit: 7fdf32904996430a723d5085e021d601777c41ac
+Successfully created backport PR #201234 for `release-22.05`.
