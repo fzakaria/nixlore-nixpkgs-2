@@ -1,41 +1,63 @@
-From: "thblt" <thblt@users.noreply.github.com>
+From: "Thibault Polge" <thibault@thb.lt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs: build pgtk variant with full image support
-Date: Mon, 14 Nov 2022 13:27:40 +0000
-Message-ID: <201182@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs: build pgtk variant with full image support
+Date: Mon, 14 Nov 2022 13:27:41 +0000
+Message-ID: <201182.patch.b42d97f572ed@nixpkgs.nixlore.dev>
+In-Reply-To: <201182@nixpkgs.nixlore.dev>
+References: <201182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201182
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201182/commits/b42d97f572ed427bb420652015378541164e18dd
 X-GitHub-Login: thblt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+Emacs built with pgtk ("pure gtk") isn't X, so `withX` isn't true.
+This commit extends the test conditions for format libraries inclusion
+to withX || withPgtk, so Pgtk Emacs gets image format support
+libraries as well.
 
-Enabled png, jpg, … etc support in pgtk Emacs. This was guarded by (withX || withNS), which was false for wayland pgtk
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Atemu <atemu.main@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201182
-base-commit: 2ea79e0fe445f3fe4f7ac355e12b60ca0e2bd1fa
+ pkgs/applications/editors/emacs/generic.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
+index 21d286ff3a2c..486435cc86b4 100644
+--- a/pkgs/applications/editors/emacs/generic.nix
++++ b/pkgs/applications/editors/emacs/generic.nix
+@@ -144,9 +144,10 @@ let emacs = (if withMacport then llvmPackages_6.stdenv else stdenv).mkDerivation
+     ++ lib.optionals stdenv.isLinux [ dbus libselinux alsa-lib acl gpm ]
+     ++ lib.optionals withSystemd [ systemd ]
+     ++ lib.optionals withX
+-      [ xlibsWrapper libXaw Xaw3d libXpm libpng libjpeg giflib libtiff libXft
+-        gconf cairo ]
+-    ++ lib.optionals (withX || withNS) [ librsvg ]
++      [ xlibsWrapper libXaw Xaw3d gconf cairo ]
++    ++ lib.optionals (withX || withPgtk)
++      [ libXpm libpng libjpeg giflib libtiff ]
++    ++ lib.optionals (withX || withNS || withPgtk ) [ librsvg ]
+     ++ lib.optionals withImageMagick [ imagemagick ]
+     ++ lib.optionals (stdenv.isLinux && withX) [ m17n_lib libotf ]
+     ++ lib.optional (withX && withGTK2) gtk2-x11
+@@ -178,8 +179,10 @@ let emacs = (if withMacport then llvmPackages_6.stdenv else stdenv).mkDerivation
+       then [ "--disable-ns-self-contained" ]
+     else if withX
+       then [ "--with-x-toolkit=${toolkit}" "--with-xft" "--with-cairo" ]
+-      else [ "--with-x=no" "--with-xpm=no" "--with-jpeg=no" "--with-png=no"
+-             "--with-gif=no" "--with-tiff=no" ])
++    else if withPgtk
++      then [ "--with-pgtk" ]
++    else [ "--with-x=no" "--with-xpm=no" "--with-jpeg=no" "--with-png=no"
++           "--with-gif=no" "--with-tiff=no" ])
+     ++ lib.optionals withMacport [
+       "--with-mac"
+       "--enable-mac-app=$$out/Applications"
+@@ -189,7 +192,6 @@ let emacs = (if withMacport then llvmPackages_6.stdenv else stdenv).mkDerivation
+     ++ lib.optional withXwidgets "--with-xwidgets"
+     ++ lib.optional nativeComp "--with-native-compilation"
+     ++ lib.optional withImageMagick "--with-imagemagick"
+-    ++ lib.optional withPgtk "--with-pgtk"
+     ++ lib.optional withXinput2 "--with-xinput2"
+     ++ lib.optional (!withToolkitScrollBars) "--without-toolkit-scroll-bars"
+   ;
