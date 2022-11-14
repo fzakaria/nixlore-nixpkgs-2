@@ -1,19 +1,15 @@
-From: "jceb" <jceb@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datree: 1.6.42 -> 1.7.3
-Date: Mon, 14 Nov 2022 10:50:08 +0000
-Message-ID: <200601.r1178843951@nixpkgs.nixlore.dev>
-In-Reply-To: <200601@nixpkgs.nixlore.dev>
-References: <200601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulseeffects-legacy: 4.8.4 -> 4.8.7
+Date: Mon, 14 Nov 2022 10:58:01 +0000
+Message-ID: <200900.merged.1668423481@nixpkgs.nixlore.dev>
+In-Reply-To: <200900@nixpkgs.nixlore.dev>
+References: <200900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200601#pullrequestreview-1178843951
-X-GitHub-Login: jceb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200900
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I rebuilt and tested the new version. It all looks fine :+1:
-
-Reviewed-by: jceb <jceb@users.noreply.github.com>
+Merged into master as 03e5bc14bcbeb7e806c3b4c9e6b63c015e66349d.
