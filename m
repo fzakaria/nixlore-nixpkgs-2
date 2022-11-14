@@ -1,36 +1,23 @@
-From: "Ivan Babrou" <github@ivan.computer>
+From: "jocelynthode" <jocelynthode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uwsgi: fix darwin build from missing zlib and expat
-Date: Mon, 14 Nov 2022 19:23:40 +0000
-Message-ID: <201224.patch.946f0a112c1a@nixpkgs.nixlore.dev>
-In-Reply-To: <201224@nixpkgs.nixlore.dev>
-References: <201224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimPlugins.telescope-live-grep-args-nvim: init at 2022-11-07
+Date: Mon, 14 Nov 2022 19:25:46 +0000
+Message-ID: <201216.rc1021972304@nixpkgs.nixlore.dev>
+In-Reply-To: <201216.rc1021947207@nixpkgs.nixlore.dev>
+References: <201216@nixpkgs.nixlore.dev> <201216.rc1021947207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201224/commits/946f0a112c1a9ceba4a10d244ba8f59b0d73771d
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201216#discussion_r1021972304
+X-GitHub-Login: jocelynthode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/uwsgi/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
+> @@ -172,7 +172,7 @@
+>        nativeBuildInputs = [ nodejs tree-sitter ];
+>        postFetch = "pushd $out && tree-sitter generate && popd";
+>        rev = "c2fbf21bd3aa45495fe13247e040ad5815250032";
+> -      hash = "sha256-JOCS72Ux1FMzf6kBVO7aqHNwJ0s3xkhzIFFV9GjJVOs=";
+> +      hash = "sha256-0Nqfg/SiBNj6VrL3npm7LFsujR2dVKg+SNIjDtjToN4=";
 
-diff --git a/pkgs/servers/uwsgi/default.nix b/pkgs/servers/uwsgi/default.nix
-index 2dc2c3230a82..40ed3819c207 100644
---- a/pkgs/servers/uwsgi/default.nix
-+++ b/pkgs/servers/uwsgi/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, nixosTests, lib, fetchurl, pkg-config, jansson, pcre, libxcrypt
-+{ stdenv, nixosTests, lib, fetchurl, pkg-config, jansson, pcre, libxcrypt, zlib, expat
- # plugins: list of strings, eg. [ "python2" "python3" ]
- , plugins ? []
- , pam, withPAM ? stdenv.isLinux
-@@ -79,6 +79,7 @@ stdenv.mkDerivation rec {
-               ++ lib.optional withSystemd systemd
-               ++ lib.optional withCap libcap
-               ++ lib.concatMap (x: x.inputs) needed
-+              ++ lib.optionals stdenv.isDarwin [ zlib expat ]
-               ;
- 
-   basePlugins =  lib.concatStringsSep ","
+Strange I was able to run `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"` with no issues. I'll rever these hashes.
