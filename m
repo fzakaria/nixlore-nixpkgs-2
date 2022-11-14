@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.mne-python: 1.2.1 -> 1.2.2
-Date: Mon, 14 Nov 2022 16:23:56 +0000
-Message-ID: <201034.merged.1668443036@nixpkgs.nixlore.dev>
-In-Reply-To: <201034@nixpkgs.nixlore.dev>
-References: <201034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING: Package bumps should reference release notes
+Date: Mon, 14 Nov 2022 16:24:13 +0000
+Message-ID: <200922.c1314025157@nixpkgs.nixlore.dev>
+In-Reply-To: <200922@nixpkgs.nixlore.dev>
+References: <200922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201034
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200922#issuecomment-1314025157
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fef6e2a2dedef7776778860f7966aa23c065d96e.
+> > Having someone review the release notes on package bumps is important and providing a reference increases the likelihood of that happening.
+> 
+> If we would make the changelog URL static without the version in it, then it would be super easy to get to the changelog regardless if people manually put it into the commit body or used tools that do that.
+
+Ideally `meta.changelog` gains more popularity, so we can offload the commit messages mostly to tools like `nix-update` and `nixpkgs-update`.
