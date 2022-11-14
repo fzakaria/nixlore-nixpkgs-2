@@ -1,35 +1,27 @@
-From: "TLATER" <TLATER@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marksman: init at 2022-12-28
-Date: Mon, 14 Nov 2022 12:14:28 +0000
-Message-ID: <193682.rc1021448852@nixpkgs.nixlore.dev>
-In-Reply-To: <193682.rc1020975407@nixpkgs.nixlore.dev>
-References: <193682@nixpkgs.nixlore.dev> <193682.rc1020975407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jemalloc: fix aarch64-darwin build
+Date: Mon, 14 Nov 2022 12:30:17 +0000
+Message-ID: <193589.rc1021467708@nixpkgs.nixlore.dev>
+In-Reply-To: <193589.rc1021173346@nixpkgs.nixlore.dev>
+References: <193589@nixpkgs.nixlore.dev> <193589.rc1021173346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193682#discussion_r1021448852
-X-GitHub-Login: TLATER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193589#discussion_r1021467708
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/marksman/default.nix b/pkgs/development/tools/marksman/default.nix
-> @@ -0,0 +1,59 @@
+> diff --git a/pkgs/development/libraries/jemalloc/default.nix b/pkgs/development/libraries/jemalloc/default.nix
+> @@ -16,9 +17,17 @@ stdenv.mkDerivation rec {
 > [...]
-> +
-> +  dotnet-sdk = dotnetCorePackages.sdk_6_0;
-> +  dotnet-runtime = dotnetCorePackages.runtime_6_0;
-> +
-> +  postInstall = ''
-> +    install -m 644 -D -t $out/share/doc LICENSE
-> +  '';
-> +
+> +    hash = "sha256-LbgtHnEZ3z5xt2QCGbbf6EeJvAU3mDw7esT3GJrs/qo=";
+>    };
+>  
+> +  patches = [
+> +    # fix tests under --with-jemalloc-prefix=, see https://github.com/jemalloc/jemalloc/pull/2340
+> +    (fetchpatch {
+> +      url = "https://github.com/jemalloc/jemalloc/commit/d00ecee6a8dfa90afcb1bbc0858985c17bef6559.patch";
+> +      hash = "sha256:11wp6byrhxi8ymqgknb40xx5xcwyj60ydajqh2029qc924ivi61p";
 
-How about
-
-```
-postInstall = ''
-    install -m 644 -Dt $out/share/doc/marksman/ LICENSE
-'';
-```
-
-instead then? At least on my system a few packages seem to already be placing license files along with documentation there, and this matches what other distros do.
+Why not use `hash`? What are these tools and why should upstream Nixpkgs care about them?
