@@ -1,43 +1,38 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] synergy: use xorg.* packages directly instead of xlibsWrapper indirection
-Date: Mon, 14 Nov 2022 08:32:44 +0000
-Message-ID: <201144.patch.c4d1b71ec5b3@nixpkgs.nixlore.dev>
-In-Reply-To: <201144@nixpkgs.nixlore.dev>
-References: <201144@nixpkgs.nixlore.dev>
+Subject: extra-utils/util-linux: not reproducible
+Date: Mon, 14 Nov 2022 08:34:55 +0000
+Message-ID: <201145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201144/commits/c4d1b71ec5b3d6fb7052d3c16382a98c3a3a2e9f
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201145
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Validated as no change in `out` output with `diffoscope`.
----
- pkgs/applications/misc/synergy/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Building this package twice does not produce the bit-by-bit identical result each time, making it harder to detect CI breaches. You can read more about this at https://reproducible-builds.org/ .
 
-diff --git a/pkgs/applications/misc/synergy/default.nix b/pkgs/applications/misc/synergy/default.nix
-index d401b2c42195..401d4e00db16 100644
---- a/pkgs/applications/misc/synergy/default.nix
-+++ b/pkgs/applications/misc/synergy/default.nix
-@@ -14,7 +14,8 @@
- , gdk-pixbuf
- , libnotify
- , qttools
--, xlibsWrapper
-+, libICE
-+, libSM
- , libX11
- , libxkbfile
- , libXi
-@@ -84,7 +85,8 @@ stdenv.mkDerivation rec {
-     util-linux
-     libselinux
-     libsepol
--    xlibsWrapper
-+    libICE
-+    libSM
-     libX11
-     libXi
-     libXtst
+Fixing bit-by-bit reproducibility also has additional advantages, such as avoiding hard-to-reproduce bugs, making content-addressed storage more effective and reducing rebuilds in such systems.
+
+### Steps To Reproduce
+
+```
+nix-build /nix/store/5dir0fa7zd6ap0w4gckslsj20fq33xcw-extra-utils.drv --check --keep-failed
+```
+
+You can use `diffoscope` to analyze the differences in the output of the two builds.
+
+To view the build log of the build that produced the artifact in the binary cache:
+
+```
+nix-store --read-log /nix/store/5dir0fa7zd6ap0w4gckslsj20fq33xcw-extra-utils.drv
+```
+
+### Additional context
+
+It seems this may somehow have something to do with `dcgettext`?
+
+https://arnout.engelen.eu/nixos-iso-minimal-r13y/diff/30eab6bb4206e4f50a90769408a563c681ead7c4c78fa31ffe6ff0f4f29d4a94-39849b71113e7e124f53fbc6c57478d05e8c8ecd3dbcc134080201e507e3420f.html
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/201145
