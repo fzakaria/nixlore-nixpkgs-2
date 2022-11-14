@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] appflowy: 0.0.4 -> 0.0.6.2
-Date: Sun, 13 Nov 2022 21:51:39 +0000
-Message-ID: <192921.merged.1668376299@nixpkgs.nixlore.dev>
-In-Reply-To: <192921@nixpkgs.nixlore.dev>
-References: <192921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add issue template for unreproducible packages
+Date: Mon, 14 Nov 2022 08:07:49 +0000
+Message-ID: <192724.merged.1668413269@nixpkgs.nixlore.dev>
+In-Reply-To: <192724@nixpkgs.nixlore.dev>
+References: <192724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192921
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/192724
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c47fe07aaafa4e44cdf125b8f4d2857c1bef920d.
+Merged into master as c6cdcfc10c7fd325e061d7a9bbf0a5ead8282e30.
