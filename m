@@ -1,36 +1,41 @@
-From: "Mrogovp" <Mrogovp@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: clang 32 bit with address sanitizer missing libclang_rt.lsan-i386.a
-Date: Mon, 14 Nov 2022 16:17:28 +0000
-Message-ID: <201199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.timonwong.shellcheck: 0.193 -> 0.26.3
+Date: Mon, 14 Nov 2022 16:17:36 +0000
+Message-ID: <201200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201199
-X-GitHub-Login: Mrogovp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201200
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-clang 10 for 32bit doesn't support address sanitizer.
+###### Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. using pkgsi686Linux.clang_10 in shell.nix
-2. clang a.c -m32 -fsanitize=leak in nix-shell
-3. got error: /nix/store/4c4fy3hs558qm0ykif24f200d8mvcrkb-binutils-2.35.1/bin/ld: cannot find /nix/store/h4h6h98m32xcp18vcbd2mx5rfd34bmw1-clang-wrapper-10.0.1/resource-root/lib/linux/libclang_rt.lsan-i386.a: No such file or directory clang-10: error: linker command failed with exit code 1 (use -v to see invocation)
+Various bugfixes and a few new features: [Changelog](https://github.com/vscode-shellcheck/vscode-shellcheck/blob/v0.26.3/CHANGELOG.md?plain=1#L1-L140)
 
-### Expected behavior
-Build should work
+###### Things done
 
-
-### Metadata
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.102.1-microsoft-standard-WSL2, Ubuntu, 20.04.4 LTS (Focal Fossa), nobuild`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.10.3`
- - channels(michael): `"nixpkgs"`
- - nixpkgs: `/home/michael/.nix-defexpr/channels/nixpkgs`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/201199
+GitHub: https://github.com/NixOS/nixpkgs/pull/201200
+base-commit: bdd39e5757d858bd6ea58ed65b4a2e52c8ed11ca
