@@ -1,15 +1,24 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "pborzenkov" <pborzenkov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pocket-casts fails to build due to out of date electron
-Date: Mon, 14 Nov 2022 00:56:06 +0000
-Message-ID: <175999.c1312902337@nixpkgs.nixlore.dev>
-In-Reply-To: <175999@nixpkgs.nixlore.dev>
-References: <175999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.wand: run tests
+Date: Mon, 14 Nov 2022 10:21:30 +0000
+Message-ID: <175677.c1313435410@nixpkgs.nixlore.dev>
+In-Reply-To: <175677@nixpkgs.nixlore.dev>
+References: <175677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175999#issuecomment-1312902337
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175677#issuecomment-1313435410
+X-GitHub-Login: pborzenkov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ciferkey working on this. Right now I have found some issues with this new version (problems unpacking the deb, no `/opt` and probably need to create the `app.asar` file), but I hope to get them solved at least this week.
+Result of `nixpkgs-review pr 175677` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- calibre-web
+
+  2 packages built:
+
+- python310Packages.wand
+- python39Packages.wand
