@@ -1,19 +1,29 @@
-From: "znewman01" <znewman01@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add Osquery Package
-Date: Mon, 14 Nov 2022 14:26:28 +0000
-Message-ID: <193673.c1313822289@nixpkgs.nixlore.dev>
-In-Reply-To: <193673@nixpkgs.nixlore.dev>
-References: <193673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jemalloc: fix aarch64-darwin build
+Date: Mon, 14 Nov 2022 18:34:42 +0000
+Message-ID: <193589.rc1021925002@nixpkgs.nixlore.dev>
+In-Reply-To: <193589.rc1021173346@nixpkgs.nixlore.dev>
+References: <193589@nixpkgs.nixlore.dev> <193589.rc1021173346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193673#issuecomment-1313822289
-X-GitHub-Login: znewman01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193589#discussion_r1021925002
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This hasn't been my top priority because I have a hacked-together solution that's sufficient for now. Even when I get some time to work on this project, I will probably prioritize work on Kolide itself (https://github.com/NixOS/nixpkgs/issues/195965) first.
+> diff --git a/pkgs/development/libraries/jemalloc/default.nix b/pkgs/development/libraries/jemalloc/default.nix
+> @@ -16,9 +17,17 @@ stdenv.mkDerivation rec {
+> [...]
+> +    hash = "sha256-LbgtHnEZ3z5xt2QCGbbf6EeJvAU3mDw7esT3GJrs/qo=";
+>    };
+>  
+> +  patches = [
+> +    # fix tests under --with-jemalloc-prefix=, see https://github.com/jemalloc/jemalloc/pull/2340
+> +    (fetchpatch {
+> +      url = "https://github.com/jemalloc/jemalloc/commit/d00ecee6a8dfa90afcb1bbc0858985c17bef6559.patch";
+> +      hash = "sha256:11wp6byrhxi8ymqgknb40xx5xcwyj60ydajqh2029qc924ivi61p";
 
-If someone else wants to take a shot at packaging OSQuery, comment on this issue. I'd be happy to help (though not drive it forward immediately), and once it gets merged I'm committed to maintaining it.
+That's their problem to deal with IMO.
 
-Otherwise, my travel schedule at work is calming down so I would hopefully get to this in the next month-ish.
+As long as `fetchpatch` supports `hash` instead of `sha256` (which it does), it's good to use in my book.
