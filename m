@@ -1,15 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.pybind11: don't build tests if cross compiling
-Date: Mon, 14 Nov 2022 10:39:06 +0000
-Message-ID: <200845.merged.1668422346@nixpkgs.nixlore.dev>
-In-Reply-To: <200845@nixpkgs.nixlore.dev>
-References: <200845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.pylpsd: init at 0.1.4
+Date: Mon, 14 Nov 2022 10:48:59 +0000
+Message-ID: <200848.merged.1668422939@nixpkgs.nixlore.dev>
+In-Reply-To: <200848@nixpkgs.nixlore.dev>
+References: <200848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200848
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f09c2e8f1180f5e526840c037168405a9b4c63f6.
+Merged into master as 4abcf3eaee71be56ff00d5f59f8aac8007e6158d.
