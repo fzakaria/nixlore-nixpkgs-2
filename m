@@ -1,15 +1,17 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "rembo10" <rembo10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentelemetry-collector: 0.64.0 -> 0.64.1
-Date: Mon, 14 Nov 2022 03:18:41 +0000
-Message-ID: <200909.merged.1668395921@nixpkgs.nixlore.dev>
-In-Reply-To: <200909@nixpkgs.nixlore.dev>
-References: <200909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headphones: 0.6.0-beta.5 -> 0.6.0
+Date: Mon, 14 Nov 2022 03:58:33 +0000
+Message-ID: <200987.c1313059904@nixpkgs.nixlore.dev>
+In-Reply-To: <200987@nixpkgs.nixlore.dev>
+References: <200987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200909
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200987#issuecomment-1313059904
+X-GitHub-Login: rembo10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d9eb6a880d75b6de318b18a82c6d55533703bcf.
+Hm, so that's always been the case. The app attempts to store its data files in its own directory, unless --datadir is passed as a command line option (which is what happens with the nixos service).
+
+Would it be better to wrap the program that will set the --datadir to /var/lib/headphones or something, unless that argument is passed in?
