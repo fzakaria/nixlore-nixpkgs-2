@@ -1,21 +1,27 @@
-From: "robryk" <robryk@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/security/wrappers: simplifications and a fix for #98863
-Date: Mon, 14 Nov 2022 01:01:25 +0000
-Message-ID: <199599.c1312904405@nixpkgs.nixlore.dev>
-In-Reply-To: <199599@nixpkgs.nixlore.dev>
-References: <199599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.numba: 0.56.2 -> 0.56.4, fix tests and CUDA
+Date: Mon, 14 Nov 2022 01:05:53 +0000
+Message-ID: <199910.rc1021002186@nixpkgs.nixlore.dev>
+In-Reply-To: <199910.rc1020969807@nixpkgs.nixlore.dev>
+References: <199910@nixpkgs.nixlore.dev> <199910.rc1020969807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199599#issuecomment-1312904405
-X-GitHub-Login: robryk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199910#discussion_r1021002186
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, you usually have no more than a dozen wrappers and the program is quite short: I don't think this will slow down the build significantly. We could also try to take advantage of the binary cache for the most common wrappers (ping, sudo, etc.), if these are not cached already.
+> diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
+> @@ -70,18 +79,35 @@ in buildPythonPackage rec {
+> [...]
+> +    fullSuite = runCommand "${pname}-test" {} ''
+> +      pushd $(mktemp -d)
+> +      # pip and python in $PATH is needed for the test suite to pass fully
+> +      PATH=${python.withPackages (p: [ p.numba p.pip ])}/bin:$PATH
+> +      HOME=. python -m numba.runtests -m $NIX_BUILD_CORES
+> +      popd
+> +      touch $out # stop Nix from complaining no output was generated and failing the build
+> +    '';
 
-IIUC @7c6f434c's concern from that old PR, it was about being able to add a new wrapper to a system without getting the whole toolchain fetched.
-
-> Note that /run/wrappers is on a tmpfs partition. tmpfs has limited support for extended attributes: the "trusted" namespace is implemented but the attributes can be read by root only.
-
-Thanks, TIL about tmpfs's restriction on xattrs (that `user.*` ones are not permitted). That does make the xattr approach something between "much worse" and "infeasible".
+Are maintainers expected to interact with the packages listed in `passthru.tests` to test them or just be sure they build? The only impurity here is if the CUDA tests will run or not.
