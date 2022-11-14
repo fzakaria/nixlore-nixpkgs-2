@@ -1,65 +1,20 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.twisted: add some key reverse dependencies to passthru.tests
-Date: Mon, 14 Nov 2022 23:01:44 +0000
-Message-ID: <201257.patch.30ebc6e34802@nixpkgs.nixlore.dev>
-In-Reply-To: <201257@nixpkgs.nixlore.dev>
-References: <201257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] python3Packages.slixmpp: 1.8.2 -> 1.8.3
+Date: Mon, 14 Nov 2022 23:03:38 +0000
+Message-ID: <201258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201257/commits/30ebc6e34802abcf5f8af2c2e02b89f6ac9348b8
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201258
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 06737d2879bd33a65540ebd69431e457e92fe075)
----
- .../python-modules/twisted/default.nix        | 28 +++++++++++++++++++
- 1 file changed, 28 insertions(+)
+Bot-based backport to `release-22.05`, triggered by a label in #201252.
 
-diff --git a/pkgs/development/python-modules/twisted/default.nix b/pkgs/development/python-modules/twisted/default.nix
-index 54b9dc4d7946..f9aaf830392b 100644
---- a/pkgs/development/python-modules/twisted/default.nix
-+++ b/pkgs/development/python-modules/twisted/default.nix
-@@ -24,6 +24,19 @@
- , h2
- , priority
- , contextvars
-+
-+# for passthru.tests
-+, cassandra-driver
-+, klein
-+, magic-wormhole
-+, scrapy
-+, treq
-+, txaio
-+, txamqp
-+, txrequests
-+, txtorcon
-+, thrift
-+, nixosTests
- }:
- buildPythonPackage rec {
-   pname = "Twisted";
-@@ -76,6 +89,21 @@ buildPythonPackage rec {
-   # Tests require network
-   doCheck = false;
- 
-+  passthru.tests = {
-+    inherit
-+      cassandra-driver
-+      klein
-+      magic-wormhole
-+      scrapy
-+      treq
-+      txaio
-+      txamqp
-+      txrequests
-+      txtorcon
-+      thrift;
-+    inherit (nixosTests) buildbot matrix-synapse;
-+  };
-+
-   meta = with lib; {
-     homepage = "https://github.com/twisted/twisted";
-     description = "Twisted, an event-driven networking engine written in Python";
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/201258
+base-commit: 16f4e04658c2ab10114545af2f39db17d51bd1bd
