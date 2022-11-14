@@ -1,39 +1,130 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pygit2: 1.10.1 -> 1.11.1
-Date: Mon, 14 Nov 2022 00:28:50 +0000
-Message-ID: <201106.patch.318fae5266ad@nixpkgs.nixlore.dev>
-In-Reply-To: <201106@nixpkgs.nixlore.dev>
-References: <201106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] sbclPackages: mark some failing packages as broken
+Date: Mon, 14 Nov 2022 00:33:29 +0000
+Message-ID: <201101.c1312883359@nixpkgs.nixlore.dev>
+In-Reply-To: <201101@nixpkgs.nixlore.dev>
+References: <201101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201106/commits/318fae5266ad024e7c5684a0cfb10c6b8cbd2d72
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201101#issuecomment-1312883359
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pygit2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Looks like there are a few more
 
-diff --git a/pkgs/development/python-modules/pygit2/default.nix b/pkgs/development/python-modules/pygit2/default.nix
-index 413b79c562b1..35230d44a5aa 100644
---- a/pkgs/development/python-modules/pygit2/default.nix
-+++ b/pkgs/development/python-modules/pygit2/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "pygit2";
--  version = "1.10.1";
-+  version = "1.11.1";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-NUZRvwYsAtHwgEHW+/GptL96k6/OZZeb3Ai9xlZTqi4=";
-+    hash = "sha256-eT9YP9M2IPCsODdtsPV3aO8pIribRZ51saxEA3frZOw=";
-   };
- 
-   preConfigure = lib.optionalString stdenv.isDarwin ''
+---
+
+Result of `nixpkgs-review pr 201101` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  16 packages marked as broken and skipped:
+
+- lispPackages_new.sbclPackages.cl-gimei_slash_test
+- lispPackages_new.sbclPackages.cl-quil_slash_tools
+- lispPackages_new.sbclPackages.cl-quil_slash_tools-tests
+- lispPackages_new.sbclPackages.imago_slash_jupyter
+- lispPackages_new.sbclPackages.lisp-chat_slash_client
+- lispPackages_new.sbclPackages.litterae_slash_tests
+- lispPackages_new.sbclPackages.math_slash_docs
+- lispPackages_new.sbclPackages.math_slash_ls-gsll
+- lispPackages_new.sbclPackages.math_slash_tests
+- lispPackages_new.sbclPackages.monomyth_slash_basic-example-master
+- lispPackages_new.sbclPackages.monomyth_slash_basic-example-worker
+- lispPackages_new.sbclPackages.monomyth_slash_tests
+- lispPackages_new.sbclPackages.quilc
+- lispPackages_new.sbclPackages.quilc-tests
+- lispPackages_new.sbclPackages.torrents_slash_tk
+- lispPackages_new.sbclPackages.wayflan-client_slash_examples
+
+  12 packages failed to build:
+
+- lispPackages_new.sbclPackages.cl-cairo2-xlib
+- lispPackages_new.sbclPackages.cl-pango
+- lispPackages_new.sbclPackages.cl-random
+- lispPackages_new.sbclPackages.cl-random-tests
+- lispPackages_new.sbclPackages.cl-rsvg2
+- lispPackages_new.sbclPackages.cl-rsvg2-pixbuf
+- lispPackages_new.sbclPackages.cl-rsvg2-test
+- lispPackages_new.sbclPackages.clinch-pango
+- lispPackages_new.sbclPackages.math
+- lispPackages_new.sbclPackages.pzmq-compat
+- lispPackages_new.sbclPackages.pzmq-examples
+- lispPackages_new.sbclPackages.pzmq-test
+
+  74 packages built:
+
+- lispPackages_new.sbclPackages.a-cl-cairo2-loader
+- lispPackages_new.sbclPackages.ahungry-fleece
+- lispPackages_new.sbclPackages.antik
+- lispPackages_new.sbclPackages.cl-ana
+- lispPackages_new.sbclPackages.cl-ana_dot_calculus
+- lispPackages_new.sbclPackages.cl-ana_dot_csv-table
+- lispPackages_new.sbclPackages.cl-ana_dot_error-propogation
+- lispPackages_new.sbclPackages.cl-ana_dot_fitting
+- lispPackages_new.sbclPackages.cl-ana_dot_hdf-cffi
+- lispPackages_new.sbclPackages.cl-ana_dot_hdf-table
+- lispPackages_new.sbclPackages.cl-ana_dot_hdf-typespec
+- lispPackages_new.sbclPackages.cl-ana_dot_hdf-utils
+- lispPackages_new.sbclPackages.cl-ana_dot_histogram
+- lispPackages_new.sbclPackages.cl-ana_dot_linear-algebra
+- lispPackages_new.sbclPackages.cl-ana_dot_lorentz
+- lispPackages_new.sbclPackages.cl-ana_dot_makeres
+- lispPackages_new.sbclPackages.cl-ana_dot_makeres-block
+- lispPackages_new.sbclPackages.cl-ana_dot_makeres-branch
+- lispPackages_new.sbclPackages.cl-ana_dot_makeres-graphviz
+- lispPackages_new.sbclPackages.cl-ana_dot_makeres-macro
+- lispPackages_new.sbclPackages.cl-ana_dot_makeres-progress
+- lispPackages_new.sbclPackages.cl-ana_dot_makeres-table
+- lispPackages_new.sbclPackages.cl-ana_dot_makeres-utils
+- lispPackages_new.sbclPackages.cl-ana_dot_math-functions
+- lispPackages_new.sbclPackages.cl-ana_dot_ntuple-table
+- lispPackages_new.sbclPackages.cl-ana_dot_plotting
+- lispPackages_new.sbclPackages.cl-ana_dot_quantity
+- lispPackages_new.sbclPackages.cl-ana_dot_serialization
+- lispPackages_new.sbclPackages.cl-ana_dot_spline
+- lispPackages_new.sbclPackages.cl-ana_dot_statistical-learning
+- lispPackages_new.sbclPackages.cl-ana_dot_statistics
+- lispPackages_new.sbclPackages.cl-ana_dot_table-utils
+- lispPackages_new.sbclPackages.cl-ana_dot_table-viewing
+- lispPackages_new.sbclPackages.cl-base16
+- lispPackages_new.sbclPackages.cl-cairo2
+- lispPackages_new.sbclPackages.cl-cairo2-demos
+- lispPackages_new.sbclPackages.cl-gimei
+- lispPackages_new.sbclPackages.cl-libxml2
+- lispPackages_new.sbclPackages.cl-libxml2-test
+- lispPackages_new.sbclPackages.cl-libyaml
+- lispPackages_new.sbclPackages.cl-libyaml-test
+- lispPackages_new.sbclPackages.cl-myriam
+- lispPackages_new.sbclPackages.cl-readline
+- lispPackages_new.sbclPackages.cl-rules
+- lispPackages_new.sbclPackages.cl-rules-test
+- lispPackages_new.sbclPackages.cl-yaml
+- lispPackages_new.sbclPackages.cl-yaml-test
+- lispPackages_new.sbclPackages.clinch-cairo
+- lispPackages_new.sbclPackages.common-lisp-jupyter
+- lispPackages_new.sbclPackages.cytoscape-clj
+- lispPackages_new.sbclPackages.dml
+- lispPackages_new.sbclPackages.duologue-readline
+- lispPackages_new.sbclPackages.gsll
+- lispPackages_new.sbclPackages.injection
+- lispPackages_new.sbclPackages.injection-test
+- lispPackages_new.sbclPackages.kekule-clj
+- lispPackages_new.sbclPackages.lisp-chat
+- lispPackages_new.sbclPackages.litterae
+- lispPackages_new.sbclPackages.monomyth
+- lispPackages_new.sbclPackages.openapi-parser
+- lispPackages_new.sbclPackages.openapi-parser-tests
+- lispPackages_new.sbclPackages.pzmq
+- lispPackages_new.sbclPackages.replic
+- lispPackages_new.sbclPackages.replic-test
+- lispPackages_new.sbclPackages.rpcq
+- lispPackages_new.sbclPackages.rpcq-tests
+- lispPackages_new.sbclPackages.sanitize
+- lispPackages_new.sbclPackages.sanitize-test
+- lispPackages_new.sbclPackages.skeleton
+- lispPackages_new.sbclPackages.torrents
+- lispPackages_new.sbclPackages.torrents-test
+- lispPackages_new.sbclPackages.xfactory
+- lispPackages_new.sbclPackages.xfactory-test
+- lispPackages_new.sbclPackages.xoverlay
