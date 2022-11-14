@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neko: fix build on aarch64-darwin
-Date: Mon, 14 Nov 2022 21:54:48 +0000
-Message-ID: <200394.rc1022103052@nixpkgs.nixlore.dev>
-In-Reply-To: <200394.patch.3f50d3374788@nixpkgs.nixlore.dev>
-References: <200394@nixpkgs.nixlore.dev> <200394.patch.3f50d3374788@nixpkgs.nixlore.dev>
+Date: Mon, 14 Nov 2022 21:57:24 +0000
+Message-ID: <200394.rc1022105081@nixpkgs.nixlore.dev>
+In-Reply-To: <200394.rc1022103052@nixpkgs.nixlore.dev>
+References: <200394@nixpkgs.nixlore.dev> <200394.rc1022103052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200394#discussion_r1022103052
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200394#discussion_r1022105081
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      url = "https://github.com/HaxeFoundation/neko/commit/ff5da9b0e96cc0eabc44ad2c10b7a92623ba49ee.patch";
 
-Please reference the origin of that patch. It is not on any branch on the upstream repository.
+Added in comment.
