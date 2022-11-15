@@ -1,87 +1,79 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/28] python3.pkgs.xapp: 2.2.2 -> 2.4.0
-Date: Tue, 15 Nov 2022 14:49:48 +0000
-Message-ID: <201328.patch.7e4fb8daf5d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/28] cinnamon.mint-artwork: 1.6.0 -> 1.6.8
+Date: Tue, 15 Nov 2022 14:49:49 +0000
+Message-ID: <201328.patch.faed103fb70e@nixpkgs.nixlore.dev>
 In-Reply-To: <201328@nixpkgs.nixlore.dev>
 References: <201328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201328/commits/7e4fb8daf5d727b00660949a7ef2d4dd50fc6152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201328/commits/faed103fb70e9370ffe2d1f4cddd3cf45c1cb2d4
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switched to meson.
+Hided home/trash/network desktop icons by default.
 
-https://github.com/linuxmint/python3-xapp/compare/2.2.2...2.4.0
+Also changed their default logo settings (cs_info and menu), so what we
+should modify to cinnamon-symbolic is now linuxmint-logo-ring-symbolic.
+We are lucky, linuxmint-logo-ring-symbolic only appears in a few other
+places and non of them are useful, menu@cinnamon.org/settings-override.json
+simply won't work because cinnamon-common doesn't know that file.
+
+Also set default cursor theme, this package now directly provides those
+cursor themes. And, we now default to the Mint-Y-Aqua theme.
 ---
- .../python-modules/xapp/default.nix           | 21 +++++++++++++++++--
- pkgs/top-level/python-packages.nix            |  1 +
- 2 files changed, 20 insertions(+), 2 deletions(-)
+ .../services/x11/desktop-managers/cinnamon.nix      |  3 +--
+ pkgs/desktops/cinnamon/mint-artwork/default.nix     | 13 +++++++------
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xapp/default.nix b/pkgs/development/python-modules/xapp/default.nix
-index 333f544c151e..9613ccbeb06d 100644
---- a/pkgs/development/python-modules/xapp/default.nix
-+++ b/pkgs/development/python-modules/xapp/default.nix
-@@ -1,6 +1,9 @@
- { lib
- , fetchFromGitHub
- , buildPythonPackage
-+, python
-+, meson
-+, ninja
- , psutil
- , pygobject3
- , gtk3
-@@ -11,15 +14,22 @@
+diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+index 2c59ee410d5f..d5325bc43940 100644
+--- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
++++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
+@@ -171,11 +171,10 @@ in
+         # theme
+         sound-theme-freedesktop
+         nixos-artwork.wallpapers.simple-dark-gray
+-        mint-artwork
++        mint-artwork # cursors
+         mint-themes
+         mint-x-icons
+         mint-y-icons
+-        vanilla-dmz
+       ] config.environment.cinnamon.excludePackages);
  
- buildPythonPackage rec {
-   pname = "xapp";
--  version = "2.2.2";
-+  version = "2.4.0";
-+
-+  format = "other";
+       xdg.mime.enable = true;
+diff --git a/pkgs/desktops/cinnamon/mint-artwork/default.nix b/pkgs/desktops/cinnamon/mint-artwork/default.nix
+index 833a28967b4d..68f627feecbd 100644
+--- a/pkgs/desktops/cinnamon/mint-artwork/default.nix
++++ b/pkgs/desktops/cinnamon/mint-artwork/default.nix
+@@ -7,11 +7,14 @@
  
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = "python-xapp";
-     rev = version;
--    hash = "sha256-ntjJ/O6HiRZMsqsuQY4HLM4fBE0aWpn/L4n5YCRlhhg=";
-+    hash = "sha256-qEK71cGNGmaThxlFVsfnLUTD83RTr8GP+501c4UbHCk=";
+ stdenv.mkDerivation rec {
+   pname = "mint-artwork";
+-  version = "1.6.0";
++  version = "1.6.8";
+ 
+   src = fetchurl {
+-    url = "http://packages.linuxmint.com/pool/main/m/mint-artwork/mint-artwork_${version}.tar.xz";
+-    hash = "sha256-un5T56zzN2vRVp42RHczDEKwrweSeygASkFJU5LXCDo=";
++    urls = [
++      "http://packages.linuxmint.com/pool/main/m/mint-artwork/mint-artwork_${version}.tar.xz"
++      "https://web.archive.org/web/20221129013553/http://packages.linuxmint.com/pool/main/m/mint-artwork/mint-artwork_${version}.tar.xz"
++    ];
++    hash = "sha256-HPnb5Mb6tvzREZbW9SyDNQ6ST6RPmOUVdA9MW8oyRAM=";
    };
  
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+  ];
-+
-   propagatedBuildInputs = [
-     psutil
-     pygobject3
-@@ -33,6 +43,13 @@ buildPythonPackage rec {
-     substituteInPlace "xapp/os.py" --replace "/usr/bin/pkexec" "${polkit}/bin/pkexec"
-   '';
+   nativeBuildInputs = [
+@@ -25,9 +28,7 @@ stdenv.mkDerivation rec {
+     find . -type f -exec sed -i \
+       -e s,/usr/share/backgrounds/linuxmint/default_background.jpg,${nixos-artwork.wallpapers.simple-dark-gray}/share/artwork/gnome/nix-wallpaper-simple-dark-gray.png,g \
+       -e s,/usr/share,$out/share,g \
+-      -e s,DMZ-White,Vanilla-DMZ,g \
+-      -e s,DMZ-Black,Vanilla-DMZ-AA,g \
+-      -e s,linuxmint-logo-5,cinnamon-symbolic,g \
++      -e s,linuxmint-logo-ring-symbolic,cinnamon-symbolic,g \
+       {} +
  
-+  postInstall = ''
-+    # This is typically set by pipInstallHook/eggInstallHook,
-+    # so we have to do so manually when using meson.
-+    # https://github.com/NixOS/nixpkgs/issues/175227
-+    export PYTHONPATH=$out/${python.sitePackages}:$PYTHONPATH
-+  '';
-+
-   doCheck = false;
-   pythonImportsCheck = [ "xapp" ];
- 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8e25b0335c61..b4d868253c04 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12053,6 +12053,7 @@ self: super: with self; {
-   };
- 
-   xapp = callPackage ../development/python-modules/xapp {
-+    inherit (pkgs.buildPackages) meson;
-     inherit (pkgs) gtk3 gobject-introspection polkit;
-     inherit (pkgs.cinnamon) xapp;
-   };
+     # fixup broken symlink
