@@ -1,40 +1,16 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "archer-65" <archer-65@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh: 2.20.0 -> 2.20.2
-Date: Tue, 15 Nov 2022 09:50:05 +0000
-Message-ID: <201302.patch.7bdf163732e7@nixpkgs.nixlore.dev>
-In-Reply-To: <201302@nixpkgs.nixlore.dev>
-References: <201302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] notmuch-mailmover: init at 0.1.0
+Date: Tue, 15 Nov 2022 09:54:12 +0000
+Message-ID: <201203.c1315062769@nixpkgs.nixlore.dev>
+In-Reply-To: <201203@nixpkgs.nixlore.dev>
+References: <201203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201302/commits/7bdf163732e76bbcd01b752b08985a6a49e81c4f
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201203#issuecomment-1315062769
+X-GitHub-Login: archer-65
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cli/cli/releases/tag/v2.20.1
-https://github.com/cli/cli/releases/tag/v2.20.2
----
- .../version-management/git-and-tools/gh/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/version-management/git-and-tools/gh/default.nix b/pkgs/applications/version-management/git-and-tools/gh/default.nix
-index be190366692b..7d5a9cc6d608 100644
---- a/pkgs/applications/version-management/git-and-tools/gh/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/gh/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "gh";
--  version = "2.20.0";
-+  version = "2.20.2";
- 
-   src = fetchFromGitHub {
-     owner = "cli";
-     repo = "cli";
-     rev = "v${version}";
--    sha256 = "sha256-g83JuV+RPtuQJoxcMgMlZbHftqohA9frIk/y89/PucY=";
-+    sha256 = "sha256-atUC6vb/tOO2GapMjTqFi4qjDAdSf2F8v3gZuzyt+9Q=";
-   };
- 
-   vendorSha256 = "sha256-FSniCYr3emV9W/BuEkWe0a4aZ5RCoZJc7+K+f2q49ys=";
+Should we backport to 22.05?
+@michaeladler
