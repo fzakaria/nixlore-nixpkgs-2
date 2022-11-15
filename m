@@ -1,47 +1,43 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Ivan Jager" <aij+git@mrph.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] build: fix build on aarch64-darwin
-Date: Tue, 15 Nov 2022 16:55:27 +0000
-Message-ID: <201344.patch.dfa4b8985283@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] flightgear: Fix missing libcurl depedency
+Date: Tue, 15 Nov 2022 16:55:28 +0000
+Message-ID: <201344.patch.adb974783185@nixpkgs.nixlore.dev>
 In-Reply-To: <201344@nixpkgs.nixlore.dev>
 References: <201344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201344/commits/dfa4b89852833d080a5b35d6ac9f9b997e198ec5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201344/commits/adb9747831855c4ead513c7d558b4d1ac40f56ac
 X-GitHub-Login: natto1784
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/alfis/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+Without this I get
 
-diff --git a/pkgs/applications/blockchains/alfis/default.nix b/pkgs/applications/blockchains/alfis/default.nix
-index 677915066eb0..c3971ae41e1a 100644
---- a/pkgs/applications/blockchains/alfis/default.nix
-+++ b/pkgs/applications/blockchains/alfis/default.nix
-@@ -2,6 +2,7 @@
- , lib
- , rustPlatform
- , fetchFromGitHub
-+, fetchpatch
- , pkg-config
- , makeWrapper
- , webkitgtk
-@@ -23,7 +24,15 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "sha256-QOKFnre5MW9EvrKrKBHWpOxi2fBKTDMhzCDX3ISd2cQ=";
-   };
+    /run/current-system/sw/bin/fgfs: error while loading shared libraries: libcurl.so.4: cannot open shared object file: No such file or directory
+---
+ pkgs/games/flightgear/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/flightgear/default.nix b/pkgs/games/flightgear/default.nix
+index c927bc9fb431..bf94dfa067f6 100644
+--- a/pkgs/games/flightgear/default.nix
++++ b/pkgs/games/flightgear/default.nix
+@@ -2,7 +2,7 @@
+ , freeglut, freealut, libGLU, libGL, libICE, libjpeg, openal, openscenegraph, plib
+ , libSM, libunwind, libX11, xorgproto, libXext, libXi
+ , libXmu, libXt, simgear, zlib, boost, cmake, libpng, udev, fltk13, apr
+-, makeDesktopItem, qtbase, qtdeclarative, glew
++, makeDesktopItem, qtbase, qtdeclarative, glew, curl
+ }:
  
--  cargoSha256 = "sha256-D+3HIyj1zbs5m8hwLpITS25u/wrRM5GfnwlUUuLX8DQ=";
-+  cargoPatches = [
-+    (fetchpatch {
-+      name = "bump-rust-web-view.patch";
-+      url = "https://github.com/Revertron/Alfis/commit/03b461a740ab6ccbacd576eafc7a3faf4a66648f.patch";
-+      sha256 = "sha256-CSqSMdVD31w7QxxXWtjKmqlaEirmbs1EVuiefSf1NKY=";
-+    })
-+  ];
-+
-+  cargoSha256 = "sha256-B4xI++U6RCljXCyaOmNj/SwA6I16zoiZsgk2VTiKfkg=";
+ let
+@@ -57,7 +57,7 @@ stdenv.mkDerivation rec {
+     freeglut freealut libGLU libGL libICE libjpeg openal openscenegraph plib
+     libSM libunwind libX11 xorgproto libXext libXi
+     libXmu libXt simgear zlib boost libpng udev fltk13 apr qtbase
+-    glew qtdeclarative
++    glew qtdeclarative curl
+   ];
  
-   checkFlags = [
-     # these want internet access, disable them
+   postInstall = ''
