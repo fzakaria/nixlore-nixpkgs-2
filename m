@@ -1,15 +1,15 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix.settings.max-jobs defaults to auto which doesn't match nix's default
-Date: Tue, 15 Nov 2022 23:14:59 +0000
-Message-ID: <198668.c1315996986@nixpkgs.nixlore.dev>
-In-Reply-To: <198668@nixpkgs.nixlore.dev>
-References: <198668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pipenv-poetry-migrate: 0.2.0 -> 0.2.1
+Date: Tue, 15 Nov 2022 23:15:44 +0000
+Message-ID: <198650.merged.1668554144@nixpkgs.nixlore.dev>
+In-Reply-To: <198650@nixpkgs.nixlore.dev>
+References: <198650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/198668#issuecomment-1315996986
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198650
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure one is a great default either. Maybe a proper fix needs an auto option in nix for this which picks a reasonable default for both small systems and those with many cores.
+Merged into master as a5d744586c72872294b4abd5780bc133ae62fba1.
