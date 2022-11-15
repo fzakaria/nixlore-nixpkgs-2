@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surrealdb: init at 1.0.0-beta.7
-Date: Tue, 15 Nov 2022 13:43:52 +0000
-Message-ID: <191443.c1315329512@nixpkgs.nixlore.dev>
-In-Reply-To: <191443@nixpkgs.nixlore.dev>
-References: <191443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next-22.05] sage: override python limit on int<->str conversions
+Date: Tue, 15 Nov 2022 18:21:28 +0000
+Message-ID: <191348.reopened.1668536488@nixpkgs.nixlore.dev>
+In-Reply-To: <191348@nixpkgs.nixlore.dev>
+References: <191348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191443#issuecomment-1315329512
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191348
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I had one more question, are you interested in making a service module for it ? If yes, I'd be happy to provide feedback as well.
+Reopened.
