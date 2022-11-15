@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "brianmcgee" <brianmcgee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Eval of nixpkgs fails (flakes)
-Date: Sun, 13 Nov 2022 00:27:14 +0000
-Message-ID: <97176.c1312604020@nixpkgs.nixlore.dev>
-In-Reply-To: <97176@nixpkgs.nixlore.dev>
-References: <97176@nixpkgs.nixlore.dev>
+Subject: Re: /var/lib/nixos/uid-map corrupted when using nixos-rebuild build-vm many times
+Date: Tue, 15 Nov 2022 12:18:46 +0000
+Message-ID: <97305.c1315233548@nixpkgs.nixlore.dev>
+In-Reply-To: <97305@nixpkgs.nixlore.dev>
+References: <97305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97176#issuecomment-1312604020
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97305#issuecomment-1315233548
+X-GitHub-Login: brianmcgee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/where-to-find-docs-on-structure-of-realised-merged-system-config-accessing-systemconfig-in-hm-build-function-flake/23200/1
+I had a similar experience as @Melkor333 today, in the end I had to blow away `auto-subuid-map` to get things working again.
