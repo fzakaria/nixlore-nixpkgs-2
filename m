@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: Fix infinite loop in GNOME Keyring
-Date: Tue, 15 Nov 2022 00:09:42 +0000
-Message-ID: <201229.c1314575092@nixpkgs.nixlore.dev>
-In-Reply-To: <201229@nixpkgs.nixlore.dev>
-References: <201229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [22.05] python3Packages.twisted: Resolve host header injection vulnerability
+Date: Tue, 15 Nov 2022 00:19:04 +0000
+Message-ID: <201257.c1314582822@nixpkgs.nixlore.dev>
+In-Reply-To: <201257@nixpkgs.nixlore.dev>
+References: <201257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201229#issuecomment-1314575092
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201257#issuecomment-1314582822
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How urgent is this?  From a quick glance on a previous glib-only PR, the total rebuild amount could be like 57k.
+Perhaps we can rely on the `checkPhase`s of depending packages - e.g. those listed in `passthru.tests` in unstable (added around #168407)
