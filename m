@@ -1,13 +1,13 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Various buildNpmPackage fixes
-Date: Tue, 15 Nov 2022 13:12:39 +0000
-Message-ID: <200470.rc1022770938@nixpkgs.nixlore.dev>
-In-Reply-To: <200470.patch.6d154cd2744d@nixpkgs.nixlore.dev>
-References: <200470@nixpkgs.nixlore.dev> <200470.patch.6d154cd2744d@nixpkgs.nixlore.dev>
+Date: Tue, 15 Nov 2022 13:38:48 +0000
+Message-ID: <200470.rc1022797779@nixpkgs.nixlore.dev>
+In-Reply-To: <200470.rc1022770938@nixpkgs.nixlore.dev>
+References: <200470@nixpkgs.nixlore.dev> <200470.rc1022770938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200470#discussion_r1022770938
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200470#discussion_r1022797779
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,12 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    if args[1] == "--fixup-lockfile" {
 > +        if let Some(fixed) = fixup_lockfile(serde_json::from_str(&args[2])?)? {
 
-This is what I get for refactoring without testing 😅
-
-```suggestion
-        if let Some(fixed) = fixup_lockfile(serde_json::from_str(&fs::read_to_string(&args[2])?)?)? {
-```
-
-Will push when I can.
-
-@reckenrode Do you mind making this change locally and testing?
+@winterqt It can confirm it builds now using the `github:` scheme. The only “issue” left is it needs me to set `makeCacheWritable` to `true` or it will fail when trying to write to `_cacache/tmp`.
