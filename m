@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] baresip: 2.8.2 -> 2.9.0
-Date: Tue, 15 Nov 2022 16:55:17 +0000
-Message-ID: <201344.patch.bfdffa623eae@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python310Packages.cypari2: 2.1.2 -> 2.1.3
+Date: Tue, 15 Nov 2022 16:55:18 +0000
+Message-ID: <201344.patch.576649e65ac2@nixpkgs.nixlore.dev>
 In-Reply-To: <201344@nixpkgs.nixlore.dev>
 References: <201344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201344/commits/bfdffa623eae307b588d585db0be2726bad51780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201344/commits/576649e65ac261e15b024435b5cb7b99950bc7d4
 X-GitHub-Login: natto1784
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/baresip/default.nix         | 4 ++--
+ pkgs/development/python-modules/cypari2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/baresip/default.nix b/pkgs/applications/networking/instant-messengers/baresip/default.nix
-index fd4e214cb030..f9756594c5cc 100644
---- a/pkgs/applications/networking/instant-messengers/baresip/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/baresip/default.nix
-@@ -25,13 +25,13 @@
- , libvpx
- }:
- stdenv.mkDerivation rec {
--  version = "2.8.2";
-+  version = "2.9.0";
-   pname = "baresip";
-   src = fetchFromGitHub {
-     owner = "baresip";
-     repo = "baresip";
-     rev = "v${version}";
--    sha256 = "sha256-+hkV9s4ORm4Kqu9zBmxtFZJFG3gh70OOxpjix052bM0=";
-+    sha256 = "sha256-B4d8D4IfLYAIYVN80Lrh5bywD5iacSnUVwEzbc6Xq7g=";
+diff --git a/pkgs/development/python-modules/cypari2/default.nix b/pkgs/development/python-modules/cypari2/default.nix
+index a553aeab65c0..6b9b1a14befe 100644
+--- a/pkgs/development/python-modules/cypari2/default.nix
++++ b/pkgs/development/python-modules/cypari2/default.nix
+@@ -12,11 +12,11 @@
+ buildPythonPackage rec {
+   pname = "cypari2";
+   # upgrade may break sage, please test the sage build or ping @timokau on upgrade
+-  version = "2.1.2";
++  version = "2.1.3";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "03cd45edab8716ebbfdb754e65fea72e873c73dc91aec098fe4a01e35324ac7a";
++    sha256 = "17beb467d3cb39fffec3227c468f0dd8db8a09129faeb95a6bb4c84b2b6c6683";
    };
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
+ 
+   patches = [
