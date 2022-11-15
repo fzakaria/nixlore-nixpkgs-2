@@ -1,58 +1,55 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python310Packages.apache-beam: fix for dill 0.3.6
-Date: Tue, 15 Nov 2022 16:56:25 +0000
-Message-ID: <201344.patch.7dd0719b2ffe@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_075/100]_ocamlPackages.js=5Fof=5Focaml-ocamlbuild:_4.0.0?= =?utf-8?q?_=E2=86=92_5.0?=
+Date: Tue, 15 Nov 2022 16:56:26 +0000
+Message-ID: <201344.patch.8786f80a1c7c@nixpkgs.nixlore.dev>
 In-Reply-To: <201344@nixpkgs.nixlore.dev>
 References: <201344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201344/commits/7dd0719b2ffe3654ab677e1fd66f235658ef7cf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201344/commits/8786f80a1c7c320f9a0637e9cf36bb8274f3602a
 X-GitHub-Login: natto1784
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/apache-beam/default.nix        | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ .../tools/ocaml/js_of_ocaml/ocamlbuild.nix         | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/apache-beam/default.nix b/pkgs/development/python-modules/apache-beam/default.nix
-index ec7555b22492..612cb70d6f65 100644
---- a/pkgs/development/python-modules/apache-beam/default.nix
-+++ b/pkgs/development/python-modules/apache-beam/default.nix
-@@ -5,6 +5,7 @@
- , dill
- , fastavro
- , fetchFromGitHub
-+, fetchpatch
- , freezegun
- , grpcio
- , grpcio-tools
-@@ -53,6 +54,16 @@ buildPythonPackage rec {
-     sha256 = "sha256-0S7Dj6PMSbZkEAY6ZLUpKVfe/tFxsq60TTAFj0Qhtv0=";
+diff --git a/pkgs/development/tools/ocaml/js_of_ocaml/ocamlbuild.nix b/pkgs/development/tools/ocaml/js_of_ocaml/ocamlbuild.nix
+index fa9ff95b0fd2..18530f3c6690 100644
+--- a/pkgs/development/tools/ocaml/js_of_ocaml/ocamlbuild.nix
++++ b/pkgs/development/tools/ocaml/js_of_ocaml/ocamlbuild.nix
+@@ -1,26 +1,24 @@
+-{ lib, buildDunePackage, fetchFromGitHub
++{ lib, buildDunePackage, fetchurl
+ , ocamlbuild
+ }:
+ 
+ buildDunePackage rec {
+   pname = "js_of_ocaml-ocamlbuild";
+-  version = "4.0.0";
++  version = "5.0";
+ 
+   minimalOCamlVersion = "4.02";
+ 
+-  src = fetchFromGitHub {
+-    owner = "ocsigen";
+-    repo = pname;
+-    rev = "852302c8f35b946e2ec275c529a79e46d8749be6";
+-    sha256 = "sha256:03ayvakvbh4wi4dwcgd7r9y8ka8cv3d59hb81yk2dxyd94bln145";
++  src = fetchurl {
++    url = "https://github.com/ocsigen/js_of_ocaml-ocamlbuild/releases/download/${version}/js_of_ocaml-ocamlbuild-${version}.tbz";
++    sha256 = "sha256-qlm8vxzie8sqPrd6iiwf8X6d2+DyQOOhmMoc67ChwHs=";
    };
  
-+  patches = [
-+    (fetchpatch {
-+      # https://github.com/apache/beam/pull/24143
-+      name = "fix-for-dill-0.3.6.patch";
-+      url = "https://github.com/apache/beam/commit/7e014435b816015d21cc07f3f6c80809f3d8023d.patch";
-+      hash = "sha256-iUmnzrItTFM98w3mpadzrmtI3t0fucpSujAg/6qxCGk=";
-+      stripLen = 2;
-+    })
-+  ];
-+
-   pythonRelaxDeps = [
-     # See https://github.com/NixOS/nixpkgs/issues/156957
-     "dill"
-@@ -138,6 +149,10 @@ buildPythonPackage rec {
-     "apache_beam/runners/portability/flink_runner_test.py"
-     "apache_beam/runners/portability/samza_runner_test.py"
-     "apache_beam/runners/portability/spark_runner_test.py"
-+
-+    # Fails starting from dill 0.3.6 because it tries to pickle pytest globals:
-+    # https://github.com/uqfoundation/dill/issues/482#issuecomment-1139017499.
-+    "apache_beam/transforms/window_test.py"
-   ];
+   propagatedBuildInputs = [ ocamlbuild ];
  
-   disabledTests = [
+   meta = {
+     description = "An ocamlbuild plugin to compile to JavaScript";
++    homepage = "https://github.com/ocsigen/js_of_ocaml-ocamlbuild";
+     license = lib.licenses.lgpl2Only;
+     maintainers = [ lib.maintainers.vbgl ];
+-    inherit (src.meta) homepage;
+   };
+ }
