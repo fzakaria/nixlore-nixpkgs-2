@@ -1,15 +1,17 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] skytemple: 1.3.10 -> 1.4.7
-Date: Tue, 15 Nov 2022 12:38:14 +0000
-Message-ID: <200020.c1315253387@nixpkgs.nixlore.dev>
-In-Reply-To: <200020@nixpkgs.nixlore.dev>
-References: <200020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mastodon: 3.5.3 -> 4.0.2
+Date: Tue, 15 Nov 2022 12:44:57 +0000
+Message-ID: <199869.c1315260288@nixpkgs.nixlore.dev>
+In-Reply-To: <199869@nixpkgs.nixlore.dev>
+References: <199869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200020#issuecomment-1315253387
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199869#issuecomment-1315260288
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ll update this package to include 1.4.2 as well as enabling checks in skytemple-files, which can be run without the ROM now, in a few hours.
+> Could it be that this upgrade is dependent on #198130?
+
+At least it is intended by upstream :/ the PR was merged before 4.0.0 was released. But the integration test works, so the old nginx config can't be completely broken. Maybe we can slightly extend the integration test to see whether it still works well, and work on that PR independently?
