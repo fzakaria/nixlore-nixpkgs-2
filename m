@@ -1,53 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.django-webpack-loader: add pythonImportsCheck
-Date: Tue, 15 Nov 2022 19:55:20 +0000
-Message-ID: <201366.patch.61fc83558b13@nixpkgs.nixlore.dev>
-In-Reply-To: <201366@nixpkgs.nixlore.dev>
-References: <201366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox, thunderbird, librewolf: Enable wayland support by default
+Date: Tue, 15 Nov 2022 19:57:36 +0000
+Message-ID: <201359.rc1023205578@nixpkgs.nixlore.dev>
+In-Reply-To: <201359.patch.c156bdf40d2f@nixpkgs.nixlore.dev>
+References: <201359@nixpkgs.nixlore.dev> <201359.patch.c156bdf40d2f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201366/commits/61fc83558b13329e2d7edbfe79fe0a30f4bd343e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201359#discussion_r1023205578
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../django-webpack-loader/default.nix             | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+> @@ -309,7 +308,7 @@ let
+>              --set MOZ_ALLOW_DOWNGRADE 1 \
+>              --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH" \
+>              --suffix XDG_DATA_DIRS : '${gnome.adwaita-icon-theme}/share' \
+> -            ${lib.optionalString forceWayland "--set MOZ_ENABLE_WAYLAND 1"} \
+> +            --set MOZ_ENABLE_WAYLAND 1
 
-diff --git a/pkgs/development/python-modules/django-webpack-loader/default.nix b/pkgs/development/python-modules/django-webpack-loader/default.nix
-index 22b6440c70f3..d1d5f926fdab 100644
---- a/pkgs/development/python-modules/django-webpack-loader/default.nix
-+++ b/pkgs/development/python-modules/django-webpack-loader/default.nix
-@@ -1,17 +1,28 @@
--{ lib, buildPythonPackage, fetchPypi }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pythonOlder
-+}:
- 
- buildPythonPackage rec {
-   pname = "django-webpack-loader";
-   version = "1.7.0";
-+  format = "setuptools";
-+
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-agZTglc3cbr0AHVMTTnAkTsKKaRTqUHfuRIu6+0hVy8=";
-+    hash = "sha256-agZTglc3cbr0AHVMTTnAkTsKKaRTqUHfuRIu6+0hVy8=";
-   };
- 
-   # django.core.exceptions.ImproperlyConfigured (path issue with DJANGO_SETTINGS_MODULE?)
-   doCheck = false;
- 
-+  pythonImportsCheck = [
-+    "webpack_loader"
-+  ];
-+
-   meta = with lib; {
-     description = "Use webpack to generate your static bundles";
-     homepage = "https://github.com/owais/django-webpack-loader";
+Missing backslash.  Without it it won't start.
