@@ -1,15 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "szhorvat" <szhorvat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victoriametrics: 1.83.0 -> 1.83.1
-Date: Tue, 15 Nov 2022 12:44:11 +0000
-Message-ID: <200990.merged.1668516251@nixpkgs.nixlore.dev>
-In-Reply-To: <200990@nixpkgs.nixlore.dev>
-References: <200990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hal-hardware-analyzer: use igraph 0.9
+Date: Tue, 15 Nov 2022 13:12:17 +0000
+Message-ID: <200991.c1315293898@nixpkgs.nixlore.dev>
+In-Reply-To: <200991@nixpkgs.nixlore.dev>
+References: <200991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200990
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200991#issuecomment-1315293898
+X-GitHub-Login: szhorvat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bed01d8777e0675d270af7cc5cf71be7d2bcbd77.
+FYI I submitted a PR for HAL which updates it for igraph 0.10 https://github.com/emsec/hal/pull/487 Hopefully this will make packaging easier in the future.
