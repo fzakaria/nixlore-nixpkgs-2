@@ -1,36 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdrm: 2.4.113 -> 2.4.114
-Date: Tue, 15 Nov 2022 21:55:00 +0000
-Message-ID: <201377.patch.1613432da81f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdrm: 2.4.113 -> 2.4.114
+Date: Tue, 15 Nov 2022 21:55:24 +0000
+Message-ID: <201377.c1315910495@nixpkgs.nixlore.dev>
 In-Reply-To: <201377@nixpkgs.nixlore.dev>
 References: <201377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201377/commits/1613432da81fa351bbef257f713b344bc19dedab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201377#issuecomment-1315910495
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libdrm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libdrm/default.nix b/pkgs/development/libraries/libdrm/default.nix
-index 354b73f80507..c96bc4e41afc 100644
---- a/pkgs/development/libraries/libdrm/default.nix
-+++ b/pkgs/development/libraries/libdrm/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libdrm";
--  version = "2.4.113";
-+  version = "2.4.114";
- 
-   src = fetchurl {
-     url = "https://dri.freedesktop.org/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-f9frKWf2O+tGBvItUOJ32ZNIDQXvdd2Iqb2OZ3Mj5eE=";
-+    sha256 = "sha256-MEnPhDpH0S5e7vvDvjSW14L6CfQjRr8Lfe/j0eWY0CY=";
-   };
- 
-   outputs = [ "out" "dev" "bin" ];
+@ofborg test tinywl
