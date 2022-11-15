@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.stevedore: 4.1.0 -> 4.1.1
-Date: Tue, 15 Nov 2022 07:40:29 +0000
-Message-ID: <200892.merged.1668498029@nixpkgs.nixlore.dev>
-In-Reply-To: <200892@nixpkgs.nixlore.dev>
-References: <200892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform-providers.gitlab: 3.18.0 -> 3.19.0
+Date: Tue, 15 Nov 2022 07:45:57 +0000
+Message-ID: <200642.c1314912348@nixpkgs.nixlore.dev>
+In-Reply-To: <200642@nixpkgs.nixlore.dev>
+References: <200642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200892
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200642#issuecomment-1314912348
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c0e5784d7a9e88f75781305eea2def5c31e47d7.
+Now it is also updated by the update script: fbe4c0ef6fb1c32e77a58642ea14920ffec443ef
