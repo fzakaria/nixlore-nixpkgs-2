@@ -1,41 +1,19 @@
-From: =?utf-8?q?Karel_Ko=C4=8D=C3=AD?= <cynerd@email.cz>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glib: fix missing xsltproc when cross compiling
-Date: Tue, 15 Nov 2022 09:03:00 +0000
-Message-ID: <201300.patch.05269482f112@nixpkgs.nixlore.dev>
-In-Reply-To: <201300@nixpkgs.nixlore.dev>
-References: <201300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustic-rs: init at 0.3.2
+Date: Tue, 15 Nov 2022 09:03:44 +0000
+Message-ID: <201135.rc1022516465@nixpkgs.nixlore.dev>
+In-Reply-To: <201135.rc1021922732@nixpkgs.nixlore.dev>
+References: <201135@nixpkgs.nixlore.dev> <201135.rc1021922732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201300/commits/05269482f112a001d5cbd26d09dc12750c66ee34
-X-GitHub-Login: Cynerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201135#discussion_r1022516465
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit 0b5be61ca10651c60fb762e4332d9725a5cc4624 made these
-dependencies available only when building documentation but they are
-required for manual pages as well.
----
- pkgs/development/libraries/glib/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/backup/rustic-rs/default.nix b/pkgs/tools/backup/rustic-rs/default.nix
+> @@ -0,0 +1,36 @@
+> +{ lib, fetchFromGitHub, rustPlatform, stdenv, darwin, installShellFiles }:
 
-diff --git a/pkgs/development/libraries/glib/default.nix b/pkgs/development/libraries/glib/default.nix
-index b38ba682a76b..1bb2d5e65bc7 100644
---- a/pkgs/development/libraries/glib/default.nix
-+++ b/pkgs/development/libraries/glib/default.nix
-@@ -134,12 +134,12 @@ stdenv.mkDerivation (finalAttrs: {
-     perl
-     python3
-     gettext
--  ] ++ lib.optionals buildDocs [
--    gtk-doc
-     docbook_xsl
-     docbook_xml_dtd_45
--    libxml2
-     libxslt
-+  ] ++ lib.optionals buildDocs [
-+    gtk-doc
-+    libxml2
-   ];
- 
-   propagatedBuildInputs = [ zlib libffi gettext libiconv ];
+I am aware fo the pattern but I don't get why its done. Do people really override frameworks individually? Is this even possible? To me it still looks like cargo culting.
