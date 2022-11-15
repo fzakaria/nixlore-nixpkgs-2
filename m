@@ -1,51 +1,19 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_openjdk17:_17.0.4+8_=E2=86=92_17.0.5+8?=
-Date: Tue, 15 Nov 2022 19:39:35 +0000
-Message-ID: <201364.patch.6bd5e60a4072@nixpkgs.nixlore.dev>
-In-Reply-To: <201364@nixpkgs.nixlore.dev>
-References: <201364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox, thunderbird, librewolf: Enable wayland support by default
+Date: Tue, 15 Nov 2022 19:43:04 +0000
+Message-ID: <201359.c1315784455@nixpkgs.nixlore.dev>
+In-Reply-To: <201359@nixpkgs.nixlore.dev>
+References: <201359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201364/commits/6bd5e60a4072a06621f722c724375cd8e2b54d26
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201359#issuecomment-1315784455
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/openjdk/17.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+So using `MOZ_ENABLE_WAYLAND=1` also on X11 is fine?
 
-diff --git a/pkgs/development/compilers/openjdk/17.nix b/pkgs/development/compilers/openjdk/17.nix
-index f49ef7bf553d..bc92b1393fdb 100644
---- a/pkgs/development/compilers/openjdk/17.nix
-+++ b/pkgs/development/compilers/openjdk/17.nix
-@@ -11,7 +11,7 @@
- let
-   version = {
-     feature = "17";
--    interim = ".0.4";
-+    interim = ".0.5";
-     build = "8";
-   };
- 
-@@ -23,7 +23,7 @@ let
-       owner = "openjdk";
-       repo = "jdk${version.feature}u";
-       rev = "jdk-${version.feature}${version.interim}+${version.build}";
--      sha256 = "drbljLz82ZyK29lIDLPqCkwqpBdgU/7zCTZ0ceeb1SI=";
-+      sha256 = "sha256-2k1Mm36ds6MZheZVsLvXkoqQG4zYeIRWzbP1aZ72Vqs=";
-     };
- 
-     nativeBuildInputs = [ pkg-config autoconf unzip ];
-@@ -55,8 +55,8 @@ let
-       # Patch borrowed from Alpine to fix build errors with musl libc and recent gcc.
-       # This is applied anywhere to prevent patchrot.
-       (fetchurl {
--        url = "https://git.alpinelinux.org/aports/plain/community/openjdk17/FixNullPtrCast.patch?id=6f97cb0ae4dff6588dae5868c2522aea96c99d2c";
--        sha256 = "sha256-giOmMInwLH0Ei9H7ETsrrzQU09I6+dn8KpPrKb7zn8I=";
-+        url = "https://git.alpinelinux.org/aports/plain/community/openjdk17/FixNullPtrCast.patch?id=41e78a067953e0b13d062d632bae6c4f8028d91c";
-+        sha256 = "sha256-LzmSew51+DyqqGyyMw2fbXeBluCiCYsS1nCjt9hX6zo=";
-       })
-     ] ++ lib.optionals (!headless && enableGnome2) [
-       ./swing-use-gtk-jdk13.patch
+Does anyone know why firefox doesn't enable this by default itself?
+
+I've run with MOZ_ENABLE_WAYLAND=1 for a while on Wayland, and it does fix the occasionally black screen / crash on startup, so +1 from me.
