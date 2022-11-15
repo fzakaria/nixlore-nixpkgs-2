@@ -1,35 +1,34 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] python3Packages.slixmpp: 1.8.2 -> 1.8.3
+Subject: [PATCH 1/1] xfce.xfce4-settings: 4.16.4 -> 4.16.5
 Date: Tue, 15 Nov 2022 12:25:02 +0000
-Message-ID: <201258.c1315240029@nixpkgs.nixlore.dev>
-In-Reply-To: <201258@nixpkgs.nixlore.dev>
-References: <201258@nixpkgs.nixlore.dev>
+Message-ID: <201308.patch.f478baba650b@nixpkgs.nixlore.dev>
+In-Reply-To: <201308@nixpkgs.nixlore.dev>
+References: <201308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201258#issuecomment-1315240029
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201308/commits/f478baba650b3374a82f17ff3534794a7c36a78e
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 201258` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+---
+ pkgs/desktops/xfce/core/xfce4-settings/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  17 packages built:
-
-- apprise (python39Packages.apprise)
-- home-assistant-component-tests.apprise
-- home-assistant-component-tests.harmony
-- moodle-dl
-- moonraker
-- poezio (python39Packages.poezio)
-- prometheus-xmpp-alerts
-- python310Packages.aioharmony
-- python310Packages.apprise
-- python310Packages.gehomesdk
-- python310Packages.gekitchen
-- python310Packages.poezio
-- python310Packages.slixmpp
-- python39Packages.aioharmony
-- python39Packages.gehomesdk
-- python39Packages.gekitchen
-- python39Packages.slixmpp
+diff --git a/pkgs/desktops/xfce/core/xfce4-settings/default.nix b/pkgs/desktops/xfce/core/xfce4-settings/default.nix
+index 6218cfcaea04..bf003fca5a47 100644
+--- a/pkgs/desktops/xfce/core/xfce4-settings/default.nix
++++ b/pkgs/desktops/xfce/core/xfce4-settings/default.nix
+@@ -5,9 +5,9 @@
+ mkXfceDerivation {
+   category = "xfce";
+   pname = "xfce4-settings";
+-  version = "4.16.4";
++  version = "4.16.5";
+ 
+-  sha256 = "sha256-w/wnLa3NuOV/2LlDPMCEG3z+k3pW+MPHtqx5L5NdOJs=";
++  sha256 = "sha256-ZVQw/oqN+jCOWj8O+1ldVCvbzY+QcebaQI5oFOdMOew=";
+ 
+   postPatch = ''
+     for f in xfsettingsd/pointers.c dialogs/mouse-settings/main.c; do
