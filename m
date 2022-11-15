@@ -1,19 +1,16 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "benneti" <benneti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustic-rs: init at 0.3.2
-Date: Tue, 15 Nov 2022 09:03:44 +0000
-Message-ID: <201135.rc1022516465@nixpkgs.nixlore.dev>
-In-Reply-To: <201135.rc1021922732@nixpkgs.nixlore.dev>
-References: <201135@nixpkgs.nixlore.dev> <201135.rc1021922732@nixpkgs.nixlore.dev>
+Subject: Re: Firefox vaapi (mesa, amdgpu and intel)
+Date: Tue, 15 Nov 2022 09:06:18 +0000
+Message-ID: <201074.c1315001873@nixpkgs.nixlore.dev>
+In-Reply-To: <201074@nixpkgs.nixlore.dev>
+References: <201074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201135#discussion_r1022516465
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201074#issuecomment-1315001873
+X-GitHub-Login: benneti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/rustic-rs/default.nix b/pkgs/tools/backup/rustic-rs/default.nix
-> @@ -0,0 +1,36 @@
-> +{ lib, fetchFromGitHub, rustPlatform, stdenv, darwin, installShellFiles }:
-
-I am aware fo the pattern but I don't get why its done. Do people really override frameworks individually? Is this even possible? To me it still looks like cargo culting.
+This could be it, I used firefox from unstable on nixos 22.05, but it works on some systems anyway (which is what puzzles me the most).
+Also I tried the one from 22.05 in nix-shell as well with the same error, but this was probably due to gfx.blacklist.* lines saved in prefs.js due to the first failure, after removing those lines `sed -i -r "s/^.+gfx.blacklist.+//g" prefs.js` it works as intended (on nixos; I think there are still issues when using nixGL on another host system).
