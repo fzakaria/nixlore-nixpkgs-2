@@ -1,39 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/28] hypnotix: 2.9 -> 3.0
-Date: Tue, 15 Nov 2022 14:50:04 +0000
-Message-ID: <201328.patch.d2f95e9cfdd2@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/28] cinnamon.pix: 2.8.7 -> 2.8.8
+Date: Tue, 15 Nov 2022 14:50:05 +0000
+Message-ID: <201328.patch.02c5143f6044@nixpkgs.nixlore.dev>
 In-Reply-To: <201328@nixpkgs.nixlore.dev>
 References: <201328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201328/commits/d2f95e9cfdd218870a90c39d35015399c53ccd12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201328/commits/02c5143f6044a441a0dbe312e04fc366384dc6ca
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/hypnotix/compare/2.9...3.0
+https://github.com/linuxmint/pix/compare/2.8.7...2.8.8
 ---
- pkgs/applications/video/hypnotix/default.nix | 4 ++--
+ pkgs/desktops/cinnamon/pix/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/hypnotix/default.nix b/pkgs/applications/video/hypnotix/default.nix
-index 20e47378b18c..8bba5c685a4a 100644
---- a/pkgs/applications/video/hypnotix/default.nix
-+++ b/pkgs/applications/video/hypnotix/default.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/desktops/cinnamon/pix/default.nix b/pkgs/desktops/cinnamon/pix/default.nix
+index ebd116882a8c..5ddfdd7570ff 100644
+--- a/pkgs/desktops/cinnamon/pix/default.nix
++++ b/pkgs/desktops/cinnamon/pix/default.nix
+@@ -29,13 +29,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "hypnotix";
--  version = "2.9";
-+  version = "3.0";
+   pname = "pix";
+-  version = "2.8.7";
++  version = "2.8.8";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = "hypnotix";
+     repo = pname;
      rev = version;
--    hash = "sha256-jjCyO6lyhqH4xeNp5uy/KqNr5Mvv+45pJGHFOXNi0rk=";
-+    hash = "sha256-ZSHChUkd1yXVGNUotzyZ9eB7s3apwvRmEJcO5J0vsZQ=";
+-    sha256 = "sha256-aID0jxOMFegkcAflTY0VevZyN1HFivkTFi3has8MOY0=";
++    sha256 = "sha256-dvxbnf6tvBAwYM0EKpd/mPfW2PXeV1H2khYl8LIJqa0=";
    };
  
-   patches = [
+   nativeBuildInputs = [
