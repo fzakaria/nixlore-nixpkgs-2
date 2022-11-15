@@ -1,29 +1,39 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Darwin opensource packages are no longer available
-Date: Tue, 15 Nov 2022 23:19:17 +0000
-Message-ID: <201348.c1316002000@nixpkgs.nixlore.dev>
-In-Reply-To: <201348@nixpkgs.nixlore.dev>
-References: <201348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python310Packages.taskw: enable tests, cleanup
+Date: Tue, 15 Nov 2022 23:19:18 +0000
+Message-ID: <201408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201348#issuecomment-1316002000
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201408
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The files are there, but the hashes don't seem to match:
-```
-error: hash mismatch in fixed-output derivation '/nix/store/97mpz3g7vb4lppnx9qjqm6lzh4i0794j-bootstrap_cmds-121.tar.gz.drv':
-         specified: sha256-2w3a8RDyOIUrA7q9StWqZLY2I3Fl4ORnWL0pozllfCU=
-            got:    sha256-dJmwRgUoBilkfgEeebsJBTbB/YqSHPtSrbifLSN/62E=
-error: hash mismatch in fixed-output derivation '/nix/store/xm511ckrrry02h9lz9qvykslz2lv1c1g-dyld-433.5.tar.gz.drv':
-         specified: sha256-E+Nw7RLBN/AVOpa6sS4dRoltsH+KQLrGsFKVhc6skmA=
-            got:    sha256-JmKnOZtBPf96zEx7vhYHLBSTOPyKN71IdYE3R0IeJww=
-error: hash mismatch in fixed-output derivation '/nix/store/26xsr9mk5kn5s725pv0g0406m11fjj5q-ICU-66108.tar.gz.drv':
-         specified: sha256-HeJ7DLeDFzlYl5ZLu5xi2dVOn7akSuU6lX/yi71n5rQ=
-            got:    sha256-p3CYITMljHVuwijeYnUbKaIWp/xPC4/hg1G1lO6PlFU=
-error: hash mismatch in fixed-output derivation '/nix/store/la3mhpmx6p7rihvvg8rrr36mf2gr4abl-libiconv-50.tar.gz.drv':
-         specified: sha256-nlqgZNZHhqKJRN6eAqn5uEpS9O9+H7ThCgVNjb6B5b0=
-            got:    sha256-ZzPFkchK3EU95UQUVVrR0t8iilhi/VnIkjjtP6KT2oI=
-```
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/201408
+base-commit: 3def80fb9c1823f74c592e38e7688e4232b106d0
