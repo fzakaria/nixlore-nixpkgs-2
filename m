@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gatotray: init at 3.3
-Date: Tue, 08 Nov 2022 00:02:37 +0000
-Message-ID: <117224.rc1016015223@nixpkgs.nixlore.dev>
-In-Reply-To: <117224.patch.3d565d39df75@nixpkgs.nixlore.dev>
-References: <117224@nixpkgs.nixlore.dev> <117224.patch.3d565d39df75@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/mastodon: fix init db on remote postgresql
+Date: Tue, 15 Nov 2022 10:33:44 +0000
+Message-ID: <117126.c1315114517@nixpkgs.nixlore.dev>
+In-Reply-To: <117126@nixpkgs.nixlore.dev>
+References: <117126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117224#discussion_r1016015223
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117126#issuecomment-1315114517
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/gatotray/default.nix b/pkgs/tools/system/gatotray/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  postPatch = ''
-> +    # Substitute hard-coded install destinations
-> +    substituteInPlace Makefile \
-> +      --replace /usr/local/bin $out/bin \
-> +      --replace /usr/share/ $out/share/
-> +
-> +    # Leave stripping to fixup phase
-> +    sed -i "/strip/d" Makefile
-
-I think many packages do this on their own. I don't think we should patch it, it doesn't change anything.
+Can you rebase?
