@@ -1,15 +1,17 @@
-From: "GeopJr" <GeopJr@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] crystal: 1.2 -> 1.7
-Date: Mon, 14 Nov 2022 20:41:14 +0000
-Message-ID: <195606.c1314353582@nixpkgs.nixlore.dev>
-In-Reply-To: <195606@nixpkgs.nixlore.dev>
-References: <195606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iproute2: 5.19.0 -> 6.0.0
+Date: Tue, 15 Nov 2022 00:07:37 +0000
+Message-ID: <195887.r1180017350@nixpkgs.nixlore.dev>
+In-Reply-To: <195887@nixpkgs.nixlore.dev>
+References: <195887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195606#issuecomment-1314353582
-X-GitHub-Login: GeopJr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195887#pullrequestreview-1180017350
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ofborg [still has an issue with the platforms](https://gist.github.com/GrahamcOfBorg/3f8ac98049c4a71d3e30d31206778300) that I am too unfamiliar with Nix to solve
+Approved.
+
+Reviewed-by: trofi <trofi@users.noreply.github.com>
