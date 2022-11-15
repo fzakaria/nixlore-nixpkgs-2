@@ -1,39 +1,47 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "Kevin Cox" <kevincox@kevincox.ca>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_mautrix-facebook:_unstable-2022-05-06_=E2=86=92_0.4?= =?utf-8?q?.1?=
-Date: Tue, 15 Nov 2022 19:01:54 +0000
-Message-ID: <201357@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_mautrix-facebook:_unstable-2022-05-06_=E2=86=92_0.4?= =?utf-8?q?.1?=
+Date: Tue, 15 Nov 2022 19:01:55 +0000
+Message-ID: <201357.patch.de9307101932@nixpkgs.nixlore.dev>
+In-Reply-To: <201357@nixpkgs.nixlore.dev>
+References: <201357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201357/commits/de9307101932eb2528ef1f9aa27b2fe8cfe48629
 X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201357
-base-commit: d325ce6c1beb44039bf2fce7987ca74157aaf88b
+ pkgs/servers/mautrix-facebook/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/mautrix-facebook/default.nix b/pkgs/servers/mautrix-facebook/default.nix
+index 4c332b0865a4..c3e2eca2de37 100644
+--- a/pkgs/servers/mautrix-facebook/default.nix
++++ b/pkgs/servers/mautrix-facebook/default.nix
+@@ -8,13 +8,13 @@
+ 
+ python3.pkgs.buildPythonPackage rec {
+   pname = "mautrix-facebook";
+-  version = "unstable-2022-05-06";
++  version = "0.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "mautrix";
+     repo = "facebook";
+-    rev = "5e2c4e7f5a38e3c5d984d690c0ebee9b6bb4768c";
+-    hash = "sha256-ukFtVRrmaJVVwgp5siwEwbfq6Yq5rmu3XJA5H2n/eJU=";
++    rev = "v${version}";
++    hash = "sha256-MlT8jNUpJMgaUO9ZIYjpv8l3evdFjfEOSvdAdSlOUvg=";
+   };
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+@@ -55,6 +55,7 @@ python3.pkgs.buildPythonPackage rec {
+ 
+   meta = with lib; {
+     homepage = "https://github.com/mautrix/facebook";
++    changelog = "https://github.com/mautrix/facebook/releases/tag/v${version}";
+     description = "A Matrix-Facebook Messenger puppeting bridge";
+     license = licenses.agpl3Plus;
+     platforms = platforms.linux;
