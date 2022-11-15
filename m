@@ -1,19 +1,20 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/security/wrappers: simplifications and a fix for #98863
-Date: Tue, 15 Nov 2022 10:19:47 +0000
-Message-ID: <199599.c1315097152@nixpkgs.nixlore.dev>
-In-Reply-To: <199599@nixpkgs.nixlore.dev>
-References: <199599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mastodon: 3.5.3 -> 4.0.2
+Date: Tue, 15 Nov 2022 10:23:36 +0000
+Message-ID: <199869.rc1022608716@nixpkgs.nixlore.dev>
+In-Reply-To: <199869.patch.6fd46e01ad50@nixpkgs.nixlore.dev>
+References: <199869@nixpkgs.nixlore.dev> <199869.patch.6fd46e01ad50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199599#issuecomment-1315097152
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199869#discussion_r1022608716
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we have quite a few optional setuid wrappers even in NixOS options, so needing to fetch GCC for them is still a regression. Of course, for my system I need GCC anyway…
+> diff --git a/pkgs/servers/mastodon/version.nix b/pkgs/servers/mastodon/version.nix
+> @@ -1 +1 @@
+> -"3.5.3"
+> +"4.0.0rc4"
 
-`/proc/self/exe` could be used by _concatenating_ the path to the executable, not replacing inside, but this assumes things about `/proc` (although if `/proc` is not mounted on NixOS, things are probably broken anyway?)
-
-sed-replacing a string after checking it is indeed present and unique might be safe until linkers start implementing something very unexpected.
+We can bump to 4.0.2 already :sweat_smile:
