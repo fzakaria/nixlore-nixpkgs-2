@@ -1,24 +1,23 @@
-From: "delroth" <delroth@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mastodon: 3.5.3 -> 4.0.2
-Date: Tue, 15 Nov 2022 15:21:47 +0000
-Message-ID: <199869.r1181071628@nixpkgs.nixlore.dev>
-In-Reply-To: <199869@nixpkgs.nixlore.dev>
-References: <199869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] lispPackagesLite: pure Nix: Common Lisp modules without QuickLisp
+Date: Tue, 15 Nov 2022 16:33:21 +0000
+Message-ID: <199851.c1315569315@nixpkgs.nixlore.dev>
+In-Reply-To: <199851@nixpkgs.nixlore.dev>
+References: <199851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199869#pullrequestreview-1181071628
-X-GitHub-Login: delroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199851#issuecomment-1315569315
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > The core of this implementation is the automatic deduplication of lisp dependencies when two separate systems are supplied by the same source derivation.
+> 
+> Does this mean that pre-compilation work is never shared between different «top-level» Common Lisp «targets» (like sets of packages for a shell or something)?
 
-Updated from 3.5.3 -> 4.0.2 by applying this PR locally, everything seems to have worked.
+No, that work is in fact shared. It means that if your derivation supplies e.g. optima and optima-ppcre, then if a child derivation includes both separately, the system will find both of them, unify them into a single new derivation (systems-optima_optima-ppcre) with all unified dependencies and compile that. If an entirely different compile relies on both of those as well, it will reuse that.
 
-> Does sidekiq automatically have an ingress queue after upgrade?
+The source code has a lot of comments, and hopefully it should explain the details.
 
-It does.
-![image](https://user-images.githubusercontent.com/202798/201956898-bfde7b8d-03ca-4498-818b-57c7137d97c8.png)
-
-Reviewed-by: delroth <delroth@users.noreply.github.com>
+Btw I'm working on a v2 which offers the same functionality but with a slightly different implementation.
