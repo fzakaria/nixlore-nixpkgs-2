@@ -1,41 +1,64 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/28] cinnamon.nemo: 5.4.3 -> 5.6.0
-Date: Tue, 15 Nov 2022 14:50:02 +0000
-Message-ID: <201328.patch.6e8d5bb296eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/28] hypnotix: Fix launching with mpv 0.35.0
+Date: Tue, 15 Nov 2022 14:50:03 +0000
+Message-ID: <201328.patch.f0c5278e9974@nixpkgs.nixlore.dev>
 In-Reply-To: <201328@nixpkgs.nixlore.dev>
 References: <201328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201328/commits/6e8d5bb296eb881abdb19f76c629e74fa61eab2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201328/commits/f0c5278e99749866c47a78cdb1c695d55fdabc89
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/nemo/compare/5.4.3...5.6.0
+See hypnotix issue 254 for more info.
 ---
- pkgs/desktops/cinnamon/nemo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/video/hypnotix/default.nix  |  4 ++++
+ .../fix-deprecated-mpv-detach-destroy.patch   | 22 +++++++++++++++++++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/applications/video/hypnotix/fix-deprecated-mpv-detach-destroy.patch
 
-diff --git a/pkgs/desktops/cinnamon/nemo/default.nix b/pkgs/desktops/cinnamon/nemo/default.nix
-index 0490b2b47c7a..afc42c35c6e2 100644
---- a/pkgs/desktops/cinnamon/nemo/default.nix
-+++ b/pkgs/desktops/cinnamon/nemo/default.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/applications/video/hypnotix/default.nix b/pkgs/applications/video/hypnotix/default.nix
+index 3d5f8d4957ab..20e47378b18c 100644
+--- a/pkgs/applications/video/hypnotix/default.nix
++++ b/pkgs/applications/video/hypnotix/default.nix
+@@ -26,6 +26,10 @@ stdenv.mkDerivation rec {
+       src = ./libmpv-path.patch;
+       libmpv = "${lib.getLib mpv}/lib/libmpv${stdenv.hostPlatform.extensions.sharedLibrary}";
+     })
++
++    # Fix launching with mpv 0.35.0 (ubuntu 22.04 doesn't have libmpv.so.2)
++    # https://github.com/linuxmint/hypnotix/issues/254
++    ./fix-deprecated-mpv-detach-destroy.patch
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "nemo";
--  version = "5.4.3";
-+  version = "5.6.0";
- 
-   # TODO: add plugins support (see https://github.com/NixOS/nixpkgs/issues/78327)
- 
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-     owner = "linuxmint";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-f3rO0lpOcwpSpIpKrslf6/6nqFbbGTwnKbHpWO+Uf+Q=";
-+    sha256 = "sha256-+JrfFqKZhzYOyp7z2x22bw2f8Gip7Qh8d30tC7LWHEU=";
-   };
- 
-   outputs = [ "out" "dev" ];
+   postPatch = ''
+diff --git a/pkgs/applications/video/hypnotix/fix-deprecated-mpv-detach-destroy.patch b/pkgs/applications/video/hypnotix/fix-deprecated-mpv-detach-destroy.patch
+new file mode 100644
+index 000000000000..06c971b51520
+--- /dev/null
++++ b/pkgs/applications/video/hypnotix/fix-deprecated-mpv-detach-destroy.patch
+@@ -0,0 +1,22 @@
++diff --git a/usr/lib/hypnotix/mpv.py b/usr/lib/hypnotix/mpv.py
++index f42a3be..db94bf6 100644
++--- a/usr/lib/hypnotix/mpv.py
+++++ b/usr/lib/hypnotix/mpv.py
++@@ -528,7 +528,7 @@ _mpv_create = backend.mpv_create
++ _handle_func('mpv_create_client',           [c_char_p],                                 MpvHandle, notnull_errcheck)
++ _handle_func('mpv_client_name',             [],                                         c_char_p, errcheck=None)
++ _handle_func('mpv_initialize',              [],                                         c_int, ec_errcheck)
++-_handle_func('mpv_detach_destroy',          [],                                         None, errcheck=None)
+++_handle_func('mpv_destroy',                 [],                                         None, errcheck=None)
++ _handle_func('mpv_terminate_destroy',       [],                                         None, errcheck=None)
++ _handle_func('mpv_load_config_file',        [c_char_p],                                 c_int, ec_errcheck)
++ _handle_func('mpv_get_time_us',             [],                                         c_ulonglong, errcheck=None)
++@@ -881,7 +881,7 @@ class MPV(object):
++                         self._message_handlers[target](*args)
++ 
++                 if eid == MpvEventID.SHUTDOWN:
++-                    _mpv_detach_destroy(self._event_handle)
+++                    _mpv_destroy(self._event_handle)
++                     return
++ 
++             except Exception as e:
