@@ -1,42 +1,55 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubecolor: 0.0.20 -> 0.0.21
-Date: Tue, 15 Nov 2022 15:33:24 +0000
-Message-ID: <201334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubecolor: 0.0.20 -> 0.0.21
+Date: Tue, 15 Nov 2022 15:33:25 +0000
+Message-ID: <201334.patch.946634f56d19@nixpkgs.nixlore.dev>
+In-Reply-To: <201334@nixpkgs.nixlore.dev>
+References: <201334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201334/commits/946634f56d19b022ee6171683f351ba15545de59
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-- fixes https://github.com/NixOS/nixpkgs/issues/201330
-- this also changes the upstream from `hidetatz/kubecolor` to `kubecolor/kubecolor`
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+this also changes the upstream
+from hidetatz/kubecolor
+to kubecolor/kubecolor
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201334
-base-commit: b2444828a1a6682a3976d8ab9758b26bca9a7592
+ .../networking/cluster/kubecolor/default.nix         | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/kubecolor/default.nix b/pkgs/applications/networking/cluster/kubecolor/default.nix
+index a295a48a1920..625f53515a30 100644
+--- a/pkgs/applications/networking/cluster/kubecolor/default.nix
++++ b/pkgs/applications/networking/cluster/kubecolor/default.nix
+@@ -2,23 +2,23 @@
+ 
+ buildGoModule rec {
+   pname = "kubecolor";
+-  version = "0.0.20";
++  version = "0.0.21";
+ 
+   src = fetchFromGitHub {
+-    owner = "hidetatz";
++    owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-bKHEp9AxH1CcObhNzD3BkNOdyWZu7JrEdsXpo49wEcI=";
++    sha256 = "sha256-d1gtbpeK9vp8bwhsMOPVKmohfyEZtQuvRB36VZCB3sY=";
+   };
+ 
+-  vendorSha256 = "sha256-C1K7iEugA4HBLthcOI7EZ6H4YHW6el8X6FjVN1BeJR0=";
++  vendorSha256 = "sha256-g5bLi0HQ7LQM+DKn5x8enXn8/9j3LFhgDjQ+YN0M7dM=";
+ 
+   ldflags = [ "-s" "-w" "-X main.Version=${version}" ];
+ 
+   meta = with lib; {
+     description = "Colorizes kubectl output";
+-    homepage = "https://github.com/hidetatz/kubecolor";
+-    changelog = "https://github.com/hidetatz/kubecolor/releases/tag/v${version}";
++    homepage = "https://github.com/kubecolor/kubecolor";
++    changelog = "https://github.com/kubecolor/kubecolor/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ ivankovnatsky SuperSandro2000 ];
+   };
