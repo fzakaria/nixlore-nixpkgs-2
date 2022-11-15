@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.apsw: 3.39.3.0 -> 3.39.4.0
-Date: Tue, 15 Nov 2022 08:04:10 +0000
-Message-ID: <198654.c1314932056@nixpkgs.nixlore.dev>
-In-Reply-To: <198654@nixpkgs.nixlore.dev>
-References: <198654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] code-server: 4.0.1 -> 4.8.3
+Date: Tue, 15 Nov 2022 09:16:58 +0000
+Message-ID: <198791.c1315017336@nixpkgs.nixlore.dev>
+In-Reply-To: <198791@nixpkgs.nixlore.dev>
+References: <198791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198654#issuecomment-1314932056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198791#issuecomment-1315017336
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1425
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1426
