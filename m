@@ -1,17 +1,24 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos: escape mount options
-Date: Tue, 15 Nov 2022 11:33:11 +0000
-Message-ID: <197254.c1315182532@nixpkgs.nixlore.dev>
+Date: Tue, 15 Nov 2022 11:44:41 +0000
+Message-ID: <197254.c1315194270@nixpkgs.nixlore.dev>
 In-Reply-To: <197254@nixpkgs.nixlore.dev>
 References: <197254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197254#issuecomment-1315182532
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197254#issuecomment-1315194270
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> I am a bit surprised by the lack of consideration there..
+
+I'm not, fstab is *ancient*. It first appeared in 4.0BSD AFAICT which is from [1980](https://gunkies.org/wiki/4BSD).
+
 > For reference, [here](https://github.com/util-linux/util-linux/blob/441f9b9303d015f1777aec7168807d58feacca31/lib/mangle.c#L60) is the code in `util-linux` that parses fstab. It actually translates all `\[...]` sequences where `[..]` is three octal values.
 
-So I guess a correct way to do things, would be to in addition replace all occurrences of the literal `\` in the original string by `\134` (the corresponding octal code in ascii).
+We don't only have util-linux but also whatever minimal `mount` we have in initrd. Not sure whether that's from toybox, busybox or whatever but nothing that's linked against glibc I think.
+
+I won't be pursuing escaping escape sequences or other extremely odd file names (newlines?) in this PR. I only care about file names you might actually find in a real system like spaces and mayybe tabs. We don't escape those in our runtime fstab either; I reused that escaping function.   
+Feel free to do that in a follow-up though @xaverdh.
