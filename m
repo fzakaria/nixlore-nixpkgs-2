@@ -1,15 +1,19 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] Cinnamon 5.6
-Date: Tue, 15 Nov 2022 15:03:43 +0000
-Message-ID: <201328.c1315439364@nixpkgs.nixlore.dev>
-In-Reply-To: <201328@nixpkgs.nixlore.dev>
-References: <201328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octavePackages.image: 2.12.0 -> 2.14.0
+Date: Tue, 15 Nov 2022 15:04:17 +0000
+Message-ID: <201316.r1181039454@nixpkgs.nixlore.dev>
+In-Reply-To: <201316@nixpkgs.nixlore.dev>
+References: <201316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201328#issuecomment-1315439364
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201316#pullrequestreview-1181039454
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bobby285271 for disabling @r-ryantm making prs we'd need to contact @ryantm (hi, could you please disable cinnamon.* for now?)
+Approved.
+
+LGTM!
+
+Reviewed-by: ravenjoad <ravenjoad@users.noreply.github.com>
