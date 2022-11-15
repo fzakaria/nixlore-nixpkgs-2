@@ -1,39 +1,56 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jwasm: 2.15 -> 2.16
-Date: Tue, 15 Nov 2022 15:45:43 +0000
-Message-ID: <201335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jwasm: add changelog page
+Date: Tue, 15 Nov 2022 15:45:44 +0000
+Message-ID: <201335.patch.3a856243be88@nixpkgs.nixlore.dev>
+In-Reply-To: <201335@nixpkgs.nixlore.dev>
+References: <201335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201335/commits/3a856243be8806696b14964f26bd11118a76fb4b
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also, use the new overlay-style overridable attributes.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201335
-base-commit: b2444828a1a6682a3976d8ab9758b26bca9a7592
+ pkgs/development/compilers/jwasm/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/jwasm/default.nix b/pkgs/development/compilers/jwasm/default.nix
+index ebc5cad5f933..5a3f60ac1a1c 100644
+--- a/pkgs/development/compilers/jwasm/default.nix
++++ b/pkgs/development/compilers/jwasm/default.nix
+@@ -3,14 +3,14 @@
+ , fetchFromGitHub
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "jwasm";
+   version = "2.15";
+ 
+   src = fetchFromGitHub {
+     owner = "Baron-von-Riedesel";
+     repo  = "JWasm";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-ef4uEtEpnqYGhFmxuefJ40zyOuHsiPOLpH/52i7a7KI=";
+   };
+ 
+@@ -32,12 +32,13 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    broken = stdenv.isDarwin;
+     homepage = "https://github.com/Baron-von-Riedesel/JWasm/";
+     description = "A MASM-compatible x86 assembler";
++    changelog = "https://github.com/Baron-von-Riedesel/JWasm/releases/tag/v${finalAttrs.version}";
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ AndersonTorres ];
+     platforms = platforms.unix;
++    broken = stdenv.isDarwin;
+   };
+-}
++})
+ # TODO: generalize for Windows builds
