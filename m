@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sbcl: 2.2.9 -> 2.2.10
-Date: Tue, 15 Nov 2022 11:30:30 +0000
-Message-ID: <200994.c1315179906@nixpkgs.nixlore.dev>
-In-Reply-To: <200994@nixpkgs.nixlore.dev>
-References: <200994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis-desktop-manager: 0.9.1 -> 2022.5, rename to RESP.app
+Date: Tue, 15 Nov 2022 12:09:16 +0000
+Message-ID: <200557.c1315222638@nixpkgs.nixlore.dev>
+In-Reply-To: <200557@nixpkgs.nixlore.dev>
+References: <200557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200994#issuecomment-1315179906
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200557#issuecomment-1315222638
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build lispPackages
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1427
