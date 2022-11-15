@@ -1,15 +1,17 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubelogin: 0.0.20 -> 0.0.21
-Date: Tue, 15 Nov 2022 21:03:10 +0000
-Message-ID: <201288.c1315860236@nixpkgs.nixlore.dev>
-In-Reply-To: <201288@nixpkgs.nixlore.dev>
-References: <201288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox, thunderbird, librewolf: Enable wayland support by default
+Date: Tue, 15 Nov 2022 21:18:15 +0000
+Message-ID: <201359.r1181558926@nixpkgs.nixlore.dev>
+In-Reply-To: <201359@nixpkgs.nixlore.dev>
+References: <201359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201288#issuecomment-1315860236
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201359#pullrequestreview-1181558926
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've filed https://github.com/Azure/kubelogin/issues/150 and recommend that we skip this one.
+Approved.
+
+Reviewed-by: lovesegfault <lovesegfault@users.noreply.github.com>
