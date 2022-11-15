@@ -1,40 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unable to build behind SSL proxy
-Date: Tue, 15 Nov 2022 10:34:05 +0000
-Message-ID: <201189.c1315114911@nixpkgs.nixlore.dev>
-In-Reply-To: <201189@nixpkgs.nixlore.dev>
-References: <201189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh: 2.20.0 -> 2.20.2
+Date: Tue, 15 Nov 2022 10:39:50 +0000
+Message-ID: <201302.merged.1668508790@nixpkgs.nixlore.dev>
+In-Reply-To: <201302@nixpkgs.nixlore.dev>
+References: <201302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201189#issuecomment-1315114911
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201302
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This works, in the sense that it makes the build fail for a lack of a valid certificate.
-If you pass the correct certificate bundle, it should work behind the proxy.
-```
-# myhello.nix
-with (import <nixpkgs> {});
-
-stdenv.mkDerivation rec {
-  name = "test";
-  src = (fetchgit {
-    url = "https://git.savannah.gnu.org/git/hello.git";
-    rev = "fab5dca74c099b1663dce30d9e11c2d83ecf3078";
-    sha256 = "1p0pnwcbgf5aks0zd52k9xkkjn8pfmk475aq640cyd05f06zzlgi";
-    fetchLFS = false;
-    fetchSubmodules = false;
-    deepClone = false;
-    leaveDotGit = false;
-  }).overrideAttrs (oldAttrs: { GIT_SSL_CAINFO = ./hello.nix; })
-  ;
-
-  installPhase = ''
-    mkdir -p $out
-    cat ${src}/README > $out/README
-  '';
-}
-
-```
+Merged into master as d3ccf64ae14abd26b44f725a1b0aed10654d0aa9.
