@@ -1,22 +1,59 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Yeshey" <Yeshey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] asterisk: 16.26.1 -> 16.29.0, 18.12.1 -> 18.15.0, 19.4.1 -> 19.7.0, init 20.0.0
-Date: Tue, 15 Nov 2022 23:08:30 +0000
-Message-ID: <201323.rc1023345039@nixpkgs.nixlore.dev>
-In-Reply-To: <201323.patch.94b4a737bfeb@nixpkgs.nixlore.dev>
-References: <201323@nixpkgs.nixlore.dev> <201323.patch.94b4a737bfeb@nixpkgs.nixlore.dev>
+Subject: services.thermald.configFile option always ignored due to --adaptive flag
+Date: Tue, 15 Nov 2022 23:08:31 +0000
+Message-ID: <201402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201323#discussion_r1023345039
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201402
+X-GitHub-Login: Yeshey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/asterisk/default.nix b/pkgs/servers/asterisk/default.nix
-> @@ -117,6 +122,7 @@ let
->      inherit version sha256;
->      externals = {
->        "externals_cache/pjproject-2.12.tar.bz2" = pjproject_2_12;
-> +      "externals_cache/pjproject-2.12.1.tar.bz2" = pjproject_2_12_1;
+### Describe the bug
+Even when services.thermald.configFile is specified, it is ignored due to [--adaptive being passed](https://github.com/NixOS/nixpkgs/blob/nixos-22.05/nixos/modules/services/hardware/thermald.nix), according to `man thermald`:
+```
+       --adaptive
+              Use DPTF adaptive tables when present. This will ignore thermald config via xml files.
+```
 
-Both pjsip 2.12 and 2.12.1 have significant CVEs, any idea if asterisk upstream have addressed them?
+### Steps To Reproduce
+Steps to reproduce the behavior:
+```nix
+  services.thermald = {
+    enable = true;
+    configFile = ./configFiles/thermal-conf.xml; 
+  };
+```
+
+### Expected Behavior
+thermald service uses the config File
+
+### Notify maintainers
+CC: @rapenne-s 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.16.11, NixOS, 22.11 (Raccoon), 22.11.20221003.fd54651`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(yeshey): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+## Possible Fixes
+
+1. The documentation on thermald is very sparse so I can't say for sure what removing  --adaptive would do when there is no configFile, but that might be an answer.
+2. Changing the line with `--adaptive` (line 52 of [thermald.nix file](https://github.com/NixOS/nixpkgs/blob/nixos-22.05/nixos/modules/services/hardware/thermald.nix))to something like:
+```
+${optionalString (cfg.configFile == null) "--adaptive"} 
+```
+So when there is no configFile it still starts with that option. This is untested!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/201402
