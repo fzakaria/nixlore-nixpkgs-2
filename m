@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "piperswe" <piperswe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_5: 5.2.0 -> 5.3.2
-Date: Tue, 15 Nov 2022 22:10:42 +0000
-Message-ID: <200033.c1315926015@nixpkgs.nixlore.dev>
-In-Reply-To: <200033@nixpkgs.nixlore.dev>
-References: <200033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mastodon: 3.5.3 -> 4.0.2
+Date: Tue, 15 Nov 2022 22:11:11 +0000
+Message-ID: <199869.r1181617454@nixpkgs.nixlore.dev>
+In-Reply-To: <199869@nixpkgs.nixlore.dev>
+References: <199869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200033#issuecomment-1315926015
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199869#pullrequestreview-1181617454
+X-GitHub-Login: piperswe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` reveals no new failures, aarch64-linux
+Approved.
+
+Reviewed-by: piperswe <piperswe@users.noreply.github.com>
