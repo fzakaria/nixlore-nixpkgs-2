@@ -1,40 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.aiopvapi: 2.0.3 -> 2.0.4
-Date: Tue, 15 Nov 2022 10:00:57 +0000
-Message-ID: <201303.patch.0d94bc12c754@nixpkgs.nixlore.dev>
-In-Reply-To: <201303@nixpkgs.nixlore.dev>
-References: <201303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustic-rs: init at 0.3.2
+Date: Tue, 15 Nov 2022 10:03:05 +0000
+Message-ID: <201135.rc1022586352@nixpkgs.nixlore.dev>
+In-Reply-To: <201135.rc1021922732@nixpkgs.nixlore.dev>
+References: <201135@nixpkgs.nixlore.dev> <201135.rc1021922732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201303/commits/0d94bc12c754d50f402702fcdccc47375f140455
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201135#discussion_r1022586352
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiopvapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/backup/rustic-rs/default.nix b/pkgs/tools/backup/rustic-rs/default.nix
+> @@ -0,0 +1,36 @@
+> +{ lib, fetchFromGitHub, rustPlatform, stdenv, darwin, installShellFiles }:
 
-diff --git a/pkgs/development/python-modules/aiopvapi/default.nix b/pkgs/development/python-modules/aiopvapi/default.nix
-index 0c1a2f70e10f..cfd3e709cb53 100644
---- a/pkgs/development/python-modules/aiopvapi/default.nix
-+++ b/pkgs/development/python-modules/aiopvapi/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiopvapi";
--  version = "2.0.3";
-+  version = "2.0.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "sander76";
-     repo = "aio-powerview-api";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-RBZuYgTySVL1YtyZ4ZJZly2zvWt/5pZ99/aPCwZ91xQ=";
-+    hash = "sha256-cghfNi5T343/7GxNLDrE0iAewMlRMycQTP7SvDVpU2M=";
-   };
- 
-   propagatedBuildInputs = [
+As I said, I have no idea why it's done. Just noting that it's the current convention.
