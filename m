@@ -1,16 +1,15 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bump linux_rt Kernels to 5.15.73-rt53 and 6.0.5-rt14 for default and latest, respectively.
-Date: Mon, 14 Nov 2022 20:18:11 +0000
-Message-ID: <198695.c1314325247@nixpkgs.nixlore.dev>
-In-Reply-To: <198695@nixpkgs.nixlore.dev>
-References: <198695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alfis: fix build on aarch64-darwin
+Date: Tue, 15 Nov 2022 00:08:36 +0000
+Message-ID: <198941.c1314574244@nixpkgs.nixlore.dev>
+In-Reply-To: <198941@nixpkgs.nixlore.dev>
+References: <198941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198695#issuecomment-1314325247
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198941#issuecomment-1314574244
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could someone please take a look at this?
-Maybe one the (active) assigned reviewers? @Ma27 - sorry for the ping - you seem to do some linux kernel related stuff, maybe you can find the time?
+`nixpkgs-review` still happy, aarch64-linux.
