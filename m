@@ -1,19 +1,32 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustic-rs: init at 0.3.2
-Date: Tue, 15 Nov 2022 10:03:05 +0000
-Message-ID: <201135.rc1022586352@nixpkgs.nixlore.dev>
-In-Reply-To: <201135.rc1021922732@nixpkgs.nixlore.dev>
-References: <201135@nixpkgs.nixlore.dev> <201135.rc1021922732@nixpkgs.nixlore.dev>
+Subject: Re: Importing emojis into Mastodon using tootctl not working due missing dependency
+Date: Tue, 15 Nov 2022 10:16:42 +0000
+Message-ID: <201294.c1315093211@nixpkgs.nixlore.dev>
+In-Reply-To: <201294@nixpkgs.nixlore.dev>
+References: <201294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201135#discussion_r1022586352
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201294#issuecomment-1315093211
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/rustic-rs/default.nix b/pkgs/tools/backup/rustic-rs/default.nix
-> @@ -0,0 +1,36 @@
-> +{ lib, fetchFromGitHub, rustPlatform, stdenv, darwin, installShellFiles }:
+@f2k1de check with this patch:
+```diff
+diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+index 6ecfbbe94b0..576da68310a 100644
+--- a/nixos/modules/services/web-apps/mastodon.nix
++++ b/nixos/modules/services/web-apps/mastodon.nix
+@@ -920,7 +920,7 @@ in {
+           inherit (cfg) group;
+         };
+       })
+-      (lib.attrsets.setAttrByPath [ cfg.user "packages" ] [ cfg.package mastodonEnv ])
++      (lib.attrsets.setAttrByPath [ cfg.user "packages" ] [ cfg.package mastodonEnv pkgs.imagemagick ])
+       (lib.mkIf (cfg.redis.createLocally && cfg.redis.enableUnixSocket) {${config.services.mastodon.user}.extraGroups = [ "redis-mastodon" ];})
+     ];
 
-As I said, I have no idea why it's done. Just noting that it's the current convention.
+
+
+```
