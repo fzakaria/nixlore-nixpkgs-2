@@ -1,27 +1,17 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mpv-unwrapped: 0.34.1 -> 0.35.0
-Date: Tue, 15 Nov 2022 22:38:14 +0000
-Message-ID: <200914.rc1023325833@nixpkgs.nixlore.dev>
-In-Reply-To: <200914.rc1020822705@nixpkgs.nixlore.dev>
-References: <200914@nixpkgs.nixlore.dev> <200914.rc1020822705@nixpkgs.nixlore.dev>
+Date: Tue, 15 Nov 2022 22:38:50 +0000
+Message-ID: <200914.c1315961901@nixpkgs.nixlore.dev>
+In-Reply-To: <200914@nixpkgs.nixlore.dev>
+References: <200914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200914#discussion_r1023325833
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200914#issuecomment-1315961901
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-> @@ -55,11 +54,13 @@
-> [...]
->  , dvdnavSupport      ? stdenv.isLinux, libdvdnav
-> +, dvdbinSupport      ? stdenv.isLinux
->  , jackaudioSupport   ? false,          libjack2
->  , javascriptSupport  ? true,           mujs
->  , libpngSupport      ? true,           libpng
->  , openalSupport      ? true,           openalSoft
->  , pulseSupport       ? config.pulseaudio or stdenv.isLinux, libpulseaudio
-> +, pipewireSupport    ? config.pulseaudio or stdenv.isLinux, pipewire
+Yes it is. Now we can focus on making meson work, while the end users can use mpv on Darwin.
 
-No worries! I was just wondering if I'd missed some implications or side effects that pulseaudio might have had.
+Looks like an absolute win to me.
