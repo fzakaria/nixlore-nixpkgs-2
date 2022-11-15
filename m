@@ -1,34 +1,15 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] swift: split build & Darwin support.
-Date: Tue, 15 Nov 2022 10:19:27 +0000
-Message-ID: <189977.rc1022604229@nixpkgs.nixlore.dev>
-In-Reply-To: <189977.rc1014280334@nixpkgs.nixlore.dev>
-References: <189977@nixpkgs.nixlore.dev> <189977.rc1014280334@nixpkgs.nixlore.dev>
+Subject: Re: Wine fails to launch anything
+Date: Tue, 15 Nov 2022 10:53:13 +0000
+Message-ID: <189567.c1315136228@nixpkgs.nixlore.dev>
+In-Reply-To: <189567@nixpkgs.nixlore.dev>
+References: <189567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189977#discussion_r1022604229
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189567#issuecomment-1315136228
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/swift/wrapper/default.nix b/pkgs/development/compilers/swift/wrapper/default.nix
-> @@ -0,0 +1,59 @@
-> +{ lib
-> +, stdenv
-> +, swift
-> +, wrapperParams ? swift._wrapperParams
-> +, useSwiftDriver ? true, swift-driver
-> +}:
-> +
-> +stdenv.mkDerivation (wrapperParams // {
-
-Good point. I think the reason it is an arg at all is because I was concerned about someone trying to use the wrapper with an overridden `swift` arg, where `swift._wrapperParams` may not be present and needs to be provided otherwise. Feels hacky, though.
-
-It can be flipped if we handle `swiftDriver`, which is the only thing that depends on order. So we could maybe do:
-
-```nix
-stdenv.mkDerivation ({ ... } // wrapperParams // { swiftDriver = ... })
-```
-
-Though, thinking about it some more, if the intention is to use `wrapperParams` to override something in the derivation, I think there is no benefit over just using `overrideAttrs`?
+Removed `~/.wine`, tried `winecfg` from `winePackages.stable`, seems to at least get to showing me the window…
