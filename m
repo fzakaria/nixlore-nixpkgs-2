@@ -1,39 +1,53 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.pushover-complete: enable tests
-Date: Tue, 15 Nov 2022 23:10:11 +0000
-Message-ID: <201404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.pushover-complete: enable tests
+Date: Tue, 15 Nov 2022 23:10:12 +0000
+Message-ID: <201404.patch.fd019e4495f0@nixpkgs.nixlore.dev>
+In-Reply-To: <201404@nixpkgs.nixlore.dev>
+References: <201404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201404/commits/fd019e4495f09e2d7c7f334f59c1f2e85bf71856
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201404
-base-commit: 408db1eb409a1c3d7d23416c260f968a1ea433b1
+ .../python-modules/pushover-complete/default.nix  | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pushover-complete/default.nix b/pkgs/development/python-modules/pushover-complete/default.nix
+index 33769af319d6..92131b52628d 100644
+--- a/pkgs/development/python-modules/pushover-complete/default.nix
++++ b/pkgs/development/python-modules/pushover-complete/default.nix
+@@ -4,9 +4,10 @@
+ , isPy27
+ , requests
+ , six
+-, tox
+-, pytest
++, pytestCheckHook
+ , pythonOlder
++, requests-toolbelt
++, responses
+ }:
+ 
+ buildPythonPackage rec {
+@@ -25,11 +26,13 @@ buildPythonPackage rec {
+     six
+   ];
+ 
+-  checkInputs = [ pytest tox ];
++  checkInputs = [
++    pytestCheckHook
++    requests-toolbelt
++    responses
++  ];
+ 
+-  # Fails also on their travis right now:
+-  # - https://travis-ci.org/scolby33/pushover_complete/builds?utm_medium=notification&utm_source=github_status
+-  doCheck = pythonOlder "3.7";
++  pythonImportsCheck = [ "pushover_complete" ];
+ 
+   meta = with lib; {
+     description = "A Python package for interacting with *all* aspects of the Pushover API";
