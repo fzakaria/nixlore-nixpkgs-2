@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] lazygit: 0.35 -> 0.36.0
-Date: Tue, 15 Nov 2022 16:56:08 +0000
-Message-ID: <201344.patch.b6239d9b019b@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] got: 0.78 -> 0.79
+Date: Tue, 15 Nov 2022 16:56:09 +0000
+Message-ID: <201344.patch.2067822b828c@nixpkgs.nixlore.dev>
 In-Reply-To: <201344@nixpkgs.nixlore.dev>
 References: <201344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201344/commits/b6239d9b019b76da41d5965e8d90ba18ec05adb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201344/commits/2067822b828cf8460ef2e72f68705c531195350f
 X-GitHub-Login: natto1784
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/lazygit/default.nix | 4 ++--
+ pkgs/applications/version-management/got/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/lazygit/default.nix b/pkgs/development/tools/lazygit/default.nix
-index c6fbc7112640..57c405a7f7b5 100644
---- a/pkgs/development/tools/lazygit/default.nix
-+++ b/pkgs/development/tools/lazygit/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/applications/version-management/got/default.nix b/pkgs/applications/version-management/got/default.nix
+index 3676de308e5b..00b49f2957ad 100644
+--- a/pkgs/applications/version-management/got/default.nix
++++ b/pkgs/applications/version-management/got/default.nix
+@@ -4,11 +4,11 @@
  
- buildGoModule rec {
-   pname = "lazygit";
--  version = "0.35";
-+  version = "0.36.0";
+ stdenv.mkDerivation rec {
+   pname = "got";
+-  version = "0.78";
++  version = "0.79";
  
-   src = fetchFromGitHub {
-     owner = "jesseduffield";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-TYtjwEQTXjkp1o95cXJw0VDVv5us07K+6NrJF9bsJfg=";
-+    sha256 = "sha256-0emAo/K27lmQ+409maTR/hnonQVkbijF0RAwvIErBFo=";
+   src = fetchurl {
+     url = "https://gameoftrees.org/releases/portable/got-portable-${version}.tar.gz";
+-    sha256 = "sha256-fi0YF0YCOtzA02Ix42BU6fi1UKgF/X6mG3S0fP/ZwxE=";
++    sha256 = "sha256-eL4cCpBRhO0ctQZGg1n6+H5O6GhRKRsWcEOcRr+z2Hw=";
    };
  
-   vendorSha256 = null;
+   nativeBuildInputs = [ pkg-config bison ];
