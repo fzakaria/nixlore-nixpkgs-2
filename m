@@ -1,19 +1,17 @@
-From: "kfiz" <kfiz@users.noreply.github.com>
+From: "cursedquail" <cursedquail@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nextcloud won't install
-Date: Tue, 15 Nov 2022 11:55:55 +0000
-Message-ID: <195415.c1315205657@nixpkgs.nixlore.dev>
-In-Reply-To: <195415@nixpkgs.nixlore.dev>
-References: <195415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: Add `cleanupMediaCache` option
+Date: Tue, 15 Nov 2022 14:32:38 +0000
+Message-ID: <195311.c1315395636@nixpkgs.nixlore.dev>
+In-Reply-To: <195311@nixpkgs.nixlore.dev>
+References: <195311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195415#issuecomment-1315205657
-X-GitHub-Login: kfiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195311#issuecomment-1315395636
+X-GitHub-Login: cursedquail
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seeing this as well. 
-Would assume that this line is causing the `Command "upgrade" is not defined.` error:
-https://github.com/NixOS/nixpkgs/blob/8c8f38c1367fa90ff87d28a44b82fd8e59dc088d/nixos/modules/services/web-apps/nextcloud.nix#L892
+@turion no worries! I actually never got around to testing this & it fell to the wayside
 
-Not sure how to best debug this.
+But also - heck yes! Love to see #199040. Will close this one
