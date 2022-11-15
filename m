@@ -1,61 +1,42 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: compass fails when executed
-Date: Tue, 15 Nov 2022 13:56:21 +0000
-Message-ID: <201322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] asterisk: 16.26.1 -> 16.29.0, 18.12.1 -> 18.15.0, 19.4.1 -> 19.7.0, init 20.0.0
+Date: Tue, 15 Nov 2022 13:56:34 +0000
+Message-ID: <201323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201322
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201323
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-After building `compass`, I tried to run it, but got an error (see Screenshots).
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. On nixpkgs repository, run `nix-build -A compass`
-2. Run `./result/bin/compass --help`
+###### Description of changes
 
-### Expected behavior
-Successful execution of `compass`
+Ran update script. Not changing lts,stable,default versions for 22.11 but they should change for 23.05.
 
-### Screenshots
-```
-> ./result/bin/compass --help
-[DEPRECATED] This Gemfile does not include an explicit global source. Not using an explicit global source may result in a different lockfile being generated depending on the gems you have installed locally before bundler is run. Instead, define a global source in your Gemfile like this: source "https://rubygems.org".
-Traceback (most recent call last):
-        3: from ./result/bin/compass:33:in `<main>'
-        2: from /nix/store/dk3x8fzbgy10r6s346sfhq4vaazvxz1r-bundler-2.3.24/lib/ruby/gems/2.7.0/gems/bundler-2.3.24/lib/bundler.rb:161:in `setup'
-        1: from /nix/store/dk3x8fzbgy10r6s346sfhq4vaazvxz1r-bundler-2.3.24/lib/ruby/gems/2.7.0/gems/bundler-2.3.24/lib/bundler/runtime.rb:13:in `setup'
-/nix/store/dk3x8fzbgy10r6s346sfhq4vaazvxz1r-bundler-2.3.24/lib/ruby/gems/2.7.0/gems/bundler-2.3.24/lib/bundler/definition.rb:403:in `ensure_equivalent_gemfile_and_lockfile': You are trying to install in deployment mode after changing (Bundler::ProductionError)
-your Gemfile. Run `bundle install` elsewhere and add the
-updated ../../../../../nix/store/hg2pz2272byv73crcz42725s3zhb3125-gemfile-and-lockfile/Gemfile.lock to version control.
+###### Things done
 
-If this is a development machine, remove the /nix/store/hg2pz2272byv73crcz42725s3zhb3125-gemfile-and-lockfile/Gemfile freeze 
-by running ``.
-
-The list of sources changed
-```
-### Notify maintainers
-
-@offlinehacker @nicknovitski @manveru
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-> nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
-  /nix/store/jkv35nzx1nh8g0d5p94k8i4zjg8j8i37-nix-info
-copying path '/nix/store/jkv35nzx1nh8g0d5p94k8i4zjg8j8i37-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.77, NixOS, 22.11 (Raccoon), 22.11.20221109.872fcee`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/201322
+GitHub: https://github.com/NixOS/nixpkgs/pull/201323
+base-commit: f2d92329958d16d4701ab425bfb5f568afa60a07
