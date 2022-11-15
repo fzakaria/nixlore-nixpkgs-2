@@ -1,15 +1,15 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cubiomes-viewer: 2.5.1 -> 2.6.0
-Date: Tue, 15 Nov 2022 13:49:44 +0000
-Message-ID: <201238.closed.1668520184@nixpkgs.nixlore.dev>
-In-Reply-To: <201238@nixpkgs.nixlore.dev>
-References: <201238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg: fix smartcards (yubikeys) on Darwin
+Date: Tue, 15 Nov 2022 13:52:08 +0000
+Message-ID: <201314.c1315339075@nixpkgs.nixlore.dev>
+In-Reply-To: <201314@nixpkgs.nixlore.dev>
+References: <201314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201238
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201314#issuecomment-1315339075
+X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Removed `disable-ccid` from scdaemon.conf & compiled gnupg with said option, and can confirm this fixes the issue for me.
