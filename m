@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] appthreat-depscan: 2.2.1 -> 2.3.0
-Date: Tue, 15 Nov 2022 15:26:29 +0000
-Message-ID: <201332.patch.ad3518092242@nixpkgs.nixlore.dev>
-In-Reply-To: <201332@nixpkgs.nixlore.dev>
-References: <201332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/release: Add some static interpreters and tools
+Date: Tue, 15 Nov 2022 15:28:59 +0000
+Message-ID: <201331.c1315475341@nixpkgs.nixlore.dev>
+In-Reply-To: <201331@nixpkgs.nixlore.dev>
+References: <201331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201332/commits/ad35180922422d828a38e2d0e990a11d4148ccfd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201331#issuecomment-1315475341
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/appthreat-depscan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/appthreat-depscan/default.nix b/pkgs/development/tools/appthreat-depscan/default.nix
-index dff677ea1444..eb974ee4cfb8 100644
---- a/pkgs/development/tools/appthreat-depscan/default.nix
-+++ b/pkgs/development/tools/appthreat-depscan/default.nix
-@@ -5,13 +5,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "appthreat-depscan";
--  version = "2.2.1";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "AppThreat";
-     repo = "dep-scan";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-O6RHd7akTuslM+nt+4OilrjZvJs6B3BzkjjlRaty9Tg=";
-+    hash = "sha256-9N/PQVglXyHY0La1guvLzTHNq7QFftDWxPPwMN4Pvvo=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+I think it would make more sense to put this in release-cross.nix?  Since `pkgsStatic` is just cross-compilation (at least on Linux), and it already has a structure for this.
