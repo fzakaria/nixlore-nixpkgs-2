@@ -1,29 +1,20 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edk2-uefi-shell: fix build when sandboxing is disabled on x86_64-darwin
-Date: Tue, 15 Nov 2022 13:31:13 +0000
-Message-ID: <201095.c1315315075@nixpkgs.nixlore.dev>
-In-Reply-To: <201095@nixpkgs.nixlore.dev>
-References: <201095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] [22.05] nomad_1_3: 1.3.1 -> 1.3.7, nomad_1_2: 1.2.8 -> 1.2.14
+Date: Tue, 15 Nov 2022 13:31:52 +0000
+Message-ID: <201244.c1315315834@nixpkgs.nixlore.dev>
+In-Reply-To: <201244@nixpkgs.nixlore.dev>
+References: <201244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201095#issuecomment-1315315075
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201244#issuecomment-1315315834
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran `nix store gc` to make sure no builds were still present, disabled the sandbox, then ran `nixpkgs-review`.
+Result of `nixpkgs-review pr 201244` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
- - system: `"aarch64-darwin"`
- - host os: `Darwin 22.1.0, macOS 13.0.1`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.8.1`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/etc/nix/inputs/nixpkgs`
+  2 packages built:
 
-Result of `nixpkgs-review pr 201095` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- edk2-uefi-shell
+- nomad (nomad_1_2)
+- nomad_1_3
