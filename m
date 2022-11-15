@@ -1,17 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/security/wrappers: simplifications and a fix for #98863
-Date: Tue, 15 Nov 2022 12:22:48 +0000
-Message-ID: <199599.c1315237711@nixpkgs.nixlore.dev>
-In-Reply-To: <199599@nixpkgs.nixlore.dev>
-References: <199599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mastodon: 3.5.3 -> 4.0.2
+Date: Tue, 15 Nov 2022 12:34:05 +0000
+Message-ID: <199869.c1315249258@nixpkgs.nixlore.dev>
+In-Reply-To: <199869@nixpkgs.nixlore.dev>
+References: <199869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199599#issuecomment-1315237711
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199869#issuecomment-1315249258
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think we have quite a few optional setuid wrappers even in NixOS options, so needing to fetch GCC for them is still a regression. Of course, for my system I need GCC anyway…
+To add some eyeballs, I'll list a few things here that I believe are relevant from the upstream changelog. Hope that's fine :)
 
-However there are regression on both sides: Your regression is about disk space, the other one about correctness (see the assertions that make the wrappers crash in some circumstances).
+### Relevant points from the update notes from https://github.com/mastodon/mastodon/releases/tag/v4.0.0:
+
+* [x] Ruby 3.0.4
+* [x] Does sidekiq automatically have an `ingress` queue after upgrade?
+
+#### Possibly to be added to the NixOS changelog
+
+* [x] A database backup is recommended. Maybe there is a simple command we could quote. Something like `pg_dump -Fc -U postgres postgres > name_of_the_backup.dump` (taken from update notes)
+* [x] If users customize sidekiq queues, they need to make sure they have an `ingress` queue.
+
+## Sundry
+
+* [x] Feel free to add me as a maintainer. (I'm still learning about maintaining mastodon as you can see though)
