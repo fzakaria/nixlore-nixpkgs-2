@@ -1,37 +1,66 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] python310Packages.stevedore: 4.1.0 -> 4.1.1
-Date: Tue, 15 Nov 2022 16:55:20 +0000
-Message-ID: <201344.patch.ea58c46e4f13@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] python310Packages.asyncio-mqtt: 0.13.0 -> 0.14.0
+Date: Tue, 15 Nov 2022 16:55:21 +0000
+Message-ID: <201344.patch.066bb437c93d@nixpkgs.nixlore.dev>
 In-Reply-To: <201344@nixpkgs.nixlore.dev>
 References: <201344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201344/commits/ea58c46e4f13c4d1bc0ecdbf7d86ce0200716d60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201344/commits/066bb437c93d9323ec8e44c1b5c0618794b0a7f9
 X-GitHub-Login: natto1784
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/stevedore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/asyncio_mqtt/default.nix     | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/stevedore/default.nix b/pkgs/development/python-modules/stevedore/default.nix
-index 38746820578b..24c941154040 100644
---- a/pkgs/development/python-modules/stevedore/default.nix
-+++ b/pkgs/development/python-modules/stevedore/default.nix
-@@ -10,12 +10,12 @@
+diff --git a/pkgs/development/python-modules/asyncio_mqtt/default.nix b/pkgs/development/python-modules/asyncio_mqtt/default.nix
+index 6a52ff4fd2d1..3b1a8fee3cc1 100644
+--- a/pkgs/development/python-modules/asyncio_mqtt/default.nix
++++ b/pkgs/development/python-modules/asyncio_mqtt/default.nix
+@@ -3,13 +3,15 @@
+ , fetchFromGitHub
+ , paho-mqtt
+ , pythonOlder
++, setuptools
++, setuptools-scm
+ , typing-extensions
+ }:
  
  buildPythonPackage rec {
-   pname = "stevedore";
--  version = "4.1.0";
-+  version = "4.1.1";
-   disabled = pythonOlder "3.6";
+   pname = "asyncio-mqtt";
+-  version = "0.13.0";
+-  format = "setuptools";
++  version = "0.14.0";
++  format = "pyproject";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-AlGKjw1tKb6KRFt/KsY3U/8p6PKi+qAXd1aNVQDXd6Y=";
-+    sha256 = "sha256-f4rrbj+Q+WgywwG/8hp+te776JTIjFBkg9NVVl2IzBo=";
+   disabled = pythonOlder "3.7";
+ 
+@@ -17,16 +19,23 @@ buildPythonPackage rec {
+     owner = "sbtinstruments";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-On4N5KPnbwYrJguWwBdrnaNq58ZeGIPYSFzIRBfojpQ=";
++    hash = "sha256-ByVslOx/XsxVan2/xdRi+wOQR9oVpIGtHPcHlIcHMEk=";
    };
  
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  nativeBuildInputs = [
++    setuptools
++    setuptools-scm
++  ];
++
    propagatedBuildInputs = [
+     paho-mqtt
+   ] ++ lib.optionals (pythonOlder "3.10") [
+     typing-extensions
+   ];
+ 
+-  # Module will have tests starting with > 0.13.0
++  # Module will have tests starting with > 0.14.0
+   doCheck = false;
+ 
+   pythonImportsCheck = [
