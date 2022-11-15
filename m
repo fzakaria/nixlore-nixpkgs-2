@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "twitchyliquid64" <twitchyliquid64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sbcl: 2.2.9 -> 2.2.10
-Date: Tue, 15 Nov 2022 15:39:48 +0000
-Message-ID: <200994.c1315492423@nixpkgs.nixlore.dev>
-In-Reply-To: <200994@nixpkgs.nixlore.dev>
-References: <200994@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_mindustry:_126.2_=E2=86=92_140.4?=
+Date: Tue, 15 Nov 2022 17:07:36 +0000
+Message-ID: <200743.c1315617649@nixpkgs.nixlore.dev>
+In-Reply-To: <200743@nixpkgs.nixlore.dev>
+References: <200743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200994#issuecomment-1315492423
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200743#issuecomment-1315617649
+X-GitHub-Login: twitchyliquid64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah right, now I remember, we should keep some version that is compatible with StumpWM, I guess.
+Im just about to get on a train and won't be back till next week so unfortimately cant test - but yes, I use pulse and bringing in libpulse like that at runtime should work!
