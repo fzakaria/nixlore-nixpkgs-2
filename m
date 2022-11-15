@@ -1,39 +1,49 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/28] cinnamon.xviewer: 3.2.10 -> 3.2.11
-Date: Tue, 15 Nov 2022 14:50:06 +0000
-Message-ID: <201328.patch.e0a6bde8943c@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/28] cinnamon.mint-x-icons: Switch to tags, use stdenvNoCC
+Date: Tue, 15 Nov 2022 14:50:07 +0000
+Message-ID: <201328.patch.e6cc44d960cc@nixpkgs.nixlore.dev>
 In-Reply-To: <201328@nixpkgs.nixlore.dev>
 References: <201328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201328/commits/e0a6bde8943c35122ff4f6a542630ee1956fcb0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201328/commits/e6cc44d960ccfed42a5577c7be7d0c373cb90aa9
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/xviewer/compare/3.2.10...3.2.11
+You don't need cc to build and install this.
 ---
- pkgs/desktops/cinnamon/xviewer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/desktops/cinnamon/mint-x-icons/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/xviewer/default.nix b/pkgs/desktops/cinnamon/xviewer/default.nix
-index 2c55f6140244..73ba5d99d397 100644
---- a/pkgs/desktops/cinnamon/xviewer/default.nix
-+++ b/pkgs/desktops/cinnamon/xviewer/default.nix
-@@ -27,13 +27,13 @@
+diff --git a/pkgs/desktops/cinnamon/mint-x-icons/default.nix b/pkgs/desktops/cinnamon/mint-x-icons/default.nix
+index 2a57e0571ed2..ada385afcea2 100644
+--- a/pkgs/desktops/cinnamon/mint-x-icons/default.nix
++++ b/pkgs/desktops/cinnamon/mint-x-icons/default.nix
+@@ -1,6 +1,6 @@
+ { fetchFromGitHub
+ , lib
+-, stdenv
++, stdenvNoCC
+ , gnome
+ , gnome-icon-theme
+ , hicolor-icon-theme
+@@ -9,15 +9,14 @@
+ , ubuntu-themes
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "xviewer";
--  version = "3.2.10";
-+  version = "3.2.11";
+-stdenv.mkDerivation rec {
++stdenvNoCC.mkDerivation rec {
+   pname = "mint-x-icons";
+   version = "1.6.4";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
      repo = pname;
-     rev = version;
--    sha256 = "sha256-c3K9yjeaAlyXqgxzHgnLXgqwaB5Fdw+mS9jricy8QA8=";
-+    sha256 = "sha256-EyrK4mnAHt/Lypuz7XX7+GFGfkfC5VDIit2WYZawI04=";
+-    # they don't exactly do tags, it's just a named commit
+-    rev = "4ab3c314db1b3751d87d5769629b28ac0ca3c671";
++    rev = version;
+     hash = "sha256-cPRae3EjzVtAL1Ei2LB4UNUU/m87mFT94xY/NnNR6JM=";
    };
  
-   nativeBuildInputs = [
