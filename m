@@ -1,39 +1,41 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/28] cinnamon.cinnamon-desktop: 5.4.2 -> 5.6.0
-Date: Tue, 15 Nov 2022 14:49:58 +0000
-Message-ID: <201328.patch.9d380ac70ee8@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/28] cinnamon.cjs: 5.4.1 -> 5.6.1
+Date: Tue, 15 Nov 2022 14:49:59 +0000
+Message-ID: <201328.patch.cb0e280e719a@nixpkgs.nixlore.dev>
 In-Reply-To: <201328@nixpkgs.nixlore.dev>
 References: <201328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201328/commits/9d380ac70ee8718b9d19d23659491c2d57af2a36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201328/commits/cb0e280e719aaa9daed1644c9c79731726114b33
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/cinnamon-desktop/compare/5.4.2...5.6.0
+No changes.
+
+https://github.com/linuxmint/cjs/compare/5.4.1...5.6.1
 ---
- pkgs/desktops/cinnamon/cinnamon-desktop/default.nix | 4 ++--
+ pkgs/desktops/cinnamon/cjs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/cinnamon/cinnamon-desktop/default.nix b/pkgs/desktops/cinnamon/cinnamon-desktop/default.nix
-index 0b9e10e74027..0a724023418b 100644
---- a/pkgs/desktops/cinnamon/cinnamon-desktop/default.nix
-+++ b/pkgs/desktops/cinnamon/cinnamon-desktop/default.nix
-@@ -18,13 +18,13 @@
+diff --git a/pkgs/desktops/cinnamon/cjs/default.nix b/pkgs/desktops/cinnamon/cjs/default.nix
+index 63be8c0d569b..167924fe6d15 100644
+--- a/pkgs/desktops/cinnamon/cjs/default.nix
++++ b/pkgs/desktops/cinnamon/cjs/default.nix
+@@ -16,13 +16,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "cinnamon-desktop";
--  version = "5.4.2";
-+  version = "5.6.0";
+   pname = "cjs";
+-  version = "5.4.1";
++  version = "5.6.1";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = pname;
+     repo = "cjs";
      rev = version;
--    hash = "sha256-U05JiW6PaRAEEQ/uq3wmZSQGohMz4M86Ji9pBl2Azg8=";
-+    hash = "sha256-ajtKvy9CMr+Vsmdn49ZWYtbniZV1dqWJGTou3QY4oPc=";
+-    hash = "sha256-8LIVM9+Wt9V7iKUwqTBUTf8LiQ16NE3CYtCJknjl56o=";
++    hash = "sha256-f9esbQi5WWSMAGlEs9HJFToOvmOrbP2lDW1gGh/48gw=";
    };
  
    outputs = [ "out" "dev" ];
