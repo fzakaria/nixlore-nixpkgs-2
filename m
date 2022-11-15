@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't start chromium without `--use-gl=desktop` on raspberry pi 3 (aarch64): `ContextResult::kTransientFailure: Failed to send GpuControl.CreateCommandBuffer. `
-Date: Tue, 15 Nov 2022 11:56:34 +0000
-Message-ID: <200497.c1315206295@nixpkgs.nixlore.dev>
-In-Reply-To: <200497@nixpkgs.nixlore.dev>
-References: <200497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Various buildNpmPackage fixes
+Date: Tue, 15 Nov 2022 12:29:51 +0000
+Message-ID: <200470.c1315244911@nixpkgs.nixlore.dev>
+In-Reply-To: <200470@nixpkgs.nixlore.dev>
+References: <200470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200497#issuecomment-1315206295
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200470#issuecomment-1315244911
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tobiasBora try using llvmpipe instead of the Pi's HW OGL driver to exclude that source of error.
+That's strange -- will look into it when I can.
