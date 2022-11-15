@@ -1,42 +1,48 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] ruff: 0.0.117 -> 0.0.118
-Date: Tue, 15 Nov 2022 16:55:46 +0000
-Message-ID: <201344.patch.f7161f92ec1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] python310Packages.mkdocstrings-python: 0.7.1 -> 0.8.0
+Date: Tue, 15 Nov 2022 16:55:47 +0000
+Message-ID: <201344.patch.2832ad578614@nixpkgs.nixlore.dev>
 In-Reply-To: <201344@nixpkgs.nixlore.dev>
 References: <201344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201344/commits/f7161f92ec1bdf07496e5a7b4ed617b9a44cdcc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201344/commits/2832ad5786147f96926f3dc4ab8dde7477863989
 X-GitHub-Login: natto1784
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ruff/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/mkdocstrings-python/default.nix           | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/ruff/default.nix b/pkgs/development/tools/ruff/default.nix
-index fec8f561c8c9..40b9271980b6 100644
---- a/pkgs/development/tools/ruff/default.nix
-+++ b/pkgs/development/tools/ruff/default.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/development/python-modules/mkdocstrings-python/default.nix b/pkgs/development/python-modules/mkdocstrings-python/default.nix
+index 58ead5774496..d944a987aa42 100644
+--- a/pkgs/development/python-modules/mkdocstrings-python/default.nix
++++ b/pkgs/development/python-modules/mkdocstrings-python/default.nix
+@@ -11,7 +11,7 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "ruff";
--  version = "0.0.117";
-+  version = "0.0.118";
+ buildPythonPackage rec {
+   pname = "mkdocstrings-python";
+-  version = "0.7.1";
++  version = "0.8.0";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "charliermarsh";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-+pGzqChtstpuVyo90Jj/Eb6rdvovN+eZZN5Xpe7FD9g=";
-+    sha256 = "sha256-th+ODoQVwzEN+pfuBcp18vbUBWCLEWwE/wOh+I0uoN4=";
+   disabled = pythonOlder "3.7";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "mkdocstrings";
+     repo = "python";
+     rev = version;
+-    hash = "sha256-cZk6Eu6Jp3tSPAb0HplR/I0pX2YIFhOaAsI3YRS0LVw=";
++    hash = "sha256-KAVBK0ZR1R27cWH99DVOYNFWKa4ubBXzgM0hVpGRIpE=";
    };
  
--  cargoSha256 = "sha256-xDLdwDRhWH5egB+nV4swh1Mveyv8RWyOtXRXgYWypEQ=";
-+  cargoSha256 = "sha256-jFSCelFksJ4are7EjyAUJnLTgSlWviYOiV8UMgi4SA0=";
+   nativeBuildInputs = [
+@@ -39,6 +39,7 @@ buildPythonPackage rec {
  
-   buildInputs = lib.optionals stdenv.isDarwin [
-     CoreServices
+   postPatch = ''
+     substituteInPlace pyproject.toml \
++      --replace 'license = "ISC"' 'license = {text = "ISC"}' \
+       --replace 'dynamic = ["version"]' 'version = "${version}"'
+   '';
+ 
