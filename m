@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't start chromium without `--use-gl=desktop` on raspberry pi 3 (aarch64): `ContextResult::kTransientFailure: Failed to send GpuControl.CreateCommandBuffer. `
-Date: Tue, 15 Nov 2022 09:30:02 +0000
-Message-ID: <200497.c1315033705@nixpkgs.nixlore.dev>
-In-Reply-To: <200497@nixpkgs.nixlore.dev>
-References: <200497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lvm2: 2.03.16 -> 2.03.17, 2.02.187 -> 2.02.188
+Date: Tue, 15 Nov 2022 09:47:33 +0000
+Message-ID: <200547.c1315054969@nixpkgs.nixlore.dev>
+In-Reply-To: <200547@nixpkgs.nixlore.dev>
+References: <200547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200497#issuecomment-1315033705
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200547#issuecomment-1315054969
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/run-nixos-aarch64-vm-on-x86-fails-even-with-binfmt/23124/6
+This should be for `staging`, right?
