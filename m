@@ -1,41 +1,57 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgs/release: Add some static interpreters and tools
-Date: Tue, 15 Nov 2022 15:23:51 +0000
-Message-ID: <201331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs/release: Add some static interpreters and tools
+Date: Tue, 15 Nov 2022 15:23:52 +0000
+Message-ID: <201331.patch.01b38fa9d748@nixpkgs.nixlore.dev>
+In-Reply-To: <201331@nixpkgs.nixlore.dev>
+References: <201331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201331/commits/01b38fa9d7489ca7780035b1bd20133cf32ecc91
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Add some low hanging fruit to pkgsStatic in release.nix.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201331
-base-commit: b2444828a1a6682a3976d8ab9758b26bca9a7592
+ pkgs/top-level/release.nix | 23 ++++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index 61116328b29f..76b791e21791 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -216,7 +216,7 @@ let
+ 
+       pkgsLLVM.stdenv = [ "x86_64-linux" "aarch64-linux" ];
+       pkgsMusl.stdenv = [ "x86_64-linux" "aarch64-linux" ];
+-      pkgsStatic.stdenv = [ "x86_64-linux" "aarch64-linux" ];
++      inherit pkgsStatic;
+ 
+       tests = packagePlatforms pkgs.tests;
+ 
+@@ -233,4 +233,25 @@ let
+       };
+     } ));
+ 
++  # for inclusion into `jobs`, a selection of "core" packages.
++  # Currently: interpreters and essential tools.
++  # Some of these may also be built through aliases such as pkgs.<name>Static
++  pkgsStatic = {
++    stdenv = [ "x86_64-linux" "aarch64-linux" ];
++    nix = [ "x86_64-linux" "aarch64-linux" ];
++
++    # interpreters
++    bash = [ "x86_64-linux" "aarch64-linux" ];
++    bashInteractive = [ "x86_64-linux" "aarch64-linux" ];
++    dhall = [ "x86_64-linux" "aarch64-linux" ];
++    lua = [ "x86_64-linux" "aarch64-linux" ];
++    perl = [ "x86_64-linux" "aarch64-linux" ];
++    python3Minimal = [ "x86_64-linux" "aarch64-linux" ];
++    # currently broken: ruby = [ "x86_64-linux" "aarch64-linux" ];
++
++    busybox = [ "x86_64-linux" "aarch64-linux" ];
++    nano = [ "x86_64-linux" "aarch64-linux" ];
++    vim = [ "x86_64-linux" "aarch64-linux" ];
++  };
++
+ in jobs
