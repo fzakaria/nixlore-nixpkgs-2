@@ -1,42 +1,28 @@
-From: "figsoda" <figsoda@pm.me>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruff: 0.0.119 -> 0.0.120
-Date: Tue, 15 Nov 2022 17:12:26 +0000
-Message-ID: <201347.patch.085e3f41c9a8@nixpkgs.nixlore.dev>
-In-Reply-To: <201347@nixpkgs.nixlore.dev>
-References: <201347@nixpkgs.nixlore.dev>
+Subject: Darwin opensource packages are no longer available
+Date: Tue, 15 Nov 2022 17:14:38 +0000
+Message-ID: <201348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201347/commits/085e3f41c9a84c64bf7e6fd74521232116e1d27f
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201348
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ruff/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Project name
+This is in the file: `pkgs/os-specific/darwin/apple-source-releases/macos-11.0.1.nix`
 
-diff --git a/pkgs/development/tools/ruff/default.nix b/pkgs/development/tools/ruff/default.nix
-index 93f499bc6734..d08f1e63e5d1 100644
---- a/pkgs/development/tools/ruff/default.nix
-+++ b/pkgs/development/tools/ruff/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "ruff";
--  version = "0.0.119";
-+  version = "0.0.120";
- 
-   src = fetchFromGitHub {
-     owner = "charliermarsh";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-aFyaDp7lghg1AlPB2WD4oJ85Qcj9Wwj07PMF0lbCkI8=";
-+    sha256 = "sha256-7rh0xYwoWRY6D2Us6EB+AI5/PAqWqbWmTYnLk1UjYp8=";
-   };
- 
--  cargoSha256 = "sha256-LkNNKuhmRPZHQWTjfUoJSjgTVXLW6Tgg/yfhfjrEwSg=";
-+  cargoSha256 = "sha256-6P1c4U70V/dP8U2K0FBf7P4BkQXf9U5AQ0IT+XEWTkw=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     CoreServices
+###### Notify maintainers
+
+maintainers: ???
+
+###### Note for maintainers
+
+`bootstrap_cmds`, for example, is given at version 121, but fails to download from every machine I've tried:
+```
+wget http://www.opensource.apple.com/tarballs/bootstrap_cmds/bootstrap_cmds-121.tar.gz
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/201348
