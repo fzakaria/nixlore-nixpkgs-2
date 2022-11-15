@@ -1,15 +1,20 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonvpn-gui: add meta.mainProgram
-Date: Tue, 15 Nov 2022 16:40:01 +0000
-Message-ID: <201337.merged.1668530401@nixpkgs.nixlore.dev>
-In-Reply-To: <201337@nixpkgs.nixlore.dev>
-References: <201337@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] protonvpn-gui: add meta.mainProgram
+Date: Tue, 15 Nov 2022 16:45:52 +0000
+Message-ID: <201341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201337
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201341
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea5dd5d6affb9d70071c09e8e18e6afbb15635a8.
+Bot-based backport to `release-22.05`, triggered by a label in #201337.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/201341
+base-commit: 90ac6ad7d65c8486ee69f45dc695341933becedf
