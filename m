@@ -1,42 +1,65 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_mozillavpn:_2.10.1_=E2=86=92_2.11.0?=
-Date: Tue, 15 Nov 2022 00:54:07 +0000
-Message-ID: <201264@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_mozillavpn:_2.10.1_=E2=86=92_2.11.0?=
+Date: Tue, 15 Nov 2022 00:54:08 +0000
+Message-ID: <201264.patch.a0e343a61b42@nixpkgs.nixlore.dev>
+In-Reply-To: <201264@nixpkgs.nixlore.dev>
+References: <201264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201264/commits/a0e343a61b42d53cca4c9633080612d69b684d2f
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Upgrade the Mozilla VPN client from 2.10.1 to 2.11.0.
-https://github.com/mozilla-mobile/mozilla-vpn-client/releases/tag/v2.11.0
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201264
-base-commit: cac5c55ed46c606e20f86a07e3194e6d9bcb382b
+ pkgs/tools/networking/mozillavpn/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/networking/mozillavpn/default.nix b/pkgs/tools/networking/mozillavpn/default.nix
+index d8641cb29d94..b3e60ec45de8 100644
+--- a/pkgs/tools/networking/mozillavpn/default.nix
++++ b/pkgs/tools/networking/mozillavpn/default.nix
+@@ -21,13 +21,13 @@
+ 
+ let
+   pname = "mozillavpn";
+-  version = "2.10.1";
++  version = "2.11.0";
+   src = fetchFromGitHub {
+     owner = "mozilla-mobile";
+     repo = "mozilla-vpn-client";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-am2acceDig7tjhkO5GiWfvkq0Mabyxedbc8mR49SXBU=";
++    hash = "sha256-QXxZ6RQwXrVsaZRkW13r7aoz8iHxuT0nW/2aFDpLLzU=";
+   };
+ 
+   netfilter-go-modules = (buildGoModule {
+@@ -40,14 +40,14 @@ let
+     inherit src;
+     name = "${pname}-${version}-extension-bridge";
+     preBuild = "cd extension/bridge";
+-    hash = "sha256-sw6iylh3SgCDA1z/xvwNGWrCU2xr7IVPUL4fdOi43lc=";
++    hash = "sha256-BRUUEDIVQoF+FuKnoBzFbMyeGOgGb6/boYSaftZPF2U=";
+   };
+ 
+   signatureDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}-signature";
+     preBuild = "cd signature";
+-    hash = "sha256-gBJIzTTo6i415aHwUsBriokUt2K/r55QCpC6Tv8GXh4=";
++    hash = "sha256-oSO7KS4aBwSVYIyxmWTXKn0CL9t6CDR/hx+0+nbf/dM=";
+   };
+ 
+ in
+@@ -108,7 +108,7 @@ stdenv.mkDerivation {
+     substituteInPlace extension/CMakeLists.txt \
+       --replace '/etc' "$out/etc"
+ 
+-    substituteInPlace src/connectionbenchmark/benchmarktaskdownload.cpp \
++    substituteInPlace src/connectionbenchmark/benchmarktasktransfer.cpp \
+       --replace 'QT_VERSION >= 0x060400' 'false'
+ 
+     ln -s '${netfilter-go-modules}' linux/netfilter/vendor
