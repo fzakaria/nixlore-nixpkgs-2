@@ -1,36 +1,61 @@
-From: "Emmanuel Rosa" <emmanuelrosa@protonmail.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sparrow: 1.7.0 -> 1.7.1
-Date: Tue, 15 Nov 2022 13:54:25 +0000
-Message-ID: <201321.patch.cd8a3ee00022@nixpkgs.nixlore.dev>
-In-Reply-To: <201321@nixpkgs.nixlore.dev>
-References: <201321@nixpkgs.nixlore.dev>
+Subject: compass fails when executed
+Date: Tue, 15 Nov 2022 13:56:21 +0000
+Message-ID: <201322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201321/commits/cd8a3ee0002268a0011a99ef7da3f20a5d6c27b2
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201322
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/sparrow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+After building `compass`, I tried to run it, but got an error (see Screenshots).
 
-diff --git a/pkgs/applications/blockchains/sparrow/default.nix b/pkgs/applications/blockchains/sparrow/default.nix
-index d6e437f51ae0..85d5abdd178c 100644
---- a/pkgs/applications/blockchains/sparrow/default.nix
-+++ b/pkgs/applications/blockchains/sparrow/default.nix
-@@ -20,11 +20,11 @@
- 
- let
-   pname = "sparrow";
--  version = "1.7.0";
-+  version = "1.7.1";
- 
-   src = fetchurl {
-     url = "https://github.com/sparrowwallet/${pname}/releases/download/${version}/${pname}-${version}-x86_64.tar.gz";
--    sha256 = "1rrf5xba733c2vxgd7bf164iswc66ggp64ywh79d0vf188imzmwr";
-+    sha256 = "0q31b4ncvbhr9gb47wplphg43pwlg5vpd1b12qiidqlrkgm2vjy8";
-   };
- 
-   launcher = writeScript "sparrow" ''
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. On nixpkgs repository, run `nix-build -A compass`
+2. Run `./result/bin/compass --help`
+
+### Expected behavior
+Successful execution of `compass`
+
+### Screenshots
+```
+> ./result/bin/compass --help
+[DEPRECATED] This Gemfile does not include an explicit global source. Not using an explicit global source may result in a different lockfile being generated depending on the gems you have installed locally before bundler is run. Instead, define a global source in your Gemfile like this: source "https://rubygems.org".
+Traceback (most recent call last):
+        3: from ./result/bin/compass:33:in `<main>'
+        2: from /nix/store/dk3x8fzbgy10r6s346sfhq4vaazvxz1r-bundler-2.3.24/lib/ruby/gems/2.7.0/gems/bundler-2.3.24/lib/bundler.rb:161:in `setup'
+        1: from /nix/store/dk3x8fzbgy10r6s346sfhq4vaazvxz1r-bundler-2.3.24/lib/ruby/gems/2.7.0/gems/bundler-2.3.24/lib/bundler/runtime.rb:13:in `setup'
+/nix/store/dk3x8fzbgy10r6s346sfhq4vaazvxz1r-bundler-2.3.24/lib/ruby/gems/2.7.0/gems/bundler-2.3.24/lib/bundler/definition.rb:403:in `ensure_equivalent_gemfile_and_lockfile': You are trying to install in deployment mode after changing (Bundler::ProductionError)
+your Gemfile. Run `bundle install` elsewhere and add the
+updated ../../../../../nix/store/hg2pz2272byv73crcz42725s3zhb3125-gemfile-and-lockfile/Gemfile.lock to version control.
+
+If this is a development machine, remove the /nix/store/hg2pz2272byv73crcz42725s3zhb3125-gemfile-and-lockfile/Gemfile freeze 
+by running ``.
+
+The list of sources changed
+```
+### Notify maintainers
+
+@offlinehacker @nicknovitski @manveru
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+> nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/jkv35nzx1nh8g0d5p94k8i4zjg8j8i37-nix-info
+copying path '/nix/store/jkv35nzx1nh8g0d5p94k8i4zjg8j8i37-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.77, NixOS, 22.11 (Raccoon), 22.11.20221109.872fcee`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/201322
