@@ -1,47 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] firefox-unwrapped: 106.0.5 -> 107.0
-Date: Tue, 15 Nov 2022 16:55:42 +0000
-Message-ID: <201344.patch.f3a8bb1ec80d@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] firefox{,-bin}, thunderbird{,-bin}: Set meta.changelog
+Date: Tue, 15 Nov 2022 16:55:43 +0000
+Message-ID: <201344.patch.8ec89ef1b50d@nixpkgs.nixlore.dev>
 In-Reply-To: <201344@nixpkgs.nixlore.dev>
 References: <201344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201344/commits/f3a8bb1ec80dc68f24cfd832f032c53729c23f5f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201344/commits/8ec89ef1b50dd4602a72e6fd8842924f8e56482d
 X-GitHub-Login: natto1784
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mozilla.org/en-US/firefox/107.0/releasenotes/
 ---
- .../networking/browsers/firefox/packages.nix        | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ pkgs/applications/networking/browsers/firefox-bin/default.nix   | 1 +
+ pkgs/applications/networking/browsers/firefox/packages.nix      | 2 ++
+ .../networking/mailreaders/thunderbird-bin/default.nix          | 1 +
+ .../networking/mailreaders/thunderbird/packages.nix             | 1 +
+ 4 files changed, 5 insertions(+)
 
+diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+index d6b78a90fecf..3048f047485e 100644
+--- a/pkgs/applications/networking/browsers/firefox-bin/default.nix
++++ b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+@@ -204,6 +204,7 @@ stdenv.mkDerivation {
+         else "https://archive.mozilla.org/pub/firefox/releases/";
+   };
+   meta = with lib; {
++    changelog = "https://www.mozilla.org/en-US/firefox/${version}/releasenotes/";
+     description = "Mozilla Firefox, free web browser (binary package)";
+     homepage = "https://www.mozilla.org/firefox/";
+     license = licenses.mpl20;
 diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 66be12488847..09c2354c51ff 100644
+index 09c2354c51ff..808b0831f821 100644
 --- a/pkgs/applications/networking/browsers/firefox/packages.nix
 +++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -3,21 +3,12 @@
- rec {
-   firefox = buildMozillaMach rec {
-     pname = "firefox";
--    version = "106.0.5";
-+    version = "107.0";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "879b054340d632c5d972888ceb67da0d02f28f6755e9683c8e4e7fb71b55bde0e588b98e24bae448ffea8ddd3e30c44dc0563554ecd69506862796a64ca040d7";
-+      sha512 = "4b442631079a13e1d11223499b1d8daf622d9d84b38898f9084670ddcb5738b73e0d967a5050d5930bf862aa69e8d46ebf6d751ac6d0f075a1d75ff4738bdb6e";
+@@ -10,6 +10,7 @@ rec {
      };
  
--    # This patch could be applied anywhere (just rebuild, no effect)
--    extraPatches = lib.optionals stdenv.isAarch64 [
--      (fetchpatch { # https://bugzilla.mozilla.org/show_bug.cgi?id=1791275
--        name = "no-sysctl-aarch64.patch";
--        url = "https://hg.mozilla.org/mozilla-central/raw-rev/0efaf5a00aaceeed679885e4cd393bd9a5fcd0ff";
--        hash = "sha256-wS/KufeLFxCexQalGGNg8+vnQhzDiL79OLt8FtL/JJ8=";
--      })
--    ];
--
      meta = {
++      changelog = "https://www.mozilla.org/en-US/firefox/${version}/releasenotes/";
        description = "A web browser built from Firefox source tree";
        homepage = "http://www.mozilla.com/en-US/firefox/";
+       maintainers = with lib.maintainers; [ lovesegfault hexa ];
+@@ -36,6 +37,7 @@ rec {
+     };
+ 
+     meta = {
++      changelog = "https://www.mozilla.org/en-US/firefox/${lib.removeSuffix "esr" version}/releasenotes/";
+       description = "A web browser built from Firefox Extended Support Release source tree";
+       homepage = "http://www.mozilla.com/en-US/firefox/";
+       maintainers = with lib.maintainers; [ hexa ];
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix b/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
+index 1630a8612bb1..ff93dd61351d 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
+@@ -205,6 +205,7 @@ stdenv.mkDerivation {
+   };
+ 
+   meta = with lib; {
++    changelog = "https://www.thunderbird.net/en-US/thunderbird/${version}/releasenotes/";
+     description = "Mozilla Thunderbird, a full-featured email client (binary package)";
+     homepage = "http://www.mozilla.org/thunderbird/";
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+index 36373e08c86f..b9eaf73043db 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
+@@ -19,6 +19,7 @@ rec {
+     ];
+ 
+     meta = with lib; {
++      changelog = "https://www.thunderbird.net/en-US/thunderbird/${version}/releasenotes/";
+       description = "A full-featured e-mail client";
+       homepage = "https://thunderbird.net/";
+       maintainers = with maintainers; [ eelco lovesegfault pierron vcunat ];
