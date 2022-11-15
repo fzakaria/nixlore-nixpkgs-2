@@ -1,43 +1,35 @@
-From: "Ivan Jager" <aij+git@mrph.org>
+From: =?utf-8?q?PedroHLC_=E2=98=AD?= <root@pedrohlc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] flightgear: Fix missing libcurl depedency
-Date: Tue, 15 Nov 2022 16:55:28 +0000
-Message-ID: <201344.patch.adb974783185@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] sublime4: 4142 -> 4143
+Date: Tue, 15 Nov 2022 16:55:29 +0000
+Message-ID: <201344.patch.98fb73549339@nixpkgs.nixlore.dev>
 In-Reply-To: <201344@nixpkgs.nixlore.dev>
 References: <201344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201344/commits/adb9747831855c4ead513c7d558b4d1ac40f56ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201344/commits/98fb73549339eba604eb59ca729042bff1dd18c4
 X-GitHub-Login: natto1784
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this I get
-
-    /run/current-system/sw/bin/fgfs: error while loading shared libraries: libcurl.so.4: cannot open shared object file: No such file or directory
 ---
- pkgs/games/flightgear/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/sublime/4/packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/games/flightgear/default.nix b/pkgs/games/flightgear/default.nix
-index c927bc9fb431..bf94dfa067f6 100644
---- a/pkgs/games/flightgear/default.nix
-+++ b/pkgs/games/flightgear/default.nix
-@@ -2,7 +2,7 @@
- , freeglut, freealut, libGLU, libGL, libICE, libjpeg, openal, openscenegraph, plib
- , libSM, libunwind, libX11, xorgproto, libXext, libXi
- , libXmu, libXt, simgear, zlib, boost, cmake, libpng, udev, fltk13, apr
--, makeDesktopItem, qtbase, qtdeclarative, glew
-+, makeDesktopItem, qtbase, qtdeclarative, glew, curl
- }:
+diff --git a/pkgs/applications/editors/sublime/4/packages.nix b/pkgs/applications/editors/sublime/4/packages.nix
+index 0972edbfe55a..d5a37aee5a47 100644
+--- a/pkgs/applications/editors/sublime/4/packages.nix
++++ b/pkgs/applications/editors/sublime/4/packages.nix
+@@ -5,9 +5,9 @@ let
+ in
+   {
+     sublime4 = common {
+-      buildVersion = "4142";
+-      x64sha256 = "JrFL17trcsUcS/bYbSbMhTnSMyla6AkoMII2lt2nAwY=";
+-      aarch64sha256 = "r6bxOYXVA2RAo8prdBQ7/gSNKFPmwDW5osblIE0azT4=";
++      buildVersion = "4143";
++      x64sha256 = "fehiw40ZNnQUEXEQMo3e11SscJ/tVMjMXLBzfIlMBzw=";
++      aarch64sha256 = "4zpNHVEHO98vHcWTbqmwlrB4+HIwoQojeQvq7nAqSpM=";
+     } {};
  
- let
-@@ -57,7 +57,7 @@ stdenv.mkDerivation rec {
-     freeglut freealut libGLU libGL libICE libjpeg openal openscenegraph plib
-     libSM libunwind libX11 xorgproto libXext libXi
-     libXmu libXt simgear zlib boost libpng udev fltk13 apr qtbase
--    glew qtdeclarative
-+    glew qtdeclarative curl
-   ];
- 
-   postInstall = ''
+     sublime4-dev = common {
