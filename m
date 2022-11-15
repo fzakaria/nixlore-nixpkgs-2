@@ -1,12 +1,12 @@
 From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/doc: render option values using `lib.generators.toPretty`
-Date: Tue, 15 Nov 2022 09:46:19 +0000
-Message-ID: <199363.rc1022566912@nixpkgs.nixlore.dev>
+Date: Tue, 15 Nov 2022 10:06:37 +0000
+Message-ID: <199363.rc1022590133@nixpkgs.nixlore.dev>
 In-Reply-To: <199363.rc1021685602@nixpkgs.nixlore.dev>
 References: <199363@nixpkgs.nixlore.dev> <199363.rc1021685602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199363#discussion_r1022566912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199363#discussion_r1022590133
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +              type = with types; nullOr (strMatching "[a-zA-Z0-9._+-]+");
 > +              default = null;
 
-Actually, here's an alternative: introduce a new `moduleSources` option with the "ideal" type (attrsOf {prefix, urlFor}), and add a `mkChangedOptionModule` that maps paths from `extraModuleSources` to attributes in `moduleSources` using the mechanism proposed by @roberth (basename of prefix minus store hash), which comes with a warning. Seems like the best of all worlds?
+I guess this will break if someone has two paths named `source`, which is quite likely...
+
+We could leave the store hash be, which sort of defeats the point `extraModuleSources` was [originally](https://github.com/NixOS/nixpkgs/pull/81557) intended for, but at least users will be warned?
