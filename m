@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gammu: fix script dependencies on bash and dialog
-Date: Tue, 15 Nov 2022 09:48:30 +0000
-Message-ID: <199581.merged.1668505710@nixpkgs.nixlore.dev>
-In-Reply-To: <199581@nixpkgs.nixlore.dev>
-References: <199581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/security/wrappers: simplifications and a fix for #98863
+Date: Tue, 15 Nov 2022 10:19:47 +0000
+Message-ID: <199599.c1315097152@nixpkgs.nixlore.dev>
+In-Reply-To: <199599@nixpkgs.nixlore.dev>
+References: <199599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199581
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199599#issuecomment-1315097152
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85d6b3990def7eef45f4502a82496de02a02b6e8.
+I think we have quite a few optional setuid wrappers even in NixOS options, so needing to fetch GCC for them is still a regression. Of course, for my system I need GCC anyway…
+
+`/proc/self/exe` could be used by _concatenating_ the path to the executable, not replacing inside, but this assumes things about `/proc` (although if `/proc` is not mounted on NixOS, things are probably broken anyway?)
+
+sed-replacing a string after checking it is indeed present and unique might be safe until linkers start implementing something very unexpected.
