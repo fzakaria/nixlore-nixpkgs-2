@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform-providers.gitlab: 3.18.0 -> 3.19.0
-Date: Tue, 15 Nov 2022 12:15:25 +0000
-Message-ID: <200642.merged.1668514525@nixpkgs.nixlore.dev>
-In-Reply-To: <200642@nixpkgs.nixlore.dev>
-References: <200642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/tests: add ROCm and amdvlk tests
+Date: Tue, 15 Nov 2022 12:24:18 +0000
+Message-ID: <200757.c1315239296@nixpkgs.nixlore.dev>
+In-Reply-To: <200757@nixpkgs.nixlore.dev>
+References: <200757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200642
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200757#issuecomment-1315239296
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c78dfbcf6ff0c97e7aa13ce34bd94e03a24d7e5f.
+Putting the tests under the packages is a good idea to keep `nixos/tests` clean.
+
+I added `makeImpureTests` to `pkgs`, like you suggested.
