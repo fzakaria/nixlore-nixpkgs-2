@@ -1,59 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] python310Packages.griffe: 0.23.0 -> 0.24.0
-Date: Tue, 15 Nov 2022 16:55:41 +0000
-Message-ID: <201344.patch.376bd0ebe095@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] firefox-unwrapped: 106.0.5 -> 107.0
+Date: Tue, 15 Nov 2022 16:55:42 +0000
+Message-ID: <201344.patch.f3a8bb1ec80d@nixpkgs.nixlore.dev>
 In-Reply-To: <201344@nixpkgs.nixlore.dev>
 References: <201344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201344/commits/376bd0ebe0953a61b174482b258d6df10d556a88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201344/commits/f3a8bb1ec80dc68f24cfd832f032c53729c23f5f
 X-GitHub-Login: natto1784
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://www.mozilla.org/en-US/firefox/107.0/releasenotes/
 ---
- pkgs/development/python-modules/griffe/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ .../networking/browsers/firefox/packages.nix        | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/griffe/default.nix b/pkgs/development/python-modules/griffe/default.nix
-index bc481493ef2a..6b737e883479 100644
---- a/pkgs/development/python-modules/griffe/default.nix
-+++ b/pkgs/development/python-modules/griffe/default.nix
-@@ -2,6 +2,7 @@
- , aiofiles
- , buildPythonPackage
- , cached-property
-+, colorama
- , fetchFromGitHub
- , git
- , pdm-pep517
-@@ -11,7 +12,7 @@
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index 66be12488847..09c2354c51ff 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -3,21 +3,12 @@
+ rec {
+   firefox = buildMozillaMach rec {
+     pname = "firefox";
+-    version = "106.0.5";
++    version = "107.0";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
+-      sha512 = "879b054340d632c5d972888ceb67da0d02f28f6755e9683c8e4e7fb71b55bde0e588b98e24bae448ffea8ddd3e30c44dc0563554ecd69506862796a64ca040d7";
++      sha512 = "4b442631079a13e1d11223499b1d8daf622d9d84b38898f9084670ddcb5738b73e0d967a5050d5930bf862aa69e8d46ebf6d751ac6d0f075a1d75ff4738bdb6e";
+     };
  
- buildPythonPackage rec {
-   pname = "griffe";
--  version = "0.23.0";
-+  version = "0.24.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +21,7 @@ buildPythonPackage rec {
-     owner = "mkdocstrings";
-     repo = pname;
-     rev = version;
--    hash = "sha256-eoWOkAwAd3ab9+uUfAdrYhkheibfGYkuoNQX/3nS57w=";
-+    hash = "sha256-Gcht9pmh15dvSHRsG9y82l4HoJ7l/gxbmrRh7Jow2Bs=";
-   };
- 
-   postPatch = ''
-@@ -34,7 +35,9 @@ buildPythonPackage rec {
-     pdm-pep517
-   ];
- 
--  propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [
-+  propagatedBuildInputs = [
-+    colorama
-+  ] ++ lib.optionals (pythonOlder "3.8") [
-     cached-property
-   ];
- 
+-    # This patch could be applied anywhere (just rebuild, no effect)
+-    extraPatches = lib.optionals stdenv.isAarch64 [
+-      (fetchpatch { # https://bugzilla.mozilla.org/show_bug.cgi?id=1791275
+-        name = "no-sysctl-aarch64.patch";
+-        url = "https://hg.mozilla.org/mozilla-central/raw-rev/0efaf5a00aaceeed679885e4cd393bd9a5fcd0ff";
+-        hash = "sha256-wS/KufeLFxCexQalGGNg8+vnQhzDiL79OLt8FtL/JJ8=";
+-      })
+-    ];
+-
+     meta = {
+       description = "A web browser built from Firefox source tree";
+       homepage = "http://www.mozilla.com/en-US/firefox/";
