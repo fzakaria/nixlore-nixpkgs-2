@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "malbarbo" <malbarbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apitrace: 7.1.old -> 11.1
-Date: Tue, 15 Nov 2022 20:45:45 +0000
-Message-ID: <201032.rc1023242541@nixpkgs.nixlore.dev>
-In-Reply-To: <201032.rc1020971053@nixpkgs.nixlore.dev>
-References: <201032@nixpkgs.nixlore.dev> <201032.rc1020971053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scryer-prolog: 0.9.0 -> 0.9.1
+Date: Tue, 15 Nov 2022 20:52:25 +0000
+Message-ID: <201054.rc1023247634@nixpkgs.nixlore.dev>
+In-Reply-To: <201054.patch.1a0449aba32c@nixpkgs.nixlore.dev>
+References: <201054@nixpkgs.nixlore.dev> <201054.patch.1a0449aba32c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201032#discussion_r1023242541
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201054#discussion_r1023247634
+X-GitHub-Login: malbarbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/apitrace/default.nix b/pkgs/applications/graphics/apitrace/default.nix
-> @@ -1,27 +1,37 @@
+> diff --git a/pkgs/development/compilers/scryer-prolog/default.nix b/pkgs/development/compilers/scryer-prolog/default.nix
+> @@ -13,30 +13,21 @@
 > [...]
-> -    sha256 = "11bwb0l8cr1bf9bj1s6cbmi77d5fy4qrphj9cgmcd8jpa862anp5";
-> -    rev = "26966134f15d28f6b4a9a0a560017b3ba36d60bf";
-> -    repo = "apitrace";
->      owner = "apitrace";
-> +    repo = "apitrace";
-> +    rev = version;
-> +    hash = "sha256-rvC6iVWNNxH11hzQvRTo+SQi9jEUCPWGSdJmKJe9SQ0=";
-> +    fetchSubmodules = true;
+> -    })
+>    ];
+>  
+> -  cargoSha256 = "nqAHVXAmTW9mdE2L2yhpOTz16JbYgQUmCgiFq9pBzUU=";
+> +  cargoSha256 = "A6HtvxGTjJliDMUSGkQKB13FRyfBU4EPvrlZ97ic0Ic=";
+>  
+>    nativeBuildInputs = [ pkg-config rustfmt];
+>    buildInputs = [ openssl gmp libmpc mpfr ];
 
-Maybe that would be better than trusting upstream to update those dependencies and fix CVEs?
+openssl must be remove here.
