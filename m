@@ -1,21 +1,17 @@
-From: "jyooru" <jyooru@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] minecraftServers: add Fabric modloader
-Date: Tue, 15 Nov 2022 11:49:00 +0000
-Message-ID: <199893.c1315198711@nixpkgs.nixlore.dev>
-In-Reply-To: <199893@nixpkgs.nixlore.dev>
-References: <199893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mastodon: 3.5.3 -> 4.0.2
+Date: Tue, 15 Nov 2022 12:07:43 +0000
+Message-ID: <199869.c1315220782@nixpkgs.nixlore.dev>
+In-Reply-To: <199869@nixpkgs.nixlore.dev>
+References: <199869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199893#issuecomment-1315198711
-X-GitHub-Login: jyooru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199869#issuecomment-1315220782
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welcome to nixpkgs, @K1aymore!
+> Would it be too much work to have `mastodon_3` on version 3.5.5 in parallel? So people could downgrade or delay upgrade easily?
 
-Currently, all Minecraft servers released in nixpkgs are automatically updated using [minecraft-servers/update.py](https://github.com/NixOS/nixpkgs/blob/master/pkgs/games/minecraft-servers/update.py). Did you use any code to generate the servers.json? if so, it would be great if you could add it to the folder.
-
-If the forge servers don't work, it's best to just remove them.
-
-I'm also maintaining the snapshots and some modded versions in [my nix-minecraft-servers repo](https://github.com/jyooru/nix-minecraft-servers). I need to update the servers in nixpkgs with my changes for a while now - jyooru/nix-minecraft-servers#62. If you'd like, you could open a PR there for when I merge the packages in that repository back into nixpkgs.
+I'd rather not maintain a second release, as I don't see the benefit. The way I see it nobody wants to run the old version for a long time, but only may want to delay the release a bit? This is much more easiliy achieveable by using a Nixpkgs pin (e.g. as a flake input) and then overriding mastodon in an overlay.
