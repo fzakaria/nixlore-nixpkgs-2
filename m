@@ -1,18 +1,15 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: Fix fsck with systemd 251.6 and later
-Date: Tue, 15 Nov 2022 02:40:18 +0000
-Message-ID: <201266.c1314682696@nixpkgs.nixlore.dev>
-In-Reply-To: <201266@nixpkgs.nixlore.dev>
-References: <201266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.0.117 -> 0.0.118
+Date: Tue, 15 Nov 2022 02:47:43 +0000
+Message-ID: <201243.merged.1668480463@nixpkgs.nixlore.dev>
+In-Reply-To: <201243@nixpkgs.nixlore.dev>
+References: <201243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201266#issuecomment-1314682696
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201243
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugh! Thanks!
-I guess we ought to add nixosTests.fsck somewhere in a passthru test... LGTM but haven't tested
-
-@ofborg build nixosTests.fsck
+Merged into master as 73982c518162d949c28607d9e1547df691980247.
