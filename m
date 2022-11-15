@@ -1,15 +1,15 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qgis fails to build with "error: 'QVariant sipQgsSettingsEntryColor::convertToVariant(const QVariant&) const' marked 'override', but does not override" and other errors
-Date: Mon, 14 Nov 2022 23:48:57 +0000
-Message-ID: <196432.c1314560492@nixpkgs.nixlore.dev>
-In-Reply-To: <196432@nixpkgs.nixlore.dev>
-References: <196432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pantheon.elementary-default-settings: add files dock item
+Date: Tue, 15 Nov 2022 01:06:51 +0000
+Message-ID: <196096.merged.1668474411@nixpkgs.nixlore.dev>
+In-Reply-To: <196096@nixpkgs.nixlore.dev>
+References: <196096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196432#issuecomment-1314560492
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196096
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would suggest to bump sip, since that is something we will have to do eventually. We should fall back on reverting the other two commits only if that doesn't work out.
+Merged into master as 84ead61b7a21da0229a4fa74a7aec856e3a440d0.
