@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "joshchngs" <joshchngs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyctl: 0.0.430 -> 0.0.431
-Date: Tue, 15 Nov 2022 02:35:36 +0000
-Message-ID: <201269.patch.b2a6caa5cbbc@nixpkgs.nixlore.dev>
-In-Reply-To: <201269@nixpkgs.nixlore.dev>
-References: <201269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libcxx: link correct libcxxabi version
+Date: Tue, 15 Nov 2022 02:35:42 +0000
+Message-ID: <201268.c1314679852@nixpkgs.nixlore.dev>
+In-Reply-To: <201268@nixpkgs.nixlore.dev>
+References: <201268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201269/commits/b2a6caa5cbbc73a6a10b7937c6cc650b865fa86f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201268#issuecomment-1314679852
+X-GitHub-Login: joshchngs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/flyctl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-index 816ee72f28be..fc469acb27c5 100644
---- a/pkgs/development/web/flyctl/default.nix
-+++ b/pkgs/development/web/flyctl/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.0.430";
-+  version = "0.0.431";
- 
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    sha256 = "sha256-XlUg0FNQw8IuZ5biMILy53FJ9s84+M/VdACSbBwGKG0=";
-+    sha256 = "sha256-X3zKD5AyLYNhVtNpvGShbXjX+bNN7xYjVSfs1TqhgeQ=";
-   };
- 
-   vendorSha256 = "sha256-pc9+m6oZGYBqDwE642HB4Ku549L3bMA52jWSmzV3tHc=";
+@stephank FYI I tried to pass in cctools to get an absolute path to `otool`, but it just caused horrific breakages. I didn't look into it much, but the build stdenv wasn't able to compile its test programs because the C headers were messed up.
