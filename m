@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_mindustry:_126.2_=E2=86=92_140.4?=
-Date: Tue, 15 Nov 2022 07:31:31 +0000
-Message-ID: <200743.c1314899345@nixpkgs.nixlore.dev>
-In-Reply-To: <200743@nixpkgs.nixlore.dev>
-References: <200743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.asyncio-mqtt: 0.13.0 -> 0.14.0, python310Packages.aiomysensors: 0.3.2 -> 0.3.3
+Date: Tue, 15 Nov 2022 07:40:12 +0000
+Message-ID: <200902.merged.1668498012@nixpkgs.nixlore.dev>
+In-Reply-To: <200902@nixpkgs.nixlore.dev>
+References: <200902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200743#issuecomment-1314899345
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200902
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@twitchyliquid64 what happens if add something like [this](https://github.com/NixOS/nixpkgs/blob/f0609d6c0571e7e4e7169a1a2030319950262bf9/pkgs/games/shattered-pixel-dungeon/default.nix#L71) to `installPhase`?
+Merged into master as 112206ebf494780363613f6482fca0da41c0c3dd.
