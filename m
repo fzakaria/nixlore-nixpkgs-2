@@ -1,34 +1,15 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfce.xfce4-settings: 4.16.4 -> 4.16.5
-Date: Tue, 15 Nov 2022 12:25:02 +0000
-Message-ID: <201308.patch.f478baba650b@nixpkgs.nixlore.dev>
-In-Reply-To: <201308@nixpkgs.nixlore.dev>
-References: <201308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] python3Packages.slixmpp: 1.8.2 -> 1.8.3
+Date: Tue, 15 Nov 2022 12:25:07 +0000
+Message-ID: <201258.merged.1668515107@nixpkgs.nixlore.dev>
+In-Reply-To: <201258@nixpkgs.nixlore.dev>
+References: <201258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201308/commits/f478baba650b3374a82f17ff3534794a7c36a78e
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201258
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/xfce/core/xfce4-settings/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/xfce/core/xfce4-settings/default.nix b/pkgs/desktops/xfce/core/xfce4-settings/default.nix
-index 6218cfcaea04..bf003fca5a47 100644
---- a/pkgs/desktops/xfce/core/xfce4-settings/default.nix
-+++ b/pkgs/desktops/xfce/core/xfce4-settings/default.nix
-@@ -5,9 +5,9 @@
- mkXfceDerivation {
-   category = "xfce";
-   pname = "xfce4-settings";
--  version = "4.16.4";
-+  version = "4.16.5";
- 
--  sha256 = "sha256-w/wnLa3NuOV/2LlDPMCEG3z+k3pW+MPHtqx5L5NdOJs=";
-+  sha256 = "sha256-ZVQw/oqN+jCOWj8O+1ldVCvbzY+QcebaQI5oFOdMOew=";
- 
-   postPatch = ''
-     for f in xfsettingsd/pointers.c dialogs/mouse-settings/main.c; do
+Merged into release-22.05 as 90ac6ad7d65c8486ee69f45dc695341933becedf.
