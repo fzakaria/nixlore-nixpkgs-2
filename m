@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libreddit: 0.23.1 -> 0.24.0
-Date: Tue, 15 Nov 2022 12:56:50 +0000
-Message-ID: <201313.patch.d6e3679cc543@nixpkgs.nixlore.dev>
-In-Reply-To: <201313@nixpkgs.nixlore.dev>
-References: <201313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-telegram: fix build
+Date: Tue, 15 Nov 2022 12:57:32 +0000
+Message-ID: <201253.rc1022756159@nixpkgs.nixlore.dev>
+In-Reply-To: <201253.rc1022226186@nixpkgs.nixlore.dev>
+References: <201253@nixpkgs.nixlore.dev> <201253.rc1022226186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201313/commits/d6e3679cc543200b0da5318190edb65f717a4d08
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201253#discussion_r1022756159
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/libreddit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/servers/mautrix-telegram/default.nix b/pkgs/servers/mautrix-telegram/default.nix
+> @@ -33,6 +33,11 @@ in python.pkgs.buildPythonPackage rec {
+> 
+>    patches = [ ./0001-Re-add-entrypoint.patch ];
+> 
+> +  postPatch = ''
+> +    substituteInPlace requirements.txt \
+> +      --replace "asyncpg>=0.20,<0.27" "asyncpg>=0.20"
+> +  '';
 
-diff --git a/pkgs/servers/libreddit/default.nix b/pkgs/servers/libreddit/default.nix
-index bbed7c931f1b..cb3770339068 100644
---- a/pkgs/servers/libreddit/default.nix
-+++ b/pkgs/servers/libreddit/default.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "libreddit";
--  version = "0.23.1";
-+  version = "0.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "libreddit";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-qO9AgEAm+wK8LAlUOYIKYTXJYT3yz65UWAFTf711+5w=";
-+    hash = "sha256-I/LPCPAZLltb55TBBS3NE2oU97Dx3L/dHLaEVkVBTGA=";
-   };
- 
--  cargoSha256 = "sha256-ApZLYKavYt1Zp7qvdbhBXPBj7qv/D/oZp5lK2sfWnDI=";
-+  cargoSha256 = "sha256-0Udwnvf60sumAeGtaxyiHbkWYMvNjwcWX9W1m3CUvb8=";
- 
-   buildInputs = lib.optional stdenv.isDarwin [
-     Security
+Nope, it doesn't work: https://gist.github.com/azahi/27bda72429393ee5a139b776be8ba777
+I did
+```nix
+nativeBuildInputs = [ python.pkgs.pythonRelaxDepsHook ];
+pythonRelaxDeps = [ "asyncpg" ];
+```
