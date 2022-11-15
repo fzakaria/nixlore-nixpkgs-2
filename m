@@ -1,54 +1,25 @@
-From: "aszlig" <aszlig@nix.build>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos: Fix fsck with systemd 251.6 and later
-Date: Tue, 15 Nov 2022 01:21:54 +0000
-Message-ID: <201266.patch.d9b1bde390eb@nixpkgs.nixlore.dev>
-In-Reply-To: <201266@nixpkgs.nixlore.dev>
-References: <201266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-telegram: fix build
+Date: Tue, 15 Nov 2022 01:30:01 +0000
+Message-ID: <201253.rc1022226186@nixpkgs.nixlore.dev>
+In-Reply-To: <201253.patch.9f52572d09a9@nixpkgs.nixlore.dev>
+References: <201253@nixpkgs.nixlore.dev> <201253.patch.9f52572d09a9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201266/commits/d9b1bde390eb133a3da66c8abd902ea2b754938c
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201253#discussion_r1022226186
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 251.6 of systemd introduced a small change[1] that now checks
-whether the fsck command is available in *addition* to the filesystem
-specific fsck.$fsname executable.
+> diff --git a/pkgs/servers/mautrix-telegram/default.nix b/pkgs/servers/mautrix-telegram/default.nix
+> @@ -33,6 +33,11 @@ in python.pkgs.buildPythonPackage rec {
+> 
+>    patches = [ ./0001-Re-add-entrypoint.patch ];
+> 
+> +  postPatch = ''
+> +    substituteInPlace requirements.txt \
+> +      --replace "asyncpg>=0.20,<0.27" "asyncpg>=0.20"
+> +  '';
 
-When bumping systemd to version 251.7 on our side[2], we introduced that
-change. This subsequently caused our "fsck" test to fail and it looks
-like this was an oversight during the pull request[3] introducing the
-bump.
-
-Since the fsck wrapper binary is in util-linux, I decided to address
-this by adding util-linux to fsPackages because util-linux is already
-part of the closure of any NixOS system so the impact should be pretty
-low.
-
-[1]: https://github.com/systemd/systemd-stable/commit/73db7d99323c236625656f906eb4e429613d324b
-[2]: https://github.com/NixOS/nixpkgs/commit/844a08cc06b5c0703ba37f2318ef5b7d90665d04
-[3]: https://github.com/NixOS/nixpkgs/pull/199618
-
-Signed-off-by: aszlig <aszlig@nix.build>
----
- nixos/modules/tasks/filesystems.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
-index 399ea9eabe08..97f02a8c963a 100644
---- a/nixos/modules/tasks/filesystems.nix
-+++ b/nixos/modules/tasks/filesystems.nix
-@@ -300,7 +300,11 @@ in
-     boot.supportedFilesystems = map (fs: fs.fsType) fileSystems;
- 
-     # Add the mount helpers to the system path so that `mount' can find them.
--    system.fsPackages = [ pkgs.dosfstools ];
-+    system.fsPackages = [
-+      pkgs.dosfstools
-+      # This is needed for the main fsck utility wrapping the fs-specific ones.
-+      pkgs.util-linux
-+    ];
- 
-     environment.systemPackages = with pkgs; [ fuse3 fuse ] ++ config.system.fsPackages;
- 
+Can't we use `pythonRelaxDepsHook`, it is more robust is less error-prone.
