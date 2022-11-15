@@ -1,19 +1,17 @@
-From: "penguwin" <penguwin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] melt: 0.4.1 -> 0.5.0
-Date: Tue, 15 Nov 2022 15:08:27 +0000
-Message-ID: <199372.r1181046964@nixpkgs.nixlore.dev>
-In-Reply-To: <199372@nixpkgs.nixlore.dev>
-References: <199372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] timeloop: init at unstable-2022-10-28 and accelergy: init at unstable-2022-05-03
+Date: Tue, 15 Nov 2022 21:31:41 +0000
+Message-ID: <199078.c1315888580@nixpkgs.nixlore.dev>
+In-Reply-To: <199078@nixpkgs.nixlore.dev>
+References: <199078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199372#pullrequestreview-1181046964
-X-GitHub-Login: penguwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199078#issuecomment-1315888580
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM :+1:
-
-Reviewed-by: penguwin <penguwin@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1431
