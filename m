@@ -1,55 +1,19 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubecolor: 0.0.20 -> 0.0.21
-Date: Tue, 15 Nov 2022 15:33:25 +0000
-Message-ID: <201334.patch.946634f56d19@nixpkgs.nixlore.dev>
-In-Reply-To: <201334@nixpkgs.nixlore.dev>
-References: <201334@nixpkgs.nixlore.dev>
+Subject: Re: kubecolor `0.0.20` has a `0.0.21` fork
+Date: Tue, 15 Nov 2022 15:33:37 +0000
+Message-ID: <201330.c1315481984@nixpkgs.nixlore.dev>
+In-Reply-To: <201330@nixpkgs.nixlore.dev>
+References: <201330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201334/commits/946634f56d19b022ee6171683f351ba15545de59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201330#issuecomment-1315481984
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this also changes the upstream
-from hidetatz/kubecolor
-to kubecolor/kubecolor
----
- .../networking/cluster/kubecolor/default.nix         | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+> Do I have to do anything for this to happen ?
 
-diff --git a/pkgs/applications/networking/cluster/kubecolor/default.nix b/pkgs/applications/networking/cluster/kubecolor/default.nix
-index a295a48a1920..625f53515a30 100644
---- a/pkgs/applications/networking/cluster/kubecolor/default.nix
-+++ b/pkgs/applications/networking/cluster/kubecolor/default.nix
-@@ -2,23 +2,23 @@
- 
- buildGoModule rec {
-   pname = "kubecolor";
--  version = "0.0.20";
-+  version = "0.0.21";
- 
-   src = fetchFromGitHub {
--    owner = "hidetatz";
-+    owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-bKHEp9AxH1CcObhNzD3BkNOdyWZu7JrEdsXpo49wEcI=";
-+    sha256 = "sha256-d1gtbpeK9vp8bwhsMOPVKmohfyEZtQuvRB36VZCB3sY=";
-   };
- 
--  vendorSha256 = "sha256-C1K7iEugA4HBLthcOI7EZ6H4YHW6el8X6FjVN1BeJR0=";
-+  vendorSha256 = "sha256-g5bLi0HQ7LQM+DKn5x8enXn8/9j3LFhgDjQ+YN0M7dM=";
- 
-   ldflags = [ "-s" "-w" "-X main.Version=${version}" ];
- 
-   meta = with lib; {
-     description = "Colorizes kubectl output";
--    homepage = "https://github.com/hidetatz/kubecolor";
--    changelog = "https://github.com/hidetatz/kubecolor/releases/tag/v${version}";
-+    homepage = "https://github.com/kubecolor/kubecolor";
-+    changelog = "https://github.com/kubecolor/kubecolor/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ ivankovnatsky SuperSandro2000 ];
-   };
+No, thanks
+
+Update in PR https://github.com/NixOS/nixpkgs/pull/201334
