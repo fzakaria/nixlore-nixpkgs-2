@@ -1,17 +1,15 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python310Packages.sip:_6.7.1_=E2=86=92_6.7.4?=
-Date: Wed, 16 Nov 2022 00:56:23 +0000
-Message-ID: <201400.r1181740118@nixpkgs.nixlore.dev>
-In-Reply-To: <201400@nixpkgs.nixlore.dev>
-References: <201400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.dill: add passthru tests
+Date: Wed, 16 Nov 2022 00:59:20 +0000
+Message-ID: <201356.merged.1668560360@nixpkgs.nixlore.dev>
+In-Reply-To: <201356@nixpkgs.nixlore.dev>
+References: <201356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201400#pullrequestreview-1181740118
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201356
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nrdxp <nrdxp@users.noreply.github.com>
+Merged into master as b7b044143225db45867a72aeb48741a21acfba72.
