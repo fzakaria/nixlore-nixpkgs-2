@@ -1,39 +1,66 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] podman packages: refactor wrappers
-Date: Wed, 16 Nov 2022 02:54:19 +0000
-Message-ID: <201433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cri-o: refactor wrapper
+Date: Wed, 16 Nov 2022 02:54:20 +0000
+Message-ID: <201433.patch.25e19649aeb8@nixpkgs.nixlore.dev>
+In-Reply-To: <201433@nixpkgs.nixlore.dev>
+References: <201433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201433/commits/25e19649aeb83455228809ef6075bbd9f5e7a12c
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201433
-base-commit: ce89321950381ec845e56c6a6d1340abe5cd7a65
+ pkgs/applications/virtualization/cri-o/wrapper.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/cri-o/wrapper.nix b/pkgs/applications/virtualization/cri-o/wrapper.nix
+index a984db037d46..b220c8e29cbf 100644
+--- a/pkgs/applications/virtualization/cri-o/wrapper.nix
++++ b/pkgs/applications/virtualization/cri-o/wrapper.nix
+@@ -3,7 +3,6 @@
+ , makeWrapper
+ , lib
+ , extraPackages ? []
+-, cri-o
+ , runc # Default container runtime
+ , crun # Container runtime (default with cgroups v2 for podman/buildah)
+ , conmon # Container runtime monitor
+@@ -12,8 +11,6 @@
+ }:
+ 
+ let
+-  cri-o = cri-o-unwrapped;
+-
+   binPath = lib.makeBinPath ([
+     runc
+     crun
+@@ -22,13 +19,13 @@ let
+     iptables
+   ] ++ extraPackages);
+ 
+-in runCommand cri-o.name {
+-  name = "${cri-o.pname}-wrapper-${cri-o.version}";
+-  inherit (cri-o) pname version passthru;
++in runCommand cri-o-unwrapped.name {
++  name = "${cri-o-unwrapped.pname}-wrapper-${cri-o-unwrapped.version}";
++  inherit (cri-o-unwrapped) pname version passthru;
+ 
+   preferLocalBuild = true;
+ 
+-  meta = builtins.removeAttrs cri-o.meta [ "outputsToInstall" ];
++  meta = builtins.removeAttrs cri-o-unwrapped.meta [ "outputsToInstall" ];
+ 
+   outputs = [
+     "out"
+@@ -40,7 +37,7 @@ in runCommand cri-o.name {
+   ];
+ 
+ } ''
+-  ln -s ${cri-o.man} $man
++  ln -s ${cri-o-unwrapped.man} $man
+ 
+   mkdir -p $out/bin
+   ln -s ${cri-o-unwrapped}/share $out/share
