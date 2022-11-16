@@ -1,47 +1,40 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] python3Packages.reorder-python-imports: 3.8.5 -> 3.9.0
-Date: Wed, 16 Nov 2022 03:48:37 +0000
-Message-ID: <201440.patch.f93dd3516931@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] python310Packages.tox: 3.26.0 -> 3.27.1
+Date: Wed, 16 Nov 2022 03:48:38 +0000
+Message-ID: <201440.patch.a7449d117c58@nixpkgs.nixlore.dev>
 In-Reply-To: <201440@nixpkgs.nixlore.dev>
 References: <201440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201440/commits/f93dd3516931fd7d00e273e2f0709d4156037b36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201440/commits/a7449d117c58649d168afd2e4ecdf0c0fb481918
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
 ---
- .../python-modules/reorder-python-imports/default.nix       | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/tox/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/reorder-python-imports/default.nix b/pkgs/development/python-modules/reorder-python-imports/default.nix
-index d238ea39947f..632dbd55356c 100644
---- a/pkgs/development/python-modules/reorder-python-imports/default.nix
-+++ b/pkgs/development/python-modules/reorder-python-imports/default.nix
-@@ -2,19 +2,21 @@
- , buildPythonPackage
- , fetchFromGitHub
- , pytestCheckHook
-+, pythonOlder
- , aspy-refactor-imports
- , classify-imports
- }:
+diff --git a/pkgs/development/python-modules/tox/default.nix b/pkgs/development/python-modules/tox/default.nix
+index 99df0fd57b4f..9c167a7614c8 100644
+--- a/pkgs/development/python-modules/tox/default.nix
++++ b/pkgs/development/python-modules/tox/default.nix
+@@ -15,7 +15,7 @@
  
  buildPythonPackage rec {
-   pname = "reorder-python-imports";
--  version = "3.8.5";
-+  version = "3.9.0";
-+  disabled = pythonOlder "3.7";
+   pname = "tox";
+-  version = "3.26.0";
++  version = "3.27.1";
  
-   src = fetchFromGitHub {
-     owner = "asottile";
-     repo = "reorder_python_imports";
-     rev = "v${version}";
--    hash = "sha256-p/yhvPd2U5QSGBJFUjdy1Nmt83p8JGm2f0qKiXSjN30=";
-+    hash = "sha256-z8giVbW8+k/y9Kg+O2tMle5MoRAar2Gccx2YCtFQvxw=";
+   buildInputs = [ setuptools-scm ];
+   propagatedBuildInputs = [ packaging pluggy py six virtualenv filelock ]
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-RPPDR8aMLGh5nX1E8YCPnTlvyKGlAMvGJCUzdceuEH4=";
++    hash = "sha256-sqkg41pmjMBpQv/RzzpPsiGk2QnKchkftthLCxinvgQ=";
    };
  
-   propagatedBuildInputs = [
+   meta = with lib; {
