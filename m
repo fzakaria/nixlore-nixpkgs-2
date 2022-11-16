@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/5]_terraform-providers.alicloud:_1.191.0_=E2=86=92_1.1?= =?utf-8?q?92.0?=
-Date: Wed, 16 Nov 2022 03:38:20 +0000
-Message-ID: <201439.patch.4d27c200e4fc@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_4/5]_terraform-providers.tencentcloud:_1.78.10_=E2=86=92?= =?utf-8?q?_1.78.11?=
+Date: Wed, 16 Nov 2022 03:38:21 +0000
+Message-ID: <201439.patch.29665957699a@nixpkgs.nixlore.dev>
 In-Reply-To: <201439@nixpkgs.nixlore.dev>
 References: <201439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201439/commits/4d27c200e4fc8bc913cebd313bbb089706cae200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201439/commits/29665957699af319b6252d3bf10ab60ee288686f
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index ca0e2393aeeb..2737e1035b27 100644
+index 2737e1035b27..d1fe6d3c1c4d 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -48,13 +48,13 @@
-     "version": "3.0.0"
+@@ -1111,13 +1111,13 @@
+     "version": "0.13.5"
    },
-   "alicloud": {
--    "hash": "sha256-2ClWPe4sTt6rW9AamDH8td/W5/yDdD1qR4V1pzJm/0I=",
-+    "hash": "sha256-rscu2gCvf/8MJBx1coUmne+8DO8b6RFyfMAwhTUPU+w=",
-     "owner": "aliyun",
-     "provider-source-address": "registry.terraform.io/aliyun/alicloud",
-     "repo": "terraform-provider-alicloud",
--    "rev": "v1.191.0",
-+    "rev": "v1.192.0",
+   "tencentcloud": {
+-    "hash": "sha256-ZoNmoeeRnZ/CDAfXRyKxgXcXpjzquncbaS5dpjq16Lw=",
++    "hash": "sha256-eTHI5T2RZawwb7PsrnTm5Bglhc28A7pKcX2Lq8flAcY=",
+     "owner": "tencentcloudstack",
+     "provider-source-address": "registry.terraform.io/tencentcloudstack/tencentcloud",
+     "repo": "terraform-provider-tencentcloud",
+-    "rev": "v1.78.10",
++    "rev": "v1.78.11",
      "vendorHash": null,
--    "version": "1.191.0"
-+    "version": "1.192.0"
+-    "version": "1.78.10"
++    "version": "1.78.11"
    },
-   "ansible": {
-     "hash": "sha256-3nha5V4rNgVzgqliebmbC5e12Lj/zlCsyyiIVFlmUrY=",
+   "tfe": {
+     "hash": "sha256-MDlRwB2iVi/Rv7/UtukI6mIDImz8Gnpm5Qv5R6EDpiU=",
