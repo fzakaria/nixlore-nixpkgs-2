@@ -1,32 +1,15 @@
-From: "Henri Menke" <henri@henrimenke.de>
+From: "mdevlamynck" <mdevlamynck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] nixos/alps: fix embarrasing typo
-Date: Wed, 16 Nov 2022 14:03:51 +0000
-Message-ID: <201493.patch.019251bbb36b@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] Merge pull request #217779 from NixOS/backport-217730-to-release-22.11
+Date: Wed, 16 Nov 2022 14:03:52 +0000
+Message-ID: <201493.patch.569163eaeef9@nixpkgs.nixlore.dev>
 In-Reply-To: <201493@nixpkgs.nixlore.dev>
 References: <201493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201493/commits/019251bbb36b8ae75c39952807b2272e9008fe77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201493/commits/569163eaeef921fe1932ffcdbecdccf004ae6982
 X-GitHub-Login: mdevlamynck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 64be5cc145d54b9d50cd61623daa9ec7a3d4e4b5)
----
- nixos/modules/services/web-apps/alps.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/web-apps/alps.nix b/nixos/modules/services/web-apps/alps.nix
-index 1a58df2da1d2..05fb676102df 100644
---- a/nixos/modules/services/web-apps/alps.nix
-+++ b/nixos/modules/services/web-apps/alps.nix
-@@ -84,7 +84,7 @@ in {
-         "-addr" "${cfg.bindIP}:${toString cfg.port}"
-         "-theme" "${cfg.theme}"
-         "imaps://${cfg.imaps.host}:${toString cfg.imaps.port}"
--        "smpts://${cfg.smtps.host}:${toString cfg.smtps.port}"
-+        "smtps://${cfg.smtps.host}:${toString cfg.smtps.port}"
-       ];
-     };
-   };
+[nixlore: commit 569163eaeef921fe1932ffcdbecdccf004ae6982 is a merge and has no patch of its own.]
