@@ -1,17 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] saber: init at 0.3.15
-Date: Wed, 16 Nov 2022 15:39:32 +0000
-Message-ID: <201075.c1317217428@nixpkgs.nixlore.dev>
-In-Reply-To: <201075@nixpkgs.nixlore.dev>
-References: <201075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fwupd: 1.8.4 -> 1.8.7
+Date: Wed, 16 Nov 2022 15:40:26 +0000
+Message-ID: <201441.rc1024173193@nixpkgs.nixlore.dev>
+In-Reply-To: <201441.patch.054380645ea8@nixpkgs.nixlore.dev>
+References: <201441@nixpkgs.nixlore.dev> <201441.patch.054380645ea8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201075#issuecomment-1317217428
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201441#discussion_r1024173193
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I wonder if it would be practical to build the entire SDK, engine and all, from source? That would have the benefit of removing the need for patchelf or any other hacks of that nature, as well as allowing us to ship pinned versions of all the tools.
+> diff --git a/pkgs/os-specific/linux/firmware/fwupd/0002-nixos-install-fwupdplugin-to-out.patch b/pkgs/os-specific/linux/firmware/fwupd/0002-nixos-install-fwupdplugin-to-out.patch
+> @@ -0,0 +1,73 @@
+> [...]
+> +--- a/src/meson.build
+> ++++ b/src/meson.build
+> +@@ -87,7 +87,7 @@ fwupdutil = library(
+> +   ],
+> +   install: true,
+> +   install_rpath: libdir_pkg,
+> +-  install_dir: libdir_pkg,
+> ++  install_dir: bindir / '..' / 'lib',
 
-We should definitely do that, especially since using the SDK povided by Google implies consent with their TOS: https://github.com/NixOS/nixpkgs/pull/201027#issuecomment-1314669911
+`libdir_pkg` is `'lib' / f'fwupd-@fwupd_version@'`
