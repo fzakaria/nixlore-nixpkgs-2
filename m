@@ -1,40 +1,49 @@
-From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python310Packages.tox: 3.26.0 -> 3.27.1
-Date: Wed, 16 Nov 2022 03:48:38 +0000
-Message-ID: <201440.patch.a7449d117c58@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python3Packages.apsw: 3.39.3.0 -> 3.39.4.0
+Date: Wed, 16 Nov 2022 03:48:39 +0000
+Message-ID: <201440.patch.c80a686ff81b@nixpkgs.nixlore.dev>
 In-Reply-To: <201440@nixpkgs.nixlore.dev>
 References: <201440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201440/commits/a7449d117c58649d168afd2e4ecdf0c0fb481918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201440/commits/c80a686ff81b788c95a8223e6b68649db007825d
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://rogerbinns.github.io/apsw/changes.html
 
-diff --git a/pkgs/development/python-modules/tox/default.nix b/pkgs/development/python-modules/tox/default.nix
-index 99df0fd57b4f..9c167a7614c8 100644
---- a/pkgs/development/python-modules/tox/default.nix
-+++ b/pkgs/development/python-modules/tox/default.nix
-@@ -15,7 +15,7 @@
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
+---
+ pkgs/development/python-modules/apsw/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/apsw/default.nix b/pkgs/development/python-modules/apsw/default.nix
+index 3ee5d9076cd2..b93a3187afe5 100644
+--- a/pkgs/development/python-modules/apsw/default.nix
++++ b/pkgs/development/python-modules/apsw/default.nix
+@@ -1,5 +1,4 @@
+ { lib
+-, stdenv
+ , buildPythonPackage
+ , fetchFromGitHub
+ , sqlite
+@@ -9,7 +8,7 @@
  
  buildPythonPackage rec {
-   pname = "tox";
--  version = "3.26.0";
-+  version = "3.27.1";
+   pname = "apsw";
+-  version = "3.39.3.0";
++  version = "3.39.4.0";
+   format = "setuptools";
  
-   buildInputs = [ setuptools-scm ];
-   propagatedBuildInputs = [ packaging pluggy py six virtualenv filelock ]
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-RPPDR8aMLGh5nX1E8YCPnTlvyKGlAMvGJCUzdceuEH4=";
-+    hash = "sha256-sqkg41pmjMBpQv/RzzpPsiGk2QnKchkftthLCxinvgQ=";
+   disabled = isPyPy;
+@@ -18,7 +17,7 @@ buildPythonPackage rec {
+     owner = "rogerbinns";
+     repo = "apsw";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-rUG6TXGdF+XaRTFn2luffYw+1EEChxtLgQx2Gn+7J6A=";
++    hash = "sha256-vFPvevtAAEHG34G2ZPbETo/Erjem4G9r7xvkEoPBlLQ=";
    };
  
-   meta = with lib; {
+   buildInputs = [
