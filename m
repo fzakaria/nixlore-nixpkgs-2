@@ -1,27 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfp: 0.5.5 -> 1.0.0, fix issues
-Date: Wed, 16 Nov 2022 19:43:38 +0000
-Message-ID: <199892.rc1024437629@nixpkgs.nixlore.dev>
-In-Reply-To: <199892.patch.7fa3b71b3c6c@nixpkgs.nixlore.dev>
-References: <199892@nixpkgs.nixlore.dev> <199892.patch.7fa3b71b3c6c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/security/wrappers: simplifications and a fix for #98863
+Date: Wed, 16 Nov 2022 19:57:46 +0000
+Message-ID: <199599.c1317593468@nixpkgs.nixlore.dev>
+In-Reply-To: <199599@nixpkgs.nixlore.dev>
+References: <199599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199892#discussion_r1024437629
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199599#issuecomment-1317593468
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/zfp/default.nix b/pkgs/tools/compression/zfp/default.nix
-> @@ -25,27 +24,24 @@ stdenv.mkDerivation rec {
-> [...]
-> +  # NB: not in cmakeFlags due to https://github.com/NixOS/nixpkgs/issues/114044
-> +  preConfigure = lib.optionalString enableCuda ''
-> +    cmakeFlagsArray+=(
-> +      "-DCMAKE_CUDA_FLAGS=-gencode=arch=compute_52,code=sm_52 -gencode=arch=compute_60,code=sm_60 -gencode=arch=compute_61,code=sm_61 -gencode=arch=compute_70,code=sm_70 -gencode=arch=compute_75,code=sm_75 -gencode=arch=compute_80,code=sm_80 -gencode=arch=compute_86,code=sm_86 -gencode=arch=compute_87,code=sm_87 -gencode=arch=compute_86,code=compute_86"
-> +    )
-> +  '';
-> +
->    cmakeFlags = [
+> Note that we don't need to parse elf at all: we can simply append a string and then append its length (and then start by reading the length). I don't really understand the precise requirement of "being able to rebuild nixos workout network access" and I expect that random other changes could break it without anyone realizing. I would like us to at the very least have a description of what is the property we want to preserve (and at best tests that check that property) before we do things whose only goal is to preserve that property.
 
-We shouldn't keep an empty list. Also we could combine this with the last line to be a little bit nicer.
+If we append the length the end or have the length from the elf file does not make a big difference here, does it? In fact reading backwards seems a bit more complex as it requires some seeks.
+`being able to rebuild nixos workout network access`: It means that one does not need to download any packages to install a basic nixos (i.e. gcc/binutils) but instead it works from the installer itself. But I think in general the idea was that the installation closure should not also include a full stdenv with all its tools.
