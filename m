@@ -1,41 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdevlamynck" <mdevlamynck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] discord: 0.0.24 -> 0.0.25
-Date: Wed, 16 Nov 2022 14:03:07 +0000
-Message-ID: <201493.patch.ed12149e1c51@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] Merge pull request #217518 from NixOS/backport-217066-to-release-22.11
+Date: Wed, 16 Nov 2022 14:03:08 +0000
+Message-ID: <201493.patch.a3d745e701c3@nixpkgs.nixlore.dev>
 In-Reply-To: <201493@nixpkgs.nixlore.dev>
 References: <201493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201493/commits/ed12149e1c513186fb39b3018b5194417abcd60b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201493/commits/a3d745e701c337e65ef467d5a9400d9336a303a1
 X-GitHub-Login: mdevlamynck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a3cad255d864d9e041fcfddb094b452172dffdf2)
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 87eb241686c6..184000c6bf19 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -1,7 +1,7 @@
- { branch ? "stable", callPackage, fetchurl, lib, stdenv }:
- let
-   versions = if stdenv.isLinux then {
--    stable = "0.0.24";
-+    stable = "0.0.25";
-     ptb = "0.0.38";
-     canary = "0.0.148";
-   } else {
-@@ -14,7 +14,7 @@ let
-     x86_64-linux = {
-       stable = fetchurl {
-         url = "https://dl.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
--        sha256 = "sha256-SG+34ft0mTqtg9rFiI60N6JIONyqF8c8SlnRcn5a4Xc=";
-+        sha256 = "sha256-WBcmy9fwGPq3Vs1+7lIOR7OiW/d0kZNIKp4Q5NRYBCw=";
-       };
-       ptb = fetchurl {
-         url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
+[nixlore: commit a3d745e701c337e65ef467d5a9400d9336a303a1 is a merge and has no patch of its own.]
