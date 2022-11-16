@@ -1,156 +1,45 @@
-From: =?utf-8?q?Joel_H=C3=B6ner?= <joel@zyantific.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ida-free: init at 8.1.0.221006
-Date: Wed, 16 Nov 2022 20:10:09 +0000
-Message-ID: <201544.patch.b19a2842ceed@nixpkgs.nixlore.dev>
-In-Reply-To: <201544@nixpkgs.nixlore.dev>
-References: <201544@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/picom: remove experimentalBackends option
+Date: Wed, 16 Nov 2022 20:10:32 +0000
+Message-ID: <201545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201544/commits/b19a2842ceed53d9d96f4e0f3daebacaeb0ce22f
-X-GitHub-Login: athre0z
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201545
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/ida-free/default.nix | 117 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |   2 +
- 2 files changed, 119 insertions(+)
- create mode 100644 pkgs/applications/misc/ida-free/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/ida-free/default.nix b/pkgs/applications/misc/ida-free/default.nix
-new file mode 100644
-index 000000000000..0623a06ffe35
---- /dev/null
-+++ b/pkgs/applications/misc/ida-free/default.nix
-@@ -0,0 +1,117 @@
-+{ lib
-+, stdenv
-+, fetchurl
-+, libGL
-+, zlib
-+, libxkbcommon
-+, glib
-+, makeWrapper
-+, xorg
-+, dbus
-+, fontconfig
-+, freetype
-+, makeDesktopItem
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "ida-free";
-+  version = "8.1.0.221006";
-+
-+  src =
-+    if stdenv.hostPlatform.system != "x86_64-linux" then throw "unsupported platform"
-+    else
-+      fetchurl {
-+        urls = [
-+          "https://out7.hex-rays.com/files/idafree81_linux.run"
-+          "https://web.archive.org/web/20221020093306if_/https://out7.hex-rays.com/files/idafree81_linux.run"
-+        ];
-+        sha256 = "E9CQ7kcIhNNlZ3Wwk1gmZBhrrueAT//R5un54W2bWeU=";
-+      };
-+
-+  icon = fetchurl {
-+    urls = [
-+      "https://www.hex-rays.com/products/ida/news/8_1/images/icon_free.png"
-+      "https://web.archive.org/web/20221105181231if_/https://hex-rays.com/products/ida/news/8_1/images/icon_free.png"
-+    ];
-+    sha256 = "sha256-widkv2VGh+eOauUK/6Sz/e2auCNFAsc8n9z0fdrSnW0=";
-+  };
-+
-+  desktopItem = makeDesktopItem {
-+    name = pname;
-+    exec = "ida64";
-+    icon = icon;
-+    comment = "Freeware version of the world's smartest and most feature-full disassembler";
-+    desktopName = "IDA Free";
-+    genericName = "Interactive Disassembler";
-+    categories = [ "Development" ];
-+  };
-+
-+  ldLibraryPath = lib.makeLibraryPath [
-+    stdenv.cc.cc
-+    zlib
-+    glib
-+    xorg.libXi
-+    xorg.libxcb
-+    xorg.libXrender
-+    xorg.libXau
-+    xorg.libX11
-+    xorg.libSM
-+    xorg.libICE
-+    xorg.libXext
-+    xorg.xcbutilwm
-+    xorg.xcbutilimage
-+    xorg.xcbutilkeysyms
-+    xorg.xcbutilrenderutil
-+    libxkbcommon
-+    dbus
-+    fontconfig
-+    freetype
-+    libGL
-+  ];
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  dontUnpack = true;
-+  dontStrip = true;
-+  dontPatchELF = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    IDADIR=$out/opt/${pname}
-+
-+    install -d $IDADIR $out/bin $out/share/applications
-+
-+    # Invoke the installer with the dynamic loader directly, avoiding the need
-+    # to copy it to fix permissions and patch the executable.
-+    $(cat $NIX_CC/nix-support/dynamic-linker) ${src} \
-+      --mode unattended --prefix $IDADIR --installpassword ""
-+
-+    rm $IDADIR/[Uu]ninstall*
-+
-+    for bb in ida64 assistant; do
-+      patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) $IDADIR/$bb
-+    done
-+
-+    wrapProgram \
-+      $IDADIR/ida64 \
-+      --set LD_LIBRARY_PATH "$IDADIR:${ldLibraryPath}" \
-+      --set QT_PLUGIN_PATH "$IDADIR/plugins/platforms"
-+
-+    ln -s $IDADIR/ida64 $out/bin/ida64
-+
-+    cp $desktopItem/share/applications/* $out/share/applications
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Freeware version of the world's smartest and most feature-full disassembler";
-+    homepage = "https://hex-rays.com/ida-free/";
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ athre0z ];
-+    platforms = [ "x86_64-linux" ];
-+    mainProgram = "ida64";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e2505d9bdb97..90f1ef093bea 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2770,6 +2770,8 @@ with pkgs;
- 
-   hwi = with python3Packages; toPythonApplication hwi;
- 
-+  ida-free = callPackage ../applications/misc/ida-free { };
-+
-   ili2c = callPackage ../tools/misc/ili2c { };
- 
-   imagelol = callPackage ../tools/compression/imagelol { };
+Removed by upstream in the recent v10 release, recently merged: https://github.com/NixOS/nixpkgs/pull/201535
+
+Trying to start `picom` passing this flag will now result in the program to quit, so let's remove it.
+
+BTW, upstream added the counter-part of this flag, `--legacy-backends` in the release v10. But this will be removed soon according to upstream, and as long nobody complains I don't think it is worth to add it.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/201545
+base-commit: efa60e11cf4f5e8f6c2857616057f71875ee020e
