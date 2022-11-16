@@ -1,39 +1,23 @@
-From: "Filippo Berto" <berto.f@protonmail.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] onedrive: 2.4.20 -> 2.4.21
-Date: Wed, 16 Nov 2022 09:38:43 +0000
-Message-ID: <201471.patch.b80171c8e3e6@nixpkgs.nixlore.dev>
-In-Reply-To: <201471@nixpkgs.nixlore.dev>
-References: <201471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv-unwrapped: build with meson
+Date: Wed, 16 Nov 2022 09:40:23 +0000
+Message-ID: <201379.c1316693435@nixpkgs.nixlore.dev>
+In-Reply-To: <201379@nixpkgs.nixlore.dev>
+References: <201379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201471/commits/b80171c8e3e606c9f3db99198550df229238f313
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201379#issuecomment-1316693435
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ec70a388c55fb6e2378dff96d9a72839b77d3cc7)
----
- pkgs/applications/networking/sync/onedrive/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+https://github.com/mpv-player/mpv/blob/75d938912ddd50f5658d874c59e1b50e13b28bf1/TOOLS/macos-sdk-version.py is used to fetch the SDK location and version which uses `xcrun` internally or takes it from (seemingly?) non-standard env vars: `MACOS_SDK` and `MACOS_SDK_VERSION`.
 
-diff --git a/pkgs/applications/networking/sync/onedrive/default.nix b/pkgs/applications/networking/sync/onedrive/default.nix
-index 9fa34e785b06..0945de2011b0 100644
---- a/pkgs/applications/networking/sync/onedrive/default.nix
-+++ b/pkgs/applications/networking/sync/onedrive/default.nix
-@@ -43,13 +43,14 @@ stdenv.mkDerivation rec {
-   postInstall = ''
-     installShellCompletion --bash --name ${pname}  contrib/completions/complete.bash
-     installShellCompletion --zsh  --name _${pname} contrib/completions/complete.zsh
-+    installShellCompletion --fish --name ${pname}  contrib/completions/complete.fish
-   '';
- 
-   meta = with lib; {
-     description = "A complete tool to interact with OneDrive on Linux";
-     homepage = "https://github.com/abraunegg/onedrive";
-     license = licenses.gpl3Only;
--    maintainers = with maintainers; [ srgom peterhoeg ];
-+    maintainers = with maintainers; [ srgom peterhoeg bertof ];
-     platforms = platforms.linux;
-   };
- }
+When you add `xcrun`, MPV successfully compiles and links but then fails with
+
+```
+python3: can't open file '/private/tmp/nix-build-mpv-0.35.0.drv-2/source/build/TOOLS/osxbundle.py': [Errno 2] No such file or directory
+```
+
+The file isn't there; `TOOLS` is in `source`, not `source/build`.
