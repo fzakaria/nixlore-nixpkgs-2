@@ -1,79 +1,69 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] podman: refactor wrapper
-Date: Wed, 16 Nov 2022 02:54:21 +0000
-Message-ID: <201433.patch.ebb7f2214ce5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] buildah: refactor wrapper
+Date: Wed, 16 Nov 2022 02:54:22 +0000
+Message-ID: <201433.patch.13f59822f191@nixpkgs.nixlore.dev>
 In-Reply-To: <201433@nixpkgs.nixlore.dev>
 References: <201433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201433/commits/ebb7f2214ce5d8cc1ba523413a321a05c098c954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201433/commits/13f59822f191390ce8a80d81964749ed66e10903
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- also move `preferLocalBuild` out of let..in
 ---
- .../virtualization/podman/wrapper.nix           | 17 +++++++----------
+ pkgs/development/tools/buildah/wrapper.nix | 17 +++++++----------
  1 file changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/podman/wrapper.nix b/pkgs/applications/virtualization/podman/wrapper.nix
-index b0b3c4abd916..d0131eacdd37 100644
---- a/pkgs/applications/virtualization/podman/wrapper.nix
-+++ b/pkgs/applications/virtualization/podman/wrapper.nix
-@@ -5,7 +5,6 @@
+diff --git a/pkgs/development/tools/buildah/wrapper.nix b/pkgs/development/tools/buildah/wrapper.nix
+index 858a422a3405..aa14a01b8644 100644
+--- a/pkgs/development/tools/buildah/wrapper.nix
++++ b/pkgs/development/tools/buildah/wrapper.nix
+@@ -4,7 +4,6 @@
  , lib
  , stdenv
  , extraPackages ? []
--, podman # Docker compat
+-, buildah
  , runc # Default container runtime
  , crun # Container runtime (default with cgroups v2 for podman/buildah)
  , conmon # Container runtime monitor
-@@ -23,8 +22,6 @@
- # adding aardvark-dns/netavark to `helpersBin` requires changes to the modules and tests
+@@ -15,10 +14,6 @@
+ }:
  
  let
--  podman = podman-unwrapped;
+-  buildah = buildah-unwrapped;
+-
+-  preferLocalBuild = true;
 -
    binPath = lib.makeBinPath ([
    ] ++ lib.optionals stdenv.isLinux [
      runc
-@@ -38,24 +35,24 @@ let
+@@ -30,11 +25,13 @@ let
+     iptables
    ] ++ extraPackages);
  
-   helpersBin = symlinkJoin {
--    name = "${podman.pname}-helper-binary-wrapper-${podman.version}";
-+    name = "${podman-unwrapped.pname}-helper-binary-wrapper-${podman-unwrapped.version}";
+-in runCommand buildah.name {
+-  name = "${buildah.pname}-wrapper-${buildah.version}";
+-  inherit (buildah) pname version;
++in runCommand buildah-unwrapped.name {
++  name = "${buildah-unwrapped.pname}-wrapper-${buildah-unwrapped.version}";
++  inherit (buildah-unwrapped) pname version;
++
++  preferLocalBuild = true;
  
-     # this only works for some binaries, others may need to be be added to `binPath` or in the modules
-     paths = [
-       gvproxy
-     ] ++ lib.optionals stdenv.isLinux [
-       catatonit # added here for the pause image and also set in `containersConf` for `init_path`
--      podman.rootlessport
-+      podman-unwrapped.rootlessport
-     ];
-   };
- 
--in runCommand podman.name {
--  name = "${podman.pname}-wrapper-${podman.version}";
--  inherit (podman) pname version passthru;
-+in runCommand podman-unwrapped.name {
-+  name = "${podman-unwrapped.pname}-wrapper-${podman-unwrapped.version}";
-+  inherit (podman-unwrapped) pname version passthru;
- 
-   preferLocalBuild = true;
- 
--  meta = builtins.removeAttrs podman.meta [ "outputsToInstall" ];
-+  meta = builtins.removeAttrs podman-unwrapped.meta [ "outputsToInstall" ];
+-  meta = builtins.removeAttrs buildah.meta [ "outputsToInstall" ];
++  meta = builtins.removeAttrs buildah-unwrapped.meta [ "outputsToInstall" ];
  
    outputs = [
      "out"
-@@ -67,7 +64,7 @@ in runCommand podman.name {
+@@ -46,7 +43,7 @@ in runCommand buildah.name {
    ];
  
  } ''
--  ln -s ${podman.man} $man
-+  ln -s ${podman-unwrapped.man} $man
+-  ln -s ${buildah.man} $man
++  ln -s ${buildah-unwrapped.man} $man
  
    mkdir -p $out/bin
-   ln -s ${podman-unwrapped}/etc $out/etc
+   ln -s ${buildah-unwrapped}/share $out/share
