@@ -1,49 +1,46 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] python310Packages.basemap: 1.3.4 -> 1.3.6
-Date: Wed, 16 Nov 2022 03:48:26 +0000
-Message-ID: <201440.patch.3a33935e3c5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] proj: don't add cURL dependency to CMake config
+Date: Wed, 16 Nov 2022 03:48:27 +0000
+Message-ID: <201440.patch.548290e9390a@nixpkgs.nixlore.dev>
 In-Reply-To: <201440@nixpkgs.nixlore.dev>
 References: <201440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201440/commits/3a33935e3c5dbf6e030b1761d69496fbdbdd6f68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201440/commits/548290e9390a8095c4b1894d7f8ec46d8a2ab1fa
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/matplotlib/basemap/blob/v1.3.6/CHANGELOG.md
 ---
- pkgs/development/python-modules/basemap/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ pkgs/development/libraries/proj/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/basemap/default.nix b/pkgs/development/python-modules/basemap/default.nix
-index 382a364bb15b..aa7bfea43157 100644
---- a/pkgs/development/python-modules/basemap/default.nix
-+++ b/pkgs/development/python-modules/basemap/default.nix
-@@ -16,23 +16,17 @@
- 
- buildPythonPackage rec {
-   pname = "basemap";
--  version = "1.3.4";
-+  version = "1.3.6";
- 
-   src = fetchFromGitHub {
-     owner = "matplotlib";
-     repo = "basemap";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-F/6xPmdXSJAuASyFaKOP+6Jz8U2JRZdqErEH7PFkr/w=";
-+    hash = "sha256-BSWifzh+Y1f+x89oNYMBvttWY9qZ0IM5QYqSgyVb1fE=";
+diff --git a/pkgs/development/libraries/proj/default.nix b/pkgs/development/libraries/proj/default.nix
+index 1ff2034a7ba6..2e1000ef5e64 100644
+--- a/pkgs/development/libraries/proj/default.nix
++++ b/pkgs/development/libraries/proj/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , cmake
+ , pkg-config
+ , buildPackages
+@@ -23,6 +24,15 @@ stdenv.mkDerivation rec {
+     hash = "sha256-Upsp72RorV+5PFPHOK3zCJgVTRZ6fSVVFRope8Bp8/M=";
    };
  
-   sourceRoot = "source/packages/basemap";
++  patches = [
++    # https://github.com/OSGeo/PROJ/pull/3252
++    (fetchpatch {
++      name = "only-add-find_dependencyCURL-for-static-builds.patch";
++      url = "https://github.com/OSGeo/PROJ/commit/11f4597bbb7069bd5d4391597808703bd96df849.patch";
++      hash = "sha256-4w5Cu2m5VJZr6E2dUVRyWJdED2TyS8cI8G20EwfQ4u0=";
++    })
++  ];
++
+   outputs = [ "out" "dev" ];
  
--  postPatch = ''
--    substituteInPlace requirements.txt \
--      --replace "numpy >= 1.21, < 1.23" "numpy >= 1.21, < 1.24" \
--      --replace "pyshp >= 1.2, < 2.2" "pyshp >= 1.2, < 2.4"
--  '';
--
-   nativeBuildInputs = [
-     cython
-     geos
+   nativeBuildInputs = [ cmake pkg-config ];
