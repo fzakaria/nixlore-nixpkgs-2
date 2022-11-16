@@ -1,39 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Filippo Berto" <berto.f@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] onedrive: 2.4.20 -> 2.4.21
-Date: Wed, 16 Nov 2022 09:38:42 +0000
-Message-ID: <201471.patch.02ac70b439d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] onedrive: 2.4.20 -> 2.4.21
+Date: Wed, 16 Nov 2022 09:38:43 +0000
+Message-ID: <201471.patch.b80171c8e3e6@nixpkgs.nixlore.dev>
 In-Reply-To: <201471@nixpkgs.nixlore.dev>
 References: <201471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201471/commits/02ac70b439d00c117822f91ab75a66ca94b0b8b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201471/commits/b80171c8e3e606c9f3db99198550df229238f313
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 177911fa867153aab4738c40e87ecdb1b438bd6d)
+(cherry picked from commit ec70a388c55fb6e2378dff96d9a72839b77d3cc7)
 ---
- pkgs/applications/networking/sync/onedrive/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/sync/onedrive/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/sync/onedrive/default.nix b/pkgs/applications/networking/sync/onedrive/default.nix
-index d2c6620b8d6f..9fa34e785b06 100644
+index 9fa34e785b06..0945de2011b0 100644
 --- a/pkgs/applications/networking/sync/onedrive/default.nix
 +++ b/pkgs/applications/networking/sync/onedrive/default.nix
-@@ -14,13 +14,13 @@
+@@ -43,13 +43,14 @@ stdenv.mkDerivation rec {
+   postInstall = ''
+     installShellCompletion --bash --name ${pname}  contrib/completions/complete.bash
+     installShellCompletion --zsh  --name _${pname} contrib/completions/complete.zsh
++    installShellCompletion --fish --name ${pname}  contrib/completions/complete.fish
+   '';
  
- stdenv.mkDerivation rec {
-   pname = "onedrive";
--  version = "2.4.20";
-+  version = "2.4.21";
- 
-   src = fetchFromGitHub {
-     owner = "abraunegg";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-2sDs4AhiyccVpnfCGPBL+QifQGStbrzSUIL547kh2ko=";
-+    hash = "sha256-KZVRLXXaJYMqHzjxTfQaD0u7n3ACBEk3fLOmqwybNhM=";
+   meta = with lib; {
+     description = "A complete tool to interact with OneDrive on Linux";
+     homepage = "https://github.com/abraunegg/onedrive";
+     license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ srgom peterhoeg ];
++    maintainers = with maintainers; [ srgom peterhoeg bertof ];
+     platforms = platforms.linux;
    };
- 
-   nativeBuildInputs = [ autoreconfHook ldc installShellFiles pkg-config ];
+ }
