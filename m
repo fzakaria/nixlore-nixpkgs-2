@@ -1,39 +1,29 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.sphinx-copybutton: 0.5.0 -> 0.5.1
-Date: Wed, 16 Nov 2022 13:33:40 +0000
-Message-ID: <201489.patch.e40b5729a28c@nixpkgs.nixlore.dev>
-In-Reply-To: <201489@nixpkgs.nixlore.dev>
-References: <201489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fwupd: 1.8.4 -> 1.8.7
+Date: Wed, 16 Nov 2022 13:39:41 +0000
+Message-ID: <201441.rc1024007771@nixpkgs.nixlore.dev>
+In-Reply-To: <201441.patch.054380645ea8@nixpkgs.nixlore.dev>
+References: <201441@nixpkgs.nixlore.dev> <201441.patch.054380645ea8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201489/commits/e40b5729a28cc7c8652e3e26f6bbb62fc8f5f04c
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201441#discussion_r1024007771
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/executablebooks/sphinx-copybutton/releases/tag/v0.5.1
----
- pkgs/development/python-modules/sphinx-copybutton/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/firmware/fwupd/0002-nixos-install-fwupdplugin-to-out.patch b/pkgs/os-specific/linux/firmware/fwupd/0002-nixos-install-fwupdplugin-to-out.patch
+> @@ -0,0 +1,73 @@
+> [...]
+> + )
+> +
+> +@@ -300,7 +300,8 @@ if introspection.allowed()
+> +       girtargets,
+> +       fwupd_gir[0],
+> +     ],
+> +-    install: false
+> ++    install: true,
 
-diff --git a/pkgs/development/python-modules/sphinx-copybutton/default.nix b/pkgs/development/python-modules/sphinx-copybutton/default.nix
-index 259a7dde28b3..ba0da6319e51 100644
---- a/pkgs/development/python-modules/sphinx-copybutton/default.nix
-+++ b/pkgs/development/python-modules/sphinx-copybutton/default.nix
-@@ -6,13 +6,13 @@
- 
- buildPythonPackage rec {
-   pname = "sphinx-copybutton";
--  version = "0.5.0";
-+  version = "0.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "executablebooks";
-     repo = "sphinx-copybutton";
-     rev = "v${version}";
--    sha256 = "sha256-W27kCU/8NHoBtiAyA+CgNa00j6ck3CAaq1hLLGo60Ro=";
-+    sha256 = "sha256-ptQNeklF9f0XeDbBq64ZFV15O8b4lQQLHRfblOQ3nRQ=";
-     fetchSubmodules = true;
-   };
- 
+Why do we still need to install this now that the library is internal:
+
+https://github.com/fwupd/fwupd/commit/ec0496b47a93fb1a69449dbdd26b64452314ae71
