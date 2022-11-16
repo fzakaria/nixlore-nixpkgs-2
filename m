@@ -1,49 +1,40 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "gdamjan" <gdamjan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/docs: document picom module changes
-Date: Wed, 16 Nov 2022 20:10:34 +0000
-Message-ID: <201545.patch.eb8b2d71428e@nixpkgs.nixlore.dev>
-In-Reply-To: <201545@nixpkgs.nixlore.dev>
-References: <201545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd: 250.7 -> 250.8
+Date: Wed, 16 Nov 2022 20:17:06 +0000
+Message-ID: <201546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201545/commits/eb8b2d71428eb6ad5c7b9a56fe28b01ce434894c
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201546
+X-GitHub-Login: gdamjan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../doc/manual/from_md/release-notes/rl-2211.section.xml  | 8 ++++++++
- nixos/doc/manual/release-notes/rl-2211.section.md         | 2 ++
- 2 files changed, 10 insertions(+)
+no changelog, just a list of commits:
+https://github.com/systemd/systemd-stable/compare/v250.7...v250.8
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-index 100ce3b1a2f2..1c5af094f446 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-@@ -1464,6 +1464,14 @@ services.github-runner.serviceOverrides.SupplementaryGroups = [
-           are under <literal>programs.firefox</literal>.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          The option
-+          <literal>services.picom.experimentalBackends</literal> was
-+          removed since it is now the default and the option will cause
-+          <literal>picom</literal> to quit instead.
-+        </para>
-+      </listitem>
-     </itemizedlist>
-   </section>
- </section>
-diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-index a69c35acf45e..0fdd9277a8c5 100644
---- a/nixos/doc/manual/release-notes/rl-2211.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2211.section.md
-@@ -447,4 +447,6 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
- 
- - A NixOS module for Firefox has been added which allows preferences and [policies](https://github.com/mozilla/policy-templates/blob/master/README.md) to be set. This also allows extensions to be installed via the `ExtensionSettings` policy. The new options are under `programs.firefox`.
- 
-+- The option `services.picom.experimentalBackends` was removed since it is now the default and the option will cause `picom` to quit instead.
-+
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/201546
+base-commit: dac95fb64a1daa6885c5db500bf608cd436daded
