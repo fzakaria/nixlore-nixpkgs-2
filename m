@@ -1,27 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/tests: add ROCm and amdvlk tests
-Date: Wed, 16 Nov 2022 13:58:10 +0000
-Message-ID: <200757.rc1024032818@nixpkgs.nixlore.dev>
-In-Reply-To: <200757.rc1023780354@nixpkgs.nixlore.dev>
-References: <200757@nixpkgs.nixlore.dev> <200757.rc1023780354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/78] flutter: 3.3.3 -> 3.7.12, add Linux desktop support during development, improve wrapping, patching and determinism
+Date: Wed, 16 Nov 2022 13:59:01 +0000
+Message-ID: <201027.c1317067052@nixpkgs.nixlore.dev>
+In-Reply-To: <201027@nixpkgs.nixlore.dev>
+References: <201027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200757#discussion_r1024032818
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201027#issuecomment-1317067052
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/make-impure-test.nix b/pkgs/build-support/make-impure-test.nix
-> @@ -0,0 +1,96 @@
-> [...]
-> +  );
-> +
-> +  runScript = writeShellScript "run-script-${name}" ''
-> +    set -euo pipefail
-> +
-> +    ${prepareRunCommands}
-> +
-> +    /run/wrappers/bin/sudo nix-build --option extra-sandbox-paths '${sandboxPathsList}' ${lib.escapeShellArgs nixFlags} -A ${testPath} "$@"
-
-Checking for user and group membership seems quite complicated to me as we need to parse and check it in bash.
+It may be more complicated, since the SDK is only required to build the package and I'm not sure if any unfree components get copied to the final built derivation.
