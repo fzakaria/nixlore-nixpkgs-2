@@ -1,59 +1,41 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "jaybosamiya" <jaybosamiya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlite: 3.39.4 -> 3.40.0
-Date: Wed, 16 Nov 2022 20:55:41 +0000
-Message-ID: <201550.patch.e83b0b8bd42c@nixpkgs.nixlore.dev>
-In-Reply-To: <201550@nixpkgs.nixlore.dev>
-References: <201550@nixpkgs.nixlore.dev>
+Subject: Re: Failure in installing `texlive.combined.scheme-full` on M1 Mac due to "manman5"
+Date: Wed, 16 Nov 2022 20:56:39 +0000
+Message-ID: <201415.c1317658671@nixpkgs.nixlore.dev>
+In-Reply-To: <201415@nixpkgs.nixlore.dev>
+References: <201415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201550/commits/e83b0b8bd42c0e5705586f53bad5e6aedd96ce98
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201415#issuecomment-1317658671
+X-GitHub-Login: jaybosamiya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.sqlite.org/releaselog/3_40_0.html
----
- pkgs/development/libraries/sqlite/default.nix | 4 ++--
- pkgs/development/libraries/sqlite/tools.nix   | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+Did some more digging, it appears that this happens when there is at least one other installed package in the profile (here I use `ripgrep` but anything else works too):
 
-diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index 085e330bed48..5f13456a47d6 100644
---- a/pkgs/development/libraries/sqlite/default.nix
-+++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -17,13 +17,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "sqlite${optionalString interactive "-interactive"}";
--  version = "3.39.4";
-+  version = "3.40.0";
- 
-   # nixpkgs-update: no auto update
-   # NB! Make sure to update ./tools.nix src (in the same directory).
-   src = fetchurl {
-     url = "https://sqlite.org/2022/sqlite-autoconf-${archiveVersion version}.tar.gz";
--    sha256 = "sha256-8x1EW0jmfihM8gZxfMFwq2PL5P1/eagnk7dyKF54/bs=";
-+    sha256 = "sha256-AzNVIHbScAx1NSJW6Rx4v1zWJJFYm6DGmu0KgYaJgOc=";
-   };
- 
-   outputs = [ "bin" "dev" "out" ];
-diff --git a/pkgs/development/libraries/sqlite/tools.nix b/pkgs/development/libraries/sqlite/tools.nix
-index 4467f38b0479..1b7fca210faf 100644
---- a/pkgs/development/libraries/sqlite/tools.nix
-+++ b/pkgs/development/libraries/sqlite/tools.nix
-@@ -4,12 +4,12 @@ let
-   archiveVersion = import ./archive-version.nix lib;
-   mkTool = { pname, makeTarget, description, homepage, mainProgram }: stdenv.mkDerivation rec {
-     inherit pname;
--    version = "3.39.4";
-+    version = "3.40.0";
- 
-     # nixpkgs-update: no auto update
-     src = assert version == sqlite.version; fetchurl {
-       url = "https://sqlite.org/2022/sqlite-src-${archiveVersion version}.zip";
--      sha256 = "sha256-AtlsbM+BGrm2ORnvcX9+UqRQxCDga9Ep+0g81ww7O7o=";
-+      sha256 = "sha256-SFUIKBQgUSk+F5/8aoUg9vv9guHNyni5N5L3ZsyJuOI=";
-     };
- 
-     nativeBuildInputs = [ unzip ];
+```console
+$ rm -rf ./tmp*
+$ nix-env -p ./tmp -iA nixpkgs.texlive.combined.scheme-full
+installing 'texlive-combined-full-2021-final'
+$ echo $?
+0
+```
+
+```console
+$ rm -rf ./tmp*
+$ nix-env -p ./tmp -iA nixpkgs.ripgrep
+installing 'ripgrep-13.0.0'
+$ echo $?
+0
+$ nix-env -p ./tmp -iA nixpkgs.texlive.combined.scheme-full
+installing 'texlive-combined-full-2021-final'
+building '/nix/store/m0cnzqhm3b3wwsdbja3sw42w1blvp50x-user-environment.drv'...
+error: getting status of '/nix/store/vx417mixqb256ym6cdqb3clfxq1b63gk-texlive-bin-2021-doc/doc/manman1': No such file or directory
+error: builder for '/nix/store/m0cnzqhm3b3wwsdbja3sw42w1blvp50x-user-environment.drv' failed with exit code 1;
+       last 1 log lines:
+       > error: getting status of '/nix/store/vx417mixqb256ym6cdqb3clfxq1b63gk-texlive-bin-2021-doc/doc/manman1': No such file or directory
+       For full logs, run 'nix log /nix/store/m0cnzqhm3b3wwsdbja3sw42w1blvp50x-user-environment.drv'.
+$ echo $?
+1
+```
