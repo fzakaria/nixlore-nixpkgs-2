@@ -1,28 +1,22 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "jaybosamiya" <jaybosamiya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duckdb: 0.5.1 -> 0.6.0
-Date: Wed, 16 Nov 2022 21:31:36 +0000
-Message-ID: <201237.c1317693372@nixpkgs.nixlore.dev>
-In-Reply-To: <201237@nixpkgs.nixlore.dev>
-References: <201237@nixpkgs.nixlore.dev>
+Subject: Re: Failure in installing `texlive.combined.scheme-full` on M1 Mac due to "manman5"
+Date: Wed, 16 Nov 2022 21:31:46 +0000
+Message-ID: <201415.c1317693532@nixpkgs.nixlore.dev>
+In-Reply-To: <201415@nixpkgs.nixlore.dev>
+References: <201415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201237#issuecomment-1317693372
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201415#issuecomment-1317693532
+X-GitHub-Login: jaybosamiya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 201237` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Also, of note, installing an older version of `texlive-combined-full` works fine:
 
-  10 packages built:
+```
+nix-env -iA texlive.combined.scheme-full -f https://github.com/NixOS/nixpkgs/archive/d1c3fea7ecbed758168787fe4e4a3157e52bc808.tar.gz
+```
+(from https://lazamar.co.uk/nix-versions/?package=texlive-combined-full&version=2021.20211227&fullName=texlive-combined-full-2021.20211227&keyName=texlive.combined.scheme-full&revision=d1c3fea7ecbed758168787fe4e4a3157e52bc808&channel=nixpkgs-unstable#instructions)
 
-- duckdb
-- mycli
-- python310Packages.duckdb
-- python310Packages.duckdb-engine
-- python310Packages.ibis-framework
-- python310Packages.sqlglot
-- python39Packages.duckdb
-- python39Packages.duckdb-engine
-- python39Packages.ibis-framework
-- python39Packages.sqlglot
+so this appears to be a regression of some sort.
