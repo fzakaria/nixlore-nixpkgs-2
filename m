@@ -1,62 +1,71 @@
-From: "Kylie McClain" <kylie@somas.is>
+From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/42] linja-pi-pu-lukin: init at unstable-2021-10-29
-Date: Wed, 16 Nov 2022 08:05:22 +0000
-Message-ID: <201463.patch.3c718af6d7de@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/42] nixos/peertube: add hsts header to nginx configuration
+Date: Wed, 16 Nov 2022 08:05:23 +0000
+Message-ID: <201463.patch.a4b360150ff8@nixpkgs.nixlore.dev>
 In-Reply-To: <201463@nixpkgs.nixlore.dev>
 References: <201463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201463/commits/3c718af6d7dedfd32c7c3ae165c1368aaed01281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201463/commits/a4b360150ff8f5d0c3a051cf6b9d9938edafe880
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/fonts/linja-pi-pu-lukin/default.nix | 23 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/data/fonts/linja-pi-pu-lukin/default.nix
+ nixos/modules/services/web-apps/peertube.nix | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/data/fonts/linja-pi-pu-lukin/default.nix b/pkgs/data/fonts/linja-pi-pu-lukin/default.nix
-new file mode 100644
-index 000000000000..426acd2668d7
---- /dev/null
-+++ b/pkgs/data/fonts/linja-pi-pu-lukin/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, fetchurl }:
-+
-+fetchurl {
-+  pname = "linja-pi-pu-lukin";
-+  version = "unstable-2021-10-29";
-+
-+  url = "https://web.archive.org/web/20211029000000/https://jansa-tp.github.io/linja-pi-pu-lukin/PuLukin.otf";
-+  hash = "sha256-VPdrMHWpiokFYON4S8zT+pSs4TsB17S8TZRtkjqIqU8=";
-+
-+  downloadToTemp = true;
-+  recursiveHash = true;
-+  postFetch = ''
-+    install -D $downloadedFile $out/share/fonts/opentype/linja-pi-pu-lukin.otf
-+  '';
-+
-+  meta = with lib; {
-+    description = "A sitelen pona font resembling the style found in Toki Pona: The Language of Good (lipu pu), by jan Sa.";
-+    homepage = "https://jansa-tp.github.io/linja-pi-pu-lukin/";
-+    license = licenses.unfree; # license is unspecified in repository
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ somasis ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3b9b71e354c3..a221db6bfad0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -26532,6 +26532,8 @@ with pkgs;
+diff --git a/nixos/modules/services/web-apps/peertube.nix b/nixos/modules/services/web-apps/peertube.nix
+index 046577e61566..3f3864b688e6 100644
+--- a/nixos/modules/services/web-apps/peertube.nix
++++ b/nixos/modules/services/web-apps/peertube.nix
+@@ -67,7 +67,9 @@ let
+     node ~/dist/server/tools/peertube.js $@
+   '';
  
-   line-awesome = callPackage ../data/fonts/line-awesome { };
+-  nginxCommonHeaders = ''
++  nginxCommonHeaders = lib.optionalString cfg.enableWebHttps ''
++    add_header Strict-Transport-Security      'max-age=63072000; includeSubDomains';
++  '' + ''
+     add_header Access-Control-Allow-Origin    '*';
+     add_header Access-Control-Allow-Methods   'GET, OPTIONS';
+     add_header Access-Control-Allow-Headers   'Range,DNT,X-CustomHeader,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type';
+@@ -487,6 +489,8 @@ in {
+           extraConfig = ''
+             client_max_body_size                        12G;
+             add_header X-File-Maximum-Size              8G always;
++          '' + lib.optionalString cfg.enableWebHttps ''
++            add_header Strict-Transport-Security        'max-age=63072000; includeSubDomains';
+           '';
+         };
  
-+  linja-pi-pu-lukin = callPackage ../data/fonts/linja-pi-pu-lukin {};
+@@ -497,6 +501,8 @@ in {
+           extraConfig = ''
+             client_max_body_size                        6M;
+             add_header X-File-Maximum-Size              4M always;
++          '' + lib.optionalString cfg.enableWebHttps ''
++            add_header Strict-Transport-Security        'max-age=63072000; includeSubDomains';
+           '';
+         };
+ 
+@@ -560,6 +566,8 @@ in {
+           priority = 1320;
+           extraConfig = ''
+             add_header Cache-Control                    'public, max-age=604800, immutable';
++          '' + lib.optionalString cfg.enableWebHttps ''
++            add_header Strict-Transport-Security        'max-age=63072000; includeSubDomains';
+           '';
+         };
+ 
+@@ -718,6 +726,10 @@ in {
+             rewrite ^/static/webseed/(.*)$              /$1 break;
+           '';
+         };
 +
-   linux-manual = callPackage ../data/documentation/linux-manual { };
++        extraConfig = lib.optionalString cfg.enableWebHttps ''
++          add_header Strict-Transport-Security          'max-age=63072000; includeSubDomains';
++        '';
+       };
+     };
  
-   lklug-sinhala = callPackage ../data/fonts/lklug-sinhala {};
