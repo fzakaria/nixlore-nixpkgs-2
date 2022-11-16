@@ -1,53 +1,36 @@
-From: "Austin Butler" <austinabutler@gmail.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] openshot-qt: fix Python 3.10 incompatibility
-Date: Wed, 16 Nov 2022 03:47:36 +0000
-Message-ID: <201440.patch.07afc29b0552@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python310Packages.cypari2: 2.1.2 -> 2.1.3
+Date: Wed, 16 Nov 2022 03:47:37 +0000
+Message-ID: <201440.patch.76887a6600be@nixpkgs.nixlore.dev>
 In-Reply-To: <201440@nixpkgs.nixlore.dev>
 References: <201440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201440/commits/07afc29b05522fbacb03ca6b965cee3f0bd97c15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201440/commits/76887a6600be4fd7c4b017ba6314a28b51723e3e
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/openshot-qt/default.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ pkgs/development/python-modules/cypari2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/openshot-qt/default.nix b/pkgs/applications/video/openshot-qt/default.nix
-index bb6bfa637cec..c94dc643daad 100644
---- a/pkgs/applications/video/openshot-qt/default.nix
-+++ b/pkgs/applications/video/openshot-qt/default.nix
-@@ -2,6 +2,7 @@
- , stdenv
- , mkDerivationWith
- , fetchFromGitHub
-+, fetchpatch
- , doxygen
- , gtk3
- , libopenshot
-@@ -47,6 +48,22 @@ mkDerivationWith python3Packages.buildPythonApplication rec {
-     export HOME=$(mktemp -d)
-   '';
+diff --git a/pkgs/development/python-modules/cypari2/default.nix b/pkgs/development/python-modules/cypari2/default.nix
+index a553aeab65c0..6b9b1a14befe 100644
+--- a/pkgs/development/python-modules/cypari2/default.nix
++++ b/pkgs/development/python-modules/cypari2/default.nix
+@@ -12,11 +12,11 @@
+ buildPythonPackage rec {
+   pname = "cypari2";
+   # upgrade may break sage, please test the sage build or ping @timokau on upgrade
+-  version = "2.1.2";
++  version = "2.1.3";
  
-+  # Following Arch PKGBUILD for Python 3.10 compatibility
-+  # https://github.com/OpenShot/openshot-qt/issues/4608
-+  # https://github.com/archlinux/svntogit-community/commits/packages/openshot/trunk
-+  patches = [
-+    (fetchpatch {
-+      name = "video-widget.patch";
-+      url = "https://github.com/OpenShot/openshot-qt/commit/9748a13268d66a5949aebc970637b5903756d018.patch";
-+      hash = "sha256-QwLtcooDJeYWDp80a1dUFo2so/zEWqqsq5IgkXWX324=";
-+    })
-+    (fetchpatch {
-+      name = "python-3.10-int.patch";
-+      url = "https://github.com/OpenShot/openshot-qt/commit/fff785eb1e3e0c30ed6ca57e2d1933aaa807ae22.patch";
-+      hash = "sha256-ee/s7rhF71ot5oPkGK+j59mL1B3e72xoH27KFoDL8s8=";
-+    })
-+  ];
-+
-   postFixup = ''
-     wrapProgram $out/bin/openshot-qt \
-   ''
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "03cd45edab8716ebbfdb754e65fea72e873c73dc91aec098fe4a01e35324ac7a";
++    sha256 = "17beb467d3cb39fffec3227c468f0dd8db8a09129faeb95a6bb4c84b2b6c6683";
+   };
+ 
+   patches = [
