@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.rich: 12.5.1 -> 12.6.0
-Date: Wed, 16 Nov 2022 21:06:00 +0000
-Message-ID: <201046.merged.1668632760@nixpkgs.nixlore.dev>
-In-Reply-To: <201046@nixpkgs.nixlore.dev>
-References: <201046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/power-management: use systemd-sleep features instead of units
+Date: Wed, 16 Nov 2022 21:25:56 +0000
+Message-ID: <200874.c1317687587@nixpkgs.nixlore.dev>
+In-Reply-To: <200874@nixpkgs.nixlore.dev>
+References: <200874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201046
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200874#issuecomment-1317687587
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 524f4419b99099cd85b403d94ca227c1886fa394.
+With https://github.com/NixOS/nixpkgs/pull/199352 merged, can you rebase this?
