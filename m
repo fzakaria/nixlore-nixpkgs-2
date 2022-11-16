@@ -1,22 +1,15 @@
-From: "laalsaas" <laalsaas@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] blesh: init module
-Date: Wed, 16 Nov 2022 00:52:09 +0000
-Message-ID: <201345.rc1023396542@nixpkgs.nixlore.dev>
-In-Reply-To: <201345.rc1023371450@nixpkgs.nixlore.dev>
-References: <201345@nixpkgs.nixlore.dev> <201345.rc1023371450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matcha-gtk-theme: 2022-06-07 -> 2022-11-15
+Date: Wed, 16 Nov 2022 00:52:55 +0000
+Message-ID: <201410.merged.1668559975@nixpkgs.nixlore.dev>
+In-Reply-To: <201410@nixpkgs.nixlore.dev>
+References: <201410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201345#discussion_r1023396542
-X-GitHub-Login: laalsaas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201410
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-> @@ -74,6 +74,7 @@ In addition to numerous new and upgraded packages, this release has the followin
->  
->  - [appvm](https://github.com/jollheef/appvm), Nix based app VMs. Available as [virtualisation.appvm](options.html#opt-virtualisation.appvm.enable).
->  
-> +- [blesh](https://github.com/akinomyoga/ble.sh), a line editor written in pure bash. Avilable as [programs.bash.blesh](#opt-programs.bash.blesh.enable).
-
-And you introduced a blank line. didn't spot that at first sight.
+Merged into master as 639550cc2ee630320b4c5029f09c028e20abe94a.
