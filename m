@@ -1,15 +1,15 @@
 From: "mdevlamynck" <mdevlamynck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] Merge release-22.11 into staging-next-22.11
-Date: Wed, 16 Nov 2022 14:04:02 +0000
-Message-ID: <201493.patch.cbe4f05d7317@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] Merge pull request #217914 from NixOS/backport-217859-to-release-22.11
+Date: Wed, 16 Nov 2022 14:04:03 +0000
+Message-ID: <201493.patch.245f3ee9b583@nixpkgs.nixlore.dev>
 In-Reply-To: <201493@nixpkgs.nixlore.dev>
 References: <201493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201493/commits/cbe4f05d7317c0785037d644a58bb3c6109069e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201493/commits/245f3ee9b5834ba4c12aed9c9a18cbffc4781b59
 X-GitHub-Login: mdevlamynck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit cbe4f05d7317c0785037d644a58bb3c6109069e0 is a merge and has no patch of its own.]
+[nixlore: commit 245f3ee9b5834ba4c12aed9c9a18cbffc4781b59 is a merge and has no patch of its own.]
