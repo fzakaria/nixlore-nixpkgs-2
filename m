@@ -1,39 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] isolyzer: 1.3.0 -> 1.4.0
-Date: Wed, 16 Nov 2022 03:47:39 +0000
-Message-ID: <201440.patch.2689b983b286@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python310Packages.pikepdf: 6.2.2 -> 6.2.4
+Date: Wed, 16 Nov 2022 03:47:40 +0000
+Message-ID: <201440.patch.831e01c88db4@nixpkgs.nixlore.dev>
 In-Reply-To: <201440@nixpkgs.nixlore.dev>
 References: <201440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201440/commits/2689b983b28648693f28abadf60c1000111cf625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201440/commits/831e01c88db4a8f6b0666edf33f3ccd6decc2c36
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/pikepdf/pikepdf/blob/v6.2.4/docs/releasenotes/version6.rst
 ---
- pkgs/tools/cd-dvd/isolyzer/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pikepdf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/cd-dvd/isolyzer/default.nix b/pkgs/tools/cd-dvd/isolyzer/default.nix
-index c175eb45aa0d..f13a17e01f79 100644
---- a/pkgs/tools/cd-dvd/isolyzer/default.nix
-+++ b/pkgs/tools/cd-dvd/isolyzer/default.nix
-@@ -5,13 +5,13 @@
+diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
+index d86e740b2885..97ada3b69928 100644
+--- a/pkgs/development/python-modules/pikepdf/default.nix
++++ b/pkgs/development/python-modules/pikepdf/default.nix
+@@ -24,7 +24,7 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "isolyzer";
--  version = "1.3.0";
-+  version = "1.4.0";
+ buildPythonPackage rec {
+   pname = "pikepdf";
+-  version = "6.2.2";
++  version = "6.2.4";
+   format = "setuptools";
  
-   src = fetchFromGitHub {
-     owner = "KBNLresearch";
-     repo = pname;
--    rev = version;
--    sha256 = "1fysm05cz0z54apn1p889xhbgjnfwax6fngi05yij5qp2zxqghf9";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-NqkjnEwpaoyguG5GLscKS9UQGtF9N4jUL5JhrMtKCFE=";
+   disabled = pythonOlder "3.7";
+@@ -39,7 +39,7 @@ buildPythonPackage rec {
+     postFetch = ''
+       rm "$out/.git_archival.txt"
+     '';
+-    hash = "sha256-194CaN7Ei3/ja55BWsUst4EN/B7/JUmJxtCmnN9Z/bI=";
++    hash = "sha256-YSzwcrWhqyKjdydwodf57S+HIGaKE124umJPtJKiM5g=";
    };
  
-   propagatedBuildInputs = with python3.pkgs; [ setuptools six ];
+   patches = [
