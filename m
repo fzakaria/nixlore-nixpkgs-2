@@ -1,21 +1,19 @@
 From: "siph" <siph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] keeperrl: alpha28 -> alpha34
-Date: Wed, 16 Nov 2022 11:04:47 +0000
-Message-ID: <181097.r1182359771@nixpkgs.nixlore.dev>
+Date: Wed, 16 Nov 2022 11:37:31 +0000
+Message-ID: <181097.c1316859465@nixpkgs.nixlore.dev>
 In-Reply-To: <181097@nixpkgs.nixlore.dev>
 References: <181097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181097#pullrequestreview-1182359771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/181097#issuecomment-1316859465
 X-GitHub-Login: siph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 181097` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This fails to build.
+  1 package built:
 
-It needs `NO_STEAMWORKS=true` added to `makeFlags` to disable the `steamworks` integration.
-
-Also, the pr title should be `alpha34` not `alpha35`.
+- keeperrl
