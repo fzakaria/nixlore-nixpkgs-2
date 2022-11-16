@@ -1,30 +1,33 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/31] python310Packages.matrix-nio: don't set asyncio mode
-Date: Wed, 16 Nov 2022 16:48:18 +0000
-Message-ID: <201520.patch.e0b5a890fac2@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/31] python310Packages.pylitterbot: don't set asyncio mode
+Date: Wed, 16 Nov 2022 16:48:19 +0000
+Message-ID: <201520.patch.b25eb3a00038@nixpkgs.nixlore.dev>
 In-Reply-To: <201520@nixpkgs.nixlore.dev>
 References: <201520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201520/commits/e0b5a890fac289536f1551bcc7ac5c1cd15dc103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201520/commits/b25eb3a000381b3837c0c86e5ad27ec6e466e4a8
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/matrix-nio/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/development/python-modules/pylitterbot/default.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/matrix-nio/default.nix b/pkgs/development/python-modules/matrix-nio/default.nix
-index 1aa838647ad0..45689c045168 100644
---- a/pkgs/development/python-modules/matrix-nio/default.nix
-+++ b/pkgs/development/python-modules/matrix-nio/default.nix
-@@ -79,7 +79,6 @@ buildPythonPackage rec {
-   ];
+diff --git a/pkgs/development/python-modules/pylitterbot/default.nix b/pkgs/development/python-modules/pylitterbot/default.nix
+index 96b7cb163669..169784039c6c 100644
+--- a/pkgs/development/python-modules/pylitterbot/default.nix
++++ b/pkgs/development/python-modules/pylitterbot/default.nix
+@@ -49,10 +49,6 @@ buildPythonPackage rec {
+       --replace 'deepdiff = "^5.8.1"' 'deepdiff = ">=5.8.1"'
+   '';
  
-   pytestFlagsArray = [
+-  pytestFlagsArray = [
 -    "--asyncio-mode=legacy"
-     "--benchmark-disable"
+-  ];
+-
+   pythonImportsCheck = [
+     "pylitterbot"
    ];
- 
