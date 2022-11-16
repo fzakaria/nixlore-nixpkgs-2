@@ -1,27 +1,19 @@
-From: "laalsaas" <laalsaas@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] google-fonts: add font selection parameter
-Date: Wed, 16 Nov 2022 22:05:26 +0000
-Message-ID: <201556.rc1024552341@nixpkgs.nixlore.dev>
-In-Reply-To: <201556.rc1024530366@nixpkgs.nixlore.dev>
-References: <201556@nixpkgs.nixlore.dev> <201556.rc1024530366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/mautrix-telegram: doc update and cleanup
+Date: Wed, 16 Nov 2022 22:21:06 +0000
+Message-ID: <201560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201556#discussion_r1024552341
-X-GitHub-Login: laalsaas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201560
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/google-fonts/default.nix b/pkgs/data/fonts/google-fonts/default.nix
-> @@ -20,8 +27,9 @@ stdenvNoCC.mkDerivation {
-> [...]
->      rm -rv ofl/cabincondensed \
-> -           ofl/signikanegative \
-> -           ofl/signikanegativesc
-> +      ofl/signikanegative \
-> +      ofl/signikanegativesc \
-> +      axisregistry/tests/data
->  
->      if find . -name "*.ttf" | sed 's|.*/||' | sort | uniq -c | sort -n | grep -v '^.*1 '; then
+- nixos/mautrix-telegram: add documentation for setting arbitrary secrets
+- Revert "nixos/mautrix-telegram: substitute secrets in config file at runtime (#112966)"
+- nixos/mautrix-telegram: document JSON env var config
 
-I think you meant sort can also uniqui-fy, but it can't do the count thing iirc
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/201560
+base-commit: 38aa6cf2084251208747de58836b19ce50fb9d78
