@@ -1,15 +1,47 @@
-From: "mdevlamynck" <mdevlamynck@users.noreply.github.com>
+From: "Matthew Penner" <me@matthewp.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] Merge pull request #217518 from NixOS/backport-217066-to-release-22.11
-Date: Wed, 16 Nov 2022 14:03:08 +0000
-Message-ID: <201493.patch.a3d745e701c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] vscode-extensions.matthewpi.caddyfile-support: init at 0.2.4
+Date: Wed, 16 Nov 2022 14:03:09 +0000
+Message-ID: <201493.patch.d8d91087e388@nixpkgs.nixlore.dev>
 In-Reply-To: <201493@nixpkgs.nixlore.dev>
 References: <201493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201493/commits/a3d745e701c337e65ef467d5a9400d9336a303a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201493/commits/d8d91087e38809e8c5edb3ec0d4a7ab6be072369
 X-GitHub-Login: mdevlamynck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a3d745e701c337e65ef467d5a9400d9336a303a1 is a merge and has no patch of its own.]
+(cherry picked from commit 9f79456f9078a0c6401404888efa972e15408de7)
+---
+ .../editors/vscode/extensions/default.nix       | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index a9c8d1299707..4cd803e1f05b 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -1693,6 +1693,23 @@ let
+         meta.license = lib.licenses.mit;
+       };
+ 
++      matthewpi.caddyfile-support = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "caddyfile-support";
++          publisher = "matthewpi";
++          version = "0.2.4";
++          sha256 = "sha256-7D7fNlI55MxD6M8ml/dzBAMwCGCEkC+9aKhreZCVMv4=";
++        };
++        meta = {
++          description = "Rich Caddyfile support for Visual Studio Code";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=matthewpi.caddyfile-support";
++          homepage = "https://github.com/caddyserver/vscode-caddyfile";
++          changelog = "https://marketplace.visualstudio.com/items/matthewpi.caddyfile-support/changelog";
++          license = lib.licenses.mit;
++          maintainers = with lib.maintainers; [ matthewpi ];
++        };
++      };
++
+       mattn.lisp = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "lisp";
