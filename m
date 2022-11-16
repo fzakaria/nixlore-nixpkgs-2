@@ -1,15 +1,21 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.qcheck:_0.19.1_=E2=86=92_0.20?=
-Date: Wed, 16 Nov 2022 04:17:46 +0000
-Message-ID: <200355.merged.1668572266@nixpkgs.nixlore.dev>
-In-Reply-To: <200355@nixpkgs.nixlore.dev>
-References: <200355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchgit: make sparseCheckout a list of strings
+Date: Wed, 16 Nov 2022 04:24:49 +0000
+Message-ID: <200082.c1316315108@nixpkgs.nixlore.dev>
+In-Reply-To: <200082@nixpkgs.nixlore.dev>
+References: <200082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200355
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200082#issuecomment-1316315108
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ab639a6b718c8bee820f6c4216706158a5560b3.
+Final comment: what do you think of squashing the two commits?
+
+My main concern is that there are warnings that are created by the first but only addressed by the second.
+
+I don't know if this is an actual thing to be concerned about though... thoughts?
+
+(My sincerest of apologies for the constant back and forth on this, but I'm not sure which path to take here.)
