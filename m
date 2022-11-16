@@ -1,15 +1,15 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.pylint: 2.14.5 -> 2.15.5
-Date: Wed, 16 Nov 2022 08:34:13 +0000
-Message-ID: <201080.c1316597577@nixpkgs.nixlore.dev>
-In-Reply-To: <201080@nixpkgs.nixlore.dev>
-References: <201080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/misc: fix grammar typo
+Date: Wed, 16 Nov 2022 08:34:55 +0000
+Message-ID: <201458.merged.1668587695@nixpkgs.nixlore.dev>
+In-Reply-To: <201458@nixpkgs.nixlore.dev>
+References: <201458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201080#issuecomment-1316597577
-X-GitHub-Login: tjni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201458
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The astroid change is necessary for Python 3.11 and is needed by https://github.com/NixOS/nixpkgs/issues/198533.
+Merged into master as aa232a31fed8a68c24160e663c09112821b37fa0.
