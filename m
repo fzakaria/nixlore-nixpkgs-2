@@ -1,15 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lirc: 0.10.1 -> 0.10.2
-Date: Wed, 16 Nov 2022 16:35:15 +0000
-Message-ID: <200558.c1317311552@nixpkgs.nixlore.dev>
-In-Reply-To: <200558@nixpkgs.nixlore.dev>
-References: <200558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php82: init at 8.2.0rc6
+Date: Wed, 16 Nov 2022 16:42:52 +0000
+Message-ID: <201000.c1317323034@nixpkgs.nixlore.dev>
+In-Reply-To: <201000@nixpkgs.nixlore.dev>
+References: <201000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200558#issuecomment-1317311552
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201000#issuecomment-1317323034
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added commit to fix #200566
+Broken eval :slightly_smiling_face:
