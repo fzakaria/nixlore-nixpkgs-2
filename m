@@ -1,45 +1,25 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gnome-boxes fails to install Fedora Silverblue VM
-Date: Wed, 16 Nov 2022 21:33:54 +0000
-Message-ID: <201555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lint-staged: init at 13.0.3
+Date: Wed, 16 Nov 2022 21:34:11 +0000
+Message-ID: <201549.rc1024528020@nixpkgs.nixlore.dev>
+In-Reply-To: <201549.rc1024506670@nixpkgs.nixlore.dev>
+References: <201549@nixpkgs.nixlore.dev> <201549.rc1024506670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201555
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201549#discussion_r1024528020
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+> diff --git a/pkgs/development/tools/misc/lint-staged/default.nix b/pkgs/development/tools/misc/lint-staged/default.nix
+> @@ -0,0 +1,27 @@
+> +{
+> +  lib,
+> +  buildNpmPackage,
+> +  fetchFromGitHub,
+> +}:
 
-Installing a VM in gnome-boxes using the built-in provisioning fails with a permission error. It can be manually worked around like this:
-```
-$ chmod +w ~/.cache/gnome-boxes/silverblue35-unattended.img
-```
-### Steps To Reproduce
+This is a bit disputed. There is no official formatter or format style yet.
 
-Steps to reproduce the behavior:
-1. Open gnome-boxes and click `+` in the corner to start creating a new VM.
-2. Select Fedora Silverblue from the "Featured Downloads" list.
-3. Accept the default choices (and maybe add user/password), continue.
-4. Watch it fail to start the VM (`Failed to start Fedora Silverblue 35`).
-5. Look at the Troubleshooting log, where it says at the end: `Could not open '/home/bf/.cache/gnome-boxes/silverblue35-unattended.img': Permission denied`
-
-The `/home/bf/.cache/gnome-boxes/silverblue35-unattended.img` file has perms 444 and timestamp 1970-01-01 -- does it get copied out of a Nix store path?
-
-### Expected behavior
-Installation completes without error.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-I tried using Ubuntu VM instead, and that didn't hit this issue. So apparently the provisioning works differently for different OSs. (The Ubuntu installer failed in the end too, but *inside* the VM -- so I think it's unrelated.)
-
-### Notify maintainers
-
-### Metadata
-NixOS 22.05.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/201555
+Indeed there is the [RFC 101](https://github.com/NixOS/rfcs/pulls/101) that suggests nixpkgs-fmt, but it didn't reach final status yet.
