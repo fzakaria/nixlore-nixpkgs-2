@@ -1,81 +1,70 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] slurp: 1.3.2 -> 1.4.0
-Date: Wed, 16 Nov 2022 00:05:39 +0000
-Message-ID: <201413.patch.17adb474a4af@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] mpv: use meson* functions
+Date: Wed, 16 Nov 2022 00:05:40 +0000
+Message-ID: <201413.patch.11f03af9e382@nixpkgs.nixlore.dev>
 In-Reply-To: <201413@nixpkgs.nixlore.dev>
 References: <201413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201413/commits/17adb474a4af4ec1b1f093457c7aced39f600594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201413/commits/11f03af9e3821c499015f5f191a02f77d6591ea3
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/wayland/slurp/default.nix | 27 +++++++++++++++------------
- 1 file changed, 15 insertions(+), 12 deletions(-)
+ pkgs/applications/video/mpv/default.nix | 32 ++++++++++++-------------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/tools/wayland/slurp/default.nix b/pkgs/tools/wayland/slurp/default.nix
-index 87238a50f560..17b2bb3521b1 100644
---- a/pkgs/tools/wayland/slurp/default.nix
-+++ b/pkgs/tools/wayland/slurp/default.nix
-@@ -1,29 +1,29 @@
- { lib
- , stdenv
- , fetchFromGitHub
-+, cairo
-+, libxkbcommon
- , meson
- , ninja
- , pkg-config
--, cairo
--, libxkbcommon
-+, scdoc
- , wayland
- , wayland-protocols
- , wayland-scanner
--, buildDocs ? true, scdoc
-+, buildDocs ? true
- }:
+diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+index 11203b62df57..da5e6366fb61 100644
+--- a/pkgs/applications/video/mpv/default.nix
++++ b/pkgs/applications/video/mpv/default.nix
+@@ -100,20 +100,20 @@ in stdenv.mkDerivation rec {
+   NIX_LDFLAGS = lib.optionalString x11Support "-lX11 -lXext ";
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "slurp";
--  version = "1.3.2";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "emersion";
-     repo = "slurp";
--    rev = "v${version}";
--    sha256 = "sha256-5ZB34rqLyZmfjT/clxNRDmF0qgITFZ5xt/gIEXQzvQE=";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-jUuY2wuN00libHDaJEmrvQAb1o989Ly3nLyKHV0jz8Q=";
-   };
- 
--  strictDeps = true;
-   nativeBuildInputs = [
-     meson
-     ninja
-@@ -38,13 +38,16 @@ stdenv.mkDerivation rec {
-     wayland-protocols
+   mesonFlags = let
+-    mesonFeatureFlag = feature: flag: "-D${feature}=${if flag then "enabled" else "disabled"}";
++    inherit (lib) mesonOption mesonBool mesonEnable;
+   in [
+-    "-Ddefault_library=shared"
+-    "-Dlibmpv=true"
+-    (mesonFeatureFlag "libarchive" archiveSupport)
+-    (mesonFeatureFlag "manpage-build" true)
+-    (mesonFeatureFlag "cdda" cddaSupport)
+-    (mesonFeatureFlag "dvbin" dvbinSupport)
+-    (mesonFeatureFlag "dvdnav" dvdnavSupport)
+-    (mesonFeatureFlag "openal" openalSupport)
+-    (mesonFeatureFlag "sdl2" sdl2Support)
++    (mesonOption "default_library" "shared")
++    (mesonBool "libmpv" true)
++    (mesonEnable "libarchive" archiveSupport)
++    (mesonEnable "manpage-build" true)
++    (mesonEnable "cdda" cddaSupport)
++    (mesonEnable "dvbin" dvbinSupport)
++    (mesonEnable "dvdnav" dvdnavSupport)
++    (mesonEnable "openal" openalSupport)
++    (mesonEnable "sdl2" sdl2Support)
+     # Disable whilst Swift isn't supported
+-    (mesonFeatureFlag "swift-build" swiftSupport)
+-    (mesonFeatureFlag "macos-cocoa-cb" swiftSupport)
++    (mesonEnable "swift-build" swiftSupport)
++    (mesonEnable "macos-cocoa-cb" swiftSupport)
    ];
  
--  mesonFlags = lib.optional buildDocs "-Dman-pages=enabled";
-+  strictDeps = true;
-+
-+  mesonFlags = [ (lib.mesonEnable "man-pages" buildDocs) ];
+   mesonAutoFeatures = "auto";
+@@ -125,10 +125,10 @@ in stdenv.mkDerivation rec {
+     ninja
+     pkg-config
+     python3
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    xcbuild.xcrun
+-  ] ++ lib.optionals swiftSupport [ swift ]
+-    ++ lib.optionals waylandSupport [ wayland-scanner ];
++  ]
++  ++ lib.optionals stdenv.isDarwin [ xcbuild.xcrun ]
++  ++ lib.optionals swiftSupport [ swift ]
++  ++ lib.optionals waylandSupport [ wayland-scanner ];
  
-   meta = with lib; {
--    description = "Select a region in a Wayland compositor";
-     homepage = "https://github.com/emersion/slurp";
-+    description = "Select a region in a Wayland compositor";
-+    changelog = "https://github.com/emersion/slurp/releases/tag/v${finalAttrs.version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ buffet ];
--    platforms = platforms.linux;
-+    inherit (wayland.meta) platforms;
-   };
--}
-+})
+   buildInputs = [
+     ffmpeg
