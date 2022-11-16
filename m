@@ -1,43 +1,15 @@
-From: "Philipp Bartsch" <phil@grmr.de>
+From: "mdevlamynck" <mdevlamynck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] binwalk: 2.3.3 -> 2.3.4
-Date: Wed, 16 Nov 2022 14:03:30 +0000
-Message-ID: <201493.patch.ac368952ba53@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] Merge pull request #217506 from NixOS/backport-217474-to-release-22.11
+Date: Wed, 16 Nov 2022 14:03:31 +0000
+Message-ID: <201493.patch.8a24d29ba1ca@nixpkgs.nixlore.dev>
 In-Reply-To: <201493@nixpkgs.nixlore.dev>
 References: <201493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201493/commits/ac368952ba53d7d6464801221a00555b801ba423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201493/commits/8a24d29ba1ca578958dce65b829a30467c4c35bb
 X-GitHub-Login: mdevlamynck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2022-4510
-
-The release fixes a PFS directory traversal / code execution bug. Credit: Quentin Kaiser.
-
-(cherry picked from commit 89d7cda873b6399c15a0cea3028abd02e5ef387c)
----
- pkgs/development/python-modules/binwalk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/binwalk/default.nix b/pkgs/development/python-modules/binwalk/default.nix
-index a63df0d7d399..dc3da259a271 100644
---- a/pkgs/development/python-modules/binwalk/default.nix
-+++ b/pkgs/development/python-modules/binwalk/default.nix
-@@ -22,13 +22,13 @@
- 
- buildPythonPackage rec {
-   pname = "binwalk${lib.optionalString visualizationSupport "-full"}";
--  version = "2.3.3";
-+  version = "2.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "ReFirmLabs";
-     repo = "binwalk";
-     rev = "v${version}";
--    sha256 = "0phqyqv34vhh80dgipiggs4n3iq2vfjk9ywx2c5d8g61vzgbd2g8";
-+    sha256 = "sha256-hlPbzqGRSXcIqlI+SNKq37CnnHd1IoMBNSjhyeAM1TE=";
-   };
- 
-   patches = [
+[nixlore: commit 8a24d29ba1ca578958dce65b829a30467c4c35bb is a merge and has no patch of its own.]
