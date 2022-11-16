@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mpv-unwrapped: 0.34.1 -> 0.35.0
-Date: Wed, 16 Nov 2022 00:06:38 +0000
-Message-ID: <200914.rc1023375815@nixpkgs.nixlore.dev>
-In-Reply-To: <200914.rc1022819908@nixpkgs.nixlore.dev>
-References: <200914@nixpkgs.nixlore.dev> <200914.rc1022819908@nixpkgs.nixlore.dev>
+Date: Wed, 16 Nov 2022 00:55:42 +0000
+Message-ID: <200914.c1316108279@nixpkgs.nixlore.dev>
+In-Reply-To: <200914@nixpkgs.nixlore.dev>
+References: <200914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200914#discussion_r1023375815
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200914#issuecomment-1316108279
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-> @@ -75,62 +76,54 @@
-> [...]
-> -    (lib.enableFeature sixelSupport    "sixel")
-> -    (lib.enableFeature vaapiSupport    "vaapi")
-> -    (lib.enableFeature waylandSupport  "wayland")
-> -    (lib.enableFeature stdenv.isLinux  "dvbin")
-> -  ] # Disable whilst Swift isn't supported
-> -    ++ lib.optional (!swiftSupport) "--disable-macos-cocoa-cb";
-> +  mesonFlags = let
-> +    mesonFeatureFlag = feature: flag: "-D${feature}=${if flag then "enabled" else "disabled"}";
-
-https://github.com/NixOS/nixpkgs/pull/201413
+My plan was to repurpose this PR to keep the feedback on the meson switch since it is not as trivial as first thought.
