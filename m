@@ -1,26 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dbaynard" <dbaynard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.pysensibo: 1.0.20 -> 1.0.21
-Date: Wed, 16 Nov 2022 23:20:19 +0000
-Message-ID: <201001.c1317807291@nixpkgs.nixlore.dev>
-In-Reply-To: <201001@nixpkgs.nixlore.dev>
-References: <201001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.trustme: Fix enabled tests on darwin
+Date: Wed, 16 Nov 2022 23:27:54 +0000
+Message-ID: <200717.c1317815239@nixpkgs.nixlore.dev>
+In-Reply-To: <200717@nixpkgs.nixlore.dev>
+References: <200717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201001#issuecomment-1317807291
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200717#issuecomment-1317815239
+X-GitHub-Login: dbaynard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 201001` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Thanks. I followed the instructions and saw nothing that looked like excessive pinging.
 
-  1 package failed to build:
+> From time to time, changes between branches must be rebased, for example, if the number of new rebuilds they would cause is too large for the target branch.
 
-- home-assistant-component-tests.sensibo
+Is there a guideline for 'too large'?
 
-  2 packages built:
-
-- python310Packages.pysensibo
-- python39Packages.pysensibo
-
-:disappointed:
+Edit: Ah, I found [Submitting changes | nixpkgs](https://ryantm.github.io/nixpkgs/contributing/submitting-changes/#submitting-changes-commit-policy) which answers that but raises more questions. Thanks anyway.
