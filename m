@@ -1,67 +1,38 @@
 From: "pacien" <pacien.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Revert "nixos/mautrix-telegram: substitute secrets in config file at runtime (#112966)"
-Date: Wed, 16 Nov 2022 22:21:08 +0000
-Message-ID: <201560.patch.8c8e72badd6d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/mautrix-telegram: document JSON env var config
+Date: Wed, 16 Nov 2022 22:21:09 +0000
+Message-ID: <201560.patch.ab8ea16d1368@nixpkgs.nixlore.dev>
 In-Reply-To: <201560@nixpkgs.nixlore.dev>
 References: <201560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201560/commits/8c8e72badd6dc2d4189aa7248d55bc2692e79a0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201560/commits/ab8ea16d136800aa51be1072d30e80894020b06c
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is no longer necessary since mautrix-telegram v0.12.1, which
-supports JSON-formatted environment variable and therefore maps
-natively.
+This was introduced in mautrix-telegram v0.12.1.
 
 See: https://github.com/mautrix/telegram/issues/584#issuecomment-1250027272
 See: https://github.com/mautrix/telegram/releases/tag/v0.12.1
-
-This partially reverts commit 24133ead28dc4ece7ba016bc8f7624db0478e977.
 ---
- .../modules/services/matrix/mautrix-telegram.nix | 16 ++--------------
- 1 file changed, 2 insertions(+), 14 deletions(-)
+ nixos/modules/services/matrix/mautrix-telegram.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/nixos/modules/services/matrix/mautrix-telegram.nix b/nixos/modules/services/matrix/mautrix-telegram.nix
-index 0611f21367be..544e9d10c361 100644
+index 544e9d10c361..2d9c2dc76c29 100644
 --- a/nixos/modules/services/matrix/mautrix-telegram.nix
 +++ b/nixos/modules/services/matrix/mautrix-telegram.nix
-@@ -7,8 +7,8 @@ let
-   registrationFile = "${dataDir}/telegram-registration.yaml";
-   cfg = config.services.mautrix-telegram;
-   settingsFormat = pkgs.formats.json {};
--  settingsFileUnsubstituted = settingsFormat.generate "mautrix-telegram-config-unsubstituted.json" cfg.settings;
--  settingsFile = "${dataDir}/config.json";
-+  settingsFile =
-+    settingsFormat.generate "mautrix-telegram-config.json" cfg.settings;
- 
- in {
-   options = {
-@@ -147,16 +147,6 @@ in {
-       environment.HOME = dataDir;
- 
-       preStart = ''
--        # Not all secrets can be passed as environment variable (yet)
--        # https://github.com/tulir/mautrix-telegram/issues/584
--        [ -f ${settingsFile} ] && rm -f ${settingsFile}
--        old_umask=$(umask)
--        umask 0177
--        ${pkgs.envsubst}/bin/envsubst \
--          -o ${settingsFile} \
--          -i ${settingsFileUnsubstituted}
--        umask $old_umask
--
-         # generate the appservice's registration file if absent
-         if [ ! -f '${registrationFile}' ]; then
-           ${pkgs.mautrix-telegram}/bin/mautrix-telegram \
-@@ -192,8 +182,6 @@ in {
-             --config='${settingsFile}'
+@@ -109,6 +109,11 @@ in {
+           and prepending `MAUTRIX_TELEGRAM_`.
+           For example, the first value above maps to
+           {option}`settings.appservice.as_token`.
++
++          The environment variable values can be prefixed with `json::` to have
++          them be parsed as JSON. For example, `login_shared_secret_map` can be
++          set as follows:
++          `MAUTRIX_TELEGRAM_BRIDGE_LOGIN_SHARED_SECRET_MAP=json::{"example.com":"secret"}`.
          '';
        };
--
--      restartTriggers = [ settingsFileUnsubstituted ];
-     };
-   };
  
