@@ -1,23 +1,19 @@
-From: "montchr" <montchr@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lint-staged: init at 13.0.3
-Date: Wed, 16 Nov 2022 21:18:52 +0000
-Message-ID: <201549.rc1024516578@nixpkgs.nixlore.dev>
-In-Reply-To: <201549.rc1024506670@nixpkgs.nixlore.dev>
-References: <201549@nixpkgs.nixlore.dev> <201549.rc1024506670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox, thunderbird, librewolf: Enable wayland support by default
+Date: Wed, 16 Nov 2022 21:24:23 +0000
+Message-ID: <201359.c1317686108@nixpkgs.nixlore.dev>
+In-Reply-To: <201359@nixpkgs.nixlore.dev>
+References: <201359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201549#discussion_r1024516578
-X-GitHub-Login: montchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201359#issuecomment-1317686108
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/lint-staged/default.nix b/pkgs/development/tools/misc/lint-staged/default.nix
-> @@ -0,0 +1,27 @@
-> +{
-> +  lib,
-> +  buildNpmPackage,
-> +  fetchFromGitHub,
-> +}:
+> if we use --set-default instead of --set, this won't be an issue
 
-Yeah, `alejandra`, my mistake. I thought `nixpkgs-fmt` would be preferred here but that doesn't seem to quite match your suggestion either so I've applied the fixes manually.
+<del>`--set-default` doesn't help because Wayland is used [if `MOZ_ENABLE_WAYLAND` exists at all](https://github.com/mozilla/gecko-dev/blob/8cfe1317c14fe6c997193141b8807d58f92c4f48/toolkit/xre/nsAppRunner.cpp#L4499). In other words, `MOZ_ENABLE_WAYLAND=1` and `MOZ_ENABLE_WAYLAND=0` (or anything else) [do the same thing](https://bugzilla.mozilla.org/show_bug.cgi?id=1588129).</del>
+
+Edit: My bad, I read the code too quickly :facepalm: It does help now and `*waylandPref == '1'` is checked. My apologies.
