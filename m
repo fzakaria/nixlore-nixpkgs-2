@@ -1,17 +1,17 @@
-From: "robryk" <robryk@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/security/wrappers: simplifications and a fix for #98863
-Date: Wed, 16 Nov 2022 20:43:33 +0000
-Message-ID: <199599.c1317644917@nixpkgs.nixlore.dev>
-In-Reply-To: <199599@nixpkgs.nixlore.dev>
-References: <199599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] OpenJDK: init 19.0.1
+Date: Wed, 16 Nov 2022 21:10:30 +0000
+Message-ID: <199802.c1317672331@nixpkgs.nixlore.dev>
+In-Reply-To: <199802@nixpkgs.nixlore.dev>
+References: <199802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199599#issuecomment-1317644917
-X-GitHub-Login: robryk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199802#issuecomment-1317672331
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not for the current version; it was me whining about compiling afresh a new wrapper for each target.
+Just pushed a new version that pins `libreoffice` to `jdk17`, since it doesn't build with 19.
 
-I don't see how that's relevantly changed _by the version that compiles a new wrapper for each target._
+I've just updated my work machine to use this, including running Eclipse on 19; will report back in a few days on whether it's feeling stable or not.
