@@ -1,59 +1,17 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/ntfy-sh: fix & expose nixos test
-Date: Wed, 16 Nov 2022 15:37:10 +0000
-Message-ID: <201505.patch.5e117045934f@nixpkgs.nixlore.dev>
-In-Reply-To: <201505@nixpkgs.nixlore.dev>
-References: <201505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] saber: init at 0.3.15
+Date: Wed, 16 Nov 2022 15:39:32 +0000
+Message-ID: <201075.c1317217428@nixpkgs.nixlore.dev>
+In-Reply-To: <201075@nixpkgs.nixlore.dev>
+References: <201075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201505/commits/5e117045934fa1b49f68465a52ff105b2911a391
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201075#issuecomment-1317217428
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/ntfy-sh.nix             |  1 +
- pkgs/tools/misc/ntfy-sh/default.nix | 11 ++++++++---
- 2 files changed, 9 insertions(+), 3 deletions(-)
+> I wonder if it would be practical to build the entire SDK, engine and all, from source? That would have the benefit of removing the need for patchelf or any other hacks of that nature, as well as allowing us to ship pinned versions of all the tools.
 
-diff --git a/nixos/tests/ntfy-sh.nix b/nixos/tests/ntfy-sh.nix
-index c0c289b904b6..9a36fcdf3922 100644
---- a/nixos/tests/ntfy-sh.nix
-+++ b/nixos/tests/ntfy-sh.nix
-@@ -1,4 +1,5 @@
- import ./make-test-python.nix {
-+  name = "ntfy-sh";
- 
-   nodes.machine = { ... }: {
-     services.ntfy-sh.enable = true;
-diff --git a/pkgs/tools/misc/ntfy-sh/default.nix b/pkgs/tools/misc/ntfy-sh/default.nix
-index 76242764da7c..6a258d5829b4 100644
---- a/pkgs/tools/misc/ntfy-sh/default.nix
-+++ b/pkgs/tools/misc/ntfy-sh/default.nix
-@@ -1,4 +1,6 @@
--{ lib, pkgs, nodejs, stdenv, buildGoModule, fetchFromGitHub, debianutils, mkdocs, python3, python3Packages }:
-+{ lib, pkgs, stdenv, buildGoModule, fetchFromGitHub, nixosTests
-+, nodejs, debianutils, mkdocs, python3, python3Packages }:
-+
- 
- let
-   nodeDependencies = (import ./node-composition.nix {
-@@ -41,12 +43,15 @@ buildGoModule rec {
-     DISABLE_ESLINT_PLUGIN=true npm_config_offline=true make web-build docs-build
-   '';
- 
--  passthru.updateScript = ./update.sh;
-+  passthru = {
-+    updateScript = ./update.sh;
-+    tests.ntfy-sh = nixosTests.ntfy-sh;
-+  };
- 
-   meta = with lib; {
-     description = "Send push notifications to your phone or desktop via PUT/POST";
-     homepage = "https://ntfy.sh";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ arjan-s ];
-+    maintainers = with maintainers; [ arjan-s fpletz ];
-   };
- }
+We should definitely do that, especially since using the SDK povided by Google implies consent with their TOS: https://github.com/NixOS/nixpkgs/pull/201027#issuecomment-1314669911
