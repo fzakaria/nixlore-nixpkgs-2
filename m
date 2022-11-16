@@ -1,38 +1,38 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lisgd: 0.3.5 -> 0.3.6
+Subject: [PATCH 1/1] python3Packages.unicodedata2: 14.0.0 -> 15.0.0
 Date: Wed, 16 Nov 2022 16:23:49 +0000
-Message-ID: <201513.patch.39844d307e48@nixpkgs.nixlore.dev>
-In-Reply-To: <201513@nixpkgs.nixlore.dev>
-References: <201513@nixpkgs.nixlore.dev>
+Message-ID: <201514.patch.47f473c508a6@nixpkgs.nixlore.dev>
+In-Reply-To: <201514@nixpkgs.nixlore.dev>
+References: <201514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201513/commits/39844d307e4882018b3ecad6ddcc2a6f30215970
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201514/commits/47f473c508a65b5bf996510cff327fb0a9eab169
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/inputmethods/lisgd/default.nix | 4 ++--
+ pkgs/development/python-modules/unicodedata2/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/lisgd/default.nix b/pkgs/tools/inputmethods/lisgd/default.nix
-index 46db77695ef8..66ce5b04cd7f 100644
---- a/pkgs/tools/inputmethods/lisgd/default.nix
-+++ b/pkgs/tools/inputmethods/lisgd/default.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/development/python-modules/unicodedata2/default.nix b/pkgs/development/python-modules/unicodedata2/default.nix
+index a14895fa7996..ea878d6e0cbc 100644
+--- a/pkgs/development/python-modules/unicodedata2/default.nix
++++ b/pkgs/development/python-modules/unicodedata2/default.nix
+@@ -2,13 +2,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "lisgd";
--  version = "0.3.5";
-+  version = "0.3.6";
+ buildPythonPackage rec {
+   pname = "unicodedata2";
+-  version = "14.0.0";
++  version = "15.0.0";
  
-   src = fetchFromSourcehut {
-     owner = "~mil";
-     repo = "lisgd";
-     rev = version;
--    hash = "sha256-NnZhOQ/I7wbGlWkSXFXEV96UfG+GPMz1VSiEc9TwI6Y=";
-+    hash = "sha256-VH+wZyVnfPqFxRwITU/LzkOAexFKm39LlcFxzhjRMdY=";
+   disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit version pname;
+-    sha256 = "110nnvh02ssp92xbmswy39aa186jrmb7m41x4220wigl8c0dzxs1";
++    sha256 = "0bcgls7m2zndpd8whgznnd5908jbsa50si2bh88wsn0agcznhv7d";
    };
  
-   inherit patches;
+   checkInputs = [ pytestCheckHook ];
