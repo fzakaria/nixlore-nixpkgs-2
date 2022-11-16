@@ -1,23 +1,27 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "tpwrules" <tpwrules@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mastodon: 3.5.3 -> 4.0.2
-Date: Wed, 16 Nov 2022 16:12:31 +0000
-Message-ID: <199869.rc1024213812@nixpkgs.nixlore.dev>
-In-Reply-To: <199869.rc1023862393@nixpkgs.nixlore.dev>
-References: <199869@nixpkgs.nixlore.dev> <199869.rc1023862393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfp: 0.5.5 -> 1.0.0, fix issues
+Date: Wed, 16 Nov 2022 17:36:55 +0000
+Message-ID: <199892.rc1024309377@nixpkgs.nixlore.dev>
+In-Reply-To: <199892.rc1023559127@nixpkgs.nixlore.dev>
+References: <199892@nixpkgs.nixlore.dev> <199892.rc1023559127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199869#discussion_r1024213812
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199892#discussion_r1024309377
+X-GitHub-Login: tpwrules
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-> @@ -379,6 +379,8 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
->  
->  - There is a new module for the `xfconf` program (the Xfce configuration storage system), which has a dbus service.
->  
-> +- The Mastodon package got upgraded from the major version 3 to 4. See the [v4.0.0 release notes](https://github.com/mastodon/mastodon/releases/tag/v4.0.0) on migration recommendations.
-> +
+> diff --git a/pkgs/tools/compression/zfp/default.nix b/pkgs/tools/compression/zfp/default.nix
+> @@ -25,27 +24,24 @@ stdenv.mkDerivation rec {
+> [...]
+> -    ++ lib.optionals targetPlatform.isDarwin [
+> -      "-DCMAKE_INSTALL_BINDIR=bin"
+> -      "-DCMAKE_INSTALL_LIBDIR=lib"
+> -    ]
+> -    ++ lib.optional enableCfp "-DBUILD_CFP=ON"
+> +  ] ++ lib.optional enableCfp "-DBUILD_CFP=ON"
+>      ++ lib.optional enableCuda "-DZFP_WITH_CUDA=ON"
+> -    ++ lib.optional enableExamples "-DBUILD_EXAMPLES=ON"
 
-You could add that the user might want to backup the db.
+Not sure what you mean? They are disabled by default. I removed the option entirely instead of defaulting it to false because it never worked properly in the first place.
