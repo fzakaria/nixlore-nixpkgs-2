@@ -1,98 +1,55 @@
 From: "Arthur Gautier" <arthur.gautier@arista.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] zlint: apply review's comment
-Date: Wed, 16 Nov 2022 18:58:18 +0000
-Message-ID: <201537.patch.3f05a6061914@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] part ways with leaveDotGit
+Date: Wed, 16 Nov 2022 18:58:19 +0000
+Message-ID: <201537.patch.12df3ab954b5@nixpkgs.nixlore.dev>
 In-Reply-To: <201537@nixpkgs.nixlore.dev>
 References: <201537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201537/commits/3f05a6061914910cf79ebcad6f2b193472b5fd94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201537/commits/12df3ab954b577939c1481d6127c9c50ecfe01e1
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/zlint/default.nix | 55 ++++++++++++++++++++++-----
- 1 file changed, 45 insertions(+), 10 deletions(-)
+ pkgs/tools/security/zlint/default.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/tools/security/zlint/default.nix b/pkgs/tools/security/zlint/default.nix
-index 4116e3bf7174..9d85b181a622 100644
+index 9d85b181a622..cdc4bc36d748 100644
 --- a/pkgs/tools/security/zlint/default.nix
 +++ b/pkgs/tools/security/zlint/default.nix
-@@ -1,4 +1,10 @@
--{ buildGoModule, fetchFromGitHub, lib }:
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, git
-+, testers
-+, zlint
-+}:
- 
- buildGoModule rec {
-   pname = "zlint";
-@@ -6,25 +12,54 @@ buildGoModule rec {
- 
-   src = fetchFromGitHub {
+@@ -1,7 +1,6 @@
+ { lib
+ , buildGoModule
+ , fetchFromGitHub
+-, git
+ , testers
+ , zlint
+ }:
+@@ -14,8 +13,7 @@ buildGoModule rec {
      owner = "zmap";
--    repo = pname;
-+    repo = "zlint";
+     repo = "zlint";
      rev = "v${version}";
--    sha256 = "sha256-l39GdfEKUAw5DQNjx6ZBgfGtengRlUUasm0G07kAA2A=";
-+    leaveDotGit = true;
-+    hash = "sha256-1T8WAWsivSEB2xVEM+GpWJuD3DGXPa9uNpuN6/ABsns=";
+-    leaveDotGit = true;
+-    hash = "sha256-1T8WAWsivSEB2xVEM+GpWJuD3DGXPa9uNpuN6/ABsns=";
++    hash = "sha256-l39GdfEKUAw5DQNjx6ZBgfGtengRlUUasm0G07kAA2A=";
    };
  
    modRoot = "v3";
-+
-   vendorHash = "sha256-OiHEyMHuSiWDB/1YRvAhErb1h/rFfXXVcagcP386doc=";
--  preBuild = ''
--    # not in the go.mod
--    rm -rf cmd/genTestCerts
-+
-+  postPatch = ''
-+    # Remove a package which is not declared in go.mod.
-+    rm -rf v3/cmd/genTestCerts
-+  '';
-+
-+  subPackages = [
-+    "cmd/zlint"
-+    "cmd/zlint-gtld-update"
-+  ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=${version}"
-+  ];
-+
-+  checkInputs = [ git ];
-+
-+  preCheck = ''
-+    # Test all targets.
-+    unset subPackages
-   '';
+@@ -38,12 +36,8 @@ buildGoModule rec {
+     "-X main.version=${version}"
+   ];
  
--  # Tests rely on git and we don't have the .git dir because modRoot is in a subdir
--  doCheck = false;
-+  passthru.tests.version = testers.testVersion {
-+    package = zlint;
-+    command = "zlint -version";
-+  };
+-  checkInputs = [ git ];
+-
+-  preCheck = ''
+-    # Test all targets.
+-    unset subPackages
+-  '';
++  # Checks rely on .git directory, leaveDotGit makes the source derivation flaky.
++  doCheck = false;
  
-   meta = with lib; {
--    homepage = "https://github.com/zmap/zlint/";
-+    description = "X.509 Certificate Linter focused on Web PKI standards and requirements";
-+    longDescription = ''
-+      ZLint is a X.509 certificate linter written in Go that checks for
-+      consistency with standards (e.g. RFC 5280) and other relevant PKI
-+      requirements (e.g. CA/Browser Forum Baseline Requirements).
-+    '';
-+    homepage = "https://github.com/zmap/zlint";
-+    changelog = "https://github.com/zmap/zlint/releases/tag/${src.rev}";
-     license = licenses.asl20;
--    description = "X.509 Certificate Linter focused on Web PKI standards and requirements.";
-     maintainers = with maintainers; [ baloo ];
-   };
- }
+   passthru.tests.version = testers.testVersion {
+     package = zlint;
