@@ -1,21 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/security/wrappers: simplifications and a fix for #98863
-Date: Wed, 16 Nov 2022 18:58:05 +0000
-Message-ID: <199599.c1317519559@nixpkgs.nixlore.dev>
+Date: Wed, 16 Nov 2022 19:05:17 +0000
+Message-ID: <199599.c1317530097@nixpkgs.nixlore.dev>
 In-Reply-To: <199599@nixpkgs.nixlore.dev>
 References: <199599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199599#issuecomment-1317519559
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199599#issuecomment-1317530097
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`Cannot open /proc/self/exe: Permission denied` 
+> The only issue is that this is backwards-incompatible since it was not needed before. But maybe we can make it so it always is readable.
 
-> I implemented reading `/proc/self/exe` to get the program name but it actually does not work for setgid binaries: [0c547bb](https://github.com/NixOS/nixpkgs/commit/0c547bbba94637a3eaf9bfe4a55bd3a21eef71ea) They cannot open `/proc/self/exe`.
-> Ouch. OK, I am stupid for not understanding this problem (not everyone is allowed to read /proc/self/exe) does indeed happen (without strange configuration, just on Nixpkgs kernels)…
-
-It's actually just a configuration issue on our side. We currently only allow owner and not groups to read, but I got it fixed.
-I opened up a new PR here: https://github.com/NixOS/nixpkgs/pull/201536
+Well, the wrappers are buit from a public source so not supposed to be secret, and «make them readable» happens at the same time as new wrapper gets used, so each generation will always have these things in a compatible way?
