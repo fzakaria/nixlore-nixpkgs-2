@@ -1,46 +1,52 @@
 From: "Anthony Roussel" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nvtop: add passthru.tests.version
-Date: Wed, 16 Nov 2022 21:34:03 +0000
-Message-ID: <201557.patch.05dd7ec2a3d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nvtop: fix build
+Date: Wed, 16 Nov 2022 21:34:04 +0000
+Message-ID: <201557.patch.547f2797b43e@nixpkgs.nixlore.dev>
 In-Reply-To: <201557@nixpkgs.nixlore.dev>
 References: <201557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201557/commits/05dd7ec2a3d02244d35a4d20786db121dd2a2556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201557/commits/547f2797b43e72c7440a551b76377fa2231eec63
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Use udev over systemd as recommended with the AppImage build.
+
+Fixes #201340
 ---
- pkgs/tools/system/nvtop/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/tools/system/nvtop/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/system/nvtop/default.nix b/pkgs/tools/system/nvtop/default.nix
-index 053437dc3e95..41f84c2a7d6b 100644
+index 41f84c2a7d6b..44ecbd39d471 100644
 --- a/pkgs/tools/system/nvtop/default.nix
 +++ b/pkgs/tools/system/nvtop/default.nix
-@@ -6,6 +6,8 @@
- , cudatoolkit
- , libdrm
+@@ -8,16 +8,16 @@
  , ncurses
-+, nvtop
-+, testers
+ , nvtop
+ , testers
++, udev
  , addOpenGLRunpath
  , amd ? true
  , nvidia ? true
-@@ -54,6 +56,14 @@ stdenv.mkDerivation rec {
+-, udev
+ }:
  
-   doCheck = true;
- 
-+  passthru = {
-+    tests.version = testers.testVersion {
-+      inherit version;
-+      package = nvtop;
-+      command = "nvtop --version";
-+    };
-+  };
-+
-   meta = with lib; {
-     description = "A (h)top like task monitor for AMD, Intel and NVIDIA GPUs";
-     longDescription = ''
+ let
+   pname-suffix = if amd && nvidia then "" else if amd then "-amd" else "-nvidia";
+   nvidia-postFixup = "addOpenGLRunpath $out/bin/nvtop";
+-  libPath = lib.makeLibraryPath [ libdrm ncurses ];
++  libPath = lib.makeLibraryPath [ libdrm ncurses udev ];
+   amd-postFixup = ''
+     patchelf \
+       --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+@@ -39,6 +39,7 @@ stdenv.mkDerivation rec {
+   cmakeFlags = with lib; [
+     "-DCMAKE_BUILD_TYPE=Release"
+     "-DBUILD_TESTING=ON"
++    "-DUSE_LIBUDEV_OVER_LIBSYSTEMD=ON"
+   ] ++ optional nvidia "-DNVML_INCLUDE_DIRS=${cudatoolkit}/include"
+   ++ optional nvidia "-DNVML_LIBRARIES=${cudatoolkit}/targets/x86_64-linux/lib/stubs/libnvidia-ml.so"
+   ++ optional (!amd) "-DAMDGPU_SUPPORT=OFF"
