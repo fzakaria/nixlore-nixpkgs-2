@@ -1,37 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clojure: 1.11.1.1189 -> 1.11.1.1200
-Date: Wed, 16 Nov 2022 16:26:20 +0000
-Message-ID: <201515.patch.b60a96d063dc@nixpkgs.nixlore.dev>
-In-Reply-To: <201515@nixpkgs.nixlore.dev>
-References: <201515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fwupd: 1.8.4 -> 1.8.7
+Date: Wed, 16 Nov 2022 16:27:06 +0000
+Message-ID: <201441.rc1024231501@nixpkgs.nixlore.dev>
+In-Reply-To: <201441.rc1024156676@nixpkgs.nixlore.dev>
+References: <201441@nixpkgs.nixlore.dev> <201441.rc1024156676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201515/commits/b60a96d063dcd4d229c0891b4aef99374a4952b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201441#discussion_r1024231501
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/clojure/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
+> @@ -52,12 +51,16 @@
+> [...]
+> +, ripgrep
+>  }:
+>  
+>  let
+>    python = python3.withPackages (p: with p; [
+>      pygobject3
+>      setuptools
+> +    markdown
 
-diff --git a/pkgs/development/interpreters/clojure/default.nix b/pkgs/development/interpreters/clojure/default.nix
-index 3bea390bd4c1..78095d6d9d31 100644
---- a/pkgs/development/interpreters/clojure/default.nix
-+++ b/pkgs/development/interpreters/clojure/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "clojure";
--  version = "1.11.1.1189";
-+  version = "1.11.1.1200";
- 
-   src = fetchurl {
-     # https://clojure.org/releases/tools
-     url = "https://download.clojure.org/install/clojure-tools-${version}.tar.gz";
--    sha256 = "sha256-wg5iN5/UT6jb68vF98mgSl21fLG9BdEcXH0EEmvnEOs=";
-+    sha256 = "sha256-296cS91Ct9paZ9h5VItFKOSQPOc+4mwylia2Fl1Xthw=";
-   };
- 
-   nativeBuildInputs = [
+For now, we might something like this https://github.com/NixOS/nixpkgs/pull/192766/files#r979250631, or add a comment that the `markdown` is temporary until https://github.com/fwupd/fwupd/pull/5263 is in.
