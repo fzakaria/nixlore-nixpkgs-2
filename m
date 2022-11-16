@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] grilo: add darwin support
-Date: Tue, 15 Nov 2022 23:43:48 +0000
-Message-ID: <196850.merged.1668555828@nixpkgs.nixlore.dev>
-In-Reply-To: <196850@nixpkgs.nixlore.dev>
-References: <196850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmlada: 22.0.0 -> 23.0.0
+Date: Wed, 16 Nov 2022 11:42:28 +0000
+Message-ID: <197008.closed.1668598948@nixpkgs.nixlore.dev>
+In-Reply-To: <197008@nixpkgs.nixlore.dev>
+References: <197008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196850
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197008
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee3c5d899f3c48c0892e4597747750116fe78a5e.
+Closed without merging.
