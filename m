@@ -1,64 +1,83 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/42] mopidy-ytmusic: use ytmusicapi 0.22.0
-Date: Wed, 16 Nov 2022 08:05:53 +0000
-Message-ID: <201463.patch.42818d693623@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/42] python310Packages.rsa: update and fix tests
+Date: Wed, 16 Nov 2022 08:05:54 +0000
+Message-ID: <201463.patch.9e4174a7ca92@nixpkgs.nixlore.dev>
 In-Reply-To: <201463@nixpkgs.nixlore.dev>
 References: <201463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201463/commits/42818d6936233730542d118969620511fabcf4a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201463/commits/9e4174a7ca9247b328aa180fab7e12b70a70516b
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/mopidy/ytmusic.nix | 28 +++++++++++++++++-----
- 1 file changed, 22 insertions(+), 6 deletions(-)
+ .../python-modules/rsa/default.nix            | 37 ++++++++++++-------
+ 1 file changed, 24 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/applications/audio/mopidy/ytmusic.nix b/pkgs/applications/audio/mopidy/ytmusic.nix
-index dd2692fb9d78..a66620294dde 100644
---- a/pkgs/applications/audio/mopidy/ytmusic.nix
-+++ b/pkgs/applications/audio/mopidy/ytmusic.nix
-@@ -1,19 +1,35 @@
--{ lib, python3Packages, mopidy }:
-+{ lib
-+, python3
-+, mopidy
-+}:
+diff --git a/pkgs/development/python-modules/rsa/default.nix b/pkgs/development/python-modules/rsa/default.nix
+index 0a70f8d8b088..c5df7f32d0b3 100644
+--- a/pkgs/development/python-modules/rsa/default.nix
++++ b/pkgs/development/python-modules/rsa/default.nix
+@@ -1,36 +1,47 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
+-, unittest2
++, fetchFromGitHub
++, mypy
++, poetry-core
+ , pyasn1
+-, mock
+-, isPy3k
++, pytest-cov
++, pytestCheckHook
+ , pythonOlder
+ }:
  
--python3Packages.buildPythonApplication rec {
-+let
-+  python = python3.override {
-+    packageOverrides = self: super: {
-+      ytmusicapi = super.ytmusicapi.overridePythonAttrs (old: rec {
-+        version = "0.22.0";
-+        format = "setuptools";
-+        src = old.src.override {
-+          inherit version;
-+          hash = "sha256-CZ4uoW4UHn5C+MckQXysTdydaApn99b0UCnF5RPb7DI=";
-+        };
-+      });
-+    };
-+  };
-+in python.pkgs.buildPythonApplication rec {
-   pname = "mopidy-ytmusic";
-   version = "0.3.7";
+ buildPythonPackage rec {
+   pname = "rsa";
+   version = "4.9";
++  format = "pyproject";
  
--  src = python3Packages.fetchPypi {
-+  src = python.pkgs.fetchPypi {
-     inherit version;
-     pname = "Mopidy-YTMusic";
-     sha256 = "0gqjvi3nfzkqvbdhihzai241p1h5p037bj2475cc93xwzyyqxcrq";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-44RkpJxshdfxNRsBJmYUh6fgoUpQ8WdexQ6zTU8g7yE=";
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "sybrenstuvel";
++    repo = "python-rsa";
++    rev = "version-${version}";
++    hash = "sha256-PwaRe+ICy0UoguXSMSh3PFl5R+YAhJwNdNN9isadlJY=";
    };
  
-   propagatedBuildInputs = [
--    mopidy
--    python3Packages.ytmusicapi
--    python3Packages.pytube
-+    (mopidy.override { pythonPackages = python.pkgs; })
-+    python.pkgs.ytmusicapi
-+    python.pkgs.pytube
-   ];
+-  checkInputs = [ unittest2 mock ];
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
+   propagatedBuildInputs = [ pyasn1 ];
  
-   pythonImportsCheck = [ "mopidy_ytmusic" ];
+-  preConfigure = lib.optionalString (isPy3k && pythonOlder "3.7") ''
++  checkInputs = [
++    mypy
++    pytest-cov
++    pytestCheckHook
++  ];
++
++  preConfigure = lib.optionalString (pythonOlder "3.7") ''
+     substituteInPlace setup.py --replace "open('README.md')" "open('README.md',encoding='utf-8')"
+   '';
+ 
+-  # No tests in archive
+-  doCheck = false;
+-
+   meta = with lib; {
+     homepage = "https://stuvel.eu/rsa";
+     license = licenses.asl20;
+     description = "A pure-Python RSA implementation";
+   };
+-
+ }
