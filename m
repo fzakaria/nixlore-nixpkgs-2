@@ -1,47 +1,36 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "Claudio Bley" <claudio.bley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] llvmPackages_14: Fix build on aarch64-linux
-Date: Wed, 16 Nov 2022 12:48:11 +0000
-Message-ID: <201485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llvmPackages_14: Use GCC 11 on aarch64-linux
+Date: Wed, 16 Nov 2022 12:48:12 +0000
+Message-ID: <201485.patch.9ed661d3574f@nixpkgs.nixlore.dev>
+In-Reply-To: <201485@nixpkgs.nixlore.dev>
+References: <201485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201485/commits/9ed661d3574fcb10d833604b69f82f24420d9db9
 X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+The libcxx library needs a C++20 capable compiler toolchain since version 14, but aarch64-linux uses GCC 9 by default.
 
-This PR fixes building the LLVM packages on aarch64-linux.
+However, building libcxxabi fails when using GCC 10, see [llvm/llvm-project#56828]. So let's use GCC 11 instead.
 
-The libcxx library needs a C++20 capable compiler toolchain since version 14.
-
-Also, work around the linking problems described in https://github.com/NixOS/nixpkgs/issues/201254
-
-ZHF: #199919
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+[llvm/llvm-project#56828]: https://github.com/llvm/llvm-project/issues/56828
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201485
-base-commit: bc946d95e2c39e1b6fd5a2d4361d8a1e812c1d87
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 206ccc82b2fa..7da320681827 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14749,6 +14749,8 @@ with pkgs;
+     buildLlvmTools = buildPackages.llvmPackages_14.tools;
+     targetLlvmLibraries = targetPackages.llvmPackages_14.libraries or llvmPackages_14.libraries;
+     targetLlvm = targetPackages.llvmPackages_14.llvm or llvmPackages_14.llvm;
++  } // lib.optionalAttrs (stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isLinux && buildPackages.stdenv.cc.isGNU) {
++    stdenv = gcc11Stdenv;
+   }));
+ 
+   llvmPackages_latest = llvmPackages_14;
