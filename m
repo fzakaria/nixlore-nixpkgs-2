@@ -1,31 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] gdal: skip test failing when using PROJ < 8
-Date: Wed, 16 Nov 2022 03:48:18 +0000
-Message-ID: <201440.patch.e7d459f1f368@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] kea: fix build on darwin
+Date: Wed, 16 Nov 2022 03:48:19 +0000
+Message-ID: <201440.patch.0b438584dab0@nixpkgs.nixlore.dev>
 In-Reply-To: <201440@nixpkgs.nixlore.dev>
 References: <201440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201440/commits/e7d459f1f3687c4f612ed57ed0e60417c712edbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201440/commits/0b438584dab05ee9bb3a9eba19f4c1c50c460395
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gdal/default.nix | 2 ++
+ pkgs/tools/networking/kea/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
-index 89912d93f4b3..087dd787b61b 100644
---- a/pkgs/development/libraries/gdal/default.nix
-+++ b/pkgs/development/libraries/gdal/default.nix
-@@ -186,6 +186,8 @@ stdenv.mkDerivation rec {
-   ] ++ lib.optionals stdenv.isDarwin [
-     # flaky on macos
-     "test_rda_download_queue"
-+  ] ++ lib.optionals (lib.versionOlder proj.version "8") [
-+    "test_ogr_parquet_write_crs_without_id_in_datum_ensemble_members"
-   ];
-   postCheck = ''
-     popd # ../autotest
+diff --git a/pkgs/tools/networking/kea/default.nix b/pkgs/tools/networking/kea/default.nix
+index e03e013f9ba0..466ba5715287 100644
+--- a/pkgs/tools/networking/kea/default.nix
++++ b/pkgs/tools/networking/kea/default.nix
+@@ -33,6 +33,8 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     substituteInPlace ./src/bin/keactrl/Makefile.am --replace '@sysconfdir@' "$out/etc"
++    # darwin special-casing just causes trouble
++    substituteInPlace ./m4macros/ax_crypto.m4 --replace 'apple-darwin' 'nope'
+   '';
+ 
+   outputs = [
