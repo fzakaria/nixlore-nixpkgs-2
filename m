@@ -1,73 +1,53 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "Austin Butler" <austinabutler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] asl: 142-bld211 -> 142-bld232
-Date: Wed, 16 Nov 2022 03:47:35 +0000
-Message-ID: <201440.patch.f56c455fee57@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] openshot-qt: fix Python 3.10 incompatibility
+Date: Wed, 16 Nov 2022 03:47:36 +0000
+Message-ID: <201440.patch.07afc29b0552@nixpkgs.nixlore.dev>
 In-Reply-To: <201440@nixpkgs.nixlore.dev>
 References: <201440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201440/commits/f56c455fee570739997153daa2bc052aec1a6b43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201440/commits/07afc29b05522fbacb03ca6b965cee3f0bd97c15
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/asl/default.nix | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+ pkgs/applications/video/openshot-qt/default.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/pkgs/development/compilers/asl/default.nix b/pkgs/development/compilers/asl/default.nix
-index cfc44c717e08..b8c900a20b3c 100644
---- a/pkgs/development/compilers/asl/default.nix
-+++ b/pkgs/development/compilers/asl/default.nix
-@@ -1,19 +1,22 @@
- { lib
+diff --git a/pkgs/applications/video/openshot-qt/default.nix b/pkgs/applications/video/openshot-qt/default.nix
+index bb6bfa637cec..c94dc643daad 100644
+--- a/pkgs/applications/video/openshot-qt/default.nix
++++ b/pkgs/applications/video/openshot-qt/default.nix
+@@ -2,6 +2,7 @@
  , stdenv
- , fetchzip
--, buildDocs ? false, tex
-+, tex
-+, buildDocs ? false
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "asl";
--  version = "142-bld211";
-+  version = "142-bld232";
- 
--  src = fetchzip {
-+  src = let inherit (finalAttrs) pname version; in fetchzip {
-     name = "${pname}-${version}";
-     url = "http://john.ccac.rwth-aachen.de:8000/ftp/as/source/c_version/asl-current-${version}.tar.bz2";
--    hash = "sha256-Sbm16JX7kC/7Ws7YgNBUXNqOCl6u+RXgfNjTODhCzSM=";
-+    hash = "sha256-Q50GzXBxFMhbt5s9OgHPNH4bdqz2hhEmTnMmKowVn2E=";
-   };
- 
-+  outputs = [ "out" "doc" "man" ];
-+
-   nativeBuildInputs = lib.optionals buildDocs [ tex ];
- 
-   postPatch = lib.optionalString (!buildDocs) ''
-@@ -26,10 +29,10 @@ stdenv.mkDerivation rec {
- 
-   preBuild = ''
-     bindir="${placeholder "out"}/bin" \
--    docdir="${placeholder "out"}/doc/asl" \
-+    docdir="${placeholder "doc"}/share/doc/asl" \
-     incdir="${placeholder "out"}/include/asl" \
-     libdir="${placeholder "out"}/lib/asl" \
--    mandir="${placeholder "out"}/share/man" \
-+    mandir="${placeholder "man"}/share/man" \
-     substituteAll ${./Makefile-nixos.def} Makefile.def
-     mkdir -p .objdir
+ , mkDerivationWith
+ , fetchFromGitHub
++, fetchpatch
+ , doxygen
+ , gtk3
+ , libopenshot
+@@ -47,6 +48,22 @@ mkDerivationWith python3Packages.buildPythonApplication rec {
+     export HOME=$(mktemp -d)
    '';
-@@ -47,8 +50,7 @@ stdenv.mkDerivation rec {
-     maintainers = with maintainers; [ AndersonTorres ];
-     platforms = platforms.unix;
-   };
--}
--# TODO: multiple outputs
-+})
- # TODO: cross-compilation support
- # TODO: customize TeX input
- # TODO: report upstream about `mkdir -p .objdir/`
+ 
++  # Following Arch PKGBUILD for Python 3.10 compatibility
++  # https://github.com/OpenShot/openshot-qt/issues/4608
++  # https://github.com/archlinux/svntogit-community/commits/packages/openshot/trunk
++  patches = [
++    (fetchpatch {
++      name = "video-widget.patch";
++      url = "https://github.com/OpenShot/openshot-qt/commit/9748a13268d66a5949aebc970637b5903756d018.patch";
++      hash = "sha256-QwLtcooDJeYWDp80a1dUFo2so/zEWqqsq5IgkXWX324=";
++    })
++    (fetchpatch {
++      name = "python-3.10-int.patch";
++      url = "https://github.com/OpenShot/openshot-qt/commit/fff785eb1e3e0c30ed6ca57e2d1933aaa807ae22.patch";
++      hash = "sha256-ee/s7rhF71ot5oPkGK+j59mL1B3e72xoH27KFoDL8s8=";
++    })
++  ];
++
+   postFixup = ''
+     wrapProgram $out/bin/openshot-qt \
+   ''
