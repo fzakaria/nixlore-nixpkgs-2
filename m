@@ -1,31 +1,33 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/31] python310Packages.pytautulli: test in asyncio auto mode
-Date: Wed, 16 Nov 2022 16:48:14 +0000
-Message-ID: <201520.patch.05191c246371@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/31] python310Packages.subarulink: don't set asyncio mode
+Date: Wed, 16 Nov 2022 16:48:15 +0000
+Message-ID: <201520.patch.89a6cf3f5c7e@nixpkgs.nixlore.dev>
 In-Reply-To: <201520@nixpkgs.nixlore.dev>
 References: <201520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201520/commits/05191c24637162f73299052a138908dae26d70c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201520/commits/89a6cf3f5c7ed5b5ac9ff2b8641ee34eca3aa3cb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytautulli/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/subarulink/default.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytautulli/default.nix b/pkgs/development/python-modules/pytautulli/default.nix
-index aee51ae764f8..b21b21842269 100644
---- a/pkgs/development/python-modules/pytautulli/default.nix
-+++ b/pkgs/development/python-modules/pytautulli/default.nix
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/subarulink/default.nix b/pkgs/development/python-modules/subarulink/default.nix
+index d788e164f80d..bf975f5e8483 100644
+--- a/pkgs/development/python-modules/subarulink/default.nix
++++ b/pkgs/development/python-modules/subarulink/default.nix
+@@ -36,10 +36,6 @@ buildPythonPackage rec {
+     pytestCheckHook
    ];
  
-   pytestFlagsArray = [
+-  pytestFlagsArray = [
 -    "--asyncio-mode=legacy"
-+    "--asyncio-mode=auto"
-   ];
- 
-   pythonImportsCheck = [
+-  ];
+-
+   postPatch = ''
+     substituteInPlace setup.cfg \
+       --replace "--cov=subarulink" ""
