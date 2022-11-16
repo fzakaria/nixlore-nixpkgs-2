@@ -1,48 +1,55 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "Sam Willcocks" <sam@wlcx.cc>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_006/100]_epiphany:_43.0_=E2=86=92_43.1?=
-Date: Wed, 16 Nov 2022 14:03:02 +0000
-Message-ID: <201493.patch.e0aa4d776a31@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] vimPlugins.go-nvim: init at 2023-02-19
+Date: Wed, 16 Nov 2022 14:03:03 +0000
+Message-ID: <201493.patch.e72e498842ab@nixpkgs.nixlore.dev>
 In-Reply-To: <201493@nixpkgs.nixlore.dev>
 References: <201493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201493/commits/e0aa4d776a31def0fadf79962280ecf6464b1d8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201493/commits/e72e498842abba12caa0ac9d5e796bc2ed22ffd7
 X-GitHub-Login: mdevlamynck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/epiphany/-/compare/43.0...43.1
-
-- Hide bookmark star in application mode.
-- Fix type error when displaying about:overview empty state.
-- Fix thumbnails when loading about:overview from session state.
-- Properly %-encode URLs copied from address bar.
-- Fix minor memory leaks.
-- Fix double free when file monitor for user JavaScript fails.
-- Don't autofill passwords in sandboxed contexts (CVE-2023-26081).
-- Updated translations.
-
-(cherry picked from commit 1f64c9ca16c089e28df3cddc9ba795dd2016fcbf)
+(cherry picked from commit bfb63ef47f5a55939cf42d4e34e857f42ee9451a)
 ---
- pkgs/desktops/gnome/core/epiphany/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-diff --git a/pkgs/desktops/gnome/core/epiphany/default.nix b/pkgs/desktops/gnome/core/epiphany/default.nix
-index 2a7c0323e091..8b5f935f4914 100644
---- a/pkgs/desktops/gnome/core/epiphany/default.nix
-+++ b/pkgs/desktops/gnome/core/epiphany/default.nix
-@@ -38,11 +38,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "epiphany";
--  version = "43.0";
-+  version = "43.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "tm1Jn57nJpbYPPhEElN3GBqVRVSkuzeFtzKTOArAwic=";
-+    sha256 = "6G6tJ8uZgoFRUGZN478g+vN193uAZbArMRgMZba767Q=";
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 1ced518e2975..c40d42257ae6 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -3286,6 +3286,18 @@ final: prev:
+     meta.homepage = "https://github.com/ellisonleao/glow.nvim/";
    };
  
-   patches = lib.optionals withPantheon [
++  go-nvim = buildVimPluginFrom2Nix {
++    pname = "go.nvim";
++    version = "2023-02-19";
++    src = fetchFromGitHub {
++      owner = "ray-x";
++      repo = "go.nvim";
++      rev = "c11b8b50f3f4eeef7f7a8f07f697fd67794fd2ac";
++      sha256 = "12r0j62d76m2vh88wv4phc5s2r43scx3j8f814slnyigprdprs9k";
++    };
++    meta.homepage = "https://github.com/ray-x/go.nvim/";
++  };
++
+   golden-ratio = buildVimPluginFrom2Nix {
+     pname = "golden-ratio";
+     version = "2022-06-28";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index e6d012536c03..620d6953dbfb 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -274,6 +274,7 @@ https://github.com/lewis6991/gitsigns.nvim/,,
+ https://github.com/gregsexton/gitv/,,
+ https://github.com/gleam-lang/gleam.vim/,,
+ https://github.com/ellisonleao/glow.nvim/,,
++https://github.com/ray-x/go.nvim/,HEAD,
+ https://github.com/roman/golden-ratio/,,
+ https://github.com/buoto/gotests-vim/,,
+ https://github.com/rmagatti/goto-preview/,,
