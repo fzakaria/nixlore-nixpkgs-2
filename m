@@ -1,40 +1,22 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "JuJulius-Pepperwood" <JuJulius-Pepperwood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot run postfix test interactively with single-user Nix
-Date: Wed, 16 Nov 2022 20:01:57 +0000
-Message-ID: <201524.c1317598048@nixpkgs.nixlore.dev>
-In-Reply-To: <201524@nixpkgs.nixlore.dev>
-References: <201524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fortune: Revert add an option to let user use offensive
+Date: Wed, 16 Nov 2022 20:02:45 +0000
+Message-ID: <201391.c1317598847@nixpkgs.nixlore.dev>
+In-Reply-To: <201391@nixpkgs.nixlore.dev>
+References: <201391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201524#issuecomment-1317598048
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201391#issuecomment-1317598847
+X-GitHub-Login: JuJulius-Pepperwood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem only occurs on single-user installations. I cannot reproduce on NixOS. As mentioned in the older issue this is a permission problem.
+Thank you everyone for your time, for being so kind while discussing such a touchy subject. Thanks for all the effort that went here, your suggestions, your kindness, taking the time to read my essays.
 
-On NixOS with **multi-user Nix** both the Nix store and `/var/lib/postfix` are owned by `root`:
-```pycon
->>> print(*machine.execute("ls -la --dereference /var/lib/postfix/conf"))
-0 total 54
-drwxr-xr-x 2 root root  4096 Nov 16 19:52 .
-drwxr-xr-x 5 root root  4096 Nov 16 19:52 ..
--r--r--r-- 2 root root    17 Jan  1  1970 aliases
--rw-r--r-- 1 root root 12288 Nov 16 19:52 aliases.db
--r--r--r-- 1 root root  1529 Jan  1  1970 main.cf
--r--r--r-- 1 root root  2695 Jan  1  1970 master.cf
--r--r--r-- 2 root root 20463 Jan  1  1970 postfix-files
-```
+I am withdrawing this PR. In light of the above discussions, discoveries and a talk with one of the moderators on matrix, I wish to stop my involvement here. If anyone wishes to continue on the points made here, I have no reason or right to stop anything, I merely got a ball rolling. It seems likely I will find some time some other day to tackle this problem from the perspective of completely removing fortune.
 
-On non-NixOS with **single-user Nix** the Nix store is owned by the user but `/var/lib/postfix` is owned by `root`.
-```pycon
->>> print(*machine.execute("ls -la --dereference /var/lib/postfix/conf"))
-0 total 46
-drwxr-xr-x 2 root   root    4096 Nov 16 20:03 .
-drwxr-xr-x 4 root   root    4096 Nov 16 20:03 ..
--r--r--r-- 2 396403 100000    17 Jan  1  1970 aliases
--r--r--r-- 2 396403 100000  1529 Jan  1  1970 main.cf
--r--r--r-- 2 396403 100000  2695 Jan  1  1970 master.cf
--r--r--r-- 2 396403 100000 21194 Jan  1  1970 postfix-files
-```
+To wit,
+The upstream maintainer goes by Shlomi "Rindolf Hitlower" Fish: https://www.shlomifish.org/me/rindolf/#rindolf_aim_very_high_hitlower. The number of packages with Hitler quotes and swastikas, whose maintainer goes by an A.H. pun nickname, that I find acceptable is exactly 0.
+
+- My best and gratitude to everyone here
