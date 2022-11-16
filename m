@@ -1,45 +1,58 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/picom: remove experimentalBackends option
-Date: Wed, 16 Nov 2022 20:10:32 +0000
-Message-ID: <201545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/picom: remove experimentalBackends option
+Date: Wed, 16 Nov 2022 20:10:33 +0000
+Message-ID: <201545.patch.6785dae7483b@nixpkgs.nixlore.dev>
+In-Reply-To: <201545@nixpkgs.nixlore.dev>
+References: <201545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201545/commits/6785dae7483bfd5ef3596ddee74726fa541cb850
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Removed by upstream in the recent v10 release, recently merged: https://github.com/NixOS/nixpkgs/pull/201535
-
-Trying to start `picom` passing this flag will now result in the program to quit, so let's remove it.
-
-BTW, upstream added the counter-part of this flag, `--legacy-backends` in the release v10. But this will be removed soon according to upstream, and as long nobody complains I don't think it is worth to add it.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [x] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Removed by upstream in the recent v10 release.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201545
-base-commit: efa60e11cf4f5e8f6c2857616057f71875ee020e
+ nixos/modules/services/x11/picom.nix | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
+
+diff --git a/nixos/modules/services/x11/picom.nix b/nixos/modules/services/x11/picom.nix
+index d42cf1d7412f..56b55709e47f 100644
+--- a/nixos/modules/services/x11/picom.nix
++++ b/nixos/modules/services/x11/picom.nix
+@@ -47,6 +47,9 @@ in {
+       since picom v6 and was subsequently removed by upstream.
+       See https://github.com/yshui/picom/commit/bcbc410
+     '')
++    (mkRemovedOptionModule [ "services" "picom" "experimentalBackends" ] ''
++      This option was removed by upstream since picom v10.
++    '')
+   ];
+ 
+   options.services.picom = {
+@@ -58,14 +61,6 @@ in {
+       '';
+     };
+ 
+-    experimentalBackends = mkOption {
+-      type = types.bool;
+-      default = false;
+-      description = lib.mdDoc ''
+-        Whether to use the unstable new reimplementation of the backends.
+-      '';
+-    };
+-
+     fade = mkOption {
+       type = types.bool;
+       default = false;
+@@ -306,8 +301,7 @@ in {
+       };
+ 
+       serviceConfig = {
+-        ExecStart = "${pkgs.picom}/bin/picom --config ${configFile}"
+-          + (optionalString cfg.experimentalBackends " --experimental-backends");
++        ExecStart = "${pkgs.picom}/bin/picom --config ${configFile}";
+         RestartSec = 3;
+         Restart = "always";
+       };
