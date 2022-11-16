@@ -1,20 +1,24 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv-unwrapped: build with meson
-Date: Wed, 16 Nov 2022 10:41:38 +0000
-Message-ID: <201379.rc1023824733@nixpkgs.nixlore.dev>
-In-Reply-To: <201379.patch.683293089feb@nixpkgs.nixlore.dev>
-References: <201379@nixpkgs.nixlore.dev> <201379.patch.683293089feb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] moar: init at 1.10.0
+Date: Wed, 16 Nov 2022 10:42:57 +0000
+Message-ID: <201280.c1316785070@nixpkgs.nixlore.dev>
+In-Reply-To: <201280@nixpkgs.nixlore.dev>
+References: <201280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201379#discussion_r1023824733
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201280#issuecomment-1316785070
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-> @@ -100,37 +99,31 @@ in stdenv.mkDerivation rec {
->    NIX_LDFLAGS = lib.optionalString x11Support "-lX11 -lXext "
->      + lib.optionalString stdenv.isDarwin "-framework CoreFoundation";
+Result of `nixpkgs-review pr 201280` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-We don't need the LDFLAGS for darwin here anymore, we should check whether we can drop this for Linux aswell.
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  1 package built:
+
+- moar
