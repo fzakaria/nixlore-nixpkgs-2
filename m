@@ -1,76 +1,44 @@
-From: "LightQuantum" <self@lightquantum.me>
+From: "spott" <spott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vimPlugins.barbecue-nvim: init at 2022-11-16
-Date: Wed, 16 Nov 2022 03:01:11 +0000
-Message-ID: <201435.patch.70e77a3fa683@nixpkgs.nixlore.dev>
-In-Reply-To: <201435@nixpkgs.nixlore.dev>
-References: <201435@nixpkgs.nixlore.dev>
+Subject: building python twisted fails to build on aarch64-darwin when running twisted.trial
+Date: Wed, 16 Nov 2022 03:09:29 +0000
+Message-ID: <201436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201435/commits/70e77a3fa68364cb7cfa9d2258e32925e26fcd9e
-X-GitHub-Login: PhotonQuantum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201436
+X-GitHub-Login: spott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
- pkgs/applications/editors/vim/plugins/overrides.nix  | 10 ++++++++++
- .../editors/vim/plugins/vim-plugin-names             |  1 +
- 3 files changed, 23 insertions(+)
+### Describe the bug
+Python twisted won't install on a M1 MacBook Pro.
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 32a8cf605028..9b41b1d8ce68 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -809,6 +809,18 @@ final: prev:
-     meta.homepage = "https://github.com/romgrk/barbar.nvim/";
-   };
- 
-+  barbecue-nvim = buildVimPluginFrom2Nix {
-+    pname = "barbecue.nvim";
-+    version = "2022-11-13";
-+    src = fetchFromGitHub {
-+      owner = "utilyre";
-+      repo = "barbecue.nvim";
-+      rev = "7f14b47d8ebb5135724ccb7041f5ce43ec6dc839";
-+      sha256 = "0n61764k2lqr59gldqchzhrbh8rgyjbfijfdpxsfp4x1aps35zks";
-+    };
-+    meta.homepage = "https://github.com/utilyre/barbecue.nvim/";
-+  };
-+
-   base16-vim = buildVimPluginFrom2Nix {
-     pname = "base16-vim";
-     version = "2022-09-20";
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 1bda4248de68..2005eec17af6 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -114,6 +114,16 @@
- 
- self: super: {
- 
-+  barbecue-nvim = super.vimshell-vim.overrideAttrs (old: {
-+    dependencies = with self; [ nvim-lspconfig nvim-navic nvim-web-devicons ];
-+    meta = {
-+      description = "A VS Code like winbar for Neovim";
-+      homepage = "https://github.com/utilyre/barbecue.nvim";
-+      license = lib.licenses.mit;
-+      maintainers = with lib.maintainers; [ lightquantum ];
-+    };
-+  });
-+
-   clang_complete = super.clang_complete.overrideAttrs (old: {
-     # In addition to the arguments you pass to your compiler, you also need to
-     # specify the path of the C++ std header (if you are using C++).
-diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-index da0f490e4fa2..f59b501e7505 100644
---- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
-+++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
-@@ -66,6 +66,7 @@ https://github.com/vim-scripts/autoload_cscope.vim/,,
- https://github.com/rafi/awesome-vim-colorschemes/,,
- https://github.com/ayu-theme/ayu-vim/,,
- https://github.com/romgrk/barbar.nvim/,,
-+https://github.com/utilyre/barbecue.nvim/,,
- https://github.com/chriskempson/base16-vim/,,
- https://github.com/vim-scripts/bats.vim/,,
- https://github.com/rbgrouleff/bclose.vim/,,
+### Steps To Reproduce
+See attached gist: https://gist.github.com/spott/9bf63c1d47d0904ab98dcf461ae2c464 for flake.nix and flake.lock
+
+Python twisted build errors out with the `Trace/BPT trap: 5` error when running `python3.10 -m twisted.trial twisted`.
+
+This happens when build is attempted using python 3.9 or python 3.10 (shown), on aarch64-darwin, with (shown) or without the `pkgsx86_64Darwin` package function.
+
+### Expected behavior
+Twisted installs.
+
+
+### Notify maintainers
+@SuperSandro2000
+
+### Metadata
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 22.1.0, macOS 13.0.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `"nixpkgs"`
+ - channels(spott): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/201436
