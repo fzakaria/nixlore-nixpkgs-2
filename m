@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "selkie-diligent" <selkie-diligent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esbuild: 0.15.13 -> 0.15.14
-Date: Wed, 16 Nov 2022 02:04:28 +0000
-Message-ID: <201423.patch.ff22bbdefaff@nixpkgs.nixlore.dev>
-In-Reply-To: <201423@nixpkgs.nixlore.dev>
-References: <201423@nixpkgs.nixlore.dev>
+Subject: sourcehut: many missing /query-locations for nginx config
+Date: Wed, 16 Nov 2022 02:14:46 +0000
+Message-ID: <201424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201423/commits/ff22bbdefaffe770e4e72ce21d5ed811f9fc7403
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201424
+X-GitHub-Login: selkie-diligent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/esbuild/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+On 5f588eb4a958f1a526ed8da02d6ea1bea0047b9f (nixos-unstable) the `services/misc/sourcehut`-module is missing most of the nginx `/query`-locations for the `*-api`-services (e.g git, hg, builds, paste, man, list, hub, todo) and therefore is not functioning.
+Similar to how it is already defined for the metasrht-api, https://github.com/NixOS/nixpkgs/blob/5f588eb4a958f1a526ed8da02d6ea1bea0047b9f/nixos/modules/services/misc/sourcehut/default.nix#L1314-L1332
 
-diff --git a/pkgs/development/tools/esbuild/default.nix b/pkgs/development/tools/esbuild/default.nix
-index 03b0b362682c..bafcca27474e 100644
---- a/pkgs/development/tools/esbuild/default.nix
-+++ b/pkgs/development/tools/esbuild/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "esbuild";
--  version = "0.15.13";
-+  version = "0.15.14";
- 
-   src = fetchFromGitHub {
-     owner = "evanw";
-     repo = "esbuild";
-     rev = "v${version}";
--    sha256 = "sha256-iQei9YSJIKnqsWK26Eh6l3yafvRKPZ2YdHhQqybsfVg=";
-+    sha256 = "sha256-RcXVynR/dHI0Wn9gTQsYVjxqzAfeiI52Ph+hfpM9RhU=";
-   };
- 
-   vendorSha256 = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
+### Notify maintainers
+
+@tomberek
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/201424
