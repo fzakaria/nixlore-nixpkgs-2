@@ -1,13 +1,13 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mastodon: 3.5.3 -> 4.0.2
-Date: Wed, 16 Nov 2022 11:22:13 +0000
-Message-ID: <199869.rc1023868068@nixpkgs.nixlore.dev>
+Date: Wed, 16 Nov 2022 11:26:10 +0000
+Message-ID: <199869.rc1023871871@nixpkgs.nixlore.dev>
 In-Reply-To: <199869.rc1023862393@nixpkgs.nixlore.dev>
 References: <199869@nixpkgs.nixlore.dev> <199869.rc1023862393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199869#discussion_r1023868068
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199869#discussion_r1023871871
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +- The Mastodon package got upgraded from the major version 3 to 4. See the [v4.0.0 release notes](https://github.com/mastodon/mastodon/releases/tag/v4.0.0) on migration recommendations.
 > +
 
-Better now?
+Maybe `... migration is performed automatically`?
