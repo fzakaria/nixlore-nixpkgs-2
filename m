@@ -1,42 +1,42 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] ruff: 0.0.119 -> 0.0.120
-Date: Wed, 16 Nov 2022 03:48:06 +0000
-Message-ID: <201440.patch.0fb334893b12@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] cargo-edit: 0.11.5 -> 0.11.6
+Date: Wed, 16 Nov 2022 03:48:07 +0000
+Message-ID: <201440.patch.e3efe2a0c325@nixpkgs.nixlore.dev>
 In-Reply-To: <201440@nixpkgs.nixlore.dev>
 References: <201440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201440/commits/0fb334893b12ed655f79ccba2b420a35dee4d2cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201440/commits/e3efe2a0c325752d3e0b5922dbd418d8810c45fb
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ruff/default.nix | 6 +++---
+ pkgs/development/tools/rust/cargo-edit/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/ruff/default.nix b/pkgs/development/tools/ruff/default.nix
-index 93f499bc6734..d08f1e63e5d1 100644
---- a/pkgs/development/tools/ruff/default.nix
-+++ b/pkgs/development/tools/ruff/default.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/development/tools/rust/cargo-edit/default.nix b/pkgs/development/tools/rust/cargo-edit/default.nix
+index c4b4c121153a..11886b06d257 100644
+--- a/pkgs/development/tools/rust/cargo-edit/default.nix
++++ b/pkgs/development/tools/rust/cargo-edit/default.nix
+@@ -10,16 +10,16 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "ruff";
--  version = "0.0.119";
-+  version = "0.0.120";
+   pname = "cargo-edit";
+-  version = "0.11.5";
++  version = "0.11.6";
  
    src = fetchFromGitHub {
-     owner = "charliermarsh";
+     owner = "killercup";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-aFyaDp7lghg1AlPB2WD4oJ85Qcj9Wwj07PMF0lbCkI8=";
-+    sha256 = "sha256-7rh0xYwoWRY6D2Us6EB+AI5/PAqWqbWmTYnLk1UjYp8=";
+-    hash = "sha256-6hiRxVxm9GGss4rLctYiA5ukkyd6V9N47RJ0c/VhqTY=";
++    hash = "sha256-EGClr2HQ11bX6WTvu9ZxPo4hA0Q5Sl9t0Gw8/SltxDI=";
    };
  
--  cargoSha256 = "sha256-LkNNKuhmRPZHQWTjfUoJSjgTVXLW6Tgg/yfhfjrEwSg=";
-+  cargoSha256 = "sha256-6P1c4U70V/dP8U2K0FBf7P4BkQXf9U5AQ0IT+XEWTkw=";
+-  cargoSha256 = "sha256-+JKBmqtDxi30T5Lw5YOn47gSW7p5fecOxZ8i9smDz/s=";
++  cargoSha256 = "sha256-Ph6W2RyNjVfnkon4YyAi4VvQWt/McKelUzlRD15Yysk=";
  
-   buildInputs = lib.optionals stdenv.isDarwin [
-     CoreServices
+   nativeBuildInputs = [ pkg-config ];
+ 
