@@ -1,39 +1,15 @@
-From: =?utf-8?q?Anselm_Sch=C3=BCler?= <mail@anselmschueler.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vscode-extensions.bmalehorn.vscode-fish: init at 1.0.31
-Date: Wed, 16 Nov 2022 18:13:27 +0000
-Message-ID: <201530.patch.5df86d63053f@nixpkgs.nixlore.dev>
-In-Reply-To: <201530@nixpkgs.nixlore.dev>
-References: <201530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.0.121 -> 0.0.122
+Date: Wed, 16 Nov 2022 18:16:48 +0000
+Message-ID: <201438.merged.1668622608@nixpkgs.nixlore.dev>
+In-Reply-To: <201438@nixpkgs.nixlore.dev>
+References: <201438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201530/commits/5df86d63053f0c95d06693dcbdbe27b64131a72a
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201438
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/editors/vscode/extensions/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index c08a77b6f0a2..3b0ba9efddfb 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -537,6 +537,16 @@ let
-         };
-       };
- 
-+      bmalehorn.vscode-fish = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "vscode-fish";
-+          publisher = "bmalehorn";
-+          version = "1.0.31";
-+          sha256 = "sha256-jDWW43ozUPIzhK/qQ+a+JSNdDHrjvgosyGe8kzBX6xM=";
-+        };
-+        meta.license = lib.licenses.mit;
-+      };
-+
-       bradlc.vscode-tailwindcss = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "vscode-tailwindcss";
+Merged into master as 507da9f20cc05d66e74b10ee06a2ed0919a6494f.
