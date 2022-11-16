@@ -1,39 +1,27 @@
-From: "Bernardo Meurer" <bernardo@meurer.org>
+From: "laalsaas" <laalsaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linux: 6.0.8 -> 6.0.9
-Date: Wed, 16 Nov 2022 21:44:16 +0000
-Message-ID: <201559.patch.4dabd9c39b21@nixpkgs.nixlore.dev>
-In-Reply-To: <201559@nixpkgs.nixlore.dev>
-References: <201559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] google-fonts: add font selection parameter
+Date: Wed, 16 Nov 2022 21:44:40 +0000
+Message-ID: <201556.rc1024536402@nixpkgs.nixlore.dev>
+In-Reply-To: <201556.rc1024530671@nixpkgs.nixlore.dev>
+References: <201556@nixpkgs.nixlore.dev> <201556.rc1024530671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201559/commits/4dabd9c39b217ed2798ca9780ce27afd5bf738e3
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201556#discussion_r1024536402
+X-GitHub-Login: laalsaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/linux-6.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/data/fonts/google-fonts/default.nix b/pkgs/data/fonts/google-fonts/default.nix
+> @@ -31,13 +39,27 @@ stdenvNoCC.mkDerivation {
+> [...]
+>      rm -r ofl/adobeblank
+>      dest=$out/share/fonts/truetype
+> +  '' + (if fonts == [] then ''
+>      find . -name '*.ttf' -exec install -m 444 -Dt $dest '{}' +
+> -  '';
+> +  '' else ''
+> +    for font in $fonts; do
+> +      echo $font
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-6.0.nix b/pkgs/os-specific/linux/kernel/linux-6.0.nix
-index f2b7806ca300..709c0599dc07 100644
---- a/pkgs/os-specific/linux/kernel/linux-6.0.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-6.0.nix
-@@ -3,7 +3,7 @@
- with lib;
- 
- buildLinux (args // rec {
--  version = "6.0.8";
-+  version = "6.0.9";
- 
-   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
-   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
-@@ -13,6 +13,6 @@ buildLinux (args // rec {
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v6.x/linux-${version}.tar.xz";
--    sha256 = "0mx2bxgnxm3vz688268939xw90jqci7xn992kfpny74mjqwzir0d";
-+    sha256 = "1irip1yk62carcisxlacwcxsiqib4qswx6h5mfhv8f97x04a4531";
-   };
- } // (args.argsOverride or { }))
+this was initially for debuging, i could also delete it completely
