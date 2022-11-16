@@ -1,17 +1,29 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] himalaya-vim: fix build
-Date: Wed, 16 Nov 2022 15:26:35 +0000
-Message-ID: <201387.c1317198048@nixpkgs.nixlore.dev>
-In-Reply-To: <201387@nixpkgs.nixlore.dev>
-References: <201387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fwupd: 1.8.4 -> 1.8.7
+Date: Wed, 16 Nov 2022 15:27:21 +0000
+Message-ID: <201441.rc1024156676@nixpkgs.nixlore.dev>
+In-Reply-To: <201441.patch.054380645ea8@nixpkgs.nixlore.dev>
+References: <201441@nixpkgs.nixlore.dev> <201441.patch.054380645ea8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201387#issuecomment-1317198048
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201441#discussion_r1024156676
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #195927 ... it can be moved the the scripts that automatically keep Vim stuff up-to-date
+> diff --git a/pkgs/os-specific/linux/firmware/fwupd/default.nix b/pkgs/os-specific/linux/firmware/fwupd/default.nix
+> @@ -52,12 +51,16 @@
+> [...]
+> +, ripgrep
+>  }:
+>  
+>  let
+>    python = python3.withPackages (p: with p; [
+>      pygobject3
+>      setuptools
+> +    markdown
 
-...or do you @divanorama think that it would be better to keep it pinned separately? I could see the argument that Himalaya version matters a lot, but the maintainer is keeping separate branches for stability. If you think my merge request for putting it in the automatic-update category is preferred, could you review it? It's been open for a while, and the review I got missed that there's a bug in the Python script.
+This is not actually used – it is only attempting to check that `gi-docgen` is using sufficient version of markdown but that is not really possible for us, since `gi-docgen` is self-contained and there is no guarantee that the `markdown` in the environment.
+
+I have opened https://github.com/fwupd/fwupd/pull/5263 but that still will not work without https://github.com/NixOS/nixpkgs/pull/200775.
