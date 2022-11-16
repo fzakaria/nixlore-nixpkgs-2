@@ -1,40 +1,43 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "terlar" <terlar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] containerd: 1.6.16 -> 1.6.17
-Date: Wed, 16 Nov 2022 14:04:36 +0000
-Message-ID: <201493.patch.250eceb23898@nixpkgs.nixlore.dev>
-In-Reply-To: <201493@nixpkgs.nixlore.dev>
-References: <201493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jfrog-cli: init at 2.29.2
+Date: Wed, 16 Nov 2022 14:05:23 +0000
+Message-ID: <201494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201493/commits/250eceb23898acb0e36c960b00af1c0e4ab74428
-X-GitHub-Login: mdevlamynck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201494
+X-GitHub-Login: terlar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/containerd/containerd/releases/tag/v1.6.17
-(cherry picked from commit e84f1438a1241235452b3fdf978784db0e353a0a)
----
- pkgs/applications/virtualization/containerd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/applications/virtualization/containerd/default.nix b/pkgs/applications/virtualization/containerd/default.nix
-index d95b37ef1d30..3c76f5679778 100644
---- a/pkgs/applications/virtualization/containerd/default.nix
-+++ b/pkgs/applications/virtualization/containerd/default.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "containerd";
--  version = "1.6.16";
-+  version = "1.6.17";
- 
-   src = fetchFromGitHub {
-     owner = "containerd";
-     repo = "containerd";
-     rev = "v${version}";
--    hash = "sha256-p2I188MGoxnd7dBAMQ0bM5+GT8z3y9S4cZW2Q99DyzY=";
-+    hash = "sha256-5Kpqgn4g08i8UVw9mfK5gc2wSx4wTk6NIzbT7tzY+ho=";
-   };
- 
-   vendorHash = null;
+Adding jfrog-cli (picking up where #110339 left off). Since then the version has changed to 2.x and the cli has been renamed to `jf`, see:
+- https://jfrog.com/getcli/
+- https://github.com/jfrog/jfrog-cli/blob/v2/build/build.sh
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/201494
+base-commit: a110f08f12eb10a25e1e0c7545c13e1246d0da25
