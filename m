@@ -1,29 +1,39 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fwupd: 1.8.4 -> 1.8.7
-Date: Wed, 16 Nov 2022 13:39:41 +0000
-Message-ID: <201441.rc1024007771@nixpkgs.nixlore.dev>
-In-Reply-To: <201441.patch.054380645ea8@nixpkgs.nixlore.dev>
-References: <201441@nixpkgs.nixlore.dev> <201441.patch.054380645ea8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse: divided into lts package and stable
+Date: Wed, 16 Nov 2022 13:40:18 +0000
+Message-ID: <201487.rc1024008845@nixpkgs.nixlore.dev>
+In-Reply-To: <201487.patch.0e0f4618cdb1@nixpkgs.nixlore.dev>
+References: <201487@nixpkgs.nixlore.dev> <201487.patch.0e0f4618cdb1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201441#discussion_r1024007771
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201487#discussion_r1024008845
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/firmware/fwupd/0002-nixos-install-fwupdplugin-to-out.patch b/pkgs/os-specific/linux/firmware/fwupd/0002-nixos-install-fwupdplugin-to-out.patch
-> @@ -0,0 +1,73 @@
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -23520,12 +23520,12 @@ with pkgs;
 > [...]
-> + )
-> +
-> +@@ -300,7 +300,8 @@ if introspection.allowed()
-> +       girtargets,
-> +       fwupd_gir[0],
-> +     ],
-> +-    install: false
-> ++    install: true,
+> -    # upstream requires llvm12 as of v22.3.2.2
+> +  inherit (callPackage ../servers/clickhouse {
+> +    # upstream requires llvm13 as of v22.8.5.29
+>      inherit (llvmPackages_13) clang-unwrapped lld llvm;
+>      llvm-bintools = llvmPackages_13.bintools;
+>      stdenv = llvmPackages_13.stdenv;
+> -  };
+> +  }) clickhouse clickhouse-lts;
 
-Why do we still need to install this now that the library is internal:
+The pattern I've seen elsewhere in this file is to define a core `.nix` file with input parameters like `version_suffix` (which should probably be renamed to `version-suffix`), and then invoke that twice to get two separate packages, like this:
 
-https://github.com/fwupd/fwupd/commit/ec0496b47a93fb1a69449dbdd26b64452314ae71
+```nix
+clickhouse = callPackage ../servers/clickhouse/core.nix {
+  version-suffix = "stable";
+  ...
+};
+
+clickhouse-lts = callPackage ../servers/clickhouse/core.nix {
+  version-suffix = "lts";
+  ...
+};
+```
