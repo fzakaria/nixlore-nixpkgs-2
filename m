@@ -1,12 +1,12 @@
 From: "laalsaas" <laalsaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] blesh: init module
-Date: Wed, 16 Nov 2022 00:45:46 +0000
-Message-ID: <201345.rc1023393678@nixpkgs.nixlore.dev>
+Date: Wed, 16 Nov 2022 00:52:09 +0000
+Message-ID: <201345.rc1023396542@nixpkgs.nixlore.dev>
 In-Reply-To: <201345.rc1023371450@nixpkgs.nixlore.dev>
 References: <201345@nixpkgs.nixlore.dev> <201345.rc1023371450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201345#discussion_r1023393678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201345#discussion_r1023396542
 X-GitHub-Login: laalsaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- [blesh](https://github.com/akinomyoga/ble.sh), a line editor written in pure bash. Avilable as [programs.bash.blesh](#opt-programs.bash.blesh.enable).
 
-What change do you suggest? i see no difference. I can only guess you meant to fix Avilable -> Available
+And you introduced a blank line. didn't spot that at first sight.
