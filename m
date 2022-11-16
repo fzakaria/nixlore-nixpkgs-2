@@ -1,66 +1,79 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] cri-o: refactor wrapper
-Date: Wed, 16 Nov 2022 02:54:20 +0000
-Message-ID: <201433.patch.25e19649aeb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] podman: refactor wrapper
+Date: Wed, 16 Nov 2022 02:54:21 +0000
+Message-ID: <201433.patch.ebb7f2214ce5@nixpkgs.nixlore.dev>
 In-Reply-To: <201433@nixpkgs.nixlore.dev>
 References: <201433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201433/commits/25e19649aeb83455228809ef6075bbd9f5e7a12c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201433/commits/ebb7f2214ce5d8cc1ba523413a321a05c098c954
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/cri-o/wrapper.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ .../virtualization/podman/wrapper.nix           | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/cri-o/wrapper.nix b/pkgs/applications/virtualization/cri-o/wrapper.nix
-index a984db037d46..b220c8e29cbf 100644
---- a/pkgs/applications/virtualization/cri-o/wrapper.nix
-+++ b/pkgs/applications/virtualization/cri-o/wrapper.nix
-@@ -3,7 +3,6 @@
- , makeWrapper
+diff --git a/pkgs/applications/virtualization/podman/wrapper.nix b/pkgs/applications/virtualization/podman/wrapper.nix
+index b0b3c4abd916..d0131eacdd37 100644
+--- a/pkgs/applications/virtualization/podman/wrapper.nix
++++ b/pkgs/applications/virtualization/podman/wrapper.nix
+@@ -5,7 +5,6 @@
  , lib
+ , stdenv
  , extraPackages ? []
--, cri-o
+-, podman # Docker compat
  , runc # Default container runtime
  , crun # Container runtime (default with cgroups v2 for podman/buildah)
  , conmon # Container runtime monitor
-@@ -12,8 +11,6 @@
- }:
+@@ -23,8 +22,6 @@
+ # adding aardvark-dns/netavark to `helpersBin` requires changes to the modules and tests
  
  let
--  cri-o = cri-o-unwrapped;
+-  podman = podman-unwrapped;
 -
    binPath = lib.makeBinPath ([
+   ] ++ lib.optionals stdenv.isLinux [
      runc
-     crun
-@@ -22,13 +19,13 @@ let
-     iptables
+@@ -38,24 +35,24 @@ let
    ] ++ extraPackages);
  
--in runCommand cri-o.name {
--  name = "${cri-o.pname}-wrapper-${cri-o.version}";
--  inherit (cri-o) pname version passthru;
-+in runCommand cri-o-unwrapped.name {
-+  name = "${cri-o-unwrapped.pname}-wrapper-${cri-o-unwrapped.version}";
-+  inherit (cri-o-unwrapped) pname version passthru;
+   helpersBin = symlinkJoin {
+-    name = "${podman.pname}-helper-binary-wrapper-${podman.version}";
++    name = "${podman-unwrapped.pname}-helper-binary-wrapper-${podman-unwrapped.version}";
+ 
+     # this only works for some binaries, others may need to be be added to `binPath` or in the modules
+     paths = [
+       gvproxy
+     ] ++ lib.optionals stdenv.isLinux [
+       catatonit # added here for the pause image and also set in `containersConf` for `init_path`
+-      podman.rootlessport
++      podman-unwrapped.rootlessport
+     ];
+   };
+ 
+-in runCommand podman.name {
+-  name = "${podman.pname}-wrapper-${podman.version}";
+-  inherit (podman) pname version passthru;
++in runCommand podman-unwrapped.name {
++  name = "${podman-unwrapped.pname}-wrapper-${podman-unwrapped.version}";
++  inherit (podman-unwrapped) pname version passthru;
  
    preferLocalBuild = true;
  
--  meta = builtins.removeAttrs cri-o.meta [ "outputsToInstall" ];
-+  meta = builtins.removeAttrs cri-o-unwrapped.meta [ "outputsToInstall" ];
+-  meta = builtins.removeAttrs podman.meta [ "outputsToInstall" ];
++  meta = builtins.removeAttrs podman-unwrapped.meta [ "outputsToInstall" ];
  
    outputs = [
      "out"
-@@ -40,7 +37,7 @@ in runCommand cri-o.name {
+@@ -67,7 +64,7 @@ in runCommand podman.name {
    ];
  
  } ''
--  ln -s ${cri-o.man} $man
-+  ln -s ${cri-o-unwrapped.man} $man
+-  ln -s ${podman.man} $man
++  ln -s ${podman-unwrapped.man} $man
  
    mkdir -p $out/bin
-   ln -s ${cri-o-unwrapped}/share $out/share
+   ln -s ${podman-unwrapped}/etc $out/etc
