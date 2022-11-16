@@ -1,38 +1,106 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] pantheon.elementary-greeter: 6.1.0 -> 6.1.1
-Date: Wed, 16 Nov 2022 01:18:48 +0000
-Message-ID: <201420.patch.b18da0dfe8fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] pantheon.wingpanel-applications-menu: 2.10.2 -> 2.11.0
+Date: Wed, 16 Nov 2022 01:18:49 +0000
+Message-ID: <201420.patch.51244a007b3c@nixpkgs.nixlore.dev>
 In-Reply-To: <201420@nixpkgs.nixlore.dev>
 References: <201420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201420/commits/b18da0dfe8fa0c6a36447e4cef0b1a7dd638f2c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201420/commits/51244a007b3cd93531bd3f68099b1822c289ee3b
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../applications-menu/default.nix             |  6 ++-
+ .../applications-menu/fix-paths.patch         | 46 +++++++++++++------
+ 2 files changed, 36 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix b/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
-index d8aa9483abef..72d06e8a11fb 100644
---- a/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
-+++ b/pkgs/desktops/pantheon/desktop/elementary-greeter/default.nix
-@@ -30,13 +30,13 @@
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
+index badfec690eb5..ec3edff71cd6 100644
+--- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
++++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/default.nix
+@@ -26,13 +26,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "elementary-greeter";
--  version = "6.1.0";
-+  version = "6.1.1";
+   pname = "wingpanel-applications-menu";
+-  version = "2.10.2";
++  version = "2.11.0";
  
    src = fetchFromGitHub {
      owner = "elementary";
-     repo = "greeter";
+     repo = "applications-menu";
      rev = version;
--    sha256 = "sha256-CY+dPSyQ/ovSdI80uEipDdnWy1KjbZnwpn9sd8HrbPQ=";
-+    sha256 = "sha256-6rjZOX9JOTjZwqWVWTtKjGNy8KgWllE9VQZzwhuBAwE=";
+-    sha256 = "sha256-xBuMJzIFOueSvNwvXc85AI9NHuMW3bOblNsyuDkIzyk=";
++    sha256 = "sha256-pEBvFN+zYsF8CbB29rTNclwAYhw/Hb0HhLzXtijfI4M=";
    };
  
    patches = [
+@@ -80,6 +80,8 @@ stdenv.mkDerivation rec {
+     patchShebangs meson/post_install.py
+   '';
+ 
++  doCheck = true;
++
+   passthru = {
+     updateScript = nix-update-script {
+       attrPath = "pantheon.${pname}";
+diff --git a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/fix-paths.patch b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/fix-paths.patch
+index aea828b36336..29b26c4bdd23 100644
+--- a/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/fix-paths.patch
++++ b/pkgs/desktops/pantheon/desktop/wingpanel-indicators/applications-menu/fix-paths.patch
+@@ -1,8 +1,21 @@
+-diff --git a/src/synapse-plugins/calculator-plugin.vala b/src/synapse-plugins/calculator-plugin.vala
+-index 886a44cd..a4601da6 100644
+---- a/src/synapse-plugins/calculator-plugin.vala
+-+++ b/src/synapse-plugins/calculator-plugin.vala
+-@@ -50,9 +50,7 @@ namespace Synapse {
++diff --git a/src/synapse-plugins/calculator-plugin/calculator-plugin-backend.vala b/src/synapse-plugins/calculator-plugin/calculator-plugin-backend.vala
++index 542e7aa..228c6d7 100644
++--- a/src/synapse-plugins/calculator-plugin/calculator-plugin-backend.vala
+++++ b/src/synapse-plugins/calculator-plugin/calculator-plugin-backend.vala
++@@ -83,7 +83,7 @@ namespace Synapse {
++                 Pid pid;
++                 int read_fd, write_fd;
++                 /* Must include math library to get non-integer results and to access standard math functions */
++-                string[] argv = {"bc", "-l"};
+++                string[] argv = {"@bc@", "-l"};
++ 
++                 Process.spawn_async_with_pipes (
++                     null, argv, null,
++diff --git a/src/synapse-plugins/calculator-plugin/calculator-plugin.vala b/src/synapse-plugins/calculator-plugin/calculator-plugin.vala
++index d14f1de..35c8621 100644
++--- a/src/synapse-plugins/calculator-plugin/calculator-plugin.vala
+++++ b/src/synapse-plugins/calculator-plugin/calculator-plugin.vala
++@@ -49,9 +49,7 @@ namespace Synapse {
+                  _("Calculator"),
+                  _("Calculate basic expressions."),
+                  "accessories-calculator",
+@@ -13,12 +26,17 @@ index 886a44cd..a4601da6 100644
+              );
+          }
+  
+-@@ -94,7 +92,7 @@ namespace Synapse {
+-                 Pid pid;
+-                 int read_fd, write_fd;
+-                 /* Must include math library to get non-integer results and to access standard math functions */
+--                string[] argv = {"bc", "-l"};
+-+                string[] argv = {"@bc@", "-l"};
+-                 string? solution = null;
+- 
+-                 try {
++diff --git a/src/synapse-plugins/converter-plugin/converter-plugin.vala b/src/synapse-plugins/converter-plugin/converter-plugin.vala
++index 8d230cc..ed31927 100644
++--- a/src/synapse-plugins/converter-plugin/converter-plugin.vala
+++++ b/src/synapse-plugins/converter-plugin/converter-plugin.vala
++@@ -46,9 +46,7 @@ namespace Synapse {
++                 _("Converter"),
++                 _("Convert between units."),
++                 "accessories-converter",
++-                register_plugin,
++-                Environment.find_program_in_path ("bc") != null,
++-                _("bc is not installed")
+++                register_plugin
++             );
++         }
