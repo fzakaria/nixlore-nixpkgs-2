@@ -1,40 +1,17 @@
-From: "Eduardo Quiros" <eduardo@eduardoquiros.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 5.63.0 -> 5.63.1
-Date: Wed, 16 Nov 2022 05:08:11 +0000
-Message-ID: <201449.patch.29dd883f5d9c@nixpkgs.nixlore.dev>
-In-Reply-To: <201449@nixpkgs.nixlore.dev>
-References: <201449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] addlicense: unstable-2021-04-22 -> 1.1.0
+Date: Wed, 16 Nov 2022 05:15:46 +0000
+Message-ID: <201369.r1181891894@nixpkgs.nixlore.dev>
+In-Reply-To: <201369@nixpkgs.nixlore.dev>
+References: <201369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201449/commits/29dd883f5d9c91fefddc843f10bc960b97f0b9d0
-X-GitHub-Login: equirosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201369#pullrequestreview-1181891894
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 7e7830fd1b56..3e0dc4695bb0 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -9,7 +9,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "5.63.0"; # Please backport all updates to the stable channel.
-+  version = "5.63.1"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "sha256-f8gQUnmI/VU0FteoMVY0k0RK1R7Ho7JRx+WoMhKki4s=";
-+    sha256 = "sha256-+zeYjWRFEY09f3o49TcJU14fM1Wks7uR0GsyU2eMJPk=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
