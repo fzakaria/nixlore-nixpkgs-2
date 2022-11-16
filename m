@@ -1,15 +1,23 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/security/wrappers: simplifications and a fix for #98863
-Date: Wed, 16 Nov 2022 15:43:01 +0000
-Message-ID: <199599.c1317222522@nixpkgs.nixlore.dev>
-In-Reply-To: <199599@nixpkgs.nixlore.dev>
-References: <199599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mastodon: 3.5.3 -> 4.0.2
+Date: Wed, 16 Nov 2022 16:12:31 +0000
+Message-ID: <199869.rc1024213812@nixpkgs.nixlore.dev>
+In-Reply-To: <199869.rc1023862393@nixpkgs.nixlore.dev>
+References: <199869@nixpkgs.nixlore.dev> <199869.rc1023862393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199599#issuecomment-1317222522
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199869#discussion_r1024213812
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, do you not want to consider using extended attributes? That looks like the less hacky solution to me.
+> diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+> @@ -379,6 +379,8 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
+>  
+>  - There is a new module for the `xfconf` program (the Xfce configuration storage system), which has a dbus service.
+>  
+> +- The Mastodon package got upgraded from the major version 3 to 4. See the [v4.0.0 release notes](https://github.com/mastodon/mastodon/releases/tag/v4.0.0) on migration recommendations.
+> +
+
+You could add that the user might want to backup the db.
