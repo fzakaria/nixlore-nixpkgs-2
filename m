@@ -1,17 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tmux: build with utempter
-Date: Wed, 16 Nov 2022 03:25:11 +0000
-Message-ID: <201183.r1181831618@nixpkgs.nixlore.dev>
-In-Reply-To: <201183@nixpkgs.nixlore.dev>
-References: <201183@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python310Packages.pyrect:_normalise_pname,_clea?= =?utf-8?q?nup,_remove_tox_depend=E2=80=A6?=
+Date: Wed, 16 Nov 2022 03:28:54 +0000
+Message-ID: <201401.c1316268624@nixpkgs.nixlore.dev>
+In-Reply-To: <201401@nixpkgs.nixlore.dev>
+References: <201401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201183#pullrequestreview-1181831618
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201401#issuecomment-1316268624
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+LGTM
