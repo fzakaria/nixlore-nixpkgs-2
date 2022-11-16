@@ -1,178 +1,112 @@
 From: "Henri Menke" <henri@henrimenke.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/alps: add hardening, extensible options, test
-Date: Wed, 16 Nov 2022 17:00:09 +0000
-Message-ID: <201521.patch.aeb5a692c34b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/alps: test login and cookie
+Date: Wed, 16 Nov 2022 17:00:10 +0000
+Message-ID: <201521.patch.9820effbbaed@nixpkgs.nixlore.dev>
 In-Reply-To: <201521@nixpkgs.nixlore.dev>
 References: <201521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201521/commits/aeb5a692c34b283790a80614beedbc124d73138a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201521/commits/9820effbbaed11d180c307aa10ed7b82a9948c19
 X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/alps.nix | 52 ++++++++++++++----
- nixos/tests/all-tests.nix                |  1 +
- nixos/tests/alps.nix                     | 68 ++++++++++++++++++++++++
- 3 files changed, 112 insertions(+), 9 deletions(-)
- create mode 100644 nixos/tests/alps.nix
+ nixos/tests/alps.nix          | 44 +++++++++++++++++++++++++++++++----
+ pkgs/servers/alps/default.nix |  4 +++-
+ 2 files changed, 43 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/alps.nix b/nixos/modules/services/web-apps/alps.nix
-index b73cb82925d9..4681739af4ab 100644
---- a/nixos/modules/services/web-apps/alps.nix
-+++ b/nixos/modules/services/web-apps/alps.nix
-@@ -70,6 +70,23 @@ in {
-         '';
-       };
-     };
-+
-+    package = mkOption {
-+      internal = true;
-+      type = types.package;
-+      default = pkgs.alps;
-+    };
-+
-+    args = mkOption {
-+      internal = true;
-+      type = types.listOf types.str;
-+      default = [
-+        "-addr" "${cfg.bindIP}:${toString cfg.port}"
-+        "-theme" "${cfg.theme}"
-+        "imaps://${cfg.imaps.host}:${toString cfg.imaps.port}"
-+        "smpts://${cfg.smtps.host}:${toString cfg.smtps.port}"
-+      ];
-+    };
-   };
- 
-   config = mkIf cfg.enable {
-@@ -80,16 +97,33 @@ in {
-       after = [ "network.target" "network-online.target" ];
- 
-       serviceConfig = {
--        ExecStart = ''
--          ${pkgs.alps}/bin/alps \
--            -addr ${cfg.bindIP}:${toString cfg.port} \
--            -theme ${cfg.theme} \
--            imaps://${cfg.imaps.host}:${toString cfg.imaps.port} \
--            smpts://${cfg.smtps.host}:${toString cfg.smtps.port}
--        '';
--        StateDirectory = "alps";
--        WorkingDirectory = "/var/lib/alps";
-+        ExecStart = "${cfg.package}/bin/alps ${escapeShellArgs cfg.args}";
-         DynamicUser = true;
-+        ## This is desirable but would restrict bindIP to 127.0.0.1
-+        #IPAddressAllow = "localhost";
-+        #IPAddressDeny = "any";
-+        LockPersonality = true;
-+        NoNewPrivileges = true;
-+        PrivateDevices = true;
-+        PrivateIPC = true;
-+        PrivateTmp = true;
-+        PrivateUsers = true;
-+        ProtectClock = true;
-+        ProtectControlGroups = true;
-+        ProtectHome = true;
-+        ProtectHostname = true;
-+        ProtectKernelLogs = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        ProtectProc = "invisible";
-+        ProtectSystem = "strict";
-+        RemoveIPC = true;
-+        RestrictAddressFamilies = [ "AF_INET" "AF_INET6" ];
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        SystemCallArchitectures = "native";
-+        SystemCallFilter = [ "@system-service @resources" "~@privileged @obsolete" ];
-       };
-     };
-   };
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index bd0fe18c4f8c..b238c4384951 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -74,6 +74,7 @@ in {
-   agda = handleTest ./agda.nix {};
-   airsonic = handleTest ./airsonic.nix {};
-   allTerminfo = handleTest ./all-terminfo.nix {};
-+  alps = handleTest ./alps.nix {};
-   amazon-init-shell = handleTest ./amazon-init-shell.nix {};
-   apfs = handleTest ./apfs.nix {};
-   apparmor = handleTest ./apparmor.nix {};
 diff --git a/nixos/tests/alps.nix b/nixos/tests/alps.nix
-new file mode 100644
-index 000000000000..0a55e9b90cd1
---- /dev/null
+index 0a55e9b90cd1..8d7814117df1 100644
+--- a/nixos/tests/alps.nix
 +++ b/nixos/tests/alps.nix
-@@ -0,0 +1,68 @@
-+let
-+  certs = import ./common/acme/server/snakeoil-certs.nix;
-+  domain = certs.domain;
-+in
-+import ./make-test-python.nix {
-+  name = "alps";
+@@ -2,7 +2,7 @@ let
+   certs = import ./common/acme/server/snakeoil-certs.nix;
+   domain = certs.domain;
+ in
+-import ./make-test-python.nix {
++import ./make-test-python.nix ({ pkgs, ... }: {
+   name = "alps";
+ 
+   nodes = {
+@@ -32,7 +32,7 @@ import ./make-test-python.nix {
+       };
+     };
+ 
+-    client = { nodes, ... }: {
++    client = { nodes, config, ... }: {
+       security.pki.certificateFiles = [
+         certs.ca.cert
+       ];
+@@ -51,6 +51,42 @@ import ./make-test-python.nix {
+           port = 465;
+         };
+       };
++      environment.systemPackages = [
++        (pkgs.writers.writePython3Bin "test-alps-login" { } ''
++          from urllib.request import build_opener, HTTPCookieProcessor, Request
++          from urllib.parse import urlencode, urljoin
++          from http.cookiejar import CookieJar
 +
-+  nodes = {
-+    server = {
-+      imports = [ ./common/user-account.nix ];
-+      security.pki.certificateFiles = [
-+        certs.ca.cert
++          baseurl = "http://localhost:${toString config.services.alps.port}"
++          username = "alice"
++          password = "${nodes.server.config.users.users.alice.password}"
++          cookiejar = CookieJar()
++          cookieprocessor = HTTPCookieProcessor(cookiejar)
++          opener = build_opener(cookieprocessor)
++
++          data = urlencode({"username": username, "password": password}).encode()
++          req = Request(urljoin(baseurl, "login"), data=data, method="POST")
++          with opener.open(req) as ret:
++              # Check that the alps_session cookie is set
++              print(cookiejar)
++              assert any(cookie.name == "alps_session" for cookie in cookiejar)
++
++          req = Request(baseurl)
++          with opener.open(req) as ret:
++              # Check that the alps_session cookie is still there...
++              print(cookiejar)
++              assert any(cookie.name == "alps_session" for cookie in cookiejar)
++              # ...and that we have not been redirected back to the login page
++              print(ret.url)
++              assert ret.url == urljoin(baseurl, "mailbox/INBOX")
++
++          req = Request(urljoin(baseurl, "logout"))
++          with opener.open(req) as ret:
++              # Check that the alps_session cookie is now gone
++              print(cookiejar)
++              assert all(cookie.name != "alps_session" for cookie in cookiejar)
++        '')
 +      ];
-+      networking.extraHosts = ''
-+        127.0.0.1 ${domain}
-+      '';
-+      networking.firewall.allowedTCPPorts = [ 25 465 993 ];
-+      services.postfix = {
-+        enable = true;
-+        enableSubmission = true;
-+        enableSubmissions = true;
-+        tlsTrustedAuthorities = "${certs.ca.cert}";
-+        sslCert = "${certs.${domain}.cert}";
-+        sslKey = "${certs.${domain}.key}";
-+      };
-+      services.dovecot2 = {
-+        enable = true;
-+        enableImap = true;
-+        sslCACert = "${certs.ca.cert}";
-+        sslServerCert = "${certs.${domain}.cert}";
-+        sslServerKey = "${certs.${domain}.key}";
-+      };
-+    };
+     };
+   };
+ 
+@@ -63,6 +99,6 @@ import ./make-test-python.nix {
+ 
+     client.start()
+     client.wait_for_unit("alps.service")
+-    client.wait_until_succeeds("curl -fvvv -s http://127.0.0.1:1323/", timeout=60)
++    client.succeed("test-alps-login")
+   '';
+-}
++})
+diff --git a/pkgs/servers/alps/default.nix b/pkgs/servers/alps/default.nix
+index a2f69473fbaa..e74b308762fa 100644
+--- a/pkgs/servers/alps/default.nix
++++ b/pkgs/servers/alps/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromSourcehut }:
++{ lib, buildGoModule, fetchFromSourcehut, nixosTests }:
+ 
+ buildGoModule rec {
+   pname = "alps";
+@@ -31,6 +31,8 @@ buildGoModule rec {
+ 
+   proxyVendor = true;
+ 
++  passthru.tests = { inherit(nixosTests) alps; };
 +
-+    client = { nodes, ... }: {
-+      security.pki.certificateFiles = [
-+        certs.ca.cert
-+      ];
-+      networking.extraHosts = ''
-+        ${nodes.server.config.networking.primaryIPAddress} ${domain}
-+      '';
-+      services.alps = {
-+        enable = true;
-+        theme = "alps";
-+        imaps = {
-+          host = domain;
-+          port = 993;
-+        };
-+        smtps = {
-+          host = domain;
-+          port = 465;
-+        };
-+      };
-+    };
-+  };
-+
-+  testScript = ''
-+    server.start()
-+    server.wait_for_unit("postfix.service")
-+    server.wait_for_unit("dovecot2.service")
-+    server.wait_for_open_port(465)
-+    server.wait_for_open_port(993)
-+
-+    client.start()
-+    client.wait_for_unit("alps.service")
-+    client.wait_until_succeeds("curl -fvvv -s http://127.0.0.1:1323/", timeout=60)
-+  '';
-+}
+   meta = with lib; {
+     description = "A simple and extensible webmail.";
+     homepage = "https://git.sr.ht/~migadu/alps";
