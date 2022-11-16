@@ -1,15 +1,19 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jenkins: 2.361.3 -> 2.361.4
-Date: Wed, 16 Nov 2022 19:55:25 +0000
-Message-ID: <201339.merged.1668628525@nixpkgs.nixlore.dev>
-In-Reply-To: <201339@nixpkgs.nixlore.dev>
-References: <201339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fossil: 2.19 -> 2.20
+Date: Wed, 16 Nov 2022 19:55:28 +0000
+Message-ID: <201543.c1317590700@nixpkgs.nixlore.dev>
+In-Reply-To: <201543@nixpkgs.nixlore.dev>
+References: <201543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201339
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201543#issuecomment-1317590700
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ddceef02440b9d3d3c575a65d1eefb6b4c43ca8f.
+Result of `nixpkgs-review pr 201543` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- fossil
