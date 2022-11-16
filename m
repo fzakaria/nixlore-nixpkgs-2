@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbird: 0.10.7 -> 0.10.8
-Date: Wed, 16 Nov 2022 15:06:56 +0000
-Message-ID: <201501.patch.c1542da9d339@nixpkgs.nixlore.dev>
-In-Reply-To: <201501@nixpkgs.nixlore.dev>
-References: <201501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] saber: init at 0.3.15
+Date: Wed, 16 Nov 2022 15:08:47 +0000
+Message-ID: <201075.c1317170822@nixpkgs.nixlore.dev>
+In-Reply-To: <201075@nixpkgs.nixlore.dev>
+References: <201075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201501/commits/c1542da9d3398ae8443f4c672481819efc5a72d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201075#issuecomment-1317170822
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/netbird/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@hacker1024 A big issue currently is that flutter downloads whatever the latest version there is of the sdk (there are other parts of the SDK that are fetched, like linux-x64 tools), so what I did was basically generate a vendorHash just before merge and then somehow get it to be cached. I only realized afterwards that linux-x64 tools, etc get updated without any lockfile to control it afaik. It should be possible to fetch the extra stuff beforehand and then make flutter use it via symlinks, but that's more complicated.
 
-diff --git a/pkgs/tools/networking/netbird/default.nix b/pkgs/tools/networking/netbird/default.nix
-index a9a56f2911e3..2322940907a0 100644
---- a/pkgs/tools/networking/netbird/default.nix
-+++ b/pkgs/tools/networking/netbird/default.nix
-@@ -14,13 +14,13 @@ let
- in
- buildGoModule rec {
-   pname = "netbird";
--  version = "0.10.7";
-+  version = "0.10.8";
- 
-   src = fetchFromGitHub {
-     owner = "netbirdio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-KxayfMtLRLJfeSU8MXigOA02jBKBP6COFDI2iZeOrA8=";
-+    sha256 = "sha256-hl2ZXfsgoZxGE/fWfkSwwIYIS/CvIZySeGjORY1Va3E=";
-   };
- 
-   vendorSha256 = "sha256-owksab5MgRomiBp5p48VILJj+CmgCLDkB1sOHRNA3uQ=";
+Also I don't know if any of the flutter upgrades introduced non-determinism again, this could also be the cause of the issue, as flutter and dart like to put timestamps everywhere.
