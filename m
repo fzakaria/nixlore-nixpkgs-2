@@ -1,21 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "squalus" <squalus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/security/wrappers: fix for #98863
-Date: Wed, 16 Nov 2022 19:36:53 +0000
-Message-ID: <201536.rc1024431967@nixpkgs.nixlore.dev>
-In-Reply-To: <201536.rc1024413278@nixpkgs.nixlore.dev>
-References: <201536@nixpkgs.nixlore.dev> <201536.rc1024413278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox, thunderbird, librewolf: Enable wayland support by default
+Date: Wed, 16 Nov 2022 19:37:50 +0000
+Message-ID: <201359.c1317570348@nixpkgs.nixlore.dev>
+In-Reply-To: <201359@nixpkgs.nixlore.dev>
+References: <201359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201536#discussion_r1024431967
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201359#issuecomment-1317570348
+X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/wrappers/default.nix b/nixos/modules/security/wrappers/default.nix
-> @@ -92,7 +90,7 @@ let
->      }:
->      ''
->        cp ${securityWrapper}/bin/security-wrapper "$wrapperDir/${program}"
+> An alternative would be to set this environment variable globally, for example as part of a `programs.firefox.wayland` option that defaults to true. The obvious disadvantage is that this would then only apply to NixOS systems.
 
-renamed.
+A nixpkgs config option would work, and apply to non-NixOS systems.
