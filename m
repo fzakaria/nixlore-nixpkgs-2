@@ -1,29 +1,43 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lazpaint: mark as broken
-Date: Wed, 16 Nov 2022 05:37:04 +0000
-Message-ID: <201452.patch.6cb85df09060@nixpkgs.nixlore.dev>
-In-Reply-To: <201452@nixpkgs.nixlore.dev>
-References: <201452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] wlroots_0_16: init at 0.16
+Date: Wed, 16 Nov 2022 05:44:09 +0000
+Message-ID: <201453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201452/commits/6cb85df0906086ee464d3f39b0c8fcca4537a78d
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201453
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/lazpaint/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Description of changes
 
-diff --git a/pkgs/applications/graphics/lazpaint/default.nix b/pkgs/applications/graphics/lazpaint/default.nix
-index 82eab9757c73..37ad3387f834 100644
---- a/pkgs/applications/graphics/lazpaint/default.nix
-+++ b/pkgs/applications/graphics/lazpaint/default.nix
-@@ -64,5 +64,6 @@ in stdenv.mkDerivation rec {
-     license = licenses.gpl3;
-     platforms = platforms.linux;
-     maintainers = with maintainers; [ ];
-+    broken = true; # 2022-11-16
-   };
- }
+init new wlroots 0.16 and merge builders into a single function.
+
+nixpkgs-review not done yet.
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/201453
+base-commit: 50d4c349c580182c084cc85614be161e2d1e9731
