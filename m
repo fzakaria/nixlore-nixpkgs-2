@@ -1,45 +1,23 @@
-From: "toastal" <toastal@posteo.net>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_senpai:_unstable-2022-11-04_=E2=86=92_unstable-2022?= =?utf-8?q?-11-15?=
-Date: Wed, 16 Nov 2022 04:27:19 +0000
-Message-ID: <201445.patch.b6624e467c10@nixpkgs.nixlore.dev>
-In-Reply-To: <201445@nixpkgs.nixlore.dev>
-References: <201445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fwupd: 1.8.4 -> 1.8.7
+Date: Wed, 16 Nov 2022 04:30:22 +0000
+Message-ID: <201441.c1316321506@nixpkgs.nixlore.dev>
+In-Reply-To: <201441@nixpkgs.nixlore.dev>
+References: <201441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201445/commits/b6624e467c10767aeeca15642062734dddc58c9e
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201441#issuecomment-1316321506
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-• Print date as dd/mm or mm/dd depending on the user locale
-• Enable receiving away updates for private buffers
----
- pkgs/applications/networking/irc/senpai/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Okay, I have the build working without cycles, but it's still broken. I must've missed something while rebasing our patches.
 
-diff --git a/pkgs/applications/networking/irc/senpai/default.nix b/pkgs/applications/networking/irc/senpai/default.nix
-index 7fd54b70e9cd..0721d720cc7c 100644
---- a/pkgs/applications/networking/irc/senpai/default.nix
-+++ b/pkgs/applications/networking/irc/senpai/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "senpai";
--  version = "unstable-2022-11-04";
-+  version = "unstable-2022-11-15";
- 
-   src = fetchFromSourcehut {
-     owner = "~taiite";
-     repo = "senpai";
--    rev = "3be87831281af1c91a6e406986f317936a0b98bc";
--    sha256 = "sha256-v8r2q2H4I9FnsIOGv1zkC4xJ5E9cQavfILZ6mnbFbr8=";
-+    rev = "cb0ba0669522ecf8ab0b0c3ccd0f14827eb65832";
-+    sha256 = "sha256-Ny7TAKdh7RFGlrMRVIyCFFLqOanNWK+qGBbh+dVngMs=";
-   };
- 
--  vendorSha256 = "sha256-FBpk9TpAD5i3+brsVNWHNHJtZsHmShmWlldQrMs/VGU=";
-+  vendorSha256 = "sha256-dCADJ+k2vWLpgN251/gEyAg6WhPGK2DEWRaAHSHp1aM=";
- 
-   subPackages = [
-     "cmd/senpai"
+Attempting to run yields:
+```
+❯ ./result/bin/fwupdtool --version
+Loading…                 [*                                      ]failed to load plugins: Error opening directory “/nix/store/bvv2imm6bcqp2ga104zmc0b102yrqlxk-fwupd-1.8.7-lib/lib/fwupd-1.8.7”: No such file or directory
+```
+
+I suspect we need to patch that path since we put plugins in `$out` and not in `lib`.
