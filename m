@@ -1,75 +1,35 @@
-From: "Majiir Paktu" <majiir@nabaal.net>
+From: "kekrby" <kekrby@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/42] nut: fix search modes not finding dynamic libs
-Date: Wed, 16 Nov 2022 08:05:17 +0000
-Message-ID: <201463.patch.f99007c56cf7@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/42] nixos/modules/config/gtk/gtk-icon-cache: do not generate icon caches for files in $out/share/icons
+Date: Wed, 16 Nov 2022 08:05:18 +0000
+Message-ID: <201463.patch.05bef9a37eee@nixpkgs.nixlore.dev>
 In-Reply-To: <201463@nixpkgs.nixlore.dev>
 References: <201463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201463/commits/f99007c56cf7785fe57a8c2ab1fc522b6596d82a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201463/commits/05bef9a37eee535117b219845b15d2f5f1e53a0b
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Icon caches should be generated for directories under $out/share/icons, as the comments mention, but it is done for files as well which does not make the build fail but results in files under $out/share/icons being turned into empty directories, see /run/current-system/sw/share/icons/gnome-logo-text.svg as an example.
 ---
- pkgs/applications/misc/nut/default.nix          | 14 ++++++++------
- pkgs/applications/misc/nut/hardcode-paths.patch | 13 +++++++++++++
- 2 files changed, 21 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/applications/misc/nut/hardcode-paths.patch
+ nixos/modules/config/gtk/gtk-icon-cache.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/nut/default.nix b/pkgs/applications/misc/nut/default.nix
-index e0e196ac1432..4a3025cec55c 100644
---- a/pkgs/applications/misc/nut/default.nix
-+++ b/pkgs/applications/misc/nut/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, pkg-config, neon, libusb-compat-0_1, openssl, udev, avahi, freeipmi
-+{ lib, stdenv, fetchurl, substituteAll, pkg-config, neon, libusb-compat-0_1, openssl, udev, avahi, freeipmi
- , libtool, makeWrapper, autoreconfHook, fetchpatch
- }:
+diff --git a/nixos/modules/config/gtk/gtk-icon-cache.nix b/nixos/modules/config/gtk/gtk-icon-cache.nix
+index 87d5483e36ab..62f0cc3f090f 100644
+--- a/nixos/modules/config/gtk/gtk-icon-cache.nix
++++ b/nixos/modules/config/gtk/gtk-icon-cache.nix
+@@ -52,10 +52,8 @@ with lib;
  
-@@ -17,6 +17,13 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/networkupstools/nut/commit/612c05efb3c3b243da603a3a050993281888b6e3.patch";
-       sha256 = "0jdbii1z5sqyv24286j5px65j7b3gp8zk3ahbph83pig6g46m3hs";
-     })
-+    (substituteAll {
-+      src = ./hardcode-paths.patch;
-+      avahi = "${avahi}/lib";
-+      freeipmi = "${freeipmi}/lib";
-+      libusb = "${libusb-compat-0_1}/lib";
-+      neon = "${neon}/lib";
-+    })
-   ];
- 
-   buildInputs = [ neon libusb-compat-0_1 openssl udev avahi freeipmi ];
-@@ -38,11 +45,6 @@ stdenv.mkDerivation rec {
- 
-   NIX_CFLAGS_COMPILE = [ "-std=c++14" ];
- 
--  postInstall = ''
--    wrapProgram $out/bin/nut-scanner --prefix LD_LIBRARY_PATH : \
--      "$out/lib:${neon}/lib:${libusb-compat-0_1.out}/lib:${avahi}/lib:${freeipmi}/lib"
--  '';
+     environment.extraSetup = ''
+       # For each icon theme directory ...
 -
-   meta = with lib; {
-     description = "Network UPS Tools";
-     longDescription = ''
-diff --git a/pkgs/applications/misc/nut/hardcode-paths.patch b/pkgs/applications/misc/nut/hardcode-paths.patch
-new file mode 100644
-index 000000000000..db6d68471ce5
---- /dev/null
-+++ b/pkgs/applications/misc/nut/hardcode-paths.patch
-@@ -0,0 +1,13 @@
-+--- a/tools/nut-scanner/nutscan-init.c
-++++ b/tools/nut-scanner/nutscan-init.c
-+@@ -44,6 +44,10 @@ int nutscan_load_upsclient_library(const char *libname_path);
-+ 
-+ /* FIXME: would be good to get more from /etc/ld.so.conf[.d] */
-+ char * search_paths[] = {
-++	"@avahi@",
-++	"@freeipmi@",
-++	"@libusb@",
-++	"@neon@",
-+ 	LIBDIR,
-+ 	"/usr/lib64",
-+ 	"/lib64",
+-      find $out/share/icons -mindepth 1 -maxdepth 1 -print0 | while read -d $'\0' themedir
++      find $out/share/icons -exec test -d {} ';' -mindepth 1 -maxdepth 1 -print0 | while read -d $'\0' themedir
+       do
+-
+         # In order to build the cache, the theme dir should be
+         # writable. When the theme dir is a symbolic link to somewhere
+         # in the nix store it is not writable and it means that only
