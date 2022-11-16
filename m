@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] icewm: 3.2.1 -> 3.2.2
-Date: Wed, 16 Nov 2022 03:47:28 +0000
-Message-ID: <201440.patch.3b8c0a59f3a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] doublecmd: refactor to new overlay-style overridable attributes
+Date: Wed, 16 Nov 2022 03:47:29 +0000
+Message-ID: <201440.patch.3842a7d46c65@nixpkgs.nixlore.dev>
 In-Reply-To: <201440@nixpkgs.nixlore.dev>
 References: <201440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201440/commits/3b8c0a59f3a5b52e617a3dd1008384a9b3535b75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201440/commits/3842a7d46c65fd8033505a0120da48e347baa5b2
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/window-managers/icewm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/file-managers/doublecmd/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/icewm/default.nix b/pkgs/applications/window-managers/icewm/default.nix
-index 86d047e1dfda..07c45bbcc693 100644
---- a/pkgs/applications/window-managers/icewm/default.nix
-+++ b/pkgs/applications/window-managers/icewm/default.nix
-@@ -41,13 +41,13 @@
+diff --git a/pkgs/applications/file-managers/doublecmd/default.nix b/pkgs/applications/file-managers/doublecmd/default.nix
+index f9f0dcde2816..46e8e96f2acb 100644
+--- a/pkgs/applications/file-managers/doublecmd/default.nix
++++ b/pkgs/applications/file-managers/doublecmd/default.nix
+@@ -11,14 +11,14 @@
+ , wrapQtAppsHook
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "icewm";
--  version = "3.2.1";
-+  version = "3.2.2";
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "doublecmd";
+   version = "1.0.8";
  
    src = fetchFromGitHub {
-     owner = "ice-wm";
-     repo = "icewm";
-     rev = finalAttrs.version;
--    hash = "sha256-CLRLDJtp/rrdckzBKgof+vYFi+sqszevtCNGwokNxI0=";
-+    hash = "sha256-tVbBV3eaZ9MUXlzriiOeEuzojI3GHNaXRBjdsQjXrzw=";
+     owner = "doublecmd";
+     repo = "doublecmd";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-kuqleoDoxzOj3baTK0lBJpbDECoHeFubWhLXAVkEqAk=";
    };
  
-   nativeBuildInputs = [
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
+     libqt5pas
+   ];
+ 
+-  NIX_LDFLAGS = "--as-needed -rpath ${lib.makeLibraryPath buildInputs}";
++  NIX_LDFLAGS = "--as-needed -rpath ${lib.makeLibraryPath finalAttrs.buildInputs}";
+ 
+   postPatch = ''
+     patchShebangs build.sh install/linux/install.sh
+@@ -70,5 +70,5 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ AndersonTorres ];
+     platforms = with platforms; linux;
+   };
+-}
++})
+ # TODO: deal with other platforms too
