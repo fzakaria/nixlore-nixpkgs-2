@@ -1,25 +1,18 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "laalsaas" <laalsaas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [22.05] mastodon: 3.5.3 -> 3.5.5
-Date: Wed, 16 Nov 2022 10:48:14 +0000
-Message-ID: <201309.c1316791988@nixpkgs.nixlore.dev>
-In-Reply-To: <201309@nixpkgs.nixlore.dev>
-References: <201309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] blesh: init module
+Date: Wed, 16 Nov 2022 10:57:03 +0000
+Message-ID: <201345.c1316806044@nixpkgs.nixlore.dev>
+In-Reply-To: <201345@nixpkgs.nixlore.dev>
+References: <201345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201309#issuecomment-1316791988
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201345#issuecomment-1316806044
+X-GitHub-Login: laalsaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-22.05`, because it was unable to cherry-pick the commit(s).
+> You can take the same approach I took at the home-manager module.
+> I mean adding `--rcfile=/path/to/rcfile` argument to `source ble.sh`.
 
-Please cherry-pick the changes locally.
-```bash
-git fetch origin release-22.05
-git worktree add -d .worktree/backport-201309-to-release-22.05 origin/release-22.05
-cd .worktree/backport-201309-to-release-22.05
-git checkout -b backport-201309-to-release-22.05
-ancref=$(git merge-base 90ac6ad7d65c8486ee69f45dc695341933becedf 4227767a7689eec3057f2c47b8e73e299e87d4ee)
-git cherry-pick -x $ancref..4227767a7689eec3057f2c47b8e73e299e87d4ee
-```
+The problem I see with that approach on a operating system level, is that if you specify `--rcfile`, blesh doesn't source the user's blerc. This means that on a multi-user-system, all users would have to settle with the same blerc, without any way of specifying config for individual users anymore. Please correct me if I'm in the wrong
