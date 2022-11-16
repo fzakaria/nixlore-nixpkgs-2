@@ -1,17 +1,15 @@
-From: "laalsaas" <laalsaas@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] blesh: init module
-Date: Wed, 16 Nov 2022 11:59:12 +0000
-Message-ID: <201345.c1316890569@nixpkgs.nixlore.dev>
-In-Reply-To: <201345@nixpkgs.nixlore.dev>
-References: <201345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fortune: Revert add an option to let user use offensive
+Date: Wed, 16 Nov 2022 12:01:16 +0000
+Message-ID: <201391.c1316893940@nixpkgs.nixlore.dev>
+In-Reply-To: <201391@nixpkgs.nixlore.dev>
+References: <201391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201345#issuecomment-1316890569
-X-GitHub-Login: laalsaas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201391#issuecomment-1316893940
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thinking about it, maybe i should even remove the `ble-attach` at the end. This firstly gives users the option to opt out of blesh, and secondly, I have some commands with output in my personal `~/.bashrc`. Since global bashrc is sourced first, attaching blesh before everything is output, results in a somewhat buggy shell startup: It first prints my prompt, a blank line, then on a new line my prompt, then (starting on the same line) my `~/.bashrc` output, and then once again a prompt. I assume this would be solved by adding ble-attach on the end of my bleshrc.
-
-Also, with using blesh like this, my PS1 customizations in `~/.bashrc` aren't respected.
+As a package maintainer, my concept is that to provide as many as options that upstream has to let user choose what they want. And this option isn't enable by default so it doesn't affect most of users.
