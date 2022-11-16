@@ -1,44 +1,19 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-appservice-discord: 3.1.0 -> 3.1.1
-Date: Wed, 16 Nov 2022 16:16:03 +0000
-Message-ID: <201512.patch.2df5c5ae0789@nixpkgs.nixlore.dev>
-In-Reply-To: <201512@nixpkgs.nixlore.dev>
-References: <201512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-22.05] onedrive: 2.4.17 -> 2.4.21
+Date: Wed, 16 Nov 2022 16:16:14 +0000
+Message-ID: <201471.c1317276268@nixpkgs.nixlore.dev>
+In-Reply-To: <201471@nixpkgs.nixlore.dev>
+References: <201471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201512/commits/2df5c5ae0789f8b942cceed7e918ce3d2af4fc01
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201471#issuecomment-1317276268
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/matrix-org/matrix-appservice-discord/blob/develop/CHANGELOG.md#311-2022-11-10
----
- pkgs/servers/matrix-appservice-discord/package.json | 2 +-
- pkgs/servers/matrix-appservice-discord/pin.json     | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 201471` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/matrix-appservice-discord/package.json b/pkgs/servers/matrix-appservice-discord/package.json
-index f3a2026a208d..d382f29c686a 100644
---- a/pkgs/servers/matrix-appservice-discord/package.json
-+++ b/pkgs/servers/matrix-appservice-discord/package.json
-@@ -1,6 +1,6 @@
- {
-   "name": "matrix-appservice-discord",
--  "version": "3.1.0",
-+  "version": "3.1.1",
-   "description": "A bridge between Matrix and Discord",
-   "main": "discordas.js",
-   "engines": {
-diff --git a/pkgs/servers/matrix-appservice-discord/pin.json b/pkgs/servers/matrix-appservice-discord/pin.json
-index 4f454988f0c6..57b7ffd28a2c 100644
---- a/pkgs/servers/matrix-appservice-discord/pin.json
-+++ b/pkgs/servers/matrix-appservice-discord/pin.json
-@@ -1,5 +1,5 @@
- {
--  "version": "3.1.0",
--  "srcSha256": "gJ093wPP0ZniOP73ZrfZzqWXNowjo/Ire8DwlgHnM1A=",
-+  "version": "3.1.1",
-+  "srcSha256": "g681w7RD96/xKP+WnIyY4bcVHVQhysgDPZo4TgCRiuY=",
-   "yarnSha256": "0cm9yprj0ajmrdpap3p2lx3xrrkar6gghlxnj9127ks6p5c1ji3r"
- }
+  1 package built:
+
+- onedrive
