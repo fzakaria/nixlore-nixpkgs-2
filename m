@@ -1,100 +1,53 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] lib/attrsets: add concatMapAttrs
-Date: Wed, 16 Nov 2022 17:58:35 +0000
-Message-ID: <201527.patch.f993f8a18659@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] vimPlugins.nvim-treesitter: use lib.concatMapAttrs
+Date: Wed, 16 Nov 2022 17:58:36 +0000
+Message-ID: <201527.patch.f4828b40fde0@nixpkgs.nixlore.dev>
 In-Reply-To: <201527@nixpkgs.nixlore.dev>
 References: <201527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201527/commits/f993f8a18659bb15bc5697b6875caf0cba8b1825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201527/commits/f4828b40fde0b39afc5dc9b147baa60cb2a6ca47
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/attrsets.nix   | 21 ++++++++++++++++++++-
- lib/default.nix    |  2 +-
- lib/tests/misc.nix | 17 +++++++++++++++++
- 3 files changed, 38 insertions(+), 2 deletions(-)
+ .../vim/plugins/nvim-treesitter/overrides.nix | 24 +++++++++----------
+ 1 file changed, 12 insertions(+), 12 deletions(-)
 
-diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-index 0a4c3c8ebcf4..8b5c0ef4cea6 100644
---- a/lib/attrsets.nix
-+++ b/lib/attrsets.nix
-@@ -3,7 +3,7 @@
- 
- let
-   inherit (builtins) head tail length;
--  inherit (lib.trivial) id;
-+  inherit (lib.trivial) flip id mergeAttrs pipe;
-   inherit (lib.strings) concatStringsSep concatMapStringsSep escapeNixIdentifier sanitizeDerivationName;
-   inherit (lib.lists) foldr foldl' concatMap concatLists elemAt all partition groupBy take foldl;
- in
-@@ -77,6 +77,25 @@ rec {
-     let errorMsg = "cannot find attribute `" + concatStringsSep "." attrPath + "'";
-     in attrByPath attrPath (abort errorMsg);
- 
-+  /* Map each attribute in the given set and merge them into a new attribute set.
-+
-+     Type:
-+       concatMapAttrs ::
-+         (String -> a -> AttrSet)
-+         -> AttrSet
-+         -> AttrSet
-+
-+     Example:
-+       concatMapAttrs
-+         (name: value: {
-+           ${name} = value;
-+           ${name + value} = value;
-+         })
-+         { x = "a"; y = "b"; }
-+       => { x = "a"; xa = "a"; y = "b"; yb = "b"; }
-+  */
-+  concatMapAttrs = f: flip pipe [ (mapAttrs f) attrValues (foldl' mergeAttrs { }) ];
-+
- 
-   /* Update or set specific paths of an attribute set.
- 
-diff --git a/lib/default.nix b/lib/default.nix
-index 8bb06954518b..cc4bedc5869b 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -78,7 +78,7 @@ let
-     inherit (self.attrsets) attrByPath hasAttrByPath setAttrByPath
-       getAttrFromPath attrVals attrValues getAttrs catAttrs filterAttrs
-       filterAttrsRecursive foldAttrs collect nameValuePair mapAttrs
--      mapAttrs' mapAttrsToList mapAttrsRecursive mapAttrsRecursiveCond
-+      mapAttrs' mapAttrsToList concatMapAttrs mapAttrsRecursive mapAttrsRecursiveCond
-       genAttrs isDerivation toDerivation optionalAttrs
-       zipAttrsWithNames zipAttrsWith zipAttrs recursiveUpdateUntil
-       recursiveUpdate matchAttrs overrideExisting showAttrPath getOutput getBin
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index 31c938a8ffda..b73da4f1010d 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -478,6 +478,23 @@ runTests {
- 
- # ATTRSETS
- 
-+  testConcatMapAttrs = {
-+    expr = concatMapAttrs
-+      (name: value: {
-+        ${name} = value;
-+        ${name + value} = value;
-+      })
+diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
+index 97218844730f..f5e5556eaee2 100644
+--- a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
+@@ -14,18 +14,18 @@ let
+   #   ocaml-interface
+   #   tree-sitter-ocaml-interface
+   #   tree-sitter-ocaml_interface
+-  builtGrammars = generatedGrammars // lib.listToAttrs
+-    (lib.concatLists (lib.mapAttrsToList
+-      (k: v:
+-        let
+-          replaced = lib.replaceStrings [ "_" ] [ "-" ] k;
+-        in
+-        map (lib.flip lib.nameValuePair v)
+-          ([ "tree-sitter-${k}" ] ++ lib.optionals (k != replaced) [
+-            replaced
+-            "tree-sitter-${replaced}"
+-          ]))
+-      generatedDerivations));
++  builtGrammars = generatedGrammars // lib.concatMapAttrs
++    (k: v:
++      let
++        replaced = lib.replaceStrings [ "_" ] [ "-" ] k;
++      in
 +      {
-+        foo = "bar";
-+        foobar = "baz";
-+      };
-+    expected = {
-+      foo = "bar";
-+      foobar = "baz";
-+      foobarbaz = "baz";
-+    };
-+  };
-+
-   # code from the example
-   testRecursiveUpdateUntil = {
-     expr = recursiveUpdateUntil (path: l: r: path == ["foo"]) {
++        "tree-sitter-${k}" = v;
++      } // lib.optionalAttrs (k != replaced) {
++        ${replaced} = v;
++        "tree-sitter-${replaced}" = v;
++      })
++    generatedDerivations;
+ 
+   allGrammars = lib.attrValues generatedDerivations;
+ 
