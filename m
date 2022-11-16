@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloud-init: 22.3.4 -> 22.4
-Date: Wed, 16 Nov 2022 16:29:02 +0000
-Message-ID: <201516.patch.7d5afa419db9@nixpkgs.nixlore.dev>
-In-Reply-To: <201516@nixpkgs.nixlore.dev>
-References: <201516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hatch: 1.3.1 -> 1.6.3
+Date: Wed, 16 Nov 2022 16:29:31 +0000
+Message-ID: <201508.c1317301549@nixpkgs.nixlore.dev>
+In-Reply-To: <201508@nixpkgs.nixlore.dev>
+References: <201508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201516/commits/7d5afa419db97af6a92683ec2a30ff3f2cdc2e2a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201508#issuecomment-1317301549
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/cloud-init/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Needs to go into staging-next if it is to arrive in 22.11 now. We had a slight miscalculation with the release schedule last time I said that.
 
-diff --git a/pkgs/tools/virtualization/cloud-init/default.nix b/pkgs/tools/virtualization/cloud-init/default.nix
-index 5e438d887211..4b5f335938bb 100644
---- a/pkgs/tools/virtualization/cloud-init/default.nix
-+++ b/pkgs/tools/virtualization/cloud-init/default.nix
-@@ -14,14 +14,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "cloud-init";
--  version = "22.3.4";
-+  version = "22.4";
-   namePrefix = "";
- 
-   src = fetchFromGitHub {
-     owner = "canonical";
-     repo = "cloud-init";
-     rev = "refs/tags/${version}";
--    hash = "sha256-agffkTEaURjw/Ro8znYRQLKhDP2Ey0LimuzqbW5xb28=";
-+    hash = "sha256-MsT5t2da79Eb9FlTLPr2893JcF0ujNnToJTCQRT1QEo=";
-   };
- 
-   patches = [ ./0001-add-nixos-support.patch ];
+See https://github.com/NixOS/nixpkgs/issues/193585#issuecomment-1312607393
