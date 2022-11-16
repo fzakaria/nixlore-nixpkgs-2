@@ -1,53 +1,35 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] vimPlugins.nvim-treesitter: use lib.concatMapAttrs
-Date: Wed, 16 Nov 2022 17:58:36 +0000
-Message-ID: <201527.patch.f4828b40fde0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/vaultwarden: use lib.concatMapAttrs
+Date: Wed, 16 Nov 2022 17:58:37 +0000
+Message-ID: <201527.patch.d1dd00b61823@nixpkgs.nixlore.dev>
 In-Reply-To: <201527@nixpkgs.nixlore.dev>
 References: <201527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201527/commits/f4828b40fde0b39afc5dc9b147baa60cb2a6ca47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201527/commits/d1dd00b61823e8e98fe44262090b560eee45b344
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../vim/plugins/nvim-treesitter/overrides.nix | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ nixos/modules/services/security/vaultwarden/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
-index 97218844730f..f5e5556eaee2 100644
---- a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
-@@ -14,18 +14,18 @@ let
-   #   ocaml-interface
-   #   tree-sitter-ocaml-interface
-   #   tree-sitter-ocaml_interface
--  builtGrammars = generatedGrammars // lib.listToAttrs
--    (lib.concatLists (lib.mapAttrsToList
--      (k: v:
--        let
--          replaced = lib.replaceStrings [ "_" ] [ "-" ] k;
--        in
--        map (lib.flip lib.nameValuePair v)
--          ([ "tree-sitter-${k}" ] ++ lib.optionals (k != replaced) [
--            replaced
--            "tree-sitter-${replaced}"
--          ]))
--      generatedDerivations));
-+  builtGrammars = generatedGrammars // lib.concatMapAttrs
-+    (k: v:
-+      let
-+        replaced = lib.replaceStrings [ "_" ] [ "-" ] k;
-+      in
-+      {
-+        "tree-sitter-${k}" = v;
-+      } // lib.optionalAttrs (k != replaced) {
-+        ${replaced} = v;
-+        "tree-sitter-${replaced}" = v;
-+      })
-+    generatedDerivations;
- 
-   allGrammars = lib.attrValues generatedDerivations;
- 
+diff --git a/nixos/modules/services/security/vaultwarden/default.nix b/nixos/modules/services/security/vaultwarden/default.nix
+index 81423e57fd2c..3ef0bfb090ac 100644
+--- a/nixos/modules/services/security/vaultwarden/default.nix
++++ b/nixos/modules/services/security/vaultwarden/default.nix
+@@ -22,9 +22,9 @@ let
+   # we can only check for values consistently after converting them to their corresponding environment variable name.
+   configEnv =
+     let
+-      configEnv = listToAttrs (concatLists (mapAttrsToList (name: value:
+-        if value != null then [ (nameValuePair (nameToEnvVar name) (if isBool value then boolToString value else toString value)) ] else []
+-      ) cfg.config));
++      configEnv = concatMapAttrs (name: value: optionalAttrs (value != null) {
++        ${nameToEnvVar name} = if isBool value then boolToString value else toString value;
++      }) cfg.config;
+     in { DATA_FOLDER = "/var/lib/bitwarden_rs"; } // optionalAttrs (!(configEnv ? WEB_VAULT_ENABLED) || configEnv.WEB_VAULT_ENABLED == "true") {
+       WEB_VAULT_FOLDER = "${cfg.webVaultPackage}/share/vaultwarden/vault";
+     } // configEnv;
