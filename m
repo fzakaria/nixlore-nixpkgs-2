@@ -1,49 +1,95 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] python310Packages.repeated-test: init at 2.3.1
-Date: Wed, 16 Nov 2022 07:42:20 +0000
-Message-ID: <201459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python310Packages.repeated-test: init at 2.3.1
+Date: Wed, 16 Nov 2022 07:42:21 +0000
+Message-ID: <201459.patch.a47061b58850@nixpkgs.nixlore.dev>
+In-Reply-To: <201459@nixpkgs.nixlore.dev>
+References: <201459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201459/commits/a47061b5885080ac9a1726d9f15d3df52c618c3a
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This package was removed earlier this year for being unmaintained and depending on the deprecated `unittest2` package in https://github.com/NixOS/nixpkgs/pull/154656, but it has been active and released again recently. We can bring it back, clean up some of its dependencies, and reenable tests in the packages that used it.
-
-Related to https://github.com/NixOS/nixpkgs/pull/154264 and https://github.com/NixOS/nixpkgs/pull/154650.
-
-Reenables tests for the following packages, which had issues tying back to this that were resolved:
-
-- [x] clize: https://github.com/epsy/clize/issues/74
-- [x] od: https://github.com/epsy/od/issues/1
-- [x] sigtools: https://github.com/epsy/sigtools/issues/26
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This was removed earlier this year due to lack of maintenance, but it
+has been updated and looks maintained again.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201459
-base-commit: 85bcde8fb6e1256f434f2d5790e58181154444d6
+ .../python-modules/repeated-test/default.nix  | 40 +++++++++++++++++++
+ pkgs/top-level/python-aliases.nix             |  2 +-
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 43 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/repeated-test/default.nix
+
+diff --git a/pkgs/development/python-modules/repeated-test/default.nix b/pkgs/development/python-modules/repeated-test/default.nix
+new file mode 100644
+index 000000000000..0b50cde1f0b1
+--- /dev/null
++++ b/pkgs/development/python-modules/repeated-test/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, setuptools-scm
++, six
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "repeated-test";
++  version = "2.3.1";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.5";
++
++  src = fetchPypi {
++    pname = "repeated_test";
++    inherit version;
++    hash = "sha256-TbVyQA7EjCSwo6qfDksbE8IU1ElkSCABEUBWy5j1KJc=";
++  };
++
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
++
++  propagatedBuildInputs = [
++    six
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  meta = with lib; {
++    description = "A quick unittest-compatible framework for repeating a test function over many fixtures";
++    homepage = "https://github.com/epsy/repeated_test";
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index b9d3fc1835e9..26f1e48f7b89 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -179,7 +179,7 @@ mapAliases ({
+   qasm2image = throw "qasm2image is no longer maintained (since November 2018), and is not compatible with the latest pythonPackages.qiskit versions."; # added 2020-12-09
+   qiskit-aqua = throw "qiskit-aqua has been removed due to deprecation, with its functionality moved to different qiskit packages";
+   rdflib-jsonld = throw "rdflib-jsonld is not compatible with rdflib 6"; # added 2021-11-05
+-  repeated_test = throw "repeated_test is no longer maintained"; # added 2022-01-11
++  repeated_test = repeated-test; # added 2022-11-15
+   requests_oauthlib = requests-oauthlib; # added 2022-02-12
+   requests_toolbelt = requests-toolbelt; # added 2017-09-26
+   roboschool = throw "roboschool is deprecated in favor of PyBullet and has been removed"; # added 2022-01-15
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7f5d9228d4da..fd86f21d55b7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9646,6 +9646,8 @@ self: super: with self; {
+ 
+   reparser = callPackage ../development/python-modules/reparser { };
+ 
++  repeated-test = callPackage ../development/python-modules/repeated-test { };
++
+   repocheck = callPackage ../development/python-modules/repocheck { };
+ 
+   reportengine = callPackage ../development/python-modules/reportengine { };
