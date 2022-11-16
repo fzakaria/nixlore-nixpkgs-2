@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "nektro" <nektro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surrealdb: init at 1.0.0-beta.7
-Date: Wed, 16 Nov 2022 11:32:23 +0000
-Message-ID: <191443.closed.1668598343@nixpkgs.nixlore.dev>
-In-Reply-To: <191443@nixpkgs.nixlore.dev>
-References: <191443@nixpkgs.nixlore.dev>
+Subject: Re: request: add llvmPackages_15
+Date: Wed, 16 Nov 2022 16:58:51 +0000
+Message-ID: <191132.c1317351134@nixpkgs.nixlore.dev>
+In-Reply-To: <191132@nixpkgs.nixlore.dev>
+References: <191132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191443
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191132#issuecomment-1317351134
+X-GitHub-Login: nektro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+https://github.com/llvm/llvm-project/releases/tag/llvmorg-15.0.5
