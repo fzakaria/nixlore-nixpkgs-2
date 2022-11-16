@@ -1,15 +1,36 @@
-From: "mdevlamynck" <mdevlamynck@users.noreply.github.com>
+From: "Connor Brewster" <cbrewster@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] Merge pull request #217407 from NixOS/backport-205463-to-release-22.11
-Date: Wed, 16 Nov 2022 14:03:32 +0000
-Message-ID: <201493.patch.d3a15cd8dc91@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] maintainers: add cbrewster
+Date: Wed, 16 Nov 2022 14:03:33 +0000
+Message-ID: <201493.patch.d2ae4065e505@nixpkgs.nixlore.dev>
 In-Reply-To: <201493@nixpkgs.nixlore.dev>
 References: <201493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201493/commits/d3a15cd8dc917f4364ba0b332a1c389dc3177603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201493/commits/d2ae4065e505a3f386902e8c14f5b74a683eeb5c
 X-GitHub-Login: mdevlamynck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d3a15cd8dc917f4364ba0b332a1c389dc3177603 is a merge and has no patch of its own.]
+(cherry picked from commit 4624ec9f3e4280d2e052cfbbe2e18fb681424414)
+---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 36e7a6bf9148..b8cb96f06cb4 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2315,6 +2315,12 @@
+     githubId = 3471749;
+     name = "Claudio Bley";
+   };
++  cbrewster = {
++    email = "cbrewster@hey.com";
++    github = "cbrewster";
++    githubId = 9086315;
++    name = "Connor Brewster";
++  };
+   cburstedde = {
+     email = "burstedde@ins.uni-bonn.de";
+     github = "cburstedde";
