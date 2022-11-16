@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.extlib: 1.7.8 -> 1.7.9
-Date: Wed, 16 Nov 2022 13:30:47 +0000
-Message-ID: <201481.c1317026432@nixpkgs.nixlore.dev>
-In-Reply-To: <201481@nixpkgs.nixlore.dev>
-References: <201481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duckdb: 0.5.1 -> 0.6.0
+Date: Wed, 16 Nov 2022 13:31:16 +0000
+Message-ID: <201237.c1317027085@nixpkgs.nixlore.dev>
+In-Reply-To: <201237@nixpkgs.nixlore.dev>
+References: <201237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201481#issuecomment-1317026432
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201237#issuecomment-1317027085
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+@SuperSandro2000 Can you take a look at this? Happy to squash whenever this is ready to go.
