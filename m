@@ -1,15 +1,42 @@
-From: "mdevlamynck" <mdevlamynck@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] Merge pull request #217332 from mweinelt/22.11/c-ares
-Date: Wed, 16 Nov 2022 14:03:10 +0000
-Message-ID: <201493.patch.4e8c5c1f4d77@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] prowlarr: 0.4.9.2083 -> 0.4.10.2111
+Date: Wed, 16 Nov 2022 14:03:11 +0000
+Message-ID: <201493.patch.900972fab1c9@nixpkgs.nixlore.dev>
 In-Reply-To: <201493@nixpkgs.nixlore.dev>
 References: <201493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201493/commits/4e8c5c1f4d77e11beaa1b3014254bf41231fe36b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201493/commits/900972fab1c923c5e2a2fccdcb48e3cde94244b5
 X-GitHub-Login: mdevlamynck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4e8c5c1f4d77e11beaa1b3014254bf41231fe36b is a merge and has no patch of its own.]
+(cherry picked from commit 74c12f3e47568076bfe202a81e5574190aafef06)
+---
+ pkgs/servers/prowlarr/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/prowlarr/default.nix b/pkgs/servers/prowlarr/default.nix
+index 9a7a96d6920f..015a6242e87c 100644
+--- a/pkgs/servers/prowlarr/default.nix
++++ b/pkgs/servers/prowlarr/default.nix
+@@ -16,14 +16,14 @@ let
+   }."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ 
+   hash = {
+-    x64-linux_hash = "sha256-nzMMVsDwE5GRtqzzBVs04bXfCEbNmRiLeaohBG01NL0=";
+-    arm64-linux_hash = "sha256-av979aV5LYWTsFajihwV0QzYbSwg1rac+q1NCnaU8K0=";
+-    x64-osx_hash = "sha256-9oinpaetF0mphraGjAt3yeDsE+nz+59vxQG5ZTVLWXM=";
++    x64-linux_hash = "sha256-vPei97xs5jpYhWSjXUkbu5/ETeMzOMqLOZHh7N0AHvY=";
++    arm64-linux_hash = "sha256-NTZtQVLVo5ZPxciwjz/abXO5VrxIg72L1y3H4aasJug=";
++    x64-osx_hash = "sha256-5UIiXLo91KAOCPeBEDJD4LfH8XXlSqXRSseCSrTDjes=";
+   }."${arch}-${os}_hash";
+ 
+ in stdenv.mkDerivation rec {
+   pname = "prowlarr";
+-  version = "0.4.9.2083";
++  version = "0.4.10.2111";
+ 
+   src = fetchurl {
+     url = "https://github.com/Prowlarr/Prowlarr/releases/download/v${version}/Prowlarr.develop.${version}.${os}-core-${arch}.tar.gz";
