@@ -1,43 +1,49 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] nil: 2022-11-07 -> 2022-11-15
-Date: Wed, 16 Nov 2022 03:47:41 +0000
-Message-ID: <201440.patch.f9dab52fcf16@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] linkFarm: add entries to passthru
+Date: Wed, 16 Nov 2022 03:47:42 +0000
+Message-ID: <201440.patch.28423435d13c@nixpkgs.nixlore.dev>
 In-Reply-To: <201440@nixpkgs.nixlore.dev>
 References: <201440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201440/commits/f9dab52fcf1690b6f2279b3f887e0e961580a7da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201440/commits/28423435d13cf1398f71e0c8566d15b27c0f6949
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/oxalica/nil/releases/tag/2022-11-15
 ---
- pkgs/development/tools/nil/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/build-support/trivial-builders.nix | 20 ++++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/tools/nil/default.nix b/pkgs/development/tools/nil/default.nix
-index c943d4715e57..60232a41e908 100644
---- a/pkgs/development/tools/nil/default.nix
-+++ b/pkgs/development/tools/nil/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+index a8c291b82324..2a6e3b1040ca 100644
+--- a/pkgs/build-support/trivial-builders.nix
++++ b/pkgs/build-support/trivial-builders.nix
+@@ -482,14 +482,18 @@ rec {
+    *
+    * See the note on symlinkJoin for the difference between linkFarm and symlinkJoin.
+    */
+-  linkFarm = name: entries: runCommand name { preferLocalBuild = true; allowSubstitutes = false; }
+-    ''mkdir -p $out
+-      cd $out
+-      ${lib.concatMapStrings (x: ''
+-          mkdir -p "$(dirname ${lib.escapeShellArg x.name})"
+-          ln -s ${lib.escapeShellArg "${x.path}"} ${lib.escapeShellArg x.name}
+-      '') entries}
+-    '';
++   linkFarm = name: entries: runCommand name {
++     preferLocalBuild = true;
++     allowSubstitutes = false;
++     passthru = lib.listToAttrs (map (x: lib.nameValuePair x.name x.path) entries);
++   } ''
++    mkdir -p $out
++    cd $out
++    ${lib.concatMapStrings (x: ''
++      mkdir -p "$(dirname ${lib.escapeShellArg x.name})"
++      ln -s ${lib.escapeShellArg "${x.path}"} ${lib.escapeShellArg x.name}
++    '') entries}
++  '';
  
- rustPlatform.buildRustPackage rec {
-   pname = "nil";
--  version = "2022-11-07";
-+  version = "2022-11-15";
- 
-   src = fetchFromGitHub {
-     owner = "oxalica";
-     repo = pname;
-     rev = version;
--    hash = "sha256-ioY9RvKx9DKnNTeMW8mAIEq23w7Y+lAOFWMkgUQ5fu4=";
-+    hash = "sha256-KzQmGCEaOACOqaE1LsVZsqn18XpjlUbGWztDEI+o++w=";
-   };
- 
--  cargoHash = "sha256-sL/bnLK3TifmVHy3LOsduETHh9SGz639vgEKkbHE0HQ=";
-+  cargoHash = "sha256-t5HfL7DKMcWJGod6x30NoHYYlAza++fEdEVvfvFWems=";
- 
-   CFG_DATE = version;
-   CFG_REV = "release";
+   /*
+    * Easily create a linkFarm from a set of derivations.
