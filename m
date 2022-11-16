@@ -1,41 +1,59 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] psst: unstable-2022-05-19 -> 2022-10-13
-Date: Wed, 16 Nov 2022 08:17:51 +0000
-Message-ID: <201464@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] psst: unstable-2022-05-19 -> 2022-10-13
+Date: Wed, 16 Nov 2022 08:17:52 +0000
+Message-ID: <201464.patch.61c172070070@nixpkgs.nixlore.dev>
+In-Reply-To: <201464@nixpkgs.nixlore.dev>
+References: <201464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201464/commits/61c1720700703bc78799aeb45264422d93541ae1
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Spotify changed something so without this bump, psst doesn't work.
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201464
-base-commit: 85bcde8fb6e1256f434f2d5790e58181154444d6
+ pkgs/applications/audio/psst/default.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/audio/psst/default.nix b/pkgs/applications/audio/psst/default.nix
+index a3d05f97e45e..9e7795401aa3 100644
+--- a/pkgs/applications/audio/psst/default.nix
++++ b/pkgs/applications/audio/psst/default.nix
+@@ -11,19 +11,20 @@ let
+     icon = "psst";
+     terminal = false;
+   };
++
+ in
+ rustPlatform.buildRustPackage rec {
+   pname = "psst";
+-  version = "unstable-2022-05-19";
++  version = "unstable-2022-10-13";
+ 
+   src = fetchFromGitHub {
+     owner = "jpochyla";
+     repo = pname;
+-    rev = "e403609e0916fe664fb1f28c7a259d01fa69b0e9";
+-    sha256 = "sha256-hpAP/m9aJsfh9FtwLqaKFZllnCQn9OSYLWuNZakZJnk=";
++    rev = "d70ed8104533dc15bc36b989ba8428872c9b578f";
++    hash = "sha256-ZKhHN0ruLb6ZVKkrKv/YawRsVop6SP1QF/nrtkmA8P8=";
+   };
+ 
+-  cargoSha256 = "sha256-gQ0iI2wTS5n5pItmQCmFXDs5L8nA2w5ZrZyZtpMlUro=";
++  cargoSha256 = "sha256-TDxoRWQAzrgPElEEDNYkk3XX2i+LnNLMuY/J3pb3Xlk=";
+   # specify the subdirectory of the binary crate to build from the workspace
+   buildAndTestSubdir = "psst-gui";
+ 
+@@ -41,10 +42,8 @@ rustPlatform.buildRustPackage rec {
+   ];
+ 
+   postInstall = ''
+-    mkdir -pv $out/share/icons/hicolor/512x512/apps
+     install -Dm444 psst-gui/assets/logo_512.png $out/share/icons/hicolor/512x512/apps/${pname}.png
+-    mkdir -pv $out/share/applications
+-    ln -s ${desktopItem}/share/applications/* $out/share/applications
++    install -Dm444 -t $out/share/applications ${desktopItem}/share/applications/*
+   '';
+ 
+   meta = with lib; {
