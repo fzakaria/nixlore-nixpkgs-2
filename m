@@ -1,25 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "i077" <i077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox, thunderbird, librewolf: Enable wayland support by default
-Date: Wed, 16 Nov 2022 20:35:19 +0000
-Message-ID: <201359.c1317635826@nixpkgs.nixlore.dev>
-In-Reply-To: <201359@nixpkgs.nixlore.dev>
-References: <201359@nixpkgs.nixlore.dev>
+Subject: Re: zotero installs x86_64 binaries on aarch64
+Date: Wed, 16 Nov 2022 20:36:03 +0000
+Message-ID: <201454.c1317636716@nixpkgs.nixlore.dev>
+In-Reply-To: <201454@nixpkgs.nixlore.dev>
+References: <201454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201359#issuecomment-1317635826
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201454#issuecomment-1317636716
+X-GitHub-Login: i077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I was baffled to find out that I'd been using Firefox with XWayland all the time. As of 2022, I'd expect applications to use Wayland by default if they support it.
+Oh, looks like the `src` in the derivation is fetching the x86_64 source, regardless of architecture. I'm not so sure Zotero has official builds for aarch64-linux, but you can use AUR's [PKGBUILD](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=zotero) and Zotero's [build instructions](https://www.zotero.org/support/dev/client_coding/building_the_standalone_client).
 
-Then that should be taken up with Mozilla.
+Unfortunately I no longer have access to a Linux machine with a desktop environment, so I'm not really able to test this out.
 
-> Since this is just an environment variable and not a compile flag, and that setting it does not affect X11 support, I am not concerned about licensing stuff.
-
-The method does not really matter. `GTK_USE_PORTAL` was also an environment variable and it lead to a massive slowdown of some users’ boot that was difficult to pinpoint. The issue is that we would be potentially making a non-trivial change in behaviour.
-
-And since Mozilla only allows us to use the Firefox trademark as long as our changes do not break their product, it is our responsibility to make sure that any changes are in fact non-breaking, if we want to keep using the Firefox branding.
-
-At minimum, we should probably find out why exactly it is not enabled by default. But final decision whether the change would be fine with Mozilla can only be done by Nixpkgs Firefox maintainers, hoping that their mental model of Mozilla is good enough.
+Also related: #145438
