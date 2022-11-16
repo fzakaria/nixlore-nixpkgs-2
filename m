@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "iteratee" <iteratee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskell.compiler.ghc924: backport Cabal bugfix
-Date: Wed, 16 Nov 2022 21:43:53 +0000
-Message-ID: <200063.rc1024535835@nixpkgs.nixlore.dev>
-In-Reply-To: <200063.patch.3e8cddac52b0@nixpkgs.nixlore.dev>
-References: <200063@nixpkgs.nixlore.dev> <200063.patch.3e8cddac52b0@nixpkgs.nixlore.dev>
+Date: Wed, 16 Nov 2022 22:12:47 +0000
+Message-ID: <200063.rc1024557774@nixpkgs.nixlore.dev>
+In-Reply-To: <200063.rc1024535835@nixpkgs.nixlore.dev>
+References: <200063@nixpkgs.nixlore.dev> <200063.rc1024535835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200063#discussion_r1024535835
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200063#discussion_r1024557774
+X-GitHub-Login: iteratee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      stripLen = 1;
 > +      extraPrefix = "libraries/Cabal/";
 
-```suggestion
-      stripLen = 1;
-      extraPrefix = "libraries/Cabal/";
-      sha256 = "sha256-yRQ6YmMiwBwiYseC5BsrEtDgFbWvst+maGgDtdD0vAY=";
-```
-FYI the FOD hash is dependend on those other options
+Done, Thanks.
