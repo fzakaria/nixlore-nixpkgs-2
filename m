@@ -1,17 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox, thunderbird, librewolf: Enable wayland support by default
-Date: Wed, 16 Nov 2022 19:39:23 +0000
-Message-ID: <201359.c1317572177@nixpkgs.nixlore.dev>
-In-Reply-To: <201359@nixpkgs.nixlore.dev>
-References: <201359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remove dead `make-symlinks` builder
+Date: Wed, 16 Nov 2022 19:39:39 +0000
+Message-ID: <201472.r1183223000@nixpkgs.nixlore.dev>
+In-Reply-To: <201472@nixpkgs.nixlore.dev>
+References: <201472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201359#issuecomment-1317572177
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201472#pullrequestreview-1183223000
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since we are setting the environment variable in the wrapper, setting `MOZ_ENABLE_WAYLAND=0` won't work
+Approved.
 
-if we use `--set-default` instead of `--set`, this won't be an issue
+Reviewed-by: figsoda <figsoda@users.noreply.github.com>
