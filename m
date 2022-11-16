@@ -1,19 +1,27 @@
-From: "tpwrules" <tpwrules@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.numba: 0.56.2 -> 0.56.4, fix tests and CUDA
-Date: Wed, 16 Nov 2022 04:46:06 +0000
-Message-ID: <199910.c1316337743@nixpkgs.nixlore.dev>
-In-Reply-To: <199910@nixpkgs.nixlore.dev>
-References: <199910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfp: 0.5.5 -> 1.0.0, fix issues
+Date: Wed, 16 Nov 2022 06:41:30 +0000
+Message-ID: <199892.rc1023559127@nixpkgs.nixlore.dev>
+In-Reply-To: <199892.patch.7fa3b71b3c6c@nixpkgs.nixlore.dev>
+References: <199892@nixpkgs.nixlore.dev> <199892.patch.7fa3b71b3c6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199910#issuecomment-1316337743
-X-GitHub-Login: tpwrules
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199892#discussion_r1023559127
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `fullSuite` tests pass for me on `x86_64-linux`, both with and without CUDA.
+> diff --git a/pkgs/tools/compression/zfp/default.nix b/pkgs/tools/compression/zfp/default.nix
+> @@ -25,27 +24,24 @@ stdenv.mkDerivation rec {
+> [...]
+> -    ++ lib.optionals targetPlatform.isDarwin [
+> -      "-DCMAKE_INSTALL_BINDIR=bin"
+> -      "-DCMAKE_INSTALL_LIBDIR=lib"
+> -    ]
+> -    ++ lib.optional enableCfp "-DBUILD_CFP=ON"
+> +  ] ++ lib.optional enableCfp "-DBUILD_CFP=ON"
+>      ++ lib.optional enableCuda "-DZFP_WITH_CUDA=ON"
+> -    ++ lib.optional enableExamples "-DBUILD_EXAMPLES=ON"
 
-Unfortunately there are segfaults on `aarch64-linux` and an issue deep in the Python machinery on both flavors of Darwin that just causes an error that a C compiler can't be found (or asks to install the Command Line Tools). Both these things are still issues on the currently packaged Numba version, my patches just turn out to make them easier to reveal. I hope those can be fixed in future work as I don't have the availability right now to do it myself and this is not actually a regression.
-
-Should the `fullSuite` just be marked broken on non-`x86_64-linux` (with a source comment)?
+Why not explicitly disable them with a comment?
