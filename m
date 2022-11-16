@@ -1,47 +1,53 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fortune: Revert add an option to let user use offensive
-Date: Wed, 16 Nov 2022 16:54:53 +0000
-Message-ID: <201391.c1317344323@nixpkgs.nixlore.dev>
-In-Reply-To: <201391@nixpkgs.nixlore.dev>
-References: <201391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/alps: add hardening, extensible options, test
+Date: Wed, 16 Nov 2022 17:00:08 +0000
+Message-ID: <201521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201391#issuecomment-1317344323
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201521
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JuJulius-Pepperwood 
+###### Description of changes
 
-First of all, good find, I was not aware that the package contains a depiction of swastika. That is indeed peculiar.
+This PR improves upon the Alps module:
 
-> I agree that it is an optional flag. I respectfully disagree in not enabling racism. Adding a clear path from not racism to racism is enabling it.
+- Hardening for the systemd unit.
+- Internal options `package` and `args` to make it more extensible.
+- NixOS test that spins up a mailserver and then logs into the Alps web interface to check that we can in principle read mail now.
 
-Well, I guess we just have a different perspectives on this matter. I am completely indifferent to these quotes and I don't take any offense in them personally, and even if I took offense, I'd consider it a private matter that I got offended by the text on the screen. I also don't think that the mere existence of racist quotes or words could enable racism. I also know for a fact that it's possible to steal something from someone, but that doesn't make me want to become a thief.
+I've also touched up the Alps package:
 
-Hopefully this didn't come out as disrespectful, I'm not that well-versed in English.
+- Bump to latest upstream Git version.
+- Add the NixOS test in `passthru`.
+- Apply a proposed patch to make the theme more usable.
+  Issue: https://todo.sr.ht/~migadu/alps/160
+  Patch: https://lists.sr.ht/~migadu/alps-devel/patches/30096
 
-> I would like to see this filtering done upstream
+###### Things done
 
-In that case I believe it would be better to discuss this with upstream. Personally, I think that we should package software with the desire to replicate and follow upstream's intentions (or at least try doing it)... or don't package it at all.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-> This got me thinking. Say I am a user of nixpkgs in [Germany](https://en.wikipedia.org/wiki/Bans_on_Nazi_symbols). I like fortune, and I install the default package. One day, there is a cache miss, or I want to update fortune so I run nix-build. In this case, the derivation in nixpkgs realizes the fortune source archive in my nix store, which completely unbeknownst to me includes nazi symbolism.
-
-> If my computer is searched for whatever reason by authorities, I am exposed to risk. The risk is that I can end up in a legally involved situation.
-
-> Or more importantly, any NixOS server that has built and still builds the default fortune has fetched and holds an archive with nazi symbolism. Is that server in Germany, exposed to German laws? Is that server paid for by a company that doesn't want want to be exposed to such a situation? There is legal and publicity risk now.
-
-Given this logic we should remove this package altogether because its tarball can be considered illegal.
-
-Should we also remove other packages that could be considered illegal in other countries? For instance, in my country (Russia) it's [illegal](https://www.consultant.ru/document/cons_doc_LAW_10699/4618fd95c30a6fbe7717ceaebf64f082e735c9ad/) to negatively portray or discredit the Russian Armed Forces (RAF) and RAF's actions (especially regarding the ongoing conflict in Ukraine), you can also [get into trouble](https://www.msk.kp.ru/online/news/4882508/) by promoting or soliciting donations to Ukraine. Should we also remove a plethora of packages that include in them political statements that can somehow negatively portray RAF and/or solicit said donations? What if the word "Nixpkgs" gets banned tomorrow in your country? Should we rename the repository then?
-
-My point is that these things depend entirely on the interpretation of the law. I am no expert in this and I assume you are not either (please correct me if I'm wrong). So let's not make any hasty decisions.
-
-> The nixpkgs recipe must be changed immediately stop fetching from this upstream and fetch from an upstream that doesn't have these in the first place.
-
-We can remove this package from Nixpkgs, I have no objections against that, even though I don't agree with your reasoning. However, I don't think that removing the option will benefit us in this situation at all, and I also don't think that it would be the right thing to do (as explained above).
-
-> Imo nixpkgs unknowingly stepped into something bad with the source fetching. Let's undo that now, and only then start discussing how bad it actually was, if at all, and in what terms it can be re-introduced.
-
-Let's first formalize this and ask the community. I'm willing to help and give my thoughts on this topic if you or someone else could draft an RFC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/201521
+base-commit: 4698895021ad9ac4deb5aad71ac7ea9f9d7ac96b
