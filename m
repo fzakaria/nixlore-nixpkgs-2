@@ -1,19 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cffi: patch closures to work on M1 machines
-Date: Wed, 16 Nov 2022 03:21:10 +0000
-Message-ID: <187636.c1316260193@nixpkgs.nixlore.dev>
-In-Reply-To: <187636@nixpkgs.nixlore.dev>
-References: <187636@nixpkgs.nixlore.dev>
+Subject: Re: SurrealDB package and service
+Date: Wed, 16 Nov 2022 11:33:28 +0000
+Message-ID: <187973.c1316853296@nixpkgs.nixlore.dev>
+In-Reply-To: <187973@nixpkgs.nixlore.dev>
+References: <187973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187636#issuecomment-1316260193
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187973#issuecomment-1316853296
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > There are many errors for me when run against Python 2.7.
-> 
-> Python 2.7 is EOL. I am not sure if we even need to worry.
-
-I agree. Let's not add *more* code to deal with Python 2.7.
+the package is here https://github.com/NixOS/nixpkgs/pull/201393
+I'll try to test making the service soon.
