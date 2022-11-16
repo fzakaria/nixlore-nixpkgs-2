@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php82: init at 8.2.0rc6
-Date: Wed, 16 Nov 2022 16:58:42 +0000
-Message-ID: <201000.c1317350900@nixpkgs.nixlore.dev>
-In-Reply-To: <201000@nixpkgs.nixlore.dev>
-References: <201000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.graphviz: 0.20 -> 0.20.1
+Date: Wed, 16 Nov 2022 17:13:44 +0000
+Message-ID: <200576.merged.1668618824@nixpkgs.nixlore.dev>
+In-Reply-To: <200576@nixpkgs.nixlore.dev>
+References: <200576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201000#issuecomment-1317350900
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200576
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed.
+Merged into master as 7cb6229334cecda7592a6df2a23a2d19549044f1.
