@@ -1,27 +1,15 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duckdb: 0.5.1 -> 0.6.0
-Date: Wed, 16 Nov 2022 19:01:59 +0000
-Message-ID: <201237.rc1024401115@nixpkgs.nixlore.dev>
-In-Reply-To: <201237.rc1024357657@nixpkgs.nixlore.dev>
-References: <201237@nixpkgs.nixlore.dev> <201237.rc1024357657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picom: 9.1 -> 10
+Date: Wed, 16 Nov 2022 19:04:36 +0000
+Message-ID: <201535.c1317529361@nixpkgs.nixlore.dev>
+In-Reply-To: <201535@nixpkgs.nixlore.dev>
+References: <201535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201237#discussion_r1024401115
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201535#issuecomment-1317529361
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/duckdb/default.nix b/pkgs/development/python-modules/duckdb/default.nix
-> @@ -13,13 +13,19 @@
-> [...]
->      cd tools/pythonpkg
-> -    substituteInPlace setup.py --replace "multiprocessing.cpu_count()" "$NIX_BUILD_CORES"
-> +
-> +    # 1. let nix control build cores
-> +    # 2. unconstrain setuptools_scm version
-> +    substituteInPlace setup.py \
-> +      --replace "multiprocessing.cpu_count()" "$NIX_BUILD_CORES" \
-> +      --replace "setuptools_scm<7.0.0" "setuptools_scm"
-
-Done!
+Will need to remove `services.picom.experimentalBackends` option since the `--experimental-backends` argument will error out the service after this is merged. But I think the easiest way to do it is to merge this PR and open another one fixing the service.
