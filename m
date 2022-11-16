@@ -1,41 +1,43 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python310Packages.pikepdf: 6.2.2 -> 6.2.4
-Date: Wed, 16 Nov 2022 03:47:40 +0000
-Message-ID: <201440.patch.831e01c88db4@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] nil: 2022-11-07 -> 2022-11-15
+Date: Wed, 16 Nov 2022 03:47:41 +0000
+Message-ID: <201440.patch.f9dab52fcf16@nixpkgs.nixlore.dev>
 In-Reply-To: <201440@nixpkgs.nixlore.dev>
 References: <201440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201440/commits/831e01c88db4a8f6b0666edf33f3ccd6decc2c36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201440/commits/f9dab52fcf1690b6f2279b3f887e0e961580a7da
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pikepdf/pikepdf/blob/v6.2.4/docs/releasenotes/version6.rst
+https://github.com/oxalica/nil/releases/tag/2022-11-15
 ---
- pkgs/development/python-modules/pikepdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/nil/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
-index d86e740b2885..97ada3b69928 100644
---- a/pkgs/development/python-modules/pikepdf/default.nix
-+++ b/pkgs/development/python-modules/pikepdf/default.nix
-@@ -24,7 +24,7 @@
+diff --git a/pkgs/development/tools/nil/default.nix b/pkgs/development/tools/nil/default.nix
+index c943d4715e57..60232a41e908 100644
+--- a/pkgs/development/tools/nil/default.nix
++++ b/pkgs/development/tools/nil/default.nix
+@@ -2,16 +2,16 @@
  
- buildPythonPackage rec {
-   pname = "pikepdf";
--  version = "6.2.2";
-+  version = "6.2.4";
-   format = "setuptools";
+ rustPlatform.buildRustPackage rec {
+   pname = "nil";
+-  version = "2022-11-07";
++  version = "2022-11-15";
  
-   disabled = pythonOlder "3.7";
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-     postFetch = ''
-       rm "$out/.git_archival.txt"
-     '';
--    hash = "sha256-194CaN7Ei3/ja55BWsUst4EN/B7/JUmJxtCmnN9Z/bI=";
-+    hash = "sha256-YSzwcrWhqyKjdydwodf57S+HIGaKE124umJPtJKiM5g=";
+   src = fetchFromGitHub {
+     owner = "oxalica";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-ioY9RvKx9DKnNTeMW8mAIEq23w7Y+lAOFWMkgUQ5fu4=";
++    hash = "sha256-KzQmGCEaOACOqaE1LsVZsqn18XpjlUbGWztDEI+o++w=";
    };
  
-   patches = [
+-  cargoHash = "sha256-sL/bnLK3TifmVHy3LOsduETHh9SGz639vgEKkbHE0HQ=";
++  cargoHash = "sha256-t5HfL7DKMcWJGod6x30NoHYYlAza++fEdEVvfvFWems=";
+ 
+   CFG_DATE = version;
+   CFG_REV = "release";
