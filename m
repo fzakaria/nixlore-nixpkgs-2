@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-posh: 12.13.0 -> 12.13.3
-Date: Wed, 16 Nov 2022 20:54:48 +0000
-Message-ID: <201510.merged.1668632088@nixpkgs.nixlore.dev>
-In-Reply-To: <201510@nixpkgs.nixlore.dev>
-References: <201510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/picom: remove experimentalBackends option
+Date: Wed, 16 Nov 2022 20:55:28 +0000
+Message-ID: <201545.merged.1668632128@nixpkgs.nixlore.dev>
+In-Reply-To: <201545@nixpkgs.nixlore.dev>
+References: <201545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201510
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201545
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 574050730bcd39854347c77000e3e43fa5cb4de4.
+Merged into master as d0458ce7a9032e47cf6f88f6dd228b68c95657cc.
