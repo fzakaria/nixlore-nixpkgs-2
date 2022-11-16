@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "arjan-s" <arjan-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunatic: 0.10.1 -> 0.12.0
-Date: Wed, 16 Nov 2022 19:17:07 +0000
-Message-ID: <201353.merged.1668626227@nixpkgs.nixlore.dev>
-In-Reply-To: <201353@nixpkgs.nixlore.dev>
-References: <201353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ntfy-sh: 1.28.0 -> 1.29.1
+Date: Wed, 16 Nov 2022 19:19:16 +0000
+Message-ID: <201505.c1317546561@nixpkgs.nixlore.dev>
+In-Reply-To: <201505@nixpkgs.nixlore.dev>
+References: <201505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201353
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201505#issuecomment-1317546561
+X-GitHub-Login: arjan-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce691bb4625e64609d7d232481a037bd43ff8395.
+I am not able to test this until half December. If anyone else could pick this up, that would be great!
