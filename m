@@ -1,17 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "eigengrau" <eigengrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surrealdb: init at 1.0.0-beta.7
-Date: Tue, 15 Nov 2022 22:58:32 +0000
-Message-ID: <191443.c1315979762@nixpkgs.nixlore.dev>
-In-Reply-To: <191443@nixpkgs.nixlore.dev>
-References: <191443@nixpkgs.nixlore.dev>
+Subject: Re: stdenv unpacker unable to unpack some in-the-wild tarballs
+Date: Wed, 16 Nov 2022 08:51:39 +0000
+Message-ID: <191137.c1316620730@nixpkgs.nixlore.dev>
+In-Reply-To: <191137@nixpkgs.nixlore.dev>
+References: <191137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191443#issuecomment-1315979762
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191137#issuecomment-1316620730
+X-GitHub-Login: eigengrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've made an updated version with a fix for darwin https://github.com/NixOS/nixpkgs/pull/201393
-I've put you as a maintainer in case you are interested.
-If you want to finish this PR, that works for me too, just let me know.
+Perhaps bsdtar is an option. It also supports additional archive formats.
