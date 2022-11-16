@@ -1,19 +1,21 @@
-From: "soupglasses" <soupglasses@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ferium: 4.2.1 -> 4.2.2
-Date: Wed, 16 Nov 2022 12:37:45 +0000
-Message-ID: <201426.r1182490798@nixpkgs.nixlore.dev>
-In-Reply-To: <201426@nixpkgs.nixlore.dev>
-References: <201426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.ibm-watson: remove not required tox requirement
+Date: Wed, 16 Nov 2022 12:38:00 +0000
+Message-ID: <201405.c1316955435@nixpkgs.nixlore.dev>
+In-Reply-To: <201405@nixpkgs.nixlore.dev>
+References: <201405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201426#pullrequestreview-1182490798
-X-GitHub-Login: soupglasses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201405#issuecomment-1316955435
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 201405` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM. Works on real data on my local machine.
+  3 packages built:
 
-Reviewed-by: soupglasses <soupglasses@users.noreply.github.com>
+- opsdroid
+- python310Packages.ibm-watson
+- python39Packages.ibm-watson
