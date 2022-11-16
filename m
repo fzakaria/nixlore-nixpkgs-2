@@ -1,31 +1,47 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] kea: fix build on darwin
-Date: Wed, 16 Nov 2022 03:48:19 +0000
-Message-ID: <201440.patch.0b438584dab0@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] brunsli: tidy patching
+Date: Wed, 16 Nov 2022 03:48:20 +0000
+Message-ID: <201440.patch.26ef54abf290@nixpkgs.nixlore.dev>
 In-Reply-To: <201440@nixpkgs.nixlore.dev>
 References: <201440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201440/commits/0b438584dab05ee9bb3a9eba19f4c1c50c460395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201440/commits/26ef54abf2901ce5afd0667a437d02d8065572cf
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/kea/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/libraries/brunsli/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/networking/kea/default.nix b/pkgs/tools/networking/kea/default.nix
-index e03e013f9ba0..466ba5715287 100644
---- a/pkgs/tools/networking/kea/default.nix
-+++ b/pkgs/tools/networking/kea/default.nix
-@@ -33,6 +33,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/brunsli/default.nix b/pkgs/development/libraries/brunsli/default.nix
+index 08f1b9e27312..119814eeecfd 100644
+--- a/pkgs/development/libraries/brunsli/default.nix
++++ b/pkgs/development/libraries/brunsli/default.nix
+@@ -23,11 +23,13 @@ stdenv.mkDerivation rec {
+     # unvendor brotli
+     (fetchpatch {
+       url = "https://cgit.freebsd.org/ports/plain/graphics/brunsli/files/patch-CMakeLists.txt";
+-      hash = "sha256-SqmkmL8r/KGvELq2em4ZLkCaKgZywZ/4fcC/enZ1nEI=";
++      extraPrefix = "";
++      hash = "sha256-/WPOG9OcEDj9ObBSXEM8Luq4Rix+PS2MvsYyHhK5mns=";
+     })
+     (fetchpatch {
+       url = "https://cgit.freebsd.org/ports/plain/graphics/brunsli/files/patch-brunsli.cmake";
+-      hash = "sha256-UmXK+NBd0+5AZX2oWnrpOnzHD7c3ghSO7oERWLOYjbA=";
++      extraPrefix = "";
++      hash = "sha256-+HXA9Tin+l2St7rRUEBM0AfhAjSoFxz8UX7hsg12aFg=";
+     })
+   ];
  
-   postPatch = ''
-     substituteInPlace ./src/bin/keactrl/Makefile.am --replace '@sysconfdir@' "$out/etc"
-+    # darwin special-casing just causes trouble
-+    substituteInPlace ./m4macros/ax_crypto.m4 --replace 'apple-darwin' 'nope'
+@@ -35,8 +37,6 @@ stdenv.mkDerivation rec {
+     rm -r third_party
    '';
  
-   outputs = [
+-  patchFlags = [ "-p0" ];
+-
+   nativeBuildInputs = [
+     cmake
+   ];
