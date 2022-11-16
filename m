@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.tld: remove tox, pytest-cov dependency
-Date: Wed, 16 Nov 2022 00:03:39 +0000
-Message-ID: <201390.r1181707347@nixpkgs.nixlore.dev>
-In-Reply-To: <201390@nixpkgs.nixlore.dev>
-References: <201390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clini: init at 0.1.0
+Date: Wed, 16 Nov 2022 00:04:57 +0000
+Message-ID: <201378.c1316058506@nixpkgs.nixlore.dev>
+In-Reply-To: <201378@nixpkgs.nixlore.dev>
+References: <201378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201390#pullrequestreview-1181707347
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201378#issuecomment-1316058506
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 201378` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  1 package built:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- clini
