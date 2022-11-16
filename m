@@ -1,52 +1,40 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/42] pantheon.elementary-calendar: 6.1.1 -> 6.1.2
-Date: Wed, 16 Nov 2022 08:05:39 +0000
-Message-ID: <201463.patch.d74644d4d059@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/42] pantheon.elementary-files: 6.2.0 -> 6.2.1
+Date: Wed, 16 Nov 2022 08:05:40 +0000
+Message-ID: <201463.patch.88cd8f30dad4@nixpkgs.nixlore.dev>
 In-Reply-To: <201463@nixpkgs.nixlore.dev>
 References: <201463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201463/commits/d74644d4d0597b2c9ebb4a372ebbcd7a7e8c2e89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201463/commits/88cd8f30dad4a1a110d8ad76fca6a012ac1980c7
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pantheon/apps/elementary-calendar/default.nix     | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ pkgs/desktops/pantheon/apps/elementary-files/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix b/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
-index d90a56af2bb6..404935756ddb 100644
---- a/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
-@@ -24,13 +24,13 @@
+diff --git a/pkgs/desktops/pantheon/apps/elementary-files/default.nix b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
+index e34f0b901daf..bc91455fe389 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-files/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-files/default.nix
+@@ -28,7 +28,7 @@
  
  stdenv.mkDerivation rec {
-   pname = "elementary-calendar";
--  version = "6.1.1";
-+  version = "6.1.2";
+   pname = "elementary-files";
+-  version = "6.2.0";
++  version = "6.2.1";
  
-   src = fetchFromGitHub {
+   outputs = [ "out" "dev" ];
+ 
+@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
      owner = "elementary";
-     repo = "calendar";
+     repo = "files";
      rev = version;
--    sha256 = "sha256-c2c8QNifBDzb0CelB72AIL4G694l6KCSXBjWIHrzZJo=";
-+    sha256 = "sha256-psUVgl/7pmmf+8dP8ghBx5C1u4UT9ncXuVYvDJOYeOI=";
+-    sha256 = "sha256-V1otkc1Og7J/A68j+4MrJzOtAH6PHSfj5fSpjKhhwo4=";
++    sha256 = "sha256-pJFeMG2aGaMkS00fSoRlMR2YSg5YzwqwaQT8G7Gk5S4=";
    };
- 
-   patches = [
-@@ -40,13 +40,6 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/elementary/calendar/commit/62c20e5786accd68b96c423b04e32c043e726cac.patch";
-       sha256 = "sha256-xatxoSwAIHiUA03vvBdM8HSW27vhPLvAxEuGK0gLiio=";
-     })
--
--    # GridDay: Fix day in month in grid with GLib 2.73.1+
--    # https://github.com/elementary/calendar/pull/763
--    (fetchpatch {
--      url = "https://github.com/elementary/calendar/commit/20b0983c85935bedef065b786ec8bbca55ba7d9e.patch";
--      sha256 = "sha256-Tw9uNqqRAC+vOp7EWzZVeDmZxt3hTGl9UIP21FcunqA=";
--    })
-   ];
  
    nativeBuildInputs = [
