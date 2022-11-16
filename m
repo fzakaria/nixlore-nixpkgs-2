@@ -1,19 +1,22 @@
-From: "malbarbo" <malbarbo@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scryer-prolog: 0.9.0 -> 0.9.1
-Date: Wed, 16 Nov 2022 12:24:06 +0000
-Message-ID: <201054.r1182470939@nixpkgs.nixlore.dev>
-In-Reply-To: <201054@nixpkgs.nixlore.dev>
-References: <201054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/78] flutter: 3.3.3 -> 3.7.12, add Linux desktop support during development, improve wrapping, patching and determinism
+Date: Wed, 16 Nov 2022 12:37:16 +0000
+Message-ID: <201027.rc1023939803@nixpkgs.nixlore.dev>
+In-Reply-To: <201027.rc1022926209@nixpkgs.nixlore.dev>
+References: <201027@nixpkgs.nixlore.dev> <201027.rc1022926209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201054#pullrequestreview-1182470939
-X-GitHub-Login: malbarbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201027#discussion_r1023939803
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/flutter/wrapper.nix b/pkgs/development/compilers/flutter/wrapper.nix
+> @@ -0,0 +1,90 @@
+> +{ lib
+> +, stdenv
+> +, flutter
+> +, supportsLinuxDesktop ? stdenv.isLinux
 
-LGTM, thanks @wkral.
-
-Reviewed-by: malbarbo <malbarbo@users.noreply.github.com>
+Sorry, I'm quite new to this. Where should such an assert go? Should `meta.platforms` be used?
