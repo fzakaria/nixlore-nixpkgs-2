@@ -1,27 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "booklearner" <booklearner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] gpxsee: 11.6 -> 11.8
-Date: Thu, 17 Nov 2022 16:28:49 +0000
-Message-ID: <201440.rc1025420901@nixpkgs.nixlore.dev>
-In-Reply-To: <201440@nixpkgs.nixlore.dev>
-References: <201440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/alps: add hardening, extensible options, test
+Date: Thu, 17 Nov 2022 16:29:17 +0000
+Message-ID: <201521.rc1025421415@nixpkgs.nixlore.dev>
+In-Reply-To: <201521.patch.9820effbbaed@nixpkgs.nixlore.dev>
+References: <201521@nixpkgs.nixlore.dev> <201521.patch.9820effbbaed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201440#discussion_r1025420901
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201521#discussion_r1025421415
+X-GitHub-Login: booklearner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/gpxsee/default.nix b/pkgs/applications/misc/gpxsee/default.nix
-> @@ -19,14 +36,18 @@ stdenv.mkDerivation rec {
+> diff --git a/nixos/tests/alps.nix b/nixos/tests/alps.nix
+> @@ -0,0 +1,104 @@
 > [...]
-> +    qtpositioning
-> +    qtsvg
-> +    qt5compat
-> +  ]);
->  
->    nativeBuildInputs = [ qmake qttools wrapQtAppsHook ];
->  
-> -  preConfigure = ''
+> +      imports = [ ./common/user-account.nix ];
+> +      security.pki.certificateFiles = [
+> +        certs.ca.cert
+> +      ];
+> +      networking.extraHosts = ''
+> +        127.0.0.1 ${domain}
+> +      '';
+> +      networking.firewall.allowedTCPPorts = [ 25 465 993 ];
 
-Why you removed translations?
+I realize this is just the test but do we need to allow port `25` here? AFAIK we're using smtps and only using `465`
