@@ -1,38 +1,43 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] config.allowAliases: add NIXPKGS_ALLOW_ALIASES to have an easy way to disable aliases regardless of where nixpkgs is imported
-Date: Thu, 17 Nov 2022 11:49:07 +0000
-Message-ID: <201619.patch.19fa46203349@nixpkgs.nixlore.dev>
-In-Reply-To: <201619@nixpkgs.nixlore.dev>
-References: <201619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dcap: Mark as non-broken on Darwin
+Date: Thu, 17 Nov 2022 12:03:02 +0000
+Message-ID: <201620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201619/commits/19fa4620334902a642aa9edfd5f897e48c3b4bf9
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201620
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/config.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
-index a47655f11424..9558ad648261 100644
---- a/pkgs/top-level/config.nix
-+++ b/pkgs/top-level/config.nix
-@@ -61,7 +61,14 @@ let
- 
-     allowAliases = mkOption {
-       type = types.bool;
--      default = true;
-+      default =
-+        let
-+          envVar = builtins.getEnv "NIXPKGS_ALLOW_ALIASES";
-+        in
-+        if envVar != ""
-+        then envVar != "0"
-+        else true;
-+      defaultText = literalMD ''`true` unless `getEnv "NIXPKGS_ALLOW_ALIASES" == "0"`'';
-       description = lib.mdDoc ''
-         Whether to expose old attribute names for compatibility.
- 
+Remove the broken flag as dcap 2.47.13 and later contains the fix on Darwin build  dCache/dcap#22.
+
+Cc: @veprbl
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/201620
+base-commit: f74f45a03d180482e22b6a7c7c68d1608ca696d3
