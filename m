@@ -1,43 +1,115 @@
-From: "Pandademic" <Pandademic@users.noreply.github.com>
+From: "atha" <74566464+Pandademic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] wlroots: 0.15.1 -> 0.16.0
-Date: Thu, 17 Nov 2022 23:45:23 +0000
-Message-ID: <201698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] add wlroots 0.16 - it builds!
+Date: Thu, 17 Nov 2022 23:45:24 +0000
+Message-ID: <201698.patch.c66fe95accd1@nixpkgs.nixlore.dev>
+In-Reply-To: <201698@nixpkgs.nixlore.dev>
+References: <201698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201698/commits/c66fe95accd1942d16ad505db32a2b97c7d64934
 X-GitHub-Login: Pandademic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-[changelog/release notes/etc.](https://gitlab.freedesktop.org/wlroots/wlroots/-/tags/0.16.0)
-
-###### Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Thank you!
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201698
-base-commit: a5e9371adbb95e5c941ff0a48b2722be78b0626c
+ pkgs/development/libraries/wlroots/0.16.nix | 75 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  3 +-
+ 2 files changed, 77 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/wlroots/0.16.nix
+
+diff --git a/pkgs/development/libraries/wlroots/0.16.nix b/pkgs/development/libraries/wlroots/0.16.nix
+new file mode 100644
+index 000000000000..51762c019ac3
+--- /dev/null
++++ b/pkgs/development/libraries/wlroots/0.16.nix
+@@ -0,0 +1,75 @@
++{ lib, stdenv, fetchFromGitLab, meson, ninja, hwdata, cmake, pkg-config, wayland-scanner
++, libGL, wayland, wayland-protocols, libinput, libxkbcommon, pixman
++,libcap, mesa, xorg
++, libpng, ffmpeg_4, seatd, vulkan-loader, glslang
++, nixosTests
++
++, enableXWayland ? true, xwayland ? null
++}:
++
++stdenv.mkDerivation rec {
++  pname = "wlroots";
++  version = "0.16.0";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.freedesktop.org";
++    owner = "wlroots";
++    repo = "wlroots";
++    rev = version;
++    sha256 = "k7BFx1xvvsdCXNWX0XeZYwv8H/myk4p42i2Y6vjILqM=";
++  };
++
++  # $out for the library and $examples for the example programs (in examples):
++  outputs = [ "out" "examples" ];
++
++  strictDeps = true;
++  depsBuildBuild = [ pkg-config ];
++
++  nativeBuildInputs = [ meson ninja pkg-config wayland-scanner glslang cmake hwdata ];
++
++  buildInputs = [
++    libGL wayland wayland-protocols libinput libxkbcommon pixman
++    xorg.xcbutilwm xorg.libX11 libcap xorg.xcbutilimage xorg.xcbutilerrors mesa
++    libpng ffmpeg_4 xorg.xcbutilrenderutil seatd vulkan-loader
++  ]
++    ++ lib.optional enableXWayland xwayland
++  ;
++
++  mesonFlags =
++    lib.optional (!enableXWayland) "-Dxwayland=disabled"
++  ;
++
++  patchPhase = ''
++    a=$(ls /nix/store | grep hwdata | tail -n 1 )
++    
++    substituteInPlace backend/drm/meson.build --replace  "/usr/share/hwdata/pnp.ids" "/nix/store/$a/share/hwdata/pnp.ids"
++  '';
++
++  postFixup = ''
++    # Install ALL example programs to $examples:
++    # screencopy dmabuf-capture input-inhibitor layer-shell idle-inhibit idle
++    # screenshot output-layout multi-pointer rotation tablet touch pointer
++    # simple
++    mkdir -p $examples/bin
++    cd ./examples
++    for binary in $(find . -executable -type f -printf '%P\n' | grep -vE '\.so'); do
++      cp "$binary" "$examples/bin/wlroots-$binary"
++    done  
++  '';
++
++  # Test via TinyWL (the "minimum viable product" Wayland compositor based on wlroots):
++  passthru.tests.tinywl = nixosTests.tinywl;
++
++  meta = with lib; {
++    description = "A modular Wayland compositor library";
++    longDescription = ''
++      Pluggable, composable, unopinionated modules for building a Wayland
++      compositor; or about 50,000 lines of code you were going to write anyway.
++    '';
++    inherit (src.meta) homepage;
++    changelog = "https://gitlab.freedesktop.org/wlroots/wlroots/-/tags/${version}";
++    license     = licenses.mit;
++    platforms   = platforms.linux;
++    maintainers = with maintainers; [ primeos synthetica ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a79cfe743cda..2cfa4ead683b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29401,7 +29401,8 @@ with pkgs;
+   wlroots = wlroots_0_15;
+   wlroots_0_14 = callPackage ../development/libraries/wlroots/0.14.nix { };
+   wlroots_0_15 = callPackage ../development/libraries/wlroots/0.15.nix { };
+-
++  wlroots_0_16 = callPackage ../development/libraries/wlroots/0.16.nix { };
++    
+   sway-unwrapped = callPackage ../applications/window-managers/sway { };
+   sway = callPackage ../applications/window-managers/sway/wrapper.nix { };
+   swaybg = callPackage ../applications/window-managers/sway/bg.nix { };
