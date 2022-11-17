@@ -1,52 +1,44 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] fcitx5-mozc: add missing runHooks
-Date: Thu, 17 Nov 2022 22:13:26 +0000
-Message-ID: <201686.patch.ad223ddc68aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] prismlauncher: 5.2 -> 6.3
+Date: Thu, 17 Nov 2022 22:13:27 +0000
+Message-ID: <201686.patch.06e3c20b3efc@nixpkgs.nixlore.dev>
 In-Reply-To: <201686@nixpkgs.nixlore.dev>
 References: <201686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201686/commits/ad223ddc68aa30df847f424f27df0b084e59b882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201686/commits/06e3c20b3efc5686e7065bcfa06154dad09c7cb9
 X-GitHub-Login: tim-tx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6459c1eaa0741492a46a70c0c38ba5d3b6094cd3)
----
- pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+(cherry picked from commit a11a5070d2e2d0e469c91ce36f8f7b275e09b2e3)
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix
-index 9a3860ec2b57..92a0474ef199 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-mozc.nix
-@@ -84,13 +84,19 @@ in clangStdenv.mkDerivation rec {
-   '';
+this release fixes multiple high severity vulnerabilities. see
+https://github.com/PrismLauncher/PrismLauncher/security/advisories/GHSA-wxgx-8v36-mj2m
+and https://github.com/PrismLauncher/PrismLauncher/security/advisories/GHSA-gq28-qx55-mh2r
+---
+ pkgs/games/prismlauncher/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/prismlauncher/default.nix b/pkgs/games/prismlauncher/default.nix
+index 76785c47b29f..4abd40e24ab0 100644
+--- a/pkgs/games/prismlauncher/default.nix
++++ b/pkgs/games/prismlauncher/default.nix
+@@ -34,13 +34,13 @@ in
  
-   buildPhase = ''
-+    runHook preBuild
-+
-     python build_mozc.py build -c Release \
-       server/server.gyp:mozc_server \
-       gui/gui.gyp:mozc_tool \
-       unix/fcitx5/fcitx5.gyp:fcitx5-mozc
-+
-+    runHook postBuild
-   '';
+ stdenv.mkDerivation rec {
+   pname = "prismlauncher";
+-  version = "5.2";
++  version = "6.3";
  
-   installPhase = ''
-+    runHook preInstall
-+
-     export PREFIX=$out
-     export _bldtype=Release
-     ../scripts/install_server
-@@ -101,6 +107,8 @@ in clangStdenv.mkDerivation rec {
-     install -d $out/share/fcitx5/inputmethod
-     install -d $out/lib/fcitx5
-     ../scripts/install_fcitx5
-+
-+    runHook postInstall
-   '';
+   src = fetchFromGitHub {
+     owner = "PrismLauncher";
+     repo = "PrismLauncher";
+     rev = version;
+-    sha256 = "sha256-sKAhcbDoRbWf/DuwcBmDjb+VSMM0K2C33gu1K9AlPoQ=";
++    sha256 = "sha256-7tptHKWkbdxTn6VIPxXE1K3opKRiUW2zv9r6J05dcS8=";
+   };
  
-   preFixup = ''
+   nativeBuildInputs = [ extra-cmake-modules cmake file jdk17 wrapQtAppsHook ];
