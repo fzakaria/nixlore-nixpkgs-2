@@ -1,38 +1,55 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "fee1-dead" <fee1-dead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxcrypt: 4.4.31 -> 4.4.33
-Date: Thu, 17 Nov 2022 17:05:03 +0000
-Message-ID: <201653.patch.c0374c59e0bc@nixpkgs.nixlore.dev>
-In-Reply-To: <201653@nixpkgs.nixlore.dev>
-References: <201653@nixpkgs.nixlore.dev>
+Subject: Kdenlive: cannot set pitch compensation because "MLT must be compiled with the rubberband library"
+Date: Thu, 17 Nov 2022 17:15:12 +0000
+Message-ID: <201654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201653/commits/c0374c59e0bce036b341917b636abb9643da1c66
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201654
+X-GitHub-Login: fee1-dead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/besser82/libxcrypt/releases/tag/v4.4.32
-https://github.com/besser82/libxcrypt/releases/tag/v4.4.33
----
- pkgs/development/libraries/libxcrypt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+cannot use pitch compensation in kdenlive despite having mlt and rubberband installed/introduced via nix-shell
 
-diff --git a/pkgs/development/libraries/libxcrypt/default.nix b/pkgs/development/libraries/libxcrypt/default.nix
-index b0484a2c1c91..0ed76055db21 100644
---- a/pkgs/development/libraries/libxcrypt/default.nix
-+++ b/pkgs/development/libraries/libxcrypt/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libxcrypt";
--  version = "4.4.31";
-+  version = "4.4.33";
- 
-   src = fetchurl {
-     url = "https://github.com/besser82/libxcrypt/releases/download/v${version}/libxcrypt-${version}.tar.xz";
--    hash = "sha256-wBgbao7qg4UM/neDEZv3H9295prd3aHRV0e6Qz1cV7o=";
-+    hash = "sha256-6HrPnGUsVzpHE9VYIVn5jzBdVu1fdUzmT1fUGU1rOm8=";
-   };
- 
-   outputs = [
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. open kdenlive
+2. add video with audio or just audio
+3. right click on audio, select "Change Speed"
+4. see that Pitch Compensation is disabled because "MLT must be compiled with the rubberband library"
+
+### Expected behavior
+
+There should be some way to enable this.
+
+### Screenshots
+![image](https://user-images.githubusercontent.com/43851243/202512491-1c7860ba-a9d4-4f99-b627-6dfa0413ca4e.png)
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+kdenlive: @turion 
+rubberband: @cillianderoiste @MarcWeber 
+mlt: @tohl @peti 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.0.8, NixOS, 22.11 (Raccoon), 22.11.20221114.dad4de1`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `"nixos"`
+ - channels(beef): `"home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/201654
