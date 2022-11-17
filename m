@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/environment: accept path for variables and sessionVariables
-Date: Thu, 17 Nov 2022 01:07:02 +0000
-Message-ID: <201427.c1317908117@nixpkgs.nixlore.dev>
-In-Reply-To: <201427@nixpkgs.nixlore.dev>
-References: <201427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coyim: tweak platforms
+Date: Thu, 17 Nov 2022 01:09:54 +0000
+Message-ID: <201431.merged.1668647394@nixpkgs.nixlore.dev>
+In-Reply-To: <201431@nixpkgs.nixlore.dev>
+References: <201431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201427#issuecomment-1317908117
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201431
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so we can do things like `RIPGREP_CONFIG_PATH = writeText blahblah;` instead of `RIPGREP_CONFIG_PATH = "${writeText blahblah};`
+Merged into master as 5f9d74770fe5eb86f87ff3894397611ef9395efe.
