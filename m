@@ -1,25 +1,23 @@
-From: "jocelynthode" <jocelynthode@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishPlugins.tide: init at 5.5.1
-Date: Thu, 17 Nov 2022 22:08:06 +0000
-Message-ID: <201646.c1319271150@nixpkgs.nixlore.dev>
-In-Reply-To: <201646@nixpkgs.nixlore.dev>
-References: <201646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 251.8 -> 252.1
+Date: Thu, 17 Nov 2022 22:09:51 +0000
+Message-ID: <201558.rc1025782989@nixpkgs.nixlore.dev>
+In-Reply-To: <201558.rc1024744695@nixpkgs.nixlore.dev>
+References: <201558@nixpkgs.nixlore.dev> <201558.rc1024744695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201646#issuecomment-1319271150
-X-GitHub-Login: jocelynthode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201558#discussion_r1025782989
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok I'm getting a bit further. When playing with the `wrapFish` generated command which by default is:
-```
-/nix/store/q8f2zk07qi7hmvgppdsfa1pwiihyrnji-fish-3.5.1/bin/fish --init-command "
-    set --prepend fish_complete_path '/nix/store/10sigwkk4nlsm2vxyb2aybsrsg0z9dfd-fishplugin-tide-5.5.1/share/fish/vendor_completions.d'
-    set --prepend fish_function_path '/nix/store/10sigwkk4nlsm2vxyb2aybsrsg0z9dfd-fishplugin-tide-5.5.1/share/fish/vendor_functions.d'
-    set --local fish_conf_source_path '/nix/store/10sigwkk4nlsm2vxyb2aybsrsg0z9dfd-fishplugin-tide-5.5.1/share/fish/vendor_conf.d'
-    for c in \$fish_conf_source_path/*; source \$c; end
-  "
-```
+> diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
+> @@ -951,7 +951,7 @@ def wait_for_x(self) -> None:
+>          def check_x(_: Any) -> bool:
+>              cmd = (
+>                  "journalctl -b SYSLOG_IDENTIFIER=systemd | "
+> -                + 'grep "Reached target Current graphical"'
+> +                + 'grep "Reached target graphical-session.target"'
 
-but switching the `--prepend` with `--append` the first error disappears. I'm not sure why
+Ah `nixos/lib/test-driver/test_driver/machine.py` matched on the unit description all the time. nvm.
