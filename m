@@ -1,40 +1,15 @@
-From: "Sascha Grunert" <sgrunert@redhat.com>
+From: "tim-tx" <tim-tx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] runc: 1.1.4 -> 1.1.5
-Date: Thu, 17 Nov 2022 22:14:06 +0000
-Message-ID: <201686.patch.4cbda486f591@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_079/100]_Merge_pull_request_#225416_from_risicle/ris-fre?= =?utf-8?q?shrss-CVE-2023-22481-r=E2=80=A6?=
+Date: Thu, 17 Nov 2022 22:14:07 +0000
+Message-ID: <201686.patch.3079baffea86@nixpkgs.nixlore.dev>
 In-Reply-To: <201686@nixpkgs.nixlore.dev>
 References: <201686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201686/commits/4cbda486f591e7cc2570a984ba939f60c817e530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201686/commits/3079baffea86d39727f653cc517d627b23a67f30
 X-GitHub-Login: tim-tx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sascha Grunert <sgrunert@redhat.com>
-(cherry picked from commit 79ea77aed634b2a7a02d88d20595898da5770053)
----
- pkgs/applications/virtualization/runc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/virtualization/runc/default.nix b/pkgs/applications/virtualization/runc/default.nix
-index 5ea14cae0335..65d377043822 100644
---- a/pkgs/applications/virtualization/runc/default.nix
-+++ b/pkgs/applications/virtualization/runc/default.nix
-@@ -15,13 +15,13 @@
- 
- buildGoModule rec {
-   pname = "runc";
--  version = "1.1.4";
-+  version = "1.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "opencontainers";
-     repo = "runc";
-     rev = "v${version}";
--    sha256 = "sha256-ougJHW1Z+qZ324P8WpZqawY1QofKnn8WezP7orzRTdA=";
-+    sha256 = "sha256-r5as3hb0zt+XPfxAPeH+YIc/n6IRlscPOZMGfhVE5C4=";
-   };
- 
-   vendorSha256 = null;
+[nixlore: commit 3079baffea86d39727f653cc517d627b23a67f30 is a merge and has no patch of its own.]
