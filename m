@@ -1,108 +1,41 @@
-From: "Boey Maun Suang" <account-at-github@boeyms.info>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnat11: Fix by building with older gnatboot
-Date: Thu, 17 Nov 2022 14:54:52 +0000
-Message-ID: <201637.patch.2640c9021d5c@nixpkgs.nixlore.dev>
-In-Reply-To: <201637@nixpkgs.nixlore.dev>
-References: <201637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] numix-icon-theme: 22.08.16 -> 22.11.17
+Date: Thu, 17 Nov 2022 14:55:17 +0000
+Message-ID: <201638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201637/commits/2640c9021d5c0ed1dda67dbd072f0047b4800582
-X-GitHub-Login: boeyms
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201638
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GCC's installation instructions strongly recommend using an older
-version of GNAT to build GNAT, as "[m]ore recent versions of GNAT than
-the version built are not guaranteed to work and will often fail during
-the build with compilation errors." [1]
+###### Description of changes
 
-The recent upgrade of gnatboot to a 12.1 release in commit bc640dc
-unfortunately resulted in such a failure for gnat11 [2], resulting in
-the same errors as GCC bug 103357 [3], which was marked WONTFIX for the
-reason above.
+Update to version [22.11.17](https://github.com/numixproject/numix-icon-theme/releases/tag/22.11.17)
 
-This patch therefore reverts gnat11 to being built with an earlier 11.x
-gnatboot version, while keeping the updated 12.1 gnatboot to build
-gnat12 (which is fine because the latter is currently version 12.2).
-Fixing gnat11 is also a step towards re-enabling the
-coreboot-toolchain-* packages to be built with Ada support.
+###### Things done
 
-To facilitate such explicit version dependencies while retaining the
-meaning of the existing gnatboot package, and in the fashion of the
-existing gcc packages, this patch also creates the packages gnatboot11
-and gnatboot12 with gnatboot made an alias of gnatboot12.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-[1]: https://gcc.gnu.org/install/prerequisites.html
-[2]: https://github.com/NixOS/nixpkgs/pull/182414#issuecomment-1204432909
-[3]: https://gcc.gnu.org/bugzilla/show_bug.cgi?id=103357
 ---
- .../compilers/gnatboot/default.nix            | 19 +++++++++++++++++--
- pkgs/top-level/all-packages.nix               |  8 +++++---
- 2 files changed, 22 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/compilers/gnatboot/default.nix b/pkgs/development/compilers/gnatboot/default.nix
-index 4e1301e47a95..65f6269e2f00 100644
---- a/pkgs/development/compilers/gnatboot/default.nix
-+++ b/pkgs/development/compilers/gnatboot/default.nix
-@@ -1,14 +1,29 @@
- { stdenv, lib, autoPatchelfHook, fetchzip, xz, ncurses5, readline, gmp, mpfr
- , expat, libipt, zlib, dejagnu, sourceHighlight, python3, elfutils, guile, glibc
-+, majorVersion
- }:
- 
-+let
-+  versionMap = {
-+    "11" = {
-+      version = "11.2.0-4";
-+      hash = "sha256-8fMBJp6igH+Md5jE4LMubDmC4GLt4A+bZG/Xcz2LAJQ=";
-+    };
-+    "12" = {
-+      version = "12.1.0-2";
-+      hash = "sha256-EPDPOOjWJnJsUM7GGxj20/PXumjfLoMIEFX1EDtvWVY=";
-+    };
-+  };
-+
-+in with versionMap.${majorVersion};
-+
- stdenv.mkDerivation rec {
-   pname = "gnatboot";
--  version = "12.1.0-2";
-+  inherit version;
- 
-   src = fetchzip {
-     url = "https://github.com/alire-project/GNAT-FSF-builds/releases/download/gnat-${version}/gnat-x86_64-linux-${version}.tar.gz";
--    hash = "sha256-EPDPOOjWJnJsUM7GGxj20/PXumjfLoMIEFX1EDtvWVY=";
-+    inherit hash;
-   };
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a79cfe743cda..5609bd84290a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14169,7 +14169,7 @@ with pkgs;
-     gnatboot =
-       if stdenv.hostPlatform == stdenv.targetPlatform
-          && stdenv.buildPlatform == stdenv.hostPlatform
--      then buildPackages.gnatboot
-+      then buildPackages.gnatboot11
-       else buildPackages.gnat11;
-   });
- 
-@@ -14185,11 +14185,13 @@ with pkgs;
-     gnatboot =
-       if stdenv.hostPlatform == stdenv.targetPlatform
-          && stdenv.buildPlatform == stdenv.hostPlatform
--      then buildPackages.gnatboot
-+      then buildPackages.gnatboot12
-       else buildPackages.gnat12;
-   });
- 
--  gnatboot = wrapCC (callPackage ../development/compilers/gnatboot { });
-+  gnatboot = gnatboot12;
-+  gnatboot11 = wrapCC (callPackage ../development/compilers/gnatboot { majorVersion = "11"; });
-+  gnatboot12 = wrapCC (callPackage ../development/compilers/gnatboot { majorVersion = "12"; });
- 
-   gnu-smalltalk = callPackage ../development/compilers/gnu-smalltalk { };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/201638
+base-commit: 9959fe259d84b969fefa3c541e9e5a4ed381387d
