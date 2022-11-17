@@ -1,38 +1,15 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "tim-tx" <tim-tx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] brave: 1.49.128 -> 1.50.114
-Date: Thu, 17 Nov 2022 22:13:51 +0000
-Message-ID: <201686.patch.d619e6b0689a@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] Merge pull request #225374 from NixOS/backport-202100-to-release-22.11
+Date: Thu, 17 Nov 2022 22:13:52 +0000
+Message-ID: <201686.patch.b0f048028b0a@nixpkgs.nixlore.dev>
 In-Reply-To: <201686@nixpkgs.nixlore.dev>
 References: <201686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201686/commits/d619e6b0689ad906cfe5eac55e4b2c46f0a28f25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201686/commits/b0f048028b0adba02484c9883422f49b3867966f
 X-GitHub-Login: tim-tx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.com/t/release-channel-1-50-114/480649/1
-(cherry picked from commit 9c82fd294f2488c59388bd40e95c974723bc6e41)
----
- pkgs/applications/networking/browsers/brave/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index f72219124f4a..2640b441e66b 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -90,11 +90,11 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "brave";
--  version = "1.49.128";
-+  version = "1.50.114";
- 
-   src = fetchurl {
-     url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--    sha256 = "sha256-TXAPzhNRupv8R2rKj/mFdubAVjOrnmbdBtmasTnqfyU=";
-+    sha256 = "sha256-aZuNxO4whVRUb4Up0VwyMiI50OumWuCDfzm15ywGdIk=";
-   };
- 
-   dontConfigure = true;
+[nixlore: commit b0f048028b0adba02484c9883422f49b3867966f is a merge and has no patch of its own.]
