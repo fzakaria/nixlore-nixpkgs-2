@@ -1,205 +1,101 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.trainer: rename from coqui-trainer
-Date: Thu, 17 Nov 2022 13:29:10 +0000
-Message-ID: <201632.patch.ad3e05e91069@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] tts: 0.8.0 -> 0.9.0
+Date: Thu, 17 Nov 2022 13:29:11 +0000
+Message-ID: <201632.patch.6f2d0143991f@nixpkgs.nixlore.dev>
 In-Reply-To: <201632@nixpkgs.nixlore.dev>
 References: <201632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201632/commits/ad3e05e91069080931ca65d55df1a740be4dfc38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201632/commits/6f2d0143991f426d0f77ec7109df175b8974456c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/coqui-ai/TTS/releases/tag/v0.9.0
 ---
- .../python-modules/coqui-trainer/default.nix  | 64 -------------------
- .../python-modules/trainer/default.nix        | 64 +++++++++++++++++++
- pkgs/tools/audio/tts/default.nix              |  2 +-
- pkgs/top-level/python-packages.nix            |  4 +-
- 4 files changed, 67 insertions(+), 67 deletions(-)
- delete mode 100644 pkgs/development/python-modules/coqui-trainer/default.nix
- create mode 100644 pkgs/development/python-modules/trainer/default.nix
+ pkgs/tools/audio/tts/default.nix | 22 ++++++++++++----------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/coqui-trainer/default.nix b/pkgs/development/python-modules/coqui-trainer/default.nix
-deleted file mode 100644
-index 4c77506b9881..000000000000
---- a/pkgs/development/python-modules/coqui-trainer/default.nix
-+++ /dev/null
-@@ -1,64 +0,0 @@
--{ lib
--, buildPythonPackage
--, fetchpatch
--, fetchFromGitHub
--, pythonAtLeast
--
--, coqpit
--, fsspec
--, torch-bin
--, tensorboardx
--, protobuf
--
--, pytestCheckHook
--, soundfile
--, torchvision-bin
--}:
--
--let
--  pname = "coqui-trainer";
--  version = "0.0.16";
--in
--buildPythonPackage {
--  inherit pname version;
--  format = "pyproject";
--
--  src = fetchFromGitHub {
--    owner = "coqui-ai";
--    repo = "Trainer";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-G2qFQEO5OOEI2jsb+zXsO8cbC13o7pqAC2xkFrhGkLc=";
--  };
--
--  postPatch = ''
--    sed -i 's/^protobuf.*/protobuf/' requirements.txt
--  '';
--
--  propagatedBuildInputs = [
--    coqpit
--    fsspec
--    torch-bin
--    soundfile
--    tensorboardx
--    protobuf
--  ];
--
--  # only one test and that requires training data from the internet
--  doCheck = false;
--
--  checkInputs = [
--    pytestCheckHook
--    torchvision-bin
--  ];
--
--  pythonImportsCheck = [
--    "trainer"
--  ];
--
--  meta = with lib; {
--    description = "A general purpose model trainer, as flexible as it gets";
--    homepage = "https://github.com/coqui-ai/Trainer";
--    license = licenses.asl20;
--    maintainers = teams.tts.members;
--  };
--}
-diff --git a/pkgs/development/python-modules/trainer/default.nix b/pkgs/development/python-modules/trainer/default.nix
-new file mode 100644
-index 000000000000..627c21ee4bf0
---- /dev/null
-+++ b/pkgs/development/python-modules/trainer/default.nix
-@@ -0,0 +1,64 @@
-+{ lib
-+, buildPythonPackage
-+, fetchpatch
-+, fetchFromGitHub
-+, pythonAtLeast
-+
-+, coqpit
-+, fsspec
-+, torch-bin
-+, tensorboardx
-+, protobuf
-+
-+, pytestCheckHook
-+, soundfile
-+, torchvision-bin
-+}:
-+
-+let
-+  pname = "trainer";
-+  version = "0.0.16";
-+in
-+buildPythonPackage {
-+  inherit pname version;
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "coqui-ai";
-+    repo = "Trainer";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-G2qFQEO5OOEI2jsb+zXsO8cbC13o7pqAC2xkFrhGkLc=";
-+  };
-+
-+  postPatch = ''
-+    sed -i 's/^protobuf.*/protobuf/' requirements.txt
-+  '';
-+
-+  propagatedBuildInputs = [
-+    coqpit
-+    fsspec
-+    torch-bin
-+    soundfile
-+    tensorboardx
-+    protobuf
-+  ];
-+
-+  # only one test and that requires training data from the internet
-+  doCheck = false;
-+
-+  checkInputs = [
-+    pytestCheckHook
-+    torchvision-bin
-+  ];
-+
-+  pythonImportsCheck = [
-+    "trainer"
-+  ];
-+
-+  meta = with lib; {
-+    description = "A general purpose model trainer, as flexible as it gets";
-+    homepage = "https://github.com/coqui-ai/Trainer";
-+    license = licenses.asl20;
-+    maintainers = teams.tts.members;
-+  };
-+}
 diff --git a/pkgs/tools/audio/tts/default.nix b/pkgs/tools/audio/tts/default.nix
-index 4e9148db9663..36f485d2b9a0 100644
+index 36f485d2b9a0..9b3bce6f44cf 100644
 --- a/pkgs/tools/audio/tts/default.nix
 +++ b/pkgs/tools/audio/tts/default.nix
-@@ -71,7 +71,6 @@ python.pkgs.buildPythonApplication rec {
-   propagatedBuildInputs = with python.pkgs; [
-     anyascii
+@@ -32,14 +32,14 @@ let
+ in
+ python.pkgs.buildPythonApplication rec {
+   pname = "tts";
+-  version = "0.8.0";
+-  format = "setuptools";
++  version = "0.9.0";
++  format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "coqui-ai";
+     repo = "TTS";
+     rev = "v${version}";
+-    sha256 = "sha256-A48L1JGXckSEaZra00ZOBVxcYJMvhpQqzE8nABaP0TY=";
++    sha256 = "sha256-p4I583Rs/4eig7cnOcJjri2ugOLAeF2nvPIvMZrN1Ss=";
+   };
+ 
+   postPatch = let
+@@ -53,7 +53,6 @@ python.pkgs.buildPythonApplication rec {
+       "numpy"
+       "umap-learn"
+       "unidic-lite"
+-      "pyworld"
+     ];
+   in ''
+     sed -r -i \
+@@ -61,7 +60,6 @@ python.pkgs.buildPythonApplication rec {
+         ''-e 's/${package}.*[<>=]+.*/${package}/g' \''
+       ) relaxedConstraints)}
+     requirements.txt
+-    sed -i '/tensorboardX/d' requirements.txt
+   '';
+ 
+   nativeBuildInputs = with python.pkgs; [
+@@ -73,18 +71,20 @@ python.pkgs.buildPythonApplication rec {
      coqpit
--    coqui-trainer
      flask
      fsspec
++    g2pkk
      gdown
-@@ -92,6 +91,7 @@ python.pkgs.buildPythonApplication rec {
-     torch-bin
-     torchaudio-bin
-     tqdm
-+    trainer
-     umap-learn
-     unidic-lite
-     webrtcvad
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 11993bfa5c9f..434d8509d39b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1580,8 +1580,6 @@ self: super: with self; {
+     gruut
+     inflect
++    jamo
+     jieba
+     librosa
+     matplotlib
+     mecab-python3
++    nltk
+     numba
+     pandas
+     pypinyin
+     pysbd
+-    pyworld
+     scipy
+     soundfile
+     tensorflow
+@@ -127,15 +127,17 @@ python.pkgs.buildPythonApplication rec {
  
-   coqpit = callPackage ../development/python-modules/coqpit { };
- 
--  coqui-trainer = callPackage ../development/python-modules/coqui-trainer {};
+   disabledTests = [
+     # Requires network acccess to download models
+-    "test_synthesize"
++    "test_korean_text_to_phonemes"
++    "test_models_offset_0_step_3"
++    "test_models_offset_1_step_3"
++    "test_models_offset_2_step_3"
+     "test_run_all_models"
++    "test_synthesize"
++    "test_voice_conversion"
+     # Mismatch between phonemes
+     "test_text_to_ids_phonemes_with_eos_bos_and_blank"
+     # Takes too long
+     "test_parametrized_wavernn_dataset"
 -
-   cepa = callPackage ../development/python-modules/cepa { };
+-    # requires network
+-    "test_voice_conversion"
+   ];
  
-   cerberus = callPackage ../development/python-modules/cerberus { };
-@@ -11250,6 +11248,8 @@ self: super: with self; {
- 
-   trackpy = callPackage ../development/python-modules/trackpy { };
- 
-+  trainer = callPackage ../development/python-modules/trainer {};
-+
-   traitlets = callPackage ../development/python-modules/traitlets { };
- 
-   traits = callPackage ../development/python-modules/traits { };
+   disabledTestPaths = [
