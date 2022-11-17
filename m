@@ -1,34 +1,28 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] dwarf-fortress.dfhack: use CXXFLAGS instead of NIX_CFLAGS_COMPILE
-Date: Thu, 17 Nov 2022 00:11:20 +0000
-Message-ID: <201568.patch.34e0667b74c5@nixpkgs.nixlore.dev>
-In-Reply-To: <201568@nixpkgs.nixlore.dev>
-References: <201568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dwarf-fortress: customisation improvements and updates
+Date: Thu, 17 Nov 2022 00:14:48 +0000
+Message-ID: <201568.rc1024632204@nixpkgs.nixlore.dev>
+In-Reply-To: <201568.patch.cff44486bc58@nixpkgs.nixlore.dev>
+References: <201568@nixpkgs.nixlore.dev> <201568.patch.cff44486bc58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201568/commits/34e0667b74c5055f81986c759344e3a7de6414c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201568#discussion_r1024632204
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/79303.
+> diff --git a/pkgs/games/dwarf-fortress/wrapper/default.nix b/pkgs/games/dwarf-fortress/wrapper/default.nix
+> @@ -16,46 +17,88 @@
+>  , twbt
+>  , themes ? { }
+>  , theme ? null
+> +, extraPackages ? [ ]
+>    # General config options:
+>  , enableIntro ? true
+> -, enableTruetype ? true
+> +, enableTruetype ? null # defaults to 24, see init.txt
 
-Avoids warnings about -fpermissive not being a valid C flag.
----
- pkgs/games/dwarf-fortress/dfhack/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Note that previously the `enableTruetype` setting had no effect, because the configuration builder looked for `[TRUETYPE:YES]` instead of `[TRUETYPE:24]`, so we are free to pick a new default (I picked `null`, which leaves the default value 24 unchanged).
 
-diff --git a/pkgs/games/dwarf-fortress/dfhack/default.nix b/pkgs/games/dwarf-fortress/dfhack/default.nix
-index f54a0e1511df..914ccbb6ab33 100644
---- a/pkgs/games/dwarf-fortress/dfhack/default.nix
-+++ b/pkgs/games/dwarf-fortress/dfhack/default.nix
-@@ -125,7 +125,7 @@ in
-     });
- 
-     # gcc 11 fix
--    NIX_CFLAGS_COMPILE = lib.optionalString (lib.versionOlder version "0.47.05-r3") "-fpermissive";
-+    CXXFLAGS = lib.optionalString (lib.versionOlder version "0.47.05-r3") "-fpermissive";
- 
-     # As of
-     # https://github.com/DFHack/dfhack/commit/56e43a0dde023c5a4595a22b29d800153b31e3c4,
+The new configuration mechanism works regardless of the default setting.
