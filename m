@@ -1,15 +1,17 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/adguardhome: improve configFile creation
-Date: Thu, 03 Nov 2022 01:08:13 +0000
-Message-ID: <156547.closed.1667437693@nixpkgs.nixlore.dev>
-In-Reply-To: <156547@nixpkgs.nixlore.dev>
-References: <156547@nixpkgs.nixlore.dev>
+Subject: Re: systemd-boot not installing on unstable
+Date: Thu, 17 Nov 2022 19:06:08 +0000
+Message-ID: <156121.c1319078330@nixpkgs.nixlore.dev>
+In-Reply-To: <156121@nixpkgs.nixlore.dev>
+References: <156121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/156547
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/156121#issuecomment-1319078330
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This is still an issue. You can easily reproduce it by clearing /boot and re-activating your current generation.
+
+Why aren't our installer tests running into this aswell when we do on our real systems?
