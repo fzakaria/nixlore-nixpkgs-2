@@ -1,34 +1,44 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] linux_xanmod_latest: 6.2.9 -> 6.2.10
-Date: Thu, 17 Nov 2022 22:14:04 +0000
-Message-ID: <201686.patch.a69b9139bc5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] firecracker: 1.1.2 -> 1.1.3
+Date: Thu, 17 Nov 2022 22:14:05 +0000
+Message-ID: <201686.patch.539580da2ee3@nixpkgs.nixlore.dev>
 In-Reply-To: <201686@nixpkgs.nixlore.dev>
 References: <201686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201686/commits/a69b9139bc5ca7398db6796fc4104b5035645229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201686/commits/539580da2ee3dbd652211978ef020dcadb58c023
 X-GitHub-Login: tim-tx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1bf652cedc21f2013dae5cd8be971b78be35aae5)
+(cherry picked from commit d879df2d3c39a3410198613dafb635bc9e6577e4)
 ---
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/virtualization/firecracker/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 9495838d5b68..6b3170823560 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -9,8 +9,8 @@ let
+diff --git a/pkgs/applications/virtualization/firecracker/default.nix b/pkgs/applications/virtualization/firecracker/default.nix
+index 66932260886d..7662c57d7a1c 100644
+--- a/pkgs/applications/virtualization/firecracker/default.nix
++++ b/pkgs/applications/virtualization/firecracker/default.nix
+@@ -1,7 +1,8 @@
+ { fetchurl, lib, stdenv }:
+ 
+ let
+-  version = "1.1.2";
++  version = "1.1.3";
++  # nixpkgs-update: no auto update
+ 
+   suffix = {
+     x86_64-linux = "x86_64";
+@@ -22,8 +23,8 @@ stdenv.mkDerivation {
+ 
+   sourceRoot = ".";
+   src = dlbin {
+-    x86_64-linux = "sha256-RkFlc+atTB9zHRAjQSqe4nJ9N7I9FE/RBeEcXoCk0T8=";
+-    aarch64-linux = "sha256-AqVFqUbMtjPmOsSgAaJ2AFNc0McC708fAD36qLz0VAc=";
++    x86_64-linux = "sha256-3+CqVBOb2haknQIMzE9kl99pDWm9wZPUX92FlVov3No=";
++    aarch64-linux = "sha256-ii+x4YEZIZJuM+1Njvxe1dz6WOvAK1SWqfuodC7a4yo=";
    };
  
-   mainVariant = {
--    version = "6.2.9";
--    hash = "sha256-Nwd3C5YSfEO4/2fOzkQmNAqettvt6bM2Gz0k8a9O/DI=";
-+    version = "6.2.10";
-+    hash = "sha256-zy6mKpoOu9YmGI6a8ZWjV761m+AGlTaWEzpL1QloCk8=";
-     variant = "main";
-   };
- 
+   dontConfigure = true;
