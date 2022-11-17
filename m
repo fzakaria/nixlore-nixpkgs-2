@@ -1,95 +1,168 @@
 From: "Ari Lotter" <arilotter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] asphyxia-core: init at 1.40
-Date: Thu, 17 Nov 2022 02:06:48 +0000
-Message-ID: <201579.patch.83f00afa2630@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/asphyxia-core: init
+Date: Thu, 17 Nov 2022 02:06:49 +0000
+Message-ID: <201579.patch.e5228a210cf0@nixpkgs.nixlore.dev>
 In-Reply-To: <201579@nixpkgs.nixlore.dev>
 References: <201579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201579/commits/83f00afa2630a97e7cf762a2048033249743ce2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201579/commits/e5228a210cf0c02474ee2674db6e0d11f42f4c38
 X-GitHub-Login: ethernet8023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/asphyxia-core/default.nix | 70 ++++++++++++++++++++++++++++
- 1 file changed, 70 insertions(+)
- create mode 100644 pkgs/games/asphyxia-core/default.nix
+ .../modules/services/games/asphyxia-core.nix  | 143 ++++++++++++++++++
+ 1 file changed, 143 insertions(+)
+ create mode 100644 nixos/modules/services/games/asphyxia-core.nix
 
-diff --git a/pkgs/games/asphyxia-core/default.nix b/pkgs/games/asphyxia-core/default.nix
+diff --git a/nixos/modules/services/games/asphyxia-core.nix b/nixos/modules/services/games/asphyxia-core.nix
 new file mode 100644
-index 000000000000..010635f78156
+index 000000000000..b2e717fa6872
 --- /dev/null
-+++ b/pkgs/games/asphyxia-core/default.nix
-@@ -0,0 +1,70 @@
-+{ lib, stdenv }:
++++ b/nixos/modules/services/games/asphyxia-core.nix
+@@ -0,0 +1,143 @@
++{ config, lib, options, pkgs, ... }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "asphyxia-core";
-+  version = "1.40";
++with lib;
 +
-+  src = fetchurl {
-+    url = "https://github.com/asphyxia-core/asphyxia-core.github.io/releases/download/v${version}/asphyxia-core-linux-x64.zip";
-+    sha256 = "sha256-YFAXHzxoLuKfflwqYvpifefRE2/KbShuQ0v+0LG7OCg=";
++let
++  cfg = config.services.asphyxia-core;
++  configAsIni = generators.toINIWithGlobalSection {} {
++    globalSection = {
++      port = cfg.port;
++      bind = cfg.bind;
++      ping_ip = cfg.pingIp;
++      matching_port = cfg.matchingPort;
++      allow_register = cfg.allowRegister;
++      maintenance_mode = cfg.maintenanceMode;
++      enable_paseli = cfg.enablePaseli;
++    };
++    sections = {};
 +  };
 +
-+  nativeBuildInputs = [ unzip ];
-+  buildInputs = [ stdenv.cc.cc.lib ];
++  configIniFile = pkgs.writeText "config.ini" configAsIni;
 +
-+  sourceRoot = ".";
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    mv asphyxia-core $out/bin/asphyxia-core
++  configDir = pkgs.runCommand "createConfigDir" {} ''
++    mkdir -p $out
++    ln -s ${configIniFile} $out/config.ini
++    ln -s ${corePlugins} $out/plugins
 +  '';
 +
-+  preFixup = ''
-+    orig_size=$(stat --printf=%s $out/bin/asphyxia-core)
-+    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/bin/asphyxia-core
-+    patchelf --set-rpath ${lib.makeLibraryPath [stdenv.cc.cc]} $out/bin/asphyxia-core
-+    chmod +x $out/bin/asphyxia-core
-+    new_size=$(stat --printf=%s $out/bin/asphyxia-core)
-+    ###### zeit-pkg fixing starts here.
-+    # we're replacing plaintext js code that looks like
-+    # PAYLOAD_POSITION = '1234                  ' | 0
-+    # [...]
-+    # PRELUDE_POSITION = '1234                  ' | 0
-+    # ^-----20-chars-----^^------22-chars------^
-+    # ^-- grep points here
-+    #
-+    # var_* are as described above
-+    # shift_by seems to be safe so long as all patchelf adjustments occur
-+    # before any locations pointed to by hardcoded offsets
++  corePlugins = pkgs.fetchgit {
++    url = "https://github.com/asphyxia-core/plugins";
++    rev = "81630a86a299fd278b86b04dd94ece0b36525b2f";
++    sha256 = "sha256-HNtVzlnGbOqXWVbyRqV4sJWOGk9srARPx7vAjmAh4QY=";
++  };
++in
++{
++  options = {
++    services.asphyxia-core = {
++      enable = mkEnableOption {
++        type = types.bool;
++        default = false;
++        description = lib.mdDoc ''
++          If enabled, starts an Asphyxia-core server.
++        '';
++      };
 +
-+    var_skip=20
-+    var_select=22
-+    shift_by=$(expr $new_size - $orig_size)
++      port = mkOption {
++        type = types.port;
++        default = 8083;
++        description = lib.mdDoc ''
++          Specifies the port to listen on.
++        '';
++      };
 +
-+    function fix_offset {
-+      # $1 = name of variable to adjust
-+      location=$(grep -obUam1 "$1" $out/bin/asphyxia-core | cut -d: -f1)
-+      location=$(expr $location + $var_skip)
-+      value=$(dd if=$out/bin/asphyxia-core iflag=count_bytes,skip_bytes skip=$location \
-+                 bs=1 count=$var_select status=none)
-+      value=$(expr $shift_by + $value)
-+      echo -n $value | dd of=$out/bin/asphyxia-core bs=1 seek=$location conv=notrunc
-+    }
-+    fix_offset PAYLOAD_POSITION
-+    fix_offset PRELUDE_POSITION
-+  '';
++      matchingPort = mkOption {
++        type = types.port;
++        default = 5700;
++        description = lib.mdDoc ''
++          Specifies the matching port to listen on for multiplayer sessions.
++        '';
++      };
 +
-+  # this binary is very sensitive to parts of it being moved around / changed in length,
-+  # so avoid stripping it.
-+  dontStrip = true;
++      bind = mkOption {
++        type = types.str;
++        default = "localhost";
++        description = lib.mdDoc ''
++          Sets the hostname or IP address to bind to.
++        '';
++      };
 +
++      pingIp = mkOption {
++        type = types.str;
++        default = "127.0.0.1";
++        description = lib.mdDoc ''
++          An ICMP pingable target to make your games think they are online.
++        '';
++      };
 +
-+  meta = with lib; {
-+    description = ''An "e-amuse emulator", for running Konami rhythm games without connecting to the internet.'';
-+    homepage = "https://asphyxia-core.github.io/";
-+    license = licenses.unfreeRedistributable;
-+    platforms = [ "x86_64-linux" ];
++      allowRegister = mkOption {
++        type = types.bool;
++        default = true;
++        description = lib.mdDoc ''
++          Whether to allow user registration.
++        '';
++      };
++
++      enablePaseli = mkOption {
++        type = types.bool;
++        default = true;
++        description = lib.mdDoc ''
++          Whether to enable Paseli.
++        '';
++      };
++
++      maintenanceMode = mkEnableOption "the maintenance mode";
++
++      openFirewall = mkOption {
++        type = types.bool;
++        default = false;
++        description = lib.mdDoc ''
++          Whether to automatically open ports in the firewall.
++        '';
++      };
++
++      package = mkOption {
++        type = types.package;
++        default = pkgs.asphyxia-core;
++        description = lib.mdDoc ''
++          Asphyxia package to use.
++        '';
++      };
++    };
++  };
++
++  config = mkIf cfg.enable {
++    systemd.services.asphyxia = {
++      description = "Asphyxia Server Service";
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" ];
++
++      serviceConfig = {
++        Restart = "always";
++        DynamicUser = true;
++        StateDirectory="asphyxia-core";
++        WorkingDirectory="${dirOf configIniFile}";
++        ExecStart="exec -a ${configDir}/asphyxia-core ${cfg.package}/bin/asphyxia-core -d /var/lib/asphyxia-core";
++        NoNewPrivileges = true;
++        PrivateTmp = true;
++        PrivateDevices = true;
++        ProtectSystem = "strict";
++        ProtectHome = true;
++        ProtectControlGroups = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" "AF_NETLINK" ];
++        RestrictRealtime = true;
++        RestrictNamespaces = true;
++      };
++    };
++
++    networking.firewall = mkIf cfg.openFirewall {
++      allowedTCPPorts = [ cfg.port cfg.matchingPort ];
++    };
 +  };
 +}
