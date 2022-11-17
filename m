@@ -1,17 +1,18 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] stdenv: support opt-in __structuredAttrs
-Date: Wed, 16 Nov 2022 22:51:22 +0000
-Message-ID: <175649.c1317780696@nixpkgs.nixlore.dev>
+Date: Thu, 17 Nov 2022 13:53:41 +0000
+Message-ID: <175649.c1318672399@nixpkgs.nixlore.dev>
 In-Reply-To: <175649@nixpkgs.nixlore.dev>
 References: <175649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649#issuecomment-1317780696
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649#issuecomment-1318672399
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, another bash diff here:
+I think it's important for this PR not to fall victim to scope creep or vaporware status.
+Unless we there's any sign that non-structuredAttrs derivations regress, I suggest we merge this soon.
 
-![left:no-structured-attrs,right:structured-attrs](https://user-images.githubusercontent.com/9799623/202311549-125012de-b281-4eaf-a148-adadca2bd0d9.png)
+I'm 100% sure we're going to need more improvements to make structuredAttrs work for everything, but we need more eyes, PRs and cached builds to make that happen.
