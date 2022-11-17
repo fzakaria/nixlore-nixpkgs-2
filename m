@@ -1,28 +1,15 @@
-From: "garethstokes" <garethstokes@users.noreply.github.com>
+From: "VAWVAW" <VAWVAW@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: evdi broken with linux 6.0
-Date: Thu, 17 Nov 2022 22:35:08 +0000
-Message-ID: <200414.c1319296489@nixpkgs.nixlore.dev>
-In-Reply-To: <200414@nixpkgs.nixlore.dev>
-References: <200414@nixpkgs.nixlore.dev>
+Subject: Re: luks initrd module segfaults with yubikey
+Date: Thu, 17 Nov 2022 22:35:28 +0000
+Message-ID: <200405.c1319296791@nixpkgs.nixlore.dev>
+In-Reply-To: <200405@nixpkgs.nixlore.dev>
+References: <200405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200414#issuecomment-1319296489
-X-GitHub-Login: garethstokes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200405#issuecomment-1319296791
+X-GitHub-Login: VAWVAW
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Managed to find a workaround by adding this to my configuration.nix
-
-```
-  boot.kernelPackages = pkgs.linuxPackages_latest.extend (self: super: {
-    evdi = super.evdi.overrideAttrs (o: rec {
-      src = pkgs.fetchFromGitHub {
-        owner = "DisplayLink";
-        repo = "evdi";
-        rev = "bdc258b25df4d00f222fde0e3c5003bf88ef17b5";
-        sha256 = "mt+vEp9FFf7smmE2PzuH/3EYl7h89RBN1zTVvv2qJ/o=";
-      };
-    });
-  });
-```
+I found the problem. My `/boot/crypt-storage/default` got wiped and `pbkdf2-sha512` segfaults when not enough arguments are provided.
