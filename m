@@ -1,15 +1,15 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cloud-hypervisor: 26.0 -> 28.0
-Date: Thu, 17 Nov 2022 19:49:04 +0000
-Message-ID: <201572.c1319123030@nixpkgs.nixlore.dev>
-In-Reply-To: <201572@nixpkgs.nixlore.dev>
-References: <201572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.asttokens: 2.0.8 -> 2.1.0
+Date: Thu, 17 Nov 2022 19:53:47 +0000
+Message-ID: <201585.closed.1668714827@nixpkgs.nixlore.dev>
+In-Reply-To: <201585@nixpkgs.nixlore.dev>
+References: <201585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201572#issuecomment-1319123030
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201585
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While this issue was open version 28.0 got released.
+Closed without merging.
