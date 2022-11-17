@@ -1,23 +1,27 @@
-From: "betalars" <betalars@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: amdgpu-pro: glxinfo i686 failing with amdgpu-pro or also steam: glXChooseVisual failed again
-Date: Thu, 17 Nov 2022 20:28:43 +0000
-Message-ID: <201499.c1319164071@nixpkgs.nixlore.dev>
-In-Reply-To: <201499@nixpkgs.nixlore.dev>
-References: <201499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/security/wrappers: fix for #98863
+Date: Thu, 17 Nov 2022 20:44:30 +0000
+Message-ID: <201536.rc1025697545@nixpkgs.nixlore.dev>
+In-Reply-To: <201536.rc1025630254@nixpkgs.nixlore.dev>
+References: <201536@nixpkgs.nixlore.dev> <201536.rc1025630254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201499#issuecomment-1319164071
-X-GitHub-Login: betalars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201536#discussion_r1025697545
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can reproduce and I don't know if this is related, but webgl on firefox seems to be not working for me as well right now, @TilCreator can you check that?
+> diff --git a/nixos/modules/security/wrappers/wrapper.c b/nixos/modules/security/wrappers/wrapper.c
+> @@ -125,113 +126,119 @@ static int make_caps_ambient(const char *self_path) {
+> [...]
+> +
+> +  return elf_header.e_shoff + (elf_header.e_shnum * elf_header.e_shentsize);
+> +}
+> 
+> -        free(c);
+> -        l *= 2;
+> +
+> +char* get_progname(int exe_fd) {
 
-`about:support` says:
-
-```
-WebGL creation failed: 
-* tryNativeGL ()
-* Exhausted GL driver options. (FEATURE_FAILURE_WEBGL_EXHAUSTED_DRIVERS)
-```
+applied.
