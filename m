@@ -1,86 +1,93 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] xxh: remove from pythonPackages set
-Date: Thu, 17 Nov 2022 10:20:42 +0000
-Message-ID: <201611.patch.4af6e0bc5f52@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] tlspool: remove because its dependency gnutls-kdh has been removed
+Date: Thu, 17 Nov 2022 10:20:43 +0000
+Message-ID: <201611.patch.07f075b57edd@nixpkgs.nixlore.dev>
 In-Reply-To: <201611@nixpkgs.nixlore.dev>
 References: <201611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201611/commits/4af6e0bc5f524b7dc80f2bbf8bc9ce4489744885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201611/commits/07f075b57edd3a9f4652aa1167b1ee7ff940a9d5
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-error: xxh should use `buildPythonPackage` or `toPythonModule` if it is to be part of the Python pa
-ckages set."}
+71276302bb3bd33972f1282ab1daff03dcf0584d
+> gnutls-kdh: remove after being marked broken for over two years
 ---
- pkgs/tools/networking/xxh/default.nix | 13 +++++--------
- pkgs/top-level/all-packages.nix       |  2 +-
- pkgs/top-level/python-packages.nix    |  2 --
- 3 files changed, 6 insertions(+), 11 deletions(-)
+ pkgs/tools/networking/tlspool/default.nix | 52 -----------------------
+ pkgs/top-level/all-packages.nix           |  2 -
+ 2 files changed, 54 deletions(-)
+ delete mode 100644 pkgs/tools/networking/tlspool/default.nix
 
-diff --git a/pkgs/tools/networking/xxh/default.nix b/pkgs/tools/networking/xxh/default.nix
-index ed1ebb0feda2..eba8abbf7905 100644
---- a/pkgs/tools/networking/xxh/default.nix
-+++ b/pkgs/tools/networking/xxh/default.nix
-@@ -1,19 +1,16 @@
- { lib
- , fetchFromGitHub
--, buildPythonApplication
--, pexpect
--, pyyaml
-+, python3
- , openssh
- , nixosTests
--, pythonOlder
- }:
- 
--buildPythonApplication rec{
-+python3.pkgs.buildPythonApplication rec{
-   pname = "xxh";
-   version = "0.8.12";
-   format = "setuptools";
- 
--  disabled = pythonOlder "3.6";
-+  disabled = python3.pkgs.pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-@@ -23,8 +20,8 @@ buildPythonApplication rec{
-   };
- 
-   propagatedBuildInputs = [
--    pexpect
--    pyyaml
-+    python3.pkgs.pexpect
-+    python3.pkgs.pyyaml
-     openssh
-   ];
- 
+diff --git a/pkgs/tools/networking/tlspool/default.nix b/pkgs/tools/networking/tlspool/default.nix
+deleted file mode 100644
+index 01eced9a5664..000000000000
+--- a/pkgs/tools/networking/tlspool/default.nix
++++ /dev/null
+@@ -1,52 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub
+-, cmake, pkg-config, arpa2cm
+-, openldap, p11-kit, unbound, libtasn1, db, openssl, quickder, libkrb5, ldns, gnutls-kdh
+-, softhsm
+-}:
+-
+-let
+-  pname = "tlspool";
+-  version = "20180227";
+-in
+-
+-stdenv.mkDerivation {
+-  name = "${pname}-${version}";
+-  src = fetchFromGitHub {
+-    owner = "arpa2";
+-    repo = "tlspool";
+-    rev = "b4459637d71c7602e94d455e23c74f3973b9cf30";
+-    sha256 = "0x78f2bdsiglwicwn3injm5ysfjlfa0yzdpnc0r3iw4z0n89rj2r";
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake pkg-config arpa2cm
+-  ];
+-
+-  buildInputs = [
+-    openldap p11-kit unbound libtasn1 db openssl quickder libkrb5 ldns gnutls-kdh
+-  ];
+-
+-  postPatch = ''
+-    # CMake is probably confused because the current version isn't 1.2.6, but 1.2-6
+-    substituteInPlace CMakeLists.txt \
+-      --replace "Quick-DER 1.2.4" "Quick-DER 1.2"
+-    substituteInPlace etc/tlspool.conf \
+-      --replace "dnssec_rootkey ../etc/root.key" "dnssec_rootkey $out/etc/root.key" \
+-      --replace "pkcs11_path /usr/local/lib/softhsm/libsofthsm2.so" "pkcs11_path ${softhsm}/lib/softhsm/libsofthsm2.so"
+-  '';
+-
+-  postInstall = ''
+-    mkdir -p $out/include/${pname}/pulleyback $out/etc/tlspool
+-    cp -R $src/etc/* $out/etc/tlspool/
+-    cp $src/include/tlspool/*.h $out/include/${pname}
+-    cp $src/pulleyback/*.h $out/include/${pname}/pulleyback/
+-    cp $src/src/*.h $out/include/${pname}
+-  '';
+-
+-  meta = with lib; {
+-    description = "A supercharged TLS daemon that allows for easy, strong and consistent deployment";
+-    license = licenses.gpl3;
+-    homepage = "http://www.tlspool.org";
+-    maintainers = with maintainers; [ leenaars qknight ];
+-  };
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 86cdcbd26456..b63a1d92e66a 100644
+index b63a1d92e66a..df33eacefa44 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -33132,7 +33132,7 @@ with pkgs;
-     gtk = gtk2;
-   };
+@@ -12081,8 +12081,6 @@ with pkgs;
  
--  xxh = with python3Packages; toPythonApplication xxh;
-+  xxh = callPackage ../tools/networking/xxh { };
+   tldr-hs = haskellPackages.tldr;
  
-   kodiPackages = recurseIntoAttrs (kodi.packages);
- 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6935f3efff29..6af47e5a1348 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12133,8 +12133,6 @@ self: super: with self; {
-     inherit (pkgs.xorg) xorgserver;
-   };
- 
--  xxh = callPackage ../tools/networking/xxh { };
+-  tlspool = callPackage ../tools/networking/tlspool { };
 -
-   xxhash = callPackage ../development/python-modules/xxhash { };
+   tlsx = callPackage ../tools/security/tlsx { };
  
-   yabadaba = callPackage ../development/python-modules/yabadaba { };
+   tmate = callPackage ../tools/misc/tmate { };
