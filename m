@@ -1,53 +1,41 @@
-From: "kilianar" <mail@kilianar.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] onefetch: install shell completions
-Date: Thu, 17 Nov 2022 13:26:23 +0000
-Message-ID: <201631.patch.2fcba75c19b9@nixpkgs.nixlore.dev>
-In-Reply-To: <201631@nixpkgs.nixlore.dev>
-References: <201631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] tts: 0.8.0 -> 0.9.0
+Date: Thu, 17 Nov 2022 13:29:07 +0000
+Message-ID: <201632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201631/commits/2fcba75c19b9bae8f99b9d9eca43243571a8bf33
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201632
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/onefetch/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+https://github.com/coqui-ai/TTS/releases/tag/v0.9.0
 
-diff --git a/pkgs/tools/misc/onefetch/default.nix b/pkgs/tools/misc/onefetch/default.nix
-index 1792dd588f0e..d4cc9f08f1ac 100644
---- a/pkgs/tools/misc/onefetch/default.nix
-+++ b/pkgs/tools/misc/onefetch/default.nix
-@@ -9,6 +9,7 @@
- , libresolv
- , Security
- , git
-+, installShellFiles
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -29,7 +30,7 @@ rustPlatform.buildRustPackage rec {
-     ./zstd-pkg-config.patch
-   ];
- 
--  nativeBuildInputs = [ cmake pkg-config ];
-+  nativeBuildInputs = [ cmake installShellFiles pkg-config ];
- 
-   buildInputs = [ zstd ]
-     ++ lib.optionals stdenv.isDarwin [ CoreFoundation libresolv Security ];
-@@ -45,6 +46,13 @@ rustPlatform.buildRustPackage rec {
-     git commit -m test
-   '';
- 
-+  postInstall = ''
-+    installShellCompletion --cmd onefetch \
-+      --bash <($out/bin/onefetch --generate bash) \
-+      --fish <($out/bin/onefetch --generate fish) \
-+      --zsh <($out/bin/onefetch --generate zsh)
-+  '';
-+
-   meta = with lib; {
-     description = "Git repository summary on your terminal";
-     homepage = "https://github.com/o2sh/onefetch";
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/201632
+base-commit: 9959fe259d84b969fefa3c541e9e5a4ed381387d
