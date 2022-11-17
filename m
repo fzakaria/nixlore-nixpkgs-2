@@ -1,63 +1,87 @@
 From: "Mats" <mats@mats.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.weakrefmethod: init at 1.0.3
-Date: Thu, 17 Nov 2022 19:59:15 +0000
-Message-ID: <201671.patch.7a6755b91ac3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pythonPackages.signalslot: init at 0.1.2
+Date: Thu, 17 Nov 2022 19:59:16 +0000
+Message-ID: <201671.patch.c7094d2c9c0a@nixpkgs.nixlore.dev>
 In-Reply-To: <201671@nixpkgs.nixlore.dev>
 References: <201671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201671/commits/7a6755b91ac392a7cc8d1afb9163da77a8fb986b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201671/commits/c7094d2c9c0a33782f6e7aa9abed6ea9fbb11bde
 X-GitHub-Login: Myaats
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/weakrefmethod/default.nix  | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/weakrefmethod/default.nix
+ .../python-modules/signalslot/default.nix     | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/signalslot/default.nix
 
-diff --git a/pkgs/development/python-modules/weakrefmethod/default.nix b/pkgs/development/python-modules/weakrefmethod/default.nix
+diff --git a/pkgs/development/python-modules/signalslot/default.nix b/pkgs/development/python-modules/signalslot/default.nix
 new file mode 100644
-index 000000000000..66c0aef2eb9f
+index 000000000000..44f1c91fc435
 --- /dev/null
-+++ b/pkgs/development/python-modules/weakrefmethod/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, lib, buildPythonPackage, fetchPypi, unittest2 }:
++++ b/pkgs/development/python-modules/signalslot/default.nix
+@@ -0,0 +1,48 @@
++{ stdenv
++, lib
++, buildPythonPackage
++, fetchPypi
++, contexter
++, eventlet
++, mock
++, pytestCheckHook
++, six
++, weakrefmethod
++}:
 +
 +buildPythonPackage rec {
-+  pname = "weakrefmethod";
-+  version = "1.0.3";
++  pname = "signalslot";
++  version = "0.1.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "sha256-N7wfu1V1rPghctTre2/EQS131aHXDf8sH4pFdDAc2mY=";
++    sha256 = "sha256-Z26RPNau+4719e82jMhb2LyIR6EvsANI8r3+eKuw494=";
 +  };
 +
-+  checkInputs = [
-+    unittest2
++  propagatedBuildInputs = [
++    contexter
++    six
++    weakrefmethod
 +  ];
 +
-+  pythonImportsCheck = [ "weakrefmethod" ];
++  checkInputs = [
++    eventlet
++    mock
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "signalslot" ];
++
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace "--pep8 --cov" "" \
++      --replace "--cov-report html" ""
++  '';
 +
 +  meta = with lib; {
-+    description = "A WeakMethod class for storing bound methods using weak references";
-+    homepage = "https://github.com/twang817/weakrefmethod";
-+    license = licenses.psfl;
++    description = "Simple Signal/Slot implementation";
++    homepage = "https://github.com/numergy/signalslot";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ myaats ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8f23c6a7fa03..d7c7afc756f8 100644
+index d7c7afc756f8..457b686c1699 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11857,6 +11857,8 @@ self: super: with self; {
+@@ -10225,6 +10225,8 @@ self: super: with self; {
  
-   wcwidth = callPackage ../development/python-modules/wcwidth { };
+   sievelib = callPackage ../development/python-modules/sievelib { };
  
-+  weakrefmethod = callPackage ../development/python-modules/weakrefmethod { };
++  signalslot = callPackage ../development/python-modules/signalslot { };
 +
-   weasyprint = callPackage ../development/python-modules/weasyprint { };
+   signedjson = callPackage ../development/python-modules/signedjson { };
  
-   web3 = callPackage ../development/python-modules/web3 { };
+   sigrok = callPackage ../development/python-modules/sigrok { };
