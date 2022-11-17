@@ -1,45 +1,37 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python310Packages.asttokens: 2.0.8 -> 2.1.0
-Date: Thu, 17 Nov 2022 19:55:48 +0000
-Message-ID: <201670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python310Packages.asttokens: 2.0.8 -> 2.1.0
+Date: Thu, 17 Nov 2022 19:55:49 +0000
+Message-ID: <201670.patch.b9b269f6e6c8@nixpkgs.nixlore.dev>
+In-Reply-To: <201670@nixpkgs.nixlore.dev>
+References: <201670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201670/commits/b9b269f6e6c82d0d2a5016c1d4ffb01a0f76d08c
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/gristlabs/asttokens/releases/tag/2.1.0
-
-This is needed by the latest version of [executing](https://github.com/alexmojaki/executing), which is also needed to be compatible with Python 3.11.
-
-Needed by https://github.com/NixOS/nixpkgs/issues/198533.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201670
-base-commit: 71b2a1bf4b3b52ddaa4e8cdbce009aac39dce679
+ pkgs/development/python-modules/asttokens/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/asttokens/default.nix b/pkgs/development/python-modules/asttokens/default.nix
+index 4a07d2ac96ec..f45c5e7aff33 100644
+--- a/pkgs/development/python-modules/asttokens/default.nix
++++ b/pkgs/development/python-modules/asttokens/default.nix
+@@ -9,11 +9,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "asttokens";
+-  version = "2.0.8";
++  version = "2.1.0";
++  format = "pyproject";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-xh4WJG7Pss3ilYQGtMjrwEPJ5tc6qoPJQWc7NeXTp2s=";
++    hash = "sha256-SqdkAaFRyMxXLZBqrXrqKoQXgINKGdeA9DIcD+G1RjU=";
+   };
+ 
+   nativeBuildInputs = [
