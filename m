@@ -1,31 +1,29 @@
-From: =?utf-8?q?Mustafa_=C3=87al=C4=B1=C5=9Fkan?= <muscaln@protonmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libreoffice: add Turkish language pack
-Date: Thu, 17 Nov 2022 13:10:46 +0000
-Message-ID: <201628.patch.56639875f76a@nixpkgs.nixlore.dev>
-In-Reply-To: <201628@nixpkgs.nixlore.dev>
-References: <201628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] config.allowAliases: add NIXPKGS_ALLOW_ALIASES to have an easy way to
+Date: Thu, 17 Nov 2022 13:11:53 +0000
+Message-ID: <201619.rc1025170700@nixpkgs.nixlore.dev>
+In-Reply-To: <201619.patch.19fa46203349@nixpkgs.nixlore.dev>
+References: <201619@nixpkgs.nixlore.dev> <201619.patch.19fa46203349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201628/commits/56639875f76a99476928a54de1a0db256a5b7d29
-X-GitHub-Login: muscaln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201619#discussion_r1025170700
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/libreoffice/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
+> @@ -61,7 +61,14 @@ let
+> [...]
+> +      default =
+> +        let
+> +          envVar = builtins.getEnv "NIXPKGS_ALLOW_ALIASES";
+> +        in
+> +        if envVar != ""
+> +        then envVar != "0"
+> +        else true;
+> +      defaultText = literalExpression ''builtins.getEnv "NIXPKGS_ALLOW_ALIASES" == "1" || true'';
 
-diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
-index 4c3a4bd98844..a562548242b6 100644
---- a/pkgs/applications/office/libreoffice/default.nix
-+++ b/pkgs/applications/office/libreoffice/default.nix
-@@ -96,7 +96,7 @@
- , gpgme
- , libwebp
- , abseil-cpp
--, langs ? [ "ca" "cs" "da" "de" "en-GB" "en-US" "eo" "es" "fr" "hu" "it" "ja" "nl" "pl" "pt" "pt-BR" "ro" "ru" "sl" "uk" "zh-CN" ]
-+, langs ? [ "ca" "cs" "da" "de" "en-GB" "en-US" "eo" "es" "fr" "hu" "it" "ja" "nl" "pl" "pt" "pt-BR" "ro" "ru" "sl" "tr" "uk" "zh-CN" ]
- , withHelp ? true
- , kdeIntegration ? false
- , mkDerivation ? null
+```suggestion
+      defaultText = literalMD ''`true` unless `getEnv "NIXPKGS_ALLOW_ALIASES" == "0"`'';
+```
