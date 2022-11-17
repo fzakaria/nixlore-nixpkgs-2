@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkip: 0.42.1 -> 0.43.0
-Date: Thu, 17 Nov 2022 22:01:30 +0000
-Message-ID: <201683.patch.29bafee188ca@nixpkgs.nixlore.dev>
-In-Reply-To: <201683@nixpkgs.nixlore.dev>
-References: <201683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 251.8 -> 252.1
+Date: Thu, 17 Nov 2022 22:02:00 +0000
+Message-ID: <201558.rc1025777201@nixpkgs.nixlore.dev>
+In-Reply-To: <201558.rc1024744695@nixpkgs.nixlore.dev>
+References: <201558@nixpkgs.nixlore.dev> <201558.rc1024744695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201683/commits/29bafee188ca9ba4ea9a9482dd72bac7a2065f10
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201558#discussion_r1025777201
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/checkip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/lib/test-driver/test_driver/machine.py b/nixos/lib/test-driver/test_driver/machine.py
+> @@ -951,7 +951,7 @@ def wait_for_x(self) -> None:
+>          def check_x(_: Any) -> bool:
+>              cmd = (
+>                  "journalctl -b SYSLOG_IDENTIFIER=systemd | "
+> -                + 'grep "Reached target Current graphical"'
+> +                + 'grep "Reached target graphical-session.target"'
 
-diff --git a/pkgs/tools/networking/checkip/default.nix b/pkgs/tools/networking/checkip/default.nix
-index 6ebfa55d7f4e..dff7dee6d445 100644
---- a/pkgs/tools/networking/checkip/default.nix
-+++ b/pkgs/tools/networking/checkip/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "checkip";
--  version = "0.42.1";
-+  version = "0.43.0";
- 
-   src = fetchFromGitHub {
-     owner = "jreisinger";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-gsb7Ah+WYD1voWYLyCqPZq0K8/6gXHaOqJlRloKlNy8=";
-+    sha256 = "sha256-KeHITGUf0/sSYwMmwIxh9195KZiMVLb8IXI7SxeOz6A=";
-   };
- 
-   vendorSha256 = "sha256-bFhSMjm9rqUUbCV9keeXm+yhzQMKrYKs1DbCt53J8aM=";
+But does this mean this should be fixed in staging, as a followup for https://github.com/NixOS/nixpkgs/pull/201177 ?
