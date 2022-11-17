@@ -1,36 +1,15 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sysstat: 12.6.0 -> 12.6.1
-Date: Thu, 17 Nov 2022 12:06:40 +0000
-Message-ID: <201622.patch.fe5f1a422aa7@nixpkgs.nixlore.dev>
-In-Reply-To: <201622@nixpkgs.nixlore.dev>
-References: <201622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.73.0.22306 -> 1.73.1.22314
+Date: Thu, 17 Nov 2022 12:17:56 +0000
+Message-ID: <201594.merged.1668687476@nixpkgs.nixlore.dev>
+In-Reply-To: <201594@nixpkgs.nixlore.dev>
+References: <201594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201622/commits/fe5f1a422aa70970aafebf27e89628fcdb7db67f
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201594
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/sysstat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/sysstat/default.nix b/pkgs/os-specific/linux/sysstat/default.nix
-index 1ba0e083703d..582667c0c7da 100644
---- a/pkgs/os-specific/linux/sysstat/default.nix
-+++ b/pkgs/os-specific/linux/sysstat/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sysstat";
--  version = "12.6.0";
-+  version = "12.6.1";
- 
-   src = fetchurl {
-     url = "http://pagesperso-orange.fr/sebastien.godard/sysstat-${version}.tar.xz";
--    sha256 = "sha256-aZ/ZSINtd/mtBUH9Xc91zSUF+dpOwU32aShq0EfCPZc=";
-+    hash = "sha256-GP9aThSeJWjkM4Vjf3JDf+a6/MEyKpPRPRmB6UZKA0I=";
-   };
- 
-   buildInputs = [ gettext ];
+Merged into master as 9edba069adac709b3407221fcc28f6afe92c8317.
