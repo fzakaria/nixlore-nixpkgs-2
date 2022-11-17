@@ -1,17 +1,28 @@
-From: "jdbaldry" <jdbaldry@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add Osquery Package
-Date: Wed, 16 Nov 2022 22:47:23 +0000
-Message-ID: <193673.c1317776738@nixpkgs.nixlore.dev>
-In-Reply-To: <193673@nixpkgs.nixlore.dev>
-References: <193673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-arango: init at 7.5.1
+Date: Thu, 17 Nov 2022 00:54:02 +0000
+Message-ID: <193783.rc1024650890@nixpkgs.nixlore.dev>
+In-Reply-To: <193783.patch.09a033a6af2f@nixpkgs.nixlore.dev>
+References: <193783@nixpkgs.nixlore.dev> <193783.patch.09a033a6af2f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/193673#issuecomment-1317776738
-X-GitHub-Login: jdbaldry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193783#discussion_r1024650890
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Started this in https://github.com/NixOS/nixpkgs/pull/201562.
+> diff --git a/pkgs/development/python-modules/python-arango/default.nix b/pkgs/development/python-modules/python-arango/default.nix
+> @@ -0,0 +1,139 @@
+> [...]
+> +  # arangodb is compiled only for particular target architectures
+> +  # (i.e. "haswell"). Thus, these tests may not pass reproducibly,
+> +  # failing with: `166: Illegal instruction` if not run on arangodb's
+> +  # specified architecture.
+> +  #
+> +  # nonetheless, the client library should remain in nixpkgs - since
+> +  # the client library will talk to arangodb across the network and
+> +  # architecture issues will be irrelevant.
 
-I'm even less of an expert when it comes to building C++ projects. If anyone has more experience, I would love some pointers for how to proceed.
+```suggestion
+```
