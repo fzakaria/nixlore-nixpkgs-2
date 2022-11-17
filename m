@@ -1,38 +1,40 @@
-From: "Ratchanan Srirattanamet" <peathot@hotmail.com>
+From: "Steven Kou" <skykinetic@stevenkou.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] zoneminder: replace /bin/rm with Nix path
-Date: Thu, 17 Nov 2022 22:13:21 +0000
-Message-ID: <201686.patch.4dfba87c1473@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] tailscale: 1.38.3 -> 1.38.4
+Date: Thu, 17 Nov 2022 22:13:22 +0000
+Message-ID: <201686.patch.f940d88b69f0@nixpkgs.nixlore.dev>
 In-Reply-To: <201686@nixpkgs.nixlore.dev>
 References: <201686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201686/commits/4dfba87c1473ecedf24e0d0a2be7d72488152621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201686/commits/f940d88b69f0f3017d108f623fcf9ad8f589edd0
 X-GitHub-Login: tim-tx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes running zmaudit.pl, among others.
-
-(cherry picked from commit 2a6fe23bacef46e08f2e8cb54aaa48168d96ee49)
+Diff: https://github.com/tailscale/tailscale/compare/v1.38.3...v1.38.4
+(cherry picked from commit 283fe51bfcc7accecd233b485f7257318251eee5)
 ---
- pkgs/servers/zoneminder/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/servers/tailscale/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/zoneminder/default.nix b/pkgs/servers/zoneminder/default.nix
-index 8b0715751294..503f7b04cd28 100644
---- a/pkgs/servers/zoneminder/default.nix
-+++ b/pkgs/servers/zoneminder/default.nix
-@@ -116,6 +116,12 @@ in stdenv.mkDerivation rec {
-         --replace "'ffmpeg " "'${ffmpeg}/bin/ffmpeg "
-     done
+diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
+index 42ffcb3a9a07..94893b5465e1 100644
+--- a/pkgs/servers/tailscale/default.nix
++++ b/pkgs/servers/tailscale/default.nix
+@@ -2,13 +2,13 @@
  
-+    for f in scripts/ZoneMinder/lib/ZoneMinder/Event.pm \
-+             scripts/ZoneMinder/lib/ZoneMinder/Storage.pm ; do
-+      substituteInPlace $f \
-+        --replace '/bin/rm' "${coreutils}/bin/rm"
-+    done
-+
-     substituteInPlace web/includes/functions.php \
-       --replace "'date " "'${coreutils}/bin/date " \
-       --subst-var-by srcHash "`basename $out`"
+ buildGoModule rec {
+   pname = "tailscale";
+-  version = "1.38.3";
++  version = "1.38.4";
+ 
+   src = fetchFromGitHub {
+     owner = "tailscale";
+     repo = "tailscale";
+     rev = "v${version}";
+-    hash = "sha256-UKLneaHGTbGBM3M+GjZbb0mEBkXK3q+ZtTudYh94c0o=";
++    hash = "sha256-HjN8VzysxQvx5spXgbgbItH3y1bLbfHO+udNQMuyhAk=";
+   };
+   vendorHash = "sha256-LIvaxSo+4LuHUk8DIZ27IaRQwaDnjW6Jwm5AEc/V95A=";
+ 
