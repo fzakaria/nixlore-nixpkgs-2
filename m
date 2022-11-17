@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2022-11-12
-Date: Thu, 17 Nov 2022 09:50:53 +0000
-Message-ID: <200868.c1318368341@nixpkgs.nixlore.dev>
-In-Reply-To: <200868@nixpkgs.nixlore.dev>
-References: <200868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnisharp-roslyn: 1.39.1 -> 1.39.2
+Date: Thu, 17 Nov 2022 12:05:05 +0000
+Message-ID: <200921.merged.1668686705@nixpkgs.nixlore.dev>
+In-Reply-To: <200921@nixpkgs.nixlore.dev>
+References: <200921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200868#issuecomment-1318368341
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200921
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lorenz: OK, merged.  Fortunately the rebuilds are not so high, especially for our bottle-neck `*-darwin`.
+Merged into master as 28627e8a3abc344d7bfce098bef9dd375285f295.
