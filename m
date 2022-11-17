@@ -1,208 +1,182 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] dwarf-fortress.dfhack: make overridable
-Date: Thu, 17 Nov 2022 00:11:15 +0000
-Message-ID: <201568.patch.839fdd101c37@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] dwarf-fortress: add `settings`
+Date: Thu, 17 Nov 2022 00:11:16 +0000
+Message-ID: <201568.patch.cff44486bc58@nixpkgs.nixlore.dev>
 In-Reply-To: <201568@nixpkgs.nixlore.dev>
 References: <201568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201568/commits/839fdd101c3749468d44348114a2994bb8414546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201568/commits/cff44486bc580eb18d243002409c1caabd600964
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, it is quite hard to override anything about dfhack (for
-example, to add plugins at build time), because
-
-1. it is not exposed anywhere, so you have to do something like
-   `dwarf-fortress.override (oldArgs: { dfhack = oldArgs.dfhack.override...; })`
-2. the final `dfhack` derivation is a `buildEnv`, so `overrideAttrs`
-   doesn't work as expected.
-
-This fixes 1 by adding `dfhack` to the wrapper's `passthru`, and 2 by
-moving `twbt.lib` (which is the only reason for the dfhack `buildEnv`)
-into the wrapper.
-
-Also adds an `extraPackages` argument to the wrapper, and copies `*.init`
-files from the env to the DF directory so that we can easily add a
-`dfhack.init`.
-
-With these changes, I was able to build dfhack with the dfplex plugin.
+Adds a `settings` argument to the wrapper allowing to override settings
+in `data/init/*.txt`.
 ---
- pkgs/games/dwarf-fortress/default.nix         |  2 +-
- pkgs/games/dwarf-fortress/dfhack/default.nix  | 34 +++++++------------
- pkgs/games/dwarf-fortress/wrapper/default.nix | 26 ++++++++------
- pkgs/games/dwarf-fortress/wrapper/dfhack.in   |  4 +--
- 4 files changed, 31 insertions(+), 35 deletions(-)
- mode change 100644 => 100755 pkgs/games/dwarf-fortress/wrapper/dfhack.in
+ pkgs/games/dwarf-fortress/lazy-pack.nix       |  2 +-
+ pkgs/games/dwarf-fortress/wrapper/default.nix | 96 ++++++++++++-------
+ 2 files changed, 64 insertions(+), 34 deletions(-)
 
-diff --git a/pkgs/games/dwarf-fortress/default.nix b/pkgs/games/dwarf-fortress/default.nix
-index 382537282748..dd8e6b5503da 100644
---- a/pkgs/games/dwarf-fortress/default.nix
-+++ b/pkgs/games/dwarf-fortress/default.nix
-@@ -69,7 +69,7 @@ let
- 
-           dfhack = callPackage ./dfhack {
-             inherit (perlPackages) XMLLibXML XMLLibXSLT;
--            inherit dfVersion twbt;
-+            inherit dfVersion;
-             stdenv = gccStdenv;
-           };
- 
-diff --git a/pkgs/games/dwarf-fortress/dfhack/default.nix b/pkgs/games/dwarf-fortress/dfhack/default.nix
-index 49e8fabd45e4..57bbf0e11625 100644
---- a/pkgs/games/dwarf-fortress/dfhack/default.nix
-+++ b/pkgs/games/dwarf-fortress/dfhack/default.nix
-@@ -13,8 +13,6 @@
- , allegro5
- , libGLU
- , libGL
--, enableTWBT ? true
--, twbt
- , SDL
- , dfVersion
- }:
-@@ -115,9 +113,9 @@ let
-       exit 1
-     fi
-   '';
--
--  dfhack = stdenv.mkDerivation {
--    pname = "dfhack-base";
-+in
-+  stdenv.mkDerivation {
-+    pname = "dfhack";
-     inherit version;
- 
-     # Beware of submodules
-@@ -166,21 +164,13 @@ let
-       ln -s ${ruby}/lib/libruby-*.so $out/hack/libruby.so
-     '';
- 
--  };
--in
--
--buildEnv {
--  name = "dfhack-${version}";
-+    passthru = { inherit dfVersion; };
- 
--  passthru = { inherit version dfVersion; };
--
--  paths = [ dfhack ] ++ lib.optionals enableTWBT [ twbt.lib ];
--
--  meta = with lib; {
--    description = "Memory hacking library for Dwarf Fortress and a set of tools that use it";
--    homepage = "https://github.com/DFHack/dfhack/";
--    license = licenses.zlib;
--    platforms = [ "x86_64-linux" "i686-linux" ];
--    maintainers = with maintainers; [ robbinch a1russell abbradar numinit ];
--  };
--}
-+    meta = with lib; {
-+      description = "Memory hacking library for Dwarf Fortress and a set of tools that use it";
-+      homepage = "https://github.com/DFHack/dfhack/";
-+      license = licenses.zlib;
-+      platforms = [ "x86_64-linux" "i686-linux" ];
-+      maintainers = with maintainers; [ robbinch a1russell abbradar numinit ];
-+    };
-+  }
-diff --git a/pkgs/games/dwarf-fortress/wrapper/default.nix b/pkgs/games/dwarf-fortress/wrapper/default.nix
-index 0c1fbc6ca4de..e35575a8e73a 100644
---- a/pkgs/games/dwarf-fortress/wrapper/default.nix
-+++ b/pkgs/games/dwarf-fortress/wrapper/default.nix
-@@ -16,6 +16,7 @@
- , twbt
- , themes ? { }
- , theme ? null
-+, extraPackages ? [ ]
+diff --git a/pkgs/games/dwarf-fortress/lazy-pack.nix b/pkgs/games/dwarf-fortress/lazy-pack.nix
+index b34dbd3c74b8..17037dbdb278 100644
+--- a/pkgs/games/dwarf-fortress/lazy-pack.nix
++++ b/pkgs/games/dwarf-fortress/lazy-pack.nix
+@@ -19,7 +19,7 @@
+ , theme ? themes.phoebus
    # General config options:
  , enableIntro ? true
- , enableTruetype ? true
-@@ -27,7 +28,6 @@
+-, enableTruetype ? true
++, enableTruetype ? null # defaults to 24, see init.txt
+ , enableFPS ? false
+ , enableTextMode ? false
+ , enableSound ? true
+diff --git a/pkgs/games/dwarf-fortress/wrapper/default.nix b/pkgs/games/dwarf-fortress/wrapper/default.nix
+index e35575a8e73a..89f980f8d5bc 100644
+--- a/pkgs/games/dwarf-fortress/wrapper/default.nix
++++ b/pkgs/games/dwarf-fortress/wrapper/default.nix
+@@ -4,6 +4,7 @@
+ , substituteAll
+ , runCommand
+ , coreutils
++, gawk
+ , dwarf-fortress
+ , dwarf-therapist
+ , enableDFHack ? false
+@@ -19,10 +20,14 @@
+ , extraPackages ? [ ]
+   # General config options:
+ , enableIntro ? true
+-, enableTruetype ? true
++, enableTruetype ? null # defaults to 24, see init.txt
+ , enableFPS ? false
+ , enableTextMode ? false
+ , enableSound ? true
++# An attribute set of settings to override in data/init/*.txt.
++# For example, `init.FOO = true;` is translated to `[FOO:YES]` in init.txt
++, settings ? { }
++# TODO world-gen.txt, interface.txt require special logic
+ }:
+ 
  let
-   dfhack_ = dfhack.override {
-     inherit enableStoneSense;
--    inherit enableTWBT;
-   };
+@@ -35,27 +40,65 @@ let
+     then builtins.getAttr theme themes
+     else theme;
  
-   ptheme =
-@@ -38,16 +38,16 @@ let
-   unBool = b: if b then "YES" else "NO";
+-  unBool = b: if b then "YES" else "NO";
++  baseEnv = buildEnv {
++    name = "dwarf-fortress-base-env-${dwarf-fortress.dfVersion}";
  
-   # These are in inverse order for first packages to override the next ones.
--  themePkg = lib.optional (theme != null) ptheme;
-+  themePkgs = lib.optional (theme != null) ptheme;
-   pkgs = lib.optional enableDFHack dfhack_
-     ++ lib.optional enableSoundSense soundSense
--    ++ lib.optional enableTWBT twbt.art
-+    ++ lib.optionals enableTWBT [ twbt.lib twbt.art ]
-     ++ [ dwarf-fortress ];
+-  # These are in inverse order for first packages to override the next ones.
+-  themePkgs = lib.optional (theme != null) ptheme;
+-  pkgs = lib.optional enableDFHack dfhack_
+-    ++ lib.optional enableSoundSense soundSense
+-    ++ lib.optionals enableTWBT [ twbt.lib twbt.art ]
+-    ++ [ dwarf-fortress ];
++    # These are in inverse order for first packages to override the next ones.
++    paths = extraPackages
++         ++ lib.optional (theme != null) ptheme
++         ++ lib.optional enableDFHack dfhack_
++         ++ lib.optional enableSoundSense soundSense
++         ++ lib.optionals enableTWBT [ twbt.lib twbt.art ]
++         ++ [ dwarf-fortress ];
  
--  fixup = lib.singleton (runCommand "fixup" { } (''
-+  config = runCommand "dwarf-fortress-config" { } (''
+-  config = runCommand "dwarf-fortress-config" { } (''
++    ignoreCollisions = true;
++  };
++
++  settings_ = lib.recursiveUpdate {
++    init = {
++      PRINT_MODE = if enableTextMode then "TEXT" else if enableTWBT then "TWBT" else null;
++      INTRO = enableIntro;
++      TRUETYPE = enableTruetype;
++      FPS = enableFPS;
++      SOUND = enableSound;
++    };
++  } settings;
++
++  forEach = attrs: f: lib.concatStrings (lib.mapAttrsToList f attrs);
++
++  toTxt = v:
++    if lib.isBool v then if v then "YES" else "NO"
++    else if lib.isInt v then toString v
++    else if lib.isString v then v
++    else throw "dwarf-fortress: unsupported configuration value ${toString v}";
++
++  config = runCommand "dwarf-fortress-config" {
++    nativeBuildInputs = [ gawk ];
++  } (''
      mkdir -p $out/data/init
-   '' + (if (theme != null) then ''
--    cp ${lib.head themePkg}/data/init/init.txt $out/data/init/init.txt
-+    cp ${ptheme}/data/init/init.txt $out/data/init/init.txt
-   '' else ''
-     cp ${dwarf-fortress}/data/init/init.txt $out/data/init/init.txt
-   '') + lib.optionalString enableDFHack ''
-@@ -76,21 +76,24 @@ let
-   '' + ''
-     substituteInPlace $out/data/init/init.txt \
-       --replace '[INTRO:YES]' '[INTRO:${unBool enableIntro}]' \
--      --replace '[TRUETYPE:YES]' '[TRUETYPE:${unBool enableTruetype}]' \
-+      --replace '[TRUETYPE:24]' '[TRUETYPE:${unBool enableTruetype}]' \
-       --replace '[FPS:NO]' '[FPS:${unBool enableFPS}]' \
-       --replace '[SOUND:YES]' '[SOUND:${unBool enableSound}]'
--  ''));
-+  '');
+-  '' + (if (theme != null) then ''
+-    cp ${ptheme}/data/init/init.txt $out/data/init/init.txt
+-  '' else ''
+-    cp ${dwarf-fortress}/data/init/init.txt $out/data/init/init.txt
+-  '') + lib.optionalString enableDFHack ''
++
++    edit_setting() {
++      v=''${v//'&'/'\&'}
++      if ! gawk -i inplace -v RS='\r?\n' '
++        { n += sub("\\[" ENVIRON["k"] ":[^]]*\\]", "[" ENVIRON["k"] ":" ENVIRON["v"] "]"); print }
++        END { exit(!n) }
++      ' "$out/$file"; then
++        echo "error: no setting named '$k' in $file" >&2
++        exit 1
++      fi
++    }
++  '' + forEach settings_ (file: kv: ''
++    file=data/init/${lib.escapeShellArg file}.txt
++    cp ${baseEnv}/"$file" "$out/$file"
++  '' + forEach kv (k: v: lib.optionalString (v != null) ''
++    export k=${lib.escapeShellArg k} v=${lib.escapeShellArg (toTxt v)}
++    edit_setting
++  '')) + lib.optionalString enableDFHack ''
+     mkdir -p $out/hack
  
+     # Patch the MD5
+-    orig_md5=$(cat "${dwarf-fortress}/hash.md5.orig")
+-    patched_md5=$(cat "${dwarf-fortress}/hash.md5")
++    orig_md5=$(< "${dwarf-fortress}/hash.md5.orig")
++    patched_md5=$(< "${dwarf-fortress}/hash.md5")
+     input_file="${dfhack_}/hack/symbols.xml"
+     output_file="$out/hack/symbols.xml"
+ 
+@@ -66,26 +109,13 @@ let
+     echo "  Replace: $patched_md5"
+ 
+     substitute "$input_file" "$output_file" --replace "$orig_md5" "$patched_md5"
+-  '' + lib.optionalString enableTWBT ''
+-    substituteInPlace $out/data/init/init.txt \
+-      --replace '[PRINT_MODE:2D]' '[PRINT_MODE:TWBT]'
+-  '' +
+-  lib.optionalString enableTextMode ''
+-    substituteInPlace $out/data/init/init.txt \
+-      --replace '[PRINT_MODE:2D]' '[PRINT_MODE:TEXT]'
+-  '' + ''
+-    substituteInPlace $out/data/init/init.txt \
+-      --replace '[INTRO:YES]' '[INTRO:${unBool enableIntro}]' \
+-      --replace '[TRUETYPE:24]' '[TRUETYPE:${unBool enableTruetype}]' \
+-      --replace '[FPS:NO]' '[FPS:${unBool enableFPS}]' \
+-      --replace '[SOUND:YES]' '[SOUND:${unBool enableSound}]'
+   '');
+ 
++  # This is a separate environment because the config files to modify may come
++  # from any of the paths in baseEnv.
    env = buildEnv {
      name = "dwarf-fortress-env-${dwarf-fortress.dfVersion}";
- 
--    paths = fixup ++ themePkg ++ pkgs;
--    pathsToLink = [ "/" "/hack" "/hack/scripts" ];
-+    paths = extraPackages ++ [ config ] ++ themePkgs ++ pkgs;
- 
+-
+-    paths = extraPackages ++ [ config ] ++ themePkgs ++ pkgs;
+-
++    paths = [ config baseEnv ];
      ignoreCollisions = true;
    };
  in
- 
-+lib.throwIf (enableTWBT && !enableDFHack) "dwarf-fortress: TWBT requires DFHack to be enabled"
-+lib.throwIf (enableStoneSense && !enableDFHack) "dwarf-fortress: StoneSense requires DFHack to be enabled"
-+lib.throwIf (enableTextMode && enableTWBT) "dwarf-fortress: text mode and TWBT are mutually exclusive"
-+
- stdenv.mkDerivation {
-   pname = "dwarf-fortress";
-   version = dwarf-fortress.dfVersion;
-@@ -114,7 +117,10 @@ stdenv.mkDerivation {
-   runDFHack = ./dfhack.in;
+@@ -118,7 +148,7 @@ stdenv.mkDerivation {
    runSoundSense = ./soundSense.in;
  
--  passthru = { inherit dwarf-fortress dwarf-therapist; };
-+  passthru = {
-+    inherit dwarf-fortress dwarf-therapist twbt;
-+    dfhack = dfhack_;
-+  };
+   passthru = {
+-    inherit dwarf-fortress dwarf-therapist twbt;
++    inherit dwarf-fortress dwarf-therapist twbt env;
+     dfhack = dfhack_;
+   };
  
-   buildCommand = ''
-     mkdir -p $out/bin
-diff --git a/pkgs/games/dwarf-fortress/wrapper/dfhack.in b/pkgs/games/dwarf-fortress/wrapper/dfhack.in
-old mode 100644
-new mode 100755
-index 026b33ab87bf..0f74674baf29
---- a/pkgs/games/dwarf-fortress/wrapper/dfhack.in
-+++ b/pkgs/games/dwarf-fortress/wrapper/dfhack.in
-@@ -2,8 +2,8 @@
- 
- source @dfInit@
- 
--for i in dfhack.init-example dfhack-config/default hack/* stonesense/*; do
--  update_path "$i"
-+for i in *.init *.init-example dfhack-config/default dfhack-config/init hack/* stonesense/*; do
-+  if [ -e "$i" ]; then update_path "$i"; fi
- done
- 
- cd "$DF_DIR"
