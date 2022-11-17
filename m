@@ -1,43 +1,61 @@
-From: "turion" <turion@users.noreply.github.com>
+From: =?utf-8?q?Manuel_B=C3=A4renz?= <m.baerenz@sonnen.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mlt: Add rubberband support
-Date: Thu, 17 Nov 2022 17:57:35 +0000
-Message-ID: <201659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mlt: Add rubberband support
+Date: Thu, 17 Nov 2022 17:57:36 +0000
+Message-ID: <201659.patch.7992dacd02bd@nixpkgs.nixlore.dev>
+In-Reply-To: <201659@nixpkgs.nixlore.dev>
+References: <201659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201659/commits/7992dacd02bd0cd4a5d583ce27e2010ada6054d7
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Adds rubberband support to mlt. Fixes #201654 .
-
-CC @goibhniu @peti
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201659
-base-commit: de60d387a0e5737375ee61848872b1c8353f945e
+ pkgs/development/libraries/mlt/default.nix | 4 ++--
+ pkgs/development/libraries/mlt/qt-5.nix    | 2 ++
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/mlt/default.nix b/pkgs/development/libraries/mlt/default.nix
+index bd83e1caf572..f57ac10468b7 100644
+--- a/pkgs/development/libraries/mlt/default.nix
++++ b/pkgs/development/libraries/mlt/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchFromGitHub, makeWrapper
+ , SDL, ffmpeg_4, frei0r, libjack2, libdv, libsamplerate, libexif
+ , libvorbis, libxml2, movit, pkg-config, sox, fftw, opencv4, SDL2
+-, gtk2, gitUpdater, libebur128
++, gtk2, gitUpdater, libebur128, rubberband
+ , jack2, ladspa-sdk, swig, which, ncurses
+ , enablePython ? false, python3
+ }:
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     SDL ffmpeg_4 frei0r libjack2 libdv libsamplerate libvorbis libxml2.dev
+     movit sox libexif gtk2 fftw libebur128 opencv4 SDL2 jack2
+-    ladspa-sdk
++    ladspa-sdk rubberband
+   ] ++ lib.optional enablePython ncurses;
+ 
+   nativeBuildInputs = [ pkg-config makeWrapper which ]
+diff --git a/pkgs/development/libraries/mlt/qt-5.nix b/pkgs/development/libraries/mlt/qt-5.nix
+index dad94c29d724..40c81170fa4d 100644
+--- a/pkgs/development/libraries/mlt/qt-5.nix
++++ b/pkgs/development/libraries/mlt/qt-5.nix
+@@ -20,6 +20,7 @@
+ , ladspa-sdk
+ , gitUpdater
+ , ladspaPlugins
++, rubberband
+ , mkDerivation
+ , which
+ }:
+@@ -53,6 +54,7 @@ mkDerivation rec {
+     opencv3
+     ladspa-sdk
+     ladspaPlugins
++    rubberband
+   ];
+ 
+   nativeBuildInputs = [ cmake which pkg-config ];
