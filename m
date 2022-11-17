@@ -1,30 +1,15 @@
-From: "Robert Schardt" <robert.schardt@gmx.de>
+From: "rschardt" <rschardt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] removed ghc from buildinput
-Date: Thu, 17 Nov 2022 16:04:38 +0000
-Message-ID: <201649.patch.b0012a85f5c7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Rebase
+Date: Thu, 17 Nov 2022 16:04:52 +0000
+Message-ID: <201649.closed.1668701092@nixpkgs.nixlore.dev>
 In-Reply-To: <201649@nixpkgs.nixlore.dev>
 References: <201649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201649/commits/b0012a85f5c7797980197d2fc6ebf564e458f42f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201649
 X-GitHub-Login: rschardt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/chordbook/default.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/servers/web-apps/chordbook/default.nix b/pkgs/servers/web-apps/chordbook/default.nix
-index 687ec27de8a6..4c21be533be6 100644
---- a/pkgs/servers/web-apps/chordbook/default.nix
-+++ b/pkgs/servers/web-apps/chordbook/default.nix
-@@ -16,7 +16,6 @@ haskell.lib.buildStackProject {
-   buildInputs = [ 
-     postgresql100 
-     zlib
--    ghc
-   ];
- 
-   meta = with lib; {
+Closed without merging.
