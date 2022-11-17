@@ -1,75 +1,34 @@
-From: "QuantMint" <quantmint@protonmail.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] wireshark: 4.0.3 -> 4.0.4
-Date: Thu, 17 Nov 2022 22:14:02 +0000
-Message-ID: <201686.patch.96bb6bc121e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] linux_xanmod: 6.1.22 -> 6.1.23
+Date: Thu, 17 Nov 2022 22:14:03 +0000
+Message-ID: <201686.patch.d67011c7e42a@nixpkgs.nixlore.dev>
 In-Reply-To: <201686@nixpkgs.nixlore.dev>
 References: <201686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201686/commits/96bb6bc121e1e5557b5fa3fe501236183e78f7dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201686/commits/d67011c7e42aa4eb7b91a5781f207a819540d8b2
 X-GitHub-Login: tim-tx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ddac6e045f121a12541d9faf3842a5868b204358)
+(cherry picked from commit e60a8a81a29d27159e6abfa3070703bb8f64307d)
 ---
- .../networking/sniffers/wireshark/default.nix   | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
-index 445acc8d6844..93b8598aecc2 100644
---- a/pkgs/applications/networking/sniffers/wireshark/default.nix
-+++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
-@@ -1,7 +1,7 @@
- { lib
- , stdenv
- , buildPackages
--, fetchurl
-+, fetchFromGitLab
- , pkg-config
- , pcre2
- , perl
-@@ -24,6 +24,7 @@
- , nghttp2
- , zlib
- , cmake
-+, ninja
- , makeWrapper
- , wrapGAppsHook
- , withQt ? true
-@@ -39,7 +40,7 @@ assert withQt -> qt5 != null;
- with lib;
- 
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index d708df0bcb1c..9495838d5b68 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -3,8 +3,8 @@
  let
--  version = "4.0.3";
-+  version = "4.0.4";
-   variant = if withQt then "qt" else "cli";
- in
- stdenv.mkDerivation {
-@@ -47,9 +48,11 @@ stdenv.mkDerivation {
-   inherit version;
-   outputs = [ "out" "dev" ];
- 
--  src = fetchurl {
--    url = "https://www.wireshark.org/download/src/all-versions/wireshark-${version}.tar.xz";
--    sha256 = "sha256-bFHhW8wK+5NzTmhtv/NU/9FZ9XC9KQS8u61vP+t+lRE=";
-+  src = fetchFromGitLab {
-+    repo = "wireshark";
-+    owner = "wireshark";
-+    rev = "v${version}";
-+    hash = "sha256-x7McplQVdLczTov+u9eqmT1Ons22KqRsCN65pUuwYGw=";
+   # These names are how they are designated in https://xanmod.org.
+   ltsVariant = {
+-    version = "6.1.22";
+-    hash = "sha256-eom3vlcbTTnVk+zcKja82mKmSmO8v0uqxccdA1VRj6s=";
++    version = "6.1.23";
++    hash = "sha256-yKbePeImBpDLXfexvGJdghSBr3j/oFKXeMuBAOtDqJ8=";
+     variant = "lts";
    };
- 
-   cmakeFlags = [
-@@ -66,8 +69,8 @@ stdenv.mkDerivation {
-   # Avoid referencing -dev paths because of debug assertions.
-   NIX_CFLAGS_COMPILE = [ "-DQT_NO_DEBUG" ];
- 
--  nativeBuildInputs = [ asciidoctor bison cmake flex makeWrapper pkg-config python3 perl ]
--    ++ optionals withQt [ qt5.wrapQtAppsHook wrapGAppsHook ];
-+  nativeBuildInputs = [ asciidoctor bison cmake ninja flex makeWrapper pkg-config python3 perl ]
-+    ++ lib.optionals withQt [ qt5.wrapQtAppsHook wrapGAppsHook ];
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
  
