@@ -1,56 +1,41 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "e-nikolov" <e-nikolov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kdenlive: cannot set pitch compensation because "MLT must be compiled with the rubberband library"
-Date: Thu, 17 Nov 2022 17:39:24 +0000
-Message-ID: <201654.c1318982833@nixpkgs.nixlore.dev>
-In-Reply-To: <201654@nixpkgs.nixlore.dev>
-References: <201654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] popcorntime: fix desktop launcher item
+Date: Thu, 17 Nov 2022 17:48:26 +0000
+Message-ID: <201657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201654#issuecomment-1318982833
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201657
+X-GitHub-Login: e-nikolov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A quick attempt didn't help:
+###### Description of changes
 
-```
-diff --git a/pkgs/development/libraries/mlt/default.nix b/pkgs/development/libraries/mlt/default.nix
-index bd83e1caf57..f57ac10468b 100644
---- a/pkgs/development/libraries/mlt/default.nix
-+++ b/pkgs/development/libraries/mlt/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchFromGitHub, makeWrapper
- , SDL, ffmpeg_4, frei0r, libjack2, libdv, libsamplerate, libexif
- , libvorbis, libxml2, movit, pkg-config, sox, fftw, opencv4, SDL2
--, gtk2, gitUpdater, libebur128
-+, gtk2, gitUpdater, libebur128, rubberband
- , jack2, ladspa-sdk, swig, which, ncurses
- , enablePython ? false, python3
- }:
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     SDL ffmpeg_4 frei0r libjack2 libdv libsamplerate libvorbis libxml2.dev
-     movit sox libexif gtk2 fftw libebur128 opencv4 SDL2 jack2
--    ladspa-sdk
-+    ladspa-sdk rubberband
-   ] ++ lib.optional enablePython ncurses;
- 
-   nativeBuildInputs = [ pkg-config makeWrapper which ]
-```
-It says:
-```
-plugin not available: "ladspa"
-plugin not available: "ladspa"
-plugin not available: "ladspa"
-plugin not available: "movit.unsharp_mask"
-plugin not available: "rbpitch"
-plugin not available: "rbpitch"
-plugin not available: "region"
-plugin not available: "timewarp"
-plugin not available: "opencv.tracker"
-plugin not available: "region"
-plugin not available: "region"
-```
+This PR adds a desktop launcher item for popcorntime.
 
-`rbpitch` is the `mlt` `rubberband` plugin. But strangely, it also does't find `ladspa` and `movit` plugins, which are clearly present in the `mlt` `buildDepends`. Or are these also broken?
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/201657
+base-commit: de60d387a0e5737375ee61848872b1c8353f945e
