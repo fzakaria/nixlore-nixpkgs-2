@@ -1,36 +1,64 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/dbus: Clean up
-Date: Thu, 17 Nov 2022 15:56:24 +0000
-Message-ID: <201647@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/dbus: Remove socketActivated option removal warning
+Date: Thu, 17 Nov 2022 15:56:25 +0000
+Message-ID: <201647.patch.65ddb0ef06ab@nixpkgs.nixlore.dev>
+In-Reply-To: <201647@nixpkgs.nixlore.dev>
+References: <201647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201647/commits/65ddb0ef06abcd733bbed124ea2594b6491abd73
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+It has been removed since 21.05:
 
-cc @NixOS/freedesktop
-
-###### Things done
-
-- [x] Run GNOME VM with this change.
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/NixOS/nixpkgs/commit/f292a27f442d10de4827800d064a3a8c64d05cee
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201647
-base-commit: e2c91016fef1aae1c21a285c98f29a3d9dd103cd
+ nixos/modules/services/system/dbus.nix | 20 +-------------------
+ 1 file changed, 1 insertion(+), 19 deletions(-)
+
+diff --git a/nixos/modules/services/system/dbus.nix b/nixos/modules/services/system/dbus.nix
+index c0de00bb914c..3cfdd74ea38e 100644
+--- a/nixos/modules/services/system/dbus.nix
++++ b/nixos/modules/services/system/dbus.nix
+@@ -1,6 +1,6 @@
+ # D-Bus configuration and system bus daemon.
+ 
+-{ config, lib, options, pkgs, ... }:
++{ config, lib, pkgs, ... }:
+ 
+ with lib;
+ 
+@@ -65,30 +65,12 @@ in
+         '';
+         default = "disabled";
+       };
+-
+-      socketActivated = mkOption {
+-        type = types.nullOr types.bool;
+-        default = null;
+-        visible = false;
+-        description = lib.mdDoc ''
+-          Removed option, do not use.
+-        '';
+-      };
+     };
+   };
+ 
+   ###### implementation
+ 
+   config = mkIf cfg.enable {
+-    warnings = optional (cfg.socketActivated != null) (
+-      let
+-        files = showFiles options.services.dbus.socketActivated.files;
+-      in
+-        "The option 'services.dbus.socketActivated' in ${files} no longer has"
+-        + " any effect and can be safely removed: the user D-Bus session is"
+-        + " now always socket activated."
+-    );
+-
+     environment.systemPackages = [ pkgs.dbus.daemon pkgs.dbus ];
+ 
+     environment.etc."dbus-1".source = configDir;
