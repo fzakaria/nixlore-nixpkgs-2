@@ -1,28 +1,27 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "jocelynthode" <jocelynthode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fishPlugins.colored-man-pages: init at unstable-2022-04-30
-Date: Thu, 17 Nov 2022 16:24:19 +0000
-Message-ID: <201645.c1318886274@nixpkgs.nixlore.dev>
-In-Reply-To: <201645@nixpkgs.nixlore.dev>
-References: <201645@nixpkgs.nixlore.dev>
+Date: Thu, 17 Nov 2022 16:25:49 +0000
+Message-ID: <201645.rc1025417450@nixpkgs.nixlore.dev>
+In-Reply-To: <201645.rc1025412741@nixpkgs.nixlore.dev>
+References: <201645@nixpkgs.nixlore.dev> <201645.rc1025412741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201645#issuecomment-1318886274
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201645#discussion_r1025417450
+X-GitHub-Login: jocelynthode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested and confirmed to work, with:
+> diff --git a/pkgs/shells/fish/plugins/colored-man-pages.nix b/pkgs/shells/fish/plugins/colored-man-pages.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +    sha256 = "0ifqdbaw09hd1ai0ykhxl8735fcsm0x2fwfzsk7my2z52ds60bwa";
+> +  };
+> +
+> +  meta = {
+> +    description = "Fish shell plugin to colorize man pages";
+> +    homepage = "https://github.com/PatrickF1/colored_man_pages.fish";
+> +    license = lib.licenses.mit;
+> +  };
 
-```sh
-~/src/nixpkgs add-color-man-pages ≡
-❯ nix build --impure --expr 'with import ./. {}; wrapFish {
-    pluginPkgs = [ fishPlugins.colored-man-pages ];
-  }'
-~/src/nixpkgs add-color-man-pages ≡
-❯ ./result/bin/fish
-~/src/nixpkgs add-color-man-pages ≡
-❯ man less
-```
-
-The man page is then coloured as expected :+1:
+Done :)
