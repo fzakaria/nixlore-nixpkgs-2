@@ -1,26 +1,35 @@
-From: "ekimber" <ekimber@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package Request: wgnord (nordvpn wireguard script)
-Date: Thu, 17 Nov 2022 01:01:47 +0000
-Message-ID: <201573@nixpkgs.nixlore.dev>
+Subject: flutter: Packaging the Flutter engine
+Date: Thu, 17 Nov 2022 01:20:03 +0000
+Message-ID: <201574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201573
-X-GitHub-Login: ekimber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201574
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Project description**
-I've tried packaging [this script](https://github.com/phirecc/wgnord) myself but as a complete newbie to Nix, I didn't get anywhere with it. It is a convenient way to connect to Nord VPN without installing any closed source packages. It seems the nordlynx "protocol" is essentially vanilla wireguard with a special private key retrieved through an API.
+At the moment, the Flutter package uses the prebuilt engine from Google, downloaded by the SDK.
+This is not ideal, as prebuilt engine artifacts require patching for Nix(OS) compatibility.
 
-I have seen issue #132082 but I think this could be a good free alternative for anyone wanting to connect to Nord VPN with wireguard.
+It'd be great if we could build the Flutter engine from source.
+
+Useful references:
+
+- https://github.com/flutter/flutter/wiki/Setting-up-the-Engine-development-environment
+- https://github.com/flutter/flutter/wiki/Compiling-the-engine
+- https://github.com/flutter/engine/blob/dda667f8f093599e99a81124fc5b578fe9b13134/CONTRIBUTING.md
 
 **Metadata**
 
-* homepage URL: https://github.com/phirecc/wgnord
-* source URL: https://github.com/phirecc/wgnord
-* license: not stated
-* platforms: linux
+* homepage URL: https://github.com/flutter/engine
+* source URL: https://github.com/flutter/engine
+* license: bsd
+* platforms: linux, darwin
+
+(cc: @mkg20001 @dotlambda)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/201573
+GitHub: https://github.com/NixOS/nixpkgs/issues/201574
