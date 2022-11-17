@@ -1,15 +1,24 @@
-From: "robryk" <robryk@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/security/wrappers: simplifications and a fix for #98863
-Date: Thu, 17 Nov 2022 19:37:06 +0000
-Message-ID: <199599.c1319110821@nixpkgs.nixlore.dev>
-In-Reply-To: <199599@nixpkgs.nixlore.dev>
-References: <199599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jami: 20220825.0828.c10f01f -> 20221031.1308.130cc26
+Date: Thu, 17 Nov 2022 21:50:17 +0000
+Message-ID: <199821.rc1025768276@nixpkgs.nixlore.dev>
+In-Reply-To: <199821.patch.6b237a4a0688@nixpkgs.nixlore.dev>
+References: <199821@nixpkgs.nixlore.dev> <199821.patch.6b237a4a0688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199599#issuecomment-1319110821
-X-GitHub-Login: robryk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199821#discussion_r1025768276
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure what is the store in the installer prepopulated with. If it had all the build dependencies of its contents, this would not be a problem -- it would always have stdenv in it. If it has only runtime dependencies, then we are already in a lot of trouble: `grep '\.override' nixos -R` in nixpkgs shows many places where a config entry is used to override a parameter of a derivation that build from sources that need to be fetched (and which would be absent from the store in that scenario), regardless of the dependency on stdenv.
+> diff --git a/pkgs/applications/networking/instant-messengers/jami/client.nix b/pkgs/applications/networking/instant-messengers/jami/client.nix
+> @@ -21,17 +21,17 @@
+>  , qtsvg
+>  , qtwebengine
+>  , qtwebchannel
+> -, withWebengine ? true
+> +# https://git.jami.net/savoirfairelinux/jami-client-qt/-/issues/881
+> +# , withWebengine ? false
+
+https://git.jami.net/savoirfairelinux/jami-client-qt/-/commit/9b2dbb64eaa9256f800dfa69d897545f4b0affd2
