@@ -1,17 +1,29 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] stdenv: support opt-in __structuredAttrs
-Date: Thu, 17 Nov 2022 21:13:21 +0000
-Message-ID: <175649.c1319213268@nixpkgs.nixlore.dev>
-In-Reply-To: <175649@nixpkgs.nixlore.dev>
-References: <175649@nixpkgs.nixlore.dev>
+Date: Thu, 17 Nov 2022 21:14:47 +0000
+Message-ID: <175649.rc1025739216@nixpkgs.nixlore.dev>
+In-Reply-To: <175649.rc945235933@nixpkgs.nixlore.dev>
+References: <175649@nixpkgs.nixlore.dev> <175649.rc945235933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649#issuecomment-1319213268
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/175649#discussion_r1025739216
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I validated that (at least `bash`) does not produce a different result between the commits on this branch and the commit just before, when structured attributes is disabled. That gives me confidence that it at least doesn't regress non-structuredattrs builds.
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -174,6 +199,63 @@ addToSearchPath() {
+> [...]
+> +#
+> +# This is useful in generic setup code, which must (for now) support
+> +# both derivations with and without __structuredAttrs true, so the
+> +# variable may be an array or a space-separated string.
+> +#
+> +# Expressions for individual packages should simply switch to array
+> +# syntax when they switch to setting __structuredAttrs = true.
+> +_prepend() {
 
-(Checked using content-addressed builds to reduce noisy diffs, other than https://github.com/NixOS/nixpkgs/issues/151475 I didn't see any diffs -> glibc hash was different)
+How about renaming them to
+prependToVar
+appendToVar
