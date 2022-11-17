@@ -1,15 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gfal2: init at 2.22.2; gfal2-python: init at 1.12.2; gfal2-util: init at 1.8.1
-Date: Thu, 17 Nov 2022 12:04:40 +0000
-Message-ID: <200100.c1318537253@nixpkgs.nixlore.dev>
-In-Reply-To: <200100@nixpkgs.nixlore.dev>
-References: <200100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pre-commit-hooks: fix conditional dependency on tomli
+Date: Thu, 17 Nov 2022 12:23:42 +0000
+Message-ID: <200178.c1318560387@nixpkgs.nixlore.dev>
+In-Reply-To: <200178@nixpkgs.nixlore.dev>
+References: <200178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200100#issuecomment-1318537253
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200178#issuecomment-1318560387
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the Darwin build.
+So, can we merge?
