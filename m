@@ -1,36 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snappymail: 2.21.0 -> 2.21.3
-Date: Thu, 17 Nov 2022 03:16:59 +0000
-Message-ID: <201588.patch.fece6776ae87@nixpkgs.nixlore.dev>
-In-Reply-To: <201588@nixpkgs.nixlore.dev>
-References: <201588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: 251.8 -> 252.1
+Date: Thu, 17 Nov 2022 03:33:23 +0000
+Message-ID: <201558.c1318014552@nixpkgs.nixlore.dev>
+In-Reply-To: <201558@nixpkgs.nixlore.dev>
+References: <201558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201588/commits/fece6776ae87abe82fc86c887ed1adacf223c8e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201558#issuecomment-1318014552
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/snappymail/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks!
 
-diff --git a/pkgs/servers/snappymail/default.nix b/pkgs/servers/snappymail/default.nix
-index 3aae7b2d25c1..e8db05548070 100644
---- a/pkgs/servers/snappymail/default.nix
-+++ b/pkgs/servers/snappymail/default.nix
-@@ -2,11 +2,11 @@
- , dataPath ? "/var/lib/snappymail" }:
- stdenv.mkDerivation rec {
-   pname = "snappymail";
--  version = "2.21.0";
-+  version = "2.21.3";
- 
-   src = fetchurl {
-     url = "https://github.com/the-djmaze/snappymail/releases/download/v${version}/snappymail-${version}.tar.gz";
--    sha256 = "sha256-rJRNSlzGPNRFsvloTatB0o9uumbp18I15L5G6ms47EM=";
-+    sha256 = "sha256-lDtbbovgPuXOgNKkHN2EiDltgzSQCVNvN/Qw4FOUVwo=";
-   };
- 
-   sourceRoot = "snappymail";
+Looks like we've done the same conflict resolution (strictly speaking, one whitespace aside), so this looks good to me :)
+
+My previous stable update broke a couple of things though so I'm probably not well placed to approve anything at this point, and will leave it to others after 22.11 branched out -- we're not there yet as far as I can see so this will have to wait a bit.
