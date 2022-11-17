@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] melt: 0.4.1 -> 0.5.0
-Date: Thu, 17 Nov 2022 02:06:28 +0000
-Message-ID: <199372.merged.1668650788@nixpkgs.nixlore.dev>
-In-Reply-To: <199372@nixpkgs.nixlore.dev>
-References: <199372@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_2.1.7-2022-10-27_=E2=86=92_2.1.7-2?= =?utf-8?q?022-11-08?=
+Date: Thu, 17 Nov 2022 06:59:04 +0000
+Message-ID: <199291.c1318176539@nixpkgs.nixlore.dev>
+In-Reply-To: <199291@nixpkgs.nixlore.dev>
+References: <199291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199372
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199291#issuecomment-1318176539
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c089e2b91735c3ef073f0909e240289cccc1e488.
+@hmenke mind looking at this one like the last ZFS unstable merge request? I've tested it through 4 kernel updates already.
