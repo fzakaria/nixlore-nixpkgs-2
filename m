@@ -1,26 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "rapenne-s" <rapenne-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox, thunderbird, librewolf: Enable wayland support by default
-Date: Thu, 17 Nov 2022 10:51:23 +0000
-Message-ID: <201359.rc1025035384@nixpkgs.nixlore.dev>
-In-Reply-To: <201359.patch.c156bdf40d2f@nixpkgs.nixlore.dev>
-References: <201359@nixpkgs.nixlore.dev> <201359.patch.c156bdf40d2f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] gpxsee: 11.6 -> 11.8
+Date: Thu, 17 Nov 2022 11:07:13 +0000
+Message-ID: <201440.c1318468897@nixpkgs.nixlore.dev>
+In-Reply-To: <201440@nixpkgs.nixlore.dev>
+References: <201440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201359#discussion_r1025035384
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201440#issuecomment-1318468897
+X-GitHub-Login: rapenne-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -1462,6 +1465,7 @@ mapAliases ({
->    tftp_hpa = throw "'tftp_hpa' has been renamed to/replaced by 'tftp-hpa'"; # Converted to throw 2022-02-22
->    thunderbird-68 = throw "Thunderbird 68 reached end of life with its final release 68.12.0 on 2020-08-25";
->    thunderbird-bin-68 = thunderbird-68;
-> +  thunderbird-wayland = thunderbird;
+Result of `nixpkgs-review pr 201440` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  thunderbird-wayland = thunderbird; # Added 2022-11-15
-```
+  3 packages built:
 
-pushing an update in a second.
+- gpxsee (gpxsee-qt5)
+- gpxsee-qt6
+- qt6Packages.qtpbfimageplugin
