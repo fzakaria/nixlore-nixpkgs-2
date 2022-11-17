@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ymarkus" <ymarkus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jami: 20220825.0828.c10f01f -> 20221031.1308.130cc26
-Date: Thu, 17 Nov 2022 07:44:11 +0000
-Message-ID: <199821.c1318217624@nixpkgs.nixlore.dev>
-In-Reply-To: <199821@nixpkgs.nixlore.dev>
-References: <199821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ckan: 1.31.0 -> 1.31.2
+Date: Thu, 17 Nov 2022 08:47:10 +0000
+Message-ID: <199925.r1183884618@nixpkgs.nixlore.dev>
+In-Reply-To: <199925@nixpkgs.nixlore.dev>
+References: <199925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199821#issuecomment-1318217624
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199925#pullrequestreview-1183884618
+X-GitHub-Login: ymarkus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/679
+LGTM!
+
+Reviewed-by: ymarkus <ymarkus@users.noreply.github.com>
