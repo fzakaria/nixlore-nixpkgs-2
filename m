@@ -1,62 +1,29 @@
-From: "leifhelm" <leifhelm@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Argyllcms udev rules do not work
-Date: Thu, 17 Nov 2022 10:44:24 +0000
-Message-ID: <201612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Cleanup
+Date: Thu, 17 Nov 2022 10:57:19 +0000
+Message-ID: <201611.rc1025041558@nixpkgs.nixlore.dev>
+In-Reply-To: <201611.rc1025024959@nixpkgs.nixlore.dev>
+References: <201611@nixpkgs.nixlore.dev> <201611.rc1025024959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201612
-X-GitHub-Login: leifhelm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201611#discussion_r1025041558
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I added `argyllcms` to the udev packages and then the system could not build.
+> diff --git a/pkgs/tools/networking/xxh/default.nix b/pkgs/tools/networking/xxh/default.nix
+> @@ -1,19 +1,16 @@
+> [...]
+> +, python3
+>  , openssh
+>  , nixosTests
+> -, pythonOlder
+>  }:
+>  
+> -buildPythonApplication rec{
+> +python3.pkgs.buildPythonApplication rec{
 
+but this is a application, not a library
 
-
-
-
-### Steps To Reproduce
-Nixos configuration:
-```nix
-{
-    services.udev.packages = [ pkgs.argyllcms ];
-}
-```
-### Expected behavior
-The system builds.
-
-### Additional context
-With
-```bash
-    sed -i '/udev-acl/d;/usb_id/d;/usb-db/d' usb/55-Argyll.rules
-```
-in `pkgs/tools/graphics/argyllcms/default.nix` it works.
-Error message 1:
-```
-Checking that all programs called by relative paths in udev rules exist in /nix/store/z5qg6m93yv2wsij772rsljah3ahw1m8b-systemd-251.5/lib/udev... FAIL
-usb_id is called in udev rules but not installed by udev
-```
-Error message 2:
-```
-Checking that all programs called by relative paths in udev rules exist in /nix/store/z5qg6m93yv2wsij772rsljah3ahw1m8b-systemd-251.5/lib/udev... FAIL
-usb-db is called in udev rules but not installed by udev
-```
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-nix run nixpkgs#nix-info -- -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.0.6, NixOS, 22.11 (Raccoon), 22.11.20221104.dirty`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/201612
+@pasqui23 opinions?
