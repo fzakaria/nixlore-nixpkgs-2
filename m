@@ -1,13 +1,13 @@
-From: "booklearner" <booklearner@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/alps: add hardening, extensible options, test
-Date: Thu, 17 Nov 2022 16:29:17 +0000
-Message-ID: <201521.rc1025421415@nixpkgs.nixlore.dev>
-In-Reply-To: <201521.patch.9820effbbaed@nixpkgs.nixlore.dev>
-References: <201521@nixpkgs.nixlore.dev> <201521.patch.9820effbbaed@nixpkgs.nixlore.dev>
+Date: Thu, 17 Nov 2022 16:46:35 +0000
+Message-ID: <201521.rc1025441236@nixpkgs.nixlore.dev>
+In-Reply-To: <201521.rc1025421415@nixpkgs.nixlore.dev>
+References: <201521@nixpkgs.nixlore.dev> <201521.rc1025421415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201521#discussion_r1025421415
-X-GitHub-Login: booklearner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201521#discussion_r1025441236
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      '';
 > +      networking.firewall.allowedTCPPorts = [ 25 465 993 ];
 
-I realize this is just the test but do we need to allow port `25` here? AFAIK we're using smtps and only using `465`
+Probably not, but it's common practice to open port 25 if there is a mail server running. Most other NixOS tests that use a mailserver also open port 25.
