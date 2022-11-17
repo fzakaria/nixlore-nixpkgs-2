@@ -1,51 +1,40 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana: 9.2.4 -> 9.2.5
-Date: Thu, 17 Nov 2022 22:13:04 +0000
-Message-ID: <201687.patch.9efa42244cf6@nixpkgs.nixlore.dev>
-In-Reply-To: <201687@nixpkgs.nixlore.dev>
-References: <201687@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] linux: 4.14.311 -> 4.14.312
+Date: Thu, 17 Nov 2022 22:13:05 +0000
+Message-ID: <201686.patch.83f05c92c430@nixpkgs.nixlore.dev>
+In-Reply-To: <201686@nixpkgs.nixlore.dev>
+References: <201686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201687/commits/9efa42244cf68316a89d7554e1fa90c903644ee7
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201686/commits/83f05c92c430589a6acaf2551a45333ae4e0bc31
+X-GitHub-Login: tim-tx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/grafana/grafana/releases/tag/v9.2.5
+(cherry picked from commit 4615daf33930398af7fe4c7b7f0364bb6a65e23e)
 ---
- pkgs/servers/monitoring/grafana/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-index a6ae94bf74ac..33ac32993f45 100644
---- a/pkgs/servers/monitoring/grafana/default.nix
-+++ b/pkgs/servers/monitoring/grafana/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+index ae8e8125bf50..4e1912d6e9f5 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+@@ -3,7 +3,7 @@
+ with lib;
  
- buildGoModule rec {
-   pname = "grafana";
--  version = "9.2.4";
-+  version = "9.2.5";
+ buildLinux (args // rec {
+-  version = "4.14.311";
++  version = "4.14.312";
  
-   excludedPackages = [ "alert_webhook_listener" "clean-swagger" "release_publisher" "slow_proxy" "slow_proxy_mac" "macaron" "devenv" ];
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
  
-@@ -10,15 +10,15 @@ buildGoModule rec {
-     rev = "v${version}";
-     owner = "grafana";
-     repo = "grafana";
--    sha256 = "sha256-kiKMyfwQi7rULTH+AVA0O+dBz4AvZcHVi9mWN4kOt5Y=";
-+    sha256 = "sha256-9vMGC40iBl21cnKCrUosHQTf7tju1Nj2v4+yoX6jHwo=";
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "1mbwrgjz575qxg4gwi2fxc94kprmiblwap3jix0mj4887zllqgw0";
++    sha256 = "03bwrnm7z8jxxn681dd5jffrj76l14ngkcccfgbg1p4a0471q436";
    };
- 
-   srcStatic = fetchurl {
-     url = "https://dl.grafana.com/oss/release/grafana-${version}.linux-amd64.tar.gz";
--    sha256 = "sha256-lNnL6ggSCpxRwp3+ZsjIXvgXrwOzzrULuxsrsu47wHs=";
-+    sha256 = "sha256-DfmU3xMVZtWBHrgCbC+tTzDrFWLB2bfJE+fXSkmPgO8=";
-   };
- 
--  vendorSha256 = "sha256-2DO0eAKSJzavOKKHIl3beQhBhuARm7ccwwDODPByL4Y=";
-+  vendorSha256 = "sha256-dPvXVMfTBeCEaxRH3mj0mqBWikE3tcEcQfOMFMfBD6o=";
- 
-   nativeBuildInputs = [ wire ];
- 
+ } // (args.argsOverride or {}))
