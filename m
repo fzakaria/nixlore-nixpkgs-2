@@ -1,13 +1,13 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "ocfox" <ocfox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cargo-cyclonedx: init at 0.3.7
-Date: Thu, 17 Nov 2022 12:08:20 +0000
-Message-ID: <199406.rc1025107217@nixpkgs.nixlore.dev>
+Date: Thu, 17 Nov 2022 12:19:03 +0000
+Message-ID: <199406.rc1025117313@nixpkgs.nixlore.dev>
 In-Reply-To: <199406.rc1025082363@nixpkgs.nixlore.dev>
 References: <199406@nixpkgs.nixlore.dev> <199406.rc1025082363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199406#discussion_r1025107217
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199406#discussion_r1025117313
+X-GitHub-Login: ocfox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-xr3YNjQp+XhIWIqJ1rPUyM9mbtWGExlFEj28/SB8vfE=";
 > +  };
 
-I'm not sure I understand what you mean. From what I can see, the source does exist and it builds sucessfully. Is that not true on your local machien? Or are you saying that fetchCrate is generally preferred to fetchFromGithub for Rust packages?
+Sorry, I made a mistake. It can indeed be built successfully.
