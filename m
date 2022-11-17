@@ -1,33 +1,32 @@
-From: "techknowlogick" <techknowlogick@gitea.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] consul: 1.14.2 -> 1.14.3
-Date: Thu, 17 Nov 2022 22:14:18 +0000
-Message-ID: <201686.patch.a8b4505e50b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] consul: 1.14.3 -> 1.14.4
+Date: Thu, 17 Nov 2022 22:14:19 +0000
+Message-ID: <201686.patch.5dd928dc0b47@nixpkgs.nixlore.dev>
 In-Reply-To: <201686@nixpkgs.nixlore.dev>
 References: <201686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201686/commits/a8b4505e50b6369f27fe457e1c43fc8432a2ed51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201686/commits/5dd928dc0b476aa45ef06f7f6482f5145e575291
 X-GitHub-Login: tim-tx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hashicorp/consul/compare/v1.14.2...v1.14.3
-(cherry picked from commit 4a81778866439f47fa66bbe81142a47513a443b4)
+(cherry picked from commit 5a1f956291cbfbb0583c9d74a26099d19de52626)
 ---
  pkgs/servers/consul/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/servers/consul/default.nix b/pkgs/servers/consul/default.nix
-index 1f454f9edf14..dab2d0ba45ae 100644
+index dab2d0ba45ae..cc2fa4be2745 100644
 --- a/pkgs/servers/consul/default.nix
 +++ b/pkgs/servers/consul/default.nix
 @@ -2,7 +2,7 @@
  
  buildGoModule rec {
    pname = "consul";
--  version = "1.14.2";
-+  version = "1.14.3";
+-  version = "1.14.3";
++  version = "1.14.4";
    rev = "v${version}";
  
    # Note: Currently only release tags are supported, because they have the Consul UI
@@ -35,8 +34,8 @@ index 1f454f9edf14..dab2d0ba45ae 100644
      owner = "hashicorp";
      repo = pname;
      inherit rev;
--    sha256 = "sha256-fSEQZ+F3b8l1F/80A4hDPHE7kZMPARQXt/PJg/m4Srw=";
-+    sha256 = "sha256-zTsFLBd+7G+8HT8EGLSQaMhFfh/7s1tfu2gZtIMbkDs=";
+-    sha256 = "sha256-zTsFLBd+7G+8HT8EGLSQaMhFfh/7s1tfu2gZtIMbkDs=";
++    sha256 = "sha256-aPJcb7nIjNIT5Bt/On+KFHHA2bNBO4y7HDFpsjhh8j0=";
    };
  
    passthru.tests.consul = nixosTests.consul;
@@ -44,8 +43,8 @@ index 1f454f9edf14..dab2d0ba45ae 100644
    # has a split module structure in one repo
    subPackages = ["." "connect/certgen"];
  
--  vendorSha256 = "sha256-4tidE6LKYhi8ilM08Rn3F5snhxebdgOOeSrIIkXZ384=";
-+  vendorSha256 = "sha256-tekrveDmUq6qYafRMm7knxp9+FevaDbu4DZusO6KDtA=";
+-  vendorSha256 = "sha256-tekrveDmUq6qYafRMm7knxp9+FevaDbu4DZusO6KDtA=";
++  vendorHash = "sha256-g7Pi/wOjClwcuqeHQjhqBtnORArx1G4Znqvfl0bf3V4=";
  
    doCheck = false;
  
