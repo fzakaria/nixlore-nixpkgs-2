@@ -1,36 +1,17 @@
-From: "lugeha" <lugeha@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: flexoptix-app 5.13.0 -> 5.13.1
-Date: Thu, 17 Nov 2022 23:17:38 +0000
-Message-ID: <201695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pywick: mark broken due to missing dependencies
+Date: Thu, 17 Nov 2022 23:19:18 +0000
+Message-ID: <201694.c1319336248@nixpkgs.nixlore.dev>
+In-Reply-To: <201694@nixpkgs.nixlore.dev>
+References: <201694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201695
-X-GitHub-Login: lugeha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201694#issuecomment-1319336248
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+Since the stale PR first attempting to add it (#165715), `albumentations` has added even more dependencies, including on `python3Packages.imgaug` which is broken due to not having been updated to a recent `skimage` , so it likely isn't possible right now.
 
-- [+] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
-
-- [+] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: flexoptix-app
-
-current version: 5.13.0
-desired version: 5.13.1
-
-###### Notify maintainers
-
-maintainers: Janne Heß <janne@hess.ooo>
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
-5.13.0 is no longer available for download.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/201695
+~I have a PR to add prodict in #189748 but it was never reviewed.~
