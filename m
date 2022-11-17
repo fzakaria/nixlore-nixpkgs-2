@@ -1,182 +1,150 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] dwarf-fortress: add `settings`
-Date: Thu, 17 Nov 2022 00:11:16 +0000
-Message-ID: <201568.patch.cff44486bc58@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] dwarf-fortress.dfhack: updates and fixes
+Date: Thu, 17 Nov 2022 00:11:17 +0000
+Message-ID: <201568.patch.e786b3ec21bd@nixpkgs.nixlore.dev>
 In-Reply-To: <201568@nixpkgs.nixlore.dev>
 References: <201568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201568/commits/cff44486bc580eb18d243002409c1caabd600964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201568/commits/e786b3ec21bd7a722d7eb4839baaf941f8de061a
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a `settings` argument to the wrapper allowing to override settings
-in `data/init/*.txt`.
----
- pkgs/games/dwarf-fortress/lazy-pack.nix       |  2 +-
- pkgs/games/dwarf-fortress/wrapper/default.nix | 96 ++++++++++++-------
- 2 files changed, 64 insertions(+), 34 deletions(-)
+Updates the release number for the latest two DF versions, and fixes some
+older ones.
 
-diff --git a/pkgs/games/dwarf-fortress/lazy-pack.nix b/pkgs/games/dwarf-fortress/lazy-pack.nix
-index b34dbd3c74b8..17037dbdb278 100644
---- a/pkgs/games/dwarf-fortress/lazy-pack.nix
-+++ b/pkgs/games/dwarf-fortress/lazy-pack.nix
-@@ -19,7 +19,7 @@
- , theme ? themes.phoebus
-   # General config options:
- , enableIntro ? true
--, enableTruetype ? true
-+, enableTruetype ? null # defaults to 24, see init.txt
- , enableFPS ? false
- , enableTextMode ? false
- , enableSound ? true
-diff --git a/pkgs/games/dwarf-fortress/wrapper/default.nix b/pkgs/games/dwarf-fortress/wrapper/default.nix
-index e35575a8e73a..89f980f8d5bc 100644
---- a/pkgs/games/dwarf-fortress/wrapper/default.nix
-+++ b/pkgs/games/dwarf-fortress/wrapper/default.nix
-@@ -4,6 +4,7 @@
- , substituteAll
- , runCommand
- , coreutils
-+, gawk
- , dwarf-fortress
- , dwarf-therapist
- , enableDFHack ? false
-@@ -19,10 +20,14 @@
- , extraPackages ? [ ]
-   # General config options:
- , enableIntro ? true
--, enableTruetype ? true
-+, enableTruetype ? null # defaults to 24, see init.txt
- , enableFPS ? false
- , enableTextMode ? false
- , enableSound ? true
-+# An attribute set of settings to override in data/init/*.txt.
-+# For example, `init.FOO = true;` is translated to `[FOO:YES]` in init.txt
-+, settings ? { }
-+# TODO world-gen.txt, interface.txt require special logic
- }:
+Notable change from 0.47.05-r7: dfhack.init was moved into
+dfhack-config/init.
+
+https://github.com/DFHack/dfhack/releases/tag/0.47.05-r7
+
+https://github.com/DFHack/dfhack/releases/tag/0.47.04-r5
+---
+ pkgs/games/dwarf-fortress/dfhack/default.nix  | 31 +++++++++++++------
+ .../dfhack/fix-stonesense.patch               | 23 --------------
+ pkgs/games/dwarf-fortress/twbt/default.nix    |  8 ++---
+ 3 files changed, 26 insertions(+), 36 deletions(-)
+ delete mode 100644 pkgs/games/dwarf-fortress/dfhack/fix-stonesense.patch
+
+diff --git a/pkgs/games/dwarf-fortress/dfhack/default.nix b/pkgs/games/dwarf-fortress/dfhack/default.nix
+index 57bbf0e11625..ca7ddf4e16b5 100644
+--- a/pkgs/games/dwarf-fortress/dfhack/default.nix
++++ b/pkgs/games/dwarf-fortress/dfhack/default.nix
+@@ -2,6 +2,7 @@
+ , buildEnv
+ , lib
+ , fetchFromGitHub
++, fetchpatch
+ , cmake
+ , writeScriptBin
+ , perl
+@@ -64,22 +65,24 @@ let
+       prerelease = true;
+     };
+     "0.47.04" = {
+-      dfHackRelease = "0.47.04-r2";
+-      sha256 = "18ppn1dqaxi6ahjzsvb9kw70rvca106a1hibhzc4rxmraypnqb89";
+-      xmlRev = "036b662a1bbc96b4911f3cbe74dfa1243b6459bc";
++      dfHackRelease = "0.47.04-r5";
++      sha256 = "sha256-0s+/LKbqsS/mrxKPDeniqykE5+Gy3ZzCa8yEDzMyssY=";
++      xmlRev = "be0444cc165a1abff053d5893dc1f780f06526b7";
+       prerelease = false;
+     };
+     "0.47.05" = {
+-      dfHackRelease = "0.47.05-r1";
+-      sha256 = "sha256-B0iv7fpIcnaO8sx9wPqI7/WuyLK15p8UYlYIcF5F5bw=";
+-      xmlRev = "11c379ffd31255f2a1415d98106114a46245e1c3";
++      dfHackRelease = "0.47.05-r7";
++      sha256 = "sha256-vBKUTSjfCnalkBzfjaIKcxUuqsGGOTtoJC1RHJIDlNc=";
++      xmlRev = "f5019a5c6f19ef05a28bd974c3e8668b78e6e2a4";
+       prerelease = false;
+     };
  
- let
-@@ -35,27 +40,65 @@ let
-     then builtins.getAttr theme themes
-     else theme;
- 
--  unBool = b: if b then "YES" else "NO";
-+  baseEnv = buildEnv {
-+    name = "dwarf-fortress-base-env-${dwarf-fortress.dfVersion}";
- 
--  # These are in inverse order for first packages to override the next ones.
--  themePkgs = lib.optional (theme != null) ptheme;
--  pkgs = lib.optional enableDFHack dfhack_
--    ++ lib.optional enableSoundSense soundSense
--    ++ lib.optionals enableTWBT [ twbt.lib twbt.art ]
--    ++ [ dwarf-fortress ];
-+    # These are in inverse order for first packages to override the next ones.
-+    paths = extraPackages
-+         ++ lib.optional (theme != null) ptheme
-+         ++ lib.optional enableDFHack dfhack_
-+         ++ lib.optional enableSoundSense soundSense
-+         ++ lib.optionals enableTWBT [ twbt.lib twbt.art ]
-+         ++ [ dwarf-fortress ];
- 
--  config = runCommand "dwarf-fortress-config" { } (''
-+    ignoreCollisions = true;
-+  };
-+
-+  settings_ = lib.recursiveUpdate {
-+    init = {
-+      PRINT_MODE = if enableTextMode then "TEXT" else if enableTWBT then "TWBT" else null;
-+      INTRO = enableIntro;
-+      TRUETYPE = enableTruetype;
-+      FPS = enableFPS;
-+      SOUND = enableSound;
-+    };
-+  } settings;
-+
-+  forEach = attrs: f: lib.concatStrings (lib.mapAttrsToList f attrs);
-+
-+  toTxt = v:
-+    if lib.isBool v then if v then "YES" else "NO"
-+    else if lib.isInt v then toString v
-+    else if lib.isString v then v
-+    else throw "dwarf-fortress: unsupported configuration value ${toString v}";
-+
-+  config = runCommand "dwarf-fortress-config" {
-+    nativeBuildInputs = [ gawk ];
-+  } (''
-     mkdir -p $out/data/init
--  '' + (if (theme != null) then ''
--    cp ${ptheme}/data/init/init.txt $out/data/init/init.txt
--  '' else ''
--    cp ${dwarf-fortress}/data/init/init.txt $out/data/init/init.txt
--  '') + lib.optionalString enableDFHack ''
-+
-+    edit_setting() {
-+      v=''${v//'&'/'\&'}
-+      if ! gawk -i inplace -v RS='\r?\n' '
-+        { n += sub("\\[" ENVIRON["k"] ":[^]]*\\]", "[" ENVIRON["k"] ":" ENVIRON["v"] "]"); print }
-+        END { exit(!n) }
-+      ' "$out/$file"; then
-+        echo "error: no setting named '$k' in $file" >&2
-+        exit 1
-+      fi
-+    }
-+  '' + forEach settings_ (file: kv: ''
-+    file=data/init/${lib.escapeShellArg file}.txt
-+    cp ${baseEnv}/"$file" "$out/$file"
-+  '' + forEach kv (k: v: lib.optionalString (v != null) ''
-+    export k=${lib.escapeShellArg k} v=${lib.escapeShellArg (toTxt v)}
-+    edit_setting
-+  '')) + lib.optionalString enableDFHack ''
-     mkdir -p $out/hack
- 
-     # Patch the MD5
--    orig_md5=$(cat "${dwarf-fortress}/hash.md5.orig")
--    patched_md5=$(cat "${dwarf-fortress}/hash.md5")
-+    orig_md5=$(< "${dwarf-fortress}/hash.md5.orig")
-+    patched_md5=$(< "${dwarf-fortress}/hash.md5")
-     input_file="${dfhack_}/hack/symbols.xml"
-     output_file="$out/hack/symbols.xml"
- 
-@@ -66,26 +109,13 @@ let
-     echo "  Replace: $patched_md5"
- 
-     substitute "$input_file" "$output_file" --replace "$orig_md5" "$patched_md5"
--  '' + lib.optionalString enableTWBT ''
--    substituteInPlace $out/data/init/init.txt \
--      --replace '[PRINT_MODE:2D]' '[PRINT_MODE:TWBT]'
--  '' +
--  lib.optionalString enableTextMode ''
--    substituteInPlace $out/data/init/init.txt \
--      --replace '[PRINT_MODE:2D]' '[PRINT_MODE:TEXT]'
--  '' + ''
--    substituteInPlace $out/data/init/init.txt \
--      --replace '[INTRO:YES]' '[INTRO:${unBool enableIntro}]' \
--      --replace '[TRUETYPE:24]' '[TRUETYPE:${unBool enableTruetype}]' \
--      --replace '[FPS:NO]' '[FPS:${unBool enableFPS}]' \
--      --replace '[SOUND:YES]' '[SOUND:${unBool enableSound}]'
-   '');
- 
-+  # This is a separate environment because the config files to modify may come
-+  # from any of the paths in baseEnv.
-   env = buildEnv {
-     name = "dwarf-fortress-env-${dwarf-fortress.dfVersion}";
--
--    paths = extraPackages ++ [ config ] ++ themePkgs ++ pkgs;
--
-+    paths = [ config baseEnv ];
-     ignoreCollisions = true;
-   };
- in
-@@ -118,7 +148,7 @@ stdenv.mkDerivation {
-   runSoundSense = ./soundSense.in;
- 
-   passthru = {
--    inherit dwarf-fortress dwarf-therapist twbt;
-+    inherit dwarf-fortress dwarf-therapist twbt env;
-     dfhack = dfhack_;
    };
  
+   release =
+-    if hasAttr dfVersion dfhack-releases
++    if lib.isAttrs dfVersion
++    then dfVersion
++    else if hasAttr dfVersion dfhack-releases
+     then getAttr dfVersion dfhack-releases
+     else throw "[DFHack] Unsupported Dwarf Fortress version: ${dfVersion}";
+ 
+@@ -127,10 +130,20 @@ in
+       fetchSubmodules = true;
+     };
+ 
+-    patches = [ ./fix-stonesense.patch ];
++    patches = lib.optional (lib.versionOlder version "0.44.12-r3") (fetchpatch {
++      name = "fix-stonesense.patch";
++      url = "https://github.com/DFHack/stonesense/commit/f5be6fe5fb192f01ae4551ed9217e97fd7f6a0ae.patch";
++      extraPrefix = "plugins/stonesense/";
++      stripLen = 1;
++      hash = "sha256-wje6Mkct29eyMOcJnbdefwBOLJko/s4JcJe52ojuW+8=";
++    }) ++ lib.optional (lib.versionOlder version "0.47.04-r1") (fetchpatch {
++      name = "fix-protobuf.patch";
++      url = "https://github.com/DFHack/dfhack/commit/7bdf958518d2892ee89a7173224a069c4a2190d8.patch";
++      hash = "sha256-p+mKhmYbnhWKNiGPMjbYO505Gcg634n0nudqH0NX3KY=";
++    });
+ 
+     # gcc 11 fix
+-    NIX_CFLAGS_COMPILE = "-fpermissive";
++    NIX_CFLAGS_COMPILE = lib.optionalString (lib.versionOlder version "0.47.05-r3") "-fpermissive";
+ 
+     # As of
+     # https://github.com/DFHack/dfhack/commit/56e43a0dde023c5a4595a22b29d800153b31e3c4,
+diff --git a/pkgs/games/dwarf-fortress/dfhack/fix-stonesense.patch b/pkgs/games/dwarf-fortress/dfhack/fix-stonesense.patch
+deleted file mode 100644
+index da860cd55624..000000000000
+--- a/pkgs/games/dwarf-fortress/dfhack/fix-stonesense.patch
++++ /dev/null
+@@ -1,23 +0,0 @@
+-From f5be6fe5fb192f01ae4551ed9217e97fd7f6a0ae Mon Sep 17 00:00:00 2001
+-From: Herwig Hochleitner <hhochleitner@gmail.com>
+-Date: Sun, 1 Oct 2017 18:01:43 +0200
+-Subject: [PATCH] include <GL/glext.h>
+-
+-this fixes `GLhandleARB` not being defined
+----
+- plugins/stonesense/common.h | 2 ++
+- 1 file changed, 2 insertions(+)
+-
+-diff --git a/plugins/stonesense/common.h b/plugins/stonesense/common.h
+-index eb36691..ef45389 100644
+---- a/plugins/stonesense/common.h
+-+++ b/plugins/stonesense/common.h
+-@@ -31,6 +31,8 @@ using namespace df::enums;
+- #include <allegro5/allegro_opengl.h>
+- #include <allegro5/utf8.h>
+- 
+-+#include <GL/glext.h>
+-+
+- // allegro leaks X headers, undef some of it here:
+- #undef TileShape
+- #undef None
+\ No newline at end of file
+diff --git a/pkgs/games/dwarf-fortress/twbt/default.nix b/pkgs/games/dwarf-fortress/twbt/default.nix
+index 7d2816d97a4a..1188265f7415 100644
+--- a/pkgs/games/dwarf-fortress/twbt/default.nix
++++ b/pkgs/games/dwarf-fortress/twbt/default.nix
+@@ -46,14 +46,14 @@ let
+     };
+     "0.47.04" = {
+       twbtRelease = "6.xx";
+-      dfhackRelease = "0.47.04-r2";
+-      sha256 = "092dgp8fh1j4nqr9wbzn89ib1nhscclr8m91lfxsvg0mgn7j8xlv";
++      dfhackRelease = "0.47.04-r5";
++      sha256 = "sha256-+C3g4KJShCb2VXGQ4mtkDOufXZQ1P+ebDTmUzL3tNyU=";
+       prerelease = true;
+     };
+     "0.47.05" = {
+       twbtRelease = "6.xx";
+-      dfhackRelease = "0.47.05-r1";
+-      sha256 = "1nqhaf7271bm9rq9dmilhhk9q7v3841d0rv4y3fid40vfi4gpi3p";
++      dfhackRelease = "0.47.05-r7";
++      sha256 = "sha256-4xMKuSP5J6pMK+hwjTAcTI0gsLJfw+Xt+vh9CopR4tk=";
+       prerelease = true;
+     };
+   };
