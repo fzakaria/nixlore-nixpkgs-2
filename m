@@ -1,15 +1,19 @@
-From: "divanorama" <divanorama@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsclite: fix darwin build
-Date: Thu, 17 Nov 2022 14:24:02 +0000
-Message-ID: <201403.c1318714904@nixpkgs.nixlore.dev>
-In-Reply-To: <201403@nixpkgs.nixlore.dev>
-References: <201403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] gpxsee: 11.6 -> 11.8
+Date: Thu, 17 Nov 2022 14:26:17 +0000
+Message-ID: <201440.c1318718041@nixpkgs.nixlore.dev>
+In-Reply-To: <201440@nixpkgs.nixlore.dev>
+References: <201440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201403#issuecomment-1318714904
-X-GitHub-Login: divanorama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201440#issuecomment-1318718041
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wegank can #199946 be backported to master? It was only merged into staging
+Thanks for checking @rapenne-s.
+
+@sikmir & @womfoo as maintainers - any concerns about this? 
+
+FYI, I have tested both qt5 and qt6 as well and both are working.
