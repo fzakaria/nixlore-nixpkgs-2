@@ -1,19 +1,31 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] gpxsee: 11.6 -> 11.8
-Date: Thu, 17 Nov 2022 14:26:17 +0000
-Message-ID: <201440.c1318718041@nixpkgs.nixlore.dev>
-In-Reply-To: <201440@nixpkgs.nixlore.dev>
-References: <201440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/environment: accept path for variables and sessionVariables
+Date: Thu, 17 Nov 2022 14:47:11 +0000
+Message-ID: <201427.rc1025290575@nixpkgs.nixlore.dev>
+In-Reply-To: <201427.patch.579f230b0a0e@nixpkgs.nixlore.dev>
+References: <201427@nixpkgs.nixlore.dev> <201427.patch.579f230b0a0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201440#issuecomment-1318718041
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201427#discussion_r1025290575
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for checking @rapenne-s.
+> diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
+> @@ -42,8 +42,8 @@ in
+>          strings.  The latter is concatenated, interspersed with colon
+>          characters.
+>        '';
+> -      type = with types; attrsOf (either str (listOf str));
+> -      apply = mapAttrs (n: v: if isList v then concatStringsSep ":" v else v);
+> +      type = with types; attrsOf (oneOf [ str path (listOf str) ]);
+> +      apply = mapAttrs (n: v: if isList v then concatStringsSep ":" v else "${v}");
 
-@sikmir & @womfoo as maintainers - any concerns about this? 
+This logic should be represented by a type instead, so that we can have
 
-FYI, I have tested both qt5 and qt6 as well and both are working.
+```suggestion
+      type = with types; attrsOf (envVarSep ":");
+```
+
+That will also make it unnecessary to copy this option's internal in the other file.
