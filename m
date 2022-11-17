@@ -1,40 +1,15 @@
-From: "Steven Kou" <skykinetic@stevenkou.xyz>
+From: "tim-tx" <tim-tx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] tailscale: 1.38.3 -> 1.38.4
-Date: Thu, 17 Nov 2022 22:13:22 +0000
-Message-ID: <201686.patch.f940d88b69f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] Merge pull request #225122 from rnhmjoj/pr-pdns-back
+Date: Thu, 17 Nov 2022 22:13:23 +0000
+Message-ID: <201686.patch.90a9ebc9fb6e@nixpkgs.nixlore.dev>
 In-Reply-To: <201686@nixpkgs.nixlore.dev>
 References: <201686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201686/commits/f940d88b69f0f3017d108f623fcf9ad8f589edd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201686/commits/90a9ebc9fb6e6fc8c42a8f7933d16986b4134547
 X-GitHub-Login: tim-tx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tailscale/tailscale/compare/v1.38.3...v1.38.4
-(cherry picked from commit 283fe51bfcc7accecd233b485f7257318251eee5)
----
- pkgs/servers/tailscale/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-index 42ffcb3a9a07..94893b5465e1 100644
---- a/pkgs/servers/tailscale/default.nix
-+++ b/pkgs/servers/tailscale/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "tailscale";
--  version = "1.38.3";
-+  version = "1.38.4";
- 
-   src = fetchFromGitHub {
-     owner = "tailscale";
-     repo = "tailscale";
-     rev = "v${version}";
--    hash = "sha256-UKLneaHGTbGBM3M+GjZbb0mEBkXK3q+ZtTudYh94c0o=";
-+    hash = "sha256-HjN8VzysxQvx5spXgbgbItH3y1bLbfHO+udNQMuyhAk=";
-   };
-   vendorHash = "sha256-LIvaxSo+4LuHUk8DIZ27IaRQwaDnjW6Jwm5AEc/V95A=";
- 
+[nixlore: commit 90a9ebc9fb6e6fc8c42a8f7933d16986b4134547 is a merge and has no patch of its own.]
