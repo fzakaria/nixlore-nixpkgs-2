@@ -1,26 +1,29 @@
-From: "pborzenkov" <pborzenkov@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libnfs: allow building with pthread support
-Date: Thu, 17 Nov 2022 17:37:58 +0000
-Message-ID: <194443.rc1025495208@nixpkgs.nixlore.dev>
-In-Reply-To: <194443.rc1016515059@nixpkgs.nixlore.dev>
-References: <194443@nixpkgs.nixlore.dev> <194443.rc1016515059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages: ensure all derivations provide python modules
+Date: Thu, 17 Nov 2022 21:48:03 +0000
+Message-ID: <194205.rc1025766232@nixpkgs.nixlore.dev>
+In-Reply-To: <194205.patch.24dd69bac00c@nixpkgs.nixlore.dev>
+References: <194205@nixpkgs.nixlore.dev> <194205.patch.24dd69bac00c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194443#discussion_r1025495208
-X-GitHub-Login: pborzenkov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/194205#discussion_r1025766232
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libnfs/default.nix b/pkgs/development/libraries/libnfs/default.nix
-> @@ -1,4 +1,4 @@
-> -{ lib, stdenv, fetchFromGitHub, autoreconfHook }:
-> +{ lib, stdenv, fetchFromGitHub, fetchpatch, autoreconfHook, enableMultithreading ? false }:
+> diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +  inherit (python.passthru) isPy27 isPy35 isPy36 isPy37 isPy38 isPy39 isPy310 isPy311 isPy3k isPyPy pythonAtLeast pythonOlder;
+> +  inherit buildPythonPackage buildPythonApplication;
+> +  inherit fetchPypi;
+> +  inherit hasPythonModule requiredPythonModules makePythonPath disabled disabledIf;
+> +  inherit toPythonModule toPythonApplication;
+> +  inherit buildSetupcfg;
+> +
+> +  python = toPythonModule python;
 
-@SuperSandro2000 
+toPythonModule is probably discarding the splicing and that's why the fix is broken
 
-Thanks for the review.
-
-> Do we need the option at all? If not we might as well remove it.
-
-Enabling multi-threading by default adds a bunch of conditions here and there and is not enabled by library's author by default for performance reasons. But I think the performance difference, if any, should be negligible. So let me redo the PR and enable `pthread` support by default.
+Will test later
