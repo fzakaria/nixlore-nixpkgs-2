@@ -1,73 +1,75 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.jamo: init at 0.4.1
-Date: Thu, 17 Nov 2022 13:29:08 +0000
-Message-ID: <201632.patch.31edf9e922b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.g2pkk: init at 0.1.2
+Date: Thu, 17 Nov 2022 13:29:09 +0000
+Message-ID: <201632.patch.a050a54ed236@nixpkgs.nixlore.dev>
 In-Reply-To: <201632@nixpkgs.nixlore.dev>
 References: <201632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201632/commits/31edf9e922b1b0aaa6d20e3f4da695d30bdddf41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201632/commits/a050a54ed2369e1d73d748013a13c4e7463cd6d5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jamo/default.nix           | 34 +++++++++++++++++++
+ .../python-modules/g2pkk/default.nix          | 36 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/jamo/default.nix
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/python-modules/g2pkk/default.nix
 
-diff --git a/pkgs/development/python-modules/jamo/default.nix b/pkgs/development/python-modules/jamo/default.nix
+diff --git a/pkgs/development/python-modules/g2pkk/default.nix b/pkgs/development/python-modules/g2pkk/default.nix
 new file mode 100644
-index 000000000000..e7bebd52db44
+index 000000000000..98e03806d2ff
 --- /dev/null
-+++ b/pkgs/development/python-modules/jamo/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/g2pkk/default.nix
+@@ -0,0 +1,36 @@
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
-+, pytestCheckHook
++, fetchPypi
++, jamo
++, nltk
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "jamo";
-+  version = "0.4.1";
++  pname = "g2pkk";
++  version = "0.1.2";
 +  format = "setuptools";
 +
-+  src = fetchFromGitHub {
-+    owner = "JDongian";
-+    repo = "python-jamo";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-QHI3Rqf1aQOsW49A/qnIwRnPuerbtyerf+eWIiEvyho=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-YarV1Btn1x3Sm4Vw/JDSyJy3ZJMXAQHZJJJklSG0R+Q=";
 +  };
 +
-+  pythonImportsCheck = [
-+    "jamo"
++  propagatedBuildInputs = [
++    jamo
++    nltk
 +  ];
 +
-+  checkInputs = [
-+    pytestCheckHook
++  pythonImportsCheck = [
++    "g2pkk"
 +  ];
++
++  doCheck = false;
 +
 +  meta = with lib; {
-+    changelog = "https://github.com/JDongian/python-jamo/releases/tag/v${version}";
-+    description = "Hangul syllable decomposition and synthesis using jamo";
-+    homepage = "https://github.com/JDongian/python-jamo";
++    description = "Cross-platform g2p for Korean";
++    homepage = "https://github.com/harmlessman/g2pkk";
 +    license = licenses.asl20;
 +    maintainers = teams.tts.members;
 +  };
 +}
++
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7abe843bf111..255608823b3f 100644
+index 255608823b3f..11993bfa5c9f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4653,6 +4653,8 @@ self: super: with self; {
+@@ -3562,6 +3562,8 @@ self: super: with self; {
  
-   jaeger-client = callPackage ../development/python-modules/jaeger-client { };
+   fx2 = callPackage ../development/python-modules/fx2 { };
  
-+  jamo = callPackage ../development/python-modules/jamo { };
++  g2pkk = callPackage ../development/python-modules/g2pkk { };
 +
-   janus = callPackage ../development/python-modules/janus { };
- 
-   jaraco_classes = callPackage ../development/python-modules/jaraco_classes { };
+   galario = toPythonModule (pkgs.galario.override {
+     enablePython = true;
+     pythonPackages = self;
