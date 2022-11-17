@@ -1,26 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] *: riscv fixes/changes
-Date: Wed, 16 Nov 2022 01:16:38 +0000
-Message-ID: <168826.rc1023407943@nixpkgs.nixlore.dev>
-In-Reply-To: <168826.rc1014141452@nixpkgs.nixlore.dev>
-References: <168826@nixpkgs.nixlore.dev> <168826.rc1014141452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hw-probe: init at 1.6.4
+Date: Thu, 17 Nov 2022 14:17:07 +0000
+Message-ID: <168787.c1318704780@nixpkgs.nixlore.dev>
+In-Reply-To: <168787@nixpkgs.nixlore.dev>
+References: <168787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168826#discussion_r1023407943
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/168787#issuecomment-1318704780
+X-GitHub-Login: rehno-lindeque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/nlohmann_json/default.nix b/pkgs/development/libraries/nlohmann_json/default.nix
-> @@ -24,7 +24,8 @@ in stdenv.mkDerivation (finalAttrs: {
->    nativeBuildInputs = [ cmake ];
->  
->    cmakeFlags = [
-> -    "-DBuildTests=${if finalAttrs.doCheck then "ON" else "OFF"}"
-> +    "-DJSON_BuildTests=${if finalAttrs.doCheck then "ON" else "OFF"}"
-> +    "-DJSON_FastTests=ON"
+Hmm, thank you for pointing that out @FlorianFranzen, this is a bit of a :man_facepalming: moment. I'll create a PR to remove `vulkan-utils` and replace the input.
 
-> It'd be interesting to know what the speed increases are here
+I'm not 100% sure, but based on https://github.com/linuxhw/hw-probe/commit/1d743ad838fa656864015292990b2d286d80b427 I think it may be used for glxgears / glxinfo / etc...
 
-Fast tests take ~2 seconds, slow tests are ~120-190 sec plus building them. I would vote to always only run the fast tests.
+---
+
+@linuxhw By the way, I think that this should be `vulkan-tools` in the [hw-probe installation instructions](https://github.com/linuxhw/hw-probe/blob/0c8b1f4a7369e390ca8dc476525e13fe9e517abc/INSTALL.md#recommends) as well:
+
+It seems like [vulkan-utils](https://packages.debian.org/buster/vulkan-utils) (previously [KhronosGroup/Vulkan-LoaderAndValidationLayers](https://github.com/KhronosGroup/Vulkan-LoaderAndValidationLayers)?) is replaced by [vulkan-tools](https://packages.debian.org/buster/vulkan-tools) (or [KhronosGroup/Vulkan-Tools](https://github.com/KhronosGroup/Vulkan-Tools))
