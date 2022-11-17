@@ -1,27 +1,27 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.coconut: 2.1.1 -> 2.2.0
-Date: Thu, 17 Nov 2022 16:12:12 +0000
-Message-ID: <201643.rc1025400930@nixpkgs.nixlore.dev>
-In-Reply-To: <201643.patch.dce177b067b0@nixpkgs.nixlore.dev>
-References: <201643@nixpkgs.nixlore.dev> <201643.patch.dce177b067b0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.colored-man-pages: init at unstable-2022-04-30
+Date: Thu, 17 Nov 2022 16:22:07 +0000
+Message-ID: <201645.rc1025412741@nixpkgs.nixlore.dev>
+In-Reply-To: <201645.patch.e19effe2ec69@nixpkgs.nixlore.dev>
+References: <201645@nixpkgs.nixlore.dev> <201645.patch.e19effe2ec69@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201643#discussion_r1025400930
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201645#discussion_r1025412741
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/coconut/default.nix b/pkgs/development/python-modules/coconut/default.nix
-> @@ -14,13 +14,13 @@
+> diff --git a/pkgs/shells/fish/plugins/colored-man-pages.nix b/pkgs/shells/fish/plugins/colored-man-pages.nix
+> @@ -0,0 +1,19 @@
 > [...]
-> +  version = "2.1.1";
->  
->    src = fetchFromGitHub {
->      owner = "evhub";
->      repo = "coconut";
-> -    rev = "v${version}";
-> -    sha256 = "sha256-TkMwOE/Jug1zKjR1048o/Jmn8o9/oQPNqzwXYakwpgs=";
-> +    rev = "refs/tags/v${version}";
+> +    sha256 = "0ifqdbaw09hd1ai0ykhxl8735fcsm0x2fwfzsk7my2z52ds60bwa";
+> +  };
+> +
+> +  meta = {
+> +    description = "Fish shell plugin to colorize man pages";
+> +    homepage = "https://github.com/PatrickF1/colored_man_pages.fish";
+> +    license = lib.licenses.mit;
+> +  };
 
-@ryantm seems like the bot is adding a bit extra on the rev attribute
+You might want to add yourself as a maintainer for the package here :)
