@@ -1,17 +1,30 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsclite: fix darwin build
-Date: Thu, 17 Nov 2022 19:10:10 +0000
-Message-ID: <201403.c1319082310@nixpkgs.nixlore.dev>
-In-Reply-To: <201403@nixpkgs.nixlore.dev>
-References: <201403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/security/wrappers: fix for #98863
+Date: Thu, 17 Nov 2022 19:42:37 +0000
+Message-ID: <201536.rc1025630254@nixpkgs.nixlore.dev>
+In-Reply-To: <201536.patch.c01df3508556@nixpkgs.nixlore.dev>
+References: <201536@nixpkgs.nixlore.dev> <201536.patch.c01df3508556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201403#issuecomment-1319082310
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201536#discussion_r1025630254
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @wegank can #199946 be backported to master? It was only merged into staging
+> diff --git a/nixos/modules/security/wrappers/wrapper.c b/nixos/modules/security/wrappers/wrapper.c
+> @@ -125,113 +126,119 @@ static int make_caps_ambient(const char *self_path) {
+> [...]
+> +
+> +  return elf_header.e_shoff + (elf_header.e_shnum * elf_header.e_shentsize);
+> +}
+> 
+> -        free(c);
+> -        l *= 2;
+> +
+> +char* get_progname(int exe_fd) {
 
-It's already [in staging-next](https://nixpk.gs/pr-tracker.html?pr=199946), which will merge into master in a few days.
+```suggestion
+// Reads the program name from the end of the ELF structure. We assume that the program name was appended to the program using `echo -n`.
+char* get_progname(int exe_fd) {
+```
