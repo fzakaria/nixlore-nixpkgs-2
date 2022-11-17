@@ -1,15 +1,49 @@
-From: "tim-tx" <tim-tx@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] Merge pull request #224809 from NixOS/backport-224249-to-release-22.11
-Date: Thu, 17 Nov 2022 22:12:54 +0000
-Message-ID: <201686.patch.9ede5d5b569b@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] vim: Fix rvim :diffpatch security issue
+Date: Thu, 17 Nov 2022 22:12:55 +0000
+Message-ID: <201686.patch.2d0cb31053f4@nixpkgs.nixlore.dev>
 In-Reply-To: <201686@nixpkgs.nixlore.dev>
 References: <201686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201686/commits/9ede5d5b569bb9c5c0e7ed4d89cbc926f9f905d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201686/commits/2d0cb31053f4db49efaca62edf3bc33bf9a4bb8b
 X-GitHub-Login: tim-tx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9ede5d5b569bb9c5c0e7ed4d89cbc926f9f905d4 is a merge and has no patch of its own.]
+---
+ pkgs/applications/editors/vim/common.nix | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
+index 66369c266d60..633392fffb3e 100644
+--- a/pkgs/applications/editors/vim/common.nix
++++ b/pkgs/applications/editors/vim/common.nix
+@@ -1,12 +1,20 @@
+-{ lib, fetchFromGitHub }:
++{ lib, fetchFromGitHub, fetchpatch, applyPatches }:
+ rec {
+   version = "9.0.0609";
+ 
+-  src = fetchFromGitHub {
+-    owner = "vim";
+-    repo = "vim";
+-    rev = "v${version}";
+-    hash = "sha256-UBj3pXY6rdekKnCX/V/4o8LLBMZkNs1U4Z4KuvisIYQ=";
++  src = applyPatches {
++    src = fetchFromGitHub {
++      owner = "vim";
++      repo = "vim";
++      rev = "v${version}";
++      hash = "sha256-UBj3pXY6rdekKnCX/V/4o8LLBMZkNs1U4Z4KuvisIYQ=";
++    };
++    patches = [
++      (fetchpatch {
++        url = "https://github.com/vim/vim/commit/23a971da506249fc8388f06cd5c011b83406ac5c.patch";
++        hash = "sha256-G9WiIU6gyIsfL6KL4qku3sgxtp0aitol60VJSUmSKdo=";
++      })
++    ];
+   };
+ 
+   enableParallelBuilding = true;
