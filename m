@@ -1,15 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "robryk" <robryk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mastodon: 3.5.3 -> 4.0.2
-Date: Thu, 17 Nov 2022 19:05:50 +0000
-Message-ID: <199869.merged.1668711950@nixpkgs.nixlore.dev>
-In-Reply-To: <199869@nixpkgs.nixlore.dev>
-References: <199869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/security/wrappers: simplifications and a fix for #98863
+Date: Thu, 17 Nov 2022 19:37:06 +0000
+Message-ID: <199599.c1319110821@nixpkgs.nixlore.dev>
+In-Reply-To: <199599@nixpkgs.nixlore.dev>
+References: <199599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199869
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199599#issuecomment-1319110821
+X-GitHub-Login: robryk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af447367ec02414cf16ef95054545a7854b34f00.
+I'm not sure what is the store in the installer prepopulated with. If it had all the build dependencies of its contents, this would not be a problem -- it would always have stdenv in it. If it has only runtime dependencies, then we are already in a lot of trouble: `grep '\.override' nixos -R` in nixpkgs shows many places where a config entry is used to override a parameter of a derivation that build from sources that need to be fetched (and which would be absent from the store in that scenario), regardless of the dependency on stdenv.
