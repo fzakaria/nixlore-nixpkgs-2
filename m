@@ -1,150 +1,80 @@
 From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] dwarf-fortress.dfhack: updates and fixes
-Date: Thu, 17 Nov 2022 00:11:17 +0000
-Message-ID: <201568.patch.e786b3ec21bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] dwarf-fortress.dfhack: drop broken versions
+Date: Thu, 17 Nov 2022 00:11:18 +0000
+Message-ID: <201568.patch.ab693c759284@nixpkgs.nixlore.dev>
 In-Reply-To: <201568@nixpkgs.nixlore.dev>
 References: <201568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201568/commits/e786b3ec21bd7a722d7eb4839baaf941f8de061a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201568/commits/ab693c7592847ca17c8c41fea0d6fbe1f6a55deb
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates the release number for the latest two DF versions, and fixes some
-older ones.
+These versions don't build because their submodules use `git://` URLs,
+which are no longer supported by GitHub.
 
-Notable change from 0.47.05-r7: dfhack.init was moved into
-dfhack-config/init.
-
-https://github.com/DFHack/dfhack/releases/tag/0.47.05-r7
-
-https://github.com/DFHack/dfhack/releases/tag/0.47.04-r5
+I don't think there's a reasonable way to work around that since
+`fetchgit` doesn't allow patching the source *before* fetching
+submodules.
 ---
- pkgs/games/dwarf-fortress/dfhack/default.nix  | 31 +++++++++++++------
- .../dfhack/fix-stonesense.patch               | 23 --------------
- pkgs/games/dwarf-fortress/twbt/default.nix    |  8 ++---
- 3 files changed, 26 insertions(+), 36 deletions(-)
- delete mode 100644 pkgs/games/dwarf-fortress/dfhack/fix-stonesense.patch
+ pkgs/games/dwarf-fortress/dfhack/default.nix | 18 ------------------
+ pkgs/games/dwarf-fortress/twbt/default.nix   | 15 ---------------
+ 2 files changed, 33 deletions(-)
 
 diff --git a/pkgs/games/dwarf-fortress/dfhack/default.nix b/pkgs/games/dwarf-fortress/dfhack/default.nix
-index 57bbf0e11625..ca7ddf4e16b5 100644
+index ca7ddf4e16b5..2c4e4b6f4230 100644
 --- a/pkgs/games/dwarf-fortress/dfhack/default.nix
 +++ b/pkgs/games/dwarf-fortress/dfhack/default.nix
-@@ -2,6 +2,7 @@
- , buildEnv
- , lib
- , fetchFromGitHub
-+, fetchpatch
- , cmake
- , writeScriptBin
- , perl
-@@ -64,22 +65,24 @@ let
-       prerelease = true;
-     };
-     "0.47.04" = {
--      dfHackRelease = "0.47.04-r2";
--      sha256 = "18ppn1dqaxi6ahjzsvb9kw70rvca106a1hibhzc4rxmraypnqb89";
--      xmlRev = "036b662a1bbc96b4911f3cbe74dfa1243b6459bc";
-+      dfHackRelease = "0.47.04-r5";
-+      sha256 = "sha256-0s+/LKbqsS/mrxKPDeniqykE5+Gy3ZzCa8yEDzMyssY=";
-+      xmlRev = "be0444cc165a1abff053d5893dc1f780f06526b7";
-       prerelease = false;
-     };
-     "0.47.05" = {
--      dfHackRelease = "0.47.05-r1";
--      sha256 = "sha256-B0iv7fpIcnaO8sx9wPqI7/WuyLK15p8UYlYIcF5F5bw=";
--      xmlRev = "11c379ffd31255f2a1415d98106114a46245e1c3";
-+      dfHackRelease = "0.47.05-r7";
-+      sha256 = "sha256-vBKUTSjfCnalkBzfjaIKcxUuqsGGOTtoJC1RHJIDlNc=";
-+      xmlRev = "f5019a5c6f19ef05a28bd974c3e8668b78e6e2a4";
-       prerelease = false;
-     };
+@@ -22,24 +22,6 @@ with lib;
  
-   };
- 
-   release =
--    if hasAttr dfVersion dfhack-releases
-+    if lib.isAttrs dfVersion
-+    then dfVersion
-+    else if hasAttr dfVersion dfhack-releases
-     then getAttr dfVersion dfhack-releases
-     else throw "[DFHack] Unsupported Dwarf Fortress version: ${dfVersion}";
- 
-@@ -127,10 +130,20 @@ in
-       fetchSubmodules = true;
-     };
- 
--    patches = [ ./fix-stonesense.patch ];
-+    patches = lib.optional (lib.versionOlder version "0.44.12-r3") (fetchpatch {
-+      name = "fix-stonesense.patch";
-+      url = "https://github.com/DFHack/stonesense/commit/f5be6fe5fb192f01ae4551ed9217e97fd7f6a0ae.patch";
-+      extraPrefix = "plugins/stonesense/";
-+      stripLen = 1;
-+      hash = "sha256-wje6Mkct29eyMOcJnbdefwBOLJko/s4JcJe52ojuW+8=";
-+    }) ++ lib.optional (lib.versionOlder version "0.47.04-r1") (fetchpatch {
-+      name = "fix-protobuf.patch";
-+      url = "https://github.com/DFHack/dfhack/commit/7bdf958518d2892ee89a7173224a069c4a2190d8.patch";
-+      hash = "sha256-p+mKhmYbnhWKNiGPMjbYO505Gcg634n0nudqH0NX3KY=";
-+    });
- 
-     # gcc 11 fix
--    NIX_CFLAGS_COMPILE = "-fpermissive";
-+    NIX_CFLAGS_COMPILE = lib.optionalString (lib.versionOlder version "0.47.05-r3") "-fpermissive";
- 
-     # As of
-     # https://github.com/DFHack/dfhack/commit/56e43a0dde023c5a4595a22b29d800153b31e3c4,
-diff --git a/pkgs/games/dwarf-fortress/dfhack/fix-stonesense.patch b/pkgs/games/dwarf-fortress/dfhack/fix-stonesense.patch
-deleted file mode 100644
-index da860cd55624..000000000000
---- a/pkgs/games/dwarf-fortress/dfhack/fix-stonesense.patch
-+++ /dev/null
-@@ -1,23 +0,0 @@
--From f5be6fe5fb192f01ae4551ed9217e97fd7f6a0ae Mon Sep 17 00:00:00 2001
--From: Herwig Hochleitner <hhochleitner@gmail.com>
--Date: Sun, 1 Oct 2017 18:01:43 +0200
--Subject: [PATCH] include <GL/glext.h>
--
--this fixes `GLhandleARB` not being defined
-----
-- plugins/stonesense/common.h | 2 ++
-- 1 file changed, 2 insertions(+)
--
--diff --git a/plugins/stonesense/common.h b/plugins/stonesense/common.h
--index eb36691..ef45389 100644
----- a/plugins/stonesense/common.h
--+++ b/plugins/stonesense/common.h
--@@ -31,6 +31,8 @@ using namespace df::enums;
-- #include <allegro5/allegro_opengl.h>
-- #include <allegro5/utf8.h>
-- 
--+#include <GL/glext.h>
--+
-- // allegro leaks X headers, undef some of it here:
-- #undef TileShape
-- #undef None
-\ No newline at end of file
+ let
+   dfhack-releases = {
+-    "0.43.05" = {
+-      dfHackRelease = "0.43.05-r3.1";
+-      sha256 = "1ds366i0qcfbn62w9qv98lsqcrm38npzgvcr35hf6ihqa6nc6xrl";
+-      xmlRev = "860a9041a75305609643d465123a4b598140dd7f";
+-      prerelease = false;
+-    };
+-    "0.44.05" = {
+-      dfHackRelease = "0.44.05-r2";
+-      sha256 = "1cwifdhi48a976xc472nf6q2k0ibwqffil5a4llcymcxdbgxdcc9";
+-      xmlRev = "2794f8a6d7405d4858bac486a0bb17b94740c142";
+-      prerelease = false;
+-    };
+-    "0.44.09" = {
+-      dfHackRelease = "0.44.09-r1";
+-      sha256 = "1nkfaa43pisbyik5inj5q2hja2vza5lwidg5z02jyh136jm64hwk";
+-      xmlRev = "3c0bf63674d5430deadaf7befaec42f0ec1e8bc5";
+-      prerelease = false;
+-    };
+     "0.44.10" = {
+       dfHackRelease = "0.44.10-r2";
+       sha256 = "19bxsghxzw3bilhr8sm4axz7p7z8lrvbdsd1vdjf5zbg04rs866i";
 diff --git a/pkgs/games/dwarf-fortress/twbt/default.nix b/pkgs/games/dwarf-fortress/twbt/default.nix
-index 7d2816d97a4a..1188265f7415 100644
+index 1188265f7415..311a36da2bf1 100644
 --- a/pkgs/games/dwarf-fortress/twbt/default.nix
 +++ b/pkgs/games/dwarf-fortress/twbt/default.nix
-@@ -46,14 +46,14 @@ let
-     };
-     "0.47.04" = {
-       twbtRelease = "6.xx";
--      dfhackRelease = "0.47.04-r2";
--      sha256 = "092dgp8fh1j4nqr9wbzn89ib1nhscclr8m91lfxsvg0mgn7j8xlv";
-+      dfhackRelease = "0.47.04-r5";
-+      sha256 = "sha256-+C3g4KJShCb2VXGQ4mtkDOufXZQ1P+ebDTmUzL3tNyU=";
-       prerelease = true;
-     };
-     "0.47.05" = {
-       twbtRelease = "6.xx";
--      dfhackRelease = "0.47.05-r1";
--      sha256 = "1nqhaf7271bm9rq9dmilhhk9q7v3841d0rv4y3fid40vfi4gpi3p";
-+      dfhackRelease = "0.47.05-r7";
-+      sha256 = "sha256-4xMKuSP5J6pMK+hwjTAcTI0gsLJfw+Xt+vh9CopR4tk=";
-       prerelease = true;
-     };
-   };
+@@ -9,21 +9,6 @@ with lib;
+ 
+ let
+   twbt-releases = {
+-    "0.43.05" = {
+-      twbtRelease = "6.22";
+-      sha256 = "0di5d38f6jj9smsz0wjcs1zav4zba6hrk8cbn59kwpb1wamsh5c7";
+-      prerelease = false;
+-    };
+-    "0.44.05" = {
+-      twbtRelease = "6.35";
+-      sha256 = "0qjkgl7dsqzsd7pdq8a5bihhi1wplfkv1id7sj6dp3swjpsfxp8g";
+-      prerelease = false;
+-    };
+-    "0.44.09" = {
+-      twbtRelease = "6.41";
+-      sha256 = "0nsq15z05pbhqjvw2xqs1a9b1n2ma0aalhc3vh3mi4cd4k7lxh44";
+-      prerelease = false;
+-    };
+     "0.44.10" = {
+       twbtRelease = "6.49";
+       sha256 = "1qjkc7k33qhxj2g18njzasccjqsis5y8zrw5vl90h4rs3i8ld9xz";
