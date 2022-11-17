@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cariddi: 1.1.9 -> 1.2.1
-Date: Thu, 17 Nov 2022 21:45:48 +0000
-Message-ID: <201681.patch.48c69a13e87f@nixpkgs.nixlore.dev>
-In-Reply-To: <201681@nixpkgs.nixlore.dev>
-References: <201681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pacman: add missing dependencies of pacman-key
+Date: Thu, 17 Nov 2022 21:47:02 +0000
+Message-ID: <201584.r1185142163@nixpkgs.nixlore.dev>
+In-Reply-To: <201584@nixpkgs.nixlore.dev>
+References: <201584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201681/commits/48c69a13e87f96c5aeddedea23e7e34554460405
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201584#pullrequestreview-1185142163
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/cariddi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/security/cariddi/default.nix b/pkgs/tools/security/cariddi/default.nix
-index cbfcb598f8aa..4936b23af3cc 100644
---- a/pkgs/tools/security/cariddi/default.nix
-+++ b/pkgs/tools/security/cariddi/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "cariddi";
--  version = "1.1.9";
-+  version = "1.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "edoardottt";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-OW6AdT2sF85WrICHiYMBLRT1lUQSgNNsXvCCs4xQceE=";
-+    sha256 = "sha256-8Z2iswjl85rsIhHMAGD3kYJanBWToWBVidglWMg7omw=";
-   };
- 
-   vendorSha256 = "sha256-mXzI3NF1afMvQ4STPpbehoarfOT35P01IotXPVYNnio=";
+```console
+[nix-shell:~/.cache/nixpkgs-review/pr-201584]$ ./results/pacman/bin/pacman-key -V
+pacman-key (pacman) 6.0.2
+Copyright (c) 2010-2021 Pacman Development Team <pacman-dev@archlinux.org>.
+
+This is free software; see the source for copying conditions.
+There is NO WARRANTY, to the extent permitted by law.
+```
+I can see that the paths were correctly added to the `pacman-key`'s script, I'll trust you that it was broken before...
+
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
