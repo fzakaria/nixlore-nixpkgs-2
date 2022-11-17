@@ -1,64 +1,36 @@
-From: "Jocelyn Thode" <jocelyn@thode.email>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fishPlugins.tide: init at 5.5.1
-Date: Thu, 17 Nov 2022 15:50:07 +0000
-Message-ID: <201646.patch.c561c5493184@nixpkgs.nixlore.dev>
-In-Reply-To: <201646@nixpkgs.nixlore.dev>
-References: <201646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/dbus: Clean up
+Date: Thu, 17 Nov 2022 15:56:24 +0000
+Message-ID: <201647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201646/commits/c561c5493184eb74cc449c7a48ceff7a11fe2dba
-X-GitHub-Login: jocelynthode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201647
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/fish/plugins/default.nix |  1 +
- pkgs/shells/fish/plugins/tide.nix    | 28 ++++++++++++++++++++++++++++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/shells/fish/plugins/tide.nix
+###### Description of changes
 
-diff --git a/pkgs/shells/fish/plugins/default.nix b/pkgs/shells/fish/plugins/default.nix
-index c67639a85a2f..bc3c39265710 100644
---- a/pkgs/shells/fish/plugins/default.nix
-+++ b/pkgs/shells/fish/plugins/default.nix
-@@ -33,4 +33,5 @@ lib.makeScope newScope (self: with self; {
- 
-   sponge = callPackage ./sponge.nix { };
- 
-+  tide = callPackage ./tide.nix { };
- })
-diff --git a/pkgs/shells/fish/plugins/tide.nix b/pkgs/shells/fish/plugins/tide.nix
-new file mode 100644
-index 000000000000..5c844212006a
---- /dev/null
-+++ b/pkgs/shells/fish/plugins/tide.nix
-@@ -0,0 +1,28 @@
-+{ lib, buildFishPlugin, fetchFromGitHub }:
-+
-+# Due to a quirk in tide breaking wrapFish, we need to add additional commands in the config.fish
-+# Refer to the following comment to get you setup: https://github.com/NixOS/nixpkgs/pull/201646#issuecomment-1320893716
-+buildFishPlugin rec {
-+  pname = "tide";
-+  version = "5.5.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "IlanCosman";
-+    repo = "tide";
-+    rev = "v${version}";
-+    sha256 = "sha256-vi4sYoI366FkIonXDlf/eE2Pyjq7E/kOKBrQS+LtE+M=";
-+  };
-+
-+  #buildFishplugin will only move the .fish files, but tide has a tide configure function
-+  postInstall = ''
-+    cp -R functions/tide $out/share/fish/vendor_functions.d/
-+  '';
-+
-+  meta = with lib; {
-+    description = "The ultimate Fish prompt.";
-+    homepage = "https://github.com/IlanCosman/tide";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.jocelynthode ];
-+  };
-+}
-+
+cc @NixOS/freedesktop
+
+###### Things done
+
+- [x] Run GNOME VM with this change.
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/201647
+base-commit: e2c91016fef1aae1c21a285c98f29a3d9dd103cd
