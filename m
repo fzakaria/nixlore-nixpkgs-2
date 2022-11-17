@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/dbus: Clean up
-Date: Thu, 17 Nov 2022 18:50:00 +0000
-Message-ID: <201647.rc1025575589@nixpkgs.nixlore.dev>
-In-Reply-To: <201647.rc1025569172@nixpkgs.nixlore.dev>
-References: <201647@nixpkgs.nixlore.dev> <201647.rc1025569172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromiumBeta: 108.0.5359.40 -> 108.0.5359.48
+Date: Thu, 17 Nov 2022 18:50:14 +0000
+Message-ID: <201565.merged.1668711014@nixpkgs.nixlore.dev>
+In-Reply-To: <201565@nixpkgs.nixlore.dev>
+References: <201565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201647#discussion_r1025575589
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201565
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/system/dbus.nix b/nixos/modules/services/system/dbus.nix
-> @@ -102,10 +82,12 @@ in
-> [...]
-> -    systemd.packages = [ pkgs.dbus.daemon ];
-> +    systemd.packages = [
-> +      pkgs.dbus
-> +    ];
->  
->      security.wrappers.dbus-daemon-launch-helper = {
-> -      source = "${pkgs.dbus.daemon}/libexec/dbus-daemon-launch-helper";
-> +      source = "${lib.getBin pkgs.dbus}/libexec/dbus-daemon-launch-helper";
-
-It is not.
+Merged into master as 74987395e3f7eb6ada6911bbf9c1b876dec3ddb7.
