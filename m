@@ -1,80 +1,43 @@
-From: "piegames" <git@piegames.de>
+From: "Pandademic" <Pandademic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnomeExtensions.emoji-selecter: Use automatic package
-Date: Thu, 17 Nov 2022 23:37:33 +0000
-Message-ID: <201697.patch.be8520de569b@nixpkgs.nixlore.dev>
-In-Reply-To: <201697@nixpkgs.nixlore.dev>
-References: <201697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] wlroots: 0.15.1 -> 0.16.0
+Date: Thu, 17 Nov 2022 23:45:23 +0000
+Message-ID: <201698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201697/commits/be8520de569bd00282a2e082da558f80e4c4fb02
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201698
+X-GitHub-Login: Pandademic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure why it was still manually packaged, the automatic package works fine without flaws.
----
- .../extensions/emoji-selector/default.nix     | 41 -------------------
- .../gnome/extensions/manuallyPackaged.nix     |  1 -
- 2 files changed, 42 deletions(-)
- delete mode 100644 pkgs/desktops/gnome/extensions/emoji-selector/default.nix
+###### Description of changes
 
-diff --git a/pkgs/desktops/gnome/extensions/emoji-selector/default.nix b/pkgs/desktops/gnome/extensions/emoji-selector/default.nix
-deleted file mode 100644
-index bb8931510876..000000000000
---- a/pkgs/desktops/gnome/extensions/emoji-selector/default.nix
-+++ /dev/null
-@@ -1,41 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, glib, gettext }:
--
--stdenv.mkDerivation rec {
--  pname = "gnome-shell-extension-emoji-selector";
--  version = "22";
--
--  src = fetchFromGitHub {
--    owner = "maoschanz";
--    repo = "emoji-selector-for-gnome";
--    rev = version;
--    sha256 = "sha256-sD/xlNrs2ntI7KaPMopT5CnFyuXd9ZKuKPNQYgiho0U=";
--  };
--
--  passthru = {
--    extensionUuid = "emoji-selector@maestroschan.fr";
--    extensionPortalSlug = "emoji-selector";
--  };
--
--  nativeBuildInputs = [ glib ];
--
--  buildPhase = ''
--    runHook preBuild
--    glib-compile-schemas "./emoji-selector@maestroschan.fr/schemas"
--    runHook postBuild
--  '';
--
--  installPhase = ''
--    runHook preInstall
--    mkdir -p $out/share/gnome-shell/extensions
--    cp -r "emoji-selector@maestroschan.fr" $out/share/gnome-shell/extensions
--    runHook postInstall
--  '';
--
--  meta = with lib; {
--    description =
--      "GNOME Shell extension providing a searchable popup menu displaying most emojis";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ rawkode ];
--    homepage = "https://github.com/maoschanz/emoji-selector-for-gnome";
--  };
--}
-diff --git a/pkgs/desktops/gnome/extensions/manuallyPackaged.nix b/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
-index f37a321dae6e..879eb601fc99 100644
---- a/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
-+++ b/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
-@@ -6,7 +6,6 @@
-   "dash-to-dock@micxgx.gmail.com" = callPackage ./dash-to-dock { };
-   "drop-down-terminal@gs-extensions.zzrough.org" = callPackage ./drop-down-terminal { };
-   "EasyScreenCast@iacopodeenosee.gmail.com" = callPackage ./EasyScreenCast { };
--  "emoji-selector@maestroschan.fr" = callPackage ./emoji-selector { };
-   "gsconnect@andyholmes.github.io" = callPackage ./gsconnect { };
-   "icon-hider@kalnitsky.org" = callPackage ./icon-hider { };
-   "impatience@gfxmonk.net" = callPackage ./impatience { };
+[changelog/release notes/etc.](https://gitlab.freedesktop.org/wlroots/wlroots/-/tags/0.16.0)
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Thank you!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/201698
+base-commit: a5e9371adbb95e5c941ff0a48b2722be78b0626c
