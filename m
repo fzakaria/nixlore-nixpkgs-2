@@ -1,16 +1,28 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "boeyms" <boeyms@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishPlugins.tide: init at 5.5.1
-Date: Thu, 17 Nov 2022 16:50:14 +0000
-Message-ID: <201646.c1318920633@nixpkgs.nixlore.dev>
-In-Reply-To: <201646@nixpkgs.nixlore.dev>
-References: <201646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnat11: Fix by building with older gnatboot
+Date: Thu, 17 Nov 2022 16:59:53 +0000
+Message-ID: <201637.c1318933034@nixpkgs.nixlore.dev>
+In-Reply-To: <201637@nixpkgs.nixlore.dev>
+References: <201637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201646#issuecomment-1318920633
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201637#issuecomment-1318933034
+X-GitHub-Login: boeyms
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot enter a fish shell with the plugin to run this initialisation
-command, due to the error above. How did you do that?
+Result of `nixpkgs-review pr 201637` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  10 packages built:
+
+- coreboot-toolchain.aarch64
+- coreboot-toolchain.arm
+- coreboot-toolchain.i386
+- coreboot-toolchain.nds32le
+- coreboot-toolchain.ppc64
+- coreboot-toolchain.riscv
+- coreboot-toolchain.x64
+- gnat11
+- gnatboot11
+- gnatboot12
