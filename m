@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-dash: 3.4.2 -> 3.5.1
-Date: Thu, 17 Nov 2022 02:08:26 +0000
-Message-ID: <201271.merged.1668650906@nixpkgs.nixlore.dev>
-In-Reply-To: <201271@nixpkgs.nixlore.dev>
-References: <201271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jwasm: 2.15 -> 2.16
+Date: Thu, 17 Nov 2022 02:28:49 +0000
+Message-ID: <201335.rc1024693194@nixpkgs.nixlore.dev>
+In-Reply-To: <201335.rc1024151305@nixpkgs.nixlore.dev>
+References: <201335@nixpkgs.nixlore.dev> <201335.rc1024151305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201271
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201335#discussion_r1024693194
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a86856a13c88c8c64ea32082a851fefc79aa700.
+> diff --git a/pkgs/development/compilers/jwasm/default.nix b/pkgs/development/compilers/jwasm/default.nix
+> @@ -3,15 +3,15 @@
+> [...]
+> +  version = "2.16";
+>  
+>    src = fetchFromGitHub {
+>      owner = "Baron-von-Riedesel";
+>      repo  = "JWasm";
+> -    rev = "v${version}";
+> -    hash = "sha256-ef4uEtEpnqYGhFmxuefJ40zyOuHsiPOLpH/52i7a7KI=";
+> +    rev = "v${finalAttrs.version}";
+
+This is not about overriding per se, but about getting rid of `rec` keyword, as recommended by [Nix Dev Guide](https://nix.dev/) on its [Anti-Patterns](https://nix.dev/anti-patterns/language#rec-expression).
