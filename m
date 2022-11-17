@@ -1,168 +1,51 @@
 From: "Ari Lotter" <arilotter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/asphyxia-core: init
-Date: Thu, 17 Nov 2022 02:06:49 +0000
-Message-ID: <201579.patch.e5228a210cf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/asphyxia-core: add to release notes
+Date: Thu, 17 Nov 2022 02:06:50 +0000
+Message-ID: <201579.patch.44ffc5c3eec4@nixpkgs.nixlore.dev>
 In-Reply-To: <201579@nixpkgs.nixlore.dev>
 References: <201579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201579/commits/e5228a210cf0c02474ee2674db6e0d11f42f4c38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201579/commits/44ffc5c3eec4fb1ef8c70c20a1da0c42f1dd6978
 X-GitHub-Login: ethernet8023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/games/asphyxia-core.nix  | 143 ++++++++++++++++++
- 1 file changed, 143 insertions(+)
- create mode 100644 nixos/modules/services/games/asphyxia-core.nix
+ .../doc/manual/from_md/release-notes/rl-2211.section.xml  | 8 ++++++++
+ nixos/doc/manual/release-notes/rl-2211.section.md         | 2 ++
+ 2 files changed, 10 insertions(+)
 
-diff --git a/nixos/modules/services/games/asphyxia-core.nix b/nixos/modules/services/games/asphyxia-core.nix
-new file mode 100644
-index 000000000000..b2e717fa6872
---- /dev/null
-+++ b/nixos/modules/services/games/asphyxia-core.nix
-@@ -0,0 +1,143 @@
-+{ config, lib, options, pkgs, ... }:
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+index 1c5af094f446..d97946a75819 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+@@ -427,6 +427,14 @@
+           <link linkend="opt-services.tempo.enable">services.tempo</link>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <link xlink:href="https://asphyxia-core.github.io/">Asphyxia
++          CORE</link>, an e-amuse emulator for Konami rhythm games.
++          Available as
++          <link linkend="opt-services.asphyxia-core.enable">services.asphyxia-core</link>.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           <link xlink:href="https://www.ausweisapp.bund.de/">AusweisApp2</link>,
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+index 0fdd9277a8c5..4430b2964f15 100644
+--- a/nixos/doc/manual/release-notes/rl-2211.section.md
++++ b/nixos/doc/manual/release-notes/rl-2211.section.md
+@@ -142,6 +142,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - [Grafana Tempo](https://www.grafana.com/oss/tempo/), a distributed tracing store. Available as [services.tempo](#opt-services.tempo.enable).
+ 
++- [Asphyxia CORE](https://asphyxia-core.github.io/), an e-amuse emulator for Konami rhythm games. Available as [services.asphyxia-core](#opt-services.asphyxia-core.enable).
 +
-+with lib;
-+
-+let
-+  cfg = config.services.asphyxia-core;
-+  configAsIni = generators.toINIWithGlobalSection {} {
-+    globalSection = {
-+      port = cfg.port;
-+      bind = cfg.bind;
-+      ping_ip = cfg.pingIp;
-+      matching_port = cfg.matchingPort;
-+      allow_register = cfg.allowRegister;
-+      maintenance_mode = cfg.maintenanceMode;
-+      enable_paseli = cfg.enablePaseli;
-+    };
-+    sections = {};
-+  };
-+
-+  configIniFile = pkgs.writeText "config.ini" configAsIni;
-+
-+  configDir = pkgs.runCommand "createConfigDir" {} ''
-+    mkdir -p $out
-+    ln -s ${configIniFile} $out/config.ini
-+    ln -s ${corePlugins} $out/plugins
-+  '';
-+
-+  corePlugins = pkgs.fetchgit {
-+    url = "https://github.com/asphyxia-core/plugins";
-+    rev = "81630a86a299fd278b86b04dd94ece0b36525b2f";
-+    sha256 = "sha256-HNtVzlnGbOqXWVbyRqV4sJWOGk9srARPx7vAjmAh4QY=";
-+  };
-+in
-+{
-+  options = {
-+    services.asphyxia-core = {
-+      enable = mkEnableOption {
-+        type = types.bool;
-+        default = false;
-+        description = lib.mdDoc ''
-+          If enabled, starts an Asphyxia-core server.
-+        '';
-+      };
-+
-+      port = mkOption {
-+        type = types.port;
-+        default = 8083;
-+        description = lib.mdDoc ''
-+          Specifies the port to listen on.
-+        '';
-+      };
-+
-+      matchingPort = mkOption {
-+        type = types.port;
-+        default = 5700;
-+        description = lib.mdDoc ''
-+          Specifies the matching port to listen on for multiplayer sessions.
-+        '';
-+      };
-+
-+      bind = mkOption {
-+        type = types.str;
-+        default = "localhost";
-+        description = lib.mdDoc ''
-+          Sets the hostname or IP address to bind to.
-+        '';
-+      };
-+
-+      pingIp = mkOption {
-+        type = types.str;
-+        default = "127.0.0.1";
-+        description = lib.mdDoc ''
-+          An ICMP pingable target to make your games think they are online.
-+        '';
-+      };
-+
-+      allowRegister = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = lib.mdDoc ''
-+          Whether to allow user registration.
-+        '';
-+      };
-+
-+      enablePaseli = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = lib.mdDoc ''
-+          Whether to enable Paseli.
-+        '';
-+      };
-+
-+      maintenanceMode = mkEnableOption "the maintenance mode";
-+
-+      openFirewall = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = lib.mdDoc ''
-+          Whether to automatically open ports in the firewall.
-+        '';
-+      };
-+
-+      package = mkOption {
-+        type = types.package;
-+        default = pkgs.asphyxia-core;
-+        description = lib.mdDoc ''
-+          Asphyxia package to use.
-+        '';
-+      };
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    systemd.services.asphyxia = {
-+      description = "Asphyxia Server Service";
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "network.target" ];
-+
-+      serviceConfig = {
-+        Restart = "always";
-+        DynamicUser = true;
-+        StateDirectory="asphyxia-core";
-+        WorkingDirectory="${dirOf configIniFile}";
-+        ExecStart="exec -a ${configDir}/asphyxia-core ${cfg.package}/bin/asphyxia-core -d /var/lib/asphyxia-core";
-+        NoNewPrivileges = true;
-+        PrivateTmp = true;
-+        PrivateDevices = true;
-+        ProtectSystem = "strict";
-+        ProtectHome = true;
-+        ProtectControlGroups = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelTunables = true;
-+        RestrictAddressFamilies = [ "AF_UNIX" "AF_INET" "AF_INET6" "AF_NETLINK" ];
-+        RestrictRealtime = true;
-+        RestrictNamespaces = true;
-+      };
-+    };
-+
-+    networking.firewall = mkIf cfg.openFirewall {
-+      allowedTCPPorts = [ cfg.port cfg.matchingPort ];
-+    };
-+  };
-+}
+ - [AusweisApp2](https://www.ausweisapp.bund.de/), the authentication software for the German ID card. Available as [programs.ausweisapp](#opt-programs.ausweisapp.enable).
+ 
+ - [Patroni](https://github.com/zalando/patroni), a template for PostgreSQL HA with ZooKeeper, etcd or Consul.
