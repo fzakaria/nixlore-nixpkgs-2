@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv-unwrapped: 0.34.1 -> 0.35.0
-Date: Fri, 18 Nov 2022 02:11:54 +0000
-Message-ID: <201367.c1319457216@nixpkgs.nixlore.dev>
-In-Reply-To: <201367@nixpkgs.nixlore.dev>
-References: <201367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-casts: 0.5.0 -> 0.6.0
+Date: Fri, 18 Nov 2022 02:20:25 +0000
+Message-ID: <201375.merged.1668738025@nixpkgs.nixlore.dev>
+In-Reply-To: <201375@nixpkgs.nixlore.dev>
+References: <201375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201367#issuecomment-1319457216
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201375
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not using pipewire on my system, so I assume the new `pipewireSupport ? stdenv.isLinux` is causing this.
-
-About this specifically, have you tried to force another output? I will upload a patch to render this option false by default.
+Merged into master as d772d0fff2133b0200f98415f687388df7595b05.
