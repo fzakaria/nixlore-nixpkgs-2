@@ -1,27 +1,15 @@
 From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/steam: add package option
-Date: Fri, 18 Nov 2022 12:08:16 +0000
-Message-ID: <196773.rc1026361517@nixpkgs.nixlore.dev>
-In-Reply-To: <196773.rc1022916093@nixpkgs.nixlore.dev>
-References: <196773@nixpkgs.nixlore.dev> <196773.rc1022916093@nixpkgs.nixlore.dev>
+Date: Fri, 18 Nov 2022 12:08:39 +0000
+Message-ID: <196773.merged.1668773319@nixpkgs.nixlore.dev>
+In-Reply-To: <196773@nixpkgs.nixlore.dev>
+References: <196773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196773#discussion_r1026361517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196773
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/steam.nix b/nixos/modules/programs/steam.nix
-> @@ -4,17 +4,31 @@ with lib;
-> [...]
-> +      default     = pkgs.steam.override {
-> +        extraLibraries = pkgs: with config.hardware.opengl;
-> +          if pkgs.hostPlatform.is64bit
-> +          then [ package ] ++ extraPackages
-> +          else [ package32 ] ++ extraPackages32;
-> +      };
-> +      defaultText = literalExpression ''
-> +        pkgs.steam.override {
-
-ah, ok, then i'll merge this as-is
+Merged into master as 980e2c2ed2ae8032e501b313357600d92c8794a5.
