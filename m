@@ -1,27 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rdkit: 2022.03.5 -> 2022.09.1
-Date: Fri, 18 Nov 2022 07:37:30 +0000
-Message-ID: <201735.rc1026107546@nixpkgs.nixlore.dev>
-In-Reply-To: <201735.patch.af13f1dd9e39@nixpkgs.nixlore.dev>
-References: <201735@nixpkgs.nixlore.dev> <201735.patch.af13f1dd9e39@nixpkgs.nixlore.dev>
+Subject: android-studio: Desktop file for unwrapped version
+Date: Fri, 18 Nov 2022 07:39:36 +0000
+Message-ID: <201737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201735#discussion_r1026107546
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201737
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rdkit/default.nix b/pkgs/development/python-modules/rdkit/default.nix
-> @@ -51,26 +51,27 @@ buildPythonPackage rec {
-> [...]
->  
->    unpackPhase = ''
->      mkdir -p source/External/AvalonTools/avalon source/External/YAeHMOP/yaehmop source/External/FreeSASA/freesasa
->      cp -r ${src}/* source
-> -    cp -r ${external.avalon}/SourceDistribution/* source/External/AvalonTools/avalon
-> +    cp -r ${external.avalon}/* source/External/AvalonTools/avalon
->      cp -r ${external.yaehmop}/* source/External/YAeHMOP/yaehmop
->      cp -r ${external.freesasa}/* source/External/FreeSASA/freesasa
+## Issue description
+When using a Nix-compatible Android SDK (such as [this one](https://github.com/tadfisher/android-nixpkgs)), a FHS environment is not needed.
 
-Those must be copied?
+An unwrapped derivation is provided in the `passthru` attribute set of the Android Studio packages, but the desktop file used in the wrapped derivation is not exposed.
+
+It'd be great if there was a way to use the desktop file with the unwrapped derivation.
+
+(@alapshin)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/201737
