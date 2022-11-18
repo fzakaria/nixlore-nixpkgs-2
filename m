@@ -1,23 +1,31 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghc94.{or,four}molu: Disable `fixity-th` flag
-Date: Fri, 18 Nov 2022 04:50:48 +0000
-Message-ID: <201692.c1319539169@nixpkgs.nixlore.dev>
-In-Reply-To: <201692@nixpkgs.nixlore.dev>
-References: <201692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catch2_3: 3.1.1 -> 3.2.0
+Date: Fri, 18 Nov 2022 05:22:16 +0000
+Message-ID: <201682.c1319562702@nixpkgs.nixlore.dev>
+In-Reply-To: <201682@nixpkgs.nixlore.dev>
+References: <201682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201692#issuecomment-1319539169
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201682#issuecomment-1319562702
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes sense to me, lets see if ofborg likes it:
+Result of `nixpkgs-review pr 201682` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@ofborg build haskell.packages.ghc94.ormolu haskell.packages.ghc94.fourmolu
+  13 packages built:
 
-Also, we generally ask that Haskell-related PRs come into the `haskell-updates` branch, which is why I changed the base branch.
-
-(Although in this particular instance, I'm not sure if the current `haskell-updates` branch will be merged in before branch-off.  If you're hoping this fix will be included in 22.11, maybe you could send a backport to `release-22.11` after branch-off?)
-
-_edit_: ofborg is failing because the underlying `haskell-updates` branch needs to be fixed for libs like ghc-lib-parser.  Let me try to do that now.
+- catch2_3
+- jarowinkler-cpp
+- puddletag
+- python310Packages.jarowinkler
+- python310Packages.levenshtein
+- python310Packages.rapidfuzz
+- python39Packages.jarowinkler
+- python39Packages.levenshtein
+- python39Packages.rapidfuzz
+- rapidfuzz-cpp
+- sonic-pi
+- spotdl
+- waybar
