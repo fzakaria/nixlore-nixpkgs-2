@@ -1,157 +1,44 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/ibus: Do not force ibus input method module on GTK
-Date: Fri, 18 Nov 2022 22:21:43 +0000
-Message-ID: <201815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ibus: Do not force ibus input method module on GTK
+Date: Fri, 18 Nov 2022 22:21:44 +0000
+Message-ID: <201815.patch.460226e12c0f@nixpkgs.nixlore.dev>
+In-Reply-To: <201815@nixpkgs.nixlore.dev>
+References: <201815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201815/commits/460226e12c0f22b3b325615a36b427ac6ed52bb4
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
 The environment variable is meant for debugging and GTK should already choose the correct input method module automatically. For example, GTK 4 will use the `ibus` module on X11 and `wayland` module on Wayland.
 
-###### Things done
+It was introduced in f222abea4465e9fe62c49214c4c238e0d66bca35.
 
-- [x] Tested by checking that GTK inspector reports correct input method (as listed in the cell)
-
-<table>
-<tr><td><td>gnome-text-editor (GTK 4) <td>gedit (GTK 3)</tr>
-
-<tr><td>GNOME Shell (Wayland)
-<td>
-
-- [x] wayland
-<td>
-
-- [x] wayland
-</tr>
-
-<tr><td>Sway (Wayland)
-<td>
-
-- [x] wayland
-<td>
-
-- [x] wayland
-</tr>
-
-<tr><td>MATE (X11)
-<td>
-
-- [x] ibus
-<td>
-
-- [x] ibus
-</tr>
-
-<tr><td>IceWM (X11)
-<td>
-
-- [x] ibus
-<td>
-
-- [x] ibus
-</tr>
-
-</table>
-
-Configuration
-Executing with `nixos-rebuild build-vm --specialisation gnome -I nixpkgs=$PWD -I nixos-config=$HOME/Projects/nix-playground/ibus.nix --keep-going && QEMU_NET_OPTS=hostfwd=tcp::2222-:22 result/bin/run-nixos-vm`:
-```nix
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
-
-{
-  imports = [
-    <nixpkgs/nixos/modules/virtualisation/qemu-vm.nix>
-  ];
-
-  environment.systemPackages = [
-    pkgs.gnome-text-editor
-    pkgs.gedit
-    pkgs.gnome-console
-  ];
-
-  environment.enableDebugInfo = true;
-
-  specialisation = {
-    gnome.configuration = {
-      services.displayManager.gdm.enable = true;
-      services.desktopManager.gnome.enable = true;
-    };
-
-    mate.configuration = {
-      services.xserver.enable = true;
-      services.xserver.displayManager.lightdm.enable = true;
-      services.xserver.desktopManager.mate.enable = true;
-    };
-
-    sway.configuration = {
-      services.displayManager.ly.enable = true;
-      programs.sway.enable = true;
-    };
-
-    icewm.configuration = {
-      services.xserver.enable = true;
-      services.xserver.displayManager.lightdm.enable = true;
-      services.xserver.windowManager.icewm.enable = true;
-    };
-  };
-
-
-  i18n.inputMethod = {
-    enable = true;
-    type = "ibus";
-    ibus.engines = with pkgs.ibus-engines; [ mozc ];
-  };
-
-  users.users.jtojnar = {
-    isNormalUser = true;
-    extraGroups = [
-      "wheel"
-      "networkmanager"
-    ];
-    password = "";
-    openssh.authorizedKeys.keys = [
-    ];
-  };
-
-  services.openssh = {
-    enable = true;
-    settings = {
-      PermitRootLogin = "no";
-      PasswordAuthentication = false;
-    };
-  };
-
-  users.mutableUsers = false;
-
-  services.spice-vdagentd.enable = true;
-
-  virtualisation = {
-    qemu.options = [ "-device intel-hda -device hda-duplex" ];
-    memorySize = 2048;
-    diskSize = 8192;
-  };
-
-  system.stateVersion = "24.11";
-}
-```
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Other distros like [Ubuntu back in 2020](https://discourse.ubuntu.com/t/ibus-no-more-gtk-im-module-ibus/17727) recognised that setting this was not beneficial and instead lead to more issues, e.g. crashes in ibus.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201815
-base-commit: d2b182649dd2f135b046ca43398b824a7220731a
+ nixos/modules/i18n/input-method/ibus.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/nixos/modules/i18n/input-method/ibus.nix b/nixos/modules/i18n/input-method/ibus.nix
+index 41b88e4088c0..a179fec0169e 100644
+--- a/nixos/modules/i18n/input-method/ibus.nix
++++ b/nixos/modules/i18n/input-method/ibus.nix
+@@ -63,7 +63,7 @@ in
+         default = false;
+         description = ''
+           Use the Wayland input method frontend.
+-          This doesn't set `GTK_IM_MODULE` and `QT_IM_MODULE` environment variables.
++          This doesn't set `QT_IM_MODULE` environment variable.
+           See [Using Fcitx 5 on Wayland](https://fcitx-im.org/wiki/Using_Fcitx_5_on_Wayland#GTK_IM_MODULE).
+         '';
+       };
+@@ -90,7 +90,6 @@ in
+       XMODIFIERS = "@im=ibus";
+     }
+     // lib.optionalAttrs (!cfg.waylandFrontend) {
+-      GTK_IM_MODULE = "ibus";
+       QT_IM_MODULE = "ibus";
+     };
+ 
