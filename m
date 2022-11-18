@@ -1,15 +1,23 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxcrypt: 4.4.31 -> 4.4.33
-Date: Fri, 18 Nov 2022 11:59:45 +0000
-Message-ID: <201653.c1319905253@nixpkgs.nixlore.dev>
-In-Reply-To: <201653@nixpkgs.nixlore.dev>
-References: <201653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdp-tools: 1.2.6 -> 1.2.8
+Date: Fri, 18 Nov 2022 12:07:49 +0000
+Message-ID: <201688.rc1026361130@nixpkgs.nixlore.dev>
+In-Reply-To: <201688.rc1026317773@nixpkgs.nixlore.dev>
+References: <201688@nixpkgs.nixlore.dev> <201688.rc1026317773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201653#issuecomment-1319905253
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201688#discussion_r1026361130
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please reference the release notes in the commit message as per CONTRIBUTING.md :wink:
+> diff --git a/pkgs/tools/networking/xdp-tools/default.nix b/pkgs/tools/networking/xdp-tools/default.nix
+> @@ -74,7 +66,7 @@ stdenv.mkDerivation rec {
+>      homepage = "https://github.com/xdp-project/xdp-tools";
+>      description = "Library and utilities for use with XDP";
+>      license = with licenses; [ gpl2 lgpl21 bsd2 ];
+> -    maintainers = with maintainers; [ tirex vcunat ];
+> +    maintainers = with maintainers; [ tirex vcunat vifino];
+
+Ah, yeah, of course. I'll fix it. alejandra would remove the spaces on both sides.
