@@ -1,102 +1,114 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/26] markmind: remove
-Date: Fri, 18 Nov 2022 13:38:25 +0000
-Message-ID: <201768.patch.eeff91a662c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/26] pomotroid: remove
+Date: Fri, 18 Nov 2022 13:38:26 +0000
+Message-ID: <201768.patch.e0cabaada815@nixpkgs.nixlore.dev>
 In-Reply-To: <201768@nixpkgs.nixlore.dev>
 References: <201768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201768/commits/eeff91a662c8994bacd099b76d3ec470cdcc865e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201768/commits/e0cabaada8152758427af5d08f8df29c39555907
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/markmind/default.nix | 48 ---------------------
- pkgs/top-level/aliases.nix                  |  1 +
- pkgs/top-level/all-packages.nix             |  4 --
- 3 files changed, 1 insertion(+), 52 deletions(-)
- delete mode 100644 pkgs/applications/misc/markmind/default.nix
+ pkgs/applications/misc/pomotroid/default.nix | 60 --------------------
+ pkgs/top-level/aliases.nix                   |  1 +
+ pkgs/top-level/all-packages.nix              |  4 --
+ 3 files changed, 1 insertion(+), 64 deletions(-)
+ delete mode 100644 pkgs/applications/misc/pomotroid/default.nix
 
-diff --git a/pkgs/applications/misc/markmind/default.nix b/pkgs/applications/misc/markmind/default.nix
+diff --git a/pkgs/applications/misc/pomotroid/default.nix b/pkgs/applications/misc/pomotroid/default.nix
 deleted file mode 100644
-index e44b7fe54ad5..000000000000
---- a/pkgs/applications/misc/markmind/default.nix
+index dfe76aa92f4c..000000000000
+--- a/pkgs/applications/misc/pomotroid/default.nix
 +++ /dev/null
-@@ -1,48 +0,0 @@
--{ lib, stdenv, fetchurl, appimageTools, makeWrapper, electron }:
+@@ -1,60 +0,0 @@
+-{ stdenv, lib, fetchurl, makeWrapper, makeDesktopItem, copyDesktopItems, electron }:
 -
--stdenv.mkDerivation rec {
--  pname = "markmind";
--  version = "1.3.1";
+-let
+-  version = "0.13.0";
+-  appIcon = fetchurl {
+-    url = "https://raw.githubusercontent.com/Splode/pomotroid/v${version}/static/icon.png";
+-    sha256 = "sha256-BEPoOBErw5ZCeK4rtdxdwZZLimbpglu1Cu++4xzuVUs=";
+-  };
+-
+-in stdenv.mkDerivation rec {
+-  pname = "pomotroid";
+-  inherit version;
 -
 -  src = fetchurl {
--    url = "https://github.com/MarkMindCkm/Mark-Mind/releases/download/v${version}/Mark.Mind-${version}.AppImage";
--    sha256 = "sha256-iOJ0IOIzleA69rv94Qd35rMbHc+XSi8OPatf2V6sYrI=";
+-    url = "https://github.com/Splode/pomotroid/releases/download/v${version}/${pname}-${version}-linux.tar.gz";
+-    sha256 = "sha256-AwpVnvwWQd/cgmZvtr5NprnLyeXz6ym4Fywc808tcSc=";
 -  };
 -
--  appimageContents = appimageTools.extractType2 {
--    name = "markmind-${version}";
--    inherit src;
--  };
+-  nativeBuildInputs = [
+-    makeWrapper
+-    copyDesktopItems
+-  ];
 -
--  dontUnpack = true;
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = pname;
+-      exec = "pomotroid";
+-      icon = "pomotroid";
+-      comment = meta.description;
+-      desktopName = "Pomotroid";
+-      genericName = "Pomodoro Application";
+-    })
+-  ];
+-
 -  dontConfigure = true;
 -  dontBuild = true;
--
--  nativeBuildInputs = [ makeWrapper ];
 -
 -  installPhase = ''
 -    runHook preInstall
 -
--    mkdir -p $out/bin $out/share/markmind $out/share/applications
--    cp -a ${appimageContents}/{locales,resources} $out/share/markmind
--    cp -a ${appimageContents}/mind.desktop $out/share/applications/markmind.desktop
--    cp -a ${appimageContents}/usr/share/icons $out/share
--    substituteInPlace $out/share/applications/markmind.desktop \
--      --replace 'Exec=AppRun' 'Exec=markmind'
+-    mkdir -p $out/opt/pomotroid $out/share/pomotroid $out/share/pixmaps
+-
+-    cp -r ./ $out/opt/pomotroid
+-    mv $out/opt/pomotroid/{locales,resources} $out/share/pomotroid
+-    cp ${appIcon} $out/share/pixmaps/pomotroid.png
+-
+-    makeWrapper ${electron}/bin/electron $out/bin/pomotroid \
+-      --add-flags $out/share/pomotroid/resources/app.asar
 -
 -    runHook postInstall
 -  '';
 -
--  postFixup = ''
--    makeWrapper ${electron}/bin/electron $out/bin/markmind \
--      --add-flags $out/share/markmind/resources/app.asar
--  '';
--
 -  meta = with lib; {
--    description = "Mind map and outliner editor";
--    homepage = "https://github.com/MarkMindCkm/Mark-Mind";
+-    description = "Simple and visually-pleasing Pomodoro timer";
+-    homepage = "https://splode.github.io/pomotroid";
 -    license = licenses.mit;
 -    maintainers = with maintainers; [ wolfangaukang ];
 -    platforms = [ "x86_64-linux" ];
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 5086a129337a..27d7138b3223 100644
+index 27d7138b3223..41a9ac6c2a0a 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -895,6 +895,7 @@ mapAliases ({
-   manul = throw "manul has been dropped due to the lack of maintenance from upstream since 2018"; # Added 2022-06-01
-   manpages = throw "'manpages' has been renamed to/replaced by 'man-pages'"; # Converted to throw 2022-02-22
-   marathon = throw "marathon has been removed from nixpkgs, as it's unmaintained"; # Added 2020-08-15
-+  markmind = throw "markmind has been removed from nixpkgs, because it depended on an old version of electron"; # Added 2022-11-18
-   mariadb-client = hiPrio mariadb.client; #added 2019.07.28
-   marp = throw "marp has been removed from nixpkgs, as it's unmaintained and has security issues"; # Added 2022-06-04
-   matcha = throw "matcha was renamed to matcha-gtk-theme"; # added 2020-05-09
+@@ -1165,6 +1165,7 @@ mapAliases ({
+   polarssl = throw "'polarssl' has been renamed to/replaced by 'mbedtls'"; # Converted to throw 2022-02-22
+   polymc = throw "PolyMC has been removed from nixpkgs due to a hostile takeover by a rogue maintainer. The rest of the maintainers have made a fork which is packaged as 'prismlauncher'"; # Added 2022-10-18
+   polysh = throw "polysh has been removed from nixpkgs as the upstream has abandoned the project"; # Added 2022-01-01
++  pomotroid = throw "pomotroid has been removed from nixpkgs, because it depended on an insecure version of electron"; # Added 2022-11-18
+   pond = throw "pond has been dropped due to the lack of maintanence from upstream since 2016"; # Added 2022-06-02
+   poppler_qt5 = throw "'poppler_qt5' has been renamed to/replaced by 'libsForQt5.poppler'"; # Converted to throw 2022-02-22
+   powerdns = pdns; # Added 2022-03-28
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3ab3efcda739..fe84ff24fcc1 100644
+index fe84ff24fcc1..cdc3ff171997 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -30248,10 +30248,6 @@ with pkgs;
+@@ -31362,10 +31362,6 @@ with pkgs;
  
-   markets = callPackage ../applications/misc/markets { };
+   polymake = callPackage ../applications/science/math/polymake { };
  
--  markmind = callPackage ../applications/misc/markmind {
+-  pomotroid = callPackage ../applications/misc/pomotroid {
 -    electron = electron_9;
 -  };
 -
-   magnetico = callPackage ../applications/networking/p2p/magnetico { };
+   ponymix = callPackage ../applications/audio/ponymix { };
  
-   mastodon-bot = nodePackages.mastodon-bot;
+   popcorntime = callPackage ../applications/video/popcorntime {};
