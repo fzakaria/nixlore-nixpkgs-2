@@ -1,76 +1,79 @@
 From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] fix splicing in overrideAttrs
-Date: Fri, 18 Nov 2022 06:07:24 +0000
-Message-ID: <201734.patch.6ba10ffd8096@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] tests.splicing: add
+Date: Fri, 18 Nov 2022 06:07:25 +0000
+Message-ID: <201734.patch.f8af7e8b5333@nixpkgs.nixlore.dev>
 In-Reply-To: <201734@nixpkgs.nixlore.dev>
 References: <201734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201734/commits/6ba10ffd80965e75da715432179802c08c398998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201734/commits/f8af7e8b53335b3f4b4f6e4bb0b84f304a7fd492
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/splice.nix | 39 +++++++++++++++++++++++++++++++++++----
- 1 file changed, 35 insertions(+), 4 deletions(-)
+ pkgs/test/default.nix          |  2 ++
+ pkgs/test/splicing/default.nix | 40 ++++++++++++++++++++++++++++++++++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/test/splicing/default.nix
 
-diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
-index ce536aa1fd2f..0c6f9d8f6146 100644
---- a/pkgs/top-level/splice.nix
-+++ b/pkgs/top-level/splice.nix
-@@ -44,7 +44,36 @@ let
-             valueHostHost = pkgsHostHost.${name} or { };
-             valueHostTarget = pkgsHostTarget.${name} or { };
-             valueTargetTarget = pkgsTargetTarget.${name} or { };
--            augmentedValue = defaultValue
+diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
+index 71d065179d17..8e0e6b957f11 100644
+--- a/pkgs/test/default.nix
++++ b/pkgs/test/default.nix
+@@ -49,6 +49,8 @@ with pkgs;
+ 
+   cross = callPackage ./cross {};
+ 
++  splicing = callPackage ./splicing {};
 +
-+            addEntangled = origOverrideAttrs: f0:
-+              let
-+                # copied from make-derivation.nix, check there for the comment.
-+                f = self: super:
-+                  let x = f0 super;
-+                  in
-+                  if builtins.isFunction x
-+                  then
-+                    f0 self super
-+                  else x;
-+              in
-+              origOverrideAttrs (
-+                lib.composeExtensions f (self: super: {
-+                  passthru = (super.passthru or { }) // {
-+                    crossDrv = super.passthru.crossDrv.overrideAttrs f;
-+                    nativeDrv = super.passthru.nativeDrv.overrideAttrs f;
-+                    __spliced = { } // (lib.mapAttrs (_: sDrv: sDrv.overrideAttrs f) splicingAttrs.__spliced);
-+                    overrideAttrs = addEntangled self.overrideAttrs;
-+                  };
-+                })
-+              );
-+
-+            entangle = pkg1: splicingAttrs: pkg1.overrideAttrs (self: super: {
-+              passthru = (super.passthru or { }) // {
-+                overrideAttrs = addEntangled self.overrideAttrs;
-+              } // splicingAttrs;
-+            });
-+
-+            splicingAttrs = { }
-               # TODO(@Artturin): remove before release 23.05 and only have __spliced.
-               // (lib.optionalAttrs (pkgsBuildHost ? ${name}) { nativeDrv = lib.warn "use ${name}.__spliced.buildHost instead of ${name}.nativeDrv" valueBuildHost; })
-               // (lib.optionalAttrs (pkgsHostTarget ? ${name}) { crossDrv = lib.warn "use ${name}.__spliced.hostTarget instead of ${name}.crossDrv" valueHostTarget; })
-@@ -55,10 +84,12 @@ let
-                   // (lib.optionalAttrs (pkgsBuildTarget ? ${name}) { buildTarget = valueBuildTarget; })
-                   // (lib.optionalAttrs (pkgsHostHost ? ${name}) { hostHost = valueHostHost; })
-                   // (lib.optionalAttrs (pkgsHostTarget ? ${name}) { hostTarget = valueHostTarget; })
--                  // (lib.optionalAttrs (pkgsTargetTarget ? ${name}) {
--                  targetTarget = valueTargetTarget;
--                });
-+                  // (lib.optionalAttrs (pkgsTargetTarget ? ${name}) { targetTarget = valueTargetTarget; });
-             };
-+            augmentedValue =
-+              if (defaultValue ? overrideAttrs)
-+              then entangle defaultValue splicingAttrs
-+              else defaultValue // splicingAttrs;
-             # Get the set of outputs of a derivation. If one derivation fails to
-             # evaluate we don't want to diverge the entire splice, so we fall back
-             # on {}
+   php = recurseIntoAttrs (callPackages ./php {});
+ 
+   pkg-config = recurseIntoAttrs (callPackage ../top-level/pkg-config/tests.nix { });
+diff --git a/pkgs/test/splicing/default.nix b/pkgs/test/splicing/default.nix
+new file mode 100644
+index 000000000000..4ac88114b9c8
+--- /dev/null
++++ b/pkgs/test/splicing/default.nix
+@@ -0,0 +1,40 @@
++{ pkgs, stdenvNoCC, lib, }:
++let
++  pkgsCross = pkgs.pkgsCross.aarch64-multiplatform.__splicedPackages;
++  tests =
++    let
++      pythonInNativeBuildInputs = lib.elemAt pkgsCross.python3Packages.xpybutil.nativeBuildInputs 0;
++      overridenAttr = pkgsCross.hello.overrideAttrs (_: { something = "hello"; });
++    in
++    [
++      ({
++        name = "pythonInNativeBuildInputsShouldBeNative";
++        expr = pythonInNativeBuildInputs.stdenv.hostPlatform.system == "x86_64-linux";
++        expected = true;
++      })
++      ({
++        name = "overridenAttrShouldHaveSplicedAndSomething";
++        expr = if overridenAttr ? __spliced then overridenAttr.something == overridenAttr.__spliced.buildHost.something else false;
++        expected = true;
++      })
++      ({
++        name = "splicedShouldBeOverriden";
++        expr = pkgsCross.nix.aws-sdk-cpp.cmakeFlags == pkgsCross.nix.aws-sdk-cpp.__spliced.hostTarget.cmakeFlags;
++        expected = true;
++      })
++      ({
++        name = "notCrossOverriden";
++        expr = (pkgs.hello.overrideAttrs (_: _: { passthru = { o = "works"; }; })) ? o;
++        expected = true;
++      })
++    ];
++in
++{
++  test-splicing = stdenvNoCC.mkDerivation {
++    name = "test-splicing";
++    passthru = { inherit tests; };
++    buildCommand = ''
++      touch $out
++    '' + lib.concatMapStringsSep "\n" (t: "([[ ${lib.boolToString t.expr} == ${lib.boolToString t.expected} ]] && echo '${t.name} success') || (echo '${t.name} fail' && exit 1)") tests;
++  };
++}
