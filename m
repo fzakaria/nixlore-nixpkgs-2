@@ -1,19 +1,15 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] btlejack: 2.0.0 -> 2.1.1
-Date: Fri, 18 Nov 2022 15:01:55 +0000
-Message-ID: <201760.r1186268870@nixpkgs.nixlore.dev>
-In-Reply-To: <201760@nixpkgs.nixlore.dev>
-References: <201760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/dbus: Clean up
+Date: Fri, 18 Nov 2022 15:06:44 +0000
+Message-ID: <201647.c1320148850@nixpkgs.nixlore.dev>
+In-Reply-To: <201647@nixpkgs.nixlore.dev>
+References: <201647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201760#pullrequestreview-1186268870
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201647#issuecomment-1320148850
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Build and tested new version successfully.
-
-Reviewed-by: oxzi <oxzi@users.noreply.github.com>
+@m-bdf I though about re-ordering but I am not aware of any conventions. Other than maybe having self-config options first. And since https://github.com/NixOS/nixpkgs/pull/122547 will re-order it anyway, I decided against it.
