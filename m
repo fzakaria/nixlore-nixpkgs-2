@@ -1,58 +1,107 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] nixosTests.nextcloud.with-postgresql-and-redis*: also test notify_push
-Date: Fri, 18 Nov 2022 15:38:36 +0000
-Message-ID: <201780.patch.8a5596adedaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] nixos/nextcloud-notify_push: add database options
+Date: Fri, 18 Nov 2022 15:38:37 +0000
+Message-ID: <201780.patch.671bd1ef7a64@nixpkgs.nixlore.dev>
 In-Reply-To: <201780@nixpkgs.nixlore.dev>
 References: <201780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201780/commits/8a5596adedaf930c696577c4326762abc84e5fa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201780/commits/671bd1ef7a64714c51d294a83c76200e570d12de
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/nextcloud/with-postgresql-and-redis.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ .../web-apps/nextcloud-notify_push.nix        | 45 +++++++++++++++++--
+ 1 file changed, 42 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/nextcloud/with-postgresql-and-redis.nix b/nixos/tests/nextcloud/with-postgresql-and-redis.nix
-index 1ef848cfb121..d28c1bdfd6e1 100644
---- a/nixos/tests/nextcloud/with-postgresql-and-redis.nix
-+++ b/nixos/tests/nextcloud/with-postgresql-and-redis.nix
-@@ -13,7 +13,7 @@ in {
-     # The only thing the client needs to do is download a file.
-     client = { ... }: {};
+diff --git a/nixos/modules/services/web-apps/nextcloud-notify_push.nix b/nixos/modules/services/web-apps/nextcloud-notify_push.nix
+index d66750fc460c..e86f21207a73 100644
+--- a/nixos/modules/services/web-apps/nextcloud-notify_push.nix
++++ b/nixos/modules/services/web-apps/nextcloud-notify_push.nix
+@@ -1,4 +1,4 @@
+-{ config, lib, pkgs, ... }:
++{ config, options, lib, pkgs, ... }:
  
--    nextcloud = { config, pkgs, ... }: {
-+    nextcloud = { config, pkgs, lib, ... }: {
-       networking.firewall.allowedTCPPorts = [ 80 ];
+ let
+   cfg = config.services.nextcloud.notify_push;
+@@ -6,23 +6,43 @@ in
+ {
+   options.services.nextcloud.notify_push = {
+     enable = lib.mkEnableOption (lib.mdDoc "Notify push");
++
+     package = lib.mkOption {
+       type = lib.types.package;
+       default = pkgs.nextcloud-notify_push;
+       defaultText = lib.literalMD "pkgs.nextcloud-notify_push";
+       description = lib.mdDoc "Which package to use for notify_push";
+     };
++
+     socketPath = lib.mkOption {
+       type = lib.types.str;
+       default = "/run/nextcloud-notify_push/sock";
+       description = lib.mdDoc "Socket path to use for notify_push";
+     };
++
+     logLevel = lib.mkOption {
+       type = lib.types.enum [ "error" "warn" "info" "debug" "trace" ];
+       default = "error";
+       description = lib.mdDoc "Log level";
+     };
+-  };
++  } // (
++    lib.listToAttrs (
++      map (
++        opt: lib.nameValuePair opt (options.services.nextcloud.config.${opt} // {
++          default = config.services.nextcloud.config.${opt};
++          defaultText = lib.mdDoc "config.services.nextcloud.config.${opt}";
++        })
++      ) [
++        "dbtype"
++        "dbname"
++        "dbuser"
++        "dbpassFile"
++        "dbhost"
++        "dbport"
++        "dbtableprefix"
++      ]
++    )
++  );
  
-       services.nextcloud = {
-@@ -34,6 +34,15 @@ in {
-           adminpassFile = toString (pkgs.writeText "admin-pass-file" ''
-             ${adminpass}
-           '');
-+          trustedProxies = [ "::1" ];
-+        };
-+        notify_push = {
-+          enable = true;
-+          logLevel = "debug";
-+        };
-+        extraAppsEnable = true;
-+        extraApps = {
-+          inherit (pkgs."nextcloud${lib.versions.major config.services.nextcloud.package.version}Packages".apps) notify_push;
-         };
+   config = lib.mkIf cfg.enable {
+     systemd.services.nextcloud-notify_push = let
+@@ -35,13 +55,32 @@ in
+       environment = {
+         NEXTCLOUD_URL = nextcloudUrl;
+         SOCKET_PATH = cfg.socketPath;
++        DATABASE_PREFIX = cfg.dbtableprefix;
+         LOG = cfg.logLevel;
        };
- 
-@@ -94,8 +103,10 @@ in {
-         "${withRcloneEnv} ${copySharedFile}"
-     )
-     client.wait_for_unit("multi-user.target")
-+    client.execute("${pkgs.nextcloud-notify_push.passthru.test_client}/bin/test_client http://nextcloud ${adminuser} ${adminpass} >&2 &")
-     client.succeed(
-         "${withRcloneEnv} ${diffSharedFile}"
-     )
-+    nextcloud.wait_until_succeeds("journalctl -u nextcloud-notify_push | grep -q \"Sending ping to ${adminuser}\"")
-   '';
- })) args
+       postStart = ''
+         ${config.services.nextcloud.occ}/bin/nextcloud-occ notify_push:setup ${nextcloudUrl}/push
+       '';
++      script = let
++        dbType = if cfg.dbtype == "pgsql" then "postgresql" else cfg.dbtype;
++        dbUser = lib.optionalString (cfg.dbuser != null) cfg.dbuser;
++        dbPass = lib.optionalString (cfg.dbpassFile != null) ":$DATABASE_PASSWORD";
++        isSocket = lib.hasPrefix "/" (toString cfg.dbhost);
++        dbHost = lib.optionalString (cfg.dbhost != null) (if
++          isSocket then
++            if dbType == "postgresql" then "?host=${cfg.dbhost}" else
++            if dbType == "mysql" then "?socket=${cfg.dbhost}" else throw "unsupported dbtype"
++          else
++            "@${cfg.dbhost}");
++        dbName = lib.optionalString (cfg.dbname != null) "/${cfg.dbname}";
++        dbUrl = "${dbType}://${dbUser}${dbPass}${lib.optionalString (!isSocket) dbHost}${dbName}${lib.optionalString isSocket dbHost}";
++      in lib.optionalString (dbPass != "") ''
++        export DATABASE_PASSWORD="$(<"${cfg.dbpassFile}")"
++      '' + ''
++        export DATABASE_URL="${dbUrl}"
++        ${cfg.package}/bin/notify_push --glob-config '${config.services.nextcloud.datadir}/config/config.php'
++      '';
+       serviceConfig = {
+-        ExecStart = "${cfg.package}/bin/notify_push --glob-config ${config.services.nextcloud.datadir}/config/config.php";
+         User = "nextcloud";
+         Group = "nextcloud";
+         RuntimeDirectory = [ "nextcloud-notify_push" ];
