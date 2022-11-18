@@ -1,21 +1,31 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib/sources: remove 2 usages of toString on a path which will be read using fileContents
-Date: Fri, 18 Nov 2022 06:41:54 +0000
-Message-ID: <199812.c1319611070@nixpkgs.nixlore.dev>
-In-Reply-To: <199812@nixpkgs.nixlore.dev>
-References: <199812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.numba: 0.56.2 -> 0.56.4, fix tests and CUDA
+Date: Fri, 18 Nov 2022 07:41:29 +0000
+Message-ID: <199910.rc1026110335@nixpkgs.nixlore.dev>
+In-Reply-To: <199910.patch.ca2679963460@nixpkgs.nixlore.dev>
+References: <199910@nixpkgs.nixlore.dev> <199910.patch.ca2679963460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199812#issuecomment-1319611070
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199910#discussion_r1026110335
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/actions/runs/3494613825/jobs/5850544462
+> diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
+> @@ -70,18 +80,39 @@ in buildPythonPackage rec {
+> [...]
+> -    ${python.interpreter} -m numba.runtests
+> -  '';
+> +    runHook preCheck
+>  
+> -  # ImportError: cannot import name '_typeconv'
+> -  doCheck = false;
+> +    pushd $(mktemp -d)
+> +    HOME=. ${python.interpreter} -m numba.runtests -m $NIX_BUILD_CORES numba.tests.test_usecases
 
-This PR seems to have broken nixpkgs manual build. 
+```suggestion
+    HOME=$PWD ${python.interpreter} -m numba.runtests -m $NIX_BUILD_CORES numba.tests.test_usecases
+```
 
-https://hydra.nixos.org/build/199090592/nixlog/1
-
-It's blocking nixpkgs-unstable.
+. would be incorrect if the process changes directory
