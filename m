@@ -1,48 +1,21 @@
-From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NGINX packages internal overrides are impossible
-Date: Fri, 18 Nov 2022 23:02:15 +0000
-Message-ID: <201820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.regenmaschine: 2022.10.1 -> 2022.11.0
+Date: Fri, 18 Nov 2022 23:03:59 +0000
+Message-ID: <201818.c1320627080@nixpkgs.nixlore.dev>
+In-Reply-To: <201818@nixpkgs.nixlore.dev>
+References: <201818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201820
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201818#issuecomment-1320627080
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Result of `nixpkgs-review pr 201818` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-NGINX derivations cannot be internally overriden, due to a double `callPackage` pattern (one in `all-packages.nix` and one in `nginx/$variant.nix`).
+  3 packages built:
 
-See: https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/http/nginx/quic.nix#L6
-
-Therefore, it is impossible to override `configureFlags` for example.
-
-A suggestion in Matrix Nixpkgs dev channel was to replace the second `callPackage` (the one linked above) by:
-
-```
-nginx.overrideAttrs (...)
-```
-
-Which can be chained (and merged) without any issue.
-
-If people are fine with this PR, I can submit it.
-
-### Steps To Reproduce
-
-`pkgs.nginxQuic.override { configureFlags = [ ... ]; }` won't work.
-
-### Expected behavior
-
-It should be possible to override the inner signature of the `generic.nix` NGINX builder.
-
-### Additional context
-
-I tried to do a workaround for #201789 through a lot of override magic and figured out it was nearly impossible without inlining existing code.
-
-### Notify maintainers
-
-@thoughtpolice @fpletz @globin @ajs124
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/201820
+- home-assistant-component-tests.rainmachine
+- python310Packages.regenmaschine
+- python39Packages.regenmaschine
