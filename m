@@ -1,17 +1,17 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "mmilata" <mmilata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nextcloud-notify-push: init at 0.5.0
-Date: Fri, 18 Nov 2022 16:35:45 +0000
-Message-ID: <201780.r1186422510@nixpkgs.nixlore.dev>
-In-Reply-To: <201780@nixpkgs.nixlore.dev>
-References: <201780@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: Sparrow Server
+Date: Fri, 18 Nov 2022 16:38:56 +0000
+Message-ID: <201784.c1320262228@nixpkgs.nixlore.dev>
+In-Reply-To: <201784@nixpkgs.nixlore.dev>
+References: <201784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201780#pullrequestreview-1186422510
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201784#issuecomment-1320262228
+X-GitHub-Login: mmilata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The gui version is already packaged as `sparrow` so it's probably a matter of telling the build system to build the no-gui version. Can't find the docs for this though:/
 
-Reviewed-by: Shawn8901 <Shawn8901@users.noreply.github.com>
+cc @emmanuelrosa
