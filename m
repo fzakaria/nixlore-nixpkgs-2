@@ -1,15 +1,28 @@
-From: "CobaltCause" <CobaltCause@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cargo-llvm-cov: fix tests, mark broken as needed
-Date: Wed, 16 Nov 2022 22:54:39 +0000
-Message-ID: <197478.c1317783932@nixpkgs.nixlore.dev>
-In-Reply-To: <197478@nixpkgs.nixlore.dev>
-References: <197478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sftpgo: init at 2.4.0
+Date: Fri, 18 Nov 2022 09:40:43 +0000
+Message-ID: <197368.rc1026219014@nixpkgs.nixlore.dev>
+In-Reply-To: <197368.patch.d34d237a728d@nixpkgs.nixlore.dev>
+References: <197368@nixpkgs.nixlore.dev> <197368.patch.d34d237a728d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197478#issuecomment-1317783932
-X-GitHub-Login: CobaltCause
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197368#discussion_r1026219014
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not too nitpicky, no; I think that's fair. I would have done it that way originally but I wasn't sure if having a bunch of commits was desirable. I've split it into three commits.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -13538,6 +13538,12 @@
+> [...]
+>      name = "Jan Beinke";
+>    };
+> +  thenonameguy = {
+> +    email = "thenonameguy24@gmail.com";
+> +    name = "Krisztian Szabo";
+> +    github = "thenonameguy";
+> +    githubId = 2217181;
+> +  };
+
+This change needs to be in a separated commit. 
+Besides that, LGTM
