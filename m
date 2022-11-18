@@ -1,15 +1,22 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_libmodbus:_3.1.7_=E2=86=92_3.1.8,_enable_on_dar?= =?utf-8?q?win?=
-Date: Fri, 18 Nov 2022 11:45:23 +0000
-Message-ID: <201352.merged.1668771923@nixpkgs.nixlore.dev>
-In-Reply-To: <201352@nixpkgs.nixlore.dev>
-References: <201352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] Cinnamon 5.6
+Date: Fri, 18 Nov 2022 12:05:06 +0000
+Message-ID: <201328.rc1026359176@nixpkgs.nixlore.dev>
+In-Reply-To: <201328.patch.c6e57ec126c6@nixpkgs.nixlore.dev>
+References: <201328@nixpkgs.nixlore.dev> <201328.patch.c6e57ec126c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201352
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201328#discussion_r1026359176
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e4a35d13f528b0195c1be79613f6c25cbf02646.
+> diff --git a/pkgs/desktops/cinnamon/cinnamon-common/default.nix b/pkgs/desktops/cinnamon/cinnamon-common/default.nix
+> @@ -149,26 +151,16 @@ stdenv.mkDerivation rec {
+>  
+>      sed "s|/usr/share/sounds|/run/current-system/sw/share/sounds|g" -i ./files/usr/share/cinnamon/cinnamon-settings/bin/SettingsWidgets.py
+>  
+> -    sed "s|/usr/bin/upload-system-info|${xapp}/bin/upload-system-info|g" -i ./files/usr/share/cinnamon/cinnamon-settings/modules/cs_info.py
+
+why are those getting removed?
