@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.trustme: Fix enabled tests on darwin
-Date: Thu, 17 Nov 2022 23:15:57 +0000
-Message-ID: <200717.c1319333353@nixpkgs.nixlore.dev>
-In-Reply-To: <200717@nixpkgs.nixlore.dev>
-References: <200717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrootd: fix plugin location using RPATH
+Date: Fri, 18 Nov 2022 00:44:05 +0000
+Message-ID: <200830.c1319403298@nixpkgs.nixlore.dev>
+In-Reply-To: <200830@nixpkgs.nixlore.dev>
+References: <200830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200717#issuecomment-1319333353
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200830#issuecomment-1319403298
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python310Packages.trustme
+And what about something like
+```
+readelf -d /nix/store/6pzl0ws9jhn09cvg86fakqqglyaivxi0-xrootd-5.5.0/{bin,lib}/* | grep RPATH
+```
+?
