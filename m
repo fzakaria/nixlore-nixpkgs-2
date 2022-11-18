@@ -1,15 +1,15 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.sponsorblock: unstable-2021-12-23 -> unstable-2022-09-24
-Date: Fri, 18 Nov 2022 15:23:30 +0000
-Message-ID: <197438.merged.1668785010@nixpkgs.nixlore.dev>
-In-Reply-To: <197438@nixpkgs.nixlore.dev>
-References: <197438@nixpkgs.nixlore.dev>
+Subject: Re: nautilus navigates folders very slowly and ignores theming
+Date: Fri, 18 Nov 2022 21:56:02 +0000
+Message-ID: <197188.c1320570438@nixpkgs.nixlore.dev>
+In-Reply-To: <197188@nixpkgs.nixlore.dev>
+References: <197188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197438
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197188#issuecomment-1320570438
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b85db7975a9b1b52714b910cecf0188361986dd.
+I'd consider this as a blocker for 22.11 (#194208). Nautilus is almost unusable at this state. Opening nautilus and opening home folder takes about 20 seconds.
