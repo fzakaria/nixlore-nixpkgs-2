@@ -1,24 +1,21 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jami: 20220825.0828.c10f01f -> 20221031.1308.130cc26
-Date: Fri, 18 Nov 2022 04:08:01 +0000
-Message-ID: <199821.rc1025968238@nixpkgs.nixlore.dev>
-In-Reply-To: <199821.rc1025768276@nixpkgs.nixlore.dev>
-References: <199821@nixpkgs.nixlore.dev> <199821.rc1025768276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib/sources: remove 2 usages of toString on a path which will be read using fileContents
+Date: Fri, 18 Nov 2022 06:41:54 +0000
+Message-ID: <199812.c1319611070@nixpkgs.nixlore.dev>
+In-Reply-To: <199812@nixpkgs.nixlore.dev>
+References: <199812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199821#discussion_r1025968238
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199812#issuecomment-1319611070
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/jami/client.nix b/pkgs/applications/networking/instant-messengers/jami/client.nix
-> @@ -21,17 +21,17 @@
->  , qtsvg
->  , qtwebengine
->  , qtwebchannel
-> -, withWebengine ? true
-> +# https://git.jami.net/savoirfairelinux/jami-client-qt/-/issues/881
-> +# , withWebengine ? false
+https://github.com/NixOS/nixpkgs/actions/runs/3494613825/jobs/5850544462
 
-Thanks! Patch added.
+This PR seems to have broken nixpkgs manual build. 
+
+https://hydra.nixos.org/build/199090592/nixlog/1
+
+It's blocking nixpkgs-unstable.
