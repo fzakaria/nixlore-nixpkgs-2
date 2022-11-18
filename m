@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Drop Qt 5.12 and 5.14
-Date: Fri, 18 Nov 2022 14:50:19 +0000
-Message-ID: <201765.c1320103562@nixpkgs.nixlore.dev>
+Date: Fri, 18 Nov 2022 14:51:44 +0000
+Message-ID: <201765.c1320107291@nixpkgs.nixlore.dev>
 In-Reply-To: <201765@nixpkgs.nixlore.dev>
 References: <201765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201765#issuecomment-1320103562
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201765#issuecomment-1320107291
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Antimony is on very low maintenance but I should be able to fix it and get a patch merged, not so soon though. Do you intend to drop Qt <5.15 for 22.11 or a later release?
+I think it's too late for 22.11, but I want to do it early in the 23.05 cycle.
