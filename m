@@ -1,17 +1,17 @@
-From: "kip93" <kip93@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Desktop menu entries are missing from many desktop applications
-Date: Sat, 22 Oct 2022 09:42:07 +0000
-Message-ID: <111467.c1287696005@nixpkgs.nixlore.dev>
-In-Reply-To: <111467@nixpkgs.nixlore.dev>
-References: <111467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: Add an environment variable for specifying an NSS search path
+Date: Fri, 18 Nov 2022 17:23:49 +0000
+Message-ID: <111194.c1320314032@nixpkgs.nixlore.dev>
+In-Reply-To: <111194@nixpkgs.nixlore.dev>
+References: <111194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111467#issuecomment-1287696005
-X-GitHub-Login: kip93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111194#issuecomment-1320314032
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just having a quick look through a few of these, at least some seem to already include a .desktop file. I'll try to take those available and expose them properly. Besides that, I think we could also just create `.Desktop` entries for those that do not include them. If they decide to add them upstream in the future we can delete our own and use those.
+> Just a small note, I think a better name for such an env var is `NIX_IMPURE_RUNTIME_DIR` or something along those lines.
 
-I can try and create these files on some of the upstream projects, but some might be easier than others (e.g., for `bristol` doesn't have the entry, and while it seems to be licensed GPL I can't even find the source code on their website, let alone how to contribute to it), and it could take a while to get them merged, so should we just limit ourselves and twiddle our thumbs waiting?
+Thie explicitly only affects NSS module loading. I don't think that env var name is very helpful in conveying the message.
