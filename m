@@ -1,41 +1,167 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tremor-rs: module init
-Date: Fri, 18 Nov 2022 15:19:31 +0000
-Message-ID: <201778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tremor-rs: module init
+Date: Fri, 18 Nov 2022 15:19:32 +0000
+Message-ID: <201778.patch.2d9f4ddecee9@nixpkgs.nixlore.dev>
+In-Reply-To: <201778@nixpkgs.nixlore.dev>
+References: <201778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201778/commits/2d9f4ddecee92641203d62f8f8f472b2aeb49998
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-tremor-rs module init
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201778
-base-commit: b420542588728c0dc0f29d891420521c6ef542ff
+ nixos/modules/module-list.nix                 |   1 +
+ .../modules/services/monitoring/tremor-rs.nix | 129 ++++++++++++++++++
+ 2 files changed, 130 insertions(+)
+ create mode 100644 nixos/modules/services/monitoring/tremor-rs.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index a886332e90b7..8fdf1f09cd18 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -718,6 +718,7 @@
+   ./services/monitoring/teamviewer.nix
+   ./services/monitoring/telegraf.nix
+   ./services/monitoring/thanos.nix
++  ./services/monitoring/tremor-rs.nix
+   ./services/monitoring/tuptime.nix
+   ./services/monitoring/unifi-poller.nix
+   ./services/monitoring/ups.nix
+diff --git a/nixos/modules/services/monitoring/tremor-rs.nix b/nixos/modules/services/monitoring/tremor-rs.nix
+new file mode 100644
+index 000000000000..213e8a474868
+--- /dev/null
++++ b/nixos/modules/services/monitoring/tremor-rs.nix
+@@ -0,0 +1,129 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++let
++
++  cfg = config.services.tremor-rs;
++
++  loggerSettingsFormat = pkgs.formats.yaml { };
++  loggerConfigFile = loggerSettingsFormat.generate "logger.yaml" cfg.loggerSettings;
++in {
++
++  options = {
++    services.tremor-rs = {
++      enable = lib.mkEnableOption (lib.mdDoc "Tremor event- or stream-processing system");
++
++      troyFileList = mkOption {
++        type = types.listOf types.path;
++        default = [];
++        description = lib.mdDoc "List of troy files to load.";
++      };
++
++      tremorLibDir = mkOption {
++        type = types.path;
++        default = "";
++        description = lib.mdDoc "Directory where to find /lib containing tremor script files";
++      };
++
++      host = mkOption {
++        type = types.str;
++        default = "127.0.0.1";
++        description = lib.mdDoc "The host tremor should be listening on";
++      };
++
++      port = mkOption {
++        type = types.port;
++        default = 9898;
++        description = lib.mdDoc "the port tremor should be listening on";
++      };
++
++      loggerSettings = mkOption {
++        description = lib.mdDoc "Tremor logger configuration";
++        default = {};
++        type = loggerSettingsFormat.type;
++
++        example = {
++          refresh_rate = "30 seconds";
++          appenders.stdout.kind = "console";
++          root = {
++            level = "warn";
++            appenders = [ "stdout" ];
++          };
++          loggers = {
++            tremor_runtime = {
++              level = "debug";
++              appenders = [ "stdout" ];
++              additive = false;
++            };
++            tremor = {
++              level = "debug";
++              appenders = [ "stdout" ];
++              additive = false;
++            };
++          };
++        };
++
++        defaultText = literalExpression ''
++          {
++            refresh_rate = "30 seconds";
++            appenders.stdout.kind = "console";
++            root = {
++              level = "warn";
++              appenders = [ "stdout" ];
++            };
++            loggers = {
++              tremor_runtime = {
++                level = "debug";
++                appenders = [ "stdout" ];
++                additive = false;
++              };
++              tremor = {
++                level = "debug";
++                appenders = [ "stdout" ];
++                additive = false;
++              };
++            };
++          }
++        '';
++
++      };
++    };
++  };
++
++  config = mkIf (cfg.enable) {
++
++    environment.systemPackages = [ pkgs.tremor-rs ] ;
++
++    systemd.services.tremor-rs = {
++      description = "Tremor event- or stream-processing system";
++      wantedBy = [ "multi-user.target" ];
++      requires = [ "network-online.target" ];
++      after = [ "network-online.target" ];
++
++      environment.TREMOR_PATH = "${pkgs.tremor-rs}/lib:${cfg.tremorLibDir}";
++
++      serviceConfig = {
++        ExecStart = "${pkgs.tremor-rs}/bin/tremor --logger-config ${loggerConfigFile} server run ${concatStringsSep " " cfg.troyFileList} --api-host ${cfg.host}:${toString cfg.port}";
++        DynamicUser = true;
++        Restart = "always";
++        NoNewPrivileges = true;
++        PrivateTmp = true;
++        ProtectHome = true;
++        ProtectClock = true;
++        ProtectProc = "noaccess";
++        ProcSubset = "pid";
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectControlGroups = true;
++        ProtectHostname = true;
++        RestrictSUIDSGID = true;
++        RestrictRealtime = true;
++        RestrictNamespaces = true;
++        LockPersonality = true;
++        RemoveIPC = true;
++        SystemCallFilter = [ "@system-service" "~@privileged" ];
++      };
++    };
++  };
++}
