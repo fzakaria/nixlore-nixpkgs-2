@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.tplink-omada-client: 1.0.1 -> 1.0.2
-Date: Fri, 18 Nov 2022 16:22:17 +0000
-Message-ID: <201783.c1320243687@nixpkgs.nixlore.dev>
-In-Reply-To: <201783@nixpkgs.nixlore.dev>
-References: <201783@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lib/sources:_make_commitIdFromGitRepoOrError_in?= =?utf-8?q?ternal_and_use_#_for_c=E2=80=A6?=
+Date: Fri, 18 Nov 2022 16:22:27 +0000
+Message-ID: <201779.r1186403160@nixpkgs.nixlore.dev>
+In-Reply-To: <201779@nixpkgs.nixlore.dev>
+References: <201779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201783#issuecomment-1320243687
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201779#pullrequestreview-1186403160
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 201783` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
-
-- python310Packages.tplink-omada-client
-- python39Packages.tplink-omada-client
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
