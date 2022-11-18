@@ -1,39 +1,69 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.plotext: init at 5.2.8
-Date: Fri, 18 Nov 2022 09:39:52 +0000
-Message-ID: <201752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.plotext: init at 5.2.8
+Date: Fri, 18 Nov 2022 09:39:53 +0000
+Message-ID: <201752.patch.374e8d3faab0@nixpkgs.nixlore.dev>
+In-Reply-To: <201752@nixpkgs.nixlore.dev>
+References: <201752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201752/commits/374e8d3faab0ef602e7a856b14973b0937f430b5
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201752
-base-commit: e18cc829be35e7de3f48304e5109be8a760a7f16
+ .../python-modules/plotext/default.nix        | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/plotext/default.nix
+
+diff --git a/pkgs/development/python-modules/plotext/default.nix b/pkgs/development/python-modules/plotext/default.nix
+new file mode 100644
+index 000000000000..8c6d0b39985c
+--- /dev/null
++++ b/pkgs/development/python-modules/plotext/default.nix
+@@ -0,0 +1,30 @@
++{ buildPythonPackage
++, fetchFromGitHub
++, lib
++}:
++
++buildPythonPackage rec {
++  pname = "plotext";
++  version = "5.2.8";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "piccolomo";
++    repo = pname;
++    rev = "refs/tags/${version}";
++    hash = "sha256-V7N7p5RxLKYLmJeojikYJ/tT/IpVGzG3ZPVvUisDAVs=";
++  };
++
++  # Package does not have a conventional test suite that can be run with either
++  # `pytestCheckHook` or the standard setuptools testing situation.
++  doCheck = false;
++
++  pythonImportsCheck = [ "plotext" ];
++
++  meta = with lib; {
++    description = "Plotting directly in the terminal";
++    homepage = "https://github.com/piccolomo/plotext";
++    license = licenses.mit;
++    maintainers = with maintainers; [ samuela ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6af64e445511..304ca34e7796 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7143,6 +7143,8 @@ self: super: with self; {
+ 
+   plone-testing = callPackage ../development/python-modules/plone-testing { };
+ 
++  plotext = callPackage ../development/python-modules/plotext { };
++
+   plotly = callPackage ../development/python-modules/plotly { };
+ 
+   plotnine = callPackage ../development/python-modules/plotnine { };
