@@ -1,12 +1,12 @@
 From: "thenonameguy" <thenonameguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sftpgo: init at 2.4.0
-Date: Fri, 18 Nov 2022 09:41:32 +0000
-Message-ID: <197368.rc1026219811@nixpkgs.nixlore.dev>
+Date: Fri, 18 Nov 2022 09:44:12 +0000
+Message-ID: <197368.rc1026222976@nixpkgs.nixlore.dev>
 In-Reply-To: <197368.rc1026219014@nixpkgs.nixlore.dev>
 References: <197368@nixpkgs.nixlore.dev> <197368.rc1026219014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197368#discussion_r1026219811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197368#discussion_r1026222976
 X-GitHub-Login: thenonameguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    githubId = 2217181;
 > +  };
 
-Thanks for the review! Addressing...
+Ah I guess the maintainer list addition commit has to come first. Fixing.
