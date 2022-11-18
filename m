@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mpvScripts.sponsorblock: unstable-2021-12-23 -> unstable-2022-09-24
-Date: Fri, 18 Nov 2022 10:57:54 +0000
-Message-ID: <197438.c1319843043@nixpkgs.nixlore.dev>
+Date: Fri, 18 Nov 2022 15:23:21 +0000
+Message-ID: <197438.c1320171011@nixpkgs.nixlore.dev>
 In-Reply-To: <197438@nixpkgs.nixlore.dev>
 References: <197438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197438#issuecomment-1319843043
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/197438#issuecomment-1320171011
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1439
+Builds and runs fine, thanks!
