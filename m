@@ -1,25 +1,23 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fix splicing in overrideAttrs
-Date: Fri, 18 Nov 2022 22:05:26 +0000
-Message-ID: <201734.rc1026930364@nixpkgs.nixlore.dev>
-In-Reply-To: <201734.rc1026628024@nixpkgs.nixlore.dev>
-References: <201734@nixpkgs.nixlore.dev> <201734.rc1026628024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] swayhide: init at 0.2.1
+Date: Fri, 18 Nov 2022 22:06:15 +0000
+Message-ID: <201793.c1320578667@nixpkgs.nixlore.dev>
+In-Reply-To: <201793@nixpkgs.nixlore.dev>
+References: <201793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201734#discussion_r1026930364
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201793#issuecomment-1320578667
+X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/cross-compilation.chapter.md b/doc/stdenv/cross-compilation.chapter.md
-> @@ -250,5 +250,5 @@ Thirdly, it is because everything target-mentioning only exists to accommodate c
->  :::
->  
->  ::: {.note}
-> -If one explores Nixpkgs, they will see derivations with names like `gccCross`. Such `*Cross` derivations is a holdover from before we properly distinguished between the host and target platforms—the derivation with “Cross” in the name covered the `build = host != target` case, while the other covered the `host = target`, with build platform the same or not based on whether one was using its `.nativeDrv` or `.crossDrv`. This ugliness will disappear soon.
-> +If one explores Nixpkgs, they will see derivations with names like `gccCross`. Such `*Cross` derivations is a holdover from before we properly distinguished between the host and target platforms—the derivation with “Cross” in the name covered the `build = host != target` case, while the other covered the `host = target`, with build platform the same or not based on whether one was using its `.__spliced.buildHost` or `.__spliced.hostTarget`. This ugliness will disappear soon.
+This currently does not build in CI:
 
-well there's `gccCrossLibcStdenv` `gccCrossStageStatic` `crossLibcStdenv`
+```
+error: hash mismatch in fixed-output derivation '/nix/store/arfvvg4hhyhzli1vkr185m6zi6gm56z4-swayhide-0.2.1-vendor.tar.gz.drv':
+         specified: sha256-N3fuBnz8kKO5ncwbVx7ED4ufmXoTY6zNiW+8UcJigCA=
+            got:    sha256-zsWixMdh5QHzjG8OdYVXQqjjuBDhTeqX7iAFeOyEOCk=
+```
 
-i've removed the `This ugliness will disappear soon.`
+(See GH check logs for a full build log.)
