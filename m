@@ -1,43 +1,50 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] maliit-*: 2.0.0 -> 2.3.*
-Date: Fri, 18 Nov 2022 09:14:51 +0000
-Message-ID: <201745@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maliit-framework: 2.0.0 -> 2.3.0
+Date: Fri, 18 Nov 2022 09:14:52 +0000
+Message-ID: <201745.patch.e0940d55db01@nixpkgs.nixlore.dev>
+In-Reply-To: <201745@nixpkgs.nixlore.dev>
+References: <201745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201745/commits/e0940d55db0185a15d64dbc4b38405835ef9fda0
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Package update for the keyboard used by Plasma Mobile.
-
-Verified on `lenovo-krane` to work.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201745
-base-commit: 162f0dba2a788970afb9a924c08586822b435a9e
+ .../misc/maliit-framework/default.nix             | 15 +++------------
+ 1 file changed, 3 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/applications/misc/maliit-framework/default.nix b/pkgs/applications/misc/maliit-framework/default.nix
+index ca942ca72d47..7c27b3b97146 100644
+--- a/pkgs/applications/misc/maliit-framework/default.nix
++++ b/pkgs/applications/misc/maliit-framework/default.nix
+@@ -24,24 +24,15 @@
+ 
+ mkDerivation rec {
+   pname = "maliit-framework";
+-  version = "2.0.0";
++  version = "2.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "maliit";
+     repo = "framework";
+-    rev = version;
+-    sha256 = "138jyvw130kmrldksbk4l38gvvahh3x51zi4vyplad0z5nxmbazb";
++    rev = "refs/tags/${version}";
++    sha256 = "sha256-q+hiupwlA0PfG+xtomCUp2zv6HQrGgmOd9CU193ucrY=";
+   };
+ 
+-  # in master post 2.2.1, see https://github.com/maliit/framework/issues/106
+-  patches = [
+-    (fetchpatch {
+-      name = "fix-pkg-config.patch";
+-      url = "https://github.com/maliit/framework/commit/1e20a4a5113f1c092295f5a5f04ab6e584f6fcff.patch";
+-      sha256 = "0h7jfqnqvjka626wx2z2g150rch4air7q3zbq59gcb12g7x6gfyn";
+-    })
+-  ];
+-
+   buildInputs = [
+     at-spi2-atk
+     at-spi2-core
