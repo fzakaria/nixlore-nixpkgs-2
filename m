@@ -1,39 +1,32 @@
-From: "Niols" <niols@niols.fr>
+From: "Nicolas Jeannerod" <niols@niols.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] Link TiMIDIty++ tests to the package
-Date: Fri, 18 Nov 2022 23:57:56 +0000
-Message-ID: <201828.patch.7713ac827e45@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Update nixos/tests/all-tests.nix
+Date: Fri, 18 Nov 2022 23:57:57 +0000
+Message-ID: <201828.patch.bb9c433426fa@nixpkgs.nixlore.dev>
 In-Reply-To: <201828@nixpkgs.nixlore.dev>
 References: <201828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201828/commits/7713ac827e4556876c26e5b59d6f6df1ce6d5c55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201828/commits/bb9c433426faafe913d3f21ba33ff6d675568a5f
 X-GitHub-Login: Niols
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Manuel Bärenz <programming@manuelbaerenz.de>
 ---
- pkgs/tools/misc/timidity/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ nixos/tests/all-tests.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/timidity/default.nix b/pkgs/tools/misc/timidity/default.nix
-index 6eea29f73a80..f41d3b34971a 100644
---- a/pkgs/tools/misc/timidity/default.nix
-+++ b/pkgs/tools/misc/timidity/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchurl
-+, nixosTests
- , pkg-config
- , memstreamHook
- , CoreAudio
-@@ -102,6 +103,8 @@ stdenv.mkDerivation rec {
-   # This fixup step is unnecessary and fails on Darwin
-   dontRewriteSymlinks = stdenv.hostPlatform.isDarwin;
- 
-+  passthru.tests = nixosTests.timidity;
-+
-   meta = with lib; {
-     homepage = "https://sourceforge.net/projects/timidity/";
-     license = licenses.gpl2Plus;
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 0337315421ea..6e1851ae57ce 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1041,7 +1041,7 @@ in {
+   tika = runTest ./tika.nix;
+   timescaledb = handleTest ./timescaledb.nix {};
+   timezone = handleTest ./timezone.nix {};
+-  timidity = handleTest ./timidity {};
++  timidity = handleTestOn ["aarch64-linux" "x86_64-linux"] ./timidity {};
+   tinc = handleTest ./tinc {};
+   tinydns = handleTest ./tinydns.nix {};
+   tinyproxy = handleTest ./tinyproxy.nix {};
