@@ -1,31 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.troposphere: init at 4.1.0
-Date: Fri, 18 Nov 2022 20:53:48 +0000
-Message-ID: <201803.rc1026869585@nixpkgs.nixlore.dev>
-In-Reply-To: <201803.patch.22371ac9003c@nixpkgs.nixlore.dev>
-References: <201803@nixpkgs.nixlore.dev> <201803.patch.22371ac9003c@nixpkgs.nixlore.dev>
+Date: Fri, 18 Nov 2022 20:54:13 +0000
+Message-ID: <201803.rc1026869796@nixpkgs.nixlore.dev>
+In-Reply-To: <201803.patch.7adb96221689@nixpkgs.nixlore.dev>
+References: <201803@nixpkgs.nixlore.dev> <201803.patch.7adb96221689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201803#discussion_r1026869585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201803#discussion_r1026869796
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/awacs/default.nix b/pkgs/development/python-modules/awacs/default.nix
-> @@ -0,0 +1,40 @@
+> diff --git a/pkgs/development/python-modules/troposphere/default.nix b/pkgs/development/python-modules/troposphere/default.nix
+> @@ -0,0 +1,44 @@
 > [...]
 > +  ];
 > +
-> +  disabledTests = [ "test_examples" ];
+> +  checkInputs = [
+> +    pytestCheckHook
+> +  ];
 > +
-> +  pythonImportsCheck = [ "awacs" ];
-> +
-> +  meta = with lib; {
-> +    description = "Amazon Web Access Control Subsystem";
+> +  # PyPi package does not include tests.
+> +  doCheck = false;
 
-I like something like
-```suggestion
-    description = "AWS Access Policy Language creation library";
-```
-better.
+You can use `fetchFromGitHub` instead.
