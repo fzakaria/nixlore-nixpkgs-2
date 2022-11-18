@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Myaats" <Myaats@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib/sources: remove 2 usages of toString on a path which will be read using fileContents
-Date: Fri, 18 Nov 2022 15:20:56 +0000
-Message-ID: <199812.c1320168283@nixpkgs.nixlore.dev>
-In-Reply-To: <199812@nixpkgs.nixlore.dev>
-References: <199812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.pystray: Add appindicator support
+Date: Fri, 18 Nov 2022 16:40:50 +0000
+Message-ID: <199761.c1320264651@nixpkgs.nixlore.dev>
+In-Reply-To: <199761@nixpkgs.nixlore.dev>
+References: <199761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199812#issuecomment-1320168283
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199761#issuecomment-1320264651
+X-GitHub-Login: Myaats
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/201779
+@jojosch if you have time, could you do a new review of the PR as previous concerns were corrected?
