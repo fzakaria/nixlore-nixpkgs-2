@@ -1,27 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-stage-control: 1.18.3 -> 1.20.0
-Date: Thu, 17 Nov 2022 22:58:53 +0000
-Message-ID: <200554.rc1025819811@nixpkgs.nixlore.dev>
-In-Reply-To: <200554.rc1025814138@nixpkgs.nixlore.dev>
-References: <200554@nixpkgs.nixlore.dev> <200554.rc1025814138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lvm2: 2.03.16 -> 2.03.17, 2.02.187 -> 2.02.188
+Date: Fri, 18 Nov 2022 00:32:03 +0000
+Message-ID: <200547.merged.1668731523@nixpkgs.nixlore.dev>
+In-Reply-To: <200547@nixpkgs.nixlore.dev>
+References: <200547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200554#discussion_r1025819811
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200547
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/open-stage-control/default.nix b/pkgs/applications/audio/open-stage-control/default.nix
-> @@ -33,14 +30,19 @@ nodeComposition.package.override rec {
-> [...]
-> +  installPhase = ''
-> +    runHook preInstall
->  
-> -  postInstall = ''
-> -    # build assets
-> -    npm run build
-> +    # prune unused deps
-> +    npm prune --omit dev $npmFlags
-
-No because then the dev dependencies wouldn't be available for the build step and they are required to generate the server assets and such
+Merged into staging as 1346a9c1983af9955903125b24e8c847111d552e.
