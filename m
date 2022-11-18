@@ -1,39 +1,76 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] fix splicing in overrideAttrs
-Date: Fri, 18 Nov 2022 06:07:23 +0000
-Message-ID: <201734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] fix splicing in overrideAttrs
+Date: Fri, 18 Nov 2022 06:07:24 +0000
+Message-ID: <201734.patch.6ba10ffd8096@nixpkgs.nixlore.dev>
+In-Reply-To: <201734@nixpkgs.nixlore.dev>
+References: <201734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201734/commits/6ba10ffd80965e75da715432179802c08c398998
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see commit messages
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201734
-base-commit: f597e0db52fba321473756948ce5ff122df820f0
+ pkgs/top-level/splice.nix | 39 +++++++++++++++++++++++++++++++++++----
+ 1 file changed, 35 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
+index ce536aa1fd2f..0c6f9d8f6146 100644
+--- a/pkgs/top-level/splice.nix
++++ b/pkgs/top-level/splice.nix
+@@ -44,7 +44,36 @@ let
+             valueHostHost = pkgsHostHost.${name} or { };
+             valueHostTarget = pkgsHostTarget.${name} or { };
+             valueTargetTarget = pkgsTargetTarget.${name} or { };
+-            augmentedValue = defaultValue
++
++            addEntangled = origOverrideAttrs: f0:
++              let
++                # copied from make-derivation.nix, check there for the comment.
++                f = self: super:
++                  let x = f0 super;
++                  in
++                  if builtins.isFunction x
++                  then
++                    f0 self super
++                  else x;
++              in
++              origOverrideAttrs (
++                lib.composeExtensions f (self: super: {
++                  passthru = (super.passthru or { }) // {
++                    crossDrv = super.passthru.crossDrv.overrideAttrs f;
++                    nativeDrv = super.passthru.nativeDrv.overrideAttrs f;
++                    __spliced = { } // (lib.mapAttrs (_: sDrv: sDrv.overrideAttrs f) splicingAttrs.__spliced);
++                    overrideAttrs = addEntangled self.overrideAttrs;
++                  };
++                })
++              );
++
++            entangle = pkg1: splicingAttrs: pkg1.overrideAttrs (self: super: {
++              passthru = (super.passthru or { }) // {
++                overrideAttrs = addEntangled self.overrideAttrs;
++              } // splicingAttrs;
++            });
++
++            splicingAttrs = { }
+               # TODO(@Artturin): remove before release 23.05 and only have __spliced.
+               // (lib.optionalAttrs (pkgsBuildHost ? ${name}) { nativeDrv = lib.warn "use ${name}.__spliced.buildHost instead of ${name}.nativeDrv" valueBuildHost; })
+               // (lib.optionalAttrs (pkgsHostTarget ? ${name}) { crossDrv = lib.warn "use ${name}.__spliced.hostTarget instead of ${name}.crossDrv" valueHostTarget; })
+@@ -55,10 +84,12 @@ let
+                   // (lib.optionalAttrs (pkgsBuildTarget ? ${name}) { buildTarget = valueBuildTarget; })
+                   // (lib.optionalAttrs (pkgsHostHost ? ${name}) { hostHost = valueHostHost; })
+                   // (lib.optionalAttrs (pkgsHostTarget ? ${name}) { hostTarget = valueHostTarget; })
+-                  // (lib.optionalAttrs (pkgsTargetTarget ? ${name}) {
+-                  targetTarget = valueTargetTarget;
+-                });
++                  // (lib.optionalAttrs (pkgsTargetTarget ? ${name}) { targetTarget = valueTargetTarget; });
+             };
++            augmentedValue =
++              if (defaultValue ? overrideAttrs)
++              then entangle defaultValue splicingAttrs
++              else defaultValue // splicingAttrs;
+             # Get the set of outputs of a derivation. If one derivation fails to
+             # evaluate we don't want to diverge the entire splice, so we fall back
+             # on {}
