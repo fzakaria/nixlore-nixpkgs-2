@@ -1,65 +1,75 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/26] electron_17: remove
-Date: Fri, 18 Nov 2022 13:38:49 +0000
-Message-ID: <201768.patch.e662c3056376@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/26] electron: clean up after removing old versions
+Date: Fri, 18 Nov 2022 13:38:50 +0000
+Message-ID: <201768.patch.f32a7ef72d11@nixpkgs.nixlore.dev>
 In-Reply-To: <201768@nixpkgs.nixlore.dev>
 References: <201768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201768/commits/e662c305637678298963f64e53804630356fbb03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201768/commits/f32a7ef72d115bfc413d3ebbf815c184b5e04fa1
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/electron/default.nix | 10 ----------
- pkgs/top-level/aliases.nix                  |  1 +
- pkgs/top-level/all-packages.nix             |  1 -
- 3 files changed, 1 insertion(+), 11 deletions(-)
+ pkgs/development/tools/electron/generic.nix | 25 +++++++++++----------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/default.nix b/pkgs/development/tools/electron/default.nix
-index 9089d3bd8a90..c8128d189853 100644
---- a/pkgs/development/tools/electron/default.nix
-+++ b/pkgs/development/tools/electron/default.nix
-@@ -25,16 +25,6 @@ rec {
+diff --git a/pkgs/development/tools/electron/generic.nix b/pkgs/development/tools/electron/generic.nix
+index 8c64b86b43a1..f78b0c6661b0 100644
+--- a/pkgs/development/tools/electron/generic.nix
++++ b/pkgs/development/tools/electron/generic.nix
+@@ -27,8 +27,7 @@ let
+     homepage = "https://github.com/electron/electron";
+     license = licenses.mit;
+     maintainers = with maintainers; [ travisbhartwell manveru prusnak ];
+-    platforms = [ "x86_64-darwin" "x86_64-linux" "armv7l-linux" "aarch64-linux" ]
+-      ++ optionals (versionAtLeast version "11.0.0") [ "aarch64-darwin" ]
++    platforms = [ "x86_64-darwin" "x86_64-linux" "armv7l-linux" "aarch64-linux" "aarch64-darwin" ]
+       ++ optionals (versionOlder version "19.0.0") [ "i686-linux" ];
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     knownVulnerabilities = optional (versionOlder version "18.0.0") "Electron version ${version} is EOL";
+@@ -49,7 +48,6 @@ let
+     armv7l-linux = "linux-armv7l";
+     aarch64-linux = "linux-arm64";
+     x86_64-darwin = "darwin-x64";
+-  } // lib.optionalAttrs (lib.versionAtLeast version "11.0.0") {
+      aarch64-darwin = "darwin-arm64";
+   } // lib.optionalAttrs (lib.versionOlder version "19.0.0") {
+     i686-linux = "linux-ia32";
+@@ -63,14 +61,17 @@ let
+     passthru.headers = headersFetcher version hashes.headers;
+   };
  
-   electron = electron_21;
+-  electronLibPath = with lib; makeLibraryPath (
+-    [ libuuid at-spi2-atk at-spi2-core libappindicator-gtk3 ]
+-    ++ optionals (versionAtLeast version "9.0.0") [ libdrm mesa ]
+-    ++ optionals (versionOlder version "10.0.0") [ libXScrnSaver ]
+-    ++ optionals (versionAtLeast version "11.0.0") [ libxkbcommon ]
+-    ++ optionals (versionAtLeast version "12.0.0") [ libxshmfence ]
+-    ++ optionals (versionAtLeast version "17.0.0") [ libglvnd ]
+-  );
++  electronLibPath = with lib; makeLibraryPath ([
++    libuuid
++    at-spi2-atk
++    at-spi2-core
++    libappindicator-gtk3
++    libdrm
++    mesa
++    libxkbcommon
++    libxshmfence
++    libglvnd
++  ]);
  
--  electron_17 = mkElectron "17.4.1" {
--    armv7l-linux = "d1329468cb21039fb5b503fc813381f9be4d43422383b44f859b450be0e4200c";
--    aarch64-linux = "70d29bca5f884753341a11b0445ccf159c0f43dfae16eb60c53946582c3128b0";
--    x86_64-linux = "f9437a86947c418d92eabea14b268dcc4a5dde74cc6927530c1e9195e4aeddf8";
--    i686-linux = "436f44d778acc41a4a07cc4ee23ab861e2c4d72e4b1335e3c4ccfd4855deb594";
--    x86_64-darwin = "0357bcf841bc246d01df8b838fa5de9856bd48f4fa6b2b4f3053ba3db492e54b";
--    aarch64-darwin = "827f6ecb7bc4d4ed88eb22e1b02615465ad13ace918d294c873a67a34c207dcf";
--    headers = "064qnwv6gqn502r1cv7vi6ahvgyxcqq7mv0rmk2bxfpkr5x6hgmh";
--  };
--
-   electron_18 = mkElectron "18.1.0" {
-     armv7l-linux = "c2296f3f68938aab4cef07b747d2dd28973625b6717163b9c51fbcf1509fd8ff";
-     aarch64-linux = "13bd4998d0d86ccf4cb87d11f9581d5a6063b4585fc4828e130054527dfb9179";
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index afd8d9e21348..70341af78886 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -402,6 +402,7 @@ mapAliases ({
-   electron_14 = throw "electron_14 has been removed in favor of newer versions"; # added 2022-11-18
-   electron_15 = throw "electron_15 has been removed in favor of newer versions"; # added 2022-11-18
-   electron_16 = throw "electron_16 has been removed in favor of newer versions"; # added 2022-11-18
-+  electron_17 = throw "electron_17 has been removed in favor of newer versions"; # added 2022-11-18
+   linux = {
+     buildInputs = [ glib gtk3 ];
+@@ -97,7 +98,7 @@ let
+         --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+         --set-rpath "${atomEnv.libPath}:${electronLibPath}:$out/lib/electron" \
+         $out/lib/electron/electron \
+-        ${lib.optionalString (lib.versionAtLeast version "15.0.0") "$out/lib/electron/chrome_crashpad_handler" }
++        "$out/lib/electron/chrome_crashpad_handler"
  
-   electrum-dash = throw "electrum-dash has been removed from nixpkgs as the project is abandoned"; # Added 2022-01-01
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fa34397f0eec..62c379830a40 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16307,7 +16307,6 @@ with pkgs;
- 
-   inherit (callPackages ../development/tools/electron { })
-     electron
--    electron_17
-     electron_18
-     electron_19
-     electron_20
+       wrapProgram $out/lib/electron/electron "''${gappsWrapperArgs[@]}"
+     '';
