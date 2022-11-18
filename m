@@ -1,17 +1,17 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mastodon: 3.5.3 -> 4.0.2
-Date: Fri, 18 Nov 2022 18:47:37 +0000
-Message-ID: <199869.c1320403859@nixpkgs.nixlore.dev>
-In-Reply-To: <199869@nixpkgs.nixlore.dev>
-References: <199869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.pystray: Add appindicator support
+Date: Fri, 18 Nov 2022 20:56:24 +0000
+Message-ID: <199761.c1320513953@nixpkgs.nixlore.dev>
+In-Reply-To: <199761@nixpkgs.nixlore.dev>
+References: <199761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199869#issuecomment-1320403859
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199761#issuecomment-1320513953
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you I will enable this option
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This option is enabled by default.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1443
