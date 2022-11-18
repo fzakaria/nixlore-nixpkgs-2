@@ -1,15 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docker running sh command inside a podman container do not return to prompt
-Date: Fri, 18 Nov 2022 14:01:27 +0000
-Message-ID: <201630.closed.1668780087@nixpkgs.nixlore.dev>
-In-Reply-To: <201630@nixpkgs.nixlore.dev>
-References: <201630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scripts/pluginupdate: fix fetchgit indentation
+Date: Fri, 18 Nov 2022 14:04:01 +0000
+Message-ID: <201714.merged.1668780241@nixpkgs.nixlore.dev>
+In-Reply-To: <201714@nixpkgs.nixlore.dev>
+References: <201714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201630
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201714
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 502f301163a5f5e06ddc83efa841e6c734720629.
