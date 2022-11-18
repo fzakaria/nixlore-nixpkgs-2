@@ -1,15 +1,23 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] electron: remove eol releases
-Date: Fri, 18 Nov 2022 16:17:53 +0000
-Message-ID: <201768.c1320238781@nixpkgs.nixlore.dev>
-In-Reply-To: <201768@nixpkgs.nixlore.dev>
-References: <201768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fix splicing in overrideAttrs
+Date: Fri, 18 Nov 2022 16:20:32 +0000
+Message-ID: <201734.rc1026628024@nixpkgs.nixlore.dev>
+In-Reply-To: <201734@nixpkgs.nixlore.dev>
+References: <201734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201768#issuecomment-1320238781
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201734#discussion_r1026628024
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What do we lose? Unmaintained packages? That doesn't sound like a big loss to me.
+> diff --git a/doc/stdenv/cross-compilation.chapter.md b/doc/stdenv/cross-compilation.chapter.md
+> @@ -250,5 +250,5 @@ Thirdly, it is because everything target-mentioning only exists to accommodate c
+>  :::
+>  
+>  ::: {.note}
+> -If one explores Nixpkgs, they will see derivations with names like `gccCross`. Such `*Cross` derivations is a holdover from before we properly distinguished between the host and target platforms—the derivation with “Cross” in the name covered the `build = host != target` case, while the other covered the `host = target`, with build platform the same or not based on whether one was using its `.nativeDrv` or `.crossDrv`. This ugliness will disappear soon.
+> +If one explores Nixpkgs, they will see derivations with names like `gccCross`. Such `*Cross` derivations is a holdover from before we properly distinguished between the host and target platforms—the derivation with “Cross” in the name covered the `build = host != target` case, while the other covered the `host = target`, with build platform the same or not based on whether one was using its `.__spliced.buildHost` or `.__spliced.hostTarget`. This ugliness will disappear soon.
+
+@Ericson2314 is this even still true? We should not keep historical notes or make promises in the manual, noone will ever update them.
