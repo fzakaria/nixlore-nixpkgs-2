@@ -1,15 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mastodon: fix emoji import
-Date: Fri, 18 Nov 2022 16:00:14 +0000
-Message-ID: <201354.c1320217341@nixpkgs.nixlore.dev>
-In-Reply-To: <201354@nixpkgs.nixlore.dev>
-References: <201354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-unwrapped: 0.8.0 -> 0.8.1
+Date: Fri, 18 Nov 2022 16:04:01 +0000
+Message-ID: <201500.c1320221814@nixpkgs.nixlore.dev>
+In-Reply-To: <201500@nixpkgs.nixlore.dev>
+References: <201500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201354#issuecomment-1320217341
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201500#issuecomment-1320221814
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @turion
+Duplicate of #201351
