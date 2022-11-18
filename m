@@ -1,15 +1,15 @@
-From: "yuuyins" <yuuyins@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osrmt: init at 1.8, 1.8 -> unstable-04-24
-Date: Tue, 08 Nov 2022 11:00:16 +0000
-Message-ID: <163400.closed.1667905216@nixpkgs.nixlore.dev>
-In-Reply-To: <163400@nixpkgs.nixlore.dev>
-References: <163400@nixpkgs.nixlore.dev>
+Subject: Re: Firefox - consider enabling Wayland by default
+Date: Fri, 18 Nov 2022 09:49:47 +0000
+Message-ID: <163206.closed.1668764987@nixpkgs.nixlore.dev>
+In-Reply-To: <163206@nixpkgs.nixlore.dev>
+References: <163206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/163400
-X-GitHub-Login: yuuyins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/163206
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
