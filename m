@@ -1,130 +1,65 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/26] geogebra6: remove
-Date: Fri, 18 Nov 2022 13:38:39 +0000
-Message-ID: <201768.patch.c7b493c2e7cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/26] electron_14: remove
+Date: Fri, 18 Nov 2022 13:38:40 +0000
+Message-ID: <201768.patch.3c46b10b86d9@nixpkgs.nixlore.dev>
 In-Reply-To: <201768@nixpkgs.nixlore.dev>
 References: <201768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201768/commits/c7b493c2e7cc74d3ea4fb8f1692cd9bef37d4ad2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201768/commits/3c46b10b86d90272d6db3424f1c3d1c03afc8e89
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/math/geogebra/geogebra6.nix       | 77 -------------------
- pkgs/top-level/aliases.nix                    |  1 +
- pkgs/top-level/all-packages.nix               |  3 -
- 3 files changed, 1 insertion(+), 80 deletions(-)
- delete mode 100644 pkgs/applications/science/math/geogebra/geogebra6.nix
+ pkgs/development/tools/electron/default.nix | 10 ----------
+ pkgs/top-level/aliases.nix                  |  1 +
+ pkgs/top-level/all-packages.nix             |  1 -
+ 3 files changed, 1 insertion(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/science/math/geogebra/geogebra6.nix b/pkgs/applications/science/math/geogebra/geogebra6.nix
-deleted file mode 100644
-index de75e558dc67..000000000000
---- a/pkgs/applications/science/math/geogebra/geogebra6.nix
-+++ /dev/null
-@@ -1,77 +0,0 @@
--{ lib, stdenv, unzip, fetchurl, electron, makeWrapper, geogebra }:
--let
--  pname = "geogebra";
--  version = "6-0-723-0";
--
--  srcIcon = geogebra.srcIcon;
--  desktopItem = geogebra.desktopItem;
--
--  meta = with lib; geogebra.meta // {
--    license = licenses.geogebra;
--    maintainers = with maintainers; [ voidless sikmir ];
--    platforms = with platforms; linux ++ darwin;
+diff --git a/pkgs/development/tools/electron/default.nix b/pkgs/development/tools/electron/default.nix
+index f5fd4d1e6cd8..836fe35c1ce3 100644
+--- a/pkgs/development/tools/electron/default.nix
++++ b/pkgs/development/tools/electron/default.nix
+@@ -25,16 +25,6 @@ rec {
+ 
+   electron = electron_21;
+ 
+-  electron_14 = mkElectron "14.2.9" {
+-    armv7l-linux = "02ae6cd9ec9c2dcb2f550923576a0c851fff3e796a5048dd3806947c541fd564";
+-    aarch64-linux = "631ba0f716d0272931418de42468114360bd21ec72875605fc32d67620743d2c";
+-    x86_64-linux = "0a62a41e8ac4592aba347c82f9c40f3fb4c84c7d00b6bb9501d02375cd49cb7d";
+-    i686-linux = "55e395a209d4a90e2dcd20a78af4724355feaba86411a39e66b977ed39de4d05";
+-    x86_64-darwin = "1df5b4c4414ade75c6cbfe13d3024702b8ae7c77f3f07b8955b2459fde6a5842";
+-    aarch64-darwin = "17089e54830976c4216d26e7e2e15ad2224e3b288d94973fed7e67e9b1c213b3";
+-    headers = "181b2agnf4b5s81p2rdnd6wkw9c2ri4cv1x0wwf7rj60axvzvydm";
 -  };
 -
--  linuxPkg = stdenv.mkDerivation {
--    inherit pname version meta;
--
--    src = fetchurl {
--      urls = [
--        "https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
--        "https://web.archive.org/web/20220807022226/https://download.geogebra.org/installers/6.0/GeoGebra-Linux64-Portable-${version}.zip"
--      ];
--      sha256 = "f0b8a5bdadd3599489872ffe8e0bfd9e42ce3d28b1f6072001cc74f7d3e9e647";
--    };
--
--    dontConfigure = true;
--    dontBuild = true;
--
--    nativeBuildInputs = [
--      unzip
--      makeWrapper
--    ];
--
--    unpackPhase = ''
--      unzip $src
--    '';
--
--    installPhase = ''
--      mkdir -p $out/libexec/geogebra/ $out/bin
--      cp -r GeoGebra-linux-x64/{resources,locales} "$out/"
--      makeWrapper ${lib.getBin electron}/bin/electron $out/bin/geogebra --add-flags "$out/resources/app"
--      install -Dm644 "${desktopItem}/share/applications/"* \
--        -t $out/share/applications/
--
--      install -Dm644 "${srcIcon}" \
--        "$out/share/icons/hicolor/scalable/apps/geogebra.svg"
--    '';
--  };
--
--  darwinPkg = stdenv.mkDerivation {
--    inherit pname version;
--
--    src = fetchurl {
--      urls = [
--        "https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
--        "https://web.archive.org/web/20220807022337/https://download.geogebra.org/installers/6.0/GeoGebra-Classic-6-MacOS-Portable-${version}.zip"
--      ];
--      sha256 = "463ca067c5187e0b639b72bef577b2f1bf73c394c9a1a88071c547e3e1c1888c";
--    };
--
--    dontUnpack = true;
--
--    nativeBuildInputs = [ unzip ];
--
--    installPhase = ''
--      install -dm755 $out/Applications
--      unzip $src -d $out/Applications
--    '';
--
--    meta = meta // {
--      sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    };
--  };
--in
--if stdenv.isDarwin
--then darwinPkg
--else linuxPkg
+   electron_15 = mkElectron "15.5.2" {
+     armv7l-linux = "da434095fd7cc17d85ebca5eab3510ec7ff73ace4edc933fe2f27a716ca711c0";
+     aarch64-linux = "bcec3f962c7acefc8690680a19df9d83721db7e5db55c7b7a8946365139457a6";
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 61a3f1ee710a..51b1a77bfa15 100644
+index 51b1a77bfa15..46f701eee509 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -494,6 +494,7 @@ mapAliases ({
-   gdal_1_11 = throw "gdal_1_11 was removed. Use gdal instead"; # Added 2021-04-03
-   gdb-multitarget = throw "'gdb-multitarget' has been renamed to/replaced by 'gdb'"; # Converted to throw 2022-02-22
-   gdk_pixbuf = throw "'gdk_pixbuf' has been renamed to/replaced by 'gdk-pixbuf'"; # Converted to throw 2022-02-22
-+  geogebra6 = throw "geogebra6 been removed, because it depended on an insecure version of electron"; # added 2022-11-18
-   getmail = throw "getmail has been removed from nixpkgs, migrate to getmail6"; # Added 2022-01-12
-   gettextWithExpat = throw "'gettextWithExpat' has been renamed to/replaced by 'gettext'"; # Converted to throw 2022-02-22
-   gfm = throw "gfm has been removed"; # Added 2021-01-15
+@@ -399,6 +399,7 @@ mapAliases ({
+   electron_11 = throw "electron_11 has been removed in favor of newer versions"; # added 2022-11-18
+   electron_12 = throw "electron_12 has been removed in favor of newer versions"; # added 2022-11-18
+   electron_13 = throw "electron_13 has been removed in favor of newer versions"; # added 2022-11-18
++  electron_14 = throw "electron_14 has been removed in favor of newer versions"; # added 2022-11-18
+ 
+   electrum-dash = throw "electrum-dash has been removed from nixpkgs as the project is abandoned"; # Added 2022-01-01
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ab28e3dc03a0..878ecd96232f 100644
+index 878ecd96232f..240cd032c465 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -36097,9 +36097,6 @@ with pkgs;
-   gap-full = lowPrio (gap.override { packageSet = "full"; });
+@@ -16311,7 +16311,6 @@ with pkgs;
  
-   geogebra = callPackage ../applications/science/math/geogebra { };
--  geogebra6 = callPackage ../applications/science/math/geogebra/geogebra6.nix {
--    electron = electron_14;
--   };
- 
-   maxima = callPackage ../applications/science/math/maxima {
-     lisp-compiler = sbcl;
+   inherit (callPackages ../development/tools/electron { })
+     electron
+-    electron_14
+     electron_15
+     electron_16
+     electron_17
