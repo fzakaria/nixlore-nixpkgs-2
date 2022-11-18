@@ -1,54 +1,41 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.packages.ghc94.{or,four}molu: Disable `fixity-th` flag
-Date: Fri, 18 Nov 2022 05:54:33 +0000
-Message-ID: <201692.c1319581714@nixpkgs.nixlore.dev>
-In-Reply-To: <201692@nixpkgs.nixlore.dev>
-References: <201692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] fetchNpmDeps: allow package-json.lock symlinks
+Date: Fri, 18 Nov 2022 05:54:42 +0000
+Message-ID: <201731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201692#issuecomment-1319581714
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201731
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed the problem on `haskell-updates` that was causing ofborg to fail to evaluate in 84b4f550bdf and da038b4146f.
+Now https://github.com/NixOS/nixpkgs/pull/200554#discussion_r1025813691 should work unless prefetch-npm-deps really wants a none symlink. Need to test that.
 
-I then cherry-picked the commit from this PR onto `haskell-updates` (which is currently https://github.com/NixOS/nixpkgs/pull/200740) and tried building ormolu and fourmolu, but ormolu failed to build:
-```
-$ nix-build -A haskell.packages.ghc94.ormolu
-this derivation will be built:
-  /nix/store/37gzsldi1rvwm84yqkcdgmb8hm0s4pb1-ormolu-0.3.1.0.drv
-building '/nix/store/37gzsldi1rvwm84yqkcdgmb8hm0s4pb1-ormolu-0.3.1.0.drv'...
-setupCompilerEnvironmentPhase
-Build with /nix/store/l135f94dksp8fwy415s932dxxsalv58q-ghc-9.4.2.
-unpacking sources
-unpacking source archive /nix/store/s8bc9jssxiirp0ymp02maf12g9fq7k6h-ormolu-0.3.1.0.tar.gz
-source root is ormolu-0.3.1.0
-setting SOURCE_DATE_EPOCH to timestamp 1000000000 of file ormolu-0.3.1.0/tests/Spec.hs
-patching sources
-Replace Cabal file with edited version from mirror://hackage/ormolu-0.3.1.0/revision/1.cabal.
-compileBuildDriverPhase
-setupCompileFlags: -package-db=/build/tmp.pWURfhkERR/setup-package.conf.d -j8 +RTS -A64M -RTS -threaded -rtsopts
-[1 of 2] Compiling Main             ( Setup.hs, /build/tmp.pWURfhkERR/Main.o )
-[2 of 2] Linking Setup
-configuring
-configureFlags: --verbose --prefix=/nix/store/qcnqqs34x8xqq14cp6bfm4l567cad8wv-ormolu-0.3.1.0 --libdir=$prefix/lib/$compiler --libsubdir=$abi/$libname --docdir=/nix/store/l7mxhg2mzqnd96ai6g0x0prpf33a5ahr-ormolu-0.3.1.0-doc/share/doc/ormolu-0.3.1.0 --with-gcc=gcc --package-db=/build/tmp.pWURfhkERR/package.conf.d --ghc-options=-j8 +RTS -A64M -RTS --disable-split-objs --enable-library-profiling --profiling-detail=exported-functions --disable-profiling --enable-shared --disable-coverage --enable-static --disable-executable-dynamic --enable-tests --disable-benchmarks --enable-library-vanilla --disable-library-for-ghci --ghc-option=-split-sections --bindir=/nix/store/apnr3wgcv78fdzcjqh4f6l16wwqa5fgp-ormolu-0.3.1.0-bin/bin --ghc-options=-haddock -f-fixity-th --extra-lib-dirs=/nix/store/1i5ah27gxx3a3fyjyydfwwzqq8ni33i8-ncurses-6.3-p20220507/lib --extra-lib-dirs=/nix/store/xghl0l2f6byzqvy06ana2y4isqwa7blw-libffi-3.4.4/lib --extra-lib-dirs=/nix/store/ijz81p08bp812q2bvv77lz9qpfzncibd-gmp-with-cxx-6.2.1/lib --extra-lib-dirs=/nix/store/l135f94dksp8fwy415s932dxxsalv58q-ghc-9.4.2/lib
-Using Parsec parser
-Configuring ormolu-0.3.1.0...
-CallStack (from HasCallStack):
-  withMetadata, called at libraries/Cabal/Cabal/src/Distribution/Simple/Utils.hs:370:14 in Cabal-3.8.1.0:Distribution.Simple.Utils
-Error: Setup: Encountered missing or private dependencies:
-Cabal >=3.4 && <3.5,
-ghc-lib-parser >=9.0 && <9.1,
-text >=0.2 && <1.3
+###### Description of changes
 
-error: builder for '/nix/store/37gzsldi1rvwm84yqkcdgmb8hm0s4pb1-ormolu-0.3.1.0.drv' failed with exit code 1
-```
-`fourmolu` built fine.
+###### Things done
 
-I'm happy with merging this in, but just want to make sure that the intent of this PR wasn't that both ghc94 fourmolu and ormolu build.  I'm guessing this is true from
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-> Note that the actual builds I tested were internal ones that had additional fixes not yet upstreamed into nixpkgs. This is just one of a few fixes we still need to upstream.
-
-but just wanted to make sure.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/201731
+base-commit: 878cb61054ad018729171107120e282ab7051adc
