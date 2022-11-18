@@ -1,31 +1,43 @@
-From: "Winter" <winter@winter.cafe>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] npmHooks.npmInstallHook: pass --no-save to prune
-Date: Fri, 18 Nov 2022 05:54:45 +0000
-Message-ID: <201731.patch.713040028b9f@nixpkgs.nixlore.dev>
-In-Reply-To: <201731@nixpkgs.nixlore.dev>
-References: <201731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gamescope: 3.11.48 -> 3.11.49
+Date: Fri, 18 Nov 2022 05:57:03 +0000
+Message-ID: <201732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201731/commits/713040028b9f1fe551a10b8d86abbe68f301e39f
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201732
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../node/build-npm-package/hooks/npm-install-hook.sh            | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
-index c3983e289568..59ea2da993d8 100644
---- a/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
-+++ b/pkgs/build-support/node/build-npm-package/hooks/npm-install-hook.sh
-@@ -27,7 +27,7 @@ npmInstallHook() {
-     local -r nodeModulesPath="$packageOut/node_modules"
- 
-     if [ ! -d "$nodeModulesPath" ]; then
--        npm prune --omit dev $npmInstallFlags "${npmInstallFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"
-+        npm prune --omit dev --no-save $npmInstallFlags "${npmInstallFlagsArray[@]}" $npmFlags "${npmFlagsArray[@]}"
-         find node_modules -maxdepth 1 -type d -empty -delete
- 
-         cp -r node_modules "$nodeModulesPath"
+https://github.com/Plagman/gamescope/compare/3.11.48...3.11.49
+
+Also adding myself to the maintainer list as I use it on my Steam Deck with [Jovian-NixOS](https://github.com/Jovian-Experiments/Jovian-NixOS).
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/201732
+base-commit: 3ca855084a6a016c5d5e361a544025a1d860afdd
