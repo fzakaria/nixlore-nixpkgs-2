@@ -1,16 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SurrealDB package and service
-Date: Wed, 16 Nov 2022 11:33:28 +0000
-Message-ID: <187973.c1316853296@nixpkgs.nixlore.dev>
-In-Reply-To: <187973@nixpkgs.nixlore.dev>
-References: <187973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.cffi: patch closures to work on M1 machines
+Date: Fri, 18 Nov 2022 15:29:47 +0000
+Message-ID: <187636.c1320179571@nixpkgs.nixlore.dev>
+In-Reply-To: <187636@nixpkgs.nixlore.dev>
+References: <187636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/187973#issuecomment-1316853296
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187636#issuecomment-1320179571
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the package is here https://github.com/NixOS/nixpkgs/pull/201393
-I'll try to test making the service soon.
+Can we merge this?
