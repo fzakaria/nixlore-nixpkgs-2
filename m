@@ -1,41 +1,83 @@
-From: "shadaj" <shadaj@users.noreply.github.com>
+From: "Shadaj Laddad" <shadaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openvscode-server: 1.69.2 -> 1.73.1
-Date: Fri, 18 Nov 2022 02:11:07 +0000
-Message-ID: <201715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openvscode-server: 1.69.2 -> 1.73.1
+Date: Fri, 18 Nov 2022 02:11:08 +0000
+Message-ID: <201715.patch.793aa60fad0d@nixpkgs.nixlore.dev>
+In-Reply-To: <201715@nixpkgs.nixlore.dev>
+References: <201715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201715/commits/793aa60fad0d207b05460dbecca9e01a61315500
 X-GitHub-Login: shadaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update to latest VS Code upstream
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201715
-base-commit: b863103eaff9d092602963838e9c22a45bb8a30d
+ pkgs/servers/openvscode-server/default.nix | 21 +++++++--------------
+ 1 file changed, 7 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/servers/openvscode-server/default.nix b/pkgs/servers/openvscode-server/default.nix
+index 4953ac8592c2..e4f558c790b2 100644
+--- a/pkgs/servers/openvscode-server/default.nix
++++ b/pkgs/servers/openvscode-server/default.nix
+@@ -1,12 +1,12 @@
+ { lib, stdenv, fetchFromGitHub, makeWrapper, runCommand
+ , cacert, moreutils, jq, git, pkg-config, yarn, python3
+-, esbuild, nodejs-14_x, libsecret, xorg, ripgrep
++, esbuild, nodejs-16_x-openssl_1_1, libsecret, xorg, ripgrep
+ , AppKit, Cocoa, Security, cctools }:
+ 
+ let
+   system = stdenv.hostPlatform.system;
+ 
+-  nodejs = nodejs-14_x;
++  nodejs = nodejs-16_x-openssl_1_1;
+   yarn' = yarn.override { inherit nodejs; };
+   defaultYarnOpts = [ "frozen-lockfile" "non-interactive" "no-progress"];
+ 
+@@ -27,13 +27,13 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "openvscode-server";
+-  version = "1.69.2";
++  version = "1.73.1";
+ 
+   src = fetchFromGitHub {
+     owner = "gitpod-io";
+     repo = "openvscode-server";
+     rev = "openvscode-server-v${version}";
+-    sha256 = "e2vEEZg2H37oFRN+0kZnWW5RU2ma2JJR66XLFDNEOXc=";
++    sha256 = "DZWAzNRRRZ/eElwRGvSK7TxstKK6X1Tj+uAxD4SOScQ=";
+   };
+ 
+   yarnCache = stdenv.mkDerivation {
+@@ -56,16 +56,9 @@ in stdenv.mkDerivation rec {
+ 
+     outputHashMode = "recursive";
+     outputHashAlgo = "sha256";
+-    outputHash = "sha256-5wOR7rKzGLE8EAlGd4CkrFUsUOEJOdwuNWQzEdbAL+g=";
++    outputHash = "sha256-7UBXigQj7c+fuHPIM5BbRe02DuL+cs6VbQ/D84Yk8i4=";
+   };
+ 
+-  # Extract the Node.js source code which is used to compile packages with
+-  # native bindings
+-  nodeSources = runCommand "node-sources" {} ''
+-    tar --no-same-owner --no-same-permissions -xf ${nodejs.src}
+-    mv node-* $out
+-  '';
+-
+   nativeBuildInputs = [
+     nodejs yarn' python3 pkg-config makeWrapper git jq moreutils
+   ];
+@@ -102,9 +95,9 @@ in stdenv.mkDerivation rec {
+ 
+     # set offline mirror to yarn cache we created in previous steps
+     yarn --offline config set yarn-offline-mirror "${yarnCache}"
+-  '' + lib.optionalString stdenv.isLinux ''
++
+     # set nodedir, so we can build binaries later
+-    npm config set nodedir "${nodeSources}"
++    npm config set nodedir "${nodejs}"
+   '';
+ 
+   buildPhase = ''
