@@ -1,15 +1,20 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyctl: 0.0.431 -> 0.0.432
-Date: Fri, 18 Nov 2022 12:59:34 +0000
-Message-ID: <201754.merged.1668776374@nixpkgs.nixlore.dev>
-In-Reply-To: <201754@nixpkgs.nixlore.dev>
-References: <201754@nixpkgs.nixlore.dev>
+Subject: Open Redirect in Apache Airflow <2.4.3
+Date: Fri, 18 Nov 2022 13:01:10 +0000
+Message-ID: <201763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201754
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201763
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b70453b52713cc1384f0246f66c2a92b8123c07.
+Please update the airflow package immediately.
+
+https://www.openwall.com/lists/oss-security/2022/11/15/1
+
+cc @bhipple @gbpdt @ingenieroariel
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/201763
