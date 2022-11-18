@@ -1,114 +1,64 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/26] pomotroid: remove
-Date: Fri, 18 Nov 2022 13:38:26 +0000
-Message-ID: <201768.patch.e0cabaada815@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/26] electron_9: remove
+Date: Fri, 18 Nov 2022 13:38:27 +0000
+Message-ID: <201768.patch.728507ea739b@nixpkgs.nixlore.dev>
 In-Reply-To: <201768@nixpkgs.nixlore.dev>
 References: <201768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201768/commits/e0cabaada8152758427af5d08f8df29c39555907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201768/commits/728507ea739bae5ab425a18c574fa0a043da10b9
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/pomotroid/default.nix | 60 --------------------
- pkgs/top-level/aliases.nix                   |  1 +
- pkgs/top-level/all-packages.nix              |  4 --
- 3 files changed, 1 insertion(+), 64 deletions(-)
- delete mode 100644 pkgs/applications/misc/pomotroid/default.nix
+ pkgs/development/tools/electron/default.nix | 9 ---------
+ pkgs/top-level/aliases.nix                  | 1 +
+ pkgs/top-level/all-packages.nix             | 1 -
+ 3 files changed, 1 insertion(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/misc/pomotroid/default.nix b/pkgs/applications/misc/pomotroid/default.nix
-deleted file mode 100644
-index dfe76aa92f4c..000000000000
---- a/pkgs/applications/misc/pomotroid/default.nix
-+++ /dev/null
-@@ -1,60 +0,0 @@
--{ stdenv, lib, fetchurl, makeWrapper, makeDesktopItem, copyDesktopItems, electron }:
--
--let
--  version = "0.13.0";
--  appIcon = fetchurl {
--    url = "https://raw.githubusercontent.com/Splode/pomotroid/v${version}/static/icon.png";
--    sha256 = "sha256-BEPoOBErw5ZCeK4rtdxdwZZLimbpglu1Cu++4xzuVUs=";
+diff --git a/pkgs/development/tools/electron/default.nix b/pkgs/development/tools/electron/default.nix
+index e905d899452a..ae7007d1ae9d 100644
+--- a/pkgs/development/tools/electron/default.nix
++++ b/pkgs/development/tools/electron/default.nix
+@@ -25,15 +25,6 @@ rec {
+ 
+   electron = electron_21;
+ 
+-  electron_9 = mkElectron "9.4.4" {
+-    x86_64-linux = "781d6ca834d415c71078e1c2c198faba926d6fce19e31448bbf4450869135450";
+-    x86_64-darwin = "f41c0bf874ddbba00c3d6989d07f74155a236e2d5a3eaf3d1d19ef8d3eb2256c";
+-    i686-linux = "40e37f8f908a81c9fac1073fe22309cd6df2d68e685f83274c6d2f0959004187";
+-    armv7l-linux = "2dfe3e21d30526688cc3d3215d06dfddca597a2cb62ff0c9d0d5f33d3e464a33";
+-    aarch64-linux = "f1145e9a1feb5f2955e5f5565962423ac3c52ffe45ccc3b96c6ca485fa35bf27";
+-    headers = "0yx8mkrm15ha977hzh7g2sc5fab9sdvlk1bk3yxignhxrqqbw885";
 -  };
 -
--in stdenv.mkDerivation rec {
--  pname = "pomotroid";
--  inherit version;
--
--  src = fetchurl {
--    url = "https://github.com/Splode/pomotroid/releases/download/v${version}/${pname}-${version}-linux.tar.gz";
--    sha256 = "sha256-AwpVnvwWQd/cgmZvtr5NprnLyeXz6ym4Fywc808tcSc=";
--  };
--
--  nativeBuildInputs = [
--    makeWrapper
--    copyDesktopItems
--  ];
--
--  desktopItems = [
--    (makeDesktopItem {
--      name = pname;
--      exec = "pomotroid";
--      icon = "pomotroid";
--      comment = meta.description;
--      desktopName = "Pomotroid";
--      genericName = "Pomodoro Application";
--    })
--  ];
--
--  dontConfigure = true;
--  dontBuild = true;
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/opt/pomotroid $out/share/pomotroid $out/share/pixmaps
--
--    cp -r ./ $out/opt/pomotroid
--    mv $out/opt/pomotroid/{locales,resources} $out/share/pomotroid
--    cp ${appIcon} $out/share/pixmaps/pomotroid.png
--
--    makeWrapper ${electron}/bin/electron $out/bin/pomotroid \
--      --add-flags $out/share/pomotroid/resources/app.asar
--
--    runHook postInstall
--  '';
--
--  meta = with lib; {
--    description = "Simple and visually-pleasing Pomodoro timer";
--    homepage = "https://splode.github.io/pomotroid";
--    license = licenses.mit;
--    maintainers = with maintainers; [ wolfangaukang ];
--    platforms = [ "x86_64-linux" ];
--  };
--}
+   electron_10 = mkElectron "10.4.7" {
+     x86_64-linux = "e3ea75fcedce588c6b59cfa3a6e46ba67b789e14dc2e5b9dfe1ddf3f82b0f995";
+     x86_64-darwin = "8f01e020563b7fce68dc2e3d4bbf419320d13b088e89eb64f9645e9d73ad88fb";
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 27d7138b3223..41a9ac6c2a0a 100644
+index 41a9ac6c2a0a..34b0a9877831 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -1165,6 +1165,7 @@ mapAliases ({
-   polarssl = throw "'polarssl' has been renamed to/replaced by 'mbedtls'"; # Converted to throw 2022-02-22
-   polymc = throw "PolyMC has been removed from nixpkgs due to a hostile takeover by a rogue maintainer. The rest of the maintainers have made a fork which is packaged as 'prismlauncher'"; # Added 2022-10-18
-   polysh = throw "polysh has been removed from nixpkgs as the upstream has abandoned the project"; # Added 2022-01-01
-+  pomotroid = throw "pomotroid has been removed from nixpkgs, because it depended on an insecure version of electron"; # Added 2022-11-18
-   pond = throw "pond has been dropped due to the lack of maintanence from upstream since 2016"; # Added 2022-06-02
-   poppler_qt5 = throw "'poppler_qt5' has been renamed to/replaced by 'libsForQt5.poppler'"; # Converted to throw 2022-02-22
-   powerdns = pdns; # Added 2022-03-28
+@@ -392,6 +392,7 @@ mapAliases ({
+   electron_6 = throw "electron_6 has been removed in favor of newer versions"; # added 2022-01-06
+   electron_7 = throw "electron_7 has been removed in favor of newer versions"; # added 2022-02-08
+   electron_8 = throw "electron_8 has been removed in favor of newer versions"; # added 2022-02-08
++  electron_9 = throw "electron_9 has been removed in favor of newer versions"; # added 2022-11-18
+ 
+   electrum-dash = throw "electrum-dash has been removed from nixpkgs as the project is abandoned"; # Added 2022-01-01
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fe84ff24fcc1..cdc3ff171997 100644
+index cdc3ff171997..445207e8de27 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -31362,10 +31362,6 @@ with pkgs;
+@@ -16327,7 +16327,6 @@ with pkgs;
  
-   polymake = callPackage ../applications/science/math/polymake { };
- 
--  pomotroid = callPackage ../applications/misc/pomotroid {
--    electron = electron_9;
--  };
--
-   ponymix = callPackage ../applications/audio/ponymix { };
- 
-   popcorntime = callPackage ../applications/video/popcorntime {};
+   inherit (callPackages ../development/tools/electron { })
+     electron
+-    electron_9
+     electron_10
+     electron_11
+     electron_12
