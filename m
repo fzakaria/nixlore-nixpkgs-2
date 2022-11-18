@@ -1,17 +1,15 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zlint: init at 3.4.0
-Date: Fri, 18 Nov 2022 03:59:35 +0000
-Message-ID: <201537.c1319512183@nixpkgs.nixlore.dev>
-In-Reply-To: <201537@nixpkgs.nixlore.dev>
-References: <201537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jsonschema: 4.16.0 -> 4.17.0
+Date: Fri, 18 Nov 2022 05:06:47 +0000
+Message-ID: <201422.merged.1668748007@nixpkgs.nixlore.dev>
+In-Reply-To: <201422@nixpkgs.nixlore.dev>
+References: <201422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201537#issuecomment-1319512183
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201422
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@azahi that is a lot more than I know about! Would you want to be added in the maintainers maybe?
-
-(in any case, thank you!)
+Merged into staging as 9ebc5b0d914014d085dbb17c813242ddb06bb3b7.
