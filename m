@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.qtwayland: backport wayland bugfix for menus
-Date: Fri, 18 Nov 2022 13:08:00 +0000
-Message-ID: <201150.c1319972844@nixpkgs.nixlore.dev>
-In-Reply-To: <201150@nixpkgs.nixlore.dev>
-References: <201150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sphinx-copybutton: 0.5.0 -> 0.5.1
+Date: Fri, 18 Nov 2022 13:11:24 +0000
+Message-ID: <201489.merged.1668777084@nixpkgs.nixlore.dev>
+In-Reply-To: <201489@nixpkgs.nixlore.dev>
+References: <201489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201150#issuecomment-1319972844
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201489
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thx, wanted to close it anyways, but forgot about it :D
+Merged into master as ed469729fe1ebc92ea13c260bae9ab37fbcef52d.
