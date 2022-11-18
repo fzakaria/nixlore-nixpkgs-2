@@ -1,45 +1,43 @@
-From: "the-argus" <the-argus@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Yabridge and yabridgectl 4.0.2 not propagated? (still 3.8.1, out of date)
-Date: Fri, 18 Nov 2022 00:58:59 +0000
-Message-ID: <201702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prometheus-smartctl-exporter: build on linux only
+Date: Fri, 18 Nov 2022 01:01:20 +0000
+Message-ID: <201703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201702
-X-GitHub-Login: the-argus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201703
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+###### Description of changes
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+ZHF #199919
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+https://hydra.nixos.org/build/198222929
 
-###### Project name
-`nix search` name: ``yabridge``
+###### Things done
 
-current version: 3.8.1
-desired version: 4.0.2
-
-###### Notify maintainers
-
-maintainers: @kira-bruneau
-
-###### Note for maintainers
-
-Please tag this issue in your PR.
-
-###### Further notes
-
-I haven't thoroughly searched the chain of evaluation, so it is possible that this is something I just don't understand in nixpkgs- but if I install yabridge from nixos-unstable at ``2f0c3be57c348f4cfd8820f2d189e29a685d9c41`` then I get yabridge 3.8.1. You can see this occurring if you try using the home-manager module from [my flake](https://github.com/the-argus/audio-plugins-nix). Both are 3.8.1.
-This is also holds true for nixpkgs-unstable at ``fd54651f5ffb4a36e8463e0c327a78442b26cbe7``, a more recent commit.
-
-This should not be the case after [PR #181135](https://github.com/NixOS/nixpkgs/pull/181135) was merged. It doesn't seem to have taken effect.
-
-###### Ramblings of an insane person
-
-I *swear* that my flake was broken during development, and I had to use 4.0.2 for it to work. I can't find evidence of this anywhere in my commit history... but I think 4.0.2 was working at some point.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/201702
+GitHub: https://github.com/NixOS/nixpkgs/pull/201703
+base-commit: 1d6d5f975d4e49b72560d48553b0dec7cd6d0cb6
