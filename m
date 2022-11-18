@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_08/11]_terraform-providers.opennebula:_1.0.1_=E2=86=92_1?= =?utf-8?q?.0.2?=
-Date: Fri, 18 Nov 2022 03:53:48 +0000
-Message-ID: <201725.patch.7e68261d5082@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_09/11]_terraform-providers.selectel:_3.8.5_=E2=86=92_3.9?= =?utf-8?q?.0?=
+Date: Fri, 18 Nov 2022 03:53:49 +0000
+Message-ID: <201725.patch.1ab57593bc23@nixpkgs.nixlore.dev>
 In-Reply-To: <201725@nixpkgs.nixlore.dev>
 References: <201725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201725/commits/7e68261d5082c5572374839c06d5ff1c28a0cd46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201725/commits/1ab57593bc23438a58c6eb81a821694503080a68
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +17,24 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 4deaeffb9f36..bce88847721a 100644
+index bce88847721a..babde7a87965 100644
 --- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
 +++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -860,13 +860,13 @@
-     "version": "1.0.1"
+@@ -1004,13 +1004,13 @@
+     "version": "1.2.1"
    },
-   "opennebula": {
--    "hash": "sha256-QD/JU1sk1uEdgyOxvU+vDDqlYe5uoRxHx6nB0fCi6ds=",
-+    "hash": "sha256-jm7k0k28TSfnUA6P2RjSfF36o/nznvDWcDmJz/MAMXU=",
-     "owner": "OpenNebula",
-     "provider-source-address": "registry.terraform.io/OpenNebula/opennebula",
-     "repo": "terraform-provider-opennebula",
--    "rev": "v1.0.1",
--    "vendorHash": "sha256-iT3c0CBSP+FKM4CFsTopY4W41ZCaC8E3Iz1o+THI/fQ=",
--    "version": "1.0.1"
-+    "rev": "v1.0.2",
-+    "vendorHash": "sha256-tkb+P+eTid5dgCw6bErr7i0F+E8UCt/HyFA2e3y0XT0=",
-+    "version": "1.0.2"
+   "selectel": {
+-    "hash": "sha256-2PwqVzwl8UIO+334lp9zkwkr2zAdI8S/rO+6iqTLu+I=",
++    "hash": "sha256-glIvlf5lWwkdZKn4rxhR+XnBqUdu9RO+loxke07i2c0=",
+     "owner": "selectel",
+     "provider-source-address": "registry.terraform.io/selectel/selectel",
+     "repo": "terraform-provider-selectel",
+-    "rev": "v3.8.5",
+-    "vendorHash": "sha256-/7YQa84hOrOAGQSW1kVE27aM2253IB4pvA0ASAJe8VQ=",
+-    "version": "3.8.5"
++    "rev": "v3.9.0",
++    "vendorHash": "sha256-0UOC70RWcEb/YqPrrc7k+dY7jBuTZLWvUTNxuUZIyu4=",
++    "version": "3.9.0"
    },
-   "openstack": {
-     "hash": "sha256-k5UyK9jmjZzHw8AwmDRtyCyJgILAcCK+nN+hklJ9VFw=",
+   "sentry": {
+     "hash": "sha256-D6w2HfgIcNFfDXeqzuerK8msrFF7vajk80MUxbUxA+A=",
