@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "GuillaumeDesforges" <GuillaumeDesforges@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghidra-bin: 10.2.1 -> 10.2.2
-Date: Fri, 18 Nov 2022 14:22:12 +0000
-Message-ID: <201470.merged.1668781332@nixpkgs.nixlore.dev>
-In-Reply-To: <201470@nixpkgs.nixlore.dev>
-References: <201470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.geopy: 2.2.0 -> 2.3.0
+Date: Fri, 18 Nov 2022 14:52:23 +0000
+Message-ID: <201381.c1320109220@nixpkgs.nixlore.dev>
+In-Reply-To: <201381@nixpkgs.nixlore.dev>
+References: <201381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201470
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201381#issuecomment-1320109220
+X-GitHub-Login: GuillaumeDesforges
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a188964a7a81381d672c20929634ba1757de08fd.
+I don't really have means to test it other than nixpkgs-review, should I remove myself from maintainers?
