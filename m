@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.tld: remove tox, pytest-cov dependency
-Date: Fri, 18 Nov 2022 14:19:11 +0000
-Message-ID: <201390.merged.1668781151@nixpkgs.nixlore.dev>
-In-Reply-To: <201390@nixpkgs.nixlore.dev>
-References: <201390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra-bin: 10.2.1 -> 10.2.2
+Date: Fri, 18 Nov 2022 14:22:12 +0000
+Message-ID: <201470.merged.1668781332@nixpkgs.nixlore.dev>
+In-Reply-To: <201470@nixpkgs.nixlore.dev>
+References: <201470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201390
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201470
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 203904c766bffc504efd0f3028a9d67af46d5363.
+Merged into master as a188964a7a81381d672c20929634ba1757de08fd.
