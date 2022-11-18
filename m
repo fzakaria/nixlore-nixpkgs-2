@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MtP76" <MtP76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ulauncher: 5.12.1 -> 5.15.0
-Date: Wed, 16 Nov 2022 01:35:20 +0000
-Message-ID: <196410.merged.1668562520@nixpkgs.nixlore.dev>
-In-Reply-To: <196410@nixpkgs.nixlore.dev>
-References: <196410@nixpkgs.nixlore.dev>
+Subject: Re: pipewire + alsa is broken
+Date: Fri, 18 Nov 2022 15:37:22 +0000
+Message-ID: <196191.c1320188625@nixpkgs.nixlore.dev>
+In-Reply-To: <196191@nixpkgs.nixlore.dev>
+References: <196191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196410
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/196191#issuecomment-1320188625
+X-GitHub-Login: MtP76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fb58087ad8fc87bdcb0b7576e5bee6e5bd31c70.
+@sshilovsky have you tried if deleting ~/.asoundrc would help?
