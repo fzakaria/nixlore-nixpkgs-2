@@ -1,32 +1,24 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpv: set pipewireSupport to false
-Date: Fri, 18 Nov 2022 03:52:10 +0000
-Message-ID: <201724.patch.dff0a5ea2bd7@nixpkgs.nixlore.dev>
-In-Reply-To: <201724@nixpkgs.nixlore.dev>
-References: <201724@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] terraform-providers: update 2022-11-18
+Date: Fri, 18 Nov 2022 03:53:40 +0000
+Message-ID: <201725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201724/commits/dff0a5ea2bd7d3e09416930dac48f89a4ffbf99b
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201725
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Support is still experimental and a bit buggy.
----
- pkgs/applications/video/mpv/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-index 05ec95d006bd..16cb3865b225 100644
---- a/pkgs/applications/video/mpv/default.nix
-+++ b/pkgs/applications/video/mpv/default.nix
-@@ -61,7 +61,7 @@
- , libpngSupport      ? true,           libpng
- , openalSupport      ? true,           openalSoft
- , pulseSupport       ? config.pulseaudio or stdenv.isLinux, libpulseaudio
--, pipewireSupport    ? stdenv.isLinux, pipewire
-+, pipewireSupport    ? false,          pipewire # experimental
- , rubberbandSupport  ? true,           rubberband
- , screenSaverSupport ? true,           libXScrnSaver
- , sdl2Support        ? true,           SDL2
+https://github.com/NixOS/nixpkgs/actions/runs/3493897003
+
+Check that all providers build with:
+```
+@ofborg build terraform.full
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/201725
+base-commit: a14e29ab8186fa133e0e9923eab7cb29b3dc3c99
