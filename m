@@ -1,66 +1,17 @@
-From: "Malte Voos" <git@mal.tc>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-secrets: 6.5 -> 7.0
-Date: Fri, 18 Nov 2022 18:03:44 +0000
-Message-ID: <201792.patch.5a8af2401c15@nixpkgs.nixlore.dev>
-In-Reply-To: <201792@nixpkgs.nixlore.dev>
-References: <201792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nextcloud-notify-push: init at 0.5.0
+Date: Fri, 18 Nov 2022 18:07:25 +0000
+Message-ID: <201780.c1320361272@nixpkgs.nixlore.dev>
+In-Reply-To: <201780@nixpkgs.nixlore.dev>
+References: <201780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201792/commits/5a8af2401c15c69ba1e72fc96686007ae44c1097
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201780#issuecomment-1320361272
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gnome-secrets/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+> If people really want it, we can put it into the `services.nextcloud` namespace, but I don't think we should put it in the actual `nextcloud.nix` it's already way too blown up.
 
-diff --git a/pkgs/applications/misc/gnome-secrets/default.nix b/pkgs/applications/misc/gnome-secrets/default.nix
-index 6052cf70facb..d39ed4faf4dc 100644
---- a/pkgs/applications/misc/gnome-secrets/default.nix
-+++ b/pkgs/applications/misc/gnome-secrets/default.nix
-@@ -16,7 +16,7 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "gnome-secrets";
--  version = "6.5";
-+  version = "7.0";
-   format = "other";
-   strictDeps = false; # https://github.com/NixOS/nixpkgs/issues/56943
- 
-@@ -25,7 +25,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "World";
-     repo = "secrets";
-     rev = version;
--    sha256 = "sha256-Hy2W7cvvzVcKtd/KzTn81awoolnfM3ST0Nm70YBLTYY=";
-+    sha256 = "sha256-P/1lKmWpwidW3fz2zxgVnFoHmROTVB//byDedoOC4u0=";
-   };
- 
-   nativeBuildInputs = [
-@@ -44,7 +44,6 @@ python3Packages.buildPythonApplication rec {
-     glib
-     gdk-pixbuf
-     libadwaita
--    python3Packages.libpwquality.dev # Use python-enabled libpwquality
-   ];
- 
-   propagatedBuildInputs = with python3Packages; [
-@@ -52,7 +51,8 @@ python3Packages.buildPythonApplication rec {
-     construct
-     pykeepass
-     pyotp
--    libpwquality
-+    validators
-+    zxcvbn
-   ];
- 
-   # Prevent double wrapping, let the Python wrapper use the args in preFixup.
-@@ -63,7 +63,6 @@ python3Packages.buildPythonApplication rec {
-   '';
- 
-   meta = with lib; {
--    broken = stdenv.hostPlatform.isStatic; # libpwquality doesn't provide bindings when static
-     description = "Password manager for GNOME which makes use of the KeePass v.4 format";
-     homepage = "https://gitlab.gnome.org/World/secrets";
-     license = licenses.gpl3Only;
+yeah i was focusing for the namespace here, so the actual thing is then basically hidden and a user could define, that client push to desktop app should be enabled and be done afterwards (of course would be still nice to be able to configure some things). but at the end thats just my personal opinion. Having it in a seperat namespace is for me also fine.
