@@ -1,110 +1,116 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/26] binance: remove
-Date: Fri, 18 Nov 2022 13:38:36 +0000
-Message-ID: <201768.patch.ec8b1c38916d@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/26] obinskit: remove
+Date: Fri, 18 Nov 2022 13:38:37 +0000
+Message-ID: <201768.patch.24c2398bdba5@nixpkgs.nixlore.dev>
 In-Reply-To: <201768@nixpkgs.nixlore.dev>
 References: <201768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201768/commits/ec8b1c38916de084b28017984101e308459918da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201768/commits/24c2398bdba57497b7c89a8710b5e02ea2ce9545
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/binance/default.nix | 56 ----------------------
- pkgs/top-level/aliases.nix                 |  1 +
- pkgs/top-level/all-packages.nix            |  4 --
- 3 files changed, 1 insertion(+), 60 deletions(-)
- delete mode 100644 pkgs/applications/misc/binance/default.nix
+ pkgs/applications/misc/obinskit/default.nix | 64 ---------------------
+ pkgs/top-level/aliases.nix                  |  1 +
+ pkgs/top-level/all-packages.nix             |  2 -
+ 3 files changed, 1 insertion(+), 66 deletions(-)
+ delete mode 100644 pkgs/applications/misc/obinskit/default.nix
 
-diff --git a/pkgs/applications/misc/binance/default.nix b/pkgs/applications/misc/binance/default.nix
+diff --git a/pkgs/applications/misc/obinskit/default.nix b/pkgs/applications/misc/obinskit/default.nix
 deleted file mode 100644
-index 4d7789f033b5..000000000000
---- a/pkgs/applications/misc/binance/default.nix
+index 973a05ad1d76..000000000000
+--- a/pkgs/applications/misc/obinskit/default.nix
 +++ /dev/null
-@@ -1,56 +0,0 @@
--{ lib, stdenv, fetchurl, dpkg, autoPatchelfHook, makeWrapper, electron
--, alsa-lib, gtk3, libxshmfence, mesa, nss, popt }:
--
+@@ -1,64 +0,0 @@
+-{ stdenv
+-, lib
+-, fetchurl
+-, libxkbcommon
+-, systemd
+-, xorg
+-, electron_13
+-, makeWrapper
+-, makeDesktopItem
+-}:
+-let
+-  desktopItem = makeDesktopItem rec {
+-    name = "Obinskit";
+-    exec = "obinskit";
+-    icon = "obinskit";
+-    desktopName = "Obinskit";
+-    genericName = "Obinskit keyboard configurator";
+-    categories = [ "Utility" ];
+-  };
+-  electron = electron_13;
+-in
 -stdenv.mkDerivation rec {
--  pname = "binance";
--  version = "1.39.0";
+-  pname = "obinskit";
+-  version = "1.2.11";
 -
 -  src = fetchurl {
--    url = "https://github.com/binance/desktop/releases/download/v${version}/${pname}-${version}-amd64-linux.deb";
--    sha256 = "sha256-6VQerIzX2u8QGUsa8kvu6Qud3OEn9lrZkQddfkZ1X0g=";
+-    url = "https://s3.hexcore.xyz/occ/linux/tar/ObinsKit_${version}_x64.tar.gz";
+-    sha256 = "1kcn41wmwcx6q70spa9a1qh7wfrj1sk4v4i58lbnf9kc6vasw41a";
 -  };
 -
--  nativeBuildInputs = [
--    dpkg
--    autoPatchelfHook
--    makeWrapper
--  ];
+-  unpackPhase = "tar -xzf $src";
 -
--  buildInputs = [ alsa-lib gtk3 libxshmfence mesa nss popt ];
+-  sourceRoot = "ObinsKit_${version}_x64";
 -
--  libPath = lib.makeLibraryPath buildInputs;
+-  nativeBuildInputs = [ makeWrapper ];
 -
--  dontBuild = true;
 -  dontConfigure = true;
--
--  unpackPhase = ''
--    dpkg-deb -x ${src} ./
--  '';
+-  dontBuild = true;
 -
 -  installPhase = ''
--    runHook preInstall
+-    mkdir -p $out/opt/obinskit
 -
--    mv usr $out
--    mv opt $out
+-    cp -r resources $out/opt/obinskit/
+-    cp -r locales $out/opt/obinskit/
 -
--    runHook postInstall
+-    mkdir -p $out/share/{applications,pixmaps}
+-    install resources/icons/tray-darwin@2x.png $out/share/pixmaps/obinskit.png
+-    ln -s ${desktopItem}/share/applications/* $out/share/applications
 -  '';
 -
 -  postFixup = ''
--    substituteInPlace $out/share/applications/binance.desktop --replace '/opt/Binance' $out/bin
--
--    makeWrapper ${electron}/bin/electron \
--      $out/bin/binance \
--      --add-flags $out/opt/Binance/resources/app.asar \
--      --prefix LD_LIBRARY_PATH : ${libPath}
+-    makeWrapper ${electron}/bin/electron $out/bin/${pname} \
+-      --add-flags $out/opt/obinskit/resources/app.asar \
+-      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ stdenv.cc.cc.lib libxkbcommon (lib.getLib systemd) xorg.libXt xorg.libXtst ]}"
 -  '';
 -
 -  meta = with lib; {
--    description = "Binance Cryptoexchange Official Desktop Client";
--    homepage = "https://www.binance.com/en/desktop-download";
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-    description = "Graphical configurator for Anne Pro and Anne Pro II keyboards";
+-    homepage = "https://www.hexcore.xyz/obinskit";
 -    license = licenses.unfree;
--    maintainers = with maintainers; [ wolfangaukang ];
+-    maintainers = with maintainers; [ shou ];
 -    platforms = [ "x86_64-linux" ];
 -  };
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 006f76899ce7..d7bab07d8039 100644
+index d7bab07d8039..d870e3293533 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -133,6 +133,7 @@ mapAliases ({
-   bird6 = throw "bird6 was dropped. Use bird instead, which has support for both ipv4/ipv6"; # Added 2022-02-21
-   bitbucket-cli = throw "bitbucket-cli has been removed: abandoned by upstream"; # Added 2022-03-21
-   bitsnbots = throw "bitsnbots has been removed because it was broken and upstream missing"; # Added 2021-08-22
-+  binance = throw "binance has been removed, because it depended on an insecure version of electron"; # added 2022-11-18
-   blastem = throw "blastem has been removed from nixpkgs as it would still require python2"; # Added 2022-01-01
-   bluezFull = bluez; # Added 2019-12-03
-   bomi = throw "bomi has been removed from nixpkgs since it was broken and abandoned upstream"; # Added 2020-12-10
+@@ -1030,6 +1030,7 @@ mapAliases ({
+   ### O ###
+ 
+   oathToolkit = oath-toolkit; # Added 2022-04-04
++  obinskit = throw "obinskithas been removed, because it depended on an insecure version of electron"; # added 2022-11-18
+   oci-image-tool = throw "oci-image-tool is no longer actively maintained, and has had major deficiencies for several years."; # Added 2022-05-14;
+   oracleXE = throw "oracleXE has been removed, as it's heavily outdated and unmaintained"; # Added 2020-10-09
+   OVMF-CSM = throw "OVMF-CSM has been removed in favor of OVMFFull"; # Added 2021-10-16
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 12dd787e0895..caf2231869d2 100644
+index caf2231869d2..f40c9e76fa7c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2380,10 +2380,6 @@ with pkgs;
+@@ -4708,8 +4708,6 @@ with pkgs;
  
-   bic = callPackage ../development/interpreters/bic { };
+   oni2 = callPackage ../applications/editors/oni2 { };
  
--  binance = callPackage ../applications/misc/binance {
--    electron = electron_13;
--  };
+-  obinskit = callPackage ../applications/misc/obinskit {};
 -
-   bit = callPackage ../applications/version-management/git-and-tools/bit { };
+   odoo = callPackage ../applications/finance/odoo {};
  
-   bitwarden = callPackage ../tools/security/bitwarden { };
+   odafileconverter = libsForQt5.callPackage ../applications/graphics/odafileconverter {};
