@@ -1,41 +1,44 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pydata-sphinx-theme: 0.11.0 -> 0.12.0
-Date: Fri, 18 Nov 2022 09:33:03 +0000
-Message-ID: <201749.patch.72ff99d064c5@nixpkgs.nixlore.dev>
-In-Reply-To: <201749@nixpkgs.nixlore.dev>
-References: <201749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/plasma5: Sync Plasma Mobile kwinrc defaults with upstream
+Date: Fri, 18 Nov 2022 09:37:36 +0000
+Message-ID: <201750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201749/commits/72ff99d064c51ffcce3fd6099c213d5d2be1c532
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201750
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pydata/pydata-sphinx-theme/releases/tag/v0.12.0
----
- .../python-modules/pydata-sphinx-theme/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydata-sphinx-theme/default.nix b/pkgs/development/python-modules/pydata-sphinx-theme/default.nix
-index 70b047733d6a..b828120a309c 100644
---- a/pkgs/development/python-modules/pydata-sphinx-theme/default.nix
-+++ b/pkgs/development/python-modules/pydata-sphinx-theme/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "pydata-sphinx-theme";
--  version = "0.11.0";
-+  version = "0.12.0";
- 
-   format = "wheel";
- 
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     dist = "py3";
-     python = "py3";
-     pname = "pydata_sphinx_theme";
--    sha256 = "sha256-ZPH8THmh8Ga5E1QRFs1afoPhQLoOmDUJ7t2eZuH5SMg=";
-+    sha256 = "sha256-wX26tno3dPBvNPY3jolvzQZozItdocG6AX5lzx3wr1g=";
-   };
- 
-   propagatedBuildInputs = [
+###### Description of changes
+
+This was missed when updating Plasma Mobile last time.
+
+See: https://invent.kde.org/plasma-mobile/plasma-phone-settings/-/tree/master/etc/xdg
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/201750
+base-commit: e18cc829be35e7de3f48304e5109be8a760a7f16
