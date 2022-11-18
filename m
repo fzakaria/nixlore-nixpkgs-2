@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.asttokens: 2.0.8 -> 2.1.0
-Date: Fri, 18 Nov 2022 10:14:01 +0000
-Message-ID: <201670.merged.1668766441@nixpkgs.nixlore.dev>
-In-Reply-To: <201670@nixpkgs.nixlore.dev>
-References: <201670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.05] freetube: 0.17.1 -> 0.18.0
+Date: Fri, 18 Nov 2022 10:14:58 +0000
+Message-ID: <201621.merged.1668766498@nixpkgs.nixlore.dev>
+In-Reply-To: <201621@nixpkgs.nixlore.dev>
+References: <201621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201621
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 08441724c7fbac64856d118950cb130518c5c433.
+Merged into release-22.05 as f42a45c015f28ac3beeb0df360e50cdbf495d44b.
