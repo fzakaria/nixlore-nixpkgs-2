@@ -1,64 +1,153 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/26] electron_10: remove
-Date: Fri, 18 Nov 2022 13:38:30 +0000
-Message-ID: <201768.patch.efc3d3bde1ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/26] itch: remove
+Date: Fri, 18 Nov 2022 13:38:31 +0000
+Message-ID: <201768.patch.b4195b142f64@nixpkgs.nixlore.dev>
 In-Reply-To: <201768@nixpkgs.nixlore.dev>
 References: <201768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201768/commits/efc3d3bde1ee138d5841beef6e6253a18847e388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201768/commits/b4195b142f64d35db06be1ce4f73d14b22bf00cf
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/electron/default.nix | 9 ---------
- pkgs/top-level/aliases.nix                  | 1 +
- pkgs/top-level/all-packages.nix             | 1 -
- 3 files changed, 1 insertion(+), 10 deletions(-)
+ pkgs/games/itch/default.nix     | 99 ---------------------------------
+ pkgs/top-level/aliases.nix      |  3 +-
+ pkgs/top-level/all-packages.nix |  2 -
+ 3 files changed, 2 insertions(+), 102 deletions(-)
+ delete mode 100644 pkgs/games/itch/default.nix
 
-diff --git a/pkgs/development/tools/electron/default.nix b/pkgs/development/tools/electron/default.nix
-index ae7007d1ae9d..b3340286652a 100644
---- a/pkgs/development/tools/electron/default.nix
-+++ b/pkgs/development/tools/electron/default.nix
-@@ -25,15 +25,6 @@ rec {
- 
-   electron = electron_21;
- 
--  electron_10 = mkElectron "10.4.7" {
--    x86_64-linux = "e3ea75fcedce588c6b59cfa3a6e46ba67b789e14dc2e5b9dfe1ddf3f82b0f995";
--    x86_64-darwin = "8f01e020563b7fce68dc2e3d4bbf419320d13b088e89eb64f9645e9d73ad88fb";
--    i686-linux = "dd7fde9b3993538333ec701101554050b27d0b680196d0883ab563e8e696fc79";
--    armv7l-linux = "56f11ed14f8a620650d31c21ebd095ce59ef4286c98276802b18f9cc85560ddd";
--    aarch64-linux = "0550584518c8e98fe1113706c10fd7456ec519f7aa6867fbff17c8913327d758";
--    headers = "01x6a0r2jawjpl09ixgzap3g0z6znj34hsnnhzanavkbds0ri4k6";
+diff --git a/pkgs/games/itch/default.nix b/pkgs/games/itch/default.nix
+deleted file mode 100644
+index 7aed72dd531d..000000000000
+--- a/pkgs/games/itch/default.nix
++++ /dev/null
+@@ -1,99 +0,0 @@
+-{ lib
+-, stdenvNoCC
+-, fetchpatch
+-, fetchzip
+-, fetchFromGitHub
+-, butler
+-, electron_11
+-, steam-run
+-, makeWrapper
+-, copyDesktopItems
+-, makeDesktopItem
+-}:
+-stdenvNoCC.mkDerivation rec {
+-  pname = "itch";
+-  version = "25.5.1";
+-
+-  src = fetchzip {
+-    url = "https://broth.itch.ovh/${pname}/linux-amd64/${version}/itch.zip";
+-    stripRoot = false;
+-    sha256 = "sha256-ejfS+sqhacW2h8u96W4fout3V8xrBs0SrW5w/7X83m4=";
 -  };
 -
-   electron_11 = mkElectron "11.5.0" {
-     x86_64-linux = "613ef8ac00c5abda425dfa48778a68f58a2e9c7c1f82539bb1a41afabbd6193f";
-     x86_64-darwin = "32937dca29fc397f0b15dbab720ed3edb88eee24f00f911984b307bf12dc8fd5";
+-  patches = [
+-    # Fixes crash while browsing the store.
+-    (fetchpatch {
+-      name = "itch.patch";
+-      url = "https://aur.archlinux.org/cgit/aur.git/plain/itch.patch?h=itch-bin&id=0b181454567029141749f870880b10093216e133";
+-      sha256 = "sha256-gmLL/BMondSflERm0z+DuGDP56JhDXiyxEwLUavTD8Q=";
+-    })
+-  ];
+-
+-  itch-setup = fetchzip {
+-    url = "https://broth.itch.ovh/itch-setup/linux-amd64/1.26.0/itch-setup.zip";
+-    stripRoot = false;
+-    sha256 = "sha256-5MP6X33Jfu97o5R1n6Og64Bv4ZMxVM0A8lXeQug+bNA=";
+-  };
+-
+-  icons = let sparseCheckout = "/release/images/itch-icons"; in
+-    fetchFromGitHub {
+-        owner = "itchio";
+-        repo = pname;
+-        rev = "v${version}";
+-        hash = "sha256-DZBmf8fe0zw5uiQjNKXw8g/vU2hjNDa87z/7XuhyXog=";
+-        inherit sparseCheckout;
+-      } + sparseCheckout;
+-
+-  nativeBuildInputs = [ copyDesktopItems makeWrapper ];
+-
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = pname;
+-      exec = "itch %U";
+-      tryExec = pname;
+-      icon = pname;
+-      desktopName = pname;
+-      mimeTypes = [ "x-scheme-handler/itchio" "x-scheme-handler/itch" ];
+-      comment = "Install and play itch.io games easily";
+-      categories = [ "Game" ];
+-    })
+-  ];
+-
+-  # As taken from https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=itch-bin
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/bin $out/share/${pname}/resources/app
+-    cp -r resources/app "$out/share/${pname}/resources/"
+-
+-    install -Dm644 LICENSE -t "$out/share/licenses/$pkgname/"
+-    install -Dm644 LICENSES.chromium.html -t "$out/share/licenses/$pkgname/"
+-
+-    for icon in $icons/icon*.png
+-    do
+-      iconsize="''${icon#$icons/icon}"
+-      iconsize="''${iconsize%.png}"
+-      icondir="$out/share/icons/hicolor/''${iconsize}x''${iconsize}/apps/"
+-      install -Dm644 "$icon" "$icondir/itch.png"
+-    done
+-
+-    runHook postInstall
+-  '';
+-
+-  postFixup = ''
+-    makeWrapper ${steam-run}/bin/steam-run $out/bin/${pname} \
+-      --add-flags ${electron_11}/bin/electron \
+-      --add-flags $out/share/${pname}/resources/app \
+-      --set BROTH_USE_LOCAL butler,itch-setup \
+-      --prefix PATH : ${butler}/bin/:${itch-setup}
+-  '';
+-
+-  meta = with lib; {
+-    description = "The best way to play itch.io games";
+-    homepage = "https://github.com/itchio/itch";
+-    license = licenses.mit;
+-    platforms = platforms.linux;
+-    sourceProvenance = lib.sourceTypes.binaryBytecode;
+-    maintainers = with maintainers; [ pasqui23 ];
+-  };
+-}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 25fb2706990e..d5d6b78382cb 100644
+index d5d6b78382cb..35d26868bc74 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -393,6 +393,7 @@ mapAliases ({
-   electron_7 = throw "electron_7 has been removed in favor of newer versions"; # added 2022-02-08
-   electron_8 = throw "electron_8 has been removed in favor of newer versions"; # added 2022-02-08
-   electron_9 = throw "electron_9 has been removed in favor of newer versions"; # added 2022-11-18
-+  electron_10 = throw "electron_10 has been removed in favor of newer versions"; # added 2022-11-18
+@@ -658,7 +658,8 @@ mapAliases ({
+   iproute = iproute2; # moved from top-level 2021-03-14
+   iproute_mptcp = throw "'iproute_mptcp' has been moved to https://github.com/teto/mptcp-flake"; # Converted to throw 2022-10-04
+   ipsecTools = throw "ipsecTools has benn removed, because it was no longer maintained upstream"; # Added 2021-12-15
+-  itch-setup = throw "itch-setup has benn removed, use itch instead"; # Added 2022-06-02
++  itch = throw "itch has benn removed, because it depended on an insecure version of electron"; # Added 2022-11-18
++  itch-setup = throw "itch-setup has benn removed"; # Added 2022-06-02
  
-   electrum-dash = throw "electrum-dash has been removed from nixpkgs as the project is abandoned"; # Added 2022-01-01
+   ### J ###
  
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 443d75513473..733d37c55910 100644
+index 733d37c55910..65b11fd33ef2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16327,7 +16327,6 @@ with pkgs;
+@@ -2791,8 +2791,6 @@ with pkgs;
  
-   inherit (callPackages ../development/tools/electron { })
-     electron
--    electron_10
-     electron_11
-     electron_12
-     electron_13
+   ipgrep = callPackage ../tools/networking/ipgrep { };
+ 
+-  itch = callPackage ../games/itch {};
+-
+   itd = callPackage ../applications/misc/itd { };
+ 
+   lastpass-cli = callPackage ../tools/security/lastpass-cli { };
