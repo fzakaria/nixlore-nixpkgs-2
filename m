@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.numba: 0.56.2 -> 0.56.4, fix tests and CUDA
-Date: Fri, 18 Nov 2022 07:42:32 +0000
-Message-ID: <199910.rc1026111054@nixpkgs.nixlore.dev>
-In-Reply-To: <199910.rc1020969807@nixpkgs.nixlore.dev>
-References: <199910@nixpkgs.nixlore.dev> <199910.rc1020969807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib/sources: remove 2 usages of toString on a path which will be read using fileContents
+Date: Fri, 18 Nov 2022 10:26:02 +0000
+Message-ID: <199812.c1319811638@nixpkgs.nixlore.dev>
+In-Reply-To: <199812@nixpkgs.nixlore.dev>
+References: <199812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199910#discussion_r1026111054
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199812#issuecomment-1319811638
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
-> @@ -70,18 +79,35 @@ in buildPythonPackage rec {
-> [...]
-> +    fullSuite = runCommand "${pname}-test" {} ''
-> +      pushd $(mktemp -d)
-> +      # pip and python in $PATH is needed for the test suite to pass fully
-> +      PATH=${python.withPackages (p: [ p.numba p.pip ])}/bin:$PATH
-> +      HOME=. python -m numba.runtests -m $NIX_BUILD_CORES
-> +      popd
-> +      touch $out # stop Nix from complaining no output was generated and failing the build
-> +    '';
-
-Ofborg will build those to make sure there are no downstream regressions.
+Right, bisected to ec8f8f69bd57b in particular.  I don't understand why this happens, at least for now.  But if noone does very soon, we should revert.
