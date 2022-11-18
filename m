@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python39Packages.numba` build failure on x86_64-linux as of `a14e29ab`
-Date: Fri, 18 Nov 2022 09:16:53 +0000
-Message-ID: <201736.c1319738650@nixpkgs.nixlore.dev>
-In-Reply-To: <201736@nixpkgs.nixlore.dev>
-References: <201736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traefik: 2.9.4 -> 2.9.5
+Date: Fri, 18 Nov 2022 09:17:14 +0000
+Message-ID: <201743.merged.1668763034@nixpkgs.nixlore.dev>
+In-Reply-To: <201743@nixpkgs.nixlore.dev>
+References: <201743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201736#issuecomment-1319738650
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201743
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is notably with the `cudaSupport = true` nixpkgs config option.
+Merged into master as 6cfff3b17f23138d2f1bc98fe2a14e4a3f9f89e6.
