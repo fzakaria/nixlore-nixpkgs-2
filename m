@@ -1,55 +1,39 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] racket,racket-minimal: 8.6 -> 8.7
-Date: Fri, 18 Nov 2022 09:38:05 +0000
-Message-ID: <201751.patch.d2226ea6e01f@nixpkgs.nixlore.dev>
-In-Reply-To: <201751@nixpkgs.nixlore.dev>
-References: <201751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.plotext: init at 5.2.8
+Date: Fri, 18 Nov 2022 09:39:52 +0000
+Message-ID: <201752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201751/commits/d2226ea6e01f7892b56332a137d6e56e0b3421c5
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201752
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://download.racket-lang.org/v8.7.html
----
- pkgs/development/interpreters/racket/default.nix | 4 ++--
- pkgs/development/interpreters/racket/minimal.nix | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/development/interpreters/racket/default.nix b/pkgs/development/interpreters/racket/default.nix
-index 479557e0890f..41e196d00fb5 100644
---- a/pkgs/development/interpreters/racket/default.nix
-+++ b/pkgs/development/interpreters/racket/default.nix
-@@ -49,7 +49,7 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "racket";
--  version = "8.6"; # always change at once with ./minimal.nix
-+  version = "8.7"; # always change at once with ./minimal.nix
- 
-   src = (lib.makeOverridable ({ name, sha256 }:
-     fetchurl {
-@@ -58,7 +58,7 @@ stdenv.mkDerivation rec {
-     }
-   )) {
-     name = "${pname}-${version}";
--    sha256 = "sha256-Lv8+l7x6EM+gMg2psH8NSIZTsLW4SQMiyC84SuD6Gig=";
-+    sha256 = "sha256-dqfmbUfnPrDcP8on/IGONuHUv/502iY8Xv47iAGjCgE=";
-   };
- 
-   FONTCONFIG_FILE = fontsConf;
-diff --git a/pkgs/development/interpreters/racket/minimal.nix b/pkgs/development/interpreters/racket/minimal.nix
-index 4796a2591064..9ddaa0f14143 100644
---- a/pkgs/development/interpreters/racket/minimal.nix
-+++ b/pkgs/development/interpreters/racket/minimal.nix
-@@ -6,7 +6,7 @@ racket.overrideAttrs (oldAttrs: rec {
-   version = oldAttrs.version;
-   src = oldAttrs.src.override {
-     name = "${pname}-${version}";
--    sha256 = "sha256-AdUJ1f/YKSD/S7Qd6EwH7MavkSKVNxatQ9hKp7OTn0g=";
-+    sha256 = "sha256-Iy7ZzxfNf3Q7LM9z13XsNbWvJrJeVREprrYDi7DNwOw=";
-   };
- 
-   meta = oldAttrs.meta // {
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/201752
+base-commit: e18cc829be35e7de3f48304e5109be8a760a7f16
