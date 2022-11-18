@@ -1,31 +1,21 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-cinnabar: don't set GIT_CINNABAR_EXPERIMENTS
-Date: Fri, 18 Nov 2022 16:27:56 +0000
-Message-ID: <201786.patch.9377b5e5ff21@nixpkgs.nixlore.dev>
-In-Reply-To: <201786@nixpkgs.nixlore.dev>
-References: <201786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nextcloud-notify-push: init at 0.5.0
+Date: Fri, 18 Nov 2022 16:31:24 +0000
+Message-ID: <201780.c1320254185@nixpkgs.nixlore.dev>
+In-Reply-To: <201780@nixpkgs.nixlore.dev>
+References: <201780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201786/commits/9377b5e5ff21f561d18e213b11fb86ecb9c81696
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201780#issuecomment-1320254185
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python3 is now officially supported, so setting this prints a warning.
----
- .../version-management/git-and-tools/git-cinnabar/default.nix    | 1 -
- 1 file changed, 1 deletion(-)
+Funny, i did try to build a package for notify_push some days ago for a personal nextcloud instance.
+I guess the module integration directly to the nextcloud module would be a nice(r) user experience.
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-cinnabar/default.nix b/pkgs/applications/version-management/git-and-tools/git-cinnabar/default.nix
-index 4141c6c1b6a4..8c8dc043cb0f 100644
---- a/pkgs/applications/version-management/git-and-tools/git-cinnabar/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-cinnabar/default.nix
-@@ -38,7 +38,6 @@ stdenv.mkDerivation rec {
-     for pythonBin in git-cinnabar git-remote-hg; do
-         makeWrapper $out/libexec/$pythonBin $out/bin/$pythonBin \
-             --prefix PATH : ${lib.getBin python3}/bin \
--            --prefix GIT_CINNABAR_EXPERIMENTS , python3 \
-             --set PYTHONPATH ${mercurial}/${python3.sitePackages}
-     done
- 
+If you want you can peek into the stuff i did until now to set it up as a starting point here is the link: https://github.com/Shawn8901/nix-configuration/blob/main/modules/nixos/notify_push.nix
+I did have to run `nextcloud-occ notify_push:setup` once (which should not be done imperative) and my module is missing declarative configuration to enable the app on nextcloud side and the redis setup could be done then (just as hint what  is missing). 
+The redis part is currently done on the nextcloud config for me, which would be then in the module: https://github.com/Shawn8901/nix-configuration/blob/6633d5b18d80bb6456d47d99c4a099720fd5bccf/machines/next/configuration.nix#L89 
+I did not yet do a PR for my things as its still hot code and the mentioned parts are missing, but feel free to use that as starting point if it helps.
