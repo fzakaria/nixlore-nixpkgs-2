@@ -1,17 +1,18 @@
-From: "NANASHI0X74" <NANASHI0X74@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter: Expose internal derivation creation functions
-Date: Fri, 18 Nov 2022 10:27:49 +0000
-Message-ID: <200988.r1185846783@nixpkgs.nixlore.dev>
-In-Reply-To: <200988@nixpkgs.nixlore.dev>
-References: <200988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrootd: fix plugin location using RPATH
+Date: Fri, 18 Nov 2022 10:45:17 +0000
+Message-ID: <200830.c1319830813@nixpkgs.nixlore.dev>
+In-Reply-To: <200830@nixpkgs.nixlore.dev>
+References: <200830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200988#pullrequestreview-1185846783
-X-GitHub-Login: NANASHI0X74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200830#issuecomment-1319830813
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://gist.github.com/ShamrockLee/1d8975be628b943ff04fd8a0439f2dfc#file-xrdcp_pr_200830_543c75d_grep_n_xrdsec-err
+https://gist.github.com/ShamrockLee/1d8975be628b943ff04fd8a0439f2dfc#file-xrdcp_pr_200830_543c75d_lib_readelf_grep_runpath-out
 
-Reviewed-by: NANASHI0X74 <NANASHI0X74@users.noreply.github.com>
+The xrootd library path is there. It can even be seen directly by viewing the executable inside Vim and type slash to search.
