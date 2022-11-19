@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cffi: patch closures to work on M1 machines
-Date: Fri, 18 Nov 2022 15:29:47 +0000
-Message-ID: <187636.c1320179571@nixpkgs.nixlore.dev>
-In-Reply-To: <187636@nixpkgs.nixlore.dev>
-References: <187636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: create missing static gzip and brotli files
+Date: Sat, 19 Nov 2022 09:31:41 +0000
+Message-ID: <187936.c1320844694@nixpkgs.nixlore.dev>
+In-Reply-To: <187936@nixpkgs.nixlore.dev>
+References: <187936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187636#issuecomment-1320179571
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187936#issuecomment-1320844694
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we merge this?
+Updated and rebased PR.
