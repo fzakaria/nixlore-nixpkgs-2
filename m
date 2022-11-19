@@ -1,42 +1,65 @@
-From: "wentam" <wentam@users.noreply.github.com>
+From: "wentam" <wentam42@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mnc: init at 0.4
-Date: Sat, 19 Nov 2022 03:32:35 +0000
-Message-ID: <201850@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mnc: init at 0.4
+Date: Sat, 19 Nov 2022 03:32:36 +0000
+Message-ID: <201850.patch.12211ababf25@nixpkgs.nixlore.dev>
+In-Reply-To: <201850@nixpkgs.nixlore.dev>
+References: <201850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201850/commits/12211ababf25700fd0aaa077a2272e495c172672
 X-GitHub-Login: wentam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Echos the time when the next cronjob will be ran. From [here](https://github.com/wentam/sxmo-nix). This is a dependency of [sxmo](https://sxmo.org).
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-linux.pkgsCross.aarch64-multiplatform
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201850
-base-commit: fac2fe9b8a372b708a008ba8c6f3a0a031dc4a45
+ pkgs/tools/misc/mnc/default.nix | 26 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/tools/misc/mnc/default.nix
+
+diff --git a/pkgs/tools/misc/mnc/default.nix b/pkgs/tools/misc/mnc/default.nix
+new file mode 100644
+index 000000000000..b6ee577d07cd
+--- /dev/null
++++ b/pkgs/tools/misc/mnc/default.nix
+@@ -0,0 +1,26 @@
++{ lib
++, buildGoModule
++, fetchFromSourcehut
++}:
++
++buildGoModule rec {
++  pname = "mnc";
++  version = "0.4";
++
++  vendorSha256 = "sha256-H0KmGTWyjZOZLIEWophCwRYPeKLxBC050RI7cMXNbPs=";
++
++  src = fetchFromSourcehut {
++    owner = "~anjan";
++    repo = "mnc";
++    rev = version;
++    sha256 = "sha256-S7MBIxuYI+cc8OMQULt7VS7ouPqhq0Jk+rz6E5GyKac=";
++  };
++
++  meta = with lib; {
++    description = "Opens the user's crontab and echos the time when the next cronjob will be ran";
++    homepage = "https://git.sr.ht/~anjan/mnc";
++    license = licenses.unlicense;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ wentam ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 35a96e62200d..f9825d24a54a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1393,6 +1393,8 @@ with pkgs;
+ 
+   midi-trigger = callPackage ../applications/audio/midi-trigger { };
+ 
++  mnc = callPackage ../tools/misc/mnc { };
++
+   mprocs = callPackage ../tools/misc/mprocs { };
+ 
+   nominatim = callPackage ../servers/nominatim { };
