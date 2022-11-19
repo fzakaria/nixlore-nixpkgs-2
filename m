@@ -1,25 +1,29 @@
-From: "Myaats" <Myaats@users.noreply.github.com>
+From: "BeneSim" <BeneSim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.pystray: Add appindicator support
-Date: Sat, 19 Nov 2022 10:36:53 +0000
-Message-ID: <199761.rc1027071871@nixpkgs.nixlore.dev>
-In-Reply-To: <199761.rc1027026229@nixpkgs.nixlore.dev>
-References: <199761@nixpkgs.nixlore.dev> <199761.rc1027026229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] photoprism: init at 221102-905925b4d
+Date: Sat, 19 Nov 2022 12:19:41 +0000
+Message-ID: <199674.rc1027083225@nixpkgs.nixlore.dev>
+In-Reply-To: <199674.rc1027007332@nixpkgs.nixlore.dev>
+References: <199674@nixpkgs.nixlore.dev> <199674.rc1027007332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199761#discussion_r1027071871
-X-GitHub-Login: Myaats
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199674#discussion_r1027083225
+X-GitHub-Login: BeneSim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pystray/default.nix b/pkgs/development/python-modules/pystray/default.nix
-> @@ -12,8 +22,8 @@ buildPythonPackage rec {
->      sha256 = "sha256-8B178MSe4ujlnGBmQhIu+BoAh1doP9V5cL0ermLQTvs=";
->    };
->  
-> -  nativeBuildInputs = [ sphinx ];
-> -  propagatedBuildInputs = [ pillow xlib six ];
-> +  nativeBuildInputs = [ gobject-introspection sphinx ];
-> +  propagatedBuildInputs = [ pillow xlib six pygobject3 gtk3 libayatana-appindicator ];
+> diff --git a/pkgs/servers/photoprism/default.nix b/pkgs/servers/photoprism/default.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +    ln -s ${nasnet}/nasnet ${assets_path}
+> +    ln -s ${nsfw}/nsfw ${assets_path}
+> +    ln -s ${facenet}/facenet ${assets_path}
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  passthru.tests.photoprism = nixosTests.photoprism;
 
-No, I changed the two applications relying on pystray (which is just a package) to dontWrapGapps and added the paths like other python applications does which also relies on the glib ecosystem. I guess the commit/PR name would have been better off saying `pythonPackages.pystray` instead of just pystray in retrospective.
+Oh, you are correct. Guess this is a leftover from the previous PRs with an attached nixos module.
+
+Thanks you! I'll fix that :)
