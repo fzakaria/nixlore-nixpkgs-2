@@ -1,31 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lib/strings.nix: add meson-related utilities
-Date: Sat, 19 Nov 2022 02:53:56 +0000
-Message-ID: <201413.rc1027022232@nixpkgs.nixlore.dev>
-In-Reply-To: <201413.patch.762f0a599e0e@nixpkgs.nixlore.dev>
-References: <201413@nixpkgs.nixlore.dev> <201413.patch.762f0a599e0e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/alps: add hardening, extensible options, test
+Date: Sat, 19 Nov 2022 03:01:37 +0000
+Message-ID: <201521.rc1027023107@nixpkgs.nixlore.dev>
+In-Reply-To: <201521.patch.aeb5a692c34b@nixpkgs.nixlore.dev>
+References: <201521@nixpkgs.nixlore.dev> <201521.patch.aeb5a692c34b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201413#discussion_r1027022232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201521#discussion_r1027023107
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/strings.nix b/lib/strings.nix
-> @@ -661,6 +661,40 @@ rec {
+> diff --git a/nixos/modules/services/web-apps/alps.nix b/nixos/modules/services/web-apps/alps.nix
+> @@ -80,16 +97,33 @@ in {
 > [...]
-> +     Example:
-> +       mesonFeature docs true
-> +       => "-Ddocs=enabled"
-> +       mesonFeature savage false
-> +       => "-Dsavage=disabled"
-> +  */
-> +  mesonFeature = feature: flag:
-> +    "-D${feature}=${if flag then "enabled" else "disabled"}";
+> -        '';
+> -        StateDirectory = "alps";
+> -        WorkingDirectory = "/var/lib/alps";
+> +        ExecStart = "${cfg.package}/bin/alps ${escapeShellArgs cfg.args}";
+>          DynamicUser = true;
+> +        ## This is desirable but would restrict bindIP to 127.0.0.1
+> +        #IPAddressAllow = "localhost";
+> +        #IPAddressDeny = "any";
 
-Can we make this a wrapper of a third function which allows passing custom strings
-
-```
-mesonNotSureYet "feature" "auto"
-```
+We could make this conditional depending on a bind address option.
