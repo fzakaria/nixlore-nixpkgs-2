@@ -1,42 +1,24 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] fix splicing in overrideAttrs
-Date: Sat, 19 Nov 2022 14:35:30 +0000
-Message-ID: <201734.c1320898547@nixpkgs.nixlore.dev>
+Date: Sat, 19 Nov 2022 14:37:05 +0000
+Message-ID: <201734.c1320898840@nixpkgs.nixlore.dev>
 In-Reply-To: <201734@nixpkgs.nixlore.dev>
 References: <201734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201734#issuecomment-1320898547
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201734#issuecomment-1320898840
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Some overrides still missing
+> [...]
+> i guess i should convert
 > 
-> `pkgsCross.aarch64-multiplatform.nix`:
+> https://github.com/NixOS/nixpkgs/blob/3c5cc34fac30437567fb71882c19112fbde27bee/pkgs/development/interpreters/python/python-packages-base.nix#L17-L29
 > 
-> https://github.com/NixOS/nixpkgs/blob/bc5e0b3dae45d858980cead0cb657a38d1be5e22/pkgs/tools/package-management/nix/default.nix#L14-L20
-> 
-> In the drvs, `--enable-large-config` is gone, as well as a similar pattern for the aws sdk on the lines below the listed ones.
+> to overrideAttrs and passthru?
 
-```
-nix-repl> a = pkgsCross.aarch64-multiplatform.__splicedPackages.boehmgc.override { enableLargeConfig = true; }
+That should help.
 
-nix-repl> a.configureFlags
-[ "--enable-cplusplus" "--with-libatomic-ops=none" "--enable-mmap" "--enable-large-config" "--build=x86_64-unknown-linux-gnu" "--host=aarch64-unknown-linux-gnu" ]
-
-nix-repl> w = a.overrideAttrs (drv: { something = "hi"; })
-
-nix-repl> w.something
-"hi"
-
-nix-repl> w.configureFlags
-[ "--enable-cplusplus" "--with-libatomic-ops=none" "--enable-mmap" "--enable-large-config" "--build=x86_64-unknown-linux-gnu" "--host=aarch64-unknown-linux-gnu" ]
-```
-
-```
-nix-repl> pkgsCross.aarch64-multiplatform.__splicedPackages.nix.boehmgc.configureFlags
-[ "--enable-cplusplus" "--with-libatomic-ops=none" "--enable-mmap" "--enable-large-config" "--build=x86_64-unknown-linux-gnu" "--host=aarch64-unknown-linux-gnu" ]
-```
-which attr are you talking about? they seem to be there
+I tried collapsing the whole python packaging function into an overlay once, but that didn't work out because it would change the interface just enough to be incompatible, because some name collisions happened. I don't think we have to be that ambitious, so I'm only telling this to make sure you don't go down that path. The goal should be to replace `//` on the package attributes. The code you linked seems to be about derivation arguments though? Not sure.
