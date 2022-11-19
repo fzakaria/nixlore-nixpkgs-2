@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/alps: add hardening, extensible options, test
-Date: Sat, 19 Nov 2022 03:02:09 +0000
-Message-ID: <201521.rc1027023156@nixpkgs.nixlore.dev>
-In-Reply-To: <201521.patch.aeb5a692c34b@nixpkgs.nixlore.dev>
-References: <201521@nixpkgs.nixlore.dev> <201521.patch.aeb5a692c34b@nixpkgs.nixlore.dev>
+Date: Sat, 19 Nov 2022 03:04:59 +0000
+Message-ID: <201521.rc1027023464@nixpkgs.nixlore.dev>
+In-Reply-To: <201521.rc1027023156@nixpkgs.nixlore.dev>
+References: <201521@nixpkgs.nixlore.dev> <201521.rc1027023156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201521#discussion_r1027023156
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201521#discussion_r1027023464
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        SystemCallArchitectures = "native";
 > +        SystemCallFilter = [ "@system-service @resources" "~@privileged @obsolete" ];
 
-Isn't @resources crashing with go 1.19?
+It was `~@resource` that causes crashes, but `@system-service` alone should be enough anyway.
