@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "pmarreck" <pmarreck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: Allow to (un)define _FORTIFY_SOURCE to make ASan works.
-Date: Sat, 19 Nov 2022 16:40:40 +0000
-Message-ID: <191192.c1320921284@nixpkgs.nixlore.dev>
-In-Reply-To: <191192@nixpkgs.nixlore.dev>
-References: <191192@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 4 build of NixOS appears to be broken (boots to console and then black screen; green LED flashes twice intermittently)
+Date: Sat, 19 Nov 2022 19:12:49 +0000
+Message-ID: <191095.c1320950146@nixpkgs.nixlore.dev>
+In-Reply-To: <191095@nixpkgs.nixlore.dev>
+References: <191095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191192#issuecomment-1320921284
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191095#issuecomment-1320950146
+X-GitHub-Login: pmarreck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is https://github.com/NixOS/nixpkgs/pull/193871 workaround good enough for you?
+It's entirely NixOS's fault... that I want to use it on every one of my computers, even my raspi's. 😀
