@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.datasette: 0.63.1 -> 0.63.2
-Date: Sat, 19 Nov 2022 16:17:18 +0000
-Message-ID: <201930.patch.3c98122ee7d4@nixpkgs.nixlore.dev>
-In-Reply-To: <201930@nixpkgs.nixlore.dev>
-References: <201930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: 2.35-163 -> 2.35-218
+Date: Sat, 19 Nov 2022 16:18:25 +0000
+Message-ID: <201805.c1320917345@nixpkgs.nixlore.dev>
+In-Reply-To: <201805@nixpkgs.nixlore.dev>
+References: <201805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201930/commits/3c98122ee7d4036a0c2fa885dde63138d6ce8644
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201805#issuecomment-1320917345
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/datasette/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Potentially breaks a few timezone-related tests like `python310Packages.twisted`:
 
-diff --git a/pkgs/development/python-modules/datasette/default.nix b/pkgs/development/python-modules/datasette/default.nix
-index 79f1f92a52bc..8394befc51e6 100644
---- a/pkgs/development/python-modules/datasette/default.nix
-+++ b/pkgs/development/python-modules/datasette/default.nix
-@@ -29,7 +29,7 @@
- 
- buildPythonPackage rec {
-   pname = "datasette";
--  version = "0.63.1";
-+  version = "0.63.2";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -37,8 +37,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "simonw";
-     repo = pname;
--    rev = version;
--    sha256 = "sha256-KMD4dmflmBp0s4nueLyPpDnXngpftS9/h5M6RPYMGrk=";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-VDmh2Q/ab5xaNbj0APuQ9pkZ+GHoNXW2crrJXi556Fk=";
-   };
- 
-   postPatch = ''
+```
+twisted.trial.unittest.FailTest: '2006-06-29T23:00:00+0000' != '2006-06-30T00:00:00+0000'
+- 2006-06-29T23:00:00+0000
+?         ^^ ^^
++ 2006-06-30T00:00:00+0000
+?         ^^ ^^
+```
