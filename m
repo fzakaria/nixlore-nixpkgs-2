@@ -1,15 +1,17 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/steam: add package option
-Date: Fri, 18 Nov 2022 12:08:39 +0000
-Message-ID: <196773.merged.1668773319@nixpkgs.nixlore.dev>
-In-Reply-To: <196773@nixpkgs.nixlore.dev>
-References: <196773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gcc11: Update back to 11.3 on Darwin
+Date: Sat, 19 Nov 2022 13:15:14 +0000
+Message-ID: <196565.c1320883706@nixpkgs.nixlore.dev>
+In-Reply-To: <196565@nixpkgs.nixlore.dev>
+References: <196565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196773
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/196565#issuecomment-1320883706
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 980e2c2ed2ae8032e501b313357600d92c8794a5.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/685
