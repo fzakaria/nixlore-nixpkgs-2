@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Gnome shell extension pano
-Date: Sat, 19 Nov 2022 06:31:29 +0000
-Message-ID: <189091.c1320816175@nixpkgs.nixlore.dev>
-In-Reply-To: <189091@nixpkgs.nixlore.dev>
-References: <189091@nixpkgs.nixlore.dev>
+Subject: Re: nixos-enter --help needs elevated privileges
+Date: Sat, 19 Nov 2022 07:53:30 +0000
+Message-ID: <189230.c1320827939@nixpkgs.nixlore.dev>
+In-Reply-To: <189230@nixpkgs.nixlore.dev>
+References: <189230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189091#issuecomment-1320816175
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/189230#issuecomment-1320827939
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This is still an issue.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/684
+Running `nixos-enter` without sudo in general produces this error. Very user-unfriendly.
