@@ -1,40 +1,42 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] nixos/grafana: review fixes
-Date: Sat, 19 Nov 2022 09:16:13 +0000
-Message-ID: <201869.patch.98cadbcf7004@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] ruff: 0.0.129 -> 0.0.131
+Date: Sat, 19 Nov 2022 09:16:14 +0000
+Message-ID: <201869.patch.bdc11efaf2f6@nixpkgs.nixlore.dev>
 In-Reply-To: <201869@nixpkgs.nixlore.dev>
 References: <201869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201869/commits/98cadbcf7004fb103e7e8701c4f496f3b3d6564e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201869/commits/bdc11efaf2f6321350bcc20620f3036f9423c039
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/monitoring/grafana.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/ruff/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
-index 2d25ce93c4fc..9b3068796d8e 100644
---- a/nixos/modules/services/monitoring/grafana.nix
-+++ b/nixos/modules/services/monitoring/grafana.nix
-@@ -69,7 +69,7 @@ let
-   _filter = x: filterAttrs (k: v: k != "_module") x;
+diff --git a/pkgs/development/tools/ruff/default.nix b/pkgs/development/tools/ruff/default.nix
+index 5f0d48d42033..a5a10ee33ca6 100644
+--- a/pkgs/development/tools/ruff/default.nix
++++ b/pkgs/development/tools/ruff/default.nix
+@@ -8,16 +8,16 @@
  
-   # FIXME(@Ma27) remove before 23.05. This is just a helper-type
--  # because `mkRenamedOptionMthere's there's odule` doesn't work if `foo.bar` is renamed
-+  # because `mkRenamedOptionModule` doesn't work if `foo.bar` is renamed
-   # to `foo.bar.baz`.
-   submodule' = module: types.coercedTo
-     (mkOptionType {
-@@ -351,7 +351,7 @@ in {
-                 Don't change the value of this option if you are planning to use `services.grafana.provision` options.
-               '';
-               default = provisionConfDir;
--              defaultText = "directory with all provisioning files linked together";
-+              defaultText = "directory with links to files generated from services.grafana.provision";
-               type = types.path;
-             };
-           };
+ rustPlatform.buildRustPackage rec {
+   pname = "ruff";
+-  version = "0.0.129";
++  version = "0.0.131";
+ 
+   src = fetchFromGitHub {
+     owner = "charliermarsh";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-NjGNl92kQqEeKR1eR/ELwPVNdu/bxmEre80vINSsYTY=";
++    sha256 = "sha256-botqrFWfW0+hu0oi6UhDcz8jO5TCKWwgN+u6oaWB7pE=";
+   };
+ 
+-  cargoSha256 = "sha256-Bg8sazATWnZXeWAf3lrFtraWkuAgugaMkmdzA8cPkW8=";
++  cargoSha256 = "sha256-5fDhwcdLOGDqtWcCR9C1BOonb1CIxfwlcMFZ3spvfGU=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [
+     CoreServices
