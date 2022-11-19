@@ -1,40 +1,42 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] nix-update: 0.8.0 -> 0.9.0
-Date: Sat, 19 Nov 2022 09:16:48 +0000
-Message-ID: <201869.patch.1eb3a69e3988@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python310Packages.mypy-boto3-builder: 7.11.10 -> 7.11.11
+Date: Sat, 19 Nov 2022 09:16:49 +0000
+Message-ID: <201869.patch.9d2ca56a02b2@nixpkgs.nixlore.dev>
 In-Reply-To: <201869@nixpkgs.nixlore.dev>
 References: <201869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201869/commits/1eb3a69e3988d1a02c7aae43ce3f66eaa7325144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201869/commits/9d2ca56a02b2773bb9196302717147e5147ae5cb
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Mic92/nix-update/releases/tag/0.9.0
 ---
- pkgs/tools/package-management/nix-update/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/mypy-boto3-builder/default.nix           | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/package-management/nix-update/default.nix b/pkgs/tools/package-management/nix-update/default.nix
-index 036cc53efc99..71af0ab1d159 100644
---- a/pkgs/tools/package-management/nix-update/default.nix
-+++ b/pkgs/tools/package-management/nix-update/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/python-modules/mypy-boto3-builder/default.nix b/pkgs/development/python-modules/mypy-boto3-builder/default.nix
+index 659ca88d0f9a..00be47cf8207 100644
+--- a/pkgs/development/python-modules/mypy-boto3-builder/default.nix
++++ b/pkgs/development/python-modules/mypy-boto3-builder/default.nix
+@@ -17,7 +17,7 @@
  
- buildPythonApplication rec {
-   pname = "nix-update";
--  version = "0.8.0";
-+  version = "0.9.0";
-   format = "setuptools";
+ buildPythonPackage rec {
+   pname = "mypy-boto3-builder";
+-  version = "7.11.10";
++  version = "7.11.11";
+   format = "pyproject";
  
+   disabled = pythonOlder "3.10";
+@@ -25,8 +25,8 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "Mic92";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-EwEGHiJxdubecuXMuBrk6pDld3mNl2ortwlIa0Cdgu0=";
-+    sha256 = "sha256-wivScgtcdapf5bfXR1sjuBIPQEgi6QGH/f+Aucc3CEQ=";
+     owner = "youtype";
+     repo = "mypy_boto3_builder";
+-    rev = version;
+-    hash = "sha256-bS56xHrAoYKjwfbz5vh6O41EGDM821z4ZFZfpqc65cE=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-4iyh/oXuYsdtqEf1Dh4Z3y8AHWiS1TmimO5HUwsHrHA=";
    };
  
-   makeWrapperArgs = [
+   nativeBuildInputs = [
