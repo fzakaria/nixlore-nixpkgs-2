@@ -1,35 +1,33 @@
-From: "Dominik Ritter" <dritter03@googlemail.com>
+From: "Steven Kou" <skykinetic@stevenkou.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] jetbrains.idea-ultimate: Update download link
-Date: Sat, 19 Nov 2022 16:23:44 +0000
-Message-ID: <201931.patch.52ac262ebd70@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] jetbrains.gateway: Always use build number as version
+Date: Sat, 19 Nov 2022 16:23:45 +0000
+Message-ID: <201931.patch.2f17f70a9ac2@nixpkgs.nixlore.dev>
 In-Reply-To: <201931@nixpkgs.nixlore.dev>
 References: <201931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201931/commits/52ac262ebd702efe00031e5ce84f2f5d63c5b2d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201931/commits/2f17f70a9ac22048c8a7679fe966fcf58d8881a3
 X-GitHub-Login: kouyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+JetBrains is being inconsistent here, might need to revert if
+versioning is fixed upstream.
 ---
- pkgs/applications/editors/jetbrains/versions.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/jetbrains/update.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/jetbrains/versions.json b/pkgs/applications/editors/jetbrains/versions.json
-index 193f8c3daecf..5f2c93242466 100644
---- a/pkgs/applications/editors/jetbrains/versions.json
-+++ b/pkgs/applications/editors/jetbrains/versions.json
-@@ -42,10 +42,10 @@
-     },
-     "idea-ultimate": {
-       "update-channel": "IntelliJ IDEA RELEASE",
--      "url-template": "https://download.jetbrains.com/idea/ideaIU-{version}-no-jbr.tar.gz",
-+      "url-template": "https://download.jetbrains.com/idea/ideaIU-{version}.tar.gz",
-       "version": "2022.3.1",
-       "sha256": "ce807ba3a776e14f85dbd38f2744fc97e54318561eddd1c265f0d2cacc2565da",
--      "url": "https://download.jetbrains.com/idea/ideaIU-2022.3.1-no-jbr.tar.gz",
-+      "url": "https://download.jetbrains.com/idea/ideaIU-2022.3.1.tar.gz",
-       "build_number": "223.8214.52"
-     },
-     "mps": {
+diff --git a/pkgs/applications/editors/jetbrains/update.py b/pkgs/applications/editors/jetbrains/update.py
+index fe57f75c72e1..1c22acf8e747 100755
+--- a/pkgs/applications/editors/jetbrains/update.py
++++ b/pkgs/applications/editors/jetbrains/update.py
+@@ -64,7 +64,7 @@ def update_product(name, product):
+             build = latest_build(channel)
+             new_version = build["@version"]
+             new_build_number = build["@fullNumber"]
+-            if "EAP" not in channel["@name"]:
++            if all(x not in channel["@name"] for x in ["EAP", "Gateway"]):
+                 version_or_build_number = new_version
+             else:
+                 version_or_build_number = new_build_number
