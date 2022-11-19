@@ -1,36 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trival-builders: add pre and post build hooks to runCommandWith
-Date: Sat, 19 Nov 2022 03:22:31 +0000
-Message-ID: <201844.rc1027026148@nixpkgs.nixlore.dev>
-In-Reply-To: <201844.patch.f5422c786dce@nixpkgs.nixlore.dev>
-References: <201844@nixpkgs.nixlore.dev> <201844.patch.f5422c786dce@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] terraform-providers: update 2022-11-19
+Date: Sat, 19 Nov 2022 03:27:49 +0000
+Message-ID: <201849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201844#discussion_r1027026148
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201849
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-> @@ -76,9 +76,17 @@ rec {
-> [...]
-> +        runHook postBuild
-> +      '';
-> +    in
->      stdenv.mkDerivation ({
->        enableParallelBuilding = true;
-> -      inherit buildCommand name;
-> +      inherit name;
-> +      buildCommand = buildCommand';
+Automatic update by [update-terraform-providers](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/update-terraform-providers.yml) action.
 
-```suggestion
-      buildCommand = ''
-        runHook preBuild
+https://github.com/NixOS/nixpkgs/actions/runs/3501811014
 
-        ${buildCommand}
-
-        runHook postBuild
-      '';
+Check that all providers build with:
 ```
-This is not working?
+@ofborg build terraform.full
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/201849
+base-commit: f06f0fcc7170d0cd3f6b6727aeed00ef4388ecff
