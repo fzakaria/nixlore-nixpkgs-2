@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-stage-control: 1.18.3 -> 1.20.0
-Date: Sat, 19 Nov 2022 05:00:32 +0000
-Message-ID: <200554.rc1027035537@nixpkgs.nixlore.dev>
-In-Reply-To: <200554.rc1025813691@nixpkgs.nixlore.dev>
-References: <200554@nixpkgs.nixlore.dev> <200554.rc1025813691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perf-linux: fix error running python scripts by patching
+Date: Sat, 19 Nov 2022 09:00:27 +0000
+Message-ID: <200473.c1320839259@nixpkgs.nixlore.dev>
+In-Reply-To: <200473@nixpkgs.nixlore.dev>
+References: <200473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200554#discussion_r1027035537
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200473#issuecomment-1320839259
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/open-stage-control/default.nix b/pkgs/applications/audio/open-stage-control/default.nix
-> @@ -1,29 +1,26 @@
-> [...]
-> +    hash = "sha256-XgwlRdwUSl4gIRKqk6BnMAKarVvp291zk8vmNkuRWKo=";
->    };
->  
-> -  strictDeps = true;
-> +  patches = [
-> +    # Use generated package-lock.json since upstream does not provide one in releases
-> +    ./package-lock.json.patch
-> +  ];
-
-We should change it to also accept postPatch because wrapping a new file in a patch is a bit ugly and diffs are horrible displayed on github.
+I would prefer pulling this patch from the upstream repository. Does it have a chance to be upstreamed?
