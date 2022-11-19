@@ -1,24 +1,27 @@
-From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kotlin: 1.7.20 -> 1.8.0
-Date: Sat, 19 Nov 2022 16:34:20 +0000
-Message-ID: <200437.r1187091553@nixpkgs.nixlore.dev>
-In-Reply-To: <200437@nixpkgs.nixlore.dev>
-References: <200437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gfal2: init at 2.22.2; gfal2-python: init at 1.12.2; gfal2-util: init at 1.8.1
+Date: Sat, 19 Nov 2022 18:07:19 +0000
+Message-ID: <200100.rc1027124243@nixpkgs.nixlore.dev>
+In-Reply-To: <200100@nixpkgs.nixlore.dev>
+References: <200100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200437#pullrequestreview-1187091553
-X-GitHub-Login: SubhrajyotiSen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200100#discussion_r1027124243
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/gfal2/default.nix b/pkgs/development/libraries/gfal2/default.nix
+> @@ -0,0 +1,92 @@
+> [...]
+> +, davix-copy
+> +, dcap
+> +, libssh2
+> +, libuuid
+> +, xrootd
+> +  # Flags
+> +, doCheck ? true
+> +, ...
 
-Result of `nixpkgs-review pr 200437` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-kotlin
-
-Runs ok
-
-Reviewed-by: SubhrajyotiSen <SubhrajyotiSen@users.noreply.github.com>
+Use of elipsis is discouraged for functions used in `callPackage`.
