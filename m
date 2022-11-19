@@ -1,15 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/tests/phosh: init
-Date: Sat, 19 Nov 2022 05:55:40 +0000
-Message-ID: <173108.c1320811201@nixpkgs.nixlore.dev>
-In-Reply-To: <173108@nixpkgs.nixlore.dev>
-References: <173108@nixpkgs.nixlore.dev>
+Date: Sat, 19 Nov 2022 15:45:53 +0000
+Message-ID: <173108.rc1027107963@nixpkgs.nixlore.dev>
+In-Reply-To: <173108.rc873160667@nixpkgs.nixlore.dev>
+References: <173108@nixpkgs.nixlore.dev> <173108.rc873160667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173108#issuecomment-1320811201
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/173108#discussion_r1027107963
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like this! Great job adding this :)
+> diff --git a/nixos/tests/phosh.nix b/nixos/tests/phosh.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +        # Saturday, January 1
+> +        phone.succeed("timedatectl set-time '2022-01-01 07:00'")
+> +
+> +        phone.wait_for_text("Saturday")
+> +        phone.screenshot("01lockinfo")
+> +
+> +    with subtest("Check that we can unlock the screen"):
+> +        phone.send_chars("${pin}", delay=0.2)
+
+What happens if the `delay` kwarg is not used?
