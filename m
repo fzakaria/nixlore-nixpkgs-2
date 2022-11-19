@@ -1,86 +1,43 @@
-From: "Benjamin Isbarn" <bei@crosscan.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] photoprism: add valid passthru test
-Date: Sat, 19 Nov 2022 12:26:01 +0000
-Message-ID: <201889.patch.1769484633a6@nixpkgs.nixlore.dev>
-In-Reply-To: <201889@nixpkgs.nixlore.dev>
-References: <201889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] subunit, python310Packages.subunit: 1.4.0 -> 1.4.2
+Date: Sat, 19 Nov 2022 12:32:08 +0000
+Message-ID: <201890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201889/commits/1769484633a6e7b07fab61a78bf0e9894cea3670
-X-GitHub-Login: BeneSim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201890
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/photoprism/default.nix       |  4 +--
- pkgs/servers/photoprism/libtensorflow.nix | 30 +++++++++++++----------
- 2 files changed, 19 insertions(+), 15 deletions(-)
+###### Description of changes
 
-diff --git a/pkgs/servers/photoprism/default.nix b/pkgs/servers/photoprism/default.nix
-index 4c5fb08c30df..678f30c372d0 100644
---- a/pkgs/servers/photoprism/default.nix
-+++ b/pkgs/servers/photoprism/default.nix
-@@ -1,4 +1,4 @@
--{ pkgs, lib, stdenv, fetchFromGitHub, fetchzip, darktable, rawtherapee, ffmpeg, libheif, exiftool, nixosTests, makeWrapper }:
-+{ pkgs, lib, stdenv, fetchFromGitHub, fetchzip, darktable, rawtherapee, ffmpeg, libheif, exiftool, makeWrapper, testers }:
- 
- let
-   version = "221102-905925b4d";
-@@ -74,7 +74,7 @@ stdenv.mkDerivation {
-     runHook postInstall
-   '';
- 
--  passthru.tests.photoprism = nixosTests.photoprism;
-+  passthru.tests.version = testers.testVersion { package = pkgs.photoprism; };
- 
-   meta = with lib; {
-     homepage = "https://photoprism.app";
-diff --git a/pkgs/servers/photoprism/libtensorflow.nix b/pkgs/servers/photoprism/libtensorflow.nix
-index 869f9fc8da1c..e1c8f9338cc8 100644
---- a/pkgs/servers/photoprism/libtensorflow.nix
-+++ b/pkgs/servers/photoprism/libtensorflow.nix
-@@ -15,12 +15,14 @@ stdenv.mkDerivation rec {
-         aarch64-linux = "sha256-qnj4vhSWgrk8SIjzIH1/4waMxMsxMUvqdYZPaSaUJRk=";
-       }.${system};
- 
--      url = let
--        systemName = {
--          x86_64-linux = "amd64";
--          aarch64-linux = "arm64";
--        }.${system};
--      in "https://dl.photoprism.app/tensorflow/${systemName}/libtensorflow-${systemName}-${version}.tar.gz";
-+      url =
-+        let
-+          systemName = {
-+            x86_64-linux = "amd64";
-+            aarch64-linux = "arm64";
-+          }.${system};
-+        in
-+        "https://dl.photoprism.app/tensorflow/${systemName}/libtensorflow-${systemName}-${version}.tar.gz";
-     })
-     # Upstream tensorflow tarball (with .h's photoprism's tarball is missing)
-     (fetchurl {
-@@ -49,13 +51,15 @@ stdenv.mkDerivation rec {
-   '';
- 
-   # Patch library to use our libc, libstdc++ and others
--  patchPhase = let
--    rpath = lib.makeLibraryPath [ stdenv.cc.libc stdenv.cc.cc.lib ];
--  in ''
--    chmod -R +w lib
--    patchelf --set-rpath "${rpath}:$out/lib" lib/libtensorflow.so
--    patchelf --set-rpath "${rpath}" lib/libtensorflow_framework.so
--  '';
-+  patchPhase =
-+    let
-+      rpath = lib.makeLibraryPath [ stdenv.cc.libc stdenv.cc.cc.lib ];
-+    in
-+    ''
-+      chmod -R +w lib
-+      patchelf --set-rpath "${rpath}:$out/lib" lib/libtensorflow.so
-+      patchelf --set-rpath "${rpath}" lib/libtensorflow_framework.so
-+    '';
- 
-   buildPhase = ''
-     # Write pkg-config file.
+https://github.com/testing-cabal/subunit/blob/master/NEWS
+
+Related to https://github.com/NixOS/nixpkgs/pull/154650 and https://github.com/NixOS/nixpkgs/pull/154264.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/201890
+base-commit: feb86eb7b84e7effd3f04d36f95dcdc42739e31c
