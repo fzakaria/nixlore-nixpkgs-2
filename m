@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.sqlalchemy-jsonfield: cleanup checkInputs
-Date: Sat, 19 Nov 2022 11:04:35 +0000
-Message-ID: <201392.merged.1668855875@nixpkgs.nixlore.dev>
-In-Reply-To: <201392@nixpkgs.nixlore.dev>
-References: <201392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim: 0.8.0 -> 0.8.1
+Date: Sat, 19 Nov 2022 11:42:06 +0000
+Message-ID: <201351.merged.1668858126@nixpkgs.nixlore.dev>
+In-Reply-To: <201351@nixpkgs.nixlore.dev>
+References: <201351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201392
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201351
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4596ed52d67858fcae43424b93f9d1711a1c86e.
+Merged into master as c0f6848ad988d848df5b325f1fc6c1b30162df64.
