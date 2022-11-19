@@ -1,15 +1,19 @@
-From: "asbachb" <asbachb@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nautilus navigates folders very slowly and ignores theming
-Date: Sat, 19 Nov 2022 22:59:17 +0000
-Message-ID: <197188.c1320987596@nixpkgs.nixlore.dev>
+Date: Sat, 19 Nov 2022 23:15:52 +0000
+Message-ID: <197188.c1320990068@nixpkgs.nixlore.dev>
 In-Reply-To: <197188@nixpkgs.nixlore.dev>
 References: <197188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197188#issuecomment-1320987596
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/197188#issuecomment-1320990068
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I assume there's something else going on. I made a video for clarification: https://www.youtube.com/watch?v=tlY5D2fSWFQ
+@asbachb Could you try enabling
+
+```nix
+services.gnome.at-spi2-core.enable = true;
+```
