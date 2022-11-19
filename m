@@ -1,41 +1,31 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python27: mark as vulnerable/insecure due to EOL on 2020-01-01
-Date: Sat, 19 Nov 2022 06:04:50 +0000
-Message-ID: <201859.patch.d9fbb33f9296@nixpkgs.nixlore.dev>
-In-Reply-To: <201859@nixpkgs.nixlore.dev>
-References: <201859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] civo: 1.0.41 -> 1.0.45
+Date: Sat, 19 Nov 2022 06:05:10 +0000
+Message-ID: <201788.c1320812619@nixpkgs.nixlore.dev>
+In-Reply-To: <201788@nixpkgs.nixlore.dev>
+References: <201788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201859/commits/d9fbb33f9296d7ee11ac40be190f0d739b3f1f58
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201788#issuecomment-1320812619
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-More information: https://www.activestate.com/products/python/python-2-end-of-life-security-updates/
----
- .../interpreters/python/cpython/2.7/default.nix      | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+> @sikmir can you post the build logs? It built fine for me on x86_64-darwin.
 
-diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-index a702f9fd3f35..c3c0687d2cfc 100644
---- a/pkgs/development/interpreters/python/cpython/2.7/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-@@ -351,8 +351,14 @@ in with passthru; stdenv.mkDerivation ({
-       license = lib.licenses.psfl;
-       platforms = lib.platforms.all;
-       maintainers = with lib.maintainers; [ fridh thiagokokada ];
--      # Higher priority than Python 3.x so that `/bin/python` points to `/bin/python2`
--      # in case both 2 and 3 are installed.
--      priority = -100;
-+      knownVulnerabilities = [
-+        "Python 2.7 has reached its end of life after 2020-01-01. See https://www.python.org/doc/sunset-python-2/."
-+        # Quote: That means that we will not improve it anymore after that day,
-+        # even if someone finds a security problem in it. You should upgrade to
-+        # Python 3 as soon as you can. [..] So, in 2008, we announced that we
-+        # would sunset Python 2 in 2015, and asked people to upgrade before
-+        # then. Some did, but many did not. So, in 2014, we extended that
-+        # sunset till 2020.
-+      ];
-     };
-   } // crossCompileEnv)
+```
+error: builder for '/nix/store/wfr4cm3w4pgzpzy5n9jq7z81vyl1gd90-civo-1.0.42-go-modules.drv' failed with exit code 1;
+       last 10 log lines:
+       > github.com/civo/cli/common imports
+       >     github.com/google/go-github/github: github.com/google/go-github@v17.0.0+incompatible: Get "https://proxy.golang.org/github.com/google/go-github/@v/v17.0.0+incompatible.zip": x509: OSStatus -26276
+       > github.com/civo/cli/common imports
+       >        github.com/tcnksm/go-latest: github.com/tcnksm/go-latest@v0.0.0-20170313132115-e3007ae9052e: Get "https://proxy.golang.org/github.com/tcnksm/go-latest/@v/v0.0.0-20170313132115-e3007ae9052e.zip": x509: OSStatus -26276
+       > github.com/civo/cli/config imports
+       >   github.com/mitchellh/go-homedir: github.com/mitchellh/go-homedir@v1.1.0: Get "https://proxy.golang.org/github.com/mitchellh/go-homedir/@v/v1.1.0.zip": x509: OSStatus -26276
+       > github.com/civo/cli/utility imports
+       >      github.com/olekukonko/tablewriter: github.com/olekukonko/tablewriter@v0.0.4: Get "https://proxy.golang.org/github.com/olekukonko/tablewriter/@v/v0.0.4.zip": x509: OSStatus -26276
+       > github.com/civo/cli/utility imports
+       >        golang.org/x/crypto/ssh: golang.org/x/crypto@v0.0.0-20210817164053-32db794688a5: Get "https://proxy.golang.org/golang.org/x/crypto/@v/v0.0.0-20210817164053-32db794688a5.zip": x509: OSStatus -26276
+       For full logs, run 'nix log /nix/store/wfr4cm3w4pgzpzy5n9jq7z81vyl1gd90-civo-1.0.42-go-modules.drv'.
+```
