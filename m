@@ -1,27 +1,24 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/alps: add hardening, extensible options, test
-Date: Sat, 19 Nov 2022 03:04:59 +0000
-Message-ID: <201521.rc1027023464@nixpkgs.nixlore.dev>
-In-Reply-To: <201521.rc1027023156@nixpkgs.nixlore.dev>
-References: <201521@nixpkgs.nixlore.dev> <201521.rc1027023156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python310Packages.pylint: 2.14.5 -> 2.15.5
+Date: Sat, 19 Nov 2022 03:32:07 +0000
+Message-ID: <201080.rc1027027136@nixpkgs.nixlore.dev>
+In-Reply-To: <201080@nixpkgs.nixlore.dev>
+References: <201080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201521#discussion_r1027023464
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201080#discussion_r1027027136
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/alps.nix b/nixos/modules/services/web-apps/alps.nix
-> @@ -80,16 +97,33 @@ in {
-> [...]
-> +        ProtectSystem = "strict";
-> +        RemoveIPC = true;
-> +        RestrictAddressFamilies = [ "AF_INET" "AF_INET6" ];
-> +        RestrictNamespaces = true;
-> +        RestrictRealtime = true;
-> +        RestrictSUIDSGID = true;
-> +        SystemCallArchitectures = "native";
-> +        SystemCallFilter = [ "@system-service @resources" "~@privileged @obsolete" ];
+> diff --git a/pkgs/applications/science/logic/z3/default.nix b/pkgs/applications/science/logic/z3/default.nix
+> @@ -35,6 +35,9 @@ let common = { version, sha256, patches ? [ ] }:
+>        ++ optionals ocamlBindings [ ocaml findlib zarith ]
+>      ;
+>      propagatedBuildInputs = [ python.pkgs.setuptools ];
+> +    passthru.optional-dependencies = {
+> +      python = [ python.pkgs.setuptools ];
+> +    };
 
-It was `~@resource` that causes crashes, but `@system-service` alone should be enough anyway.
+passthru.optional-dependencies should only be used for extras that can be installed via ``pip install abc[extra]``.
