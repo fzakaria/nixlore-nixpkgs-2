@@ -1,23 +1,17 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kmymoney: switch from qtwebkit to qtwebengine
-Date: Sat, 19 Nov 2022 19:36:13 +0000
-Message-ID: <201953.rc1027133024@nixpkgs.nixlore.dev>
-In-Reply-To: <201953.patch.89739b5f6adb@nixpkgs.nixlore.dev>
-References: <201953@nixpkgs.nixlore.dev> <201953.patch.89739b5f6adb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgbackup: Don't error out on changes files warning
+Date: Sat, 19 Nov 2022 19:36:16 +0000
+Message-ID: <201912.c1320954479@nixpkgs.nixlore.dev>
+In-Reply-To: <201912@nixpkgs.nixlore.dev>
+References: <201912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201953#discussion_r1027133024
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201912#issuecomment-1320954479
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/alkimia/default.nix b/pkgs/development/libraries/alkimia/default.nix
-> @@ -14,7 +14,7 @@ mkDerivation rec {
->  
->    nativeBuildInputs = [ extra-cmake-modules doxygen graphviz ];
->  
-> -  buildInputs = [ qtbase qtwebkit kdelibs4support plasma-framework knewstuff kpackage ];
-> +  buildInputs = [ qtbase qtwebengine kdelibs4support plasma-framework knewstuff kpackage ];
+> I don't think we should alter the package in a way that doesn't agree with upstream's documentation. I'd rather fix this in the NixOS module.
 
-`alkemia` seems to build even if neither `qtwebkit` nor `qtwebengine` are provided, but looking at the code, that (i.e. absence of both) seems to disable some features. Whether or not these features are needed for KMyMoney or other dependents, I don't know, thus why I didn't remove `qtwebkit` without replacement and instead replaced it by `qtwebengine`. (I hope that CMake automatically picks that up. Should probably check in the build log.)
+Agreed.
