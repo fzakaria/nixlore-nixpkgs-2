@@ -1,60 +1,38 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "Christian Kemper" <christian.kemper@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] dockerTools: refactor, rename internal variable
-Date: Sat, 19 Nov 2022 13:02:50 +0000
-Message-ID: <201902.patch.3e28f972fc38@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] fix docker inspect image reference
+Date: Sat, 19 Nov 2022 13:02:51 +0000
+Message-ID: <201902.patch.afe2d0bb8b10@nixpkgs.nixlore.dev>
 In-Reply-To: <201902@nixpkgs.nixlore.dev>
 References: <201902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201902/commits/3e28f972fc389b9a4659cc70de7257dfd9022546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201902/commits/afe2d0bb8b10de5f335952581a29c6d1f8929d21
 X-GitHub-Login: ck3mp3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> has to fit its domain, which is the OCI spec, which uses
-> `architecture`. The `defaultArch` and `GOARCH` names are irrelevant.
 ---
- pkgs/build-support/docker/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/tests/docker-tools.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index bc1b58a684fe..48c780e2dbe4 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -74,7 +74,7 @@ let
-   # Reference: https://github.com/opencontainers/image-spec/blob/master/config.md#properties
-   # For the mapping from Nixpkgs system parameters to GOARCH, we can reuse the
-   # mapping from the go package.
--  defaultArch = go.GOARCH;
-+  defaultArchitecture = go.GOARCH;
- 
- in
- rec {
-@@ -102,7 +102,7 @@ rec {
-     , sha256
-     , os ? "linux"
-     , # Image architecture, defaults to the architecture of the `hostPlatform` when unset
--      arch ? defaultArch
-+      arch ? defaultArchitecture
-       # This is used to set name to the pulled image
-     , finalImageName ? imageName
-       # This used to set a tag to the pulled image
-@@ -515,7 +515,7 @@ rec {
-     , # Docker config; e.g. what command to run on the container.
-       config ? null
-     , # Image architecture, defaults to the architecture of the `hostPlatform` when unset
--      architecture ? defaultArch
-+      architecture ? defaultArchitecture
-     , # Optional bash script to run on the files prior to fixturizing the layer.
-       extraCommands ? ""
-     , uid ? 0
-@@ -840,7 +840,7 @@ rec {
-     , # Docker config; e.g. what command to run on the container.
-       config ? { }
-     , # Image architecture, defaults to the architecture of the `hostPlatform` when unset
--      architecture ? defaultArch
-+      architecture ? defaultArchitecture
-     , # Time of creation of the image. Passing "now" will make the
-       # created date be the time of building.
-       created ? "1970-01-01T00:00:01Z"
+diff --git a/nixos/tests/docker-tools.nix b/nixos/tests/docker-tools.nix
+index 71ef9ecc5d7b..bf0a511da2f6 100644
+--- a/nixos/tests/docker-tools.nix
++++ b/nixos/tests/docker-tools.nix
+@@ -422,13 +422,13 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+     with subtest("Ensure correct architecture is present in manifests."):
+         docker.succeed(
+             "docker load --input='${examples.build-image-with-architecture}'",
+-            "docker inspect ${examples.build-image-with-architecture} "
++            "docker inspect build-image-with-architecture "
+               + "| ${pkgs.jq}/bin/jq -er '.[] | select(.Architecture=="arm64").Architecture'",
+             "docker rmi build-image-with-architecture",
+         )
+         docker.succeed(
+             "${examples.layered-image-with-architecture} | docker load",
+-            "docker inspect ${examples.layered-image-with-architecture} "
++            "docker inspect layered-image-with-architecture "
+               + "| ${pkgs.jq}/bin/jq -er '.[] | select(.Architecture=="arm64").Architecture'",
+             "docker rmi layered-image-with-architecture",
+         )
