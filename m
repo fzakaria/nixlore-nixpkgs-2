@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/alps: add hardening, extensible options, test
-Date: Sat, 19 Nov 2022 03:01:37 +0000
-Message-ID: <201521.rc1027023107@nixpkgs.nixlore.dev>
+Date: Sat, 19 Nov 2022 03:02:09 +0000
+Message-ID: <201521.rc1027023156@nixpkgs.nixlore.dev>
 In-Reply-To: <201521.patch.aeb5a692c34b@nixpkgs.nixlore.dev>
 References: <201521@nixpkgs.nixlore.dev> <201521.patch.aeb5a692c34b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201521#discussion_r1027023107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201521#discussion_r1027023156
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/alps.nix b/nixos/modules/services/web-apps/alps.nix
 > @@ -80,16 +97,33 @@ in {
 > [...]
-> -        '';
-> -        StateDirectory = "alps";
-> -        WorkingDirectory = "/var/lib/alps";
-> +        ExecStart = "${cfg.package}/bin/alps ${escapeShellArgs cfg.args}";
->          DynamicUser = true;
-> +        ## This is desirable but would restrict bindIP to 127.0.0.1
-> +        #IPAddressAllow = "localhost";
-> +        #IPAddressDeny = "any";
+> +        ProtectSystem = "strict";
+> +        RemoveIPC = true;
+> +        RestrictAddressFamilies = [ "AF_INET" "AF_INET6" ];
+> +        RestrictNamespaces = true;
+> +        RestrictRealtime = true;
+> +        RestrictSUIDSGID = true;
+> +        SystemCallArchitectures = "native";
+> +        SystemCallFilter = [ "@system-service @resources" "~@privileged @obsolete" ];
 
-We could make this conditional depending on a bind address option.
+Isn't @resources crashing with go 1.19?
