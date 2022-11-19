@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ripe-atlas-tools: 3.0.2 -> 3.0.3
-Date: Sat, 19 Nov 2022 23:38:27 +0000
-Message-ID: <201983.patch.2b8c8aef5ff2@nixpkgs.nixlore.dev>
-In-Reply-To: <201983@nixpkgs.nixlore.dev>
-References: <201983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.troposphere: init at 4.1.0
+Date: Sat, 19 Nov 2022 23:39:10 +0000
+Message-ID: <201803.rc1027159866@nixpkgs.nixlore.dev>
+In-Reply-To: <201803.rc1027146721@nixpkgs.nixlore.dev>
+References: <201803@nixpkgs.nixlore.dev> <201803.rc1027146721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201983/commits/2b8c8aef5ff276f9cb34d16e6431bb6b9aebb504
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201803#discussion_r1027159866
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/ripe-atlas-tools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/troposphere/default.nix b/pkgs/development/python-modules/troposphere/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  ];
+> +
+> +  passthru.optional-dependencies = {
+> +    policy = [ awacs ];
+> +  };
+> +
+> +  # https://github.com/cloudtools/troposphere/blob/4.1.0/Makefile#L87-L88
+> +  checkPhase = "python setup.py test";
 
-diff --git a/pkgs/tools/networking/ripe-atlas-tools/default.nix b/pkgs/tools/networking/ripe-atlas-tools/default.nix
-index 0c415c65b8ea..05f3ef22bd8c 100644
---- a/pkgs/tools/networking/ripe-atlas-tools/default.nix
-+++ b/pkgs/tools/networking/ripe-atlas-tools/default.nix
-@@ -6,13 +6,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "ripe-atlas-tools";
--  version = "3.0.2";
-+  version = "3.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "RIPE-NCC";
-     repo = "ripe-atlas-tools";
--    rev = "v${version}";
--    sha256 = "sha256-5AMqBXxJZOtI0/2NrEjrUfNXWKc7sn6kZX26766LBUM=";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-tNojduSNjJc8yOkDbuFLKoASqIV4P3mGuNbiIcf6Nac=";
-   };
- 
-   postPatch = ''
+Not exactly the same, `pytestCheckHook` runs `${python.interpreter} -m pytest`, which for some reason fails for one test, while `${python.interpreter} setup.py test` works. I removed `pytestCheckHook` and let the `${python.interpreter} setup.py test`
