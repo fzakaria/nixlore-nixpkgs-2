@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove hbase 1.7
-Date: Sat, 19 Nov 2022 13:28:12 +0000
-Message-ID: <199935.closed.1668864492@nixpkgs.nixlore.dev>
-In-Reply-To: <199935@nixpkgs.nixlore.dev>
-References: <199935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add goeland module
+Date: Sat, 19 Nov 2022 14:38:53 +0000
+Message-ID: <199755.c1320899154@nixpkgs.nixlore.dev>
+In-Reply-To: <199755@nixpkgs.nixlore.dev>
+References: <199755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/199935
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199755#issuecomment-1320899154
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/1447
