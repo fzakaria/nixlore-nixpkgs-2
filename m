@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] steamos-devkit: init at 0.20221101
-Date: Sat, 19 Nov 2022 02:59:34 +0000
-Message-ID: <201671.rc1027022844@nixpkgs.nixlore.dev>
+Date: Sat, 19 Nov 2022 02:59:42 +0000
+Message-ID: <201671.rc1027022870@nixpkgs.nixlore.dev>
 In-Reply-To: <201671.patch.c4e46d958cff@nixpkgs.nixlore.dev>
 References: <201671@nixpkgs.nixlore.dev> <201671.patch.c4e46d958cff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201671#discussion_r1027022844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201671#discussion_r1027022870
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/tools/steamos-devkit/default.nix b/pkgs/development/tools/steamos-devkit/default.nix
 > @@ -0,0 +1,117 @@
 > [...]
-> +        os.environ["SDL_VIDEODRIVER"] = "wayland"
+> +  # There are no checks for steamos-devkit
+> +  doCheck = false;
 > +
-> +      import devkit_client.gui2
-> +      devkit_client.gui2.main()
-> +    ''} $out/bin/steamos-devkit
-> +
-> +    mkdir -p $out/share/applications
-> +    cp ${desktopItem}/share/applications/* $out/share/applications
+> +  meta = with lib; {
+> +    description = "SteamOS Devkit Client";
+> +    homepage = "https://gitlab.steamos.cloud/devkit/steamos-devkit";
+> +    license = licenses.mit;
+> +    # Untested on darwin
 
 ```suggestion
 ```
-This should be done via copyDesktopItems. Where did you copy that from? I want to fix it there myself.
+
+thats fine, let someone with a darwin device figure it out.
