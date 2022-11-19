@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Asphyxia core: init at 1.40d
-Date: Sat, 19 Nov 2022 00:04:37 +0000
-Message-ID: <201579.rc1026985420@nixpkgs.nixlore.dev>
-In-Reply-To: <201579.patch.83f00afa2630@nixpkgs.nixlore.dev>
-References: <201579@nixpkgs.nixlore.dev> <201579.patch.83f00afa2630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-kea-exporter: 0.5.0 -> 0.5.1
+Date: Sat, 19 Nov 2022 00:07:41 +0000
+Message-ID: <201826.merged.1668816461@nixpkgs.nixlore.dev>
+In-Reply-To: <201826@nixpkgs.nixlore.dev>
+References: <201826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201579#discussion_r1026985420
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201826
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/asphyxia-core/default.nix b/pkgs/games/asphyxia-core/default.nix
-> @@ -0,0 +1,75 @@
-> +with import <nixpkgs> { };
-
-Please use the default callPackage header.
+Merged into master as 3cc1f7413ba849e0f70426c988df37ae522c656f.
