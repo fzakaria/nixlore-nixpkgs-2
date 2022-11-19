@@ -1,41 +1,63 @@
-From: "Maxdamantus" <Maxdamantus@users.noreply.github.com>
+From: "Max Zerzouri" <maxdamantus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] polyphone: 2.2.0 -> 2.3.0
-Date: Sat, 19 Nov 2022 22:23:07 +0000
-Message-ID: <201974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] polyphone: 2.2.0 -> 2.3.0
+Date: Sat, 19 Nov 2022 22:23:08 +0000
+Message-ID: <201974.patch.0f3e279a7e8a@nixpkgs.nixlore.dev>
+In-Reply-To: <201974@nixpkgs.nixlore.dev>
+References: <201974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201974/commits/0f3e279a7e8adf1b67838dc859e2d18c7e2d931d
 X-GitHub-Login: Maxdamantus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Addresses #201765
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201974
-base-commit: 7c4177ac8115c2a8874c3af5bd4e48f0b0d5f4f4
+ pkgs/applications/audio/polyphone/default.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix               | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/audio/polyphone/default.nix b/pkgs/applications/audio/polyphone/default.nix
+index 5e7c3f2b85ce..568f3b6ba151 100644
+--- a/pkgs/applications/audio/polyphone/default.nix
++++ b/pkgs/applications/audio/polyphone/default.nix
+@@ -1,14 +1,14 @@
+-{ stdenv, lib, mkDerivation, fetchFromGitHub, qmake, pkg-config, alsa-lib, libjack2, portaudio, libogg, flac, libvorbis, rtmidi, qtsvg }:
++{ stdenv, lib, mkDerivation, fetchFromGitHub, qmake, pkg-config, alsa-lib, libjack2, portaudio, libogg, flac, libvorbis, rtmidi, qtsvg, qttools }:
+ 
+ mkDerivation rec {
+-  version = "2.2.0";
++  version = "2.3.0";
+   pname = "polyphone";
+ 
+   src = fetchFromGitHub {
+     owner = "davy7125";
+     repo = "polyphone";
+     rev = version;
+-    sha256 = "0w5pidzhpwpggjn5la384fvjzkvprvrnidb06068whci11kgpbp7";
++    sha256 = "09habv51pw71wrb39shqi80i2w39dx5a39klzswsald5j9sia0ir";
+   };
+ 
+   buildInputs = [
+@@ -22,7 +22,7 @@ mkDerivation rec {
+     qtsvg
+   ];
+ 
+-  nativeBuildInputs = [ qmake pkg-config ];
++  nativeBuildInputs = [ qmake qttools pkg-config ];
+ 
+   preConfigure = ''
+     cd ./sources/
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 24bbf58576b0..ecbd99fb644b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30795,7 +30795,7 @@ with pkgs;
+ 
+   yambar = callPackage ../applications/misc/yambar { };
+ 
+-  polyphone = libsForQt514.callPackage ../applications/audio/polyphone { };
++  polyphone = libsForQt5.callPackage ../applications/audio/polyphone { };
+ 
+   portfolio = callPackage ../applications/office/portfolio {
+     jre = openjdk11;
