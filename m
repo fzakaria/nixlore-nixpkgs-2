@@ -1,25 +1,27 @@
-From: "sg2002" <sg2002@users.noreply.github.com>
+From: "Myaats" <Myaats@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskellPackages.hostname Hydra failure on i686
-Date: Sat, 19 Nov 2022 11:26:19 +0000
-Message-ID: <201880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] steamos-devkit: init at 0.20221101
+Date: Sat, 19 Nov 2022 11:27:23 +0000
+Message-ID: <201671.rc1027077799@nixpkgs.nixlore.dev>
+In-Reply-To: <201671.rc1027022810@nixpkgs.nixlore.dev>
+References: <201671@nixpkgs.nixlore.dev> <201671.rc1027022810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201880
-X-GitHub-Login: sg2002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201671#discussion_r1027077799
+X-GitHub-Login: Myaats
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: https://github.com/NixOS/nixpkgs/issues/199919
-ZHF i686: https://github.com/NixOS/nixpkgs/issues/200691
+> diff --git a/pkgs/development/tools/steamos-devkit/default.nix b/pkgs/development/tools/steamos-devkit/default.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +
+> +      # Workaround to get pysdl to work on wayland, remove when https://gitlab.steamos.cloud/devkit/steamos-devkit/-/issues/1 is solved.
+> +      if os.environ.get("XDG_SESSION_TYPE") == "wayland":
+> +        os.environ["SDL_VIDEODRIVER"] = "wayland"
+> +
+> +      import devkit_client.gui2
+> +      devkit_client.gui2.main()
+> +    ''} $out/bin/steamos-devkit
 
-[Currently](https://malob.github.io/nix-review-tools-reports/nixos:trunk-combined/nixos_trunk-combined_1785737.html) hostname-1.0 is the most significant broken package on i686, since it leads to other 33 failures, with some important ones like pantheon.
-
-But, I could not reproduce it on my test machine and was able to get pantheon running just fine. I'm currently checking other failures, but I strongly suspect that this is a Hydra-only issue.
-
-Our tools lead us to [the redmine pgsql](https://hydra.nixos.org/build/198293536) job, which seems to be the initial place where haskellPackages.hostname is getting built in our jobset. So my working theory is that when the Redmine job fails due to some unrelated issue, it happens when the hostname is getting built and it mistakenly marks it as broken, even though it's not.
-
-Forgive me if I'm all wrong, since my Hydra knowledge is limited. Anyway, here I need someone with more Hydra knowledge(and access) to look into this.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/201880
+Symlinking makes nix not patch the shebang to make the python packages accessible, but I have moved the `writeScript` to the outer let.
