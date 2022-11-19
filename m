@@ -1,59 +1,40 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] synth: 0.6.8 -> 0.6.9
-Date: Sat, 19 Nov 2022 09:16:12 +0000
-Message-ID: <201869.patch.f7944fddae69@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] nixos/grafana: review fixes
+Date: Sat, 19 Nov 2022 09:16:13 +0000
+Message-ID: <201869.patch.98cadbcf7004@nixpkgs.nixlore.dev>
 In-Reply-To: <201869@nixpkgs.nixlore.dev>
 References: <201869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201869/commits/f7944fddae69c86674273db33c6692c66b7c3a1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201869/commits/98cadbcf7004fb103e7e8701c4f496f3b3d6564e
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/synth/default.nix | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+ nixos/modules/services/monitoring/grafana.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/synth/default.nix b/pkgs/tools/misc/synth/default.nix
-index a0d0d509f6bb..92e4e8531f9a 100644
---- a/pkgs/tools/misc/synth/default.nix
-+++ b/pkgs/tools/misc/synth/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , rustPlatform
- , fetchFromGitHub
--, fetchpatch
- , stdenv
- , AppKit
- , Security
-@@ -9,25 +8,16 @@
+diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
+index 2d25ce93c4fc..9b3068796d8e 100644
+--- a/nixos/modules/services/monitoring/grafana.nix
++++ b/nixos/modules/services/monitoring/grafana.nix
+@@ -69,7 +69,7 @@ let
+   _filter = x: filterAttrs (k: v: k != "_module") x;
  
- rustPlatform.buildRustPackage rec {
-   pname = "synth";
--  version = "0.6.8";
-+  version = "0.6.9";
- 
-   src = fetchFromGitHub {
-     owner = "shuttle-hq";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-siAm6Uq8Y+RexNrkL7nTw/f/v0LkUgqTUhAtJiy9QnE=";
-+    sha256 = "sha256-/z2VEfeCCuffxlMh4WOpYkMSAgmh+sbx3ajcD5d4DdE=";
-   };
- 
--  cargoSha256 = "sha256-COy8szsYKEzjtRBH8063ug5BkMv3qpc3i2RNb+n4I04=";
--
--  patches = [
--    # https://github.com/shuttle-hq/synth/pull/391
--    (fetchpatch {
--      name = "fix-for-rust-1.65.patch";
--      url = "https://github.com/shuttle-hq/synth/commit/c69b9b5c72441a51d09fc977de16b09a60eeecd3.patch";
--      hash = "sha256-uRCf+rEYTRgYPyrAbcXNEwpB92tzN8oYgv+/TyJaoHo=";
--    })
--  ];
-+  cargoSha256 = "sha256-i2Pp9sfTBth3DtrQ99Vw+KLnGECrkqtlRNAKiwSWf48=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     AppKit
+   # FIXME(@Ma27) remove before 23.05. This is just a helper-type
+-  # because `mkRenamedOptionMthere's there's odule` doesn't work if `foo.bar` is renamed
++  # because `mkRenamedOptionModule` doesn't work if `foo.bar` is renamed
+   # to `foo.bar.baz`.
+   submodule' = module: types.coercedTo
+     (mkOptionType {
+@@ -351,7 +351,7 @@ in {
+                 Don't change the value of this option if you are planning to use `services.grafana.provision` options.
+               '';
+               default = provisionConfDir;
+-              defaultText = "directory with all provisioning files linked together";
++              defaultText = "directory with links to files generated from services.grafana.provision";
+               type = types.path;
+             };
+           };
