@@ -1,15 +1,15 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] outline: 0.66.2 -> 0.66.3
-Date: Sat, 19 Nov 2022 18:33:05 +0000
-Message-ID: <200915.merged.1668882785@nixpkgs.nixlore.dev>
-In-Reply-To: <200915@nixpkgs.nixlore.dev>
-References: <200915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qtwebkit: Mark known vulnerable
+Date: Sat, 19 Nov 2022 18:33:10 +0000
+Message-ID: <201028.c1320942211@nixpkgs.nixlore.dev>
+In-Reply-To: <201028@nixpkgs.nixlore.dev>
+References: <201028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200915
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201028#issuecomment-1320942211
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1b4a562216eba8df3053bd869155dde4b5bca12.
+That definitely doesn't look right. It should probably just be qtdeclarative.
