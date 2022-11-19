@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wentam" <wentam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.sentry-sdk: 1.10.1 -> 1.11.0
-Date: Sat, 19 Nov 2022 23:34:38 +0000
-Message-ID: <201894.merged.1668900878@nixpkgs.nixlore.dev>
-In-Reply-To: <201894@nixpkgs.nixlore.dev>
-References: <201894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mnc: init at 0.4
+Date: Sat, 19 Nov 2022 23:34:42 +0000
+Message-ID: <201850.c1320992368@nixpkgs.nixlore.dev>
+In-Reply-To: <201850@nixpkgs.nixlore.dev>
+References: <201850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201894
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201850#issuecomment-1320992368
+X-GitHub-Login: wentam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 354d32fdb0da3edd30ef23b15470f08e7992c2f9.
+Requested changes applied
