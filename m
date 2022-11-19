@@ -1,39 +1,38 @@
 From: "Cole Helbling" <cole.e.helbling@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qimgv: 1.0.2 -> 1.0.3-alpha
-Date: Sat, 19 Nov 2022 00:55:28 +0000
-Message-ID: <201831.patch.bfc389c4a84b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qimgv: drop unused patch
+Date: Sat, 19 Nov 2022 00:55:29 +0000
+Message-ID: <201831.patch.d60853261b03@nixpkgs.nixlore.dev>
 In-Reply-To: <201831@nixpkgs.nixlore.dev>
 References: <201831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201831/commits/bfc389c4a84b79051e2ccfbf23ea0dda0d743943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201831/commits/d60853261b03bd36d09fddfa50c061cc44b2512c
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes compatibility with recent mpv changes.
 ---
- pkgs/applications/graphics/qimgv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/graphics/qimgv/qt5-12-compat.diff | 13 -------------
+ 1 file changed, 13 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/qimgv/qt5-12-compat.diff
 
-diff --git a/pkgs/applications/graphics/qimgv/default.nix b/pkgs/applications/graphics/qimgv/default.nix
-index 8e4c4805750b..560cf666d262 100644
---- a/pkgs/applications/graphics/qimgv/default.nix
-+++ b/pkgs/applications/graphics/qimgv/default.nix
-@@ -15,13 +15,13 @@
- 
- mkDerivation rec {
-   pname = "qimgv";
--  version = "1.0.2";
-+  version = "1.0.3-alpha";
- 
-   src = fetchFromGitHub {
-     owner = "easymodo";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-YlV/ysm7bdPverpKpanrL+jPVvMtP1paoAm0PREMaww=";
-+    sha256 = "sha256-fHMSo8zlOl9Lt8nYwClUzON4TPB9Ogwven+TidsesxY=";
-   };
- 
-   nativeBuildInputs = [
+diff --git a/pkgs/applications/graphics/qimgv/qt5-12-compat.diff b/pkgs/applications/graphics/qimgv/qt5-12-compat.diff
+deleted file mode 100644
+index da64759e22d6..000000000000
+--- a/pkgs/applications/graphics/qimgv/qt5-12-compat.diff
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/qimgv/components/directorymanager/watchers/linux/linuxworker.cpp b/qimgv/components/directorymanager/watchers/linux/linuxworker.cpp
+-index 96ec9d3..6d95d08 100644
+---- a/qimgv/components/directorymanager/watchers/linux/linuxworker.cpp
+-+++ b/qimgv/components/directorymanager/watchers/linux/linuxworker.cpp
+-@@ -21,7 +21,7 @@ void LinuxWorker::setDescriptor(int desc) {
+- 
+- void LinuxWorker::run() {
+-     emit started();
+--    isRunning.storeRelaxed(true);
+-+    isRunning.store(true);
+- 
+-     if (fd == -1) {
+-         qDebug() << TAG << "File descriptor isn't set! Stopping";
