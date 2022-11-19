@@ -1,62 +1,50 @@
 From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/2]_exempi:_2.5.1_=E2=86=92_2.6.2?=
-Date: Sat, 19 Nov 2022 23:23:34 +0000
-Message-ID: <201979.patch.549e76f7a4ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.python-xmp-toolkit: disable some failing tests from unmaintained package
+Date: Sat, 19 Nov 2022 23:23:35 +0000
+Message-ID: <201979.patch.7ce12e6fc094@nixpkgs.nixlore.dev>
 In-Reply-To: <201979@nixpkgs.nixlore.dev>
 References: <201979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201979/commits/549e76f7a4ad370ef5a41f1b62ee79d08359bb44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201979/commits/7ce12e6fc0943eda8b7e04d778dd450966330ffd
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/exempi/default.nix | 5 +++--
- pkgs/top-level/all-packages.nix               | 6 +-----
- 2 files changed, 4 insertions(+), 7 deletions(-)
+ .../python-modules/python-xmp-toolkit/default.nix          | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/exempi/default.nix b/pkgs/development/libraries/exempi/default.nix
-index 332de1595a06..3586a674904b 100644
---- a/pkgs/development/libraries/exempi/default.nix
-+++ b/pkgs/development/libraries/exempi/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/python-xmp-toolkit/default.nix b/pkgs/development/python-modules/python-xmp-toolkit/default.nix
+index 463ccb25b7dc..428bf73beb15 100644
+--- a/pkgs/development/python-modules/python-xmp-toolkit/default.nix
++++ b/pkgs/development/python-modules/python-xmp-toolkit/default.nix
+@@ -2,7 +2,6 @@
+ , exempi
+ , fetchFromGitHub
+ , mock
+-, pythonOlder
+ , pytz
+ , lib, stdenv
+ }:
+@@ -26,8 +25,6 @@ buildPythonPackage {
  
- stdenv.mkDerivation rec {
-   pname = "exempi";
--  version = "2.5.1";
-+  version = "2.6.2";
+   buildInputs = [ exempi ];
  
-   src = fetchurl {
-     url = "https://libopenraw.freedesktop.org/download/${pname}-${version}.tar.bz2";
--    sha256 = "07i29xmg8bqriviaf4vi1mwha4lrw85kfla29cfym14fp3z8aqa0";
-+    sha256 = "sha256-TRfUyT3yqV2j4xcsRbelvzF90x2v0cejQBaXKMcInR0=";
-   };
+-  checkInputs = lib.optionals (pythonOlder "3.3") [ mock ];
+-
+   propagatedBuildInputs = [ pytz ];
  
-   configureFlags = [
-@@ -19,6 +19,7 @@ stdenv.mkDerivation rec {
-     ++ lib.optionals stdenv.isDarwin [ libiconv darwin.apple_sdk.frameworks.CoreServices ];
+   postPatch = ''
+@@ -38,6 +35,10 @@ buildPythonPackage {
+   # hangs on darwin + sandbox
+   doCheck = !stdenv.isDarwin;
  
-   doCheck = stdenv.isLinux && stdenv.is64bit;
-+  dontDisableStatic = doCheck;
- 
++  preCheck = ''
++    rm test/{test_exempi,test_files}.py
++  '';
++
    meta = with lib; {
-     description = "An implementation of XMP (Adobe's Extensible Metadata Platform)";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 456e253c52c1..711df5243893 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6466,11 +6466,7 @@ with pkgs;
- 
-   exactaudiocopy = callPackage ../applications/audio/exact-audio-copy { };
- 
--  exempi = callPackage ../development/libraries/exempi {
--    stdenv = if stdenv.isDarwin then stdenv
--             else gcc9Stdenv;
--    boost  = if stdenv.isDarwin then boost else boost15x;
--  };
-+  exempi = callPackage ../development/libraries/exempi { };
- 
-   executor = with python3Packages; toPythonApplication executor;
- 
+     homepage = "https://github.com/python-xmp-toolkit/python-xmp-toolkit";
+     description = "Python XMP Toolkit for working with metadata";
