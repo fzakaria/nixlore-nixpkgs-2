@@ -1,19 +1,17 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "alerque" <alerque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchNpmDeps: allow package-json.lock symlinks
-Date: Sat, 19 Nov 2022 14:43:27 +0000
-Message-ID: <201731.c1320899918@nixpkgs.nixlore.dev>
-In-Reply-To: <201731@nixpkgs.nixlore.dev>
-References: <201731@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_sile:_0.14.4_=E2=86=92_0.14.5?=
+Date: Sat, 19 Nov 2022 14:45:07 +0000
+Message-ID: <201913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201731#issuecomment-1320899918
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201913
+X-GitHub-Login: alerque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah thinking about it more, this does seem like a much more obvious solution (it was what I intuitively tried at first until the diagnostic message told me otherwise as well)
+Minor upstream release with no relevant build system changes. See [upstream release notes](https://github.com/sile-typesetter/sile/releases/tag/v0.14.5).
 
-@SuperSandro2000, for this PR can you also change the below diagnostic message to suggest linking the package-lock.json in `postPatch` or in `patches`? (instead of just the latter)
-
-https://github.com/NixOS/nixpkgs/blob/d6bfbba0e69510cc4c29b00b4138af528eeed34a/pkgs/build-support/node/fetch-npm-deps/default.nix#L122
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/201913
+base-commit: 3c5cc34fac30437567fb71882c19112fbde27bee
