@@ -1,38 +1,39 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] kodi.packages.visualization-waveform: 19.0.3 -> 20.2.1
-Date: Sat, 19 Nov 2022 01:56:44 +0000
-Message-ID: <201835.patch.7d2727838a8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] kodi.packages.steam-controller: 0.11.0 -> 20.0.2
+Date: Sat, 19 Nov 2022 01:56:45 +0000
+Message-ID: <201835.patch.eae456ae09ed@nixpkgs.nixlore.dev>
 In-Reply-To: <201835@nixpkgs.nixlore.dev>
 References: <201835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201835/commits/7d2727838a8d31fbb4f1339cfc68be75fed144b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201835/commits/eae456ae09ed029506466c09dab7d1108d7b061e
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../video/kodi/addons/visualization-waveform/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../video/kodi/addons/steam-controller/default.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/video/kodi/addons/visualization-waveform/default.nix b/pkgs/applications/video/kodi/addons/visualization-waveform/default.nix
-index a4036be735d0..20acfad234ac 100644
---- a/pkgs/applications/video/kodi/addons/visualization-waveform/default.nix
-+++ b/pkgs/applications/video/kodi/addons/visualization-waveform/default.nix
-@@ -3,13 +3,13 @@
+diff --git a/pkgs/applications/video/kodi/addons/steam-controller/default.nix b/pkgs/applications/video/kodi/addons/steam-controller/default.nix
+index d2b79029f7cc..20488d8a3ffc 100644
+--- a/pkgs/applications/video/kodi/addons/steam-controller/default.nix
++++ b/pkgs/applications/video/kodi/addons/steam-controller/default.nix
+@@ -2,13 +2,13 @@
  buildKodiBinaryAddon rec {
-   pname = "visualization-waveform";
-   namespace = "visualization.waveform";
--  version = "19.0.3";
-+  version = "20.2.1";
+   pname = namespace;
+   namespace = "peripheral.steamcontroller";
+-  version = "0.11.0";
++  version = "20.0.2";
  
    src = fetchFromGitHub {
-     owner = "xbmc";
+     owner = "kodi-game";
      repo = namespace;
-     rev = "${version}-${rel}";
--    hash = "sha256-3mTfL1UjPLDKardJy4IDNyzvHnkF//4nmWInOxP/XhQ=";
-+    hash = "sha256-e1SIpMmfnS92X4f114MKch4o9Ke80aIzw6OQPrEb8d0=";
+-    rev = "f68140ca44f163a03d3a625d1f2005a6edef96cb";
+-    sha256 = "09lm8i119xlsxxk0c64rnp8iw0crr90v7m8iwi9r31qdmxrdxpmg";
++    rev = "b3174673c6feb34325975b6c007581c39bf3e4a5";
++    sha256 = "sha256-Q+eJfbD4NpAPANm9Mx9/pD29L5tdS4gxhQqNufufYdw=";
    };
  
-   extraBuildInputs = [ pkg-config libGL ];
+   extraBuildInputs = [ libusb1 ];
