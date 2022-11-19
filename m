@@ -1,47 +1,39 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "Raphael Borun Das Gupta" <git@raphael.dasgupta.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] kmymoney: switch from qtwebkit to qtwebengine
-Date: Sat, 19 Nov 2022 19:28:07 +0000
-Message-ID: <201953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] alkimia: switch from qtwebkit to qtwebengine
+Date: Sat, 19 Nov 2022 19:28:08 +0000
+Message-ID: <201953.patch.1e64f5e60aa8@nixpkgs.nixlore.dev>
+In-Reply-To: <201953@nixpkgs.nixlore.dev>
+References: <201953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201953/commits/1e64f5e60aa8b4a2a0cf0edb1510f086f722aeb5
 X-GitHub-Login: das-g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Get rid of dependency on qtwebkit for KMyMoney and its dependencies, so that it build again despite qtwebkit having been marked known vulnerable by PR #201028. (See also QtWebKit deprecation issue #53079.)
-
-- switch from qtwebkit/kdewebkit to qtwebengine
-  - alkimia
-  - kmymoney
-- remove kdewebkit (as it's a library and as kmymoney was apparently the only thing in nixpkgs using it)
-  - **not** removing https://github.com/NixOS/nixpkgs/blob/6164b7bb61395b4488919ca4bbdf918d96a7d4ab/pkgs/development/libraries/kde-frameworks/srcs.nix#L230-L237 as that file has a big comment saying https://github.com/NixOS/nixpkgs/blob/6164b7bb61395b4488919ca4bbdf918d96a7d4ab/pkgs/development/libraries/kde-frameworks/srcs.nix#L1 (and because I'm unsure whether or not that entry is part of the derivation of the same name.)
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+See PR #201028 and issue #53079
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201953
-base-commit: d96d1620df0b92d8250c76e5b46c95225df134c1
+ pkgs/development/libraries/alkimia/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/alkimia/default.nix b/pkgs/development/libraries/alkimia/default.nix
+index b1c040a057ec..186c2878cdeb 100644
+--- a/pkgs/development/libraries/alkimia/default.nix
++++ b/pkgs/development/libraries/alkimia/default.nix
+@@ -1,5 +1,5 @@
+ { mkDerivation, fetchurl, lib
+-, extra-cmake-modules, doxygen, graphviz, qtbase, qtwebkit, mpir
++, extra-cmake-modules, doxygen, graphviz, qtbase, qtwebengine, mpir
+ , kdelibs4support, plasma-framework, knewstuff, kpackage
+ }:
+ 
+@@ -14,7 +14,7 @@ mkDerivation rec {
+ 
+   nativeBuildInputs = [ extra-cmake-modules doxygen graphviz ];
+ 
+-  buildInputs = [ qtbase qtwebkit kdelibs4support plasma-framework knewstuff kpackage ];
++  buildInputs = [ qtbase qtwebengine kdelibs4support plasma-framework knewstuff kpackage ];
+   propagatedBuildInputs = [ mpir ];
+ 
+   meta = {
