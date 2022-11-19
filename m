@@ -1,47 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.ssdeep: 3.4 -> 3.4.1
-Date: Sat, 19 Nov 2022 14:47:37 +0000
-Message-ID: <201914.patch.6f4ec004f74d@nixpkgs.nixlore.dev>
-In-Reply-To: <201914@nixpkgs.nixlore.dev>
-References: <201914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fix splicing in overrideAttrs
+Date: Sat, 19 Nov 2022 14:50:27 +0000
+Message-ID: <201734.c1320901070@nixpkgs.nixlore.dev>
+In-Reply-To: <201734@nixpkgs.nixlore.dev>
+References: <201734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201914/commits/6f4ec004f74d09653968e3807a5fdd66a3645b69
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201734#issuecomment-1320901070
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/DinoTools/python-ssdeep/blob/3.4.1/CHANGELOG.rst
----
- pkgs/development/python-modules/ssdeep/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+> > Some overrides still missing
+> > `pkgsCross.aarch64-multiplatform.nix`:
+>
+> ```
+> nix-repl> pkgsCross.aarch64-multiplatform.__splicedPackages.nix.boehmgc.configureFlags
+> [ "--enable-cplusplus" "--with-libatomic-ops=none" "--enable-mmap" "--enable-large-config" "--build=x86_64-unknown-linux-gnu" "--host=aarch64-unknown-linux-gnu" ]
+> ```
+> 
+> which attr are you talking about? they seem to be there
 
-diff --git a/pkgs/development/python-modules/ssdeep/default.nix b/pkgs/development/python-modules/ssdeep/default.nix
-index 5e2ab7678c36..48ca8b6b938e 100644
---- a/pkgs/development/python-modules/ssdeep/default.nix
-+++ b/pkgs/development/python-modules/ssdeep/default.nix
-@@ -5,18 +5,21 @@
- , pytestCheckHook
- , six
- , ssdeep
-+, pythonOlder
- }:
- 
- buildPythonPackage rec {
-   pname = "ssdeep";
--  version = "3.4";
-+  version = "3.4.1";
-   format = "setuptools";
- 
-+  disabled = pythonOlder "3.7";
-+
-   src = fetchFromGitHub {
-     owner = "DinoTools";
-     repo = "python-ssdeep";
-     rev = "refs/tags/${version}";
--    hash = "sha256-eAB4/HmPGj/ngHrqkOlY/kTdY5iUEBHxrsRYjR/RNyw=";
-+    hash = "sha256-I5ci5BS+B3OE0xdLSahu3HCh99jjhnRHJFz830SvFpg=";
-   };
- 
-   buildInputs = [
+```
+# merge base
+$ git checkout dba0c71b6d15e323d4b8235d9474322520938dc8
+$ nix repl .
+nix-repl> pkgsCross.aarch64-multiplatform.nix
+«derivation /nix/store/dwp0b9ncbwp9h1ypxl42pml3y7vilpx4-nix-aarch64-unknown-linux-gnu-2.11.0.drv»
+
+# this pr
+$ git checkout bc5e0b3dae45d858980cead0cb657a38d1be5e22
+$ nix repl .
+nix-repl> pkgsCross.aarch64-multiplatform.nix                        
+«derivation /nix/store/g8hvw7ckadfs1x7ls62zqb7kp2wh36yl-nix-aarch64-unknown-linux-gnu-2.11.0.drv»
+
+$ nix-diff /nix/store/dwp0b9ncbwp9h1ypxl42pml3y7vilpx4-nix-aarch64-unknown-linux-gnu-2.11.0.drv /nix/store/g8hvw7ckadfs1x7ls62zqb7kp2wh36yl-nix-aarch64-unknown-linux-gnu-2.11.0.drv
+# nix-diff needs color to be readable.
+# `--enable-large-config` and some aws flags went missing as described
+```
+
+So this does appear to be a regression. I don't understand why it doesn't show in attributes.
