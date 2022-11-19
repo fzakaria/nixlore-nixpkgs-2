@@ -1,19 +1,28 @@
-From: "alkeryn" <alkeryn@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdrangel: 7.7.0 -> 7.8.3
-Date: Sat, 19 Nov 2022 13:22:12 +0000
-Message-ID: <201582.r1187071584@nixpkgs.nixlore.dev>
-In-Reply-To: <201582@nixpkgs.nixlore.dev>
-References: <201582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Adding ability to set image architecture when creating OCI images using DockerTools
+Date: Sat, 19 Nov 2022 13:58:22 +0000
+Message-ID: <201902.rc1027093346@nixpkgs.nixlore.dev>
+In-Reply-To: <201902.patch.3e28f972fc38@nixpkgs.nixlore.dev>
+References: <201902@nixpkgs.nixlore.dev> <201902.patch.3e28f972fc38@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201582#pullrequestreview-1187071584
-X-GitHub-Login: alkeryn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201902#discussion_r1027093346
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -513,6 +513,8 @@ rec {
+>        keepContentsDirlinks ? false
+>      , # Docker config; e.g. what command to run on the container.
+>        config ? null
+> +    , # Image architecture, defaultArch will be used if null
+> +      arch ? defaultArch
 
-looks good
+```suggestion
+    , # Image architecture, defaults to the architecture of the `hostPlatform` when unset
+      architecture ? defaultArch
+```
 
-Reviewed-by: alkeryn <alkeryn@users.noreply.github.com>
+Please add a test case to `nixos/tests/docker-tools.nix` and update `doc/builders/images/dockertools.section.md`.
