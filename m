@@ -1,17 +1,29 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zfsUnstable:_2.1.7-2022-10-27_=E2=86=92_2.1.7-2?= =?utf-8?q?022-11-08?=
-Date: Fri, 18 Nov 2022 14:09:36 +0000
-Message-ID: <199291.r1186160326@nixpkgs.nixlore.dev>
-In-Reply-To: <199291@nixpkgs.nixlore.dev>
-References: <199291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go2tv: init at 1.13.0
+Date: Sat, 19 Nov 2022 03:15:22 +0000
+Message-ID: <199231.rc1027024401@nixpkgs.nixlore.dev>
+In-Reply-To: <199231.patch.a4bdbb7073ee@nixpkgs.nixlore.dev>
+References: <199231@nixpkgs.nixlore.dev> <199231.patch.a4bdbb7073ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199291#pullrequestreview-1186160326
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199231#discussion_r1027024401
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/video/go2tv/default.nix b/pkgs/applications/video/go2tv/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    xorg.libXcursor
+> +    xorg.libXrandr
+> +    xorg.libXinerama
+> +    xorg.libXi
+> +    xorg.libXext
+> +    xorg.libXxf86vm
+> +    libglvnd
+> +  ];
 
-Reviewed-by: hmenke <hmenke@users.noreply.github.com>
+```suggestion
+  ] ++ lib.optionals stdenv.isDarwin [ Carbon ];
+```
