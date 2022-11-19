@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] micronaut: 3.7.2 -> 3.7.4
-Date: Sat, 19 Nov 2022 11:38:28 +0000
-Message-ID: <201883.patch.c7df1174e862@nixpkgs.nixlore.dev>
-In-Reply-To: <201883@nixpkgs.nixlore.dev>
-References: <201883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python310Packages.bluetooth-adapters: 0.7.0 -> 0.8.0, python310Packages.bluetooth-data-tools: 0.2.0 -> 0.3.0
+Date: Sat, 19 Nov 2022 11:40:27 +0000
+Message-ID: <201872.c1320866084@nixpkgs.nixlore.dev>
+In-Reply-To: <201872@nixpkgs.nixlore.dev>
+References: <201872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201883/commits/c7df1174e8621ab88c88f48c00665f2b2c003a75
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201872#issuecomment-1320866084
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/micronaut/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/micronaut/default.nix b/pkgs/development/tools/micronaut/default.nix
-index b69eb0f69bc0..0e809bb32f76 100644
---- a/pkgs/development/tools/micronaut/default.nix
-+++ b/pkgs/development/tools/micronaut/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "micronaut";
--  version = "3.7.2";
-+  version = "3.7.4";
- 
-   src = fetchzip {
-     url = "https://github.com/micronaut-projects/micronaut-starter/releases/download/v${version}/micronaut-cli-${version}.zip";
--    sha256 = "sha256-CzfS/6MugXhBeoFhRBsrupW8z/K+bl9k3Mm3Po63xhQ=";
-+    sha256 = "sha256-VUavNwj5MCMZFV9WASF3olOdZb4JNBYbcQdgUfvPS8k=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper installShellFiles ];
+Please embed the release notes reference in the commit message as per CONTRIBUTING.md.
