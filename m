@@ -1,31 +1,29 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vtk_9: 9.1.0 -> 9.2.2
-Date: Sat, 19 Nov 2022 21:34:16 +0000
-Message-ID: <201970.patch.d876d4383b8c@nixpkgs.nixlore.dev>
-In-Reply-To: <201970@nixpkgs.nixlore.dev>
-References: <201970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.troposphere: init at 4.1.0
+Date: Sat, 19 Nov 2022 21:40:18 +0000
+Message-ID: <201803.rc1027146721@nixpkgs.nixlore.dev>
+In-Reply-To: <201803.patch.7adb96221689@nixpkgs.nixlore.dev>
+References: <201803@nixpkgs.nixlore.dev> <201803.patch.7adb96221689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201970/commits/d876d4383b8cffbbe8a76940e3ff0eb03aa7fc9c
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201803#discussion_r1027146721
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/vtk/9.x.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/troposphere/default.nix b/pkgs/development/python-modules/troposphere/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  ];
+> +
+> +  passthru.optional-dependencies = {
+> +    policy = [ awacs ];
+> +  };
+> +
+> +  # https://github.com/cloudtools/troposphere/blob/4.1.0/Makefile#L87-L88
+> +  checkPhase = "python setup.py test";
 
-diff --git a/pkgs/development/libraries/vtk/9.x.nix b/pkgs/development/libraries/vtk/9.x.nix
-index dea68ca153db..3a5032efdce3 100644
---- a/pkgs/development/libraries/vtk/9.x.nix
-+++ b/pkgs/development/libraries/vtk/9.x.nix
-@@ -1,5 +1,5 @@
- import ./generic.nix {
--  majorVersion = "9.1";
--  minorVersion = "0";
--  sourceSha256 = "sha256-j+1C9Pjx64CDEHto6qmtcdoHEQFhoxFq2Af0PlylzpY=";
-+  majorVersion = "9.2";
-+  minorVersion = "2";
-+  sourceSha256 = "sha256-HFsKK+cfrJb/SDGvaeNQ96DqMWiYH3kMAAcJ3PkSEHU=";
- }
+```suggestion
+```
+No need for this if you use `pytestCheckHook`.
