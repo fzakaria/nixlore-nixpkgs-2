@@ -1,23 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.cffi: patch closures to work on M1 machines
-Date: Sat, 19 Nov 2022 22:26:23 +0000
-Message-ID: <187636.c1320982616@nixpkgs.nixlore.dev>
-In-Reply-To: <187636@nixpkgs.nixlore.dev>
-References: <187636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP SurrealDB package and service #187973 [Help Wanted]
+Date: Sat, 19 Nov 2022 23:44:05 +0000
+Message-ID: <187990.c1320993447@nixpkgs.nixlore.dev>
+In-Reply-To: <187990@nixpkgs.nixlore.dev>
+References: <187990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187636#issuecomment-1320982616
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187990#issuecomment-1320993447
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have a small preference to keep the disabled tests for now so that this builds on Python 2.7 if only because disabling the tests in this case was easy, and I don't want knowingly to break someone's potential flow with no warning.
-
-Then please do so in `pkgs/development/python2-modules`.
-
-
-
-> Is there already a plan for phasing out Python 2.7 from nixpkgs?
-
-Not really. See e.g. https://github.com/NixOS/nixpkgs/issues/148779.
+I've got a proof of concept module at https://github.com/NixOS/nixpkgs/pull/201976
+I'll probably merge soon. I'd be curious to have some feedback when you have a moment.
+I've tested it, unfortunately surrealdb doesn't have a way to pass secrets through files, so there is no secure way yet to pass credentials. I've filled an issue upstream, hoping it will get picked up soon. If nothing happens by the end of the year, we can re-think how to pass credentials.
