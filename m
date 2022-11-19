@@ -1,19 +1,15 @@
-From: "derekcollison" <derekcollison@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nats-server: 2.9.6 -> 2.9.7
-Date: Sat, 19 Nov 2022 15:59:08 +0000
-Message-ID: <201916.r1187088338@nixpkgs.nixlore.dev>
-In-Reply-To: <201916@nixpkgs.nixlore.dev>
-References: <201916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi: 3.46.1 -> 3.47.0
+Date: Sat, 19 Nov 2022 16:00:22 +0000
+Message-ID: <201808.merged.1668873622@nixpkgs.nixlore.dev>
+In-Reply-To: <201808@nixpkgs.nixlore.dev>
+References: <201808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201916#pullrequestreview-1187088338
-X-GitHub-Login: derekcollison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201808
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: derekcollison <derekcollison@users.noreply.github.com>
+Merged into master as f6a53df3df6dc850f214c5e0a72cbbfa9adbb465.
