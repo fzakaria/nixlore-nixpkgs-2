@@ -1,15 +1,24 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autoconf-archive: 2022.02.11 -> 2022.09.03
-Date: Fri, 18 Nov 2022 22:57:36 +0000
-Message-ID: <198622.merged.1668812256@nixpkgs.nixlore.dev>
-In-Reply-To: <198622@nixpkgs.nixlore.dev>
-References: <198622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] austin, austin-python, austin-tui: init
+Date: Sat, 19 Nov 2022 05:38:30 +0000
+Message-ID: <198825.rc1027038895@nixpkgs.nixlore.dev>
+In-Reply-To: <198825.patch.d8c6b21d9100@nixpkgs.nixlore.dev>
+References: <198825@nixpkgs.nixlore.dev> <198825.patch.d8c6b21d9100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198622
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198825#discussion_r1027038895
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4a1ff3ebe4dafcb0d6af5cb0ceaabd96350bc871.
+> diff --git a/pkgs/development/python-modules/austin-python/default.nix b/pkgs/development/python-modules/austin-python/default.nix
+> @@ -0,0 +1,88 @@
+> +{ stdenv
+> +, lib
+> +, buildPythonPackage
+> +
+> +, austin ? null  # Avoid circular dependency between austin / austin-python.
+
+```suggestion
+```
