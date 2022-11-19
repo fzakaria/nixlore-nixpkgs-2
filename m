@@ -1,15 +1,15 @@
-From: "mtoohey31" <mtoohey31@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pywalfox: init at 2.7.4
-Date: Sat, 19 Nov 2022 14:40:39 +0000
-Message-ID: <199805.c1320899446@nixpkgs.nixlore.dev>
-In-Reply-To: <199805@nixpkgs.nixlore.dev>
-References: <199805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lbry: 0.52.5 -> 0.53.8
+Date: Sat, 19 Nov 2022 14:49:05 +0000
+Message-ID: <199898.c1320900833@nixpkgs.nixlore.dev>
+In-Reply-To: <199898@nixpkgs.nixlore.dev>
+References: <199898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199805#issuecomment-1320899446
-X-GitHub-Login: mtoohey31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199898#issuecomment-1320900833
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As of e213f8c329429cac1715a86eec617a93783bb99c, all subcommands work for me on `x86_64-linux`.
+Another new version released upstream. I updated the PR. Changelog here: https://github.com/lbryio/lbry-desktop/releases/tag/v0.53.8
