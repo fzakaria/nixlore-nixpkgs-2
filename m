@@ -1,29 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "MidAutumnMoon" <MidAutumnMoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python27: mark as vulnerable/insecure
-Date: Sat, 19 Nov 2022 06:26:05 +0000
-Message-ID: <201859.rc1027043780@nixpkgs.nixlore.dev>
-In-Reply-To: <201859.patch.d9fbb33f9296@nixpkgs.nixlore.dev>
-References: <201859@nixpkgs.nixlore.dev> <201859.patch.d9fbb33f9296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qimgv: 1.0.2 -> 1.0.3-alpha
+Date: Sat, 19 Nov 2022 06:34:53 +0000
+Message-ID: <201831.c1320816591@nixpkgs.nixlore.dev>
+In-Reply-To: <201831@nixpkgs.nixlore.dev>
+References: <201831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201859#discussion_r1027043780
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201831#issuecomment-1320816591
+X-GitHub-Login: MidAutumnMoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-> @@ -335,8 +335,10 @@ in with passthru; stdenv.mkDerivation ({
-> [...]
->        maintainers = with lib.maintainers; [ fridh ];
-> -      # Higher priority than Python 3.x so that `/bin/python` points to `/bin/python2`
-> -      # in case both 2 and 3 are installed.
-> -      priority = -100;
-> +      knownVulnerabilites = [
-> +        "CVE-2020-26116" # CVSS 7.2
-> +        "CVE-2020-27619" # CVSS 9.8
-> +        "CVE-2021-3177"  # CVSS 9.8
-
-This (CVE-2021-3177) has a patch on the tree, might remove from this list.
-
-The other two have been unpatched afaik.
+There is an obsolete `qt5-12-compat.diff` in the same directory, better delete it as well.
