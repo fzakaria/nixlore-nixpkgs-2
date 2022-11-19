@@ -1,17 +1,20 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishPlugins.tide: init at 5.5.1
-Date: Sat, 19 Nov 2022 15:39:51 +0000
-Message-ID: <201646.r1187086533@nixpkgs.nixlore.dev>
-In-Reply-To: <201646@nixpkgs.nixlore.dev>
-References: <201646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.proxy-py: disable failing tests
+Date: Sat, 19 Nov 2022 15:40:47 +0000
+Message-ID: <201921.c1320910677@nixpkgs.nixlore.dev>
+In-Reply-To: <201921@nixpkgs.nixlore.dev>
+References: <201921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201646#pullrequestreview-1187086533
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201921#issuecomment-1320910677
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 201921` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: pacien <pacien@users.noreply.github.com>
+  2 packages built:
+
+- python310Packages.proxy-py
+- python39Packages.proxy-py
