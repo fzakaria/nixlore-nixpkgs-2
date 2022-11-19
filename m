@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python310Packages.dvc-objects: 0.19.3 -> 0.20.0
-Date: Thu, 17 Nov 2022 19:18:59 +0000
-Message-ID: <187518.c1319092025@nixpkgs.nixlore.dev>
+Date: Sat, 19 Nov 2022 18:37:16 +0000
+Message-ID: <187518.c1320942951@nixpkgs.nixlore.dev>
 In-Reply-To: <187518@nixpkgs.nixlore.dev>
 References: <187518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187518#issuecomment-1319092025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/187518#issuecomment-1320942951
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -32,8 +32,8 @@ meta.changelog for python310Packages.dvc-objects is: ""
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 0.13.0 with grep in /nix/store/4zxw14jhgs0n3rc27anfap9zz7zw9flr-python3.10-dvc-objects-0.13.0
-- found 0.13.0 in filename of file in /nix/store/4zxw14jhgs0n3rc27anfap9zz7zw9flr-python3.10-dvc-objects-0.13.0
+- found 0.13.1 with grep in /nix/store/mh27wd285cixaqddqjm2n0ig38g0zvzx-python3.10-dvc-objects-0.13.1
+- found 0.13.1 in filename of file in /nix/store/mh27wd285cixaqddqjm2n0ig38g0zvzx-python3.10-dvc-objects-0.13.1
 
 ---
 
@@ -56,7 +56,7 @@ python39Packages.dvc-objects
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/4zxw14jhgs0n3rc27anfap9zz7zw9flr-python3.10-dvc-objects-0.13.0 \
+nix-store -r /nix/store/mh27wd285cixaqddqjm2n0ig38g0zvzx-python3.10-dvc-objects-0.13.1 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -68,12 +68,12 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A python310Packages.dvc-objects https://github.com/r-ryantm/nixpkgs/archive/5afb565d909279859db7614f1174222c6841145d.tar.gz
+nix-build -A python310Packages.dvc-objects https://github.com/r-ryantm/nixpkgs/archive/1403721bc17e8ac8816368ea336aaade91283357.tar.gz
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/4zxw14jhgs0n3rc27anfap9zz7zw9flr-python3.10-dvc-objects-0.13.0
-ls -la /nix/store/4zxw14jhgs0n3rc27anfap9zz7zw9flr-python3.10-dvc-objects-0.13.0/bin
+ls -la /nix/store/mh27wd285cixaqddqjm2n0ig38g0zvzx-python3.10-dvc-objects-0.13.1
+ls -la /nix/store/mh27wd285cixaqddqjm2n0ig38g0zvzx-python3.10-dvc-objects-0.13.1/bin
 ```
 ---
 
