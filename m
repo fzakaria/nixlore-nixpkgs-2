@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.ibm-cloud-sdk-core: remove not required tox dependency
-Date: Sat, 19 Nov 2022 09:37:19 +0000
-Message-ID: <201406.merged.1668850639@nixpkgs.nixlore.dev>
-In-Reply-To: <201406@nixpkgs.nixlore.dev>
-References: <201406@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python310Packages.pyrect:_normalise_pname,_clea?= =?utf-8?q?nup,_remove_tox_depend=E2=80=A6?=
+Date: Sat, 19 Nov 2022 09:38:00 +0000
+Message-ID: <201401.r1187047740@nixpkgs.nixlore.dev>
+In-Reply-To: <201401@nixpkgs.nixlore.dev>
+References: <201401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201401#pullrequestreview-1187047740
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62bbc66e20c411b0382af8945bd79bea4a8b7cda.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
