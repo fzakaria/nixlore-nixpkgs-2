@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Myaats" <Myaats@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python310Packages.bluetooth-adapters: 0.7.0 -> 0.8.0, python310Packages.bluetooth-data-tools: 0.2.0 -> 0.3.0
-Date: Sat, 19 Nov 2022 11:40:27 +0000
-Message-ID: <201872.c1320866084@nixpkgs.nixlore.dev>
-In-Reply-To: <201872@nixpkgs.nixlore.dev>
-References: <201872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] steamos-devkit: init at 0.20221101
+Date: Sat, 19 Nov 2022 11:41:00 +0000
+Message-ID: <201671.rc1027079333@nixpkgs.nixlore.dev>
+In-Reply-To: <201671.rc1027022844@nixpkgs.nixlore.dev>
+References: <201671@nixpkgs.nixlore.dev> <201671.rc1027022844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201872#issuecomment-1320866084
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201671#discussion_r1027079333
+X-GitHub-Login: Myaats
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please embed the release notes reference in the commit message as per CONTRIBUTING.md.
+> diff --git a/pkgs/development/tools/steamos-devkit/default.nix b/pkgs/development/tools/steamos-devkit/default.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +        os.environ["SDL_VIDEODRIVER"] = "wayland"
+> +
+> +      import devkit_client.gui2
+> +      devkit_client.gui2.main()
+> +    ''} $out/bin/steamos-devkit
+> +
+> +    mkdir -p $out/share/applications
+> +    cp ${desktopItem}/share/applications/* $out/share/applications
+
+It was copied from the overlay in my config, guess I never looked more into creating desktop items than just `makeDesktopItem`  :sweat:
