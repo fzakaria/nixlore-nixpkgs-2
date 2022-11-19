@@ -1,15 +1,27 @@
-From: "jsoo1" <jsoo1@users.noreply.github.com>
+From: "stasjok" <stasjok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-arango: init at 7.5.1
-Date: Sat, 19 Nov 2022 00:37:44 +0000
-Message-ID: <193783.c1320704524@nixpkgs.nixlore.dev>
-In-Reply-To: <193783@nixpkgs.nixlore.dev>
-References: <193783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marksman: init at 2022-12-28
+Date: Sat, 19 Nov 2022 07:48:04 +0000
+Message-ID: <193682.rc1027051669@nixpkgs.nixlore.dev>
+In-Reply-To: <193682.rc1020975283@nixpkgs.nixlore.dev>
+References: <193682@nixpkgs.nixlore.dev> <193682.rc1020975283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193783#issuecomment-1320704524
-X-GitHub-Login: jsoo1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/193682#discussion_r1027051669
+X-GitHub-Login: stasjok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I reordered/renamed the attrs but I don't know how to conditionally disable the checks.
+> diff --git a/pkgs/development/tools/marksman/default.nix b/pkgs/development/tools/marksman/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +, dotnetCorePackages
+> +, marksman
+> +, testVersion
+> +}:
+> +
+> +buildDotnetModule rec {
+> +  pname = "marksman";
+> +  version = "2022-10-30";
+
+OK. Even if I don't like it, since no one is answering, I've added `unstable-` prefix. I hope it can be merged now.
