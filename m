@@ -1,41 +1,40 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant: pin aiohttp at 3.8.1
-Date: Sat, 19 Nov 2022 12:22:18 +0000
-Message-ID: <201888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant: pin aiohttp at 3.8.1
+Date: Sat, 19 Nov 2022 12:22:19 +0000
+Message-ID: <201888.patch.50e33fac9d72@nixpkgs.nixlore.dev>
+In-Reply-To: <201888@nixpkgs.nixlore.dev>
+References: <201888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201888/commits/50e33fac9d72a680f00d81cfc9d1c14800ae9618
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Newer versions break the pyatv and thereby the apple tv integration.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201888
-base-commit: d1c1328207b624e84f7bd1ea2fd13280065ce69d
+ pkgs/servers/home-assistant/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index a91323534397..790f7a012570 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -31,6 +31,16 @@ let
+     # Override the version of some packages pinned in Home Assistant's setup.py and requirements_all.txt
+ 
+     (self: super: {
++      # https://github.com/postlund/pyatv/issues/1879
++      aiohttp = super.aiohttp.overridePythonAttrs (oldAttrs: rec {
++        pname = "aiohttp";
++        version = "3.8.1";
++        src = self.fetchPypi {
++          inherit pname version;
++          hash = "sha256-/FRx4aVN4V73HBvG6+gNTcaB6mAOaL/Ry85AQn8LdXg=";
++        };
++      });
++
+       backoff = super.backoff.overridePythonAttrs (oldAttrs: rec {
+         version = "1.11.1";
+         src = fetchFromGitHub {
