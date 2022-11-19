@@ -1,34 +1,27 @@
-From: "athre0z" <athre0z@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitui: 0.21.0 -> 0.22.0
-Date: Sat, 19 Nov 2022 19:13:57 +0000
-Message-ID: <201950.c1320950352@nixpkgs.nixlore.dev>
-In-Reply-To: <201950@nixpkgs.nixlore.dev>
-References: <201950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.mkDerivation: add support for --enable-relocatable
+Date: Sat, 19 Nov 2022 19:15:42 +0000
+Message-ID: <201776.rc1027131023@nixpkgs.nixlore.dev>
+In-Reply-To: <201776.rc1027003058@nixpkgs.nixlore.dev>
+References: <201776@nixpkgs.nixlore.dev> <201776.rc1027003058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201950#issuecomment-1320950352
-X-GitHub-Login: athre0z
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201776#discussion_r1027131023
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, this seems to be breaking build on `aarch64-linux`:
+> diff --git a/pkgs/test/haskell/pathsModule/default.nix b/pkgs/test/haskell/pathsModule/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +      runCommand "test-bindir-output-${testPkg.name}" { } (''
+> +        "${binPath}/pathsModule" | grep "${binPath}"
+> +      '' + lib.optionalString relocatable ''
+> +        cp -r ${binPath}/.. reloc
+> +        ./reloc/bin/pathsModule | grep "$(realpath ./reloc/bin)"
+> +      '' + ''
+> +        touch $out
+> +      '');
 
-```console
-nix run --system aarch64-linux .#gitui -- --version
-error: builder for '/nix/store/cms6i9vf2wiiklq54c2rzg3jz7mll6qj-gitui-0.22.0.drv' failed with exit code 101;
-       last 10 log lines:
-       >    Compiling ron v0.8.0
-       >    Compiling syntect v5.0.0
-       >    Compiling tui v0.19.0
-       >    Compiling asyncgit v0.22.0 (/build/source/asyncgit)
-       >    Compiling gitui v0.22.0 (/build/source)
-       > error: linker `aarch64-linux-gnu-gcc` not found
-       >   |
-       >   = note: No such file or directory (os error 2)
-       >
-       > error: could not compile `gitui` due to previous error
-       For full logs, run 'nix log /nix/store/cms6i9vf2wiiklq54c2rzg3jz7mll6qj-gitui-0.22.0.drv'.
-```
-
-Probably related to this change: https://github.com/extrawurst/gitui/commit/a172b184284f448819f74fa968ef3677c8d297d0#diff-f6009bd0d260464389ace37ab2f89adae993e1fa4a47f779e4c9859937005ced
+Yes, I was especially hopeful that we could (ab)use this for single output packages that use a `Paths_` module to migitate the infamous reference problem, but alas that won't fly it seems.
