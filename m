@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.serpy: cleanup, remove linters
-Date: Sat, 19 Nov 2022 09:47:10 +0000
-Message-ID: <201397.r1187048540@nixpkgs.nixlore.dev>
-In-Reply-To: <201397@nixpkgs.nixlore.dev>
-References: <201397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.diff-cover: 7.0.1 -> 7.0.2
+Date: Sat, 19 Nov 2022 09:55:36 +0000
+Message-ID: <201363.r1187049348@nixpkgs.nixlore.dev>
+In-Reply-To: <201363@nixpkgs.nixlore.dev>
+References: <201363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201397#pullrequestreview-1187048540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201363#pullrequestreview-1187049348
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
