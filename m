@@ -1,15 +1,15 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "jmgilman" <jmgilman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lollypop: 1.4.36 -> 1.4.35
-Date: Sat, 19 Nov 2022 17:16:19 +0000
-Message-ID: <201821.merged.1668878179@nixpkgs.nixlore.dev>
-In-Reply-To: <201821@nixpkgs.nixlore.dev>
-References: <201821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trival-builders: add pre and post build hooks to runCommandWith
+Date: Sat, 19 Nov 2022 17:16:30 +0000
+Message-ID: <201844.c1320927829@nixpkgs.nixlore.dev>
+In-Reply-To: <201844@nixpkgs.nixlore.dev>
+References: <201844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201821
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201844#issuecomment-1320927829
+X-GitHub-Login: jmgilman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2863d708059a03a7f3880eae132da5f90305e09.
+Sorry for the noise, rebased to staging before changing the target branch in the PR and it added a bunch of reviewers. Should be fixed now.
