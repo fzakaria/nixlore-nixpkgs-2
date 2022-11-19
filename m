@@ -1,32 +1,27 @@
-From: "Nicolas Jeannerod" <niols@niols.fr>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Update nixos/tests/all-tests.nix
-Date: Fri, 18 Nov 2022 23:57:57 +0000
-Message-ID: <201828.patch.bb9c433426fa@nixpkgs.nixlore.dev>
-In-Reply-To: <201828@nixpkgs.nixlore.dev>
-References: <201828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Asphyxia core: init at 1.40d
+Date: Sat, 19 Nov 2022 00:04:12 +0000
+Message-ID: <201579.rc1026985274@nixpkgs.nixlore.dev>
+In-Reply-To: <201579.patch.44ffc5c3eec4@nixpkgs.nixlore.dev>
+References: <201579@nixpkgs.nixlore.dev> <201579.patch.44ffc5c3eec4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201828/commits/bb9c433426faafe913d3f21ba33ff6d675568a5f
-X-GitHub-Login: Niols
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201579#discussion_r1026985274
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Manuel Bärenz <programming@manuelbaerenz.de>
----
- nixos/tests/all-tests.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+> @@ -23,12 +23,12 @@ In addition to numerous new and upgraded packages, this release has the followin
+> [...]
+> -     build configuration. To cross compile, set `buildPlatform` to a different
+> -     value.
+> +  - `hostPlatform` is the platform or "`system`" string of the NixOS system
+> +    described by the configuration.
+> +  - `buildPlatform` is the platform that is responsible for building the NixOS
+> +    configuration. It defaults to the `hostPlatform`, for a non-cross
+> +    build configuration. To cross compile, set `buildPlatform` to a different
+> +    value.
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 0337315421ea..6e1851ae57ce 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1041,7 +1041,7 @@ in {
-   tika = runTest ./tika.nix;
-   timescaledb = handleTest ./timescaledb.nix {};
-   timezone = handleTest ./timezone.nix {};
--  timidity = handleTest ./timidity {};
-+  timidity = handleTestOn ["aarch64-linux" "x86_64-linux"] ./timidity {};
-   tinc = handleTest ./tinc {};
-   tinydns = handleTest ./tinydns.nix {};
-   tinyproxy = handleTest ./tinyproxy.nix {};
+Please move all the unrelated changes into another PR.
