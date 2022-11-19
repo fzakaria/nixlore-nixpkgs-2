@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgbackup: Don't error out on changes files warning
-Date: Sat, 19 Nov 2022 20:30:47 +0000
-Message-ID: <201912.c1320963554@nixpkgs.nixlore.dev>
-In-Reply-To: <201912@nixpkgs.nixlore.dev>
-References: <201912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qimgv: 1.0.2 -> 1.0.3-alpha
+Date: Sat, 19 Nov 2022 20:31:12 +0000
+Message-ID: <201831.merged.1668889872@nixpkgs.nixlore.dev>
+In-Reply-To: <201831@nixpkgs.nixlore.dev>
+References: <201831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201912#issuecomment-1320963554
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201831
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, your package after all, so let's scrap that solution then. It seems to me then like we're not going to find another one before the release.
+Merged into master as d24d8b71d23796f9921530127efb17c673e0b46b.
