@@ -1,66 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/borgbackup: don't exit with code 1 on warnings
-Date: Sat, 19 Nov 2022 21:33:33 +0000
-Message-ID: <201969.patch.0c042799ab39@nixpkgs.nixlore.dev>
-In-Reply-To: <201969@nixpkgs.nixlore.dev>
-References: <201969@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vtk_9: 9.1.0 -> 9.2.2
+Date: Sat, 19 Nov 2022 21:34:15 +0000
+Message-ID: <201970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201969/commits/0c042799ab397b58ec20ac0357f51355db2eb4b4
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201970
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/from_md/release-notes/rl-2211.section.xml | 7 +++++++
- nixos/doc/manual/release-notes/rl-2211.section.md          | 3 +++
- nixos/modules/services/backup/borgbackup.nix               | 3 ++-
- 3 files changed, 12 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-index 1b6e9a0f7f35..6eed31aa7444 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
-@@ -1026,6 +1026,13 @@ signald -d /var/lib/signald/db \
-           <literal>services.syncthing.dataDir</literal>.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          The BorgBackup service no longer exits with code 1 on
-+          warnings, e.g. caused by a file being changed while a backup
-+          is running.
-+        </para>
-+      </listitem>
-       <listitem>
-         <para>
-           <literal>services.github-runner</literal> and
-diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-index dab7d3723e30..b8e7033d1a4d 100644
---- a/nixos/doc/manual/release-notes/rl-2211.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2211.section.md
-@@ -320,6 +320,9 @@ Available as [services.patroni](options.html#opt-services.patroni.enable).
-   In a future release other paths will be allowed again and interpreted
-   relative to `services.syncthing.dataDir`.
- 
-+- The BorgBackup service no longer exits with code 1 on warnings, e.g. caused
-+  by a file being changed while a backup is running.
-+
- - `services.github-runner` and `services.github-runners.<name>` gained the option `serviceOverrides` which allows overriding the systemd `serviceConfig`. If you have been overriding the systemd service configuration (i.e., by defining `systemd.services.github-runner.serviceConfig`), you have to use the `serviceOverrides` option now. Example:
- 
-   ```
-diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
-index 7b29eb41e72a..37d375501e20 100644
---- a/nixos/modules/services/backup/borgbackup.nix
-+++ b/nixos/modules/services/backup/borgbackup.nix
-@@ -76,7 +76,8 @@ let
-     in nameValuePair "borgbackup-job-${name}" {
-       description = "BorgBackup job ${name}";
-       path = with pkgs; [
--        borgbackup openssh
-+        (borgbackup.override { exitcodeZeroOnWarning = true; })
-+        openssh
-       ];
-       script = mkBackupScript cfg;
-       serviceConfig = {
+Routine update.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/201970
+base-commit: ecbaaf10b8b614d28d5a6aedbf6fe172c2d9b946
