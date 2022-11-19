@@ -1,30 +1,17 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] simple-http-server: unpin to openssl_1_1
-Date: Sat, 19 Nov 2022 03:57:54 +0000
-Message-ID: <201853.patch.330c9ce3723b@nixpkgs.nixlore.dev>
-In-Reply-To: <201853@nixpkgs.nixlore.dev>
-References: <201853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-graft: 0.2.14 -> 0.2.15
+Date: Sat, 19 Nov 2022 04:05:21 +0000
+Message-ID: <201839.r1187015448@nixpkgs.nixlore.dev>
+In-Reply-To: <201839@nixpkgs.nixlore.dev>
+References: <201839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201853/commits/330c9ce3723b08f0209e57f0ce88f163f70b9cc6
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201839#pullrequestreview-1187015448
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 41ff5fb69f59..6518a399404d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -37841,7 +37841,6 @@ with pkgs;
-   simplehttp2server = callPackage ../servers/simplehttp2server { };
- 
-   simple-http-server = callPackage ../servers/simple-http-server {
--    openssl = openssl_1_1;
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
- 
+Reviewed-by: XYenon <XYenon@users.noreply.github.com>
