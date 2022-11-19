@@ -1,22 +1,34 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.versioningit: 2.0.1 -> 2.1.0
-Date: Sat, 19 Nov 2022 08:40:09 +0000
-Message-ID: <201642.c1320835748@nixpkgs.nixlore.dev>
-In-Reply-To: <201642@nixpkgs.nixlore.dev>
-References: <201642@nixpkgs.nixlore.dev>
+Subject: Re: binutils-unwrapped-all-targets does not include `as` on aarch64-darwin
+Date: Sat, 19 Nov 2022 08:43:01 +0000
+Message-ID: <201753.c1320836209@nixpkgs.nixlore.dev>
+In-Reply-To: <201753@nixpkgs.nixlore.dev>
+References: <201753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201642#issuecomment-1320835748
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201753#issuecomment-1320836209
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 201642` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Looking at `staging-next`'s build log: https://hydra.nixos.org/log/p1691fwmmb3qb03k75gvdm7lbakzhk57-binutils-2.39.drv `gas`, `gprof` and `ld` were indeed skipped when built:
 
-  4 packages built:
+```
+*** This configuration is not supported in the following subdirectories:
+     zlib ld gas gprof
+    (Any other directories should still work fine.)
+```
 
-- python310Packages.versioningit
-- python39Packages.versioningit
-- streamlink
-- streamlink-twitch-gui-bin
+It's explicitly filtered out in a top-level configure:
+
+```
+# configure.ac
+case "${target}" in
+  ...
+  aarch64-*-darwin*)
+    noconfigdirs="$noconfigdirs ld gas gdb gprof"
+    noconfigdirs="$noconfigdirs sim target-rda"
+```
+
+I suggest filing an upstream bug to check if it's a feature. There are probably some limitations building it as the default target will be unselectable and thus would have to be named anything but `gas`.
