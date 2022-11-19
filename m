@@ -1,15 +1,31 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloud-init: 22.3.4 -> 22.4
-Date: Sat, 19 Nov 2022 02:43:31 +0000
-Message-ID: <201516.merged.1668825811@nixpkgs.nixlore.dev>
-In-Reply-To: <201516@nixpkgs.nixlore.dev>
-References: <201516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lib/strings.nix: add meson-related utilities
+Date: Sat, 19 Nov 2022 02:53:56 +0000
+Message-ID: <201413.rc1027022232@nixpkgs.nixlore.dev>
+In-Reply-To: <201413.patch.762f0a599e0e@nixpkgs.nixlore.dev>
+References: <201413@nixpkgs.nixlore.dev> <201413.patch.762f0a599e0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201516
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201413#discussion_r1027022232
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c1a2d78f4ebde8d125e587b8d654e5e977226dc.
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -661,6 +661,40 @@ rec {
+> [...]
+> +     Example:
+> +       mesonFeature docs true
+> +       => "-Ddocs=enabled"
+> +       mesonFeature savage false
+> +       => "-Dsavage=disabled"
+> +  */
+> +  mesonFeature = feature: flag:
+> +    "-D${feature}=${if flag then "enabled" else "disabled"}";
+
+Can we make this a wrapper of a third function which allows passing custom strings
+
+```
+mesonNotSureYet "feature" "auto"
+```
