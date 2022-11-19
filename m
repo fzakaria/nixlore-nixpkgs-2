@@ -1,111 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.sentry-sdk: 1.10.1 -> 1.11.0
-Date: Sat, 19 Nov 2022 12:34:01 +0000
-Message-ID: <201894.patch.7304cc95b0aa@nixpkgs.nixlore.dev>
-In-Reply-To: <201894@nixpkgs.nixlore.dev>
-References: <201894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.watchdog: Disable failing test on x86_64-darwin
+Date: Sat, 19 Nov 2022 12:36:17 +0000
+Message-ID: <201895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201894/commits/7304cc95b0aa1815a48240c154c89c66296bc693
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201895
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/getsentry/sentry-python/blob/1.11.0/CHANGELOG.md
----
- .../python-modules/sentry-sdk/default.nix     | 43 ++++++++-----------
- 1 file changed, 19 insertions(+), 24 deletions(-)
+https://hydra.nixos.org/build/197817382
 
-diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
-index a3816d9b7dbf..5db4264507a4 100644
---- a/pkgs/development/python-modules/sentry-sdk/default.nix
-+++ b/pkgs/development/python-modules/sentry-sdk/default.nix
-@@ -1,52 +1,46 @@
- { lib
- , stdenv
--, buildPythonPackage
--, fetchFromGitHub
--, pythonOlder
--
--# runtime
--, certifi
--, urllib3
--
--# optionals
- , aiohttp
- , apache-beam
-+, asttokens
- , blinker
- , botocore
- , bottle
-+, buildPythonPackage
- , celery
-+, certifi
- , chalice
- , django
-+, executing
- , falcon
-+, fetchFromGitHub
- , flask
- , flask-login
-+, gevent
- , httpx
-+, jsonschema
-+, mock
- , pure-eval
- , pyramid
-+, pyrsistent
- , pyspark
-+, pytest-forked
-+, pytest-localserver
-+, pytest-watch
-+, pytestCheckHook
-+, pythonOlder
- , rq
- , sanic
- , sqlalchemy
- , tornado
- , trytond
-+, urllib3
- , werkzeug
--
--# tests
--, asttokens
--, executing
--, gevent
--, jsonschema
--, mock
--, pyrsistent
--, pytest-forked
--, pytest-localserver
--, pytest-watch
--, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "sentry-sdk";
--  version = "1.10.1";
-+  version = "1.11.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -54,8 +48,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "getsentry";
-     repo = "sentry-python";
--    rev = version;
--    hash = "sha256-wNI92LVGFN+7LPxnrezPeF7dSS5UgwCuF62/ux3rik4=";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-PObYXwWYQ7cC//W3c+n/qceu2ShjFqMGAaLyNflwcL4=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -155,6 +149,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python SDK for Sentry.io";
-     homepage = "https://github.com/getsentry/sentry-python";
-+    changelog = "https://github.com/getsentry/sentry-python/blob/${version}/CHANGELOG.md";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ fab gebner ];
-   };
+ZHF: #199919
+
+###### Description of changes
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/201895
+base-commit: 6b242972a10b2783da4cba9c8f95f91a635dbf28
