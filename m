@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-neb: Mark broken on darwin
-Date: Sat, 19 Nov 2022 16:04:28 +0000
-Message-ID: <201903.merged.1668873868@nixpkgs.nixlore.dev>
-In-Reply-To: <201903@nixpkgs.nixlore.dev>
-References: <201903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.troposphere: init at 4.1.0
+Date: Sat, 19 Nov 2022 16:10:35 +0000
+Message-ID: <201803.rc1027110367@nixpkgs.nixlore.dev>
+In-Reply-To: <201803.rc1026868499@nixpkgs.nixlore.dev>
+References: <201803@nixpkgs.nixlore.dev> <201803.rc1026868499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201903
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201803#discussion_r1027110367
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a79738ad3bb4dad4fd7946cddf3ed237e0940b35.
+> diff --git a/pkgs/development/python-modules/awacs/default.nix b/pkgs/development/python-modules/awacs/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    typing-extensions
+> +  ];
+> +
+> +  checkInputs = [
+> +    pytestCheckHook
+> +  ];
+> +
+> +  disabledTests = [ "test_examples" ];
+
+I added a comment with the reason
