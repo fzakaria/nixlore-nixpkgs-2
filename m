@@ -1,20 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "a99984b1799" <a99984b1799@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.proxy-py: disable failing tests
-Date: Sat, 19 Nov 2022 15:40:47 +0000
-Message-ID: <201921.c1320910677@nixpkgs.nixlore.dev>
-In-Reply-To: <201921@nixpkgs.nixlore.dev>
-References: <201921@nixpkgs.nixlore.dev>
+Subject: Packaging Request: icons8 Lunacy
+Date: Sat, 19 Nov 2022 15:43:20 +0000
+Message-ID: <201926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201921#issuecomment-1320910677
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201926
+X-GitHub-Login: a99984b1799
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 201921` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
+Lunacy is user interface design/prototyping software.
 
-  2 packages built:
+**Metadata**
 
-- python310Packages.proxy-py
-- python39Packages.proxy-py
+* homepage URL: https://icons8.com/lunacy
+* source URL: N/A
+* license: unfree
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/201926
