@@ -1,12 +1,12 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] nixVersions.nix_2_11: add non-existing output patch
-Date: Sat, 19 Nov 2022 09:16:53 +0000
-Message-ID: <201869.patch.6898184997c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] nixVersions.nix_2_10: add non-existing output patch
+Date: Sat, 19 Nov 2022 09:16:54 +0000
+Message-ID: <201869.patch.5c45e5d3d9d8@nixpkgs.nixlore.dev>
 In-Reply-To: <201869@nixpkgs.nixlore.dev>
 References: <201869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201869/commits/6898184997c77e735ce8c96fd0f92282387e6c7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201869/commits/5c45e5d3d9d839e43e1d947d11dee2555b3d88f6
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,13 +17,13 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 6295449c7f9b..53d744d34b3c 100644
+index 53d744d34b3c..7ec91bef1d68 100644
 --- a/pkgs/tools/package-management/nix/default.nix
 +++ b/pkgs/tools/package-management/nix/default.nix
-@@ -92,7 +92,15 @@ in lib.makeExtensible (self: {
-   nix_2_11 = common {
-     version = "2.11.0";
-     sha256 = "sha256-9+rpYzI+SmxJn+EbYxjGv68Ucp22bdFUSy/4LkHkkDQ=";
+@@ -86,7 +86,15 @@ in lib.makeExtensible (self: {
+   nix_2_10 = common {
+     version = "2.10.3";
+     sha256 = "sha256-B9EyDUz/9tlcWwf24lwxCFmkxuPTVW7HFYvp0C4xGbc=";
 -    patches = [ ./patches/flaky-tests.patch ];
 +    patches = [
 +      ./patches/flaky-tests.patch
@@ -36,4 +36,4 @@ index 6295449c7f9b..53d744d34b3c 100644
 +    ];
    };
  
-   stable = self.nix_2_11;
+   nix_2_11 = common {
