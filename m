@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pandas: 1.4.4 -> 1.5.2
-Date: Sat, 19 Nov 2022 23:34:36 +0000
-Message-ID: <201898.c1320992357@nixpkgs.nixlore.dev>
-In-Reply-To: <201898@nixpkgs.nixlore.dev>
-References: <201898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.sentry-sdk: 1.10.1 -> 1.11.0
+Date: Sat, 19 Nov 2022 23:34:38 +0000
+Message-ID: <201894.merged.1668900878@nixpkgs.nixlore.dev>
+In-Reply-To: <201894@nixpkgs.nixlore.dev>
+References: <201894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201898#issuecomment-1320992357
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201894
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, this will need to be retargeted at staging using this technique due to the large number of rebuilds: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging
+Merged into master as 354d32fdb0da3edd30ef23b15470f08e7992c2f9.
