@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.snakebite: cleanup unused checkInputs
-Date: Sat, 19 Nov 2022 09:41:00 +0000
-Message-ID: <201399.r1187048104@nixpkgs.nixlore.dev>
-In-Reply-To: <201399@nixpkgs.nixlore.dev>
-References: <201399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.serpy: cleanup, remove linters
+Date: Sat, 19 Nov 2022 09:47:10 +0000
+Message-ID: <201397.r1187048540@nixpkgs.nixlore.dev>
+In-Reply-To: <201397@nixpkgs.nixlore.dev>
+References: <201397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201399#pullrequestreview-1187048104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201397#pullrequestreview-1187048540
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
