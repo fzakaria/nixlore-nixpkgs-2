@@ -1,43 +1,48 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [22.05] fluentd: add patch for CVE-2022-39379
-Date: Sat, 19 Nov 2022 00:33:17 +0000
-Message-ID: <201829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fluentd: add patch for CVE-2022-39379
+Date: Sat, 19 Nov 2022 00:33:18 +0000
+Message-ID: <201829.patch.ef1139421900@nixpkgs.nixlore.dev>
+In-Reply-To: <201829@nixpkgs.nixlore.dev>
+References: <201829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201829/commits/ef1139421900e8d3c29998c90e63e01c20922c31
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://nvd.nist.gov/vuln/detail/CVE-2022-39379
-
-See #201382 for unstable.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201829
-base-commit: f42a45c015f28ac3beeb0df360e50cdbf495d44b
+ pkgs/tools/misc/fluentd/default.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/fluentd/default.nix b/pkgs/tools/misc/fluentd/default.nix
+index 82ea02aae680..7010c4f71bc9 100644
+--- a/pkgs/tools/misc/fluentd/default.nix
++++ b/pkgs/tools/misc/fluentd/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, bundlerEnv, ruby, bundlerUpdateScript }:
++{ lib, bundlerEnv, ruby, bundlerUpdateScript, defaultGemConfig, fetchpatch }:
+ 
+ bundlerEnv {
+   inherit ruby;
+@@ -6,6 +6,19 @@ bundlerEnv {
+   pname = "fluentd";
+   gemdir = ./.;
+ 
++  gemConfig = defaultGemConfig // {
++    fluentd = attrs: {
++      dontBuild = false;
++      patches = [
++        (fetchpatch {
++          name = "CVE-2022-39379.patch";
++          url = "https://github.com/fluent/fluentd/commit/48e5b85dab1b6d4c273090d538fc11b3f2fd8135.patch";
++          hash = "sha256-BNREUXe8EQ1rsJSXUFVGyuDyC6XX2uEDTke+WarK/Vg=";
++        })
++      ];
++    };
++  };
++
+   passthru.updateScript = bundlerUpdateScript "fluentd";
+ 
+   meta = with lib; {
