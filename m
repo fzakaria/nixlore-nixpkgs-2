@@ -1,27 +1,25 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] photoprism: init at 221102-905925b4d
-Date: Sat, 19 Nov 2022 01:40:02 +0000
-Message-ID: <199674.rc1027007332@nixpkgs.nixlore.dev>
-In-Reply-To: <199674.patch.106a616eaefe@nixpkgs.nixlore.dev>
-References: <199674@nixpkgs.nixlore.dev> <199674.patch.106a616eaefe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.pystray: Add appindicator support
+Date: Sat, 19 Nov 2022 03:23:21 +0000
+Message-ID: <199761.rc1027026229@nixpkgs.nixlore.dev>
+In-Reply-To: <199761.patch.aba2c391f1fb@nixpkgs.nixlore.dev>
+References: <199761@nixpkgs.nixlore.dev> <199761.patch.aba2c391f1fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199674#discussion_r1027007332
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199761#discussion_r1027026229
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/photoprism/default.nix b/pkgs/servers/photoprism/default.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +    ln -s ${nasnet}/nasnet ${assets_path}
-> +    ln -s ${nsfw}/nsfw ${assets_path}
-> +    ln -s ${facenet}/facenet ${assets_path}
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  passthru.tests.photoprism = nixosTests.photoprism;
+> diff --git a/pkgs/development/python-modules/pystray/default.nix b/pkgs/development/python-modules/pystray/default.nix
+> @@ -12,8 +22,8 @@ buildPythonPackage rec {
+>      sha256 = "sha256-8B178MSe4ujlnGBmQhIu+BoAh1doP9V5cL0ermLQTvs=";
+>    };
+>  
+> -  nativeBuildInputs = [ sphinx ];
+> -  propagatedBuildInputs = [ pillow xlib six ];
+> +  nativeBuildInputs = [ gobject-introspection sphinx ];
+> +  propagatedBuildInputs = [ pillow xlib six pygobject3 gtk3 libayatana-appindicator ];
 
-I think you forgot to add this test.
+Are the scripts in $out/bin now double wrapped?
