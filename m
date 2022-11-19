@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eureka-ideas: fix build on darwin
-Date: Sat, 19 Nov 2022 00:39:54 +0000
-Message-ID: <201799.merged.1668818394@nixpkgs.nixlore.dev>
-In-Reply-To: <201799@nixpkgs.nixlore.dev>
-References: <201799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tts: 0.8.0 -> 0.9.0
+Date: Sat, 19 Nov 2022 00:44:44 +0000
+Message-ID: <201632.merged.1668818684@nixpkgs.nixlore.dev>
+In-Reply-To: <201632@nixpkgs.nixlore.dev>
+References: <201632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201632
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c5a5754624f892704d7dc0b8d7a8e061a9e3a28.
+Merged into master as 228d39fe89bccc21ee575694d9dad88f86d4b76e.
