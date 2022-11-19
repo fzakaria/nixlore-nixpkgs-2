@@ -1,59 +1,34 @@
-From: "Raphael Borun Das Gupta" <git@raphael.dasgupta.ch>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] kdewebkit: remove
-Date: Sat, 19 Nov 2022 19:28:10 +0000
-Message-ID: <201953.patch.8d9eab433a0c@nixpkgs.nixlore.dev>
-In-Reply-To: <201953@nixpkgs.nixlore.dev>
-References: <201953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages.mkDerivation: add support for --enable-relocatable
+Date: Sat, 19 Nov 2022 19:30:11 +0000
+Message-ID: <201776.rc1027132430@nixpkgs.nixlore.dev>
+In-Reply-To: <201776.rc1027003058@nixpkgs.nixlore.dev>
+References: <201776@nixpkgs.nixlore.dev> <201776.rc1027003058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201953/commits/8d9eab433a0c23f25a7bdeb9e56b6170b0eeb9fb
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201776#discussion_r1027132430
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-kdewebkit doesn't seem to be used anymore
-and doesn't have any nixpkgs package maintainers.
+> diff --git a/pkgs/test/haskell/pathsModule/default.nix b/pkgs/test/haskell/pathsModule/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +      runCommand "test-bindir-output-${testPkg.name}" { } (''
+> +        "${binPath}/pathsModule" | grep "${binPath}"
+> +      '' + lib.optionalString relocatable ''
+> +        cp -r ${binPath}/.. reloc
+> +        ./reloc/bin/pathsModule | grep "$(realpath ./reloc/bin)"
+> +      '' + ''
+> +        touch $out
+> +      '');
 
-I'm not sure whether the entry at
-https://github.com/NixOS/nixpkgs/blob/6164b7bb61395b4488919ca4bbdf918d96a7d4ab/pkgs/development/libraries/kde-frameworks/srcs.nix#L230-L237
-is also part of this, but that file has a DO NOT EDIT comment,
-so I'm leaving it as-is.
----
- .../libraries/kde-frameworks/default.nix           |  1 -
- .../libraries/kde-frameworks/kdewebkit.nix         | 14 --------------
- 2 files changed, 15 deletions(-)
- delete mode 100644 pkgs/development/libraries/kde-frameworks/kdewebkit.nix
+I.e. I ran into this:
 
-diff --git a/pkgs/development/libraries/kde-frameworks/default.nix b/pkgs/development/libraries/kde-frameworks/default.nix
-index 2014b00b1e54..516f1ea8850f 100644
---- a/pkgs/development/libraries/kde-frameworks/default.nix
-+++ b/pkgs/development/libraries/kde-frameworks/default.nix
-@@ -159,7 +159,6 @@ let
-       kded = callPackage ./kded.nix {};
-       kdesignerplugin = callPackage ./kdesignerplugin.nix {};
-       kdesu = callPackage ./kdesu {};
--      kdewebkit = callPackage ./kdewebkit.nix {};
-       kemoticons = callPackage ./kemoticons.nix {};
-       kglobalaccel = callPackage ./kglobalaccel.nix {};
-       kiconthemes = callPackage ./kiconthemes {};
-diff --git a/pkgs/development/libraries/kde-frameworks/kdewebkit.nix b/pkgs/development/libraries/kde-frameworks/kdewebkit.nix
-deleted file mode 100644
-index b6d548cabfcd..000000000000
---- a/pkgs/development/libraries/kde-frameworks/kdewebkit.nix
-+++ /dev/null
-@@ -1,14 +0,0 @@
--{ mkDerivation, extra-cmake-modules
--, kconfig, kcoreaddons, kio, kparts, qtwebkit
--}:
--
--mkDerivation {
--  pname = "kdewebkit";
--  nativeBuildInputs = [ extra-cmake-modules ];
--  buildInputs = [ kconfig kcoreaddons kio kparts ];
--  propagatedBuildInputs = [ qtwebkit ];
--  outputs = [ "out" "dev" ];
--  cmakeFlags = [
--    "-DBUILD_DESIGNERPLUGIN=OFF"
--  ];
--}
+```
+Setup: Library directory of a dependency:
+"/nix/store/mii18sn6m2hd1gnxij9kyhgmk1lq8y93-Glob-0.10.2/lib/ghc-9.0.2/x86_64-linux-ghc-9.0.2/Glob-0.10.2-GyyoVNUgmMiE1e6OoNWbDt"
+is not relative to the installation prefix:
+"/nix/store/p7fbjkcsgg7l6p6gdqy8c0k2cq5g1jid-emanote-0.8.0.0
+```
