@@ -1,33 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python310Packages.dbus-fast: update ordering
-Date: Sat, 19 Nov 2022 10:08:18 +0000
-Message-ID: <201873.patch.7bce1df2fc4e@nixpkgs.nixlore.dev>
-In-Reply-To: <201873@nixpkgs.nixlore.dev>
-References: <201873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libhv: init at 1.3.0
+Date: Sat, 19 Nov 2022 10:08:23 +0000
+Message-ID: <201785.merged.1668852503@nixpkgs.nixlore.dev>
+In-Reply-To: <201785@nixpkgs.nixlore.dev>
+References: <201785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201873/commits/7bce1df2fc4ed0f2a37a28958415ef753eff00f9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201785
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dbus-fast/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/dbus-fast/default.nix b/pkgs/development/python-modules/dbus-fast/default.nix
-index 2435155f3e3c..b658eeefd77f 100644
---- a/pkgs/development/python-modules/dbus-fast/default.nix
-+++ b/pkgs/development/python-modules/dbus-fast/default.nix
-@@ -89,9 +89,9 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
--    changelog = "https://github.com/Bluetooth-Devices/dbus-fast/releases/tag/v${version}";
-     description = "Faster version of dbus-next";
-     homepage = "https://github.com/bluetooth-devices/dbus-fast";
-+    changelog = "https://github.com/Bluetooth-Devices/dbus-fast/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };
+Merged into master as 0808915362e54ba14f2c0c9d51a2a1bc455dc445.
