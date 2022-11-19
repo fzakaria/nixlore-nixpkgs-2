@@ -1,16 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgbackup: Don't error out on changes files warning
-Date: Sat, 19 Nov 2022 20:49:46 +0000
-Message-ID: <201912.c1320966440@nixpkgs.nixlore.dev>
-In-Reply-To: <201912@nixpkgs.nixlore.dev>
-References: <201912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] moonraker: unstable-2022-04-23 -> unstable-2022-11-18, nixos/moonraker: fixes
+Date: Sat, 19 Nov 2022 20:52:11 +0000
+Message-ID: <201963.c1320966849@nixpkgs.nixlore.dev>
+In-Reply-To: <201963@nixpkgs.nixlore.dev>
+References: <201963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201912#issuecomment-1320966440
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201963#issuecomment-1320966849
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could keep this but hide it behind an option that's automatically set to true in the NixOS module.
-But then why not have the option be something like `exitcodeZeroOnWarning` and not only apply to changed files? See https://github.com/NixOS/nixpkgs/pull/201969.
+@ofborg test moonraker
