@@ -1,40 +1,74 @@
-From: "VAWVAW" <VAWVAW@users.noreply.github.com>
+From: "vawvaw" <valentin@vaw-valentin.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/luksboot fix yubikey password retries
-Date: Sat, 19 Nov 2022 14:18:49 +0000
-Message-ID: <201908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Fix yubikey password retries
+Date: Sat, 19 Nov 2022 14:18:50 +0000
+Message-ID: <201908.patch.60c22cd52e8c@nixpkgs.nixlore.dev>
+In-Reply-To: <201908@nixpkgs.nixlore.dev>
+References: <201908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201908/commits/60c22cd52e8c03874dbca78883e537955f4bde4f
 X-GitHub-Login: VAWVAW
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-Using a YubiKey with a password to unlock a luks partition, the passphrase was stored and used for retries regardless of whether it was valid or not. This version only stores valid passwords.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201908
-base-commit: 3ad64d9e2d5bf80c877286102355b1625891ae9a
+ nixos/modules/system/boot/luksroot.nix | 22 ++++++----------------
+ 1 file changed, 6 insertions(+), 16 deletions(-)
+
+diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+index 03d03cb348e8..e4f85b44c460 100644
+--- a/nixos/modules/system/boot/luksroot.nix
++++ b/nixos/modules/system/boot/luksroot.nix
+@@ -176,12 +176,6 @@ let
+                     # and try reading it from /dev/console with a timeout
+                     IFS= read -t 1 -r passphrase
+                     if [ -n "$passphrase" ]; then
+-                       ${if luks.reusePassphrases then ''
+-                         # remember it for the next device
+-                         echo -n "$passphrase" > /crypt-ramfs/passphrase
+-                       '' else ''
+-                         # Don't save it to ramfs. We are very paranoid
+-                       ''}
+                        echo
+                        break
+                     fi
+@@ -192,9 +186,10 @@ let
+             if [ $? == 0 ]; then
+                 echo " - success"
+                 ${if luks.reusePassphrases then ''
+-                  # we don't rm here because we might reuse it for the next device
++                  # remember it for the next device
++                  echo -n "$passphrase" > /crypt-ramfs/passphrase
+                 '' else ''
+-                  rm -f /crypt-ramfs/passphrase
++                  # Don't save it to ramfs. We are very paranoid
+                 ''}
+                 break
+             else
+@@ -269,12 +264,6 @@ let
+                     # Try reading it from /dev/console with a timeout
+                     IFS= read -t 1 -r k_user
+                     if [ -n "$k_user" ]; then
+-                       ${if luks.reusePassphrases then ''
+-                         # Remember it for the next device
+-                         echo -n "$k_user" > /crypt-ramfs/passphrase
+-                       '' else ''
+-                         # Don't save it to ramfs. We are very paranoid
+-                       ''}
+                        echo
+                        break
+                     fi
+@@ -293,9 +282,10 @@ let
+             if [ $? == 0 ]; then
+                 opened=true
+                 ${if luks.reusePassphrases then ''
+-                  # We don't rm here because we might reuse it for the next device
++                  # Remember it for the next device
++                  echo -n "$k_user" > /crypt-ramfs/passphrase
+                 '' else ''
+-                  rm -f /crypt-ramfs/passphrase
++                  # Don't save it to ramfs. We are very paranoid
+                 ''}
+                 break
+             else
