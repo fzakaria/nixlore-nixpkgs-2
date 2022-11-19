@@ -1,31 +1,30 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/alps: add hardening, extensible options, test
-Date: Sat, 19 Nov 2022 10:10:37 +0000
-Message-ID: <201521.rc1027068363@nixpkgs.nixlore.dev>
-In-Reply-To: <201521.rc1027023107@nixpkgs.nixlore.dev>
-References: <201521@nixpkgs.nixlore.dev> <201521.rc1027023107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python310Packages.repeated-test: init at 2.3.1
+Date: Sat, 19 Nov 2022 10:13:14 +0000
+Message-ID: <201459.c1320851589@nixpkgs.nixlore.dev>
+In-Reply-To: <201459@nixpkgs.nixlore.dev>
+References: <201459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201521#discussion_r1027068363
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201459#issuecomment-1320851589
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/alps.nix b/nixos/modules/services/web-apps/alps.nix
-> @@ -80,16 +97,33 @@ in {
-> [...]
-> -        '';
-> -        StateDirectory = "alps";
-> -        WorkingDirectory = "/var/lib/alps";
-> +        ExecStart = "${cfg.package}/bin/alps ${escapeShellArgs cfg.args}";
->          DynamicUser = true;
-> +        ## This is desirable but would restrict bindIP to 127.0.0.1
-> +        #IPAddressAllow = "localhost";
-> +        #IPAddressDeny = "any";
+Result of `nixpkgs-review pr 201459` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Hm, this might actually work, given that the chosen `bindIP` is not too exotic so that systemd can parse it (e.g. IPv6 zone identifiers are not supported I believe).
-```suggestion
-        IPAddressAllow = cfg.bindIP;
-        IPAddressDeny = "any";
-```
+  1 package marked as broken and skipped:
+
+- zerobin
+
+  8 packages built:
+
+- python310Packages.clize
+- python310Packages.od
+- python310Packages.repeated-test
+- python310Packages.sigtools
+- python39Packages.clize
+- python39Packages.od
+- python39Packages.repeated-test
+- python39Packages.sigtools
