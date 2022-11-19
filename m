@@ -1,37 +1,31 @@
 From: "panda2134" <ljypanda@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] netlify-cli: 6.13.2 -> 12.2.4
-Date: Sat, 19 Nov 2022 17:02:54 +0000
-Message-ID: <201937.patch.ae83b9c7c656@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] esbuild_netlify: fix trailing space in esbuild_netlify
+Date: Sat, 19 Nov 2022 17:02:55 +0000
+Message-ID: <201937.patch.b04fe397c618@nixpkgs.nixlore.dev>
 In-Reply-To: <201937@nixpkgs.nixlore.dev>
 References: <201937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201937/commits/ae83b9c7c656f4556ff2af3115d13aa90742d527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201937/commits/b04fe397c6183f4749d4d8d0f853179051808bee
 X-GitHub-Login: panda2134
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates netlify-cli to 12.2.4, while switching to NodeJS 16.
-According to its issue page, there seems to be problems running
-this tool with NodeJS 18, so we'd better stick to NodeJS 16
-instead.
 ---
- .../web/netlify-cli/composition.nix           |    6 +-
- pkgs/development/web/netlify-cli/default.nix  |    8 +-
- pkgs/development/web/netlify-cli/generate.sh  |    4 +-
- .../web/netlify-cli/netlify-cli.json          |    8 +-
- pkgs/development/web/netlify-cli/node-env.nix |  215 +-
- .../web/netlify-cli/node-packages.nix         | 7105 ++++++++---------
- 6 files changed, 3540 insertions(+), 3806 deletions(-)
+ pkgs/development/tools/esbuild/netlify.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-[nixlore: this patch is 488731 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/web/netlify-cli/composition.nix b/pkgs/development/web/netlify-cli/composition.nix
-diff --git a/pkgs/development/web/netlify-cli/default.nix b/pkgs/development/web/netlify-cli/default.nix
-diff --git a/pkgs/development/web/netlify-cli/generate.sh b/pkgs/development/web/netlify-cli/generate.sh
-diff --git a/pkgs/development/web/netlify-cli/netlify-cli.json b/pkgs/development/web/netlify-cli/netlify-cli.json
-diff --git a/pkgs/development/web/netlify-cli/node-env.nix b/pkgs/development/web/netlify-cli/node-env.nix
-diff --git a/pkgs/development/web/netlify-cli/node-packages.nix b/pkgs/development/web/netlify-cli/node-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/ae83b9c7c656f4556ff2af3115d13aa90742d527.patch
+diff --git a/pkgs/development/tools/esbuild/netlify.nix b/pkgs/development/tools/esbuild/netlify.nix
+index 4c976b2c5c03..ddf5b301d345 100644
+--- a/pkgs/development/tools/esbuild/netlify.nix
++++ b/pkgs/development/tools/esbuild/netlify.nix
+@@ -17,7 +17,7 @@ buildGoModule rec {
+   };
+ 
+   vendorSha256 = "sha256-QPkBR+FscUc3jOvH7olcGUhM6OW4vxawmNJuRQxPuGs=";
+-  
++
+   passthru = {
+     tests = {
+       inherit netlify-cli;
