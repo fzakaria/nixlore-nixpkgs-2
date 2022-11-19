@@ -1,84 +1,39 @@
-From: "zopsicle" <zopsicle@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: clang and bindgen wrapper scripts override user-supplied target, inhibiting cross compilation.
-Date: Sat, 19 Nov 2022 17:18:40 +0000
-Message-ID: <201939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gammastep: 2.0.8 -> 2.0.9
+Date: Sat, 19 Nov 2022 17:23:09 +0000
+Message-ID: <201940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201939
-X-GitHub-Login: zopsicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201940
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-[clang] and clang-derived tools like [bindgen] are wrapped with a wrapper script that provides various flags to clang. Among these flags is `-target x86_64-unknown-linux-gnu` (presumably similar on other hosts), which overrides any user-supplied `-target` flag and thereby inhibits cross-compilation.
+###### Things done
 
-Cross-compiling a Nix package probably works fine, but invoking clang as a cross-compiler from within a Nix shell (which is my preferred development workflow) does not.
-
-[clang]: https://github.com/NixOS/nixpkgs/tree/master/pkgs/development/compilers/llvm/14/clang
-[bindgen]: https://github.com/NixOS/nixpkgs/tree/master/pkgs/development/tools/rust/bindgen
-
-### Steps To Reproduce
-
-Steps to reproduce the behavior:
-
-```console
-$ echo 'int main() { return 0; }' > main.c
-$ nix-shell -p clang --run 'clang -target x86_64-pc-windows-gnu main.c'
-$ file a.out
-a.out: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /nix/store/v6szn6fczjbn54h7y40aj7qjijq7j6dc-glibc-2.34-210/lib/ld-linux-x86-64.so.2, for GNU/Linux 2.6.32, with debug_info, not stripped
-```
-
-This ought to be a PE executable for Windows, as that was specified as the target to clang.
-
-We can further confirm this by explicitly asking clang what triple it is using:
-
-```console
-$ nix-shell -p clang --run 'clang -target x86_64-pc-windows-gnu -print-effective-triple'
-x86_64-unknown-linux-gnu
-```
-
-Similar for bindgen:
-
-```console
-$ echo $'#ifndef _WIN32\n#error Target should be Windows.\n#endif' > main.h
-$ nix-shell -p rust-bindgen --run 'bindgen main.h -- -target x86_64-pc-windows-gnu'
-main.h:2:2: error: Target should be Windows.
-```
-
-(Running bindgen under strace also confirms that the wrapper script supplies `-target x86_64-unknown-linux-gnu` to bindgen, after the user-supplied arguments.)
-
-### Expected behavior
-
-The `-target` flag is forwarded to clang, instead of being overridden.
-
-### Additional context
-
-The offending flag seems to be supplied from `${nixpkgs.clang}/nix-support/cc-cflags`:
-
-```console
-$ cat /nix/store/mv04bx9vphybjx94mcci0z3a9v213spw-clang-wrapper-11.1.0/nix-support/cc-cflags
--target x86_64-unknown-linux-gnu -B/nix/store/65v2c245h5qa9mpc7dxhqkfjinl6phx0-gcc-11.3.0/lib/gcc/x86_64-unknown-linux-gnu/11.3.0 --gcc-toolchain=/nix/store/65v2c245h5qa9mpc7dxhqkfjinl6phx0-gcc-11.3.0  -B/nix/store/qhsckr7dihnn1cf1dgav2fmyy57m7nik-clang-11.1.0-lib/lib -resource-dir=/nix/store/mv04bx9vphybjx94mcci0z3a9v213spw-clang-wrapper-11.1.0/resource-root
-```
-
-### Notify maintainers
-
-cc-wrapper has a [long history](https://github.com/NixOS/nixpkgs/blame/nixos-22.05/pkgs/build-support/cc-wrapper/cc-wrapper.sh) so I’m not sure. @symphorien last touched the bindgen wrapper, so maybe they know more about how this all works.
-
-### Metadata
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.75, NixOS, 22.05 (Quokka), 22.05.3891.7269939a5d5`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(root): `"nixos-22.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Similar results with Nixpkgs pinned at `https://releases.nixos.org/nixos/22.05/nixos-22.05.3924.1b4722674c3/nixexprs.tar.xz`.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/201939
+GitHub: https://github.com/NixOS/nixpkgs/pull/201940
+base-commit: d2863d708059a03a7f3880eae132da5f90305e09
