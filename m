@@ -1,47 +1,52 @@
-From: "Joachim Breitner" <mail@joachim-breitner.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pandas: 1.4.4 -> 1.5.2
-Date: Sat, 19 Nov 2022 12:48:17 +0000
-Message-ID: <201898.patch.c89f95070d64@nixpkgs.nixlore.dev>
-In-Reply-To: <201898@nixpkgs.nixlore.dev>
-References: <201898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.sentry-sdk: 1.10.1 -> 1.11.0
+Date: Sat, 19 Nov 2022 12:50:38 +0000
+Message-ID: <201894.c1320879259@nixpkgs.nixlore.dev>
+In-Reply-To: <201894@nixpkgs.nixlore.dev>
+References: <201894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201898/commits/c89f95070d64c28d00b5a5174afb44b4b1cfdd0e
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201894#issuecomment-1320879259
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pandas/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 201894` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pandas/default.nix b/pkgs/development/python-modules/pandas/default.nix
-index 9125b96a014c..72e053c8a56a 100644
---- a/pkgs/development/python-modules/pandas/default.nix
-+++ b/pkgs/development/python-modules/pandas/default.nix
-@@ -28,13 +28,13 @@
- 
- buildPythonPackage rec {
-   pname = "pandas";
--  version = "1.4.4";
-+  version = "1.5.2";
-   format = "setuptools";
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-q2wNc4YXtnUYPl8o2zK1FItpStm7oKQMPqJtlrQx22c=";
-+    hash = "sha256-IguY0VzuCyzYOaY1i9Hyc9A1a/lkwaGusy1H2wIVSIs=";
-   };
- 
-   nativeBuildInputs = [ cython ];
-@@ -96,6 +96,8 @@ buildPythonPackage rec {
-     # than expected, e.g. on amd64 with FMA or on arm64
-     # https://github.com/pandas-dev/pandas/issues/38921
-     "test_rolling_var_numerical_issues"
-+    # Requires mathplotlib
-+    "test_subset_for_boolean_cols"
-   ] ++ lib.optionals stdenv.isDarwin [
-     "test_locale"
-     "test_clipboard"
+  1 package marked as broken and skipped:
+
+- moz-phab
+
+  2 packages failed to build:
+
+- gns3-gui
+- gns3-server
+
+  25 packages built:
+
+- alerta-server
+- cura
+- home-assistant-component-tests.sentry
+- moodle-dl
+- mozphab
+- netbox
+- octoprint
+- python310Packages.dalle-mini
+- python310Packages.django-rq
+- python310Packages.sentry-sdk
+- python310Packages.spacy
+- python310Packages.spacy-loggers
+- python310Packages.spacy-transformers
+- python310Packages.textacy
+- python310Packages.wandb
+- python39Packages.dalle-mini
+- python39Packages.django-rq
+- python39Packages.sentry-sdk
+- python39Packages.spacy
+- python39Packages.spacy-loggers
+- python39Packages.spacy-transformers
+- python39Packages.textacy
+- python39Packages.wandb
+- skytemple
+- tribler
