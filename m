@@ -1,12 +1,12 @@
 From: "BeneSim" <BeneSim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] photoprism: init at 221102-905925b4d
-Date: Sat, 19 Nov 2022 12:19:41 +0000
-Message-ID: <199674.rc1027083225@nixpkgs.nixlore.dev>
+Date: Sat, 19 Nov 2022 12:28:51 +0000
+Message-ID: <199674.rc1027084136@nixpkgs.nixlore.dev>
 In-Reply-To: <199674.rc1027007332@nixpkgs.nixlore.dev>
 References: <199674@nixpkgs.nixlore.dev> <199674.rc1027007332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199674#discussion_r1027083225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199674#discussion_r1027084136
 X-GitHub-Login: BeneSim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  passthru.tests.photoprism = nixosTests.photoprism;
 
-Oh, you are correct. Guess this is a leftover from the previous PRs with an attached nixos module.
-
-Thanks you! I'll fix that :)
+https://github.com/NixOS/nixpkgs/pull/201889
