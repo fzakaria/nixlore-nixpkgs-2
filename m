@@ -1,40 +1,57 @@
-From: "laalsaas" <laalsaas@users.noreply.github.com>
+From: "laalsaas" <laalsaas@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] noto-fonts-lgc-plus: init at 20201206-phase3
-Date: Sat, 19 Nov 2022 18:39:06 +0000
-Message-ID: <201951@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] noto-fonts: 2020-01-23 -> v20201206-phase3
+Date: Sat, 19 Nov 2022 18:39:07 +0000
+Message-ID: <201951.patch.31f5f62c5093@nixpkgs.nixlore.dev>
+In-Reply-To: <201951@nixpkgs.nixlore.dev>
+References: <201951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201951/commits/31f5f62c50931addae2a0f3de4e7a89521b284f7
 X-GitHub-Login: laalsaas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-This is an effort to save users from installing every single noto-font on their system, making font selection in some programs almost unusable.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/201951
-base-commit: d154d50e2c1cd54a0097e57fcb7a9aecfc3cbf96
+ pkgs/data/fonts/noto-fonts/default.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/data/fonts/noto-fonts/default.nix b/pkgs/data/fonts/noto-fonts/default.nix
+index 019ed1f371c0..1a875a853b18 100644
+--- a/pkgs/data/fonts/noto-fonts/default.nix
++++ b/pkgs/data/fonts/noto-fonts/default.nix
+@@ -15,15 +15,15 @@
+ 
+ let
+   mkNoto = { pname, weights }:
+-    stdenvNoCC.mkDerivation {
++    stdenvNoCC.mkDerivation rec {
+       inherit pname;
+-      version = "2020-01-23";
++      version = "v20201206-phase3";
+ 
+       src = fetchFromGitHub {
+         owner = "googlefonts";
+         repo = "noto-fonts";
+-        rev = "f4726a2ec36169abd02a6d8abe67c8ff0236f6d8";
+-        sha256 = "0zc1r7zph62qmvzxqfflsprazjf6x1qnwc2ma27kyzh6v36gaykw";
++        rev = version;
++        hash = "sha256-x60RvCRFLoGe0CNvswROnDkIsUFbWH+/laN8q2qkUPk=";
+       };
+ 
+       installPhase = ''
+@@ -33,10 +33,10 @@ let
+         #
+         # TODO: install OpenType, variable versions?
+         local out_ttf=$out/share/fonts/truetype/noto
+-        install -m444 -Dt $out_ttf phaseIII_only/unhinted/ttf/*/*-${weights}.ttf
+-        install -m444 -Dt $out_ttf phaseIII_only/hinted/ttf/*/*-${weights}.ttf
+-        install -m444 -Dt $out_ttf unhinted/*/*-${weights}.ttf
+-        install -m444 -Dt $out_ttf hinted/*/*-${weights}.ttf
++        install -m444 -Dt $out_ttf archive/unhinted/*/*-${weights}.ttf
++        install -m444 -Dt $out_ttf archive/hinted/*/*-${weights}.ttf
++        install -m444 -Dt $out_ttf unhinted/*/*/*-${weights}.ttf
++        install -m444 -Dt $out_ttf hinted/*/*/*-${weights}.ttf
+       '';
+ 
+       meta = with lib; {
