@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensnitch: Fix build with Go > 1.17
-Date: Sun, 20 Nov 2022 19:11:38 +0000
-Message-ID: <201947.c1321217462@nixpkgs.nixlore.dev>
-In-Reply-To: <201947@nixpkgs.nixlore.dev>
-References: <201947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxcrypt: 4.4.31 -> 4.4.33
+Date: Sun, 20 Nov 2022 19:17:55 +0000
+Message-ID: <201653.merged.1668971875@nixpkgs.nixlore.dev>
+In-Reply-To: <201653@nixpkgs.nixlore.dev>
+References: <201653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201947#issuecomment-1321217462
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201653
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream bug report https://github.com/evilsocket/opensnitch/issues/770
+Merged into staging as 5e9519e3b3b9e9f8131655e9679878e7df6ff55e.
