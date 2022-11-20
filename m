@@ -1,27 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] Various buildNpmPackage fixes
-Date: Sat, 19 Nov 2022 21:45:54 +0000
-Message-ID: <200470.rc1027147219@nixpkgs.nixlore.dev>
-In-Reply-To: <200470.patch.6d154cd2744d@nixpkgs.nixlore.dev>
-References: <200470@nixpkgs.nixlore.dev> <200470.patch.6d154cd2744d@nixpkgs.nixlore.dev>
+Date: Sun, 20 Nov 2022 01:02:20 +0000
+Message-ID: <200470.c1321004268@nixpkgs.nixlore.dev>
+In-Reply-To: <200470@nixpkgs.nixlore.dev>
+References: <200470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200470#discussion_r1027147219
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200470#issuecomment-1321004268
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-npm-deps/src/main.rs b/pkgs/build-support/node/fetch-npm-deps/src/main.rs
-> @@ -225,31 +354,89 @@ fn main() -> anyhow::Result<()> {
-> [...]
-> +                    .args([
-> +                        "--sort=name",
-> +                        "--mtime=0",
-> +                        "--owner=0",
-> +                        "--group=0",
-> +                        "--numeric-owner",
-> +                        "--format=gnu",
-> +                        "--use-compress-program=gzip -n",
+> @reckenrode @delroth @mweinelt @lilyinstarlight Please test your packages with these new commits, note that this requires a hash change (see the descriptions of [e543e08](https://github.com/NixOS/nixpkgs/commit/e543e08fd589a49c841eb9f74aa1354eae114984) and [718616f](https://github.com/NixOS/nixpkgs/commit/718616f78ca67c243af0dec0c35ee13b830546d5) if you want to know why).
 
-I think I can actually make this two lines, which would probably read better.
+Regenerated the `npmDepsHash` and `nix build` the derivation successfully.
