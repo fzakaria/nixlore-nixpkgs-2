@@ -1,17 +1,15 @@
-From: "jordanisaacs" <jordanisaacs@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waylock: init at 0.4.2
-Date: Sun, 20 Nov 2022 23:04:47 +0000
-Message-ID: <201981.c1321268473@nixpkgs.nixlore.dev>
-In-Reply-To: <201981@nixpkgs.nixlore.dev>
-References: <201981@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_exempi:_2.5.1_=E2=86=92_2.6.2?=
+Date: Sun, 20 Nov 2022 23:14:18 +0000
+Message-ID: <201979.merged.1668986058@nixpkgs.nixlore.dev>
+In-Reply-To: <201979@nixpkgs.nixlore.dev>
+References: <201979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201981#issuecomment-1321268473
-X-GitHub-Login: jordanisaacs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201979
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please use a separate commit to add yourself to the list of maintainers, see: https://nixos.org/manual/nixpkgs/stable/#var-meta-maintainers
-
-Fixed.
+Merged into master as a800d26242387cfc069e9f3e262ff7814b291b3e.
