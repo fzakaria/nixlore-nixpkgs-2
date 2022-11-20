@@ -1,15 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] qt6: add darwin support
-Date: Sun, 20 Nov 2022 14:14:37 +0000
-Message-ID: <202015.c1321144473@nixpkgs.nixlore.dev>
+Date: Sun, 20 Nov 2022 14:17:15 +0000
+Message-ID: <202015.rc1027297852@nixpkgs.nixlore.dev>
 In-Reply-To: <202015@nixpkgs.nixlore.dev>
 References: <202015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#issuecomment-1321144473
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#discussion_r1027297852
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to master and fixed both `calcmysky` and `qt6Packages.qxlsx`.
+> diff --git a/pkgs/applications/science/astronomy/calcmysky/default.nix b/pkgs/applications/science/astronomy/calcmysky/default.nix
+> @@ -20,7 +23,8 @@ stdenv.mkDerivation rec {
+>    };
+>  
+>    nativeBuildInputs = [ cmake wrapQtAppsHook ];
+> -  buildInputs = [ glm eigen qtbase ];
+> +  buildInputs = [ glm eigen qtbase ]
+> +    ++ lib.optionals stdenv.isDarwin [ AGL AppKit OpenGL ];
+
+Or can we move these frameworks to `propagatedBuildInputs` of qtbase, saving us the trouble of specifying them in every downstream package?
