@@ -1,24 +1,31 @@
-From: "das-g" <das-g@users.noreply.github.com>
+From: "jmgilman" <jmgilman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kmymoney: switch from qtwebkit to qtwebengine
-Date: Sun, 20 Nov 2022 21:56:55 +0000
-Message-ID: <201953.rc1027360082@nixpkgs.nixlore.dev>
-In-Reply-To: <201953.rc1027133024@nixpkgs.nixlore.dev>
-References: <201953@nixpkgs.nixlore.dev> <201953.rc1027133024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trival-builders: add pre and post build hooks to runCommandWith
+Date: Sun, 20 Nov 2022 22:10:08 +0000
+Message-ID: <201844.c1321256477@nixpkgs.nixlore.dev>
+In-Reply-To: <201844@nixpkgs.nixlore.dev>
+References: <201844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201953#discussion_r1027360082
-X-GitHub-Login: das-g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201844#issuecomment-1321256477
+X-GitHub-Login: jmgilman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/alkimia/default.nix b/pkgs/development/libraries/alkimia/default.nix
-> @@ -14,7 +14,7 @@ mkDerivation rec {
->  
->    nativeBuildInputs = [ extra-cmake-modules doxygen graphviz ];
->  
-> -  buildInputs = [ qtbase qtwebkit kdelibs4support plasma-framework knewstuff kpackage ];
-> +  buildInputs = [ qtbase qtwebengine kdelibs4support plasma-framework knewstuff kpackage ];
+I think the goal is providing the possibility of adding additional logic to existing invocations of `runCommand` _without_ having to add the the boilerplate `runHook ...` in `buildCommand`. 
 
-https://github.com/NixOS/nixpkgs/blob/8d9eab433a0c23f25a7bdeb9e56b6170b0eeb9fb/pkgs/development/libraries/alkimia/default.nix#L17-L20
-[change to previously reviewed version](https://github.com/NixOS/nixpkgs/compare/0f7f6dcda585ca530e251ab68b17971c7bd76c32..8d9eab433a0c23f25a7bdeb9e56b6170b0eeb9fb)
+For example, the original motivation for this change came from the desire to dynamically modify the `formats.*` functions. By adding an additional argument for passing derivation options, someone could add post/pre build hooks in order to modify the output accordingly. With the current implementation, the functions would also explicitly have to add the `runHook` into the existing command, i.e.:
+
+```
+    generate = name: value: pkgs.callPackage ({ runCommand, remarshal }: runCommand name {
+      nativeBuildInputs = [ remarshal ];
+      value = builtins.toJSON value;
+      passAsFile = [ "value" ];
+    } ''
+      runHook preBuild
+      json2yaml "$valuePath" "$out"
+      runHook postBuild
+    '') {};
+```
+
+Perhaps hooks are the wrong tool for the job here. For clarification, my suggestion is to *not* add the other phases because the goal isn't parity with `mkDerivation`, but rather introducing *any* sort of way to dynamically affect `runCommand` outside of mangling the `buildCommand` text.
