@@ -1,17 +1,23 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub2_full: turn into alias
-Date: Sun, 20 Nov 2022 23:45:16 +0000
-Message-ID: <201709.c1321279092@nixpkgs.nixlore.dev>
-In-Reply-To: <201709@nixpkgs.nixlore.dev>
-References: <201709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages: fixes
+Date: Sun, 20 Nov 2022 23:47:42 +0000
+Message-ID: <202050.rc1027376610@nixpkgs.nixlore.dev>
+In-Reply-To: <202050.patch.216efb0d9c52@nixpkgs.nixlore.dev>
+References: <202050@nixpkgs.nixlore.dev> <202050.patch.216efb0d9c52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201709#issuecomment-1321279092
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202050#discussion_r1027376610
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we sadly don't have anything like that for aliases yet.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14252,13 +14252,11 @@ with pkgs;
+>  
+>    haskell = callPackage ./haskell-packages.nix { };
+>  
+> -  # Please update doc/languages-frameworks/haskell.section.md, “Our
+> -  # current default compiler is”, if you bump this:
 
-Maybe https://github.com/NixOS/rfcs/pull/127 has a solution for it, but it's been a while since I've read that & don't know the current state of it.
+This has been moved to https://haskell4nix.readthedocs.io/nixpkgs-users-guide.html, which still says 8.10.x. It would probably be better not to hardcode the current default in the docs and instead give instructions on finding out the default compiler version.
