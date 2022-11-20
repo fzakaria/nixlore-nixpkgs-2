@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] qt6: add darwin support
-Date: Sun, 20 Nov 2022 14:28:17 +0000
-Message-ID: <202015.rc1027299487@nixpkgs.nixlore.dev>
+Date: Sun, 20 Nov 2022 14:32:45 +0000
+Message-ID: <202015.rc1027300190@nixpkgs.nixlore.dev>
 In-Reply-To: <202015.rc1027297852@nixpkgs.nixlore.dev>
 References: <202015@nixpkgs.nixlore.dev> <202015.rc1027297852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#discussion_r1027299487
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#discussion_r1027300190
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  buildInputs = [ glm eigen qtbase ]
 > +    ++ lib.optionals stdenv.isDarwin [ AGL AppKit OpenGL ];
 
-I felt like the Qt 5 maintainers [didn't really want to propagate them](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/qt-5/modules/qtbase.nix#L54). I also don't know to what extent Darwin frameworks should be propagated in qtbase...
+That's fine, just leave it as is, we can figure this out later.
