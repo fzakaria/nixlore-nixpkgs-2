@@ -1,37 +1,34 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] androidenv: use emulator from the path that makes it find qemu
-Date: Sun, 20 Nov 2022 20:28:00 +0000
-Message-ID: <202088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] androidenv: use emulator from the path that makes it find qemu
+Date: Sun, 20 Nov 2022 20:28:01 +0000
+Message-ID: <202088.patch.d0e691c9fee7@nixpkgs.nixlore.dev>
+In-Reply-To: <202088@nixpkgs.nixlore.dev>
+References: <202088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202088/commits/d0e691c9fee72b55fa4ecfe88e72cdd696e08100
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-The emulator looks for qemu in a path relative to itself. So the version in /tools/ is broken, and only the other version in /emulator/ is actually working.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable: manually and only `emulator`, could not find related nixos tests (which makes sense given emulator was crashing failing to find qemu anyway)
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202088
-base-commit: f75ebf5894b435f8842152bb50e65fb67e93584d
+ .../mobile/androidenv/compose-android-packages.nix           | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/mobile/androidenv/compose-android-packages.nix b/pkgs/development/mobile/androidenv/compose-android-packages.nix
+index 217922886df8..6b5752258bb8 100644
+--- a/pkgs/development/mobile/androidenv/compose-android-packages.nix
++++ b/pkgs/development/mobile/androidenv/compose-android-packages.nix
+@@ -312,6 +312,11 @@ rec {
+           ln -s $i $out/bin
+       done
+ 
++      ${lib.optionalString includeEmulator ''
++        rm $out/bin/emulator
++        ln -s $out/libexec/android-sdk/emulator/emulator $out/bin
++      ''}
++
+       # Write licenses
+       mkdir -p licenses
+       ${lib.concatMapStrings (licenseName:
