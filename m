@@ -1,61 +1,52 @@
-From: "Vincent Haupert" <mail@vincent-haupert.de>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] github-runner: support `aarch64-darwin`
-Date: Sun, 20 Nov 2022 11:58:58 +0000
-Message-ID: <202035.patch.8262b08df041@nixpkgs.nixlore.dev>
-In-Reply-To: <202035@nixpkgs.nixlore.dev>
-References: <202035@nixpkgs.nixlore.dev>
+Subject: nixos/grub: can only be installed into an EFI partition mounted /boot
+Date: Sun, 20 Nov 2022 11:59:15 +0000
+Message-ID: <202036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202035/commits/8262b08df041b4284d5408d90af0834495af8c72
-X-GitHub-Login: veehaitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202036
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/github-runner/default.nix    | 4 ++++
- pkgs/top-level/all-packages.nix                               | 4 +++-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+### Describe the bug
+A clear and concise description of what the bug is.
 
-diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-index 2f4cb7c411f3..84c9c9268496 100644
---- a/pkgs/development/tools/continuous-integration/github-runner/default.nix
-+++ b/pkgs/development/tools/continuous-integration/github-runner/default.nix
-@@ -1,4 +1,5 @@
- { autoPatchelfHook
-+, autoSignDarwinBinariesHook
- , coreutils
- , curl
- , dotnetCorePackages
-@@ -40,6 +41,7 @@ let
-     "x86_64-linux" = "linux-x64";
-     "aarch64-linux" = "linux-arm64";
-     "x86_64-darwin" = "osx-x64";
-+    "aarch64-darwin" = "osx-arm64";
-   };
-   runtimeId = runtimeIds.${stdenv.system};
-   fakeSha1 = "0000000000000000000000000000000000000000";
-@@ -63,6 +65,8 @@ stdenv.mkDerivation rec {
-     makeWrapper
-   ] ++ lib.optionals stdenv.isLinux [
-     autoPatchelfHook
-+  ] ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [
-+    autoSignDarwinBinariesHook
-   ];
- 
-   buildInputs = [
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 783bbd1ff696..274ec8a6c55f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7198,7 +7198,9 @@ with pkgs;
- 
-   github-backup = callPackage ../tools/misc/github-backup { };
- 
--  github-runner = callPackage ../development/tools/continuous-integration/github-runner { };
-+  github-runner = callPackage ../development/tools/continuous-integration/github-runner {
-+     inherit (darwin) autoSignDarwinBinariesHook;
-+  };
- 
-   gitkraken = callPackage ../applications/version-management/gitkraken { };
- 
+Having the boot/EFI partition anywhere but /boot results in the GRUB installer ignoring it and then putting bad paths in grub.cfg because it thinks /boot is part of the rootfs:
+```
+  linux ($drive1)/Root/boot/kernels/f6825zhvwwhwfchvf7br0pp5n96wpk41-linux-5.15.77-Image init=/nix/store/cn9k3fjs5vrdb38xd9h5pa2glifmx9ba-nixos-system-URANOS-22.11.git.c6818ce7b1f/init transparent_hugepage=always loglevel=4
+  initrd ($drive1)/Root/boot/kernels/fcp98nnb5hij9fya4bvxnjzmzly2258g-initrd-linux-5.15.77-initrd
+```
+(`Root` is my rootfs btrfs subvolume, this would be correct if I didn't have a separate boot subvolume.)
+
+Correct paths would be:
+```
+  linux ($drive1)//kernels/f6825zhvwwhwfchvf7br0pp5n96wpk41-linux-5.15.77-Image init=/nix/store/3kgj243l5s0n7qkb1pl2628bm3fn6kp6-nixos-system-URANOS-22.11.git.c6818ce7b1f/init transparent_hugepage=always loglevel=4
+  initrd ($drive1)//kernels/fcp98nnb5hij9fya4bvxnjzmzly2258g-initrd-linux-5.15.77-initrd
+```
+This even happens when `/boot` is a symlink to a different place.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Have nothing mounted at `/boot`
+2. Have `boot.loader.efi.efiSysMountPoint` set to something other than `/boot`
+3. Have a fat32 partition mounted at that other place
+
+### Expected behavior
+A clear and concise description of what you expected to happen.
+
+It should install bootloader and kernels to the declared mount point rather than trying to use `/boot`.
+
+### Notify maintainers
+
+cc @nh2
+
+cc @samueldr (You have a setup similar to mine and probably also have your boot directory mounted elsewhere)
+
+### Metadata
+
+667e5581d16745bcda791300ae7e2d73f49fff25
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/202036
