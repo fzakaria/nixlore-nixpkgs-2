@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc-gateway: 2.13.0 -> 2.14.0
-Date: Sun, 20 Nov 2022 01:41:49 +0000
-Message-ID: <201843.merged.1668908509@nixpkgs.nixlore.dev>
-In-Reply-To: <201843@nixpkgs.nixlore.dev>
-References: <201843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Elisp updates
+Date: Sun, 20 Nov 2022 01:42:00 +0000
+Message-ID: <201960.merged.1668908520@nixpkgs.nixlore.dev>
+In-Reply-To: <201960@nixpkgs.nixlore.dev>
+References: <201960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201843
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201960
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5443a911607f867e3f1f47b011566de1589eed1.
+Merged into master as 895fba7443b253ee7e69c1a67b4a02f3c3869d92.
