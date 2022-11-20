@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "gdamjan" <gdamjan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nixos/grafana: documentation/warning improvements after #191768
-Date: Sun, 20 Nov 2022 19:08:51 +0000
-Message-ID: <199150.c1321216659@nixpkgs.nixlore.dev>
-In-Reply-To: <199150@nixpkgs.nixlore.dev>
-References: <199150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go2tv: init at 1.13.0
+Date: Sun, 20 Nov 2022 19:15:06 +0000
+Message-ID: <199231.c1321218568@nixpkgs.nixlore.dev>
+In-Reply-To: <199231@nixpkgs.nixlore.dev>
+References: <199231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199150#issuecomment-1321216659
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199231#issuecomment-1321218568
+X-GitHub-Login: gdamjan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So it just occurred to me that it should most likely be possible to allow both YAML and Nix configurations simultaneously (when keeping the current option-structure inside `provisioning.alerting`). However, this should be implemented in a follow-up. This change ensures a smooth migration to the new module and thus should be part of the new release branch tomorrow, so I'll merge as soon as CI is finished.
+maybe @alexballas has an idea why the build fails
+
+only thing I've found is:
+```
+2017-12-22  Wenson Hsieh  <wenson_hsieh@apple.com>
+
+        Unreviewed, try to fix the Sierra build after r226277.
+
+        The macOS 10.12 SDK does not know about NSControlStateValue and some types of NSLevelIndicatorStyles, so these
+        need to be declared in a separate section in AppKitCompatibilityDeclarations.h (rather than in the < macOS 10.12
+        SDK #ifdef).
+
+        * wtf/mac/AppKitCompatibilityDeclarations.h:```
