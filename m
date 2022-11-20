@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dotnetCorePackages.dotnet_8: build from source
-Date: Thu, 17 Nov 2022 15:09:49 +0000
-Message-ID: <190129.c1318777172@nixpkgs.nixlore.dev>
-In-Reply-To: <190129@nixpkgs.nixlore.dev>
-References: <190129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka-bin: 16.0.0 -> 16.3.6
+Date: Sun, 20 Nov 2022 19:13:56 +0000
+Message-ID: <190232.merged.1668971636@nixpkgs.nixlore.dev>
+In-Reply-To: <190232@nixpkgs.nixlore.dev>
+References: <190232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190129#issuecomment-1318777172
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/190232
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently waiting on #194276 before I can update this.
+Merged into master as af12a07591b9cc14cb89c09dcb56a21f2b6fdda6.
