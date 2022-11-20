@@ -1,41 +1,55 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] plasma-framework, kconfig: 5.100.0 -> 5.100.1
-Date: Sun, 20 Nov 2022 07:24:20 +0000
-Message-ID: <202019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plasma-framework, kconfig: 5.100.0 -> 5.100.1
+Date: Sun, 20 Nov 2022 07:24:21 +0000
+Message-ID: <202019.patch.3827a60a7f48@nixpkgs.nixlore.dev>
+In-Reply-To: <202019@nixpkgs.nixlore.dev>
+References: <202019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202019/commits/3827a60a7f48d4012fc515a3edff5f167d367182
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Hotfix for weird looking sliders.
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202019
-base-commit: 1c8216d074c669d05b611bede7c24356232156c4
+ .../libraries/kde-frameworks/srcs.nix            | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/libraries/kde-frameworks/srcs.nix b/pkgs/development/libraries/kde-frameworks/srcs.nix
+index 66853a1c3744..c6ae8457517c 100644
+--- a/pkgs/development/libraries/kde-frameworks/srcs.nix
++++ b/pkgs/development/libraries/kde-frameworks/srcs.nix
+@@ -132,11 +132,11 @@
+     };
+   };
+   kconfig = {
+-    version = "5.100.0";
++    version = "5.100.1";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.100/kconfig-5.100.0.tar.xz";
+-      sha256 = "08f93na14s9zcwl6vfk9ix4jm1lwcmalh4yyf6m3p5ga5fd39vbs";
+-      name = "kconfig-5.100.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.100/kconfig-5.100.1.tar.xz";
++      sha256 = "1nl2ibqxgjd2zppiibnsvdpp5ci8ydz8i685gfgji3jfsx8pkfwb";
++      name = "kconfig-5.100.1.tar.xz";
+     };
+   };
+   kconfigwidgets = {
+@@ -596,11 +596,11 @@
+     };
+   };
+   plasma-framework = {
+-    version = "5.100.0";
++    version = "5.100.1";
+     src = fetchurl {
+-      url = "${mirror}/stable/frameworks/5.100/plasma-framework-5.100.0.tar.xz";
+-      sha256 = "101jqybbzl6cnfh3w6gghd0916kbdwxqn1086q9i2fnvg503cxk4";
+-      name = "plasma-framework-5.100.0.tar.xz";
++      url = "${mirror}/stable/frameworks/5.100/plasma-framework-5.100.1.tar.xz";
++      sha256 = "18ddniihbj26gz3lqh36xghwdszwgazkvpgr1bghb8bk0y90m52k";
++      name = "plasma-framework-5.100.1.tar.xz";
+     };
+   };
+   prison = {
