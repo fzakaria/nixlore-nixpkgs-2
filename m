@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] notepadqq: 1.4.8 -> 2.0.0-beta
-Date: Sun, 20 Nov 2022 22:36:09 +0000
-Message-ID: <202075.r1187333165@nixpkgs.nixlore.dev>
-In-Reply-To: <202075@nixpkgs.nixlore.dev>
-References: <202075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Openshot: update dependencies
+Date: Sun, 20 Nov 2022 22:39:47 +0000
+Message-ID: <202059.merged.1668983987@nixpkgs.nixlore.dev>
+In-Reply-To: <202059@nixpkgs.nixlore.dev>
+References: <202059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202075#pullrequestreview-1187333165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202059
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 4ac663b8c22d9b915ce46fd862c7c0f5c44d7fc3.
