@@ -1,32 +1,30 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixVersions.nix_2_10: add non-existing output patch
-Date: Sun, 20 Nov 2022 21:41:41 +0000
-Message-ID: <202096.patch.5c45e5d3d9d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixVersions.nix_2_9: add non-existing output patch
+Date: Sun, 20 Nov 2022 21:41:42 +0000
+Message-ID: <202096.patch.da14dfafd9a7@nixpkgs.nixlore.dev>
 In-Reply-To: <202096@nixpkgs.nixlore.dev>
 References: <202096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202096/commits/5c45e5d3d9d839e43e1d947d11dee2555b3d88f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202096/commits/da14dfafd9a740a01464ab2f42d04d0bd7825459
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/package-management/nix/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/tools/package-management/nix/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 53d744d34b3c..7ec91bef1d68 100644
+index 7ec91bef1d68..c2d016a1bc33 100644
 --- a/pkgs/tools/package-management/nix/default.nix
 +++ b/pkgs/tools/package-management/nix/default.nix
-@@ -86,7 +86,15 @@ in lib.makeExtensible (self: {
-   nix_2_10 = common {
-     version = "2.10.3";
-     sha256 = "sha256-B9EyDUz/9tlcWwf24lwxCFmkxuPTVW7HFYvp0C4xGbc=";
--    patches = [ ./patches/flaky-tests.patch ];
+@@ -81,6 +81,14 @@ in lib.makeExtensible (self: {
+   nix_2_9 = common {
+     version = "2.9.2";
+     sha256 = "sha256-uZCaBo9rdWRO/AlQMvVVjpAwzYijB2H5KKQqde6eHkg=";
 +    patches = [
-+      ./patches/flaky-tests.patch
 +      (fetchpatch {
 +        # https://github.com/NixOS/nix/pull/7283
 +        name = "fix-requires-non-existing-output.patch";
@@ -36,4 +34,4 @@ index 53d744d34b3c..7ec91bef1d68 100644
 +    ];
    };
  
-   nix_2_11 = common {
+   nix_2_10 = common {
