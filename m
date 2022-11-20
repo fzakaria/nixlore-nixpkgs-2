@@ -1,51 +1,30 @@
-From: "HarHarLinks" <HarHarLinks@users.noreply.github.com>
+From: "Kim Brose" <2803622+HarHarLinks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Update unifi.nix
-Date: Sun, 20 Nov 2022 13:29:26 +0000
-Message-ID: <202048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update unifi.nix
+Date: Sun, 20 Nov 2022 13:29:27 +0000
+Message-ID: <202048.patch.960476dcb287@nixpkgs.nixlore.dev>
+In-Reply-To: <202048@nixpkgs.nixlore.dev>
+References: <202048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202048/commits/960476dcb2870c9db0866ffcc818b0fa2979f8f8
 X-GitHub-Login: HarHarLinks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Open missing firewall port automatically:
-
-Port 8443 used for application GUI/API as seen in a web browser.
-
-Before this change, 8080 was already exposed, however it 302-redirects to 8443, which was formerly not opened.
-
-This change meets the upstream expectation in that sense.
-
-###### Things done
-
-Include port 8443 in the list of ports to automatically open.
-
-I have not tested this change done is this way - this PR is based of the experience of manually opening said port.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202048
-base-commit: 8181233059a8caf6f7bde1172c042a42883ecb56
+ nixos/modules/services/networking/unifi.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
+index d30f7c89633b..f9fc6c432065 100644
+--- a/nixos/modules/services/networking/unifi.nix
++++ b/nixos/modules/services/networking/unifi.nix
+@@ -97,6 +97,7 @@ in
+       # https://help.ubnt.com/hc/en-us/articles/218506997
+       allowedTCPPorts = [
+         8080  # Port for UAP to inform controller.
++        8443  # Port used for application GUI/API as seen in a web browser.
+         8880  # Port for HTTP portal redirect, if guest portal is enabled.
+         8843  # Port for HTTPS portal redirect, ditto.
+         6789  # Port for UniFi mobile speed test.
