@@ -1,48 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.asyauth: 0.0.6 -> 0.0.7
-Date: Sun, 20 Nov 2022 20:46:08 +0000
-Message-ID: <202091.patch.8ad2c9538bda@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.msldap: 0.4.6 -> 0.4.7
+Date: Sun, 20 Nov 2022 20:46:09 +0000
+Message-ID: <202091.patch.15c029caf1eb@nixpkgs.nixlore.dev>
 In-Reply-To: <202091@nixpkgs.nixlore.dev>
 References: <202091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202091/commits/8ad2c9538bdaebd3c82ad4cc714ee26c2525a4d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202091/commits/15c029caf1ebdbb354269306602e13aaf4065675
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/skelsec/asyauth/releases/tag/0.0.7
+https://github.com/skelsec/msldap/releases/tag/0.4.7
 ---
- pkgs/development/python-modules/asyauth/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/msldap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asyauth/default.nix b/pkgs/development/python-modules/asyauth/default.nix
-index ca276bc37e8b..4ac397875ec9 100644
---- a/pkgs/development/python-modules/asyauth/default.nix
-+++ b/pkgs/development/python-modules/asyauth/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/msldap/default.nix b/pkgs/development/python-modules/msldap/default.nix
+index 14677ab5ac00..4afd120430b8 100644
+--- a/pkgs/development/python-modules/msldap/default.nix
++++ b/pkgs/development/python-modules/msldap/default.nix
+@@ -14,14 +14,14 @@
  
  buildPythonPackage rec {
-   pname = "asyauth";
--  version = "0.0.6";
-+  version = "0.0.7";
+   pname = "msldap";
+-  version = "0.4.6";
++  version = "0.4.7";
    format = "setuptools";
  
    disabled = pythonOlder "3.7";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-XUUeZ8yqnZEMj3fCtq8YrZJH6Ci77f2OKXcCIHMbY8w=";
-+    hash = "sha256-a4M2I+xIla+S3Hi5F+AZpZRicTp7EycGRWWldVyAV8E=";
+-    hash = "sha256-iiAtylJIzcfNyh1d92wA1oOYk7UWdD/F0sWtlAMMv2g=";
++    hash = "sha256-WMMqNSRDBwPQ/1ACgtuSvA50j+xNyjnxl7rTbx3uQ1w=";
    };
  
    propagatedBuildInputs = [
-@@ -37,6 +37,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Unified authentication library";
-     homepage = "https://github.com/skelsec/asyauth";
-+    changelog = "https://github.com/skelsec/asyauth/releases/tag/${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };
