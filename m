@@ -1,71 +1,54 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "Shawn8901" <shawn8901@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qt6.qtwebengine: remove no longer needed patch
+Subject: [PATCH 1/1] nixos/prometheus-pve-exporter: Use LoadCredentials to make configFiles readable to DynamicUser
 Date: Sun, 20 Nov 2022 20:27:04 +0000
-Message-ID: <202086.patch.d4eb8afee2bc@nixpkgs.nixlore.dev>
-In-Reply-To: <202086@nixpkgs.nixlore.dev>
-References: <202086@nixpkgs.nixlore.dev>
+Message-ID: <202087.patch.5ed08d83f71a@nixpkgs.nixlore.dev>
+In-Reply-To: <202087@nixpkgs.nixlore.dev>
+References: <202087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202086/commits/d4eb8afee2bc0a8f549fba282d5a33de55107e74
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202087/commits/5ed08d83f71a7eea1963fb77f1f1f3092e3a001d
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/qt-6/modules/qtwebengine.nix    |  6 ----
- .../qt-6/patches/qtwebengine-fix.patch        | 28 -------------------
- 2 files changed, 34 deletions(-)
- delete mode 100644 pkgs/development/libraries/qt-6/patches/qtwebengine-fix.patch
+ .../services/monitoring/prometheus/exporters/pve.nix      | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-index f7bdd2543b0e..f8f52763496a 100644
---- a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-@@ -94,12 +94,6 @@ qtModule {
-   # which cannot be set at the same time as -Wformat-security
-   hardeningDisable = [ "format" ];
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/pve.nix b/nixos/modules/services/monitoring/prometheus/exporters/pve.nix
+index 8e2573d084bc..e02acad3ecd1 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/pve.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/pve.nix
+@@ -10,7 +10,7 @@ let
+     text = "default:";
+   };
  
--  patches = [
--    # fixes consistent crashing in github on 6.4.0, can probably remove when there is a patch release
--    # https://codereview.qt-project.org/c/qt/qtwebengine/+/436316
--    ../patches/qtwebengine-fix.patch
--  ];
--
-   postPatch = ''
-     # Patch Chromium build tools
-     (
-diff --git a/pkgs/development/libraries/qt-6/patches/qtwebengine-fix.patch b/pkgs/development/libraries/qt-6/patches/qtwebengine-fix.patch
-deleted file mode 100644
-index 672421ed43d4..000000000000
---- a/pkgs/development/libraries/qt-6/patches/qtwebengine-fix.patch
-+++ /dev/null
-@@ -1,28 +0,0 @@
--From 81bf140583f7b7bf13cc8dd522e1ca2aba873fc4 Mon Sep 17 00:00:00 2001
--From: Martin Negyokru <negyokru@inf.u-szeged.hu>
--Date: Mon, 03 Oct 2022 12:20:00 +0200
--Subject: [PATCH] Do not intercept websocket connection when there is no associated frame
--
--This fix is based on chrome's implementation.
--
--Fixes: QTBUG-107144
--Change-Id: If042e4156b8a4bdb27a210c4db94e3a6198aed7d
--Reviewed-by: Allan Sandfeld Jensen <allan.jensen@qt.io>
--(cherry picked from commit 64b7da9dab82713fdcb2e03d8a2715421eae5685)
--Reviewed-by: Qt Cherry-pick Bot <cherrypick_bot@qt-project.org>
-----
--
--diff --git a/src/core/content_browser_client_qt.cpp b/src/core/content_browser_client_qt.cpp
--index 020ae91..99a3aa3 100644
----- a/src/core/content_browser_client_qt.cpp
--+++ b/src/core/content_browser_client_qt.cpp
--@@ -1237,8 +1237,7 @@
-- 
-- bool ContentBrowserClientQt::WillInterceptWebSocket(content::RenderFrameHost *frame)
-- {
---    Q_UNUSED(frame);
---    return true; // It is probably not worth it to only intercept when interceptors are installed
--+    return frame != nullptr;
-- }
-- 
-- QWebEngineUrlRequestInterceptor *getProfileInterceptorFromFrame(content::RenderFrameHost *frame)
+-  computedConfigFile = "${if cfg.configFile == null then emptyConfigFile else cfg.configFile}";
++  computedConfigFile = if cfg.configFile == null then emptyConfigFile else cfg.configFile;
+ in
+ {
+   port = 9221;
+@@ -100,6 +100,8 @@ in
+   };
+   serviceOpts = {
+     serviceConfig = {
++      DynamicUser = cfg.environmentFile == null;
++      LoadCredential = "configFile:${computedConfigFile}";
+       ExecStart = ''
+         ${cfg.package}/bin/pve_exporter \
+           --${if cfg.collectors.status == true then "" else "no-"}collector.status \
+@@ -108,11 +110,11 @@ in
+           --${if cfg.collectors.cluster == true then "" else "no-"}collector.cluster \
+           --${if cfg.collectors.resources == true then "" else "no-"}collector.resources \
+           --${if cfg.collectors.config == true then "" else "no-"}collector.config \
+-          ${computedConfigFile} \
++          %d/configFile \
+           ${toString cfg.port} ${cfg.listenAddress}
+       '';
+     } // optionalAttrs (cfg.environmentFile != null) {
+-          EnvironmentFile = cfg.environmentFile;
++      EnvironmentFile = cfg.environmentFile;
+     };
+   };
+ }
