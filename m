@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "panda2134" <panda2134@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/27] Merge staging-next-22.05 into staging-22.05
-Date: Sun, 20 Nov 2022 08:44:11 +0000
-Message-ID: <202023.patch.7a39326b26df@nixpkgs.nixlore.dev>
-In-Reply-To: <202023@nixpkgs.nixlore.dev>
-References: <202023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] netlify-cli: 6.13.2 -> 12.2.4, esbuild_netlify: 0.13.6 -> 0.14.39
+Date: Sun, 20 Nov 2022 08:44:12 +0000
+Message-ID: <201937.c1321071658@nixpkgs.nixlore.dev>
+In-Reply-To: <201937@nixpkgs.nixlore.dev>
+References: <201937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202023/commits/7a39326b26df756f59c7693bdd1f1ad3d03e5098
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201937#issuecomment-1321071658
+X-GitHub-Login: panda2134
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7a39326b26df756f59c7693bdd1f1ad3d03e5098 is a merge and has no patch of its own.]
+@cdepillabout Hi, may I ask what shall I do to get this merged? I understand there're plenty of PRs, and you're quite busy merging them. Hence I wonder what I can do on my side. (btw enabling sandbox on macOS seems to be impossible?)
