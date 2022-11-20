@@ -1,60 +1,63 @@
-From: "pca006132" <pca006132@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wrong NVM checksum for I219-V ethernet controller
-Date: Sun, 20 Nov 2022 17:57:06 +0000
-Message-ID: <202067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/prometheus-nginxlog-exporter: define types of inner options
+Date: Sun, 20 Nov 2022 18:05:03 +0000
+Message-ID: <202068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202067
-X-GitHub-Login: pca006132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202068
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+###### Description of changes
 
-My motherboard (a cheap B660M motherboard from MSI) uses Intel's I219-V (rev 11) Ethernet controller, which is controlled by the e1000e driver. However, the kernel driver reports "The NVM Checksum Is Not Valid", similar to the post in https://unix.stackexchange.com/questions/294753/intel-ethernet-connection-i219-v-not-working-under-linux-on-an-asuspro-b-laptop
+Add a little bit of typing to `services.prometheus.exporters.nginxlog.settings`. Using `types.attrs` here does not allow one to merge multiple definitions, e.g.:
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Get a motherboard with I219-V Ethernet controller.
-2. Run the installer on it and boot.
-
-### Expected behavior
-There should be Ethernet connection detected.
-
-### Additional context
-
-From the post mentioned above, one possible fix is to comment out the checksum validation in the kernel driver. In fact, from https://bugs.launchpad.net/ubuntu/+source/linux/+bug/1936998 it seems that the checksum validation is not really needed because the driver can no longer write back a correct checksum to it due to security reasons.
-
-I tried using the patch and indeed that fixes the issue and I can have access to Ethernet. This issue is annoying because the Ethernet controller is the only controller on my motherboard, I have no WiFi modules or external Ethernet controllers around. I have to patch the kernel and compile the installer on another machine (because this too is broken in other distribution, e.g. Ubuntu 22.10 Desktop).
-
-The exact patch I used: https://gist.github.com/pca006132/a32913653e360a718de8cf9906c50f0e
 ```nix
-  boot.kernelPatches = [
-    {
-      name = "e1000e-bypass-checksum";
-      patch = builtins.fetchurl {
-        url = "https://gist.githubusercontent.com/pca006132/a32913653e360a718de8cf9906c50f0e/raw/2a74f266a8eb0693e09290c507a40a59dba72334/e1000e.diff";
-        sha256 = "1ia27szwk099jrpq06d242kfs903dcq4bdv2k1vqcnlrr9wss69q";
-      };
-    }
-  ];
-```
-### Notify maintainers
+lib.mkMerge [
+  {
+    services.prometheus.exporters.nginxlog.settings.namespaces = [
+      {
+        name = "domain1";
+      }
+    ];
+  }
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.0.7-xanmod1, NixOS, 22.05 (Quokka), 22.05.4270.b68a6a27adb`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.8.1`
- - channels(root): `"nixos-22.05, nixpkgs-unstable"`
- - channels(pca006132): `"home-manager-22.05.tar.gz, nixpkgs-22.05, nixpkgs-unstable"`
- - nixpkgs: `/home/pca006132/.nix-defexpr/channels/nixpkgs`
+  {
+    services.prometheus.exporters.nginxlog.settings.namespaces = [
+      {
+        name = "domain2";
+      }
+    ];
+  }
+]
 ```
+
+results in lists not getting merged, but one overriding the other, and the config file ends up with only one of the namespaces.
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/202067
+GitHub: https://github.com/NixOS/nixpkgs/pull/202068
+base-commit: 7c1d59ff54058cf7b36ef0aea0aad7a0870a17f7
