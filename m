@@ -1,40 +1,49 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lscolors: 0.12.0 -> 0.13.0
-Date: Sun, 20 Nov 2022 23:30:12 +0000
-Message-ID: <202108.patch.df7a332cdc6b@nixpkgs.nixlore.dev>
-In-Reply-To: <202108@nixpkgs.nixlore.dev>
-References: <202108@nixpkgs.nixlore.dev>
+Subject: efivar fails to cross compile to aarch64 due to wrong file format
+Date: Sun, 20 Nov 2022 23:35:48 +0000
+Message-ID: <202109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202108/commits/df7a332cdc6ba4af2b85530ac0e419250acb7dab
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202109
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/lscolors/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. build efivar for aarch64-linux
 
-diff --git a/pkgs/applications/misc/lscolors/default.nix b/pkgs/applications/misc/lscolors/default.nix
-index e39ef723df8f..b80c8d0a2abf 100644
---- a/pkgs/applications/misc/lscolors/default.nix
-+++ b/pkgs/applications/misc/lscolors/default.nix
-@@ -2,14 +2,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "lscolors";
--  version = "0.12.0";
-+  version = "0.13.0";
- 
-   src = fetchCrate {
-     inherit version pname;
--    sha256 = "sha256-1tLI+M2hpXWsiO/x27ncs8zn8dBDx18AgsSbN/YE2Ic=";
-+    sha256 = "sha256-rs/qv6zmSHy2FFiPSgGzxAV/r0SqK9vnfwnLj45WY4I=";
-   };
- 
--  cargoSha256 = "sha256-4bFzFztaD9jV3GXpZwCowAhvszedM5ion5/h3D26EY8=";
-+  cargoSha256 = "sha256-WDvflAb56l+UkrxeQQZrloxlaK/mZavT9sA+VOWDW5Q=";
- 
-   # setid is not allowed in the sandbox
-   checkFlags = [ "--skip=tests::style_for_setid" ];
+### Build log
+```
+/nix/store/7i81kv95ixxfrzxl9zjklva52xjh1wim-aarch64-unknown-linux-gnu-binutils-2.39/bin/aarch64-unknown-linux-gnu-ld: util.o: Relocations in generic ELF (EM: 62)
+/nix/store/7i81kv95ixxfrzxl9zjklva52xjh1wim-aarch64-unknown-linux-gnu-binutils-2.39/bin/aarch64-unknown-linux-gnu-ld: util.o: Relocations in generic ELF (EM: 62)
+/nix/store/7i81kv95ixxfrzxl9zjklva52xjh1wim-aarch64-unknown-linux-gnu-binutils-2.39/bin/aarch64-unknown-linux-gnu-ld: util.o: error adding symbols: file in wrong format
+collect2: error: ld returned 1 exit status
+make[1]: *** [/build/source/src/include/rules.mk:39: libefisec.so] Error 1
+make[1]: Leaving directory '/build/source/src'
+make: *** [Makefile:14: all] Error 2
+```
+
+### Additional context
+Occurs when building `nixos/modules/installer/sd-card/sd-image-aarch64-installer.nix` with branch `nixos-unstable `(52b2ac8ae18bbad4374ff0dd5aeee0fdf1aea739).
+
+### Notify maintainers
+@anthonyroussel 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.74, NixOS, 22.05 (Quokka), 22.05.3848.c132d0837df`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"nixos-22.05"`
+ - channels(ross): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/202109
