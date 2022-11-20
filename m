@@ -1,40 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.pyvicare: 2.17.0 -> 2.19.0
-Date: Sun, 20 Nov 2022 00:10:49 +0000
-Message-ID: <201990.patch.99f2e5281e2a@nixpkgs.nixlore.dev>
-In-Reply-To: <201990@nixpkgs.nixlore.dev>
-References: <201990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.bthome-ble: 2.2.1 -> 2.3.1
+Date: Sun, 20 Nov 2022 00:11:13 +0000
+Message-ID: <201982.merged.1668903073@nixpkgs.nixlore.dev>
+In-Reply-To: <201982@nixpkgs.nixlore.dev>
+References: <201982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201990/commits/99f2e5281e2ad1f9dd23085a9e7e271dc902ddf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201982
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyvicare/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pyvicare/default.nix b/pkgs/development/python-modules/pyvicare/default.nix
-index 7a919bf0ec49..d34ee0b932e1 100644
---- a/pkgs/development/python-modules/pyvicare/default.nix
-+++ b/pkgs/development/python-modules/pyvicare/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyvicare";
--  version = "2.17.0";
-+  version = "2.19.0";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "somm15";
-     repo = "PyViCare";
-     rev = version;
--    sha256 = "sha256-MlGohD9W1HNLz6ZPawt55127S3zPSA1tFLNs2gu7hLk=";
-+    sha256 = "sha256-i1RXHrIkWqZw2LzVPEQSxgWa7PkUEsG6NO6H9egPWkk=";
-   };
- 
-   SETUPTOOLS_SCM_PRETEND_VERSION = version;
+Merged into master as fc627062abbc4ef0a95516f2d727663f24479860.
