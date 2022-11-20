@@ -1,15 +1,17 @@
-From: "ifd3f" <ifd3f@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lxd: Add VMs support
-Date: Sat, 19 Nov 2022 21:33:31 +0000
-Message-ID: <166858.c1320974136@nixpkgs.nixlore.dev>
+Date: Sun, 20 Nov 2022 02:58:35 +0000
+Message-ID: <166858.c1321020798@nixpkgs.nixlore.dev>
 In-Reply-To: <166858@nixpkgs.nixlore.dev>
 References: <166858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166858#issuecomment-1320974136
-X-GitHub-Login: ifd3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/166858#issuecomment-1321020798
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jmgilman will do. Sorry, I got a bit distracted from this due to school, but I'll figure out how to update and rebase this commit.
+Should VM support be enabled by default? Upstream treats VMs as first class guests. New users may expect VMs to be supported with the default package.
+
+I think this is worth merging either way, and am happy to see it added.
