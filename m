@@ -1,27 +1,21 @@
-From: "thblt" <thblt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: build pgtk variant with full image support
-Date: Sun, 20 Nov 2022 15:47:14 +0000
-Message-ID: <201182.rc1027310984@nixpkgs.nixlore.dev>
-In-Reply-To: <201182.rc1027302916@nixpkgs.nixlore.dev>
-References: <201182@nixpkgs.nixlore.dev> <201182.rc1027302916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] asterisk: 16.26.1 -> 16.29.0, 18.12.1 -> 18.15.0, 19.4.1 -> 19.7.0, init 20.0.0
+Date: Sun, 20 Nov 2022 15:57:38 +0000
+Message-ID: <201323.r1187287360@nixpkgs.nixlore.dev>
+In-Reply-To: <201323@nixpkgs.nixlore.dev>
+References: <201323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201182#discussion_r1027310984
-X-GitHub-Login: thblt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201323#pullrequestreview-1187287360
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
-> @@ -172,26 +174,26 @@ let emacs = (if withMacport then llvmPackages_6.stdenv else stdenv).mkDerivation
-> [...]
-> +    "--with-gnutls=yes"
-> +  ]
-> +  ++ lib.optional withXwidgets "--with-xwidgets"
-> +  ++ lib.optional nativeComp "--with-native-compilation"
-> +  ++ lib.optional withImageMagick "--with-imagemagick"
-> +  ++ lib.optional withPgtk "--with-pgtk"
-> +  ++ lib.optional withXinput2 "--with-xinput2"
-> +  ++ lib.optional (!withToolkitScrollBars) "--without-toolkit-scroll-bars"
+Approved.
 
-Erm, sorry about those. Fixed.
+`nixpkgs-review` happy, nixos x86_64. Patches seem to be applied successfully.
+
+Would be nice to have a nixos test for this and perhaps de-vendor the pjsip to some degree.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
