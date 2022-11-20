@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Elisp updates
-Date: Sun, 20 Nov 2022 01:42:00 +0000
-Message-ID: <201960.merged.1668908520@nixpkgs.nixlore.dev>
-In-Reply-To: <201960@nixpkgs.nixlore.dev>
-References: <201960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krapslog: 0.4.1 -> 0.4.2
+Date: Sun, 20 Nov 2022 01:42:18 +0000
+Message-ID: <201861.merged.1668908538@nixpkgs.nixlore.dev>
+In-Reply-To: <201861@nixpkgs.nixlore.dev>
+References: <201861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201960
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201861
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 895fba7443b253ee7e69c1a67b4a02f3c3869d92.
+Merged into master as 649a7c76ad551ef53bb41df22b2b4ccaab247bec.
