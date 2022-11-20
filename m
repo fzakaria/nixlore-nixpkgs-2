@@ -1,15 +1,17 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] qt6: add darwin support
-Date: Sun, 20 Nov 2022 12:16:34 +0000
-Message-ID: <202015.c1321117578@nixpkgs.nixlore.dev>
-In-Reply-To: <202015@nixpkgs.nixlore.dev>
-References: <202015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] puddletag: fix permissions so our wrapper works
+Date: Sun, 20 Nov 2022 12:21:47 +0000
+Message-ID: <201599.c1321118800@nixpkgs.nixlore.dev>
+In-Reply-To: <201599@nixpkgs.nixlore.dev>
+References: <201599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#issuecomment-1321117578
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201599#issuecomment-1321118800
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qt6Packages.qxlsx can build if adding `OpenGL` framework to `buildInputs`.
+> Why do we not use the wrapper script anymore when changing the permission manually?
+
+The wrapper script was being called, but it didn’t do anything since the permissions on the script were 0444. Changing that to 0555 makes it do its thing.
