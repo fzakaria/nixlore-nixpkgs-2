@@ -1,15 +1,84 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ventoy-bin: 1.0.81 -> 1.0.82
-Date: Sun, 20 Nov 2022 16:33:22 +0000
-Message-ID: <202033.merged.1668962002@nixpkgs.nixlore.dev>
-In-Reply-To: <202033@nixpkgs.nixlore.dev>
-References: <202033@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_exempi:_2.5.1_=E2=86=92_2.6.2?=
+Date: Sun, 20 Nov 2022 16:44:23 +0000
+Message-ID: <201979.c1321179375@nixpkgs.nixlore.dev>
+In-Reply-To: <201979@nixpkgs.nixlore.dev>
+References: <201979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202033
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201979#issuecomment-1321179375
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7401a17cfb8c19cf0801a75851eb52c715471b9c.
+Result of `nixpkgs-review pr 201979` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- paperless
+- paperless-ng
+
+  61 packages built:
+
+- cinnamon.cinnamon-common
+- cinnamon.cinnamon-gsettings-overrides
+- cinnamon.cinnamon-screensaver
+- cinnamon.nemo
+- cinnamon.xviewer
+- datalad
+- dropbox-cli
+- eiciel
+- exempi
+- gnome-photos
+- gnome.eog
+- gnome.file-roller
+- gnome.gnome-boxes
+- gnome.gnome-control-center
+- gnome.gnome-terminal
+- gnome.nautilus
+- gnome.nautilus-python
+- img2pdf (python310Packages.img2pdf)
+- manga-cli
+- mate.atril
+- mate.caja
+- mate.caja-dropbox
+- mate.caja-extensions
+- mate.caja-with-extensions
+- mate.engrampa
+- mate.eom
+- mate.mate-control-center
+- mate.mate-settings-daemon-wrapped
+- mate.mate-user-share
+- mate.python-caja
+- mirage-im
+- nautilus-open-any-terminal
+- ocrmypdf (python310Packages.ocrmypdf)
+- pantheon.file-roller-contract
+- paperless-ngx
+- pdfarranger
+- phosh
+- python310Packages.Nikola
+- python310Packages.cairocffi
+- python310Packages.cairosvg
+- python310Packages.graphite-web
+- python310Packages.pikepdf
+- python310Packages.pygal
+- python310Packages.python-xmp-toolkit
+- python310Packages.wavedrom
+- python39Packages.Nikola
+- python39Packages.cairocffi
+- python39Packages.cairosvg
+- python39Packages.graphite-web
+- python39Packages.img2pdf
+- python39Packages.ocrmypdf
+- python39Packages.pikepdf
+- python39Packages.pygal
+- python39Packages.python-xmp-toolkit
+- python39Packages.wavedrom
+- qtile
+- skytemple
+- streamdeck-ui
+- tellico
+- tracker-miners
+- xsser
