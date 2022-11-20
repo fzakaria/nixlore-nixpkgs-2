@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.niapy: 2.0.3 -> 2.0.4
-Date: Sun, 20 Nov 2022 22:41:44 +0000
-Message-ID: <202101.patch.d1f7cd280807@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.niapy: add changelog to meta
+Date: Sun, 20 Nov 2022 22:41:45 +0000
+Message-ID: <202101.patch.7ed6d28f5c06@nixpkgs.nixlore.dev>
 In-Reply-To: <202101@nixpkgs.nixlore.dev>
 References: <202101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202101/commits/d1f7cd28080732dba67eb33fca82c5af6403f6f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202101/commits/7ed6d28f5c069724534854e92d3c71c79af28971
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/niapy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/niapy/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/niapy/default.nix b/pkgs/development/python-modules/niapy/default.nix
-index 867c7969e545..65bc3d472886 100644
+index 65bc3d472886..bad77441d0b2 100644
 --- a/pkgs/development/python-modules/niapy/default.nix
 +++ b/pkgs/development/python-modules/niapy/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "niapy";
--  version = "2.0.3";
-+  version = "2.0.4";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "NiaOrg";
-     repo = "NiaPy";
-     rev = "refs/tags/${version}";
--    hash = "sha256-h3bCitNFjw2WQtsQFR25VJlNVMojdfik+lrPMKwp8Mw=";
-+    hash = "sha256-bZ9bONFntNx5tcm/gR/uPS5CqicJX281WsvSno8aVlY=";
+@@ -41,6 +41,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Micro framework for building nature-inspired algorithms";
+     homepage = "https://niapy.org/";
++    changelog = "https://github.com/NiaOrg/NiaPy/releases/tag/${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
    };
- 
-   propagatedBuildInputs = [
