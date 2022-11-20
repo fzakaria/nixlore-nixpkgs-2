@@ -1,22 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.shtab: 1.5.7 -> 1.5.8
-Date: Sun, 20 Nov 2022 00:05:58 +0000
-Message-ID: <201988.c1320996366@nixpkgs.nixlore.dev>
-In-Reply-To: <201988@nixpkgs.nixlore.dev>
-References: <201988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensnitch: Fix build with Go > 1.17
+Date: Sun, 20 Nov 2022 00:07:19 +0000
+Message-ID: <201947.rc1027162122@nixpkgs.nixlore.dev>
+In-Reply-To: <201947.rc1027153911@nixpkgs.nixlore.dev>
+References: <201947@nixpkgs.nixlore.dev> <201947.rc1027153911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201988#issuecomment-1320996366
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201947#discussion_r1027162122
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 201988` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/networking/opensnitch/go.mod b/pkgs/tools/networking/opensnitch/go.mod
+> @@ -0,0 +1,16 @@
+> +module github.com/evilsocket/opensnitch/daemon
+> +
+> +go 1.14
 
-  4 packages built:
-
-- dvc
-- dvc-with-remotes
-- python310Packages.shtab
-- python39Packages.shtab
+This is the upstream reference, I don't want to change it as long as it compiles with the latest go version (1.19)
