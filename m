@@ -1,110 +1,82 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mediaelch: switch from qt5 to qt6
-Date: Sun, 20 Nov 2022 12:53:59 +0000
-Message-ID: <202042.patch.dc1b122dd56a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mediaelch: split qt5/6
+Date: Sun, 20 Nov 2022 12:54:00 +0000
+Message-ID: <202042.patch.8b93eb9b5186@nixpkgs.nixlore.dev>
 In-Reply-To: <202042@nixpkgs.nixlore.dev>
 References: <202042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202042/commits/dc1b122dd56a8d06ce6e62405ab150cf57927357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202042/commits/8b93eb9b5186c5b3ea71159765183baba481c43a
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/mediaelch/default.nix | 42 ++++++++++++++------
- pkgs/top-level/all-packages.nix              |  2 +-
- 2 files changed, 31 insertions(+), 13 deletions(-)
+ pkgs/applications/misc/mediaelch/default.nix | 11 +++++++----
+ pkgs/top-level/all-packages.nix              |  4 +++-
+ 2 files changed, 10 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/misc/mediaelch/default.nix b/pkgs/applications/misc/mediaelch/default.nix
-index 2db12da25758..295cab9ca160 100644
+index 295cab9ca160..582d3186eaad 100644
 --- a/pkgs/applications/misc/mediaelch/default.nix
 +++ b/pkgs/applications/misc/mediaelch/default.nix
-@@ -1,22 +1,25 @@
- { lib
--, mkDerivation
-+, stdenv
- , fetchFromGitHub
- 
--, qmake
-+, cmake
- , qttools
-+, wrapQtAppsHook
- 
- , curl
+@@ -10,7 +10,7 @@
  , ffmpeg
  , libmediainfo
  , libzen
-+, qt5compat
+-, qt5compat
++, qt5compat ? null # qt6 only
  , qtbase
  , qtdeclarative
  , qtmultimedia
- , qtsvg
-+, qtwayland
+@@ -18,7 +18,9 @@
+ , qtwayland
  , quazip
  }:
- 
--mkDerivation rec {
-+stdenv.mkDerivation rec {
+-
++let
++  qtVersion = lib.versions.major qtbase.version;
++in
+ stdenv.mkDerivation rec {
    pname = "mediaelch";
    version = "2.8.18";
- 
-@@ -28,20 +31,35 @@ mkDerivation rec {
-     fetchSubmodules = true;
-   };
- 
--  nativeBuildInputs = [ qmake qttools ];
--
--  buildInputs = [ curl ffmpeg libmediainfo libzen qtbase qtdeclarative qtmultimedia qtsvg ];
-+  nativeBuildInputs = [
-+    cmake
-+    qttools
-+    wrapQtAppsHook
-+  ];
- 
--  qmakeFlags = [
--    "USE_EXTERN_QUAZIP=${quazip}/include/quazip5"
-+  buildInputs = [
-+    curl
-+    ffmpeg
-+    libmediainfo
-+    libzen
+@@ -42,20 +44,21 @@ stdenv.mkDerivation rec {
+     ffmpeg
+     libmediainfo
+     libzen
+-    qt5compat
+     qtbase
+     qtdeclarative
+     qtmultimedia
+     qtsvg
+     qtwayland
+     quazip
++  ] ++ lib.optional (qtVersion == "6") [
 +    qt5compat
-+    qtbase
-+    qtdeclarative
-+    qtmultimedia
-+    qtsvg
-+    qtwayland
-+    quazip
    ];
  
--  postPatch = ''
--    substituteInPlace MediaElch.pro --replace "/usr" "$out"
--  '';
  
-+  cmakeFlags = [
-+    "-DDISABLE_UPDATER=ON"
-+    "-DUSE_EXTERN_QUAZIP=ON"
-+    "-DMEDIAELCH_FORCE_QT6=ON"
-+  ];
-+
-+  # libmediainfo.so.0 is loaded dynamically
-   qtWrapperArgs = [
--    # libmediainfo.so.0 is loaded dynamically
-     "--prefix LD_LIBRARY_PATH : ${libmediainfo}/lib"
+   cmakeFlags = [
+     "-DDISABLE_UPDATER=ON"
+     "-DUSE_EXTERN_QUAZIP=ON"
+-    "-DMEDIAELCH_FORCE_QT6=ON"
++    "-DMEDIAELCH_FORCE_QT${qtVersion}=ON"
    ];
  
+   # libmediainfo.so.0 is loaded dynamically
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8733af13fcfa..3d69f2235ad3 100644
+index 3d69f2235ad3..b6330eb25967 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -30388,7 +30388,7 @@ with pkgs;
+@@ -30388,7 +30388,9 @@ with pkgs;
  
    media-downloader = callPackage ../applications/video/media-downloader { };
  
--  mediaelch = libsForQt5.callPackage ../applications/misc/mediaelch { };
-+  mediaelch = qt6Packages.callPackage ../applications/misc/mediaelch { };
+-  mediaelch = qt6Packages.callPackage ../applications/misc/mediaelch { };
++  mediaelch = mediaelch-qt5;
++  mediaelch-qt5 = libsForQt5.callPackage ../applications/misc/mediaelch { };
++  mediaelch-qt6 = qt6Packages.callPackage ../applications/misc/mediaelch { };
  
    mediainfo = callPackage ../applications/misc/mediainfo { };
  
