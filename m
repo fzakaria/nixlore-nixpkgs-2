@@ -1,59 +1,55 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python310Packages.netcdf4: add format attribute
-Date: Sun, 20 Nov 2022 22:17:18 +0000
-Message-ID: <202098.patch.f69457a352f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python310Packages.netcdf4: fix check phase
+Date: Sun, 20 Nov 2022 22:17:19 +0000
+Message-ID: <202098.patch.6c87f5170b8b@nixpkgs.nixlore.dev>
 In-Reply-To: <202098@nixpkgs.nixlore.dev>
 References: <202098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202098/commits/f69457a352f37688c149ee15b7476e515e20e76a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202098/commits/6c87f5170b8bb729cdde51c2d379f73c537975c9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/netcdf4/default.nix        | 22 ++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/netcdf4/default.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/netcdf4/default.nix b/pkgs/development/python-modules/netcdf4/default.nix
-index 6063af2551f7..44b2607dab8b 100644
+index 44b2607dab8b..54e44fbb7a19 100644
 --- a/pkgs/development/python-modules/netcdf4/default.nix
 +++ b/pkgs/development/python-modules/netcdf4/default.nix
-@@ -1,9 +1,23 @@
--{ lib, buildPythonPackage, fetchPypi, isPyPy, pytest
--, numpy, zlib, netcdf, hdf5, curl, libjpeg, cython, cftime
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, isPyPy
-+, pytest
-+, setuptools
-+, numpy
-+, zlib
-+, netcdf
-+, hdf5
-+, curl
-+, libjpeg
-+, cython
-+, cftime
- }:
-+
- buildPythonPackage rec {
-   pname = "netCDF4";
-   version = "1.6.2";
-+  format = "pyproject";
+@@ -2,7 +2,7 @@
+ , buildPythonPackage
+ , fetchPypi
+ , isPyPy
+-, pytest
++, python
+ , setuptools
+ , numpy
+ , zlib
+@@ -26,8 +26,6 @@ buildPythonPackage rec {
+     sha256 = "sha256-A4KwL/aiiEGfb/7IXexA9FH0G4dVVHFUxXXd2fD0rlM=";
+   };
  
-   disabled = isPyPy;
- 
-@@ -14,9 +28,7 @@ buildPythonPackage rec {
- 
-   checkInputs = [ pytest ];
- 
--  buildInputs = [
--    cython
--  ];
-+  nativeBuildInputs = [ setuptools cython ];
+-  checkInputs = [ pytest ];
+-
+   nativeBuildInputs = [ setuptools cython ];
  
    propagatedBuildInputs = [
-     cftime
+@@ -41,12 +39,10 @@ buildPythonPackage rec {
+   ];
+ 
+   checkPhase = ''
+-    py.test test/tst_*.py
++    pushd test/
++    NO_NET=1 NO_CDL=1 ${python.interpreter} run_all.py
+   '';
+ 
+-  # Tests need fixing.
+-  doCheck = false;
+-
+   # Variables used to configure the build process
+   USE_NCCONFIG="0";
+   HDF5_DIR = lib.getDev hdf5;
