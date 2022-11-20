@@ -1,15 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "straight-shoota" <straight-shoota@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iproute2: 5.19.0 -> 6.0.0
-Date: Fri, 18 Nov 2022 22:44:31 +0000
-Message-ID: <195887.merged.1668811471@nixpkgs.nixlore.dev>
-In-Reply-To: <195887@nixpkgs.nixlore.dev>
-References: <195887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] crystal: 1.2 -> 1.7
+Date: Sun, 20 Nov 2022 23:00:02 +0000
+Message-ID: <195606.rc1027369293@nixpkgs.nixlore.dev>
+In-Reply-To: <195606.patch.52c3f58bad18@nixpkgs.nixlore.dev>
+References: <195606@nixpkgs.nixlore.dev> <195606.patch.52c3f58bad18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195887
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195606#discussion_r1027369293
+X-GitHub-Login: straight-shoota
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d7d9d5b93a8196539e76bfb2e3b37fec1ae2aa71.
+> diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
+> @@ -98,21 +100,37 @@ let
+> [...]
+>          (fetchpatch {
+>            url = "https://github.com/crystal-lang/crystal/pull/11399.patch";
+>            sha256 = "sha256-CjNpkQQ2UREADmlyLUt7zbhjXf0rTjFhNbFYLwJKkc8=";
+>          })
+> +      ] ++ lib.optionals (lib.versionAtLeast version "1.3.0" && lib.versionOlder version "1.6.0") [
+> +        # needed for #12601 to get applied successfully
+> +        (fetchpatch {
+> +          url = "https://github.com/crystal-lang/crystal/commit/bf4009dacbf67a63a1cbaffddbdc99549bb70a03.patch";
+
+That patch adds FFI support on Windows. What's the relevance of that?
