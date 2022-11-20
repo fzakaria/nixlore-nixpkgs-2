@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] staging-next-22.05 - iteration 15 - 2022-11-20
-Date: Sun, 20 Nov 2022 18:55:10 +0000
-Message-ID: <202023.c1321213565@nixpkgs.nixlore.dev>
-In-Reply-To: <202023@nixpkgs.nixlore.dev>
-References: <202023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensnitch: Fix build with Go > 1.17
+Date: Sun, 20 Nov 2022 19:11:38 +0000
+Message-ID: <201947.c1321217462@nixpkgs.nixlore.dev>
+In-Reply-To: <201947@nixpkgs.nixlore.dev>
+References: <201947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202023#issuecomment-1321213565
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201947#issuecomment-1321217462
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uh well, both succeeded on the third attempt, so OK-ish I guess.
+Upstream bug report https://github.com/evilsocket/opensnitch/issues/770
