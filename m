@@ -1,30 +1,23 @@
-From: "milahu" <milahu@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitea doesn't work for user other than `gitea`
-Date: Sun, 20 Nov 2022 16:09:13 +0000
-Message-ID: <201672.c1321169996@nixpkgs.nixlore.dev>
-In-Reply-To: <201672@nixpkgs.nixlore.dev>
-References: <201672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove sleepyhead
+Date: Sun, 20 Nov 2022 16:10:31 +0000
+Message-ID: <202055.rc1027314442@nixpkgs.nixlore.dev>
+In-Reply-To: <202055.patch.797e763ef19b@nixpkgs.nixlore.dev>
+References: <202055@nixpkgs.nixlore.dev> <202055.patch.797e763ef19b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201672#issuecomment-1321169996
-X-GitHub-Login: milahu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202055#discussion_r1027314442
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What if a user wanted to automatically create a user with a different name? I.e., `git`.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -11456,9 +11456,6 @@ with pkgs;
+>  
+>    sleuthkit = callPackage ../tools/system/sleuthkit {};
+>  
+> -  # Not updated upstream since 2018, doesn't support qt newer than 5.12
+> -  sleepyhead = libsForQt512.callPackage ../applications/misc/sleepyhead {};
 
-then ... just do it?
-
-```nix
-{
-  services.gitea.user = "git";
-
-  users.users.git = {
-    description = "Git Service";
-    home = "/var/lib/git";
-    useDefaultShell = true;
-    group = "git";
-    isSystemUser = true;
-  };
-```
+Given that sleepyhead was forked into oscar, please add an entry on `aliases.nix` with an informative throw message.
