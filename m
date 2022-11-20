@@ -1,33 +1,58 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "maralorn" <mail@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] haskellPackages.haskell-language-server: add missing dep
-Date: Sun, 20 Nov 2022 08:35:28 +0000
-Message-ID: <202022.patch.1d8f8eaf380f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_054/100]_haskell-language-server:_Update_wrapper_to_ghc_?= =?utf-8?q?92_and_don=E2=80=98t_provide_version_less_executable?=
+Date: Sun, 20 Nov 2022 08:35:29 +0000
+Message-ID: <202022.patch.ca3fb231997f@nixpkgs.nixlore.dev>
 In-Reply-To: <202022@nixpkgs.nixlore.dev>
 References: <202022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202022/commits/1d8f8eaf380f7c6bff3564bf6288f906a8646b53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202022/commits/ca3fb231997ff2e3d181bde1a776b6e34ffec5bf
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed because hackage2nix doesn't know we want to disable the
-`auto` flag, so it adds the wrong dependencies.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../haskell/haskell-language-server/withWrapper.nix  | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index c785b08b45e2..8e9053b40397 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1611,7 +1611,7 @@ self: super: {
-   });
- 
-   # For -f-auto see cabal.project in haskell-language-server.
--  ghc-lib-parser-ex = disableCabalFlag "auto" super.ghc-lib-parser-ex;
-+  ghc-lib-parser-ex = addBuildDepend self.ghc-lib-parser (disableCabalFlag "auto" super.ghc-lib-parser-ex);
- 
-   # 2021-05-08: Tests fail: https://github.com/haskell/haskell-language-server/issues/1809
-   hls-eval-plugin = dontCheck super.hls-eval-plugin;
+diff --git a/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix b/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
+index e7ba49fa68dc..48a473be169b 100644
+--- a/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
++++ b/pkgs/development/tools/haskell/haskell-language-server/withWrapper.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , stdenv
+-, supportedGhcVersions ? [ "90" ]
++, supportedGhcVersions ? [ "92" ]
+ , dynamic ? true
+ , haskellPackages
+ , haskell
+@@ -40,23 +40,21 @@ let
+       "ln -s ${
+         tunedHls (getPackages version)
+       }/bin/haskell-language-server $out/bin/${x}") (targets version);
+-  pkg = tunedHls haskellPackages;
+-in stdenv.mkDerivation {
++in assert supportedGhcVersions != []; stdenv.mkDerivation {
+   pname = "haskell-language-server";
+   version = haskellPackages.haskell-language-server.version;
+   buildCommand = ''
+     mkdir -p $out/bin
+-    ln -s ${pkg}/bin/haskell-language-server $out/bin/haskell-language-server
+-    ln -s ${pkg}/bin/haskell-language-server-wrapper $out/bin/haskell-language-server-wrapper
++    ln -s ${tunedHls (getPackages (builtins.head supportedGhcVersions))}/bin/haskell-language-server-wrapper $out/bin/haskell-language-server-wrapper
+     ${concatMapStringsSep "\n" makeSymlinks supportedGhcVersions}
+   '';
+   meta = haskellPackages.haskell-language-server.meta // {
+     maintainers = [ lib.maintainers.maralorn ];
+     longDescription = ''
+-      This package provides haskell-language-server, haskell-language-server-wrapper, ${
++      This package provides the executables ${
+         concatMapStringsSep ", " (x: concatStringsSep ", " (targets x))
+         supportedGhcVersions
+-      }.
++      } and haskell-language-server-wrapper.
+       You can choose for which ghc versions to install hls with pkgs.haskell-language-server.override { supportedGhcVersions = [ "90" "92" ]; }.
+     '';
+   };
