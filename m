@@ -1,22 +1,15 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "thblt" <thblt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups-kyodialog: 8.1601 -> 9.2-20220928
-Date: Sun, 20 Nov 2022 13:48:52 +0000
-Message-ID: <201248.rc1027293668@nixpkgs.nixlore.dev>
-In-Reply-To: <201248.rc1027225536@nixpkgs.nixlore.dev>
-References: <201248@nixpkgs.nixlore.dev> <201248.rc1027225536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: build pgtk variant with full image support
+Date: Sun, 20 Nov 2022 14:43:03 +0000
+Message-ID: <201182.c1321150398@nixpkgs.nixlore.dev>
+In-Reply-To: <201182@nixpkgs.nixlore.dev>
+References: <201182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201248#discussion_r1027293668
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201182#issuecomment-1321150398
+X-GitHub-Login: thblt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -301,6 +301,7 @@ mapAliases ({
->    cloud-print-connector = throw "Google Cloudprint is officially discontinued since Jan 2021, more info https://support.google.com/chrome/a/answer/9633006";
->    cquery = throw "cquery has been removed because it is abandoned by upstream. Consider switching to clangd or ccls instead"; # Added 2020-06-15
->    cups-googlecloudprint = throw "Google Cloudprint is officially discontinued since Jan 2021, more info https://support.google.com/chrome/a/answer/9633006";
-> +  cups-kyodialog3 = lib.warn "cups-kyodialog3 has been renamed/replaced by cups-kyodialog" cups-kyodialog; # Added 2022-11-12
-
-Agreed; warning removed. It would have been the only entry in aliases.nix that triggered a warning.
+Sorry for the noise, but tagging maintainers just to ensure this gets noticed :) @lovek323 @jwiegley @adisbladis @matthewbauer @atemu
