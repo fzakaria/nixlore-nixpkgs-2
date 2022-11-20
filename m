@@ -1,21 +1,37 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_qt6:_6.4.0_=E2=86=92_6.4.1?=
-Date: Sun, 20 Nov 2022 20:27:26 +0000
-Message-ID: <202086.rc1027348306@nixpkgs.nixlore.dev>
-In-Reply-To: <202086.patch.0cd2e8f533fb@nixpkgs.nixlore.dev>
-References: <202086@nixpkgs.nixlore.dev> <202086.patch.0cd2e8f533fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] androidenv: use emulator from the path that makes it find qemu
+Date: Sun, 20 Nov 2022 20:28:00 +0000
+Message-ID: <202088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202086#discussion_r1027348306
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202088
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/srcs.nix b/pkgs/development/libraries/qt-6/srcs.nix
-> @@ -1,286 +1,286 @@
->  # DO NOT EDIT! This file is generated automatically.
-> -# Command: ./maintainers/scripts/fetch-kde-qt.sh pkgs/development/libraries/qt-6
-> +# Command: /home/fabian/Development/Open/nixpkgs/staging-next/maintainers/scripts/fetch-kde-qt.sh pkgs/development/libraries/qt-6
+###### Description of changes
 
-:| wat
+The emulator looks for qemu in a path relative to itself. So the version in /tools/ is broken, and only the other version in /emulator/ is actually working.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [x] Tested, as applicable: manually and only `emulator`, could not find related nixos tests (which makes sense given emulator was crashing failing to find qemu anyway)
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202088
+base-commit: f75ebf5894b435f8842152bb50e65fb67e93584d
