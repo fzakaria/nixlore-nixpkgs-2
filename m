@@ -1,44 +1,19 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "pbar1" <pbar1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermost: 7.4.0 -> 7.5.1
-Date: Sun, 20 Nov 2022 02:45:16 +0000
-Message-ID: <202002.patch.f7e4c1882d0b@nixpkgs.nixlore.dev>
-In-Reply-To: <202002@nixpkgs.nixlore.dev>
-References: <202002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sapling: init at 0.1.20221118-210929-cfbb68aa
+Date: Sun, 20 Nov 2022 02:45:55 +0000
+Message-ID: <201798.c1321019613@nixpkgs.nixlore.dev>
+In-Reply-To: <201798@nixpkgs.nixlore.dev>
+References: <201798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202002/commits/f7e4c1882d0b077fa426f8ef9ed05c7f9ed1b23f
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201798#issuecomment-1321019613
+X-GitHub-Login: pbar1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mattermost/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Alright - I got it to build from source! It was similar to the [tokenizer example][1]. Since a new version was also released since the last commit, I also updated the version and pushed a new commit, rather than squashing, for posterity of the original work done with the deb.
 
-diff --git a/pkgs/servers/mattermost/default.nix b/pkgs/servers/mattermost/default.nix
-index e71cd6a84bb4..1d5386e89e1a 100644
---- a/pkgs/servers/mattermost/default.nix
-+++ b/pkgs/servers/mattermost/default.nix
-@@ -7,18 +7,18 @@
- 
- buildGoModule rec {
-   pname = "mattermost";
--  version = "7.4.0";
-+  version = "7.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "mattermost";
-     repo = "mattermost-server";
-     rev = "v${version}";
--    sha256 = "sha256-GgspsSzfr1DKcSaLO6tDguCTQlK1c9SuTzRZmTvoNG4=";
-+    sha256 = "sha256-uaud5yCJTV3/+5eqHvIurxM1EPtetTWeFTjkPKYmFiA=";
-   };
- 
-   webapp = fetchurl {
-     url = "https://releases.mattermost.com/${version}/mattermost-${version}-linux-amd64.tar.gz";
--    sha256 = "sha256-N4wvgrTmg1J06IPmpLlPHOHNNB+bH2BBQgEsv9GWCN0=";
-+    sha256 = "sha256-DdQjXo3n13qt62iFWhSWuTcEXJiHLGdkWn8ulqvzTI0=";
-   };
- 
-   vendorSha256 = "sha256-qZQXNVbJZDddVE+xk6F8XJCEg5dhhuXz68wcn2Uvmxk=";
+There's a fair amount of pinning going on here. I started making an `update.sh` script to automate all of the ceremony of pulling out the pythonhosted.org dependencies, but eventually lost steam. This would be pretty much necessary for a sustainable package update workflow.
+
+[1]: https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/rust.section.md#examples-examples
