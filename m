@@ -1,41 +1,37 @@
-From: "alexbakker" <alexbakker@users.noreply.github.com>
+From: "Alexander Bakker" <ab@alexbakker.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dex2jar: 2.0 -> 2.1
-Date: Sun, 20 Nov 2022 18:24:43 +0000
-Message-ID: <202070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dex2jar: 2.0 -> 2.1
+Date: Sun, 20 Nov 2022 18:24:44 +0000
+Message-ID: <202070.patch.04d6c92d124f@nixpkgs.nixlore.dev>
+In-Reply-To: <202070@nixpkgs.nixlore.dev>
+References: <202070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202070/commits/04d6c92d124ff5cc876010956cc588ecf0440ba6
 X-GitHub-Login: alexbakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This updates dex2jar from 2.0 to 2.1. I also changed the source from Sourceforge to GitHub, because while building the package, the Sourceforge mirror timed out for me.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202070
-base-commit: 8767da378a6e648de00d7a3c17cff3b53dd770ed
+ pkgs/development/tools/java/dex2jar/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/java/dex2jar/default.nix b/pkgs/development/tools/java/dex2jar/default.nix
+index 6ac1d0dbb1ca..b6356ea79315 100644
+--- a/pkgs/development/tools/java/dex2jar/default.nix
++++ b/pkgs/development/tools/java/dex2jar/default.nix
+@@ -8,11 +8,11 @@
+ stdenv.mkDerivation rec {
+   name = "${pname}-${version}";
+   pname = "dex2jar";
+-  version  = "2.0";
++  version  = "2.1";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/${pname}/${name}.zip";
+-    sha256 = "1g3mrbyl8sdw1nhp17z23qbfzqpa0w2yxrywgphvd04jdr6yn1vr";
++    url = "https://github.com/pxb1988/${pname}/releases/download/v${version}/${name}.zip";
++    sha256 = "sha256-epvfhD1D3k0elOwue29VglAXsMSn7jn/gmYOJJOkbwg=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper unzip ];
