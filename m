@@ -1,15 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support/rust: discard context of lock file contents
-Date: Tue, 15 Nov 2022 16:14:44 +0000
-Message-ID: <182980.c1315542019@nixpkgs.nixlore.dev>
-In-Reply-To: <182980@nixpkgs.nixlore.dev>
-References: <182980@nixpkgs.nixlore.dev>
+Subject: Re: cups-kyocera: source link is broken
+Date: Sun, 20 Nov 2022 06:16:15 +0000
+Message-ID: <182699.closed.1668924975@nixpkgs.nixlore.dev>
+In-Reply-To: <182699@nixpkgs.nixlore.dev>
+References: <182699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/182980#issuecomment-1315542019
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/182699
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be fixed by https://github.com/NixOS/nix/pull/7260, although I'm not sure how to test it. The os-prober test runs fine even without that PR.
+Closed.
