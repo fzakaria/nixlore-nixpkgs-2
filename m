@@ -1,42 +1,118 @@
-From: "Et7f3" <Et7f3@users.noreply.github.com>
+From: "Et7f3" <cadeaudeelie@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.carton,ocamlPackages.carton-git,ocamlPackages.carton-lwt: 0.4.4 -> 0.6.0
-Date: Sun, 20 Nov 2022 22:19:55 +0000
-Message-ID: <202099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.carton,ocamlPackages.carton-git,ocamlPackages.carton-lwt: 0.4.4 -> 0.6.0
+Date: Sun, 20 Nov 2022 22:19:56 +0000
+Message-ID: <202099.patch.65f4eb81cf2d@nixpkgs.nixlore.dev>
+In-Reply-To: <202099@nixpkgs.nixlore.dev>
+References: <202099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202099/commits/65f4eb81cf2d35a3fec41809ef67a6213e0f065f
 X-GitHub-Login: Et7f3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dependendant build correctly
-
-###### Description of changes
-https://github.com/mirage/ocaml-git/releases
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Et7f3 <cadeaudeelie@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202099
-base-commit: 79bb815a1cdc789f6b036d2047e217ab3e989fff
+ pkgs/development/ocaml-modules/carton/default.nix | 4 ++--
+ pkgs/development/ocaml-modules/carton/git.nix     | 6 ++----
+ pkgs/development/ocaml-modules/carton/lwt.nix     | 6 ++----
+ pkgs/development/ocaml-modules/git/paf.nix        | 2 --
+ 4 files changed, 6 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/carton/default.nix b/pkgs/development/ocaml-modules/carton/default.nix
+index 13c5089d822b..1e81f7dce2a0 100644
+--- a/pkgs/development/ocaml-modules/carton/default.nix
++++ b/pkgs/development/ocaml-modules/carton/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildDunePackage rec {
+   pname = "carton";
+-  version = "0.4.4";
++  version = "0.6.0";
+ 
+   minimalOCamlVersion = "4.08";
+ 
+   src = fetchurl {
+     url = "https://github.com/mirage/ocaml-git/releases/download/${pname}-v${version}/git-${pname}-v${version}.tbz";
+-    sha256 = "sha256-7mgCgu87Cn4XhjEhonlz9lhgTw0Cu5hnxNJ1wXr+Qhw=";
++    sha256 = "sha256-NAm4Xq7L0Dgynr8cKZQ356M4GR6D19LbCRxvnSlIf1U=";
+   };
+ 
+   # remove changelogs for mimic and the git* packages
+diff --git a/pkgs/development/ocaml-modules/carton/git.nix b/pkgs/development/ocaml-modules/carton/git.nix
+index 2cc6b1336de2..7e08e69543d7 100644
+--- a/pkgs/development/ocaml-modules/carton/git.nix
++++ b/pkgs/development/ocaml-modules/carton/git.nix
+@@ -1,6 +1,6 @@
+ { buildDunePackage, carton, carton-lwt
+-, bigarray-compat, bigstringaf, lwt, fpath, result
+-, mmap, fmt, decompress, astring
++, bigstringaf, lwt, fpath, result
++, fmt, decompress, astring
+ , alcotest, alcotest-lwt, cstruct, logs
+ , mirage-flow, rresult, ke
+ }:
+@@ -13,12 +13,10 @@ buildDunePackage {
+   propagatedBuildInputs = [
+     carton
+     carton-lwt
+-    bigarray-compat
+     bigstringaf
+     lwt
+     fpath
+     result
+-    mmap
+     fmt
+     decompress
+     astring
+diff --git a/pkgs/development/ocaml-modules/carton/lwt.nix b/pkgs/development/ocaml-modules/carton/lwt.nix
+index 2aeee63dbf1e..33ee70ef348d 100644
+--- a/pkgs/development/ocaml-modules/carton/lwt.nix
++++ b/pkgs/development/ocaml-modules/carton/lwt.nix
+@@ -1,8 +1,8 @@
+ { buildDunePackage, carton
+ , lwt, decompress, optint, bigstringaf
+ , alcotest, alcotest-lwt, cstruct, fmt, logs
+-, mirage-flow, result, rresult, bigarray-compat
+-, ke, base64, bos, checkseum, digestif, fpath, mmap
++, mirage-flow, result, rresult
++, ke, base64, bos, checkseum, digestif, fpath
+ , stdlib-shims
+ , git-binary # pkgs.git
+ }:
+@@ -31,14 +31,12 @@ buildDunePackage {
+     mirage-flow
+     result
+     rresult
+-    bigarray-compat
+     ke
+     base64
+     bos
+     checkseum
+     digestif
+     fpath
+-    mmap
+     stdlib-shims
+   ];
+ 
+diff --git a/pkgs/development/ocaml-modules/git/paf.nix b/pkgs/development/ocaml-modules/git/paf.nix
+index 476364a52fb9..4806909962c0 100644
+--- a/pkgs/development/ocaml-modules/git/paf.nix
++++ b/pkgs/development/ocaml-modules/git/paf.nix
+@@ -13,7 +13,6 @@
+ , rresult
+ , tls
+ , uri
+-, bigarray-compat
+ , bigstringaf
+ , domain-name
+ , httpaf
+@@ -43,7 +42,6 @@ buildDunePackage {
+     mirage-time
+     tls
+     uri
+-    bigarray-compat
+     bigstringaf
+     domain-name
+     httpaf
