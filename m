@@ -1,29 +1,33 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dmenu-rs: add package
-Date: Sun, 20 Nov 2022 23:11:56 +0000
-Message-ID: <200977.rc1027371029@nixpkgs.nixlore.dev>
-In-Reply-To: <200977.patch.84edcb0b64af@nixpkgs.nixlore.dev>
-References: <200977@nixpkgs.nixlore.dev> <200977.patch.84edcb0b64af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] playerctl: add daemon service
+Date: Sun, 20 Nov 2022 23:18:26 +0000
+Message-ID: <200654.rc1027372070@nixpkgs.nixlore.dev>
+In-Reply-To: <200654.patch.14422223df36@nixpkgs.nixlore.dev>
+References: <200654@nixpkgs.nixlore.dev> <200654.patch.14422223df36@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200977#discussion_r1027371029
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200654#discussion_r1027372070
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/dmenu-rs/default.nix b/pkgs/applications/misc/dmenu-rs/default.nix
-> @@ -0,0 +1,111 @@
+> diff --git a/nixos/modules/services/desktops/playerctld.nix b/nixos/modules/services/desktops/playerctld.nix
+> @@ -0,0 +1,35 @@
 > [...]
+> +  options.services.playerctld = {
 > +
-> +  buildPhase = ''
-> +    make
-> +  '';
+> +    enable = mkEnableOption (lib.mdDoc "the playerctld daemon");
 > +
-> +  installPhase = ''
-> +    make install
-> +  '';
+> +    package = mkPackageOption pkgs "playerctl" {
+> +    };
+> +
+> +  };
 
-I thought these looked fishy at first, but it actually does make sense. We want the rust platform stuff because it does the vendoring and all that, but it doesn't just do `make` and `make install` like `stdenv.mkDerivation` does by default.
+```suggestion
+  options.services.playerctld = {
+    enable = mkEnableOption (lib.mdDoc "the playerctld daemon");
 
-That said, this is very much *not* going to cross compile correctly. Not critical, but unfortunate, and probably fixable.
+    package = mkPackageOption pkgs "playerctl" { };
+  };
+```
