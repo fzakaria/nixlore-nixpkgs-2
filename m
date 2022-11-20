@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nixos/grafana: documentation/warning improvements after #191768
-Date: Sun, 20 Nov 2022 19:53:25 +0000
-Message-ID: <199150.merged.1668974005@nixpkgs.nixlore.dev>
-In-Reply-To: <199150@nixpkgs.nixlore.dev>
-References: <199150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go2tv: init at 1.13.0
+Date: Sun, 20 Nov 2022 22:50:09 +0000
+Message-ID: <199231.c1321265267@nixpkgs.nixlore.dev>
+In-Reply-To: <199231@nixpkgs.nixlore.dev>
+References: <199231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199150
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199231#issuecomment-1321265267
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 853d0a3f2b85eef8916dc634f7233067f1ad90b3.
+Lets try it with the newer sdk and if that does not work we mark it broken.
