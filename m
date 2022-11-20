@@ -1,22 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.pyunifiprotect: 4.4.1 -> 4.4.2
-Date: Sun, 20 Nov 2022 09:16:51 +0000
-Message-ID: <201995.c1321077614@nixpkgs.nixlore.dev>
-In-Reply-To: <201995@nixpkgs.nixlore.dev>
-References: <201995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.thermobeacon-ble: 0.3.2 -> 0.4.0
+Date: Sun, 20 Nov 2022 09:17:31 +0000
+Message-ID: <201993.merged.1668935851@nixpkgs.nixlore.dev>
+In-Reply-To: <201993@nixpkgs.nixlore.dev>
+References: <201993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201995#issuecomment-1321077614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201993
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 201995` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- home-assistant-component-tests.unifiprotect
-- python310Packages.pyunifiprotect
-- python39Packages.pyunifiprotect
-- unifi-protect-backup
+Merged into master as 6d1e306d7c2cda34ec361cc3c09dd5db4a211bf7.
