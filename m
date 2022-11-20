@@ -1,32 +1,42 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.tensorflow: mark as broken on darwin
-Date: Sun, 20 Nov 2022 01:58:49 +0000
-Message-ID: <201997.patch.b1f2bfa15fb4@nixpkgs.nixlore.dev>
-In-Reply-To: <201997@nixpkgs.nixlore.dev>
-References: <201997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tflint: 0.42.2 -> 0.43.0
+Date: Sun, 20 Nov 2022 01:59:20 +0000
+Message-ID: <201998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201997/commits/b1f2bfa15fb4d334e866b40cca4f560748b38790
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201998
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for now
----
- pkgs/development/python-modules/tensorflow/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-index 9cfcdd0cd6be..fef7e2a3c822 100644
---- a/pkgs/development/python-modules/tensorflow/default.nix
-+++ b/pkgs/development/python-modules/tensorflow/default.nix
-@@ -423,7 +423,7 @@ let
-       license = licenses.asl20;
-       maintainers = with maintainers; [ jyp abbradar ];
-       platforms = with platforms; linux ++ darwin;
--      broken = !(xlaSupport -> cudaSupport);
-+      broken = stdenv.isDarwin || !(xlaSupport -> cudaSupport);
-     } // lib.optionalAttrs stdenv.isDarwin {
-       timeout = 86400; # 24 hours
-       maxSilent = 14400; # 4h, double the default of 7200s
+###### Description of changes
+
+https://github.com/terraform-linters/tflint/releases/tag/v0.43.0
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/201998
+base-commit: e64a21c9f38ab4e20582de2b2bfa54b40752ddcd
