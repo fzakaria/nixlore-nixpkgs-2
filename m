@@ -1,36 +1,73 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.mautrix: 0.18.7 -> 0.18.8
-Date: Sun, 20 Nov 2022 17:25:34 +0000
-Message-ID: <202060.patch.a17ea3aa437f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.mautrix: add changelog to meta
+Date: Sun, 20 Nov 2022 17:25:35 +0000
+Message-ID: <202060.patch.7a68a5d617db@nixpkgs.nixlore.dev>
 In-Reply-To: <202060@nixpkgs.nixlore.dev>
 References: <202060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202060/commits/a17ea3aa437f8b934ff399f2fb542b7e4603f4ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202060/commits/7a68a5d617dba0c75d16edc07ae2883d32c37715
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mautrix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/mautrix/default.nix        | 26 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mautrix/default.nix b/pkgs/development/python-modules/mautrix/default.nix
-index 61569abe30a2..68669248aacd 100644
+index 68669248aacd..abf52ceae1d6 100644
 --- a/pkgs/development/python-modules/mautrix/default.nix
 +++ b/pkgs/development/python-modules/mautrix/default.nix
-@@ -4,11 +4,11 @@
+@@ -1,14 +1,25 @@
+-{ lib, buildPythonPackage, fetchPypi, aiohttp, pythonOlder
+-, sqlalchemy, ruamel-yaml, CommonMark, lxml, aiosqlite
++{ lib
++, buildPythonPackage
++, fetchPypi
++, aiohttp
++, pythonOlder
++, sqlalchemy
++, ruamel-yaml
++, CommonMark
++, lxml
++, aiosqlite
+ }:
  
  buildPythonPackage rec {
    pname = "mautrix";
--  version = "0.18.7";
-+  version = "0.18.8";
+   version = "0.18.8";
++  format = "setuptools";
++
++  disabled = pythonOlder "3.8";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-fxDkHSlfiyxDdCvz3CyAWeip08ozH+lqEzmM26a4/Xg=";
-+    sha256 = "sha256-DRJhqHpeGbDzqhym6z9wCmzTz3VpnwJMdDKFT5vMVUE=";
+-    sha256 = "sha256-DRJhqHpeGbDzqhym6z9wCmzTz3VpnwJMdDKFT5vMVUE=";
++    hash = "sha256-DRJhqHpeGbDzqhym6z9wCmzTz3VpnwJMdDKFT5vMVUE=";
    };
  
    propagatedBuildInputs = [
+@@ -22,16 +33,17 @@ buildPythonPackage rec {
+     lxml
+   ];
+ 
+-  disabled = pythonOlder "3.8";
+-
+   # no tests available
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "mautrix" ];
++  pythonImportsCheck = [
++    "mautrix"
++  ];
+ 
+   meta = with lib; {
++    description = "Asyncio Matrix framework";
+     homepage = "https://github.com/tulir/mautrix-python";
+-    description = "A Python 3 asyncio Matrix framework.";
++    changelog = "https://github.com/mautrix/python/releases/tag/v${version}";
+     license = licenses.mpl20;
+     maintainers = with maintainers; [ nyanloutre ma27 sumnerevans ];
+   };
