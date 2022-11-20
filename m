@@ -1,21 +1,57 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.thermobeacon-ble: 0.3.2 -> 0.4.0
-Date: Sun, 20 Nov 2022 00:32:02 +0000
-Message-ID: <201993.c1321000797@nixpkgs.nixlore.dev>
-In-Reply-To: <201993@nixpkgs.nixlore.dev>
-References: <201993@nixpkgs.nixlore.dev>
+Subject: glib fails to configure meson due to missing xsltproc command while cross compiling for aarch64
+Date: Sun, 20 Nov 2022 00:33:00 +0000
+Message-ID: <201994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201993#issuecomment-1321000797
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201994
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 201993` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
 
-  3 packages built:
+`glib-2.74.1` fails to configure with meson as it couldn't find `xsltproc`. This occurs while cross compiling from x86_64 to aarch64 Linux.
+```
+Program xgettext found: YES (/nix/store/ahb1jl345mpn3v8my8aj77df294q59ij-gettext-0.21/bin/xgettext)
+Program msgfmt found: YES (/nix/store/ahb1jl345mpn3v8my8aj77df294q59ij-gettext-0.21/bin/msgfmt)
+Program msginit found: YES (/nix/store/ahb1jl345mpn3v8my8aj77df294q59ij-gettext-0.21/bin/msginit)
+Program msgmerge found: YES (/nix/store/ahb1jl345mpn3v8my8aj77df294q59ij-gettext-0.21/bin/msgmerge)
+Program xgettext found: YES (/nix/store/ahb1jl345mpn3v8my8aj77df294q59ij-gettext-0.21/bin/xgettext)
+Configuring config.h using configuration
+Program xsltproc found: NO
 
-- home-assistant-component-tests.thermobeacon
-- python310Packages.thermobeacon-ble
-- python39Packages.thermobeacon-ble
+meson.build:2413:2: ERROR: Program 'xsltproc' not found or not executable
+
+A full log can be found at /build/glib-2.74.1/build/meson-logs/meson-log.txt
+```
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Use `nixos-unstable` to cross compile `glib` from `x86_64-linux` to `aarch64-linux`
+
+### Expected behavior
+`glib` should properly configure and compile.
+
+### Screenshots
+From Hydra
+![image](https://user-images.githubusercontent.com/19699320/202876976-6d691a4d-25a2-4bbf-a7e3-5bc6688c1d02.png)
+
+
+### Additional context
+
+This was found on my Hydra instance running under NixNG and `nixos-unstable`.
+
+[View raw logs](http://hydra.expidusos.com/log/qhvlzm14hyayqx20n7s47zkn5grkv4cf-glib-aarch64-unknown-linux-gnu-2.74.1.drv)
+
+### Notify maintainers
+
+@lovek323 @7c6f434c 
+
+### Metadata
+
+*n/a: see additional comments*
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/201994
