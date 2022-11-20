@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sweenu" <sweenu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.numba: 0.56.2 -> 0.56.4, fix tests and CUDA
-Date: Sun, 20 Nov 2022 15:21:06 +0000
-Message-ID: <199910.merged.1668957666@nixpkgs.nixlore.dev>
-In-Reply-To: <199910@nixpkgs.nixlore.dev>
-References: <199910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add goeland module
+Date: Sun, 20 Nov 2022 16:26:05 +0000
+Message-ID: <199755.rc1027316650@nixpkgs.nixlore.dev>
+In-Reply-To: <199755.rc1027231841@nixpkgs.nixlore.dev>
+References: <199755@nixpkgs.nixlore.dev> <199755.rc1027231841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199910
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199755#discussion_r1027316650
+X-GitHub-Login: sweenu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 555be4e7760f69d9a88e6220e9cccb707c32dc13.
+> diff --git a/nixos/modules/services/mail/goeland.nix b/nixos/modules/services/mail/goeland.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +      default = "12h";
+> +      example = "Mon, 00:00:00";
+> +      description = mdDoc "How often to run goeland, in systemd time format";
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    services.goeland.settings.database = mkDefault "/var/lib/goeland/goeland.db";
+
+It is a sqlite db that is supposed to be kept across reboots, is it still a good candidate for tmpfiles.d?
