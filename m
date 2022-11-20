@@ -1,31 +1,75 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?=D0=94=D0=B0=D0=BC=D1=98=D0=B0=D0=BD_=D0=93=D0=B5=D0=BE=D1=80?= =?utf-8?q?=D0=B3=D0=B8=D0=B5=D0=B2=D1=81=D0=BA=D0=B8?= <gdamjan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/27] nss: 3.79.1 -> 3.79.2
-Date: Sun, 20 Nov 2022 08:43:52 +0000
-Message-ID: <202023.patch.ad6fff63d29a@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/27] systemd: 250.4 -> 250.7
+Date: Sun, 20 Nov 2022 08:43:53 +0000
+Message-ID: <202023.patch.71efd09c071d@nixpkgs.nixlore.dev>
 In-Reply-To: <202023@nixpkgs.nixlore.dev>
 References: <202023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202023/commits/ad6fff63d29a4123292361e4af50b449686b75ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202023/commits/71efd09c071d488cc6978a9f6dccb4ec6f072ca1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://groups.google.com/a/mozilla.org/g/dev-tech-crypto/c/dbVxfMyXEyE
-(cherry picked from commit be990edc4a77c2302b13b3585c987ece34f51b73)
----
- pkgs/development/libraries/nss/esr.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+removed the pull/22174.patch`, it has been backported in v250,
+see https://github.com/systemd/systemd-stable/pull/195
 
-diff --git a/pkgs/development/libraries/nss/esr.nix b/pkgs/development/libraries/nss/esr.nix
-index b4a566030d07..2a3b25bc5827 100644
---- a/pkgs/development/libraries/nss/esr.nix
-+++ b/pkgs/development/libraries/nss/esr.nix
-@@ -1,4 +1,4 @@
- import ./generic.nix {
--  version = "3.79.1";
--  hash = "sha256-NwxS5niE0dnCG5d+lzPcwYzIR2WmsgGBT77VDCbfThQ=";
-+  version = "3.79.2";
-+  hash = "sha256-hwcHDI74CgYp2vhQyKspKQ6T/O55f6g/cZvb9z1np4E=";
- }
+src/test/test-load-fragment.c got some `/bin/echo` invocations in
+https://github.com/systemd/systemd-stable/commit/9727b9ee7b90afb8fa0e6328dcb6c34b1522d4fd
+---
+ pkgs/os-specific/linux/systemd/default.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index dad537a1564d..e51799f47729 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -4,7 +4,6 @@
+ , lib
+ , nixosTests
+ , fetchFromGitHub
+-, fetchpatch
+ , fetchzip
+ , buildPackages
+ , ninja
+@@ -127,7 +126,7 @@ assert withCryptsetup -> (cryptsetup != null);
+ let
+   wantCurl = withRemote || withImportd;
+   wantGcrypt = withResolved || withImportd;
+-  version = "250.4";
++  version = "250.7";
+ 
+   # Bump this variable on every (major) version change. See below (in the meson options list) for why.
+   # command:
+@@ -144,7 +143,7 @@ stdenv.mkDerivation {
+     owner = "systemd";
+     repo = "systemd-stable";
+     rev = "v${version}";
+-    sha256 = "sha256-AdzPh7dGVrGbbjL9+PqytQOpRzNDUUEftmKZAbFH3L4=";
++    sha256 = "sha256-dyKRo8ktaI/sGA98X6d6bqToN1ehDF3obA98N24uoqI=";
+   };
+ 
+   # On major changes, or when otherwise required, you *must* reformat the patches,
+@@ -178,13 +177,6 @@ stdenv.mkDerivation {
+     # need (AFAICT).
+     # See https://github.com/systemd/systemd/pull/20479 for upstream discussion.
+     ./0019-core-handle-lookup-paths-being-symlinks.patch
+-
+-    # fixes reproducability of dbus xml files
+-    # Should no longer be necessary with v251.
+-    (fetchpatch {
+-      url = "https://github.com/systemd/systemd/pull/22174.patch";
+-      sha256 = "sha256-RVhxUEUiISgRlIP/AhU+w1VHfDQw2W16cFl2TXXyxno=";
+-    })
+   ] ++ lib.optional stdenv.hostPlatform.isMusl (
+     let
+       oe-core = fetchzip {
+@@ -546,6 +538,7 @@ stdenv.mkDerivation {
+             "src/analyze/test-verify.c"
+             "src/test/test-env-file.c"
+             "src/test/test-fileio.c"
++            "src/test/test-load-fragment.c"
+           ];
+         }
+         {
