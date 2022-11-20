@@ -1,22 +1,15 @@
-From: "sweenu" <sweenu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add goeland module
-Date: Sun, 20 Nov 2022 16:28:30 +0000
-Message-ID: <199755.rc1027316985@nixpkgs.nixlore.dev>
-In-Reply-To: <199755.rc1027231800@nixpkgs.nixlore.dev>
-References: <199755@nixpkgs.nixlore.dev> <199755.rc1027231800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tenacity: unstable-2021-10-18 -> unstable-2022-06-30
+Date: Sun, 20 Nov 2022 23:05:28 +0000
+Message-ID: <199580.merged.1668985528@nixpkgs.nixlore.dev>
+In-Reply-To: <199580@nixpkgs.nixlore.dev>
+References: <199580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199755#discussion_r1027316985
-X-GitHub-Login: sweenu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199580
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-> @@ -666,6 +667,7 @@ in
->        rstudio-server = 324;
->        localtimed = 325;
->        automatic-timezoned = 326;
-> +      goeland = 327;
-
-Oh okay, removed 👍🏽
+Merged into master as 11956c2e38d5320abec0d1874f7ea538b1eed95a.
