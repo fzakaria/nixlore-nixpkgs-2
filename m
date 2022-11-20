@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sagoin: 0.1.0 -> 0.2.0
-Date: Sun, 20 Nov 2022 23:26:33 +0000
-Message-ID: <201964.merged.1668986793@nixpkgs.nixlore.dev>
-In-Reply-To: <201964@nixpkgs.nixlore.dev>
-References: <201964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waylock: init at 0.4.2
+Date: Sun, 20 Nov 2022 23:27:07 +0000
+Message-ID: <201981.r1187341447@nixpkgs.nixlore.dev>
+In-Reply-To: <201981@nixpkgs.nixlore.dev>
+References: <201981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201964
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201981#pullrequestreview-1187341447
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 483197f61bf5a94d8dc790c25ca2b595187eba5c.
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
