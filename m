@@ -1,19 +1,19 @@
-From: "hax404" <hax404@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openvswitch: 2.17.2 -> 3.0.1; openvswitch-lts: 2.5.12 -> 2.17.3
-Date: Sun, 20 Nov 2022 22:12:21 +0000
-Message-ID: <202038.r1187329583@nixpkgs.nixlore.dev>
-In-Reply-To: <202038@nixpkgs.nixlore.dev>
-References: <202038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newsflash: 2.1.2 -> 2.2.2
+Date: Sun, 20 Nov 2022 22:13:44 +0000
+Message-ID: <202032.c1321257426@nixpkgs.nixlore.dev>
+In-Reply-To: <202032@nixpkgs.nixlore.dev>
+References: <202032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202038#pullrequestreview-1187329583
-X-GitHub-Login: hax404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202032#issuecomment-1321257426
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 202032` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Looks good to me. Did not test in production.
+  1 package built:
 
-Reviewed-by: hax404 <hax404@users.noreply.github.com>
+- newsflash
