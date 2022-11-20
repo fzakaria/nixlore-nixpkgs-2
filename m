@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] noto-fonts-lgc-plus: init at 20201206-phase3
-Date: Sun, 20 Nov 2022 23:40:46 +0000
-Message-ID: <201951.r1187343742@nixpkgs.nixlore.dev>
-In-Reply-To: <201951@nixpkgs.nixlore.dev>
-References: <201951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub2_full: turn into alias
+Date: Sun, 20 Nov 2022 23:45:16 +0000
+Message-ID: <201709.c1321279092@nixpkgs.nixlore.dev>
+In-Reply-To: <201709@nixpkgs.nixlore.dev>
+References: <201709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201951#pullrequestreview-1187343742
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201709#issuecomment-1321279092
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I think we sadly don't have anything like that for aliases yet.
+
+Maybe https://github.com/NixOS/rfcs/pull/127 has a solution for it, but it's been a while since I've read that & don't know the current state of it.
