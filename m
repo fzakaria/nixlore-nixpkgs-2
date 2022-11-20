@@ -1,45 +1,27 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "pbar1" <pbar1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] newsflash: 2.1.2 -> 2.2.2
-Date: Sun, 20 Nov 2022 10:40:54 +0000
-Message-ID: <202032.patch.f4994c862cf8@nixpkgs.nixlore.dev>
-In-Reply-To: <202032@nixpkgs.nixlore.dev>
-References: <202032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sapling: init at 0.1.20221118-210929-cfbb68aa
+Date: Sun, 20 Nov 2022 10:48:49 +0000
+Message-ID: <201798.rc1027267039@nixpkgs.nixlore.dev>
+In-Reply-To: <201798.rc1027231600@nixpkgs.nixlore.dev>
+References: <201798@nixpkgs.nixlore.dev> <201798.rc1027231600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202032/commits/f4994c862cf812303d23b6f30d925e0c4cb8c977
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201798#discussion_r1027267039
+X-GitHub-Login: pbar1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/feedreaders/newsflash/default.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/version-management/sapling/default.nix b/pkgs/applications/version-management/sapling/default.nix
+> @@ -0,0 +1,166 @@
+> [...]
+> +      ln -s ${decorator} decorator-5.0.9-py3-none-any.whl
+> +      ln -s ${pickleshare} pickleshare-0.7.5-py2.py3-none-any.whl
+> +      ln -s ${Pygments} Pygments-2.9.0-py3-none-any.whl
+> +      ln -s ${traitlets} traitlets-4.3.3-py2.py3-none-any.whl
+> +      ln -s ${six} six-1.16.0-py2.py3-none-any.whl
+> +      ln -s ${ipython_genutils} ipython_genutils-0.2.0-py2.py3-none-any.whl
+> +      ln -s ${ipdb} ipdb-0.13.9.tar.gz
+> +      ln -s ${Cython} Cython-0.29.26.tar.gz )
 
-diff --git a/pkgs/applications/networking/feedreaders/newsflash/default.nix b/pkgs/applications/networking/feedreaders/newsflash/default.nix
-index e049e9c63504..7b53d2210feb 100644
---- a/pkgs/applications/networking/feedreaders/newsflash/default.nix
-+++ b/pkgs/applications/networking/feedreaders/newsflash/default.nix
-@@ -21,19 +21,19 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "newsflash";
--  version = "2.1.3";
-+  version = "2.2.2";
- 
-   src = fetchFromGitLab {
-     owner = "news-flash";
-     repo = "news_flash_gtk";
-     rev = "refs/tags/v.${finalAttrs.version}";
--    sha256 = "sha256-bor1wyClLBU2uI9az3WcLvI2SldBmnZj2xhEaZj4Vg8=";
-+    sha256 = "sha256-QEfbuTJ0spp0g/XPoS0ZaqudSkWZtXMd3ZTzAHiv45Q=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     name = "${finalAttrs.pname}-${finalAttrs.version}";
-     src = finalAttrs.src;
--    sha256 = "sha256-VkwPoh7A9sA27yU9PfD5KwL4gHKdX7Ip1hm53FuY5sE=";
-+    sha256 = "sha256-AGsiB+xNSZzaG/PFgjKNKQopRUcyX27sLdyhT626Gcc=";
-   };
- 
-   patches = [
+Ok, I've done the above and made a usable script for automating asset fetching, plus discovered `nix-prefetch-url`. Will integrate the latter into said script and push tomorrow or so, as it's gotten late here.
