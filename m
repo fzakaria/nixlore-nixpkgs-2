@@ -1,16 +1,23 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "eliasp" <eliasp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libshout: 2.4.5 -> 2.4.6
-Date: Sat, 19 Nov 2022 16:46:02 +0000
-Message-ID: <184351.c1320922219@nixpkgs.nixlore.dev>
-In-Reply-To: <184351@nixpkgs.nixlore.dev>
-References: <184351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefly-iii: init at 5.7.18, nixos/firefly-iii: init
+Date: Sun, 20 Nov 2022 01:41:55 +0000
+Message-ID: <184362.c1321010839@nixpkgs.nixlore.dev>
+In-Reply-To: <184362@nixpkgs.nixlore.dev>
+References: <184362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184351#issuecomment-1320922219
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/184362#issuecomment-1321010839
+X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump - this version appears functional to me.
-@jcumming
+When `appKeyFile` isn't readable by the user `firefly-iii`, it'll fail a bit ugly in `firefly-iii-setup.service`:
+```
+Starting Preparation tasks for Firefly III...
+Traceback (most recent call last):
+File "/nix/store/zdl8b6y0j0ddx38g8q58irsl2lp6rcnm-replace-secret/bin/replace-secret", line 22, in <module>
+     with open(args.secret_file) as sf, open(args.file, 'r+') as f:
+PermissionError: [Errno 13] Permission denied: '/etc/nixos/secrets/firefly-iii/appkey
+```
+I believe this could be improved by utilizing [systemd's support for handling credentials](https://systemd.io/CREDENTIALS/) (e.g. compare https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/monitoring/grafana-agent.nix)
