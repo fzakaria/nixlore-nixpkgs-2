@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gdamjan" <gdamjan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] go2tv: init at 1.13.0
-Date: Sun, 20 Nov 2022 23:41:44 +0000
-Message-ID: <199231.c1321278339@nixpkgs.nixlore.dev>
+Date: Sun, 20 Nov 2022 23:42:22 +0000
+Message-ID: <199231.c1321278481@nixpkgs.nixlore.dev>
 In-Reply-To: <199231@nixpkgs.nixlore.dev>
 References: <199231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199231#issuecomment-1321278339
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199231#issuecomment-1321278481
+X-GitHub-Login: gdamjan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it builds on x84_64-darwin 🎉
+Thanks a lot :)
