@@ -1,15 +1,15 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inadyn: 2.9.1 -> 2.10.0
-Date: Sun, 20 Nov 2022 03:29:14 +0000
-Message-ID: <201282.merged.1668914954@nixpkgs.nixlore.dev>
-In-Reply-To: <201282@nixpkgs.nixlore.dev>
-References: <201282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-task: 3.17.0 -> 3.18.0
+Date: Sun, 20 Nov 2022 03:30:43 +0000
+Message-ID: <201273.merged.1668915043@nixpkgs.nixlore.dev>
+In-Reply-To: <201273@nixpkgs.nixlore.dev>
+References: <201273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201273
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2c5cc595887683b90f73c63c648fe08297fce85.
+Merged into master as 313c4032fc9f3f7f5c43630345bc1366a4bceaca.
