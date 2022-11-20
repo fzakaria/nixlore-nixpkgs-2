@@ -1,39 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.pyotgw: add changelog to meta
-Date: Sun, 20 Nov 2022 20:33:15 +0000
-Message-ID: <202090.patch.b0db91b8e86a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.pyotgw: 2.1.1 -> 2.1.2
+Date: Sun, 20 Nov 2022 20:33:16 +0000
+Message-ID: <202090.patch.2889b5d34720@nixpkgs.nixlore.dev>
 In-Reply-To: <202090@nixpkgs.nixlore.dev>
 References: <202090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202090/commits/b0db91b8e86a9b3e332f86df1f1f20a26476a930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202090/commits/2889b5d347207246e1c174c9170197af724dc4af
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/mvn23/pyotgw/blob/2.1.2/CHANGELOG.md
 ---
- pkgs/development/python-modules/pyotgw/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/pyotgw/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyotgw/default.nix b/pkgs/development/python-modules/pyotgw/default.nix
-index c0f24aa3dc6d..3629b84d2676 100644
+index 3629b84d2676..7e6807854180 100644
 --- a/pkgs/development/python-modules/pyotgw/default.nix
 +++ b/pkgs/development/python-modules/pyotgw/default.nix
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
+@@ -9,7 +9,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyotgw";
+-  version = "2.1.1";
++  version = "2.1.2";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.8";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
      owner = "mvn23";
      repo = pname;
--    rev = version;
-+    rev = "refs/tags/${version}";
-     hash = "sha256-gMrLoITDBO7T9JtY4O43aMKF88zhwnJ/rlw8U3yvG8k=";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-gMrLoITDBO7T9JtY4O43aMKF88zhwnJ/rlw8U3yvG8k=";
++    hash = "sha256-qUwpW9C9VqsbDNa9zqa/BZtMuzmPU21Au/q0iGRkBNY=";
    };
  
-@@ -37,6 +37,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python module to interact the OpenTherm Gateway";
-     homepage = "https://github.com/mvn23/pyotgw";
-+    changelog = "https://github.com/mvn23/pyotgw/blob/${version}/CHANGELOG.md";
-     license = with licenses; [ gpl3Plus ];
-     maintainers = with maintainers; [ fab ];
-   };
+   propagatedBuildInputs = [
