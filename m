@@ -1,33 +1,30 @@
 From: "Dennis Gosnell" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] haskell.packages.ghc94.swagger2: dont jailbreak
-Date: Sun, 20 Nov 2022 08:35:07 +0000
-Message-ID: <202022.patch.a8f4aa3f49f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] haskell.packages.ghc94.lens-aeson: remove unnecessary override
+Date: Sun, 20 Nov 2022 08:35:08 +0000
+Message-ID: <202022.patch.0c1886899e8e@nixpkgs.nixlore.dev>
 In-Reply-To: <202022@nixpkgs.nixlore.dev>
 References: <202022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202022/commits/a8f4aa3f49f185ce56ccdaca0d3046bbc4b1ea7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202022/commits/0c1886899e8e1c6123ee4c4d2c4a050a214cf58f
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-index 4db2b1b68c7a..b63d0da2f071 100644
+index b63d0da2f071..a46421f2d86b 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.4.x.nix
-@@ -107,10 +107,6 @@ in {
-   resolv = doJailbreak super.resolv;
-   singleton-bool = doJailbreak super.singleton-bool;
+@@ -74,7 +74,6 @@ in {
+   # Jailbreaks & Version Updates
  
--  # 2022-09-02: Too strict bounds on lens
--  # https://github.com/GetShopTV/swagger2/pull/242
--  swagger2 = doJailbreak super.swagger2;
--
-   base-orphans = dontCheck super.base-orphans;
+   aeson = self.aeson_2_1_1_0;
+-  lens-aeson = self.lens-aeson_1_2_2;
  
-   # Note: Any compilation fixes need to be done on the versioned attributes,
+   assoc = doJailbreak super.assoc;
+   async = doJailbreak super.async;
