@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wvkbd: 0.11 -> 0.12
-Date: Sun, 20 Nov 2022 13:25:50 +0000
-Message-ID: <202047.patch.46ff0fbe6f92@nixpkgs.nixlore.dev>
-In-Reply-To: <202047@nixpkgs.nixlore.dev>
-References: <202047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Updates libdrm to 2.4.144 so hyperland can compile
+Date: Sun, 20 Nov 2022 13:27:02 +0000
+Message-ID: <201977.c1321132792@nixpkgs.nixlore.dev>
+In-Reply-To: <201977@nixpkgs.nixlore.dev>
+References: <201977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202047/commits/46ff0fbe6f92f59f71443b28080b7712011318ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201977#issuecomment-1321132792
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/accessibility/wvkbd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/accessibility/wvkbd/default.nix b/pkgs/applications/accessibility/wvkbd/default.nix
-index 44a602576136..ade7971a844a 100644
---- a/pkgs/applications/accessibility/wvkbd/default.nix
-+++ b/pkgs/applications/accessibility/wvkbd/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wvkbd";
--  version = "0.11";
-+  version = "0.12";
- 
-   src = fetchFromGitHub {
-     owner = "jjsullivan5196";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-rMaJzePtT7K0X9o9/yT1hfKIo07W2CLEZKqHwfCLQBE=";
-+    sha256 = "sha256-5m4aeuCqSJNgerQKyP9M6Qf7P4ijCtCY4Efew6E09Bc=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+It was already updated in https://github.com/NixOS/nixpkgs/pull/201377. As we can't wait for staging to propagate to master, I will overlay this version in the Hyprland flake.
