@@ -1,15 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] haskellPackages: update stackage and hackage
-Date: Sun, 20 Nov 2022 08:31:05 +0000
-Message-ID: <200740.merged.1668933065@nixpkgs.nixlore.dev>
-In-Reply-To: <200740@nixpkgs.nixlore.dev>
-References: <200740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qtwebkit: Mark known vulnerable
+Date: Sun, 20 Nov 2022 09:00:54 +0000
+Message-ID: <201028.c1321074318@nixpkgs.nixlore.dev>
+In-Reply-To: <201028@nixpkgs.nixlore.dev>
+References: <201028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200740
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201028#issuecomment-1321074318
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0d8501da7f883dde186fae6264302a9cacbf459.
+Note that qtwebengine currently depends on long-vulnerable python2, so it would also get dropped "soon", e.g. by PR https://github.com/NixOS/nixpkgs/pull/201859
