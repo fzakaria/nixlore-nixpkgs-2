@@ -1,39 +1,110 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mediaelch: switch from qt5 to qt6
-Date: Sun, 20 Nov 2022 12:53:58 +0000
-Message-ID: <202042@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mediaelch: switch from qt5 to qt6
+Date: Sun, 20 Nov 2022 12:53:59 +0000
+Message-ID: <202042.patch.dc1b122dd56a@nixpkgs.nixlore.dev>
+In-Reply-To: <202042@nixpkgs.nixlore.dev>
+References: <202042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202042/commits/dc1b122dd56a8d06ce6e62405ab150cf57927357
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202042
-base-commit: d0055b8e34ac62bb5d879c8975d9cace9b7f6eef
+ pkgs/applications/misc/mediaelch/default.nix | 42 ++++++++++++++------
+ pkgs/top-level/all-packages.nix              |  2 +-
+ 2 files changed, 31 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/misc/mediaelch/default.nix b/pkgs/applications/misc/mediaelch/default.nix
+index 2db12da25758..295cab9ca160 100644
+--- a/pkgs/applications/misc/mediaelch/default.nix
++++ b/pkgs/applications/misc/mediaelch/default.nix
+@@ -1,22 +1,25 @@
+ { lib
+-, mkDerivation
++, stdenv
+ , fetchFromGitHub
+ 
+-, qmake
++, cmake
+ , qttools
++, wrapQtAppsHook
+ 
+ , curl
+ , ffmpeg
+ , libmediainfo
+ , libzen
++, qt5compat
+ , qtbase
+ , qtdeclarative
+ , qtmultimedia
+ , qtsvg
++, qtwayland
+ , quazip
+ }:
+ 
+-mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "mediaelch";
+   version = "2.8.18";
+ 
+@@ -28,20 +31,35 @@ mkDerivation rec {
+     fetchSubmodules = true;
+   };
+ 
+-  nativeBuildInputs = [ qmake qttools ];
+-
+-  buildInputs = [ curl ffmpeg libmediainfo libzen qtbase qtdeclarative qtmultimedia qtsvg ];
++  nativeBuildInputs = [
++    cmake
++    qttools
++    wrapQtAppsHook
++  ];
+ 
+-  qmakeFlags = [
+-    "USE_EXTERN_QUAZIP=${quazip}/include/quazip5"
++  buildInputs = [
++    curl
++    ffmpeg
++    libmediainfo
++    libzen
++    qt5compat
++    qtbase
++    qtdeclarative
++    qtmultimedia
++    qtsvg
++    qtwayland
++    quazip
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace MediaElch.pro --replace "/usr" "$out"
+-  '';
+ 
++  cmakeFlags = [
++    "-DDISABLE_UPDATER=ON"
++    "-DUSE_EXTERN_QUAZIP=ON"
++    "-DMEDIAELCH_FORCE_QT6=ON"
++  ];
++
++  # libmediainfo.so.0 is loaded dynamically
+   qtWrapperArgs = [
+-    # libmediainfo.so.0 is loaded dynamically
+     "--prefix LD_LIBRARY_PATH : ${libmediainfo}/lib"
+   ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8733af13fcfa..3d69f2235ad3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30388,7 +30388,7 @@ with pkgs;
+ 
+   media-downloader = callPackage ../applications/video/media-downloader { };
+ 
+-  mediaelch = libsForQt5.callPackage ../applications/misc/mediaelch { };
++  mediaelch = qt6Packages.callPackage ../applications/misc/mediaelch { };
+ 
+   mediainfo = callPackage ../applications/misc/mediainfo { };
+ 
