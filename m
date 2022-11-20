@@ -1,19 +1,25 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.johnnycanencrypt: 0.6.0 -> 0.11.0
-Date: Sun, 20 Nov 2022 19:44:22 +0000
-Message-ID: <202011.r1187312230@nixpkgs.nixlore.dev>
-In-Reply-To: <202011@nixpkgs.nixlore.dev>
-References: <202011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kmymoney: switch from qtwebkit to qtwebengine
+Date: Sun, 20 Nov 2022 19:48:34 +0000
+Message-ID: <201953.rc1027342946@nixpkgs.nixlore.dev>
+In-Reply-To: <201953.rc1027133024@nixpkgs.nixlore.dev>
+References: <201953@nixpkgs.nixlore.dev> <201953.rc1027133024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202011#pullrequestreview-1187312230
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201953#discussion_r1027342946
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/alkimia/default.nix b/pkgs/development/libraries/alkimia/default.nix
+> @@ -14,7 +14,7 @@ mkDerivation rec {
+>  
+>    nativeBuildInputs = [ extra-cmake-modules doxygen graphviz ];
+>  
+> -  buildInputs = [ qtbase qtwebkit kdelibs4support plasma-framework knewstuff kpackage ];
+> +  buildInputs = [ qtbase qtwebengine kdelibs4support plasma-framework knewstuff kpackage ];
 
-Changes LGTM.
+> I've included the comment in the code now.
 
-Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>
+I don't see the comment..
