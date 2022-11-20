@@ -1,92 +1,89 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python310Packages.robotframework-pythonlibcore: init at 4.0.0
-Date: Sun, 20 Nov 2022 23:09:05 +0000
-Message-ID: <202104.patch.bcdde34a8962@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python310Packages.robotframework-seleniumlibrary: fix build
+Date: Sun, 20 Nov 2022 23:09:06 +0000
+Message-ID: <202104.patch.6f5527487c59@nixpkgs.nixlore.dev>
 In-Reply-To: <202104@nixpkgs.nixlore.dev>
 References: <202104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202104/commits/bcdde34a8962fbc973a930d44817a911d6006b98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202104/commits/6f5527487c59421a553b76e12b4d30089a48a630
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../robotframework-pythonlibcore/default.nix  | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/robotframework-pythonlibcore/default.nix
+ .../default.nix                               | 53 +++++++++++++++----
+ 1 file changed, 44 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/robotframework-pythonlibcore/default.nix b/pkgs/development/python-modules/robotframework-pythonlibcore/default.nix
-new file mode 100644
-index 000000000000..01e6a98c0228
---- /dev/null
-+++ b/pkgs/development/python-modules/robotframework-pythonlibcore/default.nix
-@@ -0,0 +1,53 @@
+diff --git a/pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix b/pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix
+index 806387f1095e..7f08c345bc6b 100644
+--- a/pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix
++++ b/pkgs/development/python-modules/robotframework-seleniumlibrary/default.nix
+@@ -1,4 +1,16 @@
+-{ stdenv, lib, buildPythonPackage, fetchFromGitHub, python, robotframework, selenium, mockito, robotstatuschecker, approvaltests }:
 +{ lib
++, stdenv
 +, buildPythonPackage
-+, pythonOlder
 +, fetchFromGitHub
-+, fetchpatch
++, python
++, robotframework
++, robotframework-pythonlibcore
++, selenium
++, approvaltests
 +, pytest-mockito
 +, pytestCheckHook
-+, robotframework
++, robotstatuschecker
 +}:
-+
-+buildPythonPackage rec {
-+  pname = "robotframework-pythonlibcore";
-+  version = "4.0.0";
-+
-+  disabled = pythonOlder "3.7";
-+
-+  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "robotframework";
-+    repo = "PythonLibCore";
-+    rev = "v${version}";
-+    hash = "sha256-86o5Lh9zWo4vUF2186dN7e8tTUu5PIxM/ZukPwNl0S8=";
-+  };
-+
-+  patches = [
-+    (fetchpatch {
-+      name = "fix-finding-version.patch";
-+      url = "https://github.com/robotframework/PythonLibCore/commit/84c73979e309f59de057ae6a77725ab0f468b71f.patch";
-+      hash = "sha256-zrjsNvXpJDLpXql200NV+QGWFLtnRVZTeAjT52dRn2s=";
-+    })
+ 
+ buildPythonPackage rec {
+   version = "6.0.0";
+@@ -12,17 +24,40 @@ buildPythonPackage rec {
+     sha256 = "1rjzz6mrx4zavcck2ry8269rf3dkvvs1qfa9ra7dkppbarrjin3f";
+   };
+ 
+-  propagatedBuildInputs = [ robotframework selenium ];
+-  checkInputs = [ mockito robotstatuschecker approvaltests ];
++  propagatedBuildInputs = [
++    robotframework
++    robotframework-pythonlibcore
++    selenium
 +  ];
-+
+ 
+-  # Only execute Unit Tests. Acceptance Tests require headlesschrome, currently
+-  # not available in nixpkgs
+-  checkPhase = ''
+-    ${python.interpreter} utest/run.py
+-  '';
 +  checkInputs = [
++    approvaltests
 +    pytest-mockito
 +    pytestCheckHook
-+    robotframework
++    robotstatuschecker
 +  ];
 +
-+  preCheck = ''
-+    export PYTHONPATH="atest:utest/helpers:$PYTHONPATH"
-+  '';
++  disabledTestPaths = [
++    # https://github.com/robotframework/SeleniumLibrary/issues/1804
++    "utest/test/keywords/test_webdrivercache.py"
++  ];
 +
-+  pythonImportsCheck = [ "robotlibcore" ];
-+
-+  meta = {
-+    changelog = "https://github.com/robotframework/PythonLibCore/blob/${src.rev}/docs/PythonLibCore-${version}.rst";
-+    description = "Tools to ease creating larger test libraries for Robot Framework using Python";
-+    homepage = "https://github.com/robotframework/PythonLibCore";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dc13dd291b6a..63796205d215 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9816,6 +9816,8 @@ self: super: with self; {
++  disabledTests = [
++    "test_create_opera_executable_path_not_set"
++    "test_create_opera_executable_path_set"
++    "test_create_opera_with_options"
++    "test_create_opera_with_service_log_path_real_path"
++    "test_get_executable_path"
++    "test_get_ff_profile_instance_FirefoxProfile"
++    "test_has_options"
++    "test_importer"
++    "test_log_file_with_index_exist"
++    "test_opera"
++    "test_single_method"
++  ];
  
-   robotframework-databaselibrary = callPackage ../development/python-modules/robotframework-databaselibrary { };
- 
-+  robotframework-pythonlibcore = callPackage ../development/python-modules/robotframework-pythonlibcore { };
-+
-   robotframework-requests = callPackage ../development/python-modules/robotframework-requests { };
- 
-   robotframework-selenium2library = callPackage ../development/python-modules/robotframework-selenium2library { };
+   meta = with lib; {
+-    broken = (stdenv.isLinux && stdenv.isAarch64) || stdenv.isDarwin;
++    changelog = "https://github.com/robotframework/SeleniumLibrary/blob/${src.rev}/docs/SeleniumLibrary-${version}.rst";
+     description = "Web testing library for Robot Framework";
+     homepage = "https://github.com/robotframework/SeleniumLibrary";
+     license = licenses.asl20;
