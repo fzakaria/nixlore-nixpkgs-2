@@ -1,15 +1,16 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.05] cups-kyocera: fix source URL
-Date: Sun, 20 Nov 2022 13:35:00 +0000
-Message-ID: <202016.c1321134334@nixpkgs.nixlore.dev>
-In-Reply-To: <202016@nixpkgs.nixlore.dev>
-References: <202016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openvswitch: 2.17.2 -> 3.0.1; openvswitch-lts: 2.5.12 -> 2.17.3
+Date: Sun, 20 Nov 2022 13:38:20 +0000
+Message-ID: <202038.c1321135083@nixpkgs.nixlore.dev>
+In-Reply-To: <202038@nixpkgs.nixlore.dev>
+References: <202038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202016#issuecomment-1321134334
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202038#issuecomment-1321135083
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trivial change of source URL but not the source file contents/hash. Builds fine for me.
+@ofborg build openvswitch
+@ofborg build openvswitch-lts
