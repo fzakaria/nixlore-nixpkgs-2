@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbar1" <pbar1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texstudio: 4.3.1 -> 4.4.0
-Date: Sun, 20 Nov 2022 06:24:13 +0000
-Message-ID: <202017.patch.d0c6333f1fee@nixpkgs.nixlore.dev>
-In-Reply-To: <202017@nixpkgs.nixlore.dev>
-References: <202017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sapling: init at 0.1.20221118-210929-cfbb68aa
+Date: Sun, 20 Nov 2022 06:28:35 +0000
+Message-ID: <201798.rc1027233258@nixpkgs.nixlore.dev>
+In-Reply-To: <201798.rc1027231697@nixpkgs.nixlore.dev>
+References: <201798@nixpkgs.nixlore.dev> <201798.rc1027231697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202017/commits/d0c6333f1fee0413f68432ae563aba27474865a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201798#discussion_r1027233258
+X-GitHub-Login: pbar1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/texstudio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/version-management/sapling/default.nix b/pkgs/applications/version-management/sapling/default.nix
+> @@ -0,0 +1,166 @@
+> [...]
+> +  SAPLING_VERSION = version;
+> +  # FIXME: python -c 'import struct, hashlib; str(struct.unpack(">Q", hashlib.sha1("< SAPLING_VERSION >".encode("ascii")).digest()[:8])[0])'
+> +  SAPLING_VERSION_HASH = "5535144625961033752";
+> +
+> +  doCheck = false;
+> +
+> +  nativeBuildInputs = [
+> +    sd
 
-diff --git a/pkgs/applications/editors/texstudio/default.nix b/pkgs/applications/editors/texstudio/default.nix
-index 76762fd927cc..6a0f498fa554 100644
---- a/pkgs/applications/editors/texstudio/default.nix
-+++ b/pkgs/applications/editors/texstudio/default.nix
-@@ -3,13 +3,13 @@
- 
- mkDerivation rec {
-   pname = "texstudio";
--  version = "4.3.1";
-+  version = "4.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "${pname}-org";
-     repo = pname;
-     rev = version;
--    hash = "sha256-CwfnRkG8GsRQuE0+l394gMdj5ao3SUKaDnYP2dfUEew=";
-+    hash = "sha256-BaTfebLilUeDNtCJZmgAx+hN+L+4MtnuL6t3wQRX/Ns=";
-   };
- 
-   nativeBuildInputs = [ qmake wrapQtAppsHook pkg-config ];
+I can replace it with sed; was iterating quickly.
