@@ -1,16 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openvswitch: 2.17.2 -> 3.0.1; openvswitch-lts: 2.5.12 -> 2.17.3
-Date: Sun, 20 Nov 2022 13:38:20 +0000
-Message-ID: <202038.c1321135083@nixpkgs.nixlore.dev>
-In-Reply-To: <202038@nixpkgs.nixlore.dev>
-References: <202038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texstudio: 4.3.1 -> 4.4.0
+Date: Sun, 20 Nov 2022 13:41:34 +0000
+Message-ID: <202017.merged.1668951694@nixpkgs.nixlore.dev>
+In-Reply-To: <202017@nixpkgs.nixlore.dev>
+References: <202017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202038#issuecomment-1321135083
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202017
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build openvswitch
-@ofborg build openvswitch-lts
+Merged into master as e50e3b48c8827054a2c74d5e193e10c4c81ca5c2.
