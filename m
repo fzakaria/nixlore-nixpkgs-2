@@ -1,19 +1,19 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/dbus: Clean up
-Date: Sun, 20 Nov 2022 17:10:58 +0000
-Message-ID: <201647.r1187296144@nixpkgs.nixlore.dev>
-In-Reply-To: <201647@nixpkgs.nixlore.dev>
-References: <201647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openvswitch: 2.17.2 -> 3.0.1; openvswitch-lts: 2.5.12 -> 2.17.3
+Date: Sun, 20 Nov 2022 17:17:11 +0000
+Message-ID: <202038.r1187296974@nixpkgs.nixlore.dev>
+In-Reply-To: <202038@nixpkgs.nixlore.dev>
+References: <202038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201647#pullrequestreview-1187296144
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202038#pullrequestreview-1187296974
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM, built without issues.
+LGTM. `nixpkgs-review` happy, nixos x86_64 & aarch64-linux.
 
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+Reviewed-by: risicle <risicle@users.noreply.github.com>
