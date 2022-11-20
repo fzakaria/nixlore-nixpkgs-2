@@ -1,41 +1,137 @@
-From: "veehaitch" <veehaitch@users.noreply.github.com>
+From: "Vincent Haupert" <mail@vincent-haupert.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] github-runner: support Darwin
-Date: Sun, 20 Nov 2022 11:58:56 +0000
-Message-ID: <202035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] github-runner: support `x86_64-darwin`
+Date: Sun, 20 Nov 2022 11:58:57 +0000
+Message-ID: <202035.patch.83ac8be43cc8@nixpkgs.nixlore.dev>
+In-Reply-To: <202035@nixpkgs.nixlore.dev>
+References: <202035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202035/commits/83ac8be43cc87f2dc392335e9ab0829a402fcf94
 X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Tested build, registration and job execution on `x86_64-darwin` and `aarch64-darwin`.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202035
-base-commit: d14c42b9d410b6614641747130b508eb8035c039
+ .../github-runner/default.nix                 | 28 +++++++++++++------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/tools/continuous-integration/github-runner/default.nix b/pkgs/development/tools/continuous-integration/github-runner/default.nix
+index e460ffd2590a..2f4cb7c411f3 100644
+--- a/pkgs/development/tools/continuous-integration/github-runner/default.nix
++++ b/pkgs/development/tools/continuous-integration/github-runner/default.nix
+@@ -6,7 +6,6 @@
+ , fetchFromGitHub
+ , fetchurl
+ , git
+-, glibc
+ , icu
+ , libkrb5
+ , lib
+@@ -40,6 +39,7 @@ let
+   runtimeIds = {
+     "x86_64-linux" = "linux-x64";
+     "aarch64-linux" = "linux-arm64";
++    "x86_64-darwin" = "osx-x64";
+   };
+   runtimeId = runtimeIds.${stdenv.system};
+   fakeSha1 = "0000000000000000000000000000000000000000";
+@@ -61,16 +61,18 @@ stdenv.mkDerivation rec {
+     dotnetSdk
+     dotnetPackages.Nuget
+     makeWrapper
++  ] ++ lib.optionals stdenv.isLinux [
+     autoPatchelfHook
+   ];
+ 
+   buildInputs = [
+     curl # libcurl.so.4
+     libkrb5 # libgssapi_krb5.so.2
+-    lttng-ust # liblttng-ust.so.0
+     stdenv.cc.cc.lib # libstdc++.so.6
+     zlib # libz.so.1
+     icu
++  ] ++ lib.optionals stdenv.isLinux [
++    lttng-ust # liblttng-ust.so.0
+   ];
+ 
+   patches = [
+@@ -104,6 +106,8 @@ stdenv.mkDerivation rec {
+       --replace '/bin/ln' '${coreutils}/bin/ln'
+   '';
+ 
++  DOTNET_SYSTEM_GLOBALIZATION_INVARIANT = stdenv.isDarwin;
++
+   configurePhase = ''
+     runHook preConfigure
+ 
+@@ -137,6 +141,8 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = true;
+ 
++  __darwinAllowLocalNetworking = true;
++
+   # Fully qualified name of disabled tests
+   disabledTests =
+     [ "GitHub.Runner.Common.Tests.Listener.SelfUpdaterL0.TestSelfUpdateAsync" ]
+@@ -195,6 +201,13 @@ stdenv.mkDerivation rec {
+     ++ lib.optionals (stdenv.hostPlatform.system == "aarch64-linux") [
+       # "JavaScript Actions in Alpine containers are only supported on x64 Linux runners. Detected Linux Arm64"
+       "GitHub.Runner.Common.Tests.Worker.StepHostL0.DetermineNodeRuntimeVersionInAlpineContainerAsync"
++    ]
++    ++ lib.optionals DOTNET_SYSTEM_GLOBALIZATION_INVARIANT [
++      "GitHub.Runner.Common.Tests.ProcessExtensionL0.SuccessReadProcessEnv"
++      "GitHub.Runner.Common.Tests.Util.StringUtilL0.FormatUsesInvariantCulture"
++      "GitHub.Runner.Common.Tests.Worker.VariablesL0.Constructor_SetsOrdinalIgnoreCaseComparer"
++      "GitHub.Runner.Common.Tests.Worker.WorkerL0.DispatchCancellation"
++      "GitHub.Runner.Common.Tests.Worker.WorkerL0.DispatchRunNewJob"
+     ];
+   checkInputs = [ git ];
+ 
+@@ -269,7 +282,7 @@ stdenv.mkDerivation rec {
+   # Stripping breaks the binaries
+   dontStrip = true;
+ 
+-  preFixup = ''
++  preFixup = lib.optionalString stdenv.isLinux ''
+     patchelf --replace-needed liblttng-ust.so.0 liblttng-ust.so $out/lib/libcoreclrtraceptprovider.so
+   '';
+ 
+@@ -277,17 +290,16 @@ stdenv.mkDerivation rec {
+     fix_rpath() {
+       patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" $out/lib/$1
+     }
+-
+     wrap() {
+       makeWrapper $out/lib/$1 $out/bin/$1 \
+         --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath (buildInputs ++ [ openssl ])} \
+         "''${@:2}"
+     }
+-
++  '' + lib.optionalString stdenv.isLinux ''
+     fix_rpath Runner.Listener
+     fix_rpath Runner.PluginHost
+     fix_rpath Runner.Worker
+-
++  '' + ''
+     wrap Runner.Listener
+     wrap Runner.PluginHost
+     wrap Runner.Worker
+@@ -296,7 +308,7 @@ stdenv.mkDerivation rec {
+ 
+     wrap config.sh --run 'export RUNNER_ROOT=''${RUNNER_ROOT:-$HOME/.github-runner}' \
+       --run 'mkdir -p $RUNNER_ROOT' \
+-      --prefix PATH : ${lib.makeBinPath [ glibc.bin ]} \
++      --prefix PATH : ${lib.makeBinPath [ stdenv.cc ]} \
+       --chdir $out
+   '';
+ 
+@@ -308,7 +320,7 @@ stdenv.mkDerivation rec {
+   # Inspired by passthru.fetch-deps in pkgs/build-support/build-dotnet-module/default.nix
+   passthru.createDepsFile = writeShellApplication {
+     name = "create-deps-file";
+-    runtimeInputs = [ dotnetSdk (nuget-to-nix.override { dotnet-sdk = dotnetSdk; }) ];
++    runtimeInputs = [ coreutils dotnetSdk (nuget-to-nix.override { dotnet-sdk = dotnetSdk; }) ];
+     text = ''
+       # Disable telemetry data
+       export DOTNET_CLI_TELEMETRY_OPTOUT=1
