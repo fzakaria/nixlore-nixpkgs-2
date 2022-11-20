@@ -1,27 +1,23 @@
-From: "panda2134" <panda2134@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] netlify-cli: 6.13.2 -> 12.2.4, esbuild_netlify: 0.13.6 -> 0.14.39
-Date: Sun, 20 Nov 2022 15:05:12 +0000
-Message-ID: <201937.rc1027304901@nixpkgs.nixlore.dev>
-In-Reply-To: <201937.patch.2ff4e9ea8463@nixpkgs.nixlore.dev>
-References: <201937@nixpkgs.nixlore.dev> <201937.patch.2ff4e9ea8463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fix splicing in overrideAttrs
+Date: Sun, 20 Nov 2022 15:06:27 +0000
+Message-ID: <201734.rc1027305060@nixpkgs.nixlore.dev>
+In-Reply-To: <201734.rc1026628024@nixpkgs.nixlore.dev>
+References: <201734@nixpkgs.nixlore.dev> <201734.rc1026628024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201937#discussion_r1027304901
-X-GitHub-Login: panda2134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201734#discussion_r1027305060
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/netlify-cli/generate.sh b/pkgs/development/web/netlify-cli/generate.sh
-> @@ -2,13 +2,13 @@
-> [...]
->  node2nix \
->    --input $src/package.json \
->    --lock $src/npm-shrinkwrap.json \
->    --output node-packages.nix \
->    --composition composition.nix \
->    --node-env node-env.nix \
-> -  --nodejs-14 \
-> +  --nodejs-16 \
+> diff --git a/doc/stdenv/cross-compilation.chapter.md b/doc/stdenv/cross-compilation.chapter.md
+> @@ -250,5 +250,5 @@ Thirdly, it is because everything target-mentioning only exists to accommodate c
+>  :::
+>  
+>  ::: {.note}
+> -If one explores Nixpkgs, they will see derivations with names like `gccCross`. Such `*Cross` derivations is a holdover from before we properly distinguished between the host and target platforms—the derivation with “Cross” in the name covered the `build = host != target` case, while the other covered the `host = target`, with build platform the same or not based on whether one was using its `.nativeDrv` or `.crossDrv`. This ugliness will disappear soon.
+> +If one explores Nixpkgs, they will see derivations with names like `gccCross`. Such `*Cross` derivations is a holdover from before we properly distinguished between the host and target platforms—the derivation with “Cross” in the name covered the `build = host != target` case, while the other covered the `host = target`, with build platform the same or not based on whether one was using its `.__spliced.buildHost` or `.__spliced.hostTarget`. This ugliness will disappear soon.
 
-I bumped NodeJS dependency since Node14 is getting EOL soon. Maybe we can switch to Node18?
+https://github.com/NixOS/nixpkgs/pull/132343 could allow us to finally fix this, but I haven't had time to push it further.
