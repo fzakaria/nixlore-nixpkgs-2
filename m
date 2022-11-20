@@ -1,30 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] appthreat-depscan: add changelog to meta
-Date: Sun, 20 Nov 2022 18:32:12 +0000
-Message-ID: <202074.patch.2073ee4b6e96@nixpkgs.nixlore.dev>
-In-Reply-To: <202074@nixpkgs.nixlore.dev>
-References: <202074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.asttokens: 2.0.8 -> 2.1.0
+Date: Sun, 20 Nov 2022 18:35:14 +0000
+Message-ID: <202073.c1321209467@nixpkgs.nixlore.dev>
+In-Reply-To: <202073@nixpkgs.nixlore.dev>
+References: <202073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202074/commits/2073ee4b6e962656bc3475e9fa3de71a3afc2729
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202073#issuecomment-1321209467
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/appthreat-depscan/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/tools/appthreat-depscan/default.nix b/pkgs/development/tools/appthreat-depscan/default.nix
-index 4afac4780de4..c4ba4b27939f 100644
---- a/pkgs/development/tools/appthreat-depscan/default.nix
-+++ b/pkgs/development/tools/appthreat-depscan/default.nix
-@@ -46,6 +46,7 @@ python3.pkgs.buildPythonApplication rec {
-   meta = with lib; {
-     description = "Tool to audit dependencies based on known vulnerabilities and advisories";
-     homepage = "https://github.com/AppThreat/dep-scan";
-+    changelog = "https://github.com/AppThreat/dep-scan/releases/tag/v${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };
+Thanks for taking a look at this also! I merged it earlier in https://github.com/NixOS/nixpkgs/pull/201670, but it targeted staging because of the number of rebuilds.
