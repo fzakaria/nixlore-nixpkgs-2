@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruff: 0.0.129 -> 0.0.131
-Date: Sun, 20 Nov 2022 20:16:26 +0000
-Message-ID: <202082.c1321232272@nixpkgs.nixlore.dev>
-In-Reply-To: <202082@nixpkgs.nixlore.dev>
-References: <202082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.teslajsonpy: 3.1.0 -> 3.2.0
+Date: Sun, 20 Nov 2022 20:21:13 +0000
+Message-ID: <202083.merged.1668975673@nixpkgs.nixlore.dev>
+In-Reply-To: <202083@nixpkgs.nixlore.dev>
+References: <202083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202082#issuecomment-1321232272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202083
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 202082` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- ruff
+Merged into master as f75ebf5894b435f8842152bb50e65fb67e93584d.
