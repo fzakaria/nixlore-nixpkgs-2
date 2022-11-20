@@ -1,24 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] qt6: add darwin support
-Date: Sun, 20 Nov 2022 14:32:45 +0000
-Message-ID: <202015.rc1027300190@nixpkgs.nixlore.dev>
-In-Reply-To: <202015.rc1027297852@nixpkgs.nixlore.dev>
-References: <202015@nixpkgs.nixlore.dev> <202015.rc1027297852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freerdp: 2.8.1 -> 2.9.0
+Date: Sun, 20 Nov 2022 14:32:50 +0000
+Message-ID: <201719.r1187275899@nixpkgs.nixlore.dev>
+In-Reply-To: <201719@nixpkgs.nixlore.dev>
+References: <201719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#discussion_r1027300190
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201719#pullrequestreview-1187275899
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/astronomy/calcmysky/default.nix b/pkgs/applications/science/astronomy/calcmysky/default.nix
-> @@ -20,7 +23,8 @@ stdenv.mkDerivation rec {
->    };
->  
->    nativeBuildInputs = [ cmake wrapQtAppsHook ];
-> -  buildInputs = [ glm eigen qtbase ];
-> +  buildInputs = [ glm eigen qtbase ]
-> +    ++ lib.optionals stdenv.isDarwin [ AGL AppKit OpenGL ];
+Approved.
 
-That's fine, just leave it as is, we can figure this out later.
+`nixpkgs-review` happy, nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
