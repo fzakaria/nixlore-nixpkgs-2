@@ -1,17 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_exempi:_2.5.1_=E2=86=92_2.6.2?=
-Date: Sun, 20 Nov 2022 09:02:34 +0000
-Message-ID: <201979.r1187230011@nixpkgs.nixlore.dev>
-In-Reply-To: <201979@nixpkgs.nixlore.dev>
-References: <201979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terrascan: 1.16.0 -> 1.17.0
+Date: Sun, 20 Nov 2022 09:02:40 +0000
+Message-ID: <202014.r1187230023@nixpkgs.nixlore.dev>
+In-Reply-To: <202014@nixpkgs.nixlore.dev>
+References: <202014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201979#pullrequestreview-1187230011
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202014#pullrequestreview-1187230023
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Can you have a look at dependency test failures?
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
