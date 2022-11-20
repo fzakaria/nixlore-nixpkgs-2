@@ -1,17 +1,27 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "pbar1" <pbar1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages: fixes
-Date: Sun, 20 Nov 2022 23:47:46 +0000
-Message-ID: <202050.r1187345082@nixpkgs.nixlore.dev>
-In-Reply-To: <202050@nixpkgs.nixlore.dev>
-References: <202050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sapling: init at 0.1.20221118-210929-cfbb68aa
+Date: Sun, 20 Nov 2022 23:48:05 +0000
+Message-ID: <201798.rc1027376685@nixpkgs.nixlore.dev>
+In-Reply-To: <201798.rc1027231652@nixpkgs.nixlore.dev>
+References: <201798@nixpkgs.nixlore.dev> <201798.rc1027231652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202050#pullrequestreview-1187345082
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201798#discussion_r1027376685
+X-GitHub-Login: pbar1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped default GHC to 9.2
+> diff --git a/pkgs/applications/version-management/sapling/default.nix b/pkgs/applications/version-management/sapling/default.nix
+> @@ -0,0 +1,166 @@
+> [...]
+> +
+> +    sd 'https://files.pythonhosted.org/packages/.*?/.*?/.*?/' "file://$NIX_BUILD_TOP/$sourceRoot/fetched_build_deps/" $sourceRoot/setup.py
+> +  '';
+> +
+> +  SAPLING_OSS_BUILD = "true";
+> +  HGNAME = "sl";
+> +  SAPLING_VERSION = version;
+> +  # FIXME: python -c 'import struct, hashlib; str(struct.unpack(">Q", hashlib.sha1("< SAPLING_VERSION >".encode("ascii")).digest()[:8])[0])'
 
-(OfBorg still failing because the base branch is failing)
+Took care of it in the update script, so during derivation it's static.
