@@ -1,49 +1,41 @@
-From: "Dmitry Bogatov" <serenity@kaction.cc>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsStatic.lm_sensors: fix build
-Date: Sun, 20 Nov 2022 23:20:27 +0000
-Message-ID: <202106.patch.877adf13e914@nixpkgs.nixlore.dev>
-In-Reply-To: <202106@nixpkgs.nixlore.dev>
-References: <202106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruff: 0.0.131 -> 0.0.132
+Date: Sun, 20 Nov 2022 23:22:04 +0000
+Message-ID: <202107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202106/commits/877adf13e9141b134af6cc9b831b0b5141231c30
-X-GitHub-Login: KAction
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202107
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/lm-sensors/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+###### Description of changes
 
-diff --git a/pkgs/os-specific/linux/lm-sensors/default.nix b/pkgs/os-specific/linux/lm-sensors/default.nix
-index c40a37940543..895e84f827b4 100644
---- a/pkgs/os-specific/linux/lm-sensors/default.nix
-+++ b/pkgs/os-specific/linux/lm-sensors/default.nix
-@@ -24,6 +24,13 @@ stdenv.mkDerivation rec {
-     hash = "sha256-9lfHCcODlS7sZMjQhK0yQcCBEoGyZOChx/oM0CU37sY=";
-   };
- 
-+  # Upstream build system have knob to enable and disable building of static
-+  # library, shared library is built unconditionally.
-+  postPatch = lib.optionalString stdenv.hostPlatform.isStatic ''
-+    sed -i 'lib/Module.mk' -e '/LIBTARGETS :=/,+1d; /-m 755/ d'
-+    substituteInPlace prog/sensors/Module.mk --replace 'lib/$(LIBSHBASENAME)' ""
-+  '';
-+
-   nativeBuildInputs = [ bison flex which ];
-   # bash is required for correctly replacing the shebangs in all tools for cross-compilation.
-   buildInputs = [ bash perl ]
-@@ -39,6 +46,12 @@ stdenv.mkDerivation rec {
-     "ETCDIR=${placeholder "out"}/etc"
-   ];
- 
-+  # Making regexp to patch-out installing of .so symlinks from Makefile is
-+  # complicated, it is easier to remove them post-install.
-+  postInstall = lib.optionalString stdenv.hostPlatform.isStatic ''
-+    rm $out/lib/*.so*
-+  '';
-+
-   meta = with lib; {
-     homepage = "https://hwmon.wiki.kernel.org/lm_sensors";
-     changelog = "https://raw.githubusercontent.com/lm-sensors/lm-sensors/V${dashedVersion}/CHANGES";
+https://github.com/charliermarsh/ruff/compare/v0.0.131...v0.0.132
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202107
+base-commit: a800d26242387cfc069e9f3e262ff7814b291b3e
