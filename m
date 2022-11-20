@@ -1,39 +1,44 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "haskellPackages.hercules-ci-agent: add patch"
-Date: Sun, 20 Nov 2022 09:09:53 +0000
-Message-ID: <202026@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "haskellPackages.hercules-ci-agent: add patch"
+Date: Sun, 20 Nov 2022 09:09:54 +0000
+Message-ID: <202026.patch.7505248de32d@nixpkgs.nixlore.dev>
+In-Reply-To: <202026@nixpkgs.nixlore.dev>
+References: <202026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202026
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202026/commits/7505248de32d15265afc14ddc746412b5a18e047
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
+This reverts commit 34f6edc870a420f1edc0b32cf85b8b5f3ee2949c.
 
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+patch is included in 0.9.8
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202026
-base-commit: 2ea451a9644b0f3ae9dec3141931b1939fadc490
+ .../haskell-modules/configuration-common.nix         | 12 +-----------
+ 1 file changed, 1 insertion(+), 11 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 55bf787c2f41..9d8515613029 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1726,17 +1726,7 @@ self: super: {
+   # waiting for aeson bump
+   servant-swagger-ui-core = doJailbreak super.servant-swagger-ui-core;
+ 
+-  hercules-ci-agent = lib.pipe super.hercules-ci-agent [
+-    (appendPatches [
+-      # https://github.com/hercules-ci/hercules-ci-agent/pull/446
+-      (fetchpatch {
+-        url = "https://github.com/hercules-ci/hercules-ci-agent/commit/99afac77ddb84122a5321494a08e6fe2e95548a1.patch";
+-        sha256 = "sha256-0dtmNL1rqzeXvXWinfANc57a5LIM3uNnhR3A+p8mH0A=";
+-        stripLen = 1;
+-      })
+-    ])
+-    (self.generateOptparseApplicativeCompletions [ "hercules-ci-agent" ])
+-  ];
++  hercules-ci-agent = self.generateOptparseApplicativeCompletions [ "hercules-ci-agent" ] super.hercules-ci-agent;
+ 
+   # Test suite doesn't compile with aeson 2.0
+   # https://github.com/hercules-ci/hercules-ci-agent/pull/387
