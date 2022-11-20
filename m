@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tenacity: unstable-2021-10-18 -> unstable-2022-06-30
-Date: Sun, 20 Nov 2022 06:20:11 +0000
-Message-ID: <199580.rc1027232452@nixpkgs.nixlore.dev>
-In-Reply-To: <199580.rc1027232022@nixpkgs.nixlore.dev>
-References: <199580@nixpkgs.nixlore.dev> <199580.rc1027232022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql-shell: 8.0.30 -> 8.0.31
+Date: Sun, 20 Nov 2022 14:01:16 +0000
+Message-ID: <200006.merged.1668952876@nixpkgs.nixlore.dev>
+In-Reply-To: <200006@nixpkgs.nixlore.dev>
+References: <200006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/199580#discussion_r1027232452
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200006
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/tenacity/default.nix b/pkgs/applications/audio/tenacity/default.nix
-> @@ -48,15 +49,23 @@
-> [...]
-> +    rev = "91f8b4340b159af551fff94a284c6b0f704a7932";
-> +    sha256 = "sha256-4VWckXzqo2xspw9eUloDvjxQYbsHn6ghEDw+hYqJcCE=";
->    };
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      url = "https://aur.archlinux.org/cgit/aur.git/plain/wxwidgets-gtk3-3.1.6-plus.patch?h=tenacity-wxgtk3-git&id=c2503538fa7d7001181905988179952d09f69659";
-> +      postFetch = "echo >> $out";
-
-Nope, it just adds a line break to the patch.
+Merged into master as a17cdadb7aeafef020783c677b061154aaf45fba.
