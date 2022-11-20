@@ -1,27 +1,43 @@
-From: "muscaln" <muscaln@users.noreply.github.com>
+From: "j-lgs" <j-lgs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prismlauncher: add qtwayland to buildInputs
-Date: Sun, 20 Nov 2022 04:11:19 +0000
-Message-ID: <201860.rc1027221691@nixpkgs.nixlore.dev>
-In-Reply-To: <201860.rc1027170400@nixpkgs.nixlore.dev>
-References: <201860@nixpkgs.nixlore.dev> <201860.rc1027170400@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libgbinder: 1.1.25 -> 1.1.26
+Date: Sun, 20 Nov 2022 04:16:49 +0000
+Message-ID: <202006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201860#discussion_r1027221691
-X-GitHub-Login: muscaln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202006
+X-GitHub-Login: j-lgs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/prismlauncher/default.nix b/pkgs/games/prismlauncher/default.nix
-> @@ -41,8 +43,15 @@ stdenv.mkDerivation rec {
-> [...]
-> -  buildInputs = [ qtbase qtsvg zlib quazip tomlplusplus ];
-> +  nativeBuildInputs = [ extra-cmake-modules cmake file jdk wrapQtAppsHook ];
-> +  buildInputs = [
-> +    qtbase
-> +    qtsvg
-> +    zlib
-> +    quazip
-> +    ghc_filesystem
+###### Description of changes
 
-As I know header-only libraries should be in `buildInputs`.
+libgbinder version increased from 1.1.25 to 1.1.26
+
+libgbinder needed to be updated for Waydroid with the android 11 based image to work on my machine.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202006
+base-commit: 49e27d15c0cf5f60be16377fd88f4e6a9b48d89e
