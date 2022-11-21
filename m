@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Ansible 2.14 update
-Date: Mon, 21 Nov 2022 01:16:40 +0000
-Message-ID: <201699.merged.1668993400@nixpkgs.nixlore.dev>
-In-Reply-To: <201699@nixpkgs.nixlore.dev>
-References: <201699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outline: move public files (logos) to derivation output
+Date: Mon, 21 Nov 2022 01:18:28 +0000
+Message-ID: <201948.merged.1668993508@nixpkgs.nixlore.dev>
+In-Reply-To: <201948@nixpkgs.nixlore.dev>
+References: <201948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201699
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201948
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as c36aed83f6251ad60cc937a01b3ea43202b3f1dc.
+Merged into master as ecc2b5dfd24be275bfa4a61b8579becbdd2bd6f0.
