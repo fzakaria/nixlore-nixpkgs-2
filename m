@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus: remove unused daemon passhtru
-Date: Mon, 21 Nov 2022 21:55:54 +0000
-Message-ID: <202124.c1322701434@nixpkgs.nixlore.dev>
-In-Reply-To: <202124@nixpkgs.nixlore.dev>
-References: <202124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.ocplib-json-typed: remove at 0.7.1
+Date: Mon, 21 Nov 2022 21:58:46 +0000
+Message-ID: <202148.c1322704533@nixpkgs.nixlore.dev>
+In-Reply-To: <202148@nixpkgs.nixlore.dev>
+References: <202148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202124#issuecomment-1322701434
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202148#issuecomment-1322704533
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this could potentially still break code outside nixpkgs.. do we care?
+Indeed, it's been replaced by https://gitlab.com/nomadic-labs/json-data-encoding.
