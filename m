@@ -1,13 +1,13 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ZTS: init zfs test suite nixos tests (WIP)
-Date: Fri, 18 Nov 2022 13:30:48 +0000
-Message-ID: <110873.rc1026439685@nixpkgs.nixlore.dev>
-In-Reply-To: <110873@nixpkgs.nixlore.dev>
-References: <110873@nixpkgs.nixlore.dev>
+Date: Mon, 21 Nov 2022 22:03:25 +0000
+Message-ID: <110873.rc1028555655@nixpkgs.nixlore.dev>
+In-Reply-To: <110873.rc1026439685@nixpkgs.nixlore.dev>
+References: <110873@nixpkgs.nixlore.dev> <110873.rc1026439685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110873#discussion_r1026439685
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110873#discussion_r1028555655
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        # Patching maybe required for more binaries
 > +        # Maybe FHS environment would be better?
 
-Oh boy, look at the time! It's time to resurrect this PR yet again :)
-
-I think these scripts could use [`makeWrapper`](https://nixos.org/manual/nixpkgs/stable/#fun-makeWrapper) instead of awkwardly patching them. Most variables use the pattern `LOSETUP=${LOSETUP:-/sbin/losetup}`, so they can be overridden using `makeWrapper ... --set LOSETUP "${util-linux}/bin/losetup"`.
-
-Also what's up with all the ksh stuff? I've read through `zfs-tests.sh` and to me it looks like ksh is only used on FreeBSD.
+I agree! Hopefully I can find some time soon to maybe clean this up :). Of course, feel free to contribute if you feel like it.
