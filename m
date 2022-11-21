@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-22.11] wiki-js: 2.5.291 -> 2.5.292
-Date: Mon, 21 Nov 2022 23:10:08 +0000
-Message-ID: <202260.merged.1669072208@nixpkgs.nixlore.dev>
-In-Reply-To: <202260@nixpkgs.nixlore.dev>
-References: <202260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nfs-ganesha: 4.0.12 -> 4.1
+Date: Mon, 21 Nov 2022 23:10:37 +0000
+Message-ID: <202238.c1322779143@nixpkgs.nixlore.dev>
+In-Reply-To: <202238@nixpkgs.nixlore.dev>
+References: <202238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202260
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202238#issuecomment-1322779143
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-22.11 as 517b3efc9aeb0762d1ea85b7f15108c94b408e79.
+Git push to origin failed for release-22.11 with exitcode 1
