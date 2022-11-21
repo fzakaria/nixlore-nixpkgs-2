@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nshalman" <nshalman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.niapy: 2.0.3 -> 2.0.4
-Date: Mon, 21 Nov 2022 20:33:40 +0000
-Message-ID: <202101.merged.1669062820@nixpkgs.nixlore.dev>
-In-Reply-To: <202101@nixpkgs.nixlore.dev>
-References: <202101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.32.2 -> 1.32.3
+Date: Mon, 21 Nov 2022 20:35:23 +0000
+Message-ID: <202224.r1188904466@nixpkgs.nixlore.dev>
+In-Reply-To: <202224@nixpkgs.nixlore.dev>
+References: <202224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202101
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202224#pullrequestreview-1188904466
+X-GitHub-Login: nshalman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d04771c304b18508687ece1355f9cf99e1b392c2.
+Approved.
+
+Reviewed-by: nshalman <nshalman@users.noreply.github.com>
