@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zeal:_unstable-2021-12-25_=E2=86=92_unstable-20?= =?utf-8?q?22-10-02?=
-Date: Mon, 21 Nov 2022 03:19:56 +0000
-Message-ID: <202103.c1321402224@nixpkgs.nixlore.dev>
-In-Reply-To: <202103@nixpkgs.nixlore.dev>
-References: <202103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.repeated-test: add tjni as maintainer
+Date: Mon, 21 Nov 2022 03:23:45 +0000
+Message-ID: <202130.merged.1669001025@nixpkgs.nixlore.dev>
+In-Reply-To: <202130@nixpkgs.nixlore.dev>
+References: <202130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202103#issuecomment-1321402224
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202130
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only tested zeal-qt6 on GNOME 43, could you test zeal-qt5?
+Merged into master as 62fc9b501c810b3f8d9e53ec58baf550a6972acc.
