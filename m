@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] julia_18: 1.8.2 -> 1.8.3
-Date: Mon, 21 Nov 2022 18:55:45 +0000
-Message-ID: <201267.merged.1669056945@nixpkgs.nixlore.dev>
-In-Reply-To: <201267@nixpkgs.nixlore.dev>
-References: <201267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.rsa: update and fix tests
+Date: Mon, 21 Nov 2022 19:17:49 +0000
+Message-ID: <201465.merged.1669058269@nixpkgs.nixlore.dev>
+In-Reply-To: <201465@nixpkgs.nixlore.dev>
+References: <201465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201267
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201465
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9329cc8654d7e485e1b58c27a477867945e97849.
+Merged into staging as 6f169352f182865b7e1667d0c7568b4524396b9c.
