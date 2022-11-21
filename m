@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Python updates
-Date: Mon, 21 Nov 2022 19:33:43 +0000
-Message-ID: <201869.c1322551005@nixpkgs.nixlore.dev>
-In-Reply-To: <201869@nixpkgs.nixlore.dev>
-References: <201869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.tensorflow: 2.10.0 -> 2.10.1, tensorflow-bin: 2.9.1 -> 2.9.3
+Date: Mon, 21 Nov 2022 19:45:57 +0000
+Message-ID: <201997.c1322563082@nixpkgs.nixlore.dev>
+In-Reply-To: <201997@nixpkgs.nixlore.dev>
+References: <201997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201869#issuecomment-1322551005
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201997#issuecomment-1322563082
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is currently no python-updates run. Please target staging.
+@ofborg build python39Packages.pymanopt
