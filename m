@@ -1,67 +1,43 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "tylerjl" <tylerjl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Regression of revisionWithDefault from lib/trivial.nix
-Date: Mon, 21 Nov 2022 20:48:57 +0000
-Message-ID: <202244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/rpcbind: Add dependency for systemd-tmpfiles-setup
+Date: Mon, 21 Nov 2022 20:49:25 +0000
+Message-ID: <202245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202244
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202245
+X-GitHub-Login: tylerjl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Cloning my repository: https://github.com/etu/nixconfig
-2. Update the submodule `nix/nixos-unstable` to latest nixos-unstable (in this case to: af50806f7c6ab40df3e6b239099e8f8385f6c78b, it worked fine on 013fcdd106823416918004bb684c3c186d3c460f which is currently locked in the repository.)
-3. Eval my system: `nix-build ./nix/nixos-unstable/nixos/ -I nixos-config=./hosts/private-laptop/configuration.nix  -A system --dry-run`
+###### Description of changes
 
-### Build log
-```
-error: a string that refers to a store path cannot be appended to a path, at /etc/nixos/nix/nixos-unstable/lib/sources.nix:193:30
-```
+The inline comments explain the reasoning behind this change. This work was initiated due to [failing tests explicitly for glusterfs](https://github.com/NixOS/nixpkgs/issues/175339), but my hunch is that any nixosTest adjacent to rpcbind will start working again (hopefully?). /cc @7c6f434c as we've been debugging this one.
 
-### Additional context
-This seems to be an additional regression from #199812, if I apply the following patch the build works:
-```diff
--      revisionFile = ./.. + "/.git-revision";
--      gitRepo      = ./.. + "/.git";
-+      revisionFile = "${toString ./..}/.git-revision";
-+      gitRepo      = "${toString ./..}/.git";
-```
+I'm not a "deep" maintainer of NixOS plumbing, but `rpcbind` feels like a pretty fundamental service, so I'm hoping that someone with some authority/context here can affirm I'm not breaking any assumptions.
 
-#### Furter testing:
-I have tried to install the following nix derivations as nix package:
- - `nix_2_3`
- - `nix_2_6`
- - `nix`
+###### Things done
 
-Along with the correct nix daemon version in my CI builds, however none of them have managed to actually build my configuration. So to me it looks like there's *not a single version of nix that can actually use nixos-unstable* at the moment. Maybe it works or maybe it doesn't if one enables experimental flags? I don't know. I don't plan to do that.
-
-### Notify maintainers
-cc @Artturin @roberth
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.78, NixOS, 22.11 (Raccoon), 22.11.git.013fcdd1068`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.16`
- - nixpkgs: `/etc/nixos/nix/nixos-unstable`
-```
-
-I have also tried to pull in a newer version of nix using nix-shell just to use a newer version of nix for `nix-build` (this however doesn't affect the nix daemon version running) and I still see the same issue:
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.78, NixOS, 22.11 (Raccoon), 22.11.git.013fcdd1068`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.11.0`
- - nixpkgs: `/etc/nixos/nix/nixos-unstable`
- ```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/202244
+GitHub: https://github.com/NixOS/nixpkgs/pull/202245
+base-commit: aee7510bf1c4942b3ce0f73ed69476c21b896fc4
