@@ -1,30 +1,41 @@
-From: "Chris Montgomery" <chris@cdom.io>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] iosevka-bin: add @montchr as maintainer
-Date: Mon, 21 Nov 2022 05:48:10 +0000
-Message-ID: <202144.patch.4cb7fffa6e88@nixpkgs.nixlore.dev>
-In-Reply-To: <202144@nixpkgs.nixlore.dev>
-References: <202144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] subsurface: 5.0.2 -> 5.0.10
+Date: Mon, 21 Nov 2022 05:48:32 +0000
+Message-ID: <202145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202144/commits/4cb7fffa6e8823563c2f4408201b57af5b9aa9ef
-X-GitHub-Login: montchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202145
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/iosevka/bin.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Description of changes
 
-diff --git a/pkgs/data/fonts/iosevka/bin.nix b/pkgs/data/fonts/iosevka/bin.nix
-index 5544e846475b..0eabedc7c0bb 100644
---- a/pkgs/data/fonts/iosevka/bin.nix
-+++ b/pkgs/data/fonts/iosevka/bin.nix
-@@ -34,6 +34,7 @@ in stdenv.mkDerivation rec {
-     inherit (iosevka.meta) homepage downloadPage description license platforms;
-     maintainers = with lib.maintainers; [
-       cstrahan
-+      montchr
-     ];
-   };
- 
+Also build against 5.15
+
+###### Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202145
+base-commit: 601c8cc0dc4aec8bea84a1a7f518a59143d989e0
