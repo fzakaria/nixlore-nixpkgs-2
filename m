@@ -1,30 +1,29 @@
 From: "delroth" <delroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] austin, austin-python, austin-tui: init
-Date: Mon, 21 Nov 2022 20:06:05 +0000
-Message-ID: <198825.rc1028471352@nixpkgs.nixlore.dev>
-In-Reply-To: <198825.rc1027039129@nixpkgs.nixlore.dev>
-References: <198825@nixpkgs.nixlore.dev> <198825.rc1027039129@nixpkgs.nixlore.dev>
+Date: Mon, 21 Nov 2022 20:11:19 +0000
+Message-ID: <198825.rc1028475230@nixpkgs.nixlore.dev>
+In-Reply-To: <198825.rc1027039255@nixpkgs.nixlore.dev>
+References: <198825@nixpkgs.nixlore.dev> <198825.rc1027039255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198825#discussion_r1028471352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/198825#discussion_r1028475230
 X-GitHub-Login: delroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/austin-python/default.nix b/pkgs/development/python-modules/austin-python/default.nix
-> @@ -0,0 +1,88 @@
+> diff --git a/pkgs/development/tools/profiling/austin/default.nix b/pkgs/development/tools/profiling/austin/default.nix
+> @@ -0,0 +1,71 @@
 > [...]
+> +    pytest
+> +  ];
 > +
-> +  pythonRelaxDeps = [ "protobuf" ];
+> +  doCheck = true;
 > +
-> +  disabledTests = [
-> +    # With the way we patch austin-python to find austin (from the Nix store
-> +    # instead of $PATH) the tests always find a proper austin binary, causing
-> +    # them to fail. This is fine, it just means the error condition this is
-> +    # trying to test cannot happen with Nix.
+> +  checkPhase = ''
+> +    NIX_HARDENING_ENABLE="" NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -fPIC" \
+> +      pytest -k "not test_cli_permissions"
 
-I find this less readable, and this loses nuance that I intended to document:
+How do you know that nothing runs in postCheck? How do you know nothing will run in postCheck in the future? This is more fragile for roughly 0 benefits because in this instance it's trivial to run pytest manually.
 
-- The path to the austin binary is hardcoded *by our patching*
-- The tests always fail *but it's expected and understood to not be a problem*
+Happy to migrate this to pytestCheckHook once it supports the features that it would need to support to make using it here not fragile. Right now it would be leaking environment to an unknown amount of other hooks. FWIW installPhase and fixupPhase both run after checkPhase.
