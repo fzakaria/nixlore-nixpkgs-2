@@ -1,20 +1,23 @@
 From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchFromGitLab: support for private repositories
-Date: Mon, 21 Nov 2022 20:23:49 +0000
-Message-ID: <176950.c1322599728@nixpkgs.nixlore.dev>
-In-Reply-To: <176950@nixpkgs.nixlore.dev>
-References: <176950@nixpkgs.nixlore.dev>
+Date: Mon, 21 Nov 2022 20:28:46 +0000
+Message-ID: <176950.rc1028488319@nixpkgs.nixlore.dev>
+In-Reply-To: <176950.rc892817884@nixpkgs.nixlore.dev>
+References: <176950@nixpkgs.nixlore.dev> <176950.rc892817884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176950#issuecomment-1322599728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/176950#discussion_r1028488319
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Rebased to master
-* Changed `sparseCheckout` from string to list
+> diff --git a/pkgs/build-support/fetchzip/default.nix b/pkgs/build-support/fetchzip/default.nix
+> @@ -22,7 +22,7 @@
+>  , ... } @ args:
+>  
+>  
+> -lib.warnIf (extraPostFetch != "") "use 'postFetch' instead of 'extraPostFetch' with 'fetchzip' and 'fetchFromGitHub'."
+> +lib.warnIf (extraPostFetch != "") "use 'postFetch' instead of 'extraPostFetch' with 'fetchzip' and 'fetchFromGitHub' or 'fetchFromGitLab'."
 
-Questions:
-* Are tests required? How to implement them best? (e.g. private repo with public access token at gitlab.com, ad-hoc test VMs with preconfigured gitlab instance?)
-* Is documentation required? (But there is no documentation on the private repo support for fetchFromGitHub either)
+Squashed into the first commit, together with aligning args to fetchFromGitHub.
