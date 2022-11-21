@@ -1,74 +1,26 @@
-From: "David Morgan" <djm_uk@protonmail.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zsh-forgit: init at 22.11.0
-Date: Mon, 21 Nov 2022 13:21:44 +0000
-Message-ID: <202192.patch.b40da0c8f5cf@nixpkgs.nixlore.dev>
-In-Reply-To: <202192@nixpkgs.nixlore.dev>
-References: <202192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/alps: fixes for service hardening and Hydra failure
+Date: Mon, 21 Nov 2022 13:22:43 +0000
+Message-ID: <202187.rc1028031407@nixpkgs.nixlore.dev>
+In-Reply-To: <202187.rc1028029035@nixpkgs.nixlore.dev>
+References: <202187@nixpkgs.nixlore.dev> <202187.rc1028029035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202192/commits/b40da0c8f5cfdda145e3957199a43ea7f8cd36ac
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202187#discussion_r1028031407
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/zsh-forgit/default.nix | 35 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/shells/zsh/zsh-forgit/default.nix
+> diff --git a/nixos/modules/services/web-apps/alps.nix b/nixos/modules/services/web-apps/alps.nix
+> @@ -122,8 +122,10 @@ in {
+>          RestrictNamespaces = true;
+>          RestrictRealtime = true;
+>          RestrictSUIDSGID = true;
+> +        SocketBindAllow = cfg.port;
+> +        SocketBindDeny = "any";
+>          SystemCallArchitectures = "native";
+> -        SystemCallFilter = [ "@system-service @resources" "~@privileged @obsolete" ];
+> +        SystemCallFilter = [ "@system-service" "~@privileged @obsolete" ];
 
-diff --git a/pkgs/shells/zsh/zsh-forgit/default.nix b/pkgs/shells/zsh/zsh-forgit/default.nix
-new file mode 100644
-index 000000000000..01dc6874cc46
---- /dev/null
-+++ b/pkgs/shells/zsh/zsh-forgit/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, lib, fetchFromGitHub, git, fzf }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "zsh-forgit";
-+  version = "22.11.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "wfxr";
-+    repo = "forgit";
-+    rev = version;
-+    sha256 = "ca7EM/F0Spsdr3MbjIVwbjLVXg6/qWGczBQHLCcpU5A=";
-+  };
-+
-+  strictDeps = true;
-+
-+  postPatch = ''
-+    substituteInPlace forgit.plugin.zsh \
-+      --replace "fzf " "${fzf}/bin/fzf " \
-+      --replace "git " "${git}/bin/git "
-+  '';
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    install -D forgit.plugin.zsh $out/share/zsh/${pname}/forgit.plugin.zsh
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/wfxr/forgit";
-+    description = "A utility tool powered by fzf for using git interactively";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ deejayem ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fcb049f54fc0..43b64c73031f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13249,6 +13249,8 @@ with pkgs;
- 
-   zsh-fast-syntax-highlighting = callPackage ../shells/zsh/zsh-fast-syntax-highlighting { };
- 
-+  zsh-forgit = callPackage ../shells/zsh/zsh-forgit { };
-+
-   zsh-fzf-tab = callPackage ../shells/zsh/zsh-fzf-tab { };
- 
-   zsh-autocomplete = callPackage ../shells/zsh/zsh-autocomplete { };
+It's prefixed by `~` to remove all `@privileged` and `@obsolete` syscalls from the allowed set of `@system-service`.
