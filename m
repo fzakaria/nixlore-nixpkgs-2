@@ -1,17 +1,17 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "dschrempf" <dschrempf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pineapple-pictures: 0.6.4 -> 0.6.5
-Date: Mon, 21 Nov 2022 07:40:38 +0000
-Message-ID: <201954.r1187701334@nixpkgs.nixlore.dev>
-In-Reply-To: <201954@nixpkgs.nixlore.dev>
-References: <201954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] puddletag: fix permissions so our wrapper works
+Date: Mon, 21 Nov 2022 08:08:14 +0000
+Message-ID: <201599.c1321636883@nixpkgs.nixlore.dev>
+In-Reply-To: <201599@nixpkgs.nixlore.dev>
+References: <201599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201954#pullrequestreview-1187701334
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201599#issuecomment-1321636883
+X-GitHub-Login: dschrempf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Yes. I think we were not at the same page. I only looked at the diff and assumed the qtWrapper was removed. But that is not the case, it runs automatically if in `nativeBuildInputs` which I had forgotten.
 
-Reviewed-by: wineee <wineee@users.noreply.github.com>
+Thanks for fixing puddletag!
