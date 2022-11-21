@@ -1,50 +1,147 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: Add module system WIP
-Date: Mon, 21 Nov 2022 15:48:31 +0000
-Message-ID: <202204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: Add module system WIP
+Date: Mon, 21 Nov 2022 15:48:32 +0000
+Message-ID: <202204.patch.422e8a080d77@nixpkgs.nixlore.dev>
+In-Reply-To: <202204@nixpkgs.nixlore.dev>
+References: <202204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202204/commits/422e8a080d7706fba4413190e82ec9058e26423a
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Start describing the module system, starting with explanation and reference.
-
-Towards #196729
-
-> What's the difference from what already exists? https://nixos.org/manual/nixos/stable/index.html#sec-writing-modules
-
-writing modules is supposed to be guide material rather than a reference for the module system itself
-it doesn't follow the architectural layers either
-but yeah, there's plenty of overlap that should be resolved
-mostly by linking, mostly from NixOS to Nixpkgs
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202204
-base-commit: 19230cff31fd7562562dd25181579fa7087f0f89
+ doc/manual.xml                             |  4 +
+ doc/module-system/module-system.chapter.md | 87 ++++++++++++++++++++++
+ doc/module-system/reference.section.md     | 10 +++
+ 3 files changed, 101 insertions(+)
+ create mode 100644 doc/module-system/module-system.chapter.md
+ create mode 100644 doc/module-system/reference.section.md
+
+diff --git a/doc/manual.xml b/doc/manual.xml
+index ccbaf40586d1..4b6fa8215e46 100644
+--- a/doc/manual.xml
++++ b/doc/manual.xml
+@@ -11,7 +11,11 @@
+   <xi:include href="using/configuration.chapter.xml" />
+   <xi:include href="using/overlays.chapter.xml" />
+   <xi:include href="using/overrides.chapter.xml" />
++ </part>
++ <part>
++  <title>Nixpkgs <code>lib</code></title>
+   <xi:include href="functions.xml" />
++  <xi:include href="module-system/module-system.chapter.xml" />
+  </part>
+  <part>
+   <title>Standard environment</title>
+diff --git a/doc/module-system/module-system.chapter.md b/doc/module-system/module-system.chapter.md
+new file mode 100644
+index 000000000000..0204d699fa5e
+--- /dev/null
++++ b/doc/module-system/module-system.chapter.md
+@@ -0,0 +1,87 @@
++
++# Module System {#module-system}
++
++## Introduction {#module-system-introduction}
++
++The module system is a language for handling configuration, implemented as a Nix library.
++
++It extends plain Nix values with the following aspects:
++
++ - Merging separate configuration values into one
++ - Runtime type checking
++ - Documentation
++
++From these aspects, use cases emerge:
++
++ - Reusable modules that embody configuration knowledge
++ - Separation of concerns, separation into files
++
++It was originally written with the goal of supporting NixOS, but numerous other configuration systems use it too.
++
++## Module Evaluation {#module-system-evaluation}
++
++The core responsibility of the module system is to turn a list of modules into a single configuration. This is implemented by the [`evalModules`](#fun-evalModules) function and its dependencies.
++
++The process can be thought of as follows.
++
++ - take the raw module expressions,
++ - unify the module syntax,
++ - unify the module syntax of `imports`
++ - merge the option declarations
++ - merge the config definitions
++ - return the configuration, metadata and extension method
++
++However, because Nix is a lazy language, the control flow is more flexible than that, allowing more information to be accessed, that would not be possible in a strictly sequential process.
++
++Oversimplifying, this code captures the essence of `config`: a fixed point.
++
++```nix
++let module = config: { a = config.b; b = 1; };
++    evalModule = f: let x = f x; in x;
++in evalModule module
++```
++
++## Module Unification {#module-system-module-unification}
++
++A module can be represented by multiple syntaxes. The most basic syntax is that of a shorthand module, which is just an attribute set of configuration values.
++
++Example:
++
++```nix
++{
++  foo = {
++    enable = true;
++  };
++}
++```
++
++Because this attribute set does not contain the attributes `config` or `options` in its attributes, this is translated internally to:
++
++```nix
++{ ... }: {
++  config = {
++    foo = {
++      enable = true;
++    };
++  };
++}
++```
++
++## Module `imports` Resolution
++
++TBD
++
++## Module Option Declaration Merging
++
++TBD
++
++## Module Config Value Merging
++
++TBD
++
++
++
++```{=docbook}
++<xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="reference.section.xml" />
++```
++
+diff --git a/doc/module-system/reference.section.md b/doc/module-system/reference.section.md
+new file mode 100644
+index 000000000000..4b7ec911918f
+--- /dev/null
++++ b/doc/module-system/reference.section.md
+@@ -0,0 +1,10 @@
++
++## Module System Function Reference
++
++### `evalModules` {#fun-evalModules}
++
++### `mkOption` {#fun-mkOption}
++
++### `types.submodule` {#fun-types-submodule}
++
++### `types.submoduleWith` {#fun-types-submoduleWith}
