@@ -1,17 +1,21 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "tylerjl" <tylerjl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: rpcbind service fails breaking some tests
-Date: Mon, 21 Nov 2022 18:53:24 +0000
-Message-ID: <175339.c1322507064@nixpkgs.nixlore.dev>
+Date: Mon, 21 Nov 2022 19:04:20 +0000
+Message-ID: <175339.c1322517798@nixpkgs.nixlore.dev>
 In-Reply-To: <175339@nixpkgs.nixlore.dev>
 References: <175339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175339#issuecomment-1322507064
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/175339#issuecomment-1322517798
+X-GitHub-Login: tylerjl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The real problem is that I am competent about neither rpcbind nor systemd-tmpfiles (otherwise I would try to write a more sensible complaint).
+> The real problem is that I am competent about neither rpcbind nor systemd-tmpfiles
 
-Maybe PR the change (if it indeed fixes rpcbind judging from logs + fixes GlusterFS tests + doesn't break any NixOS tests that passed right before) and see if more competent people show up? It does feel to me that ideally tmpfiles should not depend on rpcbind and if they do (dunno, because we have /tmp on GlusterFS???) we are doomed anyway…
+You and I are in the same boat, friend :joy: I'm only rpcbind-aware as it applies to GlusterFS, so I don't count myself as an expert, either.
+
+The only reason I feel confident enough to PR a fix is that all the pieces line up here and the passing tests make me think that this does indeed strike at the root cause. If NixOS is shipping with that tmpfiles configuration to bootstrap `/var/run`, then I think it makes sense for the downstream NixOS module to accomodate how NixOS is handling `/var/run`. So my initial instinct of patching upstream `rpcbind` _probably_ doesn't apply since distros are probably handling `/var/run` differently. 
+
+I'll PR the change and we can see about additional feedback for us.
