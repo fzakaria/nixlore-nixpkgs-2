@@ -1,39 +1,25 @@
-From: =?utf-8?q?Anselm_Sch=C3=BCler?= <mail@anselmschueler.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blackbox-terminal: 0.12.1 -> 0.12.2
-Date: Mon, 21 Nov 2022 19:57:21 +0000
-Message-ID: <202237.patch.6d709beac3c9@nixpkgs.nixlore.dev>
-In-Reply-To: <202237@nixpkgs.nixlore.dev>
-References: <202237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/acme/server: generate certs with longer validity
+Date: Mon, 21 Nov 2022 20:03:46 +0000
+Message-ID: <202216.rc1028469616@nixpkgs.nixlore.dev>
+In-Reply-To: <202216.patch.7274df353c0e@nixpkgs.nixlore.dev>
+References: <202216@nixpkgs.nixlore.dev> <202216.patch.7274df353c0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202237/commits/6d709beac3c9b58d1e0236e847d1122618ca5773
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202216#discussion_r1028469616
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../terminal-emulators/blackbox-terminal/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/tests/common/acme/server/generate-certs.nix b/nixos/tests/common/acme/server/generate-certs.nix
+> @@ -10,7 +10,11 @@ let
+>    domain = conf.domain;
+>  in mkDerivation {
+>    name = "test-certs";
+> -  buildInputs = [ minica ];
+> +  buildInputs = [ (minica.overrideAttrs (old: {
+> +    prePatch = ''
+> +      sed -i 's_NotAfter: time.Now().AddDate(2, 0, 30),_NotAfter: time.Now().AddDate(20, 0, 0),_' main.go
 
-diff --git a/pkgs/applications/terminal-emulators/blackbox-terminal/default.nix b/pkgs/applications/terminal-emulators/blackbox-terminal/default.nix
-index 9d2d1751ad79..65b0274ca20d 100644
---- a/pkgs/applications/terminal-emulators/blackbox-terminal/default.nix
-+++ b/pkgs/applications/terminal-emulators/blackbox-terminal/default.nix
-@@ -26,14 +26,14 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "blackbox";
--  version = "0.12.1";
-+  version = "0.12.2";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "raggesilver";
-     repo = "blackbox";
-     rev = "v${version}";
--    sha256 = "sha256-BJtRzjNmJzabI30mySTjWXfN81xj+AWpKhIberXf6Io=";
-+    sha256 = "sha256-4/rtviBv5KXheLLExxOvaF0wU87eRKMNxlYCVxuIQgU=";
-   };
- 
-   postPatch = ''
+😆 I'd say this patch file will expire before the certs.
