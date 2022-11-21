@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ninja fails to cross compile for aarch64 due to exec format error
-Date: Mon, 21 Nov 2022 08:52:31 +0000
-Message-ID: <202111.c1321711658@nixpkgs.nixlore.dev>
-In-Reply-To: <202111@nixpkgs.nixlore.dev>
-References: <202111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus: remove unused daemon passhtru
+Date: Mon, 21 Nov 2022 09:00:48 +0000
+Message-ID: <202124.c1321721151@nixpkgs.nixlore.dev>
+In-Reply-To: <202124@nixpkgs.nixlore.dev>
+References: <202124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202111#issuecomment-1321711658
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202124#issuecomment-1321721151
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream does not seem to support cross bootstrap for now, but I've authored an experimental patch for that: https://github.com/NickCao/ninja/commit/92330cc2320cc8aac432d80da12235abcb2bb449
+Seems you want to do a global `sed -i 's|dbus\.daemon|dbus|g'` on nixpkgs as well..
