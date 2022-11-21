@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.pyext: fix build for python 3.11
-Date: Mon, 21 Nov 2022 00:23:15 +0000
-Message-ID: <201012.c1321290752@nixpkgs.nixlore.dev>
-In-Reply-To: <201012@nixpkgs.nixlore.dev>
-References: <201012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2022-11-12
+Date: Mon, 21 Nov 2022 00:32:28 +0000
+Message-ID: <200868.c1321294238@nixpkgs.nixlore.dev>
+In-Reply-To: <200868@nixpkgs.nixlore.dev>
+References: <200868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201012#issuecomment-1321290752
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200868#issuecomment-1321294238
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1450
+fix intel-media-driver build in #202115
