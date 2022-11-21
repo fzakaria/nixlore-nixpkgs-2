@@ -1,19 +1,15 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests/acme/server: generate certs with longer validity
-Date: Mon, 21 Nov 2022 20:04:24 +0000
-Message-ID: <202216.r1188869902@nixpkgs.nixlore.dev>
-In-Reply-To: <202216@nixpkgs.nixlore.dev>
-References: <202216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 22.11 preparations
+Date: Mon, 21 Nov 2022 20:04:30 +0000
+Message-ID: <202105.merged.1669061070@nixpkgs.nixlore.dev>
+In-Reply-To: <202105@nixpkgs.nixlore.dev>
+References: <202105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202216#pullrequestreview-1188869902
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202105
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-That should do it, we will probably have to fix the patch before the certs ;)
-
-Reviewed-by: m1cr0man <m1cr0man@users.noreply.github.com>
+Merged into master as 550e897a481b769bda516e4543166796fb455b7d.
