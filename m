@@ -1,15 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.prodict: init at 0.8.6
-Date: Sat, 19 Nov 2022 17:40:24 +0000
-Message-ID: <189748.merged.1668879624@nixpkgs.nixlore.dev>
-In-Reply-To: <189748@nixpkgs.nixlore.dev>
-References: <189748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] swift: split build & Darwin support.
+Date: Mon, 21 Nov 2022 10:38:29 +0000
+Message-ID: <189977.rc1027844852@nixpkgs.nixlore.dev>
+In-Reply-To: <189977.rc988891741@nixpkgs.nixlore.dev>
+References: <189977@nixpkgs.nixlore.dev> <189977.rc988891741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189748
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/189977#discussion_r1027844852
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cac240a783ac986778fab96a5c4fe32d06258f41.
+> diff --git a/pkgs/development/compilers/swift/foundation/default.nix b/pkgs/development/compilers/swift/foundation/default.nix
+> @@ -0,0 +1,60 @@
+> +{ lib
+
+I added a TODO comment.
