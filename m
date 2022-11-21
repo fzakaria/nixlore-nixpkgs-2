@@ -1,15 +1,20 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elpa: explicity disable the use of SSE assembly on non x86
-Date: Mon, 21 Nov 2022 10:46:52 +0000
-Message-ID: <202172.merged.1669027612@nixpkgs.nixlore.dev>
-In-Reply-To: <202172@nixpkgs.nixlore.dev>
-References: <202172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] nixos/mastodon: fix emoji import
+Date: Mon, 21 Nov 2022 10:49:26 +0000
+Message-ID: <202177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202172
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202177
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 379056838fb8654aa1bdc7c7f201c47e40886eda.
+Bot-based backport to `release-22.05`, triggered by a label in #201354.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202177
+base-commit: cf63ade6f74bbc9d2a017290f1b2e33e8fbfa70a
