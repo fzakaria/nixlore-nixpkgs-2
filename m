@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] usql: 0.12.13 -> 0.13.1
-Date: Mon, 21 Nov 2022 20:15:17 +0000
-Message-ID: <201240.c1322591047@nixpkgs.nixlore.dev>
-In-Reply-To: <201240@nixpkgs.nixlore.dev>
-References: <201240@nixpkgs.nixlore.dev>
+Date: Mon, 21 Nov 2022 22:08:52 +0000
+Message-ID: <201240.rc1028559375@nixpkgs.nixlore.dev>
+In-Reply-To: <201240.patch.88026925377e@nixpkgs.nixlore.dev>
+References: <201240@nixpkgs.nixlore.dev> <201240.patch.88026925377e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201240#issuecomment-1322591047
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201240#discussion_r1028559375
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/misc/usql/default.nix b/pkgs/applications/misc/usql/default.nix
+> @@ -1,32 +1,44 @@
+> [...]
+>  
+> -buildGoModule rec {
+> +let
+> +  vendorHash =
+> +    if stdenv.isDarwin then
+> +      "sha256-aq2RtuYSNh7wc7rtEKxUv8FvWyTlxKF8/tvgxPVjbe4="
+> +    else
+> +      "sha256-9fAdfPqsIFFdfH6dBD/xSb8wmAszwxKxS7ovsHAR0cY=";
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1453
+Did you try proxyVendor?
