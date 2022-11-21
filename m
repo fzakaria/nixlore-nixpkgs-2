@@ -1,17 +1,15 @@
-From: "sebastianblunt" <sebastianblunt@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyberchef: 9.48.0 -> 9.49.0
-Date: Mon, 21 Nov 2022 16:25:35 +0000
-Message-ID: <201039.r1188567390@nixpkgs.nixlore.dev>
-In-Reply-To: <201039@nixpkgs.nixlore.dev>
-References: <201039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obfs4: add meta fields
+Date: Mon, 21 Nov 2022 16:54:03 +0000
+Message-ID: <200750.merged.1669049643@nixpkgs.nixlore.dev>
+In-Reply-To: <200750@nixpkgs.nixlore.dev>
+References: <200750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201039#pullrequestreview-1188567390
-X-GitHub-Login: sebastianblunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200750
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sebastianblunt <sebastianblunt@users.noreply.github.com>
+Merged into master as 2e268225fa44aeeda2f56e86e21aef7c27a26508.
