@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.tensorflow: 2.10.0 -> 2.10.1, tensorflow-bin: 2.9.1 -> 2.9.3
-Date: Mon, 21 Nov 2022 20:59:24 +0000
-Message-ID: <201997.c1322633082@nixpkgs.nixlore.dev>
-In-Reply-To: <201997@nixpkgs.nixlore.dev>
-References: <201997@nixpkgs.nixlore.dev>
+Subject: Re: `python39Packages.numba` build failure on x86_64-linux as of `a14e29ab`
+Date: Mon, 21 Nov 2022 21:11:11 +0000
+Message-ID: <201736.c1322647159@nixpkgs.nixlore.dev>
+In-Reply-To: <201736@nixpkgs.nixlore.dev>
+References: <201736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201997#issuecomment-1322633082
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201736#issuecomment-1322647159
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python39Packages.tensorflow python39Packages.pymanopt
+Fixed in https://github.com/NixOS/nixpkgs/commit/ca2679963460afe35ad9b88c9a40363778c8fad8. Thank you @tpwrules !!
