@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "twitchyliquid64" <twitchyliquid64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxcrypt: Fix the build on Aarch64/Android by allowing warnings
-Date: Mon, 21 Nov 2022 18:37:18 +0000
-Message-ID: <202214.merged.1669055838@nixpkgs.nixlore.dev>
-In-Reply-To: <202214@nixpkgs.nixlore.dev>
-References: <202214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.32.2 -> 1.32.3
+Date: Mon, 21 Nov 2022 18:37:44 +0000
+Message-ID: <202224.r1188775366@nixpkgs.nixlore.dev>
+In-Reply-To: <202224@nixpkgs.nixlore.dev>
+References: <202224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202214
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202224#pullrequestreview-1188775366
+X-GitHub-Login: twitchyliquid64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1969d7d85cadbbb39b12260220c602fc61c48e0c.
+Approved.
+
+Reviewed-by: twitchyliquid64 <twitchyliquid64@users.noreply.github.com>
