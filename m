@@ -1,33 +1,15 @@
-From: "ajs124" <git@ajs124.de>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] openldap: use openssl_legacy
-Date: Mon, 21 Nov 2022 02:06:56 +0000
-Message-ID: <202126.patch.ff4dcc5559fe@nixpkgs.nixlore.dev>
-In-Reply-To: <202126@nixpkgs.nixlore.dev>
-References: <202126@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zeal:_unstable-2021-12-25_=E2=86=92_unstable-20?= =?utf-8?q?22-10-02?=
+Date: Mon, 21 Nov 2022 02:12:35 +0000
+Message-ID: <202103.c1321358168@nixpkgs.nixlore.dev>
+In-Reply-To: <202103@nixpkgs.nixlore.dev>
+References: <202103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202126/commits/ff4dcc5559fee6f139c4e8c951888b98563f1194
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202103#issuecomment-1321358168
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 93a81518e77c..dd5015c224e8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21689,7 +21689,9 @@ with pkgs;
- 
-   openexrid-unstable = callPackage ../development/libraries/openexrid-unstable { };
- 
--  openldap = callPackage ../development/libraries/openldap { };
-+  openldap = callPackage ../development/libraries/openldap {
-+    openssl = openssl_legacy;
-+  };
- 
-   opencolorio = darwin.apple_sdk_11_0.callPackage ../development/libraries/opencolorio {
-     inherit (darwin.apple_sdk_11_0.frameworks) Carbon GLUT Cocoa;
+Why the move to qt6? I'm not saying not to do it, but what is the reason?
