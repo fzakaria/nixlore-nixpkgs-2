@@ -1,15 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.repeated-test: add tjni as maintainer
-Date: Mon, 21 Nov 2022 03:23:45 +0000
-Message-ID: <202130.merged.1669001025@nixpkgs.nixlore.dev>
-In-Reply-To: <202130@nixpkgs.nixlore.dev>
-References: <202130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-update: 11.0.0 -> 11.1.0
+Date: Mon, 21 Nov 2022 03:24:36 +0000
+Message-ID: <202120.merged.1669001076@nixpkgs.nixlore.dev>
+In-Reply-To: <202120@nixpkgs.nixlore.dev>
+References: <202120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202120
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62fc9b501c810b3f8d9e53ec58baf550a6972acc.
+Merged into master as 38326a3cf115594bff41f36e32e8d967615cf094.
