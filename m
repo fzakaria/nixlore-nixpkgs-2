@@ -1,46 +1,79 @@
-From: "Myaats" <Myaats@users.noreply.github.com>
+From: "Mats" <mats@mats.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jellyfin-mpv-shim: add desktop item
-Date: Mon, 21 Nov 2022 20:52:57 +0000
-Message-ID: <202246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jellyfin-mpv-shim: add desktop item
+Date: Mon, 21 Nov 2022 20:52:58 +0000
+Message-ID: <202246.patch.64f6033a03c0@nixpkgs.nixlore.dev>
+In-Reply-To: <202246@nixpkgs.nixlore.dev>
+References: <202246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202246/commits/64f6033a03c05389f3f790b917973a2ead9f3329
 X-GitHub-Login: Myaats
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-This PR adds a desktop item for jellyfin and installs the icon, this is something that the flatpak release has but the nixpkgs package is missing.
-
-###### Things done
-
-* Add a desktop item using `copyDesktopItems`
-* Install all the icons into the right place during the `postInstall` phase
-
-I have already tested through an overlay that the desktop item + icons work correctly.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202246
-base-commit: 08918f71d0942753e3442a9bff9c6fd487623611
+ .../video/jellyfin-mpv-shim/default.nix       | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+
+diff --git a/pkgs/applications/video/jellyfin-mpv-shim/default.nix b/pkgs/applications/video/jellyfin-mpv-shim/default.nix
+index 69248dc75301..02c58925558e 100644
+--- a/pkgs/applications/video/jellyfin-mpv-shim/default.nix
++++ b/pkgs/applications/video/jellyfin-mpv-shim/default.nix
+@@ -1,12 +1,15 @@
+ { lib
+ , buildPythonApplication
++, copyDesktopItems
+ , fetchPypi
+ , gobject-introspection
+ , jellyfin-apiclient-python
+ , jinja2
++, makeDesktopItem
+ , mpv
+ , pillow
+ , pystray
++, python
+ , python-mpv-jsonipc
+ , pywebview
+ , tkinter
+@@ -23,6 +26,7 @@ buildPythonApplication rec {
+   };
+ 
+   nativeBuildInputs = [
++    copyDesktopItems
+     wrapGAppsHook
+     gobject-introspection
+   ];
+@@ -59,6 +63,15 @@ buildPythonApplication rec {
+       --replace "notify_updates: bool = True" "notify_updates: bool = False"
+   '';
+ 
++  # Install all the icons for the desktop item
++  postInstall = ''
++    for s in 16 32 48 64 128 256; do
++      mkdir -p $out/share/icons/hicolor/''${s}x''${s}/apps
++      ln -s $out/${python.sitePackages}/jellyfin_mpv_shim/integration/jellyfin-''${s}.png \
++        $out/share/icons/hicolor/''${s}x''${s}/apps/${pname}.png
++    done
++  '';
++
+   # needed for pystray to access appindicator using GI
+   preFixup = ''
+     makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+@@ -69,6 +82,16 @@ buildPythonApplication rec {
+   doCheck = false;
+   pythonImportsCheck = [ "jellyfin_mpv_shim" ];
+ 
++  desktopItems = [
++    (makeDesktopItem {
++      name = pname;
++      exec = pname;
++      icon = pname;
++      desktopName = "Jellyfin MPV Shim";
++      categories = [ "Video" "AudioVideo" "TV" "Player" ];
++    })
++  ];
++
+   meta = with lib; {
+     homepage = "https://github.com/jellyfin/jellyfin-mpv-shim";
+     description = "Allows casting of videos to MPV via the jellyfin mobile and web app";
