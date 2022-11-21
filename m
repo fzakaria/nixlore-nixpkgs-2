@@ -1,17 +1,27 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: msmtp: msmtpq broken on darwin (ping)
-Date: Mon, 21 Nov 2022 09:00:02 +0000
-Message-ID: <195532.c1321720201@nixpkgs.nixlore.dev>
-In-Reply-To: <195532@nixpkgs.nixlore.dev>
-References: <195532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pypolicyd-spf 2.0.2 -> spf-engine 2.9.3
+Date: Mon, 21 Nov 2022 11:00:05 +0000
+Message-ID: <195197.rc1027868801@nixpkgs.nixlore.dev>
+In-Reply-To: <195197.rc1006261931@nixpkgs.nixlore.dev>
+References: <195197@nixpkgs.nixlore.dev> <195197.rc1006261931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/195532#issuecomment-1321720201
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195197#discussion_r1027868801
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be fixed upstream, but in the mean-time we can fake it on linux (since we need the suid wrapper) or otherwise use ping from inetutils on darwin.
+> diff --git a/pkgs/servers/mail/spf-engine/default.nix b/pkgs/servers/mail/spf-engine/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +
+> +  src = fetchurl {
+> +    url = "https://launchpad.net/${pname}/${majorVersion}/${version}/+download/${pname}-${version}.tar.gz";
+> +    sha256 = "sha256-w0Nb+L/Os3KPApENoylxCVaCD4FvgmvpfVvwCkt2IDE=";
+> +  };
+> +
+> +  propagatedBuildInputs = [ pyspf dnspython authres pymilter ];
+> +
 
-Do you feel like doing a PR? I don't have any readily available machine running mac for testing.
+I don't see a test runner
