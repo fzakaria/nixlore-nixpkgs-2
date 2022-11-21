@@ -1,13 +1,13 @@
-From: "straight-shoota" <straight-shoota@users.noreply.github.com>
+From: "GeopJr" <GeopJr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] crystal: 1.2 -> 1.7
-Date: Sun, 20 Nov 2022 23:00:02 +0000
-Message-ID: <195606.rc1027369293@nixpkgs.nixlore.dev>
-In-Reply-To: <195606.patch.52c3f58bad18@nixpkgs.nixlore.dev>
-References: <195606@nixpkgs.nixlore.dev> <195606.patch.52c3f58bad18@nixpkgs.nixlore.dev>
+Date: Mon, 21 Nov 2022 02:25:32 +0000
+Message-ID: <195606.rc1027456522@nixpkgs.nixlore.dev>
+In-Reply-To: <195606.rc1027369293@nixpkgs.nixlore.dev>
+References: <195606@nixpkgs.nixlore.dev> <195606.rc1027369293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195606#discussion_r1027369293
-X-GitHub-Login: straight-shoota
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195606#discussion_r1027456522
+X-GitHub-Login: GeopJr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        (fetchpatch {
 > +          url = "https://github.com/crystal-lang/crystal/commit/bf4009dacbf67a63a1cbaffddbdc99549bb70a03.patch";
 
-That patch adds FFI support on Windows. What's the relevance of that?
+Couldn't apply https://github.com/crystal-lang/crystal/pull/12601 without it on < 1.6.0 (due to the `ffi_spec.cr` changes) - if there's a better alternative I'll gladly change it to that!
