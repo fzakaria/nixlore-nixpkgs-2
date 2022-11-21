@@ -1,56 +1,53 @@
 From: "Dmitriy Kholkin" <ataraxiadev@ataraxiadev.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mullvad: 2022.4 -> 2022.5
-Date: Mon, 21 Nov 2022 02:14:55 +0000
-Message-ID: <202127.patch.77f77dc97fd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mullvad-vpn: 2022.4 -> 2022.5
+Date: Mon, 21 Nov 2022 02:14:56 +0000
+Message-ID: <202127.patch.49dcf51e2a4b@nixpkgs.nixlore.dev>
 In-Reply-To: <202127@nixpkgs.nixlore.dev>
 References: <202127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202127/commits/77f77dc97fd85cb7360b3607bfe363a056095880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202127/commits/49dcf51e2a4b843712fbaabe6481c5cf00a94ecd
 X-GitHub-Login: AtaraxiaSjel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/mullvad/libwg.nix   | 2 +-
- pkgs/applications/networking/mullvad/mullvad.nix | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/networking/mullvad-vpn/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/mullvad/libwg.nix b/pkgs/applications/networking/mullvad/libwg.nix
-index d54a2cafe8c0..287797fd8e67 100644
---- a/pkgs/applications/networking/mullvad/libwg.nix
-+++ b/pkgs/applications/networking/mullvad/libwg.nix
-@@ -13,7 +13,7 @@ buildGoModule {
+diff --git a/pkgs/applications/networking/mullvad-vpn/default.nix b/pkgs/applications/networking/mullvad-vpn/default.nix
+index 0d79f41828f9..9b1a609d8325 100644
+--- a/pkgs/applications/networking/mullvad-vpn/default.nix
++++ b/pkgs/applications/networking/mullvad-vpn/default.nix
+@@ -43,11 +43,11 @@ in
  
-   sourceRoot = "source/wireguard/libwg";
- 
--  vendorSha256 = "qvymWCdJ+GY90W/Fpdp+r1+mTq6O4LyN2Yw/PjKdFm0=";
-+  vendorSha256 = "QNde5BqkSuqp3VJQOhn7aG6XknRDZQ62PE3WGhEJ5LU=";
- 
-   # XXX: hack to make the ar archive go to the correct place
-   # This is necessary because passing `-o ...` to `ldflags` does not work
-diff --git a/pkgs/applications/networking/mullvad/mullvad.nix b/pkgs/applications/networking/mullvad/mullvad.nix
-index 65aeab2de49d..03bc81c8b543 100644
---- a/pkgs/applications/networking/mullvad/mullvad.nix
-+++ b/pkgs/applications/networking/mullvad/mullvad.nix
-@@ -15,16 +15,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "mullvad";
+ stdenv.mkDerivation rec {
+   pname = "mullvad-vpn";
 -  version = "2022.4";
 +  version = "2022.5";
  
-   src = fetchFromGitHub {
-     owner = "mullvad";
-     repo = "mullvadvpn-app";
-     rev = version;
--    hash = "sha256-s0Cmeh10lQUB5BK4i1qxkDy/ylx/3c6V66dxH+kcnLs=";
-+    hash = "sha256-LiaELeEBIn/GZibKf25W3DHe+IkpaTY8UC7ca/7lp8k=";
+   src = fetchurl {
+     url = "https://github.com/mullvad/mullvadvpn-app/releases/download/${version}/MullvadVPN-${version}_amd64.deb";
+-    sha256 = "sha256-OwTtWzlZjHNFSN5/UjFJbcrPCv9+ucWYEL2idYjeozU=";
++    sha256 = "sha256-G3B4kb+ugukYtCVH3HHI43u3n9G0dX6WyYUA3X/sZ+o=";
    };
  
--  cargoHash = "sha256-HPURL+CFUVLWRq8nzLiZxDhckgH76b6JBUObLGtoEEw=";
-+  cargoHash = "sha256-KpBhdZce8Ug3ws7f1qg+5LtOMQw2Mf/uJsBg/TZSYyk=";
- 
    nativeBuildInputs = [
-     pkg-config
+@@ -75,7 +75,6 @@ stdenv.mkDerivation rec {
+     mv opt/Mullvad\ VPN/* $out/share/mullvad
+ 
+     ln -s $out/share/mullvad/mullvad-{gui,vpn} $out/bin/
+-    ln -s $out/share/mullvad/resources/mullvad-daemon $out/bin/mullvad-daemon
+     ln -sf $out/share/mullvad/resources/mullvad-problem-report $out/bin/mullvad-problem-report
+ 
+     wrapProgram $out/bin/mullvad-vpn --set MULLVAD_DISABLE_UPDATE_NOTIFICATION 1
+@@ -92,7 +91,7 @@ stdenv.mkDerivation rec {
+     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+     license = licenses.gpl3Only;
+     platforms = [ "x86_64-linux" ];
+-    maintainers = with maintainers; [ Br1ght0ne ymarkus ];
++    maintainers = with maintainers; [ Br1ght0ne ymarkus ataraxiasjel ];
+   };
+ 
+ }
