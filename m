@@ -1,40 +1,81 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "Tom McLaughlin" <tom@codedown.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] cling: update to 0.9
-Date: Mon, 21 Nov 2022 00:25:25 +0000
-Message-ID: <202114@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] Working on update to cling 0.9
+Date: Mon, 21 Nov 2022 00:25:26 +0000
+Message-ID: <202114.patch.c60fc2406ac3@nixpkgs.nixlore.dev>
+In-Reply-To: <202114@nixpkgs.nixlore.dev>
+References: <202114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202114/commits/c60fc2406ac3844ec924c95652da3ba604c6feed
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog for this version: https://github.com/root-project/cling/releases/tag/v0.9.
-
-This is currently a WIP, putting it up to ask for some help from Cling maintainers.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202114
-base-commit: ee0bfeddf793d680127afd793bc0c25657c9910c
+ .../interpreters/cling/default.nix            | 28 +++++++++----------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/interpreters/cling/default.nix b/pkgs/development/interpreters/cling/default.nix
+index 1ec265f305b6..d73da5cf21b1 100644
+--- a/pkgs/development/interpreters/cling/default.nix
++++ b/pkgs/development/interpreters/cling/default.nix
+@@ -1,13 +1,15 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , python3
+ , libffi
+ , git
+ , cmake
+ , zlib
+ , fetchgit
++, fetchFromGitHub
+ , makeWrapper
+ , runCommand
+-, llvmPackages_5
++, llvmPackages_9
+ , glibc
+ , ncurses
+ }:
+@@ -15,21 +17,19 @@
+ let
+   unwrapped = stdenv.mkDerivation rec {
+     pname = "cling-unwrapped";
+-    version = "0.7";
++    version = "0.9";
+ 
+     src = fetchgit {
+       url = "http://root.cern/git/clang.git";
+-      # This commit has the tag cling-0.7 so we use it, even though cpt.py
+-      # tries to use refs/tags/cling-patches-rrelease_50
+-      rev = "354b25b5d915ff3b1946479ad07f3f2768ea1621";
+-      branchName = "cling-patches";
+-      sha256 = "0q8q2nnvjx3v59ng0q3qqqhzmzf4pmfqqiy3rz1f3drx5w3lgyjg";
++      rev = "cling-v0.9";
++      sha256 = "sha256-ft1NUIclSiZ9lN3Z3DJCWA0U9q/K1M0TKkZr+PjsFYk=";
+     };
+ 
+-    clingSrc = fetchgit {
+-      url = "http://root.cern/git/cling.git";
+-      rev = "70163975eee5a76b45a1ca4016bfafebc9b57e07";
+-      sha256 = "1mv2fhk857kp5rq714bq49iv7gy9fgdwibydj5wy1kq2m3sf3ysi";
++    clingSrc = fetchFromGitHub {
++      owner = "root-project";
++      repo = "cling";
++      rev = "v0.9";
++      sha256 = "0wx3fi19wfjcph5kclf8108i436y79ddwakrcf0lgxnnxhdjyd29";
+     };
+ 
+     preConfigure = ''
+@@ -38,8 +38,8 @@ let
+       chmod -R a+w ./tools/cling
+     '';
+ 
+-    nativeBuildInputs = [ python3 git cmake llvmPackages_5.llvm.dev ];
+-    buildInputs = [ libffi llvmPackages_5.llvm zlib ncurses ];
++    nativeBuildInputs = [ python3 git cmake llvmPackages_9.llvm.dev ];
++    buildInputs = [ libffi llvmPackages_9.llvm zlib ncurses ];
+ 
+     strictDeps = true;
+ 
