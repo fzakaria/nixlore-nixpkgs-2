@@ -1,32 +1,66 @@
 From: "Tom McLaughlin" <tom@codedown.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] Take only the include dir from llvmPackages_9.llvm.dev
-Date: Mon, 21 Nov 2022 00:25:33 +0000
-Message-ID: <202114.patch.978e32e8b56d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] Patch cling/tools/driver/CMakeLists.txt, it works now!
+Date: Mon, 21 Nov 2022 00:25:34 +0000
+Message-ID: <202114.patch.cfb129334261@nixpkgs.nixlore.dev>
 In-Reply-To: <202114@nixpkgs.nixlore.dev>
 References: <202114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202114/commits/978e32e8b56dec34d26fc13d828e21c6c8fc61f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202114/commits/cfb1293342612966c12a4ed5928ef0005fa0e013
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/cling/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../interpreters/cling/default.nix            |  4 +++-
+ .../cling/fix-llvm-dylib-usage.patch          | 24 +++++++++++++++++++
+ 2 files changed, 27 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/interpreters/cling/fix-llvm-dylib-usage.patch
 
 diff --git a/pkgs/development/interpreters/cling/default.nix b/pkgs/development/interpreters/cling/default.nix
-index 3e394daf5fd8..427f8caa4361 100644
+index 427f8caa4361..b09faa63ef2a 100644
 --- a/pkgs/development/interpreters/cling/default.nix
 +++ b/pkgs/development/interpreters/cling/default.nix
-@@ -17,7 +17,8 @@
- let
-   # The LLVM 9 headers have a couple bugs we need to patch
-   fixedLlvmDev = runCommand "llvm-dev-${llvmPackages_9.llvm.version}" { buildInputs = [git]; } ''
--    cp -r ${llvmPackages_9.llvm.dev} $out
-+    mkdir $out
-+    cp -r ${llvmPackages_9.llvm.dev}/include $out
-     cd $out
-     chmod -R u+w include
-     git apply ${./fix-llvm-include.patch}
+@@ -49,8 +49,10 @@ let
+     '';
+ 
+     patches = [
+-      # Applied to clang src
+       ./no-clang-cpp.patch
++
++      # https://github.com/root-project/root/commit/286d96b12aad8688b9d8e4b3b5df843dcfb716a8
++      ./fix-llvm-dylib-usage.patch
+     ];
+ 
+     nativeBuildInputs = [ python3 git cmake ];
+diff --git a/pkgs/development/interpreters/cling/fix-llvm-dylib-usage.patch b/pkgs/development/interpreters/cling/fix-llvm-dylib-usage.patch
+new file mode 100644
+index 000000000000..df1fba6b4386
+--- /dev/null
++++ b/pkgs/development/interpreters/cling/fix-llvm-dylib-usage.patch
+@@ -0,0 +1,24 @@
++diff --git a/tools/cling/tools/driver/CMakeLists.txt b/tools/cling/tools/driver/CMakeLists.txt
++--- a/tools/cling/tools/driver/CMakeLists.txt
+++++ b/tools/cling/tools/driver/CMakeLists.txt
++@@ -9,10 +9,10 @@
++ # Keep symbols for JIT resolution
++ set(LLVM_NO_DEAD_STRIP 1)
++
+++set(LLVM_LINK_COMPONENTS support)
+++
++ if(BUILD_SHARED_LIBS)
++   set(LIBS
++-    LLVMSupport
++-
++     clangFrontendTool
++
++     clingInterpreter
++@@ -25,8 +25,6 @@ if(BUILD_SHARED_LIBS)
++   )
++ else()
++   set(LIBS
++-    LLVMSupport
++-
++     clangASTMatchers
++     clangFrontendTool
