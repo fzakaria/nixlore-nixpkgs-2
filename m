@@ -1,78 +1,27 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/tests/peering-manager: init
-Date: Mon, 21 Nov 2022 08:41:54 +0000
-Message-ID: <202159.patch.c82daae851bb@nixpkgs.nixlore.dev>
-In-Reply-To: <202159@nixpkgs.nixlore.dev>
-References: <202159@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zeal:_unstable-2021-12-25_=E2=86=92_unstable-20?= =?utf-8?q?22-10-02?=
+Date: Mon, 21 Nov 2022 08:42:53 +0000
+Message-ID: <202103.rc1027718704@nixpkgs.nixlore.dev>
+In-Reply-To: <202103.patch.b872cd95b090@nixpkgs.nixlore.dev>
+References: <202103@nixpkgs.nixlore.dev> <202103.patch.b872cd95b090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202159/commits/c82daae851bbc87161ca38a21454df50e2ce4ba0
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202103#discussion_r1027718704
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix                |  1 +
- nixos/tests/web-apps/peering-manager.nix | 40 ++++++++++++++++++++++++
- 2 files changed, 41 insertions(+)
- create mode 100644 nixos/tests/web-apps/peering-manager.nix
+> diff --git a/pkgs/data/documentation/zeal/default.nix b/pkgs/data/documentation/zeal/default.nix
+> @@ -1,16 +1,31 @@
+> [...]
+> +}:
+>  
+> -mkDerivation rec {
+> +let
+> +  isQt5 = lib.versions.major qtbase.version == "5";
+> +in stdenv.mkDerivation rec {
+>    pname = "zeal";
+>    version = "0.6.999";
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index f97d7b184af8..262f8d3e8652 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -488,6 +488,7 @@ in {
-   parsedmarc = handleTest ./parsedmarc {};
-   pdns-recursor = handleTest ./pdns-recursor.nix {};
-   peerflix = handleTest ./peerflix.nix {};
-+  peering-manager = handleTest ./web-apps/peering-manager.nix {};
-   peertube = handleTestOn ["x86_64-linux"] ./web-apps/peertube.nix {};
-   pgadmin4 = handleTest ./pgadmin4.nix {};
-   pgadmin4-standalone = handleTest ./pgadmin4-standalone.nix {};
-diff --git a/nixos/tests/web-apps/peering-manager.nix b/nixos/tests/web-apps/peering-manager.nix
-new file mode 100644
-index 000000000000..56b7eebfadff
---- /dev/null
-+++ b/nixos/tests/web-apps/peering-manager.nix
-@@ -0,0 +1,40 @@
-+import ../make-test-python.nix ({ lib, pkgs, ... }: {
-+  name = "peering-manager";
-+
-+  meta = with lib.maintainers; {
-+    maintainers = [ yuka ];
-+  };
-+
-+  nodes.machine = { ... }: {
-+    services.peering-manager = {
-+      enable = true;
-+      secretKeyFile = pkgs.writeText "secret" ''
-+        abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789
-+      '';
-+    };
-+  };
-+
-+  testScript = { nodes }: ''
-+    machine.start()
-+    machine.wait_for_unit("peering-manager.target")
-+    machine.wait_until_succeeds("journalctl --since -1m --unit peering-manager --grep Listening")
-+
-+    print(machine.succeed(
-+        "curl -sSfL http://[::1]:8001"
-+    ))
-+    with subtest("Home screen loads"):
-+        machine.succeed(
-+            "curl -sSfL http://[::1]:8001 | grep '<title>Home - Peering Manager</title>'"
-+        )
-+    with subtest("checks succeed"):
-+        machine.succeed(
-+            "systemctl stop peering-manager peering-manager-rq"
-+        )
-+        machine.succeed(
-+            "sudo -u postgres psql -c 'ALTER USER \"peering-manager\" WITH SUPERUSER;'"
-+        )
-+        machine.succeed(
-+            "cd ${nodes.machine.config.system.build.peeringManagerPkg}/opt/peering-manager ; peering-manager-manage test --no-input"
-+        )
-+  '';
-+})
+We really should bump the version. How about `0.6.20221022` ?
