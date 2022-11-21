@@ -1,194 +1,303 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] peering-manager: init at 1.7.3
-Date: Mon, 21 Nov 2022 08:41:52 +0000
-Message-ID: <202159.patch.cd0871b5a3b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/peering-manager: init
+Date: Mon, 21 Nov 2022 08:41:53 +0000
+Message-ID: <202159.patch.1ffbe2065f31@nixpkgs.nixlore.dev>
 In-Reply-To: <202159@nixpkgs.nixlore.dev>
 References: <202159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202159/commits/cd0871b5a3b031fade36cb2655d2dfad426ca958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202159/commits/1ffbe2065f314f8b35bbbeafaf6b3db1df95729a
 X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../web-apps/peering-manager/default.nix      | 100 ++++++++++++++++++
- .../peering-manager/redis-unix-sock.patch     |  47 ++++++++
- pkgs/top-level/all-packages.nix               |   2 +
- 3 files changed, 149 insertions(+)
- create mode 100644 pkgs/servers/web-apps/peering-manager/default.nix
- create mode 100644 pkgs/servers/web-apps/peering-manager/redis-unix-sock.patch
+ nixos/modules/module-list.nix                 |   1 +
+ .../services/web-apps/peering-manager.nix     | 265 ++++++++++++++++++
+ 2 files changed, 266 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/peering-manager.nix
 
-diff --git a/pkgs/servers/web-apps/peering-manager/default.nix b/pkgs/servers/web-apps/peering-manager/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index d5550cd878ee..b098a2c6f1e4 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1133,6 +1133,7 @@
+   ./services/web-apps/onlyoffice.nix
+   ./services/web-apps/pict-rs.nix
+   ./services/web-apps/peertube.nix
++  ./services/web-apps/peering-manager.nix
+   ./services/web-apps/plantuml-server.nix
+   ./services/web-apps/plausible.nix
+   ./services/web-apps/pgpkeyserver-lite.nix
+diff --git a/nixos/modules/services/web-apps/peering-manager.nix b/nixos/modules/services/web-apps/peering-manager.nix
 new file mode 100644
-index 000000000000..dd60980e3290
+index 000000000000..0db2e8e4aeda
 --- /dev/null
-+++ b/pkgs/servers/web-apps/peering-manager/default.nix
-@@ -0,0 +1,100 @@
-+{ python3
-+, fetchFromGitHub
-+, fetchpatch
-+, nixosTests
++++ b/nixos/modules/services/web-apps/peering-manager.nix
+@@ -0,0 +1,265 @@
++{ config, lib, pkgs, buildEnv, ... }:
 +
-+, plugins ? ps: []
-+}:
++with lib;
 +
 +let
-+  py = python3.override {
-+    packageOverrides = final: prev: {
-+      django = final.django_4;
-+      drf-nested-routers = prev.drf-nested-routers.overridePythonAttrs (oldAttrs: {
-+        patches = [
-+          # all for django 4 compat
-+          (fetchpatch {
-+            url = "https://github.com/alanjds/drf-nested-routers/commit/59764cc356f7f593422b26845a9dfac0ad196120.diff";
-+            hash = "sha256-mq3vLHzQlGl2EReJ5mVVQMMcYgGIVt/T+qi1STtQ0aI=";
-+          })
-+          (fetchpatch {
-+            url = "https://github.com/alanjds/drf-nested-routers/commit/723a5729dd2ffcb66fe315f229789ca454986fa4.diff";
-+            hash = "sha256-UCbBjwlidqsJ9vEEWlGzfqqMOr0xuB2TAaUxHsLzFfU=";
-+          })
-+          (fetchpatch {
-+            url = "https://github.com/alanjds/drf-nested-routers/commit/38e49eb73759bc7dcaaa9166169590f5315e1278.diff";
-+            hash = "sha256-IW4BLhHHhXDUZqHaXg46qWoQ89pMXv0ZxKjOCTnDcI0=";
-+          })
-+        ];
-+      });
++  cfg = config.services.peering-manager;
++  configFile = pkgs.writeTextFile {
++    name = "configuration.py";
++    text = ''
++      ALLOWED_HOSTS = ['*']
++      DATABASE = {
++        'NAME': 'peering-manager',
++        'USER': 'peering-manager',
++        'HOST': '/run/postgresql',
++      }
++
++      # Redis database settings. Redis is used for caching and for queuing background tasks such as webhook events. A separate
++      # configuration exists for each. Full connection details are required in both sections, and it is strongly recommended
++      # to use two separate database IDs.
++      REDIS = {
++        'tasks': {
++          'UNIX_SOCKET_PATH': '${config.services.redis.servers.peering-manager.unixSocket}',
++          'DATABASE': 0,
++        },
++        'caching': {
++          'UNIX_SOCKET_PATH': '${config.services.redis.servers.peering-manager.unixSocket}',
++          'DATABASE': 1,
++        }
++      }
++
++      with open("${cfg.secretKeyFile}", "r") as file:
++        SECRET_KEY = file.readline()
++    '' + lib.optionalString (cfg.peeringdbApiKeyFile != null) ''
++      with open("${cfg.peeringdbApiKeyFile}", "r") as file:
++        PEERINGDB_API_KEY = file.readline()
++    '' + ''
++
++      ${cfg.extraConfig}
++    '';
++  };
++  pkg = (pkgs.peering-manager.overrideAttrs (old: {
++    postInstall = ''
++      ln -s ${configFile} $out/opt/peering-manager/peering_manager/configuration.py
++    '' + optionalString cfg.enableLdap ''
++      ln -s ${cfg.ldapConfigPath} $out/opt/peering-manager/peering_manager/ldap_config.py
++    '';
++  })).override {
++    inherit (cfg) plugins;
++  };
++  peeringManagerManageScript = with pkgs; (writeScriptBin "peering-manager-manage" ''
++    #!${stdenv.shell}
++    export PYTHONPATH=${pkg.pythonPath}
++    sudo -u peering-manager ${pkg}/bin/peering-manager "$@"
++  '');
++
++in {
++  options.services.peering-manager = {
++    enable = mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = lib.mdDoc ''
++        Enable Peering Manager.
++
++        This module requires a reverse proxy that serves `/static` separately.
++        See this [example](https://github.com/peering-manager-community/peering-manager/blob/develop/contrib/nginx.conf/) on how to configure this.
++      '';
++    };
++
++    listenAddress = mkOption {
++      type = types.str;
++      default = "[::1]";
++      description = lib.mdDoc ''
++        Address the server will listen on.
++      '';
++    };
++
++    port = mkOption {
++      type = types.port;
++      default = 8001;
++      description = lib.mdDoc ''
++        Port the server will listen on.
++      '';
++    };
++
++    plugins = mkOption {
++      type = types.functionTo (types.listOf types.package);
++      default = _: [];
++      defaultText = literalExpression ''
++        python3Packages: with python3Packages; [];
++      '';
++      description = lib.mdDoc ''
++        List of plugin packages to install.
++      '';
++    };
++
++    secretKeyFile = mkOption {
++      type = types.path;
++      description = lib.mdDoc ''
++        Path to a file containing the secret key.
++      '';
++    };
++
++    peeringdbApiKeyFile = mkOption {
++      type = with types; nullOr path;
++      default = null;
++      description = lib.mdDoc ''
++        Path to a file containing the PeeringDB API key.
++      '';
++    };
++
++    extraConfig = mkOption {
++      type = types.lines;
++      default = "";
++      description = lib.mdDoc ''
++        Additional lines of configuration appended to the `configuration.py`.
++        See the [documentation](https://peering-manager.readthedocs.io/en/stable/configuration/optional-settings/) for more possible options.
++      '';
++    };
++
++    enableLdap = mkOption {
++      type = types.bool;
++      default = false;
++      description = lib.mdDoc ''
++        Enable LDAP-Authentication for Peering Manager.
++
++        This requires a configuration file being pass through `ldapConfigPath`.
++      '';
++    };
++
++    ldapConfigPath = mkOption {
++      type = types.path;
++      description = lib.mdDoc ''
++        Path to the Configuration-File for LDAP-Authentification, will be loaded as `ldap_config.py`.
++        See the [documentation](https://peering-manager.readthedocs.io/en/stable/setup/6-ldap/#configuration) for possible options.
++      '';
 +    };
 +  };
 +
-+in py.pkgs.buildPythonApplication rec {
-+  pname = "peering-manager";
-+  version = "1.7.3";
++  config = mkIf cfg.enable {
++    services.peering-manager.plugins = mkIf cfg.enableLdap (ps: [ ps.django-auth-ldap ]);
 +
-+  src = fetchFromGitHub {
-+    owner = pname;
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-vrRMdqEpsps4ZKgunMhznJr/TQ9+WVMNYFu76ZU7iMI=";
-+  };
++    system.build.peeringManagerPkg = pkg;
 +
-+  patches = [
-+    ./redis-unix-sock.patch
-+  ];
++    services.redis.servers.peering-manager.enable = true;
 +
-+  format = "other";
-+
-+  propagatedBuildInputs = with py.pkgs; [
-+    django
-+    djangorestframework
-+    django-cacheops
-+    django-debug-toolbar
-+    django-filter
-+    django-postgresql-netfields
-+    django-prometheus
-+    django-rq
-+    django-tables2
-+    django-taggit
-+    drf-spectacular
-+    jinja2
-+    markdown
-+    napalm
-+    packaging
-+    psycopg2
-+    pynetbox
-+    pyyaml
-+    requests
-+    tzdata
-+  ] ++ plugins py.pkgs;
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    cp peering_manager/configuration{.example,}.py
-+    python3 manage.py collectstatic --no-input
-+    rm -f peering_manager/configuration.py
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/opt/peering-manager
-+    cp -r . $out/opt/peering-manager
-+    chmod +x $out/opt/peering-manager/manage.py
-+    makeWrapper $out/opt/peering-manager/manage.py $out/bin/peering-manager \
-+      --prefix PYTHONPATH : "$PYTHONPATH"
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    # PYTHONPATH of all dependencies used by the package
-+    python = py;
-+    pythonPath = py.pkgs.makePythonPath propagatedBuildInputs;
-+
-+    tests = {
-+      inherit (nixosTests) peering-manager;
++    services.postgresql = {
++      enable = true;
++      ensureDatabases = [ "peering-manager" ];
++      ensureUsers = [
++        {
++          name = "peering-manager";
++          ensurePermissions = {
++            "DATABASE \"peering-manager\"" = "ALL PRIVILEGES";
++          };
++        }
++      ];
 +    };
++
++    environment.systemPackages = [ peeringManagerManageScript ];
++
++    systemd.targets.peering-manager = {
++      description = "Target for all Peering Manager services";
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network-online.target" "redis-peering-manager.service" ];
++    };
++
++    systemd.services = let
++      defaultServiceConfig = {
++        WorkingDirectory = "/var/lib/peering-manager";
++        User = "peering-manager";
++        Group = "peering-manager";
++        StateDirectory = "peering-manager";
++        StateDirectoryMode = "0750";
++        Restart = "on-failure";
++      };
++    in {
++      peering-manager-migration = {
++        description = "Peering Manager migrations";
++        wantedBy = [ "peering-manager.target" ];
++
++        environment = {
++          PYTHONPATH = pkg.pythonPath;
++        };
++
++        serviceConfig = defaultServiceConfig // {
++          Type = "oneshot";
++          ExecStart = ''
++            ${pkg}/bin/peering-manager migrate
++          '';
++        };
++      };
++
++      peering-manager = {
++        description = "Peering Manager WSGI Service";
++        wantedBy = [ "peering-manager.target" ];
++        after = [ "peering-manager-migration.service" ];
++
++        preStart = ''
++          ${pkg}/bin/peering-manager remove_stale_contenttypes --no-input
++        '';
++
++        environment = {
++          PYTHONPATH = pkg.pythonPath;
++        };
++
++        serviceConfig = defaultServiceConfig // {
++          ExecStart = ''
++            ${pkg.python.pkgs.gunicorn}/bin/gunicorn peering_manager.wsgi \
++              --bind ${cfg.listenAddress}:${toString cfg.port} \
++              --pythonpath ${pkg}/opt/peering-manager
++          '';
++        };
++      };
++
++      peering-manager-rq = {
++        description = "Peering Manager Request Queue Worker";
++        wantedBy = [ "peering-manager.target" ];
++        after = [ "peering-manager.service" ];
++
++        environment = {
++          PYTHONPATH = pkg.pythonPath;
++        };
++
++        serviceConfig = defaultServiceConfig // {
++          ExecStart = ''
++            ${pkg}/bin/peering-manager rqworker high default low
++          '';
++        };
++      };
++
++      peering-manager-housekeeping = {
++        description = "Peering Manager housekeeping job";
++        after = [ "peering-manager.service" ];
++
++        environment = {
++          PYTHONPATH = pkg.pythonPath;
++        };
++
++        serviceConfig = defaultServiceConfig // {
++          Type = "oneshot";
++          ExecStart = ''
++            ${pkg}/bin/peering-manager housekeeping
++          '';
++        };
++      };
++    };
++
++    systemd.timers.peering-manager-housekeeping = {
++      description = "Run Peering Manager housekeeping job";
++      wantedBy = [ "timers.target" ];
++
++      timerConfig = {
++        OnCalendar = "daily";
++      };
++    };
++
++    users.users.peering-manager = {
++      home = "/var/lib/peering-manager";
++      isSystemUser = true;
++      group = "peering-manager";
++    };
++    users.groups.peering-manager = {};
++    users.groups."${config.services.redis.servers.peering-manager.user}".members = [ "peering-manager" ];
 +  };
 +}
-diff --git a/pkgs/servers/web-apps/peering-manager/redis-unix-sock.patch b/pkgs/servers/web-apps/peering-manager/redis-unix-sock.patch
-new file mode 100644
-index 000000000000..5db0d0dd0125
---- /dev/null
-+++ b/pkgs/servers/web-apps/peering-manager/redis-unix-sock.patch
-@@ -0,0 +1,47 @@
-+commit 1e64a7f6ca456249305f6a3c90f9acf84af194db
-+Author: Yureka <yuka@yuka.dev>
-+Date:   Tue Nov 29 14:03:08 2022 +0100
-+
-+    support unix sockets for redis connections
-+
-+diff --git a/peering_manager/settings.py b/peering_manager/settings.py
-+index 739d6ff..b5edf4d 100644
-+--- a/peering_manager/settings.py
-++++ b/peering_manager/settings.py
-+@@ -270,6 +270,7 @@ TASKS_REDIS_PASSWORD = TASKS_REDIS.get("PASSWORD", "")
-+ TASKS_REDIS_DATABASE = TASKS_REDIS.get("DATABASE", 0)
-+ TASKS_REDIS_DEFAULT_TIMEOUT = TASKS_REDIS.get("DEFAULT_TIMEOUT", 300)
-+ TASKS_REDIS_SSL = TASKS_REDIS.get("SSL", False)
-++TASKS_REDIS_UNIX_SOCKET_PATH = TASKS_REDIS.get("UNIX_SOCKET_PATH", "")
-+ if "DEFAULT_TIMEOUT" in TASKS_REDIS:
-+     warnings.warn(
-+         "DEFAULT_TIMEOUT is no longer supported under REDIS configuration. Set RQ_DEFAULT_TIMEOUT instead."
-+@@ -294,6 +295,7 @@ CACHING_REDIS_PASSWORD = CACHING_REDIS.get("PASSWORD", "")
-+ CACHING_REDIS_DATABASE = CACHING_REDIS.get("DATABASE", 0)
-+ CACHING_REDIS_DEFAULT_TIMEOUT = CACHING_REDIS.get("DEFAULT_TIMEOUT", 300)
-+ CACHING_REDIS_SSL = CACHING_REDIS.get("SSL", False)
-++CACHING_REDIS_UNIX_SOCKET_PATH = CACHING_REDIS.get("UNIX_SOCKET_PATH", "")
-+ 
-+ if CACHING_REDIS_USING_SENTINEL:
-+     CACHEOPS_SENTINEL = {
-+@@ -301,6 +303,8 @@ if CACHING_REDIS_USING_SENTINEL:
-+         "service_name": CACHING_REDIS_SENTINEL_SERVICE,
-+         "db": CACHING_REDIS_DATABASE,
-+     }
-++elif CACHING_REDIS_UNIX_SOCKET_PATH != "":
-++    CACHEOPS_REDIS = f"unix://{CACHING_REDIS_UNIX_SOCKET_PATH}?db={CACHING_REDIS_DATABASE}"
-+ else:
-+     REDIS_CACHE_CON_STRING = "rediss://" if CACHING_REDIS_SSL else "redis://"
-+     if CACHING_REDIS_PASSWORD:
-+@@ -334,6 +338,11 @@ if TASKS_REDIS_USING_SENTINEL:
-+         "SOCKET_TIMEOUT": None,
-+         "CONNECTION_KWARGS": {"socket_connect_timeout": TASKS_REDIS_DEFAULT_TIMEOUT},
-+     }
-++elif TASKS_REDIS_UNIX_SOCKET_PATH != "":
-++    RQ_PARAMS = {
-++        "UNIX_SOCKET_PATH": TASKS_REDIS_UNIX_SOCKET_PATH,
-++        "DB": TASKS_REDIS_DATABASE,
-++    }
-+ else:
-+     RQ_PARAMS = {
-+         "HOST": TASKS_REDIS_HOST,
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dd2356a81471..c0aee16bceb8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23775,6 +23775,8 @@ with pkgs;
- 
-   hyp = callPackage ../servers/http/hyp { };
- 
-+  peering-manager = callPackage ../servers/web-apps/peering-manager { };
-+
-   podgrab = callPackage ../servers/misc/podgrab { };
- 
-   portunus = callPackage ../servers/portunus { };
