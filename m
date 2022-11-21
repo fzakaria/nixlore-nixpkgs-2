@@ -1,15 +1,27 @@
-From: "ck3mp3r" <ck3mp3r@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Adding ability to set image architecture when creating OCI images using DockerTools
-Date: Mon, 21 Nov 2022 10:27:10 +0000
-Message-ID: <201902.c1321832822@nixpkgs.nixlore.dev>
-In-Reply-To: <201902@nixpkgs.nixlore.dev>
-References: <201902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] qt6: add darwin support
+Date: Mon, 21 Nov 2022 10:27:29 +0000
+Message-ID: <202015.rc1027833562@nixpkgs.nixlore.dev>
+In-Reply-To: <202015@nixpkgs.nixlore.dev>
+References: <202015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201902#issuecomment-1321832822
-X-GitHub-Login: ck3mp3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#discussion_r1027833562
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth is there anything else you need me to do on this? I'm advocating the use of nixpkgs for a large project (sadly cannot elaborate more on this, Fintech related, thus requiring deterministic builds) and it kinda rests on us having these changes made... also, we are going to look into authentication during pullImage calls as it currently doesn't seem to support pulling images from private repositories.
+> diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
+> @@ -30,6 +31,18 @@ in gcc11Stdenv.mkDerivation {
+> [...]
+> +  postPatch = ''
+> +    mkdir serenity
+> +    cp -r ${serenity}/* serenity
+> +    chmod -R +w serenity
+> +  ''
+> +  # https://github.com/SerenityOS/serenity/issues/10055
+> +  + lib.optionalString stdenv.isDarwin ''
+> +    sed -i '/MACOSX_BUNDLE/d' CMakeLists.txt
+
+Why do we delete the `MACOSX_BUNDLE` lines? Does it have to do with the rpath issue? Can this be a patch instead?
