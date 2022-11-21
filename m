@@ -1,17 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rekor-cli, rekor-server: 1.0.0 -> 1.0.1
-Date: Mon, 21 Nov 2022 13:40:28 +0000
-Message-ID: <200827.r1188254939@nixpkgs.nixlore.dev>
-In-Reply-To: <200827@nixpkgs.nixlore.dev>
-References: <200827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2022-11-12
+Date: Mon, 21 Nov 2022 14:03:27 +0000
+Message-ID: <200868.merged.1669039407@nixpkgs.nixlore.dev>
+In-Reply-To: <200868@nixpkgs.nixlore.dev>
+References: <200868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200827#pullrequestreview-1188254939
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200868
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Merged into master as dcede1059bc1d5f07961d9d8378158be3fc37ebd.
