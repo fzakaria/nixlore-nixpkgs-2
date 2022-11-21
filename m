@@ -1,27 +1,48 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "yrd" <yrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zeal:_unstable-2021-12-25_=E2=86=92_unstable-20?= =?utf-8?q?22-10-02?=
-Date: Mon, 21 Nov 2022 08:43:28 +0000
-Message-ID: <202103.rc1027719218@nixpkgs.nixlore.dev>
-In-Reply-To: <202103.rc1027718704@nixpkgs.nixlore.dev>
-References: <202103@nixpkgs.nixlore.dev> <202103.rc1027718704@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] outline: 0.66.3 -> 0.67.0
+Date: Mon, 21 Nov 2022 08:43:34 +0000
+Message-ID: <202160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202103#discussion_r1027719218
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202160
+X-GitHub-Login: yrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/documentation/zeal/default.nix b/pkgs/data/documentation/zeal/default.nix
-> @@ -1,16 +1,31 @@
-> [...]
-> +}:
->  
-> -mkDerivation rec {
-> +let
-> +  isQt5 = lib.versions.major qtbase.version == "5";
-> +in stdenv.mkDerivation rec {
->    pname = "zeal";
->    version = "0.6.999";
+###### Description of changes
 
-Apart from that, good to go. Tested both on x64_86 linux - both working fine (except for qt6 looking ugly as expected).
+Upgrade to version [0.67.0](https://github.com/outline/outline/releases/tag/v0.67.0).
+
+- [**Changelog**](https://github.com/outline/outline/releases/tag/v0.67.0-pre.1)
+- [**Diff**](https://github.com/outline/outline/compare/v0.66.3...v0.67.0)
+
+Given the non-`pre` tag I'd assume this version to be stable.
+
+cc @cab404
+
+###### Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202160
+base-commit: 73eab78fd8ece416345ddfa7595cd959e0a45515
