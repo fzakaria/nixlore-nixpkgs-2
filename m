@@ -1,25 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] Various buildNpmPackage fixes
-Date: Mon, 21 Nov 2022 10:23:29 +0000
-Message-ID: <200470.rc1027829181@nixpkgs.nixlore.dev>
-In-Reply-To: <200470.patch.6d154cd2744d@nixpkgs.nixlore.dev>
-References: <200470@nixpkgs.nixlore.dev> <200470.patch.6d154cd2744d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/redis: misc module changes
+Date: Mon, 21 Nov 2022 12:49:26 +0000
+Message-ID: <200319.rc1027997441@nixpkgs.nixlore.dev>
+In-Reply-To: <200319.patch.bc4e9a890c54@nixpkgs.nixlore.dev>
+References: <200319@nixpkgs.nixlore.dev> <200319.patch.bc4e9a890c54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200470#discussion_r1027829181
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200319#discussion_r1027997441
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh b/pkgs/build-support/node/build-npm-package/hooks/npm-config-hook.sh
-> @@ -96,6 +107,8 @@ npmConfigHook() {
->        rm node_modules/.meow
->      fi
->  
-> +    patchShebangs node_modules
+> diff --git a/nixos/modules/services/databases/redis.nix b/nixos/modules/services/databases/redis.nix
+> @@ -340,16 +347,24 @@ in {
+> [...]
+> +          chown '${conf.user}' "${redisConfVar}" "${redisConfRun}"
+> +          chmod 0600 "${redisConfVar}" "${redisConfRun}"
+> +          if [ ! -s ${redisConfVar} ]; then
+> +            echo 'include "${redisConfRun}"' > "${redisConfVar}"
+> +          fi
+> +          echo 'include "${redisConfStore}"' > "${redisConfRun}"
+> +          ${optionalString (conf.requirePassFile != null) ''
+> +            {echo -n "requirepass "
 
-```suggestion
-    patchShebangs node_modules/.bin
-```
-Would that already be enough? Searching through everyfile in the blackhole could take a bit.
+This doesn't look like valid bash anymore.
