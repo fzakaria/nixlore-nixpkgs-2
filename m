@@ -1,67 +1,38 @@
-From: "mupdt" <25388474+mupdt@users.noreply.github.com>
+From: "nazarewk" <nazarewk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dockerTools: prefer local builds
-Date: Mon, 21 Nov 2022 10:19:46 +0000
-Message-ID: <202174.patch.bb5827a6926d@nixpkgs.nixlore.dev>
-In-Reply-To: <202174@nixpkgs.nixlore.dev>
-References: <202174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rambox: 0.7.9 -> 2.0.9
+Date: Mon, 21 Nov 2022 10:20:13 +0000
+Message-ID: <202175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202174/commits/bb5827a6926dcd576e029459ed8e7e723d963616
-X-GitHub-Login: mupdt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202175
+X-GitHub-Login: nazarewk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/docker/default.nix                   | 8 +++++++-
- pkgs/build-support/references-by-popularity/default.nix | 1 +
- 2 files changed, 8 insertions(+), 1 deletion(-)
+###### Description of changes
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index a3145e504f23..6b07865928e6 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -547,10 +547,14 @@ rec {
-           pure = writeText "${baseName}-config.json" (builtins.toJSON {
-             inherit created config;
-             architecture = defaultArch;
-+            preferLocalBuild = true;
-             os = "linux";
-           });
-           impure = runCommand "${baseName}-config.json"
--            { nativeBuildInputs = [ jq ]; }
-+            {
-+              nativeBuildInputs = [ jq ];
-+              preferLocalBuild = true;
-+            }
-             ''
-               jq ".created = \"$(TZ=utc date --iso-8601="seconds")\"" ${pure} > $out
-             '';
-@@ -925,6 +929,7 @@ rec {
-           {
-             inherit fromImage maxLayers created;
-             imageName = lib.toLower name;
-+            preferLocalBuild = true;
-             passthru.imageTag =
-               if tag != null
-               then tag
-@@ -1015,6 +1020,7 @@ rec {
-         result = runCommand "stream-${baseName}"
-           {
-             inherit (conf) imageName;
-+            preferLocalBuild = true;
-             passthru = passthru // {
-               inherit (conf) imageTag;
- 
-diff --git a/pkgs/build-support/references-by-popularity/default.nix b/pkgs/build-support/references-by-popularity/default.nix
-index 4cae2dcf3ca9..dfc25275f34c 100644
---- a/pkgs/build-support/references-by-popularity/default.nix
-+++ b/pkgs/build-support/references-by-popularity/default.nix
-@@ -5,6 +5,7 @@ path: runCommand "closure-paths"
- {
-   exportReferencesGraph.graph = path;
-   __structuredAttrs = true;
-+  preferLocalBuild = true;
-   PATH = "${coreutils}/bin:${python3}/bin";
-   builder = builtins.toFile "builder"
-     ''
+update rambox package, it does not prepare 32 bit images anymore
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+  - https://github.com/nazarewk-iac/nix-configs/commit/ed736c62
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202175
+base-commit: 3705e7a9950e53bc5d27dcca71d3d805580c3e18
