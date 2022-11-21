@@ -1,70 +1,96 @@
 From: "Martino Fontana" <tinozzo123@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] vkbasalt-cli: init at 3.1.1
-Date: Mon, 21 Nov 2022 23:06:57 +0000
-Message-ID: <202265.patch.d6fe5fdad27c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] bottles: 2022.10.14.1 -> 2022.11.14, fix vulkan_icd.patch
+Date: Mon, 21 Nov 2022 23:06:58 +0000
+Message-ID: <202265.patch.f560c82d84ce@nixpkgs.nixlore.dev>
 In-Reply-To: <202265@nixpkgs.nixlore.dev>
 References: <202265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202265/commits/d6fe5fdad27c3c1fb5dcfdb6f4020a9682472b8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202265/commits/f560c82d84ce69552e5be47a6b1b46520c77e61e
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/vkbasalt-cli/default.nix | 31 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/tools/graphics/vkbasalt-cli/default.nix
+ pkgs/applications/misc/bottles/default.nix      | 14 +++++++++++---
+ pkgs/applications/misc/bottles/vulkan_icd.patch | 12 +++++++-----
+ 2 files changed, 18 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/tools/graphics/vkbasalt-cli/default.nix b/pkgs/tools/graphics/vkbasalt-cli/default.nix
-new file mode 100644
-index 000000000000..0d54f695e9af
---- /dev/null
-+++ b/pkgs/tools/graphics/vkbasalt-cli/default.nix
-@@ -0,0 +1,31 @@
-+{ lib
-+, python3Packages
-+, fetchFromGitLab
-+, vkbasalt
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "vkbasalt-cli";
-+  version = "3.1.1";
-+
-+  src = fetchFromGitLab {
-+    owner = "TheEvilSkeleton";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-4MFqndnvwAsqyer9kMNuCZFP/Xdl7W//AyCe7n83328=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace vkbasalt/lib.py \
-+      --replace /usr ${vkbasalt}
-+  '';
-+
-+  pythonImportsCheck = [ "vkbasalt.lib" ];
-+
-+  meta = with lib; {
-+    description = "Command-line utility for vkBasalt";
-+    homepage = "https://gitlab.com/TheEvilSkeleton/vkbasalt-cli";
-+    license = with licenses; [ lgpl3Only gpl3Only ];
-+    maintainers = with maintainers; [ martfont ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 88d6bd9d5897..6ca265218a2c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12653,6 +12653,8 @@ with pkgs;
-     vkbasalt32 = pkgsi686Linux.vkbasalt;
+diff --git a/pkgs/applications/misc/bottles/default.nix b/pkgs/applications/misc/bottles/default.nix
+index 3ac928a3d36f..3563f06adf89 100644
+--- a/pkgs/applications/misc/bottles/default.nix
++++ b/pkgs/applications/misc/bottles/default.nix
+@@ -19,9 +19,12 @@
+ , p7zip
+ , xdpyinfo
+ , imagemagick
++, lsb-release
++, pciutils
+ , procps
+ , gamescope
+ , mangohud
++, vkbasalt-cli
+ , vmtouch
+ , wine
+ , bottlesExtraLibraries ? pkgs: [ ] # extra packages to add to steam.run multiPkgs
+@@ -39,13 +42,13 @@ let
+ in
+ python3Packages.buildPythonApplication rec {
+   pname = "bottles";
+-  version = "2022.10.14.1";
++  version = "2022.11.14";
+ 
+   src = fetchFromGitHub {
+     owner = "bottlesdevs";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-FO91GSGlc2f3TSLrlmRDPi5p933/Y16tdEpX4RcKhL0=";
++    sha256 = "sha256-bigrJtqx9iZURYojwxlGe7xSGWS13wSaGcrTTROP9J8=";
    };
  
-+  vkbasalt-cli = callPackage ../tools/graphics/vkbasalt-cli { };
-+
-   vkmark = callPackage ../tools/graphics/vkmark { };
+   patches = [ ./vulkan_icd.patch ];
+@@ -101,12 +104,17 @@ python3Packages.buildPythonApplication rec {
+     p7zip
+     xdpyinfo
+     imagemagick
+-    procps
++    vkbasalt-cli
  
-   vncrec = callPackage ../tools/video/vncrec { };
+     gamescope
+     mangohud
+     vmtouch
+     wine
++
++    # Undocumented (subprocess.Popen())
++    lsb-release
++    pciutils
++    procps
+   ];
+ 
+   format = "other";
+diff --git a/pkgs/applications/misc/bottles/vulkan_icd.patch b/pkgs/applications/misc/bottles/vulkan_icd.patch
+index d638917151ea..ff376e136bb2 100644
+--- a/pkgs/applications/misc/bottles/vulkan_icd.patch
++++ b/pkgs/applications/misc/bottles/vulkan_icd.patch
+@@ -1,13 +1,15 @@
+ diff --git a/bottles/backend/utils/vulkan.py b/bottles/backend/utils/vulkan.py
+-index 6673493..07f70d1 100644
++index 6673493..9191004 100644
+ --- a/bottles/backend/utils/vulkan.py
+ +++ b/bottles/backend/utils/vulkan.py
+-@@ -29,6 +29,8 @@ class VulkanUtils:
++@@ -28,7 +28,9 @@ class VulkanUtils:
++         "/usr/share/vulkan",
+          "/etc/vulkan",
+          "/usr/local/share/vulkan",
+-         "/usr/local/etc/vulkan"
+-+        "/run/opengl-driver/share/vulkan/",
+-+        "/run/opengl-driver-32/share/vulkan/",
++-        "/usr/local/etc/vulkan"
+++        "/usr/local/etc/vulkan",
+++        "/run/opengl-driver/share/vulkan",
+++        "/run/opengl-driver-32/share/vulkan",
+      ]
+      if "FLATPAK_ID" in os.environ:
+          __vk_icd_dirs += [
