@@ -1,19 +1,15 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libcxx: link correct libcxxabi version
-Date: Mon, 21 Nov 2022 10:34:16 +0000
-Message-ID: <201268.c1321842001@nixpkgs.nixlore.dev>
-In-Reply-To: <201268@nixpkgs.nixlore.dev>
-References: <201268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: fix emoji import
+Date: Mon, 21 Nov 2022 10:43:28 +0000
+Message-ID: <201354.merged.1669027408@nixpkgs.nixlore.dev>
+In-Reply-To: <201354@nixpkgs.nixlore.dev>
+References: <201354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201268#issuecomment-1321842001
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201354
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, that's pretty bad. I was unable to get around to this sooner because of circumstances.
-
-Ping @vcunat. I believe the last staging-next merge is happening today (https://github.com/NixOS/nixpkgs/pull/200868). This is a darwin stdenv rebuild. How do you feel about merging this into staging-next before it lands?
-
-Devil's advocate: As mentioned, it only happens on non-default v11 LLVM, and only on Darwin I believe. It may be tempting to call this niche, also because it's gone under the radar for quite some time.
+Merged into master as 17933082cc2c62fb64131764fd38af7577b3a1a2.
