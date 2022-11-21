@@ -1,15 +1,15 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-appservice-discord: 3.1.0 -> 3.1.1
-Date: Mon, 21 Nov 2022 13:43:32 +0000
-Message-ID: <201512.merged.1669038212@nixpkgs.nixlore.dev>
-In-Reply-To: <201512@nixpkgs.nixlore.dev>
-References: <201512@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_mautrix-facebook:_unstable-2022-05-06_=E2=86=92?= =?utf-8?q?_0.4.1?=
+Date: Mon, 21 Nov 2022 13:44:24 +0000
+Message-ID: <201357.c1322087963@nixpkgs.nixlore.dev>
+In-Reply-To: <201357@nixpkgs.nixlore.dev>
+References: <201357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201357#issuecomment-1322087963
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ddf10108be968e658dafd0b5de0d4498e056698.
+In that case, we just use `python3.meta.platforms`, which `buildPythonPackage` sets by default.
