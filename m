@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] python310Packages.repeated-test: init at 2.3.1
-Date: Mon, 21 Nov 2022 01:25:11 +0000
-Message-ID: <201459.rc1027396169@nixpkgs.nixlore.dev>
-In-Reply-To: <201459.patch.056796ea9bd8@nixpkgs.nixlore.dev>
-References: <201459@nixpkgs.nixlore.dev> <201459.patch.056796ea9bd8@nixpkgs.nixlore.dev>
+Date: Mon, 21 Nov 2022 01:55:46 +0000
+Message-ID: <201459.rc1027443252@nixpkgs.nixlore.dev>
+In-Reply-To: <201459.rc1027396169@nixpkgs.nixlore.dev>
+References: <201459@nixpkgs.nixlore.dev> <201459.rc1027396169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201459#discussion_r1027396169
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201459#discussion_r1027443252
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.mit;
 > +    maintainers = with maintainers; [ ];
 
-We shouldn't add more packages that are immediately maintainerless
+Good point, I'll add myself as a maintainer of it.
