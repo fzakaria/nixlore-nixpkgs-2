@@ -1,40 +1,17 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "NukaDuka" <NukaDuka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gobject-introspection: inherit meta in the wrapper
-Date: Mon, 21 Nov 2022 17:58:18 +0000
-Message-ID: <202222.patch.3fda065c6a11@nixpkgs.nixlore.dev>
-In-Reply-To: <202222@nixpkgs.nixlore.dev>
-References: <202222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-pve-exporter: Use LoadCredentials to make configFiles readable to DynamicUser
+Date: Mon, 21 Nov 2022 18:01:00 +0000
+Message-ID: <202087.r1188722053@nixpkgs.nixlore.dev>
+In-Reply-To: <202087@nixpkgs.nixlore.dev>
+References: <202087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202222/commits/3fda065c6a11665ed9ff27984a565dcd4219c12a
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202087#pullrequestreview-1188722053
+X-GitHub-Login: NukaDuka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-meta isn't in drvAttrs because its a "passthru" attribute
----
- pkgs/development/libraries/gobject-introspection/wrapper.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Changes requested.
 
-diff --git a/pkgs/development/libraries/gobject-introspection/wrapper.nix b/pkgs/development/libraries/gobject-introspection/wrapper.nix
-index 518dda781a64..d59cbe6faffa 100644
---- a/pkgs/development/libraries/gobject-introspection/wrapper.nix
-+++ b/pkgs/development/libraries/gobject-introspection/wrapper.nix
-@@ -33,6 +33,8 @@ then
-   stdenv.mkDerivation
-     (builtins.removeAttrs overridenUnwrappedGir.drvAttrs [ "name" ] # so we can get a fresh name generated from the pname
-       // {
-+
-+      inherit (overridenUnwrappedGir) meta;
-       pname = "gobject-introspection-wrapped";
-       passthru = overridenUnwrappedGir.passthru // {
-         unwrapped = overridenUnwrappedGir;
-@@ -88,6 +90,7 @@ then
- else
-   stdenv.mkDerivation (builtins.removeAttrs overridenUnwrappedGir.drvAttrs [ "name" ] # so we can get a fresh name generated from the pname
-     // {
-+    inherit (overridenUnwrappedGir) meta;
-     pname = "gobject-introspection-wrapped";
-     passthru = overridenUnwrappedGir.passthru // {
-       unwrapped = overridenUnwrappedGir;
+Good catch, I didn't have the complete picture of how the exporter system worked then, so I missed this detail. Other than this minor suggestion, LGTM.
