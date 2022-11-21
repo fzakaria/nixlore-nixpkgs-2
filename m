@@ -1,15 +1,24 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "tjni" <tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.johnnycanencrypt: 0.6.0 -> 0.11.0
-Date: Mon, 21 Nov 2022 01:37:10 +0000
-Message-ID: <202011.merged.1668994630@nixpkgs.nixlore.dev>
-In-Reply-To: <202011@nixpkgs.nixlore.dev>
-References: <202011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.filemagic: remove
+Date: Mon, 21 Nov 2022 01:55:02 +0000
+Message-ID: <201900.rc1027442997@nixpkgs.nixlore.dev>
+In-Reply-To: <201900.rc1027396523@nixpkgs.nixlore.dev>
+References: <201900@nixpkgs.nixlore.dev> <201900.rc1027396523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202011
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201900#discussion_r1027442997
+X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af50806f7c6ab40df3e6b239099e8f8385f6c78b.
+> diff --git a/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json b/pkgs/development/tools/poetry2nix/poetry2nix/overrides/build-systems.json
+> @@ -4816,9 +4816,6 @@
+>      "setuptools",
+>      "setuptools-scm"
+>    ],
+> -  "filemagic": [
+> -    "setuptools"
+> -  ],
+
+Cool, got it and will keep in mind for next time.
