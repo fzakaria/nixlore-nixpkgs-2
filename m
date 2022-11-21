@@ -1,33 +1,70 @@
 From: "Martino Fontana" <tinozzo123@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] vkbasalt: install default configuration file Needed for programs like vkbasalt-cli. For vkbasalt itself, this configuration has last priority.
-Date: Mon, 21 Nov 2022 23:06:56 +0000
-Message-ID: <202265.patch.f2521e084d72@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] vkbasalt-cli: init at 3.1.1
+Date: Mon, 21 Nov 2022 23:06:57 +0000
+Message-ID: <202265.patch.d6fe5fdad27c@nixpkgs.nixlore.dev>
 In-Reply-To: <202265@nixpkgs.nixlore.dev>
 References: <202265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202265/commits/f2521e084d72414554d33e33176a86326b41d6ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202265/commits/d6fe5fdad27c3c1fb5dcfdb6f4020a9682472b8e
 X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/vkbasalt/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/tools/graphics/vkbasalt-cli/default.nix | 31 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/tools/graphics/vkbasalt-cli/default.nix
 
-diff --git a/pkgs/tools/graphics/vkbasalt/default.nix b/pkgs/tools/graphics/vkbasalt/default.nix
-index 0d5139ce20bd..9423e4caa688 100644
---- a/pkgs/tools/graphics/vkbasalt/default.nix
-+++ b/pkgs/tools/graphics/vkbasalt/default.nix
-@@ -26,8 +26,9 @@ stdenv.mkDerivation rec {
-   buildInputs = [ libX11 spirv-headers vulkan-headers ];
-   mesonFlags = [ "-Dappend_libdir_vkbasalt=true" ];
+diff --git a/pkgs/tools/graphics/vkbasalt-cli/default.nix b/pkgs/tools/graphics/vkbasalt-cli/default.nix
+new file mode 100644
+index 000000000000..0d54f695e9af
+--- /dev/null
++++ b/pkgs/tools/graphics/vkbasalt-cli/default.nix
+@@ -0,0 +1,31 @@
++{ lib
++, python3Packages
++, fetchFromGitLab
++, vkbasalt
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "vkbasalt-cli";
++  version = "3.1.1";
++
++  src = fetchFromGitLab {
++    owner = "TheEvilSkeleton";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-4MFqndnvwAsqyer9kMNuCZFP/Xdl7W//AyCe7n83328=";
++  };
++
++  postPatch = ''
++    substituteInPlace vkbasalt/lib.py \
++      --replace /usr ${vkbasalt}
++  '';
++
++  pythonImportsCheck = [ "vkbasalt.lib" ];
++
++  meta = with lib; {
++    description = "Command-line utility for vkBasalt";
++    homepage = "https://gitlab.com/TheEvilSkeleton/vkbasalt-cli";
++    license = with licenses; [ lgpl3Only gpl3Only ];
++    maintainers = with maintainers; [ martfont ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 88d6bd9d5897..6ca265218a2c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12653,6 +12653,8 @@ with pkgs;
+     vkbasalt32 = pkgsi686Linux.vkbasalt;
+   };
  
--  # Include 32bit layer in 64bit build
-   postInstall = lib.optionalString (stdenv.hostPlatform.system == "x86_64-linux") ''
-+    install -Dm 644 $src/config/vkBasalt.conf $out/share/vkBasalt/vkBasalt.conf
-+    # Include 32bit layer in 64bit build
-     ln -s ${vkbasalt32}/share/vulkan/implicit_layer.d/vkBasalt.json \
-       "$out/share/vulkan/implicit_layer.d/vkBasalt32.json"
-   '';
++  vkbasalt-cli = callPackage ../tools/graphics/vkbasalt-cli { };
++
+   vkmark = callPackage ../tools/graphics/vkmark { };
+ 
+   vncrec = callPackage ../tools/video/vncrec { };
