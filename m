@@ -1,17 +1,20 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mastodon: Automatic db backup service
-Date: Mon, 21 Nov 2022 15:28:14 +0000
-Message-ID: <202180.c1322235684@nixpkgs.nixlore.dev>
-In-Reply-To: <202180@nixpkgs.nixlore.dev>
-References: <202180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.05] nixos/tests/acme/server: regenerate certs
+Date: Mon, 21 Nov 2022 15:32:00 +0000
+Message-ID: <202202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202180#issuecomment-1322235684
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202202
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can create a folder using systemd-tmpfiles:
+Bot-based backport to `release-22.05`, triggered by a label in #202054.
 
-Why would we want to put the backups in a temporary directory?
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202202
+base-commit: cf63ade6f74bbc9d2a017290f1b2e33e8fbfa70a
