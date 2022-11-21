@@ -1,38 +1,23 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos: Add ext to fsPackages in stage 2 with systemd-initrd enabled
-Date: Mon, 21 Nov 2022 03:36:41 +0000
-Message-ID: <202132.patch.71c74bf1738d@nixpkgs.nixlore.dev>
-In-Reply-To: <202132@nixpkgs.nixlore.dev>
-References: <202132@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zeal:_unstable-2021-12-25_=E2=86=92_unstable-20?= =?utf-8?q?22-10-02?=
+Date: Mon, 21 Nov 2022 03:36:48 +0000
+Message-ID: <202103.c1321415838@nixpkgs.nixlore.dev>
+In-Reply-To: <202103@nixpkgs.nixlore.dev>
+References: <202103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202132/commits/71c74bf1738d306fff289f8d48f82313e2c100f4
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202103#issuecomment-1321415838
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/tasks/filesystems/ext.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Oh right
 
-diff --git a/nixos/modules/tasks/filesystems/ext.nix b/nixos/modules/tasks/filesystems/ext.nix
-index 9b61f21643ab..edc0efc55213 100644
---- a/nixos/modules/tasks/filesystems/ext.nix
-+++ b/nixos/modules/tasks/filesystems/ext.nix
-@@ -3,13 +3,14 @@
- let
- 
-   inInitrd = lib.any (fs: fs == "ext2" || fs == "ext3" || fs == "ext4") config.boot.initrd.supportedFilesystems;
-+  inSystem = lib.any (fs: fs == "ext2" || fs == "ext3" || fs == "ext4") config.boot.supportedFilesystems;
- 
- in
- 
- {
-   config = {
- 
--    system.fsPackages = lib.mkIf (config.boot.initrd.systemd.enable -> inInitrd) [ pkgs.e2fsprogs ];
-+    system.fsPackages = lib.mkIf (config.boot.initrd.systemd.enable -> (inInitrd || inSystem)) [ pkgs.e2fsprogs ];
- 
-     # As of kernel 4.3, there is no separate ext3 driver (they're also handled by ext4.ko)
-     boot.initrd.availableKernelModules = lib.mkIf (config.boot.initrd.systemd.enable -> inInitrd) [ "ext2" "ext4" ];
+```
+(if isQt5 then [
+    qtlocation
+  ]
+```
+
+That is very useful.
