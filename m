@@ -1,15 +1,15 @@
-From: "tartavull" <tartavull@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glibc: fix darwin -> linux cross compilation
-Date: Sat, 29 Oct 2022 15:38:35 +0000
-Message-ID: <103517.c1295875237@nixpkgs.nixlore.dev>
-In-Reply-To: <103517@nixpkgs.nixlore.dev>
-References: <103517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mautrix-telegram: add documentation for setting arbitrary secrets
+Date: Mon, 21 Nov 2022 13:46:55 +0000
+Message-ID: <103347.closed.1669038415@nixpkgs.nixlore.dev>
+In-Reply-To: <103347@nixpkgs.nixlore.dev>
+References: <103347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103517#issuecomment-1295875237
-X-GitHub-Login: tartavull
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103347
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems important to better support Darwin. How can someone help?
+Closed without merging.
