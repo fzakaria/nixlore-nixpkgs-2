@@ -1,22 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] blesh: init module
-Date: Mon, 21 Nov 2022 19:56:01 +0000
-Message-ID: <201345.rc1028463382@nixpkgs.nixlore.dev>
-In-Reply-To: <201345.rc1023371450@nixpkgs.nixlore.dev>
-References: <201345@nixpkgs.nixlore.dev> <201345.rc1023371450@nixpkgs.nixlore.dev>
+Date: Mon, 21 Nov 2022 20:00:37 +0000
+Message-ID: <201345.c1322576091@nixpkgs.nixlore.dev>
+In-Reply-To: <201345@nixpkgs.nixlore.dev>
+References: <201345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201345#discussion_r1028463382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201345#issuecomment-1322576091
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
-> @@ -74,6 +74,7 @@ In addition to numerous new and upgraded packages, this release has the followin
->  
->  - [appvm](https://github.com/jollheef/appvm), Nix based app VMs. Available as [virtualisation.appvm](options.html#opt-virtualisation.appvm.enable).
->  
-> +- [blesh](https://github.com/akinomyoga/ble.sh), a line editor written in pure bash. Avilable as [programs.bash.blesh](#opt-programs.bash.blesh.enable).
+> Also, I don't understand why ofborg is failing.
 
-GitHub can't display that properly...
+you need to rebase on master
+
+> Are you suggesting not to add any config options other than `programs.bash.blesh.extraConfig`?
+
+What else should we do? Copy all the options from the wiki? Then we should rather do a generic style setting where we couldn't allow more complex shell things.
+
+> Also, with using blesh like this, my PS1 customizations in `~/.bashrc` aren't respected.
+
+That works for me when setting PS* between sourcing and attaching.
