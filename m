@@ -1,35 +1,62 @@
-From: "graham33" <graham33@users.noreply.github.com>
+From: "jibbs02" <jibbs02@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-airflow: 2.4.1 -> 2.4.3
-Date: Mon, 21 Nov 2022 16:34:26 +0000
-Message-ID: <202208.rc1028275253@nixpkgs.nixlore.dev>
-In-Reply-To: <202208.patch.aef58508e5e8@nixpkgs.nixlore.dev>
-References: <202208@nixpkgs.nixlore.dev> <202208.patch.aef58508e5e8@nixpkgs.nixlore.dev>
+Subject: rocksdb core-dumps on certain x86-64 CPUs
+Date: Mon, 21 Nov 2022 16:35:20 +0000
+Message-ID: <202209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202208#discussion_r1028275253
-X-GitHub-Login: graham33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202209
+X-GitHub-Login: jibbs02
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/apache-airflow/0001-Revert-fix-yarn-warning-from-d3-color-27139.patch b/pkgs/development/python-modules/apache-airflow/0001-Revert-fix-yarn-warning-from-d3-color-27139.patch
-> @@ -0,0 +1,51 @@
-> [...]
-> +index bafd63a368..dad0ebabab 100644
-> +--- a/airflow/www/yarn.lock
-> ++++ b/airflow/www/yarn.lock
-> +@@ -4518,10 +4518,15 @@ d3-collection@1, d3-collection@^1.0.4:
-> +   resolved "https://registry.yarnpkg.com/d3-collection/-/d3-collection-1.0.7.tgz#349bd2aa9977db071091c13144d5e4f16b5b310e"
-> +   integrity sha512-ii0/r5f4sjKNTfh84Di+DpztYwqKhEyUlKoPrzUFfeSkWxjW49xU2QzO9qrPrNkpdI0XJkfzvmTu8V2Zylln6A==
-> +
-> +-d3-color@1, "d3-color@1 - 2", d3-color@^3.1.0:
+### Describe the bug
+The `rocksdb` derivation enables `SSE4.2` for all x86 Linux platforms ([nixpkgs src](https://github.com/erikarvstedt/nixpkgs/blob/e32b81f3b33e62a6ea1930ecf12c90ee4d406254/pkgs/development/libraries/rocksdb/default.nix#L51)).
+This causes `rocksdb` to fail on CPUs that don't support `SSE4.2`.
 
-if anyone knows more about yarn and cares to comment, here's the error:
+Example CPU that fails to run `rocksdb`:
+**AMD G-T56N 64-bit dual core on AMD Fusion Controller Hub A55E Chipset** Hardware: **[fit-PC3](https://www.fit-pc.com/web/products/specifications/fit-pc3-models/?model%5B%5D=fit-PC3-T56N-WB-FM4U)**
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+
+1. Use the system `x86_64-linux` in configuration
+2. Configure the package `electrs`. I am using nix-bitcoin for this
+3. Deploy the changes in nix-bitcoin on AMD G-T56N 64-bit dual core chip
+
+### Expected behavior
+Electrs should start up and run. Instead it throws a core-dump.
+
+Systemd journal:
+```
+nix-home-node systemd[1]: Started electrs.service.
+nix-home-node kernel: traps: electrs[2862259] trap invalid opcode ip:7f80b0cc2505 sp:7ffec1460a20 error:0 in librocksdb.so.6.23.3[7f80b097f000+5b2000]
+nix-home-node systemd[1]: electrs.service: Main process exited, code=dumped, status=4/ILL
+nix-home-node systemd[1]: electrs.service: Failed with result 'core-dump'.
+```
+
+### Additional context
+Here's my [complete systemd journal](https://pastebin.com/CVVKhCUR).
+
+### Notify maintainers
+@adev @magenbluten
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 
 ```
-airflow-www-modules> [1/4] Resolving packages...                                                                                                                                                                                      
-airflow-www-modules> warning Lockfile has incorrect entry for "d3-color@1". Ignoring it.                          
-airflow-www-modules> warning Lockfile has incorrect entry for "d3-color@1 - 2". Ignoring it.                      
-airflow-www-modules> error Couldn't find any versions for "d3-color" that matches "1" in our cache (possible versions are ""). This is usually caused by a missing entry in the lockfile, running Yarn without the --offline flag may 
-help fix this issue.                         
+[operator@nix-home-node:~]$ nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.06 MiB download, 0.30 MiB unpacked):
+  /nix/store/x8mymrkpsmpwyvqssjbwsq851kscf1kw-bash-interactive-5.1-p16-dev
+copying path '/nix/store/x8mymrkpsmpwyvqssjbwsq851kscf1kw-bash-interactive-5.1-p16-dev' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.77, NixOS, 22.05 (Quokka), 22.05pre-git`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(root): `"nixos-22.05-small"`
+ - nixpkgs: `/var/src/nixpkgs`
 ```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/202209
