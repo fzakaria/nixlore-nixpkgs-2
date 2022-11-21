@@ -1,17 +1,28 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steamrt copy of libcurl-gnutls.so.4 segfaults when used in steam fhs-env
-Date: Sat, 12 Nov 2022 21:28:07 +0000
-Message-ID: <154479.c1312576536@nixpkgs.nixlore.dev>
-In-Reply-To: <154479@nixpkgs.nixlore.dev>
-References: <154479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python*Packages.unittest2: mark as disabled for python310 and onwards
+Date: Mon, 21 Nov 2022 01:24:34 +0000
+Message-ID: <154264.rc1027395988@nixpkgs.nixlore.dev>
+In-Reply-To: <154264.patch.846e43abc43c@nixpkgs.nixlore.dev>
+References: <154264@nixpkgs.nixlore.dev> <154264.patch.846e43abc43c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/154479#issuecomment-1312576536
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/154264#discussion_r1027395988
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heads up, I possibly observed this issue today for another game on nixpkgs-unstable at this commit: https://github.com/NixOS/nixpkgs/commit/5f588eb4a958f1a526ed8da02d6ea1bea0047b9f (10th Nov).
+> diff --git a/pkgs/development/python-modules/unittest2/default.nix b/pkgs/development/python-modules/unittest2/default.nix
+> @@ -9,6 +10,12 @@ buildPythonPackage rec {
+>    version = "1.1.0";
+>    pname = "unittest2";
+>  
+> +  # unittest2 has not been updated since 2015 and is no longer supported on
+> +  # Python 3.10. `unittest2` is a compatability package between Python 2 and 3,
+> +  # but it's relevance is dwinding as `python2Packages` is getting phased out
+> +  # anyhow.
+> +  disabled = !(pythonOlder "3.10");
 
-Your workaround of including `curlWithGnuTls.out` in the extraPkgs appears to work there for me.
+```suggestion
+  disabled = pythonAtLeast "3.10";
+```
