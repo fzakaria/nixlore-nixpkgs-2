@@ -1,13 +1,13 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] qt6: add darwin support
-Date: Mon, 21 Nov 2022 10:45:31 +0000
-Message-ID: <202015.rc1027852076@nixpkgs.nixlore.dev>
+Date: Mon, 21 Nov 2022 10:57:13 +0000
+Message-ID: <202015.rc1027865833@nixpkgs.nixlore.dev>
 In-Reply-To: <202015.rc1027833562@nixpkgs.nixlore.dev>
 References: <202015@nixpkgs.nixlore.dev> <202015.rc1027833562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#discussion_r1027852076
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#discussion_r1027865833
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  + lib.optionalString stdenv.isDarwin ''
 > +    sed -i '/MACOSX_BUNDLE/d' CMakeLists.txt
 
-Then can you move the comment about the issue below the sed call so that it's clear that it only refers to the rpath patch?
+Done.
