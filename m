@@ -1,17 +1,17 @@
-From: "RyanGibb" <RyanGibb@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitea doesn't work for user other than `gitea`
-Date: Mon, 21 Nov 2022 11:05:12 +0000
-Message-ID: <201672.c1321879589@nixpkgs.nixlore.dev>
-In-Reply-To: <201672@nixpkgs.nixlore.dev>
-References: <201672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamviewer: remove qtwebkit
+Date: Mon, 21 Nov 2022 11:09:20 +0000
+Message-ID: <202024.c1321885435@nixpkgs.nixlore.dev>
+In-Reply-To: <202024@nixpkgs.nixlore.dev>
+References: <202024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201672#issuecomment-1321879589
-X-GitHub-Login: RyanGibb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202024#issuecomment-1321885435
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> why should gitea not run under the gitea user?
+That is nice from a security perspective, however, but from a usability perspective, this PR actually breaks the teamviewer package which I don't think is a good idea...
 
-Personally, I want the urls to my git repositories to be `git@<domain>:<user>/<repo>` in case I want to switch to another git hosting service in the future.
+Shouldn't we instead just mark `qtwebkit` as unsecure giving at least the possibility of whitelisting it?
