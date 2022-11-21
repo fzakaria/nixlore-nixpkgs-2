@@ -1,19 +1,15 @@
 From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.reactivedata:_0.2.2_=E2=86=92_0.3?=
-Date: Mon, 21 Nov 2022 23:25:14 +0000
-Message-ID: <201604.r1189058189@nixpkgs.nixlore.dev>
+Date: Mon, 21 Nov 2022 23:26:23 +0000
+Message-ID: <201604.c1322792370@nixpkgs.nixlore.dev>
 In-Reply-To: <201604@nixpkgs.nixlore.dev>
 References: <201604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201604#pullrequestreview-1189058189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201604#issuecomment-1322792370
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+@ofborg build ocamlPackages.reactivedata ocamlPackages.js_of_ocaml
