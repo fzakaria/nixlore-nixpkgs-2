@@ -1,65 +1,57 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [22.05] python3Packages.tensorflow: 2.8.1 -> 2.8.4, python3Packages.tensorflow-bin: 2.8.1 -> 2.8.4
-Date: Mon, 21 Nov 2022 23:40:26 +0000
-Message-ID: <202269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.tensorflow: 2.8.1 -> 2.8.4
+Date: Mon, 21 Nov 2022 23:40:27 +0000
+Message-ID: <202269.patch.33ff7ee9601c@nixpkgs.nixlore.dev>
+In-Reply-To: <202269@nixpkgs.nixlore.dev>
+References: <202269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202269/commits/33ff7ee9601cf901dfd96c6e6d59314c80c3398b
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-41883
-https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-41911
-https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-41909
-https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-41908
-https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-41901
-https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-41907
-https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-41900
-https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-41899
-https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-41898
-https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-41896
-https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-41897
-https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-41894
-https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-41895
-https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-41891
-https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-41893
-https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-41889
-https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-41890
-https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-41887
-https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-41888
-https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-41886
-https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-41880
-https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-41884
-https://web.nvd.nist.gov/view/vuln/detail?vulnId=CVE-2022-41885
-
-See #201997 for unstable.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202269
-base-commit: 41001c708d15d6f1de588b3443de970ebf1bec38
+ .../python-modules/tensorflow/default.nix           | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+index 5aca1e8e21e9..a7659b122000 100644
+--- a/pkgs/development/python-modules/tensorflow/default.nix
++++ b/pkgs/development/python-modules/tensorflow/default.nix
+@@ -76,7 +76,7 @@ let
+ 
+   tfFeature = x: if x then "1" else "0";
+ 
+-  version = "2.8.1";
++  version = "2.8.4";
+   variant = if cudaSupport then "-gpu" else "";
+   pname = "tensorflow${variant}";
+ 
+@@ -189,7 +189,7 @@ let
+       owner = "tensorflow";
+       repo = "tensorflow";
+       rev = "v${version}";
+-      hash = "sha256-+ZUS+uB8nzktq4B7PvhtHztT4OvWzvbdMb00dDCAGgM=";
++      hash = "sha256-MFqsVdSqbNDNZSQtCQ4/4DRpJPG35I0La4MLtRp37Rk=";
+     };
+ 
+     # On update, it can be useful to steal the changes from gentoo
+@@ -363,11 +363,12 @@ let
+       # cudaSupport causes fetch of ncclArchive, resulting in different hashes
+       sha256 = if cudaSupport then
+         "sha256-dQEyfueuQPcGvbhuh8Al45np3nRLDw2PCfC2lEqAH50="
++      else if stdenv.isDarwin then
++        "sha256-yfnZVtKWqNQGvlfq2owXhem0LmzDYriVfYgf1ZRlaDo="
++      else if stdenv.isAarch64 then
++        "sha256-cTIYZgqJQlqhK3JBRl1D8Jpayyuvp79Nud8XfnLPgKA="
+       else
+-        if stdenv.isDarwin then
+-          "sha256-yfnZVtKWqNQGvlfq2owXhem0LmzDYriVfYgf1ZRlaDo="
+-        else
+-          "sha256:12i1ix2xwq77f3h8qr4h57g0aazrdsjjqa536cpwx3n1mvl5p6qi";
++        "sha256-EZtb6K7Bjs4vM6MoLKVu+SsF3imQZIzgcOdg3kWPIYo=";
+     };
+ 
+     buildAttrs = {
