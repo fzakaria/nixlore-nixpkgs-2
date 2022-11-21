@@ -1,27 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RyanGibb" <RyanGibb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] qt6: add darwin support
-Date: Mon, 21 Nov 2022 10:59:54 +0000
-Message-ID: <202015.rc1027868615@nixpkgs.nixlore.dev>
-In-Reply-To: <202015.rc1027830038@nixpkgs.nixlore.dev>
-References: <202015@nixpkgs.nixlore.dev> <202015.rc1027830038@nixpkgs.nixlore.dev>
+Subject: Re: gitea doesn't work for user other than `gitea`
+Date: Mon, 21 Nov 2022 11:05:12 +0000
+Message-ID: <201672.c1321879589@nixpkgs.nixlore.dev>
+In-Reply-To: <201672@nixpkgs.nixlore.dev>
+References: <201672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#discussion_r1027868615
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201672#issuecomment-1321879589
+X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
-> @@ -30,6 +31,18 @@ in gcc11Stdenv.mkDerivation {
-> [...]
-> +    chmod -R +w serenity
-> +  ''
-> +  # https://github.com/SerenityOS/serenity/issues/10055
-> +  + lib.optionalString stdenv.isDarwin ''
-> +    sed -i '/MACOSX_BUNDLE/d' CMakeLists.txt
-> +    substituteInPlace serenity/Meta/Lagom/CMakeLists.txt \
-> +      --replace "@rpath" "${placeholder "out"}/lib"
-> +  '';
+> why should gitea not run under the gitea user?
 
-I have no clue about the RPATH handling issue: replacing `@rpath` with `${placeholder "out"}/lib` is certainly not a solution to take upstream.
+Personally, I want the urls to my git repositories to be `git@<domain>:<user>/<repo>` in case I want to switch to another git hosting service in the future.
