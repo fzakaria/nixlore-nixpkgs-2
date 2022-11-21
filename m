@@ -1,15 +1,25 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obfs4: add meta fields
-Date: Mon, 21 Nov 2022 16:54:03 +0000
-Message-ID: <200750.merged.1669049643@nixpkgs.nixlore.dev>
-In-Reply-To: <200750@nixpkgs.nixlore.dev>
-References: <200750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Fixes xcb error from qt, had to reenable WrapQtApps
+Date: Mon, 21 Nov 2022 19:31:22 +0000
+Message-ID: <200782.rc1028444806@nixpkgs.nixlore.dev>
+In-Reply-To: <200782.rc1023294929@nixpkgs.nixlore.dev>
+References: <200782@nixpkgs.nixlore.dev> <200782.rc1023294929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200750
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200782#discussion_r1028444806
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e268225fa44aeeda2f56e86e21aef7c27a26508.
+> diff --git a/pkgs/applications/misc/polychromatic/default.nix b/pkgs/applications/misc/polychromatic/default.nix
+> @@ -63,7 +65,7 @@ python3Packages.buildPythonApplication rec {
+>    ];
+>  
+>    dontWrapGapps = true;
+> -  dontWrapQtApps = true;
+> +  dontWrapQtApps = false;
+
+```suggestion
+  dontWrapQtApps = true;
+```
