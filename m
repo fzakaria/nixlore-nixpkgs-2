@@ -1,27 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "graham33" <graham33@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] qt6: add darwin support
-Date: Mon, 21 Nov 2022 09:33:12 +0000
-Message-ID: <202015.rc1027771015@nixpkgs.nixlore.dev>
-In-Reply-To: <202015.rc1027743948@nixpkgs.nixlore.dev>
-References: <202015@nixpkgs.nixlore.dev> <202015.rc1027743948@nixpkgs.nixlore.dev>
+Subject: Re: Open Redirect in Apache Airflow <2.4.3
+Date: Mon, 21 Nov 2022 09:34:21 +0000
+Message-ID: <201763.c1321763686@nixpkgs.nixlore.dev>
+In-Reply-To: <201763@nixpkgs.nixlore.dev>
+References: <201763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#discussion_r1027771015
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/201763#issuecomment-1321763686
+X-GitHub-Login: graham33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/modules/qtbase.nix b/pkgs/development/libraries/qt-6/modules/qtbase.nix
-> @@ -197,14 +216,22 @@ stdenv.mkDerivation rec {
-> [...]
-> -    "-DQT_FEATURE_vulkan=ON"
->      "-DQT_FEATURE_openssl_linked=ON"
-> +  ] ++ lib.optionals (!stdenv.isDarwin) [
-> +    "-DQT_FEATURE_sctp=ON"
-> +    "-DQT_FEATURE_journald=ON"
-> +    "-DQT_FEATURE_vulkan=ON"
-> +  ] ++ lib.optionals stdenv.isDarwin [
-> +    "-DFEATURE_framework=OFF"
-
-And why don't we want that?
+Started taking a look at this, there is a breakage in the yarn stuff that I'll need to resolve. Will try to look again this evening.
