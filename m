@@ -1,13 +1,13 @@
-From: "GeopJr" <GeopJr@users.noreply.github.com>
+From: "straight-shoota" <straight-shoota@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] crystal: 1.2 -> 1.7
-Date: Mon, 21 Nov 2022 02:25:32 +0000
-Message-ID: <195606.rc1027456522@nixpkgs.nixlore.dev>
+Date: Mon, 21 Nov 2022 11:27:59 +0000
+Message-ID: <195606.rc1027896560@nixpkgs.nixlore.dev>
 In-Reply-To: <195606.rc1027369293@nixpkgs.nixlore.dev>
 References: <195606@nixpkgs.nixlore.dev> <195606.rc1027369293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195606#discussion_r1027456522
-X-GitHub-Login: GeopJr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/195606#discussion_r1027896560
+X-GitHub-Login: straight-shoota
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +        (fetchpatch {
 > +          url = "https://github.com/crystal-lang/crystal/commit/bf4009dacbf67a63a1cbaffddbdc99549bb70a03.patch";
 
-Couldn't apply https://github.com/crystal-lang/crystal/pull/12601 without it on < 1.6.0 (due to the `ffi_spec.cr` changes) - if there's a better alternative I'll gladly change it to that!
+Ah, okay that explains it then.
+
+Not sure if all this backporting of fixes is really worth it, though. FFI bindings are only used for the interpreter, which is still only an experimental feature. That's why these fixes are not backported in upstream.
+
+I'd recommend to just disable the interpreter (and FFI specs) in releases prior to 1.6.2. Even at this point the interpreter is known to have bugs.
