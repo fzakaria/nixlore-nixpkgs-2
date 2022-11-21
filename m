@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-c-io: 0.13.9 -> 0.13.11
-Date: Mon, 21 Nov 2022 08:46:31 +0000
-Message-ID: <202161.patch.85c5ea383433@nixpkgs.nixlore.dev>
-In-Reply-To: <202161@nixpkgs.nixlore.dev>
-References: <202161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.orjson: 3.8.1 -> 3.8.2
+Date: Mon, 21 Nov 2022 08:47:00 +0000
+Message-ID: <202084.merged.1669020420@nixpkgs.nixlore.dev>
+In-Reply-To: <202084@nixpkgs.nixlore.dev>
+References: <202084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202161/commits/85c5ea3834336bacd0fad204dc9fbace0d538f2a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202084
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/aws-c-io/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/aws-c-io/default.nix b/pkgs/development/libraries/aws-c-io/default.nix
-index 4bb38144763e..3f3ade4065e1 100644
---- a/pkgs/development/libraries/aws-c-io/default.nix
-+++ b/pkgs/development/libraries/aws-c-io/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "aws-c-io";
--  version = "0.13.9";
-+  version = "0.13.11";
- 
-   src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-G7FYWrpg4TLsfK6C3JCTWkZ65iu3+gF3To5qYgUAqb0=";
-+    sha256 = "sha256-3HNfEZ/PMHLhPp7boYyY/x5wXN9Eg+G1400q1riG2oI=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Merged into staging as f4d79d1c5041564856f48d400b665de5335004ae.
