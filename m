@@ -1,41 +1,20 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.imap-tools: 0.57.0 -> 1.0.0
-Date: Mon, 21 Nov 2022 15:56:46 +0000
-Message-ID: <202206.patch.3520a6df8fb3@nixpkgs.nixlore.dev>
-In-Reply-To: <202206@nixpkgs.nixlore.dev>
-References: <202206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dar: include zstd as buildInput to support Zstd-compressed archives
+Date: Mon, 21 Nov 2022 15:58:26 +0000
+Message-ID: <202200.c1322280172@nixpkgs.nixlore.dev>
+In-Reply-To: <202200@nixpkgs.nixlore.dev>
+References: <202200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202206/commits/3520a6df8fb34dd01e4e70f87bf4a1f500daef53
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202200#issuecomment-1322280172
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ikvk/imap_tools/blob/v1.0.0/docs/release_notes.rst
----
- pkgs/development/python-modules/imap-tools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/imap-tools/default.nix b/pkgs/development/python-modules/imap-tools/default.nix
-index b4c7d2abf3a9..281fdaff083c 100644
---- a/pkgs/development/python-modules/imap-tools/default.nix
-+++ b/pkgs/development/python-modules/imap-tools/default.nix
-@@ -7,7 +7,7 @@
- 
- buildPythonPackage rec {
-   pname = "imap-tools";
--  version = "0.57.0";
-+  version = "1.0.0";
- 
-   disabled = isPy27;
- 
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "ikvk";
-     repo = "imap_tools";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-plJ+X4RtZT77fWEAXAsyi5YnonjaWfZfKbSNFKE1DKc=";
-+    hash = "sha256-JAMEJv0Vc5iunuKusyD+rxLiubEIDgHsr7FrMZgLy9Q=";
-   };
- 
-   checkInputs = [
+Strange, programs `dar` writes that it already supports zstd format:
+```
+dar --version | grep zstd
+zstd compression (libzstd)   : YES
+```
+It is likely that the library is pulled through other dependencies. But it is better to add a direct dependencies.
