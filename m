@@ -1,43 +1,17 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages: fixes
-Date: Mon, 21 Nov 2022 14:42:31 +0000
-Message-ID: <202050.rc1028127756@nixpkgs.nixlore.dev>
-In-Reply-To: <202050.rc1028117724@nixpkgs.nixlore.dev>
-References: <202050@nixpkgs.nixlore.dev> <202050.rc1028117724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgbinder: 1.1.25 -> 1.1.26
+Date: Mon, 21 Nov 2022 14:44:00 +0000
+Message-ID: <202006.c1322165958@nixpkgs.nixlore.dev>
+In-Reply-To: <202006@nixpkgs.nixlore.dev>
+References: <202006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202050#discussion_r1028127756
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202006#issuecomment-1322165958
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1840,9 +1813,9 @@ self: super: {
->    # https://github.com/jaspervdj/profiteur/issues/33
->    profiteur = doJailbreak super.profiteur;
->  
-> -  # Test suite has overly strict bounds on tasty.
-> +  # Test suite has overly strict bounds on tasty, jailbreaking fails.
->    # https://github.com/input-output-hk/nothunks/issues/9
-> -  nothunks = doJailbreak super.nothunks;
-> +  nothunks = dontCheck super.nothunks;
+Hm, my waydroid install got fixed by latest unstable, without this update, but applying it also didn't seem to break anything, so I'm inclined to approve.
 
-```
-nothunks> test/Test/NoThunks/Class.hs:652:17: error:
-nothunks>     • Couldn't match expected type: IO
-nothunks>                                       (Hedgehog.Internal.Report.Report Result)
-nothunks>                   with actual type: Property
-nothunks>                                     -> m0 (Hedgehog.Internal.Report.Report Result)
-nothunks>     • Probable cause: ‘checkNamed’ is applied to too few arguments
-nothunks>       In the expression:
-nothunks>         checkNamed r EnableColor (Just "EXPECTED FAILURE") p
-nothunks>       In the second argument of ‘($)’, namely
-nothunks>         ‘\ r -> checkNamed r EnableColor (Just "EXPECTED FAILURE") p’
-nothunks>       In the second argument of ‘($)’, namely
-nothunks>         ‘displayRegion
-nothunks>            $ \ r -> checkNamed r EnableColor (Just "EXPECTED FAILURE") p’
-nothunks>     |
-nothunks> 652 |                 checkNamed r EnableColor (Just "EXPECTED FAILURE") p
-nothunks>     |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-```
+Is there any reason that this isn't to latest version [1.1.27](https://github.com/mer-hybris/libgbinder/releases/tag/1.1.27)?
