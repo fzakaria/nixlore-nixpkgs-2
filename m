@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "jensjensjens" <jensjensjens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/lighthouse: initial lighthouse ethereum service
-Date: Sun, 06 Nov 2022 14:55:11 +0000
-Message-ID: <128984.closed.1667746511@nixpkgs.nixlore.dev>
-In-Reply-To: <128984@nixpkgs.nixlore.dev>
-References: <128984@nixpkgs.nixlore.dev>
+Subject: Re: neovim compiles against Lua 5.1 instead of luajit on aarch64-darwin
+Date: Mon, 21 Nov 2022 19:11:59 +0000
+Message-ID: <128959.c1322526134@nixpkgs.nixlore.dev>
+In-Reply-To: <128959@nixpkgs.nixlore.dev>
+References: <128959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/128984
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/128959#issuecomment-1322526134
+X-GitHub-Login: jensjensjens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Same here, exact same environment and `:version` output as @goldyard
