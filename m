@@ -1,41 +1,38 @@
-From: "AtaraxiaSjel" <AtaraxiaSjel@users.noreply.github.com>
+From: "Dmitriy Kholkin" <ataraxiadev@ataraxiadev.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mullvad{,-vpn}: 2022.4 -> 2022.5
-Date: Mon, 21 Nov 2022 02:14:53 +0000
-Message-ID: <202127@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add ataraxiasjel
+Date: Mon, 21 Nov 2022 02:14:54 +0000
+Message-ID: <202127.patch.d9fb8de8fb37@nixpkgs.nixlore.dev>
+In-Reply-To: <202127@nixpkgs.nixlore.dev>
+References: <202127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202127/commits/d9fb8de8fb379298a3dd95ea3471c11333f24d55
 X-GitHub-Login: AtaraxiaSjel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-Update Mullvad packages to 2022.5.
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202127
-base-commit: 8b5dd47fe0db0834cebda33ad4b2d8f5ba4e9aa5
+ maintainers/maintainer-list.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 30c1a1332e13..bfd89bd6fa51 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1285,6 +1285,15 @@
+       fingerprint = "DD52 6BC7 767D BA28 16C0 95E5 6840 89CE 67EB B691";
+     }];
+   };
++  ataraxiasjel = {
++    email = "nix@ataraxiadev.com";
++    github = "AtaraxiaSjel";
++    githubId = 5314145;
++    name = "Dmitriy";
++    keys = [{
++      fingerprint = "922D A6E7 58A0 FE4C FAB4 E4B2 FD26 6B81 0DF4 8DF2";
++    }];
++  };
+   atemu = {
+     name = "Atemu";
+     email = "atemu.main+nixpkgs@gmail.com";
