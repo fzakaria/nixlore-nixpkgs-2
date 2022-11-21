@@ -1,15 +1,15 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "thblt" <thblt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib/attrsets: add concatMapAttrs
-Date: Mon, 21 Nov 2022 16:01:43 +0000
-Message-ID: <201527.merged.1669046503@nixpkgs.nixlore.dev>
-In-Reply-To: <201527@nixpkgs.nixlore.dev>
-References: <201527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: build pgtk variant with full image support
+Date: Mon, 21 Nov 2022 17:41:47 +0000
+Message-ID: <201182.c1322429117@nixpkgs.nixlore.dev>
+In-Reply-To: <201182@nixpkgs.nixlore.dev>
+References: <201182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201527
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201182#issuecomment-1322429117
+X-GitHub-Login: thblt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91969d8d37ff17406336da77b852897e94f6193b.
+Please don't merge right now, I forgot something (and did stupid tests so I didn't notice it).  It should just be an extra change.
