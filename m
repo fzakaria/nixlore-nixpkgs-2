@@ -1,108 +1,39 @@
-From: "Thomas Hugel" <thomas.hugel.enseignement@gmail.com>
+From: "9ary" <9ary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] morpheus-graphql not broken
-Date: Mon, 21 Nov 2022 09:01:58 +0000
-Message-ID: <202163.patch.4c7e7359b6f9@nixpkgs.nixlore.dev>
-In-Reply-To: <202163@nixpkgs.nixlore.dev>
-References: <202163@nixpkgs.nixlore.dev>
+Subject: zfs import service does not respect requestEncryptionCredentials being a list
+Date: Mon, 21 Nov 2022 09:10:20 +0000
+Message-ID: <202164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202163/commits/4c7e7359b6f9fbbf5dcd2d616d2189b7a4b6fe3a
-X-GitHub-Login: thomas-huegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202164
+X-GitHub-Login: 9ary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../configuration-hackage2nix/broken.yaml              |  1 -
- pkgs/development/haskell-modules/hackage-packages.nix  | 10 ----------
- 2 files changed, 11 deletions(-)
+### Describe the bug
+https://github.com/NixOS/nixpkgs/blob/73eab78fd8ece416345ddfa7595cd959e0a45515/nixos/modules/tasks/filesystems/zfs.nix#L142-L144
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 89a0bdf77fa1..5cf8d1bd900c 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -3356,7 +3356,6 @@ broken-packages:
-   - morfette
-   - morfeusz
-   - morloc
--  - morpheus-graphql-core
-   - morphisms-functors
-   - morphisms-objects
-   - morte
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index f222d7c8dc58..46036f22e196 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -193160,7 +193160,6 @@ self: {
-        ];
-        description = "Morpheus GraphQL";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
-      }) {};
- 
-   "morpheus-graphql-app" = callPackage
-@@ -193188,7 +193187,6 @@ self: {
-        ];
-        description = "Morpheus GraphQL App";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
-      }) {};
- 
-   "morpheus-graphql-cli" = callPackage
-@@ -193209,7 +193207,6 @@ self: {
-        ];
-        description = "Morpheus GraphQL CLI";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
-        mainProgram = "morpheus";
-      }) {};
- 
-@@ -193242,7 +193239,6 @@ self: {
-        ];
-        description = "Morpheus GraphQL Client";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
-      }) {};
- 
-   "morpheus-graphql-code-gen" = callPackage
-@@ -193273,7 +193269,6 @@ self: {
-        ];
-        description = "Morpheus GraphQL CLI";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
-        mainProgram = "morpheus";
-      }) {};
- 
-@@ -193292,7 +193287,6 @@ self: {
-        ];
-        description = "Morpheus GraphQL CLI";
-        license = lib.licenses.bsd3;
--       hydraPlatforms = lib.platforms.none;
-      }) {};
- 
-   "morpheus-graphql-core" = callPackage
-@@ -193319,8 +193313,6 @@ self: {
-        ];
-        description = "Morpheus GraphQL Core";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "morpheus-graphql-server" = callPackage
-@@ -193348,7 +193340,6 @@ self: {
-        ];
-        description = "Morpheus GraphQL";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
-      }) {};
- 
-   "morpheus-graphql-subscriptions" = callPackage
-@@ -193367,7 +193358,6 @@ self: {
-        ];
-        description = "Morpheus GraphQL Subscriptions";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
-      }) {};
- 
-   "morpheus-graphql-tests" = callPackage
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Set `boot.zfs.requestEncryptionCredentials` to a list.
+2. Set `boot.zfs.extraPools` (in my case, these are backup pools to which I raw-send encrypted datasets, none of their content is expected to be mounted under normal circumstances).
+3. The boot process still requests the keys for datasets that are not in the list from step 1.
+
+### Expected behavior
+I should only ever see decryption prompts for datasets that I want decrypted.
+
+### Notify maintainers
+@ElvishJerricco
+
+### Metadata
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.79, NixOS, 22.05 (Quokka), 22.05.4267.f42a45c015f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(novenary): `""`
+ - channels(root): `"home-manager-22.05.tar.gz, nixos-22.05, unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/202164
