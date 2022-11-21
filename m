@@ -1,27 +1,25 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] amazon-image: remove some legacy code, fetch ec2 metadata in stage-2
-Date: Mon, 21 Nov 2022 10:09:05 +0000
-Message-ID: <201676.rc1027813586@nixpkgs.nixlore.dev>
-In-Reply-To: <201676.rc1025740010@nixpkgs.nixlore.dev>
-References: <201676@nixpkgs.nixlore.dev> <201676.rc1025740010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby: fix cross compiling extensions
+Date: Mon, 21 Nov 2022 10:14:35 +0000
+Message-ID: <202041.rc1027819609@nixpkgs.nixlore.dev>
+In-Reply-To: <202041.rc1027446920@nixpkgs.nixlore.dev>
+References: <202041@nixpkgs.nixlore.dev> <202041.rc1027446920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201676#discussion_r1027813586
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202041#discussion_r1027819609
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/amazon-image.nix b/nixos/modules/virtualisation/amazon-image.nix
-> @@ -87,67 +73,14 @@ in
-> [...]
-> -        # We need swapon in the initrd.
-> -        copy_bin_and_libs ${pkgs.util-linux}/sbin/swapon
-> -      '';
-> +    systemd.services.fetch-ec2-metadata = {
-> +      wantedBy = [ "multi-user.target" ];
-> +      after = ["network-online.target"];
-> +      path = [ pkgs.curl ];
-> +      script = builtins.readFile ./ec2-metadata-fetcher.sh;
+> diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+> @@ -187,6 +187,11 @@ let
+>                sed -i '/CC_VERSION_MESSAGE/d' $rbConfig
+>              ''
+>            }
+> +
+> +          # Allow to override compiler. This is important for cross compiling as
+> +          # we need to set a compiler that is different from the build one.
+> +          sed -i 's/CONFIG\["CC"\] = "\(.*\)"/CONFIG["CC"] = ENV["CC"] || "\1"/'  "$rbConfig"
 
-`script` takes bash code. `"source ${./ec2-metadata-fetcher.sh}"` could work but would be awkward/less obvious, and using `ExecStart` would require extra permission bits and (patching?) a shebang. Using `readFile` seemed like the simplest solution to me here.
+No because the value for CC is dynamic depending on the compiler used.
