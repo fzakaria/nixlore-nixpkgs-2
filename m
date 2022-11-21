@@ -1,39 +1,108 @@
-From: "thomas-huegel" <thomas-huegel@users.noreply.github.com>
+From: "Thomas Hugel" <thomas.hugel.enseignement@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.morpheus-graphql: not broken
-Date: Mon, 21 Nov 2022 09:01:57 +0000
-Message-ID: <202163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] morpheus-graphql not broken
+Date: Mon, 21 Nov 2022 09:01:58 +0000
+Message-ID: <202163.patch.4c7e7359b6f9@nixpkgs.nixlore.dev>
+In-Reply-To: <202163@nixpkgs.nixlore.dev>
+References: <202163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202163/commits/4c7e7359b6f9fbbf5dcd2d616d2189b7a4b6fe3a
 X-GitHub-Login: thomas-huegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202163
-base-commit: 0333e6cfabf838fe886b5b07b9114379fb3e0f7a
+ .../configuration-hackage2nix/broken.yaml              |  1 -
+ pkgs/development/haskell-modules/hackage-packages.nix  | 10 ----------
+ 2 files changed, 11 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 89a0bdf77fa1..5cf8d1bd900c 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -3356,7 +3356,6 @@ broken-packages:
+   - morfette
+   - morfeusz
+   - morloc
+-  - morpheus-graphql-core
+   - morphisms-functors
+   - morphisms-objects
+   - morte
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index f222d7c8dc58..46036f22e196 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -193160,7 +193160,6 @@ self: {
+        ];
+        description = "Morpheus GraphQL";
+        license = lib.licenses.mit;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "morpheus-graphql-app" = callPackage
+@@ -193188,7 +193187,6 @@ self: {
+        ];
+        description = "Morpheus GraphQL App";
+        license = lib.licenses.mit;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "morpheus-graphql-cli" = callPackage
+@@ -193209,7 +193207,6 @@ self: {
+        ];
+        description = "Morpheus GraphQL CLI";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+        mainProgram = "morpheus";
+      }) {};
+ 
+@@ -193242,7 +193239,6 @@ self: {
+        ];
+        description = "Morpheus GraphQL Client";
+        license = lib.licenses.mit;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "morpheus-graphql-code-gen" = callPackage
+@@ -193273,7 +193269,6 @@ self: {
+        ];
+        description = "Morpheus GraphQL CLI";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+        mainProgram = "morpheus";
+      }) {};
+ 
+@@ -193292,7 +193287,6 @@ self: {
+        ];
+        description = "Morpheus GraphQL CLI";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "morpheus-graphql-core" = callPackage
+@@ -193319,8 +193313,6 @@ self: {
+        ];
+        description = "Morpheus GraphQL Core";
+        license = lib.licenses.mit;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "morpheus-graphql-server" = callPackage
+@@ -193348,7 +193340,6 @@ self: {
+        ];
+        description = "Morpheus GraphQL";
+        license = lib.licenses.mit;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "morpheus-graphql-subscriptions" = callPackage
+@@ -193367,7 +193358,6 @@ self: {
+        ];
+        description = "Morpheus GraphQL Subscriptions";
+        license = lib.licenses.mit;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "morpheus-graphql-tests" = callPackage
