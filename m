@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ck3mp3r" <ck3mp3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] qt6: add darwin support
-Date: Mon, 21 Nov 2022 10:26:32 +0000
-Message-ID: <202015.rc1027832504@nixpkgs.nixlore.dev>
-In-Reply-To: <202015.rc1027822745@nixpkgs.nixlore.dev>
-References: <202015@nixpkgs.nixlore.dev> <202015.rc1027822745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Adding ability to set image architecture when creating OCI images using DockerTools
+Date: Mon, 21 Nov 2022 10:27:10 +0000
+Message-ID: <201902.c1321832822@nixpkgs.nixlore.dev>
+In-Reply-To: <201902@nixpkgs.nixlore.dev>
+References: <201902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#discussion_r1027832504
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201902#issuecomment-1321832822
+X-GitHub-Login: ck3mp3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
-> @@ -40,15 +53,27 @@ in gcc11Stdenv.mkDerivation {
-> [...]
->      # Disable network operations
->      "-DENABLE_TIME_ZONE_DATABASE_DOWNLOAD=false"
->      "-DENABLE_UNICODE_DATABASE_DOWNLOAD=false"
->    ];
->  
-> +  preConfigure = ''
-> +    export cmakeFlags="$cmakeFlags -DSERENITY_SOURCE_DIR=$PWD/serenity"
-> +  '';
-
-@Atemu In fact `serenity` works, just with a warning that it's not absolute. Should I switch to that then?
+@roberth is there anything else you need me to do on this? I'm advocating the use of nixpkgs for a large project (sadly cannot elaborate more on this, Fintech related, thus requiring deterministic builds) and it kinda rests on us having these changes made... also, we are going to look into authentication during pullImage calls as it currently doesn't seem to support pulling images from private repositories.
