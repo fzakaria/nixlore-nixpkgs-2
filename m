@@ -1,15 +1,15 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] outline: move public files (logos) to derivation output
-Date: Mon, 21 Nov 2022 01:18:28 +0000
-Message-ID: <201948.merged.1668993508@nixpkgs.nixlore.dev>
-In-Reply-To: <201948@nixpkgs.nixlore.dev>
-References: <201948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310Packages.pywbem: remove unittest2
+Date: Mon, 21 Nov 2022 01:22:55 +0000
+Message-ID: <201886.merged.1668993775@nixpkgs.nixlore.dev>
+In-Reply-To: <201886@nixpkgs.nixlore.dev>
+References: <201886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201948
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201886
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecc2b5dfd24be275bfa4a61b8579becbdd2bd6f0.
+Merged into master as 5a7ea38335e3571773ea54593ee150f9c2a2ec64.
