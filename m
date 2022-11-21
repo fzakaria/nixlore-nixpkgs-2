@@ -1,27 +1,28 @@
 From: "znewman01" <znewman01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] osquery: re-init at 5.5.1
-Date: Mon, 21 Nov 2022 16:34:32 +0000
-Message-ID: <201562.rc1028275358@nixpkgs.nixlore.dev>
-In-Reply-To: <201562.patch.da65d1dd20ab@nixpkgs.nixlore.dev>
-References: <201562@nixpkgs.nixlore.dev> <201562.patch.da65d1dd20ab@nixpkgs.nixlore.dev>
+Date: Mon, 21 Nov 2022 16:38:51 +0000
+Message-ID: <201562.rc1028279931@nixpkgs.nixlore.dev>
+In-Reply-To: <201562.patch.a0393ca30c4a@nixpkgs.nixlore.dev>
+References: <201562@nixpkgs.nixlore.dev> <201562.patch.a0393ca30c4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#discussion_r1028275358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#discussion_r1028279931
 X-GitHub-Login: znewman01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/osquery.nix b/nixos/modules/services/monitoring/osquery.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +      after = [ "network.target" "syslog.service" ];
-> +      description = "The osquery daemon";
-> +      preStart = ''
-> +        mkdir -p $(dirname ${escapeShellArg cfg.flagfile})
+> diff --git a/pkgs/tools/system/osquery/default.nix b/pkgs/tools/system/osquery/default.nix
+> @@ -0,0 +1,79 @@
+> +{ pkgs }:
 > +
-> +        mkdir -p ${escapeShellArg (runtimeValue "logger_path" "/var/log/osquery") }
-> +
-> +        mkdir -p $(dirname ${escapeShellArg (runtimeValue "database_path" "/var/osquery/osquery.db")})
+> +with pkgs;
+> +let
+> +  buildStdenv = overrideCC stdenv llvmPackages.clangUseLLVM;
+> +  opensslArchive =
+> +    let
+> +      # https://github.com/osquery/osquery/blob/master/libraries/cmake/formula/openssl/CMakeLists.txt#L3-L4
 
-Might like `database_path` and `pidfile` and `logger_path` to be explicit service config options.
+Can you make this a permalink? (And throughout)
+
+https://github.com/osquery/osquery/blob/d8330d915869281a366eb8f48c42a3a7a14e418f/libraries/cmake/formula/openssl/CMakeLists.txt#L3-L4
