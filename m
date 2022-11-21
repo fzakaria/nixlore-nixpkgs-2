@@ -1,39 +1,46 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh: fix modules when cross-compiling
-Date: Mon, 21 Nov 2022 10:02:11 +0000
-Message-ID: <202170.patch.bb2bf4dc715e@nixpkgs.nixlore.dev>
-In-Reply-To: <202170@nixpkgs.nixlore.dev>
-References: <202170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perf-linux: tweak make flags to supress build warnings
+Date: Mon, 21 Nov 2022 10:05:03 +0000
+Message-ID: <202129.c1321803049@nixpkgs.nixlore.dev>
+In-Reply-To: <202129@nixpkgs.nixlore.dev>
+References: <202129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202170/commits/bb2bf4dc715e50b6b06253c2e34410d38eaf6ce5
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202129#issuecomment-1321803049
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Result of `nixpkgs-review pr 202129` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/shells/zsh/default.nix b/pkgs/shells/zsh/default.nix
-index 7e177a1744cd..782c2fb2bea3 100644
---- a/pkgs/shells/zsh/default.nix
-+++ b/pkgs/shells/zsh/default.nix
-@@ -44,6 +44,16 @@ stdenv.mkDerivation {
-     "--enable-pcre"
-     "--enable-zprofile=${placeholder "out"}/etc/zprofile"
-     "--disable-site-fndir"
-+  ] ++ lib.optional (stdenv.hostPlatform != stdenv.buildPlatform && !stdenv.hostPlatform.isStatic) [
-+    # Also see: https://github.com/buildroot/buildroot/commit/2f32e668aa880c2d4a2cce6c789b7ca7ed6221ba
-+    "zsh_cv_shared_environ=yes"
-+    "zsh_cv_shared_tgetent=yes"
-+    "zsh_cv_shared_tigetstr=yes"
-+    "zsh_cv_sys_dynamic_clash_ok=yes"
-+    "zsh_cv_sys_dynamic_rtld_global=yes"
-+    "zsh_cv_sys_dynamic_execsyms=yes"
-+    "zsh_cv_sys_dynamic_strip_exe=yes"
-+    "zsh_cv_sys_dynamic_strip_lib=yes"
-   ];
- 
-   # the zsh/zpty module is not available on hydra
+  8 packages marked as broken and skipped:
+
+- linuxKernel.packages.hardkernel_4_14.perf
+- linuxKernel.packages.linux_4_14.perf
+- linuxKernel.packages.linux_4_14_hardened.perf
+- linuxKernel.packages.linux_4_19.perf
+- linuxKernel.packages.linux_4_19_hardened.perf
+- linuxPackages_4_14_hardened.perf
+- linuxPackages_4_19_hardened.perf
+- linuxPackages_hardkernel_latest.perf
+
+  17 packages built:
+
+- cargo-flamegraph
+- linuxKernel.packages.linux_5_10.perf
+- linuxPackages_5_10_hardened.perf (linuxKernel.packages.linux_5_10_hardened.perf)
+- linuxPackages.perf (linuxKernel.packages.linux_5_15.perf)
+- linuxPackages_hardened.perf (linuxPackages_5_15_hardened.perf)
+- linuxKernel.packages.linux_5_4.perf
+- linuxPackages_5_4_hardened.perf (linuxKernel.packages.linux_5_4_hardened.perf)
+- linuxPackages_latest.perf (linuxKernel.packages.linux_6_0.perf)
+- linuxKernel.packages.linux_6_0_hardened.perf
+- linuxPackages_latest-libre.perf (linuxKernel.packages.linux_latest_libre.perf)
+- linuxPackages-libre.perf (linuxKernel.packages.linux_libre.perf)
+- linuxPackages_lqx.perf (linuxKernel.packages.linux_lqx.perf)
+- linuxPackages_testing_bcachefs.perf (linuxKernel.packages.linux_testing_bcachefs.perf)
+- linuxPackages_xanmod.perf (linuxKernel.packages.linux_xanmod.perf)
+- linuxPackages_xanmod_latest.perf (linuxKernel.packages.linux_xanmod_latest.perf ,linuxPackages_xanmod_stable.perf)
+- linuxPackages_zen.perf (linuxKernel.packages.linux_zen.perf)
+- qtcreator
