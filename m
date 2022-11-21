@@ -1,29 +1,27 @@
-From: =?utf-8?q?Yannik_R=C3=B6del?= <hey@yannik.info>
+From: "mstarzyk" <mstarzyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] outline: 0.66.3 -> 0.67.0
-Date: Mon, 21 Nov 2022 08:43:35 +0000
-Message-ID: <202160.patch.4de63c6750f2@nixpkgs.nixlore.dev>
-In-Reply-To: <202160@nixpkgs.nixlore.dev>
-References: <202160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nodePackages.readability-cli: fix build
+Date: Mon, 21 Nov 2022 08:45:56 +0000
+Message-ID: <202100.rc1027721514@nixpkgs.nixlore.dev>
+In-Reply-To: <202100.rc1027501755@nixpkgs.nixlore.dev>
+References: <202100@nixpkgs.nixlore.dev> <202100.rc1027501755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202160/commits/4de63c6750f2dcba7705f3a1bbbc16f05d6781de
-X-GitHub-Login: yrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202100#discussion_r1027721514
+X-GitHub-Login: mstarzyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/outline.nix |   21 +-
- pkgs/servers/web-apps/outline/default.nix   |    4 +-
- pkgs/servers/web-apps/outline/yarn.lock     | 3104 ++++++++++---------
- pkgs/servers/web-apps/outline/yarn.nix      | 2672 ++++++++--------
- 4 files changed, 3031 insertions(+), 2770 deletions(-)
+> diff --git a/pkgs/development/node-packages/overrides.nix b/pkgs/development/node-packages/overrides.nix
+> @@ -444,6 +444,27 @@ final: prev: {
+> [...]
+> +    # Need to wrap the source, instead of patching in patchPhase, because
+> +    # buildNodePackage only unpacks sources in the installPhase.
+> +    src = stdenv.mkDerivation {
+> +      src = oldAttrs.src;
+> +      name = oldAttrs.name + "-src";
+> +      patchPhase = "chmod a-x readable.ts";
+> +      installPhase = ''cp -r . "$out"'';
+> +    };
 
-[nixlore: this patch is 458815 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/nixos/modules/services/web-apps/outline.nix b/nixos/modules/services/web-apps/outline.nix
-diff --git a/pkgs/servers/web-apps/outline/default.nix b/pkgs/servers/web-apps/outline/default.nix
-diff --git a/pkgs/servers/web-apps/outline/yarn.lock b/pkgs/servers/web-apps/outline/yarn.lock
-diff --git a/pkgs/servers/web-apps/outline/yarn.nix b/pkgs/servers/web-apps/outline/yarn.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/4de63c6750f2dcba7705f3a1bbbc16f05d6781de.patch
+Thank you. Good suggestion.
