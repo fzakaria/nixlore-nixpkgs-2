@@ -1,27 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages: fixes
-Date: Mon, 21 Nov 2022 13:49:25 +0000
-Message-ID: <202050.rc1028063097@nixpkgs.nixlore.dev>
-In-Reply-To: <202050.patch.ea84ce759368@nixpkgs.nixlore.dev>
-References: <202050@nixpkgs.nixlore.dev> <202050.patch.ea84ce759368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] qt6: add darwin support
+Date: Mon, 21 Nov 2022 13:52:45 +0000
+Message-ID: <202015.rc1028066497@nixpkgs.nixlore.dev>
+In-Reply-To: <202015.rc1027830038@nixpkgs.nixlore.dev>
+References: <202015@nixpkgs.nixlore.dev> <202015.rc1027830038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202050#discussion_r1028063097
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#discussion_r1028066497
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1031,17 +1031,13 @@ self: super: {
+> diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
+> @@ -30,6 +31,18 @@ in gcc11Stdenv.mkDerivation {
 > [...]
-> -            # incorrectly(?) failing:
-> -            # https://github.com/sol/hpack/issues/528
-> -            hpack = dontCheck self.hpack_0_35_0;
->            })));
->  
-> +  # dontCheck is used because one of the hpack tests appears to be
-> +  # incorrectly(?) failing:
-> +  # https://github.com/sol/hpack/issues/528
+> +    chmod -R +w serenity
+> +  ''
+> +  # https://github.com/SerenityOS/serenity/issues/10055
+> +  + lib.optionalString stdenv.isDarwin ''
+> +    sed -i '/MACOSX_BUNDLE/d' CMakeLists.txt
+> +    substituteInPlace serenity/Meta/Lagom/CMakeLists.txt \
+> +      --replace "@rpath" "${placeholder "out"}/lib"
+> +  '';
 
-Fixed this so we can still run the test suite: 51990439e92
+Now using `install_name_tool` in `postInstall`.
