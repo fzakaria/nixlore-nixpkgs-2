@@ -1,43 +1,32 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python3: use openssl_legacy
-Date: Mon, 21 Nov 2022 02:06:54 +0000
-Message-ID: <202126.patch.2b3c72965452@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] Revert "openldap: disable failing test"
+Date: Mon, 21 Nov 2022 02:06:55 +0000
+Message-ID: <202126.patch.578b6d336f28@nixpkgs.nixlore.dev>
 In-Reply-To: <202126@nixpkgs.nixlore.dev>
 References: <202126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202126/commits/2b3c729654525b10e1af6a6779c2912e551edd9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202126/commits/578b6d336f28f48c762d0d90d2db56791ba031df
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit 66e6f6f8522001975334b9a27538fc0d8b1adfe4.
 ---
- pkgs/development/interpreters/python/cpython/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/openldap/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index 424258167150..8fbcd7027ae9 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -7,7 +7,7 @@
- , mailcap, mimetypesSupport ? true
- , ncurses
- , openssl
--, openssl_1_1
-+, openssl_legacy
- , readline
- , sqlite
- , tcl ? null, tk ? null, tix ? null, libX11 ? null, xorgproto ? null, x11Support ? false
-@@ -77,9 +77,9 @@ assert lib.assertMsg (reproducibleBuild -> (!rebuildBytecode))
- with lib;
+diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
+index 5db0a7c8bfa9..97a84356f818 100644
+--- a/pkgs/development/libraries/openldap/default.nix
++++ b/pkgs/development/libraries/openldap/default.nix
+@@ -92,8 +92,6 @@ stdenv.mkDerivation rec {
+   preCheck = ''
+     substituteInPlace tests/scripts/all \
+       --replace "/bin/rm" "rm"
+-    # fails saying "SASL(-1): generic failure: internal error: failed to init cipher 'rc4'"
+-    rm tests/scripts/test076-authid-rewrite
+   '';
  
- let
--  # cpython does support/build with openssl 3.0, but some libraries using the ssl module seem to have issues with it
-+  # some python packages need legacy ciphers, so we're using openssl 3, but with that config
-   # null check for Minimal
--  openssl' = if openssl != null then openssl_1_1 else null;
-+  openssl' = if openssl != null then openssl_legacy else null;
- 
-   buildPackages = pkgsBuildHost;
-   inherit (passthru) pythonForBuild;
+   doCheck = true;
