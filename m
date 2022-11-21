@@ -1,43 +1,84 @@
-From: "tjni" <tjni@users.noreply.github.com>
+From: "Theodore Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python310Packages.logilab-common: 1.6.1 -> 1.9.7
-Date: Mon, 21 Nov 2022 08:04:17 +0000
-Message-ID: <202157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python310Packages.logilab-common: 1.6.1 -> 1.9.7
+Date: Mon, 21 Nov 2022 08:04:18 +0000
+Message-ID: <202157.patch.0ece3c5d91ed@nixpkgs.nixlore.dev>
+In-Reply-To: <202157@nixpkgs.nixlore.dev>
+References: <202157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202157/commits/0ece3c5d91eddb09161b3f0bcd509ab678f0e4e1
 X-GitHub-Login: tjni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://forge.extranet.logilab.fr/open-source/logilab-common/-/blob/branch/default/CHANGELOG.md
-
-Related to https://github.com/NixOS/nixpkgs/pull/154264 and https://github.com/NixOS/nixpkgs/pull/154650.
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202157
-base-commit: 7948c710ff81a6dbf5f45e12460e2b4b6eb23179
+ .../python-modules/logilab/common.nix         | 47 +++++++++++++++----
+ 1 file changed, 37 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/logilab/common.nix b/pkgs/development/python-modules/logilab/common.nix
+index a1cb1b248ae3..df6a8b659a59 100644
+--- a/pkgs/development/python-modules/logilab/common.nix
++++ b/pkgs/development/python-modules/logilab/common.nix
+@@ -1,24 +1,51 @@
+-{ lib, buildPythonPackage, fetchPypi, isPy27, unittest2, six }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pythonOlder
++, setuptools
++, importlib-metadata
++, mypy-extensions
++, typing-extensions
++, pytestCheckHook
++, pytz
++}:
+ 
+ buildPythonPackage rec {
+   pname = "logilab-common";
+-  version = "1.6.1";
+-  disabled = isPy27;
++  version = "1.9.7";
++  format = "pyproject";
++
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0h0b2vg2xpfbnynrkg2yki4zjpscm6wgm6nhaahb088v98zxqbrk";
++    hash = "sha256-/JlN9RlIRLbi9TL9V6SgO6ddPeKqLzK402DqkLBRuxM=";
+   };
+ 
+-  propagatedBuildInputs = [ unittest2 six ];
++  nativeBuildInputs = [
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    mypy-extensions
++    typing-extensions
++  ] ++ lib.optionals (pythonOlder "3.8") [
++    importlib-metadata
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    pytz
++  ];
+ 
+-  # package supports 3.x but tests require egenix-mx-base which is python 2.x only
+-  # and is not currently in nixos
+-  doCheck = false;
++  preCheck = ''
++    export COLLECT_DEPRECATION_WARNINGS_PACKAGE_NAME=true
++  '';
+ 
+   meta = with lib; {
+     description = "Python packages and modules used by Logilab ";
+-    homepage = "https://www.logilab.org/project/logilab-common";
+-    license = licenses.lgpl21;
++    homepage = "https://logilab-common.readthedocs.io/";
++    changelog = "https://forge.extranet.logilab.fr/open-source/logilab-common/-/blob/branch/default/CHANGELOG.md";
++    license = licenses.lgpl21Plus;
+   };
+ }
