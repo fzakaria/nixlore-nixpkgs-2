@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] qt6: add darwin support
-Date: Mon, 21 Nov 2022 09:31:58 +0000
-Message-ID: <202015.rc1027769727@nixpkgs.nixlore.dev>
+Date: Mon, 21 Nov 2022 09:33:12 +0000
+Message-ID: <202015.rc1027771015@nixpkgs.nixlore.dev>
 In-Reply-To: <202015.rc1027743948@nixpkgs.nixlore.dev>
 References: <202015@nixpkgs.nixlore.dev> <202015.rc1027743948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#discussion_r1027769727
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202015#discussion_r1027771015
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ] ++ lib.optionals stdenv.isDarwin [
 > +    "-DFEATURE_framework=OFF"
 
-This disables building as Apple frameworks.
+And why don't we want that?
