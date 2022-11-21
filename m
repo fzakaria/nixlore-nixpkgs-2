@@ -1,29 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jdbaldry" <jdbaldry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sapling: init at 0.1.20221118-210929-cfbb68aa
-Date: Mon, 21 Nov 2022 20:25:30 +0000
-Message-ID: <201798.rc1028485890@nixpkgs.nixlore.dev>
-In-Reply-To: <201798.rc1027231600@nixpkgs.nixlore.dev>
-References: <201798@nixpkgs.nixlore.dev> <201798.rc1027231600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] osquery: re-init at 5.5.1
+Date: Mon, 21 Nov 2022 20:29:32 +0000
+Message-ID: <201562.rc1028488861@nixpkgs.nixlore.dev>
+In-Reply-To: <201562.rc1028279931@nixpkgs.nixlore.dev>
+References: <201562@nixpkgs.nixlore.dev> <201562.rc1028279931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201798#discussion_r1028485890
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201562#discussion_r1028488861
+X-GitHub-Login: jdbaldry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/sapling/default.nix b/pkgs/applications/version-management/sapling/default.nix
-> @@ -0,0 +1,166 @@
-> [...]
-> +      ln -s ${decorator} decorator-5.0.9-py3-none-any.whl
-> +      ln -s ${pickleshare} pickleshare-0.7.5-py2.py3-none-any.whl
-> +      ln -s ${Pygments} Pygments-2.9.0-py3-none-any.whl
-> +      ln -s ${traitlets} traitlets-4.3.3-py2.py3-none-any.whl
-> +      ln -s ${six} six-1.16.0-py2.py3-none-any.whl
-> +      ln -s ${ipython_genutils} ipython_genutils-0.2.0-py2.py3-none-any.whl
-> +      ln -s ${ipdb} ipdb-0.13.9.tar.gz
-> +      ln -s ${Cython} Cython-0.29.26.tar.gz )
+> diff --git a/pkgs/tools/system/osquery/default.nix b/pkgs/tools/system/osquery/default.nix
+> @@ -0,0 +1,79 @@
+> +{ pkgs }:
+> +
+> +with pkgs;
+> +let
+> +  buildStdenv = overrideCC stdenv llvmPackages.clangUseLLVM;
+> +  opensslArchive =
+> +    let
+> +      # https://github.com/osquery/osquery/blob/master/libraries/cmake/formula/openssl/CMakeLists.txt#L3-L4
 
-Using the Cargo.lock file for rust is fine but for python we usually take the version constraints very lightweight. 
+Fixed in 154c57bfd89.
 
-I don't know who thought it would be a good idea to replace pip with a custom download mechanism. Maybe we should ask upstream how they imagine distros should handle that.
+I've opted to use commit `877d5e69ab97e15800b5c5128b3de2cf6f322942` as it is the one tagged with `5.5.1` as shown by `git rev-parse`.
+
+When we go to update the package, I guess we replace the commit with the tag or the revision the tag currently points at and double check the necessity of the build inputs and validity of these comments
