@@ -1,15 +1,23 @@
-From: "timothyklim" <timothyklim@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Upgrade postgresql versions
-Date: Mon, 21 Nov 2022 13:29:57 +0000
-Message-ID: <202185.closed.1669037397@nixpkgs.nixlore.dev>
-In-Reply-To: <202185@nixpkgs.nixlore.dev>
-References: <202185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/alps: fixes for service hardening and Hydra failure
+Date: Mon, 21 Nov 2022 13:33:34 +0000
+Message-ID: <202187.rc1028042413@nixpkgs.nixlore.dev>
+In-Reply-To: <202187.rc1028027903@nixpkgs.nixlore.dev>
+References: <202187@nixpkgs.nixlore.dev> <202187.rc1028027903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202185
-X-GitHub-Login: timothyklim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202187#discussion_r1028042413
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/services/web-apps/alps.nix b/nixos/modules/services/web-apps/alps.nix
+> @@ -98,11 +98,11 @@ in {
+>  
+>        serviceConfig = {
+>          ExecStart = "${cfg.package}/bin/alps ${escapeShellArgs cfg.args}";
+> +        AmbientCapabilities = "";
+> +        CapabilityBoundingSet = "";
+
+Still not convinced, but specifying both won't hurt either.
