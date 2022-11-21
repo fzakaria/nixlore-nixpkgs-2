@@ -1,63 +1,27 @@
-From: "Jordan Isaacs" <mail@jdisaacs.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] undocker: init at 1.0.3
-Date: Mon, 21 Nov 2022 15:54:29 +0000
-Message-ID: <202205.patch.98156284c2f5@nixpkgs.nixlore.dev>
-In-Reply-To: <202205@nixpkgs.nixlore.dev>
-References: <202205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mastodon: Automatic db backup service
+Date: Mon, 21 Nov 2022 15:55:04 +0000
+Message-ID: <202180.c1322275596@nixpkgs.nixlore.dev>
+In-Reply-To: <202180@nixpkgs.nixlore.dev>
+References: <202180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202205/commits/98156284c2f5e4e021ad07ce77052a84c0e38a02
-X-GitHub-Login: jordanisaacs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202180#issuecomment-1322275596
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/undocker/default.nix | 24 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/tools/misc/undocker/default.nix
+> > I may be mistaken, but my impression is that the content of the Redis database can be repopulated on startup, so it's not necessary to back it up.
+> 
+> This is also where scheduler sidekiq jobs are stored
 
-diff --git a/pkgs/tools/misc/undocker/default.nix b/pkgs/tools/misc/undocker/default.nix
-new file mode 100644
-index 000000000000..4608f4b6c198
---- /dev/null
-+++ b/pkgs/tools/misc/undocker/default.nix
-@@ -0,0 +1,24 @@
-+{ lib
-+, buildGoModule
-+, fetchFromSourcehut
-+}:
-+buildGoModule rec {
-+  pname = "undocker";
-+  version = "1.0.3";
-+
-+  src = fetchFromSourcehut {
-+    owner = "~motiejus";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-SmtM25sijcm5NF0ZrSqrRQDXiLMNp8WGAZX9yKvj1rQ=";
-+  };
-+
-+  vendorHash = "sha256-pQpattmS9VmO3ZIQUFn66az8GSmB4IvYhTTCFn6SUmo=";
-+
-+  meta = with lib; {
-+    homepage = "https://git.sr.ht/~motiejus/undocker";
-+    description = "A CLI tool to convert a Docker image to a flattened rootfs tarball";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ jordanisaacs ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 89a75938c830..7c2069ba47f2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -631,6 +631,8 @@ with pkgs;
- 
-   docker-sync = callPackage ../tools/misc/docker-sync { };
- 
-+  undocker = callPackage ../tools/misc/undocker { };
-+
-   dockle = callPackage ../development/tools/dockle { };
- 
-   docui = callPackage ../tools/misc/docui { };
+It's ok to loose those, right? This is stuff like trending hashtags and so on, I think.
+
+> > Why would we want to put the backups in a temporary directory?
+> 
+> The systemd-tmpfiles service, when started, creates directories for different tasks, not just temporary directories. Example -
+> 
+> https://github.com/NixOS/nixpkgs/blob/e665c8f51e5340a3485696625b5793f2b2ab0329/nixos/modules/services/web-apps/peertube.nix#L367-L372
+
+Ah I see! Makes sense. [`services.postgresqlBackup`](https://search.nixos.org/options?channel=22.05&show=services.postgresqlBackup.enable&from=0&size=50&sort=relevance&type=packages&query=postgresql) uses this as well. Maybe it's cleverer to go vial `services.postgresqlBackup` directly.
