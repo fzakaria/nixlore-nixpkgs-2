@@ -1,19 +1,22 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtiff: add patch for CVE-2022-3970
-Date: Mon, 21 Nov 2022 16:03:06 +0000
-Message-ID: <202118.r1188530358@nixpkgs.nixlore.dev>
-In-Reply-To: <202118@nixpkgs.nixlore.dev>
-References: <202118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mastodon: Automatic db backup service
+Date: Mon, 21 Nov 2022 16:09:47 +0000
+Message-ID: <202180.c1322297074@nixpkgs.nixlore.dev>
+In-Reply-To: <202180@nixpkgs.nixlore.dev>
+References: <202180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202118#pullrequestreview-1188530358
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202180#issuecomment-1322297074
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> It's ok to loose those, right? This is stuff like trending hashtags and so on, I think.
 
-LGTM
-
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+https://docs.joinmastodon.org/admin/backups/#failure
+```
+Losing the Redis database is almost harmless: The only irrecoverable data will be the contents of the Sidekiq
+queues and scheduled retries of previously failed jobs. The home and list feeds are stored in Redis, but can be
+regenerated with tootctl.
+```
