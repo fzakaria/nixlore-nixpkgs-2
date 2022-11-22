@@ -1,19 +1,23 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "raphaelr" <raphaelr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-keyring-daemon uses 100% CPU
-Date: Tue, 22 Nov 2022 07:51:17 +0000
-Message-ID: <202313.c1323248456@nixpkgs.nixlore.dev>
-In-Reply-To: <202313@nixpkgs.nixlore.dev>
-References: <202313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nap: init at 0.1.1
+Date: Tue, 22 Nov 2022 07:57:07 +0000
+Message-ID: <202261.rc1028980062@nixpkgs.nixlore.dev>
+In-Reply-To: <202261.patch.896198cd9f23@nixpkgs.nixlore.dev>
+References: <202261@nixpkgs.nixlore.dev> <202261.patch.896198cd9f23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202313#issuecomment-1323248456
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202261#discussion_r1028980062
+X-GitHub-Login: raphaelr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> host os: `Linux 5.15.75-xanmod1, NixOS, 22.11 (Raccoon), 22.11.20221120.690ffff`
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -38089,4 +38089,6 @@ with pkgs;
+>    aitrack = libsForQt5.callPackage ../applications/misc/aitrack { };
+>  
+>    widevine-cdm = callPackage ../applications/networking/browsers/misc/widevine-cdm.nix { };
+> +
+> +  nap = callPackage ../development/tools/nap { };
 
-690ffff does not contain https://github.com/NixOS/nixpkgs/pull/201229, can you upgrade your system to a more recent commit, or use the overlay in https://github.com/NixOS/nixpkgs/issues/201324#issuecomment-1315825676 and see if that resolves your problem?
-
-/cc #202315
+Move this to the `  ### DEVELOPMENT / TOOLS` section, and in that section where the other packages starting with `n` are.
