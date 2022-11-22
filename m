@@ -1,20 +1,20 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] subsurface: 5.0.2 -> 5.0.10
-Date: Tue, 22 Nov 2022 11:02:50 +0000
-Message-ID: <202145.c1323494453@nixpkgs.nixlore.dev>
-In-Reply-To: <202145@nixpkgs.nixlore.dev>
-References: <202145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] teamviewer: remove qtwebkit
+Date: Tue, 22 Nov 2022 11:03:10 +0000
+Message-ID: <202334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202145#issuecomment-1323494453
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202334
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like the version detection in https://github.com/subsurface/subsurface/blob/b5889f0f3c614ffbeae36e05eddc4b4466c27ac6/cmake/Modules/version.cmake and https://github.com/subsurface/subsurface/blob/b5889f0f3c614ffbeae36e05eddc4b4466c27ac6/scripts/get-version doesn't quite work with the nix build process.
-Any chance you could hardcode that one in cmake instaed? Otherwise the app says it's running a development version at startup and:
-```
-/results/subsurface/bin/subsurface --version
-Subsurface v,
-```
+Bot-based backport to `release-22.11`, triggered by a label in #202024.
+
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202334
+base-commit: c9538a9b7074925ac117835c775fb81d0e7f98fa
