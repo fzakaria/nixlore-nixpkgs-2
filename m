@@ -1,15 +1,21 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos: systemd: initrd: add support for luks
-Date: Sun, 16 Oct 2022 11:30:46 +0000
-Message-ID: <167231.closed.1665919846@nixpkgs.nixlore.dev>
-In-Reply-To: <167231@nixpkgs.nixlore.dev>
-References: <167231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gramps: 5.1.4 -> 5.1.5
+Date: Tue, 22 Nov 2022 12:26:59 +0000
+Message-ID: <167234.c1323595110@nixpkgs.nixlore.dev>
+In-Reply-To: <167234@nixpkgs.nixlore.dev>
+References: <167234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167231
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/167234#issuecomment-1323595110
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This line is causing issues on darwin (which then breaks the rest of the tests with a different error)
+
+https://github.com/gramps-project/gramps/blob/v5.1.5/gramps/gen/utils/grampslocale.py#L529
+
+`AttributeError: module 'locale' has no attribute 'textdomain'`
+
+I've not found any existing mentions of the issue in their bug tracker
