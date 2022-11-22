@@ -1,70 +1,94 @@
 From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] haskellPackages.{pandoc,hlegder}: adopt maintainership from peti
-Date: Tue, 22 Nov 2022 18:43:13 +0000
-Message-ID: <202386.patch.5ea27e75fdd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] haskellPackages: maralorn adopts packages from peti
+Date: Tue, 22 Nov 2022 18:43:14 +0000
+Message-ID: <202386.patch.f08e8ed7cee9@nixpkgs.nixlore.dev>
 In-Reply-To: <202386@nixpkgs.nixlore.dev>
 References: <202386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202386/commits/5ea27e75fdd7a5e812d9a8a7483eb317227c81c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202386/commits/f08e8ed7cee9be5473c3fc6138bff49bd14f6b59
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-hackage2nix/main.yaml       | 4 ++--
- pkgs/development/haskell-modules/hackage-packages.nix         | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ .../configuration-hackage2nix/main.yaml              |  6 ++++--
+ .../development/haskell-modules/hackage-packages.nix | 12 ++++++++----
+ 2 files changed, 12 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 04814ecc53eb..72cde9bc48ca 100644
+index 72cde9bc48ca..96ad74d13a06 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -335,7 +335,6 @@ package-maintainers:
-     - cabal2spec
+@@ -298,6 +298,9 @@ package-maintainers:
+     - ghcide
+     - haskell-language-server
+     - hedgehog
++    - hledger
++    - hledger-ui
++    - hledger-web
+     - hlint
+     - hmatrix
+     - hspec-discover
+@@ -305,6 +308,7 @@ package-maintainers:
+     - matrix-client
+     - neuron
+     - optics
++    - pandoc
+     - paths
+     - postgresql-simple
+     - reflex-dom
+@@ -336,8 +340,6 @@ package-maintainers:
      - funcmp
      - git-annex
--    - hledger
      - hledger-interest
-     - hledger-ui
-     - hledger-web
-@@ -345,7 +344,6 @@ package-maintainers:
-     - hsyslog
-     - logging-facade-syslog
-     - nix-paths
--    - pandoc
-     - structured-haskell-mode
-     - titlecase
-     - xmonad
-@@ -404,6 +402,8 @@ package-maintainers:
-     - gopher-proxy
-     # other packages I can help out for
-     - cabal-install
-+    - hledger
-+    - pandoc
-     - systemd
-     - fast-logger
-     - flat
+-    - hledger-ui
+-    - hledger-web
+     - hopenssl
+     - hsdns
+     - hsemail
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 676ab442bd77..2c962e05c311 100644
+index 2c962e05c311..46b3ac923996 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -138899,7 +138899,7 @@ self: {
+@@ -138899,7 +138899,9 @@ self: {
         description = "Command-line interface for the hledger accounting system";
         license = lib.licenses.gpl3Only;
         mainProgram = "hledger";
--       maintainers = [ lib.maintainers.peti ];
-+       maintainers = [ lib.maintainers.sternenseemann ];
+-       maintainers = [ lib.maintainers.sternenseemann ];
++       maintainers = [
++         lib.maintainers.maralorn lib.maintainers.sternenseemann
++       ];
       }) {};
  
    "hledger-api" = callPackage
-@@ -209763,7 +209763,7 @@ self: {
+@@ -139178,7 +139180,7 @@ self: {
+        description = "Curses-style terminal interface for the hledger accounting system";
+        license = lib.licenses.gpl3Only;
+        mainProgram = "hledger-ui";
+-       maintainers = [ lib.maintainers.peti ];
++       maintainers = [ lib.maintainers.maralorn ];
+      }) {};
+ 
+   "hledger-vty" = callPackage
+@@ -139235,7 +139237,7 @@ self: {
+        description = "Web-based user interface for the hledger accounting system";
+        license = lib.licenses.gpl3Only;
+        mainProgram = "hledger-web";
+-       maintainers = [ lib.maintainers.peti ];
++       maintainers = [ lib.maintainers.maralorn ];
+      }) {};
+ 
+   "hlibBladeRF" = callPackage
+@@ -209763,7 +209765,9 @@ self: {
         description = "Conversion between markup formats";
         license = lib.licenses.gpl2Plus;
         mainProgram = "pandoc";
--       maintainers = [ lib.maintainers.peti ];
-+       maintainers = [ lib.maintainers.sternenseemann ];
+-       maintainers = [ lib.maintainers.sternenseemann ];
++       maintainers = [
++         lib.maintainers.maralorn lib.maintainers.sternenseemann
++       ];
       }) {};
  
    "pandoc-citeproc" = callPackage
