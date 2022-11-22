@@ -1,12 +1,12 @@
 From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] maintainers: add tomfitzhenry to mobile team
-Date: Tue, 22 Nov 2022 09:35:41 +0000
-Message-ID: <202325.patch.fde3ceb7e92b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] maintainers: add mindavi to mobile team
+Date: Tue, 22 Nov 2022 09:35:42 +0000
+Message-ID: <202325.patch.9c6d867794a8@nixpkgs.nixlore.dev>
 In-Reply-To: <202325@nixpkgs.nixlore.dev>
 References: <202325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202325/commits/fde3ceb7e92b3d4defd731fd322ebf27d9a7e484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202325/commits/9c6d867794a81afd09f79d09cd7c59034d73e2db
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,14 +17,14 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+)
 
 diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index da3e202b76e4..3550639e11a0 100644
+index 3550639e11a0..5f16ac8f9af2 100644
 --- a/maintainers/team-list.nix
 +++ b/maintainers/team-list.nix
-@@ -468,6 +468,7 @@ with lib.maintainers; {
+@@ -467,6 +467,7 @@ with lib.maintainers; {
+ 
    mobile = {
      members = [
++      mindavi
        samueldr
-+      tomfitzhenry
+       tomfitzhenry
      ];
-     scope = "Maintain Mobile NixOS.";
-     shortName = "Mobile";
