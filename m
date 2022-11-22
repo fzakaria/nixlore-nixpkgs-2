@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.robotsuite: remove unittest2
-Date: Tue, 22 Nov 2022 23:13:06 +0000
-Message-ID: <202173.merged.1669158786@nixpkgs.nixlore.dev>
-In-Reply-To: <202173@nixpkgs.nixlore.dev>
-References: <202173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python{27,310}Packages.deprecation: remove unittest2, break on Python 2
+Date: Tue, 22 Nov 2022 23:15:09 +0000
+Message-ID: <202236.c1324355859@nixpkgs.nixlore.dev>
+In-Reply-To: <202236@nixpkgs.nixlore.dev>
+References: <202236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202236#issuecomment-1324355859
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c88513010f006c4ecd2c5fdd604d64ce9ab77cf.
+Why do we want to target staging?
