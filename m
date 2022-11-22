@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GenericNerdyUsername" <GenericNerdyUsername@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.bellows: 0.34.3 -> 0.34.4
-Date: Tue, 22 Nov 2022 11:59:32 +0000
-Message-ID: <202332.merged.1669118372@nixpkgs.nixlore.dev>
-In-Reply-To: <202332@nixpkgs.nixlore.dev>
-References: <202332@nixpkgs.nixlore.dev>
+Subject: No mechanism to insert arbitrary lines to `/etc/pam.d/<file>`
+Date: Tue, 22 Nov 2022 11:59:56 +0000
+Message-ID: <202337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202332
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202337
+X-GitHub-Login: GenericNerdyUsername
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bbdb106d6d0f4b8f315d0926688d6e5401e857e.
+## Issue description
+If you want to add pam modules, you can't use the preexisting config as there is no method to insert lines anywhere other than the start or the end, which doesn't work for the majority of modules. The only solution I've found is to specify the whole text of `/etc/pam.d/<file>`, but this means that any changes to the original text don't get carried over.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/202337
