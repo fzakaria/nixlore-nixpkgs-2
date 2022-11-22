@@ -1,67 +1,20 @@
-From: "Izorkin" <izorkin@elven.pw>
+From: "RyanGibb" <RyanGibb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/mastodon: add smtp assertions
-Date: Tue, 22 Nov 2022 19:32:22 +0000
-Message-ID: <202398.patch.a02b19fe2b6f@nixpkgs.nixlore.dev>
-In-Reply-To: <202398@nixpkgs.nixlore.dev>
-References: <202398@nixpkgs.nixlore.dev>
+Subject: Mastodon module doesn't support `WEB_DOMAIN`
+Date: Tue, 22 Nov 2022 19:33:37 +0000
+Message-ID: <202399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202398/commits/a02b19fe2b6ff10337a2be0fb8bc907abad08eb7
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202399
+X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/mastodon.nix | 24 ++++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
+https://docs.joinmastodon.org/admin/config/#web_domain
 
-diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
-index 1e9e04dcc055..c3220a03d33f 100644
---- a/nixos/modules/services/web-apps/mastodon.nix
-+++ b/nixos/modules/services/web-apps/mastodon.nix
-@@ -372,17 +372,19 @@ in {
-         };
- 
-         user = lib.mkOption {
-+          type = lib.types.nullOr lib.types.str;
-+          default = null;
-+          example = "mastodon@example.com";
-           description = lib.mdDoc "SMTP login name.";
--          type = lib.types.str;
-         };
- 
-         passwordFile = lib.mkOption {
-+          type = lib.types.nullOr lib.types.path;
-+          default = null;
-+          example = "/var/lib/mastodon/secrets/smtp-password";
-           description = lib.mdDoc ''
-             Path to file containing the SMTP password.
-           '';
--          default = "/var/lib/mastodon/secrets/smtp-password";
--          example = "/run/keys/mastodon-smtp-password";
--          type = lib.types.str;
-         };
-       };
- 
-@@ -467,6 +469,20 @@ in {
-         assertion = databaseActuallyCreateLocally -> (cfg.user == cfg.database.user);
-         message = ''For local automatic database provisioning (services.mastodon.database.createLocally == true) with peer authentication (services.mastodon.database.host == "/run/postgresql") to work services.mastodon.user and services.mastodon.database.user must be identical.'';
-       }
-+      {
-+        assertion = cfg.smtp.authenticate -> (cfg.smtp.user != null);
-+        message = ''
-+          <option>services.mastodon.smtp.user</option> needs to be set if
-+            <option>services.mastodon.smtp.authenticate</option> is enabled.
-+        '';
-+      }
-+      {
-+        assertion = cfg.smtp.authenticate -> (cfg.smtp.passwordFile != null);
-+        message = ''
-+          <option>services.mastodon.smtp.passwordFile</option> needs to be set if
-+            <option>services.mastodon.smtp.authenticate</option> is enabled.
-+        '';
-+      }
-     ];
- 
-     systemd.services.mastodon-init-dirs = {
+Will require passing this option to [`env`](https://github.com/NixOS/nixpkgs/blob/17933082cc2c62fb64131764fd38af7577b3a1a2/nixos/modules/services/web-apps/mastodon.nix#L8) and setting up the proxy in [`virtualHosts`](https://github.com/NixOS/nixpkgs/blob/17933082cc2c62fb64131764fd38af7577b3a1a2/nixos/modules/services/web-apps/mastodon.nix#L640).
+
+I plan to open a PR for this at some point, but a workaround is here: https://git.gibbr.org/ryan/nixos/src/branch/master/modules/services/mastodon.nix
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/202399
