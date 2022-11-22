@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "avrahamappel-humi" <avrahamappel-humi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-cliff: 0.9.2 -> 0.10.0
-Date: Tue, 22 Nov 2022 03:13:07 +0000
-Message-ID: <202287.patch.e21db6e7202f@nixpkgs.nixlore.dev>
-In-Reply-To: <202287@nixpkgs.nixlore.dev>
-References: <202287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add phpdoc to TreeSitter grammars
+Date: Tue, 22 Nov 2022 03:16:17 +0000
+Message-ID: <202284.c1322975282@nixpkgs.nixlore.dev>
+In-Reply-To: <202284@nixpkgs.nixlore.dev>
+References: <202284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202287/commits/e21db6e7202fbfcbe16f14145de1ed7fca3b9fc8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202284#issuecomment-1322975282
+X-GitHub-Login: avrahamappel-humi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/git-cliff/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 202284` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git-cliff/default.nix b/pkgs/applications/version-management/git-and-tools/git-cliff/default.nix
-index 8e765824b223..efc12299f941 100644
---- a/pkgs/applications/version-management/git-and-tools/git-cliff/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git-cliff/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "git-cliff";
--  version = "0.9.2";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "orhun";
-     repo = "git-cliff";
-     rev = "v${version}";
--    sha256 = "sha256-6OxYIr2ElyB4QHiPV/KAELmKC+qFGpgerhlDPjLvsio=";
-+    sha256 = "sha256-f7nM4airKOTXiYEMksTCm18BN036NQLLwNcKIlhuHWs=";
-   };
- 
--  cargoSha256 = "sha256-+C7MXmn3FrhD9UVdRmRZbH/rzleATBT0bdlQUSOae5Y=";
-+  cargoSha256 = "sha256-wjqQAVQ1SCjD24aCwZorUhnfOKM+j9TkB84tLxeaNgo=";
- 
-   # attempts to run the program on .git in src which is not deterministic
-   doCheck = false;
+  11 packages built:
+
+- diffsitter
+- emacsPackages.evil-tree-edit
+- emacsPackages.pygn-mode
+- emacsPackages.tree-edit
+- emacsPackages.tree-sitter-ess-r
+- emacsPackages.tree-sitter-langs
+- tree-sitter-grammars.tree-sitter-haskell
+- tree-sitter-grammars.tree-sitter-norg
+- tree-sitter-grammars.tree-sitter-phpdoc
+- tree-sitter-grammars.tree-sitter-vim
+- tree-sitter-grammars.tree-sitter-yang
