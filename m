@@ -1,15 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [22.05] python3Packages.twisted: Resolve host header injection vulnerability
-Date: Tue, 22 Nov 2022 20:43:39 +0000
-Message-ID: <201257.merged.1669149819@nixpkgs.nixlore.dev>
-In-Reply-To: <201257@nixpkgs.nixlore.dev>
-References: <201257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webkitgtk: Bind NixOS directories to sandbox last
+Date: Tue, 22 Nov 2022 21:18:58 +0000
+Message-ID: <201219.r1190784554@nixpkgs.nixlore.dev>
+In-Reply-To: <201219@nixpkgs.nixlore.dev>
+References: <201219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201257
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201219#pullrequestreview-1190784554
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-22.05 as 6eb6b9a5bbefe7bd21bcbee8b4e927da2ddc2710.
+Approved.
+
+Cherry-picked this commit on my 22.05 installation where GNOME Web would simply not load any pages and now it works perfectly.
+
+Thanks, @jtojnar !
+
+Reviewed-by: eliandoran <eliandoran@users.noreply.github.com>
