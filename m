@@ -1,25 +1,27 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "pshirshov" <pshirshov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nap: init at 0.1.1
-Date: Tue, 22 Nov 2022 11:51:49 +0000
-Message-ID: <202261.r1189906180@nixpkgs.nixlore.dev>
-In-Reply-To: <202261@nixpkgs.nixlore.dev>
-References: <202261@nixpkgs.nixlore.dev>
+Subject: graalvm17-ce: it's not possible to install graalvm components
+Date: Tue, 22 Nov 2022 11:55:53 +0000
+Message-ID: <202336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202261#pullrequestreview-1189906180
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202336
+X-GitHub-Login: pshirshov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+```
+❯ gu install js
+Error: Insufficient privileges for administration of the GraalVM installation. You need to become "root" user to perform administrative tasks on GraalVM.
+NOTE: depending on your operating system, you may need to use OS tools to install or uninstall GraalVM components.
 
-Result of `nixpkgs-review pr 202261` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+❯ sudo gu install js
+[sudo] password for pavel:
+Error: Insufficient privileges for administration of the GraalVM installation. You need to become "root" user to perform administrative tasks on GraalVM.
+NOTE: depending on your operating system, you may need to use OS tools to install or uninstall GraalVM components.
+```
 
-  1 package built:
+Probably that should be somehow done in the formula itself
 
-- nap
-
-Tested basic functionality; works
-
-Reviewed-by: raphaelr <raphaelr@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/202336
