@@ -1,112 +1,21 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] retroarch: 1.12.0 -> 1.13.0; libretro: unstable-2022-10-18 -> unstable-2022-11-21
-Date: Tue, 22 Nov 2022 21:34:18 +0000
-Message-ID: <202226.c1324263041@nixpkgs.nixlore.dev>
-In-Reply-To: <202226@nixpkgs.nixlore.dev>
-References: <202226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.slack-sdk: 3.19.3 -> 3.19.4
+Date: Tue, 22 Nov 2022 21:36:15 +0000
+Message-ID: <202422.c1324264792@nixpkgs.nixlore.dev>
+In-Reply-To: <202422@nixpkgs.nixlore.dev>
+References: <202422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202226#issuecomment-1324263041
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202422#issuecomment-1324264792
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 202226` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 202422` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  94 packages built:
+  3 packages built:
 
-- kodiPackages.libretro-genplus
-- kodiPackages.libretro-mgba
-- kodiPackages.libretro-snes9x
-- libretro-core-info
-- libretro.atari800
-- libretro.beetle-gba
-- libretro.beetle-lynx
-- libretro.beetle-ngp
-- libretro.beetle-pce-fast
-- libretro.beetle-pcfx
-- libretro.beetle-psx
-- libretro.beetle-psx-hw
-- libretro.beetle-saturn
-- libretro.beetle-snes
-- libretro.beetle-supafaust
-- libretro.beetle-supergrafx
-- libretro.beetle-vb
-- libretro.beetle-wswan
-- libretro.blastem
-- libretro.bluemsx
-- libretro.bsnes
-- libretro.bsnes-hd
-- libretro.bsnes-mercury
-- libretro.bsnes-mercury-balanced
-- libretro.bsnes-mercury-performance
-- libretro.citra
-- libretro.desmume
-- libretro.desmume2015
-- libretro.dolphin
-- libretro.dosbox
-- libretro.eightyone
-- libretro.fbalpha2012
-- libretro.fbneo
-- libretro.fceumm
-- libretro.flycast
-- libretro.fmsx
-- libretro.freeintv
-- libretro.gambatte
-- libretro.genesis-plus-gx
-- libretro.gpsp
-- libretro.gw
-- libretro.handy
-- libretro.hatari
-- libretro.mame
-- libretro.mame2000
-- libretro.mame2003
-- libretro.mame2003-plus
-- libretro.mame2010
-- libretro.mame2015
-- libretro.mame2016
-- libretro.melonds
-- libretro.mesen
-- libretro.mesen-s
-- libretro.meteor
-- libretro.mgba
-- libretro.mupen64plus
-- libretro.neocd
-- libretro.nestopia
-- libretro.np2kai
-- libretro.nxengine
-- libretro.o2em
-- libretro.opera
-- libretro.parallel-n64
-- libretro.pcsx-rearmed
-- libretro.pcsx2
-- libretro.picodrive
-- libretro.play
-- libretro.ppsspp
-- libretro.prboom
-- libretro.prosystem
-- libretro.puae
-- libretro.quicknes
-- libretro.sameboy
-- libretro.scummvm
-- libretro.smsplus-gx
-- libretro.snes9x
-- libretro.snes9x2002
-- libretro.snes9x2005
-- libretro.snes9x2005-plus
-- libretro.snes9x2010
-- libretro.stella
-- libretro.stella2014
-- libretro.swanstation
-- libretro.tgbdual
-- libretro.thepowdertoy
-- libretro.tic80
-- libretro.vba-m
-- libretro.vba-next
-- libretro.vecx
-- libretro.virtualjaguar
-- libretro.yabause
-- retroarch
-- retroarchBare
-- retroarchFull
+- ntfy
+- python310Packages.slack-sdk
+- python39Packages.slack-sdk
