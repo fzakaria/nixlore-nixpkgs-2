@@ -1,69 +1,122 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] haskellPackages: adopt maintainership of core haskell infra pkgs from peti
-Date: Tue, 22 Nov 2022 18:43:11 +0000
-Message-ID: <202386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] haskellPackages: adopt maintainership of core haskell infra pkgs
+Date: Tue, 22 Nov 2022 18:43:12 +0000
+Message-ID: <202386.patch.9a724893e1ba@nixpkgs.nixlore.dev>
+In-Reply-To: <202386@nixpkgs.nixlore.dev>
+References: <202386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202386/commits/9a724893e1ba0432f49d1a0055a862a768bd9721
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As discussed on matrix we should probably reduce the noise for peti somewhat. I have already adopted some packages that essentially belong to @NixOS/haskell and it mostly matters that *someone* is pinged. Also empirically I work the most on cabal2nix & friends :)
-
-My proposal would be to leave the packages peti is (sole) hackage maintainer for in his hand, since there is not much we can do anyways. He seems to be monitoring GitHub notifications at least occasionally.
-
-This means we leave…
-
-* funcmp
-* cabal2spec
-* hopenssl
-* hsdns
-* hsemail
-* hsyslog
-* logging-facade-syslog
-* nix-paths (this should maybe be adopted by someone?)
-* titlecase
-
-as they are. We need people willing to adopt:
-
-* [x] git-annex (has 1 maintainer already)
-* [x] hledger (has 1 maintainer already)
-* [ ] hledger-interest
-* [x] hledger-ui
-* [x] hledger-web
-* [x] pandoc (has 1 maintainer already)
-* [ ] structured-haskell-mode
-* [ ] xmonad
-* [ ] xmonad-contrib
-
-I have adopted hledger as well as I use it occasionally, but more help would be nice I don't use any of the other packages and am not interested in a cutting edge hledger, maybe @DamienCassou? Same for pandoc, I guess, maybe @jtojnar?
-
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+peti is no longer active and I am working on these packages anyways /
+am upstream maintainer anyways.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202386
-base-commit: 26f659e65f326b9f134e625dadcfa0881ec4e545
+ .../configuration-hackage2nix/main.yaml              | 12 ++++++------
+ .../development/haskell-modules/hackage-packages.nix | 12 ++++++------
+ 2 files changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 0013b03fba16..04814ecc53eb 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -332,13 +332,9 @@ package-maintainers:
+   pacien:
+     - ldgallery-compiler
+   peti:
+-    - cabal-install
+-    - cabal2nix
+     - cabal2spec
+-    - distribution-nixpkgs
+     - funcmp
+     - git-annex
+-    - hackage-db
+     - hledger
+     - hledger-interest
+     - hledger-ui
+@@ -347,8 +343,6 @@ package-maintainers:
+     - hsdns
+     - hsemail
+     - hsyslog
+-    - jailbreak-cabal
+-    - language-nix
+     - logging-facade-syslog
+     - nix-paths
+     - pandoc
+@@ -401,9 +395,15 @@ package-maintainers:
+     - zre
+   sternenseemann:
+     # also maintain upstream package
++    - cabal2nix
++    - distribution-nixpkgs
++    - hackage-db
++    - language-nix
++    - jailbreak-cabal
+     - spacecookie
+     - gopher-proxy
+     # other packages I can help out for
++    - cabal-install
+     - systemd
+     - fast-logger
+     - flat
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 524208077119..676ab442bd77 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -51922,7 +51922,7 @@ self: {
+        license = lib.licenses.bsd3;
+        hydraPlatforms = lib.platforms.none;
+        mainProgram = "cabal";
+-       maintainers = [ lib.maintainers.peti ];
++       maintainers = [ lib.maintainers.sternenseemann ];
+        broken = true;
+      }) {Cabal-QuickCheck = null; Cabal-described = null; 
+          Cabal-tree-diff = null;};
+@@ -52614,7 +52614,7 @@ self: {
+        '';
+        description = "Convert Cabal files into Nix build instructions";
+        license = lib.licenses.bsd3;
+-       maintainers = [ lib.maintainers.peti ];
++       maintainers = [ lib.maintainers.sternenseemann ];
+      }) {};
+ 
+   "cabal2spec" = callPackage
+@@ -82600,7 +82600,7 @@ self: {
+        ];
+        description = "Types and functions to manipulate the Nixpkgs distribution";
+        license = lib.licenses.bsd3;
+-       maintainers = [ lib.maintainers.peti ];
++       maintainers = [ lib.maintainers.sternenseemann ];
+      }) {};
+ 
+   "distribution-opensuse" = callPackage
+@@ -122100,7 +122100,7 @@ self: {
+        ];
+        description = "Access cabal-install's Hackage database via Data.Map";
+        license = lib.licenses.bsd3;
+-       maintainers = [ lib.maintainers.peti ];
++       maintainers = [ lib.maintainers.sternenseemann ];
+      }) {};
+ 
+   "hackage-diff" = callPackage
+@@ -162979,7 +162979,7 @@ self: {
+        description = "Strip version restrictions from Cabal files";
+        license = lib.licenses.bsd3;
+        mainProgram = "jailbreak-cabal";
+-       maintainers = [ lib.maintainers.peti ];
++       maintainers = [ lib.maintainers.sternenseemann ];
+      }) {};
+ 
+   "jalaali" = callPackage
+@@ -171386,7 +171386,7 @@ self: {
+        ];
+        description = "Data types and functions to represent the Nix language";
+        license = lib.licenses.bsd3;
+-       maintainers = [ lib.maintainers.peti ];
++       maintainers = [ lib.maintainers.sternenseemann ];
+      }) {};
+ 
+   "language-oberon" = callPackage
