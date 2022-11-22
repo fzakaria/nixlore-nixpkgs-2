@@ -1,30 +1,35 @@
 From: "Mateo Diaz" <mateodd@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] Add maintainers
-Date: Tue, 22 Nov 2022 02:26:47 +0000
-Message-ID: <202280.patch.68f5e9554ffa@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] Add whitespaces for readability.
+Date: Tue, 22 Nov 2022 02:26:48 +0000
+Message-ID: <202280.patch.7c201f6b53bf@nixpkgs.nixlore.dev>
 In-Reply-To: <202280@nixpkgs.nixlore.dev>
 References: <202280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202280/commits/68f5e9554ffa3cfee31786f9a3013ebd8a7d8308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202280/commits/7c201f6b53bf4acc77184d110cd2cfd72d065bae
 X-GitHub-Login: mateodd25
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/wayland/swww/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/wayland/swww/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/tools/wayland/swww/default.nix b/pkgs/tools/wayland/swww/default.nix
-index c5c4c94c2955..91576ca2a7c0 100644
+index 91576ca2a7c0..70a61067a42e 100644
 --- a/pkgs/tools/wayland/swww/default.nix
 +++ b/pkgs/tools/wayland/swww/default.nix
-@@ -18,6 +18,7 @@ rustPlatform.buildRustPackage rec {
+@@ -10,10 +10,12 @@ rustPlatform.buildRustPackage rec {
+     rev = "refs/tags/v${version}";
+     hash = "sha256-ofJTL+9izMmwENaEVYQ7rjpoEFR1J2szkJxzYb09N7g=";
+   };
++
+   cargoSha256 = "sha256-ntulNQUQZ42CGvwnnQSMQsr/MDSNY/5/Aq2Ew9QItn8=";
+   buildInputs = [ lz4 libxkbcommon ];
+   doCheck = false; # Integration tests do not work in sandbox enviroment
+   nativeBuildInputs = [ pkg-config ];
++
+   meta = with lib; {
      description = "Efficient animated wallpaper daemon for wayland, controlled at runtime";
      homepage = "https://github.com/Horus645/swww";
-     license = licenses.gpl3;
-+    maintainers = with maintainers; [ mateodd25 ];
-     platforms = platforms.linux;
-   };
- }
