@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "bfortz" <bfortz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teamviewer: remove qtwebkit
-Date: Tue, 22 Nov 2022 11:03:12 +0000
-Message-ID: <202024.c1323494936@nixpkgs.nixlore.dev>
-In-Reply-To: <202024@nixpkgs.nixlore.dev>
-References: <202024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bitwig-studio: fix crash when creating user color palette via importing a JPEG image
+Date: Tue, 22 Nov 2022 11:24:07 +0000
+Message-ID: <201847.r1189869439@nixpkgs.nixlore.dev>
+In-Reply-To: <201847@nixpkgs.nixlore.dev>
+References: <201847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202024#issuecomment-1323494936
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201847#pullrequestreview-1189869439
+X-GitHub-Login: bfortz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #202334 for `release-22.11`.
+Approved.
+
+Reviewed-by: bfortz <bfortz@users.noreply.github.com>
