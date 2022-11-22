@@ -1,51 +1,54 @@
-From: "Chuang Zhu" <git@chuang.cz>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glslang: fix broken paths in output cmake files
-Date: Tue, 22 Nov 2022 04:02:09 +0000
-Message-ID: <202292.patch.a8dff7e9efb2@nixpkgs.nixlore.dev>
-In-Reply-To: <202292@nixpkgs.nixlore.dev>
-References: <202292@nixpkgs.nixlore.dev>
+Subject: qt6's lrelease and friends look in the wrong place for binaries
+Date: Tue, 22 Nov 2022 04:03:11 +0000
+Message-ID: <202293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202292/commits/a8dff7e9efb2a4205d13cd766540d458b0f2b658
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202293
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 40655660032852e0ab88ec6164c53e5c6329a9ed)
----
- pkgs/development/compilers/glslang/default.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+### Describe the bug
 
-diff --git a/pkgs/development/compilers/glslang/default.nix b/pkgs/development/compilers/glslang/default.nix
-index dddf7a2b63d5..d93f647f8462 100644
---- a/pkgs/development/compilers/glslang/default.nix
-+++ b/pkgs/development/compilers/glslang/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv
- , fetchFromGitHub
-+, fetchpatch
- , bison
- , cmake
- , jq
-@@ -26,6 +27,20 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake python3 bison jq ];
- 
-+  patches = [
-+    # https://github.com/NixOS/nixpkgs/pull/201747
-+    (fetchpatch {
-+      name = "Fix-locations-of-cmake-files-in-side-compat-shims.patch";
-+      url = "https://github.com/KhronosGroup/glslang/commit/88fd417b0bb7d91755961c70e846d274c182f2b0.patch";
-+      hash = "sha256-rjeaPX5Ieem6zkICNvPd2SjvvLzG5wBERZfDLZEJsAk=";
-+    })
-+    (fetchpatch {
-+      name = "Use-CMAKE_INSTALL_FULL_LIBDIR-in-compat-cmake-files.patch";
-+      url = "https://github.com/KhronosGroup/glslang/commit/7627bd89583c5aafb8b38c81c15494019271fabf.patch";
-+      hash = "sha256-1Dwhn78PG4gAGgEwTXpC+mkZRyvy8sTIsEvihXFeNaQ=";
-+    })
-+  ];
-+
-   postPatch = ''
-     cp --no-preserve=mode -r "${spirv-tools.src}" External/spirv-tools
-     ln -s "${spirv-headers.src}" External/spirv-tools/external/spirv-headers
+Running `lrelease some_file.pro` breaks with qt6 as it's paths to various binaries are wrong while working fine with qt5.
+
+Take the following PR as an example which adds a qt6 build of the gpxsee application: https://github.com/NixOS/nixpkgs/pull/202131
+
+In the pre-patch
+
+In the `preConfigure` we do this in order to get the translation files generated:
+
+``` sh
+lrelease gpxsee.pro
+```
+
+And while that is fine with qt5, using qt6, it errors out with:
+
+``` sh
+configuring                                      
+sh: /nix/store/g9ajh1yq2ds1hrinjn07ihm6bvvyg2mz-qtbase-6.4.0/libexec/lrelease-pro: not found
+```
+
+This is because `lrelease-pro` is located in `qttools.dev` and not `qtbase.out`
+
+Changing `preConfigure` to this:
+
+``` sh
+    ${qttools.dev}/libexec/lrelease-pro gpxsee.pro
+```
+
+Then just gives us this:
+
+``` sh
+configuring
+sh: /nix/store/g9ajh1yq2ds1hrinjn07ihm6bvvyg2mz-qtbase-6.4.0/libexec/lprodump: not found
+```
+
+So basically our builder is looking in the wrong place.
+
+Cc: @nickcao @nrdxp
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/202293
