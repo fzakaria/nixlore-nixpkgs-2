@@ -1,23 +1,28 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nap: init at 0.1.1
-Date: Tue, 22 Nov 2022 07:57:07 +0000
-Message-ID: <202261.rc1028980062@nixpkgs.nixlore.dev>
-In-Reply-To: <202261.patch.896198cd9f23@nixpkgs.nixlore.dev>
-References: <202261@nixpkgs.nixlore.dev> <202261.patch.896198cd9f23@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dar: cleanup
+Date: Tue, 22 Nov 2022 08:00:13 +0000
+Message-ID: <202310.rc1028982801@nixpkgs.nixlore.dev>
+In-Reply-To: <202310.rc1028907504@nixpkgs.nixlore.dev>
+References: <202310@nixpkgs.nixlore.dev> <202310.rc1028907504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202261#discussion_r1028980062
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202310#discussion_r1028982801
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -38089,4 +38089,6 @@ with pkgs;
->    aitrack = libsForQt5.callPackage ../applications/misc/aitrack { };
->  
->    widevine-cdm = callPackage ../applications/networking/browsers/misc/widevine-cdm.nix { };
-> +
-> +  nap = callPackage ../development/tools/nap { };
+> diff --git a/pkgs/tools/backup/dar/default.nix b/pkgs/tools/backup/dar/default.nix
+> @@ -1,41 +1,62 @@
+> [...]
+> -with lib;
+> -
+>  let
+> -  # Fails to build with clang on Darwin:
+> +  # Fails to build with clang-11 on Darwin:
+>    # error: exception specification of overriding function is more lax than base version
+> -  stdenv = gccStdenv;
+> +  stdenv = if args.stdenv.isDarwin then llvmPackages_12.stdenv else args.stdenv;
 
-Move this to the `  ### DEVELOPMENT / TOOLS` section, and in that section where the other packages starting with `n` are.
+I know. I prefer to keep the logic in the packages' files because all-packages is a giant mess and I'd rather not add to that.  
+I also think it's easy to forget that the `callPackage` site has any special logic in it because that's not visible from the files that are supposed to declare the derivation.
