@@ -1,17 +1,25 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Revert_"lib/trivial:_fix_'error:_cannot_decode_?= =?utf-8?q?virtual_path_'/nix/sto=E2=80=A6?=
-Date: Tue, 22 Nov 2022 20:41:11 +0000
-Message-ID: <202370.c1324216088@nixpkgs.nixlore.dev>
-In-Reply-To: <202370@nixpkgs.nixlore.dev>
-References: <202370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libnvme: fix cross compiling
+Date: Tue, 22 Nov 2022 20:42:12 +0000
+Message-ID: <202069.rc1029800748@nixpkgs.nixlore.dev>
+In-Reply-To: <202069.patch.1e91f3feee90@nixpkgs.nixlore.dev>
+References: <202069@nixpkgs.nixlore.dev> <202069.patch.1e91f3feee90@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202370#issuecomment-1324216088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202069#discussion_r1029800748
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Here is an alternative solution that could work with [NixOS/nix#6530](https://github.com/NixOS/nix/pull/6530). It does however make a useless copy of the `.git` directory to the store.
+> diff --git a/pkgs/os-specific/linux/nvme-cli/default.nix b/pkgs/os-specific/linux/nvme-cli/default.nix
+> @@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+>      meson
+>      ninja
+>      pkg-config
+> -    python3.pkgs.nose2
+> +    python3Packages.pkgs.nose2
 
-you forgot to link/paste the code
+```suggestion
+    python3Packages.nose2
+```
