@@ -1,40 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python310Packages.desktop-notifier: 3.4.1 -> 3.4.2
-Date: Tue, 22 Nov 2022 13:24:31 +0000
-Message-ID: <202350.patch.5df4f77b3416@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python310Packages.desktop-notifier: add changelog to meta
+Date: Tue, 22 Nov 2022 13:24:32 +0000
+Message-ID: <202350.patch.5ff3d89331a2@nixpkgs.nixlore.dev>
 In-Reply-To: <202350@nixpkgs.nixlore.dev>
 References: <202350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202350/commits/5df4f77b3416e501bce99f307c506197ac998299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202350/commits/5ff3d89331a265384a89c7e5080541d43f595fb4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- update disabled
 ---
- pkgs/development/python-modules/desktop-notifier/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/desktop-notifier/default.nix     | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/desktop-notifier/default.nix b/pkgs/development/python-modules/desktop-notifier/default.nix
-index 342b07387248..ecd204bd1b78 100644
+index ecd204bd1b78..840fbda9231b 100644
 --- a/pkgs/development/python-modules/desktop-notifier/default.nix
 +++ b/pkgs/development/python-modules/desktop-notifier/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
+@@ -13,13 +13,14 @@ buildPythonPackage rec {
    pname = "desktop-notifier";
--  version = "3.4.1";
-+  version = "3.4.2";
+   version = "3.4.2";
    format = "pyproject";
-   disabled = pythonOlder "3.6";
+-  disabled = pythonOlder "3.6";
++
++  disabled = pythonOlder "3.7";
  
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "SamSchott";
      repo = pname;
      rev = "refs/tags/v${version}";
--    sha256 = "sha256-cqPLnahs3fT6AfQQkS5azh4/cHzaexytg78RsJG5c6U=";
-+    sha256 = "sha256-OujBpq3SBDKw9Jgb9MD200Rp0fD0OJRw90flxS22I2s=";
+-    sha256 = "sha256-OujBpq3SBDKw9Jgb9MD200Rp0fD0OJRw90flxS22I2s=";
++    hash = "sha256-OujBpq3SBDKw9Jgb9MD200Rp0fD0OJRw90flxS22I2s=";
    };
  
    nativeBuildInputs = [
+@@ -36,11 +37,15 @@ buildPythonPackage rec {
+ 
+   # no tests available, do the imports check instead
+   doCheck = false;
+-  pythonImportsCheck = [ "desktop_notifier" ];
++
++  pythonImportsCheck = [
++    "desktop_notifier"
++  ];
+ 
+   meta = with lib; {
++    description = "Python library for cross-platform desktop notifications";
+     homepage = "https://github.com/samschott/desktop-notifier";
+-    description = "A Python library for cross-platform desktop notifications";
++    changelog = "https://github.com/samschott/desktop-notifier/releases/tag/v${version}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ sfrijters ];
+     platforms = platforms.linux;
