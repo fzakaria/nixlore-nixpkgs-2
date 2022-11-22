@@ -1,31 +1,22 @@
-From: "Korny666" <phtde@web.de>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smartgithg: update to new version
-Date: Tue, 22 Nov 2022 06:40:25 +0000
-Message-ID: <202311.patch.c00154ef3b36@nixpkgs.nixlore.dev>
-In-Reply-To: <202311@nixpkgs.nixlore.dev>
-References: <202311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-pve-exporter: Use LoadCredentials to make configFiles readable to DynamicUser
+Date: Tue, 22 Nov 2022 06:59:48 +0000
+Message-ID: <202087.rc1028938326@nixpkgs.nixlore.dev>
+In-Reply-To: <202087.rc1028368062@nixpkgs.nixlore.dev>
+References: <202087@nixpkgs.nixlore.dev> <202087.rc1028368062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202311/commits/c00154ef3b367af003568193622d86934c06e44b
-X-GitHub-Login: Korny666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202087#discussion_r1028938326
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/smartgithg/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/pve.nix b/nixos/modules/services/monitoring/prometheus/exporters/pve.nix
+> @@ -100,6 +100,7 @@ in
+>    };
+>    serviceOpts = {
+>      serviceConfig = {
+> +      DynamicUser = cfg.environmentFile == null;
 
-diff --git a/pkgs/applications/version-management/smartgithg/default.nix b/pkgs/applications/version-management/smartgithg/default.nix
-index dab74a8ec5cb..01a1404e0634 100644
---- a/pkgs/applications/version-management/smartgithg/default.nix
-+++ b/pkgs/applications/version-management/smartgithg/default.nix
-@@ -12,7 +12,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "smartgithg";
--  version = "21.2.2";
-+  version = "22.1.0";
- 
-   src = fetchurl {
-     url = "https://www.syntevo.com/downloads/smartgit/smartgit-linux-${builtins.replaceStrings [ "." ] [ "_" ] version}.tar.gz";
+Sure I just tried to point out, that there is now extra work done in the way your requested it, as now systems does copy a world readable file to /run/credentials and make it a secret. :) That was the reason I gated the LoadCredential behind having a non empty config file. Nevertheless the way you suggested it, it's more clear to read and less code. Thanks for the review & approval.
