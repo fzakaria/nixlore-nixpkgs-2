@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmer: 2.3.0 -> 3.0.1
-Date: Tue, 22 Nov 2022 13:55:29 +0000
-Message-ID: <202340.c1323716129@nixpkgs.nixlore.dev>
-In-Reply-To: <202340@nixpkgs.nixlore.dev>
-References: <202340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobject-introspection: use overrideAttrs in the wrapper
+Date: Tue, 22 Nov 2022 14:07:09 +0000
+Message-ID: <202225.rc1029374410@nixpkgs.nixlore.dev>
+In-Reply-To: <202225.rc1029308205@nixpkgs.nixlore.dev>
+References: <202225@nixpkgs.nixlore.dev> <202225.rc1029308205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202340#issuecomment-1323716129
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202225#discussion_r1029374410
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Getting assorted test failures on darwin, guess the guards are still necessary.
+> diff --git a/pkgs/development/libraries/gobject-introspection/wrapper.nix b/pkgs/development/libraries/gobject-introspection/wrapper.nix
+> @@ -30,13 +30,67 @@ in
+> [...]
+> +      {
+>  
+> -      inherit (overridenUnwrappedGir) meta;
+> +        pname = "gobject-introspection-wrapped";
+> +        passthru = previousAttrs.passthru // {
+> +          unwrapped = overridenUnwrappedGir;
+> +        };
+> +        phases = [ "fixupPhase" ]; # don't remove, it is valid to set phases here.
+
+switched to buildCommand and `eval fixupPhase`
