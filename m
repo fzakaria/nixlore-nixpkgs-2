@@ -1,39 +1,84 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Samuel Ainsworth" <skainsworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.ariadne: init at 0.16.1
-Date: Tue, 22 Nov 2022 22:18:21 +0000
-Message-ID: <202438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.ariadne: init at 0.16.1
+Date: Tue, 22 Nov 2022 22:18:22 +0000
+Message-ID: <202438.patch.41f6bb837b2f@nixpkgs.nixlore.dev>
+In-Reply-To: <202438@nixpkgs.nixlore.dev>
+References: <202438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202438/commits/41f6bb837b2ffc7acc7a73f20d202778560f099d
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202438
-base-commit: 29384778fef15dc727f0a17e9ad3ba81723760c9
+ .../python-modules/ariadne/default.nix        | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ariadne/default.nix
+
+diff --git a/pkgs/development/python-modules/ariadne/default.nix b/pkgs/development/python-modules/ariadne/default.nix
+new file mode 100644
+index 000000000000..a512ce8f9694
+--- /dev/null
++++ b/pkgs/development/python-modules/ariadne/default.nix
+@@ -0,0 +1,45 @@
++{ buildPythonPackage
++, fetchFromGitHub
++, freezegun
++, graphql-core
++, lib
++, opentracing
++, pytest-asyncio
++, pytest-mock
++, pytestCheckHook
++, snapshottest
++, starlette
++, typing-extensions
++, werkzeug
++}:
++
++buildPythonPackage rec {
++  pname = "ariadne";
++  version = "0.16.1";
++
++  src = fetchFromGitHub {
++    owner = "mirumee";
++    repo = pname;
++    rev = "refs/tags/${version}";
++    hash = "sha256-HiIg+80vaMzQdqF2JKzP7oZzfpqSTrumXmUHGLT/wF8=";
++  };
++
++  propagatedBuildInputs = [ graphql-core starlette typing-extensions ];
++
++  checkInputs = [
++    freezegun
++    opentracing
++    pytest-asyncio
++    pytest-mock
++    pytestCheckHook
++    snapshottest
++    werkzeug
++  ];
++
++  meta = with lib; {
++    description = "Python library for implementing GraphQL servers using schema-first approach";
++    homepage = "https://ariadnegraphql.org";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ samuela ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 305185fbce3e..7c39ac9df4ad 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -578,6 +578,8 @@ self: super: with self; {
+ 
+   aria2p = callPackage ../development/python-modules/aria2p { };
+ 
++  ariadne = callPackage ../development/python-modules/ariadne { };
++
+   arnparse = callPackage ../development/python-modules/arnparse { };
+ 
+   arrayqueues = callPackage ../development/python-modules/arrayqueues { };
