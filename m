@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bundler: 2.3.25 -> 2.3.26
-Date: Tue, 22 Nov 2022 08:16:31 +0000
-Message-ID: <201668.c1323274838@nixpkgs.nixlore.dev>
-In-Reply-To: <201668@nixpkgs.nixlore.dev>
-References: <201668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocketbase: 0.7.10 -> 0.8.0
+Date: Tue, 22 Nov 2022 08:36:19 +0000
+Message-ID: <201956.merged.1669106179@nixpkgs.nixlore.dev>
+In-Reply-To: <201956@nixpkgs.nixlore.dev>
+References: <201956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201668#issuecomment-1323274838
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201956
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #202317 for `staging-22.11`.
+Merged into master as 8e3c88f66e670528efd699a859ce4579f0f6a691.
