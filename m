@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't run Civ6 on Steam
-Date: Sun, 13 Nov 2022 06:26:02 +0000
-Message-ID: <126389.closed.1668320762@nixpkgs.nixlore.dev>
-In-Reply-To: <126389@nixpkgs.nixlore.dev>
-References: <126389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: auto-generate asserts and attrset library docs
+Date: Tue, 22 Nov 2022 10:21:24 +0000
+Message-ID: <126213.c1323429132@nixpkgs.nixlore.dev>
+In-Reply-To: <126213@nixpkgs.nixlore.dev>
+References: <126213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126389
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126213#issuecomment-1323429132
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+@ryantm @raboof @infinisil I updated all the inline comments. Please take a look. At some points I re-added arguments where functions were merely aliases, otherwise we would have lost information.
