@@ -1,55 +1,41 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_24/25]_gnome.mutter:_43.1_=E2=86=92_43.2?=
-Date: Tue, 22 Nov 2022 18:32:35 +0000
-Message-ID: <202384.patch.3933114462c6@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_25/25]_gnome.gnome-shell:_43.1_=E2=86=92_43.2?=
+Date: Tue, 22 Nov 2022 18:32:36 +0000
+Message-ID: <202384.patch.05bff5055bb4@nixpkgs.nixlore.dev>
 In-Reply-To: <202384@nixpkgs.nixlore.dev>
 References: <202384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202384/commits/3933114462c6a979ce62acf3f7e2d20c3bc52f29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202384/commits/05bff5055bb48780fa1830746ecf8dfd3dcafb7f
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/mutter/-/compare/43.1...43.2
+https://gitlab.gnome.org/GNOME/gnome-shell/-/compare/43.1...43.2
 
 Changelog-Reviewed-By: Jan Tojnar <jtojnar@gmail.com>
 ---
- pkgs/desktops/gnome/core/mutter/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ pkgs/desktops/gnome/core/gnome-shell/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/mutter/default.nix b/pkgs/desktops/gnome/core/mutter/default.nix
-index 3cba6b652cce..48320f7100b6 100644
---- a/pkgs/desktops/gnome/core/mutter/default.nix
-+++ b/pkgs/desktops/gnome/core/mutter/default.nix
-@@ -49,13 +49,13 @@
- 
- let self = stdenv.mkDerivation rec {
-   pname = "mutter";
+diff --git a/pkgs/desktops/gnome/core/gnome-shell/default.nix b/pkgs/desktops/gnome/core/gnome-shell/default.nix
+index b71b9c02d909..c13ed844c28d 100644
+--- a/pkgs/desktops/gnome/core/gnome-shell/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-shell/default.nix
+@@ -68,13 +68,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "gnome-shell";
 -  version = "43.1";
 +  version = "43.2";
  
-   outputs = [ "out" "dev" "man" "devdoc" ];
+   outputs = [ "out" "devdoc" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/mutter/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "8vCLJSeDlIpezILwDp6TWmHrv4VkhEvdkniKtEqngmQ=";
-+    sha256 = "/S63B63DM8wnevhoXlzzkTXhxNeYofnQXojkU9w+u4Q=";
+     url = "mirror://gnome/sources/gnome-shell/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    sha256 = "3wREdl3vG9Cv7pYX0rWRm8ebTbhufnV6wOH3N0jsG9w=";
++    sha256 = "52/UvpNCQQ7p+9zday2Bxv8GDnyMxaDxyuanq6JdGGA=";
    };
  
    patches = [
-@@ -75,13 +75,6 @@ let self = stdenv.mkDerivation rec {
-       sha256 = "NYoKCRh5o1Q15c11a79Hk5tGKq/jOa+e6GpgBjPEepo=";
-       revert = true;
-     })
--
--    # Backport edge resistance fix (should be part of 43.2)
--    # https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/2687
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/mutter/-/commit/accf532a29ea9a1d70880dfaa1834050aa3ae7be.patch";
--      sha256 = "XAHcPGQFWfZujlqO/cvUryojPCMBBSxeIG06BesDQQw=";
--    })
-   ];
- 
-   mesonFlags = [
