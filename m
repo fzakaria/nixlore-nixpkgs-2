@@ -1,45 +1,101 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] docker: move inherit into passthru
-Date: Tue, 22 Nov 2022 22:14:13 +0000
-Message-ID: <202437.patch.eb127e2eadd8@nixpkgs.nixlore.dev>
-In-Reply-To: <202437@nixpkgs.nixlore.dev>
-References: <202437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages.nvidia_x11: 515.86.01, 470.161.03, 390.157
+Date: Tue, 22 Nov 2022 22:17:09 +0000
+Message-ID: <202417.c1324307925@nixpkgs.nixlore.dev>
+In-Reply-To: <202417@nixpkgs.nixlore.dev>
+References: <202417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202437/commits/eb127e2eadd853c85d28cf3c83b04e39db6c5e67
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202417#issuecomment-1324307925
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/docker/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 202417` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index a528d8b58b26..90a17ae87f48 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -237,7 +237,11 @@ rec {
-       installManPage man/*/*.[1-9]
-     '';
- 
--    passthru.tests = lib.optionals (!clientOnly) { inherit (nixosTests) docker; };
-+    passthru = {
-+      # Exposed for tarsum build on non-linux systems (build-support/docker/default.nix)
-+      inherit moby-src;
-+      tests = lib.optionals (!clientOnly) { inherit (nixosTests) docker; };
-+    };
- 
-     meta = with lib; {
-       homepage = "https://www.docker.com/";
-@@ -245,9 +249,6 @@ rec {
-       license = licenses.asl20;
-       maintainers = with maintainers; [ offline tailhook vdemeester periklis mikroskeem maxeaubrey ];
-     };
--
--    # Exposed for tarsum build on non-linux systems (build-support/docker/default.nix)
--    inherit moby-src;
-   });
- 
-   # Get revisions from
+  1 package marked as broken and skipped:
+
+- bumblebee
+
+  3 packages failed to build:
+
+- bottles
+- heroic
+- mangohud
+
+  73 packages built:
+
+- linuxKernel.packages.linux_4_14.nvidia_x11_legacy390
+- linuxKernel.packages.linux_4_14.nvidia_x11_legacy470
+- linuxKernel.packages.linux_4_14.nvidia_x11_production
+- linuxKernel.packages.linux_4_14.nvidia_x11_production_open
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_legacy390
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_legacy470
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_production
+- linuxKernel.packages.linux_4_14_hardened.nvidia_x11_production_open
+- linuxKernel.packages.linux_4_19.nvidia_x11_legacy390
+- linuxKernel.packages.linux_4_19.nvidia_x11_legacy470
+- linuxKernel.packages.linux_4_19.nvidia_x11_production
+- linuxKernel.packages.linux_4_19.nvidia_x11_production_open
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_legacy390
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_legacy470
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_production
+- linuxKernel.packages.linux_4_19_hardened.nvidia_x11_production_open
+- linuxKernel.packages.linux_5_10.nvidia_x11_legacy390
+- linuxKernel.packages.linux_5_10.nvidia_x11_legacy470
+- linuxKernel.packages.linux_5_10.nvidia_x11_production
+- linuxKernel.packages.linux_5_10.nvidia_x11_production_open
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_legacy390
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_legacy470
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_production
+- linuxKernel.packages.linux_5_10_hardened.nvidia_x11_production_open
+- linuxKernel.packages.linux_5_15.nvidia_x11_legacy390
+- linuxKernel.packages.linux_5_15.nvidia_x11_legacy470
+- linuxKernel.packages.linux_5_15.nvidia_x11_production
+- linuxKernel.packages.linux_5_15.nvidia_x11_production_open
+- linuxKernel.packages.linux_hardened.nvidia_x11_legacy390 (linuxKernel.packages.linux_5_15_hardened.nvidia_x11_legacy390)
+- linuxKernel.packages.linux_hardened.nvidia_x11_legacy470 (linuxKernel.packages.linux_5_15_hardened.nvidia_x11_legacy470)
+- linuxKernel.packages.linux_hardened.nvidia_x11_production (linuxKernel.packages.linux_5_15_hardened.nvidia_x11_production)
+- linuxKernel.packages.linux_hardened.nvidia_x11_production_open (linuxKernel.packages.linux_5_15_hardened.nvidia_x11_production_open)
+- linuxKernel.packages.linux_5_4.nvidia_x11_legacy390
+- linuxKernel.packages.linux_5_4.nvidia_x11_legacy470
+- linuxKernel.packages.linux_5_4.nvidia_x11_production
+- linuxKernel.packages.linux_5_4.nvidia_x11_production_open
+- linuxKernel.packages.linux_6_0.nvidia_x11_legacy390
+- linuxKernel.packages.linux_6_0.nvidia_x11_legacy470
+- linuxKernel.packages.linux_6_0.nvidia_x11_production
+- linuxKernel.packages.linux_6_0.nvidia_x11_production_open
+- linuxKernel.packages.linux_6_0_hardened.nvidia_x11_legacy390
+- linuxKernel.packages.linux_6_0_hardened.nvidia_x11_legacy470
+- linuxKernel.packages.linux_6_0_hardened.nvidia_x11_production
+- linuxKernel.packages.linux_6_0_hardened.nvidia_x11_production_open
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_legacy390
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_legacy470
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_production
+- linuxKernel.packages.linux_latest_libre.nvidia_x11_production_open
+- linuxKernel.packages.linux_libre.nvidia_x11_legacy390
+- linuxKernel.packages.linux_libre.nvidia_x11_legacy470
+- linuxKernel.packages.linux_libre.nvidia_x11_production
+- linuxKernel.packages.linux_libre.nvidia_x11_production_open
+- linuxKernel.packages.linux_lqx.nvidia_x11_legacy390
+- linuxKernel.packages.linux_lqx.nvidia_x11_legacy470
+- linuxKernel.packages.linux_lqx.nvidia_x11_production
+- linuxKernel.packages.linux_lqx.nvidia_x11_production_open
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_legacy390
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_legacy470
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_production
+- linuxKernel.packages.linux_testing_bcachefs.nvidia_x11_production_open
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy390
+- linuxKernel.packages.linux_xanmod.nvidia_x11_legacy470
+- linuxKernel.packages.linux_xanmod.nvidia_x11_production
+- linuxKernel.packages.linux_xanmod.nvidia_x11_production_open
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy390 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy390)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy470 (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy470)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_production (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_production)
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_production_open (linuxKernel.packages.linux_xanmod_stable.nvidia_x11_production_open)
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy390
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy470
+- linuxKernel.packages.linux_zen.nvidia_x11_production
+- linuxKernel.packages.linux_zen.nvidia_x11_production_open
+- primus
