@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libsForQt5.mlt: 7.8.0 -> 7.12.0
-Date: Wed, 02 Nov 2022 17:53:43 +0000
-Message-ID: <139113.c1301015086@nixpkgs.nixlore.dev>
+Date: Tue, 22 Nov 2022 00:13:24 +0000
+Message-ID: <139113.c1322824488@nixpkgs.nixlore.dev>
 In-Reply-To: <139113@nixpkgs.nixlore.dev>
 References: <139113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139113#issuecomment-1301015086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/139113#issuecomment-1322824488
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -25,9 +25,9 @@ meta.changelog for libsForQt5.mlt is: ""
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/mltframework/mlt/releases/tag/v7.10.0)
+- [Release on GitHub](https://github.com/mltframework/mlt/releases/tag/v7.12.0)
 
-- [Compare changes on GitHub](https://github.com/mltframework/mlt/compare/v7.8.0...v7.10.0)
+- [Compare changes on GitHub](https://github.com/mltframework/mlt/compare/v7.8.0...v7.12.0)
 
 ###### Impact
 
@@ -36,8 +36,8 @@ meta.changelog for libsForQt5.mlt is: ""
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 7.10.0 with grep in /nix/store/4ziw2wrhb20zb59fg890anzx46pbvn25-mlt-7.10.0
-- found 7.10.0 in filename of file in /nix/store/4ziw2wrhb20zb59fg890anzx46pbvn25-mlt-7.10.0
+- found 7.12.0 with grep in /nix/store/is3b8pzz1dgn2rdhw2cir8zi3h80lkgg-mlt-7.12.0
+- found 7.12.0 in filename of file in /nix/store/is3b8pzz1dgn2rdhw2cir8zi3h80lkgg-mlt-7.12.0
 
 ---
 
@@ -65,7 +65,7 @@ shotcut
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/4ziw2wrhb20zb59fg890anzx46pbvn25-mlt-7.10.0 \
+nix-store -r /nix/store/is3b8pzz1dgn2rdhw2cir8zi3h80lkgg-mlt-7.12.0 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -77,12 +77,12 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A libsForQt5.mlt https://github.com/r-ryantm/nixpkgs/archive/e88de6c4bec75ea5d889a123179982584fdd9c2d.tar.gz
+nix-build -A libsForQt5.mlt https://github.com/r-ryantm/nixpkgs/archive/ddad5cbcc5bd4dbd1ea484fa585d3d95c5fe2ebf.tar.gz
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/4ziw2wrhb20zb59fg890anzx46pbvn25-mlt-7.10.0
-ls -la /nix/store/4ziw2wrhb20zb59fg890anzx46pbvn25-mlt-7.10.0/bin
+ls -la /nix/store/is3b8pzz1dgn2rdhw2cir8zi3h80lkgg-mlt-7.12.0
+ls -la /nix/store/is3b8pzz1dgn2rdhw2cir8zi3h80lkgg-mlt-7.12.0/bin
 ```
 ---
 
@@ -101,10 +101,6 @@ Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixp
 
 - libsForQt512.kdenlive
 - libsForQt514.kdenlive
-
-  1 package failed to build:
-
-- pixinsight
 
   5 packages built:
 
