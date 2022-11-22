@@ -1,27 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gobject-introspection: use overrideAttrs in the wrapper
-Date: Tue, 22 Nov 2022 14:07:09 +0000
-Message-ID: <202225.rc1029374410@nixpkgs.nixlore.dev>
-In-Reply-To: <202225.rc1029308205@nixpkgs.nixlore.dev>
-References: <202225@nixpkgs.nixlore.dev> <202225.rc1029308205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-22.11] tailscale: 1.32.2 -> 1.32.3
+Date: Tue, 22 Nov 2022 14:10:11 +0000
+Message-ID: <202241.merged.1669126211@nixpkgs.nixlore.dev>
+In-Reply-To: <202241@nixpkgs.nixlore.dev>
+References: <202241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202225#discussion_r1029374410
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202241
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gobject-introspection/wrapper.nix b/pkgs/development/libraries/gobject-introspection/wrapper.nix
-> @@ -30,13 +30,67 @@ in
-> [...]
-> +      {
->  
-> -      inherit (overridenUnwrappedGir) meta;
-> +        pname = "gobject-introspection-wrapped";
-> +        passthru = previousAttrs.passthru // {
-> +          unwrapped = overridenUnwrappedGir;
-> +        };
-> +        phases = [ "fixupPhase" ]; # don't remove, it is valid to set phases here.
-
-switched to buildCommand and `eval fixupPhase`
+Merged into release-22.11 as 37ea3d6dbc7b302b2752a26548b51ef0c03622a7.
