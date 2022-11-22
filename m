@@ -1,17 +1,20 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gpxsee: 11.6 -> 11.9
-Date: Tue, 22 Nov 2022 08:11:11 +0000
-Message-ID: <202131.c1323269326@nixpkgs.nixlore.dev>
-In-Reply-To: <202131@nixpkgs.nixlore.dev>
-References: <202131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-22.11] bundler: 2.3.25 -> 2.3.26
+Date: Tue, 22 Nov 2022 08:16:29 +0000
+Message-ID: <202317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202131#issuecomment-1323269326
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202317
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's qt5 build.
+Bot-based backport to `staging-22.11`, triggered by a label in #201668.
 
-Ah yes, but that *should* work as there are no changes to that. Do you mind trying to just build the latest version but without any of the other changes (although they really shouldn't make a difference)?
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202317
+base-commit: 0d149a0fdf61ff4a66ce98210d09e6e7c34de2e8
