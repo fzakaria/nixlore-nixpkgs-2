@@ -1,34 +1,17 @@
-From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pam_p11 broken in 22.11
-Date: Tue, 22 Nov 2022 07:32:13 +0000
-Message-ID: <202312.c1323229135@nixpkgs.nixlore.dev>
-In-Reply-To: <202312@nixpkgs.nixlore.dev>
-References: <202312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gpxsee: 11.6 -> 11.9
+Date: Tue, 22 Nov 2022 07:32:19 +0000
+Message-ID: <202131.c1323229209@nixpkgs.nixlore.dev>
+In-Reply-To: <202131@nixpkgs.nixlore.dev>
+References: <202131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202312#issuecomment-1323229135
-X-GitHub-Login: sbourdeauducq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202131#issuecomment-1323229209
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed by:
-```
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f8aeb372c76..a16a732222b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20768,7 +20768,9 @@ with pkgs;
- 
-   libow = callPackage ../development/libraries/libow { };
- 
--  libp11 = callPackage ../development/libraries/libp11 { };
-+  libp11 = callPackage ../development/libraries/libp11 {
-+    openssl = openssl_1_1;
-+  };
- 
-   libpam-wrapper = callPackage ../development/libraries/libpam-wrapper { };
- 
-```
+> Should we just mark the qt6 version as broken on darwin?
 
-Can someone with commit access apply this patch?
+That's qt5 build.
