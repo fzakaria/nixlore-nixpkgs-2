@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Koleon" <Koleon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python310Packages.junitparser: 1.4.1 -> 2.8.0
-Date: Mon, 21 Nov 2022 20:01:34 +0000
-Message-ID: <200443.c1322577046@nixpkgs.nixlore.dev>
-In-Reply-To: <200443@nixpkgs.nixlore.dev>
-References: <200443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iterm2: 3.4.15 -> 3.4.17
+Date: Tue, 22 Nov 2022 08:17:32 +0000
+Message-ID: <200209.c1323275922@nixpkgs.nixlore.dev>
+In-Reply-To: <200209@nixpkgs.nixlore.dev>
+References: <200209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200443#issuecomment-1322577046
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200209#issuecomment-1323275922
+X-GitHub-Login: Koleon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You need to add glibcLocales to checkInputs.
+Hello there,
+there is already a new version 3.4.18. Would it be possible to update the package please?
