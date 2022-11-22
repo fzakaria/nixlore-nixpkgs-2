@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups-kyodialog: 8.1601 -> 9.2-20220928
-Date: Tue, 22 Nov 2022 09:11:48 +0000
-Message-ID: <201248.c1323339556@nixpkgs.nixlore.dev>
-In-Reply-To: <201248@nixpkgs.nixlore.dev>
-References: <201248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libcxx: link correct libcxxabi version
+Date: Tue, 22 Nov 2022 09:34:53 +0000
+Message-ID: <201268.c1323369332@nixpkgs.nixlore.dev>
+In-Reply-To: <201268@nixpkgs.nixlore.dev>
+References: <201268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201248#issuecomment-1323339556
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201268#issuecomment-1323369332
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> @stephank FYI I tried to pass in cctools to get an absolute path to `otool`, but it just caused horrific breakages. I didn't look into it much, but the build stdenv wasn't able to compile its test programs because the C headers were messed up.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/1455
+Yeah, directly including `cctools` as an input will almost always fail. The tools normally have wrapped versions already in `PATH`, and the wrappers ensure all the Nix-specific search paths are present. Adding `cctools` as an input puts unwrapped tools in `PATH` before the wrapped tools.
+
+But this is about the `stdenvBootstrapTools` issue, right?
+
+I was able to get a shell for the failing derivation, and the issue is that `aarch64-darwin` is bootstrapped from `x86_64-darwin`, so the tools all have target prefixes like a cross toolchain. I think we can fix the build by simply doing `${targetPrefix}otool`. (We already do this for `install_name_tool` everywhere I believe.)
+
+I can make a PR for that, but would have to wait for this one to go through. You could also add it to this branch, if you want.
