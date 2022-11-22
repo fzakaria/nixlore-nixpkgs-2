@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zsh-forgit: init at 22.11.0
-Date: Tue, 22 Nov 2022 22:19:59 +0000
-Message-ID: <202192.r1190844227@nixpkgs.nixlore.dev>
-In-Reply-To: <202192@nixpkgs.nixlore.dev>
-References: <202192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python310Packages.pick: 2.1.0 -> 2.2.0
+Date: Tue, 22 Nov 2022 22:20:22 +0000
+Message-ID: <202435.c1324311931@nixpkgs.nixlore.dev>
+In-Reply-To: <202435@nixpkgs.nixlore.dev>
+References: <202435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202192#pullrequestreview-1190844227
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202435#issuecomment-1324311931
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 202435` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- atomic-operator
+- python310Packages.pick
+- python39Packages.pick
