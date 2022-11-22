@@ -1,29 +1,40 @@
-From: "raphaelr" <raphaelr@users.noreply.github.com>
+From: "worldofgeese" <worldofgeese@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_martin:_0.5.0_=E2=86=92_0.6.1?=
-Date: Tue, 22 Nov 2022 09:41:44 +0000
-Message-ID: <202221.rc1029094797@nixpkgs.nixlore.dev>
-In-Reply-To: <202221.patch.6b3271ebeed4@nixpkgs.nixlore.dev>
-References: <202221@nixpkgs.nixlore.dev> <202221.patch.6b3271ebeed4@nixpkgs.nixlore.dev>
+Subject: Garden
+Date: Tue, 22 Nov 2022 09:42:19 +0000
+Message-ID: <202326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202221#discussion_r1029094797
-X-GitHub-Login: raphaelr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202326
+X-GitHub-Login: worldofgeese
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/geospatial/martin/default.nix b/pkgs/servers/geospatial/martin/default.nix
-> @@ -2,31 +2,26 @@
-> [...]
->  
->    doCheck = false;
->  
->    meta = with lib; {
->      description = "Blazing fast and lightweight PostGIS vector tiles server";
-> -    homepage = "https://martin.urbica.co/";
-> +    homepage = "https://martin.maplibre.org/";
->      license = licenses.mit;
+**Project description**
 
-The new license is "MIT OR Apache-2.0": https://github.com/maplibre/martin/pull/364/files
+> Garden combines rapid development, testing, and DevOps automation in one tool.
+>
+> It creates realistic cloud-native environments for every stage of software delivery, so you never have to worry about the difference between dev, CI and prod again.
+> 
+> It is DevOps automation with a hyper focus on the inner loop developer experience, built from sound first principles.
+> 
+> With Garden you can:
+>
+> Codify your workflows across all stages of software delivery—restoring sanity to your process.
+> Develop faster in production-like environments with live reloading.
+> Ship with confidence because writing end-to-end tests is a breeze when using Garden.
+> Reduce lead time thanks to smart caching that dramatically speeds up every step of the process.
 
-I'm unsure if/how to express this.
+**Metadata**
+
+* homepage URL: https://garden.io
+* source URL: https://github.com/garden-io/garden
+* license: mpl
+* platforms: linux, darwin
+
+**Comments**
+
+I will try and package this myself when I have time, but I am opening the issue now to track and in case someone else gets to it before me.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/202326
