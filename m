@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@sap.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] i2pd: 2.42.1 -> 2.43.0
-Date: Tue, 22 Nov 2022 19:14:16 +0000
-Message-ID: <202393.patch.9233a24a782f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] i2pd: remove unecessary ? null from inputs
+Date: Tue, 22 Nov 2022 19:14:17 +0000
+Message-ID: <202393.patch.8046afc4eaed@nixpkgs.nixlore.dev>
 In-Reply-To: <202393@nixpkgs.nixlore.dev>
 References: <202393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202393/commits/9233a24a782ff7c7c2ce93cbb905be17a2a2735f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202393/commits/8046afc4eaeda57f710ce2eee2124a1eba1002fb
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a5923a71395c4d418db8b4524db451f984adbe9b)
+(cherry picked from commit 64abd830b4b7e807ab9aced7d6e7669e539e43f3)
 ---
- pkgs/tools/networking/i2pd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/networking/i2pd/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/tools/networking/i2pd/default.nix b/pkgs/tools/networking/i2pd/default.nix
-index ab245540c9b6..f99d10deed84 100644
+index f99d10deed84..941d60eb9270 100644
 --- a/pkgs/tools/networking/i2pd/default.nix
 +++ b/pkgs/tools/networking/i2pd/default.nix
-@@ -10,13 +10,13 @@ assert upnpSupport -> miniupnpc != null;
+@@ -1,13 +1,11 @@
+ { lib, stdenv, fetchFromGitHub
+ , installShellFiles
+ , boost, zlib, openssl
+-, upnpSupport ? true, miniupnpc ? null
++, upnpSupport ? true, miniupnpc
+ , aesniSupport ? stdenv.hostPlatform.aesSupport
+ , avxSupport   ? stdenv.hostPlatform.avxSupport
+ }:
  
+-assert upnpSupport -> miniupnpc != null;
+-
  stdenv.mkDerivation rec {
    pname = "i2pd";
--  version = "2.42.1";
-+  version = "2.43.0";
- 
-   src = fetchFromGitHub {
-     owner = "PurpleI2P";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-q44r+PVGxeoElVfthUh++X8EhxbzqJwjC/r5TD+89WA=";
-+    sha256 = "sha256-JIO1Zm7me/SX0W7sVHOesERnqvC7jy0Fu1vfKFePFd0=";
+   version = "2.43.0";
+@@ -19,8 +17,8 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-JIO1Zm7me/SX0W7sVHOesERnqvC7jy0Fu1vfKFePFd0=";
    };
  
-   buildInputs = with lib; [ boost zlib openssl ]
+-  buildInputs = with lib; [ boost zlib openssl ]
+-    ++ optional upnpSupport miniupnpc;
++  buildInputs = [ boost zlib openssl ]
++    ++ lib.optional upnpSupport miniupnpc;
+ 
+   nativeBuildInputs = [
+     installShellFiles
