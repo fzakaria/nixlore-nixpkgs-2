@@ -1,238 +1,183 @@
 From: "Madoura" <madouura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] rocm-related: change maintainers to rocm team
-Date: Tue, 22 Nov 2022 17:18:28 +0000
-Message-ID: <202373.patch.574727ed4874@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] rocm-related: change maintainers to rocm team + old
+Date: Tue, 22 Nov 2022 17:18:29 +0000
+Message-ID: <202373.patch.0190a12af56a@nixpkgs.nixlore.dev>
 In-Reply-To: <202373@nixpkgs.nixlore.dev>
 References: <202373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202373/commits/574727ed487478d3c3a853246435f890d8314c32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202373/commits/0190a12af56afabed5c3b4f367870e04baf9da52
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rocprim: change maintainers to rocm team
+rocclr: change maintainers to rocm team + old
 
-hipcub: change maintainers to rocm team
+rocm-comgr: change maintainers to rocm team + old
 
-rocsparse: change maintainers to rocm team
+rocm-device-libs: change maintainers to rocm team + old
 
-hipsparse: change maintainers to rocm team
+rocm-opencl-runtime: change maintainers to rocm team + old
 
-rccl: change maintainers to rocm team
+rocm-runtime: change maintainers to rocm team + old
 
-rocfft: change maintainers to rocm team
+rocm-thunk: change maintainers to rocm team + old
 
-tensile: change maintainers to rocm team
+rocminfo: change maintainers to rocm team + old
 
-rocblas: change maintainers to rocm team
+rocm-smi: change maintainers to rocm team + old
 
-miopengemm: change maintainers to rocm team
+rocm-llvm: change maintainers to rocm team + old
 
-clang-ocl: change maintainers to rocm team
-
-rocthrust: change maintainers to rocm team
-
-rocm-cmake: change maintainers to rocm team
-
-composable_kernel: change maintainers to rocm team
-
-rocmlir: change maintainers to rocm team
+hip: change maintainers to rocm team + old
 ---
- pkgs/development/libraries/clang-ocl/default.nix             | 2 +-
- pkgs/development/libraries/composable_kernel/default.nix     | 2 +-
- pkgs/development/libraries/hipcub/default.nix                | 2 +-
- pkgs/development/libraries/hipsparse/default.nix             | 2 +-
- pkgs/development/libraries/miopengemm/default.nix            | 2 +-
- pkgs/development/libraries/rccl/default.nix                  | 2 +-
- pkgs/development/libraries/rocblas/default.nix               | 2 +-
- pkgs/development/libraries/rocfft/default.nix                | 2 +-
- pkgs/development/libraries/rocmlir/default.nix               | 2 +-
- pkgs/development/libraries/rocprim/default.nix               | 2 +-
- pkgs/development/libraries/rocsparse/default.nix             | 2 +-
- pkgs/development/libraries/rocthrust/default.nix             | 2 +-
- pkgs/development/libraries/tensile/default.nix               | 2 +-
- pkgs/development/tools/build-managers/rocm-cmake/default.nix | 2 +-
- 14 files changed, 14 insertions(+), 14 deletions(-)
+ pkgs/development/compilers/hip/default.nix                 | 4 ++--
+ pkgs/development/compilers/llvm/rocm/llvm.nix              | 2 +-
+ pkgs/development/libraries/rocclr/default.nix              | 2 +-
+ pkgs/development/libraries/rocm-comgr/default.nix          | 2 +-
+ pkgs/development/libraries/rocm-device-libs/default.nix    | 2 +-
+ pkgs/development/libraries/rocm-opencl-runtime/default.nix | 2 +-
+ pkgs/development/libraries/rocm-runtime/default.nix        | 2 +-
+ pkgs/development/libraries/rocm-thunk/default.nix          | 2 +-
+ pkgs/development/tools/rocminfo/default.nix                | 2 +-
+ pkgs/tools/system/rocm-smi/default.nix                     | 2 +-
+ 10 files changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/libraries/clang-ocl/default.nix b/pkgs/development/libraries/clang-ocl/default.nix
-index 2b302e44dafe..6088db18cb74 100644
---- a/pkgs/development/libraries/clang-ocl/default.nix
-+++ b/pkgs/development/libraries/clang-ocl/default.nix
-@@ -46,7 +46,7 @@ stdenv.mkDerivation rec {
-     description = "OpenCL compilation with clang compiler";
-     homepage = "https://github.com/RadeonOpenCompute/clang-ocl";
-     license = with licenses; [ mit ];
--    maintainers = with maintainers; [ Madouura ];
-+    maintainers = teams.rocm.members;
-     broken = rocmVersion != clang.version;
+diff --git a/pkgs/development/compilers/hip/default.nix b/pkgs/development/compilers/hip/default.nix
+index 60420b95f139..14847d415c9c 100644
+--- a/pkgs/development/compilers/hip/default.nix
++++ b/pkgs/development/compilers/hip/default.nix
+@@ -103,7 +103,7 @@ let
+       description = "C++ Heterogeneous-Compute Interface for Portability";
+       homepage = "https://github.com/ROCm-Developer-Tools/HIP";
+       license = licenses.mit;
+-      maintainers = with maintainers; [ lovesegfault Flakebi ];
++      maintainers = with maintainers; [ lovesegfault ] ++ teams.rocm.members;
+       platforms = platforms.linux;
+     };
    };
- }
-diff --git a/pkgs/development/libraries/composable_kernel/default.nix b/pkgs/development/libraries/composable_kernel/default.nix
-index f8a834252865..7dcab1c9c271 100644
---- a/pkgs/development/libraries/composable_kernel/default.nix
-+++ b/pkgs/development/libraries/composable_kernel/default.nix
-@@ -88,6 +88,6 @@ stdenv.mkDerivation rec {
-     description = "Performance portable programming model for machine learning tensor operators";
-     homepage = "https://github.com/ROCmSoftwarePlatform/composable_kernel";
-     license = with licenses; [ mit ];
--    maintainers = with maintainers; [ Madouura ];
-+    maintainers = teams.rocm.members;
-   };
- }
-diff --git a/pkgs/development/libraries/hipcub/default.nix b/pkgs/development/libraries/hipcub/default.nix
-index 8e0dcaea504c..dc4899c8ec16 100644
---- a/pkgs/development/libraries/hipcub/default.nix
-+++ b/pkgs/development/libraries/hipcub/default.nix
-@@ -95,7 +95,7 @@ stdenv.mkDerivation rec {
-     description = "Thin wrapper library on top of rocPRIM or CUB";
-     homepage = "https://github.com/ROCmSoftwarePlatform/hipCUB";
-     license = with licenses; [ bsd3 ];
--    maintainers = with maintainers; [ Madouura ];
-+    maintainers = teams.rocm.members;
-     broken = rocmVersion != hip.version;
-   };
- }
-diff --git a/pkgs/development/libraries/hipsparse/default.nix b/pkgs/development/libraries/hipsparse/default.nix
-index 2cc8b62e17a7..526634746d4c 100644
---- a/pkgs/development/libraries/hipsparse/default.nix
-+++ b/pkgs/development/libraries/hipsparse/default.nix
-@@ -138,7 +138,7 @@ in stdenv.mkDerivation rec {
-     description = "ROCm SPARSE marshalling library";
-     homepage = "https://github.com/ROCmSoftwarePlatform/hipSPARSE";
-     license = with licenses; [ mit ];
--    maintainers = with maintainers; [ Madouura ];
-+    maintainers = teams.rocm.members;
-     broken = rocmVersion != hip.version;
-   };
- }
-diff --git a/pkgs/development/libraries/miopengemm/default.nix b/pkgs/development/libraries/miopengemm/default.nix
-index 8da3b56e6870..59c8531a8b11 100644
---- a/pkgs/development/libraries/miopengemm/default.nix
-+++ b/pkgs/development/libraries/miopengemm/default.nix
-@@ -131,7 +131,7 @@ in stdenv.mkDerivation rec {
-     description = "OpenCL general matrix multiplication API for ROCm";
-     homepage = "https://github.com/ROCmSoftwarePlatform/MIOpenGEMM";
-     license = with licenses; [ mit ];
--    maintainers = with maintainers; [ Madouura ];
-+    maintainers = teams.rocm.members;
-     broken = rocmVersion != clang.version;
-   };
- }
-diff --git a/pkgs/development/libraries/rccl/default.nix b/pkgs/development/libraries/rccl/default.nix
-index ac7be2fa6631..169a73cf35e1 100644
---- a/pkgs/development/libraries/rccl/default.nix
-+++ b/pkgs/development/libraries/rccl/default.nix
-@@ -90,7 +90,7 @@ stdenv.mkDerivation rec {
-     description = "ROCm communication collectives library";
-     homepage = "https://github.com/ROCmSoftwarePlatform/rccl";
-     license = with licenses; [ bsd2 bsd3 ];
--    maintainers = with maintainers; [ Madouura ];
-+    maintainers = teams.rocm.members;
-     broken = rocmVersion != hip.version;
-   };
- }
-diff --git a/pkgs/development/libraries/rocblas/default.nix b/pkgs/development/libraries/rocblas/default.nix
-index c50e7d8a7791..df64a277919b 100644
---- a/pkgs/development/libraries/rocblas/default.nix
-+++ b/pkgs/development/libraries/rocblas/default.nix
-@@ -142,7 +142,7 @@ stdenv.mkDerivation rec {
-     description = "BLAS implementation for ROCm platform";
-     homepage = "https://github.com/ROCmSoftwarePlatform/rocBLAS";
-     license = with licenses; [ mit ];
--    maintainers = with maintainers; [ Madouura ];
-+    maintainers = teams.rocm.members;
-     broken = rocmVersion != hip.version;
-   };
- }
-diff --git a/pkgs/development/libraries/rocfft/default.nix b/pkgs/development/libraries/rocfft/default.nix
-index 461fc1983a57..452dc7eaf36d 100644
---- a/pkgs/development/libraries/rocfft/default.nix
-+++ b/pkgs/development/libraries/rocfft/default.nix
-@@ -120,7 +120,7 @@ stdenv.mkDerivation rec {
-     description = "FFT implementation for ROCm ";
-     homepage = "https://github.com/ROCmSoftwarePlatform/rocFFT";
-     license = with licenses; [ mit ];
--    maintainers = with maintainers; [ Madouura ];
-+    maintainers = teams.rocm.members;
-     broken = rocmVersion != hip.version;
-     hydraPlatforms = [ ]; # rocFFT produces an extremely large output
-   };
-diff --git a/pkgs/development/libraries/rocmlir/default.nix b/pkgs/development/libraries/rocmlir/default.nix
-index 6bf5b1938c5c..193b238b3f45 100644
---- a/pkgs/development/libraries/rocmlir/default.nix
-+++ b/pkgs/development/libraries/rocmlir/default.nix
-@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
-     description = "MLIR-based convolution and GEMM kernel generator";
-     homepage = "https://github.com/ROCmSoftwarePlatform/rocMLIR";
-     license = with licenses; [ asl20 ];
--    maintainers = with maintainers; [ Madouura ];
-+    maintainers = teams.rocm.members;
-     broken = rocmVersion != hip.version;
-   };
- }
-diff --git a/pkgs/development/libraries/rocprim/default.nix b/pkgs/development/libraries/rocprim/default.nix
-index 86bf289b680e..216cc2e08bff 100644
---- a/pkgs/development/libraries/rocprim/default.nix
-+++ b/pkgs/development/libraries/rocprim/default.nix
-@@ -91,7 +91,7 @@ stdenv.mkDerivation rec {
-     description = "ROCm parallel primitives";
-     homepage = "https://github.com/ROCmSoftwarePlatform/rocPRIM";
-     license = with licenses; [ mit ];
--    maintainers = with maintainers; [ Madouura ];
-+    maintainers = teams.rocm.members;
-     broken = rocmVersion != hip.version;
-   };
- }
-diff --git a/pkgs/development/libraries/rocsparse/default.nix b/pkgs/development/libraries/rocsparse/default.nix
-index 4635e92deb92..eefb3ff44690 100644
---- a/pkgs/development/libraries/rocsparse/default.nix
-+++ b/pkgs/development/libraries/rocsparse/default.nix
-@@ -154,7 +154,7 @@ in stdenv.mkDerivation rec {
-     description = "ROCm SPARSE implementation";
-     homepage = "https://github.com/ROCmSoftwarePlatform/rocSPARSE";
-     license = with licenses; [ mit ];
--    maintainers = with maintainers; [ Madouura ];
-+    maintainers = teams.rocm.members;
-     broken = rocmVersion != hip.version;
-   };
- }
-diff --git a/pkgs/development/libraries/rocthrust/default.nix b/pkgs/development/libraries/rocthrust/default.nix
-index d0a156079532..7b9b7b1e010d 100644
---- a/pkgs/development/libraries/rocthrust/default.nix
-+++ b/pkgs/development/libraries/rocthrust/default.nix
-@@ -97,7 +97,7 @@ stdenv.mkDerivation rec {
-     description = "ROCm parallel algorithm library";
-     homepage = "https://github.com/ROCmSoftwarePlatform/rocThrust";
-     license = with licenses; [ asl20 ];
--    maintainers = with maintainers; [ Madouura ];
-+    maintainers = teams.rocm.members;
-     broken = rocmVersion != hip.version;
-   };
- }
-diff --git a/pkgs/development/libraries/tensile/default.nix b/pkgs/development/libraries/tensile/default.nix
-index 3d7b4da5a6ba..bb5966fc812e 100644
---- a/pkgs/development/libraries/tensile/default.nix
-+++ b/pkgs/development/libraries/tensile/default.nix
-@@ -41,6 +41,6 @@ buildPythonPackage rec {
-     description = "GEMMs and tensor contractions";
-     homepage = "https://github.com/ROCmSoftwarePlatform/Tensile";
-     license = with licenses; [ mit ];
--    maintainers = with maintainers; [ Madouura ];
-+    maintainers = teams.rocm.members;
-   };
- }
-diff --git a/pkgs/development/tools/build-managers/rocm-cmake/default.nix b/pkgs/development/tools/build-managers/rocm-cmake/default.nix
-index 904a4e4ea290..c2616d81e451 100644
---- a/pkgs/development/tools/build-managers/rocm-cmake/default.nix
-+++ b/pkgs/development/tools/build-managers/rocm-cmake/default.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-     description = "CMake modules for common build tasks for the ROCm stack";
-     homepage = "https://github.com/RadeonOpenCompute/rocm-cmake";
+@@ -200,7 +200,7 @@ stdenv.mkDerivation rec {
+     description = "C++ Heterogeneous-Compute Interface for Portability";
+     homepage = "https://github.com/ROCm-Developer-Tools/hipamd";
      license = licenses.mit;
--    maintainers = with maintainers; [ Flakebi ];
-+    maintainers = teams.rocm.members;
-     platforms = platforms.unix;
+-    maintainers = with maintainers; [ lovesegfault Flakebi ];
++    maintainers = with maintainers; [ lovesegfault ] ++ teams.rocm.members;
+     platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/development/compilers/llvm/rocm/llvm.nix b/pkgs/development/compilers/llvm/rocm/llvm.nix
+index c5ad96a6a189..82e4c167f594 100644
+--- a/pkgs/development/compilers/llvm/rocm/llvm.nix
++++ b/pkgs/development/compilers/llvm/rocm/llvm.nix
+@@ -85,7 +85,7 @@ in stdenv.mkDerivation rec {
+     description = "ROCm fork of the LLVM compiler infrastructure";
+     homepage = "https://github.com/RadeonOpenCompute/llvm-project";
+     license = with licenses; [ ncsa ];
+-    maintainers = with maintainers; [ acowley lovesegfault Flakebi ];
++    maintainers = with maintainers; [ acowley lovesegfault ] ++ teams.rocm.members;
+     platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/development/libraries/rocclr/default.nix b/pkgs/development/libraries/rocclr/default.nix
+index f53e13d1877b..c12a97c9ad60 100644
+--- a/pkgs/development/libraries/rocclr/default.nix
++++ b/pkgs/development/libraries/rocclr/default.nix
+@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
+     description = "Source package of the Radeon Open Compute common language runtime";
+     homepage = "https://github.com/ROCm-Developer-Tools/ROCclr";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ lovesegfault Flakebi ];
++    maintainers = with maintainers; [ lovesegfault ] ++ teams.rocm.members;
+     # rocclr seems to have some AArch64 ifdefs, but does not seem
+     # to be supported yet by the build infrastructure. Recheck in
+     # the future.
+diff --git a/pkgs/development/libraries/rocm-comgr/default.nix b/pkgs/development/libraries/rocm-comgr/default.nix
+index 423e7158c400..6c2287604804 100644
+--- a/pkgs/development/libraries/rocm-comgr/default.nix
++++ b/pkgs/development/libraries/rocm-comgr/default.nix
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+     description = "APIs for compiling and inspecting AMDGPU code objects";
+     homepage = "https://github.com/RadeonOpenCompute/ROCm-CompilerSupport/tree/amd-stg-open/lib/comgr";
+     license = licenses.ncsa;
+-    maintainers = with maintainers; [ lovesegfault Flakebi ];
++    maintainers = with maintainers; [ lovesegfault ] ++ teams.rocm.members;
+     platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/development/libraries/rocm-device-libs/default.nix b/pkgs/development/libraries/rocm-device-libs/default.nix
+index 6959115912e2..dce0953e938b 100644
+--- a/pkgs/development/libraries/rocm-device-libs/default.nix
++++ b/pkgs/development/libraries/rocm-device-libs/default.nix
+@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
+     description = "Set of AMD-specific device-side language runtime libraries";
+     homepage = "https://github.com/RadeonOpenCompute/ROCm-Device-Libs";
+     license = licenses.ncsa;
+-    maintainers = with maintainers; [ lovesegfault Flakebi ];
++    maintainers = with maintainers; [ lovesegfault ] ++ teams.rocm.members;
+     platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/development/libraries/rocm-opencl-runtime/default.nix b/pkgs/development/libraries/rocm-opencl-runtime/default.nix
+index e9f107445d94..47e2d0b24c6d 100644
+--- a/pkgs/development/libraries/rocm-opencl-runtime/default.nix
++++ b/pkgs/development/libraries/rocm-opencl-runtime/default.nix
+@@ -79,7 +79,7 @@ stdenv.mkDerivation rec {
+     description = "OpenCL runtime for AMD GPUs, part of the ROCm stack";
+     homepage = "https://github.com/RadeonOpenCompute/ROCm-OpenCL-Runtime";
+     license = with licenses; [ asl20 mit ];
+-    maintainers = with maintainers; [ acowley lovesegfault Flakebi ];
++    maintainers = with maintainers; [ acowley lovesegfault ] ++ teams.rocm.members;
+     platforms = platforms.linux;
+   };
+ }
+diff --git a/pkgs/development/libraries/rocm-runtime/default.nix b/pkgs/development/libraries/rocm-runtime/default.nix
+index 4f61efe23fac..25e9f5a45497 100644
+--- a/pkgs/development/libraries/rocm-runtime/default.nix
++++ b/pkgs/development/libraries/rocm-runtime/default.nix
+@@ -59,6 +59,6 @@ stdenv.mkDerivation rec {
+     description = "Platform runtime for ROCm";
+     homepage = "https://github.com/RadeonOpenCompute/ROCR-Runtime";
+     license = with licenses; [ ncsa ];
+-    maintainers = with maintainers; [ lovesegfault Flakebi ];
++    maintainers = with maintainers; [ lovesegfault ] ++ teams.rocm.members;
+   };
+ }
+diff --git a/pkgs/development/libraries/rocm-thunk/default.nix b/pkgs/development/libraries/rocm-thunk/default.nix
+index 15138211045c..b2a1bc9443f6 100644
+--- a/pkgs/development/libraries/rocm-thunk/default.nix
++++ b/pkgs/development/libraries/rocm-thunk/default.nix
+@@ -48,6 +48,6 @@ stdenv.mkDerivation rec {
+     description = "Radeon open compute thunk interface";
+     homepage = "https://github.com/RadeonOpenCompute/ROCT-Thunk-Interface";
+     license = with licenses; [ bsd2 mit ];
+-    maintainers = with maintainers; [ lovesegfault Flakebi ];
++    maintainers = with maintainers; [ lovesegfault ] ++ teams.rocm.members;
+   };
+ }
+diff --git a/pkgs/development/tools/rocminfo/default.nix b/pkgs/development/tools/rocminfo/default.nix
+index 5584eb0d01ae..90afc09f8360 100644
+--- a/pkgs/development/tools/rocminfo/default.nix
++++ b/pkgs/development/tools/rocminfo/default.nix
+@@ -48,7 +48,7 @@ stdenv.mkDerivation rec {
+     description = "ROCm Application for Reporting System Info";
+     homepage = "https://github.com/RadeonOpenCompute/rocminfo";
+     license = licenses.ncsa;
+-    maintainers = with maintainers; [ lovesegfault Flakebi ];
++    maintainers = with maintainers; [ lovesegfault ] ++ teams.rocm.members;
+     platforms = platforms.linux;
+     broken = stdenv.isAarch64;
+   };
+diff --git a/pkgs/tools/system/rocm-smi/default.nix b/pkgs/tools/system/rocm-smi/default.nix
+index f1d2ceee6890..e5ef93103736 100644
+--- a/pkgs/tools/system/rocm-smi/default.nix
++++ b/pkgs/tools/system/rocm-smi/default.nix
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+     description = "System management interface for AMD GPUs supported by ROCm";
+     homepage = "https://github.com/RadeonOpenCompute/rocm_smi_lib";
+     license = with licenses; [ mit ];
+-    maintainers = with maintainers; [ lovesegfault Flakebi ];
++    maintainers = with maintainers; [ lovesegfault ] ++ teams.rocm.members;
+     platforms = [ "x86_64-linux" ];
    };
  }
