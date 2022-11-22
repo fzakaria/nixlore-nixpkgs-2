@@ -1,52 +1,40 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_20/25]_gnome.gucharmap:_15.0.1_=E2=86=92_15.0.2?=
-Date: Tue, 22 Nov 2022 18:32:31 +0000
-Message-ID: <202384.patch.2fdf1f390340@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_21/25]_deja-dup:_43.4_=E2=86=92_44.0?=
+Date: Tue, 22 Nov 2022 18:32:32 +0000
+Message-ID: <202384.patch.b492a2c69877@nixpkgs.nixlore.dev>
 In-Reply-To: <202384@nixpkgs.nixlore.dev>
 References: <202384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202384/commits/2fdf1f390340daf5ad815e6110b7ac7710af84f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202384/commits/b492a2c6987751b44611feb2d5115dab26df2e7d
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gucharmap/-/compare/15.0.1...15.0.2
+https://gitlab.gnome.org/World/deja-dup/-/compare/43.4...44.0
 ---
- pkgs/desktops/gnome/core/gucharmap/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/applications/backup/deja-dup/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gucharmap/default.nix b/pkgs/desktops/gnome/core/gucharmap/default.nix
-index a98d9f2ceea7..c822605cf3e6 100644
---- a/pkgs/desktops/gnome/core/gucharmap/default.nix
-+++ b/pkgs/desktops/gnome/core/gucharmap/default.nix
-@@ -45,7 +45,7 @@ let
-   };
- in stdenv.mkDerivation rec {
-   pname = "gucharmap";
--  version = "15.0.1";
-+  version = "15.0.2";
+diff --git a/pkgs/applications/backup/deja-dup/default.nix b/pkgs/applications/backup/deja-dup/default.nix
+index 9055b46284c0..afe3cde3a596 100644
+--- a/pkgs/applications/backup/deja-dup/default.nix
++++ b/pkgs/applications/backup/deja-dup/default.nix
+@@ -22,14 +22,14 @@
  
-   outputs = [ "out" "lib" "dev" "devdoc" ];
+ stdenv.mkDerivation rec {
+   pname = "deja-dup";
+-  version = "43.4";
++  version = "44.0";
  
-@@ -54,7 +54,7 @@ in stdenv.mkDerivation rec {
-     owner = "GNOME";
-     repo = "gucharmap";
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "World";
+     repo = pname;
      rev = version;
--    sha256 = "sha256-uVXWgnNpPcky9N3FXkDu5oaqaEALECooFnf43Ed+zTY=";
-+    sha256 = "sha256-QoHLMq3U/BvpCFKttxLo0qs2xmZ/pCqPjsgq/MMWNbo=";
+-    sha256 = "sha256-8eqrBQrMvS4cta5RP0ibo4Zc3B8hlkftxaRyvb6JuEY=";
++    sha256 = "sha256-dIH6VPgzJxvXEUtPAYQzpQ8I9R9MwsfeylV25ASfW/k=";
    };
  
-   nativeBuildInputs = [
-@@ -90,7 +90,9 @@ in stdenv.mkDerivation rec {
-   doCheck = true;
- 
-   postPatch = ''
--    patchShebangs data/meson_desktopfile.py gucharmap/gen-guch-unicode-tables.pl gucharmap/meson_compileschemas.py
-+    patchShebangs \
-+      data/meson_desktopfile.py \
-+      gucharmap/gen-guch-unicode-tables.pl
-   '';
- 
-   passthru = {
+   patches = [
