@@ -1,63 +1,41 @@
-From: "Sirio Balmelli" <sirio@b-ad.ch>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] passphraseme: init at 0.1.5
-Date: Tue, 22 Nov 2022 10:19:08 +0000
-Message-ID: <202329.patch.633691dd2aa1@nixpkgs.nixlore.dev>
-In-Reply-To: <202329@nixpkgs.nixlore.dev>
-References: <202329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cpu-x: 4.5.1 -> 4.5.2
+Date: Tue, 22 Nov 2022 10:24:39 +0000
+Message-ID: <202330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202329/commits/633691dd2aa1b0b103f2b5ed582d1289a52acbde
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202330
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
----
- .../misc/passphraseme/default.nix             | 23 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/applications/misc/passphraseme/default.nix
+###### Description of changes
 
-diff --git a/pkgs/applications/misc/passphraseme/default.nix b/pkgs/applications/misc/passphraseme/default.nix
-new file mode 100644
-index 000000000000..942bef1a6dca
---- /dev/null
-+++ b/pkgs/applications/misc/passphraseme/default.nix
-@@ -0,0 +1,23 @@
-+{ lib
-+, fetchFromGitHub
-+, python3Packages
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "passphraseme";
-+  version = "0.1.5";
-+
-+  src = fetchFromGitHub {
-+    repo = pname;
-+    rev = version;
-+    owner = "micahflee";
-+    sha256 = "sha256-WBJb0ecO9dRQocPPCCzlDWR00RV9BqplZiw13WWdfYI=";
-+  };
-+
-+  meta = with lib; {
-+    description = "A quick and simple cryptographically secure script to generate high entropy passphrases using the Electronic Frontier Foundation's wordlists";
-+    homepage = "https://github.com/micahflee/passphraseme";
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ siriobalmelli ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1ddec927d953..75d784c847c3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30424,6 +30424,8 @@ with pkgs;
- 
-   passky-desktop = callPackage ../applications/misc/passky-desktop { };
- 
-+  passphraseme = callPackage ../applications/misc/passphraseme { };
-+
-   pinboard = with python3Packages; toPythonApplication pinboard;
- 
-   pinboard-notes-backup = haskell.lib.compose.justStaticExecutables haskellPackages.pinboard-notes-backup;
+Update the version, update homepage as requested by upstream, annotate a known issue with pkexec.
+
+###### Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202330
+base-commit: 10ffe1e731eb31482ec90d5b816392d472865a1d
