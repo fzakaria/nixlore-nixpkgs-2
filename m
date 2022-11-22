@@ -1,25 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dar: cleanup
-Date: Tue, 22 Nov 2022 08:00:43 +0000
-Message-ID: <202310.rc1028983242@nixpkgs.nixlore.dev>
-In-Reply-To: <202310.rc1028945204@nixpkgs.nixlore.dev>
-References: <202310@nixpkgs.nixlore.dev> <202310.rc1028945204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.phylogenetics: run full test suite
+Date: Tue, 22 Nov 2022 08:04:38 +0000
+Message-ID: <202248.c1323262464@nixpkgs.nixlore.dev>
+In-Reply-To: <202248@nixpkgs.nixlore.dev>
+References: <202248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202310#discussion_r1028983242
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202248#issuecomment-1323262464
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/dar/default.nix b/pkgs/tools/backup/dar/default.nix
-> @@ -1,41 +1,62 @@
-> -{ lib, gccStdenv, fetchurl
-> -, which
-> -, attr, e2fsprogs
-> -, curl, libargon2, librsync, libthreadar
-> -, gpgme, libgcrypt, openssl
-> -, bzip2, lz4, lzo, xz, zlib
-> -, CoreFoundation
+> Running the full test suite sounds a bit costly, isn’t it?
 
-Order is preserved. Do you mean that I add some space to separate the "groups"?
+On my laptop it takes about 18-20 seconds to build with the full suite vs 9-10 seconds previously.  Since this is a scientific package and Ocaml packages aren't even built by default on Hydra, I'd say it's acceptable.
