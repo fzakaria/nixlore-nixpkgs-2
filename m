@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python310Packages.broadlink: 0.18.2 -> 0.18.3
-Date: Tue, 22 Nov 2022 17:41:46 +0000
-Message-ID: <202335.r1190526259@nixpkgs.nixlore.dev>
-In-Reply-To: <202335@nixpkgs.nixlore.dev>
-References: <202335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] findutils: Fix the build on Android by disabling hardening
+Date: Tue, 22 Nov 2022 17:42:59 +0000
+Message-ID: <202230.merged.1669138979@nixpkgs.nixlore.dev>
+In-Reply-To: <202230@nixpkgs.nixlore.dev>
+References: <202230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202335#pullrequestreview-1190526259
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202230
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into staging as 559ae3789ada45b17c5894a028966e1686a85d6d.
