@@ -1,15 +1,17 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_julia-mono:_0.044_=E2=86=92_0.046?=
-Date: Tue, 22 Nov 2022 14:19:46 +0000
-Message-ID: <202341.c1323752110@nixpkgs.nixlore.dev>
-In-Reply-To: <202341@nixpkgs.nixlore.dev>
-References: <202341@nixpkgs.nixlore.dev>
+Subject: Re: graalvm17-ce: it's not possible to install graalvm components
+Date: Tue, 22 Nov 2022 14:20:30 +0000
+Message-ID: <202336.c1323753110@nixpkgs.nixlore.dev>
+In-Reply-To: <202336@nixpkgs.nixlore.dev>
+References: <202336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202341#issuecomment-1323752110
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202336#issuecomment-1323753110
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-💯 on those catches @SuperSandro2000 ... I ran my code through `nixpkgs-fmt` to correct the mistakes.
+We need to refactor the GraalVM to add all products as separate derivations, and merge them using something like `symlinkJoin` in one unique output.
+
+I kinda have an idea on how to do it, however have zero energy to do it right now.
