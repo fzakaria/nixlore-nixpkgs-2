@@ -1,17 +1,15 @@
-From: "dit7ya" <dit7ya@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turbo: init at 1.7.0
-Date: Tue, 22 Nov 2022 04:53:54 +0000
-Message-ID: <200788.r1189325006@nixpkgs.nixlore.dev>
-In-Reply-To: <200788@nixpkgs.nixlore.dev>
-References: <200788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.autopep8: replace toml with tomli
+Date: Tue, 22 Nov 2022 08:22:04 +0000
+Message-ID: <200578.c1323280649@nixpkgs.nixlore.dev>
+In-Reply-To: <200578@nixpkgs.nixlore.dev>
+References: <200578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200788#pullrequestreview-1189325006
-X-GitHub-Login: dit7ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200578#issuecomment-1323280649
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>
+@SFrijters: if you have time to update this PR or create a new, please do!
