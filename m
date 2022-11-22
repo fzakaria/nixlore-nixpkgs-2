@@ -1,12 +1,12 @@
 From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] shotcut: 21.09.20 -> 22.10.25
-Date: Tue, 22 Nov 2022 09:46:11 +0000
-Message-ID: <201905.rc1029099834@nixpkgs.nixlore.dev>
+Date: Tue, 22 Nov 2022 09:56:55 +0000
+Message-ID: <201905.rc1029112400@nixpkgs.nixlore.dev>
 In-Reply-To: <201905.rc1027088797@nixpkgs.nixlore.dev>
 References: <201905@nixpkgs.nixlore.dev> <201905.rc1027088797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201905#discussion_r1029099834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201905#discussion_r1029112400
 X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,12 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ jack1 SDL2 ]}"
 > -    "--prefix PATH : ${mlt}/bin"
 
- - open a video or project
- - select a clip or section
- - if necessary activate View -> Filters
- - in the Filters tab
- - click +
- - click Audio
- - there should be ~23 audio filters to choose from. without LADSPA and FREI0R there are much less filters offered
- 
-Hope this helps; I remember it was not easy to get shotcut in NixOS recognize these additional filter libs.
+`egrep -r 'mlt_service:.*(frei0r|ladspa)' ~/git/shotcut/src/qml/filters/`
