@@ -1,34 +1,31 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nomad_1_4: 1.4.2 -> 1.4.3
-Date: Tue, 22 Nov 2022 21:34:00 +0000
-Message-ID: <202427.patch.2ba4c92fab33@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nomad: 1.3 -> 1.4
+Date: Tue, 22 Nov 2022 21:34:01 +0000
+Message-ID: <202427.patch.2db65d7cd540@nixpkgs.nixlore.dev>
 In-Reply-To: <202427@nixpkgs.nixlore.dev>
 References: <202427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202427/commits/2ba4c92fab3389936f7d5a0b76a0af2030ec0190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202427/commits/2db65d7cd540deabdc4ff3256ad1c0a25f495755
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/hashicorp/nomad/releases/tag/v1.4.3
 ---
- pkgs/applications/networking/cluster/nomad/1.4.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/cluster/nomad/1.4.nix b/pkgs/applications/networking/cluster/nomad/1.4.nix
-index 5bdf975af92c..aa8ef963d8dd 100644
---- a/pkgs/applications/networking/cluster/nomad/1.4.nix
-+++ b/pkgs/applications/networking/cluster/nomad/1.4.nix
-@@ -4,7 +4,7 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 79c2c964e137..1dec0ada84c7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9646,7 +9646,7 @@ with pkgs;
  
- callPackage ./generic.nix {
-   inherit buildGoModule;
--  version = "1.4.2";
--  sha256 = "sha256-GGLy/6FgMTSZ701F0QGwcw1EFZSUMyPOlokThOTtdJg=";
--  vendorSha256 = "sha256-dd8rTGcO4GVMRuABwT4HeucZqYKxrgRUkua/bSPLNH0=";
-+  version = "1.4.3";
-+  sha256 = "sha256-GQVfrn9VlzfdIj73W3hBpHcevsXZcb6Uj808HUCZUUg=";
-+  vendorSha256 = "sha256-JQRpsQhq5r/QcgFwtnptmvnjBEhdCFrXFrTKkJioL3A=";
- }
+   noip = callPackage ../tools/networking/noip { };
+ 
+-  nomad = nomad_1_3;
++  nomad = nomad_1_4;
+ 
+   # Nomad never updates major go versions within a release series and is unsupported
+   # on Go versions that it did not ship with. Due to historic bugs when compiled
