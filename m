@@ -1,15 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mastodon regularly crashes with "rb_vm_insn_addr2insn: invalid insn address"
-Date: Tue, 22 Nov 2022 08:37:47 +0000
-Message-ID: <202215.closed.1669106267@nixpkgs.nixlore.dev>
-In-Reply-To: <202215@nixpkgs.nixlore.dev>
-References: <202215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ikill: 1.5.0 -> 1.6.0
+Date: Tue, 22 Nov 2022 08:38:33 +0000
+Message-ID: <202308.merged.1669106313@nixpkgs.nixlore.dev>
+In-Reply-To: <202308@nixpkgs.nixlore.dev>
+References: <202308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202215
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202308
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 766cc473f7a92163617808190da869357f89f6ce.
