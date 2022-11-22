@@ -1,76 +1,45 @@
 From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] dar: one list item per line
-Date: Tue, 22 Nov 2022 06:12:58 +0000
-Message-ID: <202310.patch.e1f2c492e2e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] dar: use fetchzip
+Date: Tue, 22 Nov 2022 06:12:59 +0000
+Message-ID: <202310.patch.6061e43de34e@nixpkgs.nixlore.dev>
 In-Reply-To: <202310@nixpkgs.nixlore.dev>
 References: <202310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202310/commits/e1f2c492e2e3782e3edab536536fd7a5226679db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202310/commits/6061e43de34ee4a1f4f5e431a4cbf8190f095dd0
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It's cleaner to have the source files directly rather than the tarball. fetchzip
+unpacks tarballs after fetching them.
 ---
- pkgs/tools/backup/dar/default.nix | 43 ++++++++++++++++++++++++-------
- 1 file changed, 33 insertions(+), 10 deletions(-)
+ pkgs/tools/backup/dar/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/backup/dar/default.nix b/pkgs/tools/backup/dar/default.nix
-index b6d11d4cda52..a364c4f13942 100644
+index a364c4f13942..c697bb4f20f7 100644
 --- a/pkgs/tools/backup/dar/default.nix
 +++ b/pkgs/tools/backup/dar/default.nix
-@@ -1,10 +1,24 @@
--args @ { lib, stdenv, llvmPackages_12, fetchurl
--, which
--, attr, e2fsprogs
--, curl, libargon2, librsync, libthreadar
--, gpgme, libgcrypt, openssl
--, bzip2, lz4, lzo, xz, zlib
--, CoreFoundation
-+args @ {
-+  lib,
-+  stdenv,
-+  llvmPackages_12, # Anything newer than 11
-+  fetchurl,
-+  which,
-+  attr,
-+  e2fsprogs,
-+  curl,
-+  libargon2,
-+  librsync,
-+  libthreadar,
-+  gpgme,
-+  libgcrypt,
-+  openssl,
-+  bzip2,
-+  lz4,
-+  lzo,
-+  xz,
-+  zlib,
-+  CoreFoundation,
- }:
+@@ -2,7 +2,7 @@ args @ {
+   lib,
+   stdenv,
+   llvmPackages_12, # Anything newer than 11
+-  fetchurl,
++  fetchzip,
+   which,
+   attr,
+   e2fsprogs,
+@@ -31,9 +31,9 @@ stdenv.mkDerivation rec {
+   version = "2.7.7";
+   pname = "dar";
  
- let
-@@ -27,9 +41,18 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ which ];
+-  src = fetchurl {
++  src = fetchzip {
+     url = "mirror://sourceforge/dar/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-wD4vUu/WWi8Ee2C77aJGDLUlFl4b4y8RC2Dgzs4/LMk=";
++    sha256 = "sha256-643hU28Vl0QaqdKoKdQ1Z/j5drE59/jw5xkVO/g+MSw=";
+   };
  
-   buildInputs = [
--    curl librsync libthreadar
--    gpgme libargon2 libgcrypt openssl
--    bzip2 lz4 lzo xz zlib
-+    curl
-+    librsync
-+    libthreadar
-+    gpgme
-+    libargon2
-+    libgcrypt
-+    openssl
-+    bzip2
-+    lz4
-+    lzo
-+    xz
-+    zlib
-   ] ++ lib.optionals stdenv.isLinux [
-     attr
-     e2fsprogs
+   outputs = [ "out" "dev" ];
