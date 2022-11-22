@@ -1,19 +1,27 @@
-From: "jrgiacone" <jrgiacone@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Fixes xcb error from qt, had to reenable WrapQtApps
-Date: Tue, 22 Nov 2022 17:59:47 +0000
-Message-ID: <200782.c1324052487@nixpkgs.nixlore.dev>
-In-Reply-To: <200782@nixpkgs.nixlore.dev>
-References: <200782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dmenu-rs: add package
+Date: Tue, 22 Nov 2022 19:45:02 +0000
+Message-ID: <200977.rc1029755865@nixpkgs.nixlore.dev>
+In-Reply-To: <200977.rc1027369844@nixpkgs.nixlore.dev>
+References: <200977@nixpkgs.nixlore.dev> <200977.rc1027369844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200782#issuecomment-1324052487
-X-GitHub-Login: jrgiacone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200977#discussion_r1029755865
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't really have the time right now to debug custom plasma setups.
+> diff --git a/pkgs/applications/misc/dmenu-rs/default.nix b/pkgs/applications/misc/dmenu-rs/default.nix
+> @@ -0,0 +1,111 @@
+> [...]
+> +  # probably possible to get an X server running in the build but seems hard.
+> +  doCheck = false;
+> +  checkPhase = ''
+> +    make test
+> +  '';
+> +
+> +  RUST_BACKTRACE = "full";
+> +  LIBCLANG_PATH = "${libclang.lib}/lib";
 
-It's not really a custom plasma set up, it is a lack of plasma, meaning just a window manager such is hyprland, i3, sway, etc. KDE plasma is a desktop environment.
-
-I'll keep trying to play with it, but nothing I am adding makes the icon show up, I checked the arch package builds and even the source compiling. I guess i just dont know where to start
+to provide clang and the right flags to bindgen, use rustPlaftorm.bindgenHook instead.
