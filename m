@@ -1,132 +1,167 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] evcc: init at 0.107.1
-Date: Tue, 22 Nov 2022 00:19:08 +0000
-Message-ID: <202273.patch.19baff37e0c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/evcc: init
+Date: Tue, 22 Nov 2022 00:19:09 +0000
+Message-ID: <202273.patch.6fede9e79b89@nixpkgs.nixlore.dev>
 In-Reply-To: <202273@nixpkgs.nixlore.dev>
 References: <202273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202273/commits/19baff37e0c2e699ffd000bfe49bdd039a1011e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202273/commits/6fede9e79b890b2ab0e704170ab5b4bd09f25274
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cc8681b2c718472614196b0424cdc47761c5d5a0)
+(cherry picked from commit 36f58b687c48494e6f849f0bb816b5d4fcdc30f4)
 ---
- pkgs/servers/home-automation/evcc/default.nix | 92 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 94 insertions(+)
- create mode 100644 pkgs/servers/home-automation/evcc/default.nix
+ .../from_md/release-notes/rl-2211.section.xml | 10 ++
+ .../manual/release-notes/rl-2211.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ .../modules/services/home-automation/evcc.nix | 92 +++++++++++++++++++
+ 4 files changed, 105 insertions(+)
+ create mode 100644 nixos/modules/services/home-automation/evcc.nix
 
-diff --git a/pkgs/servers/home-automation/evcc/default.nix b/pkgs/servers/home-automation/evcc/default.nix
+diff --git a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+index e681e33d71c0..28e61404776a 100644
+--- a/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
++++ b/nixos/doc/manual/from_md/release-notes/rl-2211.section.xml
+@@ -278,6 +278,16 @@
+           <link linkend="opt-services.prometheus.sachet.enable">services.prometheus.sachet</link>.
+         </para>
+       </listitem>
++      <listitem>
++        <para>
++          <link xlink:href="https://evcc.io">EVCC</link> is an EV charge
++          controller with PV integration. It supports a multitude of
++          chargers, meters, vehicle APIs and more and ties that together
++          with a well-tested backend and a lightweight web frontend.
++          Available as
++          <link linkend="opt-services.evcc.enable">services.evcc</link>.
++        </para>
++      </listitem>
+       <listitem>
+         <para>
+           <link xlink:href="https://github.com/leetronics/infnoise">infnoise</link>,
+diff --git a/nixos/doc/manual/release-notes/rl-2211.section.md b/nixos/doc/manual/release-notes/rl-2211.section.md
+index f08d17a7dfc0..e0336276e8fe 100644
+--- a/nixos/doc/manual/release-notes/rl-2211.section.md
++++ b/nixos/doc/manual/release-notes/rl-2211.section.md
+@@ -98,6 +98,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - [Sachet](https://github.com/messagebird/sachet/), an SMS alerting tool for the Prometheus Alertmanager. Available as [services.prometheus.sachet](#opt-services.prometheus.sachet.enable).
+ 
++- [EVCC](https://evcc.io) is an EV charge controller with PV integration. It supports a multitude of chargers, meters, vehicle APIs and more and ties that together with a well-tested backend and a lightweight web frontend. Available as [services.evcc](#opt-services.evcc.enable).
++
+ - [infnoise](https://github.com/leetronics/infnoise), a hardware True Random Number Generator dongle.
+   Available as [services.infnoise](options.html#opt-services.infnoise.enable).
+ 
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 2a23a32eaba6..bc5f6f1d76cd 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -491,6 +491,7 @@
+   ./services/hardware/vdr.nix
+   ./services/home-automation/home-assistant.nix
+   ./services/home-automation/zigbee2mqtt.nix
++  ./services/home-automation/evcc.nix
+   ./services/logging/SystemdJournal2Gelf.nix
+   ./services/logging/awstats.nix
+   ./services/logging/filebeat.nix
+diff --git a/nixos/modules/services/home-automation/evcc.nix b/nixos/modules/services/home-automation/evcc.nix
 new file mode 100644
-index 000000000000..feb0180cc4cb
+index 000000000000..c12ba9d0c1e2
 --- /dev/null
-+++ b/pkgs/servers/home-automation/evcc/default.nix
++++ b/nixos/modules/services/home-automation/evcc.nix
 @@ -0,0 +1,92 @@
 +{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+, fetchNpmDeps
-+, cacert
-+, go
-+, git
-+, enumer
-+, mockgen
-+, nodejs
-+, npmHooks
-+, nix-update-script
-+, stdenv
++, pkgs
++, config
++, ...
 +}:
 +
-+buildGoModule rec {
-+  pname = "evcc";
-+  version = "0.107.1";
++with lib;
 +
-+  src = fetchFromGitHub {
-+    owner = "evcc-io";
-+    repo = pname;
-+    rev = version;
-+    hash = "sha256-Yu7ebZ6WkLpdvmg7H9A1Sveyu9SRuQ+78gFrCZrYhCU=";
-+  };
++let
++  cfg = config.services.evcc;
 +
-+  vendorHash = "sha256-10W1BNHcdP77m7lJ/mc+jQeUigoUid3K0wI4bUm5y+s=";
++  format = pkgs.formats.yaml {};
++  configFile = format.generate "evcc.yml" cfg.settings;
 +
-+  npmDeps = fetchNpmDeps {
-+    inherit src;
-+    hash = "sha256-+l5LuxJAjrTvOL5XEQ4OIktdupSpn6IqrNX5x4MRmNw=";
-+  };
++  package = pkgs.evcc;
++in
 +
-+  nativeBuildInputs = [
-+    nodejs
-+    npmHooks.npmConfigHook
-+  ];
++{
++  meta.maintainers = with lib.maintainers; [ hexa ];
 +
-+  overrideModAttrs = _: {
-+    nativeBuildInputs = [
-+      enumer
-+      go
-+      git
-+      cacert
-+      mockgen
-+    ];
++  options.services.evcc = with types; {
++    enable = mkEnableOption (lib.mdDoc "EVCC, the extensible EV Charge Controller with PV integration");
 +
-+    preBuild = ''
-+      make assets
-+    '';
-+  };
++    extraArgs = mkOption {
++      type = listOf str;
++      default = [];
++      description = lib.mdDoc ''
++        Extra arguments to pass to the evcc executable.
++      '';
++    };
 +
-+  tags = [
-+    "release"
-+  ];
++    settings = mkOption {
++      type = format.type;
++      description = lib.mdDoc ''
++        evcc configuration as a Nix attribute set.
 +
-+  ldflags = [
-+    "-X github.com/evcc-io/evcc/server.Version=${version}"
-+    "-X github.com/evcc-io/evcc/server.Commit=${src.rev}"
-+    "-s"
-+    "-w"
-+  ];
-+
-+  npmInstallFlags = [
-+    "--legacy-peer-deps"
-+  ];
-+
-+  preBuild = ''
-+    make ui
-+  '';
-+
-+  doCheck = !stdenv.isDarwin; # tries to bind to local network, doesn't work in darwin sandbox
-+
-+  preCheck = ''
-+    # requires network access
-+    rm meter/template_test.go
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script {
-+      attrPath = pname;
++        Check for possible options in the sample [evcc.dist.yaml](https://github.com/andig/evcc/blob/${package.version}/evcc.dist.yaml].
++      '';
 +    };
 +  };
 +
-+  meta = with lib; {
-+    description = "EV Charge Controller";
-+    homepage = "https://evcc.io";
-+    changelog = "https://github.com/andig/evcc/releases/tag/${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ hexa ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 56d641b3904b..f8aeb372c76f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6450,6 +6450,8 @@ with pkgs;
- 
-   ettercap = callPackage ../applications/networking/sniffers/ettercap { };
- 
-+  evcc = callPackage ../servers/home-automation/evcc { };
++  config = mkIf cfg.enable {
++    systemd.services.evcc = {
++      after = [
++        "network-online.target"
++        "mosquitto.target"
++      ];
++      wantedBy = [
++        "multi-user.target"
++      ];
 +
-   eventstat = callPackage ../os-specific/linux/eventstat { };
- 
-   evillimiter = python3Packages.callPackage ../tools/networking/evillimiter { };
++      serviceConfig = {
++        ExecStart = "${package}/bin/evcc --config ${configFile} ${escapeShellArgs cfg.extraArgs}";
++        CapabilityBoundingSet = [ "" ];
++        DeviceAllow = [
++          "char-ttyUSB"
++        ];
++        DevicePolicy = "closed";
++        DynamicUser = true;
++        LockPersonality = true;
++        MemoryDenyWriteExecute = true;
++        RestrictAddressFamilies = [
++          "AF_INET"
++          "AF_INET6"
++          "AF_UNIX"
++        ];
++        RestrictNamespaces = true;
++        RestrictRealtime = true;
++        PrivateTmp = true;
++        PrivateUsers = true;
++        ProcSubset = "pid";
++        ProtectClock = true;
++        ProtectControlGroups= true;
++        ProtectHome = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectProc = "invisible";
++        SystemCallArchitectures = "native";
++        SystemCallFilter = [
++          "@system-service"
++          "~@privileged"
++        ];
++        UMask = "0077";
++        User = "evcc";
++      };
++    };
++  };
++
++  meta.buildDocsInSandbox = false;
++}
