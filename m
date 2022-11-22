@@ -1,16 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix fails to build on Hydra (aarch64-darwin)
-Date: Tue, 22 Nov 2022 10:41:16 +0000
-Message-ID: <202251.c1323467679@nixpkgs.nixlore.dev>
-In-Reply-To: <202251@nixpkgs.nixlore.dev>
-References: <202251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clib: 2.8.1 -> 2.8.2
+Date: Tue, 22 Nov 2022 10:41:34 +0000
+Message-ID: <202253.r1189804925@nixpkgs.nixlore.dev>
+In-Reply-To: <202253@nixpkgs.nixlore.dev>
+References: <202253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202251#issuecomment-1323467679
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202253#pullrequestreview-1189804925
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It succeeded after restarting.  (so the log above got overwritten, too)
-We also had some transient failure on `x86_64-linux`.
+Approved.
+
+Result of `nixpkgs-review pr 202253` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- clib
+
+Reviewed-by: viraptor <viraptor@users.noreply.github.com>
