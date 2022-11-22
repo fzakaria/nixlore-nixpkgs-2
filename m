@@ -1,15 +1,15 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-keyring: add a patch to fix 100% CPU usage regression
-Date: Tue, 22 Nov 2022 11:18:40 +0000
-Message-ID: <202315.closed.1669115920@nixpkgs.nixlore.dev>
-In-Reply-To: <202315@nixpkgs.nixlore.dev>
-References: <202315@nixpkgs.nixlore.dev>
+Subject: Re: pam_p11 broken in 22.11
+Date: Tue, 22 Nov 2022 11:29:33 +0000
+Message-ID: <202312.c1323524768@nixpkgs.nixlore.dev>
+In-Reply-To: <202312@nixpkgs.nixlore.dev>
+References: <202312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202315
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202312#issuecomment-1323524768
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Can you open a pull request with that patch?
