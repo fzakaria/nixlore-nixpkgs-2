@@ -1,21 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: HandBrake: missing GStreamer dependency library when previewing an encode
-Date: Tue, 22 Nov 2022 04:51:53 +0000
-Message-ID: <191934.c1323060582@nixpkgs.nixlore.dev>
-In-Reply-To: <191934@nixpkgs.nixlore.dev>
-References: <191934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] btrbk: Use sudo or doas based on configuration
+Date: Tue, 22 Nov 2022 19:53:25 +0000
+Message-ID: <191974.c1324170183@nixpkgs.nixlore.dev>
+In-Reply-To: <191974@nixpkgs.nixlore.dev>
+References: <191974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/191934#issuecomment-1323060582
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/191974#issuecomment-1324170183
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Launching it from the command line also reveals this:
-```console
-$ ghb 
-** Message: 12:49:25.242: Couldn't initialize gstreamer. Disabling live preview.
-```
+> And I honestly am not able to see how to fulfill that expectation without actually implementing the support and then deleting half of it, so someone in the future with that use case can figure that half out for themselves again.
 
-I haven't used handbrake in ages, so I'm probably not going to be looking at this any time soon.
+my bad I had only seen "throw when neither sudo nor doas" and not the fact that it is required to compute the right flag for ssh. You need to choose for ssh support, and without ssh support since nix is lazy the throw will not be evaluated.
