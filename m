@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yubioath-desktop unable to import 'yubikey' Python module
-Date: Tue, 22 Nov 2022 20:24:19 +0000
-Message-ID: <202295.c1324199056@nixpkgs.nixlore.dev>
-In-Reply-To: <202295@nixpkgs.nixlore.dev>
-References: <202295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: add libglvnd and fix electron flags
+Date: Tue, 22 Nov 2022 20:26:33 +0000
+Message-ID: <202352.c1324203291@nixpkgs.nixlore.dev>
+In-Reply-To: <202352@nixpkgs.nixlore.dev>
+References: <202352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202295#issuecomment-1324199056
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202352#issuecomment-1324203291
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like upstream has deprecated this package in favor of: https://github.com/Yubico/yubioath-flutter
+Not entirely sure, I didn't have a black screen before.
