@@ -1,15 +1,15 @@
-From: "ck3mp3r" <ck3mp3r@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerTools buildImage and streamLayeredImage ignores architecture in config
-Date: Tue, 22 Nov 2022 09:54:11 +0000
-Message-ID: <200725.c1323394333@nixpkgs.nixlore.dev>
-In-Reply-To: <200725@nixpkgs.nixlore.dev>
-References: <200725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpu-x: 4.5.1 -> 4.5.2
+Date: Tue, 22 Nov 2022 10:25:02 +0000
+Message-ID: <201025.c1323433519@nixpkgs.nixlore.dev>
+In-Reply-To: <201025@nixpkgs.nixlore.dev>
+References: <201025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/200725#issuecomment-1323394333
-X-GitHub-Login: ck3mp3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201025#issuecomment-1323433519
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As the architecture setting doesn't seem to end up in the config section of the actual manifest, I have decided to add it to the buildImage and streamLayeredImage functions themselves. There is a PR waiting to be merged to fix this issue. #201902
+Replaced by #202330
