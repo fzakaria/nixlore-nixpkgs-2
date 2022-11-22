@@ -1,43 +1,43 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "jkozak" <jkozak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cpu-x: update homepage and annotate a known issue
-Date: Tue, 22 Nov 2022 10:24:41 +0000
-Message-ID: <202330.patch.ee04a188bd7d@nixpkgs.nixlore.dev>
-In-Reply-To: <202330@nixpkgs.nixlore.dev>
-References: <202330@nixpkgs.nixlore.dev>
+Subject: bun fails at startup
+Date: Tue, 22 Nov 2022 10:25:08 +0000
+Message-ID: <202331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202330/commits/ee04a188bd7db2443e9d2a1eb5376475bf57d5dd
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202331
+X-GitHub-Login: jkozak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/cpu-x/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+### Describe the bug
+bun fails at startup
 
-diff --git a/pkgs/applications/misc/cpu-x/default.nix b/pkgs/applications/misc/cpu-x/default.nix
-index 9b27e434c440..197e7ec86d08 100644
---- a/pkgs/applications/misc/cpu-x/default.nix
-+++ b/pkgs/applications/misc/cpu-x/default.nix
-@@ -9,6 +9,11 @@
- , libXtst
- }:
- 
-+# Known issues:
-+# - The daemon can't be started from the GUI, because pkexec requires a shell
-+#   registered in /etc/shells. The nix's bash is not in there when running
-+#   cpu-x from nixpkgs.
-+
- stdenv.mkDerivation rec {
-   pname = "cpu-x";
-   version = "4.5.2";
-@@ -40,7 +45,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "Free software that gathers information on CPU, motherboard and more";
--    homepage = src.meta.homepage;
-+    homepage = "https://thetumultuousunicornofdarkness.github.io/CPU-X";
-     license = licenses.gpl3Plus;
-     platforms = [ "x86_64-linux" ];
-     maintainers = with maintainers; [ viraptor ];
+### Steps To Reproduce
+```console
+$ nix-shell -p bun
+
+[nix-shell:~]$ bun
+Illegal instruction (core dumped)
+```
+### Expected behavior
+bun starts
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.79, NixOS, 22.05 (Quokka), 22.05.4274.cf63ade6f74`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.8.1`
+ - channels(jk): `""`
+ - channels(root): `"nixos-22.05, nixos-unstable"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/202331
