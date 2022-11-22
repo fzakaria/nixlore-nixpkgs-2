@@ -1,19 +1,15 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libcxx: link correct libcxxabi version
-Date: Tue, 22 Nov 2022 13:16:36 +0000
-Message-ID: <201268.c1323664450@nixpkgs.nixlore.dev>
-In-Reply-To: <201268@nixpkgs.nixlore.dev>
-References: <201268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cemu: 2.0-13 -> 2.0-17
+Date: Tue, 22 Nov 2022 13:30:09 +0000
+Message-ID: <201077.merged.1669123809@nixpkgs.nixlore.dev>
+In-Reply-To: <201077@nixpkgs.nixlore.dev>
+References: <201077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201268#issuecomment-1323664450
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/201077
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It might make sense to switch to native bootstrapping instead. On Hydra side we don't even have native x86_64-darwin anymore but just rosetta emulation.
-
-@vcunat I took as stab at this in #202347, but think it requires a little bit more work.
-
-Even if it worked first try, I think having both fixes doesn't hurt. 🙂
+Merged into master as bbc897272f4fdef7f9649594b45738b91bc4bd42.
