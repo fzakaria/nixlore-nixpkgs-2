@@ -1,36 +1,22 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "vivlim" <vivlim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upx: 3.96 -> 4.0.1
-Date: Tue, 22 Nov 2022 22:32:37 +0000
-Message-ID: <202254.c1324325438@nixpkgs.nixlore.dev>
-In-Reply-To: <202254@nixpkgs.nixlore.dev>
-References: <202254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mastodon: Allow configuring sidekiq processes
+Date: Tue, 22 Nov 2022 22:40:13 +0000
+Message-ID: <202408.rc1029884927@nixpkgs.nixlore.dev>
+In-Reply-To: <202408.rc1029873462@nixpkgs.nixlore.dev>
+References: <202408@nixpkgs.nixlore.dev> <202408.rc1029873462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202254#issuecomment-1324325438
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202408#discussion_r1029884927
+X-GitHub-Login: vivlim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> teensyduino
+> diff --git a/nixos/modules/services/web-apps/mastodon.nix b/nixos/modules/services/web-apps/mastodon.nix
+> @@ -100,6 +100,36 @@ let
+>      eval -- "\$@"
+>    '';
+>  
+> +  sidekiqUnits = lib.attrsets.mapAttrs' (name: processCfg:
 
-Looks like at least for this package `upx` produces something undecompressable, can you have a  look?
-
-```
-BUILD SUCCESSFUL
-Total time: 24 seconds
-buildPhase completed in 35 seconds
-@nix { "action": "setPhase", "phase": "glibPreInstallPhase" }
-glibPreInstallPhase
-@nix { "action": "setPhase", "phase": "installPhase" }
-installing
-                       Ultimate Packer for eXecutables
-                          Copyright (C) 1996 - 2022
-UPX 4.0.1       Markus Oberhumer, Laszlo Molnar & John Reiser   Nov 16th 2022
-
-        File size         Ratio      Format      Name
-   --------------------   ------   -----------   -----------
-upx: ./TeensyduinoInstall.linux64: Exception: compressed data violation
-
-Unpacked 1 file: 0 ok, 1 error.
-```
+thanks!
