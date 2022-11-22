@@ -1,32 +1,27 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsidplayfp: 2.4.0 -> 2.4.1
-Date: Tue, 22 Nov 2022 18:51:08 +0000
-Message-ID: <202271.r1190621846@nixpkgs.nixlore.dev>
-In-Reply-To: <202271@nixpkgs.nixlore.dev>
-References: <202271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dar: cleanup
+Date: Tue, 22 Nov 2022 18:52:36 +0000
+Message-ID: <202310.rc1029714516@nixpkgs.nixlore.dev>
+In-Reply-To: <202310.rc1029654521@nixpkgs.nixlore.dev>
+References: <202310@nixpkgs.nixlore.dev> <202310.rc1029654521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202271#pullrequestreview-1190621846
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202310#discussion_r1029714516
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/backup/dar/default.nix b/pkgs/tools/backup/dar/default.nix
+> @@ -47,20 +45,18 @@ stdenv.mkDerivation rec {
+> [...]
+> +  hardeningDisable = [ "format" ];
+> +
+>    postInstall = ''
+>      # Disable html help
+>      rm -r "$out"/share/dar
+>    '';
+>  
+> -  enableParallelBuilding = true;
 
-Result of `nixpkgs-review pr 202271` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- audacious (audaciousQt5)
-- audacious-plugins
-- gjay
-- libsidplayfp
-- qmplay2
-- sidplayfp
-
-Audio playback tested via sidplayfp.
-
-Only commit in this is a memory leak fix & affected package count is small, seems fine for backport to me: https://github.com/libsidplayfp/libsidplayfp/commit/95d5008b7d738cc94220e9ce7a9c903987ba1f3e
-
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+Oh! I thought that option was always enabled by default and that's why I removed it. Nice catch.
