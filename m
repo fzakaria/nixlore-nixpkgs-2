@@ -1,41 +1,65 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] typeshare: init at 1.0.0
-Date: Tue, 22 Nov 2022 18:17:01 +0000
-Message-ID: <202381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] typeshare: init at 1.0.0
+Date: Tue, 22 Nov 2022 18:17:02 +0000
+Message-ID: <202381.patch.da31e2c1b725@nixpkgs.nixlore.dev>
+In-Reply-To: <202381@nixpkgs.nixlore.dev>
+References: <202381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202381/commits/da31e2c1b725de78d5fcf4125962e595ce4e3b16
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Description of changes
-
-https://github.com/1password/typeshare
-
-###### Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] For non-Linux: Is `sandbox = true` set in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://nixos.org/manual/nixpkgs/unstable/#sec-package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [22.11 Release Notes (or backporting 22.05 Release notes)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#generating-2211-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-  - [ ] (Release notes changes) Ran `nixos/doc/manual/md-to-db.sh` to update generated release notes
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/202381
-base-commit: 2788904d26dda6cfa1921c5abb7a2466ffe3cb8c
+ .../tools/rust/typeshare/default.nix          | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/tools/rust/typeshare/default.nix
+
+diff --git a/pkgs/development/tools/rust/typeshare/default.nix b/pkgs/development/tools/rust/typeshare/default.nix
+new file mode 100644
+index 000000000000..2dc405b85134
+--- /dev/null
++++ b/pkgs/development/tools/rust/typeshare/default.nix
+@@ -0,0 +1,27 @@
++{ lib, rustPlatform, fetchCrate }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "typeshare";
++  version = "1.0.0";
++
++  src = fetchCrate {
++    inherit version;
++    pname = "typeshare-cli";
++    sha256 = "sha256-KDmE5f9B2lNVbjdF8d81NTJIwpvPhsoLMA8w7iYIIl8=";
++  };
++
++  cargoSha256 = "sha256-b983tSue9WHkPrcIhp5QSjwj+lESURUYueebjXUWMJY=";
++
++  buildFeatures = [ "go" ];
++
++  postInstall = ''
++    ln -s $out/bin/typeshare{-cli,}
++  '';
++
++  meta = with lib; {
++    description = "Command Line Tool for generating language files with typeshare";
++    homepage = "https://github.com/1password/typeshare";
++    license = with licenses; [ asl20 /* or */ mit ];
++    maintainers = with maintainers; [ figsoda ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 48a0ec0c45a6..925732c0a143 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15245,6 +15245,7 @@ with pkgs;
+     openssl = openssl_1_1;
+   };
+   rusty-man = callPackage ../development/tools/rust/rusty-man { };
++  typeshare = callPackage ../development/tools/rust/typeshare { };
+ 
+   sagittarius-scheme = callPackage ../development/compilers/sagittarius-scheme {};
+ 
