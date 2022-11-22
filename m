@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python310Packages.debian: 0.1.48 -> 0.1.49
-Date: Tue, 22 Nov 2022 13:15:39 +0000
-Message-ID: <202349.patch.509349900629@nixpkgs.nixlore.dev>
-In-Reply-To: <202349@nixpkgs.nixlore.dev>
-References: <202349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bob: 0.7.0 -> 0.7.1
+Date: Tue, 22 Nov 2022 13:16:59 +0000
+Message-ID: <202117.merged.1669123019@nixpkgs.nixlore.dev>
+In-Reply-To: <202117@nixpkgs.nixlore.dev>
+References: <202117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202349/commits/509349900629c455c84d79f3dbadf7580ab3e934
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202117
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/debian/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/debian/default.nix b/pkgs/development/python-modules/debian/default.nix
-index ad5f56368f1f..5fa306d651b0 100644
---- a/pkgs/development/python-modules/debian/default.nix
-+++ b/pkgs/development/python-modules/debian/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "python-debian";
--  version = "0.1.48";
-+  version = "0.1.49";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.5";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-YtUFR9BqVjjOHF6A19cB3fFpY7QHr89b3IPH3k25T3w=";
-+    hash = "sha256-jPZ3ow28tL56mVNsF+ETCKgnpNIgKNxZpn9sbdPw9Yw=";
-   };
- 
-   propagatedBuildInputs = [
+Merged into master as 1c69eed53938c3e145312aeea1a72766b0eb4e62.
