@@ -1,29 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_martin:_0.5.0_=E2=86=92_0.6.1?=
-Date: Tue, 22 Nov 2022 13:32:15 +0000
-Message-ID: <202221.rc1029331550@nixpkgs.nixlore.dev>
-In-Reply-To: <202221.patch.6b3271ebeed4@nixpkgs.nixlore.dev>
-References: <202221@nixpkgs.nixlore.dev> <202221.patch.6b3271ebeed4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] teamviewer: 15.29.7 -> 15.35.7
+Date: Tue, 22 Nov 2022 13:37:07 +0000
+Message-ID: <202323.rc1029337184@nixpkgs.nixlore.dev>
+In-Reply-To: <202323.rc1029318793@nixpkgs.nixlore.dev>
+References: <202323@nixpkgs.nixlore.dev> <202323.rc1029318793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202221#discussion_r1029331550
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202323#discussion_r1029337184
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/geospatial/martin/default.nix b/pkgs/servers/geospatial/martin/default.nix
-> @@ -2,31 +2,26 @@
-> [...]
->      description = "Blazing fast and lightweight PostGIS vector tiles server";
-> -    homepage = "https://martin.urbica.co/";
-> -    license = licenses.mit;
-> +    homepage = "https://martin.maplibre.org/";
-> +    license = with licenses; [ mit /* or */ asl20 ];
->      maintainers = with maintainers; [ sikmir ];
-> -    platforms = with platforms; linux ++ darwin;
-> +    platforms = with platforms; unix;
+> diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
+> @@ -21,19 +39,36 @@ mkDerivation rec {
+>    '';
+>  
+>    nativeBuildInputs = [ autoPatchelfHook makeWrapper wrapQtAppsHook ];
+> -  buildInputs = [ dbus getconf qtbase qtwebkit qtwebengine qtx11extras libX11 ];
+> -  propagatedBuildInputs = [ qtquickcontrols ];
+> +  buildInputs = [ dbus getconf qtbase qtwebengine qtx11extras libX11 icu63 ];
 
-```suggestion
-```
-That is the default for buildRustPackage
+good point. Only some are used for autopatchelf. I removed the unnecessary ones
