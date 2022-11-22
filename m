@@ -1,40 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pip-audit: 2.4.5 -> 2.4.6
-Date: Tue, 22 Nov 2022 17:55:24 +0000
-Message-ID: <202374.patch.7478ccb19310@nixpkgs.nixlore.dev>
-In-Reply-To: <202374@nixpkgs.nixlore.dev>
-References: <202374@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-22.11]_Revert_"lib/trivial:_fix_'?= =?utf-8?q?error:_cannot_decode_virtual_path_'/nix/sto=E2=80=A6?=
+Date: Tue, 22 Nov 2022 17:55:34 +0000
+Message-ID: <202375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202374/commits/7478ccb19310121a97245c7c1ba5b95a5351b6c5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202375
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pypa/pip-audit/releases/tag/v2.4.6
----
- pkgs/development/tools/pip-audit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-22.11`, triggered by a label in #202370.
 
-diff --git a/pkgs/development/tools/pip-audit/default.nix b/pkgs/development/tools/pip-audit/default.nix
-index 13b330b4217c..f787cbe864a7 100644
---- a/pkgs/development/tools/pip-audit/default.nix
-+++ b/pkgs/development/tools/pip-audit/default.nix
-@@ -25,14 +25,14 @@ with py.pkgs;
- 
- buildPythonApplication rec {
-   pname = "pip-audit";
--  version = "2.4.5";
-+  version = "2.4.6";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "trailofbits";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-S3v2utDLZOY7RXOnMQV8Zo7h6vMPyiwlws/EftXFpTM=";
-+    hash = "sha256-GArssIXq7htxQLitAjkdQYrtH6YDECptRL2iy4TZmy0=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202375
+base-commit: dfdea0f6f2ded5ad8c056cbd27275b3e241afe14
