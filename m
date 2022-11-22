@@ -1,12 +1,12 @@
 From: "Madouura" <Madouura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/tests: add ROCm and amdvlk tests
-Date: Tue, 22 Nov 2022 15:38:52 +0000
-Message-ID: <200757.rc1029496699@nixpkgs.nixlore.dev>
-In-Reply-To: <200757.patch.fded5825fde7@nixpkgs.nixlore.dev>
-References: <200757@nixpkgs.nixlore.dev> <200757.patch.fded5825fde7@nixpkgs.nixlore.dev>
+Date: Tue, 22 Nov 2022 15:40:12 +0000
+Message-ID: <200757.rc1029498716@nixpkgs.nixlore.dev>
+In-Reply-To: <200757.rc1029496699@nixpkgs.nixlore.dev>
+References: <200757@nixpkgs.nixlore.dev> <200757.rc1029496699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200757#discussion_r1029496699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/200757#discussion_r1029498716
 X-GitHub-Login: Madouura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  meta = with lib.maintainers; {
 > +    maintainers = [ Flakebi ];
 
-May want to change this and the other new ``meta.maintainers`` added to ``teams.rocm.members``.
+In an upcoming PR I'll be changing pretty much all the ROCm-related packages to ``teams.rocm.members``. (+ old maintainers not already in the team)
