@@ -1,15 +1,21 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python310Packages.bellows: 0.34.3 -> 0.34.4
-Date: Tue, 22 Nov 2022 12:05:34 +0000
-Message-ID: <202332.c1323562468@nixpkgs.nixlore.dev>
-In-Reply-To: <202332@nixpkgs.nixlore.dev>
-References: <202332@nixpkgs.nixlore.dev>
+Subject: Re: Regression of revisionWithDefault from lib/trivial.nix
+Date: Tue, 22 Nov 2022 12:09:12 +0000
+Message-ID: <202244.c1323566387@nixpkgs.nixlore.dev>
+In-Reply-To: <202244@nixpkgs.nixlore.dev>
+References: <202244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202332#issuecomment-1323562468
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/202244#issuecomment-1323566387
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-22.11 with exitcode 1
+i can't reproduce on nix 2.11
+
+maybe it's because instead of using a submodule i symlinked nixpkgs to nix/nixos-unstable because my internet is slow
+
+could you try copying/symlinking the nixpkgs repo to nix/nixos-unstable and see if that gives the same error
+
+could you show what the error is on nix 2.3< because error reporting has improved since then
