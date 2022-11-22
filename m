@@ -1,30 +1,20 @@
-From: "Enno Richter" <enno@nerdworks.de>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkpasswd: enable on darwin
-Date: Tue, 22 Nov 2022 15:31:34 +0000
-Message-ID: <202364.patch.17c497d2e04f@nixpkgs.nixlore.dev>
-In-Reply-To: <202364@nixpkgs.nixlore.dev>
-References: <202364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-22.11] nixos/dbus: support dbus-broker
+Date: Tue, 22 Nov 2022 15:35:19 +0000
+Message-ID: <202365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202364/commits/17c497d2e04f0e7aa77708a9545cb403d3881d2f
-X-GitHub-Login: elohmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/202365
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/mkpasswd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-22.11`, triggered by a label in #122547.
 
-diff --git a/pkgs/tools/security/mkpasswd/default.nix b/pkgs/tools/security/mkpasswd/default.nix
-index 7fea400f008c..439fd1543cf8 100644
---- a/pkgs/tools/security/mkpasswd/default.nix
-+++ b/pkgs/tools/security/mkpasswd/default.nix
-@@ -16,6 +16,6 @@ stdenv.mkDerivation {
-     description = "Overfeatured front-end to crypt, from the Debian whois package";
-     license = licenses.gpl2;
-     maintainers = with maintainers; [ cstrahan fpletz ];
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-   };
- }
+* [ ] Before merging, ensure that this backport complies with the [Criteria for Backporting](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#criteria-for-backporting-changes).
+  * Even as a non-commiter, if you find that it does not comply, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/202365
+base-commit: dfdea0f6f2ded5ad8c056cbd27275b3e241afe14
